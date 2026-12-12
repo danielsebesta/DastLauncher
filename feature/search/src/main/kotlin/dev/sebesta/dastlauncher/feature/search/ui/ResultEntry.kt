@@ -44,11 +44,11 @@ private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = bo
             )
         }
 
-    SearchBody.NoResults -> listOf(listOf(ResultItem.NoResults(text)))
+    SearchBody.NoResults -> listOf(listOf(ResultItem.NoResults(text))) + storeGroup()
 
     is SearchBody.Results ->
         listOfNotNull(ResultItem.LoadingApps.takeIf { body.appsLoading }?.let(::listOf)) +
-            body.blocks.map { block -> block.items(bestMatchKey) }
+            body.blocks.map { block -> block.items(bestMatchKey) } + storeGroup()
 }
 
 private fun SearchBlock.items(bestMatchKey: String?): List<ResultItem> = when (this) {
@@ -59,3 +59,7 @@ private fun SearchBlock.items(bestMatchKey: String?): List<ResultItem> = when (t
             rows.map { ResultItem.Row(it, highlighted = it.key == bestMatchKey) } +
             listOfNotNull(ResultItem.ShowAll(source, hiddenCount).takeIf { hiddenCount > 0 })
 }
+
+/** The app-store row ends the results; it is hidden while no store can take the search (rule 66). */
+private fun SearchUiState.storeGroup(): List<List<ResultItem>> =
+    store?.let { listOf(listOf(ResultItem.StoreSearch(text.trim(), it))) }.orEmpty()

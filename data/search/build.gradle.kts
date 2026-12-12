@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":data:apps"))
     api(libs.kotlinx.coroutines.core)
+    implementation(libs.androidx.datastore.preferences)
 
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.junit)

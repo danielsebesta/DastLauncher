@@ -8,7 +8,9 @@
   <string name="search_suggestions_heading">Suggested apps</string>
   <string name="search_loading_apps">Loading apps</string>
   <string name="search_no_results">No results for “%1$s”</string>
-  <string name="search_no_results_hint">Press Enter to search the web.</string>
+  <string name="search_no_results_hint">Press Enter to search the web. Your browser sends the text to the search engine, not DastLauncher.</string>
+  <string name="search_store_row">Search “%1$s” in %2$s</string>
+  <string name="search_store_generic">an app store</string>
   <string name="search_show_all">Show all (%1$d)</string>
 
   <string name="search_source_apps">Apps</string>

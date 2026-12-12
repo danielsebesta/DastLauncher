@@ -21,10 +21,16 @@ data class WebEngine(val id: String, val name: String, val address: String?) {
             (address.startsWith("http://") || address.startsWith("https://")) &&
                 address.split(PLACEHOLDER).size == 2
 
+        /** Rule 59: the engine used until the user picks another. */
+        val Default: WebEngine get() = Defaults.first()
+
+        fun byId(id: String?): WebEngine? = Defaults.firstOrNull { it.id == id }
+
         val Defaults = listOf(
             WebEngine("duckduckgo", "DuckDuckGo", "https://duckduckgo.com/?q=$PLACEHOLDER"),
             WebEngine("startpage", "Startpage", "https://www.startpage.com/do/search?query=$PLACEHOLDER"),
             WebEngine("brave", "Brave Search", "https://search.brave.com/search?q=$PLACEHOLDER"),
+            WebEngine("ecosia", "Ecosia", "https://www.ecosia.org/search?q=$PLACEHOLDER"),
             WebEngine("google", "Google", "https://www.google.com/search?q=$PLACEHOLDER"),
             WebEngine("bing", "Bing", "https://www.bing.com/search?q=$PLACEHOLDER"),
             WebEngine("seznam", "Seznam", "https://search.seznam.cz/?q=$PLACEHOLDER"),

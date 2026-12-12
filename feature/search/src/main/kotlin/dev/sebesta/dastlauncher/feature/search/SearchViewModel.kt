@@ -10,8 +10,10 @@ import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
+import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -34,8 +36,9 @@ class SearchViewModel @Inject internal constructor(
     private val usage: UsageStore,
     private val opener: SearchOpener,
     private val bannerSource: SearchBannerSource,
+    private val storeSearch: StoreSearch,
 ) : ViewModel() {
-    private val local = MutableStateFlow(LocalState())
+    private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
     private val response = MutableStateFlow<SearchResponse?>(null)
     private val suggestedApps = SuggestedApps(usage)
     private var enterPending = false
@@ -79,7 +82,10 @@ class SearchViewModel @Inject internal constructor(
                 bannerSource.refresh()
             }
 
-            SearchEvent.Resumed -> bannerSource.refresh()
+            SearchEvent.Resumed -> {
+                bannerSource.refresh()
+                local.update { it.copy(store = storeSearch.find()) }
+            }
 
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
 
@@ -109,6 +115,7 @@ class SearchViewModel @Inject internal constructor(
             chips = mapped.chips,
             bestMatchKey = mapped.bestMatchKey,
             filters = mapped.filters,
+            store = local.store,
             selectedFilter = local.selectedFilter?.takeIf { it in mapped.filters },
             message = local.message,
             permissionToAsk = local.permissionToAsk,
@@ -142,6 +149,7 @@ class SearchViewModel @Inject internal constructor(
             is SearchEvent.ShortcutClicked -> opener.openShortcut(event.shortcut.shortcutId, event.shortcut.usageKey)
             is SearchEvent.ChipClicked -> opener.run(event.chip)
             is SearchEvent.ResultCopied -> opener.copy(event.text)
+            is SearchEvent.StoreSearchClicked -> opener.openStore(event.text)
         }
         act(outcome)
     }
@@ -174,6 +182,7 @@ class SearchViewModel @Inject internal constructor(
         val selectedFilter: SearchSource? = null,
         val message: SearchMessage? = null,
         val permissionToAsk: String? = null,
+        val store: StoreApp? = null,
         val closeRequested: Boolean = false,
     )
 }

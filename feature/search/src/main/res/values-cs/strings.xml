@@ -8,7 +8,9 @@
   <string name="search_suggestions_heading">Navrhované aplikace</string>
   <string name="search_loading_apps">Načítám aplikace</string>
   <string name="search_no_results">Nic nenalezeno pro „%1$s“</string>
-  <string name="search_no_results_hint">Enter vyhledá na webu.</string>
+  <string name="search_no_results_hint">Enter vyhledá na webu. Text odešle vyhledávači váš prohlížeč, ne DastLauncher.</string>
+  <string name="search_store_row">Hledat „%1$s“ v %2$s</string>
+  <string name="search_store_generic">obchodě s aplikacemi</string>
   <string name="search_show_all">Zobrazit vše (%1$d)</string>
 
   <string name="search_source_apps">Aplikace</string>

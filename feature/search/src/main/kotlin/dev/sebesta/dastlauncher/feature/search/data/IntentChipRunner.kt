@@ -10,6 +10,7 @@ import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
+import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import javax.inject.Inject
 
@@ -20,14 +21,22 @@ import javax.inject.Inject
 internal class IntentChipRunner @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ChipRunner {
-    override fun run(chip: ActionChip): Boolean = try {
-        context.startActivity(intentFor(chip).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    override fun run(chip: ActionChip): Boolean = start(intentFor(chip)) || fallbackFor(chip)?.let(::start) == true
+
+    private fun start(intent: Intent): Boolean = try {
+        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         true
     } catch (_: ActivityNotFoundException) {
         false
     } catch (_: SecurityException) {
         false
     }
+
+    /** No app answers the system web search: the text goes to the default engine's address in the browser instead. */
+    private fun fallbackFor(chip: ActionChip): Intent? =
+        (chip as? ActionChip.Web)?.takeIf { it.url == null }?.let {
+            viewIntent(WebEngine.Default.urlFor(it.text).orEmpty())
+        }
 
     private fun intentFor(chip: ActionChip): Intent = when (chip) {
         is ActionChip.Typed -> typedIntent(chip.action, chip.value)
@@ -38,8 +47,11 @@ internal class IntentChipRunner @Inject constructor(
         if (chip.url == null) {
             Intent(Intent.ACTION_WEB_SEARCH).putExtra(SearchManager.QUERY, chip.text)
         } else {
-            Intent(Intent.ACTION_VIEW, chip.url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE)
+            viewIntent(chip.url)
         }
+
+    private fun viewIntent(url: String): Intent =
+        Intent(Intent.ACTION_VIEW, url.toUri()).addCategory(Intent.CATEGORY_BROWSABLE)
 
     private fun typedIntent(action: TypedAction, value: TypedValue): Intent = when (action) {
         TypedAction.Call -> Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", value.target, null))

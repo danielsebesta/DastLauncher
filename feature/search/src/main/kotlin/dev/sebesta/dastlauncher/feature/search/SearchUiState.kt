@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 
 /**
  * Everything the search screen draws.
@@ -15,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
  * @property chips typed-value chips first, then web chips, between the field and the results.
  * @property bestMatchKey the row or chip that Enter opens, or null while it is undecided or nothing can be opened.
  * @property filters the sources that have a block, for the filter chips; empty while there is no block.
+ * @property store the app store that the last row searches, or null when none is installed and the row is hidden.
  * @property selectedFilter the one block shown in full, or null for all of them.
  * @property permissionToAsk a permission the screen must request for a card's source, or null.
  * @property closeRequested the screen should close; it tells the view model when it has.
@@ -26,6 +28,7 @@ internal data class SearchUiState(
     val chips: List<ActionChip> = emptyList(),
     val bestMatchKey: String? = null,
     val filters: List<SearchSource> = emptyList(),
+    val store: StoreApp? = null,
     val selectedFilter: SearchSource? = null,
     val message: SearchMessage? = null,
     val fieldPosition: FieldPosition = FieldPosition.Bottom,

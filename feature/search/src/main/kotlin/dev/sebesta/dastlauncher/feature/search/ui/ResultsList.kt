@@ -88,6 +88,12 @@ private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) 
             backdrop = Backdrop.Surface,
         )
 
+        is ResultItem.StoreSearch -> StoreSearchRow(
+            text = item.text,
+            store = item.store,
+            onClick = { onEvent(SearchEvent.StoreSearchClicked(item.text)) },
+        )
+
         is ResultItem.Filters -> FilterChipsRow(
             sources = item.sources,
             selected = item.selected,

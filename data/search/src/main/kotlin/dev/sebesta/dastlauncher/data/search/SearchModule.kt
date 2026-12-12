@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.data.search
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
@@ -26,7 +28,8 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLaunch
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.tools.Calculator
 import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
-import dev.sebesta.dastlauncher.data.search.typed.WebEngine
+import dev.sebesta.dastlauncher.data.search.web.DataStoreWebEngineRepository
+import dev.sebesta.dastlauncher.data.search.web.webEngineStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -105,9 +108,15 @@ internal interface SearchModule {
         @IntoSet
         fun typedValueProvider(): SearchProvider = TypedValueProvider()
 
-        // Until the settings store lands, only the default engine is enabled (rule 59).
+        @Provides
+        @Singleton
+        fun webEngineRepository(@ApplicationContext context: Context): WebEngineRepository =
+            DataStoreWebEngineRepository(context.webEngineStore)
+
+        // Only the chosen engine is enabled until engines can be enabled one by one (rule 59).
         @Provides
         @IntoSet
-        fun webSearchProvider(): SearchProvider = WebSearchProvider { listOf(WebEngine.Defaults.first()) }
+        fun webSearchProvider(engines: WebEngineRepository): SearchProvider =
+            WebSearchProvider(engines.engine.map { listOf(it) })
     }
 }

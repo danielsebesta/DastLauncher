@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
+import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import javax.inject.Inject
@@ -33,6 +34,7 @@ internal class SearchOpener @Inject constructor(
     private val shortcutLauncher: ShortcutLauncher,
     private val copier: ResultCopier,
     private val chipRunner: ChipRunner,
+    private val storeSearch: StoreSearch,
 ) {
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
@@ -61,6 +63,9 @@ internal class SearchOpener @Inject constructor(
 
     fun run(chip: ActionChip): SearchOutcome =
         if (chipRunner.run(chip)) SearchOutcome.Opened() else nothingCanOpen()
+
+    fun openStore(query: String): SearchOutcome =
+        if (storeSearch.open(query)) SearchOutcome.Opened() else nothingCanOpen()
 
     /** Copying keeps search open; Android 13 and later show their own confirmation (rule 54). */
     fun copy(text: String?): SearchOutcome =

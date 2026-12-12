@@ -40,6 +40,9 @@ internal sealed interface SearchEvent {
 
     data class ChipClicked(val chip: ActionChip) : Acted
 
+    /** The app-store row was tapped; the store searches for [text]. */
+    data class StoreSearchClicked(val text: String) : Acted
+
     /** A calculator or converter row was tapped; [text] is what it copies. */
     data class ResultCopied(val text: String) : Acted
 

@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 
 private const val PERSONAL_SERIAL = 0L
 private const val WORK_SERIAL = 10L
@@ -54,6 +55,7 @@ internal object SearchPreviewData {
         chips = listOf(duckDuckGo),
         bestMatchKey = maps.key,
         filters = listOf(SearchSource.Apps),
+        store = StoreApp("Play Store"),
     )
 
     val resultsFieldAtTop = results.copy(fieldPosition = FieldPosition.Top)
@@ -97,6 +99,7 @@ internal object SearchPreviewData {
         body = SearchBody.NoResults,
         chips = listOf(duckDuckGo),
         bestMatchKey = duckDuckGo.key,
+        store = StoreApp(null),
     )
 
     val phoneNumber = TypedValue.PhoneNumber("777 123 456").let { number ->

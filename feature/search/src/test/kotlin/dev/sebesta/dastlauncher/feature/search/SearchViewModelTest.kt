@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
 import dev.sebesta.dastlauncher.feature.search.fakes.app
@@ -41,6 +42,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
@@ -69,10 +71,11 @@ class SearchViewModelTest {
     private val copier = FakeResultCopier()
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
+    private val store = FakeStoreSearch()
 
     private fun TestScope.viewModel(): SearchViewModel {
-        val opener = SearchOpener(index, launcher, contactOpener, shortcutLauncher, copier, chips)
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners)
+        val opener = SearchOpener(index, launcher, contactOpener, shortcutLauncher, copier, chips, store)
+        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }
@@ -487,5 +490,43 @@ class SearchViewModelTest {
 
         viewModel.onEvent(SearchEvent.CloseHandled)
         assertFalse(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `the store row shows for typed text and hides without text`() = runTest {
+        val viewModel = viewModel()
+        assertNull(viewModel.state.store)
+        viewModel.type("maps")
+        assertEquals(StoreApp("Play Store"), viewModel.state.store)
+    }
+
+    @Test
+    fun `the store row is hidden when no store resolves and returns when one appears`() = runTest {
+        store.store = null
+        val viewModel = viewModel()
+        viewModel.type("maps")
+        assertNull(viewModel.state.store)
+        store.store = StoreApp(null)
+        viewModel.onEvent(SearchEvent.Resumed)
+        assertEquals(StoreApp(null), viewModel.state.store)
+    }
+
+    @Test
+    fun `tapping the store row opens the store with the text and closes search`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("maps")
+        viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
+        assertEquals(listOf("maps"), store.opened)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `a store that cannot open keeps search open and says so`() = runTest {
+        store.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("maps")
+        viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
+        assertFalse(viewModel.state.closeRequested)
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
     }
 }

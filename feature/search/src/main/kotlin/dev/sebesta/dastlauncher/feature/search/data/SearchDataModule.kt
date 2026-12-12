@@ -19,5 +19,8 @@ internal interface SearchDataModule {
     fun chipRunner(runner: IntentChipRunner): ChipRunner
 
     @Binds
+    fun storeSearch(search: MarketStoreSearch): StoreSearch
+
+    @Binds
     fun bannerSource(source: ContactsBannerSource): SearchBannerSource
 }

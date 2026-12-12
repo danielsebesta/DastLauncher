@@ -21,10 +21,44 @@ class WebEngineTest {
     @Test
     fun `the engines shipped`() {
         assertEquals(
-            listOf("DuckDuckGo", "Startpage", "Brave Search", "Google", "Bing", "Seznam", "System web search"),
+            listOf(
+                "DuckDuckGo",
+                "Startpage",
+                "Brave Search",
+                "Ecosia",
+                "Google",
+                "Bing",
+                "Seznam",
+                "System web search",
+            ),
             WebEngine.Defaults.map { it.name },
         )
         assertTrue(WebEngine.Defaults.dropLast(1).all { WebEngine.isValidAddress(it.address!!) })
+    }
+
+    @Test
+    fun `every engine puts the text into its own address`() {
+        val urls = WebEngine.Defaults.dropLast(1).associate { it.id to it.urlFor("a b") }
+        assertEquals(
+            mapOf(
+                "duckduckgo" to "https://duckduckgo.com/?q=a%20b",
+                "startpage" to "https://www.startpage.com/do/search?query=a%20b",
+                "brave" to "https://search.brave.com/search?q=a%20b",
+                "ecosia" to "https://www.ecosia.org/search?q=a%20b",
+                "google" to "https://www.google.com/search?q=a%20b",
+                "bing" to "https://www.bing.com/search?q=a%20b",
+                "seznam" to "https://search.seznam.cz/?q=a%20b",
+            ),
+            urls,
+        )
+    }
+
+    @Test
+    fun `the default engine is DuckDuckGo and ids are looked up`() {
+        assertEquals("duckduckgo", WebEngine.Default.id)
+        assertEquals("Ecosia", WebEngine.byId("ecosia")?.name)
+        assertNull(WebEngine.byId("nope"))
+        assertNull(WebEngine.byId(null))
     }
 
     @Test

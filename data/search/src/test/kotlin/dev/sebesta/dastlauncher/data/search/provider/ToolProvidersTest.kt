@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -32,7 +33,7 @@ class ToolProvidersTest {
     private val locale = Locale.US
     private val tools = ToolsProvider(Calculator(locale), UnitConverter(locale))
     private val typed = TypedValueProvider()
-    private val web = WebSearchProvider { WebEngine.Defaults.take(2) }
+    private val web = WebSearchProvider(flowOf(WebEngine.Defaults.take(2)))
 
     private suspend fun run(text: String, vararg extra: SearchProvider): SearchResponse =
         DefaultSearchEngine(listOf(tools, typed, web) + extra, withTransliteration).search(text).first { it.isComplete }

@@ -8,8 +8,10 @@ import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
+import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
+import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import kotlinx.coroutines.flow.MutableStateFlow
 
 internal class FakeAppLauncher(var succeeds: Boolean = true) : AppLauncher {
@@ -79,5 +81,21 @@ internal class FakeBannerSource : SearchBannerSource {
 
     override fun refresh() {
         refreshed++
+    }
+}
+
+internal class FakeStoreSearch(
+    var store: StoreApp? = StoreApp(
+        "Play Store",
+    ),
+    var succeeds: Boolean = true,
+) : StoreSearch {
+    val opened = mutableListOf<String>()
+
+    override fun find(): StoreApp? = store
+
+    override fun open(query: String): Boolean {
+        opened += query
+        return succeeds
     }
 }

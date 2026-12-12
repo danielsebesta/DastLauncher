@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: early development.** Milestone M0 is in progress: the project builds and the app can ask to become the home app, but none of the features below exist yet. The plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: early development, not usable as a daily launcher yet.** The home screen lists your apps with an alphabet rail; icons and search are built but not yet connected to it, favourites are not saved, and most features below are still missing. Progress is tracked in the roadmap below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -15,18 +15,27 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 
 ## Roadmap
 
-| Milestone | What it delivers | State |
-|---|---|---|
-| M0 Foundation | Gradle project, CI, app shell that can be set as the home app | in progress |
-| M1 Research and specs | Functional specs for every area | research notes done |
-| M2 Design system | Theme, tokens, components, screenshot tests | not started |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | not started |
-| M4 Search | Search engine and providers, calculator, unit converter | not started |
-| M5 Live content | Notifications, media controls, glance header | not started |
-| M6 Widgets | Widget hosting, placement, stacks | not started |
-| M7 Customisation | Icon packs, themes, fonts, gestures, backup | not started |
-| M8 Platform polish | Private Space, large screens, accessibility and performance passes | not started |
-| M9 Release 1.0 | Translations, F-Droid and store listing | not started |
+How far we are from a real product, counting only work merged into `main`:
+
+| Goal | Progress |
+|---|---|
+| **Daily-usable launcher** (M0–M3) | `██████░░░░` 60 % |
+| **Release 1.0** (M0–M9) | `███░░░░░░░` 30 % |
+
+| Milestone | What it delivers | Progress | Missing |
+|---|---|---|---|
+| M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
+| M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
+| M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████░░░░░` 50 % | app popup, saved favourites and folders, settings and onboarding, mirroring, benchmarks |
+| M4 Search | Search engine and providers, calculator, unit converter | `█████░░░░░` 55 % | contacts, calendar, files, shortcuts and settings providers |
+| M5 Live content | Notifications, media controls, glance header | `░░░░░░░░░░` 0 % | everything |
+| M6 Widgets | Widget hosting, placement, stacks | `░░░░░░░░░░` 0 % | everything |
+| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `░░░░░░░░░░` 0 % | everything |
+| M8 Platform polish | Private Space, large screens, accessibility and performance passes | `░░░░░░░░░░` 0 % | everything |
+| M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
+
+A milestone's percentage is the share of its tasks in [the plan](docs/PLAN.md#9-milestones) that are merged; open pull requests do not count. The two goals weight milestones by estimated effort, so the large M3, M4, M6 and M7 count for more than M0. Update the bars in the pull request that changes them.
 
 ## Tech stack
 

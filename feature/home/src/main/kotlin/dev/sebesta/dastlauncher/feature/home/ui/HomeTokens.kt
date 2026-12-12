@@ -8,6 +8,7 @@ internal object HomeTokens {
     val RowHorizontalPadding = 16.dp
     val RowVerticalPadding = 4.dp
     val AppIconSize = 40.dp
+    val TagGap = 4.dp
 
     val MinPitch = 14.dp
     val MaxPitch = 26.dp
@@ -31,6 +32,9 @@ internal object HomeTokens {
     val SwipeArm = 72.dp
 
     val ExclusionLimit = 200.dp
+
+    /** Material 3's opacity for disabled content: paused, suspended and archived apps stay tappable but dimmed. */
+    const val DIMMED_ALPHA = 0.38f
 
     const val LANDING_SHARE = 0.28f
     const val MAX_GLYPH_FONT_SCALE = 1.3f

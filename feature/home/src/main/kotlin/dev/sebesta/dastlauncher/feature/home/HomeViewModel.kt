@@ -3,13 +3,19 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.feature.home.data.AppLauncher
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
-import dev.sebesta.dastlauncher.feature.home.data.HomeAppsSnapshot
-import dev.sebesta.dastlauncher.feature.home.data.HomeAppsSource
+import dev.sebesta.dastlauncher.feature.home.data.HomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.entryOf
+import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerEvent
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerMachine
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
@@ -28,23 +34,33 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
 class HomeViewModel @Inject internal constructor(
-    private val appsSource: HomeAppsSource,
+    private val appIndex: AppIndexRepository,
+    private val favouritesSource: HomeFavouritesSource,
     preferencesSource: HomePreferencesSource,
     homeRoleRepository: HomeRoleRepository,
-    private val appLauncher: AppLauncher,
+    appLauncher: AppLauncher,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
 
+    private val launches = LaunchCoordinator(
+        appIndex = appIndex,
+        launcher = appLauncher,
+        scope = viewModelScope,
+        onUnavailable = { entry -> local.update { it.copy(message = HomeMessage.AppUnavailable(entry.label)) } },
+        onPausedAppTapped = { id -> local.update { it.copy(pausedPrompt = id) } },
+    )
+
     val uiState: StateFlow<HomeUiState> = combine(
-        appsSource.snapshot,
+        appIndex.index,
+        favouritesSource.favourites,
         preferencesSource.preferences,
         homeRoleRepository.isHomeApp,
         local,
-    ) { snapshot, preferences, isHomeApp, local ->
-        when (snapshot) {
-            HomeAppsSnapshot.Loading -> HomeUiState.Loading
-            HomeAppsSnapshot.Failed -> HomeUiState.Failed
-            is HomeAppsSnapshot.Loaded -> ready(snapshot, preferences, isHomeApp, local)
+    ) { index, favourites, preferences, isHomeApp, local ->
+        when (index.status) {
+            AppIndexStatus.Loading -> HomeUiState.Loading
+            AppIndexStatus.Unavailable -> HomeUiState.Unavailable
+            AppIndexStatus.Ready -> ready(index, favourites, preferences, isHomeApp, local)
         }
     }.stateIn(
         scope = viewModelScope,
@@ -53,60 +69,92 @@ class HomeViewModel @Inject internal constructor(
     )
 
     fun onEvent(event: HomeEvent) {
+        layerEventOf(event)?.let { return reduceLayer(it) }
         when (event) {
-            is HomeEvent.RailSelected -> reduceLayer(ListLayerEvent.Selected(sectionOf(event.entry)))
-            is HomeEvent.RailReleased -> reduceLayer(ListLayerEvent.Released)
-            HomeEvent.RailCancelled -> reduceLayer(ListLayerEvent.Cancelled)
-            HomeEvent.ListClosed -> reduceLayer(ListLayerEvent.Closed)
-            HomeEvent.OpenAppListRequested -> reduceLayer(ListLayerEvent.OpenedAtFirstSection)
-            is HomeEvent.AppLaunchRequested -> launch(event)
-            is HomeEvent.AppOptionsRequested -> local.update { it.copy(optionsFor = event.app) }
-            HomeEvent.AppOptionsDismissed -> local.update { it.copy(optionsFor = null) }
-            is HomeEvent.FavouriteChanged -> changeFavourite(event)
-            is HomeEvent.AppInfoRequested -> openAppInfo(event.app)
-            HomeEvent.Started, HomeEvent.RetryRequested -> refresh()
+            is HomeEvent.AppLaunchRequested -> launches.launch(event.app, event.bounds)
+            is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
+            is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
+            HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
+            HomeEvent.PausedPromptDismissed -> local.update { it.copy(pausedPrompt = null) }
+            HomeEvent.Started, HomeEvent.RetryRequested -> appIndex.refresh()
             HomeEvent.Stopped -> local.update { LocalState() }
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
+            else -> onSheetEvent(event)
         }
     }
 
+    private fun onSheetEvent(event: HomeEvent) {
+        when (event) {
+            is HomeEvent.AppOptionsRequested -> local.update { it.copy(optionsFor = event.app.id) }
+            HomeEvent.AppOptionsDismissed -> local.update { it.copy(optionsFor = null) }
+            is HomeEvent.FavouriteChanged -> changeFavourite(event)
+            is HomeEvent.AppInfoRequested -> openAppInfo(event.app)
+            else -> Unit
+        }
+    }
+
+    private fun layerEventOf(event: HomeEvent): ListLayerEvent? = when (event) {
+        is HomeEvent.RailSelected -> ListLayerEvent.Selected(sectionOf(event.entry))
+        is HomeEvent.RailReleased -> ListLayerEvent.Released
+        HomeEvent.RailCancelled -> ListLayerEvent.Cancelled
+        HomeEvent.ListClosed -> ListLayerEvent.Closed
+        HomeEvent.OpenAppListRequested -> ListLayerEvent.OpenedAtFirstSection
+        else -> null
+    }
+
     private fun ready(
-        snapshot: HomeAppsSnapshot.Loaded,
+        index: AppIndex,
+        favouriteIds: List<AppEntryId>,
         preferences: HomePreferences,
         isHomeApp: Boolean,
         local: LocalState,
-    ) = HomeUiState.Ready(
-        favourites = snapshot.favourites,
-        sections = snapshot.sections,
-        layer = local.layer.within(snapshot.sections.size),
-        preferences = preferences,
-        exclusionLimited = !isHomeApp,
-        optionsFor = local.optionsFor,
-        message = local.message,
-    )
+    ): HomeUiState.Ready {
+        val entries = index.entries.associateBy { it.id }
+        val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
+        return HomeUiState.Ready(
+            favourites = favouriteIds.mapNotNull { entries[it] },
+            sections = index.sections,
+            workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
+            privateSpace = privateSpace,
+            layer = local.layer.within(index.sections.size),
+            preferences = preferences,
+            exclusionLimited = !isHomeApp,
+            optionsFor = local.optionsFor?.let { id ->
+                index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
+            },
+            pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
+            message = local.message,
+        )
+    }
 
     private fun reduceLayer(event: ListLayerEvent) {
         local.update { it.copy(layer = ListLayerMachine.reduce(it.layer, event)) }
     }
 
-    private fun refresh() {
-        viewModelScope.launch { appsSource.refresh() }
-    }
-
-    private fun launch(event: HomeEvent.AppLaunchRequested) {
-        if (appLauncher.launch(event.app.key, event.bounds)) return
-        local.update { it.copy(message = HomeMessage.AppUnavailable(event.app.label)) }
-        refresh()
-    }
-
-    private fun openAppInfo(app: HomeApp) {
+    private fun openAppInfo(app: AppEntry) {
         local.update { it.copy(optionsFor = null) }
-        appLauncher.openAppInfo(app.key, sourceBounds = null)
+        launches.openAppInfo(app)
     }
 
     private fun changeFavourite(event: HomeEvent.FavouriteChanged) {
         local.update { it.copy(optionsFor = null) }
-        viewModelScope.launch { appsSource.setFavourite(event.app.key, event.favourite) }
+        viewModelScope.launch { favouritesSource.setFavourite(event.app.id, event.favourite) }
+    }
+
+    private fun setWorkPaused(paused: Boolean) {
+        val profile = appIndex.index.value.workProfile() ?: return
+        viewModelScope.launch { appIndex.setProfilePaused(profile.serial, paused) }
+    }
+
+    private fun setPrivateSpaceLocked(locked: Boolean) {
+        val space = appIndex.index.value.privateSpace ?: return
+        viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
+    }
+
+    private fun confirmPausedPrompt() {
+        val id = local.value.pausedPrompt ?: return
+        local.update { it.copy(pausedPrompt = null) }
+        launches.resumeAndLaunch(id)
     }
 
     /** Entry 0 is the home entry; the sections follow it. */
@@ -114,7 +162,8 @@ class HomeViewModel @Inject internal constructor(
 
     private data class LocalState(
         val layer: ListLayerState = ListLayerState.Home,
-        val optionsFor: HomeApp? = null,
+        val optionsFor: AppEntryId? = null,
+        val pausedPrompt: AppEntryId? = null,
         val message: HomeMessage? = null,
     )
 }

@@ -11,11 +11,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
@@ -39,7 +39,7 @@ internal class HomeGestures(
     var thumbSide = ThumbSide.Right
     var reducedMotion = false
     var spatialSpec: AnimationSpec<Float> = spring()
-    var appsById: Map<String, HomeApp> = emptyMap()
+    var appsById: Map<String, AppEntry> = emptyMap()
     var activeLayer = RowLayer.Favourites
     var optionsOpen = false
     var onEvent: (HomeEvent) -> Unit = {}
@@ -124,7 +124,7 @@ internal class HomeGestures(
             onEvent(HomeEvent.RailReleased(entry))
             val app = id?.let { appsById[it] }
             if (launchHighlighted && app != null) {
-                val source = bounds.boundsOf(RowLayer.AppList, rowId(app.key))?.toSourceBounds()
+                val source = bounds.boundsOf(RowLayer.AppList, rowId(app.id))?.toSourceBounds()
                 onEvent(HomeEvent.AppLaunchRequested(app, source))
             }
         }
@@ -157,8 +157,9 @@ internal fun rememberHomeGestures(
         HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    val appsById = remember(state.favourites, state.sections) {
-        (state.favourites + state.sections.flatMap { it.apps }).associateBy { rowId(it.key) }
+    val appsById = remember(state.favourites, state.sections, state.privateSpace) {
+        (state.favourites + state.sections.flatMap { it.entries } + state.privateSpace?.entries.orEmpty())
+            .associateBy { rowId(it.id) }
     }
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config

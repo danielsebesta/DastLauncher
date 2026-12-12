@@ -1,23 +1,86 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+
 /** Sample apps for previews and tests. Czech letters are included so the rail's widest case can be seen. */
 internal object PreviewData {
-    private val labels = listOf(
-        "Alarm", "Aplikace", "Banka", "Browser", "Calendar", "Camera", "Chat", "Clock", "Čtečka", "Docs", "Drive",
-        "Email", "Files", "Fotky", "Gallery", "Hodiny", "Hry", "Maps", "Messages", "Music", "News", "Notes", "Phone",
-        "Photos", "Řidič", "Settings", "Spotify", "Šachy", "Tasks", "Translate", "Videos", "Weather", "Zprávy",
-        "Žabka", "1Password",
+    const val PERSONAL_SERIAL = 0L
+    const val WORK_SERIAL = 10L
+    const val PRIVATE_SERIAL = 11L
+
+    private val sectionLabels = linkedMapOf(
+        "A" to listOf("Alarm", "Aplikace"),
+        "B" to listOf("Banka", "Browser"),
+        "C" to listOf("Calendar", "Camera", "Clock"),
+        "Č" to listOf("Čtečka"),
+        "Ch" to listOf("Chat"),
+        "D" to listOf("Docs", "Drive"),
+        "E" to listOf("Email"),
+        "F" to listOf("Files", "Fotky"),
+        "G" to listOf("Gallery"),
+        "H" to listOf("Hodiny", "Hry"),
+        "M" to listOf("Maps", "Messages", "Music"),
+        "N" to listOf("News", "Notes"),
+        "P" to listOf("Phone", "Photos"),
+        "Ř" to listOf("Řidič"),
+        "S" to listOf("Settings", "Spotify"),
+        "Š" to listOf("Šachy"),
+        "T" to listOf("Tasks", "Teams", "Translate"),
+        "V" to listOf("Videos"),
+        "W" to listOf("Weather"),
+        "Z" to listOf("Zprávy"),
+        "Ž" to listOf("Žabka"),
+        AppSection.OTHER to listOf("1Password"),
     )
 
-    val apps: List<HomeApp> = labels.map { label ->
-        HomeApp(AppKey("preview.${label.lowercase()}", "Main", profileSerial = 0), label)
+    private const val WORK_APP = "Teams"
+
+    fun entry(
+        label: String,
+        section: String,
+        kind: ProfileKind = ProfileKind.Personal,
+        serial: Long = PERSONAL_SERIAL,
+    ) = AppEntry(
+        id = AppEntryId("preview.${label.lowercase()}", "Main", serial),
+        label = label,
+        profileKind = kind,
+        section = section,
+    )
+
+    val sections: List<AppSection> = sectionLabels.map { (section, labels) ->
+        AppSection(
+            label = section,
+            entries = labels.map { label ->
+                if (label == WORK_APP) {
+                    entry(label, section, ProfileKind.Work, WORK_SERIAL)
+                } else {
+                    entry(label, section)
+                }
+            },
+        )
     }
 
-    val favourites: List<HomeApp> = listOf("Phone", "Messages", "Browser", "Camera", "Maps", "Music").map { label ->
-        apps.first { it.label == label }.copy(isFavourite = true)
-    }
+    val apps: List<AppEntry> = sections.flatMap { it.entries }
 
-    val sections: List<AppSection> = sectionApps(apps)
+    val favourites: List<AppEntry> =
+        listOf("Phone", "Messages", "Browser", "Camera", "Maps", "Music").map { label ->
+            apps.first { it.label == label }
+        }
 
-    val loaded = HomeAppsSnapshot.Loaded(favourites, sections)
+    val index = AppIndex(
+        status = AppIndexStatus.Ready,
+        sections = sections,
+        profiles = listOf(
+            AppProfile(PERSONAL_SERIAL, ProfileKind.Personal, isPaused = false),
+            AppProfile(WORK_SERIAL, ProfileKind.Work, isPaused = false),
+        ),
+        canPauseProfiles = true,
+        privateSpace = null,
+    )
 }

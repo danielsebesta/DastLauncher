@@ -21,4 +21,19 @@
   <string name="home_options_app_info">App info</string>
   <string name="home_loading">Loading apps</string>
   <string name="home_section_heading">Section %1$s</string>
+  <string name="home_profile_work">Work</string>
+  <string name="home_profile_private">Private</string>
+  <string name="home_tag_paused">Paused</string>
+  <string name="home_tag_archived">Archived</string>
+  <string name="home_tag_new">New</string>
+  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_work_apps_title">Work apps</string>
+  <string name="home_work_apps_needs_home_app">Pausing work apps needs DastLauncher as the home app.</string>
+  <string name="home_private_title">Private space</string>
+  <string name="home_private_lock">Lock</string>
+  <string name="home_private_unlock">Unlock</string>
+  <string name="home_paused_title">Work apps are paused</string>
+  <string name="home_paused_message">Turn on work apps to open %1$s.</string>
+  <string name="home_paused_turn_on">Turn on</string>
+  <string name="home_paused_cancel">Cancel</string>
 </resources>

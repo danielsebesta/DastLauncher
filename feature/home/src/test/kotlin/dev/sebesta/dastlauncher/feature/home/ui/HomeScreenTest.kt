@@ -17,10 +17,16 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.AppOptions
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
@@ -200,18 +206,126 @@ class HomeScreenTest {
     }
 
     @Test
-    fun loadingShowsAnAnnouncedProgressIndicator() {
+    fun loadingSaysSo() {
         show(HomeUiState.Loading)
 
-        compose.onNodeWithContentDescription(string(R.string.home_loading)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_loading)).assertIsDisplayed()
     }
 
     @Test
-    fun aFailureOffersRetry() {
-        show(HomeUiState.Failed)
+    fun unavailableOffersRetry() {
+        show(HomeUiState.Unavailable)
+
+        compose.onNodeWithText(string(R.string.home_error_title)).assertIsDisplayed()
 
         compose.onNodeWithText(string(R.string.home_error_retry)).performClick()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.RetryRequested), events)
+    }
+
+    private fun listOnly(
+        entries: List<AppEntry> = PreviewData.sections.first().entries,
+        workApps: WorkApps? = null,
+        privateSpace: PrivateSpace? = null,
+    ) = ready(layer = ListLayerState.Parked(section = 0)).copy(
+        sections = listOf(AppSection("A", entries)),
+        workApps = workApps,
+        privateSpace = privateSpace,
+    )
+
+    @Test
+    fun aPausedWorkAppIsReadAsWorkAndPaused() {
+        val teams = PreviewData.entry("Teams", "T", ProfileKind.Work, PreviewData.WORK_SERIAL)
+            .copy(isProfilePaused = true)
+        show(listOnly(entries = listOf(teams)))
+
+        val row = compose.onNodeWithText("Teams", useUnmergedTree = false).fetchSemanticsNode()
+        val expected = "${string(R.string.home_profile_work)}, ${string(R.string.home_tag_paused)}"
+        assertEquals(expected, row.config[SemanticsProperties.StateDescription])
+    }
+
+    @Test
+    fun aPlainPersonalAppHasNoStateDescription() {
+        show(listOnly())
+
+        val row = compose.onNodeWithText("Alarm", useUnmergedTree = false).fetchSemanticsNode()
+        assertTrue(SemanticsProperties.StateDescription !in row.config)
+    }
+
+    @Test
+    fun theWorkRowSwitchAsksForPausedWhenItIsOn() {
+        show(listOnly(workApps = WorkApps(isPaused = false, canPause = true)))
+
+        compose.onNodeWithText(string(R.string.home_work_apps_title)).performClick()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.WorkAppsPausedChanged(paused = true)), events)
+    }
+
+    @Test
+    fun theWorkRowSwitchIsDisabledWithAnExplanationWithoutTheHomeRole() {
+        show(listOnly(workApps = WorkApps(isPaused = false, canPause = false)))
+
+        compose.onNodeWithText(string(R.string.home_work_apps_needs_home_app)).assertExists()
+        compose.onNodeWithText(string(R.string.home_work_apps_title)).performClick()
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun aLockedPrivateSpaceShowsOnlyItsHeaderWithUnlock() {
+        val locked =
+            PrivateSpace(PreviewData.PRIVATE_SERIAL, isLocked = true, isHiddenWhenLocked = null, entries = emptyList())
+        show(listOnly(privateSpace = locked))
+
+        compose.onNodeWithText(string(R.string.home_private_title)).assertExists()
+        compose.onNodeWithText(string(R.string.home_private_unlock)).performClick()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.PrivateSpaceLockChanged(locked = false)), events)
+    }
+
+    @Test
+    fun anUnlockedPrivateSpaceListsItsAppsUnderTheHeaderWithLock() {
+        val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+        val unlocked =
+            PrivateSpace(
+                PreviewData.PRIVATE_SERIAL,
+                isLocked = false,
+                isHiddenWhenLocked = null,
+                entries = listOf(vault),
+            )
+        show(listOnly(privateSpace = unlocked))
+
+        compose.onNodeWithText("Vault").assertExists()
+        compose.onNodeWithText(string(R.string.home_private_lock)).performClick()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.PrivateSpaceLockChanged(locked = true)), events)
+    }
+
+    @Test
+    fun noPrivateSpaceMeansNothingAboutItIsShown() {
+        show(listOnly())
+
+        compose.onAllNodesWithText(string(R.string.home_private_title)).assertCountEquals(0)
+    }
+
+    @Test
+    fun thePausedPromptOffersTurnOnAndCancel() {
+        val teams = PreviewData.entry("Teams", "T", ProfileKind.Work, PreviewData.WORK_SERIAL)
+        show(ready().copy(pausedPrompt = teams))
+
+        compose.onNodeWithText(string(R.string.home_paused_title)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_paused_turn_on)).performClick()
+        compose.onNodeWithText(string(R.string.home_paused_cancel)).performClick()
+
+        assertEquals(listOf(HomeEvent.PausedPromptConfirmed, HomeEvent.PausedPromptDismissed), events)
+    }
+
+    @Test
+    fun theOptionsSheetOffersNoFavouriteActionForAPrivateApp() {
+        val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+        show(ready().copy(optionsFor = AppOptions(vault, isFavourite = false, canFavourite = false)))
+
+        compose.onNodeWithText(string(R.string.home_options_app_info)).assertExists()
+        compose.onAllNodesWithText(string(R.string.home_options_add_favourite)).assertCountEquals(0)
     }
 }

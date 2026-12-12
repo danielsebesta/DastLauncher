@@ -51,7 +51,7 @@ internal fun HomeLayers(scene: HomeScene, onEvent: (HomeEvent) -> Unit, modifier
     ) {
         val listAlpha = scene.presentation.alpha.value
         if (listAlpha < 1f) FavouritesPane(scene, environment, listAlpha, onEvent)
-        if (listAlpha > 0f) AppListPane(scene, environment, listAlpha)
+        if (listAlpha > 0f) AppListPane(scene, environment, listAlpha, onEvent)
         if (scene.state.optionsFor == null) RailPane(scene, onEvent)
     }
 }
@@ -88,8 +88,22 @@ private fun FavouritesPane(
 }
 
 @Composable
-private fun AppListPane(scene: HomeScene, environment: RowEnvironment, listAlpha: Float) {
+private fun AppListPane(
+    scene: HomeScene,
+    environment: RowEnvironment,
+    listAlpha: Float,
+    onEvent: (HomeEvent) -> Unit,
+) {
     val density = LocalDensity.current
+    val state = scene.state
+    val profileRows = remember(state.workApps, state.privateSpace, onEvent) {
+        ProfileRows(
+            workApps = state.workApps,
+            privateSpace = state.privateSpace,
+            onWorkPausedChange = { onEvent(HomeEvent.WorkAppsPausedChanged(it)) },
+            onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
+        )
+    }
     val presentation = scene.presentation
     val landing = with(density) { (scene.metrics.usableHeight * HomeTokens.LANDING_SHARE).toDp() }
     val spare = with(density) { scene.metrics.usableHeight.toDp() } - landing
@@ -107,6 +121,7 @@ private fun AppListPane(scene: HomeScene, environment: RowEnvironment, listAlpha
             bottom = with(density) { scene.metrics.bottomInset.toDp() } + spare,
         ),
         modifier = Modifier.graphicsLayer { alpha = listAlpha },
+        profileRows = profileRows,
     )
 }
 

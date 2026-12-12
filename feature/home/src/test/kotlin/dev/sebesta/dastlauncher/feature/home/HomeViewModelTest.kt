@@ -2,21 +2,34 @@ package dev.sebesta.dastlauncher.feature.home
 
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
-import dev.sebesta.dastlauncher.feature.home.data.AppKey
 import dev.sebesta.dastlauncher.feature.home.data.AppLauncher
-import dev.sebesta.dastlauncher.feature.home.data.FakeHomeAppsSource
-import dev.sebesta.dastlauncher.feature.home.data.HomeAppsSnapshot
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.InMemoryHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -25,16 +38,22 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
     @get:Rule
     val mainDispatcherRule = MainDispatcherRule()
 
-    private val apps = FakeHomeAppsSource()
+    private val index = FakeAppIndexRepository()
+    private val favourites = InMemoryHomeFavouritesSource()
     private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
 
+    private val maps = PreviewData.apps.first { it.label == "Maps" }
+    private val teams = PreviewData.apps.first { it.label == "Teams" }
+
     private fun viewModel() = HomeViewModel(
-        appsSource = apps,
+        appIndex = index,
+        favouritesSource = favourites,
         preferencesSource = object : HomePreferencesSource {
             override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
         },
@@ -46,35 +65,107 @@ class HomeViewModelTest {
         appLauncher = launcher,
     )
 
-    private val maps = PreviewData.apps.first { it.label == "Maps" }
+    private fun favourite(entries: List<AppEntry>) = runBlocking {
+        entries.forEach { favourites.setFavourite(it.id, favourite = true) }
+    }
+
+    private fun withoutEntry(entry: AppEntry) = PreviewData.index.copy(
+        sections = PreviewData.sections.map { section -> section.copy(entries = section.entries - entry) },
+    )
+
+    private fun withWorkPaused(paused: Boolean) {
+        index.current.value = PreviewData.index.copy(
+            sections = PreviewData.sections.map { section ->
+                section.copy(
+                    entries = section.entries.map {
+                        if (it.profileKind == ProfileKind.Work) it.copy(isProfilePaused = paused) else it
+                    },
+                )
+            },
+            profiles = PreviewData.index.profiles.map {
+                if (it.kind == ProfileKind.Work) it.copy(isPaused = paused) else it
+            },
+        )
+    }
+
+    private fun privateSpace(locked: Boolean, hiddenWhenLocked: Boolean? = null): AppIndex {
+        val entry = PreviewData.entry("Bank vault", "B", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+        return PreviewData.index.copy(
+            privateSpace = PrivateSpace(
+                serial = PreviewData.PRIVATE_SERIAL,
+                isLocked = locked,
+                isHiddenWhenLocked = hiddenWhenLocked,
+                entries = if (locked) emptyList() else listOf(entry),
+            ),
+        )
+    }
 
     @Test
-    fun showsLoadingUntilTheAppsArrive() = runTest {
-        apps.current.value = HomeAppsSnapshot.Loading
+    fun showsLoadingUntilTheIndexIsReady() = runTest {
+        index.current.value = AppIndex.Loading
 
         viewModel().uiState.test {
             assertEquals(HomeUiState.Loading, awaitItem())
-            apps.current.value = PreviewData.loaded
+            index.current.value = PreviewData.index
             assertTrue(awaitItem() is HomeUiState.Ready)
         }
     }
 
     @Test
-    fun showsAFailureWhenTheAppsCannotBeRead() = runTest {
-        apps.current.value = HomeAppsSnapshot.Failed
+    fun showsUnavailableWhenTheIndexCannotBeRead() = runTest {
+        index.current.value = AppIndex.Loading.copy(status = AppIndexStatus.Unavailable)
 
         viewModel().uiState.test {
-            assertEquals(HomeUiState.Failed, awaitItem())
+            assertEquals(HomeUiState.Unavailable, awaitItem())
         }
     }
 
     @Test
-    fun startsOnTheHomeLayerWithFavouritesAndSections() = runTest {
+    fun startsOnTheHomeLayerWithTheIndexSectionsAndTheResolvedFavourites() = runTest {
+        favourite(PreviewData.favourites)
+
         viewModel().uiState.test {
             val ready = awaitReady()
             assertEquals(ListLayerState.Home, ready.layer)
             assertEquals(PreviewData.favourites, ready.favourites)
             assertEquals(PreviewData.sections, ready.sections)
+        }
+    }
+
+    @Test
+    fun theSectionsAreTheIndexsNotOurOwn() = runTest {
+        val czech = AppSection("Č", listOf(PreviewData.entry("Čtečka", "Č")))
+        val chat = AppSection("Ch", listOf(PreviewData.entry("Chat", "Ch")))
+        index.current.value = PreviewData.index.copy(sections = listOf(czech, chat))
+
+        viewModel().uiState.test {
+            assertEquals(listOf("Č", "Ch"), awaitReady().sections.map { it.label })
+        }
+    }
+
+    @Test
+    fun favouritesKeepTheirOrderAndSkipEntriesTheIndexDoesNotHave() = runTest {
+        val gone = AppEntryId("preview.gone", "Main", PreviewData.PERSONAL_SERIAL)
+        val phone = PreviewData.favourites.first()
+        favourite(listOf(maps, phone))
+        runBlocking { favourites.setFavourite(gone, favourite = true) }
+
+        viewModel().uiState.test {
+            assertEquals(listOf(maps, phone), awaitReady().favourites)
+        }
+    }
+
+    @Test
+    fun aFavouriteComesBackWhenItsAppReturnsToTheIndex() = runTest {
+        favourite(listOf(maps))
+        index.current.value = withoutEntry(maps)
+
+        viewModel().uiState.test {
+            assertTrue(awaitReady().favourites.isEmpty())
+
+            index.current.value = PreviewData.index
+
+            assertEquals(listOf(maps), awaitReady().favourites)
         }
     }
 
@@ -145,24 +236,44 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.RailReleased(entry = PreviewData.sections.size))
             awaitReady()
 
-            apps.current.value = HomeAppsSnapshot.Loaded(emptyList(), PreviewData.sections.take(2))
+            index.current.value = PreviewData.index.copy(sections = PreviewData.sections.take(2))
 
             assertEquals(ListLayerState.Parked(section = 1), expectMostRecentItem().asReady().layer)
         }
     }
 
     @Test
-    fun launchingAnAppPassesTheSourceBounds() = runTest {
+    fun startingAndRetryingAskTheIndexToRefresh() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(HomeEvent.Started)
+        viewModel.onEvent(HomeEvent.RetryRequested)
+
+        assertEquals(2, index.refreshCount)
+    }
+
+    @Test
+    fun launchingAnAppOpensItsIndexEntryWithTheSourceBoundsAndMarksItLaunched() = runTest {
         val viewModel = viewModel()
         val bounds = SourceBounds(1, 2, 3, 4)
 
         viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds))
 
-        assertEquals(listOf(maps.key to bounds), launcher.launched)
+        assertEquals(listOf(maps.id to bounds), launcher.launched)
+        assertEquals(listOf(maps.id), index.launched)
     }
 
     @Test
-    fun aFailedLaunchShowsAMessageAndReadsTheAppsAgain() = runTest {
+    fun aWorkAppLaunchesInTheWorkProfile() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+
+        assertEquals(PreviewData.WORK_SERIAL, launcher.launched.single().first.profileSerial)
+    }
+
+    @Test
+    fun aFailedLaunchShowsAMessageAndAsksTheIndexToCheckThatPackage() = runTest {
         launcher.canLaunch = false
         val viewModel = viewModel()
         viewModel.uiState.test {
@@ -171,7 +282,8 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
 
             assertEquals(HomeMessage.AppUnavailable("Maps"), awaitReady().message)
-            assertEquals(1, apps.refreshCount)
+            assertEquals(listOf(maps.id.packageName to maps.id.profileSerial), index.rechecked)
+            assertTrue(index.launched.isEmpty())
 
             viewModel.onEvent(HomeEvent.MessageShown)
             assertNull(awaitReady().message)
@@ -179,13 +291,28 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun anAppThatLeftTheIndexIsNotLaunched() = runTest {
+        index.current.value = withoutEntry(maps)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+
+            assertEquals(HomeMessage.AppUnavailable("Maps"), awaitReady().message)
+            assertTrue(launcher.launched.isEmpty())
+        }
+    }
+
+    @Test
     fun optionsOpenAndCloseForOneApp() = runTest {
+        favourite(listOf(maps))
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
 
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
-            assertEquals(maps, awaitReady().optionsFor)
+            assertEquals(AppOptions(maps, isFavourite = true, canFavourite = true), awaitReady().optionsFor)
 
             viewModel.onEvent(HomeEvent.AppOptionsDismissed)
             assertNull(awaitReady().optionsFor)
@@ -198,18 +325,18 @@ class HomeViewModelTest {
         viewModel.uiState.test {
             awaitReady()
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
-            awaitReady()
+            assertFalse(awaitReady().optionsFor!!.isFavourite)
 
-            viewModel.onEvent(HomeEvent.FavouriteChanged(maps.copy(isFavourite = false), favourite = true))
+            viewModel.onEvent(HomeEvent.FavouriteChanged(maps, favourite = true))
 
             val ready = expectMostRecentItem().asReady()
-            assertTrue(ready.favourites.any { it.key == maps.key })
+            assertEquals(listOf(maps), ready.favourites)
             assertNull(ready.optionsFor)
         }
     }
 
     @Test
-    fun openingAppInfoClosesTheOptionsAndAsksTheLauncher() = runTest {
+    fun openingAppInfoClosesTheOptionsAndAsksTheLauncherForTheEntry() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
@@ -219,7 +346,7 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.AppInfoRequested(maps))
 
             assertNull(awaitReady().optionsFor)
-            assertEquals(listOf(maps.key), launcher.infoOpened)
+            assertEquals(listOf(maps.id), launcher.infoOpened)
         }
     }
 
@@ -236,13 +363,182 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun startingAndRetryingReadTheAppsAgain() = runTest {
+    fun theWorkRowFollowsTheWorkProfileAndOnlyExistsWithOne() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(WorkApps(isPaused = false, canPause = true), awaitReady().workApps)
+
+            withWorkPaused(true)
+            assertEquals(WorkApps(isPaused = true, canPause = true), awaitReady().workApps)
+
+            index.current.value = PreviewData.index.copy(profiles = PreviewData.index.profiles.take(1))
+            assertNull(awaitReady().workApps)
+        }
+    }
+
+    @Test
+    fun theWorkSwitchPausesTheWorkProfile() = runTest {
         val viewModel = viewModel()
 
-        viewModel.onEvent(HomeEvent.Started)
-        viewModel.onEvent(HomeEvent.RetryRequested)
+        viewModel.onEvent(HomeEvent.WorkAppsPausedChanged(paused = true))
+        advanceUntilIdle()
 
-        assertEquals(2, apps.refreshCount)
+        assertEquals(listOf(PreviewData.WORK_SERIAL to true), index.pauseRequests)
+    }
+
+    @Test
+    fun tappingAPausedWorkAppAsksBeforeOpeningIt() = runTest {
+        withWorkPaused(true)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+
+            assertEquals(teams.copy(isProfilePaused = true), awaitReady().pausedPrompt)
+            assertTrue(launcher.launched.isEmpty())
+
+            viewModel.onEvent(HomeEvent.PausedPromptDismissed)
+            assertNull(awaitReady().pausedPrompt)
+            assertTrue(index.pauseRequests.isEmpty())
+        }
+    }
+
+    @Test
+    fun turningOnFromThePromptResumesTheProfileThenOpensTheApp() = runTest {
+        withWorkPaused(true)
+        val viewModel = viewModel()
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+
+        viewModel.onEvent(HomeEvent.PausedPromptConfirmed)
+        runCurrent()
+        assertEquals(listOf(PreviewData.WORK_SERIAL to false), index.pauseRequests)
+        assertTrue(launcher.launched.isEmpty())
+
+        withWorkPaused(false)
+        runCurrent()
+
+        assertEquals(listOf(teams.id), launcher.launched.map { it.first })
+        assertEquals(listOf(teams.id), index.launched)
+    }
+
+    @Test
+    fun nothingOpensWhenTheProfileDoesNotResumeWithinTenSeconds() = runTest {
+        withWorkPaused(true)
+        val viewModel = viewModel()
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+        viewModel.onEvent(HomeEvent.PausedPromptConfirmed)
+
+        advanceTimeBy(RESUME_TIMEOUT_MILLIS + 1)
+        withWorkPaused(false)
+        advanceUntilIdle()
+
+        assertTrue(launcher.launched.isEmpty())
+    }
+
+    @Test
+    fun nothingOpensWhenTheSystemRefusesToResumeTheProfile() = runTest {
+        withWorkPaused(true)
+        index.pauseResult = ProfilePauseResult.NotHomeApp
+        val viewModel = viewModel()
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+        viewModel.onEvent(HomeEvent.PausedPromptConfirmed)
+
+        withWorkPaused(false)
+        advanceUntilIdle()
+
+        assertTrue(launcher.launched.isEmpty())
+    }
+
+    @Test
+    fun withoutTheHomeRoleAPausedWorkAppIsOpenedAtOnceAndTheSystemExplains() = runTest {
+        withWorkPaused(true)
+        index.current.value = index.current.value.copy(canPauseProfiles = false)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(WorkApps(isPaused = true, canPause = false), awaitReady().workApps)
+
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(teams, bounds = null))
+
+            assertEquals(listOf(teams.id), launcher.launched.map { it.first })
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun aLockedPrivateSpaceHasNoAppsToShow() = runTest {
+        index.current.value = privateSpace(locked = true)
+
+        viewModel().uiState.test {
+            val space = awaitReady().privateSpace!!
+            assertTrue(space.isLocked)
+            assertTrue(space.entries.isEmpty())
+        }
+    }
+
+    @Test
+    fun anUnlockedPrivateSpaceListsItsApps() = runTest {
+        index.current.value = privateSpace(locked = false)
+
+        viewModel().uiState.test {
+            assertEquals(listOf("Bank vault"), awaitReady().privateSpace!!.entries.map { it.label })
+        }
+    }
+
+    @Test
+    fun aLockedPrivateSpaceTheSystemHidesIsNotShownAtAll() = runTest {
+        index.current.value = privateSpace(locked = true, hiddenWhenLocked = true)
+
+        viewModel().uiState.test {
+            assertNull(awaitReady().privateSpace)
+        }
+    }
+
+    @Test
+    fun theLockButtonLocksAndUnlocksThePrivateSpace() = runTest {
+        index.current.value = privateSpace(locked = true)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(HomeEvent.PrivateSpaceLockChanged(locked = false))
+        viewModel.onEvent(HomeEvent.PrivateSpaceLockChanged(locked = true))
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf(PreviewData.PRIVATE_SERIAL to false, PreviewData.PRIVATE_SERIAL to true),
+            index.pauseRequests,
+        )
+    }
+
+    @Test
+    fun privateAppsCannotBeFavouritedAndTheirSheetClosesWhenTheSpaceLocks() = runTest {
+        index.current.value = privateSpace(locked = false)
+        val vault = index.current.value.privateSpace!!.entries.single()
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.AppOptionsRequested(vault))
+            assertFalse(awaitReady().optionsFor!!.canFavourite)
+
+            index.current.value = privateSpace(locked = true)
+
+            val ready = awaitReady()
+            assertNull(ready.optionsFor)
+            assertTrue(ready.privateSpace!!.entries.isEmpty())
+        }
+    }
+
+    @Test
+    fun aPrivateAppLaunchesInThePrivateProfile() = runTest {
+        index.current.value = privateSpace(locked = false)
+        val vault = index.current.value.privateSpace!!.entries.single()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(vault, bounds = null))
+
+        assertEquals(PreviewData.PRIVATE_SERIAL, launcher.launched.single().first.profileSerial)
     }
 
     private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =
@@ -252,17 +548,21 @@ class HomeViewModelTest {
 
     private class RecordingAppLauncher : AppLauncher {
         var canLaunch = true
-        val launched = mutableListOf<Pair<AppKey, SourceBounds?>>()
-        val infoOpened = mutableListOf<AppKey>()
+        val launched = mutableListOf<Pair<AppEntryId, SourceBounds?>>()
+        val infoOpened = mutableListOf<AppEntryId>()
 
-        override fun launch(key: AppKey, sourceBounds: SourceBounds?): Boolean {
-            launched += key to sourceBounds
+        override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
+            launched += id to sourceBounds
             return canLaunch
         }
 
-        override fun openAppInfo(key: AppKey, sourceBounds: SourceBounds?): Boolean {
-            infoOpened += key
+        override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
+            infoOpened += id
             return true
         }
+    }
+
+    private companion object {
+        const val RESUME_TIMEOUT_MILLIS = 10_000L
     }
 }

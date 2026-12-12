@@ -20,9 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.feature.home.AppOptions
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.AppKey
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
 /**
  * A small stand-in for the app sheet, so every gesture that asks for it has somewhere to go. The app sheet spec
@@ -33,7 +34,7 @@ import dev.sebesta.dastlauncher.feature.home.data.HomeApp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AppOptionsSheet(
-    app: HomeApp,
+    options: AppOptions,
     onOpen: () -> Unit,
     onFavouriteChange: (Boolean) -> Unit,
     onAppInfo: () -> Unit,
@@ -46,7 +47,7 @@ internal fun AppOptionsSheet(
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(Modifier.navigationBarsPadding()) {
             Text(
-                text = app.label,
+                text = options.app.label,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(
                     horizontal = HomeTokens.RowHorizontalPadding,
@@ -54,10 +55,12 @@ internal fun AppOptionsSheet(
                 ),
             )
             OptionItem(stringResource(R.string.home_app_action_open), onOpen)
-            if (app.isFavourite) {
-                OptionItem(stringResource(R.string.home_options_remove_favourite)) { onFavouriteChange(false) }
-            } else {
-                OptionItem(stringResource(R.string.home_options_add_favourite)) { onFavouriteChange(true) }
+            if (options.canFavourite) {
+                if (options.isFavourite) {
+                    OptionItem(stringResource(R.string.home_options_remove_favourite)) { onFavouriteChange(false) }
+                } else {
+                    OptionItem(stringResource(R.string.home_options_add_favourite)) { onFavouriteChange(true) }
+                }
             }
             OptionItem(stringResource(R.string.home_options_app_info), onAppInfo)
         }
@@ -83,7 +86,7 @@ private fun OptionItem(text: String, onClick: () -> Unit) {
 private fun AppOptionsSheetPreview() {
     DastLauncherTheme {
         AppOptionsSheet(
-            app = HomeApp(AppKey("preview", "Main", 0), "Messages"),
+            options = AppOptions(PreviewData.entry("Messages", "M"), isFavourite = false, canFavourite = true),
             onOpen = {},
             onFavouriteChange = {},
             onAppInfo = {},

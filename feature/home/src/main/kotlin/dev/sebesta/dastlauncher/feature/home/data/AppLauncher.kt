@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+
 /** Where a launch should appear to come from, in screen pixels. */
 data class SourceBounds(
     val left: Int,
@@ -9,8 +11,8 @@ data class SourceBounds(
 )
 
 interface AppLauncher {
-    /** Returns false when the app can no longer be launched. */
-    fun launch(key: AppKey, sourceBounds: SourceBounds?): Boolean
+    /** Opens the entry's activity in the entry's own profile. Returns false when it can no longer be launched. */
+    fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean
 
-    fun openAppInfo(key: AppKey, sourceBounds: SourceBounds?): Boolean
+    fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean
 }

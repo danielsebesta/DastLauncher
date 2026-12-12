@@ -1,0 +1,53 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.R
+
+/**
+ * How a row shows what state its app is in (app index spec, "What an entry is"). State is never shown by colour or
+ * dimming alone: every state has a text tag, and TalkBack reads the profile and the tags after the name.
+ *
+ * @property profileLabel spoken after the name for work and private apps ("Gmail, work, paused").
+ * @property tags the short text tags drawn under the name, in the order they are spoken.
+ * @property dimmed the app cannot be opened right now, but a tap still asks the system.
+ * @property showsWorkBadge the icon carries the work badge.
+ */
+@Immutable
+internal data class AppRowStates(
+    val profileLabel: String?,
+    val tags: List<String>,
+    val dimmed: Boolean,
+    val showsWorkBadge: Boolean,
+) {
+    /** The states in speaking order, or null when the row is a plain personal app. */
+    val spoken: String? = (listOfNotNull(profileLabel) + tags).takeIf { it.isNotEmpty() }?.joinToString(", ")
+}
+
+@Composable
+internal fun rememberAppRowStates(app: AppEntry): AppRowStates {
+    val paused = stringResource(R.string.home_tag_paused)
+    val archived = stringResource(R.string.home_tag_archived)
+    val new = stringResource(R.string.home_tag_new)
+    val loading = app.loadingPercent?.let { stringResource(R.string.home_tag_loading, it) }
+    val profileLabel = when (app.profileKind) {
+        ProfileKind.Work -> stringResource(R.string.home_profile_work)
+        ProfileKind.Private -> stringResource(R.string.home_profile_private)
+        ProfileKind.Personal, ProfileKind.Clone -> null
+    }
+    val tags = listOfNotNull(
+        paused.takeIf { app.isProfilePaused || app.isSuspended },
+        archived.takeIf { app.isArchived },
+        new.takeIf { app.isNew },
+        loading,
+    )
+    return AppRowStates(
+        profileLabel = profileLabel,
+        tags = tags,
+        dimmed = app.isProfilePaused || app.isSuspended || app.isArchived,
+        showsWorkBadge = app.profileKind == ProfileKind.Work || app.profileKind == ProfileKind.Clone,
+    )
+}

@@ -15,8 +15,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.SYMBOLS_SECTION
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /** The letter above a section. Plain text, announced as a heading so heading navigation reads the list. */
@@ -27,7 +27,7 @@ internal fun SectionHeader(
     alpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
-    val description = if (key == SYMBOLS_SECTION) {
+    val description = if (key == AppSection.OTHER) {
         stringResource(R.string.home_rail_symbols)
     } else {
         stringResource(R.string.home_section_heading, key)
@@ -61,6 +61,6 @@ private fun SectionHeaderPreview() {
 @Composable
 private fun SectionHeaderSymbolsLeftPreview() {
     DastLauncherTheme {
-        SectionHeader(key = SYMBOLS_SECTION, thumbSide = ThumbSide.Left, alpha = { 1f })
+        SectionHeader(key = AppSection.OTHER, thumbSide = ThumbSide.Left, alpha = { 1f })
     }
 }

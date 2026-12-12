@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.data.SourceBounds
 
 sealed interface HomeEvent {
@@ -16,15 +16,26 @@ sealed interface HomeEvent {
 
     data object OpenAppListRequested : HomeEvent
 
-    data class AppLaunchRequested(val app: HomeApp, val bounds: SourceBounds?) : HomeEvent
+    data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
-    data class AppOptionsRequested(val app: HomeApp) : HomeEvent
+    data class AppOptionsRequested(val app: AppEntry) : HomeEvent
 
     data object AppOptionsDismissed : HomeEvent
 
-    data class FavouriteChanged(val app: HomeApp, val favourite: Boolean) : HomeEvent
+    data class FavouriteChanged(val app: AppEntry, val favourite: Boolean) : HomeEvent
 
-    data class AppInfoRequested(val app: HomeApp) : HomeEvent
+    data class AppInfoRequested(val app: AppEntry) : HomeEvent
+
+    /** The "Work apps" switch: [paused] is the state the user asks for. */
+    data class WorkAppsPausedChanged(val paused: Boolean) : HomeEvent
+
+    /** The private space's Lock or Unlock button: [locked] is the state the user asks for. */
+    data class PrivateSpaceLockChanged(val locked: Boolean) : HomeEvent
+
+    /** "Turn on" in the "Work apps are paused" dialog: resume the profile, then open the tapped app. */
+    data object PausedPromptConfirmed : HomeEvent
+
+    data object PausedPromptDismissed : HomeEvent
 
     /** Home came to the foreground. */
     data object Started : HomeEvent

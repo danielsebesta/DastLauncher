@@ -12,8 +12,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
-import dev.sebesta.dastlauncher.feature.home.data.AppSection
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import dev.sebesta.dastlauncher.feature.home.list.isScrubbing
 import dev.sebesta.dastlauncher.feature.home.list.visibleSection

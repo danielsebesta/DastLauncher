@@ -1,25 +1,33 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import androidx.compose.runtime.Immutable
-import dev.sebesta.dastlauncher.feature.home.data.AppSection
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 
 sealed interface HomeUiState {
+    /** The app index has not finished its first snapshot. */
     data object Loading : HomeUiState
 
-    data object Failed : HomeUiState
+    /** The app index could not be read; it keeps retrying in the background. */
+    data object Unavailable : HomeUiState
 
     @Immutable
     data class Ready(
-        val favourites: List<HomeApp>,
+        val favourites: List<AppEntry>,
         val sections: List<AppSection>,
+        val workApps: WorkApps? = null,
+        /** Null when there is no private space, or while it is locked and the system hides it. */
+        val privateSpace: PrivateSpace? = null,
         val layer: ListLayerState = ListLayerState.Home,
         val preferences: HomePreferences = HomePreferences(),
         /** Whether the system caps how much of the rail it will shield from the back gesture (spec section 6). */
         val exclusionLimited: Boolean = false,
-        val optionsFor: HomeApp? = null,
+        val optionsFor: AppOptions? = null,
+        /** The paused work app the user tapped, waiting for "Turn on" or "Cancel". */
+        val pausedPrompt: AppEntry? = null,
         val message: HomeMessage? = null,
     ) : HomeUiState
 }

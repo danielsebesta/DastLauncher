@@ -3,14 +3,10 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -19,18 +15,16 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import dev.sebesta.dastlauncher.feature.home.ui.AppOptionsSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
-import dev.sebesta.dastlauncher.feature.home.ui.onWallpaper
+import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 
 private const val PREVIEW_SECTION = 3
 
@@ -45,20 +39,29 @@ fun HomeScreen(
         when (state) {
             HomeUiState.Loading -> LoadingContent()
 
-            HomeUiState.Failed -> FailedContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
+            HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
 
             is HomeUiState.Ready -> {
                 HomeContent(state, onEvent)
-                state.optionsFor?.let { app ->
+                state.optionsFor?.let { options ->
                     AppOptionsSheet(
-                        app = app,
+                        options = options,
                         onOpen = {
                             onEvent(HomeEvent.AppOptionsDismissed)
-                            onEvent(HomeEvent.AppLaunchRequested(app, bounds = null))
+                            onEvent(HomeEvent.AppLaunchRequested(options.app, bounds = null))
                         },
-                        onFavouriteChange = { favourite -> onEvent(HomeEvent.FavouriteChanged(app, favourite)) },
-                        onAppInfo = { onEvent(HomeEvent.AppInfoRequested(app)) },
+                        onFavouriteChange = { favourite ->
+                            onEvent(HomeEvent.FavouriteChanged(options.app, favourite))
+                        },
+                        onAppInfo = { onEvent(HomeEvent.AppInfoRequested(options.app)) },
                         onDismiss = { onEvent(HomeEvent.AppOptionsDismissed) },
+                    )
+                }
+                state.pausedPrompt?.let { app ->
+                    PausedWorkDialog(
+                        app = app,
+                        onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
+                        onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
                     )
                 }
                 MessageHost(state.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })
@@ -87,24 +90,21 @@ private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismis
 private fun LoadingContent() {
     val description = stringResource(R.string.home_loading)
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(Modifier.semantics { contentDescription = description })
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            CircularProgressIndicator()
+            EmptyState(title = description)
+        }
     }
 }
 
 @Composable
-private fun FailedContent(onRetry: () -> Unit) {
+private fun UnavailableContent(onRetry: () -> Unit) {
     Box(Modifier.fillMaxSize().safeDrawingPadding(), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = stringResource(R.string.home_error_title),
-                style = MaterialTheme.typography.titleMedium,
-                color = onWallpaper(),
-                textAlign = TextAlign.Center,
-            )
-            Button(onClick = onRetry, modifier = Modifier.padding(top = 16.dp)) {
-                Text(stringResource(R.string.home_error_retry))
-            }
-        }
+        EmptyState(
+            title = stringResource(R.string.home_error_title),
+            actionLabel = stringResource(R.string.home_error_retry),
+            onAction = onRetry,
+        )
     }
 }
 
@@ -114,8 +114,9 @@ private fun previewReady(
 ) = HomeUiState.Ready(
     favourites = PreviewData.favourites,
     sections = PreviewData.sections,
+    workApps = WorkApps(isPaused = false, canPause = true),
     layer = layer,
-    preferences = dev.sebesta.dastlauncher.feature.home.data.HomePreferences(thumbSide = thumbSide),
+    preferences = HomePreferences(thumbSide = thumbSide),
 )
 
 @Preview(widthDp = 360, heightDp = 720)
@@ -150,6 +151,6 @@ private fun HomeScreenLoadingPreview() {
 
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
-private fun HomeScreenFailedPreview() {
-    DastLauncherTheme { HomeScreen(HomeUiState.Failed, onEvent = {}) }
+private fun HomeScreenUnavailablePreview() {
+    DastLauncherTheme { HomeScreen(HomeUiState.Unavailable, onEvent = {}) }
 }

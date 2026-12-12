@@ -19,8 +19,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
@@ -30,7 +30,7 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  */
 @Composable
 internal fun FavouritesLayer(
-    favourites: List<HomeApp>,
+    favourites: List<AppEntry>,
     environment: RowEnvironment,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
@@ -52,7 +52,7 @@ internal fun FavouritesLayer(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.Bottom,
     ) {
-        items(favourites, key = { rowId(it.key) }) { app ->
+        items(favourites, key = { rowId(it.id) }) { app ->
             AppRow(app, RowLayer.Favourites, environment, alpha = { 1f })
         }
     }

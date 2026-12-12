@@ -8,6 +8,7 @@ import android.graphics.Rect
 import android.os.UserHandle
 import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import javax.inject.Inject
 
 internal class LauncherAppsAppLauncher @Inject constructor(
@@ -16,18 +17,18 @@ internal class LauncherAppsAppLauncher @Inject constructor(
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
 
-    override fun launch(key: AppKey, sourceBounds: SourceBounds?): Boolean = attempt(key) { component, user ->
+    override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = attempt(id) { component, user ->
         launcherApps.startMainActivity(component, user, sourceBounds?.toRect(), null)
     }
 
-    override fun openAppInfo(key: AppKey, sourceBounds: SourceBounds?): Boolean = attempt(key) { component, user ->
+    override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = attempt(id) { component, user ->
         launcherApps.startAppDetailsActivity(component, user, sourceBounds?.toRect(), null)
     }
 
-    private fun attempt(key: AppKey, start: (ComponentName, UserHandle) -> Unit): Boolean {
-        val user = userManager.getUserForSerialNumber(key.profileSerial) ?: return false
+    private fun attempt(id: AppEntryId, start: (ComponentName, UserHandle) -> Unit): Boolean {
+        val user = userManager.getUserForSerialNumber(id.profileSerial) ?: return false
         return try {
-            start(ComponentName(key.packageName, key.activityName), user)
+            start(ComponentName(id.packageName, id.activityName), user)
             true
         } catch (_: SecurityException) {
             false

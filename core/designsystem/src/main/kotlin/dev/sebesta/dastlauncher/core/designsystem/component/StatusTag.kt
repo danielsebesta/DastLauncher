@@ -13,7 +13,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 /** A short text tag such as "Paused" or "New". Its text is read as part of the row it sits in. */
 @Composable
-internal fun StatusTag(text: String, modifier: Modifier = Modifier) {
+fun StatusTag(text: String, modifier: Modifier = Modifier) {
     val color = LocalContentColor.current
     Text(
         text = text,

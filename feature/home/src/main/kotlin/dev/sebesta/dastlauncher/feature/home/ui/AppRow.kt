@@ -4,36 +4,46 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
+import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
+import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.AppKey
-import dev.sebesta.dastlauncher.feature.home.data.HomeApp
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlinx.coroutines.CoroutineScope
+import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
 /**
  * One app, as a favourite or in the list. The tap target is the whole width of the row; the row is aligned toward
@@ -41,16 +51,17 @@ import kotlinx.coroutines.CoroutineScope
  */
 @Composable
 internal fun AppRow(
-    app: HomeApp,
+    app: AppEntry,
     layer: RowLayer,
     environment: RowEnvironment,
     alpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
-    val id = rowId(app.key)
+    val id = rowId(app.id)
     val bounds = environment.bounds
     val onThumbRight = environment.thumbSide == ThumbSide.Right
     val optionsLabel = stringResource(R.string.home_app_action_options)
+    val states = rememberAppRowStates(app)
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     Row(
@@ -58,7 +69,7 @@ internal fun AppRow(
             .fillMaxWidth()
             .heightIn(min = HomeTokens.RowMinHeight)
             .graphicsLayer {
-                this.alpha = alpha()
+                this.alpha = alpha() * if (states.dimmed) HomeTokens.DIMMED_ALPHA else 1f
                 translationX = environment.swipe.offsetOf(id)
             }
             .onGloballyPositioned { bounds.update(layer, id, it.boundsInWindow()) }
@@ -73,6 +84,7 @@ internal fun AppRow(
                 environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
             }
             .semantics {
+                states.spoken?.let { stateDescription = it }
                 customActions = listOf(
                     CustomAccessibilityAction(optionsLabel) {
                         environment.onOptions(app)
@@ -84,37 +96,65 @@ internal fun AppRow(
         horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!onThumbRight) AppIconPlaceholder(app.label)
+        if (!onThumbRight) AppIconPlaceholder(app.label, states.showsWorkBadge)
+        AppRowText(app.label, states.tags, onThumbRight, Modifier.weight(1f, fill = false))
+        if (onThumbRight) AppIconPlaceholder(app.label, states.showsWorkBadge)
+    }
+}
+
+@Composable
+private fun AppRowText(label: String, tags: List<String>, onThumbRight: Boolean, modifier: Modifier = Modifier) {
+    val edge = if (onThumbRight) Alignment.End else Alignment.Start
+    Column(modifier.padding(horizontal = HomeTokens.RowHorizontalPadding), horizontalAlignment = edge) {
         Text(
-            text = app.label,
+            text = label,
             style = MaterialTheme.typography.titleLarge,
             color = onWallpaper(),
             textAlign = if (onThumbRight) TextAlign.Right else TextAlign.Left,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
-            modifier = Modifier.weight(1f, fill = false).padding(horizontal = HomeTokens.RowHorizontalPadding),
         )
-        if (onThumbRight) AppIconPlaceholder(app.label)
+        if (tags.isNotEmpty()) {
+            CompositionLocalProvider(LocalContentColor provides onWallpaperVariant()) {
+                FlowRow(
+                    horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
+                ) {
+                    // The row's state description speaks the tags, so the tags themselves stay silent.
+                    tags.forEach { tag ->
+                        StatusTag(tag, Modifier.clearAndSetSemantics {}.padding(end = HomeTokens.TagGap))
+                    }
+                }
+            }
+        }
     }
 }
 
 /** Stands in for the app icon until the icon loader lands. */
 @Composable
-private fun AppIconPlaceholder(label: String) {
-    Box(
-        modifier = Modifier
-            .size(HomeTokens.AppIconSize)
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.secondaryContainer),
-        contentAlignment = Alignment.Center,
+private fun AppIconPlaceholder(label: String, showsWorkBadge: Boolean) {
+    AppIconContainer(
+        shape = AppIconShape.Circle,
+        size = HomeTokens.AppIconSize,
+        badge = if (showsWorkBadge) {
+            { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
+        } else {
+            null
+        },
     ) {
-        Text(
-            text = label.take(1).uppercase(),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
-        )
+        Box(
+            modifier = Modifier.background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = label.take(1).uppercase(),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+        }
     }
 }
+
+private val PreviewApp = PreviewData.entry("Messages", "M")
 
 @Preview(widthDp = 360)
 @Composable
@@ -122,7 +162,7 @@ private fun AppRowPreview() {
     DastLauncherTheme {
         val scope = rememberCoroutineScope()
         AppRow(
-            app = HomeApp(AppKey("preview", "Main", 0), "Messages"),
+            app = PreviewApp,
             layer = RowLayer.Favourites,
             environment = previewEnvironment(scope, ThumbSide.Right),
             alpha = { 1f },
@@ -136,9 +176,23 @@ private fun AppRowLeftThumbPreview() {
     DastLauncherTheme {
         val scope = rememberCoroutineScope()
         AppRow(
-            app = HomeApp(AppKey("preview", "Main", 0), "Messages"),
+            app = PreviewApp,
             layer = RowLayer.Favourites,
             environment = previewEnvironment(scope, ThumbSide.Left),
+            alpha = { 1f },
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun AppRowPausedWorkPreview() {
+    DastLauncherTheme {
+        val scope = rememberCoroutineScope()
+        AppRow(
+            app = PreviewApp.copy(profileKind = ProfileKind.Work, isProfilePaused = true, isNew = true),
+            layer = RowLayer.AppList,
+            environment = previewEnvironment(scope, ThumbSide.Right),
             alpha = { 1f },
         )
     }

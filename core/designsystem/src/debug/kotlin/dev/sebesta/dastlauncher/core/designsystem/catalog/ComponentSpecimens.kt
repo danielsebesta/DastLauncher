@@ -7,6 +7,7 @@ internal val ComponentSpecimens = listOf(
     ComponentSpecimen("IconShapes") { IconShapesSpecimen() },
     ComponentSpecimen("ProfileBadge") { ProfileBadgeSpecimen() },
     ComponentSpecimen("NotificationPreviewLine") { NotificationPreviewLineSpecimen() },
+    ComponentSpecimen("NotificationCountBadge") { NotificationCountBadgeSpecimen() },
     ComponentSpecimen("LetterBubble") { LetterBubbleSpecimen() },
     ComponentSpecimen("SectionHeader") { SectionHeaderSpecimen() },
     ComponentSpecimen("SettingsSwitchRow") { SettingsSwitchRowSpecimen() },

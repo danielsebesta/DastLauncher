@@ -6,4 +6,9 @@
     <item quantity="one">%1$d notification</item>
     <item quantity="other">%1$d notifications</item>
   </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">More than %1$s notification</item>
+    <item quantity="other">More than %1$s notifications</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
 </resources>

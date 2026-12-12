@@ -8,4 +8,11 @@
     <item quantity="many">%1$d oznámení</item>
     <item quantity="other">%1$d oznámení</item>
   </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Více než %1$s oznámení</item>
+    <item quantity="few">Více než %1$s oznámení</item>
+    <item quantity="many">Více než %1$s oznámení</item>
+    <item quantity="other">Více než %1$s oznámení</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
 </resources>

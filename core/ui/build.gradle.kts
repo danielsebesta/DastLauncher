@@ -1,0 +1,24 @@
+plugins {
+    id("dastlauncher.android.library")
+    id("dastlauncher.android.compose")
+}
+
+android {
+    namespace = "dev.sebesta.dastlauncher.core.ui"
+
+    testOptions.unitTests.isIncludeAndroidResources = true
+}
+
+dependencies {
+    api(project(":core:designsystem"))
+    api(project(":data:icons"))
+
+    implementation(libs.coil.compose)
+
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+}

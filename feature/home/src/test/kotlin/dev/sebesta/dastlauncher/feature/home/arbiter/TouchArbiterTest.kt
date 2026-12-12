@@ -32,6 +32,10 @@ class TouchArbiterTest {
 
     private fun run() = Run(config)
 
+    private val searchConfig = config.copy(emptySpaceSwipes = true)
+
+    private fun searchRun() = Run(searchConfig)
+
     @Test
     fun aTouchInTheStripIsOwnedByTheRailAtOnce() {
         val run = run().down(TouchTarget.Rail, x = 1000f, y = 700f)
@@ -102,31 +106,39 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun theDefaultsAreTheNumbersOfTheSpec() {
+        val defaults = ArbiterConfig(slop = 10f, swipeArmDistance = 100f, thumbSide = ThumbSide.Right)
+
+        assertEquals(1.5f, defaults.horizontalBias, 0f)
+        assertEquals(72, ArbiterConfig.DEFAULT_ARM_DISTANCE_DP)
+    }
+
+    @Test
     fun aShallowDiagonalIsVerticalAndASteepEnoughSidewaysMoveIsHorizontal() {
-        // Towards the middle with thumb side right is to the left.
-        val belowBias = run().down(row).move(500f - 140f, 500f + 100f)
-        val aboveBias = run().down(row).move(500f - 160f, 500f + 100f)
+        // Towards the thumb edge with thumb side right is to the right.
+        val belowBias = run().down(row).move(500f + 140f, 500f + 100f)
+        val aboveBias = run().down(row).move(500f + 160f, 500f + 100f)
 
         assertEquals(ArbiterState.ListOwned(1), belowBias.state)
         assertTrue(aboveBias.state is ArbiterState.RowSwipe)
     }
 
     @Test
-    fun movingTowardsTheMiddleOnARowStartsASwipeThatFollowsTheFingerAfterTheSlop() {
-        val run = run().down(row).move(470f, 500f)
+    fun movingTowardsTheThumbEdgeOnARowStartsASwipeThatFollowsTheFingerAfterTheSlop() {
+        val run = run().down(row).move(530f, 500f)
 
-        assertEquals(ArbiterState.RowSwipe(1, "row", 500f, inward = 20f, armed = false), run.state)
+        assertEquals(ArbiterState.RowSwipe(1, "row", 500f, pull = 20f, armed = false), run.state)
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.SwipeMoved("row", 20f)), run.effects)
         assertTrue(run.state.consumesTouches)
     }
 
     @Test
-    fun movingTowardsTheThumbEdgeOnARowHasNoOwner() {
-        val run = run().down(row).move(540f, 500f)
+    fun movingTowardsTheMiddleOnARowHasNoOwner() {
+        val run = run().down(row).move(460f, 500f)
 
         assertEquals(ArbiterState.Unowned(1), run.state)
         assertTrue(run.effects.isEmpty())
-        assertFalse(run.state.consumesTouches)
+        assertTrue("a drag that nobody owns must not end as a tap", run.state.consumesTouches)
     }
 
     @Test
@@ -137,29 +149,44 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun withTheThumbOnTheLeftTheMiddleIsToTheRight() {
+    fun withTheThumbOnTheLeftTheThumbEdgeIsToTheLeft() {
         val left = Run(config.copy(thumbSide = ThumbSide.Left))
 
-        left.down(row).move(540f, 500f)
+        left.down(row).move(460f, 500f)
 
         assertTrue(left.state is ArbiterState.RowSwipe)
-        assertTrue(run().down(row).move(540f, 500f).state is ArbiterState.Unowned)
+        assertTrue(run().down(row).move(460f, 500f).state is ArbiterState.Unowned)
+        assertTrue(
+            Run(config.copy(thumbSide = ThumbSide.Left)).down(row).move(540f, 500f).state is ArbiterState.Unowned,
+        )
+    }
+
+    @Test
+    fun theThumbSideIsPhysicalSoTheLeftSwipeArmsAtTheSameDistance() {
+        val left = Run(config.copy(thumbSide = ThumbSide.Left)).down(row).move(470f, 500f).clearEffects()
+
+        left.move(500f - 110f, 500f)
+
+        assertEquals(
+            listOf(ArbiterEffect.SwipeMoved("row", 100f), ArbiterEffect.SwipeArmed("row")),
+            left.effects,
+        )
     }
 
     @Test
     fun theSwipeArmsAtTheDistanceAndDisarmsWhenPulledBack() {
-        val run = run().down(row).move(470f, 500f).clearEffects()
+        val run = run().down(row).move(530f, 500f).clearEffects()
 
-        run.move(500f - 109f, 500f)
+        run.move(500f + 109f, 500f)
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.SwipeMoved("row", 99f)), run.effects)
 
-        run.clearEffects().move(500f - 110f, 500f)
+        run.clearEffects().move(500f + 110f, 500f)
         assertEquals(
             listOf(ArbiterEffect.SwipeMoved("row", 100f), ArbiterEffect.SwipeArmed("row")),
             run.effects,
         )
 
-        run.clearEffects().move(500f - 50f, 500f)
+        run.clearEffects().move(500f + 50f, 500f)
         assertEquals(
             listOf(ArbiterEffect.SwipeMoved("row", 40f), ArbiterEffect.SwipeDisarmed("row")),
             run.effects,
@@ -168,20 +195,98 @@ class TouchArbiterTest {
 
     @Test
     fun aVerticalWobbleDuringASwipeDoesNotChangeTheOwner() {
-        val run = run().down(row).move(470f, 500f).move(470f, 900f)
+        val run = run().down(row).move(530f, 500f).move(530f, 900f)
 
         assertTrue(run.state is ArbiterState.RowSwipe)
     }
 
     @Test
     fun liftingAnArmedSwipeCommitsAndADisarmedOneCancels() {
-        val armed = run().down(row).move(380f, 500f).clearEffects().up()
-        val short = run().down(row).move(450f, 500f).clearEffects().up()
+        val armed = run().down(row).move(620f, 500f).clearEffects().up()
+        val short = run().down(row).move(550f, 500f).clearEffects().up()
 
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.SwipeCommitted("row")), armed.effects)
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.SwipeCancelled("row")), short.effects)
         assertEquals(ArbiterState.Idle, armed.state)
         assertEquals(ArbiterState.Idle, short.state)
+    }
+
+    @Test
+    fun anUpwardSwipeOnEmptySpaceIsOwnedByHomeAndHiddenFromTheRest() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 450f)
+
+        assertEquals(ArbiterState.EmptySpaceSwipe(1, 500f, armed = false), run.state)
+        assertTrue(run.effects.isEmpty())
+        assertTrue(run.state.consumesTouches)
+    }
+
+    @Test
+    fun theUpwardSwipeArmsAtTheDistanceAndALiftThenAsksForSearch() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 450f).clearEffects()
+
+        run.move(500f, 500f - 99f)
+        assertTrue(run.effects.isEmpty())
+
+        run.move(500f, 500f - 100f)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeUpArmed), run.effects)
+
+        run.clearEffects().up()
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeUpCommitted), run.effects)
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun anUpwardSwipeThatFallsBackBelowTheDistanceAsksForNothing() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 380f).move(500f, 450f).clearEffects().up()
+
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aShortUpwardSwipeAsksForNothing() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 430f).clearEffects().up()
+
+        assertTrue(run.effects.isEmpty())
+    }
+
+    @Test
+    fun theUpwardSwipeNeedsMoreThanTwiceTheSidewaysTravel() {
+        val steep = searchRun().down(TouchTarget.Other).move(500f + 40f, 500f - 81f)
+        val shallow = searchRun().down(TouchTarget.Other).move(500f + 40f, 500f - 79f)
+
+        assertTrue(steep.state is ArbiterState.EmptySpaceSwipe)
+        assertEquals(ArbiterState.ListOwned(1), shallow.state)
+    }
+
+    @Test
+    fun aDownwardSwipeOnEmptySpaceIsNotTheSearchSwipe() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 600f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun anUpwardSwipeOnARowStillScrollsTheList() {
+        val run = searchRun().down(row).move(500f, 400f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun withoutEmptySpaceSwipesAnUpwardSwipeScrollsTheList() {
+        val run = run().down(TouchTarget.Other).move(500f, 400f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+        assertFalse(run.state.consumesTouches)
+    }
+
+    @Test
+    fun aSystemCancelEndsTheUpwardSwipeWithoutAsking() {
+        val run = searchRun().down(TouchTarget.Other).move(500f, 300f).clearEffects().feed(ArbiterInput.Cancel)
+
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.Idle, run.state)
     }
 
     @Test
@@ -216,7 +321,7 @@ class TouchArbiterTest {
     @Test
     fun aSystemCancelEndsEveryOwnerWithoutACommit() {
         val rail = run().down(TouchTarget.Rail).clearEffects().feed(ArbiterInput.Cancel)
-        val swipe = run().down(row).move(300f, 500f).clearEffects().feed(ArbiterInput.Cancel)
+        val swipe = run().down(row).move(700f, 500f).clearEffects().feed(ArbiterInput.Cancel)
         val list = run().down(row).move(500f, 600f).clearEffects().feed(ArbiterInput.Cancel)
         val longPress = run().down(row).feed(ArbiterInput.LongPressElapsed).clearEffects().feed(ArbiterInput.Cancel)
         val undecided = run().down(row).feed(ArbiterInput.Cancel)
@@ -252,7 +357,7 @@ class TouchArbiterTest {
 
     @Test
     fun aNewTouchStartsCleanAfterTheLastOne() {
-        val run = run().down(row).move(380f, 500f).up().down(TouchTarget.Rail, pointer = 3)
+        val run = run().down(row).move(620f, 500f).up().down(TouchTarget.Rail, pointer = 3)
 
         assertEquals(ArbiterState.RailOwned(3), run.state)
     }

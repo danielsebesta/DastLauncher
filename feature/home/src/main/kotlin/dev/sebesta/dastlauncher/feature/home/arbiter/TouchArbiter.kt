@@ -34,7 +34,8 @@ internal object TouchArbiter {
         when (state) {
             is ArbiterState.Undecided -> decide(state, input, config)
             is ArbiterState.RailOwned -> ArbiterTransition(state, listOf(ArbiterEffect.RailMove(input.x, input.y)))
-            is ArbiterState.RowSwipe -> swipe(state, inwardPull(state.downX, input.x, config), config)
+            is ArbiterState.RowSwipe -> swipe(state, edgePull(state.downX, input.x, config), config)
+            is ArbiterState.EmptySpaceSwipe -> state.rise(state.downY - input.y, config)
             else -> unchanged(state)
         }
 
@@ -49,29 +50,34 @@ internal object TouchArbiter {
         val horizontal = abs(dx) > config.horizontalBias * abs(dy)
         val target = state.target
         return when {
+            target == TouchTarget.Other && config.emptySpaceSwipes && isUpwardSwipe(dx, dy, config) -> {
+                val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
+                started.rise(-dy, config)
+            }
+
             !horizontal -> ArbiterTransition(ArbiterState.ListOwned(state.pointer))
 
-            target is TouchTarget.Row && dx * config.thumbSide.inwardSign > 0f -> {
-                val started = ArbiterState.RowSwipe(state.pointer, target.key, state.downX, inward = 0f, armed = false)
-                swipe(started, inwardPull(state.downX, input.x, config), config)
+            target is TouchTarget.Row && dx * config.thumbSide.edgeSign > 0f -> {
+                val started = ArbiterState.RowSwipe(state.pointer, target.key, state.downX, pull = 0f, armed = false)
+                swipe(started, edgePull(state.downX, input.x, config), config)
             }
 
             else -> ArbiterTransition(ArbiterState.Unowned(state.pointer))
         }
     }
 
-    /** How far toward the middle the finger is, after the slop, so the row does not jump when the swipe begins. */
-    private fun inwardPull(downX: Float, x: Float, config: ArbiterConfig): Float =
-        max(0f, (x - downX) * config.thumbSide.inwardSign - config.slop)
+    /** How far toward the thumb edge the finger is, after the slop, so the row does not jump when the swipe begins. */
+    private fun edgePull(downX: Float, x: Float, config: ArbiterConfig): Float =
+        max(0f, (x - downX) * config.thumbSide.edgeSign - config.slop)
 
-    private fun swipe(state: ArbiterState.RowSwipe, inward: Float, config: ArbiterConfig): ArbiterTransition {
-        val armed = inward >= config.swipeArmDistance
+    private fun swipe(state: ArbiterState.RowSwipe, pull: Float, config: ArbiterConfig): ArbiterTransition {
+        val armed = pull >= config.swipeArmDistance
         val effects = buildList {
-            if (inward != state.inward) add(ArbiterEffect.SwipeMoved(state.key, inward))
+            if (pull != state.pull) add(ArbiterEffect.SwipeMoved(state.key, pull))
             if (armed && !state.armed) add(ArbiterEffect.SwipeArmed(state.key))
             if (!armed && state.armed) add(ArbiterEffect.SwipeDisarmed(state.key))
         }
-        return ArbiterTransition(state.copy(inward = inward, armed = armed), effects)
+        return ArbiterTransition(state.copy(pull = pull, armed = armed), effects)
     }
 
     private fun up(state: ArbiterState): ArbiterTransition = when (state) {
@@ -87,6 +93,11 @@ internal object TouchArbiter {
             }
             ArbiterTransition(ArbiterState.Idle, listOf(effect))
         }
+
+        is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
+            ArbiterState.Idle,
+            if (state.armed) listOf(ArbiterEffect.EmptySpaceSwipeUpCommitted) else emptyList(),
+        )
 
         else -> ArbiterTransition(ArbiterState.Idle)
     }

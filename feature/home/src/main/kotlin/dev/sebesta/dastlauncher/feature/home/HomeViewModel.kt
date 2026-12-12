@@ -9,8 +9,8 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
-import dev.sebesta.dastlauncher.feature.home.data.AppLauncher
 import dev.sebesta.dastlauncher.feature.home.data.HomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource

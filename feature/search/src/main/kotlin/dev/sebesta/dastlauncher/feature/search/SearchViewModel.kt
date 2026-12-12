@@ -6,6 +6,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
@@ -19,7 +20,6 @@ import dev.sebesta.dastlauncher.data.search.apps.toSearchId
 import dev.sebesta.dastlauncher.data.search.apps.usageKey
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.usage.UsageStore
-import dev.sebesta.dastlauncher.feature.search.data.AppStarter
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
@@ -47,7 +47,7 @@ class SearchViewModel @Inject internal constructor(
     private val engine: SearchEngine,
     private val appIndex: AppIndexRepository,
     private val usage: UsageStore,
-    private val appStarter: AppStarter,
+    private val appLauncher: AppLauncher,
     private val copier: ResultCopier,
     private val chipRunner: ChipRunner,
     private val bannerSource: SearchBannerSource,
@@ -151,7 +151,7 @@ class SearchViewModel @Inject internal constructor(
     /** Opens through the index entry, which carries the right profile; the row's own label is only for the message. */
     private fun launch(id: AppEntryId?, label: String) {
         val app = appIndex.index.value.searchableApps().firstOrNull { it.id == id }
-        if (app == null || !appStarter.start(app.id)) {
+        if (app == null || !appLauncher.launch(app.id)) {
             showMessage(SearchMessage.AppUnavailable(label))
             if (id != null) appIndex.recheckPackage(id.packageName, id.profileSerial)
             return

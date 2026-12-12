@@ -12,7 +12,7 @@ import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppStarter
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
@@ -56,13 +56,13 @@ class SearchViewModelTest {
     private val engine = FakeSearchEngine()
     private val index = FakeAppIndexRepository(indexOf(maps, workMail))
     private val usage = RecordingUsageStore()
-    private val starter = FakeAppStarter()
+    private val launcher = FakeAppLauncher()
     private val copier = FakeResultCopier()
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
 
     private fun TestScope.viewModel(): SearchViewModel {
-        val viewModel = SearchViewModel(engine, index, usage, starter, copier, chips, banners)
+        val viewModel = SearchViewModel(engine, index, usage, launcher, copier, chips, banners)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }
@@ -88,7 +88,7 @@ class SearchViewModelTest {
         val viewModel = viewModel()
         assertEquals(SearchBody.Idle(), viewModel.state.body)
         viewModel.enter()
-        assertTrue(starter.started.isEmpty() && chips.run.isEmpty() && copier.copied.isEmpty())
+        assertTrue(launcher.started.isEmpty() && chips.run.isEmpty() && copier.copied.isEmpty())
         assertFalse(viewModel.state.closeRequested)
     }
 
@@ -146,8 +146,8 @@ class SearchViewModelTest {
 
         viewModel.enter()
 
-        assertEquals(listOf(workMail.id), starter.started)
-        assertEquals(WORK_SERIAL, starter.started.single().profileSerial)
+        assertEquals(listOf(workMail.id), launcher.started)
+        assertEquals(WORK_SERIAL, launcher.started.single().profileSerial)
         assertEquals(listOf(workMail.id), index.launched)
         assertEquals(listOf(workMail.usageKey()!!), usage.opened)
         assertTrue(viewModel.state.closeRequested)
@@ -161,14 +161,14 @@ class SearchViewModelTest {
         val row = SearchRow.App(maps.id, "Maps", ProfileKind.Personal, Availability.Available)
         viewModel.onEvent(SearchEvent.AppClicked(row))
 
-        assertEquals(listOf(maps.id), starter.started)
+        assertEquals(listOf(maps.id), launcher.started)
         assertEquals(listOf(maps.id), index.launched)
         assertEquals(listOf(maps.usageKey()!!), usage.opened)
     }
 
     @Test
     fun `an app that cannot start keeps search open with a message and rechecks the package`() = runTest {
-        starter.succeeds = false
+        launcher.succeeds = false
         val viewModel = viewModel()
         viewModel.type("ma")
         val hit = appResult(maps)
@@ -192,13 +192,13 @@ class SearchViewModelTest {
         engine.run("ma").emit(response("ma", mapOf(SearchSource.Apps to listOf(hit)), bestMatch = null, final = false))
 
         viewModel.enter()
-        assertTrue(starter.started.isEmpty())
+        assertTrue(launcher.started.isEmpty())
 
         answer("ma", SearchSource.Apps, hit, best = hit)
-        assertEquals(listOf(maps.id), starter.started)
+        assertEquals(listOf(maps.id), launcher.started)
 
         answer("ma", SearchSource.Apps, hit, best = hit)
-        assertEquals(1, starter.started.size)
+        assertEquals(1, launcher.started.size)
     }
 
     @Test
@@ -212,7 +212,7 @@ class SearchViewModelTest {
         val hit = appResult(maps)
         answer("map", SearchSource.Apps, hit, best = hit)
 
-        assertTrue(starter.started.isEmpty())
+        assertTrue(launcher.started.isEmpty())
     }
 
     @Test

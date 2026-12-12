@@ -11,6 +11,8 @@ import androidx.core.graphics.drawable.toDrawable
 import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withContext
 
 private const val PREVIEW_SIZE_PX = 144
@@ -28,6 +30,8 @@ class PreviewAppIconLoader(context: Context) : AppIconLoader {
 
     override val imageLoader: ImageLoader =
         createIconImageLoader(context, pipeline, platform, Dispatchers.Default)
+
+    override val revision: StateFlow<Int> = MutableStateFlow(0)
 
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
         withContext(Dispatchers.Default) { pipeline.kindOf(id, style) }

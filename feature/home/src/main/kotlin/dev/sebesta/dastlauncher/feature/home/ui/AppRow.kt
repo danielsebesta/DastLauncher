@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -32,13 +33,15 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.ui.AppIcon
+import dev.sebesta.dastlauncher.core.ui.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
@@ -96,9 +99,9 @@ internal fun AppRow(
         horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!onThumbRight) AppIconPlaceholder(app.label, states.showsWorkBadge)
+        if (!onThumbRight) RowIcon(app, states.showsWorkBadge)
         AppRowText(app.label, states.tags, onThumbRight, Modifier.weight(1f, fill = false))
-        if (onThumbRight) AppIconPlaceholder(app.label, states.showsWorkBadge)
+        if (onThumbRight) RowIcon(app, states.showsWorkBadge)
     }
 }
 
@@ -129,10 +132,11 @@ private fun AppRowText(label: String, tags: List<String>, onThumbRight: Boolean,
     }
 }
 
-/** Stands in for the app icon until the icon loader lands. */
 @Composable
-private fun AppIconPlaceholder(label: String, showsWorkBadge: Boolean) {
-    AppIconContainer(
+private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean) {
+    AppIcon(
+        id = app.id,
+        label = app.label,
         shape = AppIconShape.Circle,
         size = HomeTokens.AppIconSize,
         badge = if (showsWorkBadge) {
@@ -140,18 +144,7 @@ private fun AppIconPlaceholder(label: String, showsWorkBadge: Boolean) {
         } else {
             null
         },
-    ) {
-        Box(
-            modifier = Modifier.background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = label.take(1).uppercase(),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-            )
-        }
-    }
+    )
 }
 
 private val PreviewApp = PreviewData.entry("Messages", "M")
@@ -167,6 +160,22 @@ private fun AppRowPreview() {
             environment = previewEnvironment(scope, ThumbSide.Right),
             alpha = { 1f },
         )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun AppRowWithIconPreview() {
+    DastLauncherTheme {
+        val scope = rememberCoroutineScope()
+        ProvideAppIconLoader(PreviewAppIconLoader(LocalContext.current)) {
+            AppRow(
+                app = PreviewApp,
+                layer = RowLayer.Favourites,
+                environment = previewEnvironment(scope, ThumbSide.Right),
+                alpha = { 1f },
+            )
+        }
     }
 }
 

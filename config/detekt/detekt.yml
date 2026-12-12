@@ -35,6 +35,7 @@ Compose:
       - LocalReducedMotion
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
+      - LocalAppIconLoader
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

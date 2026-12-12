@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.feature.home.data.SourceBounds
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 
 sealed interface HomeEvent {
     /** The rail now selects [entry]: 0 is the home entry, 1 and up are the sections in order. */
@@ -15,6 +15,9 @@ sealed interface HomeEvent {
     data object ListClosed : HomeEvent
 
     data object OpenAppListRequested : HomeEvent
+
+    /** The swipe up on empty space, the search button or the "Search" action: the host shows search. */
+    data object OpenSearchRequested : HomeEvent
 
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 

@@ -9,8 +9,8 @@ internal sealed interface ArbiterEffect {
 
     data object RailCancel : ArbiterEffect
 
-    /** [inward] is how far the row has been pulled toward the middle of the screen, never negative. */
-    data class SwipeMoved(val key: String, val inward: Float) : ArbiterEffect
+    /** [pull] is how far the row has been pulled toward the thumb edge, never negative. */
+    data class SwipeMoved(val key: String, val pull: Float) : ArbiterEffect
 
     data class SwipeArmed(val key: String) : ArbiterEffect
 
@@ -19,6 +19,12 @@ internal sealed interface ArbiterEffect {
     data class SwipeCommitted(val key: String) : ArbiterEffect
 
     data class SwipeCancelled(val key: String) : ArbiterEffect
+
+    /** An upward swipe on empty space has risen far enough to count if the finger lifts now. */
+    data object EmptySpaceSwipeUpArmed : ArbiterEffect
+
+    /** The finger lifted after an armed upward swipe on empty space. */
+    data object EmptySpaceSwipeUpCommitted : ArbiterEffect
 
     data class LongPressed(val key: String) : ArbiterEffect
 }

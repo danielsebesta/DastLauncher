@@ -13,6 +13,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -71,6 +72,7 @@ internal class PlatformAppIndexRepository(
     private val commands = Channel<Command>(Channel.UNLIMITED)
     private val snapshotQueued = AtomicBoolean(false)
     private val state = MutableStateFlow(AppIndex.Loading)
+    private val changes = MutableSharedFlow<PackageChange>(extraBufferCapacity = PACKAGE_CHANGE_BUFFER)
     private val reader = SnapshotReader(platform)
 
     private var known = IndexState()
@@ -83,6 +85,8 @@ internal class PlatformAppIndexRepository(
     private var newTagExpiry: Job? = null
 
     override val index: StateFlow<AppIndex> = state.asStateFlow()
+
+    override val packageChanges: Flow<PackageChange> = changes
 
     init {
         scope.launch { for (command in commands) handle(command) }
@@ -195,6 +199,7 @@ internal class PlatformAppIndexRepository(
         } else {
             known = known.withActivities(profileSerial, read)
             publish()
+            packageNames.forEach { changes.tryEmit(PackageChange(profileSerial, it)) }
         }
     }
 
@@ -241,6 +246,7 @@ internal class PlatformAppIndexRepository(
 
     private companion object {
         const val COLD_START_TIMEOUT_MS = 10_000L
+        const val PACKAGE_CHANGE_BUFFER = 64
         val RETRY_DELAYS_MS = longArrayOf(500, 1_000, 2_000, 4_000, 8_000)
         const val RETRY_INTERVAL_MS = 30_000L
     }

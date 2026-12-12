@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.icons
 import android.graphics.Bitmap
 import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * App icons for the launcher's rows, favourites and sheets.
@@ -17,6 +18,13 @@ interface AppIconLoader {
     val imageLoader: ImageLoader
 
     /**
+     * Counts every time icons were forgotten with [invalidatePackage] or [invalidateProfile]. A screen that shows an
+     * icon puts it on its request (`memoryCacheKeyExtra`), so an icon that is already on screen is asked for again
+     * and not left as it was.
+     */
+    val revision: StateFlow<Int>
+
+    /**
      * What the icon of [id] is, or null when it cannot be loaded (the app is gone, the profile is locked, or [style] is
      * [IconStyle.Monochrome] and the app has no such layer). Decides whether the icon needs a plate.
      */
@@ -29,9 +37,15 @@ interface AppIconLoader {
      */
     suspend fun profileBadge(profileSerial: Long): Bitmap?
 
-    /** Forgets every loaded icon of [packageName] in all profiles, after the app is updated or changed. */
+    /**
+     * Forgets every loaded icon of [packageName] in all profiles, after the app is updated or changed, and raises
+     * [revision].
+     */
     fun invalidatePackage(packageName: String)
 
-    /** Forgets every loaded icon and the badge of one profile, after it is removed, locked or turned off. */
+    /**
+     * Forgets every loaded icon and the badge of one profile, after it is removed, locked or turned off, and raises
+     * [revision].
+     */
     fun invalidateProfile(profileSerial: Long)
 }

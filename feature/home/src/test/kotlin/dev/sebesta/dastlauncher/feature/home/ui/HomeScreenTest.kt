@@ -8,6 +8,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -192,6 +193,152 @@ class HomeScreenTest {
 
         assertTrue(events.any { it is HomeEvent.AppLaunchRequested && it.app == phone })
         assertTrue(events.any { it is HomeEvent.AppOptionsRequested && it.app == phone })
+    }
+
+    private fun swipeRow(label: String, dxPx: Float) {
+        compose.onNodeWithText(label).performTouchInput {
+            down(center)
+            moveBy(Offset(dxPx / 2, 0f))
+            moveBy(Offset(dxPx / 2, 0f))
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    private fun optionsRequested(label: String) =
+        events.any { it is HomeEvent.AppOptionsRequested && it.app.label == label }
+
+    @Test
+    fun swipingARowTowardTheThumbEdgePastTheArmDistanceOpensItsSheet() {
+        show(ready(thumbSide = ThumbSide.Right))
+
+        // 72 dp at 3 px per dp is 216 px; the slop comes on top.
+        swipeRow("Phone", dxPx = 300f)
+
+        assertTrue(optionsRequested("Phone"))
+        assertTrue(events.none { it is HomeEvent.AppLaunchRequested })
+    }
+
+    @Test
+    fun aShortSwipeTowardTheThumbEdgeSpringsBackAndAsksForNothing() {
+        show(ready(thumbSide = ThumbSide.Right))
+
+        swipeRow("Phone", dxPx = 120f)
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun swipingARowTowardTheMiddleAsksForNothing() {
+        show(ready(thumbSide = ThumbSide.Right))
+
+        swipeRow("Phone", dxPx = -300f)
+
+        assertEquals(emptyList<HomeEvent>(), events)
+    }
+
+    @Test
+    fun withTheThumbOnTheLeftTheSheetOpensOnALeftwardSwipe() {
+        show(ready(thumbSide = ThumbSide.Left))
+
+        swipeRow("Phone", dxPx = 300f)
+        assertTrue(events.isEmpty())
+
+        swipeRow("Phone", dxPx = -300f)
+        assertTrue(optionsRequested("Phone"))
+    }
+
+    private fun swipeEmptySpace(dyPx: Float) {
+        compose.onRoot().performTouchInput {
+            down(Offset(300f, 700f))
+            moveBy(Offset(0f, dyPx / 2))
+            moveBy(Offset(0f, dyPx / 2))
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun swipingUpOnEmptySpacePastTheArmDistanceAsksForSearch() {
+        show(ready())
+
+        swipeEmptySpace(dyPx = -400f)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+    }
+
+    @Test
+    fun aShortSwipeUpOnEmptySpaceAsksForNothing() {
+        show(ready())
+
+        swipeEmptySpace(dyPx = -150f)
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun swipingDownOnEmptySpaceAsksForNothing() {
+        show(ready())
+
+        swipeEmptySpace(dyPx = 400f)
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun withTheListOpenASwipeUpDoesNotAskForSearch() {
+        show(ready(layer = ListLayerState.Parked(section = 0)))
+
+        swipeEmptySpace(dyPx = -400f)
+
+        assertTrue(events.none { it == HomeEvent.OpenSearchRequested })
+    }
+
+    @Test
+    fun theSearchButtonAsksForSearchWithoutAGesture() {
+        show(ready())
+
+        compose.onNodeWithContentDescription(string(R.string.home_action_search)).performClick()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+    }
+
+    @Test
+    fun theSearchButtonIsAtTheEdgeAwayFromTheThumb() {
+        show(ready(thumbSide = ThumbSide.Right))
+        val button = compose.onNodeWithContentDescription(string(R.string.home_action_search))
+        val windowWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+
+        assertTrue(button.fetchSemanticsNode().boundsInRoot.center.x < windowWidth / 2)
+    }
+
+    @Test
+    fun theSearchButtonMirrorsWithTheThumbSide() {
+        show(ready(thumbSide = ThumbSide.Left))
+        val button = compose.onNodeWithContentDescription(string(R.string.home_action_search))
+        val windowWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+
+        assertTrue(button.fetchSemanticsNode().boundsInRoot.center.x > windowWidth / 2)
+    }
+
+    @Test
+    fun theSearchButtonIsHiddenWhileTheListIsOpen() {
+        show(ready(layer = ListLayerState.Parked(section = 0)))
+
+        compose.onAllNodesWithContentDescription(string(R.string.home_action_search)).assertCountEquals(0)
+    }
+
+    @Test
+    fun theHomeLayerOffersASearchAction() {
+        show(ready())
+
+        val action = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
+            .fetchSemanticsNodes()
+            .flatMap { it.config[SemanticsActions.CustomActions] }
+            .first { it.label == string(R.string.home_action_search) }
+        compose.runOnUiThread { action.action() }
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
     }
 
     @Test

@@ -5,6 +5,10 @@ import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -15,6 +19,10 @@ internal class PlatformAppIconLoader @Inject constructor(
     @AppIconImages override val imageLoader: ImageLoader,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
 ) : AppIconLoader {
+    private val forgotten = MutableStateFlow(0)
+
+    override val revision: StateFlow<Int> = forgotten.asStateFlow()
+
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
         withContext(dispatcher) { pipeline.kindOf(id, style) }
 
@@ -24,10 +32,12 @@ internal class PlatformAppIconLoader @Inject constructor(
     override fun invalidatePackage(packageName: String) {
         pipeline.forgetPackage(packageName)
         imageLoader.removeFromMemoryCache { it.isKeyOfPackage(packageName) }
+        forgotten.update { it + 1 }
     }
 
     override fun invalidateProfile(profileSerial: Long) {
         pipeline.forgetProfile(profileSerial)
         imageLoader.removeFromMemoryCache { it.isKeyOfProfile(profileSerial) }
+        forgotten.update { it + 1 }
     }
 }

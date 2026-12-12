@@ -44,11 +44,17 @@ internal class HomeGestures(
     var optionsOpen = false
     var onEvent: (HomeEvent) -> Unit = {}
 
+    /** The window rows between the status bar and the system gesture area, in pixels. Swipes elsewhere do not count. */
+    var usableTop = 0f
+    var usableBottom = Float.MAX_VALUE
+    private var touchStartedInSystemRegion = false
+
     init {
         controller.listener = RailListener()
     }
 
     fun classify(position: Offset): TouchTarget {
+        touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         return when {
             inRail -> TouchTarget.Rail
@@ -57,7 +63,20 @@ internal class HomeGestures(
     }
 
     fun handle(effect: ArbiterEffect) {
-        if (!handleRail(effect)) handleRow(effect)
+        if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
+    }
+
+    // A swipe that starts under the status bar or in the system gesture area belongs to the system (gestures rule 7).
+    private fun handleEmptySpace(effect: ArbiterEffect): Boolean {
+        when (effect) {
+            ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
+
+            ArbiterEffect.EmptySpaceSwipeUpCommitted ->
+                if (!touchStartedInSystemRegion) onEvent(HomeEvent.OpenSearchRequested)
+
+            else -> return false
+        }
+        return true
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
@@ -81,7 +100,7 @@ internal class HomeGestures(
     private fun handleRow(effect: ArbiterEffect) {
         when (effect) {
             is ArbiterEffect.SwipeMoved ->
-                if (!reducedMotion) swipe.pull(effect.key, effect.inward * thumbSide.inwardSign)
+                if (!reducedMotion) swipe.pull(effect.key, effect.pull * thumbSide.edgeSign)
 
             is ArbiterEffect.SwipeArmed -> haptics.tick(TickStrength.Boundary)
 
@@ -172,6 +191,8 @@ internal fun rememberHomeGestures(
     gestures.activeLayer = if (presentation.section != null) RowLayer.AppList else RowLayer.Favourites
     gestures.optionsOpen = state.optionsFor != null
     gestures.onEvent = onEvent
+    gestures.usableTop = metrics.topInset
+    gestures.usableBottom = metrics.topInset + metrics.usableHeight
     return gestures
 }
 

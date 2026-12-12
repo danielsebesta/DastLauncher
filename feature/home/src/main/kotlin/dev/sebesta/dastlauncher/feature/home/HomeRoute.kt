@@ -6,15 +6,22 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.Modifier
 import androidx.core.util.Consumer
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/** Home with its view model: the entry point the app shows while DastLauncher is the home app. */
+/**
+ * Home with its view model: the entry point the app shows while DastLauncher is the home app.
+ *
+ * @param onOpenSearch called when the user asks for search: a swipe up on empty space, the search button or the
+ *   "Search" action. The host decides how search is shown.
+ */
 @Composable
-fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(onOpenSearch: () -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(HomeEvent.Stopped) }
@@ -29,5 +36,12 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
         onDispose { activity?.removeOnNewIntentListener(listener) }
     }
 
-    HomeScreen(state = uiState, onEvent = viewModel::onEvent)
+    val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
+    HomeScreen(
+        state = uiState,
+        onEvent = { event ->
+            if (event == HomeEvent.OpenSearchRequested) currentOnOpenSearch() else viewModel.onEvent(event)
+        },
+        modifier = modifier,
+    )
 }

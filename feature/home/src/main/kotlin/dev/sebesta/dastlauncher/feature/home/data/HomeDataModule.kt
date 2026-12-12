@@ -17,7 +17,4 @@ internal interface HomeDataModule {
 
     @Binds
     fun homePreferencesSource(source: InMemoryHomePreferencesSource): HomePreferencesSource
-
-    @Binds
-    fun appLauncher(launcher: LauncherAppsAppLauncher): AppLauncher
 }

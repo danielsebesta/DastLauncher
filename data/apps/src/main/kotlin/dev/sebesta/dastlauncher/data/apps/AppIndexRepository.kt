@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.apps
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -11,6 +12,13 @@ import kotlinx.coroutines.flow.StateFlow
 interface AppIndexRepository {
     /** Starts as [AppIndex.Loading]; a new value is emitted only when something visible changed. */
     val index: StateFlow<AppIndex>
+
+    /**
+     * One value for each package the index read again after the system reported it changed, sent once the new state is
+     * in [index]. Surfaces that cache something per package, such as icons, forget it here. Hot: a collector sees only
+     * what happens after it starts, and a slow collector may miss changes.
+     */
+    val packageChanges: Flow<PackageChange>
 
     /** Takes a fresh snapshot of every profile. Call it each time home returns to the foreground. */
     fun refresh()

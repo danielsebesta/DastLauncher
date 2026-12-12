@@ -130,6 +130,54 @@ class AppIndexRepositoryTest {
     }
 
     @Test
+    fun `every package the index read again is reported once the new state is in the index`() = test {
+        platform.set(0, activity("a", "Alpha"))
+        val repository = repository()
+        advanceUntilIdle()
+
+        repository.packageChanges.test {
+            platform.install(0, activity("b", "Beta"))
+            platform.send(PlatformEvent.PackagesChanged(0, listOf("b", "a")))
+            advanceUntilIdle()
+
+            assertEquals(PackageChange(0, "b"), awaitItem())
+            assertEquals(PackageChange(0, "a"), awaitItem())
+            assertEquals(listOf("Alpha", "Beta"), repository.index.value.labels)
+            expectNoEvents()
+        }
+    }
+
+    @Test
+    fun `a change in the work profile names the work profile`() = test {
+        platform.profiles = listOf(personal, work)
+        platform.set(0, activity("a", "Alpha"))
+        platform.set(10, activity("a", "Alpha"))
+        val repository = repository()
+        advanceUntilIdle()
+
+        repository.packageChanges.test {
+            platform.send(PlatformEvent.PackagesChanged(10, listOf("a")))
+            advanceUntilIdle()
+
+            assertEquals(PackageChange(10, "a"), awaitItem())
+        }
+    }
+
+    @Test
+    fun `a full snapshot reports no package change`() = test {
+        platform.set(0, activity("a", "Alpha"))
+        val repository = repository()
+        advanceUntilIdle()
+
+        repository.packageChanges.test {
+            repository.refresh()
+            advanceUntilIdle()
+
+            expectNoEvents()
+        }
+    }
+
+    @Test
     fun `an empty snapshot of the personal profile keeps the index and is retried`() = test {
         platform.set(0, activity("a", "Alpha"))
         val repository = repository()

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.feature.home.data
+package dev.sebesta.dastlauncher.data.apps
 
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
@@ -11,24 +11,26 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import javax.inject.Inject
 
-internal class LauncherAppsAppLauncher @Inject constructor(
+/** Starts by the entry's profile serial, so a work app opens in the work profile and not the personal one. */
+internal class LauncherAppsActivityStarter @Inject constructor(
     @ApplicationContext context: Context,
-) : AppLauncher {
+) : ActivityStarter {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
 
-    override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = attempt(id) { component, user ->
-        launcherApps.startMainActivity(component, user, sourceBounds?.toRect(), null)
+    override fun startMainActivity(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = start(id) { user ->
+        launcherApps.startMainActivity(id.component(), user, sourceBounds?.toRect(), null)
     }
 
-    override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = attempt(id) { component, user ->
-        launcherApps.startAppDetailsActivity(component, user, sourceBounds?.toRect(), null)
+    override fun startAppDetails(id: AppEntryId, sourceBounds: SourceBounds?): Boolean = start(id) { user ->
+        launcherApps.startAppDetailsActivity(id.component(), user, sourceBounds?.toRect(), null)
     }
 
-    private fun attempt(id: AppEntryId, start: (ComponentName, UserHandle) -> Unit): Boolean {
+    // A profile that is gone, an app removed a moment ago and a launch the system refuses all mean "cannot open now".
+    private inline fun start(id: AppEntryId, start: (UserHandle) -> Unit): Boolean {
         val user = userManager.getUserForSerialNumber(id.profileSerial) ?: return false
         return try {
-            start(ComponentName(id.packageName, id.activityName), user)
+            start(user)
             true
         } catch (_: SecurityException) {
             false
@@ -38,6 +40,8 @@ internal class LauncherAppsAppLauncher @Inject constructor(
             false
         }
     }
+
+    private fun AppEntryId.component() = ComponentName(packageName, activityName)
 
     private fun SourceBounds.toRect() = Rect(left, top, right, bottom)
 }

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 
 /** The sizes of home and rail, in one place until the design system carries them (home and rail spec 2.1 to 2.3). */
 internal object HomeTokens {
@@ -29,7 +30,7 @@ internal object HomeTokens {
 
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp
-    val SwipeArm = 72.dp
+    val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp
 
     val ExclusionLimit = 200.dp
 

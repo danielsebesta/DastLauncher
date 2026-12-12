@@ -27,9 +27,14 @@ internal sealed interface ArbiterState {
         val pointer: Long,
         val key: String,
         val downX: Float,
-        val inward: Float,
+        val pull: Float,
         val armed: Boolean,
     ) : ArbiterState {
+        override val consumesTouches: Boolean get() = true
+    }
+
+    /** A swipe up on empty space; lifting while [armed] asks for search. */
+    data class EmptySpaceSwipe(val pointer: Long, val downY: Float, val armed: Boolean) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
@@ -37,8 +42,13 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
-    /** The touch moved in a way nobody owns. Nothing reacts until it lifts. */
-    data class Unowned(val pointer: Long) : ArbiterState
+    /**
+     * The touch moved in a way nobody owns. Nothing reacts until it lifts, so it is hidden from the rows too: a drag
+     * that ends over a row must not count as a tap on it (home and rail spec rules 41 and 47).
+     */
+    data class Unowned(val pointer: Long) : ArbiterState {
+        override val consumesTouches: Boolean get() = true
+    }
 }
 
 internal val ArbiterState.pointer: Long?
@@ -48,6 +58,7 @@ internal val ArbiterState.pointer: Long?
         is ArbiterState.RailOwned -> pointer
         is ArbiterState.ListOwned -> pointer
         is ArbiterState.RowSwipe -> pointer
+        is ArbiterState.EmptySpaceSwipe -> pointer
         is ArbiterState.RowLongPress -> pointer
         is ArbiterState.Unowned -> pointer
     }

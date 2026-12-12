@@ -1,9 +1,17 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -13,10 +21,12 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
+import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import dev.sebesta.dastlauncher.feature.home.list.visibleSection
 
@@ -27,8 +37,11 @@ internal fun HomeLayers(scene: HomeScene, onEvent: (HomeEvent) -> Unit, modifier
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
-    val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide) {
-        ArbiterConfig(viewConfiguration.touchSlop, swipeArm, thumbSide)
+    val atRest = scene.state.layer == ListLayerState.Home &&
+        scene.state.optionsFor == null &&
+        scene.state.pausedPrompt == null
+    val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest) {
+        ArbiterConfig(viewConfiguration.touchSlop, swipeArm, thumbSide, emptySpaceSwipes = atRest)
     }
     val environment = RowEnvironment(
         thumbSide = thumbSide,
@@ -53,6 +66,7 @@ internal fun HomeLayers(scene: HomeScene, onEvent: (HomeEvent) -> Unit, modifier
         if (listAlpha < 1f) FavouritesPane(scene, environment, listAlpha, onEvent)
         if (listAlpha > 0f) AppListPane(scene, environment, listAlpha, onEvent)
         if (scene.state.optionsFor == null) RailPane(scene, onEvent)
+        if (scene.state.layer == ListLayerState.Home) SearchButtonPane(thumbSide, onEvent)
     }
 }
 
@@ -65,6 +79,7 @@ private fun FavouritesPane(
 ) {
     val density = LocalDensity.current
     val openAppList = stringResource(R.string.home_action_open_app_list)
+    val search = stringResource(R.string.home_action_search)
     FavouritesLayer(
         favourites = scene.state.favourites,
         environment = environment,
@@ -82,8 +97,24 @@ private fun FavouritesPane(
                         onEvent(HomeEvent.OpenAppListRequested)
                         true
                     },
+                    CustomAccessibilityAction(search) {
+                        onEvent(HomeEvent.OpenSearchRequested)
+                        true
+                    },
                 )
             },
+    )
+}
+
+/** At the edge away from the thumb, under the status bar. */
+@Composable
+private fun BoxScope.SearchButtonPane(thumbSide: ThumbSide, onEvent: (HomeEvent) -> Unit) {
+    SearchButton(
+        onClick = { onEvent(HomeEvent.OpenSearchRequested) },
+        modifier = Modifier
+            .align(if (thumbSide == ThumbSide.Right) Alignment.TopStart else Alignment.TopEnd)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
+            .padding(Spacing.Small),
     )
 }
 

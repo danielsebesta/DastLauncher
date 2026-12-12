@@ -94,6 +94,17 @@ class AppIconLoaderTest {
     }
 
     @Test
+    fun `forgetting icons raises the revision so shown icons are asked for again`() = runTest {
+        assertEquals(0, loader.revision.value)
+
+        loader.invalidatePackage("com.example.mail")
+        assertEquals(1, loader.revision.value)
+
+        loader.invalidateProfile(profileSerial = 10)
+        assertEquals(2, loader.revision.value)
+    }
+
+    @Test
     fun `the monochrome style is a separate cache entry from the colour one`() = runTest {
         platform.icons[personal] = { ColorDrawable(Color.RED) }
         loader.imageLoader.execute(request(personal))

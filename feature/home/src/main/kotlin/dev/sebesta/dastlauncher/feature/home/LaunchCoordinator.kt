@@ -3,9 +3,9 @@ package dev.sebesta.dastlauncher.feature.home
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
-import dev.sebesta.dastlauncher.feature.home.data.AppLauncher
-import dev.sebesta.dastlauncher.feature.home.data.SourceBounds
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first

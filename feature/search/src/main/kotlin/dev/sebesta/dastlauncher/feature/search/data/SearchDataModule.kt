@@ -5,13 +5,10 @@ import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 
-/** The one place that decides how search starts apps, copies results and hands chips to other apps. */
+/** The one place that decides how search copies results and hands chips to other apps. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface SearchDataModule {
-    @Binds
-    fun appStarter(starter: LauncherAppsAppStarter): AppStarter
-
     @Binds
     fun resultCopier(copier: ClipboardResultCopier): ResultCopier
 

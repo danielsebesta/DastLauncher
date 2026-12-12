@@ -18,6 +18,12 @@ internal interface AppsModule {
     fun appIndexRepository(repository: PlatformAppIndexRepository): AppIndexRepository
 
     @Binds
+    fun appLauncher(launcher: DefaultAppLauncher): AppLauncher
+
+    @Binds
+    fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
+
+    @Binds
     fun appPlatform(platform: AndroidAppPlatform): AppPlatform
 
     @Binds

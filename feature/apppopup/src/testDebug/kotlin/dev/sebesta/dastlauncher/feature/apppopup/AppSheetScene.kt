@@ -1,0 +1,175 @@
+package dev.sebesta.dastlauncher.feature.apppopup
+
+import androidx.compose.runtime.Composable
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.CreateShortcutPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.EditPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.EditRequest
+import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderMemberBlock
+import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderPickerPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.HidePage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.NewFolderPage
+
+/**
+ * The sheet pages the Row popup goldens do not reach, rendered as plain pages over a page background.
+ * The full app sheet is recorded in every [ScreenshotVariant]; the other pages in light only, as for the Row popup.
+ */
+internal enum class AppSheetScene(val render: @Composable () -> Unit) {
+    AppFull({
+        AppSheetPage(content = appContent(), onEvent = {}, onOverlay = {})
+    }),
+    AppWorkPaused({
+        AppSheetPage(
+            content = appContent(
+                profile = ProfileKind.Work,
+                profileLabel = "Work",
+                workPaused = true,
+            ),
+            onEvent = {
+            },
+            onOverlay = {},
+        )
+    }),
+    AppPrivateSpace({
+        AppSheetPage(content = appContent(profile = ProfileKind.Private), onEvent = {}, onOverlay = {})
+    }),
+    AppSuspended({
+        AppSheetPage(content = appContent(suspended = true, suspendedReason = "the system"), onEvent = {
+        }, onOverlay = {})
+    }),
+    FolderMembers({
+        FolderMemberBlock(members = folderMembers(), editing = false, onEvent = {}, onAddApps = {}, onDone = {})
+    }),
+    FolderEditing({
+        FolderMemberBlock(members = folderMembers(), editing = true, onEvent = {}, onAddApps = {}, onDone = {})
+    }),
+    EditPage({
+        EditPage(
+            request = EditRequest(
+                name = "Maps",
+                placeholder = "Maps",
+                iconLabel = "Maps",
+                profile = ProfileKind.Work,
+                profileLabel = "Work",
+                hasCustomIcon = true,
+            ),
+            onEvent = {},
+            onCancel = {},
+        )
+    }),
+    HidePage({
+        HidePage(current = Visibility.SearchOnly, onHide = {}, onCancel = {})
+    }),
+    FolderPicker({
+        FolderPickerPage(
+            folders = listOf(
+                FolderSummary(id = "travel", name = "Travel", containsTarget = true),
+                FolderSummary(id = "work", name = "Work", containsTarget = false),
+            ),
+            onMembership = { _, _ -> },
+            onNewFolder = {},
+            onCancel = {},
+        )
+    }),
+    NewFolder({
+        NewFolderPage(onCreate = {}, onCancel = {})
+    }),
+    AddApps({
+        AddAppsPage(
+            candidates = listOf(
+                AppCandidate(id = "maps", name = "Maps", profile = ProfileKind.Personal, selected = true),
+                AppCandidate(
+                    id = "calendar",
+                    name = "Calendar",
+                    profile = ProfileKind.Work,
+                    profileLabel = "Work",
+                    selected = false,
+                ),
+            ),
+            onMembership = { _, _ -> },
+            onCancel = {},
+        )
+    }),
+    CreateShortcut({
+        CreateShortcutPage(
+            creations = listOf(
+                ShortcutCreation(id = "place", label = "Place"),
+                ShortcutCreation(id = "share", label = "Share location"),
+            ),
+            onCreate = {},
+            onCancel = {},
+        )
+    }),
+}
+
+private fun appContent(
+    profile: ProfileKind = ProfileKind.Personal,
+    profileLabel: String? = null,
+    workPaused: Boolean = false,
+    suspended: Boolean = false,
+    suspendedReason: String? = null,
+) = AppSheetContent(
+    entryId = "maps",
+    shownName = "Maps",
+    systemLabel = "Maps",
+    profile = profile,
+    profileLabel = profileLabel,
+    workPaused = workPaused,
+    suspended = suspended,
+    suspendedReason = suspendedReason,
+    isFavourite = true,
+    shortcuts = listOf(
+        PopupShortcut(id = "navigate", shortLabel = "Navigate", longLabel = "Navigate home", rank = 0, manifest = true),
+        PopupShortcut(id = "traffic", shortLabel = "Traffic", longLabel = "Show traffic", rank = 0, manifest = false),
+    ),
+    creations = listOf(ShortcutCreation(id = "place", label = "Place")),
+    folders = listOf(FolderSummary(id = "travel", name = "Travel", containsTarget = false)),
+)
+
+private fun folderMembers() = listOf(
+    FolderMember(
+        id = "maps",
+        name = "Maps",
+        kind = FolderMember.Kind.App,
+        profile = ProfileKind.Personal,
+        preview = "Leave in 10 minutes",
+    ),
+    FolderMember(
+        id = "navigate",
+        name = "Navigate home",
+        kind = FolderMember.Kind.Shortcut,
+        profile = ProfileKind.Work,
+        profileLabel = "Work",
+        paused = true,
+    ),
+    FolderMember(
+        id = "photos",
+        name = "Photos",
+        kind = FolderMember.Kind.App,
+        profile = ProfileKind.Personal,
+        suspended = true,
+    ),
+    FolderMember(
+        id = "files",
+        name = "Files",
+        kind = FolderMember.Kind.App,
+        profile = ProfileKind.Personal,
+        archived = true,
+    ),
+    FolderMember(
+        id = "notes",
+        name = "Notes",
+        kind = FolderMember.Kind.App,
+        profile = ProfileKind.Personal,
+        hidden = true,
+    ),
+    FolderMember(
+        id = "calendar",
+        name = "Calendar",
+        kind = FolderMember.Kind.App,
+        profile = ProfileKind.Personal,
+        isNew = true,
+    ),
+)

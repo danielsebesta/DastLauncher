@@ -1,0 +1,90 @@
+package dev.sebesta.dastlauncher.feature.apppopup
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.Density
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Records the app, folder and overlay sheet pages over a plain page: the full app sheet in light, dark,
+ * 200 % font scale, right to left and with reduced motion, and the other pages and states in light.
+ *
+ * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the
+ * goldens in `src/test/screenshots`.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h640dp-xhdpi")
+internal class AppSheetScreenshotTest(private val case: Case) {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun matchesGolden() {
+        val variant = case.variant
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = variant.fontScale),
+                LocalLayoutDirection provides variant.layoutDirection,
+            ) {
+                DastLauncherTheme(
+                    darkTheme = variant.darkTheme,
+                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    wallpaper = WallpaperHint.NoColors,
+                    reducedMotion = variant.reducedMotion,
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(MaterialTheme.colorScheme.background)
+                            .testTag(SCREEN_TAG),
+                    ) {
+                        case.scene.render()
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
+            filePath = "src/test/screenshots/AppSheet_${case.scene.name}_${variant.name}.png",
+            roborazziOptions = screenshotOptions(),
+        )
+    }
+
+    data class Case(val scene: AppSheetScene, val variant: ScreenshotVariant) {
+        override fun toString() = "${scene.name}_${variant.name}"
+    }
+
+    companion object {
+        private const val SCREEN_TAG = "screen"
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
+        fun parameters(): List<Array<Any>> = buildList {
+            ScreenshotVariant.entries.forEach { add(arrayOf(Case(AppSheetScene.AppFull, it))) }
+            AppSheetScene.entries.filter { it != AppSheetScene.AppFull }.forEach {
+                add(arrayOf(Case(it, ScreenshotVariant.Light)))
+            }
+        }
+    }
+}

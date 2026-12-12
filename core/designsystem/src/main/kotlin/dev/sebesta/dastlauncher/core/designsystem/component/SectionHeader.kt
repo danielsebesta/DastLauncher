@@ -1,0 +1,59 @@
+package dev.sebesta.dastlauncher.core.designsystem.component
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
+
+/**
+ * A heading that starts a section: a letter in the app list, or a group in settings. TalkBack's heading
+ * navigation moves from one to the next.
+ *
+ * @param contentDescription what TalkBack reads instead of [text], for example "Numbers and symbols" for "#".
+ */
+@Composable
+fun SectionHeader(
+    text: String,
+    modifier: Modifier = Modifier,
+    backdrop: Backdrop = Backdrop.Wallpaper,
+    contentDescription: String? = null,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.MinTouchTarget)
+            .padding(horizontal = Spacing.Large)
+            .semantics {
+                heading()
+                if (contentDescription != null) this.contentDescription = contentDescription
+            },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        when (backdrop) {
+            Backdrop.Wallpaper -> Text(
+                text = text,
+                modifier = Modifier.onWallpaperScrim().padding(horizontal = Spacing.ExtraSmall),
+                style = MaterialTheme.typography.labelLarge,
+                color = DastTheme.onWallpaperColors.onWallpaperVariant,
+            )
+
+            Backdrop.Surface -> Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}

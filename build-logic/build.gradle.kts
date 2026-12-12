@@ -11,4 +11,5 @@ dependencies {
     implementation(libs.ksp.gradlePlugin)
     implementation(libs.room.gradlePlugin)
     implementation(libs.spotless.gradlePlugin)
+    implementation(libs.roborazzi.gradlePlugin)
 }

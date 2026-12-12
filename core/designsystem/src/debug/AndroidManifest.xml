@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Debug builds only. Start it with: adb shell am start -n <applicationId>/dev.sebesta.dastlauncher.core.designsystem.catalog.CatalogActivity -->
+        <activity
+            android:name="dev.sebesta.dastlauncher.core.designsystem.catalog.CatalogActivity"
+            android:exported="true"
+            android:label="@string/designsystem_catalog_title"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    </application>
+</manifest>

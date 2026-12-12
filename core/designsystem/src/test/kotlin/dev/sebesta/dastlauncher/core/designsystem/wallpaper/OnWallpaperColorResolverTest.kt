@@ -1,0 +1,66 @@
+package dev.sebesta.dastlauncher.core.designsystem.wallpaper
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class OnWallpaperColorResolverTest {
+    private val white = Color.White
+    private val black = Color.Black
+    private val midGrey = Color(0xFF808080)
+
+    @Test
+    fun `dark wallpaper gets light text and no scrim`() {
+        val colors = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
+
+        assertEquals(Color.White, colors.onWallpaper)
+        assertEquals(0f, colors.scrim.alpha, 0f)
+    }
+
+    @Test
+    fun `light wallpaper with the dark text hint gets dark text and no scrim`() {
+        val colors = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)
+
+        assertTrue(colors.onWallpaper.red < 0.2f)
+        assertEquals(0f, colors.scrim.alpha, 0f)
+    }
+
+    @Test
+    fun `dimming a light wallpaper switches to light text`() {
+        val hint = WallpaperHint(listOf(Color(0xFFE0E0E0)), supportsDarkText = true)
+
+        val colors = resolveOnWallpaperColors(hint, dim = 0.85f)
+
+        assertEquals(Color.White, colors.onWallpaper)
+    }
+
+    @Test
+    fun `a wallpaper that reports no colours gets light text on the fixed scrim`() {
+        val colors = resolveOnWallpaperColors(WallpaperHint.NoColors, dim = 0f)
+
+        assertEquals(Color.White, colors.onWallpaper)
+        assertTrue(colors.scrim.alpha > 0f)
+        assertTrue(contrast(colors.onWallpaperVariant, colors.scrim.compositeOver(Color.White)) >= MIN_TEXT_CONTRAST)
+    }
+
+    @Test
+    fun `mixed wallpapers get a scrim that restores contrast for every colour`() {
+        val hint = WallpaperHint(listOf(white, midGrey, black), supportsDarkText = false)
+
+        val colors = resolveOnWallpaperColors(hint, dim = 0f)
+
+        assertTrue(colors.scrim.alpha > 0f)
+        hint.colors.forEach { background ->
+            val behindText = colors.scrim.compositeOver(background)
+            assertTrue(contrast(colors.onWallpaper, behindText) >= MIN_TEXT_CONTRAST)
+            assertTrue(contrast(colors.onWallpaperVariant, behindText) >= MIN_TEXT_CONTRAST)
+        }
+    }
+
+    @Test
+    fun `contrast of black on white is 21`() {
+        assertEquals(21f, contrast(black, white), 0.01f)
+    }
+}

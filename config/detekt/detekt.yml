@@ -27,6 +27,11 @@ Compose:
     active: true
   CompositionLocalAllowlist:
     active: true
+    allowedCompositionLocals:
+      - LocalOnWallpaperColors
+      - LocalReducedMotion
+      - LocalSampleWallpaper
+      - LocalPreviewDarkTheme
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

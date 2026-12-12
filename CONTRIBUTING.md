@@ -37,6 +37,14 @@ Other commands you will need:
 - It works with TalkBack, 200 % font scale, dark theme and RTL.
 - It adds no permission and no dependency without a reason in the pull request.
 
+## Screenshot tests
+
+Every design-system component has golden screenshots in light, dark, 200 % font scale and right to left, in `core/designsystem/src/test/screenshots`. A plain `./gradlew test` (and so `check`) compares against them and fails on a difference; the diff images are in `core/designsystem/build/outputs/roborazzi`.
+
+- After an intended visual change, run `./gradlew :core:designsystem:recordRoborazziDebug`, look at the changed PNGs and commit them.
+- The goldens are recorded on Windows and verified on Linux in CI. The two render identically, so the comparison has **no tolerance** (`changeThreshold = 0`, see `ScreenshotOptions.kt`). If a Robolectric, Roborazzi or font change ever makes CI disagree with your machine, re-record on the machine that differs least from CI, and only raise the threshold, with a note here, when the difference is anti-aliasing noise rather than a layout change.
+- To see every component by hand, install the debug build and start `dev.sebesta.dastlauncher.core.designsystem.catalog.CatalogActivity` (`adb shell am start -n dev.sebesta.dastlauncher.debug/dev.sebesta.dastlauncher.core.designsystem.catalog.CatalogActivity`). It is not part of release builds.
+
 ## Licence
 
 Contributions are accepted under the [Apache License 2.0](LICENSE), the same licence as the project.

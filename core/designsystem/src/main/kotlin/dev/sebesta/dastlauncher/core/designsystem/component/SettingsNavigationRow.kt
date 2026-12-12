@@ -1,0 +1,38 @@
+package dev.sebesta.dastlauncher.core.designsystem.component
+
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import dev.sebesta.dastlauncher.core.designsystem.R
+
+/** A row that opens another settings page. */
+@Composable
+fun SettingsNavigationRow(
+    title: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    summary: String? = null,
+    icon: Painter? = null,
+    enabled: Boolean = true,
+) {
+    ListItem(
+        onClick = onClick,
+        modifier = modifier.semantics { role = Role.Button },
+        enabled = enabled,
+        leadingContent = icon?.let { { Icon(painter = it, contentDescription = null) } },
+        trailingContent = {
+            Icon(painter = painterResource(R.drawable.designsystem_ic_chevron_end), contentDescription = null)
+        },
+        supportingContent = summary?.let { { Text(text = it) } },
+        shapes = calmListItemShapes(),
+    ) {
+        Text(text = title)
+    }
+}

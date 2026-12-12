@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Unread notification: %1$s</string>
+  <string name="designsystem_notification">Notification: %1$s</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d notification</item>
+    <item quantity="other">%1$d notifications</item>
+  </plurals>
+</resources>

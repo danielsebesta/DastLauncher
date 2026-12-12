@@ -1,0 +1,37 @@
+package dev.sebesta.dastlauncher.data.icons
+
+import android.graphics.Bitmap
+import coil3.ImageLoader
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+
+/**
+ * App icons for the launcher's rows, favourites and sheets.
+ *
+ * Icons are drawn by Coil: give [imageLoader] to `AsyncImage` and pass an [AppEntryId] as the model. The system loads
+ * the icon for the profile the id names, off the main thread, and the result stays in a size-bounded memory cache.
+ * Choose the picture with [iconMask] and [iconStyle] on the request. Nothing is written to disk, so nothing about a
+ * private-profile app outlives the process.
+ */
+interface AppIconLoader {
+    /** The loader to pass to Coil. It resolves only [AppEntryId] models. */
+    val imageLoader: ImageLoader
+
+    /**
+     * What the icon of [id] is, or null when it cannot be loaded (the app is gone, the profile is locked, or [style] is
+     * [IconStyle.Monochrome] and the app has no such layer). Decides whether the icon needs a plate.
+     */
+    suspend fun kindOf(id: AppEntryId, style: IconStyle = IconStyle.Colour): AppIconKind?
+
+    /**
+     * The system's badge for a work, clone or private profile, ready for the design system's profile badge. Null for
+     * the personal profile and wherever the system gives no badge, in which case the design system's own work glyph
+     * stands in.
+     */
+    suspend fun profileBadge(profileSerial: Long): Bitmap?
+
+    /** Forgets every loaded icon of [packageName] in all profiles, after the app is updated or changed. */
+    fun invalidatePackage(packageName: String)
+
+    /** Forgets every loaded icon and the badge of one profile, after it is removed, locked or turned off. */
+    fun invalidateProfile(profileSerial: Long)
+}

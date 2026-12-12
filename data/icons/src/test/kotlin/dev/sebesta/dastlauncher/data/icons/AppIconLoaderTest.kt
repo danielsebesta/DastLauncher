@@ -1,0 +1,114 @@
+package dev.sebesta.dastlauncher.data.icons
+
+import android.app.Application
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import androidx.test.core.app.ApplicationProvider
+import coil3.request.ErrorResult
+import coil3.request.ImageRequest
+import coil3.request.SuccessResult
+import coil3.size.Size
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class AppIconLoaderTest {
+    private val context = ApplicationProvider.getApplicationContext<Application>()
+    private val platform = FakeIconPlatform(defaultSizePx = 48, memoryClassMb = 1)
+    private val pipeline = IconPipeline(platform)
+    private val loader = PlatformAppIconLoader(
+        pipeline = pipeline,
+        imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
+        dispatcher = Dispatchers.Unconfined,
+    )
+    private val personal = AppEntryId("com.example.mail", "com.example.mail.Main", 0)
+    private val work = personal.copy(profileSerial = 10)
+
+    private fun request(id: AppEntryId, sizePx: Int = 48) =
+        ImageRequest.Builder(context).data(id).size(Size(sizePx, sizePx)).build()
+
+    @Test
+    fun `an entry id is loaded through the fetcher and then served from memory`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+
+        assertTrue(loader.imageLoader.execute(request(personal)) is SuccessResult)
+        assertTrue(loader.imageLoader.execute(request(personal)) is SuccessResult)
+
+        assertEquals(1, platform.loads.size)
+    }
+
+    @Test
+    fun `an icon that is not there is an error and not a blank`() = runTest {
+        assertTrue(loader.imageLoader.execute(request(personal)) is ErrorResult)
+    }
+
+    @Test
+    fun `the memory cache is bounded by the budget`() = runTest {
+        val cache = checkNotNull(loader.imageLoader.memoryCache)
+        assertEquals(iconMemoryCacheBytes(memoryClassMb = 1, iconSizePx = 48), cache.maxSize)
+    }
+
+    @Test
+    fun `the cache never grows past its budget however many icons are shown`() = runTest {
+        val cache = checkNotNull(loader.imageLoader.memoryCache)
+        repeat(1000) { index ->
+            val id = AppEntryId("com.example.app$index", "Main", 0)
+            platform.icons[id] = { ColorDrawable(Color.RED) }
+            loader.imageLoader.execute(request(id))
+        }
+        assertTrue(cache.size <= cache.maxSize)
+    }
+
+    @Test
+    fun `invalidating a profile drops its icons and leaves the others`() = runTest {
+        listOf(personal, work).forEach { platform.icons[it] = { ColorDrawable(Color.RED) } }
+        listOf(personal, work).forEach { loader.imageLoader.execute(request(it)) }
+        platform.loads.clear()
+
+        loader.invalidateProfile(profileSerial = 10)
+        listOf(personal, work).forEach { loader.imageLoader.execute(request(it)) }
+
+        assertEquals(listOf(work), platform.loads)
+    }
+
+    @Test
+    fun `invalidating a package drops its icons in every profile`() = runTest {
+        listOf(personal, work).forEach { platform.icons[it] = { ColorDrawable(Color.RED) } }
+        listOf(personal, work).forEach { loader.imageLoader.execute(request(it)) }
+        platform.loads.clear()
+
+        loader.invalidatePackage("com.example.mail")
+        listOf(personal, work).forEach { loader.imageLoader.execute(request(it)) }
+
+        assertEquals(listOf(personal, work), platform.loads)
+    }
+
+    @Test
+    fun `the monochrome style is a separate cache entry from the colour one`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+        loader.imageLoader.execute(request(personal))
+        loader.imageLoader.execute(
+            ImageRequest.Builder(context).data(personal).size(Size(48, 48)).iconStyle(IconStyle.Monochrome).build(),
+        )
+        assertEquals(2, platform.loads.size)
+    }
+
+    @Test
+    fun `the kind and the badge come from the pipeline`() = runTest {
+        platform.icons[work] = { ColorDrawable(Color.RED) }
+        platform.badgedProfiles += 10
+        assertEquals(AppIconKind.Legacy, loader.kindOf(work))
+        assertEquals(24, loader.profileBadge(10)?.width)
+        assertEquals(null, loader.profileBadge(0))
+    }
+}

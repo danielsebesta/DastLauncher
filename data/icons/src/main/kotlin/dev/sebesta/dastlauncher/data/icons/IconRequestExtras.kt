@@ -1,0 +1,24 @@
+package dev.sebesta.dastlauncher.data.icons
+
+import coil3.Extras
+import coil3.getExtra
+import coil3.request.ImageRequest
+import coil3.request.Options
+import coil3.size.pxOrElse
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+
+internal val maskKey = Extras.Key(default = IconMask.None)
+internal val styleKey = Extras.Key(default = IconStyle.Colour)
+
+/** Sets how adaptive layers are cut. The default is [IconMask.None]: the design system clips the icon itself. */
+fun ImageRequest.Builder.iconMask(mask: IconMask): ImageRequest.Builder = apply { extras[maskKey] = mask }
+
+/** Sets which picture of the app to load. The default is [IconStyle.Colour]. */
+fun ImageRequest.Builder.iconStyle(style: IconStyle): ImageRequest.Builder = apply { extras[styleKey] = style }
+
+internal fun Options.toIconRequest(id: AppEntryId, defaultSizePx: Int): IconRequest = IconRequest(
+    id = id,
+    mask = getExtra(maskKey),
+    style = getExtra(styleKey),
+    sizePx = size.width.pxOrElse { defaultSizePx }.coerceIn(1, IconRequest.MAX_SIZE_PX),
+)

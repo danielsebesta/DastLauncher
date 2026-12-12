@@ -27,6 +27,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
+    implementation(project(":data:icons"))
     implementation(project(":feature:home"))
 
     implementation(libs.androidx.activity.compose)

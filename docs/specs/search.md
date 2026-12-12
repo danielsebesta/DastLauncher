@@ -12,7 +12,7 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 
 ### 2.1 Opening, closing and empty text
 
-1. Search opens from: the home gesture bound to "Open search" (default swipe up on home; the gestures spec owns the binding); the search button in the glance header; a hardware keyboard, where any printable key pressed on home opens search with that character typed and the Search key or Ctrl+F opens it empty; and the "Search" accessibility action on home.
+1. Search opens from: the home gesture bound to "Open search" (default swipe up on home; the gestures spec owns the binding); Home pressed while home on a settled home (the gestures spec's "Home pressed while home" binding, default Open search); the search button in the glance header; a hardware keyboard, where any printable key pressed on home opens search with that character typed and the Search key or Ctrl+F opens it empty; and the "Search" accessibility action on home.
 2. On opening, the field has focus, the on-screen keyboard is requested (setting) and the empty-text view shows. Keys pressed during the opening transition are not lost.
 3. The field sits at the bottom of the screen, directly above the keyboard (setting: top). Results start next to the field with the best first and grow away from it. A row of action chips sits between the field and the results; a row of filter chips sits at the far end of the results.
 4. Search closes on: Back (the system hides the keyboard first; the next Back closes search); the back arrow in the field; Esc when the field is empty (Esc with text clears the text); a swipe down that starts on the field, or on results already scrolled to their start; the Home button or gesture; and opening a result. Predictive back shows home behind the search surface.
@@ -180,7 +180,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 55. **Phone number**: the text contains only digits, spaces, hyphens, brackets and an optional leading "+", with 3 to 15 digits. With 7 or more digits, or a leading "+", it is a phone number and never a calculation ("777-123-456"). With fewer digits it is a calculation if it contains an operator ("100-50") and a phone number otherwise ("112"). Chips: Call (opens the dialler, never dials), Message, Add contact.
 56. **Email address**: one token of the form name@domain, the domain as in rule 57. Chips: Email, Add contact.
 57. **URL**: the text starts with `http://` or `https://`; or it is one token without spaces made of labels joined by dots, the last label 2 to 24 letters, with an optional path. Without a scheme, `https://` is added. Chip: Open. For every kind, the first chip listed is its primary action, the one rule 29(e) refers to.
-58. Web chips show for any non-empty text: one per enabled engine in the user's order, the default first. Opening one puts the text, percent-encoded, into the engine's address and hands it to the browser. The engine "System web search" hands the text to the system's web-search action instead.
+58. Web chips show for any non-empty text: one per enabled engine in the user's order, the default first. Opening one puts the text, percent-encoded, into the engine's address and hands it to the browser. The engine "System web search" hands the text to the system's web-search action instead. Search stays inside the phone: DastLauncher never fetches or shows an engine's results or suggestions, so the field offers no web suggestions as you type, only the chips.
 59. Engines shipped: DuckDuckGo (enabled, default), Startpage, Brave Search, Google, Bing, Seznam, and System web search. The user can enable, disable, reorder, pick the default, and add a custom engine: a name and an http or https address that contains the placeholder exactly once.
 
 ### 2.11 Profiles
@@ -193,7 +193,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 
 ### 2.12 Privacy
 
-65. The app has no `INTERNET` permission. Typed text leaves DastLauncher only when the user opens a web chip, a typed-value chip or a result, and then it goes to the app that handles it.
+65. The app has no `INTERNET` permission (maintainer decision, 2026-12-12: the ban stays). Typed text leaves DastLauncher only when the user opens a web chip, a typed-value chip or a result, and then it goes to the app that handles it.
 66. No history of typed text exists. The only copy is the one rule 5 keeps in memory for 30 seconds. Typed text is never written to a log.
 67. The only stored trace of searching is the usage record of items the user opened: an item key, a score and a last-used time. "Clear search usage" in settings deletes all of it. Setting "Ranking adapts" to Off stops recording and deletes it.
 68. Contact and calendar data read for matching live in memory only, and are dropped when the permission is revoked, the source is turned off or the process ends.
@@ -307,7 +307,7 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-Online sources (Wikipedia, places, website previews, currency rates); typo tolerance; learning which result was chosen for a given text; stored search history; tags; custom intents and in-app search; matching words in a different order ("maps google"); pinyin initials and Japanese readings; work-profile contacts and events; Private Space shortcuts; direct calling; searching documents by name or any file by content; alarms, timers and events from a typed time or date; number bases; compound quantities ("5 ft 10 in"); expressions inside a conversion; UK imperial volumes; voice search; search as an overlay above other apps.
+Online sources and in-app web suggestions (Wikipedia, places, website previews, currency rates, suggestions from a search engine) because the app has no network; typo tolerance; learning which result was chosen for a given text; stored search history; tags; custom intents and in-app search; matching words in a different order ("maps google"); pinyin initials and Japanese readings; work-profile contacts and events; Private Space shortcuts; direct calling; searching documents by name or any file by content; alarms, timers and events from a typed time or date; number bases; compound quantities ("5 ft 10 in"); expressions inside a conversion; UK imperial volumes; voice search; search as an overlay above other apps.
 
 ## 10. Open questions
 

@@ -139,10 +139,10 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 50. While locked, only the header row shows. No private app's name, icon, count, rail letter or search result exists anywhere.
 51. Unlock asks the system to turn the profile on, and the system shows its own authentication. Once the profile is available, its apps appear under the header, sorted by the same rules, and the list scrolls to the section.
 52. While unlocked, the header also offers "Install apps" (the system's app-store chooser for the private profile) and, on Android 16+, "Settings" (the system's private space settings). The section can be collapsed to its header and expanded again, and it opens expanded after each unlock.
-53. Locking happens through the Lock button, or when the system locks the space (for example on screen-off, if the user set that). **Guarantee:** within 1 s of the system broadcast, every private entry, label, icon, shortcut, search result and open app sheet is gone from the screen and from memory.
+53. Locking happens through the Lock button, or when the system locks the space (for example on screen-off, if the user set that). **Guarantee:** within 1 s of the system broadcast, every private entry, label, icon, shortcut, search result, open app sheet and open row popup is gone from the screen and from memory.
 54. Hide when locked: on Android 16+, DastLauncher follows the system setting. On Android 15 it offers its own setting, off by default. While the space is hidden and locked, even the header is absent.
 55. On Android 15+, searching "private space" (or the Czech "soukromý prostor") always returns a "Private space" result, whether or not a space exists. Tapping it unlocks the space if one exists; otherwise it opens system settings, where the user can set one up.
-56. Nothing about private apps is written to disk, cached on disk, logged, exported or backed up. That rules out label cache rows, the icon disk cache, usage counts, "New" tag state, favourites, folders, renames, visibility and custom icons. A private app's app sheet therefore offers only shortcuts, App info and Uninstall.
+56. Nothing about private apps is written to disk, cached on disk, logged, exported or backed up. That rules out label cache rows, the icon disk cache, usage counts, "New" tag state, favourites, folders, renames, visibility and custom icons. A private app's app sheet therefore offers only shortcuts, App info and Uninstall, and its row popup only notifications and shortcuts.
 57. Private apps appear in search only while the space is unlocked, marked with the private badge.
 
 ### Uninstall and app info
@@ -179,7 +179,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 - Section headers are headings, so heading navigation moves letter by letter without the rail. "#" is read as "Numbers and symbols", and "Ch" is read as the letter name.
 - Every row exposes custom actions: Open, App options and, for a paused work app, "Turn on work apps". These cover Switch Access as well.
 - When the focused row disappears, focus moves to the next row. Adding or removing entries makes no announcement.
-- At 200 % font scale, tags wrap below the label and no text is cut off. With reduced motion, entries appear and disappear without animation. RTL: rows mirror, and section labels of RTL scripts display in their own direction. Keyboard: arrow keys move between rows, Enter opens, and the context-menu key or Shift+F10 opens the app sheet.
+- At 200 % font scale, tags wrap below the label and no text is cut off. With reduced motion, entries appear and disappear without animation. RTL: rows mirror, and section labels of RTL scripts display in their own direction. Keyboard: arrow keys move between rows, Enter opens, and the context-menu key or Shift+F10 opens the app sheet (Shift+Enter opens the row popup).
 
 ## 6. Platform notes
 

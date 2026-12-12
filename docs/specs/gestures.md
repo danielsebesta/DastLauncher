@@ -8,36 +8,36 @@ Home answers a small, fixed set of gestures, and the user decides what most of t
 
 ## 2. Behaviour
 
-Words used in this spec: a **binding** is the action assigned to a gesture. **Home at rest** is home with no sheet, dialog, search, open app list, widget page or settings on top of it. **Empty space** is any point of home at rest that no interactive element covers: not a row, a glance header control, a widget or the rail's touch strip. **Toward the thumb side** is physical: with Right it means toward the right edge, with Left toward the left ([customisation.md](customisation.md) section 2.8). The **home gesture arbiter** is the touch-ownership state machine in [home-and-rail.md](home-and-rail.md). A gesture in this spec is recognised only for a touch the arbiter has given to home gestures.
+Words used in this spec: a **binding** is the action assigned to a gesture. **Home at rest** is home with no sheet, popup, dialog, search, widget page or settings on top of it and the column scrolled to its start. **Empty space** is any point of home at rest that no interactive element covers: not a row, a glance header control, a widget or the rail's touch strip. In the one-column home that is the bare wallpaper of the header zone; the column has no gaps. **Toward the thumb side** is physical: with Right it means toward the right edge, with Left toward the left ([customisation.md](customisation.md) section 2.8). The **home gesture arbiter** is the touch-ownership state machine in [home-and-rail.md](home-and-rail.md). A gesture in this spec is recognised only for a touch the arbiter has given to home gestures.
 
 ### 2.1 The map
 
 | Gesture | Where it counts | Default | Configurable | Non-gesture route |
 |---|---|---|---|---|
-| Swipe up | Home at rest | Open search | Yes | Search button in the glance header; "Search" accessibility action; typing on a hardware keyboard |
-| Swipe down | Home at rest | Notification shade | Yes | The system's own swipe from the top edge; "Notifications" accessibility action; home menu entry |
+| Swipe up | Empty space in the header zone of home at rest | Open search | Yes | Search button in the glance header; "Search" accessibility action; typing on a hardware keyboard |
+| Swipe down | Home at rest, anywhere the column cannot scroll down | Notification shade | Yes | The system's own swipe from the top edge; "Notifications" accessibility action; home menu entry |
 | Double-tap | Empty space on home at rest | Nothing | Yes | Per action (section 2.8) |
 | Long-press | Empty space on home at rest | Open home menu | Yes | "Home menu" accessibility action; context-menu key; the "Home menu" row at the end of the app list |
-| Row swipe toward the thumb side | An app or pinned-shortcut row on home, a folder member row, an app list row | Open app sheet | Yes | Long-press on the row; "App options" accessibility action ([app-popup.md](app-popup.md) rule 1) |
+| Row swipe toward the thumb side | An app or pinned-shortcut row on home, a folder member row, an app list row | Open row popup (a pinned shortcut row opens its Shortcut sheet, a folder row its Folder sheet) | Yes | "Notifications and shortcuts" accessibility action; long-press on the row for the App sheet ([app-popup.md](app-popup.md) rule 53) |
 | Row swipe toward the other side | The same rows | Nothing | Yes | As above |
-| Home pressed while already home | The Home button or gesture | Nothing | Yes | Per action |
+| Home pressed while already home | The Home button or gesture, when home is settled (rule 13) | Open search | Yes | Per action |
 | Back | The Back button or gesture | Close the top layer | No | Not needed |
 | Swipe toward the non-thumb side on empty space | Home at rest, when the widget page is on | Show the widget page | No, set by the Widget page switch ([widgets.md](widgets.md)) | Home menu "Widgets"; "Widgets" accessibility action |
 | Tap a row | Any app row | Launch | No | Not a gesture |
-| Long-press a row | Any app, folder or pinned-shortcut row | Open its sheet | No | "App options", "Open folder" and "Shortcut options" accessibility actions |
+| Long-press a row | Any app, folder or pinned-shortcut row | Open its sheet: the App sheet, Folder sheet or Shortcut sheet | No | "App options", "Open folder" and "Shortcut options" accessibility actions |
 | Touch on the rail strip | The rail's strip on the thumb edge | Select a letter and open the list | No | "Open app list" accessibility action ([home-and-rail.md](home-and-rail.md)) |
 
-1. Gestures outside home at rest are not bound by this spec. The app list, search, the widget page, sheets and settings have their own touch rules. In the app list only the two row swipes apply.
+1. Gestures outside home at rest are not bound by this spec. The app list, search, the widget page, sheets and settings have their own touch rules. While the column is scrolled away from its start only the two row swipes apply: a vertical swipe there scrolls.
 2. Two bindings may use the same action. A binding may be Nothing. Setting every binding to Nothing is allowed and never hides search or settings (section 2.10).
-3. **Choice:** seven bindings, no more. Reason: swipe up, swipe down, double-tap and long-press are what the plan names, the two row swipes were already specified in [app-popup.md](app-popup.md), and Home-while-home is a gesture other launchers offer that costs one extra row in settings. Swipes sideways on empty space stay the widget page's, so a binding cannot take them away.
+3. **Choice:** seven bindings, no more. Reason: swipe up, swipe down, double-tap and long-press are what the plan names, the two row swipes were already specified in [app-popup.md](app-popup.md), and Home-while-home is a gesture other launchers offer that costs one extra row in settings. Its default is Open search, as in Niagara (decided by the maintainer, 2026-12-12); rule 13 and section 2.12 say how accidents are held back. Swipes sideways on empty space stay the widget page's, so a binding cannot take them away.
 
 ### 2.2 Recognising a gesture
 
 4. All distances are in dp and all times are the platform's, so they scale with screen density and the user's system settings.
 5. **Vertical swipe.** After the touch passes the touch slop, the gesture is vertical when the vertical travel is more than twice the horizontal travel. It counts when, on release, the finger has travelled at least 72 dp in the swipe's direction, or at least 24 dp at a release speed of 1000 dp/s or more. A light haptic fires the moment the 72 dp mark is crossed. Moving back under the mark before release cancels the swipe with no action. The action runs on release, never mid-gesture.
-6. **A swipe never starts as a scroll.** A vertical swipe is recognised only when, at touch-down, the content under the finger cannot scroll in that direction (a favourites list that fits the screen, or one already at its end). If it can scroll, the touch scrolls and no binding runs, even if the list hits its end during the touch. The user lifts and swipes again.
+6. **A swipe never starts as a scroll.** A vertical swipe is recognised only when, at touch-down, the content under the finger cannot scroll in that direction. The home column ends in the whole app list, so it can always scroll up, and a swipe up on a row or in the column scrolls it; the swipe up binding starts on empty space in the header zone. At rest the column cannot scroll down, so a swipe down on a row, in the column or in the header zone is recognised. If the content can scroll, the touch scrolls and no binding runs, even if the list hits its end during the touch. The user lifts and swipes again.
 7. **A swipe does not count** when it starts in the rail's strip, in a widget that can use the drag ([widgets.md](widgets.md) rule 7), or in a region the system keeps for its own gestures (section 2.11).
-8. **Row swipe.** The numbers and the direction are [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46: horizontal when the horizontal travel exceeds 1.5 times the vertical, the row follows 1:1 toward the thumb edge, and it counts when armed at 72 dp with one tick at the arm and a spring back below it. This spec binds an action to each direction. Toward the thumb edge the binding is the one this spec's settings screen names ("Open app sheet" by default, [app-popup.md](app-popup.md)); toward the middle of the screen the widget-page binding applies when it is on ([home-and-rail.md](home-and-rail.md) decides how the page drag starts from a row) and nothing happens when it is off. A row swipe toward a side whose binding is Nothing is not claimed by the row: it falls to the home surface.
+8. **Row swipe.** The numbers and the direction are [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46: horizontal when the horizontal travel exceeds 1.5 times the vertical, the row follows 1:1 toward the thumb edge, and it counts when armed at 72 dp with one tick at the arm and a spring back below it. This spec binds an action to each direction. Toward the thumb edge the binding is the one this spec's settings screen names ("Open row popup" by default, [app-popup.md](app-popup.md) rule 53); toward the middle of the screen the widget-page binding applies when it is on ([home-and-rail.md](home-and-rail.md) decides how the page drag starts from a row) and nothing happens when it is off. A row swipe toward a side whose binding is Nothing is not claimed by the row: it falls to the home surface.
 9. **Double-tap.** Two taps on empty space count when each moves less than the touch slop and ends before the long-press time, the second starts within the system double-tap time of the first ending, and lands within the system double-tap slop of the first. A single tap on empty space has no action, so nothing waits for a second tap and no tap is delayed.
 10. **Long-press.** A press on empty space that stays within the touch slop for the system long-press time fires with one long-press haptic while the finger is still down. Lifting afterwards does nothing more.
 11. **Cancel.** If the system cancels the touch (it took over for a system gesture), no binding runs.
@@ -47,11 +47,11 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 
 13. When Home is pressed, DastLauncher reacts to the first rule that applies:
     1. Settings or onboarding is open: return to home at rest and close them ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 14).
-    2. A sheet, dialog, search, the app list or the widget page is open: close all of them and return to home at rest. No binding runs.
-    3. Home is at rest and DastLauncher was already in front before the press: bring the favourites to their resting position, then run the "Home pressed while home" binding.
-    4. DastLauncher was not in front (the user comes back from another app or from recents): show home at rest. No binding runs.
-14. A second press within 500 ms of a binding running is ignored, so a double press cannot run an action twice.
-15. **Back** is not configurable. It closes the topmost layer: a dialog or sheet, then search, then the open app list or widget page. On home at rest it does nothing. The home root registers no back callback, as [PLAN.md](../PLAN.md) section 4 sets; only overlays do. Predictive back shows home behind a closing overlay.
+    2. A sheet, popup, dialog, search or the widget page is open, or the column is scrolled away from its start: close them and bring the column to its start (home at rest). No binding runs.
+    3. Home is at rest, DastLauncher was already in front before the press and home is **settled**: run the "Home pressed while home" binding. Home is settled when none of these happened in the last 1500 ms: DastLauncher came to the front; a sheet, popup, dialog or search closed, or the column returned to its start; a touch on home ended (a tap, a scroll, a swipe); an earlier Home press, whatever it did.
+    4. DastLauncher was not in front (the user comes back from another app or from recents), or home is not settled: show home at rest. No binding runs.
+14. After any Home press the settled test of rule 13 starts again, so a double press, or a Home press right after coming back from an app, never runs the binding, and a binding cannot run twice in a row. The user who presses Home to get home therefore never opens search by accident; only a deliberate second press on a home that has sat still does.
+15. **Back** is not configurable. It closes the topmost layer: a dialog, sheet or popup, then search, then the widget page, then a column scrolled away from its start returns to the start. On home at rest it does nothing. The home root registers no back callback, as [PLAN.md](../PLAN.md) section 4 sets; only overlays do. Predictive back shows home behind a closing overlay.
 16. **Choice:** Back is not bindable. Reason: Back on a home screen has a fixed meaning in every launcher the user has used, and a binding on it would make a stray Back press run an action.
 
 ### 2.4 The home menu
@@ -78,7 +78,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 | Open settings | Opens DastLauncher's settings at their root | None |
 | Open an app | Launches a chosen personal or work app | The app installed and not paused |
 
-22. The two row swipes take only: Nothing, Open app sheet and Open app info. The system's app details page opens for the row's profile, as [app-index-and-profiles.md](app-index-and-profiles.md) rule 58 sets.
+22. The two row swipes take only: Nothing, Open row popup, Open app sheet and Open app info. The system's app details page opens for the row's profile, as [app-index-and-profiles.md](app-index-and-profiles.md) rule 58 sets.
 23. "Open an app" opens the app picker. Private Space apps are not offered, because nothing about them is stored ([app-index-and-profiles.md](app-index-and-profiles.md) rule 56). The binding is stored as package, activity and profile kind.
 24. **Choice:** no recents, power menu or screenshot actions in 1.0. Reason: each needs the accessibility service to do more than the single, narrow job the plan describes for it, and the disclosure and Play review get harder with each.
 25. **Choice:** the notification shade and quick settings do not use the accessibility service. Reason: the service is optional, off by default and used only for locking ([PLAN.md](../PLAN.md) section 10). A new phone must not need it for the default swipe down.
@@ -113,7 +113,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 | Lock screen | The phone's power button; the item in the home menu; the "Lock screen" accessibility action |
 | Open settings | The row at the end of the app list; "Settings" in the home menu; search; the entry in other launchers |
 | Open an app | The app's own row, the app list or search; the item in the home menu |
-| Open app sheet, Open app info | "App options" and the sheet's "App info" button |
+| Open row popup, Open app sheet, Open app info | "Notifications and shortcuts", "App options" and the sheet's "App info" button |
 
 37. The home surface exposes one accessibility action for each action that is currently bound to a gesture, plus the fixed ones (Search, Open app list, Home menu, Settings, and Widgets when the page is on). They carry the action's name, not the gesture's, so they stay right when a binding changes.
 38. **With TalkBack on**, touch exploration changes what a one-finger swipe does, so the swipes in section 2.1 are not the way in. The accessibility actions and the home menu are. DastLauncher does not try to detect TalkBack and turn gestures off.
@@ -138,7 +138,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 | Open an app | Anything else the system refuses | "Android didn't open {App}." | None |
 | Open app info | The system refuses | "Android didn't open the app's details." | None |
 
-42. Open search, Open app list, Open home menu, Open settings, Open app sheet and Nothing cannot fail for these reasons and have no entry.
+42. Open search, Open app list, Open home menu, Open settings, Open row popup, Open app sheet and Nothing cannot fail for these reasons and have no entry.
 43. **Repeats.** The sheet appears the first time a given gesture fails for a given reason in the life of the process. Every repeat shows a snackbar instead, "{Action} didn't work", with the action "Details", which opens the sheet. A fixed cause clears the memory for that pair. This keeps a modal sheet from covering home on every swipe.
 44. Dismissing the sheet changes nothing. It is read-only except for its buttons.
 
@@ -172,6 +172,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 | Shade through a permission, lock through the service | One service for everything | The service stays optional and narrow |
 | Failure sheet first, snackbar on repeat | A toast, or a silent miss | The user learns why; no modal on every swipe |
 | Search is the only invariant on bindings | A guard screen when "everything is hidden" | Settings have four routes bindings cannot touch; one invariant is simple to test |
+| Home pressed while home opens search, but only on a settled home | Doing nothing (the earlier default), or opening search on every second press | Follows Niagara (decided 2026-12-12). The risk is an accidental search when the user presses Home out of habit, for example twice to go home. The settle rule of rule 13 holds the binding back for 1500 ms after resuming, closing anything, touching home or pressing Home, and the binding can be set to Nothing. Search opened this way closes with Back or Home and leaves home as it was |
 | Back not bindable | Back as an action | A stray press must not run an action |
 | No sensitivity setting | A distance slider | Thresholds follow system settings; revisit after real use |
 
@@ -200,8 +201,8 @@ All rows are in Settings > Gestures. Defaults here win over [settings-backup-onb
 | Swipe down on home | List picker | Notification shade |
 | Double-tap on empty space | List picker | Nothing |
 | Long-press on empty space | List picker | Open home menu |
-| Home pressed while home (new) | List picker | Nothing |
-| Row swipe toward the thumb side | List picker: Nothing, Open app sheet, Open app info | Open app sheet |
+| Home pressed while home (new) | List picker | Open search |
+| Row swipe toward the thumb side | List picker: Nothing, Open row popup, Open app sheet, Open app info | Open row popup |
 | Row swipe toward the other side | List picker: same | Nothing |
 | Lock screen service | Status row with a button | Off |
 
@@ -246,22 +247,22 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
 ## 7. Data
 
 - **DataStore (settings):** the seven bindings as stable action names. "Open an app" adds package, activity and profile kind (personal or work, never a user serial). The lock service's enabled state is not stored; it is read from the system on every resume.
-- **Memory only:** which (gesture, reason) pairs have already shown the failure sheet in this process; the service's connection state; the 500 ms Home debounce.
+- **Memory only:** which (gesture, reason) pairs have already shown the failure sheet in this process; the service's connection state; the time of the last event that unsettles home (rule 13).
 - **Backup export:** the seven bindings by stable names, with an app target as package, activity and profile kind. Not exported: the service state, any permission state, any sheet memory. An unknown action name falls back to the gesture's default and is listed in the report.
 - Nothing about a Private Space app is stored or exported.
 
 ## 8. Acceptance criteria
 
-1. On a fresh install, swipe up on empty space opens search, swipe down asks the system for the notification shade, double-tap does nothing, long-press opens the home menu, a row swipe toward the thumb side opens the App sheet and the other direction pages the widget page (when on) or does nothing.
+1. On a fresh install, swipe up on empty space in the header zone opens search, Home pressed on a settled home opens search, swipe down asks the system for the notification shade, double-tap does nothing, long-press opens the home menu, a row swipe toward the thumb side opens the Row popup and the other direction pages the widget page (when on) or does nothing.
 2. A gesture test with Left selected makes "toward the thumb side" mean leftward; with a right-to-left locale and Right selected it still means rightward.
 3. A swipe of 71 dp does nothing; 73 dp runs the binding on release; a 30 dp swipe released at 1100 dp/s runs it; a swipe that crosses the mark and returns before release does nothing.
 4. A favourites list longer than the screen: a touch that begins scrolling and reaches the end does not run swipe up; a fresh touch at the end runs it.
 5. A swipe that starts in the bottom system region, in the status-bar region or in the rail's strip runs no binding (fake insets).
-6. A row swipe of 55 dp springs back; 57 dp runs the binding; a row swipe toward a side bound to Nothing pages the widget page when on and does nothing when off.
+6. A row swipe of 70 dp springs back; 74 dp runs the binding; a row swipe toward a side bound to Nothing pages the widget page when on and does nothing when off.
 7. Double-tap on empty space runs its binding; a double-tap whose second tap is late, far away or on a row does not; a single tap on empty space has no effect and no delay (the touch is not held for a second tap).
 8. Long-press on empty space fires once while the finger is down; movement past the touch slop cancels it.
-9. Home pressed with settings open returns to home at rest; with a sheet, search or the app list open it closes them all and runs no binding; with home at rest and DastLauncher in front it runs the binding and resets the favourites position; from another app it shows home and runs nothing; two presses within 500 ms run the binding once.
-10. Back closes a sheet, then search, then the app list; on home at rest it does nothing; it never runs a binding.
+9. Home pressed with settings open returns to home at rest; with a sheet, popup, search or the widget page open, or the column scrolled away from its start, it closes them or scrolls back and runs no binding; with home at rest, DastLauncher in front and no event of rule 13 in the last 1500 ms it runs the binding (opens search by default); from another app it shows home and runs nothing; a second press within 1500 ms of any earlier press, of resuming, of closing a sheet or of lifting a finger on home runs nothing.
+10. Back closes a sheet or popup, then search, then the widget page, then returns a scrolled column to its start; on home at rest it does nothing; it never runs a binding.
 11. The home menu lists, in order, Search, App list, Widgets (when on), Add widget, Edit favourites, Wallpaper, Settings, then each bound action not already listed; binding swipe down to Quick settings and double-tap to Lock screen adds "Quick settings" and "Lock screen".
 12. Every action in section 2.5 has the route named in rule 36, and a test with all gestures disabled in the test harness reaches search, the app list, settings and the home menu with taps only.
 13. Binding Lock screen without the service opens the disclosure sheet; "Not now" keeps the binding; the next use opens the failure sheet with "Turn on". After the service is enabled in the test environment, the binding locks the screen with no sheet.
@@ -286,5 +287,6 @@ Gestures with more than one finger, pinch and edge swipes of DastLauncher's own;
 1. **A visible route to the home menu.** The menu is opened by long-press by default, and every route without a gesture other than accessibility actions and a key needs a visible control. *Recommended:* [home-and-rail.md](home-and-rail.md) puts a "Home menu" row beside "Settings" at the end of the app list. If its owner declines, add a "Home menu" item to the settings search results instead.
 2. **The shade call.** The default swipe down depends on a hidden platform method (section 6). *Recommended:* keep the default, try it on the maintainer's phone (Android 14) and on an Android 17 emulator in M3, and change the default to Nothing, with a line in the welcome screen, only if it is blocked on either.
 3. **The exclusion cap.** [PLAN.md](../PLAN.md) section 5 describes a cap on shielding the edge, while the platform reference exempts the home activity. *Recommended:* keep the rail within 200 dp until the exemption is measured on both test devices, then update the plan.
-4. **Home pressed while home.** Rule 13 depends on how the system delivers the press. *Recommended:* keep the rule and try recents, gesture and three-button navigation in M3. If the system gives no reliable signal, the binding row is removed from 1.0 rather than made unreliable.
+4. **Home pressed while home.** Rule 13 depends on how the system delivers the press, and the 1500 ms settle time is a guess. *Recommended:* keep the rule and try recents, gesture and three-button navigation in M3, and tune the settle time after the maintainer has used it for a week. If the system gives no reliable signal, the binding row is removed from 1.0 and Open search stays reachable by the swipe in the header zone, the glance button and the keyboard.
 5. **Swipe sensitivity.** Grace offers a sensitivity setting. *Recommended:* no setting in 1.0, since the thresholds follow the system; add one only if the maintainer's week of use shows swipes missing or firing by mistake.
+6. **Swipe up in a one-column home.** The column holds the whole app list, so it can always scroll up, and rule 6 lets a swipe up that starts on a row or in the column scroll it. The swipe up that opens search therefore starts on empty space in the header zone, which is far from the thumb on a tall phone. *Recommended:* ship that, since Home pressed while home, the glance search button and the hardware keyboard are the thumb-reach routes, and decide after the maintainer's week whether a long swipe from the column at rest should also count.

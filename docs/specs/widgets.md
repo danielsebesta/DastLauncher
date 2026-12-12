@@ -4,7 +4,7 @@ Functional spec for milestone M6. It follows the template and vocabulary in [REA
 
 ## 1. Purpose
 
-The user hosts real Android app widgets on a list-first, one-handed launcher that has no 2D desktop grid. Widgets live inline on Home, in a dedicated scrollable Widget page, stacked horizontally, or inside an App sheet, resize cleanly in height, adopt system rounded corners on Android 12+, survive process death and backup restores by persisting providers rather than device-local widget IDs, and isolate provider crashes or removals.
+The user hosts real Android app widgets on a list-first, one-handed launcher that has no 2D desktop grid. Widgets live inline on Home, in a dedicated scrollable Widget page, stacked horizontally, or inside a Row popup, resize cleanly in height, adopt system rounded corners on Android 12+, survive process death and backup restores by persisting providers rather than device-local widget IDs, and isolate provider crashes or removals.
 
 ## 2. Behaviour
 
@@ -12,14 +12,14 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 
 1. DastLauncher uses **one `AppWidgetHost`** instance (with one fixed host ID) across every surface. There is no 2D cell grid and no multi-page home desktop.
 2. Widgets live in three places:
-   - **Home inline slot** (optional, setting On by default): sits between the Glance header (or Media card when present) and Favourites on compact/medium windows, or inside the supporting pane on expanded windows (`>= 840 dp`). Holds at most **one** widget or **one** widget stack on compact/medium windows so Favourites always stay within lower-screen thumb reach. Leaves a horizontal margin clear of the Rail's touch strip (`niagara.md` §8).
+   - **Home inline slot** (optional, setting On by default): is the first item of the home column, under the Glance header and above the Media card when present and the Favourites, on compact/medium windows, or inside the supporting pane on expanded windows (`>= 840 dp`). Holds at most **one** widget or **one** widget stack on compact/medium windows so Favourites always stay within lower-screen thumb reach. Leaves a horizontal margin clear of the Rail's touch strip (`niagara.md` §8).
    - **Widget page** (optional, setting On by default): a dedicated single-column vertical scrolling list of widgets and widget stacks, reached by swiping toward the non-thumb side on Home (or via Home menu `"Widgets"`, or an accessibility action). On expanded windows (`>= 840 dp`), the supporting pane displays Glance and the Widget page list together without needing a swipe, staying wholly on one side of any hinge (`PLAN.md` §4).
-   - **App sheet** (at most **one** widget per app): added via the App sheet's `"Add widget"` action (filtered to that app's providers). Renders at the top of that App sheet above notifications and shortcuts, capped at 40 % of window height.
+   - **Row popup** (at most **one** widget per app): added via the App sheet's `"Add widget"` action (filtered to that app's providers). Renders in that app's Row popup, the popup that grows out of the row on a row swipe ([app-popup.md](app-popup.md) rule 55), above notifications and shortcuts, capped at 30 % of window height.
 3. Every hosted widget fills the column width (minus standard horizontal padding and, on Home inline, the Rail's touch strip exclusion margin). Height is explicit in dp and user-resizable.
 
 ### 2.2 Widget stacks
 
-4. Widget stacks are supported in the **Home inline slot** and as items on the **Widget page**. A stack holds **2 to 4** widgets (max 4). App sheet widgets do not stack.
+4. Widget stacks are supported in the **Home inline slot** and as items on the **Widget page**. A stack holds **2 to 4** widgets (max 4). Row popup widgets do not stack.
 5. A stack renders as a horizontal pager (`HorizontalPager`) with small page-indicator dots below the stack while 2 or more pages exist.
 6. **Uniform height:** a stack's height equals the largest member height (or the user's explicit stack height), clamped to viewport bounds, so paging between widgets never shifts Favourites or widgets below it.
 7. **Touch arbitration:** horizontal drags inside a stack page the stack (except drags starting inside the Rail's touch strip, which belong to the Rail). Vertical drags inside a scrollable widget (`ListView` / `GridView` / collection widget) pass to the widget when it can scroll vertically in that direction, and otherwise scroll the Widget page or trigger Home vertical gestures.
@@ -89,13 +89,13 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 ### 2.7 Work profile and Private Space
 
 28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, bound with the work profile's `UserHandle`, and configured via `startAppWidgetConfigureActivityForResult`. While the work profile is **paused** (`UserManager.isQuietModeEnabled`), work widgets stay in place beneath a dimmed `"Work apps paused"` overlay with a `"Turn on"` tap target; touches do not reach the underlying widget. When resumed, views refresh automatically.
-29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, the Widget page, App sheets, and pin requests.
+29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, the Widget page, Row popups, and pin requests.
 
 ## 3. States
 
 | State | What shows | Way out |
 |---|---|---|
-| Home inline empty | Zero height; Favourites keep normal position | Add a widget to Home or accept a pin request |
+| Home inline empty | Zero height; Favourites start at the column's top line | Add a widget to Home or accept a pin request |
 | Widget page empty | `"No widgets yet"` with `"Add widget"` button | Tap `"Add widget"` |
 | Binding permission denied | Snackbar `"Widget wasn't added"`; ID deleted | Try adding again and allow |
 | Configuration pending / interrupted | Persisted pending-config row awaits result; abandoned rows swept on next cold start | Complete or cancel configure activity |
@@ -139,7 +139,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 
 ## 7. Data
 
-- **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `widget_page` / `app_sheet`), optional `hostAppKey` (for App sheet widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
+- **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `widget_page` / `row_popup`), optional `hostAppKey` (for Row popup widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
 - **Memory only:** `AppWidgetHostView` instances, picker preview bitmaps, and transient crash/update status per slot.
 - **Settings (DataStore):** `"Widget page"` and `"Show widgets on Home"` switches.
 - **Backup:** exports `widget_placements` with `providerPackage`, `providerClass`, `profileKind`, `surface`, `hostAppKey`, `stackId`, `stackOrder`, `heightDp`, and `savedLabel`. Never exports `appWidgetId`, `profileSerial`, `isPendingConfig`, or Private Space data. On restore, work widgets map to the current work profile or are skipped if none exists (`settings-backup-onboarding.md` rule 57).

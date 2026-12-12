@@ -17,6 +17,10 @@ Sources a spec may draw on: [the plan](../PLAN.md), the notes in [research/](../
 9. **Out of scope** for 1.0.
 10. **Open questions** for the maintainer, each with a recommended answer.
 
+## Network
+
+DastLauncher declares no `INTERNET` permission (decided by the maintainer, 2026-12-12; [AGENTS.md](../../AGENTS.md) hard rule 2). Every spec holds to it: web search only hands the typed text to the browser, with no in-app web results or suggestions; weather comes only from an installed weather app, and only if a data contract exists; there are no downloadable font or theme catalogues. A spec that seems to need the network says so as out of scope, not as a dependency.
+
 ## Vocabulary
 
 Use these words the same way in every spec.
@@ -25,10 +29,13 @@ Use these words the same way in every spec.
 |---|---|
 | Home | The launcher's single main surface, drawn over the wallpaper |
 | Favourites | The user's chosen apps and folders, shown as rows on home |
-| App list | All launchable apps, sectioned by first letter |
+| Column | The one scrolling surface under the glance header: favourites first, then the app list |
+| Header zone | The top third of home above the column, where the glance header sits and does not scroll |
+| App list | All launchable apps, sectioned by first letter; the part of the column after the favourites |
 | Rail | The alphabet control on the screen edge that opens and scrubs the app list |
 | Glance header | The area at the top of home: clock, date and one changing slot |
-| App sheet | The sheet opened by long-pressing an app: shortcuts, notifications, actions |
+| App sheet | The bottom sheet opened by long-pressing an app: shortcuts and actions (rename, hide, uninstall and more) |
+| Row popup | The popup that grows out of an app's row on a row swipe: its notifications, shortcuts and widget |
 | Preview | The newest notification shown under an app's row |
 | Profile | A personal, work or private user space, as Android defines it |
 | Home role | Being the device's default home app |

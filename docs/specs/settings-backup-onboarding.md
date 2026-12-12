@@ -45,7 +45,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 | Access | Kind | Asked when | Explanation intent | Denied or later revoked |
 |---|---|---|---|---|
 | Home role | Role | Welcome screen; "not home" card; Settings > Home | Become the screen Home opens; unlocks shortcuts, pin requests, profile controls | Rules 5, 10, 11 |
-| Notification access | Special access, restricted | Turning on Previews or media controls; the card in the App sheet's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, App sheet notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
+| Notification access | Special access, restricted | Turning on Previews or media controls; the card in the Row popup's notification area | Show each app's newest notification and control playing media; content stays in memory, is never saved, and cannot leave the phone | Previews, Row popup notifications and media controls hide; row shows "Needs access"; a listener that is granted but disconnected appears under "Needs attention" (notifications spec) |
 | Contacts | Runtime | First query while contact search is on (inline card in the category) | Find people by name or number as you type | Card offers "Grant" or "Turn off contact search" (search spec) |
 | Calendar | Runtime | First query while calendar search is on; turning on the next event in the glance header | Find events and show the next one | Category card; glance slot skips events (glance spec) |
 | Photos, videos, audio | Runtime; one read permission below Android 13 | First query while file search is on | Find your photos, videos and music by name | Category card; partial access on Android 14+ shows "Limited to selected items" with "Allow all" |
@@ -88,7 +88,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Thumb side, language, reset
 
-39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors every home surface: rail, favourites alignment, letter bubble, search results, App sheet actions and widget placement. It changes live and is also offered on the welcome screen.
+39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors every home surface: rail, favourites alignment, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live and is also offered on the welcome screen.
 40. Appearance > Language opens the system's per-app language page on Android 13+, offering English and Czech. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
 41. Backup and reset > "Reset all settings" restores every default in section 4. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Each section's overflow menu offers "Reset this section", with the same Undo.
@@ -247,7 +247,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 14. At 840 dp and wider, settings show two panes; at 600 dp, one.
 15. Unbinding "Open search" from every gesture while the glance search button is off is refused with a dialog; the same holds for icons and labels.
 16. Importing a file with search fully disabled turns the glance search button on and adds a "Needs attention" entry.
-17. Switching to Left mirrors rail, favourites, results and App sheet; screenshot tests cover both sides, in LTR and RTL.
+17. Switching to Left mirrors rail, favourites, results, App sheet and Row popup; screenshot tests cover both sides, in LTR and RTL.
 18. "Reset all settings" restores section 4 defaults, keeps favourites and widgets, and Undo restores the previous values.
 19. A backup exported on one emulator and imported on a fresh one restores settings, favourites, folders, renames, hidden apps and icon choices, and widgets as "Set up" placeholders.
 20. An export never contains a Private Space record, notification text, widget ID or Profile ID, checked by a test with all four present in storage.
@@ -261,7 +261,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ## 9. Out of scope
 
-Encrypted exports, scheduled or automatic exports, merging imports, importing other launchers' backups, an in-app language picker on Android 10–12, settings deep links, a guided gesture tutorial, multiple home layouts, sharing theme files.
+Encrypted exports, scheduled or automatic exports, merging imports, importing other launchers' backups, an in-app language picker on Android 10–12, settings deep links, a guided gesture tutorial, multiple home layouts, sharing theme files, downloadable theme or font catalogues, and anything else that needs a network (the app declares no `INTERNET` permission).
 
 ## 10. Open questions
 

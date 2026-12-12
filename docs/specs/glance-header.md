@@ -10,7 +10,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.1 Layout and typography
 
-1. **Placement:** on compact and medium windows (`< 840 dp`), the Glance header sits at the top of Home, aligned toward the non-rail side (respecting `Thumb side`). On expanded windows (`>= 840 dp`), it sits at the top of the supporting pane opposite Favourites and the Rail (`PLAN.md` §4).
+1. **Placement:** on compact and medium windows (`< 840 dp`), the Glance header sits at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3), aligned toward the non-rail side (respecting `Thumb side`). On expanded windows (`>= 840 dp`), it sits at the top of the supporting pane opposite Favourites and the Rail (`PLAN.md` §4).
 2. **Typography and contrast:** the clock uses Material 3's emphasised display/headline typography roles, which are reserved exclusively for the Glance header (`PLAN.md` §4). Text and icons use `onWallpaper` and `onWallpaperVariant`, backed by an adaptive contrast scrim whenever wallpaper luminance contrast falls below 4.5:1 (or a fixed scrim when the wallpaper reports no colour hints).
 3. **Three lines at rest:**
    - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. Updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
@@ -54,7 +54,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.5 Weather integration (optional, no network)
 
-18. DastLauncher declares no `INTERNET` and no location permission. Weather is **Off by default** and ships only when a verified data-sharing contract with an installed weather app is confirmed (`PLAN.md` §3 M5).
+18. DastLauncher declares no `INTERNET` and no location permission (the ban stays, decided 2026-12-12). Weather is **Off by default** and comes only from an installed weather app, and ships only when a verified data-sharing contract with that app is confirmed (`PLAN.md` §3 M5). DastLauncher never fetches weather itself and draws no forecast of its own: tapping the weather opens the weather app (rule 6).
 19. Supported apps are declared via targeted `<queries>` entries in the manifest: **Breezy Weather** (content provider / Gadgetbridge `ACTION_GENERIC_WEATHER` local broadcast) and any Gadgetbridge-compatible sender confirmed in M1/M5.
 20. When turned On in settings, the user selects an installed compatible app (or sees `"No supported weather app installed"` inline). Enabling requests the provider app's sharing permission only if the provider's contract defines one.
 21. Weather reads: current temperature (formatted in the system/provider unit), condition icon mapped to a local Material vector icon, and `updatedAt` timestamp. Location coordinates are never stored on disk.
@@ -98,7 +98,7 @@ All settings live in **Settings > Home > Glance header** (with quick toggles in 
 
 - **TalkBack:** Clock, Date (or running timer), Weather chip, Adaptive slot, and Search button are separate focus stops in top-to-bottom, start-to-end reading order. When a running timer replaces the Date, its `liveRegion` announces only state changes (`"Timer started"`, `"Timer finished"`), never every second tick; focusing it reads the current remaining time. Each element announces its tap action (`"Double tap to open Clock"`).
 - **Switch Access:** Clock, Date, Adaptive slot, Search button, and the inline permission card's `"Allow"` and `"Turn off"` buttons are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable via Settings > Home without long-pressing.
-- **Large text (200 %):** Clock scales up within a single-line cap (`maxLines = 1`, stepping down display size if needed so digits never wrap across lines). Date, weather, and Adaptive slot wrap cleanly up to 2 lines and push Favourites down rather than clipping or overlapping.
+- **Large text (200 %):** Clock scales up within a single-line cap (`maxLines = 1`, stepping down display size if needed so digits never wrap across lines). Date, weather, and Adaptive slot wrap cleanly up to 2 lines and push the column's top line down rather than clipping or overlapping.
 - **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with zero spring motion.
 - **RTL:** header alignment mirrors (unless overridden by `Thumb side` rules on compact Home), icons and text mirror, and numeric clock/timer strings (`14:30`, `04:12`) keep LTR digit order.
 

@@ -56,7 +56,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 26. "Font" is a list picker that previews each option in its own typeface: **Roboto Flex** (bundled, default), **Atkinson Hyperlegible Next** (bundled, made for legibility) and **System font**.
 27. The font applies to all of DastLauncher's own text: home, sheets, search and settings. Hosted widgets are drawn by their own apps and are not changed. A glyph missing from the chosen font is drawn from the system font, per character, so app names in any script stay readable.
 28. Only the weight axis of a bundled variable font is used. The emphasised styles (the type notes in `docs/design/type-shape-motion.md`) pick heavier weights from the same family. With "System font" the same roles ask the family for those weights and take the nearest the family has.
-29. **Choice:** bundled and system fonts only. There is no "pick a font file" and nothing is downloaded. Reason: the app has no network, a user file can be a broken or unlicensed font that breaks every screen, and each bundled font has its licence recorded in `NOTICE`.
+29. **Choice:** bundled and system fonts only. There is no "pick a font file" and nothing is downloaded: no font catalogue and no theme catalogue either. Reason: the app has no network (the ban stays, decided 2026-12-12), a user file can be a broken or unlicensed font that breaks every screen, and each bundled font has its licence recorded in `NOTICE`.
 30. DastLauncher has no text-size setting. The system font scale is honoured at every size, and so is the system's bold-text option on Android 12 and later. Layouts hold at 200 %.
 31. Changing the font redraws the sample pane and every open screen at once, without recreating the activity.
 
@@ -217,7 +217,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-A theme store, sharing or importing theme files; paid or locked options; imported or downloaded fonts; a text-size slider; analogue clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colours or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; generated monochrome icons; icon sizes or label sizes set apart from density; a free row-height slider; scheme style pickers; sound and haptic themes.
+A theme store or catalogue, whether downloaded or bundled as a feed, sharing or importing theme files; paid or locked options; imported or downloaded fonts; a text-size slider; analogue clocks, clock faces and a clock designer; a theme that follows the wallpaper's brightness or a schedule; per-app colours or themes; wallpaper blur and a wallpaper picker; custom icon shapes and per-app shapes; generated monochrome icons; icon sizes or label sizes set apart from density; a free row-height slider; scheme style pickers; sound and haptic themes.
 
 ## 10. Open questions
 

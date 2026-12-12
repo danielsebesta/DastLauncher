@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- A transparent window over the system wallpaper; Compose draws everything else. -->
+  <style name="Theme.DastLauncher" parent="android:Theme.Material.Wallpaper.NoTitleBar" />
+</resources>

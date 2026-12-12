@@ -46,6 +46,12 @@ sealed interface HomeEvent {
 
     data object PausedPromptDismissed : HomeEvent
 
+    /** "Open anyway" on the usage-breaker pause screen: open the waiting app now. */
+    data object UsageBreakerOpenAnyway : HomeEvent
+
+    /** "Not now" on the usage-breaker pause screen: the waiting app does not open. */
+    data object UsageBreakerNotNow : HomeEvent
+
     /** Home came to the foreground. */
     data object Started : HomeEvent
 

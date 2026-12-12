@@ -22,6 +22,8 @@ dependencies {
     implementation(project(":data:homerole"))
     implementation(project(":data:library"))
     implementation(project(":data:notifications"))
+    implementation(project(":data:usagebreaker"))
+    implementation(project(":feature:usagebreaker"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)

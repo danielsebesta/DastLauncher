@@ -13,11 +13,13 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.HomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
@@ -47,6 +49,7 @@ class HomeViewModel @Inject internal constructor(
     appLauncher: AppLauncher,
     rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
+    usageBreakerRepository: UsageBreakerRepository,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
 
@@ -65,9 +68,13 @@ class HomeViewModel @Inject internal constructor(
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
         launcher = appLauncher,
+        usageBreaker = usageBreakerRepository,
         scope = viewModelScope,
         onUnavailable = { entry -> local.update { it.copy(message = HomeMessage.AppUnavailable(entry.label)) } },
         onPausedAppTapped = { id -> local.update { it.copy(pausedPrompt = id) } },
+        onBreakerPause = { entry, bounds ->
+            local.update { it.copy(breakerPause = PendingBreakerPause(entry, bounds)) }
+        },
     )
 
     val uiState: StateFlow<HomeUiState> = combine(
@@ -115,8 +122,24 @@ class HomeViewModel @Inject internal constructor(
 
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
 
-            else -> onSheetEvent(event)
+            else -> if (!onBreakerEvent(event)) onSheetEvent(event)
         }
+    }
+
+    private fun onBreakerEvent(event: HomeEvent): Boolean = when (event) {
+        HomeEvent.UsageBreakerOpenAnyway -> {
+            homePress.onUnsettled()
+            confirmBreakerPause()
+            true
+        }
+
+        HomeEvent.UsageBreakerNotNow -> {
+            homePress.onUnsettled()
+            local.update { it.copy(breakerPause = null) }
+            true
+        }
+
+        else -> false
     }
 
     /** Foreground, touch and rest changes only feed the Home-press settle (gestures spec rule 13.3). */
@@ -164,9 +187,15 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(optionsFor = null) }
             }
 
-            is HomeEvent.FavouriteChanged -> changeFavourite(event)
+            is HomeEvent.FavouriteChanged -> {
+                local.update { it.copy(optionsFor = null) }
+                viewModelScope.launch { favouritesSource.setFavourite(event.app.id, event.favourite) }
+            }
 
-            is HomeEvent.AppInfoRequested -> openAppInfo(event.app)
+            is HomeEvent.AppInfoRequested -> {
+                local.update { it.copy(optionsFor = null) }
+                launches.openAppInfo(event.app)
+            }
 
             else -> Unit
         }
@@ -202,20 +231,13 @@ class HomeViewModel @Inject internal constructor(
                 index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
             },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
+            breakerPause = local.breakerPause?.let { pending ->
+                index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) }
+            },
             message = local.message,
             restRequests = local.restRequests,
             searchRequests = local.searchRequests,
         )
-    }
-
-    private fun openAppInfo(app: AppEntry) {
-        local.update { it.copy(optionsFor = null) }
-        launches.openAppInfo(app)
-    }
-
-    private fun changeFavourite(event: HomeEvent.FavouriteChanged) {
-        local.update { it.copy(optionsFor = null) }
-        viewModelScope.launch { favouritesSource.setFavourite(event.app.id, event.favourite) }
     }
 
     private fun setWorkPaused(paused: Boolean) {
@@ -226,6 +248,12 @@ class HomeViewModel @Inject internal constructor(
     private fun setPrivateSpaceLocked(locked: Boolean) {
         val space = appIndex.index.value.privateSpace ?: return
         viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
+    }
+
+    private fun confirmBreakerPause() {
+        val pending = local.value.breakerPause ?: return
+        local.update { it.copy(breakerPause = null) }
+        launches.launchNow(pending.entry, pending.bounds)
     }
 
     private fun confirmPausedPrompt() {
@@ -241,6 +269,12 @@ class HomeViewModel @Inject internal constructor(
         val accessGranted: Boolean,
     )
 
+    /** A flagged launch waiting for its pause; [entry] is resolved again when it opens. */
+    private data class PendingBreakerPause(
+        val entry: AppEntry,
+        val bounds: SourceBounds?,
+    )
+
     /**
      * Home pressed while home is showing (gestures spec rule 13): a sheet open or the column scrolled away first
      * returns home to rest and runs no binding; only a settled home at rest runs the binding, which by default
@@ -249,7 +283,8 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun onHomePressed() {
         val state = local.value
-        val overlayOpen = state.optionsFor != null || state.pausedPrompt != null || searchCovered || !columnAtRest
+        val overlayOpen = state.optionsFor != null || state.pausedPrompt != null || state.breakerPause != null ||
+            searchCovered || !columnAtRest
         val situation = when {
             overlayOpen -> HomePressSituation.OverlayOpen
             !inForeground -> HomePressSituation.ReturningFromElsewhere
@@ -268,10 +303,10 @@ class HomeViewModel @Inject internal constructor(
                 }
         }
     }
-
     private data class LocalState(
         val optionsFor: AppEntryId? = null,
         val pausedPrompt: AppEntryId? = null,
+        val breakerPause: PendingBreakerPause? = null,
         val message: HomeMessage? = null,
         /** Rule 5: "Not now" keeps the card away until the next start, not until home is shown again. */
         val notHomeCardDismissed: Boolean = false,

@@ -24,6 +24,8 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.ui.AppOptionsSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
+import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
+import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
 
 @Composable
 fun HomeScreen(
@@ -61,6 +63,19 @@ fun HomeScreen(
                         app = app,
                         onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
                         onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
+                    )
+                }
+                state.breakerPause?.let { pause ->
+                    UsageBreakerPause(
+                        appLabel = pause.appLabel,
+                        onEvent = { event ->
+                            onEvent(
+                                when (event) {
+                                    UsageBreakerEvent.OpenAnyway -> HomeEvent.UsageBreakerOpenAnyway
+                                    UsageBreakerEvent.NotNow -> HomeEvent.UsageBreakerNotNow
+                                },
+                            )
+                        },
                     )
                 }
                 MessageHost(state.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })

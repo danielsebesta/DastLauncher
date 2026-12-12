@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -50,6 +51,7 @@ class HomeViewModelTest {
     private val index = FakeAppIndexRepository()
     private val favourites = FakeHomeFavouritesSource()
     private val launcher = RecordingAppLauncher()
+    private val usageBreaker = FakeUsageBreakerRepository()
     private val homeRole = MutableStateFlow(true)
     private val notificationRows = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val notificationAccess = RecordingNotificationAccess()
@@ -75,6 +77,7 @@ class HomeViewModelTest {
             override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
         },
         notificationAccess = notificationAccess,
+        usageBreakerRepository = usageBreaker,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {
@@ -588,6 +591,58 @@ class HomeViewModelTest {
         assertEquals(PreviewData.PRIVATE_SERIAL, launcher.launched.single().first.profileSerial)
     }
 
+    @Test
+    fun aFlaggedAppWaitsBehindThePauseUntilOpenedAnyway() = runTest {
+        usageBreaker.flagged.value = setOf(maps.id)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+
+            val waiting = awaitReady()
+            assertEquals(maps.label, waiting.breakerPause?.appLabel)
+            assertTrue(launcher.launched.isEmpty())
+
+            viewModel.onEvent(HomeEvent.UsageBreakerOpenAnyway)
+
+            val opened = awaitReady()
+            assertNull(opened.breakerPause)
+            assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+            assertEquals(listOf(maps.id), index.launched)
+        }
+    }
+
+    @Test
+    fun notNowKeepsAFlaggedAppClosed() = runTest {
+        usageBreaker.flagged.value = setOf(maps.id)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+            assertEquals(maps.label, awaitReady().breakerPause?.appLabel)
+
+            viewModel.onEvent(HomeEvent.UsageBreakerNotNow)
+
+            assertNull(awaitReady().breakerPause)
+            assertTrue(launcher.launched.isEmpty())
+        }
+    }
+
+    @Test
+    fun anUnflaggedAppLaunchesWithoutAPause() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds = null))
+
+            assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+            assertNull((viewModel.uiState.value as HomeUiState.Ready).breakerPause)
+        }
+    }
+
     private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =
         awaitItem().asReady()
 
@@ -606,6 +661,15 @@ class HomeViewModelTest {
 
         override fun rebind() {
             rebindCount++
+        }
+    }
+
+    private class FakeUsageBreakerRepository : UsageBreakerRepository {
+        val flagged = MutableStateFlow<Set<AppEntryId>>(emptySet())
+        override val flaggedApps: StateFlow<Set<AppEntryId>> = flagged
+
+        override suspend fun setFlagged(entry: AppEntry, flagged: Boolean) {
+            this.flagged.value = if (flagged) this.flagged.value + entry.id else this.flagged.value - entry.id
         }
     }
 

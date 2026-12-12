@@ -32,6 +32,8 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         /** The paused work app the user tapped, waiting for "Turn on" or "Cancel". */
         val pausedPrompt: AppEntry? = null,
+        /** The flagged app whose launch is waiting for its pause screen to finish. */
+        val breakerPause: BreakerPause? = null,
         val message: HomeMessage? = null,
         /** Rises each time the column must return to rest: Home pressed, or Home stopped (spec rules 9 and 10). */
         val restRequests: Int = 0,

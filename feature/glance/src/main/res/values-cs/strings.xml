@@ -13,6 +13,7 @@
   <string name="glance_slot_battery_saver">Spořič baterie · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Zobrazit další událost</string>
+  <string name="glance_do_not_disturb_on">Režim Nerušit je zapnutý</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">začíná právě teď</string>
 

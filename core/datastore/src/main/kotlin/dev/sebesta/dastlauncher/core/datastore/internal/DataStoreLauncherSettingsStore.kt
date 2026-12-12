@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.datastore.internal
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -36,8 +37,18 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
+    override val respectDoNotDisturb: Flow<Boolean> = store.data.map { preferences ->
+        preferences[RESPECT_DO_NOT_DISTURB] ?: DEFAULT_RESPECT_DO_NOT_DISTURB
+    }
+
+    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
+        store.edit { preferences -> preferences[RESPECT_DO_NOT_DISTURB] = respect }
+    }
+
     private companion object {
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
+        val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
+        const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         const val PACK_SEPARATOR = "\n"
     }
 }

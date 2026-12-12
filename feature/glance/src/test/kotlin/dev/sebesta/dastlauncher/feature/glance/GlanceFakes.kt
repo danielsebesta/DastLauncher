@@ -1,5 +1,19 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+
+/** Do Not Disturb as the test sets it; [on] starts the flow at the given state. */
+internal class FakeDoNotDisturbSource(on: Boolean = false) : DoNotDisturbSource {
+    private val state = MutableStateFlow(on)
+
+    override val doNotDisturbOn: Flow<Boolean> = state
+
+    fun setOn(on: Boolean) {
+        state.value = on
+    }
+}
+
 /** The slot's answer, set by the test; [seenAt] records the moment the header asked. */
 internal class FakeGlanceSlots(var slot: GlanceSlot? = null) : GlanceSlots {
     var seenAt: Long? = null

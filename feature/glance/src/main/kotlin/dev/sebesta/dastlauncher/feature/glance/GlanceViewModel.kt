@@ -23,7 +23,10 @@ class GlanceViewModel @Inject internal constructor(
     private val slots: GlanceSlots,
     private val launcher: GlanceLauncher,
     private val calendarAccess: CalendarAccess,
+    private val doNotDisturb: DoNotDisturbSource,
 ) : ViewModel() {
+    @Volatile private var doNotDisturbOn = false
+
     private val mutableState = MutableStateFlow(read())
 
     val uiState: StateFlow<GlanceUiState> = mutableState.asStateFlow()
@@ -31,6 +34,12 @@ class GlanceViewModel @Inject internal constructor(
     init {
         viewModelScope.launch {
             clock.changes.collect { mutableState.value = read() }
+        }
+        viewModelScope.launch {
+            doNotDisturb.doNotDisturbOn.collect { on ->
+                doNotDisturbOn = on
+                mutableState.value = read()
+            }
         }
     }
 
@@ -72,6 +81,7 @@ class GlanceViewModel @Inject internal constructor(
             clock = clock.clockText(now),
             date = clock.dateText(now),
             slot = slots.slotAt(now),
+            doNotDisturbOn = doNotDisturbOn,
         )
     }
 }

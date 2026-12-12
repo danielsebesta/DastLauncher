@@ -22,6 +22,8 @@ internal object GlancePreviewData {
 
     val calendarPrompt = idle.copy(slot = GlanceSlot.CalendarPrompt)
 
+    val doNotDisturb = alarm.copy(doNotDisturbOn = true)
+
     val charging = idle.copy(slot = GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging))
 
     val lowBattery = idle.copy(slot = GlanceSlot.Battery(percent = 15, kind = GlanceSlot.Battery.Kind.Low))

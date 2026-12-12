@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -53,7 +55,12 @@ fun GlanceHeader(
     ) {
         Clock(clock = state.clock, onClick = { onEvent(GlanceEvent.ClockTapped) })
         Date(date = state.date, onClick = { onEvent(GlanceEvent.DateTapped) })
-        Slot(slot = state.slot, onClick = { onEvent(GlanceEvent.SlotTapped) })
+        Slot(
+            slot = state.slot,
+            doNotDisturbOn = state.doNotDisturbOn,
+            onClick = { onEvent(GlanceEvent.SlotTapped) },
+        )
+        if (state.slot == null && state.doNotDisturbOn) DoNotDisturbMoonRow()
     }
 }
 
@@ -99,7 +106,12 @@ private fun Date(date: String, onClick: () -> Unit, modifier: Modifier = Modifie
  * nothing overshoots. With the system's animations off that scheme snaps and the change is instant (spec 2.3, 5).
  */
 @Composable
-private fun Slot(slot: GlanceSlot?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Slot(
+    slot: GlanceSlot?,
+    doNotDisturbOn: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     ExpressiveMotion {
         val spatial: FiniteAnimationSpec<IntSize> = MaterialTheme.motionScheme.defaultSpatialSpec()
         val effects: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultEffectsSpec()
@@ -112,13 +124,18 @@ private fun Slot(slot: GlanceSlot?, onClick: () -> Unit, modifier: Modifier = Mo
             },
             label = "glance slot",
         ) { current ->
-            if (current != null) SlotItem(slot = current, onClick = onClick)
+            if (current != null) SlotItem(slot = current, doNotDisturbOn = doNotDisturbOn, onClick = onClick)
         }
     }
 }
 
 @Composable
-private fun SlotItem(slot: GlanceSlot, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun SlotItem(
+    slot: GlanceSlot,
+    doNotDisturbOn: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Row(
         modifier = modifier
             .defaultMinSize(minHeight = Sizes.MinTouchTarget)
@@ -126,11 +143,13 @@ private fun SlotItem(slot: GlanceSlot, onClick: () -> Unit, modifier: Modifier =
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (doNotDisturbOn) DoNotDisturbMoon()
         Icon(
             painter = painterResource(slotIcon(slot)),
             contentDescription = null,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-            modifier = Modifier.size(Sizes.RowIcon),
+            modifier = Modifier.size(Sizes.RowIcon)
+                .then(if (doNotDisturbOn) Modifier.padding(start = Spacing.Small) else Modifier),
         )
         Text(
             text = slotText(slot),
@@ -139,6 +158,30 @@ private fun SlotItem(slot: GlanceSlot, onClick: () -> Unit, modifier: Modifier =
             color = DastTheme.onWallpaperColors.onWallpaperVariant,
             maxLines = 2,
         )
+    }
+}
+
+/** The moon for Do Not Disturb, drawn ahead of the slot's own icon in the same line. */
+@Composable
+private fun DoNotDisturbMoon(modifier: Modifier = Modifier) {
+    Icon(
+        imageVector = Icons.Outlined.DarkMode,
+        contentDescription = stringResource(R.string.glance_do_not_disturb_on),
+        tint = DastTheme.onWallpaperColors.onWallpaperVariant,
+        modifier = modifier.size(Sizes.RowIcon),
+    )
+}
+
+/** The moon alone, when no slot qualifies but Do Not Disturb is on: the context line still shows. */
+@Composable
+private fun DoNotDisturbMoonRow(modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .defaultMinSize(minHeight = Sizes.MinTouchTarget)
+            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DoNotDisturbMoon()
     }
 }
 

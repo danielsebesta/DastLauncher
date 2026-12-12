@@ -7,8 +7,12 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.inbox.NotificationSettings
 import dev.sebesta.dastlauncher.core.inbox.NotificationStore
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
 @Module
@@ -25,6 +29,14 @@ internal interface NotificationsModule {
 
     @Binds
     fun installSource(source: PackageManagerInstallSource): InstallSource
+
+    companion object {
+        @Provides
+        @Singleton
+        @NotificationsScope
+        fun notificationsScope(@IoDispatcher dispatcher: CoroutineDispatcher): CoroutineScope =
+            CoroutineScope(SupervisorJob() + dispatcher)
+    }
 }
 
 @Module

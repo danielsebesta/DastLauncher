@@ -47,6 +47,7 @@ enum class SettingId(val section: SettingSection) {
     Previews(SettingSection.NotificationsAndMedia),
     NotificationBadgeStyle(SettingSection.NotificationsAndMedia),
     ShowSilentNotifications(SettingSection.NotificationsAndMedia),
+    RespectDoNotDisturb(SettingSection.NotificationsAndMedia),
     MediaControls(SettingSection.NotificationsAndMedia),
     WidgetPage(SettingSection.Widgets),
     ManageWidgets(SettingSection.Widgets),

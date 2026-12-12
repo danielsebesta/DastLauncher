@@ -107,6 +107,7 @@ object SettingsSearch {
         indexed(SettingId.Previews, "Previews under favourites"),
         indexed(SettingId.NotificationBadgeStyle, "Notification badge style", "badges", "dots"),
         indexed(SettingId.ShowSilentNotifications, "Show silent notifications"),
+        indexed(SettingId.RespectDoNotDisturb, "Respect Do Not Disturb", "do not disturb", "dnd"),
         indexed(SettingId.MediaControls, "Media controls"),
         indexed(SettingId.WidgetPage, "Widget page"),
         indexed(SettingId.ManageWidgets, "Manage widgets"),

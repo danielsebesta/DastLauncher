@@ -18,4 +18,13 @@ interface LauncherSettingsStore {
      * is otherwise kept as given.
      */
     suspend fun setIconPacks(ordered: List<String>)
+
+    /**
+     * Whether home hides notifications the system suppressed under the current interruption filter
+     * (Do Not Disturb and modes). On by default: turning it off shows every badge and preview as before.
+     */
+    val respectDoNotDisturb: Flow<Boolean>
+
+    /** Sets whether home respects Do Not Disturb; see [respectDoNotDisturb]. */
+    suspend fun setRespectDoNotDisturb(respect: Boolean)
 }

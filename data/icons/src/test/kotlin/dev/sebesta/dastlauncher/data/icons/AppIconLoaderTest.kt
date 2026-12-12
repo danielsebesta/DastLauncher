@@ -154,10 +154,17 @@ class AppIconLoaderTest {
 
 private class FakeLauncherSettingsStore : LauncherSettingsStore {
     private val packs = MutableStateFlow<List<String>>(emptyList())
+    private val respectDoNotDisturbState = MutableStateFlow(true)
 
     override val iconPacks: Flow<List<String>> = packs
 
     override suspend fun setIconPacks(ordered: List<String>) {
         packs.value = ordered.distinct()
+    }
+
+    override val respectDoNotDisturb: Flow<Boolean> = respectDoNotDisturbState
+
+    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
+        respectDoNotDisturbState.value = respect
     }
 }

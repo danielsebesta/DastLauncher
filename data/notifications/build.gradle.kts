@@ -13,6 +13,8 @@ dependencies {
     api(project(":core:inbox"))
     api(libs.kotlinx.coroutines.core)
 
+    implementation(project(":core:common"))
+    implementation(project(":core:datastore"))
     implementation(libs.androidx.core.ktx)
 
     testImplementation(project(":core:testing"))

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -110,6 +111,31 @@ internal class GlanceHeaderTest {
             context.getString(R.string.glance_action_open_battery),
             label(context.getString(R.string.glance_slot_charging, 68)),
         )
+    }
+
+    @Test
+    fun doNotDisturbDrawsAMoonInTheContextLine() {
+        show(GlancePreviewData.doNotDisturb)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
+            .assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_slot_alarm, "07:00")).assertIsDisplayed()
+    }
+
+    @Test
+    fun doNotDisturbAloneStillShowsTheMoon() {
+        show(GlancePreviewData.idle.copy(doNotDisturbOn = true))
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
+            .assertIsDisplayed()
+    }
+
+    @Test
+    fun withoutDoNotDisturbThereIsNoMoon() {
+        show(GlancePreviewData.alarm)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_do_not_disturb_on))
+            .assertDoesNotExist()
     }
 
     @Test

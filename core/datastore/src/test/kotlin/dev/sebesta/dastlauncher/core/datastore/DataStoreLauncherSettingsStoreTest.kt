@@ -40,6 +40,22 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `respecting do not disturb is on by default`() = runBlocking {
+        assertEquals(true, store.respectDoNotDisturb.first())
+    }
+
+    @Test
+    fun `writing the do not disturb choice keeps it`() = runBlocking {
+        store.setRespectDoNotDisturb(false)
+
+        assertEquals(false, store.respectDoNotDisturb.first())
+
+        store.setRespectDoNotDisturb(true)
+
+        assertEquals(true, store.respectDoNotDisturb.first())
+    }
+
+    @Test
     fun `writing an empty list clears the packs`() = runBlocking {
         store.setIconPacks(listOf("pack.one"))
         store.setIconPacks(emptyList())

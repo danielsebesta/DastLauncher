@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.inbox.AppTarget
 import dev.sebesta.dastlauncher.core.inbox.ConversationLine
 import dev.sebesta.dastlauncher.core.inbox.IncomingNotification
@@ -12,6 +13,11 @@ import dev.sebesta.dastlauncher.core.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.core.inbox.NotificationStore
 import dev.sebesta.dastlauncher.core.inbox.ProfileKind
 import dev.sebesta.dastlauncher.core.inbox.ProfileRef
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -25,7 +31,12 @@ import org.junit.Test
  */
 class InMemoryRowNotificationsSourceTest {
     private val chat = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
-    private val source = InMemoryRowNotificationsSource(NotificationStore(OWN_PACKAGE))
+    private val settings = FakeLauncherSettingsStore()
+    private val source = InMemoryRowNotificationsSource(
+        NotificationStore(OWN_PACKAGE),
+        settings,
+        CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+    )
 
     @Test
     fun `a normal notification counts once and previews its text`() = runTest {
@@ -91,6 +102,22 @@ class InMemoryRowNotificationsSourceTest {
         )
 
         assertNull(source.rows.first()[chat])
+        assertEquals(listOf("chat-1"), source.sheets.first()[chat]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `turning respect do not disturb off badges a suppressed notification again`() = runTest {
+        source.replaceAll(
+            listOf(message(key = "chat-1", body = "Muted", matchesInterruptionFilter = false)),
+            InterruptionFilter.PRIORITY,
+        )
+        assertNull(source.rows.first()[chat])
+
+        settings.setRespectDoNotDisturb(false)
+
+        val row = requireNotNull(source.rows.first()[chat])
+        assertEquals(1, row.count)
+        assertEquals("Muted", row.preview?.text)
         assertEquals(listOf("chat-1"), source.sheets.first()[chat]?.primary?.map { it.key })
     }
 
@@ -208,5 +235,19 @@ class InMemoryRowNotificationsSourceTest {
         const val PERSONAL_SERIAL = 0L
         const val WORK_SERIAL = 10L
         const val PRIVATE_SERIAL = 20L
+    }
+}
+
+private class FakeLauncherSettingsStore : LauncherSettingsStore {
+    private val respect = MutableStateFlow(true)
+
+    override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
+
+    override suspend fun setIconPacks(ordered: List<String>) = Unit
+
+    override val respectDoNotDisturb: Flow<Boolean> = respect
+
+    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
+        this.respect.value = respect
     }
 }

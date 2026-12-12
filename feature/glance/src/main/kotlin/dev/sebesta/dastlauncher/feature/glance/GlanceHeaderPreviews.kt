@@ -29,6 +29,14 @@ private fun GlanceHeaderChargingPreview() {
 
 @PreviewGlanceConditions
 @Composable
+private fun GlanceHeaderWithDoNotDisturbPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.doNotDisturb, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
 private fun GlanceHeaderWithoutSlotPreview() {
     GlancePreviewTheme {
         GlanceHeader(state = GlancePreviewData.idle, onEvent = {}, modifier = Modifier.padding(Spacing.Large))

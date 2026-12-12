@@ -13,6 +13,7 @@
   <string name="glance_slot_battery_saver">Battery saver · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Show next event</string>
+  <string name="glance_do_not_disturb_on">Do Not Disturb on</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">starting now</string>
 

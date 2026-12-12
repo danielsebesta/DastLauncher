@@ -33,6 +33,7 @@ internal class GlanceViewModelTest {
     private val slots = FakeGlanceSlots()
     private val launcher = FakeGlanceLauncher()
     private val calendarAccess = FakeCalendarAccess()
+    private val doNotDisturb = FakeDoNotDisturbSource()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -40,7 +41,7 @@ internal class GlanceViewModelTest {
         TimeZone.setDefault(zoneAtStart)
     }
 
-    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess)
+    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb)
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
@@ -144,6 +145,20 @@ internal class GlanceViewModelTest {
         slots.slot = null
         clock.tick()
         assertNull(viewModel.uiState.value.slot)
+    }
+
+    @Test
+    fun doNotDisturbShowsInTheStateAndFollowsTheSystem() {
+        val viewModel = viewModel()
+        assertFalse(viewModel.uiState.value.doNotDisturbOn)
+
+        doNotDisturb.setOn(true)
+
+        assertTrue(viewModel.uiState.value.doNotDisturbOn)
+
+        doNotDisturb.setOn(false)
+
+        assertFalse(viewModel.uiState.value.doNotDisturbOn)
     }
 
     @Test

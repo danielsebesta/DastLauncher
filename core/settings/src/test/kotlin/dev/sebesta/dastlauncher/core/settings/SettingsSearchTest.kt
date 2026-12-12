@@ -72,5 +72,7 @@ class SettingsSearchTest {
         assertEquals(listOf(SettingId.AccentSource), SettingsSearch.search("custom colour"))
         assertEquals(listOf(SettingId.HomePressedWhileHome), SettingsSearch.search("home button"))
         assertEquals(listOf(SettingId.DoubleTap), SettingsSearch.search("tap twice"))
+        assertEquals(listOf(SettingId.RespectDoNotDisturb), SettingsSearch.search("do not disturb"))
+        assertEquals(listOf(SettingId.RespectDoNotDisturb), SettingsSearch.search("dnd"))
     }
 }

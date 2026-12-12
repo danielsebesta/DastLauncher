@@ -1,14 +1,18 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.inbox.AppSheet
 import dev.sebesta.dastlauncher.core.inbox.HomePreview
 import dev.sebesta.dastlauncher.core.inbox.IncomingNotification
 import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
+import dev.sebesta.dastlauncher.core.inbox.NotificationSettings
 import dev.sebesta.dastlauncher.core.inbox.NotificationStore
 import dev.sebesta.dastlauncher.core.inbox.ProfileRef
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -23,15 +27,31 @@ import javax.inject.Singleton
 @Singleton
 internal class InMemoryRowNotificationsSource @Inject constructor(
     private val store: NotificationStore,
+    settingsStore: LauncherSettingsStore,
+    @NotificationsScope scope: CoroutineScope,
 ) : RowNotificationsSource {
     private val lock = Any()
     private var storedKeys: Set<String> = emptySet()
+    private var settings = NotificationSettings()
     private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
 
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = rowsState.asStateFlow()
 
     override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = sheetsState.asStateFlow()
+
+    init {
+        // The choice is watched here, not only at snapshot time, so flipping it re-draws the rows at once.
+        scope.launch { settingsStore.respectDoNotDisturb.collect(::setRespectDoNotDisturb) }
+    }
+
+    /** Applies the Do Not Disturb choice; with it off, suppressed notifications badge and preview as before. */
+    internal fun setRespectDoNotDisturb(respect: Boolean) = synchronized(lock) {
+        if (settings.respectDoNotDisturb == respect) return@synchronized
+        settings = settings.copy(respectDoNotDisturb = respect)
+        store.updateSettings(settings)
+        publish()
+    }
 
     /** Replaces the stored set with one snapshot read from the system (spec §2.1 rule 6). */
     fun replaceAll(notifications: List<IncomingNotification>, filter: InterruptionFilter) = synchronized(lock) {

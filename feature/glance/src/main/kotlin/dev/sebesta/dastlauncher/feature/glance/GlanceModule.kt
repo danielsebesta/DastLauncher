@@ -30,6 +30,9 @@ internal interface GlanceModule {
     fun battery(source: PlatformBatterySource): BatterySource
 
     @Binds
+    fun doNotDisturb(source: PlatformDoNotDisturbSource): DoNotDisturbSource
+
+    @Binds
     @Singleton
     fun calendarAccess(access: AndroidCalendarAccess): CalendarAccess
 

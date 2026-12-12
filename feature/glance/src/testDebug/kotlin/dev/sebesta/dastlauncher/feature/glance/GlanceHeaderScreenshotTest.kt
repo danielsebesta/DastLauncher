@@ -63,6 +63,7 @@ internal class GlanceHeaderScreenshotTest(
     internal enum class ScreenState(val state: GlanceUiState) {
         Idle(GlancePreviewData.idle),
         Alarm(GlancePreviewData.alarm),
+        DoNotDisturb(GlancePreviewData.doNotDisturb),
         Charging(GlancePreviewData.charging),
     }
 

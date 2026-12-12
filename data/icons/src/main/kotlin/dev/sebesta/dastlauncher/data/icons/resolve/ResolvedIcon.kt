@@ -1,9 +1,9 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * The icon to draw. The caller loads the named drawable. This type never means "draw nothing".
  */
-sealed interface ResolvedIcon {
+internal sealed interface ResolvedIcon {
     /**
      * A drawable from a pack, including a calendar day and a per-app pack choice.
      *

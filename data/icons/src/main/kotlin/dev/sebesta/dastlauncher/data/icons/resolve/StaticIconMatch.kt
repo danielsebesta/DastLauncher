@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * Matches one activity to a pack item.

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

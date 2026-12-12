@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /** A calendar day is `prefix` plus the day, with no leading zero. */
 internal object CalendarSeries {

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * The icon a person picked for one launcher activity, or [Automatic] when nothing is stored.
@@ -6,7 +6,7 @@ package dev.sebesta.dastlauncher.core.iconresolve
  * A pack drawable or picked image is used only when [PackDrawable.loads] or [PickedImage.loads] is
  * true. A file that cannot be loaded is kept by the caller and is not a result here.
  */
-sealed interface PerAppIconChoice {
+internal sealed interface PerAppIconChoice {
     data object Automatic : PerAppIconChoice
 
     /** Platform icon, including its monochrome layer when the switch is on. Packs are not consulted. */

@@ -8,11 +8,11 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
-import dev.sebesta.dastlauncher.core.iconresolve.IconPackCatalog
-import dev.sebesta.dastlauncher.core.iconresolve.IconResolveRequest
-import dev.sebesta.dastlauncher.core.iconresolve.IconResolver
-import dev.sebesta.dastlauncher.core.iconresolve.ResolvedIcon
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
+import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
+import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
 import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton

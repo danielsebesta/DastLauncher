@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * Specific icons are tried across every usable pack before the app's own calendar series.

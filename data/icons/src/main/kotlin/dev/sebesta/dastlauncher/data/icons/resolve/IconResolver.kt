@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * Chooses the icon for one launcher activity.
@@ -9,7 +9,7 @@ package dev.sebesta.dastlauncher.core.iconresolve
  * switch is off. No monochrome glyph is invented, and pack background, mask and overlay layers
  * are not a source.
  */
-object IconResolver {
+internal object IconResolver {
     const val CALENDAR_DAY_COUNT = 31
     const val MONOCHROME_API = 33
 

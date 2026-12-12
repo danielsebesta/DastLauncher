@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * One icon pack's mappings, already read by the caller.
@@ -11,7 +11,7 @@ package dev.sebesta.dastlauncher.core.iconresolve
  *
  * In a priority list the first catalog is tried first.
  */
-data class IconPackCatalog(
+internal data class IconPackCatalog(
     val packageName: String,
     val items: List<Item> = emptyList(),
     val calendars: List<Calendar> = emptyList(),

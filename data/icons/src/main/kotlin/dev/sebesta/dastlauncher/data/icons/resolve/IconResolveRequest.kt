@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 /**
  * Everything needed to choose an icon, with no Android resources attached.
@@ -10,7 +10,7 @@ package dev.sebesta.dastlauncher.core.iconresolve
  * [platformHasMonochrome] reports the platform icon's own monochrome layer. When it is false, a
  * themed-icons switch does not invent a glyph.
  */
-data class IconResolveRequest(
+internal data class IconResolveRequest(
     val packageName: String,
     val className: String,
     val choice: PerAppIconChoice = PerAppIconChoice.Automatic,

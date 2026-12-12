@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.iconresolve
+package dev.sebesta.dastlauncher.data.icons.resolve
 
 internal const val SAMPLE_PACKAGE = "com.example.sample"
 internal const val OTHER_PACKAGE = "com.example.other"

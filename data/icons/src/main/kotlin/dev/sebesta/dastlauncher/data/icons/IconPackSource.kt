@@ -2,8 +2,8 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
-import dev.sebesta.dastlauncher.core.iconresolve.IconPackCatalog
-import dev.sebesta.dastlauncher.core.iconresolve.IconResolver
+import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

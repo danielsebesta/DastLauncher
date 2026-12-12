@@ -20,7 +20,7 @@
  */
 package dev.sebesta.dastlauncher.data.icons
 
-import dev.sebesta.dastlauncher.core.iconresolve.IconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import org.xmlpull.v1.XmlPullParser
 
 /** Reads an `appfilter` into items, calendar series and the pack's fallback layers. Malformed entries are dropped. */

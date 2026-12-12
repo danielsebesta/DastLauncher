@@ -13,7 +13,6 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
     implementation(project(":core:datastore"))
-    implementation(project(":core:iconresolve"))
     implementation(libs.androidx.core.ktx)
 
     testImplementation(project(":core:testing"))

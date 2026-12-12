@@ -13,9 +13,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 
+private val animationScaleNames = listOf(
+    Settings.Global.ANIMATOR_DURATION_SCALE,
+    Settings.Global.WINDOW_ANIMATION_SCALE,
+    Settings.Global.TRANSITION_ANIMATION_SCALE,
+)
+
 /**
- * True while the system's animator duration scale is 0, which is what "Remove animations" in the accessibility
- * settings sets. Compose already skips its own animations then; this tells our custom physics to do the same.
+ * True while any of the system's three animation scales is 0, which is what "Remove animations" in the
+ * accessibility settings sets. Compose already skips its own animations then; this tells our custom physics to
+ * do the same.
  */
 @Composable
 fun rememberReducedMotion(): Boolean {
@@ -27,15 +34,14 @@ fun rememberReducedMotion(): Boolean {
                 reduced = resolver.animationsOff()
             }
         }
-        resolver.registerContentObserver(
-            Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE),
-            false,
-            observer,
-        )
+        animationScaleNames.forEach { name ->
+            resolver.registerContentObserver(Settings.Global.getUriFor(name), false, observer)
+        }
         onDispose { resolver.unregisterContentObserver(observer) }
     }
     return reduced
 }
 
-private fun ContentResolver.animationsOff(): Boolean =
-    Settings.Global.getFloat(this, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+internal fun ContentResolver.animationsOff(): Boolean = animationScaleNames.any { name ->
+    Settings.Global.getFloat(this, name, 1f) == 0f
+}

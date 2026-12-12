@@ -1,0 +1,193 @@
+# Notifications and media
+
+Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Grace, Kvaesitso, openLauncher, Victoria and Niagara in [research/](../research/), and official Android documentation (section 6 and Platform references).
+
+## 1. Purpose
+
+The user sees the newest notification for each app directly under its row on Home, reads and acts on all of an app's notifications inside its App sheet, checks unread counts and active progress rings on icons, and controls active media playback from Home without opening another app. Everything stays in process memory, never touches disk, and uses no network access.
+
+## 2. Behaviour
+
+### 2.1 Notification access and listener lifecycle
+
+1. All features in this spec depend on Android's `NotificationListenerService`. DastLauncher declares no `POST_NOTIFICATIONS` or privileged `MEDIA_CONTENT_CONTROL` permission.
+2. Notification access is never requested during onboarding or on Home start. It is asked only when the user turns on Previews, notification badges, or Media controls in settings, or taps `"Allow"` on the notification card inside an App sheet.
+3. Each request starts with the explanation bottom sheet (`settings-backup-onboarding.md` rule 15) stating that notification content stays in memory only and cannot leave the phone. `"Continue"` opens `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` for DastLauncher on Android 11+ (or `ACTION_NOTIFICATION_LISTENER_SETTINGS` on Android 10).
+4. **Restricted settings (Android 13+):** when DastLauncher was installed from a local or downloaded file, the explanation sheet shows the three-step guide (`settings-backup-onboarding.md` rules 21–23); store installs show the normal flow with a `"Blocked by 'Restricted setting'?"` link to the same guide.
+5. **While access is off:** Previews, icon badges, progress rings, App sheet notification cards, and Media controls are hidden cleanly and take no space. Tapping a Favourite row launches the app normally. Inside any App sheet, an inline outlined card states `"Turn on notification access to see notifications here"` with `"Allow"` and `"Not now"`.
+6. **Sync on connect:** when `onListenerConnected()` fires, DastLauncher replaces its in-memory state with a full snapshot from `getActiveNotifications()` and `currentRanking`.
+7. **Disconnected listener:** when `onListenerDisconnected()` fires (for example, stopped by device battery management), DastLauncher calls `NotificationListenerService.requestRebind()` when Home next starts or resumes. If access remains granted in system settings while the listener stays unbound for more than 5 seconds while Home is foregrounded, DastLauncher clears stale in-memory notifications and adds `"Notification access disconnected"` to Settings > Needs attention, linking to troubleshooting guidance.
+
+### 2.2 Filtering and routing
+
+When a notification arrives or updates, it passes through these rules in order:
+
+8. **Ignored everywhere** (dropped on arrival and removed if updated to match):
+   - DastLauncher's own package notifications, if any.
+   - Group summary notifications (`FLAG_GROUP_SUMMARY`) whenever at least one non-summary child notification with the same group key (`getGroupKey()`) is active for that package and profile. If a summary has no active children, it is kept.
+   - Empty notifications (no non-blank title, body text, big text, messaging lines, or progress metadata).
+   - Notifications belonging to a suspended app, a paused work profile, or a locked Private Space.
+9. **Media-session notifications** (carrying `Notification.EXTRA_MEDIA_SESSION`): routed exclusively to Media controls (2.6) and excluded from Home Previews, icon badges, and App sheet notification cards.
+10. **Home vs App sheet visibility:**
+    - **Normal** (`Ranking.importance >= IMPORTANCE_DEFAULT` and not ongoing): shown as Home Preview, counted in icon badges, and listed in the App sheet.
+    - **Silent** (`Ranking.importance <= IMPORTANCE_LOW`): hidden from Home Previews and icon badges by default. In the App sheet, silent notifications appear below normal ones under a `"Silent"` divider. When `"Show silent notifications on home"` is On, `IMPORTANCE_LOW` notifications appear on Home and in badges; `IMPORTANCE_MIN` stays App-sheet-only.
+    - **Ongoing** (`FLAG_ONGOING_EVENT` or `!sbn.isClearable()`, excluding media sessions): hidden from Home Previews and unread counts by default, and shown in the App sheet. Active progress notifications (`EXTRA_PROGRESS_MAX > 0`, `EXTRA_PROGRESS_INDETERMINATE`, or Android 16+ `Notification.ProgressStyle`) always drive the icon progress ring even when ongoing, and show in Home Previews while `"Show ongoing notifications on home"` is On.
+    - **Secret visibility** (`Notification.VISIBILITY_SECRET`): excluded from Home Previews, counted in icon dots/badges, and visible inside the App sheet once opened.
+    - **System-redacted sensitive notifications (Android 15+):** if the system delivers a notification whose text was redacted by the OS (for example when DastLauncher does not hold the Home role), DastLauncher displays the system-provided placeholder text in the App sheet and omits the body from Home Previews rather than displaying boilerplate `"Hidden"` text under Favourite rows.
+11. **Do Not Disturb:** when `"Respect Do Not Disturb"` is On (default) and the system interruption filter is `PRIORITY`, `ALARMS`, or `NONE`, notifications suppressed by DND (`!ranking.matchesInterruptionFilter()`) are hidden from Home Previews and icon badges while remaining visible inside the App sheet.
+
+### 2.3 Home Preview under app rows
+
+12. **Where Previews appear:** under Favourite rows on Home (and on folders). App list rows show icon badges and progress rings only, keeping the A–Z list uniform for scrubbing.
+13. **Newest only:** each Favourite row displays at most **one** Preview — the newest eligible notification for `(package, profile)` ordered by `postTime` descending. Previews never cycle or stack multiple cards on Home.
+14. **Folder Previews:** a closed folder displays the newest eligible notification across its visible member apps, prefixed with that app's name (`"Signal · Alice: On my way"`).
+15. **De-duplication:**
+    - For `MessagingStyle` notifications (`EXTRA_MESSAGES`), show up to the two latest messages formatted as `"Sender: text"`.
+    - If the sender name matches the notification title (common in one-to-one chats), drop the duplicate prefix so `"Alice"` + `"Alice: Hey"` renders as `"Alice: Hey"`.
+    - If the notification title matches the app row's shown label (for example `"Calendar"`), omit the redundant title and show the body directly.
+    - If body text equals the title, render one line instead of repeating it.
+16. **Appearance and updates:** title on one line with a short relative timestamp (`"now"`, `"5m"`, `"2h"`) at the trailing end, plus up to two body lines in `onWallpaperVariant` over the adaptive wallpaper contrast scrim (`PLAN.md` §4). Updating an existing notification key replaces the Preview in place with no re-entry animation.
+17. **Tap behaviour:** tapping the Preview text launches the notification's `contentIntent` (`PendingIntent`). If `FLAG_AUTO_CANCEL` is set, DastLauncher removes the notification from memory immediately on launch instead of waiting for `onNotificationRemoved`. Tapping the app icon or app label launches the app itself. If `contentIntent` is missing or fails (`CanceledException`), DastLauncher launches the app as a fallback (or shows `"Can't open notification"` if neither works).
+
+### 2.4 Badges and progress indicators
+
+18. **Badge style** (setting, default Count):
+    - **Off:** no dot or count on icons; Previews can still remain On independently.
+    - **Dot:** a pill-shaped marker on the top-end corner of the icon (or beside the label when icons are hidden), using shape as well as colour (`PLAN.md` §4).
+    - **Count:** the total count of eligible notifications for `(package, profile)`, capped at `"99+"`. Closed folders sum the counts of their visible member apps.
+19. **Progress ring:** while an app has an active notification with determinate progress (`0 <= progress <= max`, `max > 0`) or Android 16+ `ProgressStyle`, DastLauncher draws a circular progress ring around the app icon (or a slim horizontal bar under the row when icons are hidden). Indeterminate progress (`EXTRA_PROGRESS_INDETERMINATE`) shows an understated accent arc while active. If an app has multiple progress notifications, the newest one drives the ring.
+
+### 2.5 App sheet notifications, actions, reply and dismiss
+
+20. Inside the App sheet (`feature:apppopup`), active notifications for `(package, profile)` appear newest-first above shortcuts, showing up to 5 cards with a `"Show all (n)"` expander when more exist.
+21. Each card displays: title, full body up to 4 lines, relative timestamp, determinate/indeterminate progress bar if present, up to 3 standard action buttons from `notification.actions`, and a Dismiss icon button (for clearable notifications).
+22. **Tap card:** fires `notification.contentIntent` (using `ActivityOptions` with `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` on API 34+ so target apps launch cleanly). Auto-cancel notifications are removed from memory immediately.
+23. **Inline reply:** any `Notification.Action` whose `getRemoteInputs()` is non-empty renders a `"Reply"` action chip plus any `remoteInput.getChoices()` quick-reply chips. Tapping `"Reply"` reveals an inline text field and a `"Send"` icon button inside the card. Submitting packs the reply into an `Intent` via `RemoteInput.addResultsToIntent()`, fires `action.actionIntent`, shows `"Sending…"` briefly, and clears the field on success. If `actionIntent` fails, the typed text stays in the field and a snackbar reports `"Couldn't send reply"`.
+24. **Dismiss and Clear all:** tapping Dismiss or swiping a clearable card past the dismiss threshold calls `cancelNotification(key)` and removes it optimistically; if `onNotificationRemoved` does not confirm within 1 second (or the notification is non-clearable), the card restores and shows `"Can't be dismissed"` for non-clearable items. Non-clearable (`!sbn.isClearable()`) cards show no Dismiss button and resist swipe-to-dismiss with a spring return. When 2 or more clearable cards are present in the sheet, a `"Clear all"` text button cancels every clearable key for that app.
+
+### 2.6 Media controls on Home
+
+25. **Binding:** DastLauncher queries `MediaSessionManager.getActiveSessions(listenerComponent)` and registers `addOnActiveSessionsChangedListener` using the enabled `NotificationListenerService` component.
+26. **Session selection:**
+    - Ignore sessions belonging to a paused work profile or locked Private Space.
+    - Prefer sessions in `STATE_PLAYING` or `STATE_BUFFERING` over `STATE_PAUSED`. Among equal states, pick the session first in `MediaSessionManager`'s returned list.
+    - When 2 or more active sessions exist, show a compact player-switcher chip (`"1/2"` or app icon pill) on the card so the user can step through active players.
+27. **Card layout and motion:**
+    - Sits on Home directly above Favourites (below the Glance header on compact/medium widths; in the supporting pane on expanded widths 840 dp+).
+    - Uses Material 3 Expressive `MotionScheme.expressive()` (`PLAN.md` §4) when appearing, changing track state, or collapsing.
+    - Controls use a Material 3 `ButtonGroup` with 48 dp icon buttons: `Previous`, `Play/Pause`, `Next` (plus `Stop` only if neither `Previous` nor `Next` is supported in `PlaybackState.actions` — unused buttons are disabled or omitted according to `PlaybackState.getActions()`).
+    - Shows track title, artist, optional local album artwork (read only from `METADATA_KEY_ART`, `METADATA_KEY_ALBUM_ART`, `METADATA_KEY_DISPLAY_ICON`, or local `content://` URIs — never fetches `http://` or `https://` URIs because DastLauncher has no `INTERNET` permission), and a read-only or seekable progress bar when `METADATA_KEY_DURATION > 0`.
+    - Tapping the artwork or title launches `controller.sessionActivity` (fallback: `LauncherApps.startMainActivity` for `controller.packageName`).
+28. **Local hide without pausing:** swiping the media card away (or tapping its overflow `"Hide"` action) hides the card for that session without pausing or stopping playback. It reappears only if playback transitions into `STATE_PLAYING` on a new track or a different session becomes active.
+29. **When a session pauses or ends:**
+    - **Paused (`STATE_PAUSED`):** while `"Keep paused player briefly"` is On (default), the card stays visible for 15 minutes from the time it entered `STATE_PAUSED` so the user can resume with one tap, then collapses automatically. When the setting is Off, pausing collapses the card immediately.
+    - **Ended (`STATE_STOPPED`, `STATE_NONE`, `STATE_ERROR`, or controller removed from `getActiveSessions`):** the card collapses immediately (using expressive collapse motion, or instant removal under reduced motion) and releases its space so Favourites return to their resting anchor. No phantom `"last played"` card remains after a session ends.
+
+### 2.7 Work profile and Private Space
+
+30. Notifications carry their profile `UserHandle` from `StatusBarNotification.getUser()`.
+31. **Work profile (and clone profiles):** work notifications appear under work Favourite rows (icons already show the work badge) and in that app's App sheet. When the work profile is paused (`UserManager.isQuietModeEnabled`), all cached work notifications and work media sessions are cleared from memory within 1 second of the unavailable broadcast.
+32. **Private Space (Android 15+):**
+    - While locked, the system delivers no Private Space notifications, and DastLauncher clears any private-profile notifications or media sessions from memory within 1 second of lock / `ACTION_PROFILE_UNAVAILABLE`.
+    - While unlocked (with `ROLE_HOME` held), private notifications appear **only** inside the Private Space section's app rows (badges) and those apps' App sheets. They never appear in Home Favourites, folders, Search, or any persistent store.
+
+### 2.8 Memory-only privacy rule
+
+33. Notification keys, titles, body text, sender names, actions, `PendingIntent`s, `RemoteInput`s, reply drafts, `MediaController` tokens, and album-art bitmaps live strictly in RAM (`StateFlow`s inside `data:notifications` and `data:media`).
+34. None of this data is ever written to Room, DataStore, SharedPreferences, internal/external files, Coil disk caches, or `Log` output.
+
+## 3. States
+
+| State | What shows | Way out |
+|---|---|---|
+| Notification access missing | Previews, badges, progress rings and Media card absent; App sheet shows inline outlined card `"Turn on notification access"` | Tap `"Allow"` -> explanation sheet -> system listener settings |
+| Restricted settings blocked (Android 13+ sideload) | Three-step guide in the explanation sheet (`settings-backup-onboarding.md` rules 21–23) | Complete `"Allow restricted settings"` in App info, then enable listener |
+| Listener granted but disconnected | Stale notifications cleared; Settings > Needs attention shows `"Notification access disconnected"` | Automatic `requestRebind()` on resume, or user opens troubleshooting / toggles access |
+| Zero eligible notifications | No Previews or badges on Home; App sheet shows `"No notifications"` | Normal state |
+| Silent notifications only | Hidden on Home by default; App sheet shows them under `"Silent"` | Open App sheet, or turn on `"Show silent notifications on home"` |
+| System-redacted sensitive notification (Android 15+) | App sheet shows system placeholder text; Home Preview omits body | Grant `ROLE_HOME`, or open the notification directly |
+| Non-clearable notification | Dismiss button absent in App sheet; swipe snaps back with `"Can't be dismissed"` | Handle in owning app |
+| Media paused | Card stays for 15 minutes (when `"Keep paused player briefly"` is On) | Tap Play, dismiss locally, or wait 15 minutes |
+| Media session ended | Card collapses and space is freed | Normal state |
+| Work paused / Private Space locked | Work and private notifications and sessions purged from memory within 1 second | Turn work profile on / unlock Private Space |
+
+## 4. Settings
+
+All rows live in **Settings > Notifications and media**. Every switch takes effect immediately; permission-backed features store user intent separately (`settings-backup-onboarding.md` rule 17).
+
+| Setting | Control | Default |
+|---|---|---|
+| Previews under favourites | Switch (requires notification access) | On |
+| Notification badge style | Connected button group: Off, Dot, Count | Count |
+| Show progress ring on icons | Switch (requires notification access) | On |
+| Show silent notifications on home | Switch | Off |
+| Show ongoing notifications on home | Switch | Off |
+| Respect Do Not Disturb | Switch | On |
+| Media controls on home | Switch (requires notification access) | On |
+| Keep paused player briefly (15 min) | Switch | On |
+| Show album artwork on media card | Switch | On |
+
+## 5. Accessibility
+
+- **TalkBack:** a Favourite row announces app name, badge state (`"3 unread notifications"` or `"downloading 45 percent"`), and Preview (`"Notification from Signal: Alice, On my way"`). Custom actions on the row: `"Open notification"` and (when clearable) `"Dismiss preview"`. App sheet notification cards group title, body, actions, `"Reply"`, and `"Dismiss"` in reading order. Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
+- **Switch Access:** the Preview line is a separate focus stop from the app row launch target. Every App sheet action, `"Reply"`, `"Send"`, `"Dismiss"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
+- **Large text (200 %):** Previews wrap cleanly to 2 lines without horizontal clipping; badge shapes scale cleanly without covering row labels; media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
+- **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
+- **RTL:** Previews, badges, relative timestamps, and App sheet actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.
+- **Keyboard:** Tab and arrow keys move focus between Favourite rows, Previews, App sheet notification actions, and media buttons; Enter activates.
+
+## 6. Platform notes
+
+Checked against `developer.android.com` for API 29–37 on 2026-12-12.
+
+- **Listener service:** `NotificationListenerService` (`BIND_NOTIFICATION_LISTENER_SERVICE`), `onListenerConnected()`, `onListenerDisconnected()`, `getActiveNotifications()`, `getCurrentRanking()`, `cancelNotification(String key)` (API 21+), `getCurrentInterruptionFilter()` (API 21+), and static `requestRebind(ComponentName)` (API 24+). Confirmed.
+- **Settings intents:** `Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS` with `EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME` (API 30+), falling back to `ACTION_NOTIFICATION_LISTENER_SETTINGS` (API 22+) on API 29. Restricted settings on Android 13+ (API 33+) checked via `PackageManager.getInstallSourceInfo()` / `InstallSourceInfo.getPackageSource()`. Confirmed.
+- **Notification properties & styles:** `StatusBarNotification.getUser()`, `isClearable()`, `isOngoing()`, `getPostTime()`, `getGroupKey()`; `Notification.FLAG_GROUP_SUMMARY`, `FLAG_ONGOING_EVENT`, `FLAG_AUTO_CANCEL`, `VISIBILITY_SECRET`, `MessagingStyle`, `EXTRA_MESSAGES`, `EXTRA_PROGRESS`, `EXTRA_PROGRESS_MAX`, `EXTRA_PROGRESS_INDETERMINATE`, `EXTRA_MEDIA_SESSION`, `Notification.Action.getRemoteInputs()` + `RemoteInput.addResultsToIntent()`; `Ranking.getImportance()`, `Ranking.matchesInterruptionFilter()`. Android 16 (API 36) adds `Notification.ProgressStyle` and `FLAG_PROMOTED_ONGOING` for Live Updates (note: promoted Live Updates cannot carry `FLAG_GROUP_SUMMARY`). Confirmed.
+- **Sensitive notification redaction (Android 15+):** Android 15 introduced `RECEIVE_SENSITIVE_NOTIFICATIONS` (`signature|role`, covering `ROLE_HOME`) to prevent untrusted listeners from reading OTPs and sensitive content. **Verify on API 37 emulator in M5:** whether stock Android 17 grants `RECEIVE_SENSITIVE_NOTIFICATIONS` automatically to third-party launchers holding `ROLE_HOME`, or still redacts certain notifications without a user override.
+- **Media sessions:** `MediaSessionManager.getActiveSessions(ComponentName)` and `addOnActiveSessionsChangedListener` (API 21+) authorise non-system apps via an enabled `NotificationListenerService` component; `MediaController`, `PlaybackState`, and `MediaMetadata` expose playback state, actions, artwork bitmaps, and `sessionActivity`. Confirmed.
+- **Private Space (Android 15+):** `NotificationListenerService` receives private notifications only while the private user is unlocked, and `StatusBarNotification.getUser()` identifies the private `UserHandle` (matched via `LauncherApps.getLauncherUserInfo` / `USER_TYPE_PROFILE_PRIVATE`). **Verify on API 37 emulator in M5:** exact delay between `ACTION_PROFILE_UNAVAILABLE` and `onNotificationRemoved` callbacks when Private Space locks, so our 1-second purge does not wait for individual removal callbacks.
+
+## 7. Data
+
+- **Memory only:** active notification snapshots, de-duplicated Preview strings, badge counts, progress state, inline reply drafts, active `MediaController` references, and decoded album-art bitmaps (Coil disk cache explicitly disabled for media/notification bitmaps).
+- **Settings (DataStore):** all values in section 4 plus permission-intent flags (`Previews` and `Media controls` user intent).
+- **Room:** nothing stored.
+- **Backup:** section 4 settings are exported; zero notification content, counts, reply drafts, or media history are ever exported.
+
+## 8. Acceptance criteria
+
+1. Fresh install with notification access off shows no Previews, no dots/counts, no Media card, and no permission prompt on Home; App sheet shows the `"Turn on notification access"` outlined card.
+2. Turning on `"Previews under favourites"` opens the explanation sheet; on Android 13+ sideloaded APKs, it shows the three-step Restricted settings guide.
+3. Granting listener access populates Previews, counts, and Media controls within 1 second via `onListenerConnected()` without restarting the launcher.
+4. Revoking listener access in system settings and returning to Home clears all Previews, counts, and Media controls, shows `"Needs access"` in Settings, and causes zero crashes.
+5. Simulated `onListenerDisconnected()` while permission remains granted triggers `requestRebind()` on resume and surfaces `"Notification access disconnected"` in Needs attention if still unbound after 5 seconds.
+6. Posting a group summary with two child notifications shows count `2` (not `3`) and displays the newest child's Preview; posting a lone summary shows `1`.
+7. Posting a `MessagingStyle` notification where title and sender are both `"Alice"` displays `"Alice: <text>"` without duplicating `"Alice"`; posting a notification whose title equals the app label omits the duplicate title.
+8. Tapping a Home Preview launches that notification's `contentIntent` (and clears auto-cancel notifications immediately), while tapping the app icon launches the app.
+9. With `"Show silent notifications on home"` Off, an `IMPORTANCE_LOW` notification shows no Home Preview and `0` badge count, yet appears under `"Silent"` inside the App sheet.
+10. Submitting an inline reply via `RemoteInput` inside the App sheet delivers the typed text to the test receiver's `PendingIntent` and clears the input field; a failing `PendingIntent` preserves the draft and shows a snackbar.
+11. Swiping or tapping Dismiss on a clearable card removes it via `cancelNotification(key)`; attempting to swipe a non-clearable card springs it back with `"Can't be dismissed"`.
+12. Progress notifications (`EXTRA_PROGRESS_MAX = 100`) render a progress ring around the app icon and update live as progress advances.
+13. Media card appears when a test `MediaSession` enters `STATE_PLAYING`, updates on track metadata change, survives swipe-hide locally without pausing playback, stays 15 minutes when `STATE_PAUSED` (or hides immediately if setting is Off), and collapses immediately on `STATE_STOPPED` or session release.
+14. Locking Private Space or pausing the work profile clears all notifications and media sessions for that `UserHandle` from memory within 1 second.
+15. After a scripted session receiving notifications with distinctive sentinel strings and playing media with album art, inspecting the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
+
+## 9. Out of scope for 1.0
+
+Notification history persisted on disk; scheduled notification batching/digest; per-app notification mute rules inside DastLauncher; notification snoozing; inline reply directly on Home rows without opening the App sheet; fetching remote album art over the network; displaying a persistent `"last played"` media card after a session ends.
+
+## 10. Open questions
+
+1. **`ROLE_HOME` and sensitive notification redaction on Android 17.** Verify on the API 37 emulator whether `ROLE_HOME` receives OTP/sensitive notification content unredacted or requires special handling. *Recommended:* display whatever text the system delivers without any workaround; omit system-redacted bodies from Home Previews.
+2. **Paused media card timeout.** *Recommended:* keep `STATE_PAUSED` visible for 15 minutes by default (with a setting to hide immediately on pause), then collapse cleanly.
+
+## Platform references
+
+- [NotificationListenerService (Android Developers)](https://developer.android.com/reference/android/service/notification/NotificationListenerService)
+- [StatusBarNotification (Android Developers)](https://developer.android.com/reference/android/service/notification/StatusBarNotification)
+- [Notification (Android Developers)](https://developer.android.com/reference/android/app/Notification)
+- [MediaSessionManager (Android Developers)](https://developer.android.com/reference/android/media/session/MediaSessionManager)
+- [MediaController (Android Developers)](https://developer.android.com/reference/android/media/session/MediaController)
+- [Live Updates / Notification.ProgressStyle (Android Developers)](https://developer.android.com/develop/ui/views/notifications/live-updates)
+- [Private Space — Support in launcher apps (Android Developers)](https://developer.android.com/about/versions/15/behavior-changes-all#private-space)
+- [Restricted settings (Android Help / CDD)](https://support.google.com/android/answer/12623953)

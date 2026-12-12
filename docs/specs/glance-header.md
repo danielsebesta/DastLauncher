@@ -1,0 +1,156 @@
+# Glance header
+
+Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Kvaesitso, Olauncher, Grace, Victoria and Pixel Launcher in [research/](../research/), and official Android documentation (section 6 and Platform references).
+
+## 1. Purpose
+
+At the top of Home, the Glance header gives the time, the date, and one adaptive contextual slot showing the next calendar event, upcoming alarm, or battery state — plus an active countdown timer when one is running and optional local weather shared by an installed weather app. Tapping the time, date, or slot opens the right app straight away, without cluttering Home or touching the network.
+
+## 2. Behaviour
+
+### 2.1 Layout and typography
+
+1. **Placement:** on compact and medium windows (`< 840 dp`), the Glance header sits at the top of Home, aligned toward the non-rail side (respecting `Thumb side`). On expanded windows (`>= 840 dp`), it sits at the top of the supporting pane opposite Favourites and the Rail (`PLAN.md` §4).
+2. **Typography and contrast:** the clock uses Material 3's emphasised display/headline typography roles, which are reserved exclusively for the Glance header (`PLAN.md` §4). Text and icons use `onWallpaper` and `onWallpaperVariant`, backed by an adaptive contrast scrim whenever wallpaper luminance contrast falls below 4.5:1 (or a fixed scrim when the wallpaper reports no colour hints).
+3. **Three lines at rest:**
+   - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. Updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
+   - **Line 2 (Date, optional weather, Search button):** formatted date in the user's locale (short weekday, day, month, e.g. `"Sat 12 Dec"` / `"so 12. 12."`), followed by an inline weather summary (`"· 8 °C"` with condition icon) when weather sharing is active and fresh, and the Search icon button (`>= 48 dp` target) at the trailing edge of the header.
+   - **Line 3 (Adaptive slot):** shows at most **one** contextual item at a time (2.3), or collapses to zero height when nothing qualifies.
+
+### 2.2 Tap targets and quick settings
+
+4. **Clock tap:** launches the target chosen in `"Clock tap opens"` (default: system Clock app via `AlarmClock.ACTION_SHOW_ALARMS`).
+5. **Date tap:** launches the target chosen in `"Date tap opens"` (default: default Calendar app via `Intent.CATEGORY_APP_CALENDAR`).
+6. **Weather tap** (on the weather chip beside the date): opens the configured weather provider app.
+7. **Adaptive slot tap:** opens the item currently shown:
+   - **Next calendar event:** opens that occurrence in the Calendar app (`ACTION_VIEW` on `CalendarContract.Events.CONTENT_URI` with `EXTRA_EVENT_BEGIN_TIME` and `EXTRA_EVENT_END_TIME`).
+   - **Next alarm:** launches `AlarmClockInfo.showIntent` if non-null, otherwise `AlarmClock.ACTION_SHOW_ALARMS`.
+   - **Battery/charging:** opens `Intent.ACTION_POWER_USAGE_SUMMARY` (Settings > Battery).
+8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
+9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
+10. **Unavailable target:** if a rebound app or fallback screen cannot be resolved (`ActivityNotFoundException` or `CanceledException`), Home stays open and a snackbar says `"Can't open app"` with a `"Choose"` action that opens Settings > Home > Glance header.
+11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet with switches for Next event, Alarm, Battery, Weather, and a `"More options"` row jumping to Settings > Home > Glance header.
+
+### 2.3 How the header adapts
+
+12. **Running timer replaces the date:**
+    - Android provides **no public SDK API** to query running timers directly from the Clock app (`AlarmClock` only provides launch intents, and `AlarmManager.getNextAlarmClock()` returns alarms only).
+    - When Notification Access is already enabled (`notifications-and-media.md`) and `"Show running timer"` is On, DastLauncher detects active countdown notifications carrying `Notification.EXTRA_SHOW_CHRONOMETER = true` and `Notification.EXTRA_CHRONOMETER_COUNT_DOWN = true` (or Android 16+ `ProgressStyle` timer notifications) whose target timestamp `Notification.when` is in the future (or actively ringing).
+    - While such a timer runs, it **replaces the Date text** on Line 2 with a timer icon and live countdown (`"04:12"`, or `"1:04:12"`, switching to `"Time's up"` while ringing until dismissed), freeing Line 3 so an upcoming meeting or alarm remains visible. When the timer stops or is dismissed, Line 2 transitions back to the date.
+    - DastLauncher never prompts for Notification Access from the Glance header just for timers; if Notification Access is off, timers are silently omitted.
+13. **Adaptive slot priority (Line 3):** evaluates enabled items in fixed priority order and displays the highest-priority item that currently qualifies:
+    1. **Imminent or ongoing timed calendar event** (starting within 30 minutes, or currently in progress until its `end` time): shows calendar colour dot, event title, and relative/clock time (`"in 12m"` or `"14:00–15:00"`).
+    2. **Next alarm within 12 hours** (`AlarmManager.getNextAlarmClock()`): shows alarm icon and trigger time (`"Alarm 07:00"`). Alarms further than 12 hours ahead are omitted so daily alarms do not permanently occupy the slot.
+    3. **Battery / charging status** (when Battery is On and mode is Smart): shows when charging or full on power (`"Charging · 68%"`), when battery is `<= 20%` (`"Low battery · 15%"`), or when Battery Saver is active (`"Battery saver · 34%"`). When mode is `"Always"`, it shows whenever no higher-priority item is active.
+    4. **Next timed calendar event within 24 hours** (later today or tomorrow morning): shows calendar colour dot, title, and start time (`"Dentist · 16:30"`).
+    5. **All-day event today** (only when no timed event, alarm within 12h, or Smart battery alert applies): shows calendar colour dot and event title.
+14. **Motion:** transitions on Line 2 (date <-> running timer) and Line 3 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`), one of the four expressive motion moments reserved in `PLAN.md` §4. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
+
+### 2.4 Calendar source
+
+15. Requires `READ_CALENDAR`. When `"Next event"` is turned On without the permission, DastLauncher shows the explanation bottom sheet (`settings-backup-onboarding.md` rule 15) and requests `READ_CALENDAR`.
+16. Queries `CalendarContract.Instances` from the personal profile only (`search.md` rule 61), covering `[now, now + 24 hours]`, filtered to calendars marked `VISIBLE = 1` (or user-selected calendars when custom selection is active) and excluding declined/cancelled occurrences (`STATUS_CANCELED`, `SELF_ATTENDEE_STATUS == ATTENDEE_STATUS_DECLINED`).
+17. Refreshes on Home start/resume, via a `ContentObserver` on `CalendarContract.Events.CONTENT_URI` while Home is resumed, and at event start/end boundaries scheduled in memory while Home is visible.
+
+### 2.5 Weather integration (optional, no network)
+
+18. DastLauncher declares no `INTERNET` and no location permission. Weather is **Off by default** and ships only when a verified data-sharing contract with an installed weather app is confirmed (`PLAN.md` §3 M5).
+19. Supported apps are declared via targeted `<queries>` entries in the manifest: **Breezy Weather** (content provider / Gadgetbridge `ACTION_GENERIC_WEATHER` local broadcast) and any Gadgetbridge-compatible sender confirmed in M1/M5.
+20. When turned On in settings, the user selects an installed compatible app (or sees `"No supported weather app installed"` inline). Enabling requests the provider app's sharing permission only if the provider's contract defines one.
+21. Weather reads: current temperature (formatted in the system/provider unit), condition icon mapped to a local Material vector icon, and `updatedAt` timestamp. Location coordinates are never stored on disk.
+22. Data older than 6 hours is treated as stale: it is omitted from Line 2 on Home (so Home never displays misleading old weather) and marked `"Weather data outdated — open app to refresh"` in Glance settings.
+
+### 2.6 Inline permission handling (not a top banner)
+
+23. **Fresh install:** Next event defaults to **Off** (this spec owns the default, overriding the draft table in `settings-backup-onboarding.md` §4 so a fresh install never shows a permission prompt on Home). Alarm and Battery default to **On** and need no runtime permission.
+24. **Missing calendar permission when Next event is On** (for example, after revoking `READ_CALENDAR` in system settings or importing a backup with Next event On):
+    - Home never shows a full-width top banner above the clock.
+    - Instead, Line 3 renders an **inline outlined card** (matching `PLAN.md` §4) reading `"Calendar access needed for next event"` with two text buttons: `"Allow"` (opens the explanation sheet -> system permission dialog, or App info if permanently denied) and `"Turn off"` (sets Next event intent to Off and collapses the card at once).
+
+## 3. States
+
+| State | What shows | Way out |
+|---|---|---|
+| Normal idle (nothing in adaptive slot) | Clock + Date (and inline weather if enabled and fresh) + Search button; Line 3 collapsed | Normal state |
+| Running timer active | Timer replaces Date on Line 2; Line 3 continues showing highest-priority slot item | Timer finishes and is dismissed, or stops |
+| Calendar permission missing (Next event On) | Inline outlined card in Line 3 with `"Allow"` and `"Turn off"` | Grant `READ_CALENDAR` or tap `"Turn off"` |
+| Weather enabled, no supported app installed | Line 2 shows Date without weather; Settings row states `"No supported weather app installed"` | Install supported weather app or turn Weather off |
+| Weather enabled, data missing or stale (> 6 h) | Line 2 omits weather; Glance sheet notes `"Weather outdated"` | Open weather app to refresh |
+| Tap target app uninstalled | Snackbar `"Can't open app"` with `"Choose"` | Pick replacement app in Settings > Home |
+| Contrast below 4.5:1 on bright wallpaper | Adaptive translucent scrim behind header text | Automatic |
+
+## 4. Settings
+
+All settings live in **Settings > Home > Glance header** (with quick toggles in the long-press Glance sheet). Changes take effect immediately.
+
+| Setting | Control | Default |
+|---|---|---|
+| Next event | Switch (`READ_CALENDAR` intent) | Off |
+| Calendars included | List picker: Follow system visible / Choose calendars | Follow system visible |
+| Next alarm | Switch | On |
+| Battery status | Connected button group: Smart (charging / low / saver), Always, Off | Smart |
+| Show running timer | Switch (active when notification access is on) | On |
+| Weather from an installed app | Switch + compatible app picker | Off |
+| Clock tap opens | App picker | System Clock (alarms) |
+| Date tap opens | App picker | Default Calendar app |
+
+## 5. Accessibility
+
+- **TalkBack:** Clock, Date (or running timer), Weather chip, Adaptive slot, and Search button are separate focus stops in top-to-bottom, start-to-end reading order. When a running timer replaces the Date, its `liveRegion` announces only state changes (`"Timer started"`, `"Timer finished"`), never every second tick; focusing it reads the current remaining time. Each element announces its tap action (`"Double tap to open Clock"`).
+- **Switch Access:** Clock, Date, Adaptive slot, Search button, and the inline permission card's `"Allow"` and `"Turn off"` buttons are standard focusable stops (`>= 48 dp` touch target height). Glance settings are reachable via Settings > Home without long-pressing.
+- **Large text (200 %):** Clock scales up within a single-line cap (`maxLines = 1`, stepping down display size if needed so digits never wrap across lines). Date, weather, and Adaptive slot wrap cleanly up to 2 lines and push Favourites down rather than clipping or overlapping.
+- **Reduced motion:** when animations are disabled in system settings, `MotionScheme.expressive()` transitions become an instant swap with zero spring motion.
+- **RTL:** header alignment mirrors (unless overridden by `Thumb side` rules on compact Home), icons and text mirror, and numeric clock/timer strings (`14:30`, `04:12`) keep LTR digit order.
+
+## 6. Platform notes
+
+Checked against `developer.android.com` for API 29–37 on 2026-12-12.
+
+- **Clock and date:** `Intent.ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, `ACTION_TIMEZONE_CHANGED`, `ACTION_DATE_CHANGED`, and `android.text.format.DateFormat.is24HourFormat(context)`. Confirmed.
+- **Calendar:** `CalendarContract.Instances.query()` (`READ_CALENDAR`, runtime dangerous permission), `CalendarContract.Calendars.VISIBLE`, `CalendarContract.Events.CONTENT_URI` (`ACTION_VIEW` with `EXTRA_EVENT_BEGIN_TIME` / `EXTRA_EVENT_END_TIME`). Confirmed.
+- **Next alarm:** `AlarmManager.getNextAlarmClock()` and `AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED` (API 21+). Returns `AlarmClockInfo` (`triggerTime`, `showIntent`), requiring no permission. Confirmed. Platform quirk: third-party apps (for example reminder or automation apps) that call `AlarmManager.setAlarmClock()` also appear here.
+- **Battery:** `Intent.ACTION_BATTERY_CHANGED` sticky broadcast (`BatteryManager.EXTRA_LEVEL`, `EXTRA_SCALE`, `EXTRA_STATUS`, `EXTRA_PLUGGED`), `PowerManager.isPowerSaveMode()`, and `PowerManager.ACTION_POWER_SAVE_MODE_CHANGED` (API 21+). Confirmed.
+- **Timers:** no public Android SDK API exposes running timers from the Clock app (`AlarmClock.ACTION_SHOW_TIMERS` only opens a UI). Countdown timers are therefore observable only via `NotificationListenerService` inspecting `Notification.EXTRA_SHOW_CHRONOMETER` and `Notification.EXTRA_CHRONOMETER_COUNT_DOWN` (API 24+), plus `Notification.when`. Confirmed.
+- **Weather:** Android has no public system weather API. Local data sharing relies on third-party contracts (such as Breezy Weather's `ContentProvider` or Gadgetbridge's `ACTION_GENERIC_WEATHER` broadcast) declared via `<queries>`. Exact schema and permissions to be verified in M1/M5 before enabling the feature flag.
+- **Expressive motion:** `MaterialTheme.motionScheme` (`MotionScheme.expressive()`) in Compose Material 3 1.5.0. Confirmed.
+
+## 7. Data
+
+- **Memory only:** next 24 hours of calendar instances, current `AlarmClockInfo`, current battery state, active timer notification state, and latest weather snapshot (when pulled from a `ContentProvider`; if a broadcast-only sender is used, the latest temperature/condition/timestamp may be held in no-backup cache with zero location coordinates).
+- **Settings (DataStore):** all section 4 values, including the `"Next event"` intent flag so revoked permissions remember user intent.
+- **Room:** nothing stored.
+- **Backup:** section 4 settings are exported (tap target apps stored by package/activity and weather provider by package). Custom calendar ID lists are device-specific and reset to `"Follow system visible"` on restore to another device.
+
+## 8. Acceptance criteria
+
+1. Fresh install on API 29 and API 37 shows Clock, Date, Search button, and (if charging or <= 20% or alarm <= 12h) the Adaptive slot, with zero runtime permission dialogs and zero inline permission cards.
+2. Turning system time forward or changing 12h/24h format updates the Clock within 1 second of `ACTION_TIME_TICK` / `ACTION_TIME_CHANGED`.
+3. Rebinding `"Clock tap opens"` and `"Date tap opens"` to custom apps launches those apps when tapped; uninstalling a bound app shows `"Can't open app"` with `"Choose"`.
+4. Turning `"Next event"` On prompts the explanation sheet then `READ_CALENDAR`; granting displays an imminent calendar event (within 30 minutes) over an alarm due in 6 hours.
+5. Revoking `READ_CALENDAR` in system settings while `"Next event"` is On renders the inline outlined card in Line 3 (not a full-width top banner above the Clock) with `"Allow"` and `"Turn off"`; tapping `"Turn off"` removes the card immediately.
+6. With Notification Access active, starting a 5-minute countdown timer in the Clock app replaces Line 2's Date with the live countdown while Line 3 keeps showing the next event or alarm; cancelling the timer restores the Date.
+7. An alarm scheduled 18 hours away does not show in Line 3; an alarm scheduled 4 hours away shows `"Alarm <time>"` unless a higher-priority imminent event applies.
+8. Plugging in the charger shows `"Charging · <n>%"` in Line 3 (when no event/alarm outranks it); unplugging above 20% collapses Line 3 cleanly.
+9. With Weather Off (default), no weather queries or broadcast receivers run; with Weather On and a fake weather provider returning data > 6 hours old, Home omits the stale weather and Glance settings reports it outdated.
+10. Screenshot tests pass at 200% font scale, RTL, light/dark wallpaper contrast scrim (< 4.5:1 test wallpaper), and expanded width (`>= 840 dp`) with the Glance header in the supporting pane.
+11. TalkBack navigates Clock, Date/Timer, Adaptive slot, and Search button in order, and does not announce per-second timer ticks.
+12. With system animations disabled, Line 2 and Line 3 transitions complete with zero motion overshoot.
+
+## 9. Out of scope for 1.0
+
+Network weather fetching or location permissions; multi-day weather forecast sheet; in-launcher full agenda/calendar screen; stopwatch display; customisable clock fonts/faces inside a clock designer; work-profile calendar events in Glance; Smartspacer integration.
+
+## 10. Open questions
+
+1. **Next event default (Off vs On).** `settings-backup-onboarding.md` §4 drafted `"Next event: On"`, whereas its rules 6 and 19 require no permission prompts until the user enables a permissioned feature. *Recommended:* default **Off** here (this spec owns the default), so first run never shows a calendar permission card until requested.
+2. **Weather data-sharing contract.** `PLAN.md` gates Weather on confirming a working local contract. *Recommended:* integrate Breezy Weather's `ContentProvider` first (pull on resume, no stale disk file), and support Gadgetbridge's `ACTION_GENERIC_WEATHER` broadcast only if the provider requires extra permissions unsuitable for launchers.
+3. **Non-clock apps using `setAlarmClock()`.** Some reminder or automation apps use `setAlarmClock()` and show up in `AlarmManager.getNextAlarmClock()`. *Recommended:* show `getNextAlarmClock()` verbatim in 1.0 and add an optional package filter only if testing shows real clutter.
+
+## Platform references
+
+- [Calendar Provider overview (Android Developers)](https://developer.android.com/guide/topics/providers/calendar-provider)
+- [AlarmManager (Android Developers)](https://developer.android.com/reference/android/app/AlarmManager)
+- [AlarmClock (Android Developers)](https://developer.android.com/reference/android/provider/AlarmClock)
+- [Monitor the battery level and charging state (Android Developers)](https://developer.android.com/training/monitoring-device-state/battery-monitoring)
+- [Notification (Android Developers — EXTRA_CHRONOMETER_COUNT_DOWN)](https://developer.android.com/reference/android/app/Notification#EXTRA_CHRONOMETER_COUNT_DOWN)
+- [Material 3 MotionScheme (Android Developers)](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme)

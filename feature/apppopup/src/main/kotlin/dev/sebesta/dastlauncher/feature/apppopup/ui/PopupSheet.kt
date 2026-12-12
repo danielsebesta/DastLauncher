@@ -54,7 +54,7 @@ internal fun PopupSheet(
         sheetState = sheetState,
         sheetMaxWidth = sheetWidth,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        dragHandle = null,
+        dragHandle = { BottomSheetDefaults.DragHandle() },
         content = {
             Box(Modifier.fillMaxWidth()) {
                 Column(
@@ -62,9 +62,6 @@ internal fun PopupSheet(
                         .heightIn(max = window.height * PopupMetrics.MAX_HEIGHT_FRACTION)
                         .fillMaxWidth(),
                 ) {
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        BottomSheetDefaults.DragHandle()
-                    }
                     Column(
                         Modifier
                             .weight(1f, fill = false)

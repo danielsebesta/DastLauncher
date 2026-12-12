@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,20 +20,33 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -122,7 +136,12 @@ private fun EditingMemberRow(
 ) {
     Column(modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Small)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            MemberDragHandle(memberId = member.id, onMove = { up -> onEvent(AppPopupEvent.MoveMember(member.id, up)) })
+            MemberDragHandle(
+                memberId = member.id,
+                index = index,
+                last = last,
+                onMove = { up -> onEvent(AppPopupEvent.MoveMember(member.id, up)) },
+            )
             LetterIcon(label = member.name, profile = member.profile)
             Text(
                 text = member.name,
@@ -153,14 +172,21 @@ private fun EditingMemberRow(
 @Composable
 private fun MemberDragHandle(
     memberId: String,
+    index: Int,
+    last: Boolean,
     onMove: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val move by rememberUpdatedState(onMove)
     val description = stringResource(R.string.apppopup_reorder)
+    val onMoveKey = moveKeyHandler(index, last, move)
+    val moveUpLabel = stringResource(R.string.apppopup_move_up)
+    val moveDownLabel = stringResource(R.string.apppopup_move_down)
     Box(
         modifier = modifier
             .size(Sizes.MinTouchTarget)
+            .focusable()
+            .onPreviewKeyEvent(onMoveKey)
             .pointerInput(memberId) {
                 var accumulated = 0f
                 val threshold = Sizes.AppRowMinHeight.toPx()
@@ -177,10 +203,61 @@ private fun MemberDragHandle(
                     },
                 )
             }
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                role = Role.Button
+                customActions = buildList {
+                    if (index > 0) {
+                        add(
+                            CustomAccessibilityAction(moveUpLabel) {
+                                move(true)
+                                true
+                            },
+                        )
+                    }
+                    if (!last) {
+                        add(
+                            CustomAccessibilityAction(moveDownLabel) {
+                                move(false)
+                                true
+                            },
+                        )
+                    }
+                }
+            },
         contentAlignment = Alignment.Center,
     ) {
         Icon(imageVector = Icons.Filled.DragHandle, contentDescription = null)
+    }
+}
+
+private fun moveKeyHandler(index: Int, last: Boolean, move: (Boolean) -> Unit): (KeyEvent) -> Boolean = { event ->
+    // Swallow a direction key's down so focus navigation does not move
+    // focus away before its up (which does the move) arrives here.
+    val swallowedDown = event.type == KeyEventType.KeyDown &&
+        (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
+    if (swallowedDown) {
+        true
+    } else if (event.type != KeyEventType.KeyUp) {
+        false
+    } else {
+        when (event.key) {
+            Key.DirectionUp -> if (index > 0) {
+                move(true)
+                true
+            } else {
+                false
+            }
+
+            Key.DirectionDown -> if (!last) {
+                move(false)
+                true
+            } else {
+                false
+            }
+
+            else -> false
+        }
     }
 }
 
@@ -195,7 +272,11 @@ private fun MemberTags(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
-        for (tag in tags) StatusChip(icon = tag.memberIcon(), text = tag.memberLabel())
+        CompositionLocalProvider(
+            LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
+        ) {
+            for (tag in tags) StatusTag(icon = tag.memberIcon(), text = tag.memberLabel())
+        }
     }
 }
 

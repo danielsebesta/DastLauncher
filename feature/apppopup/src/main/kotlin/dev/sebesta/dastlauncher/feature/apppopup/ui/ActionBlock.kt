@@ -90,11 +90,11 @@ private fun ActionCell(
         modifier = modifier
             .widthIn(min = PopupMetrics.ActionMinWidth)
             .heightIn(min = Sizes.MinTouchTarget)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(onClickLabel = item.label, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { role = Role.Button }
             .padding(Spacing.Small),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
+        verticalArrangement = Arrangement.Top,
     ) {
         Icon(imageVector = item.icon, contentDescription = null, tint = tint)
         Text(
@@ -102,7 +102,7 @@ private fun ActionCell(
             style = MaterialTheme.typography.labelMedium,
             color = tint,
             textAlign = TextAlign.Center,
-            maxLines = 1,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
     }
@@ -119,14 +119,21 @@ private fun ActionListRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .clickable(role = Role.Button, onClick = onClick)
+            .clickable(onClickLabel = item.label, role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) { role = Role.Button }
             .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(imageVector = item.icon, contentDescription = null, tint = tint)
-        Text(text = item.label, style = MaterialTheme.typography.bodyLarge, color = tint)
+        Text(
+            text = item.label,
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.bodyLarge,
+            color = tint,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

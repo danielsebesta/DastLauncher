@@ -85,6 +85,7 @@ class HomeViewModel @Inject internal constructor(
     private val homePress = HomePressDecider(clock = { System.nanoTime() / NANOS_PER_MS })
     private var inForeground = false
     private var columnAtRest = true
+    private var appListOpen = false
     private var searchCovered = false
 
     private val libraryWrites = LibraryController(library, viewModelScope)
@@ -170,15 +171,30 @@ class HomeViewModel @Inject internal constructor(
 
             HomeEvent.HomePressed -> onHomePressed()
 
-            HomeEvent.NotificationShadeUnavailable ->
-                local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
-
             HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
 
-            HomeEvent.MessageShown -> local.update { it.copy(message = null) }
-
-            else -> if (!onPromptEvent(event)) onSheetEvent(event)
+            else -> if (!onPromptEvent(event) && !onNoticeEvent(event)) onSheetEvent(event)
         }
+    }
+
+    /** The transient notices: a refused shade or camera, and the snackbar asking to be cleared once shown. */
+    private fun onNoticeEvent(event: HomeEvent): Boolean = when (event) {
+        HomeEvent.NotificationShadeUnavailable -> {
+            local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
+            true
+        }
+
+        HomeEvent.CameraUnavailable -> {
+            local.update { it.copy(message = HomeMessage.CameraUnavailable) }
+            true
+        }
+
+        HomeEvent.MessageShown -> {
+            local.update { it.copy(message = null) }
+            true
+        }
+
+        else -> false
     }
 
     /** The paused-profile prompt and the usage-breaker pause: each ends in a confirm or a dismissal. */
@@ -216,7 +232,10 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
-    /** Foreground, touch and rest changes only feed the Home-press settle (gestures spec rule 13.3). */
+    /**
+     * Foreground, touch, rest and list changes only feed the Home-press settle (gestures spec rule 13.3); an open
+     * list counts as an overlay, so a Home press closes it first.
+     */
     private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.Started -> {
             inForeground = true
@@ -242,6 +261,12 @@ class HomeViewModel @Inject internal constructor(
         is HomeEvent.ColumnAtRestChanged -> {
             columnAtRest = event.atRest
             if (event.atRest) homePress.onUnsettled()
+            true
+        }
+
+        is HomeEvent.AppListOpenChanged -> {
+            appListOpen = event.open
+            if (!event.open) homePress.onUnsettled()
             true
         }
 
@@ -391,7 +416,7 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun onHomePressed() {
         val state = local.value
-        val overlayOpen = state.coversHome || searchCovered || !columnAtRest
+        val overlayOpen = state.coversHome || searchCovered || !columnAtRest || appListOpen
         val situation = when {
             overlayOpen -> HomePressSituation.OverlayOpen
             !inForeground -> HomePressSituation.ReturningFromElsewhere

@@ -10,4 +10,5 @@ internal class HomeScene(
     val entries: List<RailEntry>,
     val gestures: HomeGestures,
     val column: HomeColumnState,
+    val scrim: ListScrim,
 )

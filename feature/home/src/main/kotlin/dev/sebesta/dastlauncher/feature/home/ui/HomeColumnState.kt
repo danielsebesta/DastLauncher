@@ -14,16 +14,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.applist.AppListInput
+import dev.sebesta.dastlauncher.feature.home.applist.AppListMachine
+import dev.sebesta.dastlauncher.feature.home.applist.AppListState
 import dev.sebesta.dastlauncher.feature.home.column.ColumnEffect
 import dev.sebesta.dastlauncher.feature.home.column.ColumnInput
 import dev.sebesta.dastlauncher.feature.home.column.ColumnPosition
 import dev.sebesta.dastlauncher.feature.home.column.ColumnPositionMachine
 import dev.sebesta.dastlauncher.feature.home.column.scrubbedEntry
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -52,6 +57,15 @@ internal class HomeColumnState(
 
     private var remembered = ScrollPosition(0, 0)
 
+    /** Whether the A–Z list is open; at rest home shows only the favourites (design brief section 1). */
+    var list by mutableStateOf(AppListState.Closed)
+        private set
+
+    val listOpen: Boolean get() = list.open
+
+    private var listOpenBeforeTouch = false
+    private var showTicket = 0
+
     val scrubbedEntry: Int? get() = position.scrubbedEntry
 
     val masked: Boolean get() = maskWhileScrubbing && scrubbedEntry != null
@@ -77,16 +91,53 @@ internal class HomeColumnState(
         entryItemIndexes.indexOfLast { it <= first }.coerceAtLeast(0)
     }
 
+    /** A finger came down on the rail strip: the list opens before the first selection moves the column. */
+    fun onRailTouched() {
+        listOpenBeforeTouch = listOpen
+        reduceList(AppListInput.RailTouched)
+    }
+
     fun onSelected(entry: Int) = apply(ColumnInput.Selected(entry))
 
-    fun onReleased() = apply(ColumnInput.Released)
+    fun onReleased() {
+        val atTop = scrubbedEntry == 0
+        apply(ColumnInput.Released)
+        reduceList(AppListInput.RailReleased(atTop))
+        if (!listOpen) returnToRest()
+    }
 
-    fun onCancelled() = apply(ColumnInput.Cancelled)
+    fun onCancelled() {
+        apply(ColumnInput.Cancelled)
+        if (!listOpenBeforeTouch) returnToRest()
+    }
 
-    fun returnToRest(animated: Boolean = true) = apply(ColumnInput.ReturnedToRest, animated)
+    /** Back, Home or home being stopped: the list closes and the column goes back to its start. */
+    fun returnToRest(animated: Boolean = true) {
+        val wasOpen = listOpen
+        showTicket++
+        reduceList(AppListInput.ReturnedToRest)
+        // An open list snaps back under its fading scrim; only favourites that overflow the screen scroll home.
+        apply(ColumnInput.ReturnedToRest, animated && !wasOpen)
+    }
 
     /** A jump with no finger on the rail: the accessibility action, a key or a set-progress request. */
-    fun jumpTo(entry: Int) = apply(ColumnInput.OpenedAt(entry))
+    fun jumpTo(entry: Int) {
+        if (entry <= 0) {
+            returnToRest()
+        } else {
+            reduceList(AppListInput.JumpedTo(entry))
+            apply(ColumnInput.OpenedAt(entry))
+        }
+    }
+
+    /** The column reached its start or left it; ignored while a finger is on the rail. */
+    fun onAtTopChanged(atTop: Boolean) {
+        if (scrubbedEntry == null) reduceList(AppListInput.ColumnAtTopChanged(atTop))
+    }
+
+    private fun reduceList(input: AppListInput) {
+        list = AppListMachine.reduce(list, input)
+    }
 
     private fun apply(input: ColumnInput, animated: Boolean = true) {
         val transition = ColumnPositionMachine.reduce(position, input)
@@ -100,16 +151,29 @@ internal class HomeColumnState(
             ColumnEffect.RememberPosition ->
                 remembered = ScrollPosition(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
 
-            is ColumnEffect.ShowEntry -> {
-                val item = entryItemIndexes.getOrElse(effect.entry) { entryItemIndexes.last() }
-                listState.requestScrollToItem(item)
-            }
+            is ColumnEffect.ShowEntry -> showItem(entryItemIndexes.getOrElse(effect.entry) { entryItemIndexes.last() })
 
             ColumnEffect.RestorePosition -> listState.requestScrollToItem(remembered.item, remembered.offset)
 
             ColumnEffect.ReturnToRest -> scope.launch {
                 if (animated) listState.animateScrollToItem(0) else listState.scrollToItem(0)
             }
+        }
+    }
+
+    /**
+     * Moves the column to [item] in the next frame. The list may have opened in this same touch, so its rows only
+     * join the column at the next measure; until then the move waits, and a newer move replaces a waiting one.
+     */
+    private fun showItem(item: Int) {
+        val ticket = ++showTicket
+        if (item < listState.layoutInfo.totalItemsCount) {
+            listState.requestScrollToItem(item)
+            return
+        }
+        scope.launch {
+            snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > item }
+            if (ticket == showTicket) listState.requestScrollToItem(item)
         }
     }
 
@@ -137,6 +201,8 @@ internal fun rememberHomeColumnState(
             else -> column.mask.animateTo(0f, effectsSpec)
         }
     }
+
+    LaunchedEffect(column) { snapshotFlow { column.atRest }.collect(column::onAtTopChanged) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(state.restRequests) {

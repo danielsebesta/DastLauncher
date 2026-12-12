@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -11,17 +10,21 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
+import kotlinx.coroutines.flow.drop
 
 /**
- * The ready home: the header zone, the column, the rail, the bubble and the touch arbiter that ties them together.
+ * The ready home: the header zone, the favourites, the action button, the rail, the bubble, the A–Z list behind its
+ * scrim, and the touch arbiter that ties them together.
  *
  * @param header the glance header, drawn at the top of the header zone; it takes no height while empty.
  */
@@ -43,10 +46,15 @@ internal fun HomeContent(
         )
     }
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
+    val scrim = rememberListScrim(column.listOpen, reducedMotion)
     var headerHeight by remember { mutableIntStateOf(0) }
-    BackHandler(enabled = !column.atRest) { column.returnToRest() }
+    ListBackHandler(column, scrim)
     // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
     LaunchedEffect(column.atRest) { currentOnEvent(HomeEvent.ColumnAtRestChanged(column.atRest)) }
+    // Only changes are reported: home starts with the list closed, which the view model already assumes.
+    LaunchedEffect(column) {
+        snapshotFlow { column.listOpen }.drop(1).collect { currentOnEvent(HomeEvent.AppListOpenChanged(it)) }
+    }
 
     BoxWithConstraints(
         modifier
@@ -66,12 +74,17 @@ internal fun HomeContent(
         // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
         // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            HomeSurface(
-                scene = HomeScene(state, metrics, entries, gestures, column),
-                header = header,
-                onHeaderHeight = { headerHeight = it },
-                onEvent = onEvent,
-            )
+            // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
+            WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
+                HomeSurface(
+                    scene = HomeScene(state, metrics, entries, gestures, column, scrim),
+                    header = header,
+                    onHeaderHeight = { headerHeight = it },
+                    onEvent = onEvent,
+                )
+            }
         }
     }
 }
+
+private const val PERCENT = 100f

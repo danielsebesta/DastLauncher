@@ -28,7 +28,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
@@ -84,8 +83,9 @@ internal fun FolderRow(
 
 @Composable
 private fun FolderText(name: String, count: String, modifier: Modifier = Modifier) {
+    // No box behind the label at rest (design brief section 1): the home dim and the text shadow carry legibility.
     Column(
-        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
+        modifier.padding(start = HomeTokens.IconLabelGap),
         horizontalAlignment = Alignment.Start,
     ) {
         Text(

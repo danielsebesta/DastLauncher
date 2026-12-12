@@ -60,4 +60,7 @@ sealed interface HomeMessage {
 
     /** The platform refused the notification shade (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeMessage
+
+    /** No app took the still-image camera intent of the action button. */
+    data object CameraUnavailable : HomeMessage
 }

@@ -30,7 +30,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockAutoSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 
 /**
  * The glance header: the clock, the date and at most one contextual item, drawn straight on the wallpaper
@@ -48,9 +47,7 @@ fun GlanceHeader(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .onWallpaperScrim(MaterialTheme.shapes.small)
-            .padding(vertical = Spacing.ExtraSmall),
+        modifier = modifier.padding(vertical = Spacing.ExtraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
         Clock(clock = state.clock, onClick = { onEvent(GlanceEvent.ClockTapped) })

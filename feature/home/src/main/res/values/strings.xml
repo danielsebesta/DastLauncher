@@ -46,4 +46,7 @@
   <string name="home_not_home_message">DastLauncher is not your home screen yet.</string>
   <string name="home_not_home_set">Set as home</string>
   <string name="home_not_home_not_now">Not now</string>
+  <string name="home_action_camera">Camera</string>
+  <string name="home_action_button_choose">Choose button actions</string>
+  <string name="home_camera_unavailable">No camera app can take a photo right now</string>
 </resources>

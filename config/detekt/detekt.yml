@@ -32,6 +32,7 @@ Compose:
     active: true
     allowedCompositionLocals:
       - LocalOnWallpaperColors
+      - LocalWallpaperHint
       - LocalReducedMotion
       - LocalReducedEffects
       - LocalSampleWallpaper

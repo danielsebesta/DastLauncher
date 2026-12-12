@@ -42,10 +42,6 @@ internal object HomeTokens {
     val MinPitch = 14.dp
     val MaxPitch = 40.dp
     val ThinningPitch = 18.dp
-    val RailBottomMargin = 16.dp
-
-    /** Room the search button keeps in the top corner until it moves into the header's date line. */
-    val GlanceHeaderTopGap = 56.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
     val StarGlyphSize = 18.dp
@@ -68,17 +64,36 @@ internal object HomeTokens {
     val ChooseDisengage = 48.dp
     val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp
 
-    /** Under the status bar, the search button's row: the column never scrolls up into it. */
-    val SearchClearance = 56.dp
+    /** The header starts this far under the status bar (design brief section 1). */
+    val HeaderTopMargin = 32.dp
 
-    /** The header's bottom edge sits this far above the top line. */
-    val HeaderGap = 8.dp
+    /** Free space between the header and the first favourite: 28 to 40 dp (design brief section 1). */
+    val HeaderGap = 32.dp
+
+    /** The action button: its size, its margins and its corners at rest and pressed (design brief section 3). */
+    val ActionButtonSize = 56.dp
+    val ActionButtonBottomMargin = 16.dp
+    val ActionButtonSideMargin = 20.dp
+    val ActionButtonCorner = 20.dp
+    val ActionButtonPressedCorner = 12.dp
+
+    /** What the action button keeps free above the navigation bar: 56 + 16 + 16 dp. Lists end above it. */
+    val ActionButtonZone = 88.dp
 
     /** Material 3's opacity for disabled content: paused-work and archived apps stay tappable but dimmed. */
     const val DIMMED_ALPHA = 0.38f
 
-    /** The column's top line, the first favourite's place and the landing line, as a share of usable height. */
-    const val TOP_LINE_SHARE = 0.45f
+    /**
+     * The lowest the column's top line may be: favourites sit in the lower two thirds, in thumb reach, directly
+     * under the header (design brief section 1).
+     */
+    const val TOP_LINE_SHARE = 1f / 3f
+
+    /** The solid Material You scrim under the open list (design brief section 5, 92 to 100 %). */
+    const val LIST_SCRIM_ALPHA = 0.96f
+
+    /** The share of the button's width a swipe up must travel to run the button's second action. */
+    const val ACTION_SWIPE_SHARE = 0.75f
     const val MAX_GLYPH_FONT_SCALE = 1.3f
     const val MAX_BUBBLE_FONT_SCALE = 2f
 }

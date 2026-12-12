@@ -338,10 +338,36 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun anUpwardSwipeOnARowStillScrollsTheList() {
-        val run = searchRun().down(row).move(500f, 400f)
+    fun atRestAnUpwardSwipeOnARowOrInAGapIsTheSearchSwipeToo() {
+        val onRow = searchRun().down(row).move(500f, 380f).up()
+        val inGap = searchRun().down(TouchTarget.Gap).move(500f, 380f).up()
+
+        assertTrue(ArbiterEffect.EmptySpaceSwipeUpCommitted in onRow.effects)
+        assertTrue(ArbiterEffect.EmptySpaceSwipeUpCommitted in inGap.effects)
+    }
+
+    @Test
+    fun favouritesThatOverflowTheScreenStillScrollOnAnUpwardSwipe() {
+        val run = Run(searchConfig.copy(searchFromColumn = false)).down(row).move(500f, 400f)
 
         assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun withTheListOpenAnUpwardSwipeOnARowScrollsTheList() {
+        val run = run().down(row).move(500f, 400f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun theActionButtonKeepsItsTouchesWhateverTheyDo() {
+        val run = searchRun().down(TouchTarget.ActionButton).move(500f, 300f).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.ButtonOwned(1), run.state)
+        assertFalse(run.state.consumesTouches)
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.Idle, run.up().state)
     }
 
     @Test

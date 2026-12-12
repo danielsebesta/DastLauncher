@@ -47,6 +47,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailWave
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -57,6 +58,9 @@ private const val PAGE_STEP = 5
  * accessibility services as a slider. It takes no touches itself; the home touch arbiter feeds the [controller].
  *
  * @param committedEntry the entry the list layer is showing, which is what the slider reports and what rests bold.
+ * @param restVisibility how much the glyphs show while no finger is on the strip, from 0 to 1: hidden on home at rest
+ *   unless "Show alphabet on home" is on, shown while the list is open (design brief section 1). A touch always
+ *   fades them in; the strip answers touches either way.
  */
 @Composable
 internal fun AlphabetRail(
@@ -66,6 +70,7 @@ internal fun AlphabetRail(
     committedEntry: Int,
     onJump: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    restVisibility: () -> Float = { 1f },
 ) {
     val density = LocalDensity.current
     val glyphs = rememberGlyphs(entries)
@@ -104,7 +109,10 @@ internal fun AlphabetRail(
                 event.type == KeyEventType.KeyDown && keyJump(event.key, entries.lastIndex, committedEntry, onJump)
             }
             .focusable()
-            .drawBehind { drawRail(entries, glyphs, layout, controller, committedEntry, paint) },
+            .drawBehind {
+                val visibility = max(restVisibility(), controller.strength.value)
+                if (visibility > 0f) drawRail(entries, glyphs, layout, controller, committedEntry, paint, visibility)
+            },
     )
 }
 
@@ -198,6 +206,7 @@ private fun DrawScope.drawRail(
     controller: RailController,
     committedEntry: Int,
     paint: RailPaint,
+    visibility: Float,
 ) {
     val geometry = layout.geometry
     val strength = controller.strength.value
@@ -214,7 +223,7 @@ private fun DrawScope.drawRail(
         val weight = if (waveOn) RailWave.weight(distance, geometry.pitch) * strength else 0f
         val shift = if (waveOn) RailWave.offset(distance, geometry.pitch, reach, strength) else 0f
         val isHighlighted = index == highlighted
-        val alpha = when {
+        val alpha = visibility * when {
             isHighlighted -> 1f
             controller.reducedMotion -> RailWave.REST_OPACITY
             else -> RailWave.opacity(weight)

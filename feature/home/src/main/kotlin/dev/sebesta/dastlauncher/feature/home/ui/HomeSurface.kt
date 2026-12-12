@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -16,6 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -24,7 +25,9 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -33,7 +36,10 @@ import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
-/** One surface over the wallpaper: the header zone at the top, the column under it and the rail over the column. */
+/**
+ * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb
+ * corner and the rail over the column. The A–Z list opens behind the scrim (design brief sections 1 and 5).
+ */
 @Composable
 internal fun HomeSurface(
     scene: HomeScene,
@@ -47,9 +53,21 @@ internal fun HomeSurface(
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
-    val atRest = scene.column.atRest && !scene.state.sheetOpen && scene.state.pausedPrompt == null
-    val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest) {
-        ArbiterConfig(viewConfiguration.touchSlop, swipeArm, thumbSide, atRest = atRest)
+    val column = scene.column
+    // At rest means no list behind the scrim and no sheet or popup over the column (a folder row's sheet included).
+    val atRest = !column.listOpen &&
+        column.atRest &&
+        !scene.state.sheetOpen &&
+        scene.state.pausedPrompt == null
+    val searchFromColumn = !column.listState.canScrollForward
+    val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest, searchFromColumn) {
+        ArbiterConfig(
+            viewConfiguration.touchSlop,
+            swipeArm,
+            thumbSide,
+            atRest = atRest,
+            searchFromColumn = searchFromColumn,
+        )
     }
     val environment = RowEnvironment(
         thumbSide = thumbSide,
@@ -74,10 +92,13 @@ internal fun HomeSurface(
                 onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
             ),
     ) {
-        ColumnPane(scene, environment, onEvent)
+        ListScrimLayer(scene.scrim)
         HeaderZone(scene, header, onHeaderHeight)
-        SearchButtonPane(thumbSide, onEvent)
-        if (!scene.state.sheetOpen) RailPane(scene)
+        ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+            ColumnPane(scene, environment, onEvent)
+            ActionButtonPane(scene, onEvent)
+            if (!scene.state.sheetOpen) RailPane(scene)
+        }
     }
 }
 
@@ -102,24 +123,16 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
     val search = stringResource(R.string.home_action_search)
     val notifications = stringResource(R.string.home_action_notifications)
     val profileRows = rememberProfileRows(state, onEvent)
-    // Spare room after the last row, so that the last section can also reach the top line (spec rule 15).
-    val spare = with(density) { metrics.columnHeight.toDp() }
-    val listGap = with(density) {
-        ColumnLines.listGap(
-            minimum = HomeTokens.ListGap.toPx(),
-            windowHeight = metrics.windowHeight,
-            topLine = metrics.topLine,
-            favouriteCount = state.favouriteItems.size,
-            rowPitch = HomeTokens.RowMinHeight.toPx(),
-        ).toDp()
-    }
+    // Spare room after the last row, so that the last section can also reach the top line (spec rule 15). At rest
+    // the list is not in the column at all, so there is nothing to spare room for.
+    val spare = if (column.listOpen) with(density) { metrics.columnHeight.toDp() } else 0.dp
     HomeColumn(
         content = ColumnContent(
-            state.favouriteItems,
-            state.sections,
-            profileRows,
-            notHomeCard(state, onEvent),
-            listGap,
+            favourites = state.favouriteItems,
+            sections = state.sections,
+            profileRows = profileRows,
+            card = notHomeCard(state, onEvent),
+            showList = column.listOpen,
         ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,
@@ -128,12 +141,12 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             thumbSide = state.preferences.thumbSide,
             stripWidth = state.preferences.stripWidthDp.dp,
             top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
-            bottom = with(density) { metrics.bottomInset.toDp() } + spare,
+            bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
         ),
         userScrollEnabled = !column.masked,
         modifier = Modifier
             .padding(top = with(density) { metrics.columnStart.toDp() })
-            .columnFades(column.reducedMotion, metrics.bottomInset)
+            .columnFades(column.reducedMotion, metrics.bottomClearance)
             .semantics {
                 customActions = listOf(
                     CustomAccessibilityAction(openAppList) {
@@ -155,8 +168,8 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
 }
 
 /**
- * The column spans the window under the search button's row; what scrolls up to its top edge or down to the bottom
- * [bottomInset] fades out, and with reduced motion each is a plain clip instead.
+ * The column spans the window under the status bar; what scrolls up to its top edge or down to the bottom
+ * [bottomInset], above the navigation bar and the action button, fades out. With reduced motion each is a clip.
  */
 @Composable
 private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Modifier {
@@ -180,8 +193,9 @@ private fun notHomeCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit):
     }
 
 /**
- * The glance header's place: directly above the first favourite and left-aligned with the rows, with bare wallpaper
- * above it. It moves up and fades out with the first favourites when the column scrolls (spec rule 3).
+ * The glance header's place: status-bar inset + 32 dp from the top, its text on the rows' 24 dp axis, straight on the
+ * wallpaper (design brief section 1). It moves up and fades out with the first favourites when the column scrolls
+ * (spec rule 3), and goes under the scrim while the list is open.
  */
 @Composable
 private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit, onHeight: (Int) -> Unit) {
@@ -189,13 +203,13 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val preferences = scene.state.preferences
     val metrics = scene.metrics
     val fadeDistance = with(density) { HomeTokens.RowMinHeight.toPx() }
-    val gap = with(density) { HomeTokens.HeaderGap.toPx() }
     Box(
         Modifier
             .align(Alignment.TopStart)
             .fillMaxWidth()
-            .height(with(density) { (metrics.topLine - gap).toDp() })
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .padding(
+                top = HomeTokens.HeaderTopMargin,
                 // The header pads its own lines by this much, so its text lands on the rows' left edge.
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp) - Spacing.Small,
                 end = if (preferences.thumbSide == ThumbSide.Right) preferences.stripWidthDp.dp else 0.dp,
@@ -203,26 +217,38 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             .graphicsLayer {
                 val scrolled = scene.column.scrolledFromRest
                 translationY = -scrolled.coerceAtMost(metrics.topLine)
-                alpha = (1f - scrolled / fadeDistance).coerceIn(0f, 1f)
+                alpha = (1f - scrolled / fadeDistance).coerceIn(0f, 1f) * (1f - scene.scrim.visible)
             },
-        contentAlignment = Alignment.BottomStart,
+        contentAlignment = Alignment.TopStart,
     ) {
-        // The search button keeps the top corner until it moves into the header's date line (glance spec 2.1 rule 3),
-        // so the header starts under it. The measured height includes that gap, so the column never starts under it.
-        Box(Modifier.onSizeChanged { onHeight(it.height) }.padding(top = HomeTokens.GlanceHeaderTopGap)) { header() }
+        Box(Modifier.onSizeChanged { onHeight(it.height) }) { header() }
     }
 }
 
-/** At the edge away from the thumb, under the status bar. */
+/**
+ * The action button in the bottom corner on the thumb side: above the navigation bar by 16 dp and 20 dp in from the
+ * side edge (design brief section 3).
+ */
 @Composable
-private fun BoxScope.SearchButtonPane(thumbSide: ThumbSide, onEvent: (HomeEvent) -> Unit) {
-    SearchButton(
-        onClick = { onEvent(HomeEvent.OpenSearchRequested) },
+private fun BoxScope.ActionButtonPane(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
+    val preferences = scene.state.preferences
+    val gestures = scene.gestures
+    HomeActionButton(
+        tap = preferences.actionButtonTap,
+        swipeUp = preferences.actionButtonSwipeUp,
+        onAction = { action -> onEvent(action.toEvent()) },
+        onChooseActions = { onEvent(HomeEvent.ActionButtonSettingsRequested) },
         modifier = Modifier
-            .align(if (thumbSide == ThumbSide.Right) Alignment.TopStart else Alignment.TopEnd)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
-            .padding(Spacing.Small),
+            .align(if (preferences.thumbSide == ThumbSide.Right) Alignment.BottomEnd else Alignment.BottomStart)
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
+            .padding(horizontal = HomeTokens.ActionButtonSideMargin, vertical = HomeTokens.ActionButtonBottomMargin)
+            .onGloballyPositioned { gestures.actionButtonBounds = it.boundsInWindow() },
     )
+}
+
+private fun ActionButtonAction.toEvent(): HomeEvent = when (this) {
+    ActionButtonAction.Search -> HomeEvent.OpenSearchRequested
+    ActionButtonAction.Camera -> HomeEvent.CameraRequested
 }
 
 @Composable
@@ -234,6 +260,11 @@ private fun RailPane(scene: HomeScene) {
         controller = controller,
         committedEntry = scene.column.shownEntry,
         onJump = scene.column::jumpTo,
+        restVisibility = if (scene.state.preferences.showAlphabetOnHome) {
+            { 1f }
+        } else {
+            { scene.scrim.visible }
+        },
     )
     LetterBubble(
         entry = scene.entries.getOrNull(controller.selectedEntry.intValue),

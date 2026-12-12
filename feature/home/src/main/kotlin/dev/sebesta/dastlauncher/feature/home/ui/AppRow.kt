@@ -44,7 +44,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewL
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.AppIcon
@@ -145,9 +144,9 @@ private fun AppRowText(
     suspended: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // The scrim is only drawn, so it does not move the text; it hugs the label where the wallpaper needs it.
+    // No box behind the label at rest (design brief section 1): the home dim and the text shadow carry legibility.
     Column(
-        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
+        modifier.padding(start = HomeTokens.IconLabelGap),
         horizontalAlignment = Alignment.Start,
     ) {
         Text(

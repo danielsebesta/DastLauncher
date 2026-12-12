@@ -7,10 +7,12 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  * when its horizontal part exceeds [horizontalBias] times its vertical part, and a row swipe toward the thumb edge is
  * armed once it is pulled [swipeArmDistance] (72 dp, [DEFAULT_ARM_DISTANCE_DP]).
  *
- * [atRest] says the column is scrolled to its start. Only then does an upward swipe that starts on empty space in the
- * header zone belong to home and end in a request to open search (gestures spec rules 5 and 6): it is vertical when it
- * rises more than [verticalBias] times its sideways travel and counts once it has risen [swipeArmDistance]. Also only
- * then is a downward movement in the column left to the gestures spec, because there is nothing to scroll.
+ * [atRest] says home is at rest: the list is closed and the column is at its start. Only then does an upward swipe
+ * belong to home and end in a request to open search (gestures spec rules 5 and 6, design brief section 4): it is
+ * vertical when it rises more than [verticalBias] times its sideways travel and counts once it has risen
+ * [swipeArmDistance]. It starts anywhere when [searchFromColumn] is true, which is while the favourites fit on the
+ * screen; otherwise only in the header zone, so favourites that overflow still scroll. Also only at rest is a
+ * downward movement in the column left to the gestures spec, because there is nothing to scroll.
  */
 internal data class ArbiterConfig(
     val slop: Float,
@@ -19,6 +21,7 @@ internal data class ArbiterConfig(
     val horizontalBias: Float = DEFAULT_HORIZONTAL_BIAS,
     val atRest: Boolean = false,
     val verticalBias: Float = DEFAULT_VERTICAL_BIAS,
+    val searchFromColumn: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_HORIZONTAL_BIAS = 1.5f

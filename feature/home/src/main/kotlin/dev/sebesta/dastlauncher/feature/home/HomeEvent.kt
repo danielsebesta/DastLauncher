@@ -9,8 +9,20 @@ sealed interface HomeEvent {
     /** The Home button or gesture while home is open. */
     data object HomePressed : HomeEvent
 
-    /** The swipe up on empty space, the search button or the "Search" action: the host shows search. */
+    /** A swipe up on home at rest, the action button or the "Search" action: the host shows search. */
     data object OpenSearchRequested : HomeEvent
+
+    /** The action button's camera action: the host opens the default still-image camera. */
+    data object CameraRequested : HomeEvent
+
+    /** No app could take the camera intent; home shows why. */
+    data object CameraUnavailable : HomeEvent
+
+    /** A long-press on the action button: the host shows where its actions are chosen. */
+    data object ActionButtonSettingsRequested : HomeEvent
+
+    /** The A–Z list opened over home or closed; while it is open a Home press closes it and runs no binding. */
+    data class AppListOpenChanged(val open: Boolean) : HomeEvent
 
     /** A swipe down on home at rest, or the "Notifications" action: the host asks the system for the shade. */
     data object NotificationShadeRequested : HomeEvent

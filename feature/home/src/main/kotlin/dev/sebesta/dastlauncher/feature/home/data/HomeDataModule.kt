@@ -20,5 +20,5 @@ internal interface HomeDataModule {
     fun homeFolderSource(source: LibraryFolderSource): HomeFolderSource
 
     @Binds
-    fun homePreferencesSource(source: InMemoryHomePreferencesSource): HomePreferencesSource
+    fun homePreferencesSource(source: StoredHomePreferencesSource): HomePreferencesSource
 }

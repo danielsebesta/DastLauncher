@@ -17,12 +17,13 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
+import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 
 /**
  * Home with its view model: the entry point the app shows while DastLauncher is the home app.
  *
- * @param onOpenSearch called when the user asks for search: a swipe up on empty space, the search button, the
+ * @param onOpenSearch called when the user asks for search: a swipe up on home at rest, the action button, the
  *   "Search" action, or Home pressed on a settled home. The host decides how search is shown.
  * @param covered whether an overlay the host owns, such as search, is above home. Home then treats a Home press
  *   as one that closes an overlay rather than as the binding (gestures spec rule 13), and the overlay closing
@@ -50,6 +51,7 @@ fun HomeRoute(
 
     val context = LocalContext.current
     val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
+    val buttonTargets = remember(context) { ActionButtonTargets(context) }
 
     val activity = LocalActivity.current as? ComponentActivity
     DisposableEffect(activity) {
@@ -73,6 +75,11 @@ fun HomeRoute(
                     if (!shadeOpener.open()) viewModel.onEvent(HomeEvent.NotificationShadeUnavailable)
 
                 HomeEvent.SetAsHomeRequested -> requestHomeRole()
+
+                HomeEvent.CameraRequested ->
+                    if (!buttonTargets.openCamera()) viewModel.onEvent(HomeEvent.CameraUnavailable)
+
+                HomeEvent.ActionButtonSettingsRequested -> buttonTargets.openButtonSettings()
 
                 else -> viewModel.onEvent(event)
             }

@@ -38,10 +38,11 @@ class HomeBackgroundTest {
         compose.runOnUiThread { compose.activity.window.setBackgroundDrawable(ColorDrawable(0)) }
     }
 
-    private fun readyState(thumbSide: ThumbSide) = HomeUiState.Ready(
+    // The home dim is off here: the test is about what home paints on its own, not the dim the user chose.
+    private fun readyState(thumbSide: ThumbSide, dimPercent: Int = 0) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
         sections = PreviewData.sections,
-        preferences = HomePreferences(thumbSide = thumbSide),
+        preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent),
     )
 
     private fun assertWallpaperShowsAlongTheEmptyEdge(thumbSide: ThumbSide) {
@@ -69,6 +70,18 @@ class HomeBackgroundTest {
     @Test
     fun `home leaves the empty edge transparent with the thumb on the left`() {
         assertWallpaperShowsAlongTheEmptyEdge(ThumbSide.Left)
+    }
+
+    @Test
+    fun `the home dim lays a translucent black over the wallpaper`() {
+        compose.setContent { DastLauncherTheme { HomeScreen(readyState(ThumbSide.Right, dimPercent = 25), {}) } }
+        compose.waitForIdle()
+
+        val pixels = compose.onRoot().captureToImage().toPixelMap()
+        val edge = pixels[1, pixels.height / 2]
+
+        assertEquals(0.25f, edge.alpha, 0.02f)
+        assertEquals(0f, edge.red, 0.01f)
     }
 
     @Test

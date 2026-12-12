@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -22,7 +23,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Where the glance header's place sits on home: under the search button, above the favourites block. */
+/** Where the glance header's place sits on home: 32 dp under the status bar, above the favourites block. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeHeaderPlacementTest {
@@ -48,20 +49,16 @@ class HomeHeaderPlacementTest {
     }
 
     @Test
-    fun theHeaderSitsAboveTheFavouritesAndBelowTheSearchButton() {
+    fun theHeaderSitsUnderTheStatusBarMarginAndAboveTheFavourites() {
         show()
 
         val header = compose.onNodeWithTag(HEADER).fetchSemanticsNode().boundsInRoot
-        val search = compose
-            .onNodeWithContentDescription(context.getString(R.string.home_action_search))
-            .fetchSemanticsNode()
-            .boundsInRoot
         val firstFavourite = compose
             .onAllNodesWithText(PreviewData.favourites.first().label)[0]
             .fetchSemanticsNode()
             .boundsInRoot
 
-        assertTrue("header $header over search $search", header.top >= search.bottom)
+        assertEquals(HEADER_TOP_PX, header.top, 1f)
         assertTrue("header $header over favourites $firstFavourite", header.bottom <= firstFavourite.top)
     }
 
@@ -80,5 +77,8 @@ class HomeHeaderPlacementTest {
 
     private companion object {
         const val HEADER = "glance header"
+
+        /** 32 dp at 3 px per dp; Robolectric reports no status bar. */
+        const val HEADER_TOP_PX = 96f
     }
 }

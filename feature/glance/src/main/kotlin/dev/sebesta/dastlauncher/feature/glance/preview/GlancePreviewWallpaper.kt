@@ -23,7 +23,7 @@ internal enum class GlancePreviewWallpaper(val hint: WallpaperHint, val paint: L
         ),
     ),
 
-    /** Light and dark areas at once, so plain text cannot reach 4.5:1 and the scrim has to appear. */
+    /** Light and dark areas at once, so plain text cannot reach 4.5:1 without the home dim. */
     Busy(
         hint = WallpaperHint(
             colors = listOf(Color(0xFFD4703F), Color(0xFF3A4A6B), Color(0xFFE8C97A)),

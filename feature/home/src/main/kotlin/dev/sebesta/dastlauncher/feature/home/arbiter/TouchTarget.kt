@@ -4,6 +4,9 @@ package dev.sebesta.dastlauncher.feature.home.arbiter
 internal sealed interface TouchTarget {
     data object Rail : TouchTarget
 
+    /** The action button; it runs its own tap, long-press and swipe up (design brief section 3). */
+    data object ActionButton : TouchTarget
+
     data class Row(val key: String) : TouchTarget
 
     /** Bare wallpaper in the header zone, above the column. */

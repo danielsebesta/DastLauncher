@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ColumnLinesTest {
@@ -26,28 +25,5 @@ class ColumnLinesTest {
     @Test
     fun aTallHeaderPushesTheTopLineDownSoNothingOverlaps() {
         assertEquals(100f + 1200f + 24f, topLine(header = 1200f), 0.001f)
-    }
-
-    @Test
-    fun theFirstSectionStartsAtOrBelowTheBottomEdgeWhateverTheFavouriteCount() {
-        val windowHeight = 2200f
-        val topLine = 1000f
-        val pitch = 168f
-        (1..20).forEach { favourites ->
-            val gap = ColumnLines.listGap(72f, windowHeight, topLine, favourites, pitch)
-
-            assertTrue(topLine + favourites * pitch + gap >= windowHeight)
-            assertTrue(gap >= 72f)
-        }
-    }
-
-    @Test
-    fun manyFavouritesKeepTheMinimumGap() {
-        assertEquals(72f, ColumnLines.listGap(72f, 2200f, 1000f, favouriteCount = 20, rowPitch = 168f), 0f)
-    }
-
-    @Test
-    fun withNoFavouritesTheListStartsAfterTheMinimumGap() {
-        assertEquals(72f, ColumnLines.listGap(72f, 2200f, 1000f, favouriteCount = 0, rowPitch = 168f), 0f)
     }
 }

@@ -22,7 +22,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -38,16 +37,16 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 /**
  * What the column shows besides the favourites and the sections.
  *
+ * @property showList whether the A–Z list follows the favourites. Home at rest shows no list (design brief section
+ *   1); it is there only while the list is open behind its scrim.
  * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
- * @property listGap the space between the last favourite and the first section, which keeps the list below the
- *   bottom edge at rest (spec rule 13).
  */
 internal class ColumnContent(
     val favourites: List<HomeFavourite>,
     val sections: List<AppSection>,
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
-    val listGap: Dp = HomeTokens.ListGap,
+    val showList: Boolean = true,
 )
 
 /**
@@ -66,8 +65,8 @@ internal class ColumnMask(val entry: Int?, val othersAlpha: () -> Float) {
 }
 
 /**
- * The one scrolling column: the favourites first, then the app list, with the "Work apps" row and the private space
- * after the last section (home and rail spec rules 1, 4 and 13).
+ * The one scrolling column: the favourites first, then, while the list is open, the app list with the "Work apps" row
+ * and the private space after the last section (home and rail spec rules 1 and 4, design brief section 1).
  *
  * @param contentPadding keeps the rows out from under the rail strip and leaves the spare space that lets the last
  *   section reach the top line.
@@ -92,9 +91,11 @@ internal fun HomeColumn(
             item(key = "card") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() } }
         }
         favouriteItems(content.favourites, environment, mask)
-        item(key = "list-gap") { Spacer(Modifier.height(content.listGap)) }
-        sectionItems(content.sections, environment, mask)
-        profileItems(content.profileRows, environment, alpha = { mask.alphaOf(rowEntry = LAST_ENTRY) })
+        if (content.showList) {
+            item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
+            sectionItems(content.sections, environment, mask)
+            profileItems(content.profileRows, environment, alpha = { mask.alphaOf(rowEntry = LAST_ENTRY) })
+        }
     }
 }
 

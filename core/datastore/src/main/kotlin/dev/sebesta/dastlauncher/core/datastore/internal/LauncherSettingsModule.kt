@@ -4,6 +4,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 
 @Module
@@ -11,4 +12,7 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 internal interface LauncherSettingsModule {
     @Binds
     fun launcherSettingsStore(store: DataStoreLauncherSettingsStore): LauncherSettingsStore
+
+    @Binds
+    fun homeSettingsStore(store: DataStoreHomeSettingsStore): HomeSettingsStore
 }

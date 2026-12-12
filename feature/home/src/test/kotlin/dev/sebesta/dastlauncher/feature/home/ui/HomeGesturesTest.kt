@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
 import kotlinx.coroutines.test.TestScope
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -116,6 +117,41 @@ class HomeGesturesTest {
         bounds.update(RowLayer.Favourites, "maps", Rect(0f, 1500f, 1080f, 1600f))
 
         assertEquals(TouchTarget.Rail, gestures.classify(Offset(1000f, 1540f)))
+    }
+
+    @Test
+    fun aTouchOnTheActionButtonIsTheButtonsEvenInTheStrip() {
+        gestures.actionButtonBounds = Rect(850f, 1950f, 1020f, 2120f)
+
+        assertEquals(TouchTarget.ActionButton, gestures.classify(Offset(1000f, 2000f)))
+    }
+
+    @Test
+    fun touchingTheRailOpensTheListBeforeTheColumnMoves() {
+        assertFalse(column.listOpen)
+
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
+
+        assertTrue(column.listOpen)
+    }
+
+    @Test
+    fun liftingOnALetterKeepsTheListOpenAndLiftingOnTheStarClosesIt() {
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        gestures.handle(ArbiterEffect.RailUp)
+        assertTrue(column.listOpen)
+
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
+        gestures.handle(ArbiterEffect.RailUp)
+        assertFalse(column.listOpen)
+    }
+
+    @Test
+    fun aCancelledFirstTouchLeavesTheListClosed() {
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        gestures.handle(ArbiterEffect.RailCancel)
+
+        assertFalse(column.listOpen)
     }
 
     @Test

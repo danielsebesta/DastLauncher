@@ -35,7 +35,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the home column in light, dark, 200 % font scale and right to left, and the open A to Z list in pure black.
+ * Records the home column in light, dark, 200 % font scale and right to left, and the open A to Z list in pure black:
+ * at rest with only the header, the favourites (folders included) and the action button, and with the A–Z list open
+ * behind its scrim.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -86,6 +88,9 @@ internal class HomeScreenshotTest(
         AtRest(ready()),
         LeftThumb(ready(ThumbSide.Left)),
         NoFavourites(ready().copy(favouriteItems = emptyList())),
+
+        /** "Show alphabet on home" on: the rail's glyphs show at rest too. */
+        AlphabetShown(ready().copy(preferences = HomePreferences(showAlphabetOnHome = true))),
         ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 

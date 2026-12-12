@@ -257,6 +257,52 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun aSettledHomePressWithTheListOpenClosesTheListInsteadOfOpeningSearch() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.Started)
+            viewModel.onEvent(HomeEvent.AppListOpenChanged(open = true))
+            Thread.sleep(PAST_SETTLE_MS)
+
+            viewModel.onEvent(HomeEvent.HomePressed)
+
+            val ready = awaitReady()
+            assertEquals(1, ready.restRequests)
+            assertEquals(0, ready.searchRequests)
+        }
+    }
+
+    @Test
+    fun aSettledHomePressWithTheListClosedOpensSearch() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+            viewModel.onEvent(HomeEvent.Started)
+            viewModel.onEvent(HomeEvent.AppListOpenChanged(open = false))
+            Thread.sleep(PAST_SETTLE_MS)
+
+            viewModel.onEvent(HomeEvent.HomePressed)
+
+            val ready = awaitReady()
+            assertEquals(0, ready.restRequests)
+            assertEquals(1, ready.searchRequests)
+        }
+    }
+
+    @Test
+    fun aCameraThatCannotOpenShowsAMessage() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+
+            viewModel.onEvent(HomeEvent.CameraUnavailable)
+
+            assertEquals(HomeMessage.CameraUnavailable, awaitReady().message)
+        }
+    }
+
+    @Test
     fun stoppingClosesWhatWasOpenButKeepsCountingRestRequests() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
@@ -697,3 +743,6 @@ class HomeViewModelTest {
         const val RESUME_TIMEOUT_MILLIS = 10_000L
     }
 }
+
+/** Longer than the 1500 ms settle a Home press waits for before it runs its binding (gestures spec rule 13.3). */
+private const val PAST_SETTLE_MS = 1_700L

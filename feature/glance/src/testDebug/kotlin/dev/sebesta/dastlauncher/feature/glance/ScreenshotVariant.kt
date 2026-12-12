@@ -4,8 +4,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewWallpaper
 
 /**
- * The conditions every header state is recorded in: light, dark, 200 % font scale, right to left, and a wallpaper
- * whose contrast is under 4.5:1, which is what makes the scrim appear.
+ * The conditions every header state is recorded in: light, dark, 200 % font scale, right to left, and a busy
+ * wallpaper whose contrast is under 4.5:1, where only the text shadow lifts the header.
  */
 internal enum class ScreenshotVariant(
     val darkTheme: Boolean,

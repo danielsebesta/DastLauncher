@@ -14,8 +14,10 @@ import kotlin.math.max
 /**
  * The window measurements the column and the rail share, in pixels.
  *
- * @property topLine where the favourites start, in window coordinates: 45 % of the usable height below the status bar,
- *   or lower when the header does not fit above it (spec rule 3).
+ * @property topLine where the favourites start, in window coordinates: a third of the usable height below the status
+ *   bar, or lower when the header does not fit above it (spec rule 3, design brief section 1).
+ * @property bottomInset the navigation bar or gesture area at the bottom.
+ * @property bottomClearance [bottomInset] plus the action button's zone: no list content ends below it.
  */
 internal class HomeMetrics(
     val layout: RailLayout,
@@ -24,10 +26,10 @@ internal class HomeMetrics(
     val topInset: Float,
     val bottomInset: Float,
     val topLine: Float,
-    val searchClearance: Float,
+    val bottomClearance: Float,
 ) {
-    /** Where the scrolling column's top edge is: under the status bar and the search button's row. */
-    val columnStart: Float get() = topInset + searchClearance
+    /** Where the scrolling column's top edge is: under the status bar. */
+    val columnStart: Float get() = topInset
 
     val columnHeight: Float get() = (windowHeight - topLine).coerceAtLeast(0f)
 }
@@ -54,16 +56,18 @@ internal fun rememberHomeMetrics(
             ColumnLines.topLine(
                 topInset = topInset,
                 usableHeight = usableHeight,
-                headerHeight = headerHeight.toFloat(),
+                headerHeight = if (headerHeight > 0) HomeTokens.HeaderTopMargin.toPx() + headerHeight else 0f,
                 headerGap = HomeTokens.HeaderGap.toPx(),
                 share = HomeTokens.TOP_LINE_SHARE,
             )
         }
+        val bottomClearance = bottomInset + with(density) { HomeTokens.ActionButtonZone.toPx() }
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = width,
                 railTop = topLine,
-                columnBottom = height - bottomInset - HomeTokens.RailBottomMargin.toPx(),
+                // The rail ends above the action button (design brief section 1).
+                columnBottom = height - bottomClearance,
                 entryCount = entryCount,
                 stripWidth = stripWidth,
                 minPitch = HomeTokens.MinPitch.toPx(),
@@ -71,7 +75,6 @@ internal fun rememberHomeMetrics(
                 thumbSide = thumbSide,
             )
         }
-        val searchClearance = with(density) { HomeTokens.SearchClearance.toPx() }
-        HomeMetrics(layout, height, usableHeight, topInset, bottomInset, topLine, searchClearance)
+        HomeMetrics(layout, height, usableHeight, topInset, bottomInset, topLine, bottomClearance)
     }
 }

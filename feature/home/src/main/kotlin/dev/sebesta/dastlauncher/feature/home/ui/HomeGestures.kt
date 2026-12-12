@@ -10,6 +10,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -46,6 +47,9 @@ internal class HomeGestures(
     private var touchedRow: RowRef? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
+    /** The action button's bounds in the window; a touch there is the button's own. */
+    var actionButtonBounds: Rect = Rect.Zero
+
     /** Where the column starts; a touch above it is in the header zone. */
     var topLine = 0f
 
@@ -63,6 +67,7 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         touchedRow = if (inRail) null else bounds.rowAt(position.x, position.y)
         return when {
+            actionButtonBounds.contains(position) -> TouchTarget.ActionButton
             inRail -> TouchTarget.Rail
             else -> touchedRow?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
         }
@@ -95,7 +100,10 @@ internal class HomeGestures(
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
         when (effect) {
-            is ArbiterEffect.RailDown -> controller.onDown(effect.x, effect.y)
+            is ArbiterEffect.RailDown -> {
+                column.onRailTouched()
+                controller.onDown(effect.x, effect.y)
+            }
 
             is ArbiterEffect.RailMove -> {
                 controller.onMove(effect.x, effect.y)

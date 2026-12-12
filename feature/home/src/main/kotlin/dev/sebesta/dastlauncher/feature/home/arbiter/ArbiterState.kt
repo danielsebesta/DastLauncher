@@ -20,6 +20,9 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
+    /** The action button handles the touch itself. The arbiter only watches. */
+    data class ButtonOwned(val pointer: Long) : ArbiterState
+
     /** The column scrolls. The arbiter only watches. */
     data class ListOwned(val pointer: Long) : ArbiterState
 
@@ -64,6 +67,7 @@ internal val ArbiterState.pointer: Long?
         ArbiterState.Idle -> null
         is ArbiterState.Undecided -> pointer
         is ArbiterState.RailOwned -> pointer
+        is ArbiterState.ButtonOwned -> pointer
         is ArbiterState.ListOwned -> pointer
         is ArbiterState.RowSwipe -> pointer
         is ArbiterState.EmptySpaceSwipe -> pointer

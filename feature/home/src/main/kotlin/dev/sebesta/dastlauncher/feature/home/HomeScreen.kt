@@ -88,6 +88,7 @@ private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismis
     val text = when (message) {
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
         HomeMessage.NotificationShadeUnavailable -> stringResource(R.string.home_notification_shade_unavailable)
+        HomeMessage.CameraUnavailable -> stringResource(R.string.home_camera_unavailable)
         null -> null
     }
     LaunchedEffect(message) {

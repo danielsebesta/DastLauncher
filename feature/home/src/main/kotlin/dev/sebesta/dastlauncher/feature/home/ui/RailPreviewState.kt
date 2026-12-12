@@ -37,7 +37,7 @@ internal fun rememberRailPreviewState(
             RailLayout.compute(
                 windowWidth = PREVIEW_WIDTH_DP.dp.toPx(),
                 railTop = PREVIEW_RAIL_TOP_DP.dp.toPx(),
-                columnBottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.RailBottomMargin.toPx(),
+                columnBottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.ActionButtonZone.toPx(),
                 entryCount = entries.size,
                 stripWidth = HomePreferences().stripWidthDp.dp.toPx(),
                 minPitch = HomeTokens.MinPitch.toPx(),

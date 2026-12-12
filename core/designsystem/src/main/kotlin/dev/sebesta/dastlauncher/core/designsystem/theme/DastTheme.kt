@@ -32,6 +32,8 @@ internal val LocalOnWallpaperColors = staticCompositionLocalOf {
     resolveOnWallpaperColors(WallpaperHint.NoColors, dim = 0f)
 }
 
+internal val LocalWallpaperHint = staticCompositionLocalOf { WallpaperHint.NoColors }
+
 internal val LocalReducedMotion = staticCompositionLocalOf { false }
 
 internal val LocalReducedEffects = staticCompositionLocalOf { false }

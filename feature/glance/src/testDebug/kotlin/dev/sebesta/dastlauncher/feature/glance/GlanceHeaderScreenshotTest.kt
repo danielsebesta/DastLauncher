@@ -23,8 +23,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, and on a wallpaper whose
- * contrast is too low, so the scrim shows.
+ * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, and on a busy wallpaper. The
+ * header draws no box behind its text; on home the dim and the text shadow keep it legible (design brief 1 and 5).
  *
  * Record with `./gradlew :feature:glance:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.

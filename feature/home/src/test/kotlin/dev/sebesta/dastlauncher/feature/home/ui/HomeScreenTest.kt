@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -25,7 +27,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -68,7 +72,9 @@ class HomeScreenTest {
     // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
     // actions, and the settle itself is covered by HomePressDeciderTest.
     private fun record(event: HomeEvent) {
-        if (event !is HomeEvent.TouchEnded && event !is HomeEvent.ColumnAtRestChanged) events += event
+        val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
+            event is HomeEvent.AppListOpenChanged
+        if (!settleSignal) events += event
     }
 
     private fun show(state: HomeUiState, header: @Composable () -> Unit = {}) {
@@ -92,13 +98,17 @@ class HomeScreenTest {
         .onNodeWithContentDescription(string(R.string.home_section_heading, section))
         .fetchSemanticsNode().boundsInRoot.top
 
-    private fun firstFavouriteScrolledAway() = compose.onAllNodesWithText("Phone").fetchSemanticsNodes()
-        .firstOrNull()?.let { it.boundsInRoot.top < topLine } ?: true
-
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    /** 45 % of the 2160 px window, the column's top line. */
-    private val topLine = 972f
+    /** A third of the 2160 px window, the column's top line. */
+    private val topLine = 720f
+
+    private fun windowSize() = compose.onRoot().fetchSemanticsNode().boundsInRoot
+
+    private fun actionButton() = compose.onNodeWithTag(HomeTestTags.ACTION_BUTTON)
+
+    private fun noListShows() = headingNodes("A").isEmpty() && compose.onAllNodesWithText("Alarm")
+        .fetchSemanticsNodes().isEmpty()
 
     @Test
     fun theRailIsASliderOverTheHomeEntryAndEverySection() {
@@ -201,24 +211,17 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theListIsBelowTheBottomEdgeAtRestSoNothingPeeksUnderTheFavourites() {
+    fun homeAtRestShowsNoSectionLettersAndNoListRows() {
         show(ready())
-        val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
 
-        assertTrue(headingNodes("A").all { it.boundsInRoot.top >= windowHeight })
-        assertTrue(
-            compose.onAllNodesWithText("Alarm").fetchSemanticsNodes().all {
-                it.boundsInRoot.top >= windowHeight
-            },
-        )
+        assertTrue(noListShows())
     }
 
     @Test
-    fun withFewFavouritesTheListIsStillBelowTheBottomEdgeAtRest() {
+    fun withFewFavouritesHomeAtRestStillShowsNoList() {
         show(ready().copy(favouriteItems = PreviewData.favouriteItems.take(2)))
-        val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
 
-        assertTrue(headingNodes("A").all { it.boundsInRoot.top >= windowHeight })
+        assertTrue(noListShows())
     }
 
     @Test
@@ -235,13 +238,22 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theHeaderSitsDirectlyAboveTheFirstFavouriteAlignedWithTheRows() {
+    fun theHeaderStartsThirtyTwoDpUnderTheStatusBarAlignedWithTheRows() {
         show(ready(), header = { Text("Header", Modifier.testTag("header")) })
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
-        assertEquals(topLine - 8f * 3f, header.bottom, 2f)
+        assertEquals(32f * 3f, header.top, 1f)
+        assertTrue(header.bottom + 28f * 3f <= topLine)
         // The glance header pads its lines by 8 dp itself, which brings its text to the rows' edge.
         assertEquals((24f - 8f) * 3f, header.left, 1f)
+    }
+
+    @Test
+    fun aTallHeaderKeepsThirtyTwoDpOfFreeSpaceAboveTheFavourites() {
+        show(ready(), header = { Text("Header", Modifier.testTag("header").height(300.dp)) })
+        val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
+
+        assertEquals(header.bottom + 32f * 3f, rowTop("Phone"), 2f)
     }
 
     @Test
@@ -273,11 +285,11 @@ class HomeScreenTest {
     }
 
     @Test
-    fun withNoFavouritesALineSaysSoAndTheListFollowsIt() {
+    fun withNoFavouritesALineSaysSoAndTheListWaitsForTheRail() {
         show(ready().copy(favouriteItems = emptyList()))
 
         compose.onNodeWithText(string(R.string.home_empty_favourites)).assertIsDisplayed()
-        assertTrue(headingTop("A") > topLine)
+        assertTrue(noListShows())
     }
 
     @Test
@@ -322,16 +334,40 @@ class HomeScreenTest {
 
         assertEquals(topLine, rowTop("Phone"), 1f)
         assertEquals(0f, railProgress())
+        assertTrue(noListShows())
     }
 
     @Test
-    fun scrollingTheColumnUpReachesTheListWithoutAnyLayerChange() {
+    fun theOpenListScrollsUpUnderTheFingerInsteadOfAskingForSearch() {
         show(ready())
+        setRailProgress(2f)
+        events.clear()
 
-        compose.onNodeWithText("Phone").performTouchInput { swipeUp(startY = centerY, endY = centerY - 600f) }
+        compose.onNodeWithTag(HomeTestTags.APP_LIST).performTouchInput {
+            swipeUp(startY = centerY + 300f, endY = centerY - 300f)
+        }
         compose.waitForIdle()
 
-        assertTrue(firstFavouriteScrolledAway())
+        assertTrue(events.none { it == HomeEvent.OpenSearchRequested })
+        assertTrue(railProgress() > 2f)
+    }
+
+    @Test
+    fun scrollingTheOpenListBackToItsStartClosesIt() {
+        show(ready())
+        setRailProgress(2f)
+
+        compose.onNodeWithTag(HomeTestTags.APP_LIST).performTouchInput {
+            swipeDown(startY = top + 10f, endY = bottom - 10f)
+        }
+        compose.waitForIdle()
+        compose.onNodeWithTag(HomeTestTags.APP_LIST).performTouchInput {
+            swipeDown(startY = top + 10f, endY = bottom - 10f)
+        }
+        compose.waitForIdle()
+
+        assertTrue(noListShows())
+        assertEquals(topLine, rowTop("Phone"), 1f)
     }
 
     @Test
@@ -342,10 +378,12 @@ class HomeScreenTest {
         assertEquals(topLine, rowTop("Phone"), 1f)
 
         setRailProgress(3f)
+        assertTrue(headingNodes("C").isNotEmpty())
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
 
         assertEquals(topLine, rowTop("Phone"), 1f)
+        assertTrue(noListShows())
     }
 
     @Test
@@ -358,6 +396,7 @@ class HomeScreenTest {
         compose.waitForIdle()
 
         assertEquals(topLine, rowTop("Phone"), 1f)
+        assertTrue(noListShows())
     }
 
     @Test
@@ -466,14 +505,14 @@ class HomeScreenTest {
     }
 
     @Test
-    fun swipingUpOnARowScrollsTheColumnInsteadOfAskingForSearch() {
+    fun atRestSwipingUpOnAFavouriteAsksForSearchToo() {
         show(ready())
 
         compose.onNodeWithText("Phone").performTouchInput { swipeUp(startY = centerY, endY = centerY - 400f) }
         compose.waitForIdle()
 
-        assertTrue(events.none { it == HomeEvent.OpenSearchRequested })
-        assertTrue(firstFavouriteScrolledAway())
+        assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+        assertEquals(topLine, rowTop("Phone"), 1f)
     }
 
     @Test
@@ -487,38 +526,76 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theSearchButtonAsksForSearchWithoutAGesture() {
+    fun noLoneSearchIconSitsInATopCorner() {
         show(ready())
 
-        compose.onNodeWithContentDescription(string(R.string.home_action_search)).performClick()
+        val searchNodes = compose.onAllNodesWithContentDescription(string(R.string.home_action_search))
+            .fetchSemanticsNodes()
+        assertTrue(searchNodes.all { it.boundsInRoot.top > windowSize().height / 2 })
+    }
+
+    @Test
+    fun tappingTheActionButtonAsksForSearch() {
+        show(ready())
+
+        actionButton().performClick()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
     }
 
     @Test
-    fun theSearchButtonIsAtTheEdgeAwayFromTheThumb() {
+    fun swipingUpFromTheActionButtonAsksForTheCamera() {
+        show(ready())
+
+        actionButton().performTouchInput { swipeUp(startY = centerY, endY = centerY - 300f) }
+        compose.waitForIdle()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.CameraRequested), events)
+    }
+
+    @Test
+    fun longPressingTheActionButtonAsksForItsSettings() {
+        show(ready())
+
+        actionButton().performTouchInput { longClick() }
+        compose.waitForIdle()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.ActionButtonSettingsRequested), events)
+    }
+
+    @Test
+    fun theActionButtonSitsInTheBottomCornerOnTheThumbSide() {
         show(ready(thumbSide = ThumbSide.Right))
-        val button = compose.onNodeWithContentDescription(string(R.string.home_action_search))
-        val windowWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+        val button = actionButton().fetchSemanticsNode().boundsInRoot
+        val window = windowSize()
 
-        assertTrue(button.fetchSemanticsNode().boundsInRoot.center.x < windowWidth / 2)
+        assertEquals(56f * 3f, button.width, 1f)
+        assertEquals(window.right - 20f * 3f, button.right, 1f)
+        assertEquals(window.bottom - 16f * 3f, button.bottom, 1f)
     }
 
     @Test
-    fun theSearchButtonMirrorsWithTheThumbSide() {
+    fun theActionButtonMirrorsWithTheThumbSide() {
         show(ready(thumbSide = ThumbSide.Left))
-        val button = compose.onNodeWithContentDescription(string(R.string.home_action_search))
-        val windowWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+        val button = actionButton().fetchSemanticsNode().boundsInRoot
 
-        assertTrue(button.fetchSemanticsNode().boundsInRoot.center.x > windowWidth / 2)
+        assertEquals(20f * 3f, button.left, 1f)
     }
 
     @Test
-    fun theSearchButtonStaysInTheHeaderZoneWhileTheColumnIsScrolledAway() {
+    fun theRailEndsAboveTheActionButton() {
+        show(ready())
+
+        // The strip reaches half a pitch, at most 20 dp, past the last glyph, which ends 88 dp above the bottom.
+        assertTrue(rail().fetchSemanticsNode().boundsInRoot.bottom <= windowSize().bottom - (88f - 20f) * 3f + 1f)
+    }
+
+    @Test
+    fun theActionButtonStaysWhileTheListIsOpen() {
         show(ready())
         setRailProgress(3f)
 
-        compose.onNodeWithContentDescription(string(R.string.home_action_search)).assertIsDisplayed()
+        actionButton().assertIsDisplayed()
     }
 
     @Test
@@ -563,6 +640,13 @@ class HomeScreenTest {
         assertEquals(listOf<HomeEvent>(HomeEvent.RetryRequested), events)
     }
 
+    /** Shows [state] with the list opened on its first section, as the rail or the slider opens it. */
+    private fun showOpenList(state: HomeUiState) {
+        show(state)
+        setRailProgress(1f)
+        events.clear()
+    }
+
     private fun listOnly(
         entries: List<AppEntry> = PreviewData.sections.first().entries,
         workApps: WorkApps? = null,
@@ -578,7 +662,7 @@ class HomeScreenTest {
     fun aPausedWorkAppIsReadAsWorkAndPaused() {
         val teams = PreviewData.entry("Teams", "T", ProfileKind.Work, PreviewData.WORK_SERIAL)
             .copy(isProfilePaused = true)
-        show(listOnly(entries = listOf(teams)))
+        showOpenList(listOnly(entries = listOf(teams)))
 
         val row = compose.onNodeWithText("Teams", useUnmergedTree = false).fetchSemanticsNode()
         val expected = "${string(R.string.home_profile_work)}, ${string(R.string.home_tag_paused)}"
@@ -588,7 +672,7 @@ class HomeScreenTest {
     @Test
     fun aSuspendedAppIsReadAsPausedAndStillOpens() {
         val frozen = PreviewData.entry("Frozen", "A").copy(isSuspended = true)
-        show(listOnly(entries = listOf(frozen)))
+        showOpenList(listOnly(entries = listOf(frozen)))
 
         val row = compose.onNodeWithText("Frozen", useUnmergedTree = false).fetchSemanticsNode()
         assertEquals(string(R.string.home_tag_paused), row.config[SemanticsProperties.StateDescription])
@@ -600,7 +684,7 @@ class HomeScreenTest {
 
     @Test
     fun aPlainPersonalAppHasNoStateDescription() {
-        show(listOnly())
+        showOpenList(listOnly())
 
         val row = compose.onNodeWithText("Alarm", useUnmergedTree = false).fetchSemanticsNode()
         assertTrue(SemanticsProperties.StateDescription !in row.config)
@@ -608,7 +692,7 @@ class HomeScreenTest {
 
     @Test
     fun theWorkRowSwitchAsksForPausedWhenItIsOn() {
-        show(listOnly(workApps = WorkApps(isPaused = false, canPause = true)))
+        showOpenList(listOnly(workApps = WorkApps(isPaused = false, canPause = true)))
 
         compose.onNodeWithText(string(R.string.home_work_apps_title)).performClick()
 
@@ -617,7 +701,7 @@ class HomeScreenTest {
 
     @Test
     fun theWorkRowSwitchIsDisabledWithAnExplanationWithoutTheHomeRole() {
-        show(listOnly(workApps = WorkApps(isPaused = false, canPause = false)))
+        showOpenList(listOnly(workApps = WorkApps(isPaused = false, canPause = false)))
 
         compose.onNodeWithText(string(R.string.home_work_apps_needs_home_app)).assertExists()
         compose.onNodeWithText(string(R.string.home_work_apps_title)).performClick()
@@ -629,7 +713,7 @@ class HomeScreenTest {
     fun aLockedPrivateSpaceShowsOnlyItsHeaderWithUnlock() {
         val locked =
             PrivateSpace(PreviewData.PRIVATE_SERIAL, isLocked = true, isHiddenWhenLocked = null, entries = emptyList())
-        show(listOnly(privateSpace = locked))
+        showOpenList(listOnly(privateSpace = locked))
 
         compose.onNodeWithText(string(R.string.home_private_title)).assertExists()
         compose.onNodeWithText(string(R.string.home_private_unlock)).performClick()
@@ -647,7 +731,7 @@ class HomeScreenTest {
                 isHiddenWhenLocked = null,
                 entries = listOf(vault),
             )
-        show(listOnly(privateSpace = unlocked))
+        showOpenList(listOnly(privateSpace = unlocked))
 
         compose.onNodeWithText("Vault").assertExists()
         compose.onNodeWithText(string(R.string.home_private_lock)).performClick()
@@ -657,7 +741,7 @@ class HomeScreenTest {
 
     @Test
     fun noPrivateSpaceMeansNothingAboutItIsShown() {
-        show(listOnly())
+        showOpenList(listOnly())
 
         compose.onAllNodesWithText(string(R.string.home_private_title)).assertCountEquals(0)
     }

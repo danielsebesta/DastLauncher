@@ -48,4 +48,7 @@
   <string name="home_not_home_message">DastLauncher zatím není vaše domovská obrazovka.</string>
   <string name="home_not_home_set">Nastavit jako domovskou</string>
   <string name="home_not_home_not_now">Teď ne</string>
+  <string name="home_action_camera">Fotoaparát</string>
+  <string name="home_action_button_choose">Vybrat akce tlačítka</string>
+  <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže fotit</string>
 </resources>

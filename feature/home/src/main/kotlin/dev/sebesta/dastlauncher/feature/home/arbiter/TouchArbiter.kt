@@ -26,6 +26,8 @@ internal object TouchArbiter {
                 listOf(ArbiterEffect.RailDown(input.x, input.y)),
             )
 
+            TouchTarget.ActionButton -> ArbiterTransition(ArbiterState.ButtonOwned(input.pointer))
+
             else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, input.target))
         }
     }
@@ -55,7 +57,8 @@ internal object TouchArbiter {
         val horizontal = abs(dx) > config.horizontalBias * abs(dy)
         val target = state.target
         return when {
-            target == TouchTarget.Other && config.atRest && isUpwardSwipe(dx, dy, config) -> {
+            config.atRest && isUpwardSwipe(dx, dy, config) &&
+                (target == TouchTarget.Other || config.searchFromColumn) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
                 started.rise(-dy, config)
             }

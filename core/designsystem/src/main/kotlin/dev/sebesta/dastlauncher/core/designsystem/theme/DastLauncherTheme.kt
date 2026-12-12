@@ -45,6 +45,7 @@ fun DastLauncherTheme(
     val onWallpaperColors = remember(wallpaper, wallpaperDim) { resolveOnWallpaperColors(wallpaper, wallpaperDim) }
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,
+        LocalWallpaperHint provides wallpaper,
         LocalReducedMotion provides reducedMotion,
         LocalReducedEffects provides reducedEffects,
     ) {

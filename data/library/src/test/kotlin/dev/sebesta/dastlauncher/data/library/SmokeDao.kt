@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.database
+package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.Dao
 import androidx.room3.Insert

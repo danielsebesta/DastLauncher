@@ -1,0 +1,26 @@
+package dev.sebesta.dastlauncher.core.pins
+
+sealed interface PinRequestEvent {
+    data class HomeRoleChanged(
+        val holdsHomeRole: Boolean,
+    ) : PinRequestEvent
+
+    data class Received(
+        val request: PinRequest,
+        val stillValid: Boolean,
+        val alreadyPinned: Boolean,
+        val defaultWidgetDestination: WidgetPinDestination?,
+    ) : PinRequestEvent
+
+    data class WidgetDestinationChanged(
+        val destination: WidgetPinDestination,
+    ) : PinRequestEvent
+
+    data class ConfirmedAdd(
+        val stillValid: Boolean,
+    ) : PinRequestEvent
+
+    data object Cancelled : PinRequestEvent
+
+    data object Closed : PinRequestEvent
+}

@@ -107,7 +107,6 @@ class HomeViewModel @Inject internal constructor(
             privateSpace = privateSpace,
             preferences = preferences,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
-            exclusionLimited = !isHomeApp,
             optionsFor = local.optionsFor?.let { id ->
                 index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
             },

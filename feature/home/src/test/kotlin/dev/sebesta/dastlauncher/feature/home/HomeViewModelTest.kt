@@ -340,18 +340,6 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun theRailExclusionIsLimitedOnlyWhileAnotherAppIsHome() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            assertFalse(awaitReady().exclusionLimited)
-
-            homeRole.value = false
-
-            assertTrue(awaitReady().exclusionLimited)
-        }
-    }
-
-    @Test
     fun theNotHomeCardShowsWhileAnotherAppIsHome() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {

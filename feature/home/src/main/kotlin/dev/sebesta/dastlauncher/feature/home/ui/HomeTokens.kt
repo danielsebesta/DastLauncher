@@ -41,8 +41,6 @@ internal object HomeTokens {
     val ChooseDisengage = 48.dp
     val SwipeArm = ArbiterConfig.DEFAULT_ARM_DISTANCE_DP.dp
 
-    val ExclusionLimit = 200.dp
-
     /** Material 3's opacity for disabled content: paused, suspended and archived apps stay tappable but dimmed. */
     const val DIMMED_ALPHA = 0.38f
 

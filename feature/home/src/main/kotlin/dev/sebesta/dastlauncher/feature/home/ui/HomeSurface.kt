@@ -165,15 +165,12 @@ private fun BoxScope.SearchButtonPane(thumbSide: ThumbSide, onEvent: (HomeEvent)
 
 @Composable
 private fun RailPane(scene: HomeScene) {
-    val density = LocalDensity.current
     val controller = scene.gestures.controller
-    val exclusionLimit = if (scene.state.exclusionLimited) with(density) { HomeTokens.ExclusionLimit.toPx() } else null
     AlphabetRail(
         entries = scene.entries,
         layout = scene.metrics.layout,
         controller = controller,
         committedEntry = scene.column.shownEntry,
-        exclusionLimit = exclusionLimit,
         onJump = scene.column::jumpTo,
     )
     LetterBubble(

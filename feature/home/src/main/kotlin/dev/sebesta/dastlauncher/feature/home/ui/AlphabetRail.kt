@@ -2,9 +2,11 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,6 +25,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -41,8 +44,6 @@ import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
-import dev.sebesta.dastlauncher.feature.home.rail.GestureExclusionPlanner
-import dev.sebesta.dastlauncher.feature.home.rail.PxRect
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
@@ -58,7 +59,6 @@ private const val PAGE_STEP = 5
  * accessibility services as a slider. It takes no touches itself; the home touch arbiter feeds the [controller].
  *
  * @param committedEntry the entry the list layer is showing, which is what the slider reports and what rests bold.
- * @param exclusionLimit the most vertical extent the system will shield, or null when it applies no limit.
  */
 @Composable
 internal fun AlphabetRail(
@@ -66,7 +66,6 @@ internal fun AlphabetRail(
     layout: RailLayout,
     controller: RailController,
     committedEntry: Int,
-    exclusionLimit: Float?,
     onJump: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,15 +81,16 @@ internal fun AlphabetRail(
     val homeGlyphSize = with(density) { HomeTokens.HomeGlyphSize.toPx() }
     val dotRadius = with(density) { HomeTokens.DotRadius.toPx() }
     val thinPitch = with(density) { HomeTokens.ThinningPitch.toPx() }
+    val layoutDirection = LocalLayoutDirection.current
+    val systemGestureLeft = WindowInsets.systemGestures.getLeft(density, layoutDirection)
+    val systemGestureRight = WindowInsets.systemGestures.getRight(density, layoutDirection)
 
     Box(
         modifier = modifier
             .offset { IntOffset(strip.left.roundToInt(), strip.top.roundToInt()) }
             .size(with(density) { strip.width.toDp() }, with(density) { strip.height.toDp() })
             .systemGestureExclusion { coordinates ->
-                val whole = PxRect(0f, 0f, coordinates.size.width.toFloat(), coordinates.size.height.toFloat())
-                val planned = GestureExclusionPlanner.plan(whole, exclusionLimit)
-                Rect(planned.left, planned.top, planned.right, planned.bottom)
+                plannedExclusionRect(coordinates, density, layout.thumbSide, systemGestureLeft, systemGestureRight)
             }
             .semantics {
                 contentDescription = railName
@@ -304,7 +304,6 @@ private fun AlphabetRailPreview() {
                 layout = preview.layout,
                 controller = preview.controller,
                 committedEntry = 3,
-                exclusionLimit = null,
                 onJump = {},
             )
         }
@@ -322,7 +321,6 @@ private fun AlphabetRailLeftHandPreview() {
                 layout = preview.layout,
                 controller = preview.controller,
                 committedEntry = 8,
-                exclusionLimit = null,
                 onJump = {},
             )
         }

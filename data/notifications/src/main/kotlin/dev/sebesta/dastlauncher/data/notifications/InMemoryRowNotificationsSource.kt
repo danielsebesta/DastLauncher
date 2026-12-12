@@ -1,0 +1,103 @@
+package dev.sebesta.dastlauncher.data.notifications
+
+import dev.sebesta.dastlauncher.core.inbox.AppSheet
+import dev.sebesta.dastlauncher.core.inbox.HomePreview
+import dev.sebesta.dastlauncher.core.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
+import dev.sebesta.dastlauncher.core.inbox.NotificationStore
+import dev.sebesta.dastlauncher.core.inbox.ProfileRef
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The one in-memory copy of what the system delivered, and what every surface reads from.
+ *
+ * The listener hands over a whole snapshot at a time rather than single events: a key can change importance, a group
+ * can lose its summary, and Do Not Disturb can start while the launcher sits open, and a rebuild sees all three. The
+ * records live in [NotificationStore]; this class publishes the row indicators derived from them and drops the keys
+ * that are no longer there.
+ */
+@Singleton
+internal class InMemoryRowNotificationsSource @Inject constructor(
+    private val store: NotificationStore,
+) : RowNotificationsSource {
+    private val lock = Any()
+    private var storedKeys: Set<String> = emptySet()
+    private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
+    private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
+
+    override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = rowsState.asStateFlow()
+
+    override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = sheetsState.asStateFlow()
+
+    /** Replaces the stored set with one snapshot read from the system (spec §2.1 rule 6). */
+    fun replaceAll(notifications: List<IncomingNotification>, filter: InterruptionFilter) = synchronized(lock) {
+        store.setInterruptionFilter(filter)
+        val next = notifications.associateBy { it.key }
+        (storedKeys - next.keys).forEach(store::remove)
+        next.values.forEach(store::replace)
+        storedKeys = next.keys
+        publish()
+    }
+
+    /** One notification went away; the rest stay as they were. */
+    fun remove(key: String) = synchronized(lock) {
+        store.remove(key)
+        storedKeys = storedKeys - key
+        publish()
+    }
+
+    /**
+     * A profile became unavailable (Private Space locked, a profile paused): drop its records now instead of waiting
+     * for their removal callbacks (spec section 2.7).
+     */
+    fun setProfileAvailable(profileSerial: Long, available: Boolean) = synchronized(lock) {
+        store.setProfileAvailable(profileSerial.toString(), available)
+        publish()
+    }
+
+    /** Access was revoked or the listener went away: nothing may stay behind (spec section 2.1 rule 7). */
+    fun clear() = synchronized(lock) {
+        store.revokeAccess()
+        storedKeys = emptySet()
+        publish()
+    }
+
+    private fun publish() {
+        val snapshot = store.snapshot()
+        val previews = snapshot.homePreviews.associateByApp { it.packageName to it.profile }
+        // Private Space rows carry their own badge and sheet, never a home preview (spec 2.7).
+        val counts = (snapshot.badges + snapshot.privateSpaceBadges).associateByApp { it.packageName to it.profile }
+        val sheets = (snapshot.sheets + snapshot.privateSpaceSheets).associateByApp { it.packageName to it.profile }
+        val keys = previews.keys + counts.keys
+        rowsState.value = keys.associateWith { key ->
+            val badge = counts[key]
+            AppNotifications(
+                key = key,
+                count = badge?.count ?: 0,
+                exceedsCap = badge?.exceedsCap == true,
+                preview = previews[key]?.toRowPreview(),
+            )
+        }
+        sheetsState.value = sheets
+    }
+}
+
+/** The newest notification of an app, as the row under it reads it. */
+internal fun HomePreview.toRowPreview() = RowNotificationPreview(
+    key = key,
+    text = text,
+    postedAtMillis = postedAtMillis,
+)
+
+private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, ProfileRef>): Map<NotificationAppKey, T> =
+    mapNotNull { item ->
+        val (packageName, profile) = identity(item)
+        profile.serialOrNull()?.let { NotificationAppKey(packageName, it) to item }
+    }.toMap()
+
+/** The inbox keeps a profile as text; the number it was built from is the profile's own serial. */
+private fun ProfileRef.serialOrNull(): Long? = id.toLongOrNull()

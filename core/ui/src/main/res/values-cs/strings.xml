@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Zapněte přístup k oznámením, ať se tu oznámení ukazují</string>
+  <string name="ui_notification_access_allow">Povolit</string>
+  <string name="ui_notification_access_not_now">Teď ne</string>
+  <string name="ui_notification_access_title">Přístup k oznámením</string>
+  <string name="ui_notification_access_why">DastLauncher čte oznámení, aby pod řádkem aplikace ukázal její nejnovější oznámení a spočítal je na ikoně.</string>
+  <string name="ui_notification_access_private">Text oznámení zůstává v paměti tohoto telefonu, dokud launcher běží. Nikdy se neukládá, neopouští zařízení a DastLauncher nemá přístup k internetu.</string>
+  <string name="ui_notification_access_continue">Pokračovat</string>
+  <string name="ui_notification_access_restricted_link">Blokuje to „Omezené nastavení“?</string>
+  <string name="ui_notification_access_restricted_title">Povolit omezené nastavení</string>
+  <string name="ui_notification_access_step_open">Otevřete nastavení</string>
+  <string name="ui_notification_access_step_open_body">Android tam zobrazí hlášku „Omezené nastavení“.</string>
+  <string name="ui_notification_access_step_info">Otevřete informace o aplikaci</string>
+  <string name="ui_notification_access_step_info_body">V informacích o aplikaci otevřete menu, zvolte „Povolit omezené nastavení“ a potvrďte zámkem obrazovky.</string>
+  <string name="ui_notification_access_step_try">Zkuste to znovu</string>
+  <string name="ui_notification_access_step_try_body">Otevřete nastavení znovu a povolte oznámení.</string>
+  <string name="ui_notification_access_restricted_note">Android to dělá aplikacím nainstalovaným mimo obchod s aplikacemi. DastLauncher to nemůže přeskočit.</string>
+  <string name="ui_notification_access_step_done">Hotovo</string>
+</resources>

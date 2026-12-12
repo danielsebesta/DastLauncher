@@ -53,6 +53,7 @@ fun HomeScreen(
                         },
                         onAppInfo = { onEvent(HomeEvent.AppInfoRequested(options.app)) },
                         onDismiss = { onEvent(HomeEvent.AppOptionsDismissed) },
+                        notificationAccessGranted = state.notificationAccessGranted,
                     )
                 }
                 state.pausedPrompt?.let { app ->

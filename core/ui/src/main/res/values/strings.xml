@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Turn on notification access to see notifications here</string>
+  <string name="ui_notification_access_allow">Allow</string>
+  <string name="ui_notification_access_not_now">Not now</string>
+  <string name="ui_notification_access_title">Notification access</string>
+  <string name="ui_notification_access_why">DastLauncher reads notifications to show an app\'s newest one under its row and to count them on its icon.</string>
+  <string name="ui_notification_access_private">Notification text stays in this phone\'s memory while the launcher runs. It is never saved, never leaves the device, and DastLauncher has no internet access.</string>
+  <string name="ui_notification_access_continue">Continue</string>
+  <string name="ui_notification_access_restricted_link">Blocked by \"Restricted setting\"?</string>
+  <string name="ui_notification_access_restricted_title">Allow restricted settings</string>
+  <string name="ui_notification_access_step_open">Open the setting</string>
+  <string name="ui_notification_access_step_open_body">Android shows its \"Restricted setting\" message there.</string>
+  <string name="ui_notification_access_step_info">Open App info</string>
+  <string name="ui_notification_access_step_info_body">Open the menu in App info, choose \"Allow restricted settings\", and confirm with your screen lock.</string>
+  <string name="ui_notification_access_step_try">Try again</string>
+  <string name="ui_notification_access_step_try_body">Open the setting again and allow notifications.</string>
+  <string name="ui_notification_access_restricted_note">Android does this to apps installed outside an app store. DastLauncher cannot skip it.</string>
+  <string name="ui_notification_access_step_done">Done</string>
+</resources>

@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 
 sealed interface HomeUiState {
@@ -21,6 +23,10 @@ sealed interface HomeUiState {
         /** Null when there is no private space, or while it is locked and the system hides it. */
         val privateSpace: PrivateSpace? = null,
         val preferences: HomePreferences = HomePreferences(),
+        /** Eligible count and newest preview per app; empty while notification access is off. */
+        val notifications: Map<NotificationAppKey, AppNotifications> = emptyMap(),
+        /** Whether the system lets DastLauncher read notifications; while false rows show no indicator. */
+        val notificationAccessGranted: Boolean = true,
         /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
         val showNotHomeCard: Boolean = false,
         val optionsFor: AppOptions? = null,

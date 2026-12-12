@@ -1,0 +1,147 @@
+/*
+ * Copyright (c) 2026 roufsyed, the author of Slate Launcher (MIT)
+ * Copyright (c) 2024 Vaibhav Lakhera, the author of Minimo Launcher (MIT)
+ *
+ * Modified by DastLauncher contributors, 2026: rewritten as a Hilt-injected listener over DastLauncher's in-memory
+ * inbox. The rebuild on a worker thread, the full resync on every callback and the listener lifecycle handling are
+ * adapted from Slate's SlateNotificationService; the injected notifier and the profile-keyed bookkeeping are adapted
+ * from Minimo's LauncherNotificationListenerService.
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+package dev.sebesta.dastlauncher.data.notifications
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.os.UserHandle
+import android.os.UserManager
+import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+import androidx.core.content.ContextCompat
+import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
+import javax.inject.Inject
+
+/**
+ * Reads notifications for the launcher. The system binds it once the user allows notification access.
+ *
+ * Every callback rebuilds the whole set instead of adding and removing single records: an app can re-post a key on a
+ * quieter channel, the user can silence a channel, and Do Not Disturb can start while the launcher is open, and only a
+ * rebuild sees those. The rebuild runs off the main thread because the callbacks arrive on it and
+ * `getActiveNotifications` is a binder round trip.
+ */
+@AndroidEntryPoint
+class DastNotificationListenerService : NotificationListenerService() {
+    @Inject internal lateinit var notifications: InMemoryRowNotificationsSource
+
+    @Inject internal lateinit var mapper: StatusBarNotificationMapper
+
+    private val worker: ExecutorService = Executors.newSingleThreadExecutor()
+
+    /** A locked Private Space or paused profile must lose its rows at once, not on the next removal callback. */
+    private val profileUnavailable = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val user = userOf(intent)
+            val serial = user?.let { runCatching { userManager().getSerialNumberForUser(it) }.getOrNull() }
+            if (serial != null) {
+                notifications.setProfileAvailable(serial, available = false)
+            } else {
+                resync()
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        val filter = IntentFilter().apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                addAction(Intent.ACTION_PROFILE_UNAVAILABLE)
+            }
+            addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                addAction(Intent.ACTION_PROFILE_INACCESSIBLE)
+            }
+        }
+        // The system reaches protected broadcasts on a not-exported receiver too.
+        ContextCompat.registerReceiver(this, profileUnavailable, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+    }
+
+    /** A full snapshot replaces whatever was in memory, so a missed callback cannot leave a stale record (rule 6). */
+    override fun onListenerConnected() = resync()
+
+    override fun onListenerDisconnected() = notifications.clear()
+
+    override fun onNotificationPosted(sbn: StatusBarNotification?) = resync()
+
+    override fun onNotificationRemoved(sbn: StatusBarNotification?) = resync()
+
+    /** Ranking changes without a post or a removal: a channel turned silent, or Do Not Disturb starting. */
+    override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = resync()
+
+    override fun onDestroy() {
+        try {
+            unregisterReceiver(profileUnavailable)
+        } catch (_: IllegalArgumentException) {
+            // Already unregistered; the service is going away either way.
+        }
+        worker.shutdown()
+        super.onDestroy()
+    }
+
+    private fun userManager(): UserManager = getSystemService(UserManager::class.java)
+
+    private fun userOf(intent: Intent): UserHandle? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        intent.getParcelableExtra(Intent.EXTRA_USER, UserHandle::class.java)
+    } else {
+        @Suppress("DEPRECATION")
+        intent.getParcelableExtra(Intent.EXTRA_USER) as? UserHandle
+    }
+
+    /** Queues a rebuild; the worker only refuses it while the service is tearing down. */
+    private fun resync() {
+        try {
+            worker.execute(::readActive)
+        } catch (_: RejectedExecutionException) {
+            // The service is going away, and the next start reads a fresh snapshot anyway.
+        }
+    }
+
+    private fun readActive() {
+        val active = runCatching { activeNotifications }.getOrNull() ?: return
+        val ranking = runCatching { currentRanking }.getOrNull()
+        val filter = runCatching { currentInterruptionFilter }.getOrNull()?.let(::interruptionFilterOf)
+            ?: InterruptionFilter.ALL
+        val scratch = Ranking()
+        val records = active.map { posted ->
+            val ranked = ranking != null && ranking.getRanking(posted.key, scratch)
+            mapper.map(
+                notification = posted,
+                importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
+                matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
+            )
+        }
+        notifications.replaceAll(records, filter)
+    }
+}

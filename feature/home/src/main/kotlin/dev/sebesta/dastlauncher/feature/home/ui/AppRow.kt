@@ -33,6 +33,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.NotificationCountBadge
+import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
@@ -42,8 +44,11 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlinx.coroutines.CoroutineScope
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
@@ -65,6 +70,9 @@ internal fun AppRow(
     val onThumbRight = environment.thumbSide == ThumbSide.Right
     val optionsLabel = stringResource(R.string.home_app_action_options)
     val states = rememberAppRowStates(app)
+    val notifications = environment.notifications.of(app.id)
+    // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
+    val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     Row(
@@ -100,13 +108,27 @@ internal fun AppRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!onThumbRight) RowIcon(app, states.showsWorkBadge)
-        AppRowText(app.label, states.tags, onThumbRight, Modifier.weight(1f, fill = false))
+        if (onThumbRight) NotificationBadge(notifications)
+        AppRowText(app.label, states.tags, onThumbRight, preview, Modifier.weight(1f, fill = false))
+        if (!onThumbRight) NotificationBadge(notifications)
         if (onThumbRight) RowIcon(app, states.showsWorkBadge)
     }
 }
 
 @Composable
-private fun AppRowText(label: String, tags: List<String>, onThumbRight: Boolean, modifier: Modifier = Modifier) {
+private fun NotificationBadge(notifications: AppNotifications?) {
+    if (notifications == null || notifications.count <= 0) return
+    NotificationCountBadge(count = notifications.count, exceedsCap = notifications.exceedsCap)
+}
+
+@Composable
+private fun AppRowText(
+    label: String,
+    tags: List<String>,
+    onThumbRight: Boolean,
+    preview: RowNotificationPreview?,
+    modifier: Modifier = Modifier,
+) {
     val edge = if (onThumbRight) Alignment.End else Alignment.Start
     Column(modifier.padding(horizontal = HomeTokens.RowHorizontalPadding), horizontalAlignment = edge) {
         Text(
@@ -128,6 +150,13 @@ private fun AppRowText(label: String, tags: List<String>, onThumbRight: Boolean,
                     }
                 }
             }
+        }
+        if (preview != null) {
+            NotificationPreviewLine(
+                text = preview.text.replace('\n', ' '),
+                unread = true,
+                modifier = Modifier.padding(top = HomeTokens.TagGap),
+            )
         }
     }
 }
@@ -212,6 +241,7 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     bounds = RowBoundsRegistry(),
     swipe = RowSwipeState(scope),
     highlighted = null,
+    notifications = RowNotifications.None,
     onLaunch = { _, _ -> },
     onOptions = {},
 )

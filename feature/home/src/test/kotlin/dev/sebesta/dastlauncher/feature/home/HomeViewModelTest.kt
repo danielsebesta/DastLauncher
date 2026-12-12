@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.inbox.AppSheet
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -14,6 +15,10 @@ import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -46,6 +51,8 @@ class HomeViewModelTest {
     private val favourites = FakeHomeFavouritesSource()
     private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
+    private val notificationRows = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
+    private val notificationAccess = RecordingNotificationAccess()
 
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
@@ -62,6 +69,12 @@ class HomeViewModelTest {
             override fun refresh() = Unit
         },
         appLauncher = launcher,
+        rowNotifications = object : RowNotificationsSource {
+            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = notificationRows
+
+            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
+        },
+        notificationAccess = notificationAccess,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {
@@ -239,6 +252,31 @@ class HomeViewModelTest {
         viewModel.onEvent(HomeEvent.RetryRequested)
 
         assertEquals(2, index.refreshCount)
+    }
+
+    @Test
+    fun startingRefreshesNotificationAccessAndAsksForARebind() = runTest {
+        viewModel().onEvent(HomeEvent.Started)
+
+        assertEquals(1, notificationAccess.refreshCount)
+        assertEquals(1, notificationAccess.rebindCount)
+    }
+
+    @Test
+    fun rowNotificationsReachTheReadyStateOnlyWhileAccessIsGranted() = runTest {
+        val key = NotificationAppKey(maps.id.packageName, maps.id.profileSerial)
+        val indicator = AppNotifications(key, count = 2, exceedsCap = false, preview = null)
+        notificationRows.value = mapOf(key to indicator)
+
+        viewModel().uiState.test {
+            assertEquals(indicator, awaitReady().notifications[key])
+
+            notificationAccess.grantedState.value = false
+
+            val ready = awaitReady()
+            assertFalse(ready.notificationAccessGranted)
+            assertTrue(ready.notifications.isEmpty())
+        }
     }
 
     @Test
@@ -554,6 +592,22 @@ class HomeViewModelTest {
         awaitItem().asReady()
 
     private fun HomeUiState.asReady(): HomeUiState.Ready = this as HomeUiState.Ready
+
+    private class RecordingNotificationAccess : NotificationAccess {
+        val grantedState = MutableStateFlow(true)
+        var refreshCount = 0
+        var rebindCount = 0
+
+        override val granted: Flow<Boolean> = grantedState
+
+        override fun refresh() {
+            refreshCount++
+        }
+
+        override fun rebind() {
+            rebindCount++
+        }
+    }
 
     private class RecordingAppLauncher : AppLauncher {
         var canLaunch = true

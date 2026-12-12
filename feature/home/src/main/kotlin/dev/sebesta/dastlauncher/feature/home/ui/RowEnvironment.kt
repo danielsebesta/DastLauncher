@@ -5,6 +5,7 @@ import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlin.math.roundToInt
 
@@ -15,6 +16,7 @@ internal class RowEnvironment(
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
     val highlighted: RowRef?,
+    val notifications: RowNotifications,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
     val onOptions: (AppEntry) -> Unit,
 )

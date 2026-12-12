@@ -11,6 +11,10 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
@@ -36,8 +40,15 @@ class HomeViewModel @Inject internal constructor(
     preferencesSource: HomePreferencesSource,
     homeRoleRepository: HomeRoleRepository,
     appLauncher: AppLauncher,
+    rowNotifications: RowNotificationsSource,
+    private val notificationAccess: NotificationAccess,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
+
+    /** Local pending state, row notifications and listener access travel together to the screen. */
+    private val notices = combine(local, rowNotifications.rows, notificationAccess.granted) { local, rows, granted ->
+        NoticeState(local, rows, granted)
+    }
 
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
@@ -52,12 +63,12 @@ class HomeViewModel @Inject internal constructor(
         favouritesSource.favourites,
         preferencesSource.preferences,
         homeRoleRepository.isHomeApp,
-        local,
-    ) { index, favourites, preferences, isHomeApp, local ->
+        notices,
+    ) { index, favourites, preferences, isHomeApp, notice ->
         when (index.status) {
             AppIndexStatus.Loading -> HomeUiState.Loading
             AppIndexStatus.Unavailable -> HomeUiState.Unavailable
-            AppIndexStatus.Ready -> ready(index, favourites, preferences, isHomeApp, local)
+            AppIndexStatus.Ready -> ready(index, favourites, preferences, isHomeApp, notice)
         }
     }.stateIn(
         scope = viewModelScope,
@@ -72,7 +83,8 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
             HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
             HomeEvent.PausedPromptDismissed -> local.update { it.copy(pausedPrompt = null) }
-            HomeEvent.Started, HomeEvent.RetryRequested -> appIndex.refresh()
+            HomeEvent.Started -> start()
+            HomeEvent.RetryRequested -> appIndex.refresh()
             HomeEvent.HomePressed -> local.update { it.copy(restRequests = it.restRequests + 1) }
             HomeEvent.Stopped -> local.update { it.afterStop() }
             HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
@@ -91,13 +103,21 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    /** Re-reads notification access and asks the system to rebind the listener (notifications spec rule 7). */
+    private fun start() {
+        appIndex.refresh()
+        notificationAccess.refresh()
+        notificationAccess.rebind()
+    }
+
     private fun ready(
         index: AppIndex,
         favouriteIds: List<AppEntryId>,
         preferences: HomePreferences,
         isHomeApp: Boolean,
-        local: LocalState,
+        notice: NoticeState,
     ): HomeUiState.Ready {
+        val local = notice.local
         val entries = index.entries.associateBy { it.id }
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         return HomeUiState.Ready(
@@ -106,6 +126,8 @@ class HomeViewModel @Inject internal constructor(
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = privateSpace,
             preferences = preferences,
+            notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
+            notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
             optionsFor = local.optionsFor?.let { id ->
                 index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
@@ -141,6 +163,12 @@ class HomeViewModel @Inject internal constructor(
         local.update { it.copy(pausedPrompt = null) }
         launches.resumeAndLaunch(id)
     }
+
+    private data class NoticeState(
+        val local: LocalState,
+        val notifications: Map<NotificationAppKey, AppNotifications>,
+        val accessGranted: Boolean,
+    )
 
     private data class LocalState(
         val optionsFor: AppEntryId? = null,

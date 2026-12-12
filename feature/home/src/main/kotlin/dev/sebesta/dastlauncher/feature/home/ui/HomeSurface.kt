@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
+import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /** One surface over the wallpaper: the header zone at the top, the column under it and the rail over the column. */
@@ -52,6 +53,7 @@ internal fun HomeSurface(
         bounds = gestures.bounds,
         swipe = gestures.swipe,
         highlighted = gestures.highlighted,
+        notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
         onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
         onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
     )

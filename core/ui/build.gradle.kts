@@ -13,6 +13,7 @@ dependencies {
     api(project(":core:designsystem"))
     api(project(":data:homerole"))
     api(project(":data:icons"))
+    implementation(project(":data:notifications"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.coil.compose)

@@ -46,6 +46,13 @@ fun OnboardingRoute(modifier: Modifier = Modifier, viewModel: OnboardingViewMode
 
         OnboardingUiState.Ready -> ReadyScreen(onEvent = viewModel::onEvent, modifier = modifier)
 
+        OnboardingUiState.Picker -> FavouritePickerRoute(
+            modifier = modifier,
+            // Rule 7: the ticked apps are stored and the first run is over, so home shows them.
+            onDone = { viewModel.onEvent(OnboardingEvent.ReadyPassed) },
+            onCancel = { viewModel.onEvent(OnboardingEvent.PickerDismissed) },
+        )
+
         is OnboardingUiState.Welcome -> WelcomeScreen(
             state = state,
             modifier = modifier,

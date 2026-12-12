@@ -45,7 +45,9 @@ class OnboardingViewModel @Inject internal constructor(
     init {
         // Rule 11: once the role has been held, losing it leads to home with the card rather than back to welcome.
         viewModelScope.launch {
-            homeRole.isHomeApp.collect { isHomeApp -> if (isHomeApp) local.update { it.copy(hasBeenHome = true) } }
+            homeRole.isHomeApp.collect { isHomeApp ->
+                local.update { it.copy(hasBeenHome = it.hasBeenHome || isHomeApp, picking = it.picking && isHomeApp) }
+            }
         }
     }
 
@@ -57,6 +59,10 @@ class OnboardingViewModel @Inject internal constructor(
             OnboardingEvent.HomeRoleRequestAnswered -> countAnswer()
 
             OnboardingEvent.LookAroundRequested -> local.update { it.copy(lookAround = true) }
+
+            OnboardingEvent.PickFavouritesRequested -> local.update { it.copy(picking = true) }
+
+            OnboardingEvent.PickerDismissed -> local.update { it.copy(picking = false) }
 
             OnboardingEvent.ReadyPassed -> markFinished()
         }
@@ -76,12 +82,15 @@ class OnboardingViewModel @Inject internal constructor(
     }
 
     private fun markFinished() {
-        if (uiState.value != OnboardingUiState.Ready) return
+        // The picker's "Done" finishes the first run as well, so Ready is not the only screen that can.
+        if (uiState.value != OnboardingUiState.Ready && uiState.value != OnboardingUiState.Picker) return
         viewModelScope.launch { preferences.markFinished() }
     }
 
     private fun stateOf(isHomeApp: Boolean, finished: Boolean, local: LocalState): OnboardingUiState = when {
         // Rule 8: becoming home by any path shows Ready once, whatever the user was doing before.
+        isHomeApp && !finished && local.picking -> OnboardingUiState.Picker
+
         isHomeApp && !finished -> OnboardingUiState.Ready
 
         finished || local.lookAround || local.hasBeenHome -> OnboardingUiState.Home
@@ -97,6 +106,7 @@ class OnboardingViewModel @Inject internal constructor(
         val declines: Int = 0,
         val lookAround: Boolean = false,
         val hasBeenHome: Boolean = false,
+        val picking: Boolean = false,
     )
 }
 

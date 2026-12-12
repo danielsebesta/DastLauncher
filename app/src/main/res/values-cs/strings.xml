@@ -8,5 +8,19 @@
   <string name="onboarding_welcome_later">Domovskou obrazovkou ji můžete udělat později v Nastavení, v části Domovská obrazovka.</string>
   <string name="onboarding_ready_title">Hotovo</string>
   <string name="onboarding_ready_message">DastLauncher je teď tvoje domovská obrazovka.</string>
+  <string name="onboarding_ready_pick_favourites">Vybrat oblíbené</string>
   <string name="onboarding_ready_start_empty">Začít naprázdno</string>
+  <string name="onboarding_picker_title">Vybrat oblíbené</string>
+  <string name="onboarding_picker_message">Zaškrtněte aplikace, které chcete mít na první obrazovce. Později to můžete změnit.</string>
+  <string name="onboarding_picker_search">Hledat aplikace</string>
+  <string name="onboarding_picker_back">Zpět</string>
+  <string name="onboarding_picker_done">Hotovo</string>
+  <string name="onboarding_picker_loading">Načítám aplikace</string>
+  <string name="onboarding_picker_no_match">Žádná aplikace neodpovídá</string>
+  <plurals name="onboarding_picker_selected">
+    <item quantity="one">%d aplikace vybrána</item>
+    <item quantity="few">%d aplikace vybrány</item>
+    <item quantity="many">%d aplikace vybráno</item>
+    <item quantity="other">%d aplikací vybráno</item>
+  </plurals>
 </resources>

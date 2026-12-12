@@ -31,6 +31,7 @@ dependencies {
     implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
+    implementation(project(":data:library"))
     implementation(project(":feature:glance"))
     implementation(project(":feature:home"))
     implementation(project(":feature:search"))

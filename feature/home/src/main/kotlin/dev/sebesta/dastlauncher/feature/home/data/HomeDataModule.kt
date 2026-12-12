@@ -13,7 +13,7 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 internal interface HomeDataModule {
     @Binds
-    fun homeFavouritesSource(source: InMemoryHomeFavouritesSource): HomeFavouritesSource
+    fun homeFavouritesSource(source: LibraryFavouritesSource): HomeFavouritesSource
 
     @Binds
     fun homePreferencesSource(source: InMemoryHomePreferencesSource): HomePreferencesSource

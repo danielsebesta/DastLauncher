@@ -1,0 +1,57 @@
+package dev.sebesta.dastlauncher.feature.home.data
+
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.library.HiddenApp
+import dev.sebesta.dastlauncher.data.library.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.LibraryStore
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.update
+
+/** The favourites store without a database, holding only what the test put there. */
+internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : LibraryStore {
+    val items = MutableStateFlow(initial)
+
+    /** Every write the source asked for, in order. */
+    val writes = mutableListOf<Pair<Boolean, LibraryTarget>>()
+
+    override val favourites: Flow<List<FavouriteItem>> = items
+    override val folders: Flow<List<Folder>> = flowOf(emptyList())
+    override val customLabels: Flow<List<CustomLabel>> = flowOf(emptyList())
+    override val hiddenApps: Flow<List<HiddenApp>> = flowOf(emptyList())
+
+    override suspend fun addFavourite(target: LibraryTarget): Boolean {
+        writes += true to target
+        val app = target as? LibraryTarget.App ?: return false
+        items.update { current -> current + FavouriteItem.App(app.key) }
+        return true
+    }
+
+    override suspend fun removeFavourite(target: LibraryTarget): Boolean {
+        writes += false to target
+        val app = target as? LibraryTarget.App ?: return false
+        items.update { current -> current.filterNot { it == FavouriteItem.App(app.key) } }
+        return true
+    }
+
+    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean = false
+
+    override suspend fun createFolder(name: String, member: LibraryTarget): Long? = null
+
+    override suspend fun renameFolder(folderId: Long, name: String): Boolean = false
+
+    override suspend fun deleteFolder(folderId: Long): Boolean = false
+
+    override suspend fun addFolderMember(folderId: Long, member: LibraryTarget): Boolean = false
+
+    override suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean = false
+
+    override suspend fun rename(target: LibraryTarget, text: String): Boolean = false
+
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false
+}

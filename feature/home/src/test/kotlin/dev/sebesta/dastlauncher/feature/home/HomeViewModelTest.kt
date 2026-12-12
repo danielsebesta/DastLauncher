@@ -15,9 +15,9 @@ import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
-import dev.sebesta.dastlauncher.feature.home.data.InMemoryHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -43,7 +43,7 @@ class HomeViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val index = FakeAppIndexRepository()
-    private val favourites = InMemoryHomeFavouritesSource()
+    private val favourites = FakeHomeFavouritesSource()
     private val launcher = RecordingAppLauncher()
     private val homeRole = MutableStateFlow(true)
 

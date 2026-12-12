@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.filterNot
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -126,6 +127,40 @@ class OnboardingViewModelTest {
 
             assertFalse(preferences.isFinishedNow)
         }
+    }
+
+    @Test
+    fun pickFavouritesOpensThePickerAndBackReturnsToReady() = runTest {
+        homeRole.isHomeAppOnDevice = true
+        homeRole.refresh()
+        val viewModel = viewModel()
+        viewModel.loadedUiState().test {
+            assertEquals(OnboardingUiState.Ready, awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.PickFavouritesRequested)
+            assertEquals(OnboardingUiState.Picker, awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.PickerDismissed)
+            assertEquals(OnboardingUiState.Ready, awaitItem())
+        }
+        assertFalse(preferences.isFinishedNow)
+    }
+
+    @Test
+    fun doneInThePickerFinishesTheFirstRun() = runTest {
+        homeRole.isHomeAppOnDevice = true
+        homeRole.refresh()
+        val viewModel = viewModel()
+        viewModel.loadedUiState().test {
+            assertEquals(OnboardingUiState.Ready, awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.PickFavouritesRequested)
+            assertEquals(OnboardingUiState.Picker, awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.ReadyPassed)
+            assertEquals(OnboardingUiState.Home, awaitItem())
+        }
+        assertTrue(preferences.isFinishedNow)
     }
 
     // Whether the initial Loading value reaches the collector depends on dispatch timing, so the tests skip it.

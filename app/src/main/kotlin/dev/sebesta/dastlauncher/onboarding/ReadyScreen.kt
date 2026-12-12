@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -29,8 +30,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 /**
  * The one-time screen after DastLauncher becomes the home app (onboarding spec rules 7 and 8).
  *
- * Rule 7 also offers "Pick favourites" and "Restore from a backup file"; neither screen exists yet, so the only
- * choice here is "Start empty", and pressing Home counts as it as well.
+ * Rule 7 offers "Pick favourites", "Restore from a backup file" and "Start empty". The import flow does not exist
+ * yet, so the screen offers the picker and starting empty, and pressing Home counts as starting empty as well.
  */
 @Composable
 fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier = Modifier) {
@@ -53,6 +54,12 @@ fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier = Modifie
             )
             Spacer(Modifier.height(Spacing.Small))
             Button(
+                onClick = { onEvent(OnboardingEvent.PickFavouritesRequested) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
+            ) {
+                Text(stringResource(R.string.onboarding_ready_pick_favourites))
+            }
+            TextButton(
                 onClick = { onEvent(OnboardingEvent.ReadyPassed) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
             ) {

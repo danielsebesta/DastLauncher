@@ -10,4 +10,7 @@ import dagger.hilt.components.SingletonComponent
 internal interface OnboardingDataModule {
     @Binds
     fun onboardingPreferences(preferences: SharedPreferencesOnboardingPreferences): OnboardingPreferences
+
+    @Binds
+    fun defaultAppPackages(packages: IntentDefaultAppPackages): DefaultAppPackages
 }

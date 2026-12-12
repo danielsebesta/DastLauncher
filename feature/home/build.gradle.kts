@@ -19,6 +19,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
+    implementation(project(":data:library"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)

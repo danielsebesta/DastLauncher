@@ -10,6 +10,12 @@ sealed interface OnboardingEvent {
     /** "Look around first": home in the same activity, without the role (rule 5). */
     data object LookAroundRequested : OnboardingEvent
 
-    /** "Start empty" on Ready, or the Home button while it is open: onboarding is finished (rules 7 and 8). */
+    /** "Pick favourites" on Ready: the app picker opens (rule 7). */
+    data object PickFavouritesRequested : OnboardingEvent
+
+    /** Back from the picker: Ready again, with nothing written. */
+    data object PickerDismissed : OnboardingEvent
+
+    /** "Start empty" on Ready, the picker's "Done", or the Home button while Ready is open: the first run is over. */
     data object ReadyPassed : OnboardingEvent
 }

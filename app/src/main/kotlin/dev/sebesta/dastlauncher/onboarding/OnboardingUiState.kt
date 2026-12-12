@@ -29,6 +29,9 @@ sealed interface OnboardingUiState {
     /** The one-time screen once DastLauncher holds the home role, by any path (rules 7 and 8). */
     data object Ready : OnboardingUiState
 
+    /** "Pick favourites" on Ready: the multi-select app list, then home (rule 7). */
+    data object Picker : OnboardingUiState
+
     /** Home, which needs no role: the not-home card appears while the role is missing (rules 5, 9, 10 and 11). */
     data object Home : OnboardingUiState
 }

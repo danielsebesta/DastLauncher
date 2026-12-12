@@ -10,4 +10,5 @@
   <string name="media_card_pause">Pause</string>
   <string name="media_card_stop">Stop</string>
   <string name="media_card_progress">Playback progress</string>
+  <string name="media_card_progress_position">%1$s of %2$s</string>
 </resources>

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
@@ -45,7 +44,7 @@ internal fun TrackIdentity(
     val onWallpaper = DastTheme.onWallpaperColors
     Row(
         modifier = modifier
-            .clickable(onClick = onOpen)
+            .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
             .semantics {
                 role = Role.Button
                 contentDescription = openLabel
@@ -56,8 +55,6 @@ internal fun TrackIdentity(
         if (state.showAlbumArt) {
             TrackArtwork(
                 art = state.albumArt,
-                contentDescription = openLabel,
-                onClick = onOpen,
                 animate = state.motion == MediaCardMotion.ChangingTrack,
             )
         }
@@ -110,8 +107,6 @@ private fun SessionSwitcherChip(
 @Composable
 private fun TrackArtwork(
     art: ImageBitmap?,
-    contentDescription: String,
-    onClick: () -> Unit,
     animate: Boolean,
 ) {
     val effectsSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -123,40 +118,30 @@ private fun TrackArtwork(
             },
             label = "mediaArt",
         ) { bitmap ->
-            TrackArtworkContent(
-                art = bitmap,
-                contentDescription = contentDescription,
-                onClick = onClick,
-            )
+            TrackArtworkContent(art = bitmap)
         }
     } else {
-        TrackArtworkContent(art = art, contentDescription = contentDescription, onClick = onClick)
+        TrackArtworkContent(art = art)
     }
 }
 
 @Composable
-private fun TrackArtworkContent(
-    art: ImageBitmap?,
-    contentDescription: String,
-    onClick: () -> Unit,
-) {
-    val shape = RoundedCornerShape(Spacing.Small)
+private fun TrackArtworkContent(art: ImageBitmap?) {
+    val shape = MaterialTheme.shapes.small
     if (art != null) {
         Image(
             bitmap = art,
-            contentDescription = contentDescription,
+            contentDescription = null,
             modifier = Modifier
-                .size(Sizes.AppRowMinHeight)
-                .clip(shape)
-                .clickable(onClick = onClick),
+                .size(Sizes.MediaArtwork)
+                .clip(shape),
             contentScale = ContentScale.Crop,
         )
     } else {
         Box(
             modifier = Modifier
-                .size(Sizes.AppRowMinHeight)
-                .clip(shape)
-                .clickable(onClick = onClick),
+                .size(Sizes.MediaArtwork)
+                .clip(shape),
         )
     }
 }

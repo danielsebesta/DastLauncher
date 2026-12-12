@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
@@ -25,8 +27,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewData
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewTheme
 import dev.sebesta.dastlauncher.feature.mediacard.preview.PreviewMediaCardConditions
@@ -88,30 +90,43 @@ private fun MediaCardBody(
     onEvent: (MediaCardEvent) -> Unit,
 ) {
     val openLabel = stringResource(R.string.media_card_open_session, state.sessionAppLabel)
-    Column(
+    val onWallpaperColors = DastTheme.onWallpaperColors
+    // One contained unit (components.md): the resolver's scrim is the container colour, so on a low-contrast
+    // wallpaper it wraps the whole player; when it is transparent the on-wallpaper roles already reach 4.5:1.
+    Card(
+        shape = MaterialTheme.shapes.medium,
+        colors =
+        CardDefaults.cardColors(
+            containerColor = onWallpaperColors.scrim,
+            contentColor = onWallpaperColors.onWallpaper,
+        ),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
-            .onWallpaperScrim(MaterialTheme.shapes.medium)
-            .padding(Spacing.Medium),
-        verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
+            .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-            verticalAlignment = Alignment.Top,
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(Spacing.Medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
         ) {
-            TrackIdentity(
-                state = state,
-                openLabel = openLabel,
-                onOpen = { onEvent(MediaCardEvent.OpenSession) },
-                onStepSession = { onEvent(MediaCardEvent.StepSession) },
-                modifier = Modifier.weight(1f),
-            )
-            MediaOverflowMenu(onHide = { onEvent(MediaCardEvent.Hide) })
-        }
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            TransportButtonGroup(transport = state.transport, onEvent = onEvent)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+                verticalAlignment = Alignment.Top,
+            ) {
+                TrackIdentity(
+                    state = state,
+                    openLabel = openLabel,
+                    onOpen = { onEvent(MediaCardEvent.OpenSession) },
+                    onStepSession = { onEvent(MediaCardEvent.StepSession) },
+                    modifier = Modifier.weight(1f),
+                )
+                MediaOverflowMenu(onHide = { onEvent(MediaCardEvent.Hide) })
+            }
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                TransportButtonGroup(transport = state.transport, onEvent = onEvent)
+            }
         }
     }
 }

@@ -24,21 +24,57 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import java.util.Locale
+
+private const val PROGRESS_TRACK_ALPHA = 0.35f
+private const val MILLIS_PER_SECOND = 1_000L
+private const val SECONDS_PER_MINUTE = 60L
+private const val SECONDS_PER_HOUR = 3_600L
+
+/** Formats [ms] as `m:ss`, or `h:mm:ss` from one hour up, for the progress state description. */
+internal fun formatMediaTime(ms: Long): String {
+    val totalSeconds = ms.coerceAtLeast(0L) / MILLIS_PER_SECOND
+    val hours = totalSeconds / SECONDS_PER_HOUR
+    val minutes = (totalSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
+    val seconds = totalSeconds % SECONDS_PER_MINUTE
+    return if (hours > 0L) {
+        String.format(Locale.ROOT, "%d:%02d:%02d", hours, minutes, seconds)
+    } else {
+        String.format(Locale.ROOT, "%d:%02d", minutes, seconds)
+    }
+}
 
 @Composable
 internal fun MediaProgressBar(progress: MediaCardProgress) {
     val description = stringResource(R.string.media_card_progress)
+    val positionText =
+        stringResource(
+            R.string.media_card_progress_position,
+            formatMediaTime(progress.positionMs),
+            formatMediaTime(progress.durationMs),
+        )
+    val onWallpaperColors = DastTheme.onWallpaperColors
     LinearProgressIndicator(
         progress = { progress.fraction },
         modifier = Modifier
             .fillMaxWidth()
-            .semantics { contentDescription = description },
+            .semantics {
+                contentDescription = description
+                stateDescription = positionText
+                progressBarRangeInfo = ProgressBarRangeInfo(progress.fraction, 0f..1f)
+            },
+        color = onWallpaperColors.onWallpaper,
+        trackColor = onWallpaperColors.onWallpaper.copy(alpha = PROGRESS_TRACK_ALPHA),
     )
 }
 

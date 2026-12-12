@@ -9,6 +9,7 @@ object Sizes {
     val AppIcon = 40.dp
     val AppIconSmall = 32.dp
     val AppRowMinHeight = 56.dp
+    val MediaArtwork = 56.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp

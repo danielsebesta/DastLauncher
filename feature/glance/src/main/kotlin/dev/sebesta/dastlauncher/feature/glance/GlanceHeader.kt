@@ -1,0 +1,165 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockAutoSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
+
+/**
+ * The glance header: the clock, the date and at most one contextual item, drawn straight on the wallpaper
+ * (glance spec 2.1).
+ *
+ * Stateless: the clock, the date and the slot all arrive in [state], and each tap leaves as a [GlanceEvent], so the
+ * same header can be previewed, recorded and driven by a fake.
+ *
+ * @param onEvent called for a tap on the clock, on the date and on the slot.
+ */
+@Composable
+fun GlanceHeader(
+    state: GlanceUiState,
+    onEvent: (GlanceEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier
+            .onWallpaperScrim(MaterialTheme.shapes.small)
+            .padding(vertical = Spacing.ExtraSmall),
+        horizontalAlignment = Alignment.Start,
+    ) {
+        Clock(clock = state.clock, onClick = { onEvent(GlanceEvent.ClockTapped) })
+        Date(date = state.date, onClick = { onEvent(GlanceEvent.DateTapped) })
+        Slot(slot = state.slot, onClick = { onEvent(GlanceEvent.SlotTapped) })
+    }
+}
+
+/**
+ * The clock: emphasised type on one line, stepping down inside the emphasised scale when a large font scale would
+ * wrap it. A time keeps its left-to-right digit order in a right-to-left layout, as formatted text already does.
+ */
+@Composable
+private fun Clock(clock: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.glance_action_open_clock)
+    Text(
+        text = clock,
+        modifier = modifier
+            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
+            .defaultMinSize(minHeight = Sizes.MinTouchTarget),
+        style = glanceClockTextStyle(),
+        color = DastTheme.onWallpaperColors.onWallpaper,
+        maxLines = 1,
+        autoSize = glanceClockAutoSize(),
+    )
+}
+
+/** The date: baseline type, one phrase, and a second line rather than a clipped one at a large font scale. */
+@Composable
+private fun Date(date: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.glance_action_open_calendar)
+    Text(
+        text = date,
+        modifier = modifier
+            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
+            .defaultMinSize(minHeight = Sizes.MinTouchTarget),
+        style = MaterialTheme.typography.titleMedium,
+        color = DastTheme.onWallpaperColors.onWallpaperVariant,
+        maxLines = 2,
+    )
+}
+
+/**
+ * The adaptive slot. It collapses to nothing when no rule qualifies, and it changes with the expressive motion
+ * scheme: the bounds settle on the expressive spatial spring while the text crossfades on the effects spec, so
+ * nothing overshoots. With the system's animations off that scheme snaps and the change is instant (spec 2.3, 5).
+ */
+@Composable
+private fun Slot(slot: GlanceSlot?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    ExpressiveMotion {
+        val spatial: FiniteAnimationSpec<IntSize> = MaterialTheme.motionScheme.defaultSpatialSpec()
+        val effects: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultEffectsSpec()
+        AnimatedContent(
+            targetState = slot,
+            modifier = modifier,
+            transitionSpec = {
+                val fade = fadeIn(effects) togetherWith fadeOut(effects)
+                fade.using(SizeTransform(clip = false) { _, _ -> spatial })
+            },
+            label = "glance slot",
+        ) { current ->
+            if (current != null) SlotItem(slot = current, onClick = onClick)
+        }
+    }
+}
+
+@Composable
+private fun SlotItem(slot: GlanceSlot, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier
+            .defaultMinSize(minHeight = Sizes.MinTouchTarget)
+            .clickable(onClickLabel = slotActionLabel(slot), role = Role.Button, onClick = onClick)
+            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painter = painterResource(slotIcon(slot)),
+            contentDescription = null,
+            tint = DastTheme.onWallpaperColors.onWallpaperVariant,
+            modifier = Modifier.size(Sizes.RowIcon),
+        )
+        Text(
+            text = slotText(slot),
+            modifier = Modifier.padding(start = Spacing.Small),
+            style = MaterialTheme.typography.bodyLarge,
+            color = DastTheme.onWallpaperColors.onWallpaperVariant,
+            maxLines = 2,
+        )
+    }
+}
+
+@Composable
+private fun slotText(slot: GlanceSlot): String = when (slot) {
+    is GlanceSlot.Alarm -> stringResource(R.string.glance_slot_alarm, slot.time)
+
+    is GlanceSlot.Battery -> when (slot.kind) {
+        GlanceSlot.Battery.Kind.Charging -> stringResource(R.string.glance_slot_charging, slot.percent)
+        GlanceSlot.Battery.Kind.Low -> stringResource(R.string.glance_slot_low_battery, slot.percent)
+        GlanceSlot.Battery.Kind.Saver -> stringResource(R.string.glance_slot_battery_saver, slot.percent)
+    }
+}
+
+@Composable
+private fun slotActionLabel(slot: GlanceSlot): String = when (slot) {
+    is GlanceSlot.Alarm -> stringResource(R.string.glance_action_open_alarm)
+    is GlanceSlot.Battery -> stringResource(R.string.glance_action_open_battery)
+}
+
+private fun slotIcon(slot: GlanceSlot): Int = when (slot) {
+    is GlanceSlot.Alarm -> R.drawable.glance_ic_alarm
+    is GlanceSlot.Battery -> R.drawable.glance_ic_battery
+}

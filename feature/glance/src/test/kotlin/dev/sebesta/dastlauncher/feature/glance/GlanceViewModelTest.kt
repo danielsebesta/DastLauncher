@@ -1,0 +1,194 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import android.content.Context
+import android.provider.Settings
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.util.Calendar
+import java.util.TimeZone
+
+/**
+ * The header's state, driven by a clock the test owns: a minute tick, the 12- and 24-hour setting, the locale, a
+ * new time zone, the slot and the three taps.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "en-rGB")
+internal class GlanceViewModelTest {
+    @get:Rule
+    val dispatcher = MainDispatcherRule()
+
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val clock = FakeGlanceClock(GlanceTimeText(context))
+    private val slots = FakeGlanceSlots()
+    private val launcher = FakeGlanceLauncher()
+    private val zoneAtStart: TimeZone = TimeZone.getDefault()
+
+    @After
+    fun restoreZone() {
+        TimeZone.setDefault(zoneAtStart)
+    }
+
+    private fun viewModel() = GlanceViewModel(clock, slots, launcher)
+
+    private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
+        Calendar.getInstance().apply {
+            clear()
+            set(year, month, day, hour, minute)
+        }.timeInMillis
+
+    private fun setHourFormat(value: String) {
+        Settings.System.putString(context.contentResolver, Settings.System.TIME_12_24, value)
+    }
+
+    @Test
+    fun theClockAndTheDateComeFromTheWallClock() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+
+        val state = viewModel().uiState.value
+
+        assertEquals("14:30", state.clock)
+        assertEquals("Sat 12 Dec", state.date)
+        assertNull(state.slot)
+    }
+
+    @Test
+    fun theClockAndTheDateAreReadAgainOnEveryTick() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+        val viewModel = viewModel()
+
+        clock.moment = moment(2026, Calendar.DECEMBER, 13, 9, 5)
+        clock.tick()
+
+        assertEquals("09:05", viewModel.uiState.value.clock)
+        assertEquals("Sun 13 Dec", viewModel.uiState.value.date)
+    }
+
+    @Test
+    fun theClockFollowsTheTwelveAndTwentyFourHourSetting() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+        setHourFormat("24")
+        val viewModel = viewModel()
+        assertEquals("14:30", viewModel.uiState.value.clock)
+
+        setHourFormat("12")
+        clock.tick()
+
+        val twelveHour = viewModel.uiState.value.clock
+        assertTrue("reads $twelveHour", twelveHour.startsWith("2:30"))
+        assertTrue("reads $twelveHour", twelveHour.contains("PM", ignoreCase = true))
+    }
+
+    @Test
+    @Config(qualifiers = "cs-rCZ")
+    fun theDateFollowsTheCzechLocale() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+
+        val state = viewModel().uiState.value
+
+        assertEquals("14:30", state.clock)
+        assertEquals("so 12. 12.", state.date)
+    }
+
+    @Test
+    fun aNewTimeZoneMovesTheClock() {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+        clock.moment = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+            clear()
+            set(2026, Calendar.DECEMBER, 12, 12, 0)
+        }.timeInMillis
+        val viewModel = viewModel()
+        assertEquals("12:00", viewModel.uiState.value.clock)
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Europe/Prague"))
+        clock.tick()
+
+        assertEquals("13:00", viewModel.uiState.value.clock)
+    }
+
+    @Test
+    fun theSlotIsReadAtTheMomentTheHeaderShows() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+        slots.slot = GlanceSlot.Alarm(time = "07:00")
+
+        val state = viewModel().uiState.value
+
+        assertEquals(GlanceSlot.Alarm(time = "07:00"), state.slot)
+        assertEquals(clock.moment, slots.seenAt)
+    }
+
+    @Test
+    fun aSlotThatAppearsOrGoesShowsOnTheNextUpdate() {
+        slots.slot = null
+        val viewModel = viewModel()
+        assertNull(viewModel.uiState.value.slot)
+
+        slots.slot = GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging)
+        clock.tick()
+        assertEquals(
+            GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging),
+            viewModel.uiState.value.slot,
+        )
+
+        slots.slot = null
+        clock.tick()
+        assertNull(viewModel.uiState.value.slot)
+    }
+
+    @Test
+    fun tappingTheClockAsksForTheClockApp() {
+        viewModel().onEvent(GlanceEvent.ClockTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.CLOCK), launcher.opened)
+    }
+
+    @Test
+    fun tappingTheDateAsksForTheCalendarAtToday() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 14, 30)
+
+        viewModel().onEvent(GlanceEvent.DateTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.CALENDAR), launcher.opened)
+        assertEquals(clock.moment, launcher.calendarAt)
+    }
+
+    @Test
+    fun tappingTheSlotAsksForWhatItShows() {
+        slots.slot = GlanceSlot.Alarm(time = "07:00")
+
+        viewModel().onEvent(GlanceEvent.SlotTapped)
+
+        assertEquals(listOf(FakeGlanceLauncher.SLOT), launcher.opened)
+        assertEquals(GlanceSlot.Alarm(time = "07:00"), launcher.slotOpened)
+    }
+
+    @Test
+    fun tappingACollapsedSlotAsksForNothing() {
+        slots.slot = null
+
+        viewModel().onEvent(GlanceEvent.SlotTapped)
+
+        assertEquals(emptyList<String>(), launcher.opened)
+    }
+
+    @Test
+    fun theDateChangesWithTheDayNotJustTheTime() {
+        clock.moment = moment(2026, Calendar.DECEMBER, 12, 23, 59)
+        val viewModel = viewModel()
+        val before = viewModel.uiState.value.date
+
+        clock.moment = moment(2026, Calendar.DECEMBER, 13, 0, 0)
+        clock.tick()
+
+        assertNotEquals(before, viewModel.uiState.value.date)
+    }
+}

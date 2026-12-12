@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- The header's tap targets start other apps; these queries let the system tell us whether one exists. No
+       permission, and nothing here is read from another app. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.SHOW_ALARMS" />
+    </intent>
+
+    <intent>
+      <action android:name="android.intent.action.SHOW_TIMERS" />
+    </intent>
+
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+
+      <data android:scheme="content" />
+
+      <data android:host="com.android.calendar" />
+    </intent>
+
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+
+      <category android:name="android.intent.category.APP_CALENDAR" />
+    </intent>
+
+    <intent>
+      <action android:name="android.intent.action.POWER_USAGE_SUMMARY" />
+    </intent>
+  </queries>
+
+</manifest>

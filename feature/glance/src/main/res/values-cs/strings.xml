@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Otevřít hodiny</string>
+  <string name="glance_action_open_calendar">Otevřít kalendář</string>
+  <string name="glance_action_open_alarm">Otevřít budík</string>
+  <string name="glance_action_open_battery">Otevřít nastavení baterie</string>
+
+  <string name="glance_slot_alarm">Budík %1$s</string>
+  <string name="glance_slot_charging">Nabíjí se · %1$d%%</string>
+  <string name="glance_slot_low_battery">Slabá baterie · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Spořič baterie · %1$d%%</string>
+</resources>

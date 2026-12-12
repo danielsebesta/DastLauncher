@@ -1,0 +1,44 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewWallpaper
+import dev.sebesta.dastlauncher.feature.glance.preview.PreviewGlanceConditions
+
+/** The header in its four conditions, with a slot and without one, and over a wallpaper that needs the scrim. */
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.alarm, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderChargingPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.charging, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderWithoutSlotPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.idle, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@Preview
+@Composable
+private fun GlanceHeaderOnABusyWallpaperPreview() {
+    GlancePreviewTheme(wallpaper = GlancePreviewWallpaper.Busy, darkTheme = false) {
+        GlanceHeader(state = GlancePreviewData.lowBattery, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}

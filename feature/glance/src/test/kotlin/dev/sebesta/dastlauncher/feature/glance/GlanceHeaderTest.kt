@@ -1,0 +1,95 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** Every line of the header is one talkback stop that says what it opens, and a tap leaves as one event. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h640dp-xhdpi")
+internal class GlanceHeaderTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val events = mutableListOf<GlanceEvent>()
+
+    private fun show(state: GlanceUiState = GlancePreviewData.alarm) {
+        compose.setContent {
+            GlancePreviewTheme { GlanceHeader(state = state, onEvent = { events += it }) }
+        }
+    }
+
+    private fun label(text: String): String? =
+        compose.onNodeWithText(text).fetchSemanticsNode().config[SemanticsActions.OnClick].label
+
+    @Test
+    fun tappingTheClockAsksForTheClock() {
+        show()
+
+        compose.onNodeWithText("14:30").performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.ClockTapped), events)
+    }
+
+    @Test
+    fun tappingTheDateAsksForTheCalendar() {
+        show()
+
+        compose.onNodeWithText("Sat 12 Dec").performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.DateTapped), events)
+    }
+
+    @Test
+    fun tappingTheSlotAsksForWhatItShows() {
+        show()
+
+        compose.onNodeWithText(context.getString(R.string.glance_slot_alarm, "07:00")).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
+    }
+
+    @Test
+    fun eachLineAnnouncesWhatItOpens() {
+        show()
+
+        assertEquals(context.getString(R.string.glance_action_open_clock), label("14:30"))
+        assertEquals(context.getString(R.string.glance_action_open_calendar), label("Sat 12 Dec"))
+        assertEquals(
+            context.getString(R.string.glance_action_open_alarm),
+            label(context.getString(R.string.glance_slot_alarm, "07:00")),
+        )
+    }
+
+    @Test
+    fun aBatterySlotReadsItsPercentAndOpensTheBatterySettings() {
+        show(GlancePreviewData.charging)
+
+        compose.onNodeWithText(context.getString(R.string.glance_slot_charging, 68)).assertIsDisplayed()
+        assertEquals(
+            context.getString(R.string.glance_action_open_battery),
+            label(context.getString(R.string.glance_slot_charging, 68)),
+        )
+    }
+
+    @Test
+    fun anEmptySlotDrawsNothing() {
+        show(GlancePreviewData.idle)
+
+        compose.onNodeWithText(context.getString(R.string.glance_slot_alarm, "07:00")).assertDoesNotExist()
+        compose.onNodeWithText("14:30").assertIsDisplayed()
+    }
+}

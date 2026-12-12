@@ -21,6 +21,9 @@ internal object HomeTokens {
     val MaxPitch = 26.dp
     val ThinningPitch = 18.dp
     val RailBottomMargin = 16.dp
+
+    /** Room the search button keeps in the top corner until it moves into the header's date line. */
+    val GlanceHeaderTopGap = 56.dp
     val GlyphEdgeInset = 24.dp
     val HomeGlyphSize = 12.dp
     val BubbleGlyphSize = 24.dp

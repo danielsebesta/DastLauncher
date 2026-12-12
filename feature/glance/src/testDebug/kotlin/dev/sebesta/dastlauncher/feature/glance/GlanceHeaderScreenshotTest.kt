@@ -1,0 +1,78 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.Density
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, and on a wallpaper whose
+ * contrast is too low, so the scrim shows.
+ *
+ * Record with `./gradlew :feature:glance:recordRoborazziDebug`; any other test run compares against the goldens in
+ * `src/test/screenshots`.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h400dp-xhdpi")
+internal class GlanceHeaderScreenshotTest(
+    private val state: ScreenState,
+    private val variant: ScreenshotVariant,
+) {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun matchesGolden() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = variant.fontScale),
+                LocalLayoutDirection provides variant.layoutDirection,
+            ) {
+                GlancePreviewTheme(wallpaper = variant.wallpaper, darkTheme = variant.darkTheme) {
+                    Box(modifier = Modifier.fillMaxSize().testTag(HEADER_TAG)) {
+                        GlanceHeader(state = state.state, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithTag(HEADER_TAG).captureRoboImage(
+            filePath = "src/test/screenshots/${state.name}_${variant.name}.png",
+            roborazziOptions = screenshotOptions(),
+        )
+    }
+
+    internal enum class ScreenState(val state: GlanceUiState) {
+        Idle(GlancePreviewData.idle),
+        Alarm(GlancePreviewData.alarm),
+        Charging(GlancePreviewData.charging),
+    }
+
+    companion object {
+        private const val HEADER_TAG = "glance header"
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
+        fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { state ->
+            ScreenshotVariant.entries.map { variant -> arrayOf(state, variant) }
+        }
+    }
+}

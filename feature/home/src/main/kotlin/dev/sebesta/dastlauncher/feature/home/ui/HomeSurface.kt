@@ -145,7 +145,9 @@ private fun BoxScope.HeaderZone(header: @Composable () -> Unit, onHeight: (Int) 
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
     ) {
-        Box(Modifier.onSizeChanged { onHeight(it.height) }) { header() }
+        // The search button keeps the top corner until it moves into the header's date line (glance spec 2.1 rule 3),
+        // so the header starts under it. The measured height includes that gap, so the column never starts under it.
+        Box(Modifier.onSizeChanged { onHeight(it.height) }.padding(top = HomeTokens.GlanceHeaderTopGap)) { header() }
     }
 }
 

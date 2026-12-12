@@ -13,7 +13,7 @@ class GestureBindingsTest {
         assertEquals(GestureAction.OpenHomeMenu, bindings.longPress)
         assertEquals(GestureAction.OpenAppSheet, bindings.rowSwipeTowardThumb)
         assertEquals(GestureAction.Nothing, bindings.rowSwipeTowardOther)
-        assertEquals(GestureAction.Nothing, bindings.homeWhileHome)
+        assertEquals(GestureAction.OpenSearch, bindings.homeWhileHome)
     }
 
     @Test

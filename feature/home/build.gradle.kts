@@ -15,6 +15,7 @@ android {
 
 dependencies {
     implementation(project(":core:common"))
+    implementation(project(":core:gestures"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
     implementation(project(":data:apps"))

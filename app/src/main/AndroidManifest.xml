@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Pulling down the notification shade from a swipe on home (gestures spec section 6). -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+
   <application
     android:name=".DastLauncherApplication"
     android:allowBackup="false"

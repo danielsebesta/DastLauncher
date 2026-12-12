@@ -34,10 +34,12 @@ internal fun Modifier.homeTouchArbiter(
     longPressMillis: Long,
     classify: (Offset) -> TouchTarget,
     onEffect: (ArbiterEffect) -> Unit,
+    onTouchEnd: () -> Unit = {},
 ): Modifier {
     val currentConfig by rememberUpdatedState(config)
     val currentClassify by rememberUpdatedState(classify)
     val currentOnEffect by rememberUpdatedState(onEffect)
+    val currentOnTouchEnd by rememberUpdatedState(onTouchEnd)
     val holder = remember { ArbiterHolder() }
 
     return pointerInput(longPressMillis) {
@@ -67,6 +69,7 @@ internal fun Modifier.homeTouchArbiter(
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
                                     feed(ArbiterInput.Up(change.id.value))
+                                    currentOnTouchEnd()
                                 }
 
                                 change.positionChangedIgnoreConsumed() -> feed(change.toMove())
@@ -79,6 +82,7 @@ internal fun Modifier.homeTouchArbiter(
         } catch (cancelled: CancellationException) {
             longPress?.cancel()
             feed(ArbiterInput.Cancel)
+            currentOnTouchEnd()
             throw cancelled
         }
     }

@@ -26,5 +26,11 @@ internal sealed interface ArbiterEffect {
     /** The finger lifted after an armed upward swipe on empty space. */
     data object EmptySpaceSwipeUpCommitted : ArbiterEffect
 
+    /** A downward swipe on home at rest has travelled far enough to count if the finger lifts now. */
+    data object EmptySpaceSwipeDownArmed : ArbiterEffect
+
+    /** The finger lifted after an armed downward swipe on home. */
+    data object EmptySpaceSwipeDownCommitted : ArbiterEffect
+
     data class LongPressed(val key: String) : ArbiterEffect
 }

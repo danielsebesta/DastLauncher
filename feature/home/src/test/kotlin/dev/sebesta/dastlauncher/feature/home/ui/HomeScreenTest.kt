@@ -61,8 +61,14 @@ class HomeScreenTest {
         preferences = HomePreferences(thumbSide = thumbSide),
     )
 
+    // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
+    // actions, and the settle itself is covered by HomePressDeciderTest.
+    private fun record(event: HomeEvent) {
+        if (event !is HomeEvent.TouchEnded && event !is HomeEvent.ColumnAtRestChanged) events += event
+    }
+
     private fun show(state: HomeUiState) {
-        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = { events += it }) } }
+        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record) } }
     }
 
     private fun rail() = compose.onNodeWithContentDescription(string(R.string.home_rail_name))
@@ -284,7 +290,7 @@ class HomeScreenTest {
     @Test
     fun theHomeRequestReturnsAScrolledColumnToRest() {
         var state by mutableStateOf<HomeUiState>(ready())
-        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = { events += it }) } }
+        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record) } }
         setRailProgress(3f)
 
         state = ready().copy(restRequests = 1)
@@ -390,12 +396,12 @@ class HomeScreenTest {
     }
 
     @Test
-    fun swipingDownOnEmptySpaceAsksForNothing() {
+    fun swipingDownOnEmptySpaceAtRestAsksForTheNotificationShade() {
         show(ready())
 
         swipeEmptySpace(dyPx = 400f)
 
-        assertTrue(events.isEmpty())
+        assertEquals(listOf<HomeEvent>(HomeEvent.NotificationShadeRequested), events)
     }
 
     @Test

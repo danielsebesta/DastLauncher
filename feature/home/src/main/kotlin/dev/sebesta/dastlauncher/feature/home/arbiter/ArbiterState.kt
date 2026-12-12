@@ -33,8 +33,16 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
-    /** A swipe up on empty space; lifting while [armed] asks for search. */
-    data class EmptySpaceSwipe(val pointer: Long, val downY: Float, val armed: Boolean) : ArbiterState {
+    /**
+     * A vertical swipe home owns: up on empty space in the header zone (lifting while [armed] asks for search), or
+     * down anywhere at rest (lifting while armed asks for the notification shade).
+     */
+    data class EmptySpaceSwipe(
+        val pointer: Long,
+        val downY: Float,
+        val armed: Boolean,
+        val downward: Boolean = false,
+    ) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 

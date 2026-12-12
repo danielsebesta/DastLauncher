@@ -3,6 +3,9 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -20,6 +23,8 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
+import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
+import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,6 +55,13 @@ class HomeViewModel @Inject internal constructor(
         NoticeState(local, rows, granted)
     }
 
+    // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
+    // a Home press may run its binding (decision D3). Gesture bindings are not persisted yet, so the defaults rule.
+    private val homePress = HomePressDecider(clock = { System.nanoTime() / NANOS_PER_MS })
+    private var inForeground = false
+    private var columnAtRest = true
+    private var searchCovered = false
+
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
         launcher = appLauncher,
@@ -77,28 +89,85 @@ class HomeViewModel @Inject internal constructor(
     )
 
     fun onEvent(event: HomeEvent) {
+        if (onForegroundEvent(event)) return
         when (event) {
             is HomeEvent.AppLaunchRequested -> launches.launch(event.app, event.bounds)
+
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
+
             is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
+
             HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
-            HomeEvent.PausedPromptDismissed -> local.update { it.copy(pausedPrompt = null) }
-            HomeEvent.Started -> start()
+
+            HomeEvent.PausedPromptDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(pausedPrompt = null) }
+            }
+
             HomeEvent.RetryRequested -> appIndex.refresh()
-            HomeEvent.HomePressed -> local.update { it.copy(restRequests = it.restRequests + 1) }
-            HomeEvent.Stopped -> local.update { it.afterStop() }
+
+            HomeEvent.HomePressed -> onHomePressed()
+
+            HomeEvent.NotificationShadeUnavailable ->
+                local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
+
             HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
+
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
+
             else -> onSheetEvent(event)
         }
+    }
+
+    /** Foreground, touch and rest changes only feed the Home-press settle (gestures spec rule 13.3). */
+    private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
+        HomeEvent.Started -> {
+            inForeground = true
+            homePress.onUnsettled()
+            start()
+            true
+        }
+
+        HomeEvent.Stopped -> {
+            inForeground = false
+            homePress.onUnsettled()
+            local.update { it.afterStop() }
+            true
+        }
+
+        HomeEvent.TouchEnded -> {
+            homePress.onUnsettled()
+            true
+        }
+
+        is HomeEvent.ColumnAtRestChanged -> {
+            columnAtRest = event.atRest
+            if (event.atRest) homePress.onUnsettled()
+            true
+        }
+
+        is HomeEvent.SearchCoveredChanged -> {
+            searchCovered = event.covered
+            if (!event.covered) homePress.onUnsettled()
+            true
+        }
+
+        else -> false
     }
 
     private fun onSheetEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.AppOptionsRequested -> local.update { it.copy(optionsFor = event.app.id) }
-            HomeEvent.AppOptionsDismissed -> local.update { it.copy(optionsFor = null) }
+
+            HomeEvent.AppOptionsDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(optionsFor = null) }
+            }
+
             is HomeEvent.FavouriteChanged -> changeFavourite(event)
+
             is HomeEvent.AppInfoRequested -> openAppInfo(event.app)
+
             else -> Unit
         }
     }
@@ -135,6 +204,7 @@ class HomeViewModel @Inject internal constructor(
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             message = local.message,
             restRequests = local.restRequests,
+            searchRequests = local.searchRequests,
         )
     }
 
@@ -160,6 +230,7 @@ class HomeViewModel @Inject internal constructor(
 
     private fun confirmPausedPrompt() {
         val id = local.value.pausedPrompt ?: return
+        homePress.onUnsettled()
         local.update { it.copy(pausedPrompt = null) }
         launches.resumeAndLaunch(id)
     }
@@ -170,6 +241,34 @@ class HomeViewModel @Inject internal constructor(
         val accessGranted: Boolean,
     )
 
+    /**
+     * Home pressed while home is showing (gestures spec rule 13): a sheet open or the column scrolled away first
+     * returns home to rest and runs no binding; only a settled home at rest runs the binding, which by default
+     * opens search. Coming back from another app never runs it: the start unsettled home, and the press unsettles
+     * it again either way (rule 14).
+     */
+    private fun onHomePressed() {
+        val state = local.value
+        val overlayOpen = state.optionsFor != null || state.pausedPrompt != null || searchCovered || !columnAtRest
+        val situation = when {
+            overlayOpen -> HomePressSituation.OverlayOpen
+            !inForeground -> HomePressSituation.ReturningFromElsewhere
+            else -> HomePressSituation.HomeAtRestAlreadyInFront
+        }
+        when (val decision = homePress.onHomePressed(situation, GestureBindings.Defaults)) {
+            HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays ->
+                local.update { it.copy(optionsFor = null, pausedPrompt = null, restRequests = it.restRequests + 1) }
+
+            HomePressDecision.ShowHomeAtRest ->
+                local.update { it.copy(restRequests = it.restRequests + 1) }
+
+            is HomePressDecision.Run ->
+                if (decision.action == GestureAction.OpenSearch) {
+                    local.update { it.copy(searchRequests = it.searchRequests + 1) }
+                }
+        }
+    }
+
     private data class LocalState(
         val optionsFor: AppEntryId? = null,
         val pausedPrompt: AppEntryId? = null,
@@ -177,7 +276,14 @@ class HomeViewModel @Inject internal constructor(
         /** Rule 5: "Not now" keeps the card away until the next start, not until home is shown again. */
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
+        val searchRequests: Int = 0,
     ) {
-        fun afterStop() = LocalState(notHomeCardDismissed = notHomeCardDismissed, restRequests = restRequests + 1)
+        fun afterStop() = LocalState(
+            notHomeCardDismissed = notHomeCardDismissed,
+            restRequests = restRequests + 1,
+            searchRequests = searchRequests,
+        )
     }
 }
+
+private const val NANOS_PER_MS = 1_000_000L

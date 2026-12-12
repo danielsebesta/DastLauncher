@@ -79,6 +79,12 @@ internal class HomeGestures(
             ArbiterEffect.EmptySpaceSwipeUpCommitted ->
                 if (!touchStartedInSystemRegion) onEvent(HomeEvent.OpenSearchRequested)
 
+            ArbiterEffect.EmptySpaceSwipeDownArmed ->
+                if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
+
+            ArbiterEffect.EmptySpaceSwipeDownCommitted ->
+                if (!touchStartedInSystemRegion) onEvent(HomeEvent.NotificationShadeRequested)
+
             else -> return false
         }
         return true

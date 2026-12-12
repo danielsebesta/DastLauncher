@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,8 @@ internal fun HomeContent(
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     var headerHeight by remember { mutableIntStateOf(0) }
     BackHandler(enabled = !column.atRest) { column.returnToRest() }
+    // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
+    LaunchedEffect(column.atRest) { currentOnEvent(HomeEvent.ColumnAtRestChanged(column.atRest)) }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val metrics = rememberHomeMetrics(

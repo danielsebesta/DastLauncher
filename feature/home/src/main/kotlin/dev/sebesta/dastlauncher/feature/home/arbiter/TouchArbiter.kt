@@ -33,9 +33,14 @@ internal object TouchArbiter {
     private fun move(state: ArbiterState, input: ArbiterInput.Move, config: ArbiterConfig): ArbiterTransition =
         when (state) {
             is ArbiterState.Undecided -> decide(state, input, config)
+
             is ArbiterState.RailOwned -> ArbiterTransition(state, listOf(ArbiterEffect.RailMove(input.x, input.y)))
+
             is ArbiterState.RowSwipe -> swipe(state, edgePull(state.downX, input.x, config), config)
-            is ArbiterState.EmptySpaceSwipe -> state.rise(state.downY - input.y, config)
+
+            is ArbiterState.EmptySpaceSwipe ->
+                state.rise(if (state.downward) input.y - state.downY else state.downY - input.y, config)
+
             else -> unchanged(state)
         }
 
@@ -53,6 +58,14 @@ internal object TouchArbiter {
             target == TouchTarget.Other && config.atRest && isUpwardSwipe(dx, dy, config) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
                 started.rise(-dy, config)
+            }
+
+            // At rest the column cannot scroll down, so a downward swipe anywhere but the rail is home's (rule 6).
+            // A touch that began on the rail never reaches Undecided, and while the column is scrolled away a
+            // downward move scrolls it instead.
+            config.atRest && isDownwardSwipe(dx, dy, config) -> {
+                val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false, downward = true)
+                started.rise(dy, config)
             }
 
             !horizontal -> vertical(state, dy, config)
@@ -107,7 +120,17 @@ internal object TouchArbiter {
 
         is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
             ArbiterState.Idle,
-            if (state.armed) listOf(ArbiterEffect.EmptySpaceSwipeUpCommitted) else emptyList(),
+            if (state.armed) {
+                listOf(
+                    if (state.downward) {
+                        ArbiterEffect.EmptySpaceSwipeDownCommitted
+                    } else {
+                        ArbiterEffect.EmptySpaceSwipeUpCommitted
+                    },
+                )
+            } else {
+                emptyList()
+            },
         )
 
         else -> ArbiterTransition(ArbiterState.Idle)

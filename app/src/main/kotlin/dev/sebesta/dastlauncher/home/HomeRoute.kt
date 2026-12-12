@@ -17,10 +17,11 @@ import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 fun HomeRoute(modifier: Modifier = Modifier, icons: IconsViewModel = hiltViewModel()) {
     ProvideAppIconLoader(icons.loader) {
         HomeWithSearch(
-            home = { onOpenSearch, homeModifier ->
+            home = { onOpenSearch, covered, homeModifier ->
                 FeatureHomeRoute(
                     onOpenSearch = onOpenSearch,
                     modifier = homeModifier,
+                    covered = covered,
                     header = { GlanceRoute() },
                 )
             },

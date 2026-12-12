@@ -6,9 +6,20 @@ import kotlin.math.abs
 internal fun isUpwardSwipe(dx: Float, dy: Float, config: ArbiterConfig): Boolean =
     dy < 0f && abs(dy) > config.verticalBias * abs(dx)
 
-/** Moves the swipe to [rise] pixels above where the finger came down; arming it once it has risen far enough. */
+/** The mirror of [isUpwardSwipe]: a downward swipe of the gestures spec (rules 5 and 6). */
+internal fun isDownwardSwipe(dx: Float, dy: Float, config: ArbiterConfig): Boolean =
+    dy > 0f && abs(dy) > config.verticalBias * abs(dx)
+
+/**
+ * Moves the swipe to [rise] pixels in its own direction from where the finger came down; arming it once it has
+ * travelled far enough. Falling back below the mark disarms it, so a swipe that returns asks for nothing.
+ */
 internal fun ArbiterState.EmptySpaceSwipe.rise(rise: Float, config: ArbiterConfig): ArbiterTransition {
     val nowArmed = rise >= config.swipeArmDistance
-    val effects = if (nowArmed && !armed) listOf(ArbiterEffect.EmptySpaceSwipeUpArmed) else emptyList()
+    val effects = if (nowArmed && !armed) {
+        listOf(if (downward) ArbiterEffect.EmptySpaceSwipeDownArmed else ArbiterEffect.EmptySpaceSwipeUpArmed)
+    } else {
+        emptyList()
+    }
     return ArbiterTransition(copy(armed = nowArmed), effects)
 }

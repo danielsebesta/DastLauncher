@@ -36,7 +36,7 @@ class HomeWithSearchTest {
         activity.get().setContent {
             DastLauncherTheme {
                 HomeWithSearch(
-                    home = { onOpenSearch, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
                     search = { onClose -> SearchStandIn(onClose) },
                 )
             }

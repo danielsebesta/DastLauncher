@@ -11,7 +11,7 @@ data class GestureBindings(
     val longPress: GestureAction = GestureAction.OpenHomeMenu,
     val rowSwipeTowardThumb: GestureAction = GestureAction.OpenAppSheet,
     val rowSwipeTowardOther: GestureAction = GestureAction.Nothing,
-    val homeWhileHome: GestureAction = GestureAction.Nothing,
+    val homeWhileHome: GestureAction = GestureAction.OpenSearch,
 ) {
     operator fun get(gesture: ConfigurableGesture): GestureAction = when (gesture) {
         ConfigurableGesture.SwipeUp -> swipeUp

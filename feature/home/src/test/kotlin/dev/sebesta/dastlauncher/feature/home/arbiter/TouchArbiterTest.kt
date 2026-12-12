@@ -114,11 +114,11 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun downwardMovementWithTheColumnAtRestHasNoOwnerHereBecauseThereIsNothingToScroll() {
+    fun downwardMovementWithTheColumnAtRestIsTheSwipeDownBecauseThereIsNothingToScroll() {
         listOf(row, TouchTarget.Gap).forEach { target ->
             val run = searchRun().down(target).move(500f, 540f)
 
-            assertEquals(ArbiterState.Unowned(1), run.state)
+            assertEquals(ArbiterState.EmptySpaceSwipe(1, 500f, armed = false, downward = true), run.state)
         }
     }
 
@@ -293,10 +293,48 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun aDownwardSwipeOnEmptySpaceIsNotTheSearchSwipe() {
+    fun aDownwardSwipeAtRestOnEmptySpaceIsOwnedByHomeAsASwipeDown() {
         val run = searchRun().down(TouchTarget.Other).move(500f, 600f)
 
-        assertEquals(ArbiterState.Unowned(1), run.state)
+        assertEquals(ArbiterState.EmptySpaceSwipe(1, 500f, armed = true, downward = true), run.state)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.effects)
+        assertTrue(run.state.consumesTouches)
+    }
+
+    @Test
+    fun aDownwardSwipeAtRestOnARowAsksForTheShadeOnRelease() {
+        val run = searchRun().down(row).move(500f, 550f).clearEffects()
+
+        run.move(500f, 500f + 100f)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownArmed), run.effects)
+
+        run.clearEffects().up()
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceSwipeDownCommitted), run.effects)
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aDownwardSwipeThatFallsBackBelowTheDistanceAsksForNothing() {
+        val run = searchRun().down(row).move(500f, 620f).move(500f, 550f).clearEffects().up()
+
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aDownwardSwipeWhileTheColumnIsScrolledAwayScrollsInstead() {
+        val run = run().down(row).move(500f, 600f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun aDownwardSwipeNeedsMoreThanTwiceTheSidewaysTravel() {
+        val steep = searchRun().down(TouchTarget.Other).move(500f + 40f, 500f + 81f)
+        val shallow = searchRun().down(TouchTarget.Other).move(500f + 40f, 500f + 79f)
+
+        assertTrue(steep.state is ArbiterState.EmptySpaceSwipe)
+        assertEquals(ArbiterState.Unowned(1), shallow.state)
     }
 
     @Test

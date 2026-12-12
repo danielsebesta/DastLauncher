@@ -10,6 +10,21 @@ sealed interface HomeEvent {
     /** The swipe up on empty space, the search button or the "Search" action: the host shows search. */
     data object OpenSearchRequested : HomeEvent
 
+    /** A swipe down on home at rest, or the "Notifications" action: the host asks the system for the shade. */
+    data object NotificationShadeRequested : HomeEvent
+
+    /** The shade call failed; home shows why (gestures spec rule 41). */
+    data object NotificationShadeUnavailable : HomeEvent
+
+    /** A touch on home ended; it breaks the Home-press settle (gestures spec rule 13.3). */
+    data object TouchEnded : HomeEvent
+
+    /** The column reached its start or left it; reaching the start breaks the settle (rule 13.3). */
+    data class ColumnAtRestChanged(val atRest: Boolean) : HomeEvent
+
+    /** An overlay the host owns (search) is above home, or closed; closing it breaks the settle (rule 13.3). */
+    data class SearchCoveredChanged(val covered: Boolean) : HomeEvent
+
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent

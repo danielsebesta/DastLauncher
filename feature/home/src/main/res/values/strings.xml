@@ -11,6 +11,8 @@
   <string name="home_rail_action_home">Home</string>
   <string name="home_action_open_app_list">Open app list</string>
   <string name="home_action_search">Search</string>
+  <string name="home_action_notifications">Notifications</string>
+  <string name="home_notification_shade_unavailable">Android doesn’t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
   <string name="home_app_action_open">Open</string>
   <string name="home_app_action_options">App options</string>
   <string name="home_empty_favourites">No favourites yet. Long-press an app in the list to add one.</string>

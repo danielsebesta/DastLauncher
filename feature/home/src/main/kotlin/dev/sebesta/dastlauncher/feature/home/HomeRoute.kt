@@ -5,33 +5,51 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.util.Consumer
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
+import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 
 /**
  * Home with its view model: the entry point the app shows while DastLauncher is the home app.
  *
- * @param onOpenSearch called when the user asks for search: a swipe up on empty space, the search button or the
- *   "Search" action. The host decides how search is shown.
+ * @param onOpenSearch called when the user asks for search: a swipe up on empty space, the search button, the
+ *   "Search" action, or Home pressed on a settled home. The host decides how search is shown.
+ * @param covered whether an overlay the host owns, such as search, is above home. Home then treats a Home press
+ *   as one that closes an overlay rather than as the binding (gestures spec rule 13), and the overlay closing
+ *   breaks the settle.
  * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
  */
 @Composable
 fun HomeRoute(
     onOpenSearch: () -> Unit,
     modifier: Modifier = Modifier,
+    covered: Boolean = false,
     viewModel: HomeViewModel = hiltViewModel(),
     header: @Composable () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(HomeEvent.Stopped) }
+    LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
+
+    val searchRequests = (uiState as? HomeUiState.Ready)?.searchRequests ?: 0
+    val currentOnOpenSearchForRequest by rememberUpdatedState(onOpenSearch)
+    LaunchedEffect(searchRequests) {
+        if (searchRequests > 0) currentOnOpenSearchForRequest()
+    }
+
+    val context = LocalContext.current
+    val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
 
     val activity = LocalActivity.current as? ComponentActivity
     DisposableEffect(activity) {
@@ -50,7 +68,12 @@ fun HomeRoute(
         onEvent = { event ->
             when (event) {
                 HomeEvent.OpenSearchRequested -> currentOnOpenSearch()
+
+                HomeEvent.NotificationShadeRequested ->
+                    if (!shadeOpener.open()) viewModel.onEvent(HomeEvent.NotificationShadeUnavailable)
+
                 HomeEvent.SetAsHomeRequested -> requestHomeRole()
+
                 else -> viewModel.onEvent(event)
             }
         },

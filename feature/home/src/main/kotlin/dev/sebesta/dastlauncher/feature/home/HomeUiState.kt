@@ -35,9 +35,14 @@ sealed interface HomeUiState {
         val message: HomeMessage? = null,
         /** Rises each time the column must return to rest: Home pressed, or Home stopped (spec rules 9 and 10). */
         val restRequests: Int = 0,
+        /** Rises each time Home pressed on a settled home runs its Open search binding; the host shows search. */
+        val searchRequests: Int = 0,
     ) : HomeUiState
 }
 
 sealed interface HomeMessage {
     data class AppUnavailable(val label: String) : HomeMessage
+
+    /** The platform refused the notification shade (gestures spec rule 41). */
+    data object NotificationShadeUnavailable : HomeMessage
 }

@@ -66,6 +66,7 @@ internal fun HomeSurface(
                 longPressMillis = viewConfiguration.longPressTimeoutMillis,
                 classify = gestures::classify,
                 onEffect = gestures::handle,
+                onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
             ),
     ) {
         ColumnPane(scene, environment, onEvent)
@@ -83,6 +84,7 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
     val metrics = scene.metrics
     val openAppList = stringResource(R.string.home_action_open_app_list)
     val search = stringResource(R.string.home_action_search)
+    val notifications = stringResource(R.string.home_action_notifications)
     val profileRows = remember(state.workApps, state.privateSpace, onEvent) {
         ProfileRows(
             workApps = state.workApps,
@@ -119,6 +121,11 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
                     },
                     CustomAccessibilityAction(search) {
                         onEvent(HomeEvent.OpenSearchRequested)
+                        true
+                    },
+                    // The non-gesture route to the shade (gestures spec rule 18).
+                    CustomAccessibilityAction(notifications) {
+                        onEvent(HomeEvent.NotificationShadeRequested)
                         true
                     },
                 )

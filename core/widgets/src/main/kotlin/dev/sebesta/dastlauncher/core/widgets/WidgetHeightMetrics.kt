@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /** Spec §2.4 height numbers. There is no cell grid; cells only size the initial height. */
 object WidgetHeightMetrics {

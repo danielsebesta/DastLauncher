@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /**
  * Ordered pages in a widget stack.

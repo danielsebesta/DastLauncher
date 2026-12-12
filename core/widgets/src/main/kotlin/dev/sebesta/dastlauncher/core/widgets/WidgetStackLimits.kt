@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /** Spec §2.2: a stack holds 2 to 4 widgets; four is the hard maximum. */
 object WidgetStackLimits {

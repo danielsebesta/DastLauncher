@@ -71,8 +71,7 @@ core/
   testing/         shared test rules
   thumbside/       left/right thumb-side mirroring
   ui/              shared UI: app icon, home-role request, notification-access explainer
-  widgetlayout/    widget stack and height limits
-  widgets/         saved widget records (provider and size) and recovery planning
+  widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
 data/
   apps/            the in-memory app index across profiles, launching, shortcuts
   homerole/        whether DastLauncher is the home app, and the request to become it

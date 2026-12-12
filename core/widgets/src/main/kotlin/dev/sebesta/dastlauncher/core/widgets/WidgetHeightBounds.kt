@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /**
  * Effective min and max height in dp for a widget or stack.

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /**
  * Initial height from provider size hints, clamped to [bounds].

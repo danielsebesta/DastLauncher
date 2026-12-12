@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /** Height changes in 16 dp steps, clamped to [bounds]. */
 object WidgetHeightResize {

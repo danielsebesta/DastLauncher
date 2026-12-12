@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 /**
  * Uniform stack height: the largest member height, or the user's explicit stack height, clamped to [bounds].

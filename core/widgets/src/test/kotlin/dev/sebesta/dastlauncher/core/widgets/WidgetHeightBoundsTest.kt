@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.widgetlayout
+package dev.sebesta.dastlauncher.core.widgets
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows

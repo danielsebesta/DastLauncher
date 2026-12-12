@@ -12,7 +12,9 @@ ARK-Launcher
   Copyright 2026 ARK-Launcher contributors
   Used in: data/apps (AppPlatform.kt, AndroidAppPlatform.kt and PlatformProfile.kt are adapted from
            core/data/.../ProfileSystem.kt, AndroidProfileSystem.kt and LauncherAppsSource.kt: the profile typing,
-           the profile broadcast list and the LauncherApps callback handling). Each adapted file keeps the
+           the profile broadcast list and the LauncherApps callback handling) and data/icons (AndroidIconPackPlatform.kt,
+           AppFilterParser.kt and DrawableListParser.kt are adapted from core/data/.../IconPack.kt: pack discovery,
+           the Resources cache, the appfilter parse loop and the drawable lookup). Each adapted file keeps the
            Apache-2.0 header and says what was changed. Rewritten in DastLauncher's packages around serial numbers,
            a single event queue and a fake for tests.
   ARK-Launcher's own NOTICE credits the Android Open Source Project's Launcher3 (Apache-2.0) for patterns in code

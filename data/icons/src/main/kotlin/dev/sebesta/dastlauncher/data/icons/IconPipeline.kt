@@ -3,26 +3,51 @@ package dev.sebesta.dastlauncher.data.icons
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Rect
+import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.Drawable
+import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
+import dev.sebesta.dastlauncher.core.iconresolve.IconPackCatalog
+import dev.sebesta.dastlauncher.core.iconresolve.IconResolveRequest
+import dev.sebesta.dastlauncher.core.iconresolve.IconResolver
+import dev.sebesta.dastlauncher.core.iconresolve.ResolvedIcon
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val KIND_CACHE_ENTRIES = 1024
+private const val FALLBACK_DENSITY_DPI = 320
 
 /**
  * Turns an icon request into a bitmap. Everything here blocks, so callers run it off the main thread. This is the one
- * place an icon source is chosen: today the platform's own icon.
+ * place an icon source is chosen: an in-use icon pack's drawable when [IconResolver] picks one and it loads, then
+ * the platform's own icon. A pack drawable that cannot be loaded falls through to the next pack, then the platform.
  */
 @Singleton
-internal class IconPipeline @Inject constructor(private val platform: IconPlatform) {
+internal class IconPipeline @Inject constructor(
+    private val platform: IconPlatform,
+    private val packSource: IconPackSource? = null,
+) {
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
     fun render(request: IconRequest): RenderedIcon? {
-        val drawable = platform.loadIcon(request.id) ?: return null
-        val rendered = IconRenderer.render(drawable, request.mask, request.style, request.sizePx)
+        val choice = Choice(request.id, themed = request.style == IconStyle.Monochrome)
+        val excludedPacks = mutableSetOf<String>()
+        var rendered: RenderedIcon? = null
+        var settled = false
+        while (!settled) {
+            when (val step = choice.renderStep(excludedPacks, request)) {
+                is RenderStep.Done -> {
+                    rendered = step.icon
+                    settled = true
+                }
+
+                is RenderStep.Retry -> excludedPacks += step.packPackage
+            }
+        }
         rendered?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
         return rendered
     }
@@ -30,8 +55,23 @@ internal class IconPipeline @Inject constructor(private val platform: IconPlatfo
     fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? {
         val key = kindCacheKey(id, style)
         kinds.get(key)?.let { return it }
-        val drawable = platform.loadIcon(id) ?: return null
-        return IconRenderer.kindOf(drawable, style)?.also { kinds.put(key, it) }
+        val themed = style == IconStyle.Monochrome
+        val choice = Choice(id, themed)
+        val excludedPacks = mutableSetOf<String>()
+        var kind: AppIconKind? = null
+        var settled = false
+        while (!settled) {
+            when (val step = choice.kindStep(excludedPacks)) {
+                is KindStep.Done -> {
+                    kind = step.kind
+                    settled = true
+                }
+
+                is KindStep.Retry -> excludedPacks += step.packPackage
+            }
+        }
+        kind?.let { kinds.put(key, it) }
+        return kind
     }
 
     /** The badge alone, cropped from where the system drew it on a transparent square. Null when it draws none. */
@@ -42,10 +82,52 @@ internal class IconPipeline @Inject constructor(private val platform: IconPlatfo
         kinds.snapshot().keys.filter { it.isKeyOfPackage(packageName) }.forEach(kinds::remove)
     }
 
-    @Synchronized
     fun forgetProfile(profileSerial: Long) {
         kinds.snapshot().keys.filter { it.isKeyOfProfile(profileSerial) }.forEach(kinds::remove)
-        badges.remove(profileSerial)
+        synchronized(badges) { badges.remove(profileSerial) }
+    }
+
+    /** Forgets every remembered kind, after the pack order, a pack's contents, or the themed switch changed. */
+    fun forgetAllKinds() {
+        kinds.evictAll()
+    }
+
+    private fun packDrawable(resolved: ResolvedIcon.PackDrawable): Drawable? {
+        val source = packSource ?: return null
+        val density = platform.densityDpi.takeIf { it > 0 } ?: FALLBACK_DENSITY_DPI
+        return source.drawable(resolved.packPackage, resolved.drawableName, density)
+    }
+
+    private fun renderPack(
+        drawable: Drawable,
+        resolved: ResolvedIcon.PackDrawable,
+        request: IconRequest,
+    ): RenderedIcon? = when {
+        resolved.themed && request.style == IconStyle.Monochrome ->
+            IconRenderer.renderPackGlyph(drawable, request.sizePx)
+
+        drawable is AdaptiveIconDrawable ->
+            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+
+        else -> IconRenderer.renderPackArt(drawable, request.sizePx)
+    }
+
+    private fun packKind(drawable: Drawable, resolved: ResolvedIcon.PackDrawable, themed: Boolean): AppIconKind = when {
+        resolved.themed && themed -> AppIconKind.Monochrome
+        drawable is AdaptiveIconDrawable -> AppIconKind.Adaptive
+        else -> AppIconKind.PackArt
+    }
+
+    private sealed interface RenderStep {
+        data class Done(val icon: RenderedIcon?) : RenderStep
+
+        data class Retry(val packPackage: String) : RenderStep
+    }
+
+    private sealed interface KindStep {
+        data class Done(val kind: AppIconKind?) : KindStep
+
+        data class Retry(val packPackage: String) : KindStep
     }
 
     private fun drawBadge(profileSerial: Long): Bitmap? {
@@ -57,5 +139,94 @@ internal class IconPipeline @Inject constructor(private val platform: IconPlatfo
         badged.setBounds(0, 0, size, size)
         badged.draw(Canvas(canvasBitmap))
         return Bitmap.createBitmap(canvasBitmap, area.left, area.top, area.width(), area.height())
+    }
+
+    /** Resolves one entry against the packs in use, loading the platform icon only when the answer needs it. */
+    private inner class Choice(
+        private val id: AppEntryId,
+        private val themed: Boolean,
+    ) {
+        private var platformIcon: Drawable? = null
+        private var platformLoaded = false
+        private var hasMonochrome: Boolean? = null
+
+        fun platformDrawable(): Drawable? {
+            if (!platformLoaded) {
+                platformIcon = platform.loadIcon(id)
+                platformLoaded = true
+            }
+            return platformIcon
+        }
+
+        fun resolve(excluded: Set<String>): ResolvedIcon {
+            val packs = (packSource?.activeCatalogs?.value ?: emptyList()).filter { it.packageName !in excluded }
+            val resolved = resolveWith(packs, platformHasMonochrome = hasMonochrome ?: false)
+            if (!themed || resolved !is ResolvedIcon.PlatformIcon || hasMonochrome != null) return resolved
+            // A monochrome answer needs the platform icon's layer; check it once, then resolve again.
+            hasMonochrome = platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) != null } ?: false
+            return if (hasMonochrome == true) resolveWith(packs, platformHasMonochrome = true) else resolved
+        }
+
+        fun renderStep(excludedPacks: Set<String>, request: IconRequest): RenderStep =
+            when (val resolved = resolve(excludedPacks)) {
+                is ResolvedIcon.PackDrawable -> packRenderStep(resolved, request)
+
+                ResolvedIcon.PlatformMonochrome -> RenderStep.Done(
+                    platformDrawable()?.let { drawable ->
+                        IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
+                    },
+                )
+
+                else -> RenderStep.Done(
+                    if (themed) {
+                        null
+                    } else {
+                        platformDrawable()?.let { drawable ->
+                            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+                        }
+                    },
+                )
+            }
+
+        private fun packRenderStep(resolved: ResolvedIcon.PackDrawable, request: IconRequest): RenderStep {
+            val drawable = packDrawable(resolved) ?: return RenderStep.Retry(resolved.packPackage)
+            val rendered = renderPack(drawable, resolved, request)
+            return if (rendered != null) RenderStep.Done(rendered) else RenderStep.Retry(resolved.packPackage)
+        }
+
+        fun kindStep(excludedPacks: Set<String>): KindStep =
+            when (val resolved = resolve(excludedPacks)) {
+                is ResolvedIcon.PackDrawable -> {
+                    val drawable = packDrawable(resolved)
+                    if (drawable == null) {
+                        KindStep.Retry(resolved.packPackage)
+                    } else {
+                        KindStep.Done(packKind(drawable, resolved, themed))
+                    }
+                }
+
+                ResolvedIcon.PlatformMonochrome -> KindStep.Done(
+                    platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) },
+                )
+
+                else -> KindStep.Done(
+                    if (themed) null else platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Colour) },
+                )
+            }
+
+        private fun resolveWith(
+            packs: List<IconPackCatalog>,
+            platformHasMonochrome: Boolean,
+        ): ResolvedIcon = IconResolver.resolve(
+            IconResolveRequest(
+                packageName = id.packageName,
+                className = id.activityName,
+                themedIcons = themed,
+                apiLevel = Build.VERSION.SDK_INT,
+                platformHasMonochrome = platformHasMonochrome,
+                packs = packs,
+                dayOfMonth = Calendar.getInstance().get(Calendar.DAY_OF_MONTH),
+            ),
+        )
     }
 }

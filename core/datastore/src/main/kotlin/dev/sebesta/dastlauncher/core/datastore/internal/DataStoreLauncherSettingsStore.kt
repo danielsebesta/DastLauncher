@@ -1,0 +1,43 @@
+package dev.sebesta.dastlauncher.core.datastore.internal
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+
+/**
+ * The launcher's settings in the shared preferences store, beside the install ID. One ordered list is stored as one
+ * value joined by newlines, which a package name can never contain, so the order survives (a set would lose it).
+ */
+internal class DataStoreLauncherSettingsStore(
+    private val store: DataStore<Preferences>,
+) : LauncherSettingsStore {
+    @Inject
+    constructor(@ApplicationContext context: Context) : this(context.settingsStore)
+
+    override val iconPacks: Flow<List<String>> = store.data.map { preferences ->
+        preferences[ICON_PACKS]?.split(PACK_SEPARATOR)?.filter { it.isNotBlank() } ?: emptyList()
+    }
+
+    override suspend fun setIconPacks(ordered: List<String>) {
+        val cleaned = ordered.filter { it.isNotBlank() && PACK_SEPARATOR !in it }.distinct()
+        store.edit { preferences ->
+            if (cleaned.isEmpty()) {
+                preferences.remove(ICON_PACKS)
+            } else {
+                preferences[ICON_PACKS] = cleaned.joinToString(PACK_SEPARATOR)
+            }
+        }
+    }
+
+    private companion object {
+        val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
+        const val PACK_SEPARATOR = "\n"
+    }
+}

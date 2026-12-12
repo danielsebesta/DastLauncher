@@ -10,6 +10,8 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
 @Module
@@ -21,7 +23,16 @@ internal interface IconsModule {
     @Binds
     fun iconPlatform(platform: AndroidIconPlatform): IconPlatform
 
+    @Binds
+    fun iconPackPlatform(platform: AndroidIconPackPlatform): IconPackPlatform
+
     companion object {
+        @Provides
+        @Singleton
+        @IconsScope
+        fun iconsScope(@IoDispatcher dispatcher: CoroutineDispatcher): CoroutineScope =
+            CoroutineScope(SupervisorJob() + dispatcher)
+
         @Provides
         @Singleton
         @AppIconImages

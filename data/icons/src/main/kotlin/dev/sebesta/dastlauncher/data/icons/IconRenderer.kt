@@ -27,8 +27,26 @@ internal object IconRenderer {
             AppIconKind.Monochrome -> monochromeLayer(drawable)?.let { drawLayers(canvas, sizePx, it) }
             AppIconKind.Legacy -> drawFitted(canvas, drawable, sizePx)
             AppIconKind.Adaptive -> drawAdaptive(canvas, drawable as AdaptiveIconDrawable, mask, sizePx)
+            AppIconKind.PackArt -> drawFitted(canvas, drawable, sizePx)
         }
         return RenderedIcon(bitmap, kind)
+    }
+
+    /**
+     * A pack's own picture, filling the icon box. No plate and no mask: the pack drew its own shape and background.
+     * A vector is redrawn at this size and a bitmap is scaled, never cropped, by [drawFitted].
+     */
+    fun renderPackArt(drawable: Drawable, sizePx: Int): RenderedIcon {
+        val bitmap = createBitmap(sizePx, sizePx)
+        drawFitted(Canvas(bitmap), drawable, sizePx)
+        return RenderedIcon(bitmap, AppIconKind.PackArt)
+    }
+
+    /** A themed pack's glyph, fitted into the box; the screen tints it. */
+    fun renderPackGlyph(drawable: Drawable, sizePx: Int): RenderedIcon {
+        val bitmap = createBitmap(sizePx, sizePx)
+        drawFitted(Canvas(bitmap), drawable, sizePx)
+        return RenderedIcon(bitmap, AppIconKind.Monochrome)
     }
 
     private fun monochromeLayer(drawable: Drawable): Drawable? =

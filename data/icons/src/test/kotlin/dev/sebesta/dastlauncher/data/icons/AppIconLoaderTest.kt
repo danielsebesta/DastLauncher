@@ -8,8 +8,13 @@ import coil3.request.ErrorResult
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.size.Size
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,6 +35,9 @@ class AppIconLoaderTest {
         pipeline = pipeline,
         imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
         dispatcher = Dispatchers.Unconfined,
+        packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
+        settingsStore = FakeLauncherSettingsStore(),
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     )
     private val personal = AppEntryId("com.example.mail", "com.example.mail.Main", 0)
     private val work = personal.copy(profileSerial = 10)
@@ -115,11 +123,41 @@ class AppIconLoaderTest {
     }
 
     @Test
+    fun `changing the packs in use forgets finished icons and raises the revision`() = runTest {
+        platform.icons[personal] = { ColorDrawable(Color.RED) }
+        loader.imageLoader.execute(request(personal))
+        platform.loads.clear()
+        val settings = FakeLauncherSettingsStore()
+        val packLoader = PlatformAppIconLoader(
+            pipeline = pipeline,
+            imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
+            dispatcher = Dispatchers.Unconfined,
+            packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
+            settingsStore = settings,
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+        )
+
+        settings.setIconPacks(listOf("pack.one"))
+
+        assertTrue(packLoader.revision.value > 0)
+    }
+
+    @Test
     fun `the kind and the badge come from the pipeline`() = runTest {
         platform.icons[work] = { ColorDrawable(Color.RED) }
         platform.badgedProfiles += 10
         assertEquals(AppIconKind.Legacy, loader.kindOf(work))
         assertEquals(24, loader.profileBadge(10)?.width)
         assertEquals(null, loader.profileBadge(0))
+    }
+}
+
+private class FakeLauncherSettingsStore : LauncherSettingsStore {
+    private val packs = MutableStateFlow<List<String>>(emptyList())
+
+    override val iconPacks: Flow<List<String>> = packs
+
+    override suspend fun setIconPacks(ordered: List<String>) {
+        packs.value = ordered.distinct()
     }
 }

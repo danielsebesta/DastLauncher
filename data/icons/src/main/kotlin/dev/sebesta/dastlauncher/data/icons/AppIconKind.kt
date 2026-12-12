@@ -10,4 +10,10 @@ enum class AppIconKind {
 
     /** The glyph of an adaptive icon's monochrome layer. The screen tints it and puts it on a plate. */
     Monochrome,
+
+    /**
+     * A pack's own picture, drawn as the pack drew it. Needs no plate: a pack brings its own background where it
+     * wants one, and a plate would show through its transparent corners.
+     */
+    PackArt,
 }

@@ -3,12 +3,15 @@ package dev.sebesta.dastlauncher.data.icons
 import android.graphics.Bitmap
 import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -18,6 +21,9 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val pipeline: IconPipeline,
     @AppIconImages override val imageLoader: ImageLoader,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    private val packSource: IconPackSource,
+    private val settingsStore: LauncherSettingsStore,
+    @IconsScope scope: CoroutineScope,
 ) : AppIconLoader {
     private val forgotten = MutableStateFlow(0)
     private val privateProfile = MutableStateFlow<Long?>(null)
@@ -25,6 +31,20 @@ internal class PlatformAppIconLoader @Inject constructor(
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
     override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()
+
+    init {
+        // The packs in use come from the settings store; a finished refresh forgets every finished icon, because
+        // any of them may have been drawn from the pack that just changed.
+        scope.launch { settingsStore.iconPacks.collect { packs -> packSource.setActivePacks(packs) } }
+        scope.launch {
+            packSource.revision.collect { finished ->
+                if (finished == 0) return@collect
+                pipeline.forgetAllKinds()
+                imageLoader.memoryCache?.clear()
+                forgotten.update { value -> value + 1 }
+            }
+        }
+    }
 
     override fun setPrivateProfileSerial(serial: Long?) {
         privateProfile.value = serial
@@ -39,6 +59,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     override fun invalidatePackage(packageName: String) {
         pipeline.forgetPackage(packageName)
         imageLoader.removeFromMemoryCache { it.isKeyOfPackage(packageName) }
+        packSource.invalidate(packageName)
         forgotten.update { it + 1 }
     }
 

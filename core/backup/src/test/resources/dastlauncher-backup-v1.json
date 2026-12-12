@@ -1,0 +1,79 @@
+{
+  "formatName": "dastlauncher-backup",
+  "formatVersion": 1,
+  "appVersion": "1.0.0",
+  "writtenOn": "2026-12-12",
+  "settings": {
+    "theme": "dark",
+    "thumb_side": "left"
+  },
+  "webSearch": {
+    "defaultEngineId": "duckduckgo",
+    "engines": [
+      {"id": "duckduckgo", "enabled": true},
+      {"id": "startpage", "enabled": false},
+      {"id": "brave", "enabled": false},
+      {"id": "google", "enabled": false},
+      {"id": "bing", "enabled": false},
+      {"id": "seznam", "enabled": false},
+      {"id": "system", "enabled": false}
+    ]
+  },
+  "favourites": [
+    {
+      "packageName": "com.example.mail",
+      "activityName": ".Inbox",
+      "profileKind": "personal",
+      "order": 0
+    }
+  ],
+  "folders": [
+    {
+      "name": "Everyday",
+      "order": 0,
+      "items": [
+        {
+          "packageName": "com.example.notes",
+          "activityName": ".Main",
+          "profileKind": "personal"
+        }
+      ]
+    }
+  ],
+  "renames": [
+    {
+      "packageName": "com.example.music",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "label": "Hudba"
+    }
+  ],
+  "hiddenApps": [
+    {
+      "packageName": "com.example.hidden",
+      "activityName": ".Main",
+      "profileKind": "personal",
+      "level": "never"
+    }
+  ],
+  "iconChoices": [
+    {
+      "packageName": "com.example.mail",
+      "activityName": ".Inbox",
+      "profileKind": "personal",
+      "packPackage": "com.example.icons",
+      "iconName": "inbox"
+    }
+  ],
+  "widgets": [
+    {
+      "providerPackage": "com.example.weather",
+      "providerClass": ".WeatherWidget",
+      "profileKind": "personal",
+      "surface": "home_inline",
+      "stackOrder": 0,
+      "heightDp": 96,
+      "savedLabel": "Weather"
+    }
+  ]
+}

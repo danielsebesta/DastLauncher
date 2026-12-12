@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: early development, not usable as a daily launcher yet.** The home screen lists your apps with an alphabet rail; icons and search are built but not yet connected to it, favourites are not saved, and most features below are still missing. Progress is tracked in the roadmap below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: early development, not ready for daily use.** The app has an app list, alphabet rail, favourites sheet, connected search and onboarding; favourites persistence and most daily-launcher features remain unfinished. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -19,23 +19,24 @@ How far we are from a real product, counting only work merged into `main`:
 
 | Goal | Progress |
 |---|---|
-| **Daily-usable launcher** (M0–M3) | `██████░░░░` 60 % |
-| **Release 1.0** (M0–M9) | `███░░░░░░░` 30 % |
+| **Daily-usable launcher** (M0–M3) | `███████░░░` 73 % |
+| **Release 1.0** (M0–M9) | `████░░░░░░` 36 % |
+| **Niagara parity (1.0)** | `████░░░░░░` 39 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
 | M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████░░░░░` 50 % | app popup, saved favourites and folders, settings and onboarding, mirroring, benchmarks |
-| M4 Search | Search engine and providers, calculator, unit converter | `█████░░░░░` 55 % | contacts, calendar, files, shortcuts and settings providers |
-| M5 Live content | Notifications, media controls, glance header | `░░░░░░░░░░` 0 % | everything |
-| M6 Widgets | Widget hosting, placement, stacks | `░░░░░░░░░░` 0 % | everything |
-| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `░░░░░░░░░░` 0 % | everything |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 65 % | persistent favourites, complete app actions, settings, benchmarks |
+| M4 Search | Search engine and providers, calculator, unit converter | `██████░░░░` 55 % | calendar, files and settings providers; remaining search options |
+| M5 Live content | Notifications, media controls, glance header | `█░░░░░░░░░` 15 % | wire notification and media logic; build glance UI |
+| M6 Widgets | Widget hosting, placement, stacks | `█░░░░░░░░░` 10 % | widget picker, host and placement UI |
+| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `██░░░░░░░░` 15 % | user-facing settings and customisation screens |
 | M8 Platform polish | Private Space, large screens, accessibility and performance passes | `░░░░░░░░░░` 0 % | everything |
 | M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
 
-A milestone's percentage is the share of its tasks in [the plan](docs/PLAN.md#9-milestones) that are merged; open pull requests do not count. The two goals weight milestones by estimated effort, so the large M3, M4, M6 and M7 count for more than M0. Update the bars in the pull request that changes them.
+A milestone's percentage estimates the share of its tasks in [the plan](docs/PLAN.md#9-milestones) that are merged; open pull requests do not count. The two goals weight milestones by estimated effort, so the large M3, M4, M6 and M7 count for more than M0. Niagara parity is (done + 0.5 × partial) / all rows in [the parity checklist](docs/parity.md); status counts were checked against code on `main`, and logic without app wiring counts as partial. Update the bars in the pull request that changes them.
 
 ## Tech stack
 

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+  <!-- Dependency updates come through Renovate pull requests. These checks query remote repositories, so the same
+       commit could pass today and fail tomorrow. -->
+  <issue id="AndroidGradlePluginVersion" severity="ignore" />
+  <issue id="GradleDependency" severity="ignore" />
+  <issue id="NewerVersionAvailable" severity="ignore" />
+</lint>

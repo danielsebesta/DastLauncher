@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. DastLauncher is in the planning stage, so the most useful contributions right now are comments on [docs/PLAN.md](docs/PLAN.md) and the specs in `docs/specs/`.
+Thanks for helping. DastLauncher is at its first milestone: the build and an app shell exist, the launcher features do not. The most useful contributions right now are comments on [docs/PLAN.md](docs/PLAN.md) and the specs in `docs/specs/`.
 
 ## Before you write code
 
@@ -10,7 +10,18 @@ Thanks for helping. DastLauncher is in the planning stage, so the most useful co
 
 ## Setup
 
-The Gradle project is created in milestone M0. From then on you need JDK 21 and the Android SDK (platform 37); the exact commands will be listed here and in `AGENTS.md`.
+1. Install the Android SDK with platform 37.2, and JDK 17 or newer to run Gradle. Gradle downloads the JDK 21 toolchain that compiles the code.
+2. Create `local.properties` in the repository root with the SDK path, for example `sdk.dir=/home/you/Android/Sdk`. On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk`. The file is git-ignored.
+3. Run `./gradlew check assembleDebug`. It builds the app and runs the unit tests, detekt, Spotless and Android Lint, as CI does on every pull request.
+
+Other commands you will need:
+
+- `./gradlew test`: unit tests only.
+- `./gradlew spotlessApply`: formats the code; run it before you commit.
+- `./gradlew detekt`: static analysis.
+- `./gradlew :app:installDebug`: installs the debug build on a device or emulator.
+
+[AGENTS.md](AGENTS.md#build-and-test) says what each command covers and how CI differs from a local run.
 
 ## Workflow
 

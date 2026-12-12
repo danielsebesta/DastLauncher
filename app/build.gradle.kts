@@ -18,6 +18,8 @@ android {
             applicationIdSuffix = ".debug"
         }
     }
+
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
@@ -31,5 +33,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
 
     testImplementation(project(":core:testing"))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.robolectric)
     testImplementation(libs.turbine)
 }

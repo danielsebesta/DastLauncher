@@ -2,4 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="home_set_as_home_app">Set as home app</string>
+  <string name="setup_home_role_held">DastLauncher is your home screen.</string>
+  <string name="setup_home_role_missing">DastLauncher is not your home screen yet.</string>
+  <string name="setup_set_as_home_screen">Set as home screen</string>
 </resources>

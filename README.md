@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: planning.** No app code exists yet. The plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: early development.** Milestone M0 is in progress: the project builds and the app can ask to become the home app, but none of the features below exist yet. The plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -17,7 +17,7 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 
 | Milestone | What it delivers | State |
 |---|---|---|
-| M0 Foundation | Gradle project, CI, app shell that can be set as the home app | not started |
+| M0 Foundation | Gradle project, CI, app shell that can be set as the home app | in progress |
 | M1 Research and specs | Functional specs for every area | research notes done |
 | M2 Design system | Theme, tokens, components, screenshot tests | not started |
 | M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | not started |
@@ -35,20 +35,33 @@ Kotlin · Jetpack Compose · Material 3 1.5 (Expressive) · Hilt · Room 3 · Da
 ## Repository layout
 
 ```
+app/               the application and its single activity: home shell and setup placeholder
+build-logic/       Gradle convention plugins
+config/            detekt and Android Lint configuration
+core/
+  common/          coroutine dispatchers
+  database/        Room 3 database (no tables yet)
+  designsystem/    Material 3 Expressive theme
+  model/           domain models (none yet)
+  testing/         shared test rules
+data/
+  homerole/        whether DastLauncher is the home app, and the request to become it
 docs/
   PLAN.md          decisions, architecture, milestones
   CLEAN_ROOM.md    what we may take from other launchers
   research/        functional notes on the launchers we studied
   specs/           functional specs for DastLauncher (from M1)
-AGENTS.md          conventions for coding agents and humans (CLAUDE.md links here)
-CONTRIBUTING.md    how to contribute
+gradle/            Gradle wrapper and the version catalog, libs.versions.toml
+.github/           CI workflows and the pull-request template
+AGENTS.md          conventions and build commands for coding agents and humans (CLAUDE.md links here)
+CONTRIBUTING.md    setup and how to contribute
 ```
 
-The Android modules (`app`, `core`, `data`, `feature`) arrive with milestone M0.
+A module is created when a milestone first needs it; the `feature` modules arrive with M3. The full set is in [the plan](docs/PLAN.md#5-architecture).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Commits follow Conventional Commits, for example `feat(rail): select letter on touch-down`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and build commands. Commits follow Conventional Commits, for example `feat(rail): select letter on touch-down`.
 
 ## Acknowledgements
 

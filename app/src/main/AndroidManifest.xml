@@ -3,7 +3,9 @@
 
   <application
     android:name=".DastLauncherApplication"
+    android:icon="@mipmap/ic_launcher"
     android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="true"
     android:theme="@style/Theme.DastLauncher">
 
@@ -17,9 +19,21 @@
 
         <category android:name="android.intent.category.HOME" />
         <category android:name="android.intent.category.DEFAULT" />
-        <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
     </activity>
+
+    <!-- The icon in other launchers' app lists. They store this name for pinned icons, so it must not change once
+         the app is published. -->
+    <activity-alias
+      android:name=".LauncherEntryPoint"
+      android:exported="true"
+      android:targetActivity=".HomeActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity-alias>
   </application>
 
 </manifest>

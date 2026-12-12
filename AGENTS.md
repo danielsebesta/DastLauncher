@@ -6,13 +6,34 @@ Instructions for coding agents (and humans) working in this repository. `CLAUDE.
 
 DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. Licence: Apache-2.0.
 
-**Status: planning.** There is no Gradle project yet. It is created in milestone M0 of [docs/PLAN.md](docs/PLAN.md); this file gets the real build commands then.
+**Status: milestone M0, foundation.** The Gradle project, the static checks and an app shell exist. The shell can ask to become the home app, and its launcher icon opens a setup placeholder. No launcher feature exists yet; the milestones are in [docs/PLAN.md](docs/PLAN.md).
 
 Read before you start:
 
 - [docs/PLAN.md](docs/PLAN.md): decisions, architecture, milestones. The decisions in section 2 are locked. Do not swap a framework or library on your own; raise it with the maintainer.
 - [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md): what you may and may not take from other launchers.
 - `docs/specs/`: the functional spec for the area you are working on. Build what the spec says.
+
+## Build and test
+
+You need the Android SDK with platform 37.2 (`androidCompileSdk` in `gradle/libs.versions.toml` is the source of truth) and JDK 17 or newer to run Gradle. The code compiles and its tests run on JDK 21, which the Gradle toolchain downloads if it is not installed. Point Gradle at the SDK in `local.properties` in the repository root, which is git-ignored, or set `ANDROID_HOME`:
+
+```properties
+sdk.dir=/path/to/Android/Sdk
+```
+
+On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk`.
+
+| Command | What it does |
+|---|---|
+| `./gradlew check assembleDebug` | What CI runs: unit tests, detekt and Spotless in every module, Android Lint in the Android modules, then the debug APK. Run it before you open a pull request |
+| `./gradlew test` | Unit tests, including the Robolectric and Compose UI tests |
+| `./gradlew spotlessApply` | Formats Kotlin sources and Gradle scripts. `spotlessCheck`, part of `check`, only reports |
+| `./gradlew detekt` | Static analysis with the Compose rules, configured in `config/detekt/detekt.yml` |
+| `./gradlew :app:installDebug` | Installs the debug build, `dev.sebesta.dastlauncher.debug`, on the connected device or emulator |
+
+- While you work on one module, run only its tasks, for example `./gradlew :app:testDebugUnitTest :app:detekt`.
+- CI sets `CI=true`, which turns Android Lint warnings into errors. Locally they are only reported, so run `CI=true ./gradlew lint` to see what CI will reject.
 
 ## Hard rules
 

@@ -1,0 +1,247 @@
+package dev.sebesta.dastlauncher.data.apps
+
+import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The app index. Snapshots and events pass through one queue that a single coroutine works off, so an event that
+ * arrives during a snapshot is applied after it, and the state below is only ever touched by that coroutine.
+ *
+ * A snapshot reads every profile. It fails when the system cannot be asked or lists nothing for the personal
+ * profile; then the previous index stays as it is and the snapshot is retried. Between snapshots, package events read
+ * the affected packages again. Nothing here is written anywhere.
+ */
+@Singleton
+// One small function per queue command reads better than fewer large ones.
+@Suppress("TooManyFunctions")
+internal class PlatformAppIndexRepository(
+    private val platform: AppPlatform,
+    homeApp: Flow<Boolean>,
+    private val launchMarks: LaunchMarkStore,
+    private val clock: WallClock,
+    private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher,
+) : AppIndexRepository {
+    @Inject
+    constructor(
+        platform: AppPlatform,
+        homeRole: HomeRoleRepository,
+        launchMarks: LaunchMarkStore,
+        clock: WallClock,
+        @AppsScope scope: CoroutineScope,
+        @IoDispatcher io: CoroutineDispatcher,
+    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, scope, io)
+
+    private sealed interface Command {
+        data object Snapshot : Command
+
+        data class Packages(val profileSerial: Long, val packageNames: List<String>) : Command
+
+        data class LoadingProgress(val profileSerial: Long, val packageName: String, val progress: Float) : Command
+
+        data class HomeApp(val isHomeApp: Boolean) : Command
+
+        data class Launched(val id: AppEntryId) : Command
+
+        data object Publish : Command
+
+        data object ColdStartTimedOut : Command
+    }
+
+    private val commands = Channel<Command>(Channel.UNLIMITED)
+    private val snapshotQueued = AtomicBoolean(false)
+    private val state = MutableStateFlow(AppIndex.Loading)
+    private val reader = SnapshotReader(platform)
+
+    private var known = IndexState()
+    private var isHomeApp = false
+    private var isLoaded = false
+    private var coldStartTimedOut = false
+    private var collation: LabelCollation? = null
+    private var failedSnapshots = 0
+    private var retry: Job? = null
+    private var newTagExpiry: Job? = null
+
+    override val index: StateFlow<AppIndex> = state.asStateFlow()
+
+    init {
+        scope.launch { for (command in commands) handle(command) }
+        scope.launch { platform.events().collect(::onPlatformEvent) }
+        scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
+        scope.launch { launchMarks.marks.collect { commands.send(Command.Publish) } }
+        scope.launch {
+            delay(COLD_START_TIMEOUT_MS)
+            commands.send(Command.ColdStartTimedOut)
+        }
+        requestSnapshot()
+    }
+
+    override fun refresh() = requestSnapshot()
+
+    override fun recheckPackage(packageName: String, profileSerial: Long) {
+        commands.trySend(Command.Packages(profileSerial, listOf(packageName)))
+    }
+
+    override fun markLaunched(id: AppEntryId) {
+        commands.trySend(Command.Launched(id))
+    }
+
+    override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean): ProfilePauseResult =
+        try {
+            withContext(io) { platform.requestQuietMode(profileSerial, paused) }
+            ProfilePauseResult.Requested
+        } catch (ignored: SecurityException) {
+            ProfilePauseResult.NotHomeApp
+        } catch (e: CancellationException) {
+            throw e
+        } catch (ignored: Exception) {
+            ProfilePauseResult.Failed
+        }
+
+    private fun onPlatformEvent(event: PlatformEvent) {
+        when (event) {
+            PlatformEvent.Listening, PlatformEvent.ProfilesChanged, PlatformEvent.LocaleChanged -> requestSnapshot()
+
+            is PlatformEvent.PackagesChanged ->
+                commands.trySend(Command.Packages(event.profileSerial, event.packageNames))
+
+            is PlatformEvent.LoadingProgressChanged ->
+                commands.trySend(Command.LoadingProgress(event.profileSerial, event.packageName, event.progress))
+        }
+    }
+
+    // Snapshots that pile up while one is waiting in the queue would all read the same state.
+    private fun requestSnapshot() {
+        if (snapshotQueued.compareAndSet(false, true)) commands.trySend(Command.Snapshot)
+    }
+
+    private suspend fun handle(command: Command) {
+        when (command) {
+            Command.Snapshot -> {
+                snapshotQueued.set(false)
+                snapshot()
+            }
+
+            is Command.Packages -> readPackages(command.profileSerial, command.packageNames)
+
+            is Command.LoadingProgress -> {
+                known = known.withLoadingProgress(command.profileSerial, command.packageName, command.progress)
+                publish()
+            }
+
+            is Command.HomeApp -> if (command.isHomeApp != isHomeApp) {
+                isHomeApp = command.isHomeApp
+                if (!isHomeApp) known = known.withoutPrivateProfile()
+                snapshot()
+            }
+
+            is Command.Launched -> recordLaunch(command.id)
+
+            Command.Publish -> publish()
+
+            Command.ColdStartTimedOut -> {
+                coldStartTimedOut = true
+                publish()
+            }
+        }
+    }
+
+    private suspend fun snapshot() {
+        val read = attempt { withContext(io) { reader.readAll(known, isHomeApp, collation) } }
+        if (read == null) {
+            scheduleRetry()
+        } else {
+            retry?.cancel()
+            failedSnapshots = 0
+            collation = read.collation
+            known = read.state
+            isLoaded = true
+        }
+        publish()
+    }
+
+    private suspend fun readPackages(profileSerial: Long, packageNames: List<String>) {
+        val profile = known.profile(profileSerial)
+        if (profile == null) {
+            // An event for a profile the last snapshot did not know: the profile list itself has changed.
+            requestSnapshot()
+            return
+        }
+        if (profile.kind == ProfileKind.Private && profile.isQuietModeEnabled) return
+        val current = known.activitiesOf(profileSerial)
+        val read = attempt { withContext(io) { reader.readPackages(profile, packageNames, current) } }
+        if (read == null) {
+            requestSnapshot()
+        } else {
+            known = known.withActivities(profileSerial, read)
+            publish()
+        }
+    }
+
+    private fun recordLaunch(id: AppEntryId) {
+        if (known.profile(id.profileSerial)?.kind == ProfileKind.Private) return
+        known.activity(id)?.let { launchMarks.recordLaunch(id, it.firstInstallTime) }
+    }
+
+    private fun publish() {
+        val collation = collation
+        state.value = if (!isLoaded || collation == null) {
+            AppIndex.Loading.copy(
+                status = if (coldStartTimedOut) AppIndexStatus.Unavailable else AppIndexStatus.Loading,
+            )
+        } else {
+            AppIndexBuilder(collation, launchMarks.marks.value, clock.now())
+                .build(known.profiles, known.activities, isHomeApp)
+        }
+        scheduleNewTagExpiry()
+    }
+
+    // Several snapshots can fail at once (start-up, a refresh); they share one retry, so the back-off is not skipped.
+    private fun scheduleRetry() {
+        if (retry?.isActive == true) return
+        val wait = RETRY_DELAYS_MS.getOrElse(failedSnapshots) { RETRY_INTERVAL_MS }
+        failedSnapshots++
+        retry = scope.launch {
+            delay(wait)
+            requestSnapshot()
+        }
+    }
+
+    private fun scheduleNewTagExpiry() {
+        val now = clock.now()
+        val expiry = known.nextNewTagExpiry(launchMarks.marks.value, now)
+        newTagExpiry?.cancel()
+        newTagExpiry = expiry?.let {
+            scope.launch {
+                delay(it - now)
+                commands.send(Command.Publish)
+            }
+        }
+    }
+
+    private companion object {
+        const val COLD_START_TIMEOUT_MS = 10_000L
+        val RETRY_DELAYS_MS = longArrayOf(500, 1_000, 2_000, 4_000, 8_000)
+        const val RETRY_INTERVAL_MS = 30_000L
+    }
+}

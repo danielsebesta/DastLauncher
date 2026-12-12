@@ -6,4 +6,14 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party code that is copied into this repository keeps its original
 copyright and licence headers and is listed below with its source.
 
-(no third-party source code has been copied into this repository yet)
+ARK-Launcher
+  Licence: Apache-2.0
+  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
+  Copyright 2026 ARK-Launcher contributors
+  Used in: data/apps (AppPlatform.kt, AndroidAppPlatform.kt and PlatformProfile.kt are adapted from
+           core/data/.../ProfileSystem.kt, AndroidProfileSystem.kt and LauncherAppsSource.kt: the profile typing,
+           the profile broadcast list and the LauncherApps callback handling). Each adapted file keeps the
+           Apache-2.0 header and says what was changed. Rewritten in DastLauncher's packages around serial numbers,
+           a single event queue and a fake for tests.
+  ARK-Launcher's own NOTICE credits the Android Open Source Project's Launcher3 (Apache-2.0) for patterns in code
+  that DastLauncher did not take; nothing from Launcher3 itself is included here.

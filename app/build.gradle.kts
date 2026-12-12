@@ -25,6 +25,7 @@ android {
 dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:designsystem"))
+    implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
     implementation(project(":feature:home"))
 

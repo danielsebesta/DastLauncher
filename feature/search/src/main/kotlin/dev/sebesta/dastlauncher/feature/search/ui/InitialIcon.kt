@@ -9,12 +9,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 
-/** A contact's monogram or a shortcut's first letter, round like an app icon, until real icons are loaded. */
+/** A contact's monogram or a shortcut's first letter, shaped like an app icon, until real icons are loaded. */
 @Composable
 internal fun InitialIcon(text: String) {
-    AppIconContainer(shape = AppIconShape.Circle) {
+    AppIconContainer {
         Box(
             modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,

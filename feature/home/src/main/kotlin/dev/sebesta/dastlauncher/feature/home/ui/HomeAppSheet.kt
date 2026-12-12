@@ -13,7 +13,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.AppIcon
@@ -85,7 +84,6 @@ internal fun HomeAppSheet(
             AppIcon(
                 id = app.id,
                 label = app.label,
-                shape = AppIconShape.Circle,
                 badge = if (app.profileKind == ProfileKind.Work) {
                     { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
                 } else {

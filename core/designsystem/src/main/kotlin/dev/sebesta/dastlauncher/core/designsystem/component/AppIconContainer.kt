@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
@@ -18,7 +19,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 private const val PLATED_ICON_SCALE = 0.72f
 
 /**
- * Holds an app icon in the user's [shape]. Decorative: the row that shows it carries the name.
+ * Holds an app icon in [shape], which is the user's choice unless a caller says otherwise. Decorative: the row that
+ * shows it carries the name.
  *
  * @param clip cuts the icon to [shape]. Turn it off for an icon that arrives already cut, such as an adaptive icon
  *   masked by the platform, or one that must keep its own outline, such as a legacy icon.
@@ -29,8 +31,8 @@ private const val PLATED_ICON_SCALE = 0.72f
  */
 @Composable
 fun AppIconContainer(
-    shape: AppIconShape,
     modifier: Modifier = Modifier,
+    shape: AppIconShape = LocalAppIconShape.current,
     clip: Boolean = true,
     plate: Boolean = false,
     size: Dp = Sizes.AppIcon,
@@ -42,7 +44,7 @@ fun AppIconContainer(
         val clipped = Modifier.matchParentSize().then(if (clip) Modifier.clip(shapeOutline) else Modifier)
         val iconArea = if (plate) {
             clipped
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                 .padding(size * (1f - PLATED_ICON_SCALE) / 2)
         } else {
             clipped

@@ -14,7 +14,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
@@ -34,7 +33,7 @@ internal fun StoreSearchRow(text: String, store: StoreApp, onClick: () -> Unit, 
 
 @Composable
 private fun StoreIcon() {
-    AppIconContainer(shape = AppIconShape.Circle) {
+    AppIconContainer {
         Box(
             modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,

@@ -31,7 +31,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.R
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -164,7 +163,7 @@ private fun PickerRow(row: FavouritePickerRow, onToggle: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppIcon(id = row.id, label = row.label, shape = AppIconShape.Circle, size = Sizes.AppIconSmall)
+        AppIcon(id = row.id, label = row.label, size = Sizes.AppIconSmall)
         Text(
             text = row.label,
             modifier = Modifier.weight(1f),

@@ -74,7 +74,7 @@ class AppIconTest {
     private fun show(loader: AppIconLoader?, shape: AppIconShape = AppIconShape.Circle, id: AppEntryId = maps) {
         compose.setContent {
             DastLauncherTheme {
-                plate = MaterialTheme.colorScheme.secondaryContainer
+                plate = MaterialTheme.colorScheme.surfaceContainerHighest
                 ProvideAppIconLoader(loader) {
                     AppIcon(id = id, label = "Maps", shape = shape, modifier = Modifier.testTag(ICON_TAG))
                 }

@@ -2,6 +2,9 @@ package dev.sebesta.dastlauncher.icons
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -14,6 +17,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -28,6 +32,7 @@ class IconsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val index = ChangingIndex()
+    private val settings = FakeLauncherSettingsStore()
     private val loader = RecordingLoader(PreviewAppIconLoader(ApplicationProvider.getApplicationContext<Application>()))
 
     private class ChangingIndex : AppIndexRepository {
@@ -45,6 +50,28 @@ class IconsViewModelTest {
         override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Requested
     }
 
+    private class FakeLauncherSettingsStore : LauncherSettingsStore {
+        private val packs = MutableStateFlow<List<String>>(emptyList())
+        private val shape = MutableStateFlow<String?>(null)
+
+        override val iconPacks: Flow<List<String>> = packs
+        override val iconShape: Flow<String?> = shape
+        override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
+        override val respectDoNotDisturb: Flow<Boolean> = MutableStateFlow(true)
+
+        override suspend fun setIconPacks(ordered: List<String>) {
+            packs.value = ordered
+        }
+
+        override suspend fun setIconShape(key: String) {
+            shape.value = key
+        }
+
+        override suspend fun setRespectDoNotDisturb(respect: Boolean) = Unit
+
+        override suspend fun setThemeMode(mode: ThemeMode) = Unit
+    }
+
     private class RecordingLoader(private val delegate: AppIconLoader) : AppIconLoader by delegate {
         val forgottenPackages = mutableListOf<String>()
         val forgottenProfiles = mutableListOf<Long>()
@@ -60,7 +87,7 @@ class IconsViewModelTest {
 
     @Test
     fun theIconsOfEveryPackageTheIndexReadAgainAreForgotten() = runTest {
-        IconsViewModel(index, loader)
+        IconsViewModel(index, loader, settings)
 
         index.changes.emit(PackageChange(profileSerial = 0, packageName = "org.mail"))
         index.changes.emit(PackageChange(profileSerial = 10, packageName = "org.chat"))
@@ -70,7 +97,7 @@ class IconsViewModelTest {
 
     @Test
     fun nothingIsForgottenWhileNothingChanges() = runTest {
-        IconsViewModel(index, loader)
+        IconsViewModel(index, loader, settings)
 
         assertTrue(loader.forgottenPackages.isEmpty())
         assertTrue(loader.forgottenProfiles.isEmpty())
@@ -78,8 +105,31 @@ class IconsViewModelTest {
 
     @Test
     fun screensGetTheLoaderTheViewModelWatchesWith() {
-        val viewModel = IconsViewModel(index, loader)
+        val viewModel = IconsViewModel(index, loader, settings)
 
         assertEquals(loader, viewModel.loader)
+    }
+
+    @Test
+    fun iconsAreCutToTheDeviceMaskUntilTheUserChoosesAShape() = runTest {
+        assertEquals(AppIconShape.System, IconsViewModel(index, loader, settings).shape.value)
+    }
+
+    @Test
+    fun theChosenShapeReachesTheScreens() = runTest(UnconfinedTestDispatcher()) {
+        val viewModel = IconsViewModel(index, loader, settings)
+
+        settings.setIconShape(AppIconShape.Cookie7.key)
+
+        assertEquals(AppIconShape.Cookie7, viewModel.shape.value)
+    }
+
+    @Test
+    fun aShapeThisVersionDoesNotKnowFallsBackToTheDeviceMask() = runTest(UnconfinedTestDispatcher()) {
+        val viewModel = IconsViewModel(index, loader, settings)
+
+        settings.setIconShape("shape_from_a_later_version")
+
+        assertEquals(AppIconShape.System, viewModel.shape.value)
     }
 }

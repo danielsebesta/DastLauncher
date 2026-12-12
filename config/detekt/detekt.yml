@@ -37,6 +37,7 @@ Compose:
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
       - LocalAppIconLoader
+      - LocalAppIconShape
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

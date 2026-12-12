@@ -88,5 +88,17 @@ class DataStoreLauncherSettingsStoreTest {
         assertEquals(ThemeMode.System, store.themeMode.first())
     }
 
+    @Test
+    fun `a fresh install has chosen no icon shape`() = runBlocking {
+        assertEquals(null, store.iconShape.first())
+    }
+
+    @Test
+    fun `the chosen icon shape is kept`() = runBlocking {
+        store.setIconShape("cookie7")
+
+        assertEquals("cookie7", store.iconShape.first())
+    }
+
     private fun cacheDir(): File = ApplicationProvider.getApplicationContext<Application>().cacheDir
 }

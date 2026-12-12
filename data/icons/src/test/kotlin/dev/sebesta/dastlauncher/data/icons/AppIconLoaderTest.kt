@@ -172,4 +172,12 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
 
     override suspend fun setThemeMode(mode: ThemeMode) = Unit
+
+    private val shape = MutableStateFlow<String?>(null)
+
+    override val iconShape: Flow<String?> = shape
+
+    override suspend fun setIconShape(key: String) {
+        shape.value = key
+    }
 }

@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 
 /** A plain coloured square with a letter, standing in for a real app icon. */
@@ -17,6 +18,16 @@ internal fun SampleAppIcon(color: Color, letter: String) {
         Text(text = letter, style = MaterialTheme.typography.titleMedium, color = Color.White)
     }
 }
+
+/** A single-layer icon as a legacy app draws it: a glyph in the middle of a transparent square. */
+@Composable
+internal fun SampleLegacyIcon(color: Color) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.fillMaxSize(LEGACY_GLYPH_FRACTION).clip(MaterialTheme.shapes.small).background(color))
+    }
+}
+
+private const val LEGACY_GLYPH_FRACTION = 0.7f
 
 internal val SampleIconColors = listOf(
     Color(0xFF3B7A57),

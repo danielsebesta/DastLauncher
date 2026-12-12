@@ -43,7 +43,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.NotificationCountBad
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -187,7 +186,6 @@ private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean) 
     AppIcon(
         id = app.id,
         label = app.label,
-        shape = AppIconShape.System,
         size = HomeTokens.AppIconSize,
         desaturated = suspended,
         badge = if (showsWorkBadge) {

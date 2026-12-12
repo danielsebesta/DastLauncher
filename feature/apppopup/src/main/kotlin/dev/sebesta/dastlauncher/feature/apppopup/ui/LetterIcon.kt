@@ -15,7 +15,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -39,7 +38,7 @@ internal fun LetterIcon(
             { ProfileBadge(painter = rememberVectorPainter(Icons.Filled.Lock)) }
         }
     }
-    AppIconContainer(shape = AppIconShape.System, modifier = modifier, badge = badge) {
+    AppIconContainer(modifier = modifier, badge = badge) {
         Box(
             modifier = Modifier
                 .fillMaxSize()

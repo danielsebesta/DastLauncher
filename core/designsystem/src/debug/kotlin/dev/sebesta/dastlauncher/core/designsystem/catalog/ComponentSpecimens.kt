@@ -4,6 +4,7 @@ package dev.sebesta.dastlauncher.core.designsystem.catalog
 internal val ComponentSpecimens = listOf(
     ComponentSpecimen("AppRow") { AppRowSpecimen() },
     ComponentSpecimen("AppIconContainer") { AppIconContainerSpecimen() },
+    ComponentSpecimen("IconShapes") { IconShapesSpecimen() },
     ComponentSpecimen("ProfileBadge") { ProfileBadgeSpecimen() },
     ComponentSpecimen("NotificationPreviewLine") { NotificationPreviewLineSpecimen() },
     ComponentSpecimen("LetterBubble") { LetterBubbleSpecimen() },

@@ -33,4 +33,13 @@ interface LauncherSettingsStore {
     val themeMode: Flow<ThemeMode>
 
     suspend fun setThemeMode(mode: ThemeMode)
+
+    /**
+     * The stable key of the icon shape the user chose, or null while they have not chosen one, which means the
+     * device's own mask. The keys belong to the design system's icon shape; this store only keeps the text.
+     */
+    val iconShape: Flow<String?>
+
+    /** Remembers the icon shape under its stable [key]. */
+    suspend fun setIconShape(key: String)
 }

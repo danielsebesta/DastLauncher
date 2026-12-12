@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -19,7 +18,7 @@ internal fun RowPopupHost(popup: HomeRowPopup, onEvent: (HomeEvent) -> Unit, mod
         onEvent = { event -> event.toHomeEvent(popup)?.let(onEvent) },
         modifier = modifier,
         icon = {
-            AppIcon(id = app.id, label = app.label, shape = AppIconShape.Circle, size = Sizes.AppIcon)
+            AppIcon(id = app.id, label = app.label, size = Sizes.AppIcon)
         },
     )
 }

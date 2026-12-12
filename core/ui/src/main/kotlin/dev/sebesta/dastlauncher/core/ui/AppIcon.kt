@@ -26,6 +26,7 @@ import coil3.compose.AsyncImage
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.SUSPENDED_ICON_ALPHA
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -36,7 +37,8 @@ import dev.sebesta.dastlauncher.data.icons.IconMask
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 
 /**
- * The icon of one app, in the user's [shape]. It draws with the loader that [ProvideAppIconLoader] gave.
+ * The icon of one app, in [shape]: the shape the user chose, unless a caller says otherwise. It draws with the loader
+ * that [ProvideAppIconLoader] gave.
  *
  * With [AppIconShape.System] the platform cuts an adaptive icon with the device's own mask and a legacy icon is drawn
  * as the app made it, scaled to fit, with no plate and no cut. With any other shape the design system cuts the icon,
@@ -54,8 +56,8 @@ import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 fun AppIcon(
     id: AppEntryId,
     label: String,
-    shape: AppIconShape,
     modifier: Modifier = Modifier,
+    shape: AppIconShape = LocalAppIconShape.current,
     size: Dp = Sizes.AppIcon,
     badge: (@Composable () -> Unit)? = null,
     desaturated: Boolean = false,

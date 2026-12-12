@@ -11,7 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.ProvideAppIconLoader
@@ -46,7 +45,6 @@ internal fun AppResultRow(
             AppIcon(
                 id = row.appId,
                 label = row.label,
-                shape = AppIconShape.System,
                 badge = row.profile.badge(),
                 desaturated = suspended,
             )

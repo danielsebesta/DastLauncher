@@ -57,11 +57,18 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
+    override val iconShape: Flow<String?> = store.data.map { preferences -> preferences[ICON_SHAPE] }
+
+    override suspend fun setIconShape(key: String) {
+        store.edit { preferences -> preferences[ICON_SHAPE] = key }
+    }
+
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
+        val ICON_SHAPE = stringPreferencesKey("icon_shape")
         const val PACK_SEPARATOR = "\n"
     }
 }

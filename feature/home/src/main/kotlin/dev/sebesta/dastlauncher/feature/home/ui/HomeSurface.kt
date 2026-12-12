@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -131,7 +132,7 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             favourites = state.favouriteItems,
             sections = state.sections,
             profileRows = profileRows,
-            card = notHomeCard(state, onEvent),
+            card = leadingCard(state, onEvent),
             showList = column.listOpen,
         ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
@@ -180,17 +181,28 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Mo
         .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom)
 }
 
-private fun notHomeCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): (@Composable () -> Unit)? =
-    if (state.showNotHomeCard) {
-        {
-            NotHomeCard(
-                onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
-                onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
-            )
+/** The one card slot above the favourites: the not-home card, then the recently installed card. */
+private fun leadingCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): (@Composable () -> Unit)? {
+    if (!state.showNotHomeCard && state.recentlyInstalled.isEmpty()) return null
+    return {
+        Column {
+            if (state.showNotHomeCard) {
+                NotHomeCard(
+                    onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
+                    onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
+                )
+            }
+            if (state.recentlyInstalled.isNotEmpty()) {
+                RecentlyInstalledCard(
+                    apps = state.recentlyInstalled,
+                    onOpen = { onEvent(HomeEvent.AppLaunchRequested(it, bounds = null)) },
+                    onAddToFavourites = { onEvent(HomeEvent.AddFavourite(it)) },
+                    onDismiss = { onEvent(HomeEvent.RecentlyInstalledDismissed(it)) },
+                )
+            }
         }
-    } else {
-        null
     }
+}
 
 /**
  * The glance header's place: status-bar inset + 32 dp from the top, its text on the rows' 24 dp axis, straight on the

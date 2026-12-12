@@ -51,4 +51,7 @@
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrat akce tlačítka</string>
   <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže fotit</string>
+  <string name="home_recently_installed_title">Nedávno nainstalované</string>
+  <string name="home_recently_installed_dismiss">Skrýt</string>
+  <string name="home_recently_installed_add_favourite">Přidat do oblíbených</string>
 </resources>

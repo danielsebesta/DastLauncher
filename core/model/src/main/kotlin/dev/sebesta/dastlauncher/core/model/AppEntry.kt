@@ -15,6 +15,8 @@ package dev.sebesta.dastlauncher.core.model
  * @property isSystemApp part of the system image, so it cannot be uninstalled.
  * @property isSelf DastLauncher's own entry: it opens settings instead of launching an app, and it can never be
  *   hidden, renamed or uninstalled, so settings always stays reachable (app index spec rule 2).
+ * @property firstInstallTimeMillis when the package was first installed, in epoch milliseconds, or 0 when unknown
+ *   (always 0 for private entries, whose install time never leaves the private state).
  */
 data class AppEntry(
     val id: AppEntryId,
@@ -30,6 +32,7 @@ data class AppEntry(
     val isNew: Boolean = false,
     val isSystemApp: Boolean = false,
     val isSelf: Boolean = false,
+    val firstInstallTimeMillis: Long = 0,
 ) {
     /**
      * Never the label, the package or the section: a Private Space entry's name may not reach a log line, an exception

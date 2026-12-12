@@ -112,4 +112,7 @@ sealed interface HomeEvent {
     data object NotHomeCardDismissed : HomeEvent
 
     data object MessageShown : HomeEvent
+
+    /** The recently installed card's "Dismiss" for [app]: this install stays off the card. */
+    data class RecentlyInstalledDismissed(val app: AppEntry) : HomeEvent
 }

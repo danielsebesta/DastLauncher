@@ -40,6 +40,8 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.popup.toPopup
+import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
+import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -66,6 +68,7 @@ class HomeViewModel @Inject internal constructor(
     usageBreakerRepository: UsageBreakerRepository,
     appShortcuts: AppShortcuts,
     rowPopupData: RowPopupData,
+    private val recentlyInstalledHolder: RecentlyInstalledHolder,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
 
@@ -92,6 +95,12 @@ class HomeViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
+        // The dismissals travel through LocalState so the five-way combine below stays as it is.
+        viewModelScope.launch {
+            recentlyInstalledHolder.dismissed.collect { dismissed ->
+                local.update { it.copy(dismissedRecentlyInstalled = dismissed) }
+            }
+        }
     }
 
     private val launches = LaunchCoordinator(
@@ -172,6 +181,9 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.HomePressed -> onHomePressed()
 
             HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
+
+            is HomeEvent.RecentlyInstalledDismissed ->
+                viewModelScope.launch { recentlyInstalledHolder.dismiss(event.app) }
 
             else -> if (!onPromptEvent(event) && !onNoticeEvent(event)) onSheetEvent(event)
         }
@@ -356,6 +368,11 @@ class HomeViewModel @Inject internal constructor(
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
+            recentlyInstalled = recentlyInstalledHolder.visibleApps(
+                entries = index.entries,
+                favouriteIds = favourites.map { it.id }.toSet(),
+                dismissedKeys = local.dismissedRecentlyInstalled,
+            ),
             optionsFor = local.sheet.entry?.let { id ->
                 index.entryOf(id)?.let { entry ->
                     val isFavourite = favourites.any { it.id == id }
@@ -457,6 +474,8 @@ class HomeViewModel @Inject internal constructor(
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
         val searchRequests: Int = 0,
+        /** Installs dismissed from the recently installed card, as stored; kept across a stop like the card above. */
+        val dismissedRecentlyInstalled: Set<RecentlyInstalledKey> = emptySet(),
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
@@ -470,6 +489,7 @@ class HomeViewModel @Inject internal constructor(
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = restRequests + 1,
             searchRequests = searchRequests,
+            dismissedRecentlyInstalled = dismissedRecentlyInstalled,
         )
     }
 }

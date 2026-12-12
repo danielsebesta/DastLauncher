@@ -31,6 +31,8 @@ sealed interface HomeUiState {
         val notificationAccessGranted: Boolean = true,
         /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
         val showNotHomeCard: Boolean = false,
+        /** The apps installed inside the recently installed window, newest first; empty hides the card. */
+        val recentlyInstalled: List<AppEntry> = emptyList(),
         val optionsFor: AppOptions? = null,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
         val folderSheet: FolderSheetContent? = null,

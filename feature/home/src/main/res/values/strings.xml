@@ -49,4 +49,7 @@
   <string name="home_action_camera">Camera</string>
   <string name="home_action_button_choose">Choose button actions</string>
   <string name="home_camera_unavailable">No camera app can take a photo right now</string>
+  <string name="home_recently_installed_title">Recently installed</string>
+  <string name="home_recently_installed_dismiss">Dismiss</string>
+  <string name="home_recently_installed_add_favourite">Add to favourites</string>
 </resources>

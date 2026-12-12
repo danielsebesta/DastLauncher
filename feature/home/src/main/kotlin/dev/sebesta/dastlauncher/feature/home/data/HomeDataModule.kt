@@ -1,9 +1,16 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import javax.inject.Singleton
 
 /**
  * The one place that decides where home gets its favourites, folders, settings and launches. Apps come from the app
@@ -21,4 +28,17 @@ internal interface HomeDataModule {
 
     @Binds
     fun homePreferencesSource(source: StoredHomePreferencesSource): HomePreferencesSource
+
+    @Binds
+    fun recentlyInstalledDismissalSource(
+        source: DataStoreRecentlyInstalledDismissalSource,
+    ): RecentlyInstalledDismissalSource
+
+    companion object {
+        @Provides
+        @IntoSet
+        @Singleton
+        fun recentlyInstalledResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(RECENTLY_INSTALLED_STORE, context.recentlyInstalledStore)
+    }
 }

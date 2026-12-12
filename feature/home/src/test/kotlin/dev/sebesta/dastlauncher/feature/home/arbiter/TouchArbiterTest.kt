@@ -32,7 +32,7 @@ class TouchArbiterTest {
 
     private fun run() = Run(config)
 
-    private val searchConfig = config.copy(emptySpaceSwipes = true)
+    private val searchConfig = config.copy(atRest = true)
 
     private fun searchRun() = Run(searchConfig)
 
@@ -99,10 +99,43 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun verticalMovementOnEmptySpaceMakesTheListTheOwner() {
-        val run = run().down(TouchTarget.Other).move(500f, 460f)
+    fun verticalMovementInAGapOfTheColumnMakesTheColumnTheOwner() {
+        val run = run().down(TouchTarget.Gap).move(500f, 460f)
 
         assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun verticalMovementOnBareWallpaperInTheHeaderZoneHasNoOwnerHere() {
+        val run = run().down(TouchTarget.Other).move(500f, 460f)
+
+        assertEquals(ArbiterState.Unowned(1), run.state)
+        assertTrue(run.state.consumesTouches)
+    }
+
+    @Test
+    fun downwardMovementWithTheColumnAtRestHasNoOwnerHereBecauseThereIsNothingToScroll() {
+        listOf(row, TouchTarget.Gap).forEach { target ->
+            val run = searchRun().down(target).move(500f, 540f)
+
+            assertEquals(ArbiterState.Unowned(1), run.state)
+        }
+    }
+
+    @Test
+    fun downwardMovementWithTheColumnScrolledAwayScrollsIt() {
+        listOf(row, TouchTarget.Gap).forEach { target ->
+            val run = run().down(target).move(500f, 540f)
+
+            assertEquals(ArbiterState.ListOwned(1), run.state)
+        }
+    }
+
+    @Test
+    fun sidewaysMovementInAGapHasNoOwner() {
+        val run = run().down(TouchTarget.Gap).move(560f, 500f)
+
+        assertEquals(ArbiterState.Unowned(1), run.state)
     }
 
     @Test
@@ -256,14 +289,14 @@ class TouchArbiterTest {
         val shallow = searchRun().down(TouchTarget.Other).move(500f + 40f, 500f - 79f)
 
         assertTrue(steep.state is ArbiterState.EmptySpaceSwipe)
-        assertEquals(ArbiterState.ListOwned(1), shallow.state)
+        assertEquals(ArbiterState.Unowned(1), shallow.state)
     }
 
     @Test
     fun aDownwardSwipeOnEmptySpaceIsNotTheSearchSwipe() {
         val run = searchRun().down(TouchTarget.Other).move(500f, 600f)
 
-        assertEquals(ArbiterState.ListOwned(1), run.state)
+        assertEquals(ArbiterState.Unowned(1), run.state)
     }
 
     @Test
@@ -274,11 +307,10 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun withoutEmptySpaceSwipesAnUpwardSwipeScrollsTheList() {
+    fun withTheColumnScrolledAwayAnUpwardSwipeOnEmptySpaceIsNotTheSearchSwipe() {
         val run = run().down(TouchTarget.Other).move(500f, 400f)
 
-        assertEquals(ArbiterState.ListOwned(1), run.state)
-        assertFalse(run.state.consumesTouches)
+        assertEquals(ArbiterState.Unowned(1), run.state)
     }
 
     @Test

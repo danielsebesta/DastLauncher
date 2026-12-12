@@ -21,18 +21,16 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import dev.sebesta.dastlauncher.feature.home.ui.AppOptionsSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
-
-private const val PREVIEW_SECTION = 3
 
 @Composable
 fun HomeScreen(
     state: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
+    header: @Composable () -> Unit = {},
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     Box(modifier.fillMaxSize()) {
@@ -42,7 +40,7 @@ fun HomeScreen(
             HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
 
             is HomeUiState.Ready -> {
-                HomeContent(state, onEvent)
+                HomeContent(state, onEvent, header = header)
                 state.optionsFor?.let { options ->
                     AppOptionsSheet(
                         options = options,
@@ -108,14 +106,10 @@ private fun UnavailableContent(onRetry: () -> Unit) {
     }
 }
 
-private fun previewReady(
-    layer: ListLayerState = ListLayerState.Home,
-    thumbSide: ThumbSide = ThumbSide.Right,
-) = HomeUiState.Ready(
+private fun previewReady(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
     favourites = PreviewData.favourites,
     sections = PreviewData.sections,
     workApps = WorkApps(isPaused = false, canPause = true),
-    layer = layer,
     preferences = HomePreferences(thumbSide = thumbSide),
 )
 
@@ -129,12 +123,6 @@ private fun HomeScreenPreview() {
 @Composable
 private fun HomeScreenLeftThumbPreview() {
     DastLauncherTheme { HomeScreen(previewReady(thumbSide = ThumbSide.Left), onEvent = {}) }
-}
-
-@Preview(widthDp = 360, heightDp = 720)
-@Composable
-private fun HomeScreenListPreview() {
-    DastLauncherTheme { HomeScreen(previewReady(layer = ListLayerState.Parked(PREVIEW_SECTION)), onEvent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)

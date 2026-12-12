@@ -1,8 +1,11 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
+import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailGeometry
@@ -28,6 +31,8 @@ class HomeGesturesTest {
         maxPitch = 78f,
         thumbSide = ThumbSide.Right,
     )
+    private val column = HomeColumnState(LazyListState(), scope)
+    private val bounds = RowBoundsRegistry()
     private val gestures = HomeGestures(
         controller = RailController(
             scope = scope,
@@ -42,11 +47,13 @@ class HomeGesturesTest {
                 chooseDisengageDistance = 144f,
             ),
         ),
-        bounds = RowBoundsRegistry(),
+        bounds = bounds,
         swipe = RowSwipeState(scope),
         haptics = { ticks += it },
+        column = column,
     ).apply {
         onEvent = { events += it }
+        topLine = 600f
         usableTop = 100f
         usableBottom = 2000f
     }
@@ -87,5 +94,49 @@ class HomeGesturesTest {
         swipeUpFrom(y = 800f)
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSearchRequested), events)
+    }
+
+    @Test
+    fun aTouchOnARowIsTheRowWhetherItIsAFavouriteOrInTheList() {
+        bounds.update(RowLayer.Favourites, "maps", Rect(0f, 600f, 900f, 700f))
+        bounds.update(RowLayer.AppList, "phone", Rect(0f, 900f, 900f, 1000f))
+
+        assertEquals(TouchTarget.Row("maps"), gestures.classify(Offset(400f, 650f)))
+        assertEquals(TouchTarget.Row("phone"), gestures.classify(Offset(400f, 950f)))
+    }
+
+    @Test
+    fun aTouchAboveTheColumnIsInTheHeaderZoneAndOneInAGapOfTheColumnIsNot() {
+        assertEquals(TouchTarget.Other, gestures.classify(Offset(400f, 300f)))
+        assertEquals(TouchTarget.Gap, gestures.classify(Offset(400f, 800f)))
+    }
+
+    @Test
+    fun aTouchInTheStripIsTheRailEvenOverARow() {
+        bounds.update(RowLayer.Favourites, "maps", Rect(0f, 1500f, 1080f, 1600f))
+
+        assertEquals(TouchTarget.Rail, gestures.classify(Offset(1000f, 1540f)))
+    }
+
+    @Test
+    fun touchingTheRailMovesTheColumnAndLiftingLeavesItThere() {
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
+        assertEquals(0, column.scrubbedEntry)
+
+        gestures.handle(ArbiterEffect.RailMove(1000f, 1540f + 78f))
+        assertEquals(1, column.scrubbedEntry)
+
+        gestures.handle(ArbiterEffect.RailUp)
+        assertEquals(null, column.scrubbedEntry)
+        assertEquals(1, column.lastScrubbedEntry)
+    }
+
+    @Test
+    fun aCancelledScrubEndsWithoutALaunch() {
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f))
+        gestures.handle(ArbiterEffect.RailCancel)
+
+        assertEquals(null, column.scrubbedEntry)
+        assertTrue(events.isEmpty())
     }
 }

@@ -1,17 +1,26 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -19,6 +28,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -27,15 +37,18 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records home with the not-home card in light, dark, 200 % font scale and right to left.
+ * Records the home column in light, dark, 200 % font scale and right to left.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = "w360dp-h640dp-xhdpi")
-internal class HomeScreenshotTest(private val variant: ScreenshotVariant) {
+@Config(qualifiers = "w360dp-h720dp-xhdpi")
+internal class HomeScreenshotTest(
+    private val screen: ScreenState,
+    private val variant: ScreenshotVariant,
+) {
     @get:Rule
     val composeRule = createComposeRule()
 
@@ -53,36 +66,68 @@ internal class HomeScreenshotTest(private val variant: ScreenshotVariant) {
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
+                    // Stands in for the wallpaper, which the text is drawn on.
                     Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.background)
+                        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
                             .testTag(SCREEN_TAG),
                     ) {
-                        HomeScreen(notHome(), onEvent = {}, modifier = Modifier.fillMaxSize())
+                        HomeScreen(state = screen.state, onEvent = {})
                     }
                 }
             }
         }
+        screen.interact(composeRule)
         composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
-            filePath = "src/test/screenshots/NotHomeCard_${variant.name}.png",
+            filePath = "src/test/screenshots/${screen.name}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
         )
     }
 
-    /** Home as it looks after "Look around first", or on any start while another app is the home app. */
-    private fun notHome() = HomeUiState.Ready(
-        favourites = PreviewData.favourites,
-        sections = PreviewData.sections,
-        preferences = HomePreferences(),
-        showNotHomeCard = true,
-    )
+    internal enum class ScreenState(
+        val state: HomeUiState.Ready,
+        val interact: (ComposeContentTestRule) -> Unit = {},
+    ) {
+        AtRest(ready()),
+        LeftThumb(ready(ThumbSide.Left)),
+        NoFavourites(ready().copy(favourites = emptyList())),
+        ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
+        Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
+
+        /** Home as it looks after "Look around first", or on any start while another app is the home app. */
+        NotHomeCard(ready().copy(showNotHomeCard = true)),
+    }
 
     companion object {
         private const val SCREEN_TAG = "screen"
 
         @JvmStatic
-        @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
-        fun parameters(): List<Array<Any>> = ScreenshotVariant.entries.map { variant -> arrayOf(variant) }
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
+        fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { screen ->
+            ScreenshotVariant.entries.map { variant -> arrayOf(screen, variant) }
+        }
     }
+}
+
+private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
+    favourites = PreviewData.favourites,
+    sections = PreviewData.sections,
+    workApps = WorkApps(isPaused = false, canPause = true),
+    preferences = HomePreferences(thumbSide = thumbSide),
+)
+
+private const val FINGER_HEIGHT_SHARE = 1f / 3f
+
+private fun railName(): String = ApplicationProvider.getApplicationContext<Context>()
+    .getString(R.string.home_rail_name)
+
+private fun ComposeContentTestRule.jumpTo(entry: Float) {
+    onNodeWithContentDescription(railName()).performSemanticsAction(SemanticsActions.SetProgress) { it(entry) }
+    waitForIdle()
+}
+
+/** A finger held on the rail, a third of the way down, as while scrubbing. */
+private fun ComposeContentTestRule.touchRail() {
+    val strip = onNodeWithContentDescription(railName()).fetchSemanticsNode().boundsInRoot
+    onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)) }
+    waitForIdle()
 }

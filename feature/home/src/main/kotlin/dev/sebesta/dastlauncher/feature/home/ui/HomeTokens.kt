@@ -11,6 +11,12 @@ internal object HomeTokens {
     val AppIconSize = 40.dp
     val TagGap = 4.dp
 
+    /** Between the last favourite and the app list (spec rule 4). */
+    val ListGap = 24.dp
+
+    /** Rows that scroll under the column's top line fade out over this height (spec rule 7). */
+    val TopFade = 16.dp
+
     val MinPitch = 14.dp
     val MaxPitch = 26.dp
     val ThinningPitch = 18.dp
@@ -37,7 +43,8 @@ internal object HomeTokens {
     /** Material 3's opacity for disabled content: paused, suspended and archived apps stay tappable but dimmed. */
     const val DIMMED_ALPHA = 0.38f
 
-    const val LANDING_SHARE = 0.28f
+    /** The column's top line, and so the landing line, is this share of the usable height below the status bar. */
+    const val TOP_LINE_SHARE = 1f / 3f
     const val MAX_GLYPH_FONT_SCALE = 1.3f
     const val MAX_BUBBLE_FONT_SCALE = 2f
 }

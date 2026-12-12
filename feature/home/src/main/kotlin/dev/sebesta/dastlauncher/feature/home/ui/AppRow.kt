@@ -77,7 +77,7 @@ internal fun AppRow(
             }
             .onGloballyPositioned { bounds.update(layer, id, it.boundsInWindow()) }
             .then(
-                if (environment.highlightedId == id) {
+                if (environment.highlighted == RowRef(layer, id)) {
                     Modifier.background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large)
                 } else {
                     Modifier
@@ -211,7 +211,7 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     thumbSide = thumbSide,
     bounds = RowBoundsRegistry(),
     swipe = RowSwipeState(scope),
-    highlightedId = null,
+    highlighted = null,
     onLaunch = { _, _ -> },
     onOptions = {},
 )

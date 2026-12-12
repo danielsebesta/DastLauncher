@@ -13,7 +13,7 @@
   <string name="home_action_search">Search</string>
   <string name="home_app_action_open">Open</string>
   <string name="home_app_action_options">App options</string>
-  <string name="home_empty_favourites">No favourites yet. Open the list with the rail and long-press an app.</string>
+  <string name="home_empty_favourites">No favourites yet. Long-press an app in the list to add one.</string>
   <string name="home_error_title">Can’t read your apps right now</string>
   <string name="home_error_retry">Retry</string>
   <string name="home_app_unavailable">%1$s is no longer available</string>

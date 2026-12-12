@@ -32,17 +32,20 @@ internal class HomeGestures(
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
     private val haptics: RailHaptics,
+    private val column: HomeColumnState,
 ) {
-    var highlightedId by mutableStateOf<String?>(null)
+    var highlighted by mutableStateOf<RowRef?>(null)
         private set
 
     var thumbSide = ThumbSide.Right
     var reducedMotion = false
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
-    var activeLayer = RowLayer.Favourites
     var optionsOpen = false
     var onEvent: (HomeEvent) -> Unit = {}
+
+    /** Where the column starts; a touch above it is in the header zone. */
+    var topLine = 0f
 
     /** The window rows between the status bar and the system gesture area, in pixels. Swipes elsewhere do not count. */
     var usableTop = 0f
@@ -58,9 +61,11 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         return when {
             inRail -> TouchTarget.Rail
-            else -> bounds.rowAt(activeLayer, position.x, position.y)?.let(TouchTarget::Row) ?: TouchTarget.Other
+            else -> bounds.rowAt(position.x, position.y)?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
         }
     }
+
+    private fun gapOrHeader(position: Offset) = if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 
     fun handle(effect: ArbiterEffect) {
         if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
@@ -123,9 +128,9 @@ internal class HomeGestures(
     }
 
     private fun updateHighlight(y: Float) {
-        val id = bounds.rowAtHeight(RowLayer.AppList, y)
-        if (id != highlightedId) {
-            highlightedId = id
+        val row = bounds.rowAtHeight(y)
+        if (row != highlighted) {
+            highlighted = row
             haptics.tick(TickStrength.Letter)
         }
     }
@@ -135,26 +140,25 @@ internal class HomeGestures(
     }
 
     private inner class RailListener : RailController.Listener {
-        override fun onSelected(entry: Int) = onEvent(HomeEvent.RailSelected(entry))
+        override fun onSelected(entry: Int) = column.onSelected(entry)
 
         override fun onReleased(entry: Int, launchHighlighted: Boolean) {
-            val id = highlightedId
-            highlightedId = null
-            onEvent(HomeEvent.RailReleased(entry))
-            val app = id?.let { appsById[it] }
-            if (launchHighlighted && app != null) {
-                val source = bounds.boundsOf(RowLayer.AppList, rowId(app.id))?.toSourceBounds()
-                onEvent(HomeEvent.AppLaunchRequested(app, source))
+            val row = highlighted
+            highlighted = null
+            column.onReleased()
+            val app = row?.let { appsById[it.id] }
+            if (launchHighlighted && row != null && app != null) {
+                onEvent(HomeEvent.AppLaunchRequested(app, bounds.boundsOf(row.layer, row.id)?.toSourceBounds()))
             }
         }
 
         override fun onCancelled() {
-            highlightedId = null
-            onEvent(HomeEvent.RailCancelled)
+            highlighted = null
+            column.onCancelled()
         }
 
         override fun onChoosingChanged(choosing: Boolean) {
-            if (!choosing) highlightedId = null
+            if (!choosing) highlighted = null
         }
     }
 }
@@ -164,7 +168,7 @@ internal fun rememberHomeGestures(
     state: HomeUiState.Ready,
     metrics: HomeMetrics,
     entries: List<RailEntry>,
-    presentation: ListLayerPresentation,
+    column: HomeColumnState,
     reducedMotion: Boolean,
     onEvent: (HomeEvent) -> Unit,
 ): HomeGestures {
@@ -173,7 +177,7 @@ internal fun rememberHomeGestures(
     val config = rememberRailConfig(metrics.layout, entries, state.preferences)
     val gestures = remember {
         val controller = RailController(scope, haptics, metrics.layout, config)
-        HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics)
+        HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, column)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
@@ -188,9 +192,9 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
-    gestures.activeLayer = if (presentation.section != null) RowLayer.AppList else RowLayer.Favourites
     gestures.optionsOpen = state.optionsFor != null
     gestures.onEvent = onEvent
+    gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset
     gestures.usableBottom = metrics.topInset + metrics.usableHeight
     return gestures

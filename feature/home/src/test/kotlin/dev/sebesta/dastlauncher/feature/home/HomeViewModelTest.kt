@@ -19,7 +19,6 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.InMemoryHomeFavouritesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -121,14 +120,45 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun startsOnTheHomeLayerWithTheIndexSectionsAndTheResolvedFavourites() = runTest {
+    fun theColumnHoldsTheResolvedFavouritesAndTheIndexSections() = runTest {
         favourite(PreviewData.favourites)
 
         viewModel().uiState.test {
             val ready = awaitReady()
-            assertEquals(ListLayerState.Home, ready.layer)
             assertEquals(PreviewData.favourites, ready.favourites)
             assertEquals(PreviewData.sections, ready.sections)
+        }
+    }
+
+    @Test
+    fun withoutFavouritesTheColumnStillHoldsEverySection() = runTest {
+        viewModel().uiState.test {
+            val ready = awaitReady()
+            assertTrue(ready.favourites.isEmpty())
+            assertEquals(PreviewData.sections, ready.sections)
+        }
+    }
+
+    @Test
+    fun anAppTheIndexLeftOutIsNotShownAsAFavouriteEither() = runTest {
+        favourite(listOf(maps, teams))
+        index.current.value = withoutEntry(teams)
+
+        viewModel().uiState.test {
+            val ready = awaitReady()
+            assertEquals(listOf(maps), ready.favourites)
+            assertTrue(ready.sections.flatMap { it.entries }.none { it == teams })
+        }
+    }
+
+    @Test
+    fun anAppIsInTheColumnTwiceWhenItIsAFavouriteAndInItsSection() = runTest {
+        favourite(listOf(maps))
+
+        viewModel().uiState.test {
+            val ready = awaitReady()
+            assertTrue(maps in ready.favourites)
+            assertTrue(maps in ready.sections.flatMap { it.entries })
         }
     }
 
@@ -170,75 +200,34 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun selectingARailEntryShowsThatSectionBecauseEntryZeroIsHome() = runTest {
+    fun theColumnIsToldToReturnToRestWhenHomeIsPressedAndWhenItStops() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
-            awaitReady()
+            assertEquals(0, awaitReady().restRequests)
 
-            viewModel.onEvent(HomeEvent.RailSelected(entry = 3))
+            viewModel.onEvent(HomeEvent.HomePressed)
+            assertEquals(1, awaitReady().restRequests)
 
-            assertEquals(ListLayerState.Scrubbing(section = 2, before = ListLayerState.Home), awaitReady().layer)
+            viewModel.onEvent(HomeEvent.Stopped)
+            assertEquals(2, awaitReady().restRequests)
         }
     }
 
     @Test
-    fun releasingOnASectionKeepsItParkedAndReleasingOnHomeClosesTheList() = runTest {
+    fun stoppingClosesWhatWasOpenButKeepsCountingRestRequests() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
-
-            viewModel.onEvent(HomeEvent.RailSelected(entry = 2))
+            viewModel.onEvent(HomeEvent.HomePressed)
             awaitReady()
-            viewModel.onEvent(HomeEvent.RailReleased(entry = 2))
-            assertEquals(ListLayerState.Parked(section = 1), awaitReady().layer)
-
-            viewModel.onEvent(HomeEvent.RailSelected(entry = 0))
-            awaitReady()
-            viewModel.onEvent(HomeEvent.RailReleased(entry = 0))
-            assertEquals(ListLayerState.Home, awaitReady().layer)
-        }
-    }
-
-    @Test
-    fun cancellingTheScrubRestoresTheLayerBeforeTheTouch() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            awaitReady()
-            viewModel.onEvent(HomeEvent.RailSelected(entry = 4))
-            awaitReady()
-
-            viewModel.onEvent(HomeEvent.RailCancelled)
-
-            assertEquals(ListLayerState.Home, awaitReady().layer)
-        }
-    }
-
-    @Test
-    fun stoppingResetsTheListToTheHomeLayer() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            awaitReady()
-            viewModel.onEvent(HomeEvent.OpenAppListRequested)
-            awaitReady()
+            viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+            assertEquals(maps, awaitReady().optionsFor?.app)
 
             viewModel.onEvent(HomeEvent.Stopped)
 
-            assertEquals(ListLayerState.Home, awaitReady().layer)
-        }
-    }
-
-    @Test
-    fun aSectionThatDisappearsFallsBackToTheLastOne() = runTest {
-        val viewModel = viewModel()
-        viewModel.uiState.test {
-            awaitReady()
-            viewModel.onEvent(HomeEvent.RailSelected(entry = PreviewData.sections.size))
-            viewModel.onEvent(HomeEvent.RailReleased(entry = PreviewData.sections.size))
-            awaitReady()
-
-            index.current.value = PreviewData.index.copy(sections = PreviewData.sections.take(2))
-
-            assertEquals(ListLayerState.Parked(section = 1), expectMostRecentItem().asReady().layer)
+            val ready = awaitReady()
+            assertNull(ready.optionsFor)
+            assertEquals(2, ready.restRequests)
         }
     }
 
@@ -388,7 +377,8 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.Stopped)
             viewModel.onEvent(HomeEvent.Started)
 
-            assertFalse(viewModel.uiState.value.asReady().showNotHomeCard)
+            // Stopping also asks the column to return to rest, which is the one new state.
+            assertFalse(awaitReady().showNotHomeCard)
             expectNoEvents()
         }
     }

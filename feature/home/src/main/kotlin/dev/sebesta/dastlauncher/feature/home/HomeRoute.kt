@@ -20,9 +20,15 @@ import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
  *
  * @param onOpenSearch called when the user asks for search: a swipe up on empty space, the search button or the
  *   "Search" action. The host decides how search is shown.
+ * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
  */
 @Composable
-fun HomeRoute(onOpenSearch: () -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(
+    onOpenSearch: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = hiltViewModel(),
+    header: @Composable () -> Unit = {},
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(HomeEvent.Stopped) }
@@ -31,7 +37,7 @@ fun HomeRoute(onOpenSearch: () -> Unit, modifier: Modifier = Modifier, viewModel
     DisposableEffect(activity) {
         // Pressing Home while home is open delivers a new intent to the single-task activity.
         val listener = Consumer<Intent> { intent ->
-            if (intent.hasCategory(Intent.CATEGORY_HOME)) viewModel.onEvent(HomeEvent.ListClosed)
+            if (intent.hasCategory(Intent.CATEGORY_HOME)) viewModel.onEvent(HomeEvent.HomePressed)
         }
         activity?.addOnNewIntentListener(listener)
         onDispose { activity?.removeOnNewIntentListener(listener) }
@@ -49,5 +55,6 @@ fun HomeRoute(onOpenSearch: () -> Unit, modifier: Modifier = Modifier, viewModel
             }
         },
         modifier = modifier,
+        header = header,
     )
 }

@@ -20,7 +20,7 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
-    /** The list, or the favourites block, scrolls. The arbiter only watches. */
+    /** The column scrolls. The arbiter only watches. */
     data class ListOwned(val pointer: Long) : ArbiterState
 
     data class RowSwipe(

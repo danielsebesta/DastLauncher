@@ -4,17 +4,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 
 sealed interface HomeEvent {
-    /** The rail now selects [entry]: 0 is the home entry, 1 and up are the sections in order. */
-    data class RailSelected(val entry: Int) : HomeEvent
-
-    data class RailReleased(val entry: Int) : HomeEvent
-
-    data object RailCancelled : HomeEvent
-
-    /** Back or Home while the list layer is shown. */
-    data object ListClosed : HomeEvent
-
-    data object OpenAppListRequested : HomeEvent
+    /** The Home button or gesture while home is open. */
+    data object HomePressed : HomeEvent
 
     /** The swipe up on empty space, the search button or the "Search" action: the host shows search. */
     data object OpenSearchRequested : HomeEvent

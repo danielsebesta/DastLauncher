@@ -7,16 +7,17 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  * when its horizontal part exceeds [horizontalBias] times its vertical part, and a row swipe toward the thumb edge is
  * armed once it is pulled [swipeArmDistance] (72 dp, [DEFAULT_ARM_DISTANCE_DP]).
  *
- * With [emptySpaceSwipes] on, an upward swipe that starts on empty space is owned by home and ends in a request to open
- * search (gestures spec rules 5 and 6): it is vertical when it rises more than [verticalBias] times its sideways
- * travel and counts once it has risen [swipeArmDistance]. Home turns it on only while it is at rest.
+ * [atRest] says the column is scrolled to its start. Only then does an upward swipe that starts on empty space in the
+ * header zone belong to home and end in a request to open search (gestures spec rules 5 and 6): it is vertical when it
+ * rises more than [verticalBias] times its sideways travel and counts once it has risen [swipeArmDistance]. Also only
+ * then is a downward movement in the column left to the gestures spec, because there is nothing to scroll.
  */
 internal data class ArbiterConfig(
     val slop: Float,
     val swipeArmDistance: Float,
     val thumbSide: ThumbSide,
     val horizontalBias: Float = DEFAULT_HORIZONTAL_BIAS,
-    val emptySpaceSwipes: Boolean = false,
+    val atRest: Boolean = false,
     val verticalBias: Float = DEFAULT_VERTICAL_BIAS,
 ) {
     companion object {

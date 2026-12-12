@@ -16,9 +16,6 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerEvent
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerMachine
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -69,7 +66,6 @@ class HomeViewModel @Inject internal constructor(
     )
 
     fun onEvent(event: HomeEvent) {
-        layerEventOf(event)?.let { return reduceLayer(it) }
         when (event) {
             is HomeEvent.AppLaunchRequested -> launches.launch(event.app, event.bounds)
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
@@ -77,6 +73,7 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
             HomeEvent.PausedPromptDismissed -> local.update { it.copy(pausedPrompt = null) }
             HomeEvent.Started, HomeEvent.RetryRequested -> appIndex.refresh()
+            HomeEvent.HomePressed -> local.update { it.copy(restRequests = it.restRequests + 1) }
             HomeEvent.Stopped -> local.update { it.afterStop() }
             HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
@@ -94,15 +91,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    private fun layerEventOf(event: HomeEvent): ListLayerEvent? = when (event) {
-        is HomeEvent.RailSelected -> ListLayerEvent.Selected(sectionOf(event.entry))
-        is HomeEvent.RailReleased -> ListLayerEvent.Released
-        HomeEvent.RailCancelled -> ListLayerEvent.Cancelled
-        HomeEvent.ListClosed -> ListLayerEvent.Closed
-        HomeEvent.OpenAppListRequested -> ListLayerEvent.OpenedAtFirstSection
-        else -> null
-    }
-
     private fun ready(
         index: AppIndex,
         favouriteIds: List<AppEntryId>,
@@ -117,7 +105,6 @@ class HomeViewModel @Inject internal constructor(
             sections = index.sections,
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = privateSpace,
-            layer = local.layer.within(index.sections.size),
             preferences = preferences,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
             exclusionLimited = !isHomeApp,
@@ -126,11 +113,8 @@ class HomeViewModel @Inject internal constructor(
             },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             message = local.message,
+            restRequests = local.restRequests,
         )
-    }
-
-    private fun reduceLayer(event: ListLayerEvent) {
-        local.update { it.copy(layer = ListLayerMachine.reduce(it.layer, event)) }
     }
 
     private fun openAppInfo(app: AppEntry) {
@@ -159,28 +143,14 @@ class HomeViewModel @Inject internal constructor(
         launches.resumeAndLaunch(id)
     }
 
-    /** Entry 0 is the home entry; the sections follow it. */
-    private fun sectionOf(entry: Int): Int? = (entry - 1).takeIf { it >= 0 }
-
     private data class LocalState(
-        val layer: ListLayerState = ListLayerState.Home,
         val optionsFor: AppEntryId? = null,
         val pausedPrompt: AppEntryId? = null,
         val message: HomeMessage? = null,
         /** Rule 5: "Not now" keeps the card away until the next start, not until home is shown again. */
         val notHomeCardDismissed: Boolean = false,
+        val restRequests: Int = 0,
     ) {
-        fun afterStop() = LocalState(notHomeCardDismissed = notHomeCardDismissed)
-    }
-}
-
-/** An app that disappears can leave a section index past the end; show the last section instead. */
-private fun ListLayerState.within(sectionCount: Int): ListLayerState {
-    if (sectionCount == 0) return ListLayerState.Home
-    val last = sectionCount - 1
-    return when (this) {
-        ListLayerState.Home -> this
-        is ListLayerState.Parked -> copy(section = section.coerceAtMost(last))
-        is ListLayerState.Scrubbing -> copy(section = section?.coerceAtMost(last), before = before.within(sectionCount))
+        fun afterStop() = LocalState(notHomeCardDismissed = notHomeCardDismissed, restRequests = restRequests + 1)
     }
 }

@@ -3,10 +3,13 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 
+/** Which part of the column a row belongs to. An app can be in both, so a row is known by layer and id. */
 internal enum class RowLayer {
     Favourites,
     AppList,
 }
+
+internal data class RowRef(val layer: RowLayer, val id: String)
 
 /**
  * Where each visible row is, in window coordinates. The touch arbiter needs it to know what lies under a finger,
@@ -25,9 +28,11 @@ internal class RowBoundsRegistry {
 
     fun boundsOf(layer: RowLayer, id: String): Rect? = bounds.getValue(layer)[id]
 
-    fun rowAt(layer: RowLayer, x: Float, y: Float): String? =
-        bounds.getValue(layer).entries.firstOrNull { it.value.contains(Offset(x, y)) }?.key
+    fun rowAt(x: Float, y: Float): RowRef? = find { it.contains(Offset(x, y)) }
 
-    fun rowAtHeight(layer: RowLayer, y: Float): String? =
-        bounds.getValue(layer).entries.firstOrNull { y >= it.value.top && y < it.value.bottom }?.key
+    fun rowAtHeight(y: Float): RowRef? = find { y >= it.top && y < it.bottom }
+
+    private fun find(matches: (Rect) -> Boolean): RowRef? = RowLayer.entries.firstNotNullOfOrNull { layer ->
+        bounds.getValue(layer).entries.firstOrNull { matches(it.value) }?.let { RowRef(layer, it.key) }
+    }
 }

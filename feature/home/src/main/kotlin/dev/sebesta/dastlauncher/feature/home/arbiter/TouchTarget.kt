@@ -6,5 +6,9 @@ internal sealed interface TouchTarget {
 
     data class Row(val key: String) : TouchTarget
 
+    /** Bare wallpaper in the header zone, above the column. */
     data object Other : TouchTarget
+
+    /** A gap in the column: inside its area, but not on a row. */
+    data object Gap : TouchTarget
 }

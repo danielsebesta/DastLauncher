@@ -1,0 +1,201 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.WorkApps
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+
+/**
+ * What the column shows besides the favourites and the sections.
+ *
+ * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
+ */
+internal class ColumnContent(
+    val favourites: List<AppEntry>,
+    val sections: List<AppSection>,
+    val profileRows: ProfileRows = ProfileRows(),
+    val card: (@Composable () -> Unit)? = null,
+)
+
+/**
+ * How much of the column is hidden while the rail scrubs: every row except those of [entry] has the opacity
+ * [othersAlpha], which is 0 while scrubbing and rises back to 1 after the finger lifts (spec rule 31). Hidden rows keep
+ * their height.
+ *
+ * @property entry the rail entry that was scrubbed last: 0 is the favourites, 1 and up the sections.
+ */
+internal class ColumnMask(val entry: Int?, val othersAlpha: () -> Float) {
+    fun alphaOf(rowEntry: Int): Float = if (rowEntry == entry) 1f else othersAlpha()
+
+    companion object {
+        val None = ColumnMask(entry = null, othersAlpha = { 1f })
+    }
+}
+
+/**
+ * The one scrolling column: the favourites first, then the app list, with the "Work apps" row and the private space
+ * after the last section (home and rail spec rules 1, 4 and 13).
+ *
+ * @param contentPadding keeps the rows out from under the rail strip and leaves the spare space that lets the last
+ *   section reach the top line.
+ */
+@Composable
+internal fun HomeColumn(
+    content: ColumnContent,
+    mask: ColumnMask,
+    listState: LazyListState,
+    environment: RowEnvironment,
+    contentPadding: PaddingValues,
+    userScrollEnabled: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        state = listState,
+        contentPadding = contentPadding,
+        userScrollEnabled = userScrollEnabled,
+    ) {
+        content.card?.let { card ->
+            item(key = "card") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() } }
+        }
+        favouriteItems(content.favourites, environment, mask)
+        item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
+        sectionItems(content.sections, environment, mask)
+        profileItems(content.profileRows, environment, alpha = { mask.alphaOf(rowEntry = LAST_ENTRY) })
+    }
+}
+
+private const val LAST_ENTRY = Int.MAX_VALUE
+
+private fun LazyListScope.favouriteItems(favourites: List<AppEntry>, environment: RowEnvironment, mask: ColumnMask) {
+    val alpha = { mask.alphaOf(rowEntry = 0) }
+    if (favourites.isEmpty()) {
+        item(key = "no-favourites") { NoFavouritesLine(environment.thumbSide, alpha) }
+    } else {
+        items(favourites, key = { "favourite:${rowId(it.id)}" }) { app ->
+            AppRow(app, RowLayer.Favourites, environment, alpha)
+        }
+    }
+}
+
+private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: RowEnvironment, mask: ColumnMask) {
+    sections.forEachIndexed { index, section ->
+        val alpha = { mask.alphaOf(rowEntry = index + 1) }
+        item(key = "section:${section.label}") {
+            SectionHeader(section.label, environment.thumbSide, alpha)
+        }
+        items(section.entries, key = { "row:${rowId(it.id)}" }) { app ->
+            AppRow(app, RowLayer.AppList, environment, alpha)
+        }
+    }
+}
+
+private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnvironment, alpha: () -> Float) {
+    rows.workApps?.let { workApps ->
+        item(key = "work-apps") {
+            WorkAppsRow(workApps, environment.thumbSide, alpha, rows.onWorkPausedChange)
+        }
+    }
+    rows.privateSpace?.let { space ->
+        item(key = "private-space") {
+            PrivateSpaceHeader(space.isLocked, environment.thumbSide, alpha, rows.onPrivateLockChange)
+        }
+        items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
+            AppRow(app, RowLayer.AppList, environment, alpha)
+        }
+    }
+}
+
+@Composable
+private fun NoFavouritesLine(thumbSide: ThumbSide, alpha: () -> Float) {
+    Text(
+        text = stringResource(R.string.home_empty_favourites),
+        style = MaterialTheme.typography.bodyLarge,
+        color = onWallpaperVariant(),
+        textAlign = if (thumbSide == ThumbSide.Right) TextAlign.Right else TextAlign.Left,
+        modifier = Modifier
+            .fillMaxWidth()
+            .graphicsLayer { this.alpha = alpha() }
+            .padding(horizontal = HomeTokens.RowHorizontalPadding, vertical = HomeTokens.RowVerticalPadding),
+    )
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun HomeColumnPreview() {
+    DastLauncherTheme {
+        HomeColumn(
+            content = ColumnContent(PreviewData.favourites, PreviewData.sections),
+            mask = ColumnMask.None,
+            listState = rememberLazyListState(),
+            environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
+            contentPadding = railPadding(ThumbSide.Right, stripWidth = 48.dp),
+            userScrollEnabled = true,
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun HomeColumnNoFavouritesLeftPreview() {
+    DastLauncherTheme {
+        HomeColumn(
+            content = ColumnContent(emptyList(), PreviewData.sections),
+            mask = ColumnMask.None,
+            listState = rememberLazyListState(),
+            environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
+            contentPadding = railPadding(ThumbSide.Left, stripWidth = 48.dp),
+            userScrollEnabled = true,
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun HomeColumnScrubbingPreview() {
+    val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+    DastLauncherTheme {
+        HomeColumn(
+            content = ColumnContent(
+                favourites = PreviewData.favourites,
+                sections = PreviewData.sections.takeLast(2),
+                profileRows = ProfileRows(
+                    workApps = WorkApps(isPaused = true, canPause = true),
+                    privateSpace = PrivateSpace(PreviewData.PRIVATE_SERIAL, false, null, listOf(vault)),
+                ),
+            ),
+            mask = ColumnMask(entry = 1, othersAlpha = { 0f }),
+            listState = rememberLazyListState(),
+            environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
+            contentPadding = railPadding(ThumbSide.Right, stripWidth = 48.dp),
+            userScrollEnabled = false,
+        )
+    }
+}

@@ -50,12 +50,12 @@ internal object TouchArbiter {
         val horizontal = abs(dx) > config.horizontalBias * abs(dy)
         val target = state.target
         return when {
-            target == TouchTarget.Other && config.emptySpaceSwipes && isUpwardSwipe(dx, dy, config) -> {
+            target == TouchTarget.Other && config.atRest && isUpwardSwipe(dx, dy, config) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
                 started.rise(-dy, config)
             }
 
-            !horizontal -> ArbiterTransition(ArbiterState.ListOwned(state.pointer))
+            !horizontal -> vertical(state, dy, config)
 
             target is TouchTarget.Row && dx * config.thumbSide.edgeSign > 0f -> {
                 val started = ArbiterState.RowSwipe(state.pointer, target.key, state.downX, pull = 0f, armed = false)
@@ -64,6 +64,17 @@ internal object TouchArbiter {
 
             else -> ArbiterTransition(ArbiterState.Unowned(state.pointer))
         }
+    }
+
+    /**
+     * Vertical movement in the column scrolls it, except downward at rest, where there is nothing to scroll. In the
+     * header zone it has no owner here (home and rail spec rule 41).
+     */
+    private fun vertical(state: ArbiterState.Undecided, dy: Float, config: ArbiterConfig): ArbiterTransition {
+        val owned = state.target != TouchTarget.Other && !(config.atRest && dy > 0f)
+        return ArbiterTransition(
+            if (owned) ArbiterState.ListOwned(state.pointer) else ArbiterState.Unowned(state.pointer),
+        )
     }
 
     /** How far toward the thumb edge the finger is, after the slop, so the row does not jump when the swipe begins. */

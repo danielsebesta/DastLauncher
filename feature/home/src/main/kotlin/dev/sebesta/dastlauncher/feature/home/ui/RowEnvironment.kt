@@ -8,13 +8,13 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlin.math.roundToInt
 
-/** What every row of both layers needs from the screen around it. */
+/** What every row of the column needs from the screen around it. */
 @Immutable
 internal class RowEnvironment(
     val thumbSide: ThumbSide,
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
-    val highlightedId: String?,
+    val highlighted: RowRef?,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
     val onOptions: (AppEntry) -> Unit,
 )

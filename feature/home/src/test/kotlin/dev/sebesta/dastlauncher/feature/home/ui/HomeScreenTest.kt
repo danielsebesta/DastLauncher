@@ -1,13 +1,17 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -16,6 +20,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -31,7 +36,6 @@ import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -44,20 +48,16 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeScreenTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val events = mutableListOf<HomeEvent>()
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
 
-    private fun ready(
-        layer: ListLayerState = ListLayerState.Home,
-        thumbSide: ThumbSide = ThumbSide.Right,
-    ) = HomeUiState.Ready(
+    private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
         favourites = PreviewData.favourites,
         sections = PreviewData.sections,
-        layer = layer,
         preferences = HomePreferences(thumbSide = thumbSide),
     )
 
@@ -66,6 +66,25 @@ class HomeScreenTest {
     }
 
     private fun rail() = compose.onNodeWithContentDescription(string(R.string.home_rail_name))
+
+    private fun railProgress() = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+
+    private fun setRailProgress(entry: Float) {
+        rail().performSemanticsAction(SemanticsActions.SetProgress) { it(entry) }
+        compose.waitForIdle()
+    }
+
+    private fun headingTop(section: String) = compose
+        .onNodeWithContentDescription(string(R.string.home_section_heading, section))
+        .fetchSemanticsNode().boundsInRoot.top
+
+    private fun firstFavouriteScrolledAway() = compose.onAllNodesWithText("Phone").fetchSemanticsNodes()
+        .firstOrNull()?.let { it.boundsInRoot.top < topLine } ?: true
+
+    private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
+
+    /** One third of the 2160 px window, the column's top line. */
+    private val topLine = 720f
 
     @Test
     fun theRailIsASliderOverTheHomeEntryAndEverySection() {
@@ -91,25 +110,37 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theRailReportsTheShownSection() {
-        show(ready(layer = ListLayerState.Parked(section = 1)))
+    fun theRailReportsTheSectionTheColumnWasMovedTo() {
+        show(ready())
 
-        val info = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
-        assertEquals(2f, info.current)
+        setRailProgress(2f)
+
+        assertEquals(2f, railProgress())
     }
 
     @Test
-    fun settingProgressJumpsToThatEntry() {
+    fun settingProgressMovesTheColumnSoTheSectionHeadingSitsOnTheTopLine() {
         show(ready())
 
-        rail().performSemanticsAction(SemanticsActions.SetProgress) { it(3f) }
+        setRailProgress(3f)
 
-        assertEquals(listOf(HomeEvent.RailSelected(3), HomeEvent.RailReleased(3)), events)
+        assertEquals(topLine, headingTop("C"), 1f)
+    }
+
+    @Test
+    fun settingProgressToTheHomeEntryBringsTheFavouritesBackToTheTopLine() {
+        show(ready())
+        setRailProgress(3f)
+
+        setRailProgress(0f)
+
+        assertEquals(topLine, rowTop("Phone"), 1f)
+        assertEquals(0f, railProgress())
     }
 
     @Test
     fun theRailOffersJumpActionsWithNamesForScreenReaders() {
-        show(ready(layer = ListLayerState.Parked(section = 1)))
+        show(ready())
 
         val labels = rail().fetchSemanticsNode().config[SemanticsActions.CustomActions].map { it.label }
         assertTrue(string(R.string.home_rail_action_next) in labels)
@@ -121,13 +152,15 @@ class HomeScreenTest {
 
     @Test
     fun theNextActionMovesOneSectionDown() {
-        show(ready(layer = ListLayerState.Parked(section = 1)))
+        show(ready())
+        setRailProgress(2f)
         val next = rail().fetchSemanticsNode().config[SemanticsActions.CustomActions]
             .first { it.label == string(R.string.home_rail_action_next) }
 
         compose.runOnUiThread { next.action() }
+        compose.waitForIdle()
 
-        assertEquals(listOf(HomeEvent.RailSelected(3), HomeEvent.RailReleased(3)), events)
+        assertEquals(3f, railProgress())
     }
 
     @Test
@@ -147,16 +180,43 @@ class HomeScreenTest {
     }
 
     @Test
-    fun favouritesAreShownOnTheHomeLayerAndTheListIsNot() {
+    fun theFirstFavouriteSitsOnTheTopLineAndTheListFollowsTheLastOneAfterAGap() {
+        show(ready())
+        val lastFavouriteBottom = compose.onNodeWithText("Music").fetchSemanticsNode().boundsInRoot.bottom
+        val gap = 24f * 3f
+
+        assertEquals(topLine, rowTop("Phone"), 1f)
+        assertTrue(headingTop("A") >= lastFavouriteBottom + gap - 1f)
+    }
+
+    @Test
+    fun theAreaAboveTheTopLineShowsNoRow() {
         show(ready())
 
-        compose.onNodeWithText("Phone").assertIsDisplayed()
-        compose.onAllNodesWithText("Zprávy").assertCountEquals(0)
+        val tops = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
+            .fetchSemanticsNodes()
+            .filter { node ->
+                node.config[SemanticsActions.CustomActions].any {
+                    it.label ==
+                        string(R.string.home_app_action_options)
+                }
+            }
+            .map { it.boundsInRoot.top }
+        assertTrue(tops.isNotEmpty())
+        assertTrue(tops.all { it >= topLine })
+    }
+
+    @Test
+    fun withNoFavouritesALineSaysSoAndTheListFollowsIt() {
+        show(ready().copy(favourites = emptyList()))
+
+        compose.onNodeWithText(string(R.string.home_empty_favourites)).assertIsDisplayed()
+        assertTrue(headingTop("A") > topLine)
     }
 
     @Test
     fun sectionHeadingsAreHeadings() {
-        show(ready(layer = ListLayerState.Parked(section = 0)))
+        show(ready())
 
         val headings = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
             .fetchSemanticsNodes()
@@ -164,20 +224,73 @@ class HomeScreenTest {
     }
 
     @Test
-    fun touchingTheRailOpensTheListAtOnceWithoutWaitingForALift() {
+    fun touchingARailLetterMovesTheColumnBeforeTheFingerLiftsAndLiftingKeepsIt() {
         show(ready())
         val strip = rail().fetchSemanticsNode().boundsInRoot
 
-        compose.onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + strip.height / 4f)) }
+        compose.onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + strip.height / 2f)) }
         compose.waitForIdle()
+        val shown = railProgress().toInt()
 
-        assertTrue(events.any { it is HomeEvent.RailSelected })
-        assertTrue(events.none { it is HomeEvent.RailReleased })
+        assertTrue(shown > 0)
+        val section = PreviewData.sections[shown - 1].label
+        assertEquals(topLine, headingTop(section), 1f)
 
         compose.onRoot().performTouchInput { up() }
         compose.waitForIdle()
 
-        assertTrue(events.any { it is HomeEvent.RailReleased })
+        assertEquals(topLine, headingTop(section), 1f)
+    }
+
+    @Test
+    fun liftingOnTheHomeEntryLeavesTheColumnAtRest() {
+        show(ready())
+        setRailProgress(4f)
+        val strip = rail().fetchSemanticsNode().boundsInRoot
+
+        compose.onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + 2f)) }
+        compose.waitForIdle()
+        compose.onRoot().performTouchInput { up() }
+        compose.waitForIdle()
+
+        assertEquals(topLine, rowTop("Phone"), 1f)
+        assertEquals(0f, railProgress())
+    }
+
+    @Test
+    fun scrollingTheColumnUpReachesTheListWithoutAnyLayerChange() {
+        show(ready())
+
+        compose.onNodeWithText("Phone").performTouchInput { swipeUp(startY = centerY, endY = centerY - 600f) }
+        compose.waitForIdle()
+
+        assertTrue(firstFavouriteScrolledAway())
+    }
+
+    @Test
+    fun backReturnsAScrolledColumnToRestAndDoesNothingAtRest() {
+        show(ready())
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+        assertEquals(topLine, rowTop("Phone"), 1f)
+
+        setRailProgress(3f)
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+
+        assertEquals(topLine, rowTop("Phone"), 1f)
+    }
+
+    @Test
+    fun theHomeRequestReturnsAScrolledColumnToRest() {
+        var state by mutableStateOf<HomeUiState>(ready())
+        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = { events += it }) } }
+        setRailProgress(3f)
+
+        state = ready().copy(restRequests = 1)
+        compose.waitForIdle()
+
+        assertEquals(topLine, rowTop("Phone"), 1f)
     }
 
     @Test
@@ -250,7 +363,7 @@ class HomeScreenTest {
 
     private fun swipeEmptySpace(dyPx: Float) {
         compose.onRoot().performTouchInput {
-            down(Offset(300f, 700f))
+            down(Offset(300f, 300f))
             moveBy(Offset(0f, dyPx / 2))
             moveBy(Offset(0f, dyPx / 2))
             up()
@@ -286,8 +399,20 @@ class HomeScreenTest {
     }
 
     @Test
-    fun withTheListOpenASwipeUpDoesNotAskForSearch() {
-        show(ready(layer = ListLayerState.Parked(section = 0)))
+    fun swipingUpOnARowScrollsTheColumnInsteadOfAskingForSearch() {
+        show(ready())
+
+        compose.onNodeWithText("Phone").performTouchInput { swipeUp(startY = centerY, endY = centerY - 400f) }
+        compose.waitForIdle()
+
+        assertTrue(events.none { it == HomeEvent.OpenSearchRequested })
+        assertTrue(firstFavouriteScrolledAway())
+    }
+
+    @Test
+    fun withTheColumnScrolledAwayASwipeUpInTheHeaderZoneDoesNotAskForSearch() {
+        show(ready())
+        setRailProgress(3f)
 
         swipeEmptySpace(dyPx = -400f)
 
@@ -322,14 +447,15 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theSearchButtonIsHiddenWhileTheListIsOpen() {
-        show(ready(layer = ListLayerState.Parked(section = 0)))
+    fun theSearchButtonStaysInTheHeaderZoneWhileTheColumnIsScrolledAway() {
+        show(ready())
+        setRailProgress(3f)
 
-        compose.onAllNodesWithContentDescription(string(R.string.home_action_search)).assertCountEquals(0)
+        compose.onNodeWithContentDescription(string(R.string.home_action_search)).assertIsDisplayed()
     }
 
     @Test
-    fun theHomeLayerOffersASearchAction() {
+    fun theColumnOffersASearchAction() {
         show(ready())
 
         val action = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
@@ -342,7 +468,7 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theHomeLayerOffersAnOpenAppListAction() {
+    fun theColumnOffersAnOpenAppListAction() {
         show(ready())
 
         val labels = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
@@ -374,7 +500,8 @@ class HomeScreenTest {
         entries: List<AppEntry> = PreviewData.sections.first().entries,
         workApps: WorkApps? = null,
         privateSpace: PrivateSpace? = null,
-    ) = ready(layer = ListLayerState.Parked(section = 0)).copy(
+    ) = ready().copy(
+        favourites = emptyList(),
         sections = listOf(AppSection("A", entries)),
         workApps = workApps,
         privateSpace = privateSpace,

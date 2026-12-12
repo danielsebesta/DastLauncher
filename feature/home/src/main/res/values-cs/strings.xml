@@ -13,7 +13,7 @@
   <string name="home_action_search">Hledat</string>
   <string name="home_app_action_open">Otevřít</string>
   <string name="home_app_action_options">Možnosti aplikace</string>
-  <string name="home_empty_favourites">Zatím žádné oblíbené. Pruhem otevřete seznam a podržte prst na aplikaci.</string>
+  <string name="home_empty_favourites">Zatím žádné oblíbené. Podržte prst na aplikaci v seznamu a přidejte ji.</string>
   <string name="home_error_title">Aplikace teď nejde načíst</string>
   <string name="home_error_retry">Zkusit znovu</string>
   <string name="home_app_unavailable">%1$s už není dostupná</string>

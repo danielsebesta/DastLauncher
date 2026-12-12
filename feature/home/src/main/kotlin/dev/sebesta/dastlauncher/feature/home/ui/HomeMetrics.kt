@@ -11,13 +11,21 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import kotlin.math.max
 
-/** The window measurements the layers and the rail share, in pixels. */
+/**
+ * The window measurements the column and the rail share, in pixels.
+ *
+ * @property topLine where the column starts, in window coordinates: one third of the usable height below the status
+ *   bar, or the header's bottom edge when that is lower (spec rule 3).
+ */
 internal class HomeMetrics(
     val layout: RailLayout,
     val usableHeight: Float,
     val topInset: Float,
     val bottomInset: Float,
-)
+    val topLine: Float,
+) {
+    val columnHeight: Float get() = (topInset + usableHeight - topLine).coerceAtLeast(0f)
+}
 
 @Composable
 internal fun rememberHomeMetrics(
@@ -25,6 +33,7 @@ internal fun rememberHomeMetrics(
     height: Float,
     entryCount: Int,
     preferences: HomePreferences,
+    headerHeight: Int,
 ): HomeMetrics {
     val density = LocalDensity.current
     val topInset = WindowInsets.safeDrawing.getTop(density).toFloat()
@@ -34,7 +43,7 @@ internal fun rememberHomeMetrics(
     ).toFloat()
     val stripWidth = with(density) { preferences.stripWidthDp.dp.toPx() }
     val thumbSide = preferences.thumbSide
-    return remember(width, height, topInset, bottomInset, entryCount, stripWidth, thumbSide, density) {
+    return remember(width, height, topInset, bottomInset, entryCount, stripWidth, thumbSide, headerHeight, density) {
         val usableHeight = (height - topInset - bottomInset).coerceAtLeast(0f)
         val layout = with(density) {
             RailLayout.compute(
@@ -48,6 +57,7 @@ internal fun rememberHomeMetrics(
                 thumbSide = thumbSide,
             )
         }
-        HomeMetrics(layout, usableHeight, topInset, bottomInset)
+        val topLine = topInset + max(usableHeight * HomeTokens.TOP_LINE_SHARE, headerHeight.toFloat())
+        HomeMetrics(layout, usableHeight, topInset, bottomInset, topLine)
     }
 }

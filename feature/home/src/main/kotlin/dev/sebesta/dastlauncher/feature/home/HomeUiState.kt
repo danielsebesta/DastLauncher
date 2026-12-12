@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.list.ListLayerState
 
 sealed interface HomeUiState {
     /** The app index has not finished its first snapshot. */
@@ -21,7 +20,6 @@ sealed interface HomeUiState {
         val workApps: WorkApps? = null,
         /** Null when there is no private space, or while it is locked and the system hides it. */
         val privateSpace: PrivateSpace? = null,
-        val layer: ListLayerState = ListLayerState.Home,
         val preferences: HomePreferences = HomePreferences(),
         /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
         val showNotHomeCard: Boolean = false,
@@ -31,6 +29,8 @@ sealed interface HomeUiState {
         /** The paused work app the user tapped, waiting for "Turn on" or "Cancel". */
         val pausedPrompt: AppEntry? = null,
         val message: HomeMessage? = null,
+        /** Rises each time the column must return to rest: Home pressed, or Home stopped (spec rules 9 and 10). */
+        val restRequests: Int = 0,
     ) : HomeUiState
 }
 

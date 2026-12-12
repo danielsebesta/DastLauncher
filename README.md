@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: early development, not ready for daily use.** The app has an app list, alphabet rail, favourites sheet, connected search and onboarding; favourites persistence and most daily-launcher features remain unfinished. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: early development, not ready for daily use.** The app has a one-column home with favourites (persisted), an alphabet rail, connected search (apps, contacts, shortcuts, calculator, unit converter), onboarding with a favourites picker, a glance clock/date header and notification indicators on app rows. Settings screens, widget hosting and the wired media card are still missing. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -19,24 +19,26 @@ How far we are from a real product, counting only work merged into `main`:
 
 | Goal | Progress |
 |---|---|
-| **Daily-usable launcher** (M0–M3) | `███████░░░` 73 % |
-| **Release 1.0** (M0–M9) | `████░░░░░░` 36 % |
-| **Niagara parity (1.0)** | `████░░░░░░` 39 % |
+| **Daily-usable launcher** (M0–M3) | `████████░░` 77 % |
+| **Release 1.0** (M0–M9) | `██████░░░░` 57 % |
+| **Niagara parity (1.0)** | `█████░░░░░` 49 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
 | M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 65 % | persistent favourites, complete app actions, settings, benchmarks |
-| M4 Search | Search engine and providers, calculator, unit converter | `██████░░░░` 55 % | calendar, files and settings providers; remaining search options |
-| M5 Live content | Notifications, media controls, glance header | `█░░░░░░░░░` 15 % | wire notification and media logic; build glance UI |
-| M6 Widgets | Widget hosting, placement, stacks | `█░░░░░░░░░` 10 % | widget picker, host and placement UI |
-| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `██░░░░░░░░` 15 % | user-facing settings and customisation screens |
-| M8 Platform polish | Private Space, large screens, accessibility and performance passes | `░░░░░░░░░░` 0 % | everything |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 64 % | complete app actions and the row popup, favourite reordering, settings activity, benchmarks |
+| M4 Search | Search engine and providers, calculator, unit converter | `████████░░` 81 % | own-settings result, web-engine picker, persistent usage store; search options menu, hardware-keyboard entry |
+| M5 Live content | Notifications, media controls, glance header | `██████░░░░` 63 % | notification cards in the row popup, wired media session and card, next calendar event and weather in the glance header |
+| M6 Widgets | Widget hosting, placement, stacks | `███░░░░░░░` 25 % | widget host, picker and placement UI, widget in the app popup |
+| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `███░░░░░░░` 33 % | settings and customisation screens (theme editor, fonts, gesture bindings, backup file pickers) |
+| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `█░░░░░░░░░` 13 % | finish Private Space, predictive back, accessibility pass, performance pass against the budgets |
 | M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
 
-A milestone's percentage estimates the share of its tasks in [the plan](docs/PLAN.md#9-milestones) that are merged; open pull requests do not count. The two goals weight milestones by estimated effort, so the large M3, M4, M6 and M7 count for more than M0. Niagara parity is (done + 0.5 × partial) / all rows in [the parity checklist](docs/parity.md); status counts were checked against code on `main`, and logic without app wiring counts as partial. Update the bars in the pull request that changes them.
+**Post-1.0** (deferred in [the plan](docs/PLAN.md#3-scope-of-10), so excluded from the percentages above): the device-settings, calendar and files search providers; the widget page; the settings search box with synonyms; and every layout beyond one column — the expanded-width supporting pane, list-detail settings and hinge avoidance.
+
+Milestone percentages count the tasks in [the plan](docs/PLAN.md#9-milestones) that are inside the 1.0 scope — the post-1.0 items above are not in any denominator — at full credit when the behaviour is reachable in the app and half credit when only logic or unwired screens are merged (open pull requests never count); the two goals weight milestones by their 1.0 task count, and Niagara parity is (done + ½ × partial) / all 105 rows in [the parity checklist](docs/parity.md), re-checked against code on `main` (the [parity gaps](docs/research/parity-gaps.md) classifications, updated for the glance header #51, the onboarding favourites picker #62 and notification listening #64). Update the bars in the pull request that changes them.
 
 ## Tech stack
 
@@ -45,29 +47,58 @@ Kotlin · Jetpack Compose · Material 3 1.5 (Expressive) · Hilt · Room 3 · Da
 ## Repository layout
 
 ```
-app/               the application and its single activity: onboarding, home and search
+app/               the application: HomeActivity hosts home, onboarding (until the first run is done) and search, and wires the graph
 build-logic/       Gradle convention plugins
 config/            detekt and Android Lint configuration
 core/
+  backup/          versioned backup document codec
   common/          coroutine dispatchers
-  database/        Room 3 database (no tables yet)
-  designsystem/    Material 3 Expressive theme
-  model/           domain models (none yet)
+  contrast/        wallpaper contrast and scrim decisions
+  database/        Room 3 smoke test only (no production schema here; the library tables live in data/library)
+  datastore/       DataStore-backed install-ID guard (discards data restored from another install)
+  designsystem/    Material 3 Expressive theme, tokens and shared components
+  gestures/        home gesture recogniser and binding logic
+  glance/          glance-header slot logic: calendar, alarm, battery and weather facts
+  iconresolve/     icon-pack priority and per-app icon choice resolution
+  inbox/           per-app notification models for the row popup
+  media/           which media session the playback card shows
+  model/           domain models: app entries, the app index, sections and profiles
+  notices/         notification visibility classification and filtering rules
+  onboarding/      onboarding flow logic and what works without the home role
+  pins/            shortcut and widget pin-request decisions
+  settings/        settings model: sections, gesture bindings and lock-out detection
   testing/         shared test rules
+  thumbside/       left/right thumb-side mirroring
+  ui/              shared UI: app icon, home-role request, notification-access explainer
+  widgetlayout/    widget stack and height limits
+  widgets/         saved widget records (provider and size) and recovery planning
 data/
+  apps/            the in-memory app index across profiles, launching, shortcuts
   homerole/        whether DastLauncher is the home app, and the request to become it
+  icons/           Coil app-icon loading: fetcher, adaptive and monochrome icons
+  library/         Room store for favourites, folders, hidden apps and custom labels
+  notifications/   the notification listener service and its in-memory row state
+  search/          ranking engine and providers: apps, contacts, shortcuts, calculator, unit converter
+  usage/           how often and how recently items were opened (in-memory store)
+feature/
+  apppopup/        app and folder sheet screens (built, not yet wired into home)
+  glance/          clock and date header shown on home
+  home/            the one-column home: favourites, alphabet rail, app list
+  mediacard/       playback card UI (built, not yet wired into home)
+  search/          the search screen over home
 docs/
   PLAN.md          decisions, architecture, milestones
   CLEAN_ROOM.md    what we may take from other launchers
+  parity.md        the Niagara parity checklist for 1.0
   research/        functional notes on the launchers we studied
-  specs/           functional specs for DastLauncher (from M1)
+  specs/           functional specs for DastLauncher
 gradle/            Gradle wrapper and the version catalog, libs.versions.toml
 .github/           CI workflows and the pull-request template
 AGENTS.md          conventions and build commands for coding agents and humans (CLAUDE.md links here)
 CONTRIBUTING.md    setup and how to contribute
 ```
 
-A module is created when a milestone first needs it; the `feature` modules arrive with M3. The full set is in [the plan](docs/PLAN.md#5-architecture).
+Every module under `core/`, `data/` and `feature/` is included automatically when it gets a build script, so a module is created when a milestone first needs it. There is no benchmark module on `main` yet. The planned full set is in [the plan](docs/PLAN.md#5-architecture).
 
 ## Contributing
 

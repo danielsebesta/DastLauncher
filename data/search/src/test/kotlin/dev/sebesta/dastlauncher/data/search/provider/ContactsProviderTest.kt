@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -30,9 +32,9 @@ class ContactsProviderTest {
         contact("Petr Novák", familyFirst = "Novák Petr", number = "777 654 321", key = "petr"),
     )
 
-    private fun TestScope.provider() = ContactsProvider(
+    private fun TestScope.provider(source: ContactSource = contacts) = ContactsProvider(
         permission,
-        contacts,
+        source,
         EntryProviderFactory(InMemoryUsageStore(), withTransliteration),
         backgroundScope,
     )
@@ -43,6 +45,29 @@ class ContactsProviderTest {
 
         assertTrue(provider().rows("sim").isEmpty())
         assertEquals(0, contacts.reads)
+    }
+
+    @Test
+    fun `without the permission the contacts changes flow is never collected`() = runTest {
+        permission.state.value = false
+
+        assertTrue(provider().rows("sim").isEmpty())
+        runCurrent()
+
+        assertEquals(0, contacts.changesStarted)
+        assertEquals(0, contacts.reads)
+    }
+
+    @Test
+    fun `without the permission a source that throws SecurityException when opened does not crash search`() = runTest {
+        permission.state.value = false
+        val denied = DeniedContactSource()
+
+        assertTrue(provider(denied).rows("sim").isEmpty())
+        runCurrent()
+
+        assertEquals(0, denied.changesCollections)
+        assertEquals(0, denied.reads)
     }
 
     @Test
@@ -102,6 +127,28 @@ class ContactsProviderTest {
         assertEquals(listOf("Šimon Novák"), provider.titles("sim"))
     }
 
+    @Test
+    fun `a permission granted while search is active subscribes to changes and follows live updates`() = runTest {
+        val provider = provider()
+        permission.state.value = false
+        assertTrue(provider.rows("sim").isEmpty())
+        assertEquals(0, contacts.changesStarted)
+
+        permission.state.value = true
+        runCurrent()
+
+        assertEquals(listOf("Šimon Novák"), provider.titles("sim"))
+        assertTrue("changes should be subscribed after the grant", contacts.changesStarted > 0)
+        val readsAfterGrant = contacts.reads
+
+        contacts.records += contact("Šárka Malá", familyFirst = null, number = null, key = "sarka")
+        contacts.notifyChange()
+        runCurrent()
+
+        assertEquals(listOf("Šárka Malá"), provider.titles("sark"))
+        assertTrue(contacts.reads > readsAfterGrant)
+    }
+
     private fun contact(name: String, familyFirst: String?, number: String?, key: String) = ContactRecord(
         lookupUri = "content://com.android.contacts/contacts/lookup/$key/1",
         name = name,
@@ -130,8 +177,10 @@ private class FakeContactSource(vararg initial: ContactRecord) : ContactSource {
     private val versions = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     var reads = 0
         private set
+    var changesStarted = 0
+        private set
 
-    override val changes: Flow<Unit> = versions
+    override val changes: Flow<Unit> = versions.onStart { changesStarted++ }
 
     override fun read(): List<ContactRecord> {
         reads++
@@ -140,5 +189,29 @@ private class FakeContactSource(vararg initial: ContactRecord) : ContactSource {
 
     fun notifyChange() {
         versions.tryEmit(Unit)
+    }
+}
+
+/** Mirrors the device: opening the contacts provider without `READ_CONTACTS` throws `SecurityException`. */
+private class DeniedContactSource : ContactSource {
+    var reads = 0
+        private set
+    var changesCollections = 0
+        private set
+
+    override val changes: Flow<Unit> = flow {
+        changesCollections++
+        throw SecurityException(
+            "Permission Denial: opening provider com.android.providers.contacts.ContactsProvider2 " +
+                "requires android.permission.READ_CONTACTS",
+        )
+    }
+
+    override fun read(): List<ContactRecord> {
+        reads++
+        throw SecurityException(
+            "Permission Denial: opening provider com.android.providers.contacts.ContactsProvider2 " +
+                "requires android.permission.READ_CONTACTS",
+        )
     }
 }

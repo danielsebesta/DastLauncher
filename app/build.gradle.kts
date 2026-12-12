@@ -2,6 +2,7 @@ plugins {
     id("dastlauncher.android.application")
     id("dastlauncher.android.compose")
     id("dastlauncher.android.roborazzi")
+    id("dastlauncher.android.baselineprofile")
     id("dastlauncher.hilt")
 }
 
@@ -18,12 +19,22 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+
+        // What `:benchmark` measures: the release build, signed with the debug key so a device installs it without a
+        // keystore. It stays non-debuggable, because a debuggable build reports no trustworthy timings.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
     }
 
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
+    baselineProfile(project(":benchmark"))
+
     implementation(project(":core:common"))
     implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))

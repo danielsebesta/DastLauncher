@@ -4,6 +4,7 @@ plugins {
 
 dependencies {
     implementation(libs.android.gradlePlugin)
+    implementation(libs.baselineprofile.gradlePlugin)
     implementation(libs.compose.gradlePlugin)
     implementation(libs.detekt.gradlePlugin)
     implementation(libs.hilt.gradlePlugin)

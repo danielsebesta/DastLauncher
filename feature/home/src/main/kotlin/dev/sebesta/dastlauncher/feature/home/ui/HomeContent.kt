@@ -13,6 +13,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -42,7 +44,13 @@ internal fun HomeContent(
     // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
     LaunchedEffect(column.atRest) { currentOnEvent(HomeEvent.ColumnAtRestChanged(column.atRest)) }
 
-    BoxWithConstraints(modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier
+            .fillMaxSize()
+            // Exposes the test tags in [HomeTestTags] as resource IDs, which is how UiAutomator reaches the rail
+            // and the app list. Set once, high in the hierarchy, as the interoperability guide asks.
+            .semantics { testTagsAsResourceId = true },
+    ) {
         val metrics = rememberHomeMetrics(
             width = constraints.maxWidth.toFloat(),
             height = constraints.maxHeight.toFloat(),

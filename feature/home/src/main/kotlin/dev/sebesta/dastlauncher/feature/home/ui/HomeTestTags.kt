@@ -1,0 +1,10 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+/**
+ * Tags for the two nodes a macrobenchmark drives. The home surface enables `testTagsAsResourceId`, so UiAutomator
+ * finds them by these names as resource IDs.
+ */
+internal object HomeTestTags {
+    const val APP_LIST = "home_app_list"
+    const val RAIL = "home_rail"
+}

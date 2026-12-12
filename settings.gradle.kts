@@ -23,6 +23,7 @@ dependencyResolutionManagement {
 rootProject.name = "DastLauncher"
 
 include(":app")
+include(":benchmark")
 
 // Every module under core/, data/ and feature/ with a build script is included, so adding a module
 // does not touch this file and parallel pull requests do not conflict here.

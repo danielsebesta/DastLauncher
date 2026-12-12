@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -93,6 +94,7 @@ internal fun AlphabetRail(
                 plannedExclusionRect(coordinates, density, layout.thumbSide, systemGestureLeft, systemGestureRight)
             }
             .semantics {
+                testTag = HomeTestTags.RAIL
                 contentDescription = railName
                 stateDescription = state.description
                 progressBarRangeInfo = ProgressBarRangeInfo(

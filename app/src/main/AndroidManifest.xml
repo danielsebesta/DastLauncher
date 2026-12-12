@@ -15,6 +15,10 @@
     android:supportsRtl="true"
     android:theme="@style/Theme.DastLauncher">
 
+    <!-- Macrobenchmark reads traces, and the Baseline Profile generator runs against a build that is not debuggable.
+         Both need the process to be profileable from the shell. -->
+    <profileable android:shell="true" />
+
     <activity
       android:name=".HomeActivity"
       android:excludeFromRecents="true"

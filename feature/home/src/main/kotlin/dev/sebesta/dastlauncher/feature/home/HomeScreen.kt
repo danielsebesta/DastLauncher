@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
+import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
 
@@ -43,6 +44,7 @@ fun HomeScreen(
 
             is HomeUiState.Ready -> {
                 HomeContent(state, onEvent, header = header)
+                state.rowPopup?.let { RowPopupHost(it, onEvent) }
                 state.optionsFor?.let { options ->
                     HomeAppSheet(
                         options = options,

@@ -30,6 +30,7 @@ sealed interface HomeUiState {
         /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
         val showNotHomeCard: Boolean = false,
         val optionsFor: AppOptions? = null,
+        val rowPopup: HomeRowPopup? = null,
         /** The paused work app the user tapped, waiting for "Turn on" or "Cancel". */
         val pausedPrompt: AppEntry? = null,
         /** The flagged app whose launch is waiting for its pause screen to finish. */

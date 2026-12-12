@@ -1,0 +1,47 @@
+package dev.sebesta.dastlauncher.feature.home.popup
+
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
+import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
+import kotlinx.coroutines.delay
+
+/** Shortcuts the test controls: [cache] is what is already in memory, [read] is what a read finds after [readTime]. */
+internal class FakeShortcutRepository : ShortcutRepository {
+    var host = true
+    var cache: List<AppShortcut>? = null
+    var read: List<AppShortcut> = emptyList()
+    var readTime = 0L
+    var startResult = true
+    val reads = mutableListOf<AppEntryId>()
+    val started = mutableListOf<Pair<AppEntryId, String>>()
+
+    override fun isHost(): Boolean = host
+
+    override fun cached(app: AppEntry): List<AppShortcut>? = if (host) cache else emptyList()
+
+    override suspend fun load(app: AppEntry): List<AppShortcut> {
+        if (!host) return emptyList()
+        reads += app.id
+        delay(readTime)
+        return read
+    }
+
+    override fun start(app: AppEntryId, shortcutId: String): Boolean {
+        started += app to shortcutId
+        return startResult
+    }
+
+    companion object {
+        fun shortcut(id: String, manifest: Boolean = true, enabled: Boolean = true) = AppShortcut(
+            id = id,
+            shortLabel = id.replaceFirstChar(Char::uppercase),
+            longLabel = "",
+            rank = 0,
+            isManifest = manifest,
+            isDynamic = !manifest,
+            isEnabled = enabled,
+            isPinned = false,
+        )
+    }
+}

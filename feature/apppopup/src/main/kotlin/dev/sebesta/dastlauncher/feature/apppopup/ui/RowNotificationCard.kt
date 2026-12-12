@@ -1,0 +1,148 @@
+package dev.sebesta.dastlauncher.feature.apppopup.ui
+
+import android.text.format.DateUtils
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+
+@Composable
+internal fun RowNotificationCard(
+    notification: RowNotification,
+    nowMillis: Long,
+    onEvent: (AppPopupEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Surface(
+        onClick = { onEvent(AppPopupEvent.OpenNotification(notification.key)) },
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.Large, vertical = Spacing.ExtraSmall),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    ) {
+        Column(Modifier.padding(start = Spacing.Medium, top = Spacing.Small, bottom = Spacing.Small)) {
+            Row(verticalAlignment = Alignment.Top) {
+                CardText(notification, nowMillis, Modifier.weight(1f))
+                if (notification.clearable) DismissButton(notification.key, onEvent)
+            }
+            CardProgress(notification)
+            CardActions(notification, onEvent)
+        }
+    }
+}
+
+@Composable
+private fun CardText(notification: RowNotification, nowMillis: Long, modifier: Modifier = Modifier) {
+    Column(modifier.padding(top = Spacing.Small), verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
+        if (notification.title.isNotBlank()) {
+            Text(
+                text = notification.title,
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (notification.body.isNotBlank()) {
+            Text(
+                text = notification.body,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = PopupMetrics.NOTIFICATION_BODY_LINES,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Text(
+            text = relativeTime(notification.postedAtMillis, nowMillis),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun DismissButton(key: String, onEvent: (AppPopupEvent) -> Unit) {
+    IconButton(
+        onClick = { onEvent(AppPopupEvent.DismissNotification(key)) },
+        modifier = Modifier.size(Sizes.MinTouchTarget),
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Close,
+            contentDescription = stringResource(R.string.apppopup_dismiss_notification),
+        )
+    }
+}
+
+@Composable
+private fun CardProgress(notification: RowNotification) {
+    val bar = Modifier.fillMaxWidth().padding(end = Spacing.Medium, top = Spacing.Small)
+    val progress = notification.progress
+    when {
+        progress != null -> LinearProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = bar)
+        notification.indeterminate -> LinearProgressIndicator(modifier = bar)
+    }
+}
+
+@Composable
+private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit) {
+    val actions = notification.actions.take(PopupMetrics.MAX_NOTIFICATION_ACTIONS)
+    if (actions.isEmpty()) return
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        for (action in actions) {
+            TextButton(onClick = { onEvent(AppPopupEvent.NotificationAction(notification.key, action.id)) }) {
+                Text(text = action.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+private fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
+    postedAtMillis,
+    nowMillis,
+    DateUtils.MINUTE_IN_MILLIS,
+    DateUtils.FORMAT_ABBREV_RELATIVE,
+).toString()
+
+@Preview
+@Composable
+private fun RowNotificationCardPreview() {
+    DastLauncherTheme {
+        RowNotificationCard(
+            notification = RowNotification(
+                key = "a",
+                title = "Alice",
+                body = "On my way",
+                postedAtMillis = 0,
+                progress = 0.4f,
+                actions = listOf(RowNotificationAction("mute", "Mute")),
+            ),
+            nowMillis = 0,
+            onEvent = {},
+        )
+    }
+}

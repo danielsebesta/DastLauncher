@@ -28,6 +28,8 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -46,6 +48,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
@@ -84,6 +87,7 @@ class HomeViewModelTest {
         notificationAccess = notificationAccess,
         usageBreakerRepository = usageBreaker,
         appShortcuts = shortcuts,
+        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

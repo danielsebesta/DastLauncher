@@ -42,6 +42,7 @@ internal class HomeGestures(
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
+    private var touchedRow: RowRef? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
     /** Where the column starts; a touch above it is in the header zone. */
@@ -59,9 +60,10 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
+        touchedRow = if (inRail) null else bounds.rowAt(position.x, position.y)
         return when {
             inRail -> TouchTarget.Rail
-            else -> bounds.rowAt(position.x, position.y)?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
+            else -> touchedRow?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
         }
     }
 
@@ -119,7 +121,7 @@ internal class HomeGestures(
 
             is ArbiterEffect.SwipeCommitted -> {
                 swipe.release(animated = !reducedMotion, spec = spatialSpec)
-                requestOptions(effect.key)
+                requestRowPopup(effect.key)
             }
 
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
@@ -139,6 +141,13 @@ internal class HomeGestures(
             highlighted = row
             haptics.tick(TickStrength.Letter)
         }
+    }
+
+    private fun requestRowPopup(key: String) {
+        val app = appsById[key] ?: return
+        val row = touchedRow?.takeIf { it.id == key } ?: return
+        val source = bounds.boundsOf(row.layer, row.id)?.toSourceBounds() ?: return
+        onEvent(HomeEvent.RowPopupRequested(app, source))
     }
 
     private fun requestOptions(key: String) {
@@ -198,7 +207,7 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
-    gestures.optionsOpen = state.optionsFor != null
+    gestures.optionsOpen = state.optionsFor != null || state.rowPopup != null
     gestures.onEvent = onEvent
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset

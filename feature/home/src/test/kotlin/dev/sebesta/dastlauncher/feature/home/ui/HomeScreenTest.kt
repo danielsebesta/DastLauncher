@@ -385,18 +385,18 @@ class HomeScreenTest {
         compose.waitForIdle()
     }
 
-    private fun optionsRequested(label: String) =
-        events.any { it is HomeEvent.AppOptionsRequested && it.app.label == label }
+    private fun rowPopupRequested(label: String) =
+        events.any { it is HomeEvent.RowPopupRequested && it.app.label == label }
 
     @Test
-    fun swipingARowTowardTheThumbEdgePastTheArmDistanceOpensItsSheet() {
+    fun swipingARowTowardTheThumbEdgePastTheArmDistanceOpensItsRowPopup() {
         show(ready(thumbSide = ThumbSide.Right))
 
         // 72 dp at 3 px per dp is 216 px; the slop comes on top.
         swipeRow("Phone", dxPx = 300f)
 
-        assertTrue(optionsRequested("Phone"))
-        assertTrue(events.none { it is HomeEvent.AppLaunchRequested })
+        assertTrue(rowPopupRequested("Phone"))
+        assertTrue(events.none { it is HomeEvent.AppLaunchRequested || it is HomeEvent.AppOptionsRequested })
     }
 
     @Test
@@ -418,14 +418,14 @@ class HomeScreenTest {
     }
 
     @Test
-    fun withTheThumbOnTheLeftTheSheetOpensOnALeftwardSwipe() {
+    fun withTheThumbOnTheLeftTheRowPopupOpensOnALeftwardSwipe() {
         show(ready(thumbSide = ThumbSide.Left))
 
         swipeRow("Phone", dxPx = 300f)
         assertTrue(events.isEmpty())
 
         swipeRow("Phone", dxPx = -300f)
-        assertTrue(optionsRequested("Phone"))
+        assertTrue(rowPopupRequested("Phone"))
     }
 
     private fun swipeEmptySpace(dyPx: Float) {

@@ -27,12 +27,12 @@ internal fun sheetFrame(windowWidth: Dp, thumbSide: ThumbSide, fold: FoldSpan?):
     return SheetFrame(width = width, x = x)
 }
 
-private data class Pane(val start: Dp, val end: Dp) {
+internal data class Pane(val start: Dp, val end: Dp) {
     val width: Dp
         get() = (end - start).coerceAtLeast(0.dp)
 }
 
-private fun thumbPane(windowWidth: Dp, thumbSide: ThumbSide, fold: FoldSpan?): Pane {
+internal fun thumbPane(windowWidth: Dp, thumbSide: ThumbSide, fold: FoldSpan?): Pane {
     val full = Pane(start = 0.dp, end = windowWidth)
     if (fold == null) return full
     val start = fold.start.coerceIn(0.dp, windowWidth)

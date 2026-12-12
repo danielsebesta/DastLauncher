@@ -67,4 +67,15 @@ sealed interface AppPopupEvent {
     data object Undo : AppPopupEvent
 
     data object DismissNotice : AppPopupEvent
+
+    /** "More options" in the row popup: replace it with the app sheet of the same entry. */
+    data object MoreOptions : AppPopupEvent
+
+    data class OpenNotification(val key: String) : AppPopupEvent
+
+    data class DismissNotification(val key: String) : AppPopupEvent
+
+    data class ClearNotifications(val keys: List<String>) : AppPopupEvent
+
+    data class NotificationAction(val key: String, val actionId: String) : AppPopupEvent
 }

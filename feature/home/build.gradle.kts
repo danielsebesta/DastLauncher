@@ -24,6 +24,7 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:usagebreaker"))
     implementation(project(":feature:usagebreaker"))
+    implementation(project(":data:shortcuts"))
     implementation(project(":feature:apppopup"))
 
     implementation(libs.androidx.activity.compose)

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 
 sealed interface HomeEvent {
     /** The Home button or gesture while home is open. */
@@ -29,6 +30,14 @@ sealed interface HomeEvent {
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent
+
+    /** The row swipe toward the thumb edge, or "Notifications and shortcuts": open the Row popup out of [bounds]. */
+    data class RowPopupRequested(val app: AppEntry, val bounds: SourceBounds) : HomeEvent
+
+    data object RowPopupDismissed : HomeEvent
+
+    /** What the user chose in the open Row popup, other than launching, "More options" and closing. */
+    data class RowPopupEvent(val event: AppPopupEvent) : HomeEvent
 
     data object AppOptionsDismissed : HomeEvent
 

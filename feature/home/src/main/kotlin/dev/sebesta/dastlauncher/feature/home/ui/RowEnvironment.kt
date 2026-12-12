@@ -19,6 +19,7 @@ internal class RowEnvironment(
     val notifications: RowNotifications,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
     val onOptions: (AppEntry) -> Unit,
+    val onRowPopup: (AppEntry, SourceBounds) -> Unit,
 )
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"

@@ -1,0 +1,319 @@
+package dev.sebesta.dastlauncher.feature.home.popup
+
+import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.inbox.AppSheet
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
+import dev.sebesta.dastlauncher.feature.home.FakeUsageBreakerRepository
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.HomeViewModel
+import dev.sebesta.dastlauncher.feature.home.RecordingAppLauncher
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository.Companion.shortcut
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource as StoreNotifications
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class RowPopupViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val index = FakeAppIndexRepository()
+    private val shortcuts = FakeShortcutRepository()
+    private val notifications = RecordingNotifications()
+    private val homeRole = MutableStateFlow(true)
+    private val bounds = SourceBounds(left = 0, top = 400, right = 1080, bottom = 560)
+
+    private val maps = PreviewData.apps.first { it.label == "Maps" }
+    private val teams = PreviewData.apps.first { it.label == "Teams" }
+
+    private fun viewModel() = HomeViewModel(
+        appIndex = index,
+        library = FakeHomeLibrarySource(),
+        preferencesSource = object : HomePreferencesSource {
+            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
+        },
+        homeRoleRepository = object : HomeRoleRepository {
+            override val isHomeApp: StateFlow<Boolean> = homeRole
+
+            override fun refresh() = Unit
+        },
+        appLauncher = RecordingAppLauncher(),
+        rowNotifications = object : StoreNotifications {
+            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
+
+            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
+        },
+        notificationAccess = object : NotificationAccess {
+            override val granted: Flow<Boolean> = flowOf(true)
+
+            override fun refresh() = Unit
+
+            override fun rebind() = Unit
+        },
+        usageBreakerRepository = FakeUsageBreakerRepository(),
+        appShortcuts = FakeAppShortcuts(),
+        rowPopupData = RowPopupData(shortcuts, notifications),
+    )
+
+    private fun HomeUiState.popup() = (this as HomeUiState.Ready).rowPopup
+
+    @Test
+    fun swipingARowOpensItsPopupOutOfTheRowsBounds() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+
+            val popup = expectMostRecentItem().popup()!!
+            assertEquals(maps, popup.app)
+            assertEquals(400, popup.ui.anchor.top)
+            assertEquals(listOf("navigate"), popup.ui.content.shortcuts.map { it.id })
+            assertEquals(maps.label, popup.ui.content.shownName)
+        }
+    }
+
+    @Test
+    fun aColdShortcutCacheWaitsAtMost150msThenAddsTheShortcutsWithoutClosing() = runTest {
+        shortcuts.read = listOf(shortcut("navigate"))
+        shortcuts.readTime = 1_000
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+            expectNoEvents()
+
+            advanceTimeBy(150)
+            runCurrent()
+            assertTrue(expectMostRecentItem().popup()!!.ui.content.shortcuts.isEmpty())
+
+            advanceTimeBy(1_000)
+            runCurrent()
+            assertEquals(listOf("navigate"), expectMostRecentItem().popup()!!.ui.content.shortcuts.map { it.id })
+        }
+    }
+
+    @Test
+    fun aFastReadOpensThePopupWithItsShortcutsAlreadyThere() = runTest {
+        shortcuts.read = listOf(shortcut("navigate"))
+        shortcuts.readTime = 100
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            advanceTimeBy(100)
+            runCurrent()
+
+            assertEquals(listOf("navigate"), expectMostRecentItem().popup()!!.ui.content.shortcuts.map { it.id })
+        }
+    }
+
+    @Test
+    fun withoutTheHomeRoleThePopupHasTheHomeRoleLineAndNothingIsRead() = runTest {
+        homeRole.value = false
+        shortcuts.host = false
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+
+            val popup = expectMostRecentItem().popup()!!
+            assertTrue(!popup.ui.content.isHome)
+            assertTrue(popup.ui.content.shortcuts.isEmpty())
+            assertTrue(shortcuts.reads.isEmpty())
+        }
+    }
+
+    @Test
+    fun dismissingStoppingAndPressingHomeEachCloseIt() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            for (closing in listOf(HomeEvent.RowPopupDismissed, HomeEvent.Stopped, HomeEvent.HomePressed)) {
+                viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+                assertNotNull(expectMostRecentItem().popup())
+
+                viewModel.onEvent(closing)
+                assertNull(expectMostRecentItem().popup())
+            }
+        }
+    }
+
+    @Test
+    fun moreOptionsReplacesThePopupWithTheAppSheet() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem()
+
+            viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertNull(ready.rowPopup)
+            assertEquals(maps, ready.optionsFor!!.app)
+        }
+    }
+
+    @Test
+    fun launchingFromThePopupClosesIt() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem()
+
+            viewModel.onEvent(HomeEvent.AppLaunchRequested(maps, bounds))
+
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun startingAShortcutClosesThePopupAndAFailureKeepsItWithANotice() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem()
+
+            shortcuts.startResult = false
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.LaunchShortcut("navigate")))
+            assertEquals(PopupNotice.ShortcutDisabled(null), expectMostRecentItem().popup()!!.ui.notice)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.DismissNotice))
+            assertNull(expectMostRecentItem().popup()!!.ui.notice)
+
+            shortcuts.startResult = true
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.LaunchShortcut("navigate")))
+            assertNull(expectMostRecentItem().popup())
+            assertEquals(listOf(maps.id to "navigate", maps.id to "navigate"), shortcuts.started)
+        }
+    }
+
+    @Test
+    fun notificationsAppearWhenTheSourceHasThemAndGoToTheSourceWhenUsed() = runTest {
+        val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            assertTrue(expectMostRecentItem().popup()!!.ui.notifications.isEmpty())
+
+            notifications.cards.value = listOf(card)
+            assertEquals(listOf(card), expectMostRecentItem().popup()!!.ui.notifications)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.DismissNotification("k")))
+            assertEquals(listOf("dismiss:k"), notifications.calls)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.OpenNotification("k")))
+            assertEquals(listOf("dismiss:k", "open:k"), notifications.calls)
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun aPausedWorkAppsPopupCarriesThePausedStateAndFillsInWhenTheProfileResumes() = runTest {
+        index.current.value = pausedWork(true)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(teams, bounds))
+            assertTrue(expectMostRecentItem().popup()!!.ui.content.workPaused)
+
+            index.current.value = pausedWork(false)
+
+            assertTrue(!expectMostRecentItem().popup()!!.ui.content.workPaused)
+        }
+    }
+
+    @Test
+    fun aPrivateSpaceAppsPopupClosesWhenTheSpaceLocksAndKeepsNothingBehind() = runTest {
+        val vault = PreviewData.entry("Bank vault", "B", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+        index.current.value = privateSpace(locked = false, vault)
+        shortcuts.read = listOf(shortcut("pay"))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(vault, bounds))
+            val popup = expectMostRecentItem().popup()!!
+            assertEquals(ProfileKind.Private, popup.ui.content.profile)
+            assertEquals(false, popup.ui.content.capabilities.pinShortcuts)
+
+            index.current.value = privateSpace(locked = true, vault)
+
+            assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    private fun pausedWork(paused: Boolean): AppIndex = PreviewData.index.copy(
+        sections = PreviewData.sections.map { section ->
+            section.copy(
+                entries = section.entries.map {
+                    if (it.profileKind == ProfileKind.Work) it.copy(isProfilePaused = paused) else it
+                },
+            )
+        },
+    )
+
+    private fun privateSpace(locked: Boolean, entry: AppEntry): AppIndex =
+        PreviewData.index.copy(
+            privateSpace = PrivateSpace(
+                serial = PreviewData.PRIVATE_SERIAL,
+                isLocked = locked,
+                isHiddenWhenLocked = null,
+                entries = if (locked) emptyList() else listOf(entry),
+            ),
+        )
+
+    private class RecordingNotifications : RowNotificationsSource {
+        val cards = MutableStateFlow<List<RowNotification>>(emptyList())
+        val calls = mutableListOf<String>()
+
+        override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> = cards
+
+        override fun open(key: String) {
+            calls += "open:$key"
+        }
+
+        override fun dismiss(key: String) {
+            calls += "dismiss:$key"
+        }
+    }
+}

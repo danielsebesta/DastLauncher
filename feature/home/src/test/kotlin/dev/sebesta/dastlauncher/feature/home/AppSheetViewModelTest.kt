@@ -20,6 +20,8 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,6 +38,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 /** The app sheet: what a long-press opens, and what each of its actions does. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -85,6 +88,7 @@ class AppSheetViewModelTest {
         },
         usageBreakerRepository = FakeUsageBreakerRepository(),
         appShortcuts = shortcuts,
+        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->

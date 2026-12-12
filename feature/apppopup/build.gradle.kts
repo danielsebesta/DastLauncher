@@ -1,6 +1,7 @@
 plugins {
     id("dastlauncher.android.library")
     id("dastlauncher.android.compose")
+    id("dastlauncher.android.roborazzi")
     id("dastlauncher.hilt")
 }
 
@@ -15,6 +16,8 @@ android {
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
+    implementation(libs.androidx.activity.compose)
+    api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.compose.material.icons.extended)
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)

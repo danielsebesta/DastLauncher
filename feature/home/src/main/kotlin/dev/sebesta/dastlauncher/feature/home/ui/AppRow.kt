@@ -20,6 +20,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -69,6 +75,10 @@ internal fun AppRow(
     val id = rowId(app.id)
     val bounds = environment.bounds
     val optionsLabel = stringResource(R.string.home_app_action_options)
+    val rowPopupLabel = stringResource(R.string.home_app_action_row_popup)
+    val openRowPopup = {
+        bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
+    }
     val states = rememberAppRowStates(app)
     val notifications = environment.notifications.of(app.id)
     // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
@@ -91,6 +101,11 @@ internal fun AppRow(
                     Modifier
                 },
             )
+            .onPreviewKeyEvent { event ->
+                val shiftEnter = event.isShiftPressed && event.key == Key.Enter && event.type == KeyEventType.KeyUp
+                if (shiftEnter) openRowPopup()
+                shiftEnter
+            }
             .clickable(onClickLabel = stringResource(R.string.home_app_action_open)) {
                 environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
             }
@@ -99,6 +114,10 @@ internal fun AppRow(
                 customActions = listOf(
                     CustomAccessibilityAction(optionsLabel) {
                         environment.onOptions(app)
+                        true
+                    },
+                    CustomAccessibilityAction(rowPopupLabel) {
+                        openRowPopup()
                         true
                     },
                 )
@@ -245,4 +264,5 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     notifications = RowNotifications.None,
     onLaunch = { _, _ -> },
     onOptions = {},
+    onRowPopup = { _, _ -> },
 )

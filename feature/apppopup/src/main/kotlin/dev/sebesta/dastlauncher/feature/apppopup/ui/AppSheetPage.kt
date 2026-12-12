@@ -58,7 +58,7 @@ internal fun AppSheetPage(
     }
 }
 
-private fun AppSheetContent.toHeader(ownPackageName: String): HeaderModel = HeaderModel(
+internal fun AppSheetContent.toHeader(ownPackageName: String): HeaderModel = HeaderModel(
     title = shownName,
     subtitle = systemLabel.takeIf { it.isNotBlank() && it != shownName },
     profile = profile,

@@ -62,6 +62,14 @@
   <string name="apppopup_notice_folder_deleted">Folder deleted</string>
   <string name="apppopup_notice_unavailable">%1$s is no longer available</string>
   <string name="apppopup_notice_shortcut_unavailable">This shortcut is no longer available</string>
+  <string name="apppopup_row_popup_title">Notifications and shortcuts for %1$s</string>
+  <string name="apppopup_more_options">More options</string>
+  <string name="apppopup_nothing_to_show">Nothing to show for this app</string>
+  <string name="apppopup_heading_silent">Silent</string>
+  <string name="apppopup_dismiss_notification">Dismiss</string>
+  <string name="apppopup_clear_all">Clear all</string>
+  <string name="apppopup_show_all">Show all (%1$d)</string>
+  <string name="apppopup_show_fewer">Show fewer</string>
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d member</item>
     <item quantity="other">%1$d members</item>

@@ -15,6 +15,7 @@
   <string name="home_notification_shade_unavailable">Android na tomto telefonu nedovoluje DastLauncheru otevřít panel oznámení. Přetáhněte místo toho prst dolů od horní hrany.</string>
   <string name="home_app_action_open">Otevřít</string>
   <string name="home_app_action_options">Možnosti aplikace</string>
+  <string name="home_app_action_row_popup">Oznámení a zkratky</string>
   <string name="home_empty_favourites">Zatím žádné oblíbené. Podržte prst na aplikaci v seznamu a přidejte ji.</string>
   <string name="home_error_title">Aplikace teď nejde načíst</string>
   <string name="home_error_retry">Zkusit znovu</string>

@@ -1,0 +1,365 @@
+package dev.sebesta.dastlauncher.feature.apppopup.ui
+
+import android.content.Context
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.Text
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
+import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
+import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w700dp-h900dp-mdpi")
+class RowPopupTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val events = mutableListOf<AppPopupEvent>()
+    private val context: Context = ApplicationProvider.getApplicationContext()
+
+    private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
+
+    private fun card(key: String, clearable: Boolean = true, silent: Boolean = false) = RowNotification(
+        key = key,
+        title = "Title $key",
+        body = "Body $key",
+        postedAtMillis = 0,
+        clearable = clearable,
+        silent = silent,
+        actions = listOf(RowNotificationAction("act-$key", "Act $key")),
+    )
+
+    private fun content(
+        profile: ProfileKind = ProfileKind.Personal,
+        workPaused: Boolean = false,
+        isHome: Boolean = true,
+        shortcuts: List<PopupShortcut> = listOf(
+            PopupShortcut(id = "navigate", shortLabel = "Navigate", longLabel = "", rank = 0, manifest = true),
+        ),
+    ) = AppSheetContent(
+        entryId = "maps",
+        shownName = "Maps",
+        systemLabel = "Maps",
+        profile = profile,
+        workPaused = workPaused,
+        isHome = isHome,
+        hasWidget = true,
+        shortcuts = shortcuts,
+    )
+
+    private fun state(
+        content: AppSheetContent = content(),
+        notifications: List<RowNotification> = listOf(card("a")),
+        anchor: RowAnchor = RowAnchor(0, 300, 700, 380),
+        thumbSide: ThumbSide = ThumbSide.Right,
+    ) = RowPopupUiState(content, anchor, notifications, thumbSide)
+
+    private fun show(state: RowPopupUiState, reducedMotion: Boolean = false) {
+        compose.setContent {
+            DastLauncherTheme(reducedMotion = reducedMotion) {
+                Box {
+                    RowPopup(state = state, onEvent = { events += it }, widget = { Text(WIDGET) }, nowMillis = { 0 })
+                }
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
+
+    private fun pane() = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle))
+        .fetchSemanticsNode().boundsInRoot
+
+    @Test
+    fun blocksComeInTheSpecsOrderWithMoreOptionsLast() {
+        show(state())
+
+        val order = listOf(
+            top("Maps"),
+            top(WIDGET),
+            top(string(R.string.apppopup_heading_notifications)),
+            top("Title a"),
+            top(string(R.string.apppopup_heading_shortcuts)),
+            top("Navigate"),
+            top(string(R.string.apppopup_more_options)),
+        )
+        assertEquals(order.sorted(), order)
+        compose.onNodeWithText(string(R.string.apppopup_heading_actions)).assertDoesNotExist()
+    }
+
+    @Test
+    fun theCardIsAnnouncedAsAPaneNamedAfterTheApp() {
+        show(state())
+
+        val title = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.PaneTitle))
+            .fetchSemanticsNode().config[SemanticsProperties.PaneTitle]
+        assertEquals(string(R.string.apppopup_row_popup_title, "Maps"), title)
+    }
+
+    @Test
+    fun tappingTheHeaderLaunchesTheApp() {
+        show(state())
+
+        compose.onNodeWithText("Maps").performClick()
+
+        assertEquals(listOf(AppPopupEvent.LaunchApp("maps")), events)
+    }
+
+    @Test
+    fun tappingAShortcutStartsIt() {
+        show(state())
+
+        compose.onNodeWithText("Navigate").performClick()
+
+        assertEquals(listOf(AppPopupEvent.LaunchShortcut("navigate")), events)
+    }
+
+    @Test
+    fun moreOptionsReportsItself() {
+        show(state())
+
+        compose.onNodeWithText(string(R.string.apppopup_more_options)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.MoreOptions), events)
+    }
+
+    @Test
+    fun aCardOpensDismissesAndRunsItsOwnAction() {
+        show(state())
+
+        compose.onNodeWithText("Title a").performClick()
+        compose.onNodeWithContentDescription(string(R.string.apppopup_dismiss_notification)).performClick()
+        compose.onNodeWithText("Act a").performClick()
+
+        assertEquals(
+            listOf(
+                AppPopupEvent.OpenNotification("a"),
+                AppPopupEvent.DismissNotification("a"),
+                AppPopupEvent.NotificationAction("a", "act-a"),
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun aNonClearableCardHasNoDismissButton() {
+        show(state(notifications = listOf(card("a", clearable = false))))
+
+        compose.onNodeWithContentDescription(string(R.string.apppopup_dismiss_notification)).assertDoesNotExist()
+    }
+
+    @Test
+    fun clearAllAppearsFromTwoClearableCardsAndClearsOnlyThose() {
+        show(state(notifications = listOf(card("a"), card("b"), card("c", clearable = false))))
+
+        compose.onNodeWithText(string(R.string.apppopup_clear_all)).performScrollTo().performClick()
+
+        assertEquals(listOf(AppPopupEvent.ClearNotifications(listOf("a", "b"))), events)
+    }
+
+    @Test
+    fun oneClearableCardOffersNoClearAll() {
+        show(state(notifications = listOf(card("a"))))
+
+        compose.onNodeWithText(string(R.string.apppopup_clear_all)).assertDoesNotExist()
+    }
+
+    @Test
+    fun fiveCardsShowAndTheRestWaitBehindShowAll() {
+        val cards = (1..7).map { card("n$it") }
+        show(state(notifications = cards))
+
+        compose.onNodeWithText("Title n5").assertExists()
+        compose.onNodeWithText("Title n6").assertDoesNotExist()
+
+        compose.onNodeWithText(string(R.string.apppopup_show_all, 7)).performScrollTo().performClick()
+
+        compose.onNodeWithText("Title n7").assertExists()
+    }
+
+    @Test
+    fun silentCardsComeLastUnderTheirOwnHeading() {
+        show(state(notifications = listOf(card("quiet", silent = true), card("loud"))))
+
+        assertTrue(top("Title loud") < top(string(R.string.apppopup_heading_silent)))
+        assertTrue(top(string(R.string.apppopup_heading_silent)) < top("Title quiet"))
+    }
+
+    @Test
+    fun noNotificationsMeansNoNotificationBlock() {
+        show(state(notifications = emptyList()))
+
+        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertDoesNotExist()
+        compose.onNodeWithText("Navigate").assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertDoesNotExist()
+    }
+
+    @Test
+    fun anAppWithNothingToShowSaysSoAboveMoreOptions() {
+        show(state(content = content(shortcuts = emptyList()).copy(hasWidget = false), notifications = emptyList()))
+
+        compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertIsDisplayed()
+        assertTrue(
+            top(string(R.string.apppopup_nothing_to_show)) < top(string(R.string.apppopup_more_options)),
+        )
+    }
+
+    @Test
+    fun pausedWorkShowsTheStateLineAndHidesTheBlocksItMakesUnavailable() {
+        show(state(content = content(workPaused = true)))
+
+        compose.onNodeWithText(string(R.string.apppopup_work_paused)).assertIsDisplayed()
+        compose.onNodeWithText("Navigate").assertDoesNotExist()
+        compose.onNodeWithText("Title a").assertDoesNotExist()
+        compose.onNodeWithText(WIDGET).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_more_options)).assertIsDisplayed()
+
+        compose.onNodeWithText(string(R.string.apppopup_turn_on)).performClick()
+        assertEquals(listOf(AppPopupEvent.TurnOnWork), events)
+    }
+
+    @Test
+    fun withoutTheHomeRoleTheShortcutBlockIsTheHomeRoleLine() {
+        show(state(content = content(isHome = false)))
+
+        compose.onNodeWithText("Navigate").assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_set_as_home)).performClick()
+        assertEquals(listOf(AppPopupEvent.SetAsHome), events)
+    }
+
+    @Test
+    fun aPrivateAppsPopupHasNoWidgetAndNoPinButtons() {
+        show(state(content = content(profile = ProfileKind.Private)))
+
+        compose.onNodeWithText(WIDGET).assertDoesNotExist()
+        compose.onNodeWithContentDescription(string(R.string.apppopup_add_favourite)).assertDoesNotExist()
+        compose.onNodeWithText("Navigate").assertIsDisplayed()
+        compose.onNodeWithText("Title a").assertIsDisplayed()
+    }
+
+    @Test
+    fun aTapOutsideTheCardClosesIt() {
+        show(state())
+
+        compose.onRoot().performTouchInput { click(Offset(5f, 5f)) }
+        compose.waitForIdle()
+
+        assertEquals(listOf(AppPopupEvent.Close), events)
+    }
+
+    @Test
+    fun scrollingOutsideTheCardClosesItInsteadOfMovingHome() {
+        show(state())
+
+        compose.onRoot().performTouchInput { swipe(start = Offset(20f, 800f), end = Offset(20f, 500f)) }
+        compose.waitForIdle()
+
+        assertEquals(listOf(AppPopupEvent.Close), events)
+    }
+
+    @Test
+    fun theCloseButtonCloses() {
+        show(state())
+
+        compose.onNodeWithContentDescription(string(R.string.apppopup_close)).performClick()
+        compose.waitForIdle()
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.Close), events)
+    }
+
+    @Test
+    fun backClosesIt() {
+        show(state())
+
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.Close), events)
+    }
+
+    @Test
+    fun closingReportsOnlyOnceEvenWhenAskedTwice() {
+        show(state())
+
+        compose.onRoot().performTouchInput { click(Offset(5f, 5f)) }
+        compose.onRoot().performTouchInput { click(Offset(6f, 6f)) }
+        compose.waitForIdle()
+
+        assertEquals(1, events.count { it == AppPopupEvent.Close })
+    }
+
+    @Test
+    fun withReducedMotionTheCardIsAtItsFinalPlaceAtOnce() {
+        show(state(), reducedMotion = true)
+
+        compose.onNodeWithText("Maps").assertIsDisplayed()
+        assertEquals(300f, pane().top, 0.5f)
+    }
+
+    @Test
+    fun theCardGrowsDownFromTheRowOnTheThumbSideAtMost360dpWide() {
+        show(state(anchor = RowAnchor(0, 300, 700, 380)))
+
+        val bounds = pane()
+        assertEquals(300f, bounds.top, 0.5f)
+        assertEquals(700f, bounds.right, 0.5f)
+        assertEquals(360f, bounds.width, 0.5f)
+    }
+
+    @Test
+    fun withTheThumbOnTheLeftTheCardSitsOnTheLeftEdge() {
+        show(state(thumbSide = ThumbSide.Left))
+
+        assertEquals(0f, pane().left, 0.5f)
+    }
+
+    @Test
+    fun aRowNearTheBottomOpensTheCardUpward() {
+        show(state(anchor = RowAnchor(0, 800, 700, 880)))
+
+        val bounds = pane()
+        assertEquals(880f, bounds.bottom, 0.5f)
+        assertTrue(bounds.top < 800f)
+    }
+
+    @Test
+    fun theCardNeverExceedsSixtyPercentOfTheWindowHeight() {
+        show(state(notifications = (1..5).map { card("n$it") }))
+
+        assertTrue(pane().height <= 900f * 0.6f + 0.5f)
+    }
+
+    private companion object {
+        const val WIDGET = "Widget"
+    }
+}

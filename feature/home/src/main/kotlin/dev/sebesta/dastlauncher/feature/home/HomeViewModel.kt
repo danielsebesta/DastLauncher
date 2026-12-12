@@ -32,6 +32,11 @@ import dev.sebesta.dastlauncher.feature.home.data.homeSections
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
+import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
+import dev.sebesta.dastlauncher.feature.home.popup.toPopup
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -56,8 +61,15 @@ class HomeViewModel @Inject internal constructor(
     private val notificationAccess: NotificationAccess,
     usageBreakerRepository: UsageBreakerRepository,
     appShortcuts: AppShortcuts,
+    rowPopupData: RowPopupData,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
+
+    private val rowPopups = RowPopupModel(
+        data = rowPopupData,
+        scope = viewModelScope,
+        publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
+    )
 
     /** Local pending state, row notifications and listener access travel together to the screen. */
     private val notices = combine(local, rowNotifications.rows, notificationAccess.granted) { local, rows, granted ->
@@ -72,6 +84,10 @@ class HomeViewModel @Inject internal constructor(
     private var searchCovered = false
 
     private val libraryWrites = LibraryController(library, viewModelScope)
+
+    init {
+        viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
+    }
 
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
@@ -118,6 +134,7 @@ class HomeViewModel @Inject internal constructor(
         if (onLibraryEvent(event)) return
         when (event) {
             is HomeEvent.AppLaunchRequested -> {
+                rowPopups.close()
                 sheet.close()
                 launches.launch(event.app, event.bounds)
             }
@@ -186,6 +203,7 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.Stopped -> {
+            rowPopups.close()
             inForeground = false
             homePress.onUnsettled()
             sheet.cancelOpening()
@@ -232,7 +250,16 @@ class HomeViewModel @Inject internal constructor(
 
     private fun onSheetEvent(event: HomeEvent) {
         when (event) {
-            is HomeEvent.AppOptionsRequested -> sheet.open(event.app)
+            is HomeEvent.AppOptionsRequested -> {
+                rowPopups.close()
+                sheet.open(event.app)
+            }
+
+            is HomeEvent.RowPopupRequested -> rowPopups.open(event.app, event.bounds)
+
+            HomeEvent.RowPopupDismissed -> rowPopups.close()
+
+            is HomeEvent.RowPopupEvent -> rowPopups.onEvent(event.event)
 
             HomeEvent.AppOptionsDismissed -> {
                 homePress.onUnsettled()
@@ -287,6 +314,11 @@ class HomeViewModel @Inject internal constructor(
                     AppOptions(entry, content, local.sheet.notice)
                 }
             },
+            rowPopup = local.rowPopup?.let { session ->
+                index.entryOf(session.app)?.let {
+                    session.toHomeRowPopup(it, isHomeApp, preferences.thumbSide.toPopup())
+                }
+            },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             breakerPause = local.breakerPause?.let { pending ->
                 index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) }
@@ -327,8 +359,7 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun onHomePressed() {
         val state = local.value
-        val overlayOpen = state.sheet.entry != null || state.pausedPrompt != null || state.breakerPause != null ||
-            searchCovered || !columnAtRest
+        val overlayOpen = state.coversHome || searchCovered || !columnAtRest
         val situation = when {
             overlayOpen -> HomePressSituation.OverlayOpen
             !inForeground -> HomePressSituation.ReturningFromElsewhere
@@ -336,6 +367,7 @@ class HomeViewModel @Inject internal constructor(
         }
         when (val decision = homePress.onHomePressed(situation, GestureBindings.Defaults)) {
             HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
+                rowPopups.close()
                 sheet.cancelOpening()
                 local.update { it.copy(sheet = SheetState(), pausedPrompt = null, restRequests = it.restRequests + 1) }
             }
@@ -351,6 +383,7 @@ class HomeViewModel @Inject internal constructor(
     }
     private data class LocalState(
         val sheet: SheetState = SheetState(),
+        val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
         val message: HomeMessage? = null,
@@ -359,6 +392,10 @@ class HomeViewModel @Inject internal constructor(
         val restRequests: Int = 0,
         val searchRequests: Int = 0,
     ) {
+        /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
+        val coversHome: Boolean
+            get() = sheet.entry != null || rowPopup != null || pausedPrompt != null || breakerPause != null
+
         fun afterStop() = LocalState(
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = restRequests + 1,

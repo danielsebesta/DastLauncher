@@ -46,7 +46,10 @@ internal fun HomeSurface(
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
-    val atRest = scene.column.atRest && scene.state.optionsFor == null && scene.state.pausedPrompt == null
+    val atRest = scene.column.atRest &&
+        scene.state.optionsFor == null &&
+        scene.state.rowPopup == null &&
+        scene.state.pausedPrompt == null
     val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest) {
         ArbiterConfig(viewConfiguration.touchSlop, swipeArm, thumbSide, atRest = atRest)
     }
@@ -58,6 +61,7 @@ internal fun HomeSurface(
         notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
         onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
         onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
+        onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },
     )
 
     Box(
@@ -74,7 +78,7 @@ internal fun HomeSurface(
         ColumnPane(scene, environment, onEvent)
         HeaderZone(scene, header, onHeaderHeight)
         SearchButtonPane(thumbSide, onEvent)
-        if (scene.state.optionsFor == null) RailPane(scene)
+        if (scene.state.optionsFor == null && scene.state.rowPopup == null) RailPane(scene)
     }
 }
 

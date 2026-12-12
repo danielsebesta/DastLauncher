@@ -10,7 +10,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 
 ### 2.1 Layout and typography
 
-1. **Placement:** on compact and medium windows (`< 840 dp`), the Glance header sits at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3), aligned toward the non-rail side (respecting `Thumb side`). On expanded windows (`>= 840 dp`), it sits at the top of the supporting pane opposite Favourites and the Rail (`PLAN.md` §4).
+1. **Placement:** on compact and medium windows (`< 840 dp`), the Glance header sits at the top of Home in the header zone, above the home column ([home-and-rail.md](home-and-rail.md) rule 3), sitting directly above the first favourite and left-aligned with the rows ([home-and-rail.md](home-and-rail.md) rules 3 and 6), whichever the thumb side. On expanded windows (`>= 840 dp`), it sits at the top of the supporting pane opposite Favourites and the Rail (`PLAN.md` §4).
 2. **Typography and contrast:** the clock uses Material 3's emphasised display/headline typography roles, which are reserved exclusively for the Glance header (`PLAN.md` §4). Text and icons use `onWallpaper` and `onWallpaperVariant`, backed by an adaptive contrast scrim whenever wallpaper luminance contrast falls below 4.5:1 (or a fixed scrim when the wallpaper reports no colour hints).
 3. **Three lines at rest:**
    - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. Updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.

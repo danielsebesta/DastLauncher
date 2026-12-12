@@ -2,10 +2,14 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -15,6 +19,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -67,9 +72,13 @@ class HomeScreenTest {
         if (event !is HomeEvent.TouchEnded && event !is HomeEvent.ColumnAtRestChanged) events += event
     }
 
-    private fun show(state: HomeUiState) {
-        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record) } }
+    private fun show(state: HomeUiState, header: @Composable () -> Unit = {}) {
+        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record, header = header) } }
     }
+
+    private fun headingNodes(section: String) = compose
+        .onAllNodesWithContentDescription(string(R.string.home_section_heading, section))
+        .fetchSemanticsNodes()
 
     private fun rail() = compose.onNodeWithContentDescription(string(R.string.home_rail_name))
 
@@ -89,8 +98,8 @@ class HomeScreenTest {
 
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    /** One third of the 2160 px window, the column's top line. */
-    private val topLine = 720f
+    /** 45 % of the 2160 px window, the column's top line. */
+    private val topLine = 972f
 
     @Test
     fun theRailIsASliderOverTheHomeEntryAndEverySection() {
@@ -108,7 +117,7 @@ class HomeScreenTest {
         val description = rail().fetchSemanticsNode().config[SemanticsProperties.StateDescription]
         val expected = string(
             R.string.home_rail_state,
-            string(R.string.home_rail_home),
+            string(R.string.home_rail_favourites),
             1,
             PreviewData.sections.size + 1,
         )
@@ -186,13 +195,65 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theFirstFavouriteSitsOnTheTopLineAndTheListFollowsTheLastOneAfterAGap() {
+    fun theFirstFavouriteSitsOnTheTopLineAtRest() {
         show(ready())
-        val lastFavouriteBottom = compose.onNodeWithText("Music").fetchSemanticsNode().boundsInRoot.bottom
-        val gap = 24f * 3f
 
         assertEquals(topLine, rowTop("Phone"), 1f)
-        assertTrue(headingTop("A") >= lastFavouriteBottom + gap - 1f)
+    }
+
+    @Test
+    fun theListIsBelowTheBottomEdgeAtRestSoNothingPeeksUnderTheFavourites() {
+        show(ready())
+        val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+
+        assertTrue(headingNodes("A").all { it.boundsInRoot.top >= windowHeight })
+        assertTrue(
+            compose.onAllNodesWithText("Alarm").fetchSemanticsNodes().all {
+                it.boundsInRoot.top >= windowHeight
+            },
+        )
+    }
+
+    @Test
+    fun withFewFavouritesTheListIsStillBelowTheBottomEdgeAtRest() {
+        show(ready().copy(favourites = PreviewData.favourites.take(2)))
+        val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
+
+        assertTrue(headingNodes("A").all { it.boundsInRoot.top >= windowHeight })
+    }
+
+    @Test
+    fun rowsAreLeftAlignedWithTheSameStartMarginForBothThumbSides() {
+        show(ready(ThumbSide.Right))
+        assertEquals(24f * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
+    }
+
+    @Test
+    fun withTheRailOnTheLeftRowsStartAfterTheStripAndStayLeftAligned() {
+        show(ready(ThumbSide.Left))
+
+        assertEquals((48f + 8f) * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
+    }
+
+    @Test
+    fun theHeaderSitsDirectlyAboveTheFirstFavouriteAlignedWithTheRows() {
+        show(ready(), header = { Text("Header", Modifier.testTag("header")) })
+        val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
+
+        assertEquals(topLine - 8f * 3f, header.bottom, 2f)
+        // The glance header pads its lines by 8 dp itself, which brings its text to the rows' edge.
+        assertEquals((24f - 8f) * 3f, header.left, 1f)
+    }
+
+    @Test
+    fun theHeaderAndTheFavouritesGoAwayWhileTheScrubbedSectionShows() {
+        show(ready(), header = { Text("Header", Modifier.testTag("header")) })
+
+        setRailProgress(3f)
+
+        assertTrue(compose.onAllNodesWithText("Phone").fetchSemanticsNodes().isEmpty() || rowTop("Phone") < 0f)
+        assertTrue(compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot.bottom <= 0f)
+        assertEquals(topLine, headingTop("C"), 1f)
     }
 
     @Test
@@ -223,6 +284,7 @@ class HomeScreenTest {
     @Test
     fun sectionHeadingsAreHeadings() {
         show(ready())
+        setRailProgress(3f)
 
         val headings = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
             .fetchSemanticsNodes()

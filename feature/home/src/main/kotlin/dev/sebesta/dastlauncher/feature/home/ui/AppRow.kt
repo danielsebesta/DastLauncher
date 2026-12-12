@@ -54,8 +54,8 @@ import kotlinx.coroutines.CoroutineScope
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
 /**
- * One app, as a favourite or in the list. The tap target is the whole width of the row; the row is aligned toward
- * the thumb side by physical edge (home and rail spec rule 6).
+ * One app, as a favourite or in the list: the icon at the left, the label right of it. The tap target is the whole
+ * width of the row; the row is left-aligned whichever the thumb side is (home and rail spec rule 6).
  */
 @Composable
 internal fun AppRow(
@@ -67,7 +67,6 @@ internal fun AppRow(
 ) {
     val id = rowId(app.id)
     val bounds = environment.bounds
-    val onThumbRight = environment.thumbSide == ThumbSide.Right
     val optionsLabel = stringResource(R.string.home_app_action_options)
     val states = rememberAppRowStates(app)
     val notifications = environment.notifications.of(app.id)
@@ -104,14 +103,12 @@ internal fun AppRow(
                 )
             }
             .padding(vertical = HomeTokens.RowVerticalPadding),
-        horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
+        horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (!onThumbRight) RowIcon(app, states.showsWorkBadge)
-        if (onThumbRight) NotificationBadge(notifications)
-        AppRowText(app.label, states.tags, onThumbRight, preview, Modifier.weight(1f, fill = false))
-        if (!onThumbRight) NotificationBadge(notifications)
-        if (onThumbRight) RowIcon(app, states.showsWorkBadge)
+        RowIcon(app, states.showsWorkBadge)
+        AppRowText(app.label, states.tags, preview, Modifier.weight(1f, fill = false))
+        NotificationBadge(notifications)
     }
 }
 
@@ -125,25 +122,24 @@ private fun NotificationBadge(notifications: AppNotifications?) {
 private fun AppRowText(
     label: String,
     tags: List<String>,
-    onThumbRight: Boolean,
     preview: RowNotificationPreview?,
     modifier: Modifier = Modifier,
 ) {
-    val edge = if (onThumbRight) Alignment.End else Alignment.Start
-    Column(modifier.padding(horizontal = HomeTokens.RowHorizontalPadding), horizontalAlignment = edge) {
+    Column(modifier.padding(start = HomeTokens.IconLabelGap), horizontalAlignment = Alignment.Start) {
         Text(
             text = label,
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.bodyLarge.copy(
+                fontSize = HomeTokens.RowLabelSize,
+                lineHeight = HomeTokens.RowLabelLineHeight,
+            ),
             color = onWallpaper(),
-            textAlign = if (onThumbRight) TextAlign.Right else TextAlign.Left,
+            textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
         )
         if (tags.isNotEmpty()) {
             CompositionLocalProvider(LocalContentColor provides onWallpaperVariant()) {
-                FlowRow(
-                    horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
-                ) {
+                FlowRow(horizontalArrangement = Arrangement.Absolute.Left) {
                     // The row's state description speaks the tags, so the tags themselves stay silent.
                     tags.forEach { tag ->
                         StatusTag(tag, Modifier.clearAndSetSemantics {}.padding(end = HomeTokens.TagGap))

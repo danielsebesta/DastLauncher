@@ -19,7 +19,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /**
  * The first row of the private space at the end of the list: its name and the Lock or Unlock button (app index spec
@@ -30,18 +29,16 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 @Composable
 internal fun PrivateSpaceHeader(
     isLocked: Boolean,
-    thumbSide: ThumbSide,
     alpha: () -> Float,
     onLockChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val onThumbRight = thumbSide == ThumbSide.Right
     val title: @Composable () -> Unit = {
         Text(
             text = stringResource(R.string.home_private_title),
             style = MaterialTheme.typography.titleLarge,
             color = onWallpaper(),
-            textAlign = if (onThumbRight) TextAlign.Right else TextAlign.Left,
+            textAlign = TextAlign.Start,
             modifier = Modifier.semantics { heading() },
         )
     }
@@ -55,17 +52,12 @@ internal fun PrivateSpaceHeader(
             .fillMaxWidth()
             .heightIn(min = HomeTokens.RowMinHeight)
             .graphicsLayer { this.alpha = alpha() }
-            .padding(horizontal = HomeTokens.RowHorizontalPadding, vertical = HomeTokens.RowVerticalPadding),
-        horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
+            .padding(vertical = HomeTokens.RowVerticalPadding),
+        horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (onThumbRight) {
-            button()
-            title()
-        } else {
-            title()
-            button()
-        }
+        title()
+        button()
     }
 }
 
@@ -73,7 +65,7 @@ internal fun PrivateSpaceHeader(
 @Composable
 private fun PrivateSpaceHeaderLockedPreview() {
     DastLauncherTheme {
-        PrivateSpaceHeader(isLocked = true, ThumbSide.Right, alpha = { 1f }, onLockChange = {})
+        PrivateSpaceHeader(isLocked = true, alpha = { 1f }, onLockChange = {})
     }
 }
 
@@ -81,6 +73,6 @@ private fun PrivateSpaceHeaderLockedPreview() {
 @Composable
 private fun PrivateSpaceHeaderUnlockedPreview() {
     DastLauncherTheme {
-        PrivateSpaceHeader(isLocked = false, ThumbSide.Left, alpha = { 1f }, onLockChange = {})
+        PrivateSpaceHeader(isLocked = false, alpha = { 1f }, onLockChange = {})
     }
 }

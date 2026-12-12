@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 
 private const val PREVIEW_WIDTH_DP = 360
 private const val PREVIEW_HEIGHT_DP = 640
+private const val PREVIEW_RAIL_TOP_DP = 288
 
 /** What a rail or bubble preview needs: sample entries on a phone-sized layout and a controller at rest. */
 internal class RailPreviewState(
@@ -35,7 +36,7 @@ internal fun rememberRailPreviewState(
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = PREVIEW_WIDTH_DP.dp.toPx(),
-                usableHeight = PREVIEW_HEIGHT_DP.dp.toPx(),
+                railTop = PREVIEW_RAIL_TOP_DP.dp.toPx(),
                 columnBottom = PREVIEW_HEIGHT_DP.dp.toPx() - HomeTokens.RailBottomMargin.toPx(),
                 entryCount = entries.size,
                 stripWidth = HomePreferences().stripWidthDp.dp.toPx(),

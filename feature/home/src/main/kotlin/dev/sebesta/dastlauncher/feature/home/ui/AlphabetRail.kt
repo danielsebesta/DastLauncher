@@ -15,9 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -49,7 +46,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailWave
-import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -72,16 +68,11 @@ internal fun AlphabetRail(
 ) {
     val density = LocalDensity.current
     val glyphs = rememberGlyphs(entries)
-    val color = onWallpaper()
-    val waveReach = rememberWaveReach()
+    val paint = rememberRailPaint()
     val railName = stringResource(R.string.home_rail_name)
     val state = railState(entries, committedEntry)
     val actions = railActions(entries.lastIndex, committedEntry, onJump)
     val strip = layout.strip
-    val glyphInset = with(density) { HomeTokens.GlyphEdgeInset.toPx() }
-    val homeGlyphSize = with(density) { HomeTokens.HomeGlyphSize.toPx() }
-    val dotRadius = with(density) { HomeTokens.DotRadius.toPx() }
-    val thinPitch = with(density) { HomeTokens.ThinningPitch.toPx() }
     val layoutDirection = LocalLayoutDirection.current
     val systemGestureLeft = WindowInsets.systemGestures.getLeft(density, layoutDirection)
     val systemGestureRight = WindowInsets.systemGestures.getRight(density, layoutDirection)
@@ -112,21 +103,7 @@ internal fun AlphabetRail(
                 event.type == KeyEventType.KeyDown && keyJump(event.key, entries.lastIndex, committedEntry, onJump)
             }
             .focusable()
-            .drawBehind {
-                drawRail(
-                    entries = entries,
-                    glyphs = glyphs,
-                    layout = layout,
-                    controller = controller,
-                    committedEntry = committedEntry,
-                    color = color,
-                    waveReach = waveReach,
-                    glyphInset = glyphInset,
-                    homeGlyphSize = homeGlyphSize,
-                    dotRadius = dotRadius,
-                    thinned = layout.geometry.pitch < thinPitch,
-                )
-            },
+            .drawBehind { drawRail(entries, glyphs, layout, controller, committedEntry, paint) },
     )
 }
 
@@ -139,7 +116,7 @@ private class Glyphs(
 private fun rememberGlyphs(entries: List<RailEntry>): Glyphs {
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
-    val style = MaterialTheme.typography.labelMedium
+    val style = MaterialTheme.typography.labelLarge.copy(fontSize = HomeTokens.GlyphFontSize)
     // The rail is not text to be read at length: the bubble and the accessibility state carry the full font scale.
     val cappedDensity = remember(density) {
         Density(density.density, min(density.fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE))
@@ -153,20 +130,6 @@ private fun rememberGlyphs(entries: List<RailEntry>): Glyphs {
     }
 }
 
-@Composable
-private fun rememberWaveReach(): WaveReach {
-    val density = LocalDensity.current
-    return remember(density) {
-        with(density) {
-            WaveReach(
-                base = HomeTokens.WaveBase.toPx(),
-                deadZone = HomeTokens.WaveDeadZone.toPx(),
-                cap = HomeTokens.WaveCap.toPx(),
-            )
-        }
-    }
-}
-
 private class RailSemanticsState(val description: String)
 
 @Composable
@@ -177,7 +140,7 @@ private fun railState(entries: List<RailEntry>, committedEntry: Int): RailSemant
 
 @Composable
 internal fun entryName(entry: RailEntry): String = when (entry.kind) {
-    RailEntryKind.Home -> stringResource(R.string.home_rail_home)
+    RailEntryKind.Favourites -> stringResource(R.string.home_rail_favourites)
     RailEntryKind.Symbols -> stringResource(R.string.home_rail_symbols)
     RailEntryKind.Section -> entry.label
 }
@@ -233,67 +196,56 @@ private fun DrawScope.drawRail(
     layout: RailLayout,
     controller: RailController,
     committedEntry: Int,
-    color: Color,
-    waveReach: WaveReach,
-    glyphInset: Float,
-    homeGlyphSize: Float,
-    dotRadius: Float,
-    thinned: Boolean,
+    paint: RailPaint,
 ) {
     val geometry = layout.geometry
     val strength = controller.strength.value
     val active = strength > 0f
     val highlighted = if (active) controller.selectedEntry.intValue else committedEntry
-    val waveOn = !controller.reducedMotion
+    val waveOn = !controller.reducedMotion && active
     val finger = controller.fingerY.floatValue - layout.strip.top
-    val reach = waveReach.at(controller.edgeDistance.floatValue)
-    val inward = layout.thumbSide.inwardSign
-    val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - glyphInset else glyphInset
+    val reach = paint.waveReach.at(controller.edgeDistance.floatValue)
+    val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 
     entries.forEachIndexed { index, entry ->
         val centerY = geometry.centerY(index) - layout.strip.top
-        val weight = if (waveOn && active) RailWave.weight(centerY - finger, geometry.pitch) * strength else 0f
-        val centerX = baseX + inward * reach * weight
+        val distance = centerY - finger
+        val weight = if (waveOn) RailWave.weight(distance, geometry.pitch) * strength else 0f
+        val shift = if (waveOn) RailWave.offset(distance, geometry.pitch, reach, strength) else 0f
         val isHighlighted = index == highlighted
         val alpha = when {
             isHighlighted -> 1f
-            waveOn -> RailWave.opacity(weight)
-            else -> RailWave.REST_OPACITY
+            controller.reducedMotion -> RailWave.REST_OPACITY
+            else -> RailWave.opacity(weight)
         }
-        when {
-            entry.kind == RailEntryKind.Home -> drawHomeGlyph(Offset(centerX, centerY), homeGlyphSize, color, alpha)
-
-            thinned && index % 2 == 1 && !isHighlighted ->
-                drawCircle(color, dotRadius, Offset(centerX, centerY), alpha)
-
-            else -> {
+        val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
+        val thinned = geometry.pitch < paint.thinPitch && index % 2 == 1
+        drawEntry(entry, center, alpha, isHighlighted, paint) {
+            if (thinned && !isHighlighted) {
+                drawCircle(paint.color, paint.dotRadius, center, alpha)
+            } else {
                 val text = if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
-                val topLeft = Offset(centerX - text.size.width / 2f, centerY - text.size.height / 2f)
-                drawText(text, color = color, topLeft = topLeft, alpha = alpha)
+                val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
+                drawText(text, color = paint.color, topLeft = topLeft, alpha = alpha)
             }
         }
     }
 }
 
-internal fun DrawScope.drawHomeGlyph(center: Offset, size: Float, color: Color, alpha: Float) {
-    val half = size / 2f
-    val roof = Path().apply {
-        moveTo(center.x - half, center.y - half * HOUSE_ROOF_SHARE)
-        lineTo(center.x, center.y - half)
-        lineTo(center.x + half, center.y - half * HOUSE_ROOF_SHARE)
-        close()
+private fun DrawScope.drawEntry(
+    entry: RailEntry,
+    center: Offset,
+    alpha: Float,
+    highlighted: Boolean,
+    paint: RailPaint,
+    drawLetter: DrawScope.() -> Unit,
+) {
+    when (entry.kind) {
+        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, paint.color, alpha, highlighted)
+        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, paint.color, alpha, highlighted)
+        RailEntryKind.Section -> drawLetter()
     }
-    drawPath(roof, color, alpha)
-    drawRect(
-        color = color,
-        topLeft = Offset(center.x - half * HOUSE_BODY_SHARE, center.y - half * HOUSE_ROOF_SHARE),
-        size = Size(half * 2f * HOUSE_BODY_SHARE, half * (1f + HOUSE_ROOF_SHARE)),
-        alpha = alpha,
-    )
 }
-
-private const val HOUSE_ROOF_SHARE = 0.1f
-private const val HOUSE_BODY_SHARE = 0.7f
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

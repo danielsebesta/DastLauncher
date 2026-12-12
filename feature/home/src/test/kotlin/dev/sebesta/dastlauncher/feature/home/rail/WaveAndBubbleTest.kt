@@ -33,14 +33,30 @@ class WaveAndBubbleTest {
         assertEquals(56f, reach.at(10_000f), 0f)
     }
 
+    @Test
+    fun theOffsetPeaksAtTheFingerIsSymmetricCappedAndZeroWithoutAFinger() {
+        val pitch = 20f
+
+        assertEquals(40f, RailWave.offset(0f, pitch, reach = 40f, strength = 1f), 0f)
+        assertEquals(
+            RailWave.offset(30f, pitch, reach = 40f, strength = 1f),
+            RailWave.offset(-30f, pitch, reach = 40f, strength = 1f),
+            0f,
+        )
+        assertTrue(RailWave.offset(5 * pitch, pitch, reach = 56f, strength = 1f) < 0.01f * 56f)
+        assertEquals(0f, RailWave.offset(0f, pitch, reach = 40f, strength = 0f), 0f)
+        assertEquals(20f, RailWave.offset(0f, pitch, reach = 40f, strength = 0.5f), 0f)
+        assertTrue(RailWave.offset(0f, pitch, reach = reach.at(10_000f), strength = 1f) <= 56f)
+    }
+
     private fun layout(side: ThumbSide) = RailLayout.compute(
         windowWidth = 360f,
-        usableHeight = 700f,
+        railTop = 300f,
         columnBottom = 684f,
         entryCount = 27,
         stripWidth = 48f,
         minPitch = 14f,
-        maxPitch = 26f,
+        maxPitch = 40f,
         thumbSide = side,
     )
 

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlin.math.max
+import kotlin.math.min
 
 /** Where the rail and its touch strip are in the window, in pixels. */
 internal data class RailLayout(
@@ -17,12 +18,14 @@ internal data class RailLayout(
     fun inwardBeyondStrip(x: Float): Float = max(0f, edgeDistance(x) - strip.width)
 
     companion object {
-        /** The column is at most about this share of the usable height (home and rail spec rule 21). */
-        const val HEIGHT_SHARE = 0.62f
-
+        /**
+         * The rail spans from [railTop], the top of the favourites, to [columnBottom] in equal slots (home and rail
+         * spec rule 21). With few entries the slots stop at [maxPitch] and the rail hangs from [railTop]; with so many
+         * that [minPitch] applies it grows upward from [columnBottom].
+         */
         fun compute(
             windowWidth: Float,
-            usableHeight: Float,
+            railTop: Float,
             columnBottom: Float,
             entryCount: Int,
             stripWidth: Float,
@@ -31,11 +34,13 @@ internal data class RailLayout(
             thumbSide: ThumbSide,
         ): RailLayout {
             val count = max(entryCount, 1)
-            val pitch = (HEIGHT_SHARE * usableHeight / count).coerceIn(minPitch, maxPitch)
-            val top = columnBottom - pitch * count
+            val span = max(columnBottom - railTop, 0f)
+            val pitch = (span / count).coerceIn(minPitch, maxPitch)
+            val top = min(railTop, columnBottom - pitch * count)
             val geometry = RailGeometry(top, pitch, entryCount)
+            val bottom = top + pitch * count
             val left = if (thumbSide == ThumbSide.Right) windowWidth - stripWidth else 0f
-            val strip = PxRect(left, top - pitch / 2, left + stripWidth, columnBottom + pitch / 2)
+            val strip = PxRect(left, top - pitch / 2, left + stripWidth, bottom + pitch / 2)
             return RailLayout(windowWidth, geometry, strip, thumbSide)
         }
     }

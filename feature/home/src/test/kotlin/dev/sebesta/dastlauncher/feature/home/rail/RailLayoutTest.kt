@@ -6,36 +6,53 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RailLayoutTest {
-    private fun layout(count: Int, usableHeight: Float = 640f, side: ThumbSide = ThumbSide.Right) = RailLayout.compute(
+    private fun layout(
+        count: Int,
+        railTop: Float = 300f,
+        columnBottom: Float = 624f,
+        side: ThumbSide = ThumbSide.Right,
+    ) = RailLayout.compute(
         windowWidth = 360f,
-        usableHeight = usableHeight,
-        columnBottom = usableHeight - 16f,
+        railTop = railTop,
+        columnBottom = columnBottom,
         entryCount = count,
         stripWidth = 48f,
         minPitch = 14f,
-        maxPitch = 26f,
+        maxPitch = 40f,
         thumbSide = side,
     )
 
     @Test
     fun theSlotHeightStaysBetweenTheMinimumAndTheMaximumForAnyEntryCount() {
         (5..40).forEach { count ->
-            assertTrue(layout(count).geometry.pitch in 14f..26f)
+            assertTrue(layout(count).geometry.pitch in 14f..40f)
         }
     }
 
     @Test
-    fun aFewEntriesGetTheMaximumAndTheCzechAlphabetOnASmallScreenTheMinimum() {
-        assertEquals(26f, layout(12).geometry.pitch, 0f)
-        assertEquals(14f, layout(33).geometry.pitch, 0f)
+    fun aFewEntriesGetTheMaximumAndHangFromTheTopOfTheFavourites() {
+        val layout = layout(5)
+
+        assertEquals(40f, layout.geometry.pitch, 0f)
+        assertEquals(300f, layout.geometry.top, 0f)
     }
 
     @Test
-    fun theColumnEndsAtTheBottomMarginAndStaysBelowTheTopOfTheUsableArea() {
+    fun theRailSpansFromTheTopOfTheFavouritesToTheBottomMarginInEvenSlots() {
+        val layout = layout(12)
+
+        assertEquals(27f, layout.geometry.pitch, 0f)
+        assertEquals(300f, layout.geometry.top, 0.001f)
+        assertEquals(624f, layout.geometry.bottom, 0.001f)
+    }
+
+    @Test
+    fun theCzechAlphabetOnASmallWindowGetsTheMinimumAndGrowsUpwardFromTheBottom() {
         val layout = layout(33)
 
+        assertEquals(14f, layout.geometry.pitch, 0f)
         assertEquals(624f, layout.geometry.bottom, 0.001f)
-        assertTrue(layout.geometry.top > 0f)
+        assertTrue(layout.geometry.top < 300f)
     }
 
     @Test
@@ -50,8 +67,8 @@ class RailLayoutTest {
     fun theStripExtendsHalfASlotBeyondTheColumn() {
         val layout = layout(10)
 
-        assertEquals(layout.geometry.top - 13f, layout.strip.top, 0.001f)
-        assertEquals(layout.geometry.bottom + 13f, layout.strip.bottom, 0.001f)
+        assertEquals(layout.geometry.top - layout.geometry.pitch / 2, layout.strip.top, 0.001f)
+        assertEquals(layout.geometry.bottom + layout.geometry.pitch / 2, layout.strip.bottom, 0.001f)
     }
 
     @Test

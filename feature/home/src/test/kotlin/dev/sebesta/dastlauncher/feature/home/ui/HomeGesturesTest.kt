@@ -23,7 +23,7 @@ class HomeGesturesTest {
 
     private val layout = RailLayout.compute(
         windowWidth = 1080f,
-        usableHeight = 1800f,
+        railTop = 1500f,
         columnBottom = 1900f,
         entryCount = 5,
         stripWidth = 144f,

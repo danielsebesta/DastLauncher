@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailInput
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailState
 import dev.sebesta.dastlauncher.feature.home.rail.RailStateMachine
+import dev.sebesta.dastlauncher.feature.home.rail.TickGate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -43,6 +44,7 @@ internal class RailController(
     var motionSpec: AnimationSpec<Float> = spring()
 
     private var state: RailState = RailState.Idle
+    private val tickGate = TickGate()
 
     val selectedEntry = mutableIntStateOf(NO_ENTRY)
     val fingerY = mutableFloatStateOf(0f)
@@ -53,6 +55,7 @@ internal class RailController(
     val strength = Animatable(initialStrength)
 
     fun onDown(x: Float, y: Float) {
+        tickGate.reset()
         track(x, y)
         apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
         animateStrength(to = 1f)
@@ -65,11 +68,13 @@ internal class RailController(
 
     fun onUp() {
         apply(RailInput.Up)
+        tickGate.reset()
         animateStrength(to = 0f)
     }
 
     fun onCancel() {
         apply(RailInput.Cancel)
+        tickGate.reset()
         animateStrength(to = 0f)
     }
 
@@ -91,7 +96,7 @@ internal class RailController(
                 listener?.onSelected(effect.index)
             }
 
-            is RailEffect.Tick -> haptics.tick(effect.strength)
+            is RailEffect.Tick -> if (tickGate.accept(selectedEntry.intValue)) haptics.tick(effect.strength)
 
             is RailEffect.ChoosingChanged -> {
                 choosing.value = effect.choosing

@@ -85,7 +85,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 ### 2.8 Hand side
 
 41. The setting is "Thumb side" (Left, Right), default Right in every locale, in Settings > Home and on the welcome screen. [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 39 owns it. This section says what changes.
-42. **Mirrored with Left:** the rail and its touch strip; the side the favourites column is aligned to; the letter bubble; search results alignment; the action grid and placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4); widget placement; the glance header's alignment ([glance-header.md](glance-header.md) rule 1); and the meaning of "toward the thumb side" in every gesture ([gestures.md](gestures.md)).
+42. **Mirrored with Left:** the rail and its touch strip; the letter bubble; search results alignment; the action grid and placement of a sheet on wide windows ([app-popup.md](app-popup.md) rule 4); widget placement; the glance header's alignment ([glance-header.md](glance-header.md) rule 1); and the meaning of "toward the thumb side" in every gesture ([gestures.md](gestures.md)).
 43. **Not mirrored:** settings and onboarding; the system bars; the order of icon and label inside a row, which follows the language's layout direction; digits and times; the internals of hosted widgets.
 44. Thumb side is a physical edge. It does not flip with the layout direction. With a right-to-left language and Right selected, the rail is on the physical right and the text in each row runs right to left.
 45. The change is live: the sample pane and home move together. It needs no restart.
@@ -207,7 +207,7 @@ Checked against developer.android.com on 2026-12-12.
 12. A manifest test shows no `INTERNET` permission, and the font list has exactly two bundled files and the system font.
 13. The three clock styles are one line at font scale 2.0 on a 360 dp wide window; "Two weights" uses a heavier weight for the hour than for the minutes; the digits read left to right in an Arabic locale.
 14. Density measured on rows gives minimum heights of 48, 56 and 64 dp at font scale 1.0 and never under 48 dp; a row grows at font scale 2.0; search results, the rail and sheets are unchanged by the setting.
-15. With Left selected, the rail strip and letter bubble are on the physical left, the favourites align left, and "toward the thumb side" in a gesture test means leftward; with a right-to-left locale and Right selected, the rail is on the physical right.
+15. With Left selected, the rail strip and letter bubble are on the physical left, the favourites stay left-aligned (rows start after the strip), and "toward the thumb side" in a gesture test means leftward; with a right-to-left locale and Right selected, the rail is on the physical right.
 16. The icon picker opens from the edit sheet for a work entry, shows "Automatic", "App icon", "Pick an image" and one section per installed pack, and is absent for a Private Space entry. Choosing a drawable saves at once and Back in the edit sheet does not undo it; "Reset icon" returns the entry to Automatic.
 17. "Pick an image" with the fake picker copies the image to private storage, and a cancelled picker changes nothing; the manifest has no storage permission.
 18. Settings search for "amoled", "typeface", "clock face", "compact", "left-handed" and "custom colour" finds Black background, Font, Clock style, List density, Thumb side and Accent source.

@@ -13,5 +13,12 @@ internal object RailWave {
         return exp(-(distance * distance) / (2f * sigma * sigma))
     }
 
+    /**
+     * How far a glyph [distance] from the finger shifts inward, in pixels. [strength] is 0 with no finger down and 1
+     * with one, so the wave grows and settles with it.
+     */
+    fun offset(distance: Float, pitch: Float, reach: Float, strength: Float): Float =
+        reach * weight(distance, pitch) * strength.coerceIn(0f, 1f)
+
     fun opacity(weight: Float): Float = REST_OPACITY + (1f - REST_OPACITY) * weight
 }

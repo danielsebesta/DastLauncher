@@ -70,8 +70,8 @@ internal fun LetterBubble(
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
     ) {
         Box(contentAlignment = Alignment.Center) {
-            if (entry?.kind == RailEntryKind.Home) {
-                HomeGlyph(MaterialTheme.colorScheme.onPrimaryContainer)
+            if (entry?.kind == RailEntryKind.Favourites) {
+                StarGlyph(MaterialTheme.colorScheme.onPrimaryContainer)
             } else if (entry != null) {
                 Text(entry.label, style = MaterialTheme.typography.headlineMedium)
             }
@@ -80,9 +80,9 @@ internal fun LetterBubble(
 }
 
 @Composable
-internal fun HomeGlyph(color: Color, modifier: Modifier = Modifier) {
+internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
     Canvas(modifier.size(HomeTokens.BubbleGlyphSize)) {
-        drawHomeGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f)
+        drawStarGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f, filled = true)
     }
 }
 
@@ -99,6 +99,6 @@ private fun LetterBubblePreview() {
 
 @Preview
 @Composable
-private fun HomeGlyphPreview() {
-    DastLauncherTheme { HomeGlyph(MaterialTheme.colorScheme.onSurface) }
+private fun StarGlyphPreview() {
+    DastLauncherTheme { StarGlyph(MaterialTheme.colorScheme.onSurface) }
 }

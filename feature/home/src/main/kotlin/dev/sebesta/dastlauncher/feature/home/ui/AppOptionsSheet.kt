@@ -76,7 +76,7 @@ internal fun AppOptionsSheet(
                     NotificationAccessCard(
                         onAllow = { explanationShown = true },
                         onNotNow = { cardDismissed = true },
-                        modifier = Modifier.padding(horizontal = HomeTokens.RowHorizontalPadding),
+                        modifier = Modifier.padding(horizontal = HomeTokens.RowEndMargin),
                     )
                 }
             }
@@ -84,7 +84,7 @@ internal fun AppOptionsSheet(
                 text = options.app.label,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(
-                    horizontal = HomeTokens.RowHorizontalPadding,
+                    horizontal = HomeTokens.RowEndMargin,
                     vertical = HomeTokens.RowVerticalPadding,
                 ),
             )
@@ -108,7 +108,7 @@ private fun OptionItem(text: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .heightIn(min = HomeTokens.RowMinHeight)
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = HomeTokens.RowHorizontalPadding),
+            .padding(horizontal = HomeTokens.RowEndMargin),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(text = text, style = MaterialTheme.typography.bodyLarge)

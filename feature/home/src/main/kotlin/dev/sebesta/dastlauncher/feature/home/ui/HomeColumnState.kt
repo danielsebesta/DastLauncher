@@ -60,6 +60,17 @@ internal class HomeColumnState(
         listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
     }
 
+    /**
+     * How far the column is scrolled from rest, in pixels, for what moves with it, like the header. Once the first item
+     * has left the screen, everything above has gone too, and this is infinite.
+     */
+    val scrolledFromRest: Float
+        get() = if (listState.firstVisibleItemIndex == 0) {
+            listState.firstVisibleItemScrollOffset.toFloat()
+        } else {
+            Float.POSITIVE_INFINITY
+        }
+
     /** The rail entry the column shows now: the last one whose first item is at or above the top of the column. */
     val shownEntry: Int by derivedStateOf {
         val first = listState.firstVisibleItemIndex

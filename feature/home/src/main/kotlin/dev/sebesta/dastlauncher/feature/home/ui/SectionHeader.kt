@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,13 +16,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
-/** The letter above a section. Plain text, announced as a heading so heading navigation reads the list. */
+/** The letter above a section, left-aligned with the rows; announced as a heading so heading navigation works. */
 @Composable
 internal fun SectionHeader(
     key: String,
-    thumbSide: ThumbSide,
     alpha: () -> Float,
     modifier: Modifier = Modifier,
 ) {
@@ -36,12 +33,11 @@ internal fun SectionHeader(
         text = key,
         style = MaterialTheme.typography.titleMedium,
         color = onWallpaperVariant(),
-        textAlign = if (thumbSide == ThumbSide.Right) TextAlign.Right else TextAlign.Left,
+        textAlign = TextAlign.Start,
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = HomeTokens.RowMinHeight / 2)
             .graphicsLayer { this.alpha = alpha() }
-            .padding(horizontal = HomeTokens.RowHorizontalPadding)
             .semantics {
                 heading()
                 contentDescription = description
@@ -53,14 +49,14 @@ internal fun SectionHeader(
 @Composable
 private fun SectionHeaderPreview() {
     DastLauncherTheme {
-        SectionHeader(key = "C", thumbSide = ThumbSide.Right, alpha = { 1f })
+        SectionHeader(key = "C", alpha = { 1f })
     }
 }
 
 @Preview(widthDp = 360)
 @Composable
-private fun SectionHeaderSymbolsLeftPreview() {
+private fun SectionHeaderSymbolsPreview() {
     DastLauncherTheme {
-        SectionHeader(key = AppSection.OTHER, thumbSide = ThumbSide.Left, alpha = { 1f })
+        SectionHeader(key = AppSection.OTHER, alpha = { 1f })
     }
 }

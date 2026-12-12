@@ -21,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /**
  * The "Work apps" row after the "#" section: on while work apps run, off while they are paused (app index spec rules
@@ -32,12 +31,10 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 @Composable
 internal fun WorkAppsRow(
     workApps: WorkApps,
-    thumbSide: ThumbSide,
     alpha: () -> Float,
     onPausedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val onThumbRight = thumbSide == ThumbSide.Right
     val running = !workApps.isPaused
     Row(
         modifier = modifier
@@ -50,23 +47,22 @@ internal fun WorkAppsRow(
                 role = Role.Switch,
                 onValueChange = { onPausedChange(!it) },
             )
-            .padding(horizontal = HomeTokens.RowHorizontalPadding, vertical = HomeTokens.RowVerticalPadding),
-        horizontalArrangement = if (onThumbRight) Arrangement.Absolute.Right else Arrangement.Absolute.Left,
+            .padding(vertical = HomeTokens.RowVerticalPadding),
+        horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val switch: @Composable () -> Unit = {
             Switch(checked = running, onCheckedChange = null, enabled = workApps.canPause)
         }
-        if (!onThumbRight) switch()
-        WorkAppsText(workApps.canPause, onThumbRight, Modifier.weight(1f, fill = false))
-        if (onThumbRight) switch()
+        switch()
+        WorkAppsText(workApps.canPause, Modifier.weight(1f, fill = false).padding(start = HomeTokens.IconLabelGap))
     }
 }
 
 @Composable
-private fun WorkAppsText(canPause: Boolean, onThumbRight: Boolean, modifier: Modifier = Modifier) {
-    val textAlign = if (onThumbRight) TextAlign.Right else TextAlign.Left
-    Column(modifier, horizontalAlignment = if (onThumbRight) Alignment.End else Alignment.Start) {
+private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
+    val textAlign = TextAlign.Start
+    Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(
             text = stringResource(R.string.home_work_apps_title),
             style = MaterialTheme.typography.titleLarge,
@@ -88,7 +84,7 @@ private fun WorkAppsText(canPause: Boolean, onThumbRight: Boolean, modifier: Mod
 @Composable
 private fun WorkAppsRowPreview() {
     DastLauncherTheme {
-        WorkAppsRow(WorkApps(isPaused = false, canPause = true), ThumbSide.Right, alpha = { 1f }, onPausedChange = {})
+        WorkAppsRow(WorkApps(isPaused = false, canPause = true), alpha = { 1f }, onPausedChange = {})
     }
 }
 
@@ -96,6 +92,6 @@ private fun WorkAppsRowPreview() {
 @Composable
 private fun WorkAppsRowNeedsHomeAppPreview() {
     DastLauncherTheme {
-        WorkAppsRow(WorkApps(isPaused = true, canPause = false), ThumbSide.Left, alpha = { 1f }, onPausedChange = {})
+        WorkAppsRow(WorkApps(isPaused = true, canPause = false), alpha = { 1f }, onPausedChange = {})
     }
 }

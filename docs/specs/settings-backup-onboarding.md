@@ -88,7 +88,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Thumb side, language, reset
 
-39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors every home surface: rail, favourites alignment, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live and is also offered on the welcome screen.
+39. Thumb side is a physical edge, Right by default in every locale, because handedness does not change with script direction. Left mirrors the rail and what hangs on it (the favourites and the list stay left-aligned, after the strip): rail, letter bubble, search results, App sheet actions, Row popup placement and widget placement. It changes live and is also offered on the welcome screen.
 40. Appearance > Language opens the system's per-app language page on Android 13+, offering English and Czech. On Android 10–12 the row is disabled and says DastLauncher follows the system language.
 41. Backup and reset > "Reset all settings" restores every default in section 4. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay; the confirmation dialog says so. A snackbar offers Undo for the rest of the session.
 42. Each section's overflow menu offers "Reset this section", with the same Undo.

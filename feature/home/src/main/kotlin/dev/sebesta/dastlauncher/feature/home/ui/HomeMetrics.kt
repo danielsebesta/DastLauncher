@@ -14,17 +14,22 @@ import kotlin.math.max
 /**
  * The window measurements the column and the rail share, in pixels.
  *
- * @property topLine where the column starts, in window coordinates: one third of the usable height below the status
- *   bar, or the header's bottom edge when that is lower (spec rule 3).
+ * @property topLine where the favourites start, in window coordinates: 45 % of the usable height below the status bar,
+ *   or lower when the header does not fit above it (spec rule 3).
  */
 internal class HomeMetrics(
     val layout: RailLayout,
+    val windowHeight: Float,
     val usableHeight: Float,
     val topInset: Float,
     val bottomInset: Float,
     val topLine: Float,
+    val searchClearance: Float,
 ) {
-    val columnHeight: Float get() = (topInset + usableHeight - topLine).coerceAtLeast(0f)
+    /** Where the scrolling column's top edge is: under the status bar and the search button's row. */
+    val columnStart: Float get() = topInset + searchClearance
+
+    val columnHeight: Float get() = (windowHeight - topLine).coerceAtLeast(0f)
 }
 
 @Composable
@@ -45,10 +50,19 @@ internal fun rememberHomeMetrics(
     val thumbSide = preferences.thumbSide
     return remember(width, height, topInset, bottomInset, entryCount, stripWidth, thumbSide, headerHeight, density) {
         val usableHeight = (height - topInset - bottomInset).coerceAtLeast(0f)
+        val topLine = with(density) {
+            ColumnLines.topLine(
+                topInset = topInset,
+                usableHeight = usableHeight,
+                headerHeight = headerHeight.toFloat(),
+                headerGap = HomeTokens.HeaderGap.toPx(),
+                share = HomeTokens.TOP_LINE_SHARE,
+            )
+        }
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = width,
-                usableHeight = usableHeight,
+                railTop = topLine,
                 columnBottom = height - bottomInset - HomeTokens.RailBottomMargin.toPx(),
                 entryCount = entryCount,
                 stripWidth = stripWidth,
@@ -57,7 +71,7 @@ internal fun rememberHomeMetrics(
                 thumbSide = thumbSide,
             )
         }
-        val topLine = topInset + max(usableHeight * HomeTokens.TOP_LINE_SHARE, headerHeight.toFloat())
-        HomeMetrics(layout, usableHeight, topInset, bottomInset, topLine)
+        val searchClearance = with(density) { HomeTokens.SearchClearance.toPx() }
+        HomeMetrics(layout, height, usableHeight, topInset, bottomInset, topLine, searchClearance)
     }
 }

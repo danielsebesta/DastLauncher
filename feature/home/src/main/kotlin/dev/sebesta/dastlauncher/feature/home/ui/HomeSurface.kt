@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -14,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -70,7 +72,7 @@ internal fun HomeSurface(
             ),
     ) {
         ColumnPane(scene, environment, onEvent)
-        HeaderZone(header, onHeaderHeight)
+        HeaderZone(scene, header, onHeaderHeight)
         SearchButtonPane(thumbSide, onEvent)
         if (scene.state.optionsFor == null) RailPane(scene)
     }
@@ -93,25 +95,34 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
         )
     }
-    // The column starts a fade's height above the top line, so what scrolls past the line fades out; with reduced
-    // motion it is a plain clip at the line.
+    // The column spans the window under the search button's row; what scrolls up to its top edge fades out, and with
+    // reduced motion it is a plain clip there.
     val fade = if (column.reducedMotion) 0.dp else HomeTokens.TopFade
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15).
     val spare = with(density) { metrics.columnHeight.toDp() }
+    val listGap = with(density) {
+        ColumnLines.listGap(
+            minimum = HomeTokens.ListGap.toPx(),
+            windowHeight = metrics.windowHeight,
+            topLine = metrics.topLine,
+            favouriteCount = state.favourites.size,
+            rowPitch = HomeTokens.RowMinHeight.toPx(),
+        ).toDp()
+    }
     HomeColumn(
-        content = ColumnContent(state.favourites, state.sections, profileRows, notHomeCard(state, onEvent)),
+        content = ColumnContent(state.favourites, state.sections, profileRows, notHomeCard(state, onEvent), listGap),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,
         environment = environment,
         contentPadding = railPadding(
             thumbSide = state.preferences.thumbSide,
             stripWidth = state.preferences.stripWidthDp.dp,
-            top = fade,
+            top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
             bottom = with(density) { metrics.bottomInset.toDp() } + spare,
         ),
         userScrollEnabled = !column.masked,
         modifier = Modifier
-            .padding(top = with(density) { metrics.topLine.toDp() } - fade)
+            .padding(top = with(density) { metrics.columnStart.toDp() })
             .then(if (fade > 0.dp) Modifier.fadeUnderTopLine(with(density) { fade.toPx() }) else Modifier)
             .semantics {
                 customActions = listOf(
@@ -145,14 +156,33 @@ private fun notHomeCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit):
         null
     }
 
-/** The glance header's place. It never scrolls, and the column starts below it (spec rules 1 and 3). */
+/**
+ * The glance header's place: directly above the first favourite and left-aligned with the rows, with bare wallpaper
+ * above it. It moves up and fades out with the first favourites when the column scrolls (spec rule 3).
+ */
 @Composable
-private fun BoxScope.HeaderZone(header: @Composable () -> Unit, onHeight: (Int) -> Unit) {
+private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit, onHeight: (Int) -> Unit) {
+    val density = LocalDensity.current
+    val preferences = scene.state.preferences
+    val metrics = scene.metrics
+    val fadeDistance = with(density) { HomeTokens.RowMinHeight.toPx() }
+    val gap = with(density) { HomeTokens.HeaderGap.toPx() }
     Box(
         Modifier
             .align(Alignment.TopStart)
             .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+            .height(with(density) { (metrics.topLine - gap).toDp() })
+            .padding(
+                // The header pads its own lines by this much, so its text lands on the rows' left edge.
+                start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp) - Spacing.Small,
+                end = if (preferences.thumbSide == ThumbSide.Right) preferences.stripWidthDp.dp else 0.dp,
+            )
+            .graphicsLayer {
+                val scrolled = scene.column.scrolledFromRest
+                translationY = -scrolled.coerceAtMost(metrics.topLine)
+                alpha = (1f - scrolled / fadeDistance).coerceIn(0f, 1f)
+            },
+        contentAlignment = Alignment.BottomStart,
     ) {
         // The search button keeps the top corner until it moves into the header's date line (glance spec 2.1 rule 3),
         // so the header starts under it. The measured height includes that gap, so the column never starts under it.

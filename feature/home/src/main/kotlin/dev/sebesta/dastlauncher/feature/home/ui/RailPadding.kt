@@ -4,6 +4,16 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import kotlin.math.max
+
+/**
+ * Where rows, headers and the glance header start, from the left edge: the same 24 dp margin for both thumb sides,
+ * pushed past the strip when the rail is on the left (home and rail spec rule 6).
+ */
+internal fun contentStart(thumbSide: ThumbSide, stripWidth: Dp): Dp = when (thumbSide) {
+    ThumbSide.Right -> HomeTokens.RowStartMargin
+    ThumbSide.Left -> max(HomeTokens.RowStartMargin.value, (stripWidth + HomeTokens.StripGap).value).dp
+}
 
 /** Keeps rows out from under the rail strip, by physical edge (home and rail spec rule 6). */
 internal fun railPadding(
@@ -11,9 +21,9 @@ internal fun railPadding(
     stripWidth: Dp,
     top: Dp = 0.dp,
     bottom: Dp = 0.dp,
-    margin: Dp = HomeTokens.RowHorizontalPadding,
-): PaddingValues = if (thumbSide == ThumbSide.Right) {
-    PaddingValues.Absolute(left = margin, top = top, right = stripWidth, bottom = bottom)
-} else {
-    PaddingValues.Absolute(left = stripWidth, top = top, right = margin, bottom = bottom)
-}
+): PaddingValues = PaddingValues.Absolute(
+    left = contentStart(thumbSide, stripWidth),
+    top = top,
+    right = if (thumbSide == ThumbSide.Right) stripWidth else HomeTokens.RowEndMargin,
+    bottom = bottom,
+)

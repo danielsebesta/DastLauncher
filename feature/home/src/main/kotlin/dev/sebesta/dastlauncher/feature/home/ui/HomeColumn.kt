@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -37,12 +38,15 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  * What the column shows besides the favourites and the sections.
  *
  * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
+ * @property listGap the space between the last favourite and the first section, which keeps the list below the
+ *   bottom edge at rest (spec rule 13).
  */
 internal class ColumnContent(
     val favourites: List<AppEntry>,
     val sections: List<AppSection>,
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
+    val listGap: Dp = HomeTokens.ListGap,
 )
 
 /**
@@ -87,7 +91,7 @@ internal fun HomeColumn(
             item(key = "card") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() } }
         }
         favouriteItems(content.favourites, environment, mask)
-        item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
+        item(key = "list-gap") { Spacer(Modifier.height(content.listGap)) }
         sectionItems(content.sections, environment, mask)
         profileItems(content.profileRows, environment, alpha = { mask.alphaOf(rowEntry = LAST_ENTRY) })
     }
@@ -98,7 +102,7 @@ private const val LAST_ENTRY = Int.MAX_VALUE
 private fun LazyListScope.favouriteItems(favourites: List<AppEntry>, environment: RowEnvironment, mask: ColumnMask) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
-        item(key = "no-favourites") { NoFavouritesLine(environment.thumbSide, alpha) }
+        item(key = "no-favourites") { NoFavouritesLine(alpha) }
     } else {
         items(favourites, key = { "favourite:${rowId(it.id)}" }) { app ->
             AppRow(app, RowLayer.Favourites, environment, alpha)
@@ -110,7 +114,7 @@ private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: 
     sections.forEachIndexed { index, section ->
         val alpha = { mask.alphaOf(rowEntry = index + 1) }
         item(key = "section:${section.label}") {
-            SectionHeader(section.label, environment.thumbSide, alpha)
+            SectionHeader(section.label, alpha)
         }
         items(section.entries, key = { "row:${rowId(it.id)}" }) { app ->
             AppRow(app, RowLayer.AppList, environment, alpha)
@@ -121,12 +125,12 @@ private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: 
 private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnvironment, alpha: () -> Float) {
     rows.workApps?.let { workApps ->
         item(key = "work-apps") {
-            WorkAppsRow(workApps, environment.thumbSide, alpha, rows.onWorkPausedChange)
+            WorkAppsRow(workApps, alpha, rows.onWorkPausedChange)
         }
     }
     rows.privateSpace?.let { space ->
         item(key = "private-space") {
-            PrivateSpaceHeader(space.isLocked, environment.thumbSide, alpha, rows.onPrivateLockChange)
+            PrivateSpaceHeader(space.isLocked, alpha, rows.onPrivateLockChange)
         }
         items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
             AppRow(app, RowLayer.AppList, environment, alpha)
@@ -135,16 +139,16 @@ private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnviro
 }
 
 @Composable
-private fun NoFavouritesLine(thumbSide: ThumbSide, alpha: () -> Float) {
+private fun NoFavouritesLine(alpha: () -> Float) {
     Text(
         text = stringResource(R.string.home_empty_favourites),
         style = MaterialTheme.typography.bodyLarge,
         color = onWallpaperVariant(),
-        textAlign = if (thumbSide == ThumbSide.Right) TextAlign.Right else TextAlign.Left,
+        textAlign = TextAlign.Start,
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { this.alpha = alpha() }
-            .padding(horizontal = HomeTokens.RowHorizontalPadding, vertical = HomeTokens.RowVerticalPadding),
+            .padding(vertical = HomeTokens.RowVerticalPadding),
     )
 }
 

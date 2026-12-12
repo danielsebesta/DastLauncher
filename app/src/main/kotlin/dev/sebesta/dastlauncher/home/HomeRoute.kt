@@ -19,13 +19,13 @@ fun HomeRoute(modifier: Modifier = Modifier, icons: IconsViewModel = hiltViewMod
         HomeWithSearch(
             home = { onOpenSearch, covered, homeModifier ->
                 FeatureHomeRoute(
-                    onOpenSearch = onOpenSearch,
+                    onOpenSearch = { onOpenSearch("") },
                     modifier = homeModifier,
                     covered = covered,
                     header = { GlanceRoute() },
                 )
             },
-            search = { onClose -> SearchRoute(onClose = onClose) },
+            search = { initialText, onClose -> SearchRoute(onClose = onClose, initialText = initialText) },
             modifier = modifier,
         )
     }

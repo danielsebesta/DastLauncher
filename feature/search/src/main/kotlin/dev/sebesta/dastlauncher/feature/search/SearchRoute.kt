@@ -21,15 +21,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  * as soon as it is on screen; Back closes search. A permission card's Allow reaches the system dialog from here,
  * because only a screen can show one (section 3).
  *
+ * @param initialText the character a hardware key typed on home before search opened, empty when it was not a key
+ *   (rule 1). The last search's text comes back on its own when it is younger than thirty seconds (rule 5).
  * @param onClose called once when search should leave the screen: after a result opened, or on Back and the back arrow.
  */
 @Composable
 fun SearchRoute(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    initialText: String = "",
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
     BackHandler { viewModel.onEvent(SearchEvent.CloseRequested) }
     val latestOnClose by rememberUpdatedState(onClose)
     LaunchedEffect(uiState.closeRequested) {

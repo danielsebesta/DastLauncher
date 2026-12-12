@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
@@ -40,6 +41,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.shortcutResult
 import dev.sebesta.dastlauncher.feature.search.fakes.typedValue
 import dev.sebesta.dastlauncher.feature.search.fakes.webResult
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
@@ -74,10 +76,13 @@ class SearchViewModelTest {
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
     private val store = FakeStoreSearch()
+    private val preferences = FakeSearchPreferences()
+    private var now = 0L
+    private val memory = SearchTextMemory { now }
 
     private fun TestScope.viewModel(): SearchViewModel {
         val opener = SearchOpener(index, launcher, contactOpener, shortcutLauncher, copier, chips, store)
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store)
+        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, preferences)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }
@@ -546,5 +551,125 @@ class SearchViewModelTest {
         viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
         assertFalse(viewModel.state.closeRequested)
         assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+    }
+
+    @Test
+    fun `search opens with the character a hardware key typed`() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.Opened("k"))
+
+        assertEquals("k", viewModel.state.text)
+        assertEquals(FieldTextRequest("k"), viewModel.state.fieldText)
+        assertEquals(listOf("k"), engine.started.filter { it.isNotEmpty() })
+    }
+
+    @Test
+    fun `closing without opening keeps the text for the next open within thirty seconds`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        viewModel.onEvent(SearchEvent.CloseRequested)
+        now += 29_000
+
+        val reopened = viewModel()
+        reopened.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("ma", reopened.state.text)
+        assertEquals(FieldTextRequest("ma", selectAll = true), reopened.state.fieldText)
+    }
+
+    @Test
+    fun `thirty seconds after closing, search opens empty`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        viewModel.onEvent(SearchEvent.CloseRequested)
+        now += 30_000
+
+        val reopened = viewModel()
+        reopened.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("", reopened.state.text)
+        assertNull(reopened.state.fieldText)
+    }
+
+    @Test
+    fun `a text that search opened with is not kept for the next open`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("mai")
+        val hit = appResult(workMail)
+        answer("mai", SearchSource.Apps, hit, best = hit)
+        viewModel.enter()
+
+        val reopened = viewModel()
+        reopened.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("", reopened.state.text)
+        assertNull(reopened.state.fieldText)
+    }
+
+    @Test
+    fun `with auto-launch on, the only matching app opens without Enter`() = runTest {
+        preferences.autoLaunch.value = true
+        val viewModel = viewModel()
+        viewModel.type("m")
+        viewModel.type("ma")
+        val hit = appResult(maps)
+
+        answer("ma", SearchSource.Apps, hit, best = hit)
+
+        assertEquals(listOf(maps.id), launcher.started)
+        assertEquals(listOf(maps.usageKey()!!), usage.opened)
+        assertEquals("Maps", viewModel.state.opening)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `auto-launch is off until the user turns it on`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("m")
+        viewModel.type("ma")
+        val hit = appResult(maps)
+
+        answer("ma", SearchSource.Apps, hit, best = hit)
+
+        assertTrue(launcher.started.isEmpty())
+        assertFalse(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `auto-launch waits when two apps match`() = runTest {
+        preferences.autoLaunch.value = true
+        val viewModel = viewModel()
+        viewModel.type("m")
+        viewModel.type("ma")
+
+        answer("ma", SearchSource.Apps, appResult(maps), appResult(workMail))
+
+        assertTrue(launcher.started.isEmpty())
+    }
+
+    @Test
+    fun `restored text never auto-launches`() = runTest {
+        preferences.autoLaunch.value = true
+        memory.remember("ma")
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        answer("ma", SearchSource.Apps, appResult(maps), best = appResult(maps))
+
+        assertEquals("ma", viewModel.state.text)
+        assertTrue(launcher.started.isEmpty())
+    }
+
+    @Test
+    fun `Enter on a web result hands the text to the browser at once`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("abc")
+        engine.run("abc").emit(response("abc", bestMatch = webResult("abc")))
+
+        viewModel.enter()
+
+        assertEquals(1, chips.run.size)
+        assertTrue(viewModel.state.closeRequested)
     }
 }

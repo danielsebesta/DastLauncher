@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.home
 
 import android.content.Intent
+import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -29,6 +31,7 @@ class HomeWithSearchTest {
     val composeRule = createEmptyComposeRule()
 
     private lateinit var activity: ActivityController<ComponentActivity>
+    private lateinit var homeActivity: ActivityController<HomeActivity>
     private var searchClosedByScreen = 0
 
     private fun show() {
@@ -37,28 +40,50 @@ class HomeWithSearchTest {
             DastLauncherTheme {
                 HomeWithSearch(
                     home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { onClose -> SearchStandIn(onClose) },
+                    search = { initialText, onClose -> SearchStandIn(initialText, onClose) },
                 )
             }
         }
     }
 
+    /** The same two screens, under the activity that turns a hardware key into a search. */
+    private fun showOnHomeActivity() {
+        homeActivity = Robolectric.buildActivity(HomeActivity::class.java).setup()
+        homeActivity.get().setContent {
+            DastLauncherTheme {
+                HomeWithSearch(
+                    home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
+                    search = { initialText, onClose -> SearchStandIn(initialText, onClose) },
+                )
+            }
+        }
+        composeRule.waitForIdle()
+    }
+
+    private fun pressKey(keyCode: Int, metaState: Int = 0) {
+        homeActivity.get().onKeyDown(keyCode, KeyEvent(0L, 0L, KeyEvent.ACTION_DOWN, keyCode, 0, metaState))
+        composeRule.waitForIdle()
+    }
+
     @Composable
-    private fun HomeStandIn(onOpenSearch: () -> Unit, modifier: Modifier = Modifier) {
+    private fun HomeStandIn(onOpenSearch: (String) -> Unit, modifier: Modifier = Modifier) {
         Column(modifier) {
             Text("Home screen")
-            Button(onClick = onOpenSearch) { Text("Ask for search") }
+            Button(onClick = { onOpenSearch("") }) { Text("Ask for search") }
         }
     }
 
     @Composable
-    private fun SearchStandIn(onClose: () -> Unit) {
+    private fun SearchStandIn(initialText: String, onClose: () -> Unit) {
         // The real SearchRoute registers its own Back callback and closes through its view model.
         BackHandler {
             searchClosedByScreen++
             onClose()
         }
-        Text("Search screen")
+        Column {
+            Text("Search screen")
+            if (initialText.isNotEmpty()) Text("Opened with $initialText")
+        }
     }
 
     private fun pressBack() {
@@ -151,5 +176,43 @@ class HomeWithSearchTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Home screen").assertDoesNotExist()
+    }
+
+    @Test
+    fun theSearchKeyOnHomeOpensSearch() {
+        showOnHomeActivity()
+
+        pressKey(KeyEvent.KEYCODE_SEARCH)
+
+        assertSearchOpen()
+    }
+
+    @Test
+    fun ctrlFOnHomeOpensSearch() {
+        showOnHomeActivity()
+
+        pressKey(KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON)
+
+        assertSearchOpen()
+    }
+
+    @Test
+    fun aCharacterATypedKeyProducedOpensSearchWithIt() {
+        showOnHomeActivity()
+
+        // The character itself comes from the system's keyboard map, which SearchKeyTest covers without a device.
+        checkNotNull(homeActivity.get().searchKeyListener).invoke("k")
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Opened with k").assertIsDisplayed()
+    }
+
+    @Test
+    fun aKeyThatIsNotForSearchLeavesHomeAlone() {
+        showOnHomeActivity()
+
+        pressKey(KeyEvent.KEYCODE_VOLUME_UP)
+
+        assertSearchClosed()
     }
 }

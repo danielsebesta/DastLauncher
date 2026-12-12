@@ -5,12 +5,15 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
+import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
@@ -37,11 +40,28 @@ class SearchViewModel @Inject internal constructor(
     private val opener: SearchOpener,
     private val bannerSource: SearchBannerSource,
     private val storeSearch: StoreSearch,
+    private val memory: SearchTextMemory,
+    private val preferences: SearchPreferences,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
     private val response = MutableStateFlow<SearchResponse?>(null)
     private val suggestedApps = SuggestedApps(usage)
     private var enterPending = false
+
+    /** Whether the setting is on, and what the last edit did (rules 40 and 65). */
+    private var autoLaunch = false
+    private var previousText = ""
+    private var typed = false
+    private var composing = false
+    private var autoLaunchedFor: String? = null
+
+    private val actor = SearchActor(
+        opener = opener,
+        usage = usage,
+        scope = viewModelScope,
+        onOpened = { close(discardText = true) },
+        onMessage = { message -> if (message != null) local.update { it.copy(message = message) } },
+    )
 
     internal val uiState: StateFlow<SearchUiState> = combine(
         local,
@@ -52,45 +72,57 @@ class SearchViewModel @Inject internal constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
+        viewModelScope.launch { preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch {
             // The engine cancels the previous run whenever the text changes, so a late answer never reaches `response`.
             engine.search(local.map { it.text }.distinctUntilChanged()).collect {
                 response.value = it
                 actOnEnterIfDecided()
+                launchIfUnambiguous(it)
             }
         }
     }
 
     internal fun onEvent(event: SearchEvent) {
+        if (onBannerEvent(event)) return
         when (event) {
-            is SearchEvent.TextChanged -> changeText(event.text)
-
+            is SearchEvent.Opened -> open(event.initialText)
+            is SearchEvent.TextChanged -> changeText(event.text, event.composing)
             SearchEvent.EnterPressed -> pressEnter()
-
             SearchEvent.CloseRequested -> close()
-
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
-
             is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
-
-            is SearchEvent.BannerConfirmed -> confirm(event.banner)
-
-            is SearchEvent.BannerDismissed -> viewModelScope.launch { bannerSource.dismiss(event.banner) }
-
-            SearchEvent.PermissionAnswered -> {
-                local.update { it.copy(permissionToAsk = null) }
-                bannerSource.refresh()
-            }
-
-            SearchEvent.Resumed -> {
-                bannerSource.refresh()
-                local.update { it.copy(store = storeSearch.find()) }
-            }
-
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
-
-            is SearchEvent.Acted -> actOnTap(event)
+            is SearchEvent.Acted -> actor.onActed(event)
+            else -> Unit
         }
+    }
+
+    /** Banner cards, their buttons and the permission answers belong to the banner source (section 3). */
+    private fun onBannerEvent(event: SearchEvent): Boolean = when (event) {
+        is SearchEvent.BannerConfirmed -> {
+            confirm(event.banner)
+            true
+        }
+
+        is SearchEvent.BannerDismissed -> {
+            viewModelScope.launch { bannerSource.dismiss(event.banner) }
+            true
+        }
+
+        SearchEvent.PermissionAnswered -> {
+            local.update { it.copy(permissionToAsk = null) }
+            bannerSource.refresh()
+            true
+        }
+
+        SearchEvent.Resumed -> {
+            bannerSource.refresh()
+            local.update { it.copy(store = storeSearch.find()) }
+            true
+        }
+
+        else -> false
     }
 
     private suspend fun build(
@@ -104,7 +136,9 @@ class SearchViewModel @Inject internal constructor(
                 text = local.text,
                 body = SearchBody.Idle(suggestedApps.from(index)),
                 message = local.message,
+                fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,
+                opening = local.opening,
                 closeRequested = local.closeRequested,
             )
         }
@@ -118,13 +152,37 @@ class SearchViewModel @Inject internal constructor(
             store = local.store,
             selectedFilter = local.selectedFilter?.takeIf { it in mapped.filters },
             message = local.message,
+            fieldText = local.fieldText,
             permissionToAsk = local.permissionToAsk,
+            opening = local.opening,
             closeRequested = local.closeRequested,
         )
     }
 
-    private fun changeText(text: String) {
+    /**
+     * Rules 1 and 5: a key's character wins over the text of the last search, which only comes back for thirty
+     * seconds.
+     */
+    private fun open(initialText: String) {
+        val restored = if (initialText.isEmpty()) memory.restore() else ""
+        val text = initialText.ifEmpty { restored }
+        previousText = ""
+        typed = false
+        composing = false
+        autoLaunchedFor = null
+        if (text.isEmpty()) return
+        local.update {
+            it.copy(text = text, fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()))
+        }
+    }
+
+    private fun changeText(text: String, composing: Boolean) {
         enterPending = false
+        this.composing = composing
+        if (text != local.value.text) {
+            previousText = local.value.text
+            typed = true
+        }
         local.update { it.copy(text = text, selectedFilter = if (text.isBlank()) null else it.selectedFilter) }
     }
 
@@ -139,31 +197,22 @@ class SearchViewModel @Inject internal constructor(
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
         enterPending = false
-        current.bestMatch?.let { best -> act(opener.open(best, local.value.text.trim())) }
+        current.bestMatch?.let { best -> actor.openBest(best, local.value.text.trim()) }
     }
 
-    private fun actOnTap(event: SearchEvent.Acted) {
-        val outcome = when (event) {
-            is SearchEvent.AppClicked -> opener.openApp(event.app.appId, event.app.label)
-            is SearchEvent.ContactClicked -> opener.openContact(event.contact.lookupUri, event.contact.usageKey)
-            is SearchEvent.ShortcutClicked -> opener.openShortcut(event.shortcut.shortcutId, event.shortcut.usageKey)
-            is SearchEvent.ChipClicked -> opener.run(event.chip)
-            is SearchEvent.ResultCopied -> opener.copy(event.text)
-            is SearchEvent.StoreSearchClicked -> opener.openStore(event.text)
-        }
-        act(outcome)
-    }
-
-    /** A row or chip that opened closes search; one that did not keeps it open and says why (rules 6 and section 3). */
-    private fun act(outcome: SearchOutcome) {
-        when (outcome) {
-            is SearchOutcome.Opened -> {
-                outcome.usageKey?.let { key -> viewModelScope.launch { usage.recordOpen(key) } }
-                close(discardText = true)
-            }
-
-            is SearchOutcome.Kept -> outcome.message?.let { message -> local.update { it.copy(message = message) } }
-        }
+    /**
+     * Rule 40: with auto-launch on, a text that only one app matches strongly opens that app without Enter. It fires
+     * at most once per text and never for text search opened with.
+     */
+    private fun launchIfUnambiguous(current: SearchResponse) {
+        if (!autoLaunch || !typed || current.text != local.value.text) return
+        if (autoLaunchedFor == current.text) return
+        val apps = current.blocks.firstOrNull { it.source == SearchSource.Apps }?.results.orEmpty()
+        val app = AutoLaunch.appToLaunch(previousText, current.text, apps.filterIsInstance<EntryResult>(), composing)
+            ?: return
+        autoLaunchedFor = current.text
+        local.update { it.copy(opening = app.entry.title) }
+        actor.openBest(app, current.text)
     }
 
     /** A card's Allow needs a runtime permission, which only the screen can ask for (section 3). */
@@ -172,9 +221,12 @@ class SearchViewModel @Inject internal constructor(
         banner.permission?.let { permission -> local.update { it.copy(permissionToAsk = permission) } }
     }
 
+    /** Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. */
     private fun close(discardText: Boolean = false) {
         enterPending = false
-        local.update { it.copy(text = if (discardText) "" else it.text, closeRequested = true) }
+        val text = if (discardText) "" else local.value.text
+        memory.remember(text)
+        local.update { it.copy(text = text, closeRequested = true) }
     }
 
     private data class LocalState(
@@ -184,5 +236,7 @@ class SearchViewModel @Inject internal constructor(
         val permissionToAsk: String? = null,
         val store: StoreApp? = null,
         val closeRequested: Boolean = false,
+        val fieldText: FieldTextRequest? = null,
+        val opening: String? = null,
     )
 }

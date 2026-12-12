@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
+import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
@@ -13,12 +14,15 @@ import dev.sebesta.dastlauncher.feature.search.model.StoreApp
  * Everything the search screen draws.
  *
  * @property text what is in the field; the screen writes it into the field when it differs.
+ * @property fieldText text the view model puts into the field, as when search opens with a key's character or with the
+ *   text of the last search; the screen applies it once (rules 1 and 5).
  * @property chips typed-value chips first, then web chips, between the field and the results.
  * @property bestMatchKey the row or chip that Enter opens, or null while it is undecided or nothing can be opened.
  * @property filters the sources that have a block, for the filter chips; empty while there is no block.
  * @property store the app store that the last row searches, or null when none is installed and the row is hidden.
  * @property selectedFilter the one block shown in full, or null for all of them.
  * @property permissionToAsk a permission the screen must request for a card's source, or null.
+ * @property opening the app that auto-launch opens, for the screen reader's announcement (rule 40).
  * @property closeRequested the screen should close; it tells the view model when it has.
  */
 @Immutable
@@ -32,6 +36,8 @@ internal data class SearchUiState(
     val selectedFilter: SearchSource? = null,
     val message: SearchMessage? = null,
     val fieldPosition: FieldPosition = FieldPosition.Bottom,
+    val fieldText: FieldTextRequest? = null,
     val permissionToAsk: String? = null,
+    val opening: String? = null,
     val closeRequested: Boolean = false,
 )

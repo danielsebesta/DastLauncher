@@ -2,8 +2,11 @@ package dev.sebesta.dastlauncher.feature.search.data
 
 import dagger.Binds
 import dagger.Module
+import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.sebesta.dastlauncher.feature.search.SearchTextMemory
+import javax.inject.Singleton
 
 /** The one place that decides how search opens contacts, copies results and hands chips to other apps. */
 @Module
@@ -23,4 +26,11 @@ internal interface SearchDataModule {
 
     @Binds
     fun bannerSource(source: ContactsBannerSource): SearchBannerSource
+
+    companion object {
+        /** Rule 5: the text kept for the next open lives in memory, so every search shares this one instance. */
+        @Provides
+        @Singleton
+        fun searchTextMemory(): SearchTextMemory = SearchTextMemory()
+    }
 }

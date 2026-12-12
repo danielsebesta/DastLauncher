@@ -1,17 +1,13 @@
 package dev.sebesta.dastlauncher.data.search
 
-import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
-import dev.sebesta.dastlauncher.core.datastore.ResettableStore
-import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
@@ -19,6 +15,8 @@ import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactsPermission
 import dev.sebesta.dastlauncher.data.search.contacts.ContactSource
 import dev.sebesta.dastlauncher.data.search.normalize.IcuLatinTransliterator
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
+import dev.sebesta.dastlauncher.data.search.preferences.DataStoreSearchPreferences
+import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
@@ -30,13 +28,13 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLaunch
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.tools.Calculator
 import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
-import dev.sebesta.dastlauncher.data.search.web.DataStoreWebEngineRepository
-import dev.sebesta.dastlauncher.data.search.web.WEB_ENGINE_STORE
-import dev.sebesta.dastlauncher.data.search.web.webEngineStore
+import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import java.util.Locale
 import javax.inject.Singleton
 
@@ -58,6 +56,9 @@ internal interface SearchModule {
 
     @Binds
     fun shortcutLauncher(launcher: LauncherAppsShortcutLauncher): ShortcutLauncher
+
+    @Binds
+    fun searchPreferences(preferences: DataStoreSearchPreferences): SearchPreferences
 
     companion object {
         @Provides
@@ -111,20 +112,15 @@ internal interface SearchModule {
         @IntoSet
         fun typedValueProvider(): SearchProvider = TypedValueProvider()
 
-        @Provides
-        @Singleton
-        fun webEngineRepository(@ApplicationContext context: Context): WebEngineRepository =
-            DataStoreWebEngineRepository(context.webEngineStore)
-
+        // Only the chosen engine is enabled until engines can be enabled one by one (rule 59). Its last value is kept
+        // so the chip is ready in the frame of the keystroke (rule 69).
         @Provides
         @IntoSet
-        fun webEngineResettableStore(@ApplicationContext context: Context): ResettableStore =
-            ResettableStores.dataStore(WEB_ENGINE_STORE, context.webEngineStore)
-
-        // Only the chosen engine is enabled until engines can be enabled one by one (rule 59).
-        @Provides
-        @IntoSet
-        fun webSearchProvider(engines: WebEngineRepository): SearchProvider =
-            WebSearchProvider(engines.engine.map { listOf(it) })
+        fun webSearchProvider(engines: WebEngineRepository, @SearchScope scope: CoroutineScope): SearchProvider =
+            WebSearchProvider(
+                engines.engine
+                    .map { listOf(it) }
+                    .stateIn(scope, SharingStarted.Eagerly, listOf(WebEngine.Default)),
+            )
     }
 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.util.Consumer
+import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 
 /**
@@ -28,29 +29,49 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
  * the Home button return to it as it was (gestures spec rules 13 and 15). Only overlays register back callbacks; the
  * home root does not.
  *
- * @param home shows home; calling its first argument asks for search, and its second says whether search is
- *   open, so home treats a Home press as one that closes an overlay rather than as the binding (rule 13).
- * @param search shows search; calling its argument closes it. It registers the Back callback itself.
+ * @param home shows home; calling its first argument asks for search, with the character a hardware key typed if
+ *   there was one, and its second says whether search is open, so home treats a Home press as one that closes an
+ *   overlay rather than as the binding (rule 13).
+ * @param search shows search with the text it opens with; calling its argument closes it. It registers the Back
+ *   callback itself.
  */
 @Composable
 internal fun HomeWithSearch(
-    home: @Composable (onOpenSearch: () -> Unit, covered: Boolean, modifier: Modifier) -> Unit,
-    search: @Composable (onClose: () -> Unit) -> Unit,
+    home: @Composable (onOpenSearch: (String) -> Unit, covered: Boolean, modifier: Modifier) -> Unit,
+    search: @Composable (initialText: String, onClose: () -> Unit) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var searchText by rememberSaveable { mutableStateOf("") }
+    // A key pressed while search is still opening would otherwise be lost, so it joins the text it opens with (rule 2).
+    val openSearch: (String) -> Unit = { text ->
+        searchText = if (searchOpen) searchText + text else text
+        searchOpen = true
+    }
     CloseOnHomeButton(enabled = searchOpen) { searchOpen = false }
+    OpenOnSearchKey(openSearch)
 
     Box(modifier.fillMaxSize()) {
         // Screen readers must not wander into the home layers behind the search surface.
-        home({ searchOpen = true }, searchOpen, if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier)
+        home(openSearch, searchOpen, if (searchOpen) Modifier.clearAndSetSemantics {} else Modifier)
         AnimatedVisibility(
             visible = searchOpen,
             enter = fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
             exit = fadeOut(MaterialTheme.motionScheme.defaultEffectsSpec()),
         ) {
-            search { searchOpen = false }
+            search(searchText) { searchOpen = false }
         }
+    }
+}
+
+/** Search rule 1: on home, a printable key, the Search key or Ctrl+F opens search and the key keeps its character. */
+@Composable
+private fun OpenOnSearchKey(onKey: (String) -> Unit) {
+    val activity = LocalActivity.current as? HomeActivity
+    val currentOnKey by rememberUpdatedState(onKey)
+    DisposableEffect(activity) {
+        activity?.searchKeyListener = { text -> currentOnKey(text) }
+        onDispose { activity?.searchKeyListener = null }
     }
 }
 
@@ -74,7 +95,7 @@ private fun HomeWithSearchPreview() {
     DastLauncherTheme {
         HomeWithSearch(
             home = { _, _, modifier -> Text("Home", modifier) },
-            search = { Text("Search") },
+            search = { _, _ -> Text("Search") },
         )
     }
 }

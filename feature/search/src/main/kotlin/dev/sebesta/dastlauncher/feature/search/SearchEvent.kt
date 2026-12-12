@@ -6,8 +6,17 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 
 internal sealed interface SearchEvent {
-    /** The text changed, composing text included; every change starts a new run (rule 33). */
-    data class TextChanged(val text: String) : SearchEvent
+    /**
+     * Search is on screen: it opens with a hardware key's character when there is one, and otherwise with the text of
+     * the last search if that was less than thirty seconds ago (rules 1 and 5).
+     */
+    data class Opened(val initialText: String) : SearchEvent
+
+    /**
+     * The text changed, composing text included; every change starts a new run (rule 33). [composing] says whether the
+     * keyboard is still making up a word, which holds auto-launch back (rule 40).
+     */
+    data class TextChanged(val text: String, val composing: Boolean = false) : SearchEvent
 
     /** Enter or the keyboard's action key: opens the best match, waiting for it if it is not decided yet. */
     data object EnterPressed : SearchEvent

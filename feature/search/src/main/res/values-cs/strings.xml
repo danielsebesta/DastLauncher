@@ -47,6 +47,8 @@
   <string name="search_boolean_true">pravda</string>
   <string name="search_boolean_false">nepravda</string>
 
+  <string name="search_auto_launch">Otevírám %1$s</string>
+
   <string name="search_message_app_unavailable">Aplikace %1$s už není dostupná</string>
   <string name="search_message_nothing_can_open">Tohle žádná aplikace neotevře</string>
   <string name="search_message_copied">Zkopírováno</string>

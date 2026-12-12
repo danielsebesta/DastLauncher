@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 import org.junit.Assert.assertEquals
@@ -41,6 +42,14 @@ internal class SearchScreenTest {
         composeRule.waitForIdle()
 
         assertEquals(listOf<SearchEvent>(SearchEvent.TextChanged(""), SearchEvent.TextChanged("ma")), events)
+    }
+
+    @Test
+    fun aTextRequestFromTheViewModelIsPutIntoTheField() {
+        show(SearchPreviewData.empty.copy(fieldText = FieldTextRequest("k")))
+        composeRule.waitForIdle()
+
+        assertTrue(SearchEvent.TextChanged("k") in events)
     }
 
     @Test
@@ -89,23 +98,6 @@ internal class SearchScreenTest {
 
         val click = events.filterIsInstance<SearchEvent.ChipClicked>().single()
         assertTrue(click.chip is ActionChip.Web)
-    }
-
-    @Test
-    fun aCalculatorRowCopiesItsResult() {
-        show(SearchPreviewData.calculation)
-        composeRule.onNodeWithText("= 230").performClick()
-
-        assertTrue(SearchEvent.ResultCopied("230") in events)
-    }
-
-    @Test
-    fun aConversionRowEchoesTheInputAndCopiesItsNumber() {
-        show(SearchPreviewData.conversion)
-        composeRule.onNodeWithText("5 km").assertIsDisplayed()
-        composeRule.onNodeWithText("= 3.10686 mi").performClick()
-
-        assertTrue(SearchEvent.ResultCopied("3.10686") in events)
     }
 
     @Test

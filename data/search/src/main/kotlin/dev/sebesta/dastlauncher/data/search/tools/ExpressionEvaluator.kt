@@ -3,32 +3,62 @@ package dev.sebesta.dastlauncher.data.search.tools
 import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.MathContext
-import kotlin.math.abs
 
-/** Evaluates a tree. `+`, `-` and `*` on decimals are exact; everything else keeps 34 significant digits or more. */
+/**
+ * Evaluates a tree to a number or a boolean (rule 45). `+`, `-` and `*` on decimals are exact; everything else
+ * keeps 34 significant digits or more. `and` and `or` stop at the first operand that decides them, so an unused
+ * operand is never evaluated.
+ */
 internal class ExpressionEvaluator(private val angle: AngleUnit) {
-    fun evaluate(node: Node): BigDecimal = checked(
-        when (node) {
-            is Node.Number -> node.value
-            is Node.Constant -> if (node.name == "e") E else PI
-            is Node.Negate -> evaluate(node.operand).negate()
-            is Node.Binary -> binary(node)
-            is Node.Factorial -> factorial(evaluate(node.operand))
-            is Node.Percent -> evaluate(node.operand).movePointLeft(2)
-            is Node.Call -> call(node.function, evaluate(node.argument))
-        },
-    )
+
+    sealed interface Value {
+        data class Number(val value: BigDecimal) : Value
+
+        data class Bool(val value: Boolean) : Value
+    }
+
+    private val functions = FunctionEvaluator(angle) { numeric(it) }
+
+    fun evaluate(node: Node): Value = when (node) {
+        is Node.Number -> Value.Number(checked(node.value))
+        is Node.Constant -> Value.Number(checked(if (node.name == "e") E else PI))
+        is Node.BooleanLiteral -> Value.Bool(node.value)
+        else -> composite(node)
+    }
+
+    private fun composite(node: Node): Value = when (node) {
+        is Node.Negate -> Value.Number(checked(numeric(node.operand).negate()))
+        is Node.Not -> Value.Bool(!boolean(node.operand))
+        is Node.Binary -> Value.Number(checked(binary(node)))
+        is Node.Comparison -> Value.Bool(comparison(node))
+        is Node.And -> Value.Bool(boolean(node.left) && boolean(node.right))
+        is Node.Or -> Value.Bool(boolean(node.left) || boolean(node.right))
+        is Node.Factorial -> Value.Number(checked(factorial(numeric(node.operand))))
+        is Node.Percent -> Value.Number(checked(numeric(node.operand).movePointLeft(2)))
+        is Node.Call -> Value.Number(checked(functions.call(node.function, node.arguments)))
+        is Node.Number, is Node.Constant, is Node.BooleanLiteral -> evaluate(node)
+    }
+
+    private fun numeric(node: Node): BigDecimal = when (val value = evaluate(node)) {
+        is Value.Number -> value.value
+        is Value.Bool -> throw CalculationException(CalculationError.InvalidArguments)
+    }
+
+    private fun boolean(node: Node): Boolean = when (val value = evaluate(node)) {
+        is Value.Bool -> value.value
+        is Value.Number -> throw CalculationException(CalculationError.InvalidArguments)
+    }
 
     private fun binary(node: Node.Binary): BigDecimal {
-        val left = evaluate(node.left)
+        val left = numeric(node.left)
         val right = node.right
         if ((node.symbol == '+' || node.symbol == '-') && right is Node.Percent) {
             // "200 + 15%" is 200 plus 15 % of 200 (rule 47).
-            val fraction = evaluate(right.operand).movePointLeft(2)
+            val fraction = numeric(right.operand).movePointLeft(2)
             val factor = if (node.symbol == '+') BigDecimal.ONE.add(fraction) else BigDecimal.ONE.subtract(fraction)
             return left.multiply(factor)
         }
-        val rightValue = evaluate(right)
+        val rightValue = numeric(right)
         return when (node.symbol) {
             '+' -> left.add(rightValue)
             '-' -> left.subtract(rightValue)
@@ -38,36 +68,30 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
         }
     }
 
-    private fun call(function: String, argument: BigDecimal): BigDecimal = when (function) {
-        "sqrt" -> {
-            if (argument.signum() < 0) throw CalculationException(CalculationError.OutsideDomain)
-            squareRoot(argument)
+    private fun comparison(node: Node.Comparison): Boolean {
+        val left = evaluate(node.left)
+        val right = evaluate(node.right)
+        return when {
+            left is Value.Number && right is Value.Number -> compareNumbers(node.symbol, left.value, right.value)
+
+            left is Value.Bool && right is Value.Bool && (node.symbol == "==" || node.symbol == "!=") ->
+                (left.value == right.value) == (node.symbol == "==")
+
+            else -> throw CalculationException(CalculationError.InvalidArguments)
         }
-
-        "abs" -> argument.abs()
-
-        "ln" -> fromDouble(Math.log(positive(argument)))
-
-        "log" -> fromDouble(Math.log10(positive(argument)))
-
-        "sin" -> trigonometric(Math.sin(toRadians(argument)))
-
-        "cos" -> trigonometric(Math.cos(toRadians(argument)))
-
-        "tan" -> tangent(toRadians(argument))
-
-        "asin" -> trigonometric(fromRadians(Math.asin(unit(argument))))
-
-        "acos" -> trigonometric(fromRadians(Math.acos(unit(argument))))
-
-        else -> trigonometric(fromRadians(Math.atan(argument.toDouble())))
     }
 
-    private fun toRadians(value: BigDecimal): Double =
-        if (angle == AngleUnit.Degrees) Math.toRadians(value.toDouble()) else value.toDouble()
-
-    private fun fromRadians(value: Double): Double =
-        if (angle == AngleUnit.Degrees) Math.toDegrees(value) else value
+    private fun compareNumbers(symbol: String, left: BigDecimal, right: BigDecimal): Boolean {
+        val order = left.compareTo(right)
+        return when (symbol) {
+            "<" -> order < 0
+            "<=" -> order <= 0
+            ">" -> order > 0
+            ">=" -> order >= 0
+            "==" -> order == 0
+            else -> order != 0
+        }
+    }
 }
 
 private fun divide(left: BigDecimal, right: BigDecimal): BigDecimal {
@@ -97,42 +121,6 @@ private fun factorial(value: BigDecimal): BigDecimal {
     return BigDecimal(product)
 }
 
-/** `BigDecimal.sqrt` needs API 33; Newton iterations from a double guess reach 34 digits in a few steps. */
-private fun squareRoot(value: BigDecimal): BigDecimal {
-    if (value.signum() == 0) return BigDecimal.ZERO
-    var root = value.toDouble().let(Math::sqrt).takeIf { it.isFinite() }?.let { BigDecimal(it) }
-        ?: BigDecimal.ONE.scaleByPowerOfTen((value.precision() - value.scale()) / 2)
-    repeat(NEWTON_STEPS) { root = root.add(value.divide(root, PRECISION)).divide(TWO, PRECISION) }
-    return root.round(PRECISION)
-}
-
-private fun positive(value: BigDecimal): Double {
-    if (value.signum() <= 0) throw CalculationException(CalculationError.OutsideDomain)
-    return value.toDouble()
-}
-
-private fun unit(value: BigDecimal): Double {
-    if (value.abs() > BigDecimal.ONE) throw CalculationException(CalculationError.OutsideDomain)
-    return value.toDouble()
-}
-
-private fun tangent(radians: Double): BigDecimal {
-    if (abs(Math.cos(radians)) < TANGENT_POLE) throw CalculationException(CalculationError.OutsideDomain)
-    return trigonometric(Math.tan(radians))
-}
-
-/** Rounds away binary noise such as sin(180°) = 1.2e-16, so exact answers read as exact. */
-private fun trigonometric(value: Double): BigDecimal {
-    if (abs(value) < NOISE) return BigDecimal.ZERO
-    return fromDouble(value).round(TRIGONOMETRIC_PRECISION)
-}
-
-private fun fromDouble(value: Double): BigDecimal {
-    if (value.isNaN()) throw CalculationException(CalculationError.OutsideDomain)
-    if (value.isInfinite()) throw CalculationException(CalculationError.TooLarge)
-    return BigDecimal(value.toString())
-}
-
 private fun checked(value: BigDecimal): BigDecimal {
     if (value.precision() - value.scale() > MAX_MAGNITUDE_DIGITS) {
         throw CalculationException(CalculationError.TooLarge)
@@ -140,15 +128,12 @@ private fun checked(value: BigDecimal): BigDecimal {
     return if (value.precision() > MAX_PRECISION) value.round(PRECISION) else value
 }
 
-private val PRECISION = MathContext(34)
-private val TRIGONOMETRIC_PRECISION = MathContext(15)
+internal val PRECISION = MathContext(34)
 private val MAX_EXACT_EXPONENT = BigDecimal(100_000)
 private val MAX_FACTORIAL = BigDecimal(170)
 private const val MAX_MAGNITUDE_DIGITS = 309
 private const val MAX_PRECISION = 60
-private const val NEWTON_STEPS = 6
-private val TWO = BigDecimal(2)
-private const val NOISE = 1e-15
-private const val TANGENT_POLE = 1e-15
+internal const val NEWTON_STEPS = 6
+internal val TWO = BigDecimal(2)
 private val PI = BigDecimal("3.14159265358979323846264338327950288")
 private val E = BigDecimal("2.71828182845904523536028747135266250")

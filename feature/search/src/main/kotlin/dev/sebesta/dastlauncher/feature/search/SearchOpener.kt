@@ -38,9 +38,17 @@ internal class SearchOpener @Inject constructor(
 ) {
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
-        is ToolResult.Calculation -> copy((result.result as? CalculatorResult.Value)?.text)
+
+        is ToolResult.Calculation -> when (val answer = result.result) {
+            is CalculatorResult.Value -> copy(answer.text)
+            is CalculatorResult.BooleanValue -> copyBoolean(answer.value)
+            is CalculatorResult.Failure -> copy(null)
+        }
+
         is ToolResult.Conversion -> copy(result.result.lines.firstOrNull()?.number)
+
         is TypedValueResult -> run(ActionChip.Typed(result.value.actions.first(), result.value))
+
         is WebResult -> run(ActionChip.Web(result.engine.id, result.engine.name, text, result.url))
     }
 
@@ -70,6 +78,9 @@ internal class SearchOpener @Inject constructor(
     /** Copying keeps search open; Android 13 and later show their own confirmation (rule 54). */
     fun copy(text: String?): SearchOutcome =
         if (text != null && copier.copy(text)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
+
+    private fun copyBoolean(value: Boolean): SearchOutcome =
+        if (copier.copyBoolean(value)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
 
     private fun openEntry(result: EntryResult): SearchOutcome = when (result.source) {
         SearchSource.Apps -> openApp(appIndex.index.value.appIdOf(result), result.entry.title)

@@ -1,89 +1,67 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
 /**
- * Parses tokens into a tree. Precedence, highest first: brackets and functions; `!` and `%`; `^` (right to left);
- * unary minus; `*` and `/` and implicit multiplication; `+` and `-` (rule 46).
+ * Parses tokens into a tree by precedence climbing. Binding powers, weakest first: `or` 10, `and` 20, comparisons
+ * 30, `+` and `-` 40, `*` and `/` and implicit multiplication 50, `^` 60 (right to left). Prefix `not` reads an
+ * operand of binding power 21, so it covers a comparison but not `and`; prefix unary minus reads 51, so it covers
+ * a power: "-2^2" is −4 (rules 45–46). Brackets and functions bind tightest, then the postfix `!` and `%`.
+ * The sign `!` is factorial after an operand and negation before one.
  */
 internal class ExpressionParser(private val tokens: List<Token>) {
     class Parsed(val tree: Node, val isCalculation: Boolean)
 
     private class Failure : Exception(null, null, false, false)
 
+    private data class Operator(val symbol: String, val leftBinding: Int, val rightBinding: Int, val implicit: Boolean)
+
     private var position = 0
     private var hasOperator = false
 
     /** Null when the text is not a complete expression. */
     fun parse(): Parsed? = try {
-        val tree = expression()
+        val tree = expression(TOP_BINDING)
         if (position != tokens.size) throw Failure()
         Parsed(tree, hasOperator)
     } catch (_: Failure) {
         null
     }
 
-    private fun expression(): Node {
-        var left = term()
-        while (true) {
-            val operator = peek().asAdditive() ?: break
-            position++
-            hasOperator = true
-            left = Node.Binary(operator.symbol, left, term())
-        }
-        return left
-    }
-
-    private fun term(): Node {
-        var left = unary()
-        while (true) {
-            val next = peek()
-            if (next is Token.Operator && (next.symbol == '*' || next.symbol == '/')) {
-                position++
-                hasOperator = true
-                left = Node.Binary(next.symbol, left, unary())
-            } else if (startsImplicitFactor(next) && endsImplicitFactor(tokens.getOrNull(position - 1))) {
-                hasOperator = true
-                left = Node.Binary('*', left, unary())
+    private fun expression(minimumBinding: Int): Node {
+        var left = prefix()
+        var active = true
+        while (active) {
+            val operator = operator()
+            if (operator == null || operator.leftBinding < minimumBinding) {
+                active = false
             } else {
-                break
+                if (!operator.implicit) position++
+                hasOperator = true
+                left = combine(operator.symbol, left, expression(operator.rightBinding))
             }
         }
         return left
     }
 
-    private fun unary(): Node {
-        val next = peek()
-        if (next is Token.Operator && next.symbol == '-') {
-            position++
-            return Node.Negate(unary())
-        }
-        return power()
-    }
-
-    private fun power(): Node {
-        val base = postfix()
-        val next = peek()
-        if (next is Token.Operator && next.symbol == '^') {
+    private fun prefix(): Node = when (val next = peek()) {
+        Token.Not, Token.Exclamation -> {
             position++
             hasOperator = true
-            return Node.Binary('^', base, exponent())
+            Node.Not(expression(NOT_BINDING))
         }
-        return base
-    }
 
-    private fun exponent(): Node {
-        val next = peek()
-        if (next is Token.Operator && next.symbol == '-') {
+        is Token.Operator if next.symbol == '-' -> {
             position++
-            return Node.Negate(exponent())
+            Node.Negate(expression(UNARY_MINUS_BINDING))
         }
-        return power()
+
+        else -> postfix()
     }
 
     private fun postfix(): Node {
         var node = primary()
         while (true) {
             node = when (peek()) {
-                Token.Factorial -> Node.Factorial(node)
+                Token.Exclamation -> Node.Factorial(node)
                 Token.Percent -> Node.Percent(node)
                 else -> break
             }
@@ -101,39 +79,91 @@ internal class ExpressionParser(private val tokens: List<Token>) {
 
             is Token.Constant -> Node.Constant(token.name)
 
+            is Token.BooleanLiteral -> Node.BooleanLiteral(token.value)
+
             is Token.Function -> {
                 hasOperator = true
-                if (peek() != Token.Open) throw Failure()
-                position++
-                Node.Call(token.name, bracketed())
+                Node.Call(token.name, argumentList())
             }
 
             Token.Open -> {
                 hasOperator = true
-                bracketed()
+                val inner = expression(TOP_BINDING)
+                if (peek() != Token.Close) throw Failure()
+                position++
+                inner
             }
 
             else -> fail()
         }
     }
 
-    private fun bracketed(): Node {
-        val inner = expression()
+    /** The arguments of a call, up to its closing bracket. An empty list is left for the evaluator to refuse. */
+    private fun argumentList(): List<Node> {
+        if (peek() != Token.Open) throw Failure()
+        position++
+        val arguments = ArrayList<Node>()
+        if (peek() != Token.Close) {
+            while (true) {
+                arguments += expression(TOP_BINDING)
+                if (peek() != Token.ArgumentSeparator) break
+                position++
+            }
+        }
         if (peek() != Token.Close) throw Failure()
         position++
-        return inner
+        return arguments
+    }
+
+    /** The binary operator at the cursor, or null at the end of this operand. Implicit multiplication is one. */
+    private fun operator(): Operator? = when (val next = peek()) {
+        Token.Or -> Operator("or", OR_BINDING, OR_BINDING + 1, implicit = false)
+
+        Token.And -> Operator("and", AND_BINDING, AND_BINDING + 1, implicit = false)
+
+        is Token.Comparison -> Operator(next.symbol, COMPARISON_BINDING, COMPARISON_BINDING + 1, implicit = false)
+
+        is Token.Operator -> when (next.symbol) {
+            '+', '-' -> Operator(next.symbol.toString(), ADDITIVE_BINDING, ADDITIVE_BINDING + 1, implicit = false)
+            '*', '/' -> Operator(next.symbol.toString(), MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, false)
+            '^' -> Operator("^", POWER_BINDING, POWER_BINDING - 1, implicit = false)
+            else -> null
+        }
+
+        else -> if (isImplicit(next)) {
+            Operator("*", MULTIPLICATIVE_BINDING, MULTIPLICATIVE_BINDING + 1, implicit = true)
+        } else {
+            null
+        }
+    }
+
+    private fun combine(symbol: String, left: Node, right: Node): Node = when (symbol) {
+        "or" -> Node.Or(left, right)
+        "and" -> Node.And(left, right)
+        "<", "<=", ">", ">=", "==", "!=" -> Node.Comparison(symbol, left, right)
+        else -> Node.Binary(symbol.first(), left, right)
+    }
+
+    private fun isImplicit(token: Token?): Boolean {
+        val starts = token is Token.Open || token is Token.Function || token is Token.Constant
+        val previous = tokens.getOrNull(position - 1)
+        val ends = previous is Token.Number || previous is Token.Close || previous is Token.Constant
+        return starts && ends
     }
 
     private fun peek(): Token? = tokens.getOrNull(position)
 
     private fun fail(): Nothing = throw Failure()
+
+    private companion object {
+        const val TOP_BINDING = 0
+        const val OR_BINDING = 10
+        const val AND_BINDING = 20
+        const val NOT_BINDING = 21
+        const val COMPARISON_BINDING = 30
+        const val ADDITIVE_BINDING = 40
+        const val MULTIPLICATIVE_BINDING = 50
+        const val UNARY_MINUS_BINDING = 51
+        const val POWER_BINDING = 60
+    }
 }
-
-private fun Token?.asAdditive(): Token.Operator? =
-    (this as? Token.Operator)?.takeIf { it.symbol == '+' || it.symbol == '-' }
-
-private fun startsImplicitFactor(token: Token?) =
-    token is Token.Open || token is Token.Function || token is Token.Constant
-
-private fun endsImplicitFactor(token: Token?) =
-    token is Token.Number || token is Token.Close || token is Token.Constant

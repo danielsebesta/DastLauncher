@@ -8,9 +8,11 @@ internal class NumberScanner(private val locale: NumberLocale) {
 
     /**
      * Reads the number that starts at [from], or returns null when there is none or it is malformed (two decimal
-     * separators). Spaces between groups of three digits are ignored.
+     * separators). Spaces between groups of three digits are ignored. With [stopAtSeparatorComma] a comma stops the
+     * number unless it groups exactly three digits: inside a function call in a comma-separated locale the comma
+     * separates arguments, so `max(1,000,2)` reads 1000 and 2 (rule 48).
      */
-    fun scan(text: String, from: Int): Scanned? {
+    fun scan(text: String, from: Int, stopAtSeparatorComma: Boolean = false): Scanned? {
         val lexeme = StringBuilder()
         var i = from
         var digitRun = 0
@@ -25,7 +27,7 @@ internal class NumberScanner(private val locale: NumberLocale) {
                     i++
                 }
 
-                c == '.' || c == ',' -> {
+                (c == '.' || c == ',') && !(stopAtSeparatorComma && c == ',' && !isGroupingComma(text, i)) -> {
                     lexeme.append(c)
                     hasSeparator = true
                     digitRun = 0
@@ -43,6 +45,12 @@ internal class NumberScanner(private val locale: NumberLocale) {
         }
         val value = interpret(lexeme.toString()) ?: return null
         return Scanned(value, i)
+    }
+
+    /** A comma groups when exactly three digits follow it and the fourth character is not a digit. */
+    private fun isGroupingComma(text: String, at: Int): Boolean {
+        val threeDigits = (1..GROUP).all { text.getOrNull(at + it)?.isAsciiDigit() == true }
+        return threeDigits && text.getOrNull(at + GROUP + 1)?.isAsciiDigit() != true
     }
 
     private fun isGroupSpace(text: String, at: Int, digitRun: Int, spaced: Boolean, hasSeparator: Boolean): Boolean {

@@ -32,9 +32,18 @@ internal fun CalculationResultRow(
     modifier: Modifier = Modifier,
 ) {
     val result = row.result
+    val copiedText = when (result) {
+        is CalculatorResult.Value -> result.text
+
+        is CalculatorResult.BooleanValue -> stringResource(
+            if (result.value) R.string.search_boolean_true else R.string.search_boolean_false,
+        )
+
+        is CalculatorResult.Failure -> null
+    }
     val answer = when (result) {
-        is CalculatorResult.Value -> stringResource(R.string.search_calculation_result, result.text)
         is CalculatorResult.Failure -> stringResource(result.error.messageRes())
+        else -> stringResource(R.string.search_calculation_result, copiedText.orEmpty())
     }
     val description = stringResource(R.string.search_calculation_description, result.expression, answer)
     ToolListItem(
@@ -43,12 +52,12 @@ internal fun CalculationResultRow(
         highlighted = highlighted,
         modifier = modifier
             .semantics { contentDescription = description }
-            .copyable(result as? CalculatorResult.Value, onCopy),
+            .copyable(copiedText, onCopy),
     )
 }
 
-private fun Modifier.copyable(value: CalculatorResult.Value?, onCopy: (String) -> Unit): Modifier =
-    if (value == null) this else combinedClickable(onClick = { onCopy(value.text) })
+private fun Modifier.copyable(text: String?, onCopy: (String) -> Unit): Modifier =
+    if (text == null) this else combinedClickable(onClick = { onCopy(text) })
 
 /** The unit converter's lines, with the input echoed above the first one. Tapping a line copies its number;
  *  long-pressing copies the number and its unit. */
@@ -98,6 +107,7 @@ private fun CalculationError.messageRes(): Int = when (this) {
     CalculationError.DivisionByZero -> R.string.search_error_division_by_zero
     CalculationError.TooLarge -> R.string.search_error_too_large
     CalculationError.OutsideDomain -> R.string.search_error_outside_domain
+    CalculationError.InvalidArguments -> R.string.search_error_invalid_arguments
 }
 
 @Preview(widthDp = 360)
@@ -106,6 +116,18 @@ private fun CalculationResultRowPreview() {
     SearchPreviewTheme {
         CalculationResultRow(
             row = SearchRow.Calculation(CalculatorResult.Value("200 + 15%", "230")),
+            highlighted = true,
+            onCopy = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun BooleanResultRowPreview() {
+    SearchPreviewTheme {
+        CalculationResultRow(
+            row = SearchRow.Calculation(CalculatorResult.BooleanValue("1 < 2", true)),
             highlighted = true,
             onCopy = {},
         )

@@ -116,7 +116,10 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is EntryResult -> rowOfEntry(result)?.key
 
         is ToolResult.Calculation ->
-            SearchRow.CALCULATOR_KEY.takeIf { result.result is CalculatorResult.Value }
+            SearchRow.CALCULATOR_KEY.takeIf {
+                result.result is CalculatorResult.Value ||
+                    result.result is CalculatorResult.BooleanValue
+            }
 
         is ToolResult.Conversion -> SearchRow.CONVERTER_KEY
 

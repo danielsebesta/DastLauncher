@@ -83,6 +83,10 @@ internal fun calculation(expression: String, text: String) = ToolResult.Calculat
     CalculatorResult.Value(expression, text),
 )
 
+internal fun booleanCalculation(expression: String, value: Boolean) = ToolResult.Calculation(
+    CalculatorResult.BooleanValue(expression, value),
+)
+
 internal fun failedCalculation(expression: String) =
     ToolResult.Calculation(CalculatorResult.Failure(expression, CalculationError.DivisionByZero))
 

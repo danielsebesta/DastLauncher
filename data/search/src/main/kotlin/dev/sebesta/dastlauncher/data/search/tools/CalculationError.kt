@@ -5,4 +5,5 @@ enum class CalculationError {
     DivisionByZero,
     TooLarge,
     OutsideDomain,
+    InvalidArguments,
 }

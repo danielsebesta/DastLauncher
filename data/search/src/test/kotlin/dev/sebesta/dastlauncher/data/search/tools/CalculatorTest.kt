@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -15,6 +16,12 @@ class CalculatorTest {
 
     private fun failure(text: String, locale: Locale = en) =
         (Calculator(locale).evaluate(text) as? CalculatorResult.Failure)?.error
+
+    private fun boolean(text: String, locale: Locale = en): Boolean? =
+        (Calculator(locale).evaluate(text) as? CalculatorResult.BooleanValue)?.value
+
+    private fun checkBooleans(locale: Locale, vararg cases: Pair<String, Boolean>) =
+        cases.forEach { (text, expected) -> assertEquals("'$text' in $locale", expected, boolean(text, locale)) }
 
     private fun check(locale: Locale, vararg cases: Pair<String, String>) =
         cases.forEach { (text, expected) -> assertEquals("'$text' in $locale", expected, value(text, locale)) }
@@ -205,5 +212,147 @@ class CalculatorTest {
         assertEquals("0,5 + 1", Calculator(cs).evaluate(",5 + 1")?.expression)
         assertEquals("123456789012345 + 1", Calculator(en).evaluate("123456789012345 + 1")?.expression)
         assertEquals("1,5/0", Calculator(cs).evaluate("1.5/0")?.expression)
+    }
+
+    @Test
+    fun `max and min take one or more arguments`() = check(
+        en,
+        "max(1,9,3)" to "9", "min(1,9,3)" to "1", "max(5)" to "5", "min(5)" to "5",
+        "max(-1,-5)" to "-1", "min(-1,-5)" to "-5", "max(1+2,2*2)" to "4",
+        "max(min(5,2),3)" to "3", "max(1,max(2,3))" to "3", "min(max(1,9),4)" to "4",
+        "max(2,3)*min(4,5)" to "12", "sqrt(max(16,9))" to "4",
+    )
+
+    @Test
+    fun `round floor ceil and abs`() = check(
+        en,
+        "abs(-2.5)" to "2.5", "abs(2.5)" to "2.5",
+        "floor(2.9)" to "2", "floor(-2.1)" to "-3", "floor(2)" to "2",
+        "ceil(2.1)" to "3", "ceil(-2.9)" to "-2", "ceil(2)" to "2", "ceiling(2.1)" to "3",
+        "round(2.5)" to "3", "round(2.4)" to "2", "round(-2.5)" to "-3", "round(-2.4)" to "-2",
+        "round(3.14159,2)" to "3.14", "round(1.25,1)" to "1.3", "round(1234,-2)" to "1200",
+        "round(1250,-2)" to "1300", "round(1+2,1)" to "3", "floor(max(1.9,2.1))" to "2",
+    )
+
+    @Test
+    fun `comparisons yield booleans`() {
+        checkBooleans(
+            en,
+            "1<2" to true, "2<1" to false, "2<=2" to true, "2<=1" to false,
+            "3>2" to true, "2>3" to false, "3>=3" to true, "2>=3" to false,
+            "2==2" to true, "2==3" to false, "2!=3" to true, "2!=2" to false,
+            "1+1==2" to true, "2*3>5" to true, "10/4==2.5" to true, "2^3==8" to true,
+            "-1<0" to true, "1<2 == true" to true, "(1<2)==(3<4)" to true, "(1<2)!=(3<4)" to false,
+        )
+        assertTrue(Calculator(en).evaluate("2<3") is CalculatorResult.BooleanValue)
+        assertEquals("2<3", Calculator(en).evaluate("2<3")?.expression)
+    }
+
+    @Test
+    fun `boolean operators and literals`() {
+        checkBooleans(
+            en,
+            "true and true" to true, "true and false" to false,
+            "false or true" to true, "false or false" to false,
+            "1<2 and 2<3" to true, "1<2 and 2<1" to false, "1<2 or 2<1" to true,
+            "1<2 && 3<4" to true, "1>2 || 3>4" to false,
+            "not (1<2)" to false, "not (1>2)" to true, "not true" to false, "not false" to true,
+            "!(1<2)" to false, "!false" to true, "!!(1<2)" to true, "!(3==4)" to true,
+            "(true)" to true,
+        )
+    }
+
+    @Test
+    fun `boolean precedence is or then and then not then comparison`() {
+        checkBooleans(
+            en,
+            "true or false and false" to true,
+            "false and true or true" to true,
+            "not true and false" to false,
+            "not 1<2" to false,
+            "not 1>2" to true,
+            "!1<2" to false,
+            "1+1==2 and 2<3 or false" to true,
+            "max(1,2)<3 and min(1,2)<2" to true,
+        )
+    }
+
+    @Test
+    fun `factorial and not and inequality are told apart by position`() {
+        checkBooleans(en, "3! == 6" to true, "3! != 6" to false, "!(3==3)" to false)
+        check(en, "3!+0" to "6")
+    }
+
+    @Test
+    fun `and and or do not evaluate an operand they do not need`() {
+        assertEquals(false, boolean("false and (1/0>0)"))
+        assertEquals(true, boolean("true or (1/0>0)"))
+        assertEquals(CalculationError.DivisionByZero, failure("true and (1/0>0)"))
+        assertEquals(CalculationError.DivisionByZero, failure("false or (1/0>0)"))
+    }
+
+    @Test
+    fun `wrong argument counts and kinds are invalid arguments`() {
+        listOf(
+            "max()", "min()", "round()", "round(1,2,3)", "floor()", "ceil()", "floor(1,2)",
+            "sqrt()", "sqrt(1,2)", "abs()", "abs(1,2)", "round(1.5,0.5)", "round(1,16)", "round(1,-16)",
+            "(1<2)+1", "1<2+true", "max(1<2,3)", "abs(1<2)", "not 1", "1 and 2", "true and 1",
+            "1<(2<3)", "(1<2)==1", "1<2<3", "-true+1<2", "min(true,false)",
+        ).forEach { assertEquals("'$it'", CalculationError.InvalidArguments, failure(it)) }
+    }
+
+    @Test
+    fun `an incomplete comparison or call shows nothing`() {
+        listOf(
+            "max(", "max(1,", "max(1,,2)", "max(,1)", "max(1,2", "round(1,2,3", "1<", "<2", "1 and",
+            "and true", "not", "!(1<2", "1 <> 2", "1 & 2", "1 | 2", "1 = 2", "true true", "note", "orange",
+        ).forEach { assertNull("'$it'", Calculator(en).evaluate(it)) }
+    }
+
+    @Test
+    fun `a bare boolean is not a calculation`() {
+        listOf("true", "false").forEach { assertNull("'$it'", Calculator(en).evaluate(it)) }
+        assertEquals(true, boolean("(true)"))
+        assertEquals(false, boolean("true and false"))
+    }
+
+    @Test
+    fun `in a comma decimal locale the semicolon separates arguments`() {
+        check(
+            cs,
+            "max(1,5;2,25)" to "2,25", "min(1,5;2,25)" to "1,5", "round(2,5)" to "3",
+            "round(2,5;0)" to "3", "round(1,25;1)" to "1,3", "floor(2,9)" to "2",
+            "ceil(2,1)" to "3", "max(1,5;min(2,25;3))" to "2,25",
+            "round(max(1,5;2,25)*2;1)" to "4,5",
+        )
+        checkBooleans(cs, "1,5<2,5" to true, "max(1,5;2)<3" to true, "max(1,5;2)<2" to false)
+        // A comma stays the decimal separator in Czech, so this number has two of them and is invalid.
+        assertNull(Calculator(cs).evaluate("max(1,5,2)"))
+    }
+
+    @Test
+    fun `in a comma separator locale a grouping comma still groups inside a call`() {
+        check(en, "max(1,000,2)" to "1000", "min(1,000,2)" to "2", "max(1.5,2)" to "2", "round(1.234,2)" to "1.23")
+        // In this locale the comma separates, so 1, 5 and 2 are three arguments.
+        check(en, "max(1,5,2)" to "5")
+        // And the semicolon is not a separator here.
+        assertNull(Calculator(en).evaluate("max(1;2)"))
+        check(Locale.GERMANY, "max(1,5;2)" to "2")
+    }
+
+    @Test
+    fun `a unit separation is still the converter's, not a comparison`() {
+        // The calculator cannot read "km", so the text falls through to the unit converter (rule 51).
+        assertNull(Calculator(en).evaluate("5 km > mi"))
+        assertNull(Calculator(en).evaluate("5 km = mi"))
+        assertEquals(true, boolean("5>3"))
+    }
+
+    @Test
+    fun `the shown expression keeps argument separators between the numbers as evaluated`() {
+        assertEquals("max(1000,2)", Calculator(en).evaluate("max(1,000,2)")?.expression)
+        assertEquals("max(1,5,2)", Calculator(en).evaluate("max(1,5,2)")?.expression)
+        assertEquals("max(1,5;2,25)", Calculator(cs).evaluate("max(1,5;2,25)")?.expression)
+        assertEquals("round(1,5;1)", Calculator(cs).evaluate("round(1.5;1)")?.expression)
     }
 }

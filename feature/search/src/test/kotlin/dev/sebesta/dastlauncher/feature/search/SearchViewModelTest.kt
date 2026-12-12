@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
 import dev.sebesta.dastlauncher.feature.search.fakes.app
 import dev.sebesta.dastlauncher.feature.search.fakes.appResult
+import dev.sebesta.dastlauncher.feature.search.fakes.booleanCalculation
 import dev.sebesta.dastlauncher.feature.search.fakes.calculation
 import dev.sebesta.dastlauncher.feature.search.fakes.contactResult
 import dev.sebesta.dastlauncher.feature.search.fakes.conversion
@@ -278,6 +279,20 @@ class SearchViewModelTest {
         assertEquals(listOf("230"), copier.copied)
         assertFalse(viewModel.state.closeRequested)
         assertNull(viewModel.state.message)
+    }
+
+    @Test
+    fun `Enter on a boolean calculation copies its word and keeps search open`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("1 < 2")
+        val result = booleanCalculation("1 < 2", true)
+        answer("1 < 2", SearchSource.Tools, result, best = result)
+
+        assertEquals(SearchRow.CALCULATOR_KEY, viewModel.state.bestMatchKey)
+        viewModel.enter()
+
+        assertEquals(listOf("true"), copier.copied)
+        assertFalse(viewModel.state.closeRequested)
     }
 
     @Test

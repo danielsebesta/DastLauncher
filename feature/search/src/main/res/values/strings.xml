@@ -44,6 +44,9 @@
   <string name="search_error_division_by_zero">Cannot divide by zero</string>
   <string name="search_error_too_large">The result is too large</string>
   <string name="search_error_outside_domain">Not defined for this value</string>
+  <string name="search_error_invalid_arguments">Invalid arguments for this operation</string>
+  <string name="search_boolean_true">true</string>
+  <string name="search_boolean_false">false</string>
 
   <string name="search_message_app_unavailable">%1$s is no longer available</string>
   <string name="search_message_nothing_can_open">No app can open this</string>

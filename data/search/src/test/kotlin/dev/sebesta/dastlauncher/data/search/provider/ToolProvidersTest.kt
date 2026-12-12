@@ -88,6 +88,19 @@ class ToolProvidersTest {
     }
 
     @Test
+    fun `a comparison is a boolean calculation and a unit target still converts`() = runTest {
+        val comparison = run("1 < 2")
+        val answer = (comparison.bestMatch as ToolResult.Calculation).result
+        assertEquals(true, (answer as CalculatorResult.BooleanValue).value)
+
+        val conversion = run("5 km > mi")
+        assertTrue(
+            conversion.blocks.first { it.source == SearchSource.Tools }
+                .results.single() is ToolResult.Conversion,
+        )
+    }
+
+    @Test
     fun `a failed calculation is shown in place of the result`() = runTest {
         val response = run("5/0")
         val result = (response.bestMatch as ToolResult.Calculation).result

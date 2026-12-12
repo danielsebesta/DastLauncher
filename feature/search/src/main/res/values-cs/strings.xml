@@ -44,6 +44,9 @@
   <string name="search_error_division_by_zero">Nelze dělit nulou</string>
   <string name="search_error_too_large">Výsledek je příliš velký</string>
   <string name="search_error_outside_domain">Pro tuto hodnotu není definováno</string>
+  <string name="search_error_invalid_arguments">Neplatné argumenty této operace</string>
+  <string name="search_boolean_true">pravda</string>
+  <string name="search_boolean_false">nepravda</string>
 
   <string name="search_message_app_unavailable">Aplikace %1$s už není dostupná</string>
   <string name="search_message_nothing_can_open">Tohle žádná aplikace neotevře</string>

@@ -11,8 +11,10 @@ android {
 
 dependencies {
     api(project(":core:designsystem"))
+    api(project(":data:homerole"))
     api(project(":data:icons"))
 
+    implementation(libs.androidx.activity.compose)
     implementation(libs.coil.compose)
 
     testImplementation(platform(libs.androidx.compose.bom))

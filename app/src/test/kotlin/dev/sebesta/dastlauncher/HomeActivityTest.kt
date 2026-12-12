@@ -6,7 +6,9 @@ import android.content.pm.PackageManager
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.onboarding.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -21,7 +23,6 @@ class HomeActivityTest {
     val composeRule = createEmptyComposeRule()
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val homeButton = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
     private val launcherIcon = checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName))
 
     @Test
@@ -39,39 +40,33 @@ class HomeActivityTest {
     }
 
     @Test
-    fun launcherIconOpensSetup() {
+    fun aFreshInstallShowsTheWelcomeScreen() {
         openWith(launcherIcon).use {
-            assertSetupIsOpen()
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertIsDisplayed()
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_ready_title)).assertDoesNotExist()
         }
     }
 
     @Test
-    fun homeButtonOpensHome() {
-        openWith(homeButton).use {
-            assertHomeIsOpen()
+    fun lookingAroundFirstOpensHomeInTheSameActivity() {
+        openWith(launcherIcon).use {
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_look_around)).performClick()
+
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_ready_title)).assertDoesNotExist()
         }
     }
 
     @Test
-    fun homeButtonLeavesSetupAndTheIconOpensItAgain() {
-        openWith(launcherIcon).use { activity ->
-            activity.newIntent(homeButton)
-            assertHomeIsOpen()
+    fun aFinishedFirstRunOpensHomeFromTheLauncherIcon() {
+        // The launcher icon of a finished first run opens home; the spec has it open settings, which does not exist
+        // yet, and the not-home card stands in for that row.
+        SharedPreferencesOnboardingPreferences(context).markFinished()
 
-            activity.newIntent(launcherIcon)
-            assertSetupIsOpen()
+        openWith(launcherIcon).use {
+            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
         }
     }
 
     private fun openWith(intent: Intent) = Robolectric.buildActivity(HomeActivity::class.java, intent).setup()
-
-    private fun assertSetupIsOpen() {
-        composeRule.onNodeWithText(context.getString(R.string.setup_home_role_missing)).assertIsDisplayed()
-        composeRule.onNodeWithText(context.getString(R.string.home_set_as_home_app)).assertDoesNotExist()
-    }
-
-    private fun assertHomeIsOpen() {
-        composeRule.onNodeWithText(context.getString(R.string.home_set_as_home_app)).assertIsDisplayed()
-        composeRule.onNodeWithText(context.getString(R.string.setup_home_role_missing)).assertDoesNotExist()
-    }
 }

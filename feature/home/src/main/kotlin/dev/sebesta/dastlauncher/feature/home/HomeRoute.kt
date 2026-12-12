@@ -13,6 +13,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
 
 /**
  * Home with its view model: the entry point the app shows while DastLauncher is the home app.
@@ -37,10 +38,15 @@ fun HomeRoute(onOpenSearch: () -> Unit, modifier: Modifier = Modifier, viewModel
     }
 
     val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
+    val requestHomeRole = rememberHomeRoleRequest()
     HomeScreen(
         state = uiState,
         onEvent = { event ->
-            if (event == HomeEvent.OpenSearchRequested) currentOnOpenSearch() else viewModel.onEvent(event)
+            when (event) {
+                HomeEvent.OpenSearchRequested -> currentOnOpenSearch()
+                HomeEvent.SetAsHomeRequested -> requestHomeRole()
+                else -> viewModel.onEvent(event)
+            }
         },
         modifier = modifier,
     )

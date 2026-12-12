@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -27,6 +26,8 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 /**
  * The favourites, anchored to the bottom so the block grows upward (home and rail spec rule 4). The glance header
  * will sit above it; until then the space shows the wallpaper.
+ *
+ * @param card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
  */
 @Composable
 internal fun FavouritesLayer(
@@ -34,9 +35,14 @@ internal fun FavouritesLayer(
     environment: RowEnvironment,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
+    card: (@Composable () -> Unit)? = null,
 ) {
     if (favourites.isEmpty()) {
-        Box(modifier.fillMaxSize().padding(contentPadding), contentAlignment = Alignment.BottomCenter) {
+        Column(
+            modifier = modifier.fillMaxSize().padding(contentPadding),
+            verticalArrangement = Arrangement.Bottom,
+        ) {
+            card?.invoke()
             Text(
                 text = stringResource(R.string.home_empty_favourites),
                 style = MaterialTheme.typography.bodyLarge,
@@ -52,11 +58,14 @@ internal fun FavouritesLayer(
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.Bottom,
     ) {
+        if (card != null) item(key = CARD_KEY) { card() }
         items(favourites, key = { rowId(it.id) }) { app ->
             AppRow(app, RowLayer.Favourites, environment, alpha = { 1f })
         }
     }
 }
+
+private const val CARD_KEY = "card"
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

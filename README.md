@@ -44,7 +44,7 @@ Kotlin · Jetpack Compose · Material 3 1.5 (Expressive) · Hilt · Room 3 · Da
 ## Repository layout
 
 ```
-app/               the application and its single activity: home shell and setup placeholder
+app/               the application and its single activity: onboarding, home and search
 build-logic/       Gradle convention plugins
 config/            detekt and Android Lint configuration
 core/

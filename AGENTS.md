@@ -6,7 +6,9 @@ Instructions for coding agents (and humans) working in this repository. `CLAUDE.
 
 DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. Licence: Apache-2.0.
 
-**Status: milestone M0, foundation.** The Gradle project, the static checks and an app shell exist. The shell can ask to become the home app, and its launcher icon opens a setup placeholder. No launcher feature exists yet; the milestones are in [docs/PLAN.md](docs/PLAN.md).
+**Status: milestone M0, foundation.** The Gradle project, the static checks and an app shell exist. The shell asks
+to become the home app but works without it, and its launcher icon opens the welcome screen until the first run is
+over. No launcher feature exists yet; the milestones are in [docs/PLAN.md](docs/PLAN.md).
 
 Read before you start:
 

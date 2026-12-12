@@ -1,6 +1,7 @@
 plugins {
     id("dastlauncher.android.application")
     id("dastlauncher.android.compose")
+    id("dastlauncher.android.roborazzi")
     id("dastlauncher.hilt")
 }
 
@@ -33,6 +34,7 @@ dependencies {
     implementation(project(":feature:search"))
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)

@@ -468,6 +468,24 @@ class HomeScreenTest {
     }
 
     @Test
+    fun theNotHomeCardOffersSetAsHomeAndNotNow() {
+        show(ready().copy(showNotHomeCard = true))
+
+        compose.onNodeWithText(string(R.string.home_not_home_message)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_not_home_set)).performClick()
+        compose.onNodeWithText(string(R.string.home_not_home_not_now)).performClick()
+
+        assertEquals(listOf(HomeEvent.SetAsHomeRequested, HomeEvent.NotHomeCardDismissed), events)
+    }
+
+    @Test
+    fun noCardIsShownWhileTheRoleIsHeld() {
+        show(ready())
+
+        compose.onAllNodesWithText(string(R.string.home_not_home_message)).assertCountEquals(0)
+    }
+
+    @Test
     fun theOptionsSheetOffersNoFavouriteActionForAPrivateApp() {
         val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
         show(ready().copy(optionsFor = AppOptions(vault, isFavourite = false, canFavourite = false)))

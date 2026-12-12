@@ -89,6 +89,16 @@ private fun FavouritesPane(
             top = with(density) { scene.metrics.topInset.toDp() },
             bottom = with(density) { scene.metrics.bottomInset.toDp() } + HomeTokens.RailBottomMargin,
         ),
+        card = if (scene.state.showNotHomeCard) {
+            {
+                NotHomeCard(
+                    onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },
+                    onDismiss = { onEvent(HomeEvent.NotHomeCardDismissed) },
+                )
+            }
+        } else {
+            null
+        },
         modifier = Modifier
             .graphicsLayer { alpha = 1f - listAlpha }
             .semantics {

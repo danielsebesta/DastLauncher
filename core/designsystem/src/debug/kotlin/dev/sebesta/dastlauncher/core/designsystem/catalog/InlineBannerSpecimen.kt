@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.designsystem.catalog
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.preview.PreviewConditions
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -28,6 +29,7 @@ internal fun InlineBannerSpecimen() {
             onConfirm = {},
             dismissLabel = "Not now",
             onDismiss = {},
+            backdrop = Backdrop.Wallpaper,
         )
     }
 }

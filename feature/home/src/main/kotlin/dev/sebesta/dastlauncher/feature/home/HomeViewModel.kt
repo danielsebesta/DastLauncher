@@ -77,7 +77,8 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
             HomeEvent.PausedPromptDismissed -> local.update { it.copy(pausedPrompt = null) }
             HomeEvent.Started, HomeEvent.RetryRequested -> appIndex.refresh()
-            HomeEvent.Stopped -> local.update { LocalState() }
+            HomeEvent.Stopped -> local.update { it.afterStop() }
+            HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
             else -> onSheetEvent(event)
         }
@@ -118,6 +119,7 @@ class HomeViewModel @Inject internal constructor(
             privateSpace = privateSpace,
             layer = local.layer.within(index.sections.size),
             preferences = preferences,
+            showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
             exclusionLimited = !isHomeApp,
             optionsFor = local.optionsFor?.let { id ->
                 index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
@@ -165,7 +167,11 @@ class HomeViewModel @Inject internal constructor(
         val optionsFor: AppEntryId? = null,
         val pausedPrompt: AppEntryId? = null,
         val message: HomeMessage? = null,
-    )
+        /** Rule 5: "Not now" keeps the card away until the next start, not until home is shown again. */
+        val notHomeCardDismissed: Boolean = false,
+    ) {
+        fun afterStop() = LocalState(notHomeCardDismissed = notHomeCardDismissed)
+    }
 }
 
 /** An app that disappears can leave a section index past the end; show the last section instead. */

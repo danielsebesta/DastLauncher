@@ -48,5 +48,11 @@ sealed interface HomeEvent {
 
     data object RetryRequested : HomeEvent
 
+    /** The not-home card's "Set as home": the host shows the system's home-role dialog. */
+    data object SetAsHomeRequested : HomeEvent
+
+    /** The not-home card's "Not now": it stays away until the next start. */
+    data object NotHomeCardDismissed : HomeEvent
+
     data object MessageShown : HomeEvent
 }

@@ -37,4 +37,7 @@
   <string name="home_paused_message">Turn on work apps to open %1$s.</string>
   <string name="home_paused_turn_on">Turn on</string>
   <string name="home_paused_cancel">Cancel</string>
+  <string name="home_not_home_message">DastLauncher is not your home screen yet.</string>
+  <string name="home_not_home_set">Set as home</string>
+  <string name="home_not_home_not_now">Not now</string>
 </resources>

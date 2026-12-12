@@ -363,6 +363,37 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun theNotHomeCardShowsWhileAnotherAppIsHome() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertFalse(awaitReady().showNotHomeCard)
+
+            homeRole.value = false
+
+            assertTrue(awaitReady().showNotHomeCard)
+        }
+    }
+
+    @Test
+    fun notNowKeepsTheCardAwayUntilTheNextStart() = runTest {
+        homeRole.value = false
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertTrue(awaitReady().showNotHomeCard)
+
+            viewModel.onEvent(HomeEvent.NotHomeCardDismissed)
+
+            assertFalse(awaitReady().showNotHomeCard)
+
+            viewModel.onEvent(HomeEvent.Stopped)
+            viewModel.onEvent(HomeEvent.Started)
+
+            assertFalse(viewModel.uiState.value.asReady().showNotHomeCard)
+            expectNoEvents()
+        }
+    }
+
+    @Test
     fun theWorkRowFollowsTheWorkProfileAndOnlyExistsWithOne() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {

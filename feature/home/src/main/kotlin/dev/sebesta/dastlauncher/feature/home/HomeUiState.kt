@@ -23,6 +23,8 @@ sealed interface HomeUiState {
         val privateSpace: PrivateSpace? = null,
         val layer: ListLayerState = ListLayerState.Home,
         val preferences: HomePreferences = HomePreferences(),
+        /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
+        val showNotHomeCard: Boolean = false,
         /** Whether the system caps how much of the rail it will shield from the back gesture (spec section 6). */
         val exclusionLimited: Boolean = false,
         val optionsFor: AppOptions? = null,

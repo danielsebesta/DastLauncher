@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_rail_name">Písmenkový pruh</string>
+  <string name="home_rail_state">%1$s, sekce %2$d z %3$d</string>
+  <string name="home_rail_home">Domovská obrazovka</string>
+  <string name="home_rail_symbols">Čísla a symboly</string>
+  <string name="home_rail_action_previous">Předchozí sekce</string>
+  <string name="home_rail_action_next">Další sekce</string>
+  <string name="home_rail_action_first">První sekce</string>
+  <string name="home_rail_action_last">Poslední sekce</string>
+  <string name="home_rail_action_home">Domovská obrazovka</string>
+  <string name="home_action_open_app_list">Otevřít seznam aplikací</string>
+  <string name="home_action_search">Hledat</string>
+  <string name="home_app_action_open">Otevřít</string>
+  <string name="home_app_action_options">Možnosti aplikace</string>
+  <string name="home_empty_favourites">Zatím žádné oblíbené. Pruhem otevřete seznam a podržte prst na aplikaci.</string>
+  <string name="home_error_title">Aplikace teď nejde načíst</string>
+  <string name="home_error_retry">Zkusit znovu</string>
+  <string name="home_app_unavailable">%1$s už není dostupná</string>
+  <string name="home_options_add_favourite">Přidat do oblíbených</string>
+  <string name="home_options_remove_favourite">Odebrat z oblíbených</string>
+  <string name="home_options_app_info">Informace o aplikaci</string>
+  <string name="home_loading">Načítání aplikací</string>
+  <string name="home_section_heading">Sekce %1$s</string>
+  <string name="home_profile_work">Pracovní</string>
+  <string name="home_profile_private">Soukromé</string>
+  <string name="home_tag_paused">Pozastaveno</string>
+  <string name="home_tag_archived">Archivováno</string>
+  <string name="home_tag_new">Nové</string>
+  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_work_apps_title">Pracovní aplikace</string>
+  <string name="home_work_apps_needs_home_app">Pozastavení pracovních aplikací potřebuje DastLauncher jako domovskou aplikaci.</string>
+  <string name="home_private_title">Soukromý prostor</string>
+  <string name="home_private_lock">Zamknout</string>
+  <string name="home_private_unlock">Odemknout</string>
+  <string name="home_paused_title">Pracovní aplikace jsou pozastavené</string>
+  <string name="home_paused_message">Zapněte pracovní aplikace, aby se %1$s otevřela.</string>
+  <string name="home_paused_turn_on">Zapnout</string>
+  <string name="home_paused_cancel">Zrušit</string>
+  <string name="home_not_home_message">DastLauncher zatím není vaše domovská obrazovka.</string>
+  <string name="home_not_home_set">Nastavit jako domovskou</string>
+  <string name="home_not_home_not_now">Teď ne</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="onboarding_welcome_tagline">Aplikace v jednom dlouhém seznamu, písmenkový pruh pod palcem a hledání jedním tahem.</string>
+  <string name="onboarding_welcome_offline">Žádný přístup k internetu a žádný účet.</string>
+  <string name="onboarding_welcome_set_as_home">Nastavit jako domovskou obrazovku</string>
+  <string name="onboarding_welcome_look_around">Nejdřív se podívat</string>
+  <string name="onboarding_welcome_later">Domovskou obrazovkou ji můžete udělat později v Nastavení, v části Domovská obrazovka.</string>
+  <string name="onboarding_ready_title">Hotovo</string>
+  <string name="onboarding_ready_message">DastLauncher je teď tvoje domovská obrazovka.</string>
+  <string name="onboarding_ready_start_empty">Začít naprázdno</string>
+</resources>

@@ -1,0 +1,38 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import androidx.compose.ui.unit.dp
+
+/** The sizes of home and rail, in one place until the design system carries them (home and rail spec 2.1 to 2.3). */
+internal object HomeTokens {
+    val RowMinHeight = 56.dp
+    val RowHorizontalPadding = 16.dp
+    val RowVerticalPadding = 4.dp
+    val AppIconSize = 40.dp
+
+    val MinPitch = 14.dp
+    val MaxPitch = 26.dp
+    val ThinningPitch = 18.dp
+    val RailBottomMargin = 16.dp
+    val GlyphEdgeInset = 24.dp
+    val HomeGlyphSize = 12.dp
+    val BubbleGlyphSize = 24.dp
+    val DotRadius = 2.dp
+
+    val WaveBase = 20.dp
+    val WaveDeadZone = 24.dp
+    val WaveCap = 56.dp
+
+    val BubbleSize = 56.dp
+    val BubbleGap = 16.dp
+    val BubbleLift = 48.dp
+
+    val ChooseEngage = 72.dp
+    val ChooseDisengage = 48.dp
+    val SwipeArm = 72.dp
+
+    val ExclusionLimit = 200.dp
+
+    const val LANDING_SHARE = 0.28f
+    const val MAX_GLYPH_FONT_SCALE = 1.3f
+    const val MAX_BUBBLE_FONT_SCALE = 2f
+}

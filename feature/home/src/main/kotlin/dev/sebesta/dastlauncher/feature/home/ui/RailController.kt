@@ -1,0 +1,122 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.spring
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
+import dev.sebesta.dastlauncher.feature.home.rail.RailEffect
+import dev.sebesta.dastlauncher.feature.home.rail.RailInput
+import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
+import dev.sebesta.dastlauncher.feature.home.rail.RailState
+import dev.sebesta.dastlauncher.feature.home.rail.RailStateMachine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+/**
+ * Runs the rail's scrub gesture and holds what the rail draws. Per-move values live in snapshot state that is read
+ * only while drawing, so scrubbing never recomposes home.
+ */
+@Stable
+internal class RailController(
+    private val scope: CoroutineScope,
+    private val haptics: RailHaptics,
+    var layout: RailLayout,
+    var config: RailConfig,
+    initialStrength: Float = 0f,
+) {
+    interface Listener {
+        fun onSelected(entry: Int)
+
+        fun onReleased(entry: Int, launchHighlighted: Boolean)
+
+        fun onCancelled()
+
+        fun onChoosingChanged(choosing: Boolean)
+    }
+
+    var listener: Listener? = null
+    var reducedMotion: Boolean = false
+    var motionSpec: AnimationSpec<Float> = spring()
+
+    private var state: RailState = RailState.Idle
+
+    val selectedEntry = mutableIntStateOf(NO_ENTRY)
+    val fingerY = mutableFloatStateOf(0f)
+    val edgeDistance = mutableFloatStateOf(0f)
+    val choosing = mutableStateOf(false)
+
+    /** 0 at rest, 1 while the finger is down. Drives the wave and the bubble. */
+    val strength = Animatable(initialStrength)
+
+    fun onDown(x: Float, y: Float) {
+        track(x, y)
+        apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
+        animateStrength(to = 1f)
+    }
+
+    fun onMove(x: Float, y: Float) {
+        track(x, y)
+        apply(RailInput.Move(y, layout.inwardBeyondStrip(x)))
+    }
+
+    fun onUp() {
+        apply(RailInput.Up)
+        animateStrength(to = 0f)
+    }
+
+    fun onCancel() {
+        apply(RailInput.Cancel)
+        animateStrength(to = 0f)
+    }
+
+    private fun track(x: Float, y: Float) {
+        fingerY.floatValue = y
+        edgeDistance.floatValue = layout.edgeDistance(x)
+    }
+
+    private fun apply(input: RailInput) {
+        val transition = RailStateMachine.reduce(state, input, config)
+        state = transition.state
+        transition.effects.forEach(::handle)
+    }
+
+    private fun handle(effect: RailEffect) {
+        when (effect) {
+            is RailEffect.Selected -> {
+                selectedEntry.intValue = effect.index
+                listener?.onSelected(effect.index)
+            }
+
+            is RailEffect.Tick -> haptics.tick(effect.strength)
+
+            is RailEffect.ChoosingChanged -> {
+                choosing.value = effect.choosing
+                listener?.onChoosingChanged(effect.choosing)
+            }
+
+            is RailEffect.Released -> {
+                choosing.value = false
+                listener?.onReleased(effect.index, effect.launchHighlighted)
+            }
+
+            RailEffect.Cancelled -> {
+                choosing.value = false
+                listener?.onCancelled()
+            }
+        }
+    }
+
+    private fun animateStrength(to: Float) {
+        scope.launch {
+            if (reducedMotion) strength.snapTo(to) else strength.animateTo(to, motionSpec)
+        }
+    }
+
+    companion object {
+        const val NO_ENTRY = -1
+    }
+}

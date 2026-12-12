@@ -1,0 +1,228 @@
+# Home, app list and alphabet rail
+
+Functional spec for milestone M3. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1, 4 and 5, the notes on Niagara, Pixel Launcher, Grace, Victoria, openLauncher, Cyclauncher and open-niagara in [research/](../research/), the specs for the [app index](app-index-and-profiles.md), [glance header](glance-header.md) and [settings](settings-backup-onboarding.md), and official Android documentation (section 6). The behaviour is described in our own words; values are our own.
+
+## 1. Purpose
+
+Home is one surface over the wallpaper with the user's favourites resting near the thumb. The rail on the thumb edge reaches any app in one continuous gesture: touch a letter and the app list opens there at once, slide to scrub through sections with a haptic tick for each, lift, and the list stays where it is. Every touch on Home has exactly one owner at a time, so scrolling, scrubbing, swiping a row and the system back gesture never fight. Every gesture has a button-free, gesture-free alternative for TalkBack and Switch Access users.
+
+## 2. Behaviour
+
+### 2.1 Layout of Home
+
+1. Home has two layers in one window: the **home layer** (glance header and favourites) and the **list layer** (the app list). Exactly one is shown at a time, except during the short cross-fade in rule 8. The rail is drawn over both.
+2. **Choice:** favourites and the app list are two layers, not one continuous column. Reason: a continuous column makes favourites scroll away and puts the first favourite's position at the mercy of the list's length; separate layers keep the favourites where the thumb learned them, and give the rail one clear job (open and move the list layer).
+3. The glance header sits at the top of the home layer, under the status-bar inset, aligned toward the side away from the thumb (glance spec rule 1). It is a reserved slot: until the glance work lands it is empty and takes no height.
+4. Favourites are rows in the user's manual order, anchored to the bottom of the home layer, above the bottom inset and the bottom system-gesture inset. The first favourite is the top row of the block, so the block grows upward and nothing moves when a row is added. The space between the header and the block shows the wallpaper.
+5. A row is at least 56 dp tall, shows the icon and the label (each can be switched off in settings, but not both), and wraps the label onto a second line instead of cutting it. Rows have no cards, no dividers on home and no elevation. Tapping anywhere on the row's full width opens the app.
+6. **Choice:** rows and section headers are aligned toward the thumb side, by physical edge, not by script direction. Text is aligned to the same side. The rail strip's width is kept free on that side, so a row's tap area runs up to the strip and never underneath it.
+7. When the favourites block is taller than the space it has, it scrolls vertically inside the home layer. It never pushes the header off screen.
+8. The home layer and the list layer swap with the expressive "fast effects" spec (a short cross-fade, no slide). The list is already positioned at its section in the first frame it is visible. With reduced motion the swap is immediate.
+9. Pressing Home while the list layer is shown returns to the home layer. Pressing Home on the home layer does nothing visible. Pressing Back while the list layer is shown returns to the home layer; Back is registered only while the list layer is shown, never by the home layer (PLAN section 4, Motion).
+10. When Home is stopped (another app comes to the front), the next time it is shown it shows the home layer. The position of the list is not remembered.
+11. After an app is launched from the list layer, the list layer stays on screen until Home is stopped (rule 10). This prevents a flash of the home layer behind the launch animation.
+12. **Choice:** folders are favourites rows that expand inline, one open at a time, and close after a launch. A folder with no visible member is not shown (it stays stored); a folder with exactly one visible member is still shown as a folder, so the user's arrangement never changes silently. This answers rule 19 of the app index spec. Folder rows come with the favourites storage work and are not part of the first implementation.
+
+### 2.2 The app list
+
+13. The app list is one vertical list of section headers and app rows, in the order and sections the app index gives (app index spec rules 20–27). A header is plain text, no pill, announced as a heading.
+14. The list fills the window between the status-bar inset and the bottom inset. Rows and headers follow rule 6. The strip width is kept free on the thumb side.
+15. **Landing line:** when a section is selected, its header is placed with its top edge at 28 % of the usable height, measured from the top of the window below the status bar. Spare space is added after the last row so that the last section can also reach the landing line. The landing line is a layout constant in 1.0, not a setting.
+16. Rows in the list layer open the app with the same source-bounds launch as favourites (rule 50). The list layer has no long-press or swipe that differs from the home layer: both use the touch rules in 2.4.
+17. A section with no visible entries is absent from the list and the rail (app index spec rule 36).
+
+### 2.3 The alphabet rail
+
+**Entries**
+
+18. The rail lists, from top to bottom: a **home entry** drawn as a house glyph, then one entry per section that has at least one visible entry, in the list's order, ending with "#". Entries for the work apps row and for the private space are added by the profile work and sit after "#"; this spec reserves their place.
+19. The rail has no off switch (settings spec rule 35). While the index is loading, the rail is drawn at low emphasis and does not respond; when the index fails, the rail is hidden.
+20. Czech has up to 33 entries (Č, Ch, Ř, Š and Ž are sections of their own, app index spec rules 22 and 27). The rail must fit them (rules 21 and 22).
+
+**Geometry**
+
+21. The rail is a column of equal slots. Slot height ("pitch") is `0.62 × usable height ÷ entry count`, limited to 14–26 dp. The column sits at the thumb edge with its bottom 16 dp above the bottom system-gesture inset, so the rail's height is at most about 72 % of the usable height on any phone.
+22. When the pitch is under 18 dp, only every second entry draws its glyph, and the ones between draw a dot. Every entry stays selectable. The glyph size follows the system font scale only up to 1.3 times; the bubble (rule 28) shows the entry at the full font scale.
+23. The **touch strip** is the rail's touch area: it is as tall as the rail column plus half a pitch above and below, and as wide as the touch strip setting (default 48 dp, from 40 to 96 dp), flush against the thumb edge. Glyphs are centred 24 dp from the edge, inside the strip. The strip is wider than the drawn glyphs on purpose: nothing about the target depends on hitting a glyph.
+24. The strip is mirrored with thumb side (rule 38). It is not mirrored by layout direction.
+
+**Selection and scrubbing**
+
+25. **Touch-down selects.** The entry under the finger is selected on the first touch, with no delay and no long-press. The list layer shows that section in the first frame it is visible. A tap on a letter without moving therefore opens the list at that letter, and lifting leaves it there.
+26. The finger's vertical position maps linearly onto the entries. To stop flicker near the boundary between two entries, the selection changes only when the finger is more than 20 % of a pitch past the boundary. A jump over more than one entry changes the selection at once.
+27. Above the first entry and below the last, the selection stays on that entry. The rail does not drift or slide in 1.0.
+28. **Letter bubble:** while the finger is down, a bubble shows the selected entry in the `primaryContainer` and `onPrimaryContainer` roles, at least 56 dp across, growing with the font scale. It sits inward of the wave's peak by 16 dp, 48 dp above the finger, and is kept inside the window and inside the vertical span of the rail. So it is never under the thumb, which comes from the edge and below.
+29. **Wave:** while the finger is down, glyphs near the finger shift inward on a Gaussian curve centred on the finger's height, with a standard deviation of 1.5 pitches. The peak shift is 20 dp plus 0.4 times how far the finger is from the screen edge beyond 24 dp, at most 56 dp. Glyphs are never scaled. Glyphs rise from 72 % opacity at rest to full opacity at the peak, and the selected glyph is also bold, so the selection is not shown by motion alone. The wave grows and settles with the expressive fast spatial spring.
+30. **Haptics:** every change of selection, including the first one on touch-down, gives one tick. Entries at the ends of the rail (home entry and "#") give a stronger tick than letters. The tick uses the platform segment tick on Android 14 and later, and a clock tick for letters and a context click for the ends below that. It follows the system touch-feedback setting. The settings switch "Haptic tick per letter" turns the tick off.
+31. **Masking while scrubbing:** with "Show only the current letter while scrubbing" on (the default), while the finger is down only the selected section's header and rows are visible. Other rows keep their height, are invisible and cannot be touched, and the list cannot scroll. When the finger lifts, the other rows fade in with the expressive fast effects spec and the list stays where it is, with no jump. With the setting off, nothing is hidden, and the list still jumps to the landing line.
+32. **The home entry:** while it is selected, the list layer fades away and the home layer is shown behind the rail. Moving to a letter shows the list again. Lifting on the home entry leaves the list layer for the home layer. If the touch began on the home layer, lifting on a letter opens the list layer.
+33. **Release on a letter:** the list stays parked at the section, the mask fades away (rule 31) and normal scrolling returns.
+34. **Release over an app (off by default):** with "Lifting over an app opens it" on, moving the finger more than 72 dp inward from the strip's inner edge switches the gesture from choosing a section to choosing an app. The rail stays on the last letter, the row under the finger is highlighted and a tick marks each row change. The gesture switches back when the finger is less than 48 dp from the strip's inner edge. Lifting over a highlighted row opens that app. Lifting over nothing leaves the list where it is. With the setting off, moving inward does nothing except deepen the wave.
+35. **Cancel:** if the system takes the gesture away (a back gesture, a notification shade, a phone call), the rail returns to its rest state and the list layer returns to what it showed before the touch began. No app is opened.
+36. The rail has no double-tap action. A double-tap that locks the screen belongs to empty space (gestures spec), and the rail never waits to see whether a second tap comes.
+37. The rail fades out while an overlay (app sheet, search) is open and does not take touches while it is faded.
+
+### 2.4 Mirroring
+
+38. **Thumb side** (settings spec rule 39) is Right or Left and is a physical edge. Left mirrors every item on Home: the rail strip and glyphs, the wave direction, the letter bubble, the alignment of rows and headers, and the direction of the row swipe (rule 46). Changing it takes effect live, including during a scrub, without losing the list position.
+
+### 2.5 Touch ownership (the home touch arbiter)
+
+Every touch has one owner from the moment it lands until the last finger lifts. The owner never changes during a gesture. The arbiter is a state machine; this section is its contract.
+
+39. **Touch targets.** On touch-down, the point is classified as **Rail** (inside the strip), **Row** (over an app row, in the home or the list layer) or **Other** (anything else). The classification never changes during the gesture.
+40. **Rail target:** the rail owns the touch at once, with no waiting for movement. The strip is excluded from the system back gesture (section 6), which is why waiting is not needed. The list does not scroll, and no row sees the touch.
+41. **Row or Other target:** the touch is undecided until the finger moves more than the platform touch slop or the long-press time passes (platform default, 400 ms) or the finger lifts.
+    - Lifting while undecided is a tap. The arbiter takes no action; the row's own click opens the app.
+    - Moving more than the slop decides by direction. The movement is horizontal when its horizontal part exceeds 1.5 times its vertical part, otherwise vertical.
+    - Vertical movement on a Row or Other target makes the list (or the favourites block) the owner. It scrolls as normal.
+    - Horizontal movement toward the middle of the screen on a Row makes the row the owner of a **swipe**. Horizontal movement toward the thumb edge, and any horizontal movement on Other, has no owner: nothing reacts and the touch is ignored until it lifts.
+    - The long-press time passing without movement on a Row makes the row the owner of a **long-press**.
+42. **Row swipe:** the row follows the finger inward 1:1. At 72 dp it is *armed* with one tick, and moving back below 72 dp disarms it. Lifting while armed asks for the app sheet for that row; lifting while disarmed springs the row back and asks for nothing. Motion is suppressed with reduced motion: the row stays still, and the arming tick and the sheet opening on release are the feedback.
+43. **Row long-press:** at the long-press time the row asks for the app sheet, with one tick. The touch stays owned by the row until it lifts, so a long-press never turns into a scroll.
+44. **Back gesture.** Touches that start in the strip are excluded from the back gesture within the platform's limit (section 6). Back gestures from the other edge, or from the strip outside its excluded range, are not ours: when the system takes the touch, the arbiter receives a cancel and every owner cancels with no side effect (rules 35, 42 and 43 mean nothing opens, nothing is launched, the row springs back).
+45. **More than one finger.** The first finger down owns the gesture. Other fingers are ignored. If the first finger lifts while another is down, the gesture ends and the rest of that finger's touch is ignored.
+46. **Row swipe direction.** The swipe that opens the app sheet is toward the middle of the screen, away from the thumb edge (leftward with the thumb side Right). Which action a row swipe runs is a gesture setting in the gestures spec; this spec's default is "open the app sheet".
+47. **Empty space.** Vertical and horizontal swipes that start on Other when the list layer is not shown belong to the gestures spec (M7) and have no owner here. The arbiter reserves the state, and the touch is ignored until the gestures work arrives.
+48. **Reset.** The arbiter returns to idle, cancelling any owner, when the list layer is closed by Back or Home during a touch, when the window loses focus, when the layout changes (rotation, folding, thumb side, strip width) and when an overlay opens.
+49. **Positioning state.** The list layer's state is one of: home layer shown; list shown and parked at a section; list shown with a section being scrubbed. Selecting a section moves the layer to "scrubbing" for that section, releasing moves it to "parked", the home entry and Back and Home move it to "home layer shown", and cancel returns it to what it was before the touch. Opening the list from the "Open app list" accessibility action moves to "parked" at the first section.
+
+### 2.6 Launching
+
+50. Tapping a row opens the app's launcher activity in its own profile with the system's launcher API and the row's screen bounds as the source, so the system animates the launch from the row. DastLauncher draws no launch animation of its own (research: custom launch animations are often ignored by the system).
+51. If the launch fails because the app has gone, a snackbar says "{App} is no longer available" and the index re-checks that app (app index spec rule 4). Home stays as it was.
+52. Suspended, archived and paused apps launch through the same call; the system handles them (app index spec rules 2 and 45).
+
+### 2.7 App sheet requests
+
+53. Row swipe and long-press ask for the **app sheet** (see vocabulary). The sheet's contents belong to the app sheet spec. Until that work lands, the first implementation shows a small sheet with "Open", "Add to favourites" or "Remove from favourites", and "App info", so every gesture has a place to go and so favourites can be edited on a phone.
+
+## 3. States
+
+| State | What shows | Way out |
+|---|---|---|
+| Loading (first snapshot not done) | Home layer with an empty favourites area; rail at low emphasis and not responding | The snapshot completes |
+| Error (app index cannot be read) | Centered "Can't read your apps right now" with a Retry button; rail hidden | Retry, or the index recovers by itself |
+| No favourites yet | A short line near the thumb: "No favourites yet. Open the list with the rail and long-press an app." | Add a favourite; the line disappears |
+| All apps hidden | List shows "All apps are hidden" with "Show hidden apps" (app index spec) | The hidden-apps page |
+| Scrubbing | Rail wave, bubble, masked list | Lift or cancel |
+| Choosing an app (opt-in) | Bubble stays; row under the finger highlighted | Lift, or move back toward the strip |
+| Row swipe armed | Row offset past 72 dp, one tick | Lift to open the sheet, or move back |
+| Launch failed | Snackbar "{App} is no longer available" | Dismisses itself |
+| Rail selection near the end of a short list | The list is padded to reach the landing line (rule 15) | None needed |
+| Folded or resized window during a touch | The arbiter resets (rule 48) | The next touch starts clean |
+
+## 4. Settings
+
+The owner of each setting's screen is the settings spec; the default here wins over any draft there.
+
+| Setting | Where | Default |
+|---|---|---|
+| Thumb side: Left, Right | Settings > Home, and the welcome screen | Right |
+| Touch strip width | Settings > App list and rail | 48 dp (40–96 dp) |
+| Show only the current letter while scrubbing | Settings > App list and rail | On |
+| Haptic tick per letter | Settings > App list and rail | On |
+| Lifting over an app opens it | Settings > App list and rail | Off |
+| Show icons / Show labels | Settings > Appearance | On / On |
+
+There is no setting for the landing line, the wave's size or the pitch in 1.0: these are tuned once. (Research: both Grace and Victoria expose raw physics values and they became a support burden.)
+
+## 5. Accessibility
+
+- **Rail as a slider.** The rail is one control for TalkBack, named "Alphabet rail". It exposes a range from the first to the last entry, the current entry as its state ("C, section 4 of 12"), and a set-progress action, so swiping up or down with TalkBack, or the volume-key adjust, moves one entry at a time and opens the list there. The state is announced once after the value changes; it is never announced while a finger scrubs, so announcements cannot flood while scrubbing.
+- **Jump actions.** The rail also offers the custom actions "Previous section", "Next section", "First section", "Last section" and "Home". A named jump to each letter is not offered; the headings below cover it.
+- **Headings.** Every section header is a heading, so heading navigation in TalkBack steps through the full A–Z list without the rail. "#" is read as "Numbers and symbols" (app index spec).
+- **No gesture is the only way.** The home layer has a custom accessibility action "Open app list". Every row has custom actions "Open" and "App options", which are the row swipe and the long-press. Closing the list has Back, Home and the home entry on the rail.
+- **Switch Access** reaches the same actions. Rows and the rail are focusable and have 48 dp or larger targets (the strip is at least 40 dp wide and as tall as the rail).
+- **Large text.** At 200 % font scale, rows wrap labels, headers wrap, the bubble grows with the text, and no label is cut. Rail glyphs stop growing at 1.3 times (rule 22) so the rail still fits, which is acceptable because the bubble and the accessibility state carry the full-size text.
+- **Reduced motion.** When the system's animation scale is 0 (or "remove animations" is on), the wave, spring and fades are replaced by immediate changes. The bubble appears without a scale. The mask applies and lifts at once. The selected glyph is still bold, still raised in opacity and still ticks.
+- **Colour.** The selected entry is never shown by colour alone: it is bold and offset. Contrast of glyphs and rows on the wallpaper follows the on-wallpaper roles of the plan.
+- **Right to left.** The thumb side is physical; text inside rows follows script direction; the rail's position does not move with layout direction.
+- **Keyboard and D-pad.** The rail is focusable. Up and Down move the selection by one entry, Page Up and Page Down by five, Home and End to the ends; Escape or Back closes the list. Arrow keys move between rows; Enter opens; the context-menu key or Shift+F10 asks for the app sheet.
+- **Back.** Predictive back is supported by the list layer: dragging back previews the home layer.
+
+## 6. Platform notes
+
+| Need | Public API | API level |
+|---|---|---|
+| Launch an app with a source rectangle | `LauncherApps.startMainActivity(ComponentName, UserHandle, Rect, Bundle)` | 21 |
+| Open the app's settings page | `LauncherApps.startAppDetailsActivity` | 21 |
+| Keep the strip out of the back gesture | `View.setSystemGestureExclusionRects`, in Compose `Modifier.systemGestureExclusion` | 29 |
+| Where the system gestures live | `WindowInsets.Type.systemGestures()`, `mandatorySystemGestures()` (home and recents gestures at the bottom, which cannot be excluded) | 29 |
+| Haptic tick per section | `View.performHapticFeedback` with `HapticFeedbackConstants.SEGMENT_TICK` and `SEGMENT_FREQUENT_TICK`; `CLOCK_TICK` (letters) and `CONTEXT_CLICK` (ends) below 34 | 34, 21 |
+| Animation scale | `Settings.Global.ANIMATOR_DURATION_SCALE` | 17 |
+| Touch slop and long-press time | `ViewConfiguration` | 1 |
+| Spring motion | `MaterialTheme.motionScheme` (`fastSpatialSpec`, `fastEffectsSpec`) in Material 3 1.5.0 | n/a |
+| Back | `BackHandler` / predictive back, registered only while the list layer is shown | 33 |
+
+**The gesture-exclusion limit.** The API reference for `View.setSystemGestureExclusionRects` says the system limits the vertical extent of exclusion rectangles it takes into account to **200 dp**, and that "the limit does not apply while the navigation bar is stickily hidden, nor to the input method and home activity". The reference page for gesture navigation says the back gesture is an inward swipe from either edge and that the home and quick-switch gestures at the bottom cannot be excluded. Consequences:
+
+- **Decision:** with the home role held, the whole strip is registered as one exclusion rectangle. Without the home role, the strip's exclusion is cut to a band of 200 dp, centred on the thumb's resting height (the vertical centre of the rail column), because the cap applies. The rail must work in both cases: a touch that starts outside the excluded band may be taken by the system, which the arbiter handles as a cancel (rule 44).
+- Exclusion rectangles are registered only for the strip on the thumb side and never for the other edge. No rectangle is registered while the rail is faded out (rule 37).
+- The rail's bottom stays above the bottom system-gesture inset, because exclusion cannot protect that area.
+- Gesture and three-button navigation are both supported. With three-button navigation the rectangles do nothing.
+
+**Not confirmed in official documentation** (to check on the maintainer's phone, PixelOS on Android 14 with gesture navigation, and on the Android 17 emulator):
+- That the "home activity" exemption applies to an app that holds the home role but is not yet the focused home window, and that it applies per window and not only on stock Pixel software.
+- How a vendor's back-gesture sensitivity setting changes the width the system treats as the back region, and whether our default strip width of 48 dp always covers it.
+- That `SEGMENT_TICK` feels distinct from `SEGMENT_FREQUENT_TICK` on the Poco X3 Pro's vibration motor.
+
+## 7. Data
+
+- **Memory only:** the list layer's state, the scroll position, the rail's selection and the arbiter's state. Nothing is restored after the process dies; Home starts on the home layer.
+- **Settings:** the five settings in section 4. Thumb side and strip width are included in a backup export (settings spec rule 44).
+- **Database:** nothing in this spec. Favourite order, folders and renames belong to the favourites storage and the app index.
+
+## 8. Acceptance criteria
+
+State machines (unit tests, no device):
+
+1. Rail state machine: touch-down on any entry selects it and emits one tick; moving within an entry emits nothing; crossing a boundary by less than 20 % of a pitch does not change the selection and crossing it by more does, in both directions; a jump over several entries changes the selection once; above the first and below the last entry the selection stays on that entry.
+2. Rail state machine: ticks on the first and last entry are the stronger kind; with ticks turned off none are emitted but selection changes still are.
+3. Rail state machine with "lifting over an app opens it" on: moving 72 dp or more inward starts choosing an app, moving back to under 48 dp stops it, 60 dp does neither (hysteresis); lifting while choosing reports "launch the highlighted row"; with the setting off it never starts choosing.
+4. Rail state machine: cancel returns to idle and reports a cancel, never a release; a second finger changes nothing.
+5. Touch arbiter: a touch that lands in the strip is owned by the rail at once; movement in any direction leaves the owner as it was; moving out of the strip leaves the owner as it was.
+6. Touch arbiter: on a row, a vertical movement beyond the slop makes the list the owner and nothing else; a horizontal movement inward beyond the slop makes the row the owner of a swipe; a horizontal movement outward, and any horizontal movement on empty space, has no owner; 1.4:1 horizontal-to-vertical is vertical and 1.6:1 is horizontal.
+7. Touch arbiter: lifting before the slop and before the long-press time is a tap and emits nothing; the long-press time passing on a row emits one long-press request and a later movement does not make the list the owner.
+8. Touch arbiter: a row swipe emits armed at 72 dp, disarmed when moving back below it, and on lifting emits a commit when armed and a cancel when not; a cancel from the system emits cancel only.
+9. Touch arbiter: a cancel from any owner returns to idle without commit, launch or open; a second finger is ignored; the first finger lifting ends the gesture; a reset cancels the owner.
+10. List positioning state machine: touch-down on a letter with the home layer shown goes to scrubbing; release goes to parked; the home entry goes to home layer shown; cancel returns to the state before touch-down (including from the home layer); Back and Home return to home layer shown; opening the list from the accessibility action parks at the first section.
+11. Gesture exclusion planner: with no limit the strip is returned whole; with a 200 dp limit a taller strip is cut to 200 dp centred on the rest height and never leaves the strip; a strip shorter than the limit is returned whole; the thumb side picks the left or the right edge.
+12. Wave and bubble: the wave offset peaks at the finger, is symmetric, falls to under 1 % at five pitches, and is capped at 56 dp; the bubble stays inside the window and the rail span for the first and the last entry, on both thumb sides, and never overlaps a 48 dp circle around the finger.
+13. Rail layout: pitch is within 14–26 dp for 5 to 40 entries; 33 entries on a 640 dp usable height give the 14 dp minimum and the thinned glyph rule; 12 entries give 26 dp.
+
+Compose tests (JVM, Robolectric):
+
+14. The rail exposes one node with a range from 0 to the last entry, a state description naming the current entry, a set-progress action that moves the selection, and the custom actions in section 5.
+15. Setting progress to an entry reports a selection and a release; setting it to the home entry reports a release on the home entry.
+16. The list shows a header node marked as a heading for every section, and each row has "Open" and "App options" actions.
+17. With thumb side Left the rail strip is at the left edge and the rail's exclusion rectangle is on the left; with Right, on the right. The row text is aligned to the thumb side in both.
+18. A simulated touch-down on a letter opens the list layer at that section before the touch is lifted; a lift keeps it; lifting on the home entry shows the home layer.
+19. With mask on, a simulated scrub leaves only the selected section's rows with non-zero opacity.
+20. Previews exist for every composable.
+
+Scripted scenario on a phone or emulator (maintainer checks, not automated in this change):
+
+21. Set as home. Touch "C": the list is at C in the first frame; each letter change ticks; lift and the list stays; Back returns to home.
+22. With gesture navigation on, scrub from the top to the bottom of the rail along the thumb edge: no back navigation happens with the home role held. On a build without the home role, a scrub that starts in the lower part of the rail may be taken by the system and ends cleanly, with the list as it was.
+23. Swipe a row inward past 72 dp and lift: the app sheet opens. Swipe it 40 dp: it springs back and nothing opens.
+24. Long-press a row: the app sheet opens; lifting does not scroll the list.
+25. Launch an app from the home layer and from the list: the launch animates from the row.
+26. Set thumb side Left: everything mirrors without losing the list position.
+27. TalkBack: the rail is announced as an adjustable control; swiping up moves one section and opens the list; heading navigation steps letter by letter; "Open app list" is offered on Home.
+28. 200 % font scale, dark theme, RTL language: no label is cut, the rail still fits with 33 Czech entries, the rail stays on the thumb edge.
+29. System animation scale 0: no wave and no fade; every gesture still works.
+30. With the rail covering a 33-entry Czech alphabet, scrubbing from the top to the bottom is one gesture and every section can be selected.
+
+## 9. Out of scope for 1.0
+
+Free movement of the rail past its ends; arming a close action by dragging off the ends; hold-to-walk through a letter's apps; a recentring rail; a colour ribbon sort; a rail on both edges; a user-set landing line; wave and bubble styles; a setting for the rail's height; ordering within a letter by usage; a favourites pseudo-section in the list; the double-tap or swipe actions on empty space (gestures spec); folders in the first implementation (rule 12); the wave drawn for the work and private entries.
+
+## 10. Open questions
+
+1. **200 dp limit and the home activity.** The documentation exempts the home activity from the 200 dp limit but we cannot confirm it for a launcher that has just become the home app. Recommended: ship rule "home role held means the whole strip is excluded", check it on the maintainer's phone in M3, and fall back to the 200 dp band in the same code path if the phone shows the cap.
+2. **The landing line at 28 %.** It is a guess for a one-handed reach. Recommended: ship it fixed and revisit after the maintainer has used it for a week; turn it into a setting only if the maintainer asks.
+3. **Row swipe direction.** The default swipe is toward the middle of the screen. Recommended: keep it, because a swipe toward the thumb edge would collide with the system back gesture on that edge for rows near the strip.
+4. **Choosing an app by lifting over it.** Off by default. Recommended: keep it off in the first release and decide on a default after the maintainer's trial.
+5. **Rail thinning at 33 entries.** Drawing only every second glyph on small screens may feel unfinished. Recommended: ship it, and revisit if the maintainer's phone shows overlap.
+6. **Row swipe numbers against the gestures spec.** [gestures.md](gestures.md) rule 8 says a row swipe is horizontal beyond 2 times the vertical travel, the row follows for up to 24 dp with resistance, and it counts at 56 dp (or 24 dp fast). Rules 42 and 46 here say 1.5 times, 1:1 following, arming at 72 dp, and a swipe toward the middle of the screen. [app-popup.md](app-popup.md) and the gestures spec also bind the swipe "toward the thumb side", which reads as the opposite direction. Recommended: the gestures spec owns the numbers and the direction once the maintainer has decided; the arbiter takes them as `ArbiterConfig` values (`horizontalBias`, `swipeArmDistance`, `thumbSide`), so only the defaults and the row's follow distance change.

@@ -8,6 +8,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.data.homerole.RequestHomeRole
+import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 
 @Composable
 fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
@@ -18,12 +19,16 @@ fun HomeRoute(viewModel: HomeViewModel = hiltViewModel()) {
         viewModel.refreshHomeRole()
     }
 
-    HomeScreen(
-        uiState = uiState,
-        onEvent = { event ->
-            when (event) {
-                HomeEvent.RequestHomeRole -> homeRoleRequest.launch(Unit)
-            }
-        },
-    )
+    if (uiState == HomeUiState.HomeRoleHeld) {
+        FeatureHomeRoute()
+    } else {
+        HomeScreen(
+            uiState = uiState,
+            onEvent = { event ->
+                when (event) {
+                    HomeEvent.RequestHomeRole -> homeRoleRequest.launch(Unit)
+                }
+            },
+        )
+    }
 }

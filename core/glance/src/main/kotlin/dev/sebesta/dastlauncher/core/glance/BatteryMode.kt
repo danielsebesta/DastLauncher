@@ -1,0 +1,8 @@
+package dev.sebesta.dastlauncher.core.glance
+
+/** Battery setting. Smart shows charging, low, or saver; Always shows the battery whenever nothing outranks it. */
+enum class BatteryMode {
+    Smart,
+    Always,
+    Off,
+}

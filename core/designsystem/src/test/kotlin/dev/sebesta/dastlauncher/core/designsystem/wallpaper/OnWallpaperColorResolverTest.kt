@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.text.TextStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -62,5 +63,24 @@ class OnWallpaperColorResolverTest {
     @Test
     fun `contrast of black on white is 21`() {
         assertEquals(21f, contrast(black, white), 0.01f)
+    }
+
+    @Test
+    fun `the shadow is the opposite tone of the text`() {
+        val onDark = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
+        val onLight = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)
+
+        assertEquals(Color.Black, onDark.shadow.color.copy(alpha = 1f))
+        assertEquals(Color.White, onLight.shadow.color.copy(alpha = 1f))
+        assertTrue(onDark.shadow.color.alpha in 0.1f..0.5f)
+    }
+
+    @Test
+    fun `shadowed text keeps its style and gains the shadow`() {
+        val colors = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
+
+        val style = colors.shadowed(TextStyle())
+
+        assertEquals(colors.shadow, style.shadow)
     }
 }

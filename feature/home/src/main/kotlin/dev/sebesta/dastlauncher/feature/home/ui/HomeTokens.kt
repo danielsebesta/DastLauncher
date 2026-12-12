@@ -32,6 +32,9 @@ internal object HomeTokens {
     /** Rows that scroll under the column's top line fade out over this height (spec rule 7). */
     val TopFade = 16.dp
 
+    /** Rows that scroll toward the navigation bar or the gesture bar fade out over this height. */
+    val BottomFade = 24.dp
+
     val MinPitch = 14.dp
     val MaxPitch = 40.dp
     val ThinningPitch = 18.dp

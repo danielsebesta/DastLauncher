@@ -1,14 +1,19 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 
-/** What the rail draws with, in pixels: its colour, the wave and the sizes of the glyphs. */
+/**
+ * What the rail draws with, in pixels: its colours, the wave and the sizes of the glyphs. The glyphs sit on the
+ * wallpaper in [color]; the selected one takes the dynamic [accent] (design brief section 6).
+ */
 internal class RailPaint(
     val color: Color,
+    val accent: Color,
     val waveReach: WaveReach,
     val glyphInset: Float,
     val starSize: Float,
@@ -21,10 +26,12 @@ internal class RailPaint(
 internal fun rememberRailPaint(): RailPaint {
     val density = LocalDensity.current
     val color = onWallpaper()
-    return remember(density, color) {
+    val accent = MaterialTheme.colorScheme.primary
+    return remember(density, color, accent) {
         with(density) {
             RailPaint(
                 color = color,
+                accent = accent,
                 waveReach = WaveReach(
                     base = HomeTokens.WaveBase.toPx(),
                     deadZone = HomeTokens.WaveDeadZone.toPx(),

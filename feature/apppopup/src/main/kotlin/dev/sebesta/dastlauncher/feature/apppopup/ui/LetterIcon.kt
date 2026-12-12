@@ -39,7 +39,7 @@ internal fun LetterIcon(
             { ProfileBadge(painter = rememberVectorPainter(Icons.Filled.Lock)) }
         }
     }
-    AppIconContainer(shape = AppIconShape.Circle, modifier = modifier, badge = badge) {
+    AppIconContainer(shape = AppIconShape.System, modifier = modifier, badge = badge) {
         Box(
             modifier = Modifier
                 .fillMaxSize()

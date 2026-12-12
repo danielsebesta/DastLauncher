@@ -70,7 +70,7 @@ private fun Clock(clock: String, onClick: () -> Unit, modifier: Modifier = Modif
             .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
-        style = glanceClockTextStyle(),
+        style = DastTheme.onWallpaperColors.shadowed(glanceClockTextStyle()),
         color = DastTheme.onWallpaperColors.onWallpaper,
         maxLines = 1,
         autoSize = glanceClockAutoSize(),
@@ -87,7 +87,7 @@ private fun Date(date: String, onClick: () -> Unit, modifier: Modifier = Modifie
             .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
-        style = MaterialTheme.typography.titleMedium,
+        style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.titleMedium),
         color = DastTheme.onWallpaperColors.onWallpaperVariant,
         maxLines = 2,
     )

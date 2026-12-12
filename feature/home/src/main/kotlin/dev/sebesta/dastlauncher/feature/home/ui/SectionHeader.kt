@@ -31,7 +31,7 @@ internal fun SectionHeader(
     }
     Text(
         text = key,
-        style = MaterialTheme.typography.titleMedium,
+        style = MaterialTheme.typography.titleMedium.onWallpaperShadow(),
         color = onWallpaperVariant(),
         textAlign = TextAlign.Start,
         modifier = modifier

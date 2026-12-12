@@ -36,6 +36,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpa
             onWallpaper = LightPair.text,
             onWallpaperVariant = LightPair.variant,
             scrim = LightPair.scrimBase.copy(alpha = FIXED_SCRIM_ALPHA),
+            shadow = onWallpaperShadow(LightPair.scrimBase),
         )
     }
     val backgrounds = hint.colors.map { lerp(it, Color.Black, dim.coerceIn(0f, 1f)) }
@@ -45,6 +46,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpa
         onWallpaper = pair.text,
         onWallpaperVariant = pair.variant,
         scrim = pair.scrimBase.copy(alpha = pair.scrimAlphaFor(backgrounds)),
+        shadow = onWallpaperShadow(pair.scrimBase),
     )
 }
 

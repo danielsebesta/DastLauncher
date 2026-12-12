@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.PixelFormat
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.onboarding.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,6 +67,25 @@ class HomeActivityTest {
 
         openWith(launcherIcon).use {
             composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
+        }
+    }
+
+    @Test
+    fun theWindowIsTransparentOverTheWallpaper() {
+        openWith(launcherIcon).use { controller ->
+            val activity = controller.get()
+            val attributes = activity.theme.obtainStyledAttributes(
+                intArrayOf(android.R.attr.windowShowWallpaper, android.R.attr.windowIsFloating),
+            )
+            val background = activity.window.decorView.background
+
+            assertTrue("the window shows the wallpaper", attributes.getBoolean(0, false))
+            // The window background is the one thing Compose cannot repaint: it must be absent or transparent.
+            assertTrue(
+                "the window background is opaque",
+                background == null || background.opacity == PixelFormat.TRANSPARENT,
+            )
+            attributes.recycle()
         }
     }
 

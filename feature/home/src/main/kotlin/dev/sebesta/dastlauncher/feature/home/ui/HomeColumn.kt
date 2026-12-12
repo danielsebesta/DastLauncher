@@ -142,7 +142,7 @@ private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnviro
 private fun NoFavouritesLine(alpha: () -> Float) {
     Text(
         text = stringResource(R.string.home_empty_favourites),
-        style = MaterialTheme.typography.bodyLarge,
+        style = MaterialTheme.typography.bodyLarge.onWallpaperShadow(),
         color = onWallpaperVariant(),
         textAlign = TextAlign.Start,
         modifier = Modifier

@@ -20,6 +20,8 @@ private const val PLATED_ICON_SCALE = 0.72f
 /**
  * Holds an app icon in the user's [shape]. Decorative: the row that shows it carries the name.
  *
+ * @param clip cuts the icon to [shape]. Turn it off for an icon that arrives already cut, such as an adaptive icon
+ *   masked by the platform, or one that must keep its own outline, such as a legacy icon.
  * @param plate draws a backing plate in the shape and shrinks the icon onto it, for icons that cannot be clipped
  *   to a shape (legacy, non-adaptive icons).
  * @param badge drawn over the bottom end corner, typically a [ProfileBadge].
@@ -29,13 +31,15 @@ private const val PLATED_ICON_SCALE = 0.72f
 fun AppIconContainer(
     shape: AppIconShape,
     modifier: Modifier = Modifier,
+    clip: Boolean = true,
     plate: Boolean = false,
     size: Dp = Sizes.AppIcon,
     badge: (@Composable () -> Unit)? = null,
     icon: @Composable () -> Unit,
 ) {
     Box(modifier = modifier.size(size)) {
-        val clipped = Modifier.matchParentSize().clip(shape.toShape())
+        val shapeOutline = shape.toShape()
+        val clipped = Modifier.matchParentSize().then(if (clip) Modifier.clip(shapeOutline) else Modifier)
         val iconArea = if (plate) {
             clipped
                 .background(MaterialTheme.colorScheme.secondaryContainer)

@@ -1,8 +1,19 @@
 package dev.sebesta.dastlauncher.core.ui
 
 import android.app.Application
-import androidx.compose.ui.test.junit4.v2.createComposeRule
+import android.graphics.drawable.ColorDrawable
+import androidx.activity.ComponentActivity
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PixelMap
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -13,7 +24,9 @@ import dev.sebesta.dastlauncher.data.icons.IconStyle
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,15 +34,28 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
+private const val ICON_TAG = "icon"
+private const val LOAD_TIMEOUT_MILLIS = 5_000L
+
+// One tenth of the icon's width: inside the circle, and outside the legacy icon once it is shrunk onto a plate.
+private const val NEAR_EDGE_DIVISOR = 10
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], qualifiers = "w360dp-h720dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AppIconTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    /** The test activity has an opaque window background of its own; a launcher window has none. */
+    @Before
+    fun makeTheWindowTransparent() {
+        compose.runOnUiThread { compose.activity.window.setBackgroundDrawable(ColorDrawable(0)) }
+    }
 
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val maps = AppEntryId("preview.maps", "Main", profileSerial = 0)
+    private var plate = Color.Unspecified
 
     /** The preview loader with the answers a test controls. */
     private class ControlledLoader(
@@ -45,12 +71,24 @@ class AppIconTest {
         }
     }
 
-    private fun show(loader: AppIconLoader?) {
+    private fun show(loader: AppIconLoader?, shape: AppIconShape = AppIconShape.Circle, id: AppEntryId = maps) {
         compose.setContent {
             DastLauncherTheme {
-                ProvideAppIconLoader(loader) { AppIcon(id = maps, label = "Maps", shape = AppIconShape.Circle) }
+                plate = MaterialTheme.colorScheme.secondaryContainer
+                ProvideAppIconLoader(loader) {
+                    AppIcon(id = id, label = "Maps", shape = shape, modifier = Modifier.testTag(ICON_TAG))
+                }
             }
         }
+    }
+
+    /** The icon as drawn, once the picture has arrived. */
+    private fun drawnIcon(): PixelMap {
+        compose.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
+            val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
+            pixels[pixels.width / 2, pixels.height / 2].alpha > 0f
+        }
+        return compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
     }
 
     private fun letterShown() = compose.onAllNodesWithText("M").fetchSemanticsNodes().isNotEmpty()
@@ -69,6 +107,38 @@ class AppIconTest {
         compose.waitForIdle()
 
         assertTrue(!letterShown())
+    }
+
+    @Test
+    fun anAdaptiveIconInTheSystemShapeIsCutByTheDeviceMask() {
+        show(PreviewAppIconLoader(context), AppIconShape.System, id = maps)
+
+        val icon = drawnIcon()
+
+        assertEquals(0f, icon[0, 0].alpha, 0f)
+        assertEquals(1f, icon[icon.width / 2, icon.height / 2].alpha, 0f)
+    }
+
+    @Test
+    fun aLegacyIconInTheSystemShapeIsDrawnAsTheAppMadeItWithNoPlate() {
+        // An odd activity name makes the preview loader hand out a round legacy icon.
+        show(PreviewAppIconLoader(context), AppIconShape.System, id = maps.copy(activityName = "Odd"))
+
+        val icon = drawnIcon()
+        val nearTheEdge = icon[icon.width / NEAR_EDGE_DIVISOR, icon.height / 2]
+
+        // A plate would colour this point, which lies outside the shrunken icon; the bare icon covers it.
+        assertEquals(1f, nearTheEdge.alpha, 0f)
+        assertNotEquals(plate.toArgb(), nearTheEdge.toArgb())
+    }
+
+    @Test
+    fun aLegacyIconInAnotherShapeSitsOnAPlate() {
+        show(PreviewAppIconLoader(context), AppIconShape.Circle, id = maps.copy(activityName = "Odd"))
+
+        val icon = drawnIcon()
+
+        assertEquals(plate.toArgb(), icon[icon.width / NEAR_EDGE_DIVISOR, icon.height / 2].toArgb())
     }
 
     @Test

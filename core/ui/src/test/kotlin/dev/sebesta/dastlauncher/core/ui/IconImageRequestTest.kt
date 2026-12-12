@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import coil3.request.CachePolicy
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.IconMask
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,7 +21,8 @@ class IconImageRequestTest {
 
     @Test
     fun anIconOfThePrivateSpaceKeepsOutOfTheMemoryCache() {
-        val request = iconImageRequest(context, privateApp, revision = 0, privateProfileSerial = 11)
+        val request =
+            iconImageRequest(context, privateApp, revision = 0, privateProfileSerial = 11, mask = IconMask.None)
 
         assertEquals(CachePolicy.DISABLED, request.memoryCachePolicy)
     }
@@ -29,11 +31,23 @@ class IconImageRequestTest {
     fun everyOtherIconUsesTheMemoryCache() {
         assertEquals(
             CachePolicy.ENABLED,
-            iconImageRequest(context, work, revision = 0, privateProfileSerial = 11).memoryCachePolicy,
+            iconImageRequest(
+                context,
+                work,
+                revision = 0,
+                privateProfileSerial = 11,
+                mask = IconMask.None,
+            ).memoryCachePolicy,
         )
         assertEquals(
             CachePolicy.ENABLED,
-            iconImageRequest(context, privateApp, revision = 0, privateProfileSerial = null).memoryCachePolicy,
+            iconImageRequest(
+                context,
+                privateApp,
+                revision = 0,
+                privateProfileSerial = null,
+                mask = IconMask.System,
+            ).memoryCachePolicy,
         )
     }
 }

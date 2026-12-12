@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -25,7 +24,6 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
@@ -63,14 +61,11 @@ internal class HomeScreenshotTest(
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
                     colorSource = ColorSource.Seed(DefaultSeedColor),
-                    wallpaper = WallpaperHint.NoColors,
+                    wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
                     // Stands in for the wallpaper, which the text is drawn on.
-                    Box(
-                        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
-                            .testTag(SCREEN_TAG),
-                    ) {
+                    Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
                         HomeScreen(state = screen.state, onEvent = {})
                     }
                 }

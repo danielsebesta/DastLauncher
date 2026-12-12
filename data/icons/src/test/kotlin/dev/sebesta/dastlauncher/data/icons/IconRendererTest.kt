@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
 import android.graphics.Color
+import android.graphics.Region
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
@@ -54,6 +55,29 @@ class IconRendererTest {
         val icon = checkNotNull(IconRenderer.render(adaptive(), IconMask.System, IconStyle.Colour, SIZE))
         assertEquals(0, Color.alpha(icon.bitmap.getPixel(0, 0)))
         assertEquals(Color.RED, icon.bitmap.getPixel(SIZE / 2, SIZE / 2))
+    }
+
+    @Test
+    fun `the system mask cuts exactly the shape the device gives adaptive icons`() {
+        val drawable = adaptive()
+        val icon = checkNotNull(IconRenderer.render(drawable, IconMask.System, IconStyle.Colour, SIZE))
+        // Once drawn, the drawable's mask is in the pixels of the bounds it was drawn into.
+        val region = Region().apply { setPath(drawable.iconMask, Region(0, 0, SIZE, SIZE)) }
+
+        val disagreements = (2 until SIZE - 2 step 4).sumOf { x ->
+            (2 until SIZE - 2 step 4).count { y ->
+                // Pixels within one step of the edge may go either way; the test is about the shape as a whole.
+                val inMask = region.contains(x, y)
+                val drawn = Color.alpha(icon.bitmap.getPixel(x, y)) > 0
+                inMask != drawn && !nearEdge(region, x, y)
+            }
+        }
+
+        assertEquals(0, disagreements)
+    }
+
+    private fun nearEdge(region: Region, x: Int, y: Int): Boolean = listOf(-2, 2).any { d ->
+        region.contains(x + d, y) != region.contains(x, y) || region.contains(x, y + d) != region.contains(x, y)
     }
 
     @Test

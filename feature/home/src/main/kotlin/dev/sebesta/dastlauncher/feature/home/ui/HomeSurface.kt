@@ -95,9 +95,6 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
         )
     }
-    // The column spans the window under the search button's row; what scrolls up to its top edge fades out, and with
-    // reduced motion it is a plain clip there.
-    val fade = if (column.reducedMotion) 0.dp else HomeTokens.TopFade
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15).
     val spare = with(density) { metrics.columnHeight.toDp() }
     val listGap = with(density) {
@@ -123,7 +120,7 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
         userScrollEnabled = !column.masked,
         modifier = Modifier
             .padding(top = with(density) { metrics.columnStart.toDp() })
-            .then(if (fade > 0.dp) Modifier.fadeUnderTopLine(with(density) { fade.toPx() }) else Modifier)
+            .columnFades(column.reducedMotion, metrics.bottomInset)
             .semantics {
                 customActions = listOf(
                     CustomAccessibilityAction(openAppList) {
@@ -142,6 +139,19 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
                 )
             },
     )
+}
+
+/**
+ * The column spans the window under the search button's row; what scrolls up to its top edge or down to the bottom
+ * [bottomInset] fades out, and with reduced motion each is a plain clip instead.
+ */
+@Composable
+private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Modifier {
+    val density = LocalDensity.current
+    val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
+    val bottom = if (reducedMotion) 0f else with(density) { HomeTokens.BottomFade.toPx() }
+    return then(if (top > 0f) Modifier.fadeUnderTopLine(top) else Modifier)
+        .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom)
 }
 
 private fun notHomeCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): (@Composable () -> Unit)? =

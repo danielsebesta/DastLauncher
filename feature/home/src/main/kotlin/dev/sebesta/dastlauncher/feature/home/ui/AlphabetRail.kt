@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -220,13 +221,14 @@ private fun DrawScope.drawRail(
         }
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val thinned = geometry.pitch < paint.thinPitch && index % 2 == 1
-        drawEntry(entry, center, alpha, isHighlighted, paint) {
+        val glyphColor = if (isHighlighted) paint.accent else paint.color
+        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint) {
             if (thinned && !isHighlighted) {
                 drawCircle(paint.color, paint.dotRadius, center, alpha)
             } else {
                 val text = if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
                 val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
-                drawText(text, color = paint.color, topLeft = topLeft, alpha = alpha)
+                drawText(text, color = glyphColor, topLeft = topLeft, alpha = alpha)
             }
         }
     }
@@ -237,12 +239,13 @@ private fun DrawScope.drawEntry(
     center: Offset,
     alpha: Float,
     highlighted: Boolean,
+    glyphColor: Color,
     paint: RailPaint,
     drawLetter: DrawScope.() -> Unit,
 ) {
     when (entry.kind) {
-        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, paint.color, alpha, highlighted)
-        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, paint.color, alpha, highlighted)
+        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, glyphColor, alpha, highlighted)
+        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, glyphColor, alpha, highlighted)
         RailEntryKind.Section -> drawLetter()
     }
 }

@@ -41,7 +41,7 @@ internal fun AppResultRow(
     AppRow(
         label = row.label,
         onClick = onClick,
-        icon = { AppIcon(id = row.appId, label = row.label, shape = AppIconShape.Circle, badge = row.profile.badge()) },
+        icon = { AppIcon(id = row.appId, label = row.label, shape = AppIconShape.System, badge = row.profile.badge()) },
         modifier = modifier.highlightedIf(highlighted),
         profileLabel = row.profile.label(),
         statusTags = tags,

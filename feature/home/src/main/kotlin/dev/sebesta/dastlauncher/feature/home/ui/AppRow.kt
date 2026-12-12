@@ -39,6 +39,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.ui.AppIcon
@@ -125,13 +126,17 @@ private fun AppRowText(
     preview: RowNotificationPreview?,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.padding(start = HomeTokens.IconLabelGap), horizontalAlignment = Alignment.Start) {
+    // The scrim is only drawn, so it does not move the text; it hugs the label where the wallpaper needs it.
+    Column(
+        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
+        horizontalAlignment = Alignment.Start,
+    ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyLarge.copy(
                 fontSize = HomeTokens.RowLabelSize,
                 lineHeight = HomeTokens.RowLabelLineHeight,
-            ),
+            ).onWallpaperShadow(),
             color = onWallpaper(),
             textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
@@ -162,7 +167,7 @@ private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean) {
     AppIcon(
         id = app.id,
         label = app.label,
-        shape = AppIconShape.Circle,
+        shape = AppIconShape.System,
         size = HomeTokens.AppIconSize,
         badge = if (showsWorkBadge) {
             { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }

@@ -12,6 +12,7 @@ import javax.inject.Singleton
 @Singleton
 internal class StoredInstallIdGuard @Inject constructor(
     @ApplicationContext context: Context,
+    registry: InstallResetRegistry,
 ) : InstallIdGuard {
     private val check = InstallIdCheck(
         reference = InstallIdFile(context.noBackupFilesDir),
@@ -27,6 +28,7 @@ internal class StoredInstallIdGuard @Inject constructor(
             ),
             kept = settingsStoreFile(context),
         ),
+        registry = registry,
     )
 
     override fun check(): InstallState = runBlocking { check.run() }

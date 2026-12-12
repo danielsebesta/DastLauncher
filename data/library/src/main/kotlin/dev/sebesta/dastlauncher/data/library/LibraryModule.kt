@@ -7,6 +7,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import javax.inject.Singleton
 
 @Module
@@ -16,6 +19,11 @@ internal object LibraryModule {
     @Singleton
     fun libraryDatabase(@ApplicationContext context: Context): LibraryDatabase =
         Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME).build()
+
+    @Provides
+    @IntoSet
+    fun libraryResettableStore(@ApplicationContext context: Context): ResettableStore =
+        ResettableStores.database(DATABASE_NAME, context)
 
     @Provides
     @Singleton
@@ -28,6 +36,11 @@ internal object LibraryModule {
     @Singleton
     fun launchHistoryDatabase(@ApplicationContext context: Context): LaunchHistoryDatabase =
         Room.databaseBuilder<LaunchHistoryDatabase>(context, LAUNCH_HISTORY_DATABASE_NAME).build()
+
+    @Provides
+    @IntoSet
+    fun launchHistoryResettableStore(@ApplicationContext context: Context): ResettableStore =
+        ResettableStores.database(LAUNCH_HISTORY_DATABASE_NAME, context)
 
     @Provides
     @Singleton

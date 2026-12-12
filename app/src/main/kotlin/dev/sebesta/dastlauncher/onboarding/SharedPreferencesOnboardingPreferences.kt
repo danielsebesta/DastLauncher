@@ -9,14 +9,14 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val PREFS_NAME = "onboarding"
+internal const val ONBOARDING_PREFERENCES = "onboarding"
 private const val KEY_FINISHED = "finished"
 
 @Singleton
 internal class SharedPreferencesOnboardingPreferences @Inject constructor(
     @ApplicationContext context: Context,
 ) : OnboardingPreferences {
-    private val preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+    private val preferences = context.getSharedPreferences(ONBOARDING_PREFERENCES, Context.MODE_PRIVATE)
     private val finished = MutableStateFlow(preferences.getBoolean(KEY_FINISHED, false))
 
     override val isFinished: Flow<Boolean> = finished.asStateFlow()

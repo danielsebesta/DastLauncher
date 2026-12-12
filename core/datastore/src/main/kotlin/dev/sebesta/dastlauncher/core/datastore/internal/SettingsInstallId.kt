@@ -10,7 +10,4 @@ internal interface SettingsInstallId {
 
     /** Writes [installId] beside the other settings. */
     suspend fun writeInstallId(installId: String)
-
-    /** Clears every stored setting and keeps [installId] as the only value. */
-    suspend fun replaceWith(installId: String)
 }

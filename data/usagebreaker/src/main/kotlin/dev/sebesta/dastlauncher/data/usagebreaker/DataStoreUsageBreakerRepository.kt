@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
-private const val USAGE_BREAKER_STORE = "usage_breaker"
+internal const val USAGE_BREAKER_STORE = "usage_breaker"
 
 /** The flagged-apps file. A corrupt file becomes an empty one instead of failing every start. */
 internal val Context.usageBreakerStore: DataStore<Preferences> by preferencesDataStore(

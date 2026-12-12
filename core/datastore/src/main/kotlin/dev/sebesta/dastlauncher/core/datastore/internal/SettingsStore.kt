@@ -9,9 +9,9 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import java.io.File
 
-private const val SETTINGS_STORE = "settings"
+internal const val SETTINGS_STORE = "settings"
 
-/** The file every setting lives in, which a discard empties rather than deletes. */
+/** The file every setting lives in, which a discard empties through the registry rather than deletes. */
 internal fun settingsStoreFile(context: Context): File =
     context.dataStoreFile("$SETTINGS_STORE.preferences_pb")
 

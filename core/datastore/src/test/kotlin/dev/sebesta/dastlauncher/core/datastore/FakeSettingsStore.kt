@@ -11,10 +11,6 @@ internal class FakeSettingsStore(private val file: File) : SettingsInstallId {
         write(read() + (INSTALL_ID to installId))
     }
 
-    override suspend fun replaceWith(installId: String) {
-        write(mapOf(INSTALL_ID to installId))
-    }
-
     fun read(): Map<String, String> = file
         .takeIf { it.isFile }
         ?.readLines()

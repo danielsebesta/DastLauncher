@@ -53,6 +53,7 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 - Names carry the meaning. Write a comment only to explain *why* something non-obvious is done; never to restate what the code does.
 - No dead code, no commented-out code, no `TODO` without an issue number.
 - UI: unidirectional data flow. A screen is `Screen(state, onEvent)`; the ViewModel exposes one `StateFlow<UiState>`. Hoist state; keep composables stateless where possible.
+- Every new persistent store (DataStore file, database, preferences file) must register a `ResettableStore` with `InstallResetRegistry`; see the KDoc of `ResettableStore`. `StoreRegistrationTest` fails otherwise.
 - Data modules expose an interface and `Flow`s. Implementations are `internal`.
 - A use-case class exists only when two or more ViewModels share the logic.
 - Every user-visible string is a string resource. Every component has a `@Preview`.

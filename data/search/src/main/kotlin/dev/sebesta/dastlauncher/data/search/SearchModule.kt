@@ -10,6 +10,8 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
@@ -29,6 +31,7 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.tools.Calculator
 import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
 import dev.sebesta.dastlauncher.data.search.web.DataStoreWebEngineRepository
+import dev.sebesta.dastlauncher.data.search.web.WEB_ENGINE_STORE
 import dev.sebesta.dastlauncher.data.search.web.webEngineStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -112,6 +115,11 @@ internal interface SearchModule {
         @Singleton
         fun webEngineRepository(@ApplicationContext context: Context): WebEngineRepository =
             DataStoreWebEngineRepository(context.webEngineStore)
+
+        @Provides
+        @IntoSet
+        fun webEngineResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(WEB_ENGINE_STORE, context.webEngineStore)
 
         // Only the chosen engine is enabled until engines can be enabled one by one (rule 59).
         @Provides

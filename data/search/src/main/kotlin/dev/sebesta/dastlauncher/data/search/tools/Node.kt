@@ -1,0 +1,19 @@
+package dev.sebesta.dastlauncher.data.search.tools
+
+import java.math.BigDecimal
+
+internal sealed interface Node {
+    data class Number(val value: BigDecimal) : Node
+
+    data class Constant(val name: String) : Node
+
+    data class Negate(val operand: Node) : Node
+
+    data class Binary(val symbol: Char, val left: Node, val right: Node) : Node
+
+    data class Factorial(val operand: Node) : Node
+
+    data class Percent(val operand: Node) : Node
+
+    data class Call(val function: String, val argument: Node) : Node
+}

@@ -1,0 +1,62 @@
+package dev.sebesta.dastlauncher.data.search.provider
+
+import dev.sebesta.dastlauncher.data.search.HiddenLevel
+import dev.sebesta.dastlauncher.data.search.SearchEntry
+import dev.sebesta.dastlauncher.data.search.SearchProvider
+import dev.sebesta.dastlauncher.data.search.SearchQuery
+import dev.sebesta.dastlauncher.data.search.SearchResult
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
+import dev.sebesta.dastlauncher.data.search.rank.EntryMatcher
+import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
+import dev.sebesta.dastlauncher.data.search.rank.IndexedEntry
+import dev.sebesta.dastlauncher.data.usage.UsageStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+
+/**
+ * Matches and ranks a list of [SearchEntry] that a source supplies as a flow. Names are normalised when the list
+ * changes, not per keystroke. Entries hidden as [HiddenLevel.Never] and entries of inaccessible profiles are never
+ * found.
+ */
+internal class EntrySearchProvider(
+    override val source: SearchSource,
+    entries: Flow<List<SearchEntry>>,
+    private val usage: UsageStore,
+    private val normalizer: TextNormalizer,
+    private val ranker: EntryRanker,
+    private val profileAccess: ProfileAccess = ProfileAccess.Unrestricted,
+) : SearchProvider {
+    private var indexedFrom: List<SearchEntry>? = null
+    private var indexed: List<IndexedEntry> = emptyList()
+    private val index: Flow<List<IndexedEntry>> = entries.map(::indexOnce)
+
+    @Synchronized
+    private fun indexOnce(list: List<SearchEntry>): List<IndexedEntry> {
+        if (list !== indexedFrom) {
+            indexed = list.filter { it.hidden != HiddenLevel.Never }.map { IndexedEntry(it, normalizer) }
+            indexedFrom = list
+        }
+        return indexed
+    }
+
+    override fun search(query: SearchQuery): Flow<List<SearchResult>> = flow {
+        if (!query.isMatchable) {
+            emit(emptyList())
+            return@flow
+        }
+        val snapshot = usage.snapshot()
+        emitAll(
+            combine(index, profileAccess.accessibleProfiles()) { entries, accessible ->
+                val matches = entries.mapNotNull { entry ->
+                    if (entry.entry.profile !in accessible) return@mapNotNull null
+                    EntryMatcher.match(query.name, entry)?.let { entry to it }
+                }
+                ranker.rank(matches, snapshot)
+            },
+        )
+    }
+}

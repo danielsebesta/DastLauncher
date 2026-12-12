@@ -1,0 +1,19 @@
+plugins {
+    id("dastlauncher.android.library")
+    id("dastlauncher.hilt")
+}
+
+android {
+    namespace = "dev.sebesta.dastlauncher.data.search"
+}
+
+dependencies {
+    api(project(":data:usage"))
+    api(libs.kotlinx.coroutines.core)
+
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.turbine)
+}

@@ -62,6 +62,24 @@ internal suspend fun LibraryDatabase.removeFolderMember(folderId: Long, member: 
     }
 }
 
+internal suspend fun LibraryDatabase.moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean {
+    val identity = member.identity() ?: return false
+    return withWriteTransaction {
+        val members = membersOf(folderId)
+        val fromIndex = members.indexOfFirst { it.identity == identity }
+        if (fromIndex < 0 || toIndex !in members.indices) {
+            false
+        } else {
+            if (fromIndex != toIndex) {
+                val reordered = members.toMutableList()
+                reordered.add(toIndex, reordered.removeAt(fromIndex))
+                rewriteMembers(folderId, reordered)
+            }
+            true
+        }
+    }
+}
+
 internal suspend fun LibraryDatabase.membersOf(folderId: Long): List<FolderMemberEntity> =
     folderDao().listMembers().filter { it.folderId == folderId }.sortedBy { it.position }
 

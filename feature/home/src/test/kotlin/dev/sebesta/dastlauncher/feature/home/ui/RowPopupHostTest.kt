@@ -70,7 +70,7 @@ class RowPopupHostTest {
 
     private fun show(rowPopup: HomeRowPopup? = null) {
         val state = HomeUiState.Ready(
-            favourites = PreviewData.favourites,
+            favouriteItems = PreviewData.favouriteItems,
             sections = PreviewData.sections,
             preferences = HomePreferences(),
             rowPopup = rowPopup,

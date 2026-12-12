@@ -33,7 +33,7 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
 }
 
 /** Null for a private app, so no write for it ever reaches the store. */
-private fun AppEntry.libraryTarget(): LibraryTarget? = libraryAppKey()?.let(LibraryTarget::App)
+internal fun AppEntry.libraryTarget(): LibraryTarget? = libraryAppKey()?.let(LibraryTarget::App)
 
 private fun AppEntry.libraryAppKey(): AppKey? =
     if (profileKind == ProfileKind.Private) null else libraryKey()

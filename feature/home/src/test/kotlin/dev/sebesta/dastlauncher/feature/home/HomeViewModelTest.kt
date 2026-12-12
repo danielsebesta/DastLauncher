@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
@@ -57,6 +58,7 @@ class HomeViewModelTest {
 
     private val index = FakeAppIndexRepository()
     private val library = FakeHomeLibrarySource()
+    private val folderSource = FakeHomeFolderSource(library)
     private val launcher = RecordingAppLauncher()
     private val usageBreaker = FakeUsageBreakerRepository()
     private val shortcuts = FakeAppShortcuts()
@@ -70,6 +72,7 @@ class HomeViewModelTest {
     private fun viewModel() = HomeViewModel(
         appIndex = index,
         library = library,
+        homeFolders = folderSource,
         preferencesSource = object : HomePreferencesSource {
             override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
         },

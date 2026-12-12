@@ -16,6 +16,10 @@ internal object HomeTokens {
     /** From the left edge to the icon, for both thumb sides (spec rule 6). */
     val RowStartMargin = 24.dp
 
+    /** A folder row's icon place holds its first four apps' icons, two by two. */
+    val FolderIconSize = 20.dp
+    val FolderIconGap = 4.dp
+
     /** Between the icon and the label. */
     val IconLabelGap = 16.dp
 

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 
 sealed interface HomeUiState {
@@ -17,7 +18,8 @@ sealed interface HomeUiState {
 
     @Immutable
     data class Ready(
-        val favourites: List<AppEntry>,
+        /** The favourites block in order: plain favourites and folders (folders spec rule 1). */
+        val favouriteItems: List<HomeFavourite>,
         val sections: List<AppSection>,
         val workApps: WorkApps? = null,
         /** Null when there is no private space, or while it is locked and the system hides it. */
@@ -30,6 +32,8 @@ sealed interface HomeUiState {
         /** True while DastLauncher is not the home app and the user has not dismissed the card this start. */
         val showNotHomeCard: Boolean = false,
         val optionsFor: AppOptions? = null,
+        /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
+        val folderSheet: FolderSheetContent? = null,
         val rowPopup: HomeRowPopup? = null,
         /** The paused work app the user tapped, waiting for "Turn on" or "Cancel". */
         val pausedPrompt: AppEntry? = null,
@@ -40,7 +44,15 @@ sealed interface HomeUiState {
         val restRequests: Int = 0,
         /** Rises each time Home pressed on a settled home runs its Open search binding; the host shows search. */
         val searchRequests: Int = 0,
-    ) : HomeUiState
+    ) : HomeUiState {
+        /** The plain favourite apps, in order. A folder's apps are not plain favourites. */
+        val favourites: List<AppEntry>
+            get() = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
+
+        /** True while a sheet or popup is open over the column; the rail then stays away and touches stay on it. */
+        val sheetOpen: Boolean
+            get() = optionsFor != null || folderSheet != null || rowPopup != null
+    }
 }
 
 sealed interface HomeMessage {

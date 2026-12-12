@@ -16,6 +16,13 @@
   <string name="home_app_action_open">Otevřít</string>
   <string name="home_app_action_options">Možnosti aplikace</string>
   <string name="home_app_action_row_popup">Oznámení a zkratky</string>
+  <string name="home_folder_action_open">Otevřít složku</string>
+  <plurals name="home_folder_app_count">
+    <item quantity="one">%1$d aplikace</item>
+    <item quantity="few">%1$d aplikace</item>
+    <item quantity="many">%1$d aplikace</item>
+    <item quantity="other">%1$d aplikací</item>
+  </plurals>
   <string name="home_empty_favourites">Zatím žádné oblíbené. Podržte prst na aplikaci v seznamu a přidejte ji.</string>
   <string name="home_error_title">Aplikace teď nejde načíst</string>
   <string name="home_error_retry">Zkusit znovu</string>

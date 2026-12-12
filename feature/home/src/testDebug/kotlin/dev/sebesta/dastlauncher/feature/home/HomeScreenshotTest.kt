@@ -85,7 +85,7 @@ internal class HomeScreenshotTest(
     ) {
         AtRest(ready()),
         LeftThumb(ready(ThumbSide.Left)),
-        NoFavourites(ready().copy(favourites = emptyList())),
+        NoFavourites(ready().copy(favouriteItems = emptyList())),
         ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
@@ -95,11 +95,14 @@ internal class HomeScreenshotTest(
         /** A favourite the system has suspended: greyscale icon, secondary label colour, "Paused" tag. */
         SuspendedApp(
             ready().copy(
-                favourites = PreviewData.favourites.mapIndexed { index, entry ->
-                    if (index == 0) entry.copy(isSuspended = true) else entry
+                favouriteItems = PreviewData.favourites.mapIndexed { index, entry ->
+                    HomeFavourite.App(if (index == 0) entry.copy(isSuspended = true) else entry)
                 },
             ),
         ),
+
+        /** A folder after the plain favourites: stacked icons, its name and how many apps it holds. */
+        FolderRow(ready().copy(favouriteItems = PreviewData.favouriteItemsWithFolder)),
     }
 
     companion object {
@@ -116,7 +119,7 @@ internal class HomeScreenshotTest(
 }
 
 private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
-    favourites = PreviewData.favourites,
+    favouriteItems = PreviewData.favouriteItems,
     sections = PreviewData.sections,
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(thumbSide = thumbSide),

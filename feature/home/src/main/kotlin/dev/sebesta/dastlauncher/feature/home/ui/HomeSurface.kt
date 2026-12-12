@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
@@ -46,10 +47,7 @@ internal fun HomeSurface(
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
-    val atRest = scene.column.atRest &&
-        scene.state.optionsFor == null &&
-        scene.state.rowPopup == null &&
-        scene.state.pausedPrompt == null
+    val atRest = scene.column.atRest && !scene.state.sheetOpen && scene.state.pausedPrompt == null
     val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest) {
         ArbiterConfig(viewConfiguration.touchSlop, swipeArm, thumbSide, atRest = atRest)
     }
@@ -61,6 +59,7 @@ internal fun HomeSurface(
         notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
         onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
         onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
+        onFolder = { folderId -> onEvent(HomeFolderEvent.Opened(folderId)) },
         onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },
     )
 
@@ -78,9 +77,20 @@ internal fun HomeSurface(
         ColumnPane(scene, environment, onEvent)
         HeaderZone(scene, header, onHeaderHeight)
         SearchButtonPane(thumbSide, onEvent)
-        if (scene.state.optionsFor == null && scene.state.rowPopup == null) RailPane(scene)
+        if (!scene.state.sheetOpen) RailPane(scene)
     }
 }
+
+@Composable
+private fun rememberProfileRows(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): ProfileRows =
+    remember(state.workApps, state.privateSpace, onEvent) {
+        ProfileRows(
+            workApps = state.workApps,
+            privateSpace = state.privateSpace,
+            onWorkPausedChange = { onEvent(HomeEvent.WorkAppsPausedChanged(it)) },
+            onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
+        )
+    }
 
 @Composable
 private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (HomeEvent) -> Unit) {
@@ -91,14 +101,7 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
     val openAppList = stringResource(R.string.home_action_open_app_list)
     val search = stringResource(R.string.home_action_search)
     val notifications = stringResource(R.string.home_action_notifications)
-    val profileRows = remember(state.workApps, state.privateSpace, onEvent) {
-        ProfileRows(
-            workApps = state.workApps,
-            privateSpace = state.privateSpace,
-            onWorkPausedChange = { onEvent(HomeEvent.WorkAppsPausedChanged(it)) },
-            onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
-        )
-    }
+    val profileRows = rememberProfileRows(state, onEvent)
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15).
     val spare = with(density) { metrics.columnHeight.toDp() }
     val listGap = with(density) {
@@ -106,12 +109,18 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             minimum = HomeTokens.ListGap.toPx(),
             windowHeight = metrics.windowHeight,
             topLine = metrics.topLine,
-            favouriteCount = state.favourites.size,
+            favouriteCount = state.favouriteItems.size,
             rowPitch = HomeTokens.RowMinHeight.toPx(),
         ).toDp()
     }
     HomeColumn(
-        content = ColumnContent(state.favourites, state.sections, profileRows, notHomeCard(state, onEvent), listGap),
+        content = ColumnContent(
+            state.favouriteItems,
+            state.sections,
+            profileRows,
+            notHomeCard(state, onEvent),
+            listGap,
+        ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,
         environment = environment,

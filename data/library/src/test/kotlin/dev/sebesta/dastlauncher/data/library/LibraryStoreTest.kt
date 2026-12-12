@@ -66,6 +66,30 @@ class LibraryStoreTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `a member moves within its folder`() = runStore {
+        val one = app("One")
+        val two = app("Two")
+        val three = app("Three")
+
+        val folderId = checkNotNull(createFolder("Trio", one))
+        assertTrue(addFolderMember(folderId, two))
+        assertTrue(addFolderMember(folderId, three))
+
+        assertTrue(moveFolderMember(folderId, three, toIndex = 0))
+        assertEquals(
+            listOf(FolderMember.App(three.key), FolderMember.App(one.key), FolderMember.App(two.key)),
+            folders.first().single().members,
+        )
+        assertFalse(moveFolderMember(folderId, one, toIndex = 3))
+        assertFalse(moveFolderMember(folderId, app("Absent"), toIndex = 0))
+        assertFalse(moveFolderMember(folderId + 1, one, toIndex = 0))
+        assertEquals(
+            listOf(FolderMember.App(three.key), FolderMember.App(one.key), FolderMember.App(two.key)),
+            folders.first().single().members,
+        )
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
     fun `private space entries are never written`() = runStore {
         val kept = app("Kept")
         val secret = app("Secret", ProfileKind.Private)

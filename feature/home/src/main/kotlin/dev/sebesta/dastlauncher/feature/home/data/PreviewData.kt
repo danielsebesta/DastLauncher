@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 
 /** Sample apps for previews and tests. Czech letters are included so the rail's widest case can be seen. */
 internal object PreviewData {
@@ -72,6 +73,20 @@ internal object PreviewData {
         listOf("Phone", "Messages", "Browser", "Camera", "Maps", "Music").map { label ->
             apps.first { it.label == label }
         }
+
+    val favouriteItems: List<HomeFavourite> = favourites.map(HomeFavourite::App)
+
+    const val PREVIEW_FOLDER_ID = 1L
+
+    private val previewFolder = HomeFavourite.Folder(
+        id = PREVIEW_FOLDER_ID,
+        name = "Work",
+        members = listOf("Docs", "Drive", "Tasks").map { label -> apps.first { it.label == label } },
+    )
+
+    /** The favourites with a folder of three other apps second, so it sits inside the first screen of the column. */
+    val favouriteItemsWithFolder: List<HomeFavourite> =
+        listOf(favouriteItems.first(), previewFolder) + favouriteItems.drop(1)
 
     val index = AppIndex(
         status = AppIndexStatus.Ready,

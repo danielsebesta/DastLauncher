@@ -35,8 +35,12 @@ internal fun HomeContent(
     val reducedMotion by rememberReducedMotion()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
-    val itemIndexes = remember(state.showNotHomeCard, state.favourites.size, state.sections) {
-        entryItemIndexes(leadingItems = if (state.showNotHomeCard) 1 else 0, state.favourites.size, state.sections)
+    val itemIndexes = remember(state.showNotHomeCard, state.favouriteItems.size, state.sections) {
+        entryItemIndexes(
+            leadingItems = if (state.showNotHomeCard) 1 else 0,
+            state.favouriteItems.size,
+            state.sections,
+        )
     }
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     var headerHeight by remember { mutableIntStateOf(0) }

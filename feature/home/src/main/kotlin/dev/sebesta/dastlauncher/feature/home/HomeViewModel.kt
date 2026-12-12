@@ -18,16 +18,19 @@ import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
+import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
-import dev.sebesta.dastlauncher.feature.home.data.favouriteEntries
+import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
 import dev.sebesta.dastlauncher.feature.home.data.homeSections
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
@@ -54,6 +57,7 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 class HomeViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val library: HomeLibrarySource,
+    homeFolders: HomeFolderSource,
     preferencesSource: HomePreferencesSource,
     homeRoleRepository: HomeRoleRepository,
     private val appLauncher: AppLauncher,
@@ -111,17 +115,33 @@ class HomeViewModel @Inject internal constructor(
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
     )
 
+    private val folders: FolderCoordinator = FolderCoordinator(
+        appIndex = appIndex,
+        writes = FolderController(
+            source = homeFolders,
+            scope = viewModelScope,
+            index = { appIndex.index.value },
+            onGone = { id -> folders.gone(id) },
+        ),
+        launches = launches,
+        appSheet = sheet,
+        openFolder = { local.value.folderSheet },
+        show = { id -> local.update { it.copy(folderSheet = id) } },
+    )
+
+    private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
+
     val uiState: StateFlow<HomeUiState> = combine(
         appIndex.index,
-        library.favourites,
+        libraryRows,
         preferencesSource.preferences,
         homeRoleRepository.isHomeApp,
         notices,
-    ) { index, favourites, preferences, isHomeApp, notice ->
+    ) { index, rows, preferences, isHomeApp, notice ->
         when (index.status) {
             AppIndexStatus.Loading -> HomeUiState.Loading
             AppIndexStatus.Unavailable -> HomeUiState.Unavailable
-            AppIndexStatus.Ready -> ready(index, favourites, preferences, isHomeApp, notice)
+            AppIndexStatus.Ready -> ready(index, rows, preferences, isHomeApp, notice)
         }
     }.stateIn(
         scope = viewModelScope,
@@ -136,8 +156,11 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.AppLaunchRequested -> {
                 rowPopups.close()
                 sheet.close()
+                folders.close()
                 launches.launch(event.app, event.bounds)
             }
+
+            is HomeFolderEvent -> folders.onEvent(event)
 
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
 
@@ -290,16 +313,17 @@ class HomeViewModel @Inject internal constructor(
 
     private fun ready(
         index: AppIndex,
-        favouriteRows: List<FavouriteItem>,
+        rows: LibraryRows,
         preferences: HomePreferences,
         isHomeApp: Boolean,
         notice: NoticeState,
     ): HomeUiState.Ready {
         val local = notice.local
-        val favourites = index.favouriteEntries(favouriteRows)
+        val favouriteItems = index.favouriteItems(rows.favourites, rows.folders)
+        val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         return HomeUiState.Ready(
-            favourites = favourites,
+            favouriteItems = favouriteItems,
             sections = index.homeSections(),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = privateSpace,
@@ -310,9 +334,14 @@ class HomeViewModel @Inject internal constructor(
             optionsFor = local.sheet.entry?.let { id ->
                 index.entryOf(id)?.let { entry ->
                     val isFavourite = favourites.any { it.id == id }
-                    val content = entry.toSheetContent(isFavourite, isHomeApp, local.sheet.shortcuts)
+                    val summaries = rows.folders.toSummaries(entry)
+                    val content = entry.toSheetContent(isFavourite, isHomeApp, local.sheet.shortcuts, summaries)
                     AppOptions(entry, content, local.sheet.notice)
                 }
+            },
+            folderSheet = local.folderSheet?.let { id ->
+                rows.folders.firstOrNull { it.id == id }
+                    ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
             },
             rowPopup = local.rowPopup?.let { session ->
                 index.entryOf(session.app)?.let {
@@ -338,6 +367,9 @@ class HomeViewModel @Inject internal constructor(
         val space = appIndex.index.value.privateSpace ?: return
         viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
     }
+
+    /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
+    private data class LibraryRows(val favourites: List<FavouriteItem>, val folders: List<Folder>)
 
     private data class NoticeState(
         val local: LocalState,
@@ -369,7 +401,14 @@ class HomeViewModel @Inject internal constructor(
             HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
                 rowPopups.close()
                 sheet.cancelOpening()
-                local.update { it.copy(sheet = SheetState(), pausedPrompt = null, restRequests = it.restRequests + 1) }
+                local.update {
+                    it.copy(
+                        sheet = SheetState(),
+                        folderSheet = null,
+                        pausedPrompt = null,
+                        restRequests = it.restRequests + 1,
+                    )
+                }
             }
 
             HomePressDecision.ShowHomeAtRest ->
@@ -383,6 +422,8 @@ class HomeViewModel @Inject internal constructor(
     }
     private data class LocalState(
         val sheet: SheetState = SheetState(),
+        /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
+        val folderSheet: Long? = null,
         val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
@@ -394,7 +435,11 @@ class HomeViewModel @Inject internal constructor(
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
-            get() = sheet.entry != null || rowPopup != null || pausedPrompt != null || breakerPause != null
+            get() = sheet.entry != null ||
+                folderSheet != null ||
+                rowPopup != null ||
+                pausedPrompt != null ||
+                breakerPause != null
 
         fun afterStop() = LocalState(
             notHomeCardDismissed = notHomeCardDismissed,

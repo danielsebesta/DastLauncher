@@ -1,0 +1,340 @@
+package dev.sebesta.dastlauncher.feature.home
+
+import dev.sebesta.dastlauncher.core.inbox.AppSheet
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.notifications.AppNotifications
+import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
+import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
+import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
+
+/** Folders on home: the rows, the Folder sheet and the App sheet's folder picker (folders spec). */
+@OptIn(ExperimentalCoroutinesApi::class)
+class FolderViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val index = FakeAppIndexRepository()
+    private val library = FakeHomeLibrarySource()
+    private val folderSource = FakeHomeFolderSource(library)
+    private val launcher = RecordingAppLauncher()
+    private val homeRole = MutableStateFlow(true)
+
+    private val phone = app("Phone")
+    private val maps = app("Maps")
+    private val music = app("Music")
+    private val notes = app("Notes")
+    private val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
+
+    private fun app(label: String) = PreviewData.apps.first { it.label == label }
+
+    private fun viewModel() = HomeViewModel(
+        appIndex = index,
+        library = library,
+        homeFolders = folderSource,
+        preferencesSource = object : HomePreferencesSource {
+            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
+        },
+        homeRoleRepository = object : HomeRoleRepository {
+            override val isHomeApp: StateFlow<Boolean> = homeRole
+
+            override fun refresh() = Unit
+        },
+        appLauncher = launcher,
+        rowNotifications = object : RowNotificationsSource {
+            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = flowOf(emptyMap())
+
+            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
+        },
+        notificationAccess = object : NotificationAccess {
+            override val granted: Flow<Boolean> = flowOf(true)
+
+            override fun refresh() = Unit
+
+            override fun rebind() = Unit
+        },
+        usageBreakerRepository = FakeUsageBreakerRepository(),
+        appShortcuts = FakeAppShortcuts(),
+        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
+    )
+
+    private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->
+        backgroundScope.launch { viewModel.uiState.collect {} }
+        runCurrent()
+    }
+
+    private fun HomeViewModel.ready(): HomeUiState.Ready = uiState.value as HomeUiState.Ready
+
+    private fun HomeViewModel.sheetEvent(event: AppPopupEvent) = onEvent(HomeFolderEvent.Sheet(event))
+
+    private fun HomeViewModel.folderNames(): List<String> =
+        ready().favouriteItems.filterIsInstance<HomeFavourite.Folder>().map { it.name }
+
+    private fun HomeViewModel.memberLabels(): List<String> =
+        ready().folderSheet!!.members.map { it.name }
+
+    private suspend fun TestScope.withFolder(vararg members: AppEntry): Pair<HomeViewModel, Long> {
+        val viewModel = started()
+        folderSource.createFolder("Travel", members.first())
+        members.drop(1).forEach { member -> folderSource.addMember(1L, member) }
+        runCurrent()
+        return viewModel to 1L
+    }
+
+    @Test
+    fun aFolderIsARowAmongTheFavouritesInTheUsersOrder() = runTest {
+        val (viewModel, _) = withFolder(maps, music)
+        library.addFavourite(phone)
+        runCurrent()
+
+        val items = viewModel.ready().favouriteItems
+        assertEquals(listOf(HomeFavourite.Folder(1L, "Travel", listOf(maps, music)), HomeFavourite.App(phone)), items)
+        assertEquals(listOf(phone), viewModel.ready().favourites)
+    }
+
+    @Test
+    fun aFolderWithNoAppToShowIsNotARowButStaysStored() = runTest {
+        val (viewModel, _) = withFolder(maps)
+        index.current.value = PreviewData.index.copy(
+            sections = PreviewData.sections.map { it.copy(entries = it.entries - maps) },
+        )
+        runCurrent()
+
+        assertTrue(viewModel.folderNames().isEmpty())
+        assertEquals(1, folderSource.stored.value.size)
+    }
+
+    @Test
+    fun openingAFolderShowsItsSheetWithItsAppsInOrder() = runTest {
+        val (viewModel, id) = withFolder(maps, music)
+
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        val sheet = viewModel.ready().folderSheet!!
+        assertEquals("Travel", sheet.name)
+        assertEquals(listOf("Maps", "Music"), viewModel.memberLabels())
+        assertTrue(sheet.candidates.any { it.name == "Notes" && !it.selected })
+        assertTrue(sheet.candidates.any { it.name == "Maps" && it.selected })
+    }
+
+    @Test
+    fun closingTheSheetOrPressingHomeClosesIt() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.Close)
+        assertNull(viewModel.ready().folderSheet)
+
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+        viewModel.onEvent(HomeEvent.HomePressed)
+        assertNull(viewModel.ready().folderSheet)
+    }
+
+    @Test
+    fun renamingTrimsAndRefusesABlankName() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.Rename("  Trips  "))
+        runCurrent()
+        assertEquals("Trips", viewModel.ready().folderSheet!!.name)
+
+        viewModel.sheetEvent(AppPopupEvent.Rename("   "))
+        runCurrent()
+        assertEquals("Trips", viewModel.ready().folderSheet!!.name)
+    }
+
+    @Test
+    fun membersMoveUpAndDownByOnePlace() = runTest {
+        val (viewModel, id) = withFolder(maps, music, notes)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${notes.id.packageName}/Main/0", up = true))
+        runCurrent()
+        assertEquals(listOf("Maps", "Notes", "Music"), viewModel.memberLabels())
+
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${maps.id.packageName}/Main/0", up = false))
+        runCurrent()
+        assertEquals(listOf("Notes", "Maps", "Music"), viewModel.memberLabels())
+
+        viewModel.sheetEvent(AppPopupEvent.MoveMember(memberId = "${notes.id.packageName}/Main/0", up = true))
+        runCurrent()
+        assertEquals(listOf("Notes", "Maps", "Music"), viewModel.memberLabels())
+    }
+
+    @Test
+    fun addingAndRemovingAppsApplyAtOnceAndTheLastRemovalDeletesTheFolder() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.CandidateMembership("${music.id.packageName}/Main/0", member = true))
+        runCurrent()
+        assertEquals(listOf("Maps", "Music"), viewModel.memberLabels())
+
+        viewModel.sheetEvent(AppPopupEvent.RemoveMember("${maps.id.packageName}/Main/0"))
+        runCurrent()
+        assertEquals(listOf("Music"), viewModel.memberLabels())
+
+        viewModel.sheetEvent(AppPopupEvent.RemoveMember("${music.id.packageName}/Main/0"))
+        runCurrent()
+        assertNull(viewModel.ready().folderSheet)
+        assertTrue(folderSource.stored.value.isEmpty())
+        assertTrue(viewModel.folderNames().isEmpty())
+    }
+
+    @Test
+    fun deletingAFolderKeepsItsAppsInTheListAndClosesTheSheet() = runTest {
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.ConfirmDeleteFolder)
+        runCurrent()
+
+        assertNull(viewModel.ready().folderSheet)
+        assertTrue(viewModel.folderNames().isEmpty())
+        assertTrue(viewModel.ready().sections.flatMap { it.entries }.containsAll(listOf(maps, music)))
+    }
+
+    @Test
+    fun tappingAMemberLaunchesItAndClosesTheSheet() = runTest {
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.LaunchMember("${music.id.packageName}/Main/0"))
+        runCurrent()
+
+        assertNull(viewModel.ready().folderSheet)
+        assertEquals(listOf(music.id), launcher.launched.map { it.first })
+    }
+
+    @Test
+    fun longPressingAMemberOpensItsAppSheetOverTheFolderSheet() = runTest {
+        val (viewModel, id) = withFolder(maps, music)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.sheetEvent(AppPopupEvent.OpenMember("${music.id.packageName}/Main/0"))
+        runCurrent()
+        assertEquals(music, viewModel.ready().optionsFor!!.app)
+        assertEquals("Travel", viewModel.ready().folderSheet!!.name)
+
+        viewModel.onEvent(HomeEvent.AppOptionsDismissed)
+        assertNull(viewModel.ready().optionsFor)
+        assertEquals("Travel", viewModel.ready().folderSheet!!.name)
+    }
+
+    @Test
+    fun theAppSheetListsFoldersAndChecksTheOnesTheAppIsIn() = runTest {
+        val (viewModel, _) = withFolder(maps)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        val inFolder = viewModel.ready().optionsFor!!.content.folders.single()
+        assertEquals("Travel", inFolder.name)
+        assertTrue(inFolder.containsTarget)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(music))
+        assertFalse(viewModel.ready().optionsFor!!.content.folders.single().containsTarget)
+    }
+
+    @Test
+    fun theAppSheetsPickerAddsAndRemovesMembershipAtOnce() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(music))
+
+        viewModel.onEvent(HomeFolderEvent.MembershipChanged(music, id, member = true))
+        runCurrent()
+        assertTrue(viewModel.ready().optionsFor!!.content.folders.single().containsTarget)
+
+        viewModel.onEvent(HomeFolderEvent.MembershipChanged(music, id, member = false))
+        runCurrent()
+        assertFalse(viewModel.ready().optionsFor!!.content.folders.single().containsTarget)
+    }
+
+    @Test
+    fun aNewFolderFromTheAppSheetHoldsTheAppAndIsAppendedToTheFavourites() = runTest {
+        val viewModel = started()
+        library.addFavourite(phone)
+        runCurrent()
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(music))
+
+        viewModel.onEvent(HomeFolderEvent.Created(music, "  Sounds "))
+        runCurrent()
+
+        assertEquals(
+            listOf(HomeFavourite.App(phone), HomeFavourite.Folder(1L, "Sounds", listOf(music))),
+            viewModel.ready().favouriteItems,
+        )
+        assertTrue(viewModel.ready().optionsFor!!.content.folders.single().containsTarget)
+    }
+
+    @Test
+    fun aBlankFolderNameCreatesNothing() = runTest {
+        val viewModel = started()
+
+        viewModel.onEvent(HomeFolderEvent.Created(music, "   "))
+        runCurrent()
+
+        assertTrue(folderSource.stored.value.isEmpty())
+    }
+
+    @Test
+    fun aPrivateSpaceAppNeverGetsTheFolderPickerNorBecomesAMember() = runTest {
+        index.current.value = PreviewData.index.copy(
+            privateSpace = PrivateSpace(
+                serial = PreviewData.PRIVATE_SERIAL,
+                isLocked = false,
+                isHiddenWhenLocked = null,
+                entries = listOf(vault),
+            ),
+        )
+        val (viewModel, id) = withFolder(maps)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(vault))
+        assertFalse(viewModel.ready().optionsFor!!.content.capabilities.folders)
+
+        viewModel.onEvent(HomeFolderEvent.Created(vault, "Secret"))
+        viewModel.onEvent(HomeFolderEvent.MembershipChanged(vault, id, member = true))
+        runCurrent()
+        assertEquals(1, folderSource.stored.value.size)
+        assertEquals(1, folderSource.stored.value.single().members.size)
+    }
+
+    @Test
+    fun launchingFromTheAppListClosesAnOpenFolderSheet() = runTest {
+        val (viewModel, id) = withFolder(maps)
+        viewModel.onEvent(HomeFolderEvent.Opened(id))
+
+        viewModel.onEvent(HomeEvent.AppLaunchRequested(phone, bounds = null))
+        runCurrent()
+
+        assertNull(viewModel.ready().folderSheet)
+    }
+}

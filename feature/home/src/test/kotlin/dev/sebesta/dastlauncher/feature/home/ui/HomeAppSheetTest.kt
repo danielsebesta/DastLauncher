@@ -49,7 +49,7 @@ class HomeAppSheetTest {
 
     /** Stands in for the view model: it answers a request for options the way the real one does. */
     private fun show(shortcuts: List<AppShortcut> = emptyList(), isOwn: Boolean = false) {
-        val base = HomeUiState.Ready(favourites = PreviewData.favourites, sections = PreviewData.sections)
+        val base = HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.sections)
         state = base
         compose.setContent {
             DastLauncherTheme {
@@ -93,7 +93,7 @@ class HomeAppSheetTest {
         compose.onNodeWithText(string(SheetR.string.apppopup_hide)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_uninstall)).assertIsDisplayed()
-        compose.onAllNodesWithText(string(SheetR.string.apppopup_folder)).assertCountEquals(0)
+        compose.onNodeWithText(string(SheetR.string.apppopup_folder)).assertIsDisplayed()
     }
 
     @Test

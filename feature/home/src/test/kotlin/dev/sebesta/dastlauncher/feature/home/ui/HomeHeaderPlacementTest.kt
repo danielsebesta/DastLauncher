@@ -36,7 +36,7 @@ class HomeHeaderPlacementTest {
             DastLauncherTheme {
                 HomeScreen(
                     state = HomeUiState.Ready(
-                        favourites = PreviewData.favourites,
+                        favouriteItems = PreviewData.favouriteItems,
                         sections = PreviewData.sections,
                         preferences = HomePreferences(),
                     ),

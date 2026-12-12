@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
+import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
@@ -45,6 +46,7 @@ fun HomeScreen(
             is HomeUiState.Ready -> {
                 HomeContent(state, onEvent, header = header)
                 state.rowPopup?.let { RowPopupHost(it, onEvent) }
+                state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
                 state.optionsFor?.let { options ->
                     HomeAppSheet(
                         options = options,
@@ -119,7 +121,7 @@ private fun UnavailableContent(onRetry: () -> Unit) {
 }
 
 private fun previewReady(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
-    favourites = PreviewData.favourites,
+    favouriteItems = PreviewData.favouriteItemsWithFolder,
     sections = PreviewData.sections,
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(thumbSide = thumbSide),
@@ -140,7 +142,7 @@ private fun HomeScreenLeftThumbPreview() {
 @Preview(widthDp = 360, heightDp = 720)
 @Composable
 private fun HomeScreenEmptyFavouritesPreview() {
-    DastLauncherTheme { HomeScreen(previewReady().copy(favourites = emptyList()), onEvent = {}) }
+    DastLauncherTheme { HomeScreen(previewReady().copy(favouriteItems = emptyList()), onEvent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 720)

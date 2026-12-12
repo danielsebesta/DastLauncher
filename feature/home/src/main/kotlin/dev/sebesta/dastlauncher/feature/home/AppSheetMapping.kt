@@ -2,21 +2,25 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.FolderSummary
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 
 /**
- * The sheet's content for one entry. Home keeps neither folders, pinned shortcuts nor an icon picker yet, so the sheet
- * does not offer them. The sheet leaves out rename, hide and uninstall for the launcher's own entry by [packageName].
+ * The sheet's content for one entry. Home keeps no pinned shortcuts or icon picker yet, so the sheet does not offer
+ * them; it offers the folder picker for everything but a Private Space app (app-popup rule 33). The sheet leaves out
+ * rename, hide and uninstall for the launcher's own entry by [packageName].
  */
 internal fun AppEntry.toSheetContent(
     isFavourite: Boolean,
     isHomeApp: Boolean,
     shortcuts: List<AppShortcut>,
+    folders: List<FolderSummary> = emptyList(),
 ) = AppSheetContent(
     entryId = "${id.profileSerial}/${id.packageName}/${id.activityName}",
     shownName = label,
@@ -32,8 +36,13 @@ internal fun AppEntry.toSheetContent(
     isHome = isHomeApp,
     visibility = hiddenLevel.toVisibility(),
     shortcuts = shortcuts.map { it.toPopupShortcut() },
+    folders = folders,
     packageName = id.packageName,
-    capabilities = SheetCapabilities(folders = false, pinShortcuts = false, changeIcon = false),
+    capabilities = SheetCapabilities(
+        folders = profileKind != ProfileKind.Private,
+        pinShortcuts = false,
+        changeIcon = false,
+    ),
 )
 
 private fun AppShortcut.toPopupShortcut() = PopupShortcut(
@@ -58,8 +67,8 @@ private fun Visibility.toHiddenLevel(): HiddenLevel = when (this) {
 }
 
 /**
- * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (folders,
- * pinning, widgets, icons), because [toSheetContent] leaves those out.
+ * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (pinning,
+ * widgets, icons), because [toSheetContent] leaves those out.
  */
 internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) {
     AppPopupEvent.Close -> HomeEvent.AppOptionsDismissed
@@ -88,8 +97,17 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
 
 private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this) {
     is AppPopupEvent.Favourite -> if (add) HomeEvent.AddFavourite(app) else HomeEvent.RemoveFavourite(app)
+
+    is AppPopupEvent.FolderMembership ->
+        folderId.toLongOrNull()?.let { HomeFolderEvent.MembershipChanged(app, it, member) }
+
+    is AppPopupEvent.CreateFolder -> HomeFolderEvent.Created(app, name)
+
     is AppPopupEvent.Rename -> HomeEvent.Rename(app, name)
+
     AppPopupEvent.ResetName -> HomeEvent.Rename(app, label = "")
+
     is AppPopupEvent.Hide -> HomeEvent.Hide(app, visibility.toHiddenLevel())
+
     else -> null
 }

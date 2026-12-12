@@ -278,5 +278,6 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     notifications = RowNotifications.None,
     onLaunch = { _, _ -> },
     onOptions = {},
+    onFolder = {},
     onRowPopup = { _, _ -> },
 )

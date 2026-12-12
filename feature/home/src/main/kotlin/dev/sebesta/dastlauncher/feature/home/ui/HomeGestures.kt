@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
@@ -144,6 +145,7 @@ internal class HomeGestures(
     }
 
     private fun requestRowPopup(key: String) {
+        if (key.isFolderKey()) return requestFolder(key)
         val app = appsById[key] ?: return
         val row = touchedRow?.takeIf { it.id == key } ?: return
         val source = bounds.boundsOf(row.layer, row.id)?.toSourceBounds() ?: return
@@ -151,7 +153,13 @@ internal class HomeGestures(
     }
 
     private fun requestOptions(key: String) {
+        if (key.isFolderKey()) return requestFolder(key)
         appsById[key]?.let { onEvent(HomeEvent.AppOptionsRequested(it)) }
+    }
+
+    /** A folder row has no Row popup and no App sheet: a swipe, a long-press or a lift all open its Folder sheet. */
+    private fun requestFolder(key: String) {
+        folderIdOf(key)?.let { onEvent(HomeFolderEvent.Opened(it)) }
     }
 
     private inner class RailListener : RailController.Listener {
@@ -162,8 +170,11 @@ internal class HomeGestures(
             highlighted = null
             column.onReleased()
             val app = row?.let { appsById[it.id] }
-            if (launchHighlighted && row != null && app != null) {
+            if (!launchHighlighted || row == null) return
+            if (app != null) {
                 onEvent(HomeEvent.AppLaunchRequested(app, bounds.boundsOf(row.layer, row.id)?.toSourceBounds()))
+            } else {
+                requestFolder(row.id)
             }
         }
 
@@ -207,7 +218,7 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
-    gestures.optionsOpen = state.optionsFor != null || state.rowPopup != null
+    gestures.optionsOpen = state.sheetOpen
     gestures.onEvent = onEvent
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset

@@ -53,6 +53,12 @@ interface LibraryStore {
     /** Removes [member]. Deleting the last member deletes the folder. */
     suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean
 
+    /**
+     * Moves [member] to [toIndex] in the folder's order, a position in the current member list. Returns false when
+     * either is unknown.
+     */
+    suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean
+
     /** Sets a custom label. Empty or blank text clears it. A shortcut can be renamed only while it is pinned. */
     suspend fun rename(target: LibraryTarget, text: String): Boolean
 

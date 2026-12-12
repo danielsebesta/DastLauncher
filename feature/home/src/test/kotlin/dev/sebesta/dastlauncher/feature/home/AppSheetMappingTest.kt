@@ -32,6 +32,8 @@ class AppSheetMappingTest {
             AppPopupEvent.TurnOnWork to HomeEvent.WorkAppsPausedChanged(paused = false),
             AppPopupEvent.Undo to HomeEvent.OptionsUndone,
             AppPopupEvent.DismissNotice to HomeEvent.OptionsNoticeDismissed,
+            AppPopupEvent.CreateFolder("Travel") to HomeFolderEvent.Created(app, "Travel"),
+            AppPopupEvent.FolderMembership("7", member = true) to HomeFolderEvent.MembershipChanged(app, 7L, true),
         )
 
         for ((event, home) in expected) assertEquals(event.toString(), home, event.toHomeEvent(app))
@@ -40,7 +42,6 @@ class AppSheetMappingTest {
     @Test
     fun whatHomeDoesNotOfferIsIgnored() {
         assertNull(AppPopupEvent.ChangeIcon.toHomeEvent(app))
-        assertNull(AppPopupEvent.CreateFolder("Travel").toHomeEvent(app))
         assertNull(AppPopupEvent.PinShortcut("compose", pinned = true).toHomeEvent(app))
         assertNull(AppPopupEvent.AddWidget.toHomeEvent(app))
     }

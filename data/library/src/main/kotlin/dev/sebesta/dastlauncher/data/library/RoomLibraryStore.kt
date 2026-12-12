@@ -46,6 +46,9 @@ internal class RoomLibraryStore(
     override suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean =
         database.removeFolderMember(folderId, member)
 
+    override suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean =
+        database.moveFolderMember(folderId, member, toIndex)
+
     // The launcher's own entry can never be renamed or hidden: settings must stay reachable from the app list.
     override suspend fun rename(target: LibraryTarget, text: String): Boolean =
         if (target is LibraryTarget.App && target.key.packageName == ownPackageName) {

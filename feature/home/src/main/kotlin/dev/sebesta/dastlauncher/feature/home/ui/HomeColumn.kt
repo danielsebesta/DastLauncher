@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -42,7 +43,7 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  *   bottom edge at rest (spec rule 13).
  */
 internal class ColumnContent(
-    val favourites: List<AppEntry>,
+    val favourites: List<HomeFavourite>,
     val sections: List<AppSection>,
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
@@ -99,15 +100,27 @@ internal fun HomeColumn(
 
 private const val LAST_ENTRY = Int.MAX_VALUE
 
-private fun LazyListScope.favouriteItems(favourites: List<AppEntry>, environment: RowEnvironment, mask: ColumnMask) {
+private fun LazyListScope.favouriteItems(
+    favourites: List<HomeFavourite>,
+    environment: RowEnvironment,
+    mask: ColumnMask,
+) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
         item(key = "no-favourites") { NoFavouritesLine(alpha) }
     } else {
-        items(favourites, key = { "favourite:${rowId(it.id)}" }) { app ->
-            AppRow(app, RowLayer.Favourites, environment, alpha)
+        items(favourites, key = ::favouriteKey) { favourite ->
+            when (favourite) {
+                is HomeFavourite.App -> AppRow(favourite.entry, RowLayer.Favourites, environment, alpha)
+                is HomeFavourite.Folder -> FolderRow(favourite, environment, alpha)
+            }
         }
     }
+}
+
+private fun favouriteKey(favourite: HomeFavourite): String = when (favourite) {
+    is HomeFavourite.App -> "favourite:${rowId(favourite.entry.id)}"
+    is HomeFavourite.Folder -> "favourite:${folderRowId(favourite.id)}"
 }
 
 private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: RowEnvironment, mask: ColumnMask) {
@@ -157,7 +170,7 @@ private fun NoFavouritesLine(alpha: () -> Float) {
 private fun HomeColumnPreview() {
     DastLauncherTheme {
         HomeColumn(
-            content = ColumnContent(PreviewData.favourites, PreviewData.sections),
+            content = ColumnContent(PreviewData.favouriteItems, PreviewData.sections),
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
@@ -189,7 +202,7 @@ private fun HomeColumnScrubbingPreview() {
     DastLauncherTheme {
         HomeColumn(
             content = ColumnContent(
-                favourites = PreviewData.favourites,
+                favourites = PreviewData.favouriteItems,
                 sections = PreviewData.sections.takeLast(2),
                 profileRows = ProfileRows(
                     workApps = WorkApps(isPaused = true, canPause = true),

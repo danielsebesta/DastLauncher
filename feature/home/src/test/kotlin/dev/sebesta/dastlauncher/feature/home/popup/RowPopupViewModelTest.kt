@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.RecordingAppLauncher
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
@@ -53,6 +54,7 @@ class RowPopupViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val index = FakeAppIndexRepository()
+    private val library = FakeHomeLibrarySource()
     private val shortcuts = FakeShortcutRepository()
     private val notifications = RecordingNotifications()
     private val homeRole = MutableStateFlow(true)
@@ -63,7 +65,8 @@ class RowPopupViewModelTest {
 
     private fun viewModel() = HomeViewModel(
         appIndex = index,
-        library = FakeHomeLibrarySource(),
+        library = library,
+        homeFolders = FakeHomeFolderSource(library),
         preferencesSource = object : HomePreferencesSource {
             override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
         },

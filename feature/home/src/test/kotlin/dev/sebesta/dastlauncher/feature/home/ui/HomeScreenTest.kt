@@ -60,7 +60,7 @@ class HomeScreenTest {
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
 
     private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
-        favourites = PreviewData.favourites,
+        favouriteItems = PreviewData.favouriteItems,
         sections = PreviewData.sections,
         preferences = HomePreferences(thumbSide = thumbSide),
     )
@@ -215,7 +215,7 @@ class HomeScreenTest {
 
     @Test
     fun withFewFavouritesTheListIsStillBelowTheBottomEdgeAtRest() {
-        show(ready().copy(favourites = PreviewData.favourites.take(2)))
+        show(ready().copy(favouriteItems = PreviewData.favouriteItems.take(2)))
         val windowHeight = compose.onRoot().fetchSemanticsNode().boundsInRoot.height
 
         assertTrue(headingNodes("A").all { it.boundsInRoot.top >= windowHeight })
@@ -274,7 +274,7 @@ class HomeScreenTest {
 
     @Test
     fun withNoFavouritesALineSaysSoAndTheListFollowsIt() {
-        show(ready().copy(favourites = emptyList()))
+        show(ready().copy(favouriteItems = emptyList()))
 
         compose.onNodeWithText(string(R.string.home_empty_favourites)).assertIsDisplayed()
         assertTrue(headingTop("A") > topLine)
@@ -568,7 +568,7 @@ class HomeScreenTest {
         workApps: WorkApps? = null,
         privateSpace: PrivateSpace? = null,
     ) = ready().copy(
-        favourites = emptyList(),
+        favouriteItems = emptyList(),
         sections = listOf(AppSection("A", entries)),
         workApps = workApps,
         privateSpace = privateSpace,

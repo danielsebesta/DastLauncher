@@ -19,6 +19,7 @@ internal class RowEnvironment(
     val notifications: RowNotifications,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
     val onOptions: (AppEntry) -> Unit,
+    val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
 )
 

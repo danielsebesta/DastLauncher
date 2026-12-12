@@ -46,6 +46,8 @@ internal class FakeLibraryStore : LibraryStore {
 
     override suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean = false
 
+    override suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean = false
+
     override suspend fun rename(target: LibraryTarget, text: String): Boolean = false
 
     override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false

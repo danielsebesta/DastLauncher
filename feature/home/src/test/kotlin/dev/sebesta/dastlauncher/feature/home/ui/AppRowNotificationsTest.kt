@@ -75,6 +75,7 @@ class AppRowNotificationsTest {
                         notifications = notifications,
                         onLaunch = { _, _ -> },
                         onOptions = {},
+                        onFolder = {},
                         onRowPopup = { _, _ -> },
                     ),
                     alpha = { 1f },

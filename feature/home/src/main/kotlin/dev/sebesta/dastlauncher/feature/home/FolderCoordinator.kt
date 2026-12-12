@@ -1,0 +1,71 @@
+package dev.sebesta.dastlauncher.feature.home
+
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.home.ui.rowId
+
+/**
+ * What the Folder sheet and the App sheet's folder picker do. Which folder the sheet is open for lives in the view
+ * model's state: [openFolder] reads it and [show] sets it.
+ *
+ * A folder deleted from under the sheet closes it (folders spec rule 3).
+ */
+internal class FolderCoordinator(
+    private val appIndex: AppIndexRepository,
+    private val writes: FolderController,
+    private val launches: LaunchCoordinator,
+    private val appSheet: AppSheetCoordinator,
+    private val openFolder: () -> Long?,
+    private val show: (Long?) -> Unit,
+) {
+    fun onEvent(event: HomeFolderEvent) {
+        when (event) {
+            is HomeFolderEvent.Opened -> {
+                appSheet.close()
+                show(event.folderId)
+            }
+
+            is HomeFolderEvent.Sheet -> openFolder()?.let { onSheetEvent(it, event.event) }
+
+            is HomeFolderEvent.MembershipChanged -> writes.setMember(event.folderId, event.app, event.member)
+
+            is HomeFolderEvent.Created -> writes.create(event.app, event.name)
+        }
+    }
+
+    fun close() = show(null)
+
+    /** The folder the write deleted, when it is the one the sheet shows. */
+    fun gone(folderId: Long) {
+        if (openFolder() == folderId) close()
+    }
+
+    private fun onSheetEvent(folderId: Long, event: AppPopupEvent) {
+        when (event) {
+            AppPopupEvent.Close -> close()
+
+            is AppPopupEvent.Rename -> writes.rename(folderId, event.name)
+
+            is AppPopupEvent.MoveMember -> member(event.memberId)?.let { writes.move(folderId, it, event.up) }
+
+            is AppPopupEvent.RemoveMember -> member(event.memberId)?.let { writes.setMember(folderId, it, false) }
+
+            is AppPopupEvent.CandidateMembership ->
+                member(event.entryId)?.let { writes.setMember(folderId, it, event.member) }
+
+            AppPopupEvent.ConfirmDeleteFolder -> writes.delete(folderId)
+
+            is AppPopupEvent.OpenMember -> member(event.memberId)?.let(appSheet::open)
+
+            is AppPopupEvent.LaunchMember -> member(event.memberId)?.let { app ->
+                close()
+                launches.launch(app, bounds = null)
+            }
+
+            else -> Unit
+        }
+    }
+
+    private fun member(id: String): AppEntry? = appIndex.index.value.entries.firstOrNull { rowId(it.id) == id }
+}

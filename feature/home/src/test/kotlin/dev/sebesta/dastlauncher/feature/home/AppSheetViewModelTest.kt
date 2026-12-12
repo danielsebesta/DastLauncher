@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
@@ -65,6 +66,7 @@ class AppSheetViewModelTest {
     private fun viewModel() = HomeViewModel(
         appIndex = index,
         library = library,
+        homeFolders = FakeHomeFolderSource(library),
         preferencesSource = object : HomePreferencesSource {
             override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
         },
@@ -132,13 +134,13 @@ class AppSheetViewModelTest {
     }
 
     @Test
-    fun theSheetDoesNotOfferFoldersPinningOrAnIconPickerYet() = runTest {
+    fun theSheetOffersFoldersButNotPinningOrAnIconPickerYet() = runTest {
         val viewModel = started()
 
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
 
         val capabilities = viewModel.options()!!.content.capabilities
-        assertFalse(capabilities.folders)
+        assertTrue(capabilities.folders)
         assertFalse(capabilities.pinShortcuts)
         assertFalse(capabilities.changeIcon)
     }

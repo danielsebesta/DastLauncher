@@ -100,7 +100,7 @@ private fun OptionsNotice.toPopupNotice(): PopupNotice = when (this) {
     OptionsNotice.ActionFailed -> PopupNotice.Failed(stringResource(R.string.home_options_action_failed))
 }
 
-private fun ThumbSide.toSheetSide() = when (this) {
+internal fun ThumbSide.toSheetSide() = when (this) {
     ThumbSide.Left -> SheetThumbSide.Left
     ThumbSide.Right -> SheetThumbSide.Right
 }

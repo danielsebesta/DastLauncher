@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.contrast
+package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 import kotlin.math.pow
 
@@ -14,16 +14,20 @@ private const val LUMA_BLUE = 0.0722
 
 private const val CONTRAST_OFFSET = 0.05
 
-fun relativeLuminance(color: SrgbColor): Double {
+internal fun relativeLuminance(color: SrgbColor): Double {
     val red = linearize(color.red)
     val green = linearize(color.green)
     val blue = linearize(color.blue)
     return LUMA_RED * red + LUMA_GREEN * green + LUMA_BLUE * blue
 }
 
-fun contrastRatio(first: SrgbColor, second: SrgbColor): Double {
-    val lighter = maxOf(relativeLuminance(first), relativeLuminance(second))
-    val darker = minOf(relativeLuminance(first), relativeLuminance(second))
+internal fun contrastRatio(first: SrgbColor, second: SrgbColor): Double =
+    luminanceContrastRatio(relativeLuminance(first), relativeLuminance(second))
+
+/** WCAG contrast ratio between two relative luminances. */
+internal fun luminanceContrastRatio(firstLuminance: Double, secondLuminance: Double): Double {
+    val lighter = maxOf(firstLuminance, secondLuminance)
+    val darker = minOf(firstLuminance, secondLuminance)
     return (lighter + CONTRAST_OFFSET) / (darker + CONTRAST_OFFSET)
 }
 

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.contrast
+package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

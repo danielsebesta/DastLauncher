@@ -1,8 +1,8 @@
-package dev.sebesta.dastlauncher.core.contrast
+package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 private val CHANNEL_RANGE = 0..255
 
-data class SrgbColor(
+internal data class SrgbColor(
     val red: Int,
     val green: Int,
     val blue: Int,

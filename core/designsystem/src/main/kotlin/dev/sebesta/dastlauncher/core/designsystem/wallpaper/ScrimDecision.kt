@@ -1,8 +1,8 @@
-package dev.sebesta.dastlauncher.core.contrast
+package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 private const val MINIMUM_CONTRAST_RATIO = 4.5
 
-enum class ScrimDecision {
+internal enum class ScrimDecision {
     /** Contrast is at least 4.5:1. */
     None,
 
@@ -23,7 +23,7 @@ enum class ScrimDecision {
  * A null [wallpaperColor] means the wallpaper reported no colours, which is always [ScrimDecision.Fixed].
  * Otherwise the result is [ScrimDecision.Adaptive] below 4.5:1 and [ScrimDecision.None] at 4.5:1 or above.
  */
-fun wallpaperScrim(wallpaperColor: SrgbColor?, textColor: SrgbColor): ScrimDecision {
+internal fun wallpaperScrim(wallpaperColor: SrgbColor?, textColor: SrgbColor): ScrimDecision {
     wallpaperColor ?: return ScrimDecision.Fixed
     return if (contrastRatio(wallpaperColor, textColor) < MINIMUM_CONTRAST_RATIO) {
         ScrimDecision.Adaptive

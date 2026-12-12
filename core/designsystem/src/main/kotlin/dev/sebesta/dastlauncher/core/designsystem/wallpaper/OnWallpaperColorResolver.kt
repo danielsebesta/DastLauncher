@@ -62,8 +62,8 @@ private fun TextPair.scrimAlphaFor(backgrounds: List<Color>): Float = (0..SCRIM_
     } ?: 1f
 
 /** WCAG contrast ratio of [foreground], which may be translucent, over an opaque [background]. */
-internal fun contrast(foreground: Color, background: Color): Float {
-    val a = foreground.compositeOver(background).luminance() + 0.05f
-    val b = background.luminance() + 0.05f
-    return maxOf(a, b) / minOf(a, b)
-}
+internal fun contrast(foreground: Color, background: Color): Float =
+    luminanceContrastRatio(
+        foreground.compositeOver(background).luminance().toDouble(),
+        background.luminance().toDouble(),
+    ).toFloat()

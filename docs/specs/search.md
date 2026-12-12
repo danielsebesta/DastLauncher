@@ -1,0 +1,319 @@
+# Search
+
+Functional spec for milestone M4. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Kvaesitso, openLauncher, Olauncher, Victoria and ARK in [research/](../research/), and official Android documentation (section 6 says what was confirmed).
+
+## 1. Purpose
+
+One field finds everything on the phone: apps, app shortcuts, contacts, calendar events, device settings and media files. It also calculates, converts units, acts on a typed phone number, email address or URL, and hands a web search to the browser. The user types a few letters and presses Enter, and the right thing opens. Nothing typed leaves the device unless the user sends it to another app.
+
+## 2. Behaviour
+
+Words used in this spec: the **text** is what is in the field. A **block** is one source's group of result rows. **Instant sources** (apps, shortcuts, settings, calculator, unit converter, typed values, web search) answer from memory in the frame of the keystroke. **Streaming sources** (contacts, calendar, files) may answer later. The **best match** is the one result that Enter opens.
+
+### 2.1 Opening, closing and empty text
+
+1. Search opens from: the home gesture bound to "Open search" (default swipe up on home; the gestures spec owns the binding); the search button in the glance header; a hardware keyboard, where any printable key pressed on home opens search with that character typed and the Search key or Ctrl+F opens it empty; and the "Search" accessibility action on home.
+2. On opening, the field has focus, the on-screen keyboard is requested (setting) and the empty-text view shows. Keys pressed during the opening transition are not lost.
+3. The field sits at the bottom of the screen, directly above the keyboard (setting: top). Results start next to the field with the best first and grow away from it. A row of action chips sits between the field and the results; a row of filter chips sits at the far end of the results.
+4. Search closes on: Back (the system hides the keyboard first; the next Back closes search); the back arrow in the field; Esc when the field is empty (Esc with text clears the text); a swipe down that starts on the field, or on results already scrolled to their start; the Home button or gesture; and opening a result. Predictive back shows home behind the search surface.
+5. Closing without opening a result keeps the text and the filter in memory for 30 seconds. Reopening within that time restores them with the whole text selected, so typing replaces it. After 30 seconds search opens empty. Restored text never triggers auto-launch.
+6. Opening a result closes search and discards the text. If the result cannot be opened, search stays open and a snackbar says why. Copying a calculator or converter result keeps search open.
+7. Scrolling the results hides the keyboard. Tapping the field shows it again. Each change of the text scrolls the results back to the best match.
+8. With empty text, the view shows up to 8 suggested apps, highest usage level first (2.5), then most recently used. It leaves out favourites, hidden apps of either hidden level, Private Space apps, and apps that are suspended or in a paused work profile. With no usage recorded, or with suggestions turned off, it shows a one-line hint instead. It never shows permission cards, chips or a highlight, and Enter does nothing.
+
+### 2.2 Sources
+
+| Source | Matches on | A row shows | Tapping | Needs | Without it |
+|---|---|---|---|---|---|
+| Apps | Shown name; original name of a renamed app; last part of the package name | Icon, name, badges (work, private, hidden, paused); the original name beneath when it produced the match | Launches the app. Long-press opens the app sheet | Nothing | n/a |
+| App shortcuts | Short label; long label | Shortcut icon, label, owning app's name | Starts the shortcut | Home role | Card: "Set as home app" or "Turn off" |
+| Contacts | Display name in both orders (given-first and family-first); phone number when the text is 3 or more digits | Photo or monogram, name, main number; Call and Message buttons | Opens the contact in the contacts app. Call opens the dialler with the number filled in and never dials. Message opens the messaging app | `READ_CONTACTS` | Card: "Allow" or "Turn off" |
+| Calendar | Title; location | Calendar colour dot, title, day and time, location | Opens that occurrence in the calendar app | `READ_CALENDAR` | Card: "Allow" or "Turn off" |
+| Device settings | Screen title in the UI language; English and Czech synonyms | Icon, title, "Settings" | Opens that system settings screen | Nothing | n/a |
+| Files | File name or media title of images, videos and audio | Thumbnail or type icon, name, folder, date | Opens the file in its default app. A last row, "Browse files", opens the system picker and then opens the chosen document | Media read permission (section 6) | Card: "Allow" or "Turn off"; "Browse files" still works |
+| Calculator | The whole text, when it is a valid expression (2.10) | Expression, "=", result | Copies the result | Nothing | n/a |
+| Unit converter | The whole text, when it is a quantity (2.10) | One line per target unit | Copies that line's number; long-press copies number and unit | Nothing | n/a |
+| Typed value | The whole text, when it is a phone number, email address or URL (2.10) | Action chips | Runs the action | Nothing | n/a |
+| Web search | Any non-empty text | One chip per enabled engine | Opens the browser with that engine's results | A browser | Snackbar: no app can open this |
+
+9. Blocks appear in a fixed order, nearest the field first: Apps, Tools (calculator or converter), Shortcuts, Settings, Contacts, Calendar, Files. Typed-value chips and web chips live in the action chip row, typed-value chips first. An empty block takes no space. Minimum text length: apps 1 character; shortcuts, settings, contacts and calendar 2; files 3.
+10. A block shows at most: apps 6, shortcuts 3, settings 2, contacts 3, calendar 3, files 3 plus "Browse files". A "Show all (n)" row at the end of a capped block selects that block's filter chip. Filter chips are "All" plus one per block that has results; selecting one shows only that block, uncapped. The filter resets when the text is cleared.
+11. Device settings is a fixed list shipped with the app, at least: Wi-Fi, Bluetooth, mobile network, data usage, aeroplane mode, NFC, display, sound, battery, storage, apps, default apps, notifications, location, security, privacy, accessibility, date and time, languages, keyboard, developer options, about phone, and DastLauncher's own settings. An entry whose screen does not exist on the device is left out.
+12. Calendar covers occurrences from the start of today to 180 days ahead, in calendars the user has set visible; cancelled events are left out and a repeating event shows only its next occurrence.
+
+### 2.3 Normalisation
+
+Names are normalised when they are indexed; the text is normalised the same way on every keystroke.
+
+13. Case is ignored, using locale-independent rules.
+14. Accents are ignored in both directions: "sachy", "šachy" and "SACHY" all match "Šachy", and "č" in the text also matches a plain "c" in a name. Letters that do not decompose are mapped: ß to ss, ø to o, ł to l, đ to d, æ to ae, œ to oe, ı to i.
+15. Separators (spaces, punctuation, symbols) are ignored for matching: "google maps", "google-maps" and "googlemaps" are the same text. The result of rules 13–15 is the **compact form**. Digits are kept. Text whose compact form is empty matches no name.
+16. Word boundaries are remembered before separators are dropped. A new word starts after a separator, at a lower-to-upper case change ("WhatsApp" is Whats + App), at a letter-to-digit or digit-to-letter change, and at the last capital of a run of capitals that is followed by a lower-case letter ("PDFReader" is PDF + Reader; "ČSOB" is one word).
+17. Names in non-Latin scripts are indexed twice: as written, and transliterated to Latin letters and then folded by rules 13–15. Text is treated the same way, so "telegram" and "теле" both find "Телеграм". Chinese, Japanese and Korean names are matched as written; their transliteration is best effort.
+18. Czech "ch": for matching it is the two letters c and h, so "c" and then "ch" both keep "Chrome" in the results. As an initial (tier T4) a word that starts with "ch" offers both "c" and "ch". Where ties fall back to alphabetical order, the system locale's collation applies, so in Czech "ch" sorts after "h".
+19. A renamed app is matched on its shown name and on its original name. It takes the better tier of the two.
+
+### 2.4 Match tiers
+
+An item takes the best tier that any of its fields reaches. T1 to T4 are **strong**; T5 to T7 are **weak**.
+
+| Tier | Name | Rule (on compact forms) | Example |
+|---|---|---|---|
+| T1 | Exact | The text equals the name | "maps" and Maps |
+| T2 | Prefix | The name starts with the text | "chr" and Chrome |
+| T3 | Word start | The text starts at the beginning of a word other than the first, and may run on into the following words | "maps" and Google Maps |
+| T4 | Initials | The text is 2 or more characters and its characters are, in order, the initials of consecutive words. The run may start at any word and need not reach the last one | "gm" and Google Maps |
+| T5 | Substring | The text is 3 or more characters and occurs somewhere else in the name | "book" and Facebook |
+| T6 | Letters in order | Apps only. The text is 3 or more characters, its first character is the name's first character, and all its characters occur in the name in that order within a stretch, counted from the first character, of at most twice the text's length | "cmr" and Camera |
+| T7 | Package name | Apps only. The text is 3 or more characters and is a prefix of the last dot-separated part of the package name | "camera" and an app labelled Fotoaparát |
+
+20. A one-character text uses T1 to T3 only.
+21. There is no typo tolerance in 1.0. T6 forgives skipped letters and nothing else: a wrong or swapped letter does not match.
+22. Shortcuts, settings, contacts, calendar and files use T1 to T5. Files are first filtered by the media index, so for files accent folding is best effort (section 6).
+
+### 2.5 Ranking inside a block
+
+23. **Usage score.** Every time an item is opened through the launcher its score rises by 1. Scores halve every 14 days (setting "Ranking adapts": Slowly 30 days, Normal 14, Quickly 4; Off records nothing and treats every item as level 0).
+24. **Usage level.** Level 0 is a score below 1; level 1 is 1 to below 3; level 2 is 3 to below 7; level 3 is 7 to below 15; level 4 is 15 to below 31; level 5 is 31 and above. Each level is roughly a doubling of use. At Normal speed, daily use settles near level 4 and weekly use near level 1 or 2. A favourite app and a starred contact are never below level 1. Private Space items are always level 0.
+25. **Rank value** is the usage level minus the tier step. The tier step is 0, 1, 2 for T2, T3, T4 and again 0, 1, 2 for T5, T6, T7. So one tier is worth one level: a word-start match passes a prefix match only when it is used about twice as much, and an initials match only when it is used about four times as much.
+26. Rows in the apps block are ordered by these keys, in order: (a) T1 first; (b) strong before weak; (c) higher rank value; (d) better tier; (e) a match on the shown name before a match on the original name or package name; (f) available before suspended or paused; (g) earlier match position, by word and then by character; (h) shorter compact name; (i) locale collation of the shown name; (j) personal, then work, then private; then the component name.
+27. Shortcuts, settings and contacts use the same keys with their own usage records. Calendar rows are ordered T1, strong, weak and then soonest first. File rows are ordered T1, strong, weak and then most recently modified first.
+28. Invariants, whatever the usage data:
+    - I1. Usage changes order only. It never adds or removes a result.
+    - I2. An exact match is first in its block.
+    - I3. A weak match never ranks above a strong match in the same block.
+    - I4. With equal usage levels, the better tier ranks first.
+    - I5. One opening raises an item by at most one level, and an unused item needs three openings to reach level 2.
+    - I6. Block order never depends on usage.
+    - I7. An app with a strong match is the best match over any contact, event or file, and is shown nearer the field than all of them.
+    - I8. With no usage data, order is tier, then position, then shorter name, then alphabet.
+    - I9. The same text, items, usage levels and states always give the same order.
+
+### 2.6 Best match and Enter
+
+29. The best match is the first candidate that exists in this list: (a) the first app with a strong match; (b) the calculator or converter result; (c) the first shortcut with a strong match; (d) the first setting with a strong match; (e) the first typed-value chip; (f) the first contact with a strong match; (g) the first event with a strong match; (h) the first file with a strong match; (i) the first app with a weak match; (j) the first weak match in shortcuts, settings, contacts, calendar, files, in that order; (k) the default web engine's chip.
+30. Candidates (a) to (e) come from instant sources. If one exists, the best match is decided in the frame of the keystroke and does not change for that text. Otherwise the decision waits until every streaming source has answered, or 300 ms after the keystroke, whichever is first; it is then final for that text. Enter pressed during the wait acts when the decision is made.
+31. The best match is highlighted with a tonal container and an Enter-key icon. Enter, or the keyboard's action key, opens it: an app launches; a tool result is copied; a typed-value chip runs; a web chip opens the browser.
+32. Arrow keys or a D-pad move the highlight to another row or chip; Enter then opens that one. Changing the text returns the highlight to the best match.
+
+### 2.7 Ranking examples
+
+L0 to L5 are usage levels; where none is given, every item is L0. "No match" means the apps block is empty and, with nothing else matching, the best match is the default web engine's chip.
+
+| # | Text | Candidates | Expected order | Reason |
+|---|---|---|---|---|
+| 1 | `c` | Chrome, ČT sport, Google Chat, Slack | Chrome, ČT sport, Google Chat | One letter uses T1–T3: two prefixes (shorter first), then a word start. Slack has only a substring |
+| 2 | `ch` | Chrome, ČHMÚ, Chess, Šachy | ČHMÚ, Chess, Chrome | "ČHMÚ" folds to "chmu". All T2, shorter first. Šachy has "ch" only inside a word and two letters are too few for T5 |
+| 3 | `sachy`, `šachy`, `SACHY` | Šachy, Chess | Šachy | T1 after case and accent folding, whichever way it is typed |
+| 4 | `zpravy` | Seznam Zprávy, Zprávy iDNES, Zprávy | Zprávy, Zprávy iDNES, Seznam Zprávy | T1, T2, T3 |
+| 5 | `wa` | WhatsApp, Wallet, Waze | Waze, Wallet, WhatsApp | Two prefixes (shorter first), then initials W-A |
+| 6 | `wa` | WhatsApp L4, Waze L1, Wallet L0 | WhatsApp, Waze, Wallet | Rank values 4−2, 1−0, 0−0 |
+| 7 | `wa` | WhatsApp L2, Waze L0, Wallet L0 | Waze, Wallet, WhatsApp | Rank values all 0; the better tier wins a tie |
+| 8 | `maps` | Organic Maps L5, Maps L0, Mapy.cz | Maps, Organic Maps | I2: exact is first whatever the usage. Mapy.cz has no "s" |
+| 9 | `mapy` | Mapy.cz, Maps | Mapy.cz | T2. Maps has no "y": a wrong letter is not forgiven |
+| 10 | `yt` | YouTube L4, YouTube Music L2, YT Kids L0 | YouTube, YT Kids, YouTube Music | Rank values 4−2, 0−0, 2−2; the tie goes to the prefix |
+| 11 | `gm` | Google Meet, Google Maps, Gmail | Gmail, Google Maps, Google Meet | T2, then two T4 equal down to the alphabet |
+| 12 | `cd` | Chytrá domácnost, CD přehrávač | CD přehrávač, Chytrá domácnost | T2; then T4 with "Ch" giving the initial "c" |
+| 13 | `chd` | Chytrá domácnost, CD přehrávač | Chytrá domácnost | T4 with "Ch" as one initial. CD přehrávač has no "d" after its "h" |
+| 14 | `book` | Facebook L5, Play Books, Booking | Booking, Play Books, Facebook | T2, T3, then T5. I3: heavy use does not lift a weak match over a strong one |
+| 15 | `gogle` | Google | Google | T6: a skipped letter; 5 letters found within 6 |
+| 16 | `googel` | Google | No match | Swapped letters: no "l" follows the "e" |
+| 17 | `whtasapp` | WhatsApp | No match | Swapped letters: no "s" follows the second "a" |
+| 18 | `cmr` | Camera, Chrome | Camera | T6 within 5 letters. Chrome has no "r" after its "m" |
+| 19 | `tgm` | Telegram | No match | The letters are in order but need 8 letters, more than twice 3 |
+| 20 | `sig` | Chat (renamed from Signal), Sigma Calc | Sigma Calc, Chat | Both T2; key (e) puts the shown-name match first. The Chat row shows "Signal" beneath |
+| 21 | `geo` | Geocaching, George (hidden: search only) | George, Geocaching | A search-only app ranks like any other and carries the hidden badge |
+| 22 | `tinder` | Tinder (hidden: never) | No match | A never-shown app is not found even by its exact name |
+| 23 | `outl` | Outlook (work, paused), Outlook (personal) | Outlook personal, Outlook work | Equal until key (f); the paused row is dimmed |
+| 24 | `camera` | Fotoaparát (package ends in `camera`), Open Camera | Open Camera, Fotoaparát | T3 is strong; T7 is weak |
+| 25 | `petr` | App Petrol; contact Petr Novák | Apps: Petrol. Contacts: Petr Novák. Best match: Petrol | I7 |
+| 26 | `eva` | App ReVanced; contact Eva Malá | Apps: ReVanced. Contacts: Eva Malá. Best match: Eva Malá | The app is only T5, so candidate (f) comes before (i); decided when contacts answer |
+| 27 | `novak` | Contacts Petra Nováková, Jan Novák, Petr Novotný | Jan Novák, Petra Nováková | Both T2 through the family-first form; shorter first. Novotný does not match |
+| 28 | `777123456` | Contact Jan Novák with that number | Chips: Call, Message, Add contact. Contacts: Jan Novák. Best match: Call | Candidate (e) comes before (f) |
+| 29 | `3d` | App 3D Viewer | Apps: 3D Viewer. Tools: 3 d = 72 h. Best match: 3D Viewer | Candidate (a) comes before (b) |
+
+### 2.8 While typing
+
+33. Every change of the text, composing text included, starts a new run and cancels the previous one. A cancelled run never shows results.
+34. Instant sources never wait for streaming sources. The apps block for the new text is drawn in the next frame, so the list never flashes empty.
+35. Each source runs on its own. A source that fails, or takes longer than 1.5 seconds, contributes nothing to that run and shows no error; the other blocks are unaffected and the next run tries again.
+36. While a streaming source is still working, its block keeps the previous rows that still match the new text and drops the rest at once. There are no per-block spinners.
+37. Streaming blocks come after all instant blocks (rule 9), so a late answer never moves an app, tool, shortcut or settings row.
+38. While a finger is on the results, no change is applied to the list; it is applied on release.
+39. If a late answer changed which row is under the touch point less than 300 ms before the finger came down, that tap is ignored.
+40. Auto-launch (setting, off by default) launches an app without Enter when all of this holds: the last edit added characters; the text is 2 or more characters; exactly one app matches at any tier; that match is strong; the app is available and not hidden; and the keyboard is not composing. It fires at most once per text, and a screen reader hears "Opening" and the app's name.
+41. The field asks the keyboard for no auto-correction and no auto-capitalisation. While auto-launch is on it also asks for no suggestions, so that Latin keyboards commit each letter instead of composing a word.
+
+### 2.9 Hidden apps
+
+42. **Shown everywhere** (not hidden): normal.
+43. **Search only**: absent from the app list, the rail and the suggestions of rule 8. In search it matches and ranks like any other app, its shortcuts are searchable, its usage is recorded, and its row carries a hidden badge. It is never auto-launched.
+44. **Never**: no text finds it, not even its exact name. Its shortcuts are not searchable, it is never suggested, and search has no chip or control that reveals it. It is reached only from the hidden-apps screen in settings.
+
+### 2.10 Calculator, unit converter, typed values and web search
+
+The parser is our own. The text is a calculation only if all of it parses and it contains at least one operator, function or bracket; a bare number is not a calculation.
+
+45. Operators: `+`, `-`, `*`, `/`, `^` and the signs ×, ÷, −, ·; brackets; unary minus; postfix `!` (whole numbers 0 to 170); postfix `%`. Functions: sqrt, abs, ln, log (base 10), sin, cos, tan, asin, acos, atan, with angles in degrees (setting: radians). Constants: pi (π) and e. A number, bracket or constant directly before a bracket, function or constant multiplies ("2(3+4)", "2pi").
+46. Precedence, highest first: brackets and functions; `!` and `%`; `^` (right to left); unary minus; `*` and `/`; `+` and `-`. So "-2^2" is −4 and "2^3^2" is 512.
+47. `%` after `+` or `-` means that percentage of the left operand ("200 + 15%" is 230). Anywhere else it divides by 100.
+48. Decimal separators: the locale's separator is always read as decimal. The other of "." and "," is read as a grouping mark only if the locale groups with it and each one is followed by exactly three digits; otherwise it is read as decimal too. Spaces between groups of three digits are ignored. A number with two decimal separators makes the text invalid.
+49. Results are exact for `+`, `-` and `*` on decimals ("0.1 + 0.2" is 0.3), show at most 12 significant digits without trailing zeros or grouping, use the locale's decimal separator, and switch to scientific notation below 10⁻⁹ and from 10¹⁵.
+50. A complete expression that cannot be evaluated (division by zero, a result too large, a value outside a function's domain) shows a short message in place of the result, and Enter does nothing. An incomplete expression ("2+") shows nothing.
+51. A quantity is a number followed by a unit, with an optional target unit after "to", "in", "na", "do", `>`, `→` or `=`. Spaces are optional ("5km"). With a target, one line shows. Without one, up to four lines show the other common units of that dimension, the locale's measurement system first. Converted values show at most 6 significant digits.
+52. Units in 1.0. Length: mm, cm, m, km, in, ft, yd, mi, nmi. Mass: mg, g, kg, t, oz, lb. Temperature: °C, °F, K. Volume: ml, dl, l, m³, tsp, tbsp, fl oz, cup, pt, gal (US measures). Area: cm², m², km², ha, acre, ft², mi². Speed: m/s, km/h, mph, kn. Time: ms, s, min, h, d, wk. Data: bit, B, kB, MB, GB, TB (powers of 1000) and KiB, MiB, GiB, TiB (powers of 1024).
+53. Units are recognised by symbol and by English and Czech names in their singular and plural forms, ignoring case and accents. Data units are the exception: there "b" is bit and "B" is byte. The degree sign is optional ("20 c").
+54. Tapping a result copies it. On Android 13 and later the system's own confirmation is the feedback; on older versions a snackbar says "Copied". The copied number uses the locale's decimal separator and no grouping.
+
+| Text | Locale | Result |
+|---|---|---|
+| `1,5 + 2,25` | cs-CZ | 3,75 |
+| `1,000 + 1` | en-US, then cs-CZ | 1001, then 2 |
+| `3.14 * 2` | cs-CZ | 6,28 |
+| `200 + 15%`, `200 * 15%` | any | 230, 30 |
+| `sqrt(16) + 2pi` | en-US | 10.2831853072 |
+| `5/0` | any | Message: cannot divide by zero |
+| `5 km to mi`, `5km na míle`, `5 km > mi` | en-US | 3.10686 mi |
+| `20 c` | en-US | 68 °F and 293.15 K |
+| `1 GB to MiB` | en-US | 953.674 MiB |
+
+55. **Phone number**: the text contains only digits, spaces, hyphens, brackets and an optional leading "+", with 3 to 15 digits. With 7 or more digits, or a leading "+", it is a phone number and never a calculation ("777-123-456"). With fewer digits it is a calculation if it contains an operator ("100-50") and a phone number otherwise ("112"). Chips: Call (opens the dialler, never dials), Message, Add contact.
+56. **Email address**: one token of the form name@domain, the domain as in rule 57. Chips: Email, Add contact.
+57. **URL**: the text starts with `http://` or `https://`; or it is one token without spaces made of labels joined by dots, the last label 2 to 24 letters, with an optional path. Without a scheme, `https://` is added. Chip: Open. For every kind, the first chip listed is its primary action, the one rule 29(e) refers to.
+58. Web chips show for any non-empty text: one per enabled engine in the user's order, the default first. Opening one puts the text, percent-encoded, into the engine's address and hands it to the browser. The engine "System web search" hands the text to the system's web-search action instead.
+59. Engines shipped: DuckDuckGo (enabled, default), Startpage, Brave Search, Google, Bing, Seznam, and System web search. The user can enable, disable, reorder, pick the default, and add a custom engine: a name and an http or https address that contains the placeholder exactly once.
+
+### 2.11 Profiles
+
+60. Work apps and their shortcuts are searchable and carry the work badge. While the work profile is paused, its apps stay in the results dimmed with a "paused" label, sort last among equals, and tapping one opens the profiles spec's prompt to turn work apps on; its shortcuts are left out.
+61. Contacts, calendar and files come from the personal profile only in 1.0.
+62. Private Space apps are searchable only on Android 15 or later, while DastLauncher holds the home role and the space is unlocked. They carry the private badge, rank on text alone, and are never suggested. Their shortcuts are not searched in 1.0.
+63. A locked Private Space gives nothing: no rows, no placeholder, no card, no count. If it locks while search is open, its rows disappear at once and the best match is decided again.
+64. Usage records name the kind of profile (personal or work), not a device-specific identifier. Nothing about a Private Space item is recorded.
+
+### 2.12 Privacy
+
+65. The app has no `INTERNET` permission. Typed text leaves DastLauncher only when the user opens a web chip, a typed-value chip or a result, and then it goes to the app that handles it.
+66. No history of typed text exists. The only copy is the one rule 5 keeps in memory for 30 seconds. Typed text is never written to a log.
+67. The only stored trace of searching is the usage record of items the user opened: an item key, a score and a last-used time. "Clear search usage" in settings deletes all of it. Setting "Ranking adapts" to Off stops recording and deletes it.
+68. Contact and calendar data read for matching live in memory only, and are dropped when the permission is revoked, the source is turned off or the process ends.
+
+### 2.13 Performance
+
+69. Instant sources together take at most 8 ms at the 95th percentile for 500 apps and 2,000 shortcuts on the reference device, and their rows are drawn in the next frame after the keystroke. This and the targets below are confirmed or corrected by the first M4 macrobenchmark (key press to the frame that contains app results) and then recorded as budgets.
+70. The search surface draws its first frame within 100 ms of the opening gesture ending.
+71. Contact names and the calendar window are read when search first opens after the process starts, not when the launcher starts, and are refreshed when the provider reports a change. The first read takes at most 500 ms for 2,000 contacts; afterwards contacts and calendar answer within 50 ms. The file query starts 150 ms after the last keystroke and answers within 400 ms.
+
+### 2.14 Choices made
+
+| Choice | Instead of | Why |
+|---|---|---|
+| Swipe up opens search by default | Kvaesitso's swipe down | The keyboard comes from the bottom, and swipe down stays free for the notification shade |
+| Restore the text for 30 s after closing | Kvaesitso's hold-to-close; openLauncher's two-step Back | Nothing to learn, and it also covers the Home button |
+| No stored query history | openLauncher's frequent searches | Typed text can be a person's name; suggested apps cover the empty view |
+| Five text tiers plus exact and package name | Kvaesitso's fuzzy tiers with typo tolerance | Every result can be explained and tested; typo matching makes Enter unpredictable |
+| Usage in doubling levels, one tier per level | A continuous blended score | Small differences in use cannot reshuffle results, and the limits are provable (I1–I9) |
+| Best match by an explicit candidate list | Kvaesitso's category priority alone | A weak app match must not beat an exact contact (example 26) |
+| "Never" hidden apps cannot be revealed from search | Kvaesitso's hidden chip; openLauncher's exact-name rule | A reveal control shows anyone holding the phone that something is hidden |
+| Web and typed-value actions as chips by the field | Rows in the list | Late results cannot move them, and they stay within thumb reach |
+| Contacts and events matched by our own matcher | The providers' filter queries | Their accent and case rules are not documented, and Czech names must match |
+
+## 3. States
+
+| State | What shows | Way out |
+|---|---|---|
+| App index still loading | A loading row in the apps block; other blocks work | The typed text is applied as soon as the index is ready |
+| No results | "No results" with the text; the default web chip is the best match | Enter searches the web; edit the text |
+| Source failed or timed out | Its block is absent; no message | The next keystroke runs it again |
+| Permission missing (contacts, calendar, files) | An outlined card in the block's place once the text is long enough for that source | "Allow" asks for the permission, or opens the app's system settings page if the system no longer asks; "Turn off" disables the source |
+| Not the home app | The same card in the shortcuts block; Private Space apps absent | "Set as home app" opens the system's home-app choice; "Turn off" |
+| Work profile paused | Work apps dimmed with "paused" | Tap to turn work apps on |
+| Private Space locked | Nothing | Unlock it where the profiles spec says |
+| App suspended | Row dimmed | Tapping lets the system show its explanation |
+| Result gone or no app can open it | The row disappears if its item was removed; a tap that still lands shows a snackbar and search stays open | Install or choose a handler |
+| Media access limited to chosen items (Android 14+) | Files searches only what was granted; no card | Change it in system settings |
+
+## 4. Settings
+
+| Setting | Default | Values |
+|---|---|---|
+| Search field position | Bottom | Bottom, Top |
+| Open the keyboard with search | On | On, Off |
+| Suggested apps on empty search | On | On, Off |
+| Sources: shortcuts, contacts, calendar, device settings, files, calculator, unit converter, typed values, web search | Each on, except files off | On, Off (apps cannot be turned off) |
+| Web search engines | DuckDuckGo enabled and default | Enable, disable, reorder, default, add, edit, delete |
+| Launch when only one app matches | Off | On, Off |
+| Ranking adapts | Normal | Off, Slowly, Normal, Quickly |
+| Angle unit | Degrees | Degrees, Radians |
+| Clear search usage | n/a | Action, confirmed in a dialog |
+
+## 5. Accessibility
+
+- **TalkBack.** The field is labelled "Search". Reading order is always field, action chips, results best first, filter chips, whatever the visual direction. A row announces its name, its kind (app, contact and so on) and its states (work, paused, private, hidden, best match). After typing pauses for 500 ms, one polite announcement gives the number of results and the best match, at most once a second. Call and Message on a contact row, and the app sheet on an app row, are custom actions. A permission card is announced as a group with its two buttons.
+- **Switch Access.** Search opens from the glance header button. Every row, chip and card button is a focus stop. Nothing needs a swipe: the back arrow closes, the clear button empties the field.
+- **Large text.** At 200 % font scale rows grow, names wrap to two lines and then truncate, chips scroll sideways, and tool results wrap. No row has a fixed height.
+- **Reduced motion.** Opening and closing become a fade, rows do not animate into place, and the highlight changes without motion.
+- **RTL.** The layout mirrors. Expressions, numbers and URLs are laid out left to right. The thumb side setting stays independent of text direction.
+- **Keyboard.** Focus order is field, action chips, results, filter chips. Tab moves between these groups; arrow keys move the highlight in the visual direction; Enter opens the highlighted item; Esc clears the text and then closes.
+- **Not colour alone.** The best match has an Enter-key icon as well as its container colour; work, private, hidden and paused are icons with text alternatives. Every target is at least 48 dp.
+- **Large screens.** At expanded width search is a pane 480 to 640 dp wide on the thumb side, with home dimmed and inert behind it; tapping outside closes it and keeps the text as rule 5 says. The pane lies wholly on one side of a hinge. With a hardware keyboard attached the on-screen keyboard is not requested.
+
+## 6. Platform notes
+
+Checked against developer.android.com and source.android.com on 2026-12-12.
+
+- **App shortcuts.** `LauncherApps.getShortcuts` and `startShortcut` (API 25) require `hasShortcutHostPermission()`, which is true for the current launcher and for the active voice interaction service, and they throw `IllegalStateException` while the user is locked or not running. Confirmed.
+- **App list and package visibility.** Search reads apps only from the launcher's app index. The `LauncherApps` reference says nothing about package-visibility filtering, so it is not confirmed that `getActivityList` returns every launchable app without `QUERY_ALL_PACKAGES`. Google Play's page on that permission lists "device search" as a permitted use and does not mention launchers. Verify on the emulator in M3.
+- **Starting other apps and settings screens.** Starting an activity with an intent needs no package visibility; the documented pattern is to start it and handle `ActivityNotFoundException`. Knowing in advance whether a browser exists needs a `<queries>` entry for `VIEW` + `BROWSABLE` + `https`. Confirmed. There is no public API to search the system Settings app, hence the fixed list; each entry uses a public `Settings` action from the API level that action was added in. Whether the Settings app is visible for an advance check is device-dependent, so entries are checked through `<queries>` entries or by trying.
+- **Contacts.** Reading needs `READ_CONTACTS`. `Contacts.CONTENT_FILTER_URI` gives type-to-filter by partial name. Confirmed. Its accent and case rules are not documented, hence our own matcher. Work-profile contacts are reachable through `ENTERPRISE_CONTENT_FILTER_URI` (API 24), which needs a directory parameter and can be blocked by the IT admin. Confirmed; not used in 1.0. Not confirmed: whether the contacts provider is visible without a `<queries>` entry; the documentation names only "certain system packages, such as the media provider".
+- **Calendar.** Reading needs `READ_CALENDAR`. `CalendarContract.Instances` returns occurrences in a time range, optionally with search terms, and the reference warns that large ranges with many repeating events are slow, hence the 180-day window. An event opens with `ACTION_VIEW` on its `Events` URI with the begin and end time extras. The managed-profile URIs return nothing unless the profile owner allows the calling package. Confirmed.
+- **Files.** With scoped storage, other apps' files are readable only in `MediaStore.Images`, `Video` and `Audio`. That needs `READ_MEDIA_IMAGES`, `READ_MEDIA_VIDEO` and `READ_MEDIA_AUDIO` on API 33 and later, and `READ_EXTERNAL_STORAGE` on API 29 to 32. Other apps' downloads and documents such as PDF or EPUB need the Storage Access Framework (`ACTION_OPEN_DOCUMENT`). Confirmed. So "files" in 1.0 means media plus the picker, and documents cannot be searched by name. Google Play restricts the image and video permissions to apps whose core function needs broad access. Not confirmed: whether a launcher's search qualifies, whether the audio permission is covered, whether search text can be passed to the system picker (no such option was found), whether a URI returned by the picker can be passed on to a viewer app with a read grant, and whether the media index ignores case for non-ASCII letters. Test the last three.
+- **Private Space.** Needs the normal permission `ACCESS_HIDDEN_PROFILES` (API 35) together with the home role. When the space is locked its user is stopped, and its apps must not appear on any surface; state is read with `UserManager.isQuietModeEnabled`. Confirmed.
+- **Dialling and clipboard.** `ACTION_DIAL` opens the dialler and needs no permission; `ACTION_CALL` needs `CALL_PHONE`. Android 13 (API 33) and later show a system confirmation on copy, and the documentation asks apps not to add their own; older versions need app feedback. Confirmed.
+- **Transliteration.** `android.icu.text.Transliterator` is available at our minSdk, but its reference does not promise which transliterator IDs a device ships. Check at start-up and fall back to accent folding alone. Not confirmed.
+- **Keyboard composition.** No documentation found guarantees that keyboards honour the no-suggestions request and stop composing Latin words. If a keyboard keeps composing, auto-launch waits until the word is committed. Test with Gboard and one other keyboard. Not confirmed.
+
+## 7. Data
+
+- **Database:** usage records with item kind, item key (component name, shortcut ID, contact lookup key or settings key), profile kind, score and last-used time. No typed text, no names, nothing from Private Space.
+- **Settings store:** everything in section 4, including custom engines.
+- **Memory only:** normalised names, contact names and numbers, the calendar window, results, and the text kept for 30 seconds.
+- **Backup:** the settings in section 4 are exported. Usage records are not: they describe behaviour, contact keys do not survive a move to another phone, and ranking relearns within days.
+
+## 8. Acceptance criteria
+
+1. Every row of the table in 2.7 passes as a table-driven test of the ranking function, given names, usage levels and item states.
+2. Invariants I1 to I9 hold in property tests over generated names, texts and usage levels.
+3. Normalisation tests cover rules 13 to 19, including "Šachy", "ČHMÚ", "Chytrá domácnost", "WhatsApp", "PDFReader", a Cyrillic name, and a device without transliteration.
+4. Usage tests cover rules 23 to 25: level boundaries, halving at each speed, the favourite and starred floor, Off.
+5. Every row of the table in 2.10 passes under the stated locale, and rules 45 to 53 each have at least one test.
+6. Typed-value tests cover rules 55 to 57, including "777-123-456", "100-50", "112", "+420 777 123 456", "3.14" (not a URL) and "ahoj.cz".
+7. With fake sources that throw, never answer or answer late, all other blocks render, no error appears, and results for an earlier text are never rendered after a later keystroke.
+8. A late streaming answer does not change the position of any app, tool, shortcut or settings row; a tap within 300 ms of a row changing under it opens nothing.
+9. Enter opens the right thing for each candidate kind in rule 29, and an Enter pressed during the wait of rule 30 acts once on the final best match.
+10. Auto-launch is off by default. When on, it fires in the case of rule 40 and does not fire while composing, after a deletion, on restored text, for a hidden app, or when two apps match.
+11. Close and reopen within 30 seconds restores the text selected; after 30 seconds, or after opening a result, the field is empty.
+12. Each permission card grants or turns off its source, and the card does not return afterwards.
+13. A search-only app is found with its badge; a never-shown app is not found by its exact name; neither appears in suggestions.
+14. With Private Space locked, no text returns one of its apps. After unlocking, searching and locking again, the database contains nothing about them, and locking while search is open removes their rows.
+15. Paused work apps are dimmed, sort last among equals and open the turn-on prompt.
+16. After a scripted search session, no file in the app's data directory contains the typed text, and the merged manifest has no `INTERNET` permission.
+17. "Clear search usage" returns every item to level 0, and example 5 then passes on the device.
+18. A web search for "žluťoučký kůň & co" opens the browser with the text correctly encoded; with no browser installed a snackbar appears and search stays open.
+19. Screenshot tests pass for both field positions in light, dark, 200 % font scale and RTL; with animations disabled every state is reachable; at expanded width the pane is on the thumb side and does not cross a hinge.
+20. With TalkBack, the reading order is field, chips, results best first; with Switch Access, a result can be opened from home without a gesture; with a hardware keyboard, typing on home, arrows, Enter and Esc work as specified.
+21. The M4 benchmark records the targets of 2.13 and they are met on the reference emulator.
+22. Switching the system language between Czech and English rebuilds the index, and the device-settings entries are found by their names and synonyms in both languages.
+
+## 9. Out of scope for 1.0
+
+Online sources (Wikipedia, places, website previews, currency rates); typo tolerance; learning which result was chosen for a given text; stored search history; tags; custom intents and in-app search; matching words in a different order ("maps google"); pinyin initials and Japanese readings; work-profile contacts and events; Private Space shortcuts; direct calling; searching documents by name or any file by content; alarms, timers and events from a typed time or date; number bases; compound quantities ("5 ft 10 in"); expressions inside a conversion; UK imperial volumes; voice search; search as an overlay above other apps.
+
+## 10. Open questions
+
+1. **Field at the bottom with results growing upward, by default?** Recommended: yes. Principle 1 asks for frequent actions in the lower two thirds, and with the keyboard open a top field puts the best results out of thumb reach. Top stays available as a setting.
+2. **Files on Google Play.** The image and video permissions need a Play declaration that a launcher may not get. Recommended: keep files off by default; in the Play build search audio only and keep "Browse files"; the F-Droid and GitHub builds search all three.
+3. **Default web engine.** Recommended: DuckDuckGo, in line with principle 5, with the full list one tap away in settings.
+4. **Work-profile contacts and events.** The platform offers them through managed-profile URIs, subject to the IT admin. Recommended: not in 1.0; revisit with real work-profile users.
+5. **Package-name matching (T7).** It lets English words find apps on a Czech phone, at the cost of some weak matches. Recommended: keep it, and review after the maintainer has used it on the Czech-language test phone.
+6. **Remembering the choice per text** (typing "s" and picking Spotify makes Spotify first for "s" next time). It is the strongest aid to muscle memory but needs typed prefixes stored on disk. Recommended: after 1.0, opt-in.

@@ -20,6 +20,7 @@ class MediaContentTextTest {
     fun mediaSessionSnapshotPrintsNoTrackOrPackage() {
         val session = MediaSessionSnapshot(
             packageName = "com.$SENTINEL",
+            key = "key",
             profileKind = ProfileKind.Private,
             listOrder = 0,
             playbackState = MediaPlaybackState.Playing,

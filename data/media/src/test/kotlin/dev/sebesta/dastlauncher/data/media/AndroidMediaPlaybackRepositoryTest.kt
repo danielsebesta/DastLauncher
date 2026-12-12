@@ -1,0 +1,342 @@
+package dev.sebesta.dastlauncher.data.media
+
+import android.content.ComponentName
+import android.media.MediaMetadata
+import android.media.session.MediaController
+import android.media.session.PlaybackState
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.PackageChange
+import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+import kotlin.time.Duration.Companion.minutes
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+class AndroidMediaPlaybackRepositoryTest {
+    private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+    private val listener = ComponentName("dev.sebesta.dastlauncher", "Listener")
+    private val provider = FakeListenerProvider(listener)
+    private val gateway = FakeGateway()
+    private val index = FakeAppIndexRepository()
+    private var now = Instant.parse("2026-01-01T12:00:00Z")
+
+    private fun repository(scope: CoroutineScope) = AndroidMediaPlaybackRepository(
+        context = context,
+        listenerProvider = provider,
+        appIndex = index,
+        gateway = gateway,
+        scope = scope,
+        clock = { now },
+    )
+
+    private fun playing(packageName: String, title: String, key: String = packageName) =
+        FakeSessionController(packageName, key).apply {
+            playback = playbackState(PlaybackState.STATE_PLAYING)
+            media = mediaMetadata(title)
+        }
+
+    @Test
+    fun noListenerAccessKeepsTheCardEmpty() = runTest {
+        provider.component = null
+        gateway.controllers = listOf(playing("music.app", "Song"))
+
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        assertNull(repository.card.value)
+        assertEquals(0, gateway.controllersCalls)
+        assertEquals(0, gateway.watchCalls)
+    }
+
+    @Test
+    fun aPlayingSessionShowsTheCard() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        val card = repository.card.value
+        assertNotNull(card)
+        assertEquals("Song", card!!.title)
+        assertEquals("Artist", card.artist)
+        assertEquals("music.app", card.packageName)
+        assertTrue(card.transport.isPlaying)
+        assertTrue(controller.callbacks.isNotEmpty())
+    }
+
+    @Test
+    fun playPauseFollowsThePlaybackState() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        repository.playPause()
+        assertEquals(listOf("pause"), controller.transport.calls)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        assertNotNull(repository.card.value)
+        repository.playPause()
+        assertEquals(listOf("pause", "play"), controller.transport.calls)
+    }
+
+    @Test
+    fun theCardHidesWhenPlaybackStops() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+        assertNotNull(repository.card.value)
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_STOPPED))
+
+        assertNull(repository.card.value)
+    }
+
+    @Test
+    fun aPausedSessionStaysForFifteenMinutesThenLeaves() = runTest {
+        val scope = TestScope(StandardTestDispatcher(testScheduler))
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(scope)
+        repository.refresh()
+
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PAUSED))
+        assertNotNull(repository.card.value)
+
+        now = now.plus(16, ChronoUnit.MINUTES)
+        advanceTimeBy(16.minutes + 1.minutes)
+        runCurrent()
+
+        assertNull(repository.card.value)
+    }
+
+    @Test
+    fun hidingTheCardKeepsPlayingAndALaterTrackBringsItBack() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        repository.hideCard()
+        assertNull(repository.card.value)
+        assertTrue(controller.transport.calls.isEmpty())
+
+        // The same track resuming does not resurrect the card.
+        controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
+        assertNull(repository.card.value)
+
+        controller.emitMetadata(mediaMetadata("Next Song"))
+        assertNotNull(repository.card.value)
+    }
+
+    @Test
+    fun hidingOnlyHidesTheVisibleSession() = runTest {
+        val first = playing("a.app", "First", key = "a")
+        val second = playing("b.app", "Second", key = "b")
+        gateway.controllers = listOf(first, second)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        repository.hideCard()
+        assertEquals("Second", repository.card.value?.title)
+    }
+
+    @Test
+    fun steppingMovesTheCardBetweenQualifyingSessions() = runTest {
+        val first = playing("a.app", "First", key = "a")
+        val second = playing("b.app", "Second", key = "b")
+        gateway.controllers = listOf(first, second)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        assertEquals("First", repository.card.value?.title)
+        assertEquals(2, repository.card.value?.switcherCount)
+
+        repository.stepSession()
+        assertEquals("Second", repository.card.value?.title)
+        assertEquals("b.app", repository.card.value?.packageName)
+
+        val before = second.transport.calls.size
+        repository.previous()
+        repository.next()
+        repository.stop()
+        assertTrue(second.transport.calls.size > before)
+    }
+
+    @Test
+    fun aSessionThatLeavesTheActiveSetHidesTheCard() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+        assertNotNull(repository.card.value)
+
+        gateway.controllers = emptyList()
+        repository.refresh()
+
+        assertNull(repository.card.value)
+        assertTrue(controller.callbacks.isEmpty())
+    }
+
+    @Test
+    fun losingAccessHidesTheCard() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+        assertNotNull(repository.card.value)
+
+        gateway.failWith = SecurityException()
+        repository.refresh()
+
+        assertNull(repository.card.value)
+        assertTrue(controller.callbacks.isEmpty())
+    }
+
+    private fun playbackState(state: Int) =
+        PlaybackState.Builder()
+            .setState(
+                state,
+                0L,
+                1f,
+                System.nanoTime() / 1_000_000,
+            )
+            .setActions(
+                PlaybackState.ACTION_PLAY_PAUSE or
+                    PlaybackState.ACTION_PLAY or
+                    PlaybackState.ACTION_PAUSE or
+                    PlaybackState.ACTION_SKIP_TO_NEXT or
+                    PlaybackState.ACTION_SKIP_TO_PREVIOUS or
+                    PlaybackState.ACTION_STOP,
+            )
+            .build()
+
+    private fun mediaMetadata(title: String) =
+        MediaMetadata.Builder()
+            .putString(MediaMetadata.METADATA_KEY_TITLE, title)
+            .putString(MediaMetadata.METADATA_KEY_ARTIST, "Artist")
+            .putLong(MediaMetadata.METADATA_KEY_DURATION, 60_000L)
+            .build()
+
+    private class FakeListenerProvider(
+        var component: ComponentName?,
+    ) : NotificationListenerProvider {
+        override fun listenerComponent(): ComponentName? = component
+    }
+
+    private class FakeGateway : MediaSessionGateway {
+        var controllers: List<SessionController> = emptyList()
+        var failWith: SecurityException? = null
+        var controllersCalls = 0
+        var watchCalls = 0
+
+        override fun controllers(listener: ComponentName): List<SessionController> {
+            controllersCalls++
+            failWith?.let { throw it }
+            return controllers
+        }
+
+        override fun watch(listener: ComponentName, onChanged: () -> Unit): AutoCloseable {
+            watchCalls++
+            return AutoCloseable { }
+        }
+    }
+
+    private class FakeSessionController(
+        override val packageName: String,
+        override val key: String,
+    ) : SessionController {
+        var playback: PlaybackState? = null
+        var media: MediaMetadata? = null
+        val transport = FakeTransport()
+        val callbacks = mutableListOf<MediaController.Callback>()
+
+        fun emitPlayback(state: PlaybackState) {
+            playback = state
+            callbacks.forEach { it.onPlaybackStateChanged(state) }
+        }
+
+        fun emitMetadata(value: MediaMetadata) {
+            media = value
+            callbacks.forEach { it.onMetadataChanged(value) }
+        }
+
+        override fun playbackState(): PlaybackState? = playback
+
+        override fun metadata(): MediaMetadata? = media
+
+        override fun transportControls(): SessionTransport = transport
+
+        override fun sessionActivity() = null
+
+        override fun addCallback(callback: MediaController.Callback) {
+            callbacks += callback
+        }
+
+        override fun removeCallback(callback: MediaController.Callback) {
+            callbacks -= callback
+        }
+    }
+
+    private class FakeTransport : SessionTransport {
+        val calls = mutableListOf<String>()
+
+        override fun play() {
+            calls += "play"
+        }
+
+        override fun pause() {
+            calls += "pause"
+        }
+
+        override fun skipToNext() {
+            calls += "next"
+        }
+
+        override fun skipToPrevious() {
+            calls += "previous"
+        }
+
+        override fun stop() {
+            calls += "stop"
+        }
+    }
+
+    private class FakeAppIndexRepository : AppIndexRepository {
+        private val indexFlow = MutableStateFlow(AppIndex.Loading)
+        override val index: StateFlow<AppIndex> = indexFlow
+        override val packageChanges: Flow<PackageChange> = emptyFlow()
+
+        override fun refresh() = Unit
+
+        override fun recheckPackage(packageName: String, profileSerial: Long) = Unit
+
+        override fun markLaunched(id: AppEntryId) = Unit
+
+        override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Failed
+    }
+}

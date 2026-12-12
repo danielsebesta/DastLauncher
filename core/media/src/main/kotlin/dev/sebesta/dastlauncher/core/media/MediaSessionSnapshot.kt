@@ -6,6 +6,8 @@ import java.time.Instant
 /** One active media session as seen by the launcher, without Android framework types. */
 data class MediaSessionSnapshot(
     val packageName: String,
+    /** Stable identity the data layer uses to route commands and hide state back to the session. */
+    val key: String,
     val profileKind: ProfileKind,
     /** Index in `MediaSessionManager.getActiveSessions` (spec 2.6 rule 26). */
     val listOrder: Int,

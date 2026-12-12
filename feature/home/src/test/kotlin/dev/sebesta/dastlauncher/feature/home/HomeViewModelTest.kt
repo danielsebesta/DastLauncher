@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.home
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.inbox.AppSheet
+import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
+import dev.sebesta.dastlauncher.core.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -17,6 +19,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.media.MediaCardContent
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
@@ -34,6 +37,8 @@ import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
+import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
+import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -70,6 +75,7 @@ class HomeViewModelTest {
     private val notificationAccess = RecordingNotificationAccess()
     private val dismissals = FakeRecentlyInstalledDismissals()
     private val recentlyInstalledHolder = RecentlyInstalledHolder(dismissals) { NOW }
+    private val media = FakeMediaPlaybackRepository()
 
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
@@ -97,6 +103,7 @@ class HomeViewModelTest {
         appShortcuts = shortcuts,
         rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
         recentlyInstalledHolder = recentlyInstalledHolder,
+        mediaPlayback = media,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {
@@ -723,6 +730,60 @@ class HomeViewModelTest {
             assertNull((viewModel.uiState.value as HomeUiState.Ready).breakerPause)
         }
     }
+
+    @Test
+    fun theMediaCardReachesReadyStateAndForwardsItsActions() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertNull(awaitReady().mediaCard)
+
+            media.cardFlow.value = mediaContent("Song")
+            val card = awaitReady().mediaCard!!
+            assertEquals("Song", card.content.title)
+            assertEquals(MediaCardMotion.Appearing, card.motion)
+
+            media.cardFlow.value = mediaContent("Other")
+            assertEquals(MediaCardMotion.ChangingTrack, awaitReady().mediaCard!!.motion)
+
+            media.cardFlow.value = null
+            assertEquals(MediaCardMotion.Collapsing, awaitReady().mediaCard!!.motion)
+
+            listOf(
+                MediaCardEvent.Previous to "previous",
+                MediaCardEvent.PlayPause to "playPause",
+                MediaCardEvent.Next to "next",
+                MediaCardEvent.Stop to "stop",
+                MediaCardEvent.Hide to "hideCard",
+                MediaCardEvent.OpenSession to "openSession",
+                MediaCardEvent.StepSession to "stepSession",
+            ).forEach { (event, command) ->
+                viewModel.onEvent(HomeEvent.MediaCardAction(event))
+                assertEquals(command, media.commands.last())
+            }
+        }
+    }
+
+    private fun mediaContent(title: String) = MediaCardContent(
+        packageName = "music.app",
+        appLabel = "Music",
+        title = title,
+        artist = "Artist",
+        track = MediaTrackIdentity("1", title, "Artist"),
+        artwork = null,
+        positionMs = 0,
+        durationMs = 1_000,
+        seekable = false,
+        transport = MediaTransportButtons(
+            previousEnabled = true,
+            playPauseEnabled = true,
+            isPlaying = true,
+            nextEnabled = true,
+            stopIncluded = false,
+            stopEnabled = false,
+        ),
+        switcherIndex = null,
+        switcherCount = 1,
+    )
 
     private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready =
         awaitItem().asReady()

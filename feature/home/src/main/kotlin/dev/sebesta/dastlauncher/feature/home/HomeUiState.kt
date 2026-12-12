@@ -46,6 +46,8 @@ sealed interface HomeUiState {
         val restRequests: Int = 0,
         /** Rises each time Home pressed on a settled home runs its Open search binding; the host shows search. */
         val searchRequests: Int = 0,
+        /** The media card at the head of the home column; null when no session qualifies (spec 2.6). */
+        val mediaCard: HomeMediaCard? = null,
     ) : HomeUiState {
         /** The plain favourite apps, in order. A folder's apps are not plain favourites. */
         val favourites: List<AppEntry>

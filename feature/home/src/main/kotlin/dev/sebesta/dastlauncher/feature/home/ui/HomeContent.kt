@@ -38,7 +38,7 @@ internal fun HomeContent(
     val reducedMotion by rememberReducedMotion()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
-    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty()
+    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() || state.mediaCard != null
     val itemIndexes = remember(hasLeadingCard, state.favouriteItems.size, state.sections) {
         entryItemIndexes(
             leadingItems = if (hasLeadingCard) 1 else 0,

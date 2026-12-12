@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 
 sealed interface HomeEvent {
     /** The Home button or gesture while home is open. */
@@ -110,6 +111,9 @@ sealed interface HomeEvent {
 
     /** The not-home card's "Not now": it stays away until the next start. */
     data object NotHomeCardDismissed : HomeEvent
+
+    /** A transport, open, hide or switch action on the media card. */
+    data class MediaCardAction(val action: MediaCardEvent) : HomeEvent
 
     data object MessageShown : HomeEvent
 

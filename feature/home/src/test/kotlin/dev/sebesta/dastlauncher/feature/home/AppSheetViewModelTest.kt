@@ -94,6 +94,7 @@ class AppSheetViewModelTest {
         appShortcuts = shortcuts,
         rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
+        mediaPlayback = FakeMediaPlaybackRepository(),
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->

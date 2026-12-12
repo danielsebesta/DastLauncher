@@ -36,6 +36,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 
 /**
  * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb
@@ -181,11 +182,22 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Mo
         .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom)
 }
 
-/** The one card slot above the favourites: the not-home card, then the recently installed card. */
+/**
+ * The one card slot above the favourites: the media card first while something plays (spec 2.6 rule 27), then the
+ * not-home card while another app is home (onboarding spec rule 5), then the recently installed card. Returns null
+ * when none applies so the favourites keep the column's top line.
+ */
 private fun leadingCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): (@Composable () -> Unit)? {
-    if (!state.showNotHomeCard && state.recentlyInstalled.isEmpty()) return null
+    val media = state.mediaCard
+    if (media == null && !state.showNotHomeCard && state.recentlyInstalled.isEmpty()) return null
     return {
         Column {
+            media?.let { card ->
+                MediaCard(
+                    state = card.toCardState(),
+                    onEvent = { action -> onEvent(HomeEvent.MediaCardAction(action)) },
+                )
+            }
             if (state.showNotHomeCard) {
                 NotHomeCard(
                     onSetAsHome = { onEvent(HomeEvent.SetAsHomeRequested) },

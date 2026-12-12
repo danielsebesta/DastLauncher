@@ -27,12 +27,18 @@ object MediaCardSelector {
                 null
             }
         return if (active == null) {
-            MediaCardSelection(visibleSession = null, transport = null, switcherIndex = null)
+            MediaCardSelection(
+                visibleSession = null,
+                transport = null,
+                switcherIndex = null,
+                qualifyingKeys = qualifying.map { it.key },
+            )
         } else {
             MediaCardSelection(
                 visibleSession = active,
                 transport = transportButtons(active),
                 switcherIndex = switcherIndex,
+                qualifyingKeys = qualifying.map { it.key },
             )
         }
     }

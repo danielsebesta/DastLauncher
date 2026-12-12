@@ -19,6 +19,8 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
+    api(project(":data:media"))
+    api(project(":feature:mediacard"))
     implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
     implementation(project(":data:library"))

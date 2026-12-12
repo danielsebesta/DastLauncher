@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
@@ -47,6 +48,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -69,8 +71,10 @@ class HomeViewModel @Inject internal constructor(
     appShortcuts: AppShortcuts,
     rowPopupData: RowPopupData,
     private val recentlyInstalledHolder: RecentlyInstalledHolder,
+    private val mediaPlayback: MediaPlaybackRepository,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
+    private val mediaPresenter = MediaCardPresenter()
 
     private val rowPopups = RowPopupModel(
         data = rowPopupData,
@@ -141,7 +145,7 @@ class HomeViewModel @Inject internal constructor(
 
     private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
 
-    val uiState: StateFlow<HomeUiState> = combine(
+    private val content = combine(
         appIndex.index,
         libraryRows,
         preferencesSource.preferences,
@@ -153,11 +157,21 @@ class HomeViewModel @Inject internal constructor(
             AppIndexStatus.Unavailable -> HomeUiState.Unavailable
             AppIndexStatus.Ready -> ready(index, rows, preferences, isHomeApp, notice)
         }
-    }.stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
-        initialValue = HomeUiState.Loading,
-    )
+    }
+
+    private val mediaCard =
+        mediaPlayback.card
+            .map { mediaPresenter.present(it) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    val uiState: StateFlow<HomeUiState> =
+        combine(content, mediaCard) { state, card ->
+            (state as? HomeUiState.Ready)?.copy(mediaCard = card) ?: state
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+            initialValue = HomeUiState.Loading,
+        )
 
     fun onEvent(event: HomeEvent) {
         if (onForegroundEvent(event)) return
@@ -180,17 +194,15 @@ class HomeViewModel @Inject internal constructor(
 
             HomeEvent.HomePressed -> onHomePressed()
 
-            HomeEvent.NotHomeCardDismissed -> local.update { it.copy(notHomeCardDismissed = true) }
-
-            is HomeEvent.RecentlyInstalledDismissed ->
-                viewModelScope.launch { recentlyInstalledHolder.dismiss(event.app) }
-
-            else -> if (!onPromptEvent(event) && !onNoticeEvent(event)) onSheetEvent(event)
+            else -> if (!onPromptEvent(event) && !onNoticeAndCardEvent(event)) onSheetEvent(event)
         }
     }
 
-    /** The transient notices: a refused shade or camera, and the snackbar asking to be cleared once shown. */
-    private fun onNoticeEvent(event: HomeEvent): Boolean = when (event) {
+    /**
+     * The transient notices and the cards above the favourites: a refused shade or camera, the snackbar asking to be
+     * cleared once shown, dismissing the not-home or recently installed card, and media transport.
+     */
+    private fun onNoticeAndCardEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.NotificationShadeUnavailable -> {
             local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
             true
@@ -203,6 +215,21 @@ class HomeViewModel @Inject internal constructor(
 
         HomeEvent.MessageShown -> {
             local.update { it.copy(message = null) }
+            true
+        }
+
+        HomeEvent.NotHomeCardDismissed -> {
+            local.update { it.copy(notHomeCardDismissed = true) }
+            true
+        }
+
+        is HomeEvent.RecentlyInstalledDismissed -> {
+            viewModelScope.launch { recentlyInstalledHolder.dismiss(event.app) }
+            true
+        }
+
+        is HomeEvent.MediaCardAction -> {
+            mediaPlayback.onCardEvent(event.action)
             true
         }
 
@@ -346,6 +373,7 @@ class HomeViewModel @Inject internal constructor(
         appIndex.refresh()
         notificationAccess.refresh()
         notificationAccess.rebind()
+        mediaPlayback.refresh()
     }
 
     private fun ready(

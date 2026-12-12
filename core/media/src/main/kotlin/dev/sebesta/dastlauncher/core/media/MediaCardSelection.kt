@@ -8,4 +8,6 @@ data class MediaCardSelection(
      * Zero-based index among qualifying sessions in list order when two or more qualify; otherwise null.
      */
     val switcherIndex: Int?,
+    /** [MediaSessionSnapshot.key] of every qualifying session in list order, for the player switcher. */
+    val qualifyingKeys: List<String> = emptyList(),
 )

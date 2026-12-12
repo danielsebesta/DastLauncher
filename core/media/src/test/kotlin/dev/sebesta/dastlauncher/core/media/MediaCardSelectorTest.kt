@@ -31,6 +31,7 @@ class MediaCardSelectorTest {
         transport: MediaTransportActions = fullTransport,
     ) = MediaSessionSnapshot(
         packageName = packageName,
+        key = "$packageName#$listOrder",
         profileKind = profileKind,
         listOrder = listOrder,
         playbackState = state,

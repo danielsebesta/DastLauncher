@@ -1,0 +1,23 @@
+package dev.sebesta.dastlauncher.core.iconresolve
+
+/**
+ * Everything needed to choose an icon, with no Android resources attached.
+ *
+ * [dayOfMonth] is the Gregorian day in the device's current time zone, from 1 to
+ * [IconResolver.CALENDAR_DAY_COUNT]. The caller passes a new day when the date or zone changes,
+ * so a calendar icon updates without this module reading a clock.
+ *
+ * [platformHasMonochrome] reports the platform icon's own monochrome layer. When it is false, a
+ * themed-icons switch does not invent a glyph.
+ */
+data class IconResolveRequest(
+    val packageName: String,
+    val className: String,
+    val choice: PerAppIconChoice = PerAppIconChoice.Automatic,
+    val themedIcons: Boolean = false,
+    val apiLevel: Int,
+    val platformHasMonochrome: Boolean = false,
+    val packs: List<IconPackCatalog> = emptyList(),
+    val appCalendar: AppCalendarSeries? = null,
+    val dayOfMonth: Int,
+)

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.inbox.AppTarget
 import dev.sebesta.dastlauncher.core.inbox.ConversationLine
 import dev.sebesta.dastlauncher.core.inbox.IncomingNotification
@@ -250,4 +251,8 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     override suspend fun setRespectDoNotDisturb(respect: Boolean) {
         this.respect.value = respect
     }
+
+    override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
+
+    override suspend fun setThemeMode(mode: ThemeMode) = Unit
 }

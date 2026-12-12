@@ -53,6 +53,9 @@ internal object HomeTokens {
     val WaveDeadZone = 24.dp
     val WaveCap = 56.dp
 
+    /** The part of the wave reach that is left while battery saver is on. */
+    const val REDUCED_WAVE_SHARE = 0.5f
+
     val BubbleSize = 56.dp
     val BubbleGap = 16.dp
     val BubbleLift = 48.dp

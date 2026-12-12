@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.core.datastore
 
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -27,4 +28,9 @@ interface LauncherSettingsStore {
 
     /** Sets whether home respects Do Not Disturb; see [respectDoNotDisturb]. */
     suspend fun setRespectDoNotDisturb(respect: Boolean)
+
+    /** The theme the user chose; [ThemeMode.System] until they choose one (design brief, section 11). */
+    val themeMode: Flow<ThemeMode>
+
+    suspend fun setThemeMode(mode: ThemeMode)
 }

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.designsystem.theme
 
 import android.app.Application
 import android.graphics.drawable.ColorDrawable
+import android.os.PowerManager
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
@@ -26,6 +27,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -47,6 +49,7 @@ class DastLauncherThemeTest {
 
     private lateinit var scheme: ColorScheme
     private lateinit var dynamic: ColorScheme
+    private var reducedEffects: Boolean? = null
 
     private fun show(darkTheme: Boolean?) {
         compose.setContent {
@@ -100,6 +103,56 @@ class DastLauncherThemeTest {
 
         assertEquals(dynamic.primary, scheme.primary)
         assertEquals(dynamic.secondaryContainer, scheme.secondaryContainer)
+    }
+
+    private fun showMode(mode: ThemeMode) {
+        compose.setContent {
+            DastLauncherTheme(themeMode = mode) {
+                scheme = MaterialTheme.colorScheme
+                dynamic = dynamicDarkColorScheme(LocalContext.current)
+                reducedEffects = DastTheme.reducedEffects
+                Box(Modifier.fillMaxSize().testTag(ROOT))
+            }
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun `pure black paints the backgrounds black and keeps the dynamic tint on controls`() {
+        showMode(ThemeMode.PureBlack)
+
+        listOf(scheme.background, scheme.surface, scheme.surfaceContainerLow).forEach { assertEquals(Color.Black, it) }
+        assertEquals(dynamic.primary, scheme.primary)
+        assertEquals(dynamic.surfaceContainerHigh, scheme.surfaceContainerHigh)
+        assertNotEquals(Color.Black, scheme.surfaceContainerHigh)
+    }
+
+    @Test
+    @Config(qualifiers = "notnight")
+    fun `an explicit dark choice is dark and not black while the system is light`() {
+        showMode(ThemeMode.Dark)
+
+        assertEquals(dynamic.surface, scheme.surface)
+        assertNotEquals(Color.Black, scheme.surface)
+    }
+
+    @Test
+    @Config(qualifiers = "notnight")
+    fun `battery saver turns follow system dark and reduces effects`() {
+        shadowOf(compose.activity.getSystemService(PowerManager::class.java)).setIsPowerSaveMode(true)
+
+        showMode(ThemeMode.System)
+
+        assertEquals(dynamic.surface, scheme.surface)
+        assertEquals(true, reducedEffects)
+    }
+
+    @Test
+    @Config(qualifiers = "notnight")
+    fun `without battery saver effects run in full`() {
+        showMode(ThemeMode.System)
+
+        assertEquals(false, reducedEffects)
     }
 
     @Test

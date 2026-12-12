@@ -5,10 +5,15 @@ import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
+import javax.inject.Inject
 
 /**
  * The one activity: home, and the screens of the first run. Which of them shows follows the home role and whether
@@ -16,6 +21,9 @@ import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
  */
 @AndroidEntryPoint
 class HomeActivity : ComponentActivity() {
+    @Inject
+    lateinit var settings: LauncherSettingsStore
+
     /**
      * What a hardware key that opens search from home does; the home surface registers it while it is on screen, so
      * keys pressed on the first-run screens do nothing (search rule 1). Null means no surface wants one.
@@ -35,7 +43,8 @@ class HomeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            DastLauncherTheme {
+            val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.System)
+            DastLauncherTheme(themeMode = themeMode) {
                 OnboardingRoute()
             }
         }

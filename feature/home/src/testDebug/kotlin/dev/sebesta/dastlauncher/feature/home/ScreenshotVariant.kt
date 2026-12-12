@@ -14,15 +14,20 @@ internal enum class ScreenshotVariant(
     val darkTheme: Boolean,
     val fontScale: Float,
     val layoutDirection: LayoutDirection,
+    val pitchBlack: Boolean = false,
 ) {
     Light(darkTheme = false, fontScale = 1f, layoutDirection = LayoutDirection.Ltr),
     Dark(darkTheme = true, fontScale = 1f, layoutDirection = LayoutDirection.Ltr),
     FontScale200(darkTheme = false, fontScale = 2f, layoutDirection = LayoutDirection.Ltr),
     Rtl(darkTheme = false, fontScale = 1f, layoutDirection = LayoutDirection.Rtl),
+
+    /** The pure black theme: only the open A to Z list is recorded in it, where its surfaces would show. */
+    PureBlack(darkTheme = true, fontScale = 1f, layoutDirection = LayoutDirection.Ltr, pitchBlack = true),
     ;
 
     /** What the system reports about the wallpaper under the variant: pale in the light ones, dark in the dark one. */
     val wallpaper: WallpaperHint get() = if (darkTheme) DarkWallpaper else LightWallpaper
 
-    val wallpaperPaint: Color get() = wallpaper.colors.first()
+    /** Pure black is for OLED screens, so its stand-in wallpaper is black too. */
+    val wallpaperPaint: Color get() = if (pitchBlack) Color.Black else wallpaper.colors.first()
 }

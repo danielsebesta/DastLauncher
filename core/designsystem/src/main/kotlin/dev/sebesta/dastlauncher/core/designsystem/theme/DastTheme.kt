@@ -18,6 +18,14 @@ object DastTheme {
     val reducedMotion: Boolean
         @Composable @ReadOnlyComposable
         get() = LocalReducedMotion.current
+
+    /**
+     * True while battery saver is on: heavy effects pause or shrink (the rail wave is halved; a return pulse or a
+     * wallpaper zoom must not run). Unlike [reducedMotion] it does not stop motion that carries meaning.
+     */
+    val reducedEffects: Boolean
+        @Composable @ReadOnlyComposable
+        get() = LocalReducedEffects.current
 }
 
 internal val LocalOnWallpaperColors = staticCompositionLocalOf {
@@ -25,3 +33,5 @@ internal val LocalOnWallpaperColors = staticCompositionLocalOf {
 }
 
 internal val LocalReducedMotion = staticCompositionLocalOf { false }
+
+internal val LocalReducedEffects = staticCompositionLocalOf { false }

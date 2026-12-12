@@ -4,6 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionSchemeFor
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberReducedMotion
@@ -22,6 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
  * @param wallpaper the wallpaper's colours, used for the on-wallpaper roles and, below API 31, as the seed.
  * @param wallpaperDim the black overlay the user puts over the wallpaper, from 0 to 1.
  * @param reducedMotion true while the system's animations are off.
+ * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
  */
 @Composable
 fun DastLauncherTheme(
@@ -31,6 +33,7 @@ fun DastLauncherTheme(
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
     reducedMotion: Boolean = rememberReducedMotion(),
+    reducedEffects: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = rememberDastColorScheme(
@@ -43,6 +46,7 @@ fun DastLauncherTheme(
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,
         LocalReducedMotion provides reducedMotion,
+        LocalReducedEffects provides reducedEffects,
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
@@ -52,4 +56,29 @@ fun DastLauncherTheme(
             content = content,
         )
     }
+}
+
+/**
+ * The theme for one [ThemeMode]: the platform's night mode and battery saver are read here and resolved by
+ * [resolveTheme], so the screens below only see the result.
+ */
+@Composable
+fun DastLauncherTheme(
+    themeMode: ThemeMode,
+    colorSource: ColorSource = ColorSource.Wallpaper,
+    wallpaper: WallpaperHint = rememberWallpaperHint(),
+    wallpaperDim: Float = 0f,
+    content: @Composable () -> Unit,
+) {
+    val powerSave by rememberPowerSaveMode()
+    val resolved = resolveTheme(themeMode, systemDark = isSystemInDarkTheme(), powerSave = powerSave)
+    DastLauncherTheme(
+        darkTheme = resolved.darkTheme,
+        colorSource = colorSource,
+        pitchBlack = resolved.pitchBlack,
+        wallpaper = wallpaper,
+        wallpaperDim = wallpaperDim,
+        reducedEffects = resolved.reducedEffects,
+        content = content,
+    )
 }

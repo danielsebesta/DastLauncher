@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -45,7 +46,19 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[RESPECT_DO_NOT_DISTURB] = respect }
     }
 
+    /** Stored by name; a name this version does not know, which a newer one may have written, reads as the default. */
+    override val themeMode: Flow<ThemeMode> = store.data.map { preferences ->
+        ThemeMode.entries.firstOrNull { it.name == preferences[THEME_MODE] } ?: ThemeMode.System
+    }
+
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        store.edit { preferences ->
+            if (mode == ThemeMode.System) preferences.remove(THEME_MODE) else preferences[THEME_MODE] = mode.name
+        }
+    }
+
     private companion object {
+        val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true

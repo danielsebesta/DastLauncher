@@ -13,7 +13,13 @@ class PitchBlackTest {
     fun `background and the lowest surfaces turn black`() {
         val black = dark.toPitchBlack()
 
-        listOf(black.background, black.surface, black.surfaceDim, black.surfaceContainerLowest)
+        listOf(
+            black.background,
+            black.surface,
+            black.surfaceDim,
+            black.surfaceContainerLowest,
+            black.surfaceContainerLow,
+        )
             .forEach { assertEquals(Color.Black, it) }
     }
 
@@ -22,6 +28,7 @@ class PitchBlackTest {
         val black = dark.toPitchBlack()
 
         assertEquals(dark.surfaceContainer, black.surfaceContainer)
+        assertNotEquals(Color.Black, black.surfaceContainer)
         assertEquals(dark.surfaceContainerHigh, black.surfaceContainerHigh)
         assertNotEquals(Color.Black, black.surfaceContainerHigh)
     }

@@ -33,6 +33,7 @@ Compose:
     allowedCompositionLocals:
       - LocalOnWallpaperColors
       - LocalReducedMotion
+      - LocalReducedEffects
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
       - LocalAppIconLoader

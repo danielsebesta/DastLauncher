@@ -35,7 +35,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the home column in light, dark, 200 % font scale and right to left.
+ * Records the home column in light, dark, 200 % font scale and right to left, and the open A to Z list in pure black.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -60,6 +60,7 @@ internal class HomeScreenshotTest(
             ) {
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
+                    pitchBlack = variant.pitchBlack,
                     colorSource = ColorSource.Seed(DefaultSeedColor),
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
@@ -107,7 +108,9 @@ internal class HomeScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { screen ->
-            ScreenshotVariant.entries.map { variant -> arrayOf(screen, variant) }
+            ScreenshotVariant.entries
+                .filter { variant -> variant != ScreenshotVariant.PureBlack || screen == ScreenState.ScrolledToC }
+                .map { variant -> arrayOf(screen, variant) }
         }
     }
 }

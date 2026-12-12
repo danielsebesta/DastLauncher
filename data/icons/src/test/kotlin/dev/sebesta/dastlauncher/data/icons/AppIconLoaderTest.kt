@@ -9,6 +9,7 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.size.Size
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -167,4 +168,8 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     override suspend fun setRespectDoNotDisturb(respect: Boolean) {
         respectDoNotDisturbState.value = respect
     }
+
+    override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
+
+    override suspend fun setThemeMode(mode: ThemeMode) = Unit
 }

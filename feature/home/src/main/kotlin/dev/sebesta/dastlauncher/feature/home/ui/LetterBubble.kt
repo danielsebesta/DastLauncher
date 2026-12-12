@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.rail.BubbleLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
@@ -45,6 +46,7 @@ internal fun LetterBubble(
         base = with(density) { HomeTokens.WaveBase.toPx() },
         deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
         cap = with(density) { HomeTokens.WaveCap.toPx() },
+        share = waveShare(DastTheme.reducedEffects),
     )
 
     Surface(

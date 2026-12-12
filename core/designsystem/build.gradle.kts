@@ -9,6 +9,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.materialkolor)
 
     debugImplementation(libs.androidx.activity.compose)

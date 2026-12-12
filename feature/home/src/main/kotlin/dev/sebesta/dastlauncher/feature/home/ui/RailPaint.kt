@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 
 /**
@@ -27,7 +28,8 @@ internal fun rememberRailPaint(): RailPaint {
     val density = LocalDensity.current
     val color = onWallpaper()
     val accent = MaterialTheme.colorScheme.primary
-    return remember(density, color, accent) {
+    val reducedEffects = DastTheme.reducedEffects
+    return remember(density, color, accent, reducedEffects) {
         with(density) {
             RailPaint(
                 color = color,
@@ -36,6 +38,7 @@ internal fun rememberRailPaint(): RailPaint {
                     base = HomeTokens.WaveBase.toPx(),
                     deadZone = HomeTokens.WaveDeadZone.toPx(),
                     cap = HomeTokens.WaveCap.toPx(),
+                    share = waveShare(reducedEffects),
                 ),
                 glyphInset = HomeTokens.GlyphEdgeInset.toPx(),
                 starSize = HomeTokens.StarGlyphSize.toPx(),
@@ -48,3 +51,6 @@ internal fun rememberRailPaint(): RailPaint {
         }
     }
 }
+
+/** The part of the wave reach in use: all of it, or what battery saver leaves. */
+internal fun waveShare(reducedEffects: Boolean): Float = if (reducedEffects) HomeTokens.REDUCED_WAVE_SHARE else 1f

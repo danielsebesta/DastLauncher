@@ -2,8 +2,11 @@ package dev.sebesta.dastlauncher.core.datastore
 
 import android.app.Application
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.datastore.internal.DataStoreLauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -20,7 +23,8 @@ import java.util.UUID
 class DataStoreLauncherSettingsStoreTest {
     // Each test needs its own file: one DataStore file may have only one DataStore in a process.
     private val file = File(cacheDir(), "test-launcher-settings-${UUID.randomUUID()}.preferences_pb")
-    private val store = DataStoreLauncherSettingsStore(PreferenceDataStoreFactory.create { file })
+    private val preferences = PreferenceDataStoreFactory.create { file }
+    private val store = DataStoreLauncherSettingsStore(preferences)
 
     @After
     fun tearDown() {
@@ -61,6 +65,27 @@ class DataStoreLauncherSettingsStoreTest {
         store.setIconPacks(emptyList())
 
         assertEquals(emptyList<String>(), store.iconPacks.first())
+    }
+
+    @Test
+    fun `a fresh install follows the system theme`() = runBlocking {
+        assertEquals(ThemeMode.System, store.themeMode.first())
+    }
+
+    @Test
+    fun `every theme choice is stored and read back`() = runBlocking {
+        for (mode in ThemeMode.entries) {
+            store.setThemeMode(mode)
+
+            assertEquals(mode, store.themeMode.first())
+        }
+    }
+
+    @Test
+    fun `an unknown stored theme reads as the system theme`() = runBlocking {
+        preferences.edit { it[stringPreferencesKey("theme_mode")] = "FromTheFuture" }
+
+        assertEquals(ThemeMode.System, store.themeMode.first())
     }
 
     private fun cacheDir(): File = ApplicationProvider.getApplicationContext<Application>().cacheDir

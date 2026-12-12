@@ -34,6 +34,15 @@ class WaveAndBubbleTest {
     }
 
     @Test
+    fun aShareShrinksTheWholeReachIncludingTheCap() {
+        val saving = WaveReach(base = 20f, deadZone = 24f, cap = 56f, share = 0.5f)
+
+        assertEquals(10f, saving.at(0f), 0f)
+        assertEquals(15f, saving.at(49f), 0.001f)
+        assertEquals(28f, saving.at(10_000f), 0f)
+    }
+
+    @Test
     fun theOffsetPeaksAtTheFingerIsSymmetricCappedAndZeroWithoutAFinger() {
         val pitch = 20f
 

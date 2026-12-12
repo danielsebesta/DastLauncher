@@ -27,8 +27,8 @@ How far we are from a real product, counting only work merged into `main`:
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
-| M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 64 % | complete app actions and the row popup, favourite reordering, settings activity, benchmarks |
+| M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit: written up in [the M2 audit](docs/research/m2-material3-audit.md), its fixes are open |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 64 % | complete app actions and the row popup, favourite reordering, settings activity, recorded performance budgets (the macrobenchmarks and Baseline Profile are merged, #50) |
 | M4 Search | Search engine and providers, calculator, unit converter | `████████░░` 81 % | own-settings result, web-engine picker, persistent usage store; search options menu, hardware-keyboard entry |
 | M5 Live content | Notifications, media controls, glance header | `██████░░░░` 63 % | notification cards in the row popup, wired media session and card, next calendar event and weather in the glance header |
 | M6 Widgets | Widget hosting, placement, stacks | `███░░░░░░░` 25 % | widget host, picker and placement UI, widget in the app popup |
@@ -48,6 +48,7 @@ Kotlin · Jetpack Compose · Material 3 1.5 (Expressive) · Hilt · Room 3 · Da
 
 ```
 app/               the application: HomeActivity hosts home, onboarding (until the first run is done) and search, and wires the graph
+benchmark/         macrobenchmarks (cold start, app list scroll, alphabet rail) and the Baseline Profile generator
 build-logic/       Gradle convention plugins
 config/            detekt and Android Lint configuration
 core/
@@ -98,7 +99,7 @@ AGENTS.md          conventions and build commands for coding agents and humans (
 CONTRIBUTING.md    setup and how to contribute
 ```
 
-Every module under `core/`, `data/` and `feature/` is included automatically when it gets a build script, so a module is created when a milestone first needs it. There is no benchmark module on `main` yet. The planned full set is in [the plan](docs/PLAN.md#5-architecture).
+Every module under `core/`, `data/` and `feature/` is included automatically when it gets a build script, so a module is created when a milestone first needs it, and only with a stated reason (see the Gradle modules rule in [AGENTS.md](AGENTS.md)). `core/` has grown past the plan; [the consolidation plan](docs/research/module-consolidation.md) shows how it comes back. The planned full set is in [the plan](docs/PLAN.md#5-architecture).
 
 ## Contributing
 

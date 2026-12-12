@@ -57,6 +57,17 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 - A use-case class exists only when two or more ViewModels share the logic.
 - Every user-visible string is a string resource. Every component has a `@Preview`.
 
+## Gradle modules
+
+`settings.gradle.kts` includes every directory under `core/`, `data/` and `feature/` that has a `build.gradle.kts`, so nothing stops you from adding a module. Do not, without a reason.
+
+- A new module needs a stated reason in the pull-request description: at least two other modules use it today, or it needs hard isolation (a Gradle plugin set the others must not get, a separate process, or a security boundary the plan names).
+- Anything else is an `internal` package in the `data/` or `feature/` module that owns the behaviour. Never create a module for one rule set, one state machine or one feature's helper types.
+- `core/` is for code that two or more modules use. Policy that belongs to one feature stays in that feature.
+- Search before you add a type. A concept has one definition (`ThumbSide` must not exist five times).
+
+The current state and the migration plan are in [docs/research/module-consolidation.md](docs/research/module-consolidation.md).
+
 ## Material 3 rules
 
 - Colours, type, shapes and motion come from the theme in `core/designsystem`. No raw colour, `dp` radius or duration literals in feature code.

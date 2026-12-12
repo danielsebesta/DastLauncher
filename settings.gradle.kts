@@ -21,3 +21,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "DastLauncher"
+
+include(":core:common")
+include(":core:model")
+include(":core:testing")

@@ -44,6 +44,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
  *   the visual badge.
  * @param statusTags short states shown as text tags and spoken after the profile ("Paused", "New").
  * @param dimmed draws the row at the disabled opacity while it stays clickable, as for paused work apps.
+ * @param backdrop what the row is drawn on: the wallpaper on home, or a surface such as the search screen.
+ * @param trailing a mark at the end of the row, such as the best-match key in search; read with the row.
  * @param customActions extra accessibility actions, so Switch Access users reach what gestures do.
  */
 @Composable
@@ -59,6 +61,8 @@ fun AppRow(
     profileLabel: String? = null,
     statusTags: List<String> = emptyList(),
     dimmed: Boolean = false,
+    backdrop: Backdrop = Backdrop.Wallpaper,
+    trailing: (@Composable () -> Unit)? = null,
     customActions: List<CustomAccessibilityAction> = emptyList(),
 ) {
     val states = listOfNotNull(profileLabel) + statusTags
@@ -85,19 +89,24 @@ fun AppRow(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .onWallpaperScrim()
+                .then(if (backdrop == Backdrop.Wallpaper) Modifier.onWallpaperScrim() else Modifier)
                 .padding(horizontal = Spacing.ExtraSmall),
         ) {
-            AppRowTitle(label = label, statusTags = statusTags)
+            AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop)
             preview?.invoke()
         }
         if (notificationCount > 0) NotificationCountBadge(count = notificationCount)
+        trailing?.invoke()
     }
 }
 
 @Composable
-private fun AppRowTitle(label: String, statusTags: List<String>) {
-    CompositionLocalProvider(LocalContentColor provides DastTheme.onWallpaperColors.onWallpaper) {
+private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backdrop) {
+    val color = when (backdrop) {
+        Backdrop.Wallpaper -> DastTheme.onWallpaperColors.onWallpaper
+        Backdrop.Surface -> MaterialTheme.colorScheme.onSurface
+    }
+    CompositionLocalProvider(LocalContentColor provides color) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
             itemVerticalAlignment = Alignment.CenterVertically,

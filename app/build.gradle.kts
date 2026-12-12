@@ -29,6 +29,7 @@ dependencies {
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:search"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)

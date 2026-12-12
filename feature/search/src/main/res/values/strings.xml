@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Search</string>
+  <string name="search_action_close">Close search</string>
+  <string name="search_action_clear">Clear text</string>
+  <string name="search_best_match">Best match. Press Enter to open it.</string>
+  <string name="search_hint_empty">Type to find an app, calculate or convert units.</string>
+  <string name="search_suggestions_heading">Suggested apps</string>
+  <string name="search_loading_apps">Loading apps</string>
+  <string name="search_no_results">No results for “%1$s”</string>
+  <string name="search_no_results_hint">Press Enter to search the web.</string>
+  <string name="search_show_all">Show all (%1$d)</string>
+
+  <string name="search_source_apps">Apps</string>
+  <string name="search_source_tools">Calculator and converter</string>
+  <string name="search_source_shortcuts">Shortcuts</string>
+  <string name="search_source_settings">Device settings</string>
+  <string name="search_source_contacts">Contacts</string>
+  <string name="search_source_calendar">Calendar</string>
+  <string name="search_source_files">Files</string>
+  <string name="search_filter_all">All</string>
+  <string name="search_filters_name">Filter results</string>
+
+  <string name="search_chip_call">Call</string>
+  <string name="search_chip_message">Message</string>
+  <string name="search_chip_add_contact">Add contact</string>
+  <string name="search_chip_email">Email</string>
+  <string name="search_chip_open">Open</string>
+  <string name="search_chip_web_description">Search the web with %1$s</string>
+
+  <string name="search_profile_work">Work</string>
+  <string name="search_profile_private">Private</string>
+  <string name="search_tag_paused">Paused</string>
+  <string name="search_tag_suspended">Suspended</string>
+
+  <string name="search_action_copy">Copy</string>
+  <string name="search_action_copy_number">Copy %1$s</string>
+  <string name="search_calculation_description">%1$s equals %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_error_division_by_zero">Cannot divide by zero</string>
+  <string name="search_error_too_large">The result is too large</string>
+  <string name="search_error_outside_domain">Not defined for this value</string>
+
+  <string name="search_message_app_unavailable">%1$s is no longer available</string>
+  <string name="search_message_nothing_can_open">No app can open this</string>
+  <string name="search_message_copied">Copied</string>
+
+  <string name="search_banner_shortcuts">App shortcuts need DastLauncher to be your home app.</string>
+  <string name="search_banner_contacts">Let DastLauncher read your contacts to find people by name.</string>
+  <string name="search_banner_calendar">Let DastLauncher read your calendar to find events.</string>
+  <string name="search_banner_files">Let DastLauncher read your photos, videos and audio to find them by name.</string>
+  <string name="search_banner_allow">Allow</string>
+  <string name="search_banner_set_home">Set as home app</string>
+  <string name="search_banner_turn_off">Turn off</string>
+</resources>

@@ -1,0 +1,379 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.SearchResult
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.apps.usageKey
+import dev.sebesta.dastlauncher.data.search.match.MatchTier
+import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.typed.TypedAction
+import dev.sebesta.dastlauncher.data.search.typed.TypedValue
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppStarter
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
+import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
+import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
+import dev.sebesta.dastlauncher.feature.search.fakes.app
+import dev.sebesta.dastlauncher.feature.search.fakes.appResult
+import dev.sebesta.dastlauncher.feature.search.fakes.calculation
+import dev.sebesta.dastlauncher.feature.search.fakes.conversion
+import dev.sebesta.dastlauncher.feature.search.fakes.duckDuckGo
+import dev.sebesta.dastlauncher.feature.search.fakes.failedCalculation
+import dev.sebesta.dastlauncher.feature.search.fakes.indexOf
+import dev.sebesta.dastlauncher.feature.search.fakes.response
+import dev.sebesta.dastlauncher.feature.search.fakes.typedValue
+import dev.sebesta.dastlauncher.feature.search.fakes.webResult
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
+import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
+import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class SearchViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val maps = app("Maps")
+    private val workMail = app("Mail", ProfileKind.Work)
+    private val engine = FakeSearchEngine()
+    private val index = FakeAppIndexRepository(indexOf(maps, workMail))
+    private val usage = RecordingUsageStore()
+    private val starter = FakeAppStarter()
+    private val copier = FakeResultCopier()
+    private val chips = FakeChipRunner()
+    private val banners = FakeBannerSource()
+
+    private fun TestScope.viewModel(): SearchViewModel {
+        val viewModel = SearchViewModel(engine, index, usage, starter, copier, chips, banners)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        return viewModel
+    }
+
+    private val SearchViewModel.state get() = uiState.value
+
+    private fun SearchViewModel.type(text: String) = onEvent(SearchEvent.TextChanged(text))
+
+    private fun SearchViewModel.enter() = onEvent(SearchEvent.EnterPressed)
+
+    private fun SearchViewModel.appRows(): List<SearchRow> =
+        (state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>().single().rows
+
+    private suspend fun answer(
+        text: String,
+        source: SearchSource,
+        vararg results: SearchResult,
+        best: SearchResult? = null,
+    ) = engine.run(text).emit(response(text, mapOf(source to results.toList()), bestMatch = best))
+
+    @Test
+    fun `empty text shows the hint and Enter does nothing`() = runTest {
+        val viewModel = viewModel()
+        assertEquals(SearchBody.Idle(), viewModel.state.body)
+        viewModel.enter()
+        assertTrue(starter.started.isEmpty() && chips.run.isEmpty() && copier.copied.isEmpty())
+        assertFalse(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `empty text suggests apps used before, most used first, without apps that cannot open`() = runTest {
+        val camera = app("Camera")
+        val suspended = app("Frozen").copy(isSuspended = true)
+        index.index.value = indexOf(maps, camera, suspended)
+        repeat(3) { usage.recordOpen(camera.usageKey()!!) }
+        usage.recordOpen(maps.usageKey()!!)
+        usage.recordOpen(suspended.usageKey()!!)
+
+        val suggestions = (viewModel().state.body as SearchBody.Idle).suggestions
+        assertEquals(listOf("Camera", "Maps"), suggestions.map { it.label })
+    }
+
+    @Test
+    fun `results are matched to index entries and the best match is marked`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val hit = appResult(maps)
+        answer("ma", SearchSource.Apps, hit, best = hit)
+
+        val state = viewModel.state
+        val rows = viewModel.appRows()
+        assertEquals(listOf("Maps"), rows.map { (it as SearchRow.App).label })
+        assertEquals(rows.single().key, state.bestMatchKey)
+        assertEquals(listOf(SearchSource.Apps), state.filters)
+        assertEquals(listOf("web:duckduckgo"), state.chips.map { it.key })
+    }
+
+    @Test
+    fun `a keystroke cancels the previous run and its late answer is never shown`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("m")
+        viewModel.type("ma")
+
+        assertEquals(listOf("m", "ma"), engine.started.filter { it.isNotEmpty() })
+        assertEquals(listOf("m"), engine.cancelled.filter { it.isNotEmpty() })
+
+        val stale = appResult(workMail)
+        answer("m", SearchSource.Apps, stale, best = stale)
+        val fresh = appResult(maps)
+        answer("ma", SearchSource.Apps, fresh, best = fresh)
+
+        assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
+    }
+
+    @Test
+    fun `Enter launches the best match app in its own profile, records it and closes search`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("mai")
+        val hit = appResult(workMail)
+        answer("mai", SearchSource.Apps, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(listOf(workMail.id), starter.started)
+        assertEquals(WORK_SERIAL, starter.started.single().profileSerial)
+        assertEquals(listOf(workMail.id), index.launched)
+        assertEquals(listOf(workMail.usageKey()!!), usage.opened)
+        assertTrue(viewModel.state.closeRequested)
+        assertEquals("", viewModel.state.text)
+    }
+
+    @Test
+    fun `tapping an app row launches it the same way`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val row = SearchRow.App(maps.id, "Maps", ProfileKind.Personal, Availability.Available)
+        viewModel.onEvent(SearchEvent.AppClicked(row))
+
+        assertEquals(listOf(maps.id), starter.started)
+        assertEquals(listOf(maps.id), index.launched)
+        assertEquals(listOf(maps.usageKey()!!), usage.opened)
+    }
+
+    @Test
+    fun `an app that cannot start keeps search open with a message and rechecks the package`() = runTest {
+        starter.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val hit = appResult(maps)
+        answer("ma", SearchSource.Apps, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(SearchMessage.AppUnavailable("Maps"), viewModel.state.message)
+        assertEquals(listOf(maps.id.packageName to maps.id.profileSerial), index.rechecked)
+        assertTrue(index.launched.isEmpty() && usage.opened.isEmpty())
+        assertFalse(viewModel.state.closeRequested)
+        viewModel.onEvent(SearchEvent.MessageShown)
+        assertNull(viewModel.state.message)
+    }
+
+    @Test
+    fun `Enter pressed before the best match is decided acts once, when it is decided`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val hit = appResult(maps, MatchTier.Substring)
+        engine.run("ma").emit(response("ma", mapOf(SearchSource.Apps to listOf(hit)), bestMatch = null, final = false))
+
+        viewModel.enter()
+        assertTrue(starter.started.isEmpty())
+
+        answer("ma", SearchSource.Apps, hit, best = hit)
+        assertEquals(listOf(maps.id), starter.started)
+
+        answer("ma", SearchSource.Apps, hit, best = hit)
+        assertEquals(1, starter.started.size)
+    }
+
+    @Test
+    fun `an Enter that waited for one text does not act on the next`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        engine.run("ma").emit(response("ma", bestMatch = null, final = false))
+        viewModel.enter()
+
+        viewModel.type("map")
+        val hit = appResult(maps)
+        answer("map", SearchSource.Apps, hit, best = hit)
+
+        assertTrue(starter.started.isEmpty())
+    }
+
+    @Test
+    fun `with no match Enter searches the web with the default engine`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("žluťoučký kůň")
+        val web = webResult("žluťoučký kůň")
+        engine.run("žluťoučký kůň").emit(response("žluťoučký kůň", bestMatch = web))
+
+        assertEquals(SearchBody.NoResults, viewModel.state.body)
+        assertEquals("web:duckduckgo", viewModel.state.bestMatchKey)
+
+        viewModel.enter()
+
+        assertEquals(
+            listOf<ActionChip>(ActionChip.Web("duckduckgo", duckDuckGo.name, "žluťoučký kůň", web.url)),
+            chips.run,
+        )
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `a web search that no app can open keeps search open with a message`() = runTest {
+        chips.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("abc")
+        engine.run("abc").emit(response("abc", bestMatch = webResult("abc")))
+
+        viewModel.enter()
+
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+        assertFalse(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `Enter on a calculation copies the result and keeps search open`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("200 + 15%")
+        val result = calculation("200 + 15%", "230")
+        answer("200 + 15%", SearchSource.Tools, result, best = result)
+
+        assertEquals(SearchRow.CALCULATOR_KEY, viewModel.state.bestMatchKey)
+        viewModel.enter()
+
+        assertEquals(listOf("230"), copier.copied)
+        assertFalse(viewModel.state.closeRequested)
+        assertNull(viewModel.state.message)
+    }
+
+    @Test
+    fun `where the system gives no copy confirmation, copying says Copied`() = runTest {
+        copier.needsMessage = true
+        val viewModel = viewModel()
+        viewModel.type("1+1")
+        viewModel.onEvent(SearchEvent.ResultCopied("2"))
+
+        assertEquals(SearchMessage.Copied, viewModel.state.message)
+    }
+
+    @Test
+    fun `a calculation that failed has nothing to open`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("5/0")
+        val result = failedCalculation("5/0")
+        answer("5/0", SearchSource.Tools, result, best = result)
+
+        assertNull(viewModel.state.bestMatchKey)
+        viewModel.enter()
+
+        assertTrue(copier.copied.isEmpty())
+    }
+
+    @Test
+    fun `Enter on a conversion copies the first number`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("5 km to mi")
+        val result = conversion(ConversionLine("3.10686", "mi"))
+        answer("5 km to mi", SearchSource.Tools, result, best = result)
+
+        viewModel.enter()
+
+        assertEquals(listOf("3.10686"), copier.copied)
+    }
+
+    @Test
+    fun `Enter on a typed phone number runs its first action`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("777 123 456")
+        val number = TypedValue.PhoneNumber("777 123 456")
+        val typed = typedValue(number)
+        engine.run("777 123 456").emit(
+            response("777 123 456", chips = listOf(typed, webResult("777 123 456")), bestMatch = typed),
+        )
+
+        assertEquals(
+            listOf("typed:Call", "typed:Message", "typed:AddContact", "web:duckduckgo"),
+            viewModel.state.chips.map { it.key },
+        )
+        viewModel.enter()
+
+        assertEquals(listOf<ActionChip>(ActionChip.Typed(TypedAction.Call, number)), chips.run)
+    }
+
+    @Test
+    fun `show all selects a filter that shows the whole block, and clearing the text resets it`() = runTest {
+        val many = (1..8).map { app("Map $it") }
+        index.index.value = indexOf(*many.toTypedArray())
+        val viewModel = viewModel()
+        viewModel.type("map")
+        answer("map", SearchSource.Apps, *many.map { appResult(it) }.toTypedArray())
+
+        fun block() = (viewModel.state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>().single()
+        assertEquals(6, block().rows.size)
+        assertEquals(2, block().hiddenCount)
+
+        viewModel.onEvent(SearchEvent.FilterSelected(SearchSource.Apps))
+        assertEquals(8, block().rows.size)
+        assertEquals(SearchSource.Apps, viewModel.state.selectedFilter)
+
+        viewModel.type("")
+        assertNull(viewModel.state.selectedFilter)
+    }
+
+    @Test
+    fun `a card shows once the text is long enough for its source, and its buttons reach the source`() = runTest {
+        banners.banners.value = listOf(SearchBanner.Contacts)
+        val viewModel = viewModel()
+        viewModel.type("p")
+        engine.run("p").emit(response("p"))
+        assertEquals(SearchBody.NoResults, viewModel.state.body)
+
+        viewModel.type("pe")
+        engine.run("pe").emit(response("pe"))
+        val blocks = (viewModel.state.body as SearchBody.Results).blocks
+        assertEquals(listOf(SearchBlock.Banner(SearchBanner.Contacts)), blocks)
+
+        viewModel.onEvent(SearchEvent.BannerConfirmed(SearchBanner.Contacts))
+        viewModel.onEvent(SearchEvent.BannerDismissed(SearchBanner.Contacts))
+        assertEquals(listOf(SearchBanner.Contacts), banners.confirmed)
+        assertEquals(listOf(SearchBanner.Contacts), banners.dismissed)
+    }
+
+    @Test
+    fun `the first read of the app index shows a loading row, not no results`() = runTest {
+        index.index.value = AppIndex.Loading
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        engine.run("ma").emit(response("ma"))
+
+        assertEquals(SearchBody.Results(emptyList(), appsLoading = true), viewModel.state.body)
+    }
+
+    @Test
+    fun `closing keeps the text, and the screen confirms the close`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        viewModel.onEvent(SearchEvent.CloseRequested)
+        assertTrue(viewModel.state.closeRequested)
+        assertEquals("ma", viewModel.state.text)
+
+        viewModel.onEvent(SearchEvent.CloseHandled)
+        assertFalse(viewModel.state.closeRequested)
+    }
+}

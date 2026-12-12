@@ -1,0 +1,107 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
+import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+internal class SearchScreenTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    private val events = mutableListOf<SearchEvent>()
+
+    private fun show(state: SearchUiState) {
+        composeRule.setContent { SearchPreviewTheme { SearchScreen(state = state, onEvent = { events += it }) } }
+    }
+
+    @Test
+    fun typingReportsEachChangeOfTheText() {
+        show(SearchPreviewData.empty)
+        composeRule.onNode(hasSetTextAction()).performTextInput("ma")
+        composeRule.waitForIdle()
+
+        assertEquals(listOf<SearchEvent>(SearchEvent.TextChanged(""), SearchEvent.TextChanged("ma")), events)
+    }
+
+    @Test
+    fun theKeyboardActionKeyPressesEnter() {
+        show(SearchPreviewData.results)
+        composeRule.onNodeWithText("ma").performImeAction()
+
+        assertTrue(SearchEvent.EnterPressed in events)
+    }
+
+    @Test
+    fun theBackArrowClosesSearch() {
+        show(SearchPreviewData.empty)
+        composeRule.onNodeWithContentDescription("Close search").performClick()
+
+        assertEquals(listOf<SearchEvent>(SearchEvent.CloseRequested), events.filter { it !is SearchEvent.TextChanged })
+    }
+
+    @Test
+    fun anAppRowOpensItsAppAndOnlyTheBestMatchCarriesTheEnterMark() {
+        show(SearchPreviewData.results)
+        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open it.", useUnmergedTree = true)
+            .assertCountEquals(1)
+        composeRule.onNodeWithText("Mail").performClick()
+
+        val click = events.filterIsInstance<SearchEvent.AppClicked>().single()
+        assertEquals("Mail", click.app.label)
+    }
+
+    @Test
+    fun aWebChipRunsWhenTapped() {
+        show(SearchPreviewData.noResults)
+        composeRule.onNodeWithText("DuckDuckGo").performClick()
+
+        val click = events.filterIsInstance<SearchEvent.ChipClicked>().single()
+        assertTrue(click.chip is ActionChip.Web)
+    }
+
+    @Test
+    fun aCalculatorRowCopiesItsResult() {
+        show(SearchPreviewData.calculation)
+        composeRule.onNodeWithText("= 230").performClick()
+
+        assertTrue(SearchEvent.ResultCopied("230") in events)
+    }
+
+    @Test
+    fun thePermissionCardOffersAllowAndTurnOff() {
+        show(SearchPreviewData.permissionBanner)
+        composeRule.onNodeWithText("Allow").assertIsDisplayed().performClick()
+        composeRule.onNodeWithText("Turn off").performClick()
+
+        assertTrue(events.any { it is SearchEvent.BannerConfirmed })
+        assertTrue(events.any { it is SearchEvent.BannerDismissed })
+    }
+
+    @Test
+    fun showAllSelectsTheFilterOfItsBlock() {
+        show(SearchPreviewData.results)
+        composeRule.onNodeWithText("Show all (3)").performClick()
+
+        assertTrue(SearchEvent.FilterSelected(SearchSource.Apps) in events)
+    }
+}

@@ -1,0 +1,32 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
+import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
+import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+
+/**
+ * Everything the search screen draws.
+ *
+ * @property text what is in the field; the screen writes it into the field when it differs.
+ * @property chips typed-value chips first, then web chips, between the field and the results.
+ * @property bestMatchKey the row or chip that Enter opens, or null while it is undecided or nothing can be opened.
+ * @property filters the sources that have a block, for the filter chips; empty while there is no block.
+ * @property selectedFilter the one block shown in full, or null for all of them.
+ * @property closeRequested the screen should close; it tells the view model when it has.
+ */
+@Immutable
+internal data class SearchUiState(
+    val text: String = "",
+    val body: SearchBody = SearchBody.Idle(),
+    val chips: List<ActionChip> = emptyList(),
+    val bestMatchKey: String? = null,
+    val filters: List<SearchSource> = emptyList(),
+    val selectedFilter: SearchSource? = null,
+    val message: SearchMessage? = null,
+    val fieldPosition: FieldPosition = FieldPosition.Bottom,
+    val closeRequested: Boolean = false,
+)

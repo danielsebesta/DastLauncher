@@ -1,0 +1,79 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.Density
+import com.github.takahirom.roborazzi.captureRoboImage
+import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
+import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.ParameterizedRobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/**
+ * Records every state of the screen in light, dark, 200 % font scale and right to left.
+ *
+ * Record with `./gradlew :feature:search:recordRoborazziDebug`; any other test run compares against the goldens in
+ * `src/test/screenshots`.
+ */
+@RunWith(ParameterizedRobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(qualifiers = "w360dp-h640dp-xhdpi")
+internal class SearchScreenshotTest(
+    private val screen: ScreenState,
+    private val variant: ScreenshotVariant,
+) {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun matchesGolden() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = variant.fontScale),
+                LocalLayoutDirection provides variant.layoutDirection,
+            ) {
+                SearchPreviewTheme(darkTheme = variant.darkTheme) {
+                    Box(modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG)) {
+                        SearchScreen(state = screen.state, onEvent = {}, modifier = Modifier.fillMaxSize())
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
+            filePath = "src/test/screenshots/${screen.name}_${variant.name}.png",
+            roborazziOptions = screenshotOptions(),
+        )
+    }
+
+    internal enum class ScreenState(val state: SearchUiState) {
+        Empty(SearchPreviewData.empty),
+        Suggestions(SearchPreviewData.suggestions),
+        Results(SearchPreviewData.results),
+        ResultsFieldAtTop(SearchPreviewData.resultsFieldAtTop),
+        Calculator(SearchPreviewData.calculation),
+        NoResults(SearchPreviewData.noResults),
+        PermissionBanner(SearchPreviewData.permissionBanner),
+    }
+
+    companion object {
+        private const val SCREEN_TAG = "screen"
+
+        @JvmStatic
+        @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
+        fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { screen ->
+            ScreenshotVariant.entries.map { variant -> arrayOf(screen, variant) }
+        }
+    }
+}

@@ -8,7 +8,9 @@ android {
 }
 
 dependencies {
+    api(project(":core:model"))
     api(project(":data:usage"))
+    implementation(project(":data:apps"))
     api(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.androidx.test.core)

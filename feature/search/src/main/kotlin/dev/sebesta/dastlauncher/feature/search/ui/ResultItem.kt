@@ -1,0 +1,47 @@
+package dev.sebesta.dastlauncher.feature.search.ui
+
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+
+/** One entry of the results list. */
+internal sealed interface ResultItem {
+    val key: String
+
+    data class SourceHeading(val source: SearchSource) : ResultItem {
+        override val key: String get() = "heading:${source.name}"
+    }
+
+    data object SuggestionsHeading : ResultItem {
+        override val key: String get() = "heading:suggestions"
+    }
+
+    data class Row(val row: SearchRow, val highlighted: Boolean) : ResultItem {
+        override val key: String get() = row.key
+    }
+
+    data class ShowAll(val source: SearchSource, val count: Int) : ResultItem {
+        override val key: String get() = "showall:${source.name}"
+    }
+
+    data class Banner(val banner: SearchBanner) : ResultItem {
+        override val key: String get() = "banner:${banner.name}"
+    }
+
+    /** Empty text and nothing to suggest. */
+    data object Hint : ResultItem {
+        override val key: String get() = "hint"
+    }
+
+    data object LoadingApps : ResultItem {
+        override val key: String get() = "loading"
+    }
+
+    data class NoResults(val text: String) : ResultItem {
+        override val key: String get() = "none"
+    }
+
+    data class Filters(val sources: List<SearchSource>, val selected: SearchSource?) : ResultItem {
+        override val key: String get() = "filters"
+    }
+}

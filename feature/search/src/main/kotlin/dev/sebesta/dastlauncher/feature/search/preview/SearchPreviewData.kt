@@ -1,0 +1,125 @@
+package dev.sebesta.dastlauncher.feature.search.preview
+
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
+import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.typed.TypedAction
+import dev.sebesta.dastlauncher.data.search.typed.TypedValue
+import dev.sebesta.dastlauncher.feature.search.SearchBody
+import dev.sebesta.dastlauncher.feature.search.SearchUiState
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
+import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
+import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+
+private const val PERSONAL_SERIAL = 0L
+private const val WORK_SERIAL = 10L
+
+/** Made-up results for previews and screenshot tests, one state per situation the screen can be in. */
+internal object SearchPreviewData {
+    private fun app(
+        label: String,
+        profile: ProfileKind = ProfileKind.Personal,
+        availability: Availability = Availability.Available,
+    ): SearchRow.App {
+        val serial = if (profile == ProfileKind.Work) WORK_SERIAL else PERSONAL_SERIAL
+        val packageName = "preview.${label.lowercase().replace(' ', '.')}"
+        return SearchRow.App(AppEntryId(packageName, "Main", serial), label, profile, availability)
+    }
+
+    val maps = app("Maps")
+    val mail = app("Mail", ProfileKind.Work, Availability.Paused)
+    val music = app("Music")
+    val calculator = app("Calculator")
+    val camera = app("Camera")
+    val messages = app("Messages")
+    val vault = app("Vault", ProfileKind.Private)
+
+    val duckDuckGo = ActionChip.Web("duckduckgo", "DuckDuckGo", "text", "https://duckduckgo.com/?q=text")
+
+    val empty = SearchUiState()
+
+    val suggestions = SearchUiState(body = SearchBody.Idle(listOf(maps, messages, camera, music)))
+
+    val results = SearchUiState(
+        text = "ma",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Apps, listOf(maps, mail, messages, vault), hiddenCount = 3)),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = maps.key,
+        filters = listOf(SearchSource.Apps),
+    )
+
+    val resultsFieldAtTop = results.copy(fieldPosition = FieldPosition.Top)
+
+    val calculation = SearchUiState(
+        text = "200 + 15%",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(SearchRow.Calculation(CalculatorResult.Value("200 + 15%", "230"))),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.CALCULATOR_KEY,
+        filters = listOf(SearchSource.Tools),
+    )
+
+    val conversion = SearchUiState(
+        text = "5 km to mi",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(SearchRow.Conversion(listOf(ConversionLine("3.10686", "mi")))),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.CONVERTER_KEY,
+        filters = listOf(SearchSource.Tools),
+    )
+
+    val noResults = SearchUiState(
+        text = "zzqx",
+        body = SearchBody.NoResults,
+        chips = listOf(duckDuckGo),
+        bestMatchKey = duckDuckGo.key,
+    )
+
+    val phoneNumber = TypedValue.PhoneNumber("777 123 456").let { number ->
+        SearchUiState(
+            text = number.number,
+            body = SearchBody.NoResults,
+            chips = listOf(TypedAction.Call, TypedAction.Message, TypedAction.AddContact)
+                .map { ActionChip.Typed(it, number) } + duckDuckGo,
+            bestMatchKey = ActionChip.Typed(TypedAction.Call, number).key,
+        )
+    }
+
+    val permissionBanner = SearchUiState(
+        text = "petr",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(SearchSource.Apps, listOf(app("Petrol"))),
+                SearchBlock.Banner(SearchBanner.Contacts),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = app("Petrol").key,
+        filters = listOf(SearchSource.Apps),
+    )
+
+    val loadingApps = SearchUiState(
+        text = "ma",
+        body = SearchBody.Results(emptyList(), appsLoading = true),
+        chips = listOf(duckDuckGo),
+    )
+}

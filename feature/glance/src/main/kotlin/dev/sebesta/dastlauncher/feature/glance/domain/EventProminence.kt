@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
 /** Which calendar rule put the occurrence in the slot. */
-enum class EventProminence {
+internal enum class EventProminence {
     Imminent,
     Later,
     AllDay,

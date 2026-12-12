@@ -1,5 +1,7 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
+import dev.sebesta.dastlauncher.feature.glance.DefaultGlancePreferences
+import dev.sebesta.dastlauncher.feature.glance.GlancePreferences
 import org.junit.Assert.assertEquals
 import java.time.Duration
 import java.time.Instant
@@ -42,14 +44,14 @@ internal object GlanceHeaderFixture {
     val saverWhileCharging = BatteryState(percent = 34, power = PowerConnection.Charging, saver = true)
     val lowWhileCharging = BatteryState(percent = 15, power = PowerConnection.Charging, saver = false)
 
-    val eventsOn = GlancePreferences(nextEvent = true)
-    val eventsOnBatteryOff = GlancePreferences(nextEvent = true, batteryMode = BatteryMode.Off)
-    val eventsOnBatteryAlways = GlancePreferences(nextEvent = true, batteryMode = BatteryMode.Always)
-    val weatherOn = GlancePreferences(weather = true)
-    val eventsAndWeather = GlancePreferences(nextEvent = true, weather = true)
-    val timerOff = GlancePreferences(showRunningTimer = false)
-    val batteryOff = GlancePreferences(batteryMode = BatteryMode.Off)
-    val alarmOff = GlancePreferences(nextAlarm = false)
+    val eventsOn = DefaultGlancePreferences(nextEvent = true)
+    val eventsOnBatteryOff = DefaultGlancePreferences(nextEvent = true, batteryMode = BatteryMode.Off)
+    val eventsOnBatteryAlways = DefaultGlancePreferences(nextEvent = true, batteryMode = BatteryMode.Always)
+    val weatherOn = DefaultGlancePreferences(weather = true)
+    val eventsAndWeather = DefaultGlancePreferences(nextEvent = true, weather = true)
+    val timerOff = DefaultGlancePreferences(showRunningTimer = false)
+    val batteryOff = DefaultGlancePreferences(batteryMode = BatteryMode.Off)
+    val alarmOff = DefaultGlancePreferences(nextAlarm = false)
 
     val freshReading = WeatherReading(now)
     val exactlyFreshReading = WeatherReading(now.minus(sixHours))
@@ -90,7 +92,7 @@ internal object GlanceHeaderFixture {
 
     fun facts(
         readings: GlanceReadings = sources(),
-        preferences: GlancePreferences = GlancePreferences(),
+        preferences: GlancePreferences = DefaultGlancePreferences(),
         calendar: CalendarFacts = CalendarFacts(),
         at: Instant = now,
         zone: ZoneId = prague,

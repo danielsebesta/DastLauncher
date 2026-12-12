@@ -21,9 +21,6 @@ internal interface GlanceModule {
     fun launcher(launcher: AndroidGlanceLauncher): GlanceLauncher
 
     @Binds
-    fun preferences(preferences: DefaultGlancePreferences): GlancePreferences
-
-    @Binds
     fun nextAlarm(source: PlatformNextAlarmSource): NextAlarmSource
 
     @Binds
@@ -40,6 +37,11 @@ internal interface GlanceModule {
     fun nextCalendar(source: PlatformNextCalendarSource): NextCalendarSource
 
     companion object {
+        /** The header's settings until the settings screen can change them: the spec defaults. */
+        @Provides
+        @Singleton
+        fun preferences(): GlancePreferences = DefaultGlancePreferences()
+
         /**
          * The slot's priority order (glance spec 2.3): an imminent calendar event, the alarm, the battery, a later
          * calendar event, and last the prompt that asks for `READ_CALENDAR`.

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
 import java.time.Duration
 import kotlin.comparisons.compareBy
@@ -18,7 +18,7 @@ private val weatherFreshFor: Duration = Duration.ofHours(WEATHER_FRESH_HOURS)
  * Chooses the date line, weather chip, and adaptive slot from facts the caller has already loaded.
  * Wallpaper contrast, colours, and type are not part of the result.
  */
-fun chooseGlanceHeader(facts: GlanceFacts): GlanceHeaderContent = GlanceHeaderContent(
+internal fun chooseGlanceHeader(facts: GlanceFacts): GlanceHeaderContent = GlanceHeaderContent(
     dateLine = dateLine(facts),
     weather = weatherVisibility(facts),
     slot = adaptiveSlot(facts),
@@ -38,7 +38,7 @@ private fun dateLine(facts: GlanceFacts): DateLine {
 
 private fun weatherVisibility(facts: GlanceFacts): WeatherVisibility {
     val provider = facts.readings.weather
-    // No provider result means weather stays off; this module does not fetch it.
+    // No provider result means weather stays off; this package does not fetch it.
     return if (!facts.preferences.weather || provider == null) {
         WeatherVisibility.Off
     } else {

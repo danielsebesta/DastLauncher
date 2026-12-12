@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
 /** Power connection the caller already read. [Full] means the battery is full and still on power. */
-enum class PowerConnection {
+internal enum class PowerConnection {
     Unplugged,
     Charging,
     Full,

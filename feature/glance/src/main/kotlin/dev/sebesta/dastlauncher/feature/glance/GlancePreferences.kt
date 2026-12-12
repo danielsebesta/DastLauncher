@@ -1,8 +1,12 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+
 /**
- * The header's settings (glance spec section 4). Only the two tap targets exist so far; the settings screen that
- * writes the rest arrives with the settings milestone, and the defaults below are what a fresh install runs with.
+ * The header's settings (glance spec section 4). The tap targets are what the header opens today; the switches
+ * below drive the pure slot choice in `domain` ([dev.sebesta.dastlauncher.feature.glance.domain.chooseGlanceHeader]),
+ * and the settings screen that writes any of them arrives with the settings milestone. [DefaultGlancePreferences]
+ * holds the fresh-install defaults matching the spec.
  */
 internal interface GlancePreferences {
     /** "Clock tap opens": the system Clock app at its alarms by default. */
@@ -10,4 +14,19 @@ internal interface GlancePreferences {
 
     /** "Date tap opens": the default calendar app at today by default. */
     val dateTapTarget: GlanceTapTarget
+
+    /** Whether the next calendar event may take the slot (and bring the permission prompt). Off by default. */
+    val nextEvent: Boolean
+
+    /** Whether a near alarm may take the slot. On by default. */
+    val nextAlarm: Boolean
+
+    /** Battery in the slot: Smart (charging, low, or saver) by default. */
+    val batteryMode: BatteryMode
+
+    /** Whether a running timer replaces the date line. On by default. */
+    val showRunningTimer: Boolean
+
+    /** Whether the weather chip may show. Off by default. */
+    val weather: Boolean
 }

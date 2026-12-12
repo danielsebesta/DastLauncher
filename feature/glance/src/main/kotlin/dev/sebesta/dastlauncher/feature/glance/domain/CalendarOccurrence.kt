@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
 import java.time.Instant
 
@@ -6,7 +6,7 @@ import java.time.Instant
  * One calendar occurrence the caller already loaded.
  * [endExclusive] is exclusive, so an all-day occurrence ends at the next local midnight.
  */
-data class CalendarOccurrence(
+internal data class CalendarOccurrence(
     val id: String,
     val title: String,
     val start: Instant,

@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.glance
+package dev.sebesta.dastlauncher.feature.glance.domain
 
 import org.junit.Test
 
@@ -74,7 +74,7 @@ class ChooseGlanceHeaderTest {
             )
             // The snackbar is the result of a failed tap, so the slot stays the idle header.
             assertHeader("tap target app uninstalled", facts(), header())
-            // Scrim and colours are decided outside this module, so contrast is not an input.
+            // Scrim and colours are decided outside this package, so contrast is not an input.
             assertHeader("contrast below 4.5:1", facts(), header())
         }
     }

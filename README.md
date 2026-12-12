@@ -58,7 +58,6 @@ core/
   datastore/       DataStore-backed install-ID guard (discards data restored from another install)
   designsystem/    Material 3 Expressive theme, tokens and shared components
   gestures/        home gesture recogniser and binding logic
-  glance/          glance-header slot logic: calendar, alarm, battery and weather facts
   iconresolve/     icon-pack priority and per-app icon choice resolution
   inbox/           per-app notification models for the row popup
   media/           which media session the playback card shows
@@ -82,7 +81,7 @@ data/
   usage/           how often and how recently items were opened (in-memory store)
 feature/
   apppopup/        app and folder sheet screens (built, not yet wired into home)
-  glance/          clock and date header shown on home
+  glance/          clock and date header shown on home, plus its pure slot-choice logic (calendar, alarm, battery, weather)
   home/            the one-column home: favourites, alphabet rail, app list
   mediacard/       playback card UI (built, not yet wired into home)
   search/          the search screen over home

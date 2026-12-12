@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">Open %1$s</string>
+  <string name="media_card_hide">Hide</string>
+  <string name="media_card_more_actions">More actions</string>
+  <string name="media_card_switch_session">Switch player, %1$s</string>
+  <string name="media_card_previous">Previous track</string>
+  <string name="media_card_next">Next track</string>
+  <string name="media_card_play">Play</string>
+  <string name="media_card_pause">Pause</string>
+  <string name="media_card_stop">Stop</string>
+  <string name="media_card_progress">Playback progress</string>
+</resources>

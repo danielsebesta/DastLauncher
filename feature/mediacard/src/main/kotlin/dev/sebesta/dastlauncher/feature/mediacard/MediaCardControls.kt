@@ -1,0 +1,153 @@
+package dev.sebesta.dastlauncher.feature.mediacard
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonGroup
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ButtonGroupScope
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+
+@Composable
+internal fun MediaProgressBar(progress: MediaCardProgress) {
+    val description = stringResource(R.string.media_card_progress)
+    LinearProgressIndicator(
+        progress = { progress.fraction },
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { contentDescription = description },
+    )
+}
+
+@Composable
+internal fun MediaOverflowMenu(onHide: () -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    val moreLabel = stringResource(R.string.media_card_more_actions)
+    val hideLabel = stringResource(R.string.media_card_hide)
+    Box {
+        IconButton(
+            onClick = { expanded = true },
+            modifier = Modifier.size(Sizes.MinTouchTarget),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.mediacard_ic_more),
+                contentDescription = moreLabel,
+            )
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            DropdownMenuItem(
+                text = { Text(hideLabel) },
+                onClick = {
+                    expanded = false
+                    onHide()
+                },
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun TransportButtonGroup(
+    transport: MediaCardTransport,
+    onEvent: (MediaCardEvent) -> Unit,
+) {
+    val previousLabel = stringResource(R.string.media_card_previous)
+    val nextLabel = stringResource(R.string.media_card_next)
+    val stopLabel = stringResource(R.string.media_card_stop)
+    val playPauseLabel =
+        stringResource(if (transport.isPlaying) R.string.media_card_pause else R.string.media_card_play)
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+        ButtonGroup(
+            overflowIndicator = { menuState ->
+                ButtonGroupDefaults.OverflowIndicator(menuState = menuState)
+            },
+        ) {
+            if (transport.showPrevious) {
+                transportCustomItem(
+                    onClick = { onEvent(MediaCardEvent.Previous) },
+                    enabled = transport.previousEnabled,
+                    icon = R.drawable.mediacard_ic_skip_previous,
+                    label = previousLabel,
+                )
+            }
+            transportCustomItem(
+                onClick = { onEvent(MediaCardEvent.PlayPause) },
+                enabled = transport.playPauseEnabled,
+                icon = if (transport.isPlaying) R.drawable.mediacard_ic_pause else R.drawable.mediacard_ic_play,
+                label = playPauseLabel,
+            )
+            if (transport.showNext) {
+                transportCustomItem(
+                    onClick = { onEvent(MediaCardEvent.Next) },
+                    enabled = transport.nextEnabled,
+                    icon = R.drawable.mediacard_ic_skip_next,
+                    label = nextLabel,
+                )
+            }
+            if (transport.showStop) {
+                transportCustomItem(
+                    onClick = { onEvent(MediaCardEvent.Stop) },
+                    enabled = transport.stopEnabled,
+                    icon = R.drawable.mediacard_ic_stop,
+                    label = stopLabel,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+private fun ButtonGroupScope.transportCustomItem(
+    onClick: () -> Unit,
+    enabled: Boolean,
+    icon: Int,
+    label: String,
+) {
+    customItem(
+        buttonGroupContent = {
+            FilledIconButton(
+                onClick = onClick,
+                enabled = enabled,
+                modifier = Modifier
+                    .size(Sizes.MinTouchTarget)
+                    .semantics {
+                        contentDescription = label
+                        role = Role.Button
+                    },
+            ) {
+                Icon(painter = painterResource(icon), contentDescription = null)
+            }
+        },
+        menuContent = {
+            DropdownMenuItem(
+                text = { Text(label) },
+                onClick = onClick,
+                enabled = enabled,
+            )
+        },
+    )
+}

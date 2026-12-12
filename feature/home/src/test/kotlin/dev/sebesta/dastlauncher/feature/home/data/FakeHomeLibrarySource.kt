@@ -1,0 +1,58 @@
+package dev.sebesta.dastlauncher.feature.home.data
+
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.apps.libraryKey
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+
+/** A library the test controls: the rows it holds, and every write a screen asks for. Private apps are refused. */
+internal class FakeHomeLibrarySource : HomeLibrarySource {
+    val rows = MutableStateFlow<List<FavouriteItem>>(emptyList())
+    val added = mutableListOf<AppEntry>()
+    val removed = mutableListOf<AppEntry>()
+    val hidden = mutableListOf<Pair<AppEntry, HiddenLevel>>()
+    val renamed = mutableListOf<Pair<AppEntry, String>>()
+    val moves = mutableListOf<Pair<Int, Int>>()
+
+    override val favourites: Flow<List<FavouriteItem>> = rows
+
+    override suspend fun addFavourite(app: AppEntry): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        added += app
+        val row = FavouriteItem.App(app.libraryKey())
+        rows.update { if (row in it) it else it + row }
+        return true
+    }
+
+    override suspend fun removeFavourite(app: AppEntry): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        removed += app
+        rows.update { it - FavouriteItem.App(app.libraryKey()) }
+        return true
+    }
+
+    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean {
+        val current = rows.value.toMutableList()
+        if (fromIndex !in current.indices || toIndex !in current.indices) return false
+        moves += fromIndex to toIndex
+        current.add(toIndex, current.removeAt(fromIndex))
+        rows.value = current
+        return true
+    }
+
+    override suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        hidden += app to level
+        return true
+    }
+
+    override suspend fun rename(app: AppEntry, label: String): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        renamed += app to label
+        return true
+    }
+}

@@ -49,6 +49,7 @@ internal fun SheetHeader(
     modifier: Modifier = Modifier,
     onActivate: (() -> Unit)? = null,
     takeFocus: Boolean = true,
+    icon: (@Composable () -> Unit)? = null,
 ) {
     val focus = remember { FocusRequester() }
     LaunchedEffect(header.title, takeFocus) {
@@ -84,7 +85,7 @@ internal fun SheetHeader(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LetterIcon(label = header.title, profile = header.profile)
+            if (icon != null) icon() else LetterIcon(label = header.title, profile = header.profile)
             HeaderCopy(header = header, profileText = profileText, tagTexts = tagTexts)
         }
         IconButton(onClick = onClose, modifier = Modifier.size(Sizes.MinTouchTarget)) {

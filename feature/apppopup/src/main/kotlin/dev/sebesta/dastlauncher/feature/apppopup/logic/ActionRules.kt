@@ -17,7 +17,7 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
     val isOwn = isOwnEntry(ownPackageName)
     return buildList {
         add(if (isFavourite) SheetAction.RemoveFavourite else SheetAction.Favourite)
-        add(SheetAction.Folder)
+        if (capabilities.folders) add(SheetAction.Folder)
         // The own entry is never renamed (Edit holds the name field), hidden or uninstalled: settings must
         // stay reachable from the app list.
         if (!isOwn) {

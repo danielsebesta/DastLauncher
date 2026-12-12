@@ -8,20 +8,23 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
-import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.ProfilePauseResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFavouritesSource
+import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
+import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -42,6 +45,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
@@ -49,9 +53,10 @@ class HomeViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private val index = FakeAppIndexRepository()
-    private val favourites = FakeHomeFavouritesSource()
+    private val library = FakeHomeLibrarySource()
     private val launcher = RecordingAppLauncher()
     private val usageBreaker = FakeUsageBreakerRepository()
+    private val shortcuts = FakeAppShortcuts()
     private val homeRole = MutableStateFlow(true)
     private val notificationRows = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val notificationAccess = RecordingNotificationAccess()
@@ -61,7 +66,7 @@ class HomeViewModelTest {
 
     private fun viewModel() = HomeViewModel(
         appIndex = index,
-        favouritesSource = favourites,
+        library = library,
         preferencesSource = object : HomePreferencesSource {
             override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
         },
@@ -78,11 +83,26 @@ class HomeViewModelTest {
         },
         notificationAccess = notificationAccess,
         usageBreakerRepository = usageBreaker,
+        appShortcuts = shortcuts,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {
-        entries.forEach { favourites.setFavourite(it.id, favourite = true) }
+        entries.forEach { library.addFavourite(it) }
     }
+
+    private fun withHiddenLevels(vararg levels: Pair<String, HiddenLevel>) = PreviewData.index.copy(
+        sections = PreviewData.sections.map { section ->
+            section.copy(
+                entries = section.entries.map { entry ->
+                    entry.copy(
+                        hiddenLevel = levels.firstOrNull {
+                            it.first == entry.label
+                        }?.second ?: entry.hiddenLevel,
+                    )
+                },
+            )
+        },
+    )
 
     private fun withoutEntry(entry: AppEntry) = PreviewData.index.copy(
         sections = PreviewData.sections.map { section -> section.copy(entries = section.entries - entry) },
@@ -191,10 +211,10 @@ class HomeViewModelTest {
 
     @Test
     fun favouritesKeepTheirOrderAndSkipEntriesTheIndexDoesNotHave() = runTest {
-        val gone = AppEntryId("preview.gone", "Main", PreviewData.PERSONAL_SERIAL)
+        val gone = AppKey("preview.gone", "Main", LibraryProfileKind.Personal)
         val phone = PreviewData.favourites.first()
         favourite(listOf(maps, phone))
-        runBlocking { favourites.setFavourite(gone, favourite = true) }
+        library.rows.value = library.rows.value + FavouriteItem.App(gone)
 
         viewModel().uiState.test {
             assertEquals(listOf(maps, phone), awaitReady().favourites)
@@ -342,7 +362,9 @@ class HomeViewModelTest {
             awaitReady()
 
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
-            assertEquals(AppOptions(maps, isFavourite = true, canFavourite = true), awaitReady().optionsFor)
+            val options = awaitReady().optionsFor!!
+            assertEquals(maps, options.app)
+            assertTrue(options.content.isFavourite)
 
             viewModel.onEvent(HomeEvent.AppOptionsDismissed)
             assertNull(awaitReady().optionsFor)
@@ -350,18 +372,18 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun changingAFavouriteUpdatesTheListAndClosesTheOptions() = runTest {
+    fun changingAFavouriteUpdatesTheListAndTheSheetFollowsIt() = runTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitReady()
             viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
-            assertFalse(awaitReady().optionsFor!!.isFavourite)
+            assertFalse(awaitReady().optionsFor!!.content.isFavourite)
 
-            viewModel.onEvent(HomeEvent.FavouriteChanged(maps, favourite = true))
+            viewModel.onEvent(HomeEvent.AddFavourite(maps))
 
             val ready = expectMostRecentItem().asReady()
             assertEquals(listOf(maps), ready.favourites)
-            assertNull(ready.optionsFor)
+            assertTrue(ready.optionsFor!!.content.isFavourite)
         }
     }
 
@@ -570,7 +592,7 @@ class HomeViewModelTest {
         viewModel.uiState.test {
             awaitReady()
             viewModel.onEvent(HomeEvent.AppOptionsRequested(vault))
-            assertFalse(awaitReady().optionsFor!!.canFavourite)
+            assertEquals(ProfileKind.Private, awaitReady().optionsFor!!.content.profile)
 
             index.current.value = privateSpace(locked = true)
 
@@ -661,31 +683,6 @@ class HomeViewModelTest {
 
         override fun rebind() {
             rebindCount++
-        }
-    }
-
-    private class FakeUsageBreakerRepository : UsageBreakerRepository {
-        val flagged = MutableStateFlow<Set<AppEntryId>>(emptySet())
-        override val flaggedApps: StateFlow<Set<AppEntryId>> = flagged
-
-        override suspend fun setFlagged(entry: AppEntry, flagged: Boolean) {
-            this.flagged.value = if (flagged) this.flagged.value + entry.id else this.flagged.value - entry.id
-        }
-    }
-
-    private class RecordingAppLauncher : AppLauncher {
-        var canLaunch = true
-        val launched = mutableListOf<Pair<AppEntryId, SourceBounds?>>()
-        val infoOpened = mutableListOf<AppEntryId>()
-
-        override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
-            launched += id to sourceBounds
-            return canLaunch
-        }
-
-        override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
-            infoOpened += id
-            return true
         }
     }
 

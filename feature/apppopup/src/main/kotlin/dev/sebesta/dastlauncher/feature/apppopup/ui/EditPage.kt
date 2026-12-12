@@ -55,20 +55,7 @@ internal fun EditPage(
             onClose = onCancel,
             takeFocus = false,
         )
-        val changeIcon = stringResource(R.string.apppopup_change_icon)
-        LetterIcon(
-            label = request.iconLabel,
-            profile = request.profile,
-            modifier = Modifier
-                .padding(horizontal = Spacing.Large)
-                .semantics { contentDescription = changeIcon }
-                .clickable(role = Role.Button, onClick = { onEvent(AppPopupEvent.ChangeIcon) }),
-        )
-        if (request.hasCustomIcon) {
-            TextButton(onClick = { onEvent(AppPopupEvent.ResetIcon) }) {
-                Text(text = stringResource(R.string.apppopup_reset_icon))
-            }
-        }
+        EditIcon(request = request, onEvent = onEvent)
         NameField(
             value = field,
             onValueChange = { field = it },
@@ -93,6 +80,30 @@ internal fun EditPage(
                 .padding(Spacing.Large),
         ) {
             Text(text = stringResource(R.string.apppopup_done))
+        }
+    }
+}
+
+@Composable
+private fun EditIcon(request: EditRequest, onEvent: (AppPopupEvent) -> Unit) {
+    val changeIcon = stringResource(R.string.apppopup_change_icon)
+    val iconModifier = if (request.canChangeIcon) {
+        Modifier
+            .semantics { contentDescription = changeIcon }
+            .clickable(role = Role.Button, onClick = { onEvent(AppPopupEvent.ChangeIcon) })
+    } else {
+        Modifier
+    }
+    Column {
+        LetterIcon(
+            label = request.iconLabel,
+            profile = request.profile,
+            modifier = Modifier.padding(horizontal = Spacing.Large).then(iconModifier),
+        )
+        if (request.hasCustomIcon) {
+            TextButton(onClick = { onEvent(AppPopupEvent.ResetIcon) }) {
+                Text(text = stringResource(R.string.apppopup_reset_icon))
+            }
         }
     }
 }

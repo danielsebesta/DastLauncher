@@ -14,12 +14,14 @@ internal class FakeActivityStarter : ActivityStarter {
     override fun startAppDetails(id: AppEntryId, sourceBounds: SourceBounds?): Boolean =
         record(Start.Kind.AppDetails, id, sourceBounds)
 
+    override fun startUninstall(id: AppEntryId): Boolean = record(Start.Kind.Uninstall, id, sourceBounds = null)
+
     private fun record(kind: Start.Kind, id: AppEntryId, sourceBounds: SourceBounds?): Boolean {
         starts += Start(kind, id, sourceBounds)
         return id.profileSerial !in goneProfiles && id.packageName !in goneApps
     }
 
     data class Start(val kind: Kind, val id: AppEntryId, val sourceBounds: SourceBounds?) {
-        enum class Kind { MainActivity, AppDetails }
+        enum class Kind { MainActivity, AppDetails, Uninstall }
     }
 }

@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.activity
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.personal
@@ -11,6 +12,9 @@ import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.private
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.work
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
+import dev.sebesta.dastlauncher.data.library.HiddenApp
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -32,6 +36,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import dev.sebesta.dastlauncher.data.library.HiddenLevel as LibraryHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -55,6 +60,8 @@ class AppIndexRepositoryTest {
         }
     }
 
+    private val customisation = MutableStateFlow(AppCustomisation())
+
     private fun TestScope.repository(
         icons: AppIconLoader = RecordingAppIconLoader(),
         marks: LaunchMarkStore = InMemoryLaunchMarkStore(
@@ -65,10 +72,56 @@ class AppIndexRepositoryTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
-        return PlatformAppIndexRepository(platform, homeApp, marks, clock(), icons, scope, dispatcher, history)
+        return PlatformAppIndexRepository(
+            platform, homeApp, marks, clock(), icons, customisation, scope, dispatcher, history,
+        )
     }
 
     private val AppIndex.labels get() = entries.map { it.label }
+
+    @Test
+    fun `a renamed entry files under its new letter and keeps its system label`() = test {
+        platform.set(0, activity("maps", "Maps"), activity("mail", "Mail"))
+        val repository = repository()
+        advanceUntilIdle()
+
+        customisation.value = customisationOf(
+            labels = listOf(
+                CustomLabel(LibraryTarget.App(AppKey("maps", "maps.Main", LibraryProfileKind.Personal)), "Zmapy"),
+            ),
+            hidden = emptyList(),
+        )
+        advanceUntilIdle()
+
+        val renamed = repository.index.value.entries.single { it.id.packageName == "maps" }
+        assertEquals("Zmapy", renamed.label)
+        assertEquals("Maps", renamed.systemLabel)
+        assertEquals("Z", renamed.section)
+    }
+
+    @Test
+    fun `a hidden entry keeps its place in the index with its level`() = test {
+        platform.set(0, activity("maps", "Maps"), activity("mail", "Mail"))
+        val repository = repository()
+        advanceUntilIdle()
+
+        customisation.value = customisationOf(
+            labels = emptyList(),
+            hidden = listOf(
+                HiddenApp(AppKey("mail", "mail.Main", LibraryProfileKind.Personal), LibraryHiddenLevel.Never),
+            ),
+        )
+        advanceUntilIdle()
+
+        assertEquals(
+            HiddenLevel.Never,
+            repository.index.value.entries.single { it.id.packageName == "mail" }.hiddenLevel,
+        )
+        assertEquals(
+            HiddenLevel.Shown,
+            repository.index.value.entries.single { it.id.packageName == "maps" }.hiddenLevel,
+        )
+    }
 
     @Test
     fun `a cold start lists the system's apps including DastLauncher's own entry`() = test {

@@ -10,7 +10,9 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
+import dev.sebesta.dastlauncher.data.search.HiddenLevel as SearchHiddenLevel
 import dev.sebesta.dastlauncher.data.usage.ProfileKind as UsageProfileKind
 
 /**
@@ -39,7 +41,13 @@ private fun AppEntry.toSearchEntry() = SearchEntry(
     source = SearchSource.Apps,
     id = id.toSearchId(),
     title = label,
-    fields = listOf(SearchField(id.packageName, FieldRole.Package)),
+    fields = buildList {
+        add(SearchField(id.packageName, FieldRole.Package))
+        // A renamed app is still found by its system label (app index rule 29).
+        if (systemLabel != label) add(SearchField(systemLabel, FieldRole.Other))
+    },
+    // Search only stays in search; never leaves it, so its entries are dropped before matching (rule 33).
+    hidden = hiddenLevel.toSearchLevel(),
     usageKey = usageKey(),
     profile = profileKind.toUsageKind(),
     availability = when {
@@ -54,4 +62,10 @@ internal fun ModelProfileKind.toUsageKind(): UsageProfileKind = when (this) {
     ModelProfileKind.Personal -> UsageProfileKind.Personal
     ModelProfileKind.Work, ModelProfileKind.Clone -> UsageProfileKind.Work
     ModelProfileKind.Private -> UsageProfileKind.Private
+}
+
+private fun ModelHiddenLevel.toSearchLevel(): SearchHiddenLevel = when (this) {
+    ModelHiddenLevel.Shown -> SearchHiddenLevel.Everywhere
+    ModelHiddenLevel.SearchOnly -> SearchHiddenLevel.SearchOnly
+    ModelHiddenLevel.Never -> SearchHiddenLevel.Never
 }

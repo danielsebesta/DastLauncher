@@ -26,6 +26,6 @@ internal fun AppSheetContent.shortcutSection(): ShortcutSection {
     return ShortcutSection.Listed(
         shortcuts = shown,
         creations = offered,
-        canPin = profile != ProfileKind.Private,
+        canPin = profile != ProfileKind.Private && capabilities.pinShortcuts,
     )
 }

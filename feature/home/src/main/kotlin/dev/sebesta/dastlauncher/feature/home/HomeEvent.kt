@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 
 sealed interface HomeEvent {
@@ -31,9 +32,32 @@ sealed interface HomeEvent {
 
     data object AppOptionsDismissed : HomeEvent
 
-    data class FavouriteChanged(val app: AppEntry, val favourite: Boolean) : HomeEvent
+    /** The app sheet's favourite action: the row is appended to the end of the block. */
+    data class AddFavourite(val app: AppEntry) : HomeEvent
+
+    data class RemoveFavourite(val app: AppEntry) : HomeEvent
+
+    /** The app sheet's hide action: [level] is what the user chose. A hidden favourite stays a favourite. */
+    data class Hide(val app: AppEntry, val level: HiddenLevel) : HomeEvent
+
+    /** The app sheet's rename action: blank [label] returns the app to its system name. */
+    data class Rename(val app: AppEntry, val label: String) : HomeEvent
+
+    /** A moved favourite row, counted over the whole favourites block: the two positions the user moved between. */
+    data class Reorder(val fromIndex: Int, val toIndex: Int) : HomeEvent
 
     data class AppInfoRequested(val app: AppEntry) : HomeEvent
+
+    /** A row of the app sheet's shortcut block: [shortcutId] is the app's own id for it. */
+    data class ShortcutLaunchRequested(val app: AppEntry, val shortcutId: String) : HomeEvent
+
+    /** The app sheet's uninstall action: the system asks the user to confirm. */
+    data class UninstallRequested(val app: AppEntry) : HomeEvent
+
+    /** "Undo" in the app sheet's snackbar. */
+    data object OptionsUndone : HomeEvent
+
+    data object OptionsNoticeDismissed : HomeEvent
 
     /** The "Work apps" switch: [paused] is the state the user asks for. */
     data class WorkAppsPausedChanged(val paused: Boolean) : HomeEvent

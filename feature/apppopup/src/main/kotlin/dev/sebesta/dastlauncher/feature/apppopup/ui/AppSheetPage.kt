@@ -26,6 +26,7 @@ internal fun AppSheetPage(
     onEvent: (AppPopupEvent) -> Unit,
     onOverlay: (AppOverlay) -> Unit,
     modifier: Modifier = Modifier,
+    icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
 ) {
@@ -36,6 +37,7 @@ internal fun AppSheetPage(
             header = content.toHeader(ownPackageName),
             onClose = { onEvent(AppPopupEvent.Close) },
             onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) },
+            icon = icon,
         )
         if (line != null) StateLineRow(line = line, onEvent = onEvent)
         if (content.showsWidget() && widget != null) widget()

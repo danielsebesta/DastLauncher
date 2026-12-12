@@ -3,9 +3,12 @@ package dev.sebesta.dastlauncher.core.model
 /**
  * One launchable activity as every surface shows it.
  *
- * @property label the system label in the current language, cleaned of invisible characters; the package name when
- *   the app has none.
+ * @property label the name every surface shows: the user's custom label when there is one, otherwise the system label
+ *   in the current language, cleaned of invisible characters; the package name when the app has none.
+ * @property systemLabel the system's label, kept so that search still finds a renamed app by its original name
+ *   (app index rule 29).
  * @property section the section the entry files under, such as "A", "Ch" or [AppSection.OTHER].
+ * @property hiddenLevel how the entry appears outside favourites, set from the app sheet (app index rules 31 to 34).
  * @property loadingPercent the progress of an incremental install, or null once the app is fully loaded.
  * @property isProfilePaused the entry's profile is paused (work apps turned off).
  * @property isNew the "New" tag: installed recently and not launched from DastLauncher since.
@@ -18,6 +21,8 @@ data class AppEntry(
     val label: String,
     val profileKind: ProfileKind,
     val section: String,
+    val systemLabel: String = label,
+    val hiddenLevel: HiddenLevel = HiddenLevel.Shown,
     val isSuspended: Boolean = false,
     val isArchived: Boolean = false,
     val loadingPercent: Int? = null,

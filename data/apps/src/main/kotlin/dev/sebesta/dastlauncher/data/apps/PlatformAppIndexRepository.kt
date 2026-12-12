@@ -44,6 +44,7 @@ internal class PlatformAppIndexRepository(
     private val launchMarks: LaunchMarkStore,
     private val clock: WallClock,
     private val iconLoader: AppIconLoader,
+    private val customisations: Flow<AppCustomisation>,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val launchHistory: LaunchHistory,
@@ -55,10 +56,11 @@ internal class PlatformAppIndexRepository(
         launchMarks: LaunchMarkStore,
         clock: WallClock,
         iconLoader: AppIconLoader,
+        customisation: Flow<AppCustomisation>,
         @AppsScope scope: CoroutineScope,
         @IoDispatcher io: CoroutineDispatcher,
         launchHistory: LaunchHistory,
-    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, scope, io, launchHistory)
+    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, customisation, scope, io, launchHistory)
 
     private sealed interface Command {
         data object Snapshot : Command
@@ -73,6 +75,8 @@ internal class PlatformAppIndexRepository(
 
         data class ProfileUnavailable(val profileSerial: Long?) : Command
 
+        data class Customisation(val value: AppCustomisation) : Command
+
         data object Publish : Command
 
         data object ColdStartTimedOut : Command
@@ -85,6 +89,7 @@ internal class PlatformAppIndexRepository(
     private val reader = SnapshotReader(platform)
 
     private var known = IndexState()
+    private var customisation = AppCustomisation()
     private var isHomeApp = false
     private var isLoaded = false
     private var coldStartTimedOut = false
@@ -102,6 +107,7 @@ internal class PlatformAppIndexRepository(
         scope.launch { platform.events().collect(::onPlatformEvent) }
         scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
         scope.launch { launchMarks.marks.collect { commands.send(Command.Publish) } }
+        scope.launch { customisations.collect { commands.send(Command.Customisation(it)) } }
         scope.launch {
             delay(COLD_START_TIMEOUT_MS)
             commands.send(Command.ColdStartTimedOut)
@@ -173,6 +179,11 @@ internal class PlatformAppIndexRepository(
             is Command.Launched -> recordLaunch(command.id)
 
             is Command.ProfileUnavailable -> evictUnavailableProfile(command.profileSerial)
+
+            is Command.Customisation -> {
+                customisation = command.value
+                publish()
+            }
 
             Command.Publish -> publish()
 
@@ -272,7 +283,7 @@ internal class PlatformAppIndexRepository(
             )
         } else {
             AppIndexBuilder(collation, launchMarks.marks.value, clock.now(), platform.ownPackageName)
-                .build(known.profiles, known.activities, isHomeApp)
+                .build(known.profiles, known.activities, isHomeApp, customisation)
         }
         state.value = index
         // App index spec rule 63: the loader asks for the private space's icons with its memory cache off.

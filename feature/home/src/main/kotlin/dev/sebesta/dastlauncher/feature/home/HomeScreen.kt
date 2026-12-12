@@ -21,7 +21,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
-import dev.sebesta.dastlauncher.feature.home.ui.AppOptionsSheet
+import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
@@ -44,18 +44,11 @@ fun HomeScreen(
             is HomeUiState.Ready -> {
                 HomeContent(state, onEvent, header = header)
                 state.optionsFor?.let { options ->
-                    AppOptionsSheet(
+                    HomeAppSheet(
                         options = options,
-                        onOpen = {
-                            onEvent(HomeEvent.AppOptionsDismissed)
-                            onEvent(HomeEvent.AppLaunchRequested(options.app, bounds = null))
-                        },
-                        onFavouriteChange = { favourite ->
-                            onEvent(HomeEvent.FavouriteChanged(options.app, favourite))
-                        },
-                        onAppInfo = { onEvent(HomeEvent.AppInfoRequested(options.app)) },
-                        onDismiss = { onEvent(HomeEvent.AppOptionsDismissed) },
+                        thumbSide = state.preferences.thumbSide,
                         notificationAccessGranted = state.notificationAccessGranted,
+                        onEvent = onEvent,
                     )
                 }
                 state.pausedPrompt?.let { app ->

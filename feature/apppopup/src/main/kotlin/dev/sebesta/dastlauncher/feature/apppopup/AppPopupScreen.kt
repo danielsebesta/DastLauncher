@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.sampleAppState
 /**
  * App sheet, shortcut sheet or folder sheet.
  *
+ * [appIcon] replaces the stand-in letter icon in the app sheet's header; the host draws the entry's real icon.
  * [state] is the subject: header, shortcuts, limits and which actions apply. The sheet does not read
  * installed apps, shortcuts or notifications. [widget] and [notifications] are drawn, in that order,
  * only when [state] says those blocks are visible.
@@ -28,6 +29,7 @@ fun AppPopupScreen(
     state: AppPopupUiState,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    appIcon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
 ) {
@@ -41,6 +43,7 @@ fun AppPopupScreen(
             state = state,
             environment = environment,
             onEvent = onEvent,
+            appIcon = appIcon,
             widget = widget,
             notifications = notifications,
         )
@@ -52,6 +55,7 @@ private fun SheetPage(
     state: AppPopupUiState,
     environment: SheetEnvironment,
     onEvent: (AppPopupEvent) -> Unit,
+    appIcon: (@Composable () -> Unit)?,
     widget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
 ) {
@@ -61,6 +65,7 @@ private fun SheetPage(
             environment = environment,
             onDismiss = { onEvent(AppPopupEvent.Close) },
             onEvent = onEvent,
+            icon = appIcon,
             widget = widget,
             notifications = notifications,
         )

@@ -7,13 +7,14 @@ import dagger.hilt.components.SingletonComponent
 
 /**
  * The one place that decides where home gets its favourites, settings and launches. Apps come from the app index
- * ([dev.sebesta.dastlauncher.data.apps.AppIndexRepository], bound by `:data:apps`).
+ * ([dev.sebesta.dastlauncher.data.apps.AppIndexRepository], bound by `:data:apps`); favourites, names and hidden levels
+ * are persisted by `:data:library`.
  */
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface HomeDataModule {
     @Binds
-    fun homeFavouritesSource(source: LibraryFavouritesSource): HomeFavouritesSource
+    fun homeLibrarySource(source: LibraryHomeSource): HomeLibrarySource
 
     @Binds
     fun homePreferencesSource(source: InMemoryHomePreferencesSource): HomePreferencesSource

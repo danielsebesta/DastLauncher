@@ -1,0 +1,37 @@
+package dev.sebesta.dastlauncher.feature.home
+
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+
+/**
+ * The writes home makes to the library: favourites and their order, a hidden level and a name. Each runs in the
+ * ViewModel's scope, so it finishes even when the sheet that asked for it is gone.
+ */
+internal class LibraryController(
+    private val source: HomeLibrarySource,
+    private val scope: CoroutineScope,
+) {
+    fun addFavourite(app: AppEntry) {
+        scope.launch { source.addFavourite(app) }
+    }
+
+    fun removeFavourite(app: AppEntry) {
+        scope.launch { source.removeFavourite(app) }
+    }
+
+    fun hide(app: AppEntry, level: HiddenLevel) {
+        scope.launch { source.setHiddenLevel(app, level) }
+    }
+
+    /** The sheet stays open, so the new name shows at once: the index carries it from the store. */
+    fun rename(app: AppEntry, label: String) {
+        scope.launch { source.rename(app, label) }
+    }
+
+    fun move(fromIndex: Int, toIndex: Int) {
+        scope.launch { source.moveFavourite(fromIndex, toIndex) }
+    }
+}

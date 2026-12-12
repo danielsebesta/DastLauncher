@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.search.Availability
@@ -115,10 +116,12 @@ class SearchViewModelTest {
     fun `empty text suggests apps used before, most used first, without apps that cannot open`() = runTest {
         val camera = app("Camera")
         val suspended = app("Frozen").copy(isSuspended = true)
-        index.index.value = indexOf(maps, camera, suspended)
+        val hidden = app("Hidden").copy(hiddenLevel = HiddenLevel.Never)
+        index.index.value = indexOf(maps, camera, suspended, hidden)
         repeat(3) { usage.recordOpen(camera.usageKey()!!) }
         usage.recordOpen(maps.usageKey()!!)
         usage.recordOpen(suspended.usageKey()!!)
+        usage.recordOpen(hidden.usageKey()!!)
 
         val suggestions = (viewModel().state.body as SearchBody.Idle).suggestions
         assertEquals(listOf("Camera", "Maps"), suggestions.map { it.label })

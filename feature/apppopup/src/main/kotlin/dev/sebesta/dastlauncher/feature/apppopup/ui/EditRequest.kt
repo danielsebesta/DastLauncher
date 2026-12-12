@@ -10,6 +10,7 @@ internal data class EditRequest(
     val profile: ProfileKind,
     val profileLabel: String? = null,
     val hasCustomIcon: Boolean = false,
+    val canChangeIcon: Boolean = true,
     val allowResetName: Boolean = true,
     val maxLength: Int = PopupMetrics.MAX_NAME_LENGTH,
 )

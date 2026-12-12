@@ -19,9 +19,7 @@
   <string name="home_error_title">Aplikace teď nejde načíst</string>
   <string name="home_error_retry">Zkusit znovu</string>
   <string name="home_app_unavailable">%1$s už není dostupná</string>
-  <string name="home_options_add_favourite">Přidat do oblíbených</string>
-  <string name="home_options_remove_favourite">Odebrat z oblíbených</string>
-  <string name="home_options_app_info">Informace o aplikaci</string>
+  <string name="home_options_action_failed">Nepodařilo se to otevřít. Zkuste to znovu.</string>
   <string name="home_loading">Načítání aplikací</string>
   <string name="home_section_heading">Sekce %1$s</string>
   <string name="home_profile_work">Pracovní</string>

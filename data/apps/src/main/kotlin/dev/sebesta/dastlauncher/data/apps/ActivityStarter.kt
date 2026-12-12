@@ -9,4 +9,7 @@ internal interface ActivityStarter {
 
     /** Starts the system's app info screen for the app of [id], in its profile. */
     fun startAppDetails(id: AppEntryId, sourceBounds: SourceBounds?): Boolean
+
+    /** Starts the system's uninstall confirmation for the app of [id], in its profile. */
+    fun startUninstall(id: AppEntryId): Boolean
 }

@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
 import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
@@ -189,6 +190,21 @@ class SheetRulesTest {
     }
 
     @Test
+    fun theFolderActionIsLeftOutWhenTheHostHasNoFolders() {
+        val actions = app(capabilities = SheetCapabilities(folders = false)).actions(OWN_PACKAGE)
+
+        assertFalse(SheetAction.Folder in actions)
+        assertTrue(SheetAction.Edit in actions)
+    }
+
+    @Test
+    fun shortcutsCannotBePinnedWhenTheHostHasNoPinning() {
+        val section = app(capabilities = SheetCapabilities(pinShortcuts = false)).shortcutSection()
+
+        assertFalse((section as ShortcutSection.Listed).canPin)
+    }
+
+    @Test
     fun hideOffersTheTwoOtherLevels() {
         assertEquals(listOf(Visibility.Never, Visibility.Shown), hideChoices(Visibility.SearchOnly))
         assertEquals(listOf(Visibility.SearchOnly, Visibility.Never), hideChoices(Visibility.Shown))
@@ -291,6 +307,7 @@ class SheetRulesTest {
         isHome: Boolean = true,
         shortcuts: List<PopupShortcut> = listOf(shortcut(id = "go", rank = 0, manifest = true)),
         creations: List<ShortcutCreation> = emptyList(),
+        capabilities: SheetCapabilities = SheetCapabilities(),
     ) = AppSheetContent(
         entryId = "maps",
         shownName = "Maps",
@@ -310,6 +327,7 @@ class SheetRulesTest {
         shortcuts = shortcuts,
         creations = creations,
         packageName = packageName,
+        capabilities = capabilities,
     )
 
     private fun shortcut(id: String, rank: Int, manifest: Boolean, enabled: Boolean = true) = PopupShortcut(

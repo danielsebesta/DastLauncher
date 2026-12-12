@@ -10,20 +10,25 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
-import dev.sebesta.dastlauncher.feature.home.data.HomeFavouritesSource
+import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
+import dev.sebesta.dastlauncher.feature.home.data.favouriteEntries
+import dev.sebesta.dastlauncher.feature.home.data.homeSections
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
@@ -43,13 +48,14 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 @HiltViewModel
 class HomeViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
-    private val favouritesSource: HomeFavouritesSource,
+    private val library: HomeLibrarySource,
     preferencesSource: HomePreferencesSource,
     homeRoleRepository: HomeRoleRepository,
-    appLauncher: AppLauncher,
+    private val appLauncher: AppLauncher,
     rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
     usageBreakerRepository: UsageBreakerRepository,
+    appShortcuts: AppShortcuts,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
 
@@ -65,6 +71,8 @@ class HomeViewModel @Inject internal constructor(
     private var columnAtRest = true
     private var searchCovered = false
 
+    private val libraryWrites = LibraryController(library, viewModelScope)
+
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
         launcher = appLauncher,
@@ -77,9 +85,19 @@ class HomeViewModel @Inject internal constructor(
         },
     )
 
+    private val sheet = AppSheetCoordinator(
+        appIndex = appIndex,
+        writes = libraryWrites,
+        shortcuts = appShortcuts,
+        launcher = appLauncher,
+        isHomeApp = homeRoleRepository.isHomeApp,
+        scope = viewModelScope,
+        change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
+    )
+
     val uiState: StateFlow<HomeUiState> = combine(
         appIndex.index,
-        favouritesSource.favourites,
+        library.favourites,
         preferencesSource.preferences,
         homeRoleRepository.isHomeApp,
         notices,
@@ -97,19 +115,16 @@ class HomeViewModel @Inject internal constructor(
 
     fun onEvent(event: HomeEvent) {
         if (onForegroundEvent(event)) return
+        if (onLibraryEvent(event)) return
         when (event) {
-            is HomeEvent.AppLaunchRequested -> launches.launch(event.app, event.bounds)
+            is HomeEvent.AppLaunchRequested -> {
+                sheet.close()
+                launches.launch(event.app, event.bounds)
+            }
 
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
 
             is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
-
-            HomeEvent.PausedPromptConfirmed -> confirmPausedPrompt()
-
-            HomeEvent.PausedPromptDismissed -> {
-                homePress.onUnsettled()
-                local.update { it.copy(pausedPrompt = null) }
-            }
 
             HomeEvent.RetryRequested -> appIndex.refresh()
 
@@ -122,14 +137,33 @@ class HomeViewModel @Inject internal constructor(
 
             HomeEvent.MessageShown -> local.update { it.copy(message = null) }
 
-            else -> if (!onBreakerEvent(event)) onSheetEvent(event)
+            else -> if (!onPromptEvent(event)) onSheetEvent(event)
         }
     }
 
-    private fun onBreakerEvent(event: HomeEvent): Boolean = when (event) {
+    /** The paused-profile prompt and the usage-breaker pause: each ends in a confirm or a dismissal. */
+    private fun onPromptEvent(event: HomeEvent): Boolean = when (event) {
+        HomeEvent.PausedPromptConfirmed -> {
+            homePress.onUnsettled()
+            local.value.pausedPrompt?.let { id ->
+                local.update { it.copy(pausedPrompt = null) }
+                launches.resumeAndLaunch(id)
+            }
+            true
+        }
+
+        HomeEvent.PausedPromptDismissed -> {
+            homePress.onUnsettled()
+            local.update { it.copy(pausedPrompt = null) }
+            true
+        }
+
         HomeEvent.UsageBreakerOpenAnyway -> {
             homePress.onUnsettled()
-            confirmBreakerPause()
+            local.value.breakerPause?.let { pending ->
+                local.update { it.copy(breakerPause = null) }
+                launches.launchNow(pending.entry, pending.bounds)
+            }
             true
         }
 
@@ -154,6 +188,7 @@ class HomeViewModel @Inject internal constructor(
         HomeEvent.Stopped -> {
             inForeground = false
             homePress.onUnsettled()
+            sheet.cancelOpening()
             local.update { it.afterStop() }
             true
         }
@@ -178,24 +213,42 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
+    /**
+     * The events that write to the library. The sheet stays open: it shows the change at once, because the index
+     * carries it back from the store.
+     */
+    private fun onLibraryEvent(event: HomeEvent): Boolean {
+        when (event) {
+            is HomeEvent.AddFavourite -> libraryWrites.addFavourite(event.app)
+            is HomeEvent.RemoveFavourite -> libraryWrites.removeFavourite(event.app)
+            is HomeEvent.Hide -> sheet.hide(event.app, event.level)
+            is HomeEvent.Rename -> sheet.rename(event.app, event.label)
+            is HomeEvent.Reorder -> libraryWrites.move(event.fromIndex, event.toIndex)
+            HomeEvent.OptionsUndone -> sheet.undoHide()
+            else -> return false
+        }
+        return true
+    }
+
     private fun onSheetEvent(event: HomeEvent) {
         when (event) {
-            is HomeEvent.AppOptionsRequested -> local.update { it.copy(optionsFor = event.app.id) }
+            is HomeEvent.AppOptionsRequested -> sheet.open(event.app)
 
             HomeEvent.AppOptionsDismissed -> {
                 homePress.onUnsettled()
-                local.update { it.copy(optionsFor = null) }
-            }
-
-            is HomeEvent.FavouriteChanged -> {
-                local.update { it.copy(optionsFor = null) }
-                viewModelScope.launch { favouritesSource.setFavourite(event.app.id, event.favourite) }
+                sheet.close()
             }
 
             is HomeEvent.AppInfoRequested -> {
-                local.update { it.copy(optionsFor = null) }
+                sheet.close()
                 launches.openAppInfo(event.app)
             }
+
+            is HomeEvent.ShortcutLaunchRequested -> sheet.startShortcut(event.app, event.shortcutId)
+
+            is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
+
+            HomeEvent.OptionsNoticeDismissed -> sheet.setNotice(null)
 
             else -> Unit
         }
@@ -210,25 +263,29 @@ class HomeViewModel @Inject internal constructor(
 
     private fun ready(
         index: AppIndex,
-        favouriteIds: List<AppEntryId>,
+        favouriteRows: List<FavouriteItem>,
         preferences: HomePreferences,
         isHomeApp: Boolean,
         notice: NoticeState,
     ): HomeUiState.Ready {
         val local = notice.local
-        val entries = index.entries.associateBy { it.id }
+        val favourites = index.favouriteEntries(favouriteRows)
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         return HomeUiState.Ready(
-            favourites = favouriteIds.mapNotNull { entries[it] },
-            sections = index.sections,
+            favourites = favourites,
+            sections = index.homeSections(),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = privateSpace,
             preferences = preferences,
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
-            optionsFor = local.optionsFor?.let { id ->
-                index.entryOf(id)?.let { AppOptions(it, id in favouriteIds, it.profileKind != ProfileKind.Private) }
+            optionsFor = local.sheet.entry?.let { id ->
+                index.entryOf(id)?.let { entry ->
+                    val isFavourite = favourites.any { it.id == id }
+                    val content = entry.toSheetContent(isFavourite, isHomeApp, local.sheet.shortcuts)
+                    AppOptions(entry, content, local.sheet.notice)
+                }
             },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             breakerPause = local.breakerPause?.let { pending ->
@@ -248,19 +305,6 @@ class HomeViewModel @Inject internal constructor(
     private fun setPrivateSpaceLocked(locked: Boolean) {
         val space = appIndex.index.value.privateSpace ?: return
         viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
-    }
-
-    private fun confirmBreakerPause() {
-        val pending = local.value.breakerPause ?: return
-        local.update { it.copy(breakerPause = null) }
-        launches.launchNow(pending.entry, pending.bounds)
-    }
-
-    private fun confirmPausedPrompt() {
-        val id = local.value.pausedPrompt ?: return
-        homePress.onUnsettled()
-        local.update { it.copy(pausedPrompt = null) }
-        launches.resumeAndLaunch(id)
     }
 
     private data class NoticeState(
@@ -283,7 +327,7 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun onHomePressed() {
         val state = local.value
-        val overlayOpen = state.optionsFor != null || state.pausedPrompt != null || state.breakerPause != null ||
+        val overlayOpen = state.sheet.entry != null || state.pausedPrompt != null || state.breakerPause != null ||
             searchCovered || !columnAtRest
         val situation = when {
             overlayOpen -> HomePressSituation.OverlayOpen
@@ -291,8 +335,10 @@ class HomeViewModel @Inject internal constructor(
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }
         when (val decision = homePress.onHomePressed(situation, GestureBindings.Defaults)) {
-            HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays ->
-                local.update { it.copy(optionsFor = null, pausedPrompt = null, restRequests = it.restRequests + 1) }
+            HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
+                sheet.cancelOpening()
+                local.update { it.copy(sheet = SheetState(), pausedPrompt = null, restRequests = it.restRequests + 1) }
+            }
 
             HomePressDecision.ShowHomeAtRest ->
                 local.update { it.copy(restRequests = it.restRequests + 1) }
@@ -304,7 +350,7 @@ class HomeViewModel @Inject internal constructor(
         }
     }
     private data class LocalState(
-        val optionsFor: AppEntryId? = null,
+        val sheet: SheetState = SheetState(),
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
         val message: HomeMessage? = null,

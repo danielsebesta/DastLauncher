@@ -73,6 +73,23 @@ class DefaultAppLauncherTest {
     }
 
     @Test
+    fun `an uninstall asks for the entry's own profile`() {
+        assertTrue(launcher.uninstall(workMail))
+
+        assertEquals(
+            listOf(FakeActivityStarter.Start(FakeActivityStarter.Start.Kind.Uninstall, workMail, null)),
+            starter.starts,
+        )
+    }
+
+    @Test
+    fun `an uninstall the system cannot show reports failure`() {
+        starter.goneProfiles = setOf(10L)
+
+        assertFalse(launcher.uninstall(workMail))
+    }
+
+    @Test
     fun `app info opens the app details and not the app`() {
         assertTrue(launcher.openAppInfo(workMail, SourceBounds(5, 6, 7, 8)))
 

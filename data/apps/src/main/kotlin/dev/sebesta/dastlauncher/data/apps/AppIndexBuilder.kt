@@ -20,12 +20,13 @@ internal class AppIndexBuilder(
         profiles: List<PlatformProfile>,
         activities: Map<Long, List<PlatformActivity>>,
         isHomeApp: Boolean,
+        customisation: AppCustomisation = AppCustomisation(),
     ): AppIndex {
         val shared = profiles.filter { it.kind != ProfileKind.Private }.sortedWith(profileOrder)
         val private = profiles.firstOrNull { it.kind == ProfileKind.Private }?.takeIf { isHomeApp }
         return AppIndex(
             status = AppIndexStatus.Ready,
-            sections = sectionsOf(sorted(shared.flatMap { entriesOf(it, activities) })),
+            sections = sectionsOf(sorted(shared.flatMap { entriesOf(it, activities, customisation) })),
             profiles = shared.map { AppProfile(it.serial, it.kind, it.isQuietModeEnabled) },
             canPauseProfiles = isHomeApp,
             privateSpace = private?.let { profile ->
@@ -33,24 +34,39 @@ internal class AppIndexBuilder(
                     serial = profile.serial,
                     isLocked = profile.isQuietModeEnabled,
                     isHiddenWhenLocked = profile.isHiddenWhenLocked,
-                    entries = if (profile.isQuietModeEnabled) emptyList() else sorted(entriesOf(profile, activities)),
+                    entries = if (profile.isQuietModeEnabled) {
+                        emptyList()
+                    } else {
+                        sorted(entriesOf(profile, activities, customisation))
+                    },
                 )
             },
         )
     }
 
-    private fun entriesOf(profile: PlatformProfile, activities: Map<Long, List<PlatformActivity>>): List<AppEntry> =
-        activities[profile.serial].orEmpty().map { entryOf(profile, it) }
+    private fun entriesOf(
+        profile: PlatformProfile,
+        activities: Map<Long, List<PlatformActivity>>,
+        customisation: AppCustomisation,
+    ): List<AppEntry> = activities[profile.serial].orEmpty().map { entryOf(profile, it, customisation) }
 
-    private fun entryOf(profile: PlatformProfile, activity: PlatformActivity): AppEntry {
+    private fun entryOf(
+        profile: PlatformProfile,
+        activity: PlatformActivity,
+        customisation: AppCustomisation,
+    ): AppEntry {
         val id = AppEntryId(activity.packageName, activity.activityName, profile.serial)
-        val label = displayLabel(activity.label, activity.packageName)
+        val systemLabel = displayLabel(activity.label, activity.packageName)
+        // A renamed entry sorts and files by its custom label, and search keeps the system label (app index rule 29).
+        val label = customisation.labelOf(activity.packageName, activity.activityName, profile.kind) ?: systemLabel
         val isPrivate = profile.kind == ProfileKind.Private
         return AppEntry(
             id = id,
             label = label,
             profileKind = profile.kind,
             section = collation.sortKey(label).section,
+            systemLabel = systemLabel,
+            hiddenLevel = customisation.hiddenLevelOf(activity.packageName, activity.activityName, profile.kind),
             isSuspended = activity.isSuspended,
             isArchived = activity.isArchived,
             loadingPercent = activity.loadingProgress.takeIf { it < 1f }?.let { (it * PERCENT).toInt() },

@@ -30,4 +30,6 @@ internal class DefaultAppLauncher(
 
     override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean =
         starter.startAppDetails(id, sourceBounds)
+
+    override fun uninstall(id: AppEntryId): Boolean = starter.startUninstall(id)
 }

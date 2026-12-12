@@ -15,6 +15,7 @@ internal fun AppSheetHost(
     environment: SheetEnvironment,
     onDismiss: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
+    icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
 ) {
@@ -27,6 +28,7 @@ internal fun AppSheetHost(
             content = content,
             onEvent = events,
             onOverlay = { overlay = it },
+            icon = icon,
             widget = widget,
             notifications = notifications,
         )
@@ -110,6 +112,7 @@ private fun AppSheetContent.editRequest(): EditRequest = EditRequest(
     profile = profile,
     profileLabel = profileLabel,
     hasCustomIcon = hasCustomIcon,
+    canChangeIcon = capabilities.changeIcon,
     maxLength = PopupMetrics.MAX_NAME_LENGTH,
 )
 

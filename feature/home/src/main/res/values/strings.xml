@@ -19,9 +19,7 @@
   <string name="home_error_title">Can’t read your apps right now</string>
   <string name="home_error_retry">Retry</string>
   <string name="home_app_unavailable">%1$s is no longer available</string>
-  <string name="home_options_add_favourite">Add to favourites</string>
-  <string name="home_options_remove_favourite">Remove from favourites</string>
-  <string name="home_options_app_info">App info</string>
+  <string name="home_options_action_failed">That did not open. Try again.</string>
   <string name="home_loading">Loading apps</string>
   <string name="home_section_heading">Section %1$s</string>
   <string name="home_profile_work">Work</string>

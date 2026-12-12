@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.data.usage.UsageKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
+import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
+import dev.sebesta.dastlauncher.data.search.HiddenLevel as SearchHiddenLevel
 import dev.sebesta.dastlauncher.data.usage.ProfileKind as UsageProfileKind
 
 class AppSearchEntriesTest {
@@ -48,6 +50,34 @@ class AppSearchEntriesTest {
         assertEquals(FieldRole.Package, entry.fields.single().role)
         assertEquals("com.example.maps", entry.fields.single().text)
         assertEquals(UsageKey(UsageKind.App, "com.example.maps/Main", UsageProfileKind.Personal), entry.usageKey)
+    }
+
+    @Test
+    fun `a renamed app keeps its system label as another way to find it`() {
+        val entry = index(app("Maps").copy(label = "Zmapy")).toSearchEntries().single()
+        assertEquals("Zmapy", entry.title)
+        assertEquals(
+            listOf(FieldRole.Package to "com.example.maps", FieldRole.Other to "Maps"),
+            entry.fields.map { it.role to it.text },
+        )
+    }
+
+    @Test
+    fun `an app with no custom label has only the package beside its title`() {
+        val entry = index(app("Maps")).toSearchEntries().single()
+        assertEquals(listOf(FieldRole.Package), entry.fields.map { it.role })
+    }
+
+    @Test
+    fun `hidden levels reach search, where never is dropped before matching`() {
+        val entries = index(
+            app("Searchable").copy(hiddenLevel = ModelHiddenLevel.SearchOnly),
+            app("Gone").copy(hiddenLevel = ModelHiddenLevel.Never),
+        ).toSearchEntries()
+        assertEquals(
+            listOf(SearchHiddenLevel.SearchOnly, SearchHiddenLevel.Never),
+            entries.map { it.hidden },
+        )
     }
 
     @Test

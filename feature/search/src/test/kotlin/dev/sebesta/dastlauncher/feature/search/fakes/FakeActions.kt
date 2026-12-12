@@ -26,6 +26,8 @@ internal class FakeAppLauncher(var succeeds: Boolean = true) : AppLauncher {
 
     override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean =
         error("Search never opens app info")
+
+    override fun uninstall(id: AppEntryId): Boolean = error("Search never uninstalls")
 }
 
 internal class FakeContactOpener(var succeeds: Boolean = true) : ContactOpener {

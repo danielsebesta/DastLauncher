@@ -9,6 +9,7 @@ android {
 
 dependencies {
     api(project(":core:model"))
+    api(project(":data:library"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
     implementation(project(":data:homerole"))

@@ -6,9 +6,12 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.data.library.LibraryStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import javax.inject.Singleton
 
 @Module
@@ -19,6 +22,9 @@ internal interface AppsModule {
 
     @Binds
     fun appLauncher(launcher: DefaultAppLauncher): AppLauncher
+
+    @Binds
+    fun appShortcuts(shortcuts: LauncherAppsShortcuts): AppShortcuts
 
     @Binds
     fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
@@ -35,6 +41,12 @@ internal interface AppsModule {
     companion object {
         @Provides
         fun wallClock(): WallClock = WallClock(System::currentTimeMillis)
+
+        /** The user's names and hidden levels. A new value rebuilds the index, so every surface shows the change. */
+        @Provides
+        @Singleton
+        fun appCustomisation(library: LibraryStore): Flow<AppCustomisation> =
+            combine(library.customLabels, library.hiddenApps, ::customisationOf)
 
         @Provides
         @Singleton

@@ -1,0 +1,18 @@
+plugins {
+    id("dastlauncher.android.library")
+    id("dastlauncher.hilt")
+    id("dastlauncher.room")
+}
+
+android {
+    namespace = "dev.sebesta.dastlauncher.data.library"
+}
+
+dependencies {
+    api(libs.kotlinx.coroutines.core)
+
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+}

@@ -1,0 +1,68 @@
+package dev.sebesta.dastlauncher.data.library
+
+import androidx.room3.withWriteTransaction
+
+internal suspend fun LibraryDatabase.addFavourite(target: LibraryTarget): Boolean {
+    val identity = target.identity() ?: return false
+    return withWriteTransaction {
+        val slots = favouriteDao().list()
+        if (slots.any { it.identity == identity }) {
+            false
+        } else {
+            favouriteDao().insert(target.toSlot(position = slots.size, identity = identity))
+            true
+        }
+    }
+}
+
+internal suspend fun LibraryDatabase.removeFavourite(target: LibraryTarget): Boolean {
+    val identity = target.identity() ?: return false
+    return withWriteTransaction {
+        when (target) {
+            is LibraryTarget.App -> removeAppFavourite(identity)
+            is LibraryTarget.Shortcut -> removePinnedShortcut(identity)
+        }
+    }
+}
+
+internal suspend fun LibraryDatabase.moveFavourite(fromIndex: Int, toIndex: Int): Boolean = withWriteTransaction {
+    val slots = favouriteDao().list()
+    if (fromIndex !in slots.indices || toIndex !in slots.indices) {
+        false
+    } else if (fromIndex == toIndex) {
+        true
+    } else {
+        val reordered = slots.toMutableList()
+        val moved = reordered.removeAt(fromIndex)
+        reordered.add(toIndex, moved)
+        favouriteDao().rewrite(reordered)
+        true
+    }
+}
+
+internal suspend fun FavouriteDao.rewrite(slots: List<FavouriteSlotEntity>) {
+    deleteAll()
+    if (slots.isEmpty()) return
+    insertAll(slots.mapIndexed { index, slot -> slot.copy(position = index) })
+}
+
+private suspend fun LibraryDatabase.removeAppFavourite(identity: String): Boolean {
+    val slots = favouriteDao().list()
+    if (slots.none { it.identity == identity }) return false
+    favouriteDao().rewrite(slots.filter { it.identity != identity })
+    return true
+}
+
+private suspend fun LibraryDatabase.removePinnedShortcut(identity: String): Boolean {
+    val slots = favouriteDao().list()
+    val folderIds = folderDao().listMembers().filter { it.identity == identity }.map { it.folderId }.distinct()
+    if (slots.none { it.identity == identity } && folderIds.isEmpty()) return false
+    folderDao().deleteMembersByIdentity(identity)
+    val emptied = folderIds.filter { folderId -> membersOf(folderId).isEmpty() }
+    emptied.forEach { folderId -> folderDao().deleteFolder(folderId) }
+    val removed = emptied.toSet()
+    favouriteDao().rewrite(slots.filter { it.identity != identity && it.folderId !in removed })
+    folderIds.filter { it !in removed }.forEach { folderId -> rewriteMembers(folderId, membersOf(folderId)) }
+    customisationDao().deleteLabel(identity)
+    return true
+}

@@ -1,0 +1,60 @@
+package dev.sebesta.dastlauncher.data.library
+
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Favourites, folders, custom labels and hidden level for personal and work entries.
+ *
+ * Private Space targets are refused and nothing about them is written. A folder holds apps and pinned shortcuts;
+ * removing its last member deletes the folder. Blank text clears a custom label. Hiding an app leaves it in
+ * favourites and folders.
+ */
+interface LibraryStore {
+    /** Favourite rows from the top of the block to the bottom. */
+    val favourites: Flow<List<FavouriteItem>>
+
+    /** Folders in favourite order. Each folder's members run from top to bottom. */
+    val folders: Flow<List<Folder>>
+
+    /** Custom labels. Absent entries use their system or shortcut label. */
+    val customLabels: Flow<List<CustomLabel>>
+
+    /** Apps that are not [HiddenLevel.Shown]. */
+    val hiddenApps: Flow<List<HiddenApp>>
+
+    /** Appends [target]. Returns false when it is already a favourite, or when it is private or blank. */
+    suspend fun addFavourite(target: LibraryTarget): Boolean
+
+    /**
+     * Removes an app from favourites and leaves its folder membership alone. A shortcut is unpinned from favourites
+     * and every folder; a folder that loses its last member is deleted.
+     */
+    suspend fun removeFavourite(target: LibraryTarget): Boolean
+
+    /** Moves the favourite at [fromIndex] to [toIndex]. Both indexes are positions in the current list. */
+    suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean
+
+    /**
+     * Creates a folder named [name], puts [member] in it and appends the folder to the favourites.
+     * Returns null when the name is blank or [member] cannot be stored.
+     */
+    suspend fun createFolder(name: String, member: LibraryTarget): Long?
+
+    /** Renames a folder. Blank text is refused, so a folder never loses its name. */
+    suspend fun renameFolder(folderId: Long, name: String): Boolean
+
+    /** Deletes the folder, its favourite row, and unpins shortcuts that were only in it. */
+    suspend fun deleteFolder(folderId: Long): Boolean
+
+    /** Appends [member] to the folder. Returns false when it is already a member or cannot be stored. */
+    suspend fun addFolderMember(folderId: Long, member: LibraryTarget): Boolean
+
+    /** Removes [member]. Deleting the last member deletes the folder. */
+    suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean
+
+    /** Sets a custom label. Empty or blank text clears it. A shortcut can be renamed only while it is pinned. */
+    suspend fun rename(target: LibraryTarget, text: String): Boolean
+
+    /** Sets the hidden level of an app. [HiddenLevel.Shown] clears the stored level. */
+    suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean
+}

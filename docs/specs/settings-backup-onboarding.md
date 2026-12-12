@@ -31,7 +31,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 ### Leaving DastLauncher and reaching settings
 
 12. Settings > Home starts with "Home screen app", which states whether DastLauncher holds the role and opens the system's default-home-app screen. This is how the user returns to the system launcher; uninstalling also does it.
-13. No setting can turn off these routes to settings: the settings row at the end of the App list; a "DastLauncher settings" search result, which matches even with the launcher-settings search source off; the DastLauncher entry in another launcher (rule 1); and the app-preferences gear, where the system shows one. The home menu (long-press on empty space by default) adds a "Settings" item.
+13. No setting can turn off these routes to settings: the settings row at the end of the App list; a "DastLauncher settings" search result, which matches even with the launcher-settings search source off; the DastLauncher entry in another launcher (rule 1); the DastLauncher entry in its own app list, which is never hidden, renamed or uninstalled from its sheet ([app-index-and-profiles.md](app-index-and-profiles.md) rule 62); and the app-preferences gear, where the system shows one. The home menu (long-press on empty space by default) adds a "Settings" item.
 14. Pressing Home while settings or onboarding is open returns to home. Settings and onboarding live in their own activity and task (rule 69), so they stay in Recents where they were left and reopen at the place they were left; leaving for a system screen (permission page, file picker) keeps the place the same way. Back from the root of settings returns to home.
 
 ### Permissions and special access
@@ -138,7 +138,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 69. Home and settings are two activities. The home activity is started only by the system's home intent and by DastLauncher itself when "Look around first" or an "Open home" button asks for it; it carries no launcher category. The settings activity carries onboarding and settings, has its own task, shows in Recents like any app, uses an opaque theme (not the wallpaper window), and is the target of the "DastLauncher" entry other launchers show (rule 1). System pages for permissions, restricted settings and pickers are opened from the settings activity only.
 70. The settings activity saves what the user has typed or chosen before it can be stopped (rule 26), because the system may end it while the user is in a system page; it never asks the system to skip saving its state.
-71. DastLauncher's own entry stays in the A–Z list as an ordinary app, labelled "DastLauncher", and opens the settings activity. Its app sheet offers no "Hide" and no custom label, so one of the routes in rule 13 can never be removed by accident; "Uninstall" and "App info" stay.
+71. DastLauncher's own entry stays in the A–Z list as an ordinary app, labelled "DastLauncher", and opens the settings activity. Its app sheet offers no "Hide", no custom label and no "Uninstall", so one of the routes in rule 13 can never be removed by accident; "App info" stays.
 
 ## 3. States
 

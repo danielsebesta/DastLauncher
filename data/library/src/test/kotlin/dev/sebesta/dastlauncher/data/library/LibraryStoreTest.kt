@@ -112,6 +112,31 @@ class LibraryStoreTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `the own entry can never be hidden or renamed`() = runStore {
+        val own = app("DastLauncher", packageName = OWN_PACKAGE)
+
+        assertFalse(setHiddenLevel(own.key, HiddenLevel.SearchOnly))
+        assertFalse(setHiddenLevel(own.key, HiddenLevel.Never))
+        assertFalse(setHiddenLevel(own.key, HiddenLevel.Shown))
+        assertFalse(rename(own, "Settings"))
+        assertFalse(rename(own, ""))
+
+        assertEquals(emptyList<HiddenApp>(), hiddenApps.first())
+        assertEquals(emptyList<CustomLabel>(), customLabels.first())
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `a stale hidden row for the own entry is never exposed`() = runStoreWithDatabase { store, database ->
+        val own = app("DastLauncher", packageName = OWN_PACKAGE)
+        val maps = app("Maps")
+        val identity = checkNotNull(own.key.identity())
+        database.customisationDao().upsertHidden(own.key.toHiddenEntity(identity, HIDDEN_NEVER))
+        assertTrue(store.setHiddenLevel(maps.key, HiddenLevel.Never))
+
+        assertEquals(listOf(HiddenApp(maps.key, HiddenLevel.Never)), store.hiddenApps.first())
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
     fun `hidden level keeps the favourite`() = runStore {
         val maps = app("Maps")
 
@@ -132,21 +157,40 @@ class LibraryStoreTest {
 
 private const val TEST_TIMEOUT_MILLIS = 20_000L
 
+private const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
+
 private fun runStore(body: suspend LibraryStore.() -> Unit) = runTest {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val database = Room.inMemoryDatabaseBuilder<LibraryDatabase>(context)
         .setQueryCoroutineContext(Dispatchers.Unconfined)
         .build()
     try {
-        val store: LibraryStore = RoomLibraryStore(database)
+        val store: LibraryStore = RoomLibraryStore(database, OWN_PACKAGE)
         store.body()
     } finally {
         database.close()
     }
 }
 
-private fun app(activityClass: String, profile: ProfileKind = ProfileKind.Personal) = LibraryTarget.App(
-    AppKey(packageName = "dev.example", activityClass = activityClass, profile = profile),
+private fun runStoreWithDatabase(body: suspend (LibraryStore, LibraryDatabase) -> Unit) = runTest {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val database = Room.inMemoryDatabaseBuilder<LibraryDatabase>(context)
+        .setQueryCoroutineContext(Dispatchers.Unconfined)
+        .build()
+    try {
+        val store: LibraryStore = RoomLibraryStore(database, OWN_PACKAGE)
+        body(store, database)
+    } finally {
+        database.close()
+    }
+}
+
+private fun app(
+    activityClass: String,
+    profile: ProfileKind = ProfileKind.Personal,
+    packageName: String = "dev.example",
+) = LibraryTarget.App(
+    AppKey(packageName = packageName, activityClass = activityClass, profile = profile),
 )
 
 private fun shortcut(shortcutId: String, profile: ProfileKind = ProfileKind.Personal) = LibraryTarget.Shortcut(

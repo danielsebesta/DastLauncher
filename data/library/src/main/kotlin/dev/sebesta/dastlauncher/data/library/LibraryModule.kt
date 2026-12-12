@@ -19,7 +19,10 @@ internal object LibraryModule {
 
     @Provides
     @Singleton
-    fun libraryStore(database: LibraryDatabase): LibraryStore = RoomLibraryStore(database)
+    fun libraryStore(
+        database: LibraryDatabase,
+        @ApplicationContext context: Context,
+    ): LibraryStore = RoomLibraryStore(database, context.packageName)
 
     private const val DATABASE_NAME = "library.db"
 }

@@ -11,11 +11,12 @@ The app index is the single list of everything the user can launch, across the p
 ### What an entry is
 
 1. An entry is one launchable activity in one profile. Its identity is the package, the activity and the profile. An app with two launcher activities gives two entries, and each has its own label, rename, visibility and favourite slot.
-2. The index holds exactly what the system's launcher-activity list returns for each profile DastLauncher can access. DastLauncher's own activities are left out.
+2. The index holds exactly what the system's launcher-activity list returns for each profile DastLauncher can access, including DastLauncher's own launcher entry in the personal profile. That entry is an ordinary row in the A–Z list, except that tapping it opens DastLauncher settings instead of launching home, and it can never be hidden, renamed or uninstalled, so settings always stays reachable from the app list. A stale hidden level naming DastLauncher's own package is ignored everywhere.
 
 | Kind | Listed | Looks | Tap |
 |---|---|---|---|
 | Ordinary app | Yes | Icon and label | Opens the activity in its profile |
+| DastLauncher's own entry | Yes, in the personal profile | Icon and label | Opens DastLauncher settings (rule 2) |
 | App the system lists as an "app info" entry (it requests permissions, but its launcher activity is turned off) | Yes | Like an ordinary app | The system opens the app's info page |
 | Disabled app | No | Not shown | Returns when it is enabled again (rule 14) |
 | Suspended app (app timer, focus mode, device policy) | Yes | Dimmed, with a pause glyph and a "Paused" tag | Asks the system to open it; the system shows its own explanation |
@@ -154,7 +155,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 
 ### DastLauncher's own entry
 
-62. DastLauncher's own settings entry is an ordinary entry in the index and appears in the A–Z list under its name, as the escape hatch to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide" and no "Rename" (settings spec rule 71); hidden-level import of its own entry is ignored. It opens the settings activity, not home.
+62. DastLauncher's own settings entry is an ordinary entry in the index and appears in the A–Z list under its name, as the escape hatch to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide", no "Rename" and no "Uninstall" (settings spec rule 71); hidden-level import of its own entry is ignored. It opens the settings activity, not home.
 
 ### Private Space in memory
 
@@ -235,7 +236,7 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 
 ## 8. Acceptance criteria
 
-1. On a cold start, the index for the personal and work profiles equals the system's launcher-activity list for each profile, minus DastLauncher (scripted comparison).
+1. On a cold start, the index for the personal and work profiles equals the system's launcher-activity list for each profile, including DastLauncher's own entry in the personal profile (scripted comparison).
 2. Installing an app with home visible shows it within 1 s in the right section, with a "New" tag; launching it removes the tag.
 3. Uninstalling a favourite that is also in a folder removes it from the list, rail, search, favourites and folder within 1 s.
 4. Process death: kill the process, uninstall a favourite with adb, then press Home; the app never appears. Reinstalled within 30 days, it returns to its favourite slot with its custom name. An app installed while the process was dead is listed after Home.
@@ -257,7 +258,7 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 20. TalkBack reads "Gmail, work, paused" for a paused work app.
 21. The merged manifest contains no `QUERY_ALL_PACKAGES` and no `INTERNET` (build check).
 22. A scripted private-space session (unlock, scroll, launch, lock) leaves the loader's memory cache without a private key within 1 s of the lock broadcast (rules 63–64), the image cache directories empty, and no private label, package name or icon in `toString()` of the private model or of an entry, nor in a failed assertion message that prints them (rule 65).
-23. The own entry (rule 62) is in the list on a fresh install, opens settings, and its app sheet has no Hide and no Rename.
+23. The own entry (rule 62) is in the list on a fresh install, opens settings, and its app sheet has no Hide, no Rename (Edit) and no Uninstall; it stays in the list even when a stored hidden level names its package.
 
 ## 9. Out of scope for 1.0
 

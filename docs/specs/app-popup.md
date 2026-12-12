@@ -60,11 +60,11 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 |---|---|---|
 | Favourite | "Add to favourites" appends the entry to the end of favourites; "Remove from favourites" removes it from favourites (not from folders), with Undo | Personal and work entries |
 | Folder | Opens the folder picker (rule 34) | Personal and work entries |
-| Edit | Opens the edit sheet: name field and icon (rules 22–23) | Personal and work entries |
-| Hide | Opens the visibility menu (rule 24) | Personal and work entries |
+| Edit | Opens the edit sheet: name field and icon (rules 22–23) | Personal and work entries except DastLauncher's own entry |
+| Hide | Opens the visibility menu (rule 24) | Personal and work entries except DastLauncher's own entry, which is never hidden |
 | Add widget | Opens the widget picker filtered to this app ([widgets.md](widgets.md) rule 9) | Apps that publish widgets, from M6 |
 | App info | Opens the system's app details page for the entry's profile | Every entry |
-| Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image |
+| Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image, except DastLauncher's own entry |
 
 21. The grid shows up to four buttons per row on compact windows and up to six on wider ones, each at least 64 dp wide with a one-line label under its icon. At large font scales the grid becomes a vertical list of list items with the same order, so no label is cut. Uninstall uses the `error` colour role for icon and label, and is always last.
 22. **Rename.** The edit sheet's name field holds the shown name, selected, with the system label as placeholder. Up to 50 characters; white space is trimmed; saving an empty field or choosing "Reset name" returns the entry to the system label. Done applies, Back cancels. Sorting, search and the rail follow [app-index-and-profiles.md](app-index-and-profiles.md) rules 28–30.
@@ -239,6 +239,7 @@ Checked against developer.android.com on 2026-12-12.
 21. Row swipe past 72 dp and release: the row springs back and the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and on the thumb side, and under reduced motion it fades in with no growth.
 22. The popup closes on Back, a scrim tap and Home; a swipe of 70 dp opens nothing; "More options" replaces the popup with the same entry's App sheet; opening a second popup or sheet leaves one on screen.
 23. An app with no notifications, shortcuts or widget shows "Nothing to show for this app" and "More options" in its popup.
+24. DastLauncher's own entry opens settings on tap, and its sheet offers no Edit (rename), Hide or Uninstall, whatever hidden level a stale record names for its package.
 
 ## 9. Out of scope for 1.0
 

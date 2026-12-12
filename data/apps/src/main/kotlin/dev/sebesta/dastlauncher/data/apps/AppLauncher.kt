@@ -9,7 +9,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 interface AppLauncher {
     /**
      * Opens the entry's launcher activity in the entry's own profile. The system animates the launch from
-     * [sourceBounds] when it is set. Returns false when the app can no longer be launched.
+     * [sourceBounds] when it is set. Returns false when the app can no longer be launched. DastLauncher's own
+     * entry opens settings instead of launching home.
      */
     fun launch(id: AppEntryId, sourceBounds: SourceBounds? = null): Boolean
 

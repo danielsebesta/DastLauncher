@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.map
 
 internal class RoomLibraryStore(
     private val database: LibraryDatabase,
+    private val ownPackageName: String,
 ) : LibraryStore {
     override val favourites: Flow<List<FavouriteItem>> =
         database.favouriteDao().observe().map { slots -> slots.map(FavouriteSlotEntity::toItem) }
@@ -20,8 +21,11 @@ internal class RoomLibraryStore(
     override val customLabels: Flow<List<CustomLabel>> =
         database.customisationDao().observeLabels().map { rows -> rows.map(CustomLabelEntity::toCustomLabel) }
 
+    // DastLauncher's own entry is never hidden, not even by a stale row written before this guard existed.
     override val hiddenApps: Flow<List<HiddenApp>> =
-        database.customisationDao().observeHidden().map { rows -> rows.map(HiddenLevelEntity::toHiddenApp) }
+        database.customisationDao().observeHidden().map { rows ->
+            rows.map(HiddenLevelEntity::toHiddenApp).filterNot { it.key.packageName == ownPackageName }
+        }
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean = database.addFavourite(target)
 
@@ -42,7 +46,14 @@ internal class RoomLibraryStore(
     override suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean =
         database.removeFolderMember(folderId, member)
 
-    override suspend fun rename(target: LibraryTarget, text: String): Boolean = database.rename(target, text)
+    // The launcher's own entry can never be renamed or hidden: settings must stay reachable from the app list.
+    override suspend fun rename(target: LibraryTarget, text: String): Boolean =
+        if (target is LibraryTarget.App && target.key.packageName == ownPackageName) {
+            false
+        } else {
+            database.rename(target, text)
+        }
 
-    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = database.setHiddenLevel(key, level)
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean =
+        if (key.packageName == ownPackageName) false else database.setHiddenLevel(key, level)
 }

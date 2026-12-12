@@ -62,7 +62,12 @@ class SortingExamplesTest {
             val locales = languages.split(",").map(Locale::forLanguageTag)
             // Listed in reverse, so the order cannot come from the input.
             val listed = rows.reversed().mapIndexed { i, row -> activity("app.$i", row.name) }
-            val index = AppIndexBuilder(LabelCollation(locales), LaunchMarks(firstRunAt = 0), now = 0)
+            val index = AppIndexBuilder(
+                LabelCollation(locales),
+                LaunchMarks(firstRunAt = 0),
+                now = 0,
+                ownPackageName = "dev.sebesta.dastlauncher",
+            )
                 .build(listOf(personal), mapOf(personal.serial to listed), isHomeApp = true)
 
             assertEquals(

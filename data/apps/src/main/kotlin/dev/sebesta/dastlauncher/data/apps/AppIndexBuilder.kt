@@ -14,6 +14,7 @@ internal class AppIndexBuilder(
     private val collation: LabelCollation,
     private val marks: LaunchMarks,
     private val now: Long,
+    private val ownPackageName: String,
 ) {
     fun build(
         profiles: List<PlatformProfile>,
@@ -55,10 +56,15 @@ internal class AppIndexBuilder(
             loadingPercent = activity.loadingProgress.takeIf { it < 1f }?.let { (it * PERCENT).toInt() },
             isProfilePaused = profile.isQuietModeEnabled && !isPrivate,
             isNew = !isPrivate &&
+                !isSelfEntry(activity) &&
                 isNew(activity.firstInstallTime, marks, marks.launchedInstallTimes[id], now),
             isSystemApp = activity.isSystemApp,
+            isSelf = isSelfEntry(activity),
         )
     }
+
+    // DastLauncher's own launcher entry stays in the list like any other app, so settings is always reachable.
+    private fun isSelfEntry(activity: PlatformActivity): Boolean = activity.packageName == ownPackageName
 
     private fun sorted(entries: List<AppEntry>): List<AppEntry> =
         entries.map { it to collation.sortKey(it.label) }.sortedWith(entryOrder).map { it.first }

@@ -23,7 +23,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.folderActions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutActions
 
 @Composable
-internal fun appActionItems(content: AppSheetContent): List<ActionItem> = actionItems(content.actions())
+internal fun appActionItems(content: AppSheetContent, ownPackageName: String): List<ActionItem> =
+    actionItems(content.actions(ownPackageName))
 
 @Composable
 internal fun shortcutActionItems(appName: String): List<ActionItem> = actionItems(shortcutActions(), appName)

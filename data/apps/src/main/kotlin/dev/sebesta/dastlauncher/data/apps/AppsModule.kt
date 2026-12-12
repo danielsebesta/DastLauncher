@@ -24,6 +24,9 @@ internal interface AppsModule {
     fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
 
     @Binds
+    fun launcherSettingsOpener(opener: AndroidLauncherSettingsOpener): LauncherSettingsOpener
+
+    @Binds
     fun appPlatform(platform: AndroidAppPlatform): AppPlatform
 
     @Binds

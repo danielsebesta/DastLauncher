@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -29,9 +30,10 @@ internal fun AppSheetPage(
     notifications: (@Composable () -> Unit)? = null,
 ) {
     val line = content.stateLine()
+    val ownPackageName = LocalContext.current.packageName
     Column(modifier.fillMaxWidth().padding(bottom = Spacing.Large)) {
         SheetHeader(
-            header = content.toHeader(),
+            header = content.toHeader(ownPackageName),
             onClose = { onEvent(AppPopupEvent.Close) },
             onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) },
         )
@@ -47,16 +49,19 @@ internal fun AppSheetPage(
             onCreateChoices = { onOverlay(AppOverlay.CreateShortcut) },
         )
         BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
-        ActionBlock(items = appActionItems(content), onAction = { onAppAction(it, content, onEvent, onOverlay) })
+        ActionBlock(
+            items = appActionItems(content, ownPackageName),
+            onAction = { onAppAction(it, content, onEvent, onOverlay) },
+        )
     }
 }
 
-private fun AppSheetContent.toHeader(): HeaderModel = HeaderModel(
+private fun AppSheetContent.toHeader(ownPackageName: String): HeaderModel = HeaderModel(
     title = shownName,
     subtitle = systemLabel.takeIf { it.isNotBlank() && it != shownName },
     profile = profile,
     profileLabel = profileLabel,
-    tags = headerTags(),
+    tags = headerTags(ownPackageName),
 )
 
 private fun onAppAction(

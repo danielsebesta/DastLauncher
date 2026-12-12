@@ -8,16 +8,25 @@ import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 internal fun SheetAction.isDestructive(): Boolean =
     this == SheetAction.Uninstall || this == SheetAction.DeleteFolder
 
-internal fun AppSheetContent.actions(): List<SheetAction> {
+/** True for DastLauncher's own entry, which the host recognises by comparing packages with its own. */
+internal fun AppSheetContent.isOwnEntry(ownPackageName: String): Boolean =
+    packageName.isNotBlank() && packageName == ownPackageName
+
+internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> {
     if (profile == ProfileKind.Private) return privateActions()
+    val isOwn = isOwnEntry(ownPackageName)
     return buildList {
         add(if (isFavourite) SheetAction.RemoveFavourite else SheetAction.Favourite)
         add(SheetAction.Folder)
-        add(SheetAction.Edit)
-        add(SheetAction.Hide)
+        // The own entry is never renamed (Edit holds the name field), hidden or uninstalled: settings must
+        // stay reachable from the app list.
+        if (!isOwn) {
+            add(SheetAction.Edit)
+            add(SheetAction.Hide)
+        }
         if (publishesWidgets && !workPaused) add(SheetAction.AddWidget)
         add(SheetAction.AppInfo)
-        if (!isSystemApp) add(SheetAction.Uninstall)
+        if (!isSystemApp && !isOwn) add(SheetAction.Uninstall)
     }
 }
 

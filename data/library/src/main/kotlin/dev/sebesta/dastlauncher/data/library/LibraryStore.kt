@@ -3,7 +3,8 @@ package dev.sebesta.dastlauncher.data.library
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Favourites, folders, custom labels and hidden level for personal and work entries.
+ * Favourites, folders, custom labels and hidden level for personal and work entries. DastLauncher's own entry
+ * can never be renamed or hidden, so settings always stays reachable from the app list.
  *
  * Private Space targets are refused and nothing about them is written. A folder holds apps and pinned shortcuts;
  * removing its last member deletes the folder. Blank text clears a custom label. Hiding an app leaves it in

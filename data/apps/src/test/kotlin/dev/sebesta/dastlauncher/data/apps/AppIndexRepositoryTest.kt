@@ -68,15 +68,24 @@ class AppIndexRepositoryTest {
     private val AppIndex.labels get() = entries.map { it.label }
 
     @Test
-    fun `a cold start lists the system's apps and leaves DastLauncher out`() = test {
-        platform.set(0, activity("b", "Beta"), activity("a", "Alpha"), activity(platform.ownPackageName, "Home"))
+    fun `a cold start lists the system's apps including DastLauncher's own entry`() = test {
+        platform.set(
+            0,
+            activity("b", "Beta"),
+            activity("a", "Alpha"),
+            activity(platform.ownPackageName, "DastLauncher"),
+        )
         val repository = repository()
 
         assertEquals(AppIndexStatus.Loading, repository.index.value.status)
         advanceUntilIdle()
 
         assertEquals(AppIndexStatus.Ready, repository.index.value.status)
-        assertEquals(listOf("Alpha", "Beta"), repository.index.value.labels)
+        assertEquals(listOf("Alpha", "Beta", "DastLauncher"), repository.index.value.labels)
+        assertEquals(
+            listOf(false, false, true),
+            repository.index.value.entries.map { it.isSelf },
+        )
     }
 
     @Test

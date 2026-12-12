@@ -28,7 +28,9 @@ class AppIndexBuilderTest {
         isHomeApp: Boolean = true,
         marks: LaunchMarks = LaunchMarks(firstRunAt = 0),
         now: Long = 0,
-    ) = AppIndexBuilder(LabelCollation(listOf(Locale.ENGLISH)), marks, now).build(profiles, activities, isHomeApp)
+        ownPackageName: String = OWN_PACKAGE,
+    ) = AppIndexBuilder(LabelCollation(listOf(Locale.ENGLISH)), marks, now, ownPackageName)
+        .build(profiles, activities, isHomeApp)
 
     @Test
     fun `personal, work and clone apps share one list, with the profile on each entry`() {
@@ -154,6 +156,28 @@ class AppIndexBuilderTest {
     }
 
     @Test
+    fun `the own entry is flagged as self and is never new`() {
+        val marks = LaunchMarks(firstRunAt = 10)
+        val index = build(
+            listOf(personal),
+            mapOf(
+                0L to listOf(
+                    activity(OWN_PACKAGE, "DastLauncher", firstInstallTime = 20),
+                    activity("a", "Alpha", firstInstallTime = 20),
+                ),
+            ),
+            marks = marks,
+            now = 30,
+        )
+
+        val byLabel = index.entries.associateBy { it.label }
+        assertTrue(byLabel.getValue("DastLauncher").isSelf)
+        assertFalse(byLabel.getValue("DastLauncher").isNew)
+        assertFalse(byLabel.getValue("Alpha").isSelf)
+        assertTrue(byLabel.getValue("Alpha").isNew)
+    }
+
+    @Test
     fun `the new tag is set on shared entries only`() {
         val marks = LaunchMarks(firstRunAt = 10)
         val fresh = activity("a", "Fresh", firstInstallTime = 20)
@@ -166,5 +190,9 @@ class AppIndexBuilderTest {
 
         assertTrue(index.entries.single().isNew)
         assertFalse(index.privateSpace!!.entries.single().isNew)
+    }
+
+    private companion object {
+        const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
     }
 }

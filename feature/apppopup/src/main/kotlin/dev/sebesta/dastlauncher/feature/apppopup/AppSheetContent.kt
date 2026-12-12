@@ -11,6 +11,8 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
  * @property profileLabel the system's name for a work, clone or private profile, when it has one.
  * @property suspendedReason the system's explanation, shown as "Paused by …". Blank uses the generic line.
  * @property hasWidget true when the user has added the one widget this sheet can hold.
+ * @property packageName the entry's package, so the sheet can leave out the actions DastLauncher's own entry
+ *   never offers. Blank when the host does not know it.
  */
 @Immutable
 data class AppSheetContent(
@@ -35,4 +37,5 @@ data class AppSheetContent(
     val shortcuts: List<PopupShortcut> = emptyList(),
     val creations: List<ShortcutCreation> = emptyList(),
     val folders: List<FolderSummary> = emptyList(),
+    val packageName: String = "",
 )

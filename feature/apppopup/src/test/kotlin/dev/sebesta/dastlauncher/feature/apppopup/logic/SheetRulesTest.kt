@@ -56,15 +56,37 @@ class SheetRulesTest {
     }
 
     @Test
+    fun ownEntryNeverOffersEditHideOrUninstall() {
+        val actions = app(packageName = OWN_PACKAGE, publishesWidgets = true).actions(OWN_PACKAGE)
+
+        assertEquals(
+            listOf(SheetAction.Favourite, SheetAction.Folder, SheetAction.AddWidget, SheetAction.AppInfo),
+            actions,
+        )
+        assertFalse(SheetAction.Edit in actions)
+        assertFalse(SheetAction.Hide in actions)
+        assertFalse(SheetAction.Rename in actions)
+        assertFalse(SheetAction.Uninstall in actions)
+    }
+
+    @Test
+    fun ownEntryCarriesNoHiddenTagEvenWhenAHiddenLevelNamesIt() {
+        val tags = app(packageName = OWN_PACKAGE, hidden = true).headerTags(OWN_PACKAGE)
+
+        assertFalse(HeaderTag.Hidden in tags)
+        assertTrue(HeaderTag.Hidden in app(hidden = true).headerTags(OWN_PACKAGE))
+    }
+
+    @Test
     fun privateSheetKeepsInfoAndUninstallOnly() {
-        val actions = app(profile = ProfileKind.Private).actions()
+        val actions = app(profile = ProfileKind.Private).actions(OWN_PACKAGE)
 
         assertEquals(listOf(SheetAction.AppInfo, SheetAction.Uninstall), actions)
     }
 
     @Test
     fun systemAppOmitsUninstallAndUninstallStaysLast() {
-        val actions = app(isSystemApp = true, publishesWidgets = true).actions()
+        val actions = app(isSystemApp = true, publishesWidgets = true).actions(OWN_PACKAGE)
 
         assertFalse(SheetAction.Uninstall in actions)
         assertEquals(SheetAction.AddWidget, actions[actions.lastIndex - 1])
@@ -73,7 +95,7 @@ class SheetRulesTest {
 
     @Test
     fun downloadedAppEndsWithUninstall() {
-        val actions = app().actions()
+        val actions = app().actions(OWN_PACKAGE)
 
         assertEquals(SheetAction.Uninstall, actions.last())
         assertTrue(SheetAction.Uninstall.isDestructive())
@@ -83,7 +105,7 @@ class SheetRulesTest {
 
     @Test
     fun favouriteLabelFollowsMembershipAndOrderIsFixed() {
-        assertEquals(SheetAction.Favourite, app(favourite = false).actions().first())
+        assertEquals(SheetAction.Favourite, app(favourite = false).actions(OWN_PACKAGE).first())
         assertEquals(
             listOf(
                 SheetAction.RemoveFavourite,
@@ -93,13 +115,13 @@ class SheetRulesTest {
                 SheetAction.AppInfo,
                 SheetAction.Uninstall,
             ),
-            app(favourite = true).actions(),
+            app(favourite = true).actions(OWN_PACKAGE),
         )
     }
 
     @Test
     fun pausedWorkHidesTheWidgetActionButKeepsUninstall() {
-        val actions = app(workPaused = true, publishesWidgets = true).actions()
+        val actions = app(workPaused = true, publishesWidgets = true).actions(OWN_PACKAGE)
 
         assertFalse(SheetAction.AddWidget in actions)
         assertEquals(SheetAction.Uninstall, actions.last())
@@ -108,7 +130,7 @@ class SheetRulesTest {
 
     @Test
     fun archivedKeepsAddWidgetWhileTheWidgetBlockStaysHidden() {
-        val actions = app(archived = true, publishesWidgets = true).actions()
+        val actions = app(archived = true, publishesWidgets = true).actions(OWN_PACKAGE)
 
         assertTrue(SheetAction.AddWidget in actions)
         assertFalse(app(archived = true, hasWidget = true).showsWidget())
@@ -131,7 +153,7 @@ class SheetRulesTest {
             archived = true,
             hidden = true,
             isNew = true,
-        ).headerTags()
+        ).headerTags(OWN_PACKAGE)
 
         assertEquals(
             listOf(HeaderTag.Paused, HeaderTag.Suspended, HeaderTag.Archived, HeaderTag.Hidden, HeaderTag.New),
@@ -254,6 +276,7 @@ class SheetRulesTest {
     }
 
     private fun app(
+        packageName: String = "dev.example.maps",
         profile: ProfileKind = ProfileKind.Personal,
         favourite: Boolean = false,
         isSystemApp: Boolean = false,
@@ -286,6 +309,7 @@ class SheetRulesTest {
         isHome = isHome,
         shortcuts = shortcuts,
         creations = creations,
+        packageName = packageName,
     )
 
     private fun shortcut(id: String, rank: Int, manifest: Boolean, enabled: Boolean = true) = PopupShortcut(
@@ -305,6 +329,7 @@ class SheetRulesTest {
     )
 
     private companion object {
+        const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
         val PHONE = 360.dp
         val TABLET = 800.dp
         val JUST_UNDER_WIDE = 599.dp

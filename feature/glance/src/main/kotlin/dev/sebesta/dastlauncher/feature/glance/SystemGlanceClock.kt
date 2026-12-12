@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.os.Build
 import android.os.Handler
@@ -37,14 +38,10 @@ internal class SystemGlanceClock @Inject constructor(
                 trySend(Unit)
             }
         }
-        context.contentResolver.registerContentObserver(
-            CalendarContract.Events.CONTENT_URI,
-            true,
-            observer,
-        )
+        val watchesCalendar = watchCalendar(observer)
         awaitClose {
             context.unregisterReceiver(receiver)
-            context.contentResolver.unregisterContentObserver(observer)
+            if (watchesCalendar) context.contentResolver.unregisterContentObserver(observer)
         }
     }
 
@@ -55,6 +52,21 @@ internal class SystemGlanceClock @Inject constructor(
     override fun dateText(millis: Long): String = text.dateText(millis)
 
     override fun timeText(millis: Long): String = text.clockText(millis)
+
+    /**
+     * Observing the calendar provider needs `READ_CALENDAR`; without it the provider throws and the launcher would
+     * crash on start, so the observer is only registered once the permission is granted.
+     */
+    private fun watchCalendar(observer: ContentObserver): Boolean {
+        val granted = context.checkSelfPermission(CalendarAccess.PERMISSION) == PackageManager.PERMISSION_GRANTED
+        if (!granted) return false
+        return try {
+            context.contentResolver.registerContentObserver(CalendarContract.Events.CONTENT_URI, true, observer)
+            true
+        } catch (_: SecurityException) {
+            false
+        }
+    }
 
     private fun register(receiver: BroadcastReceiver) {
         val filter = IntentFilter().apply {

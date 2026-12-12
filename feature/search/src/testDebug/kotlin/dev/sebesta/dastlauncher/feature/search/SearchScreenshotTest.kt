@@ -67,6 +67,7 @@ internal class SearchScreenshotTest(
         ContactsAndShortcuts(SearchPreviewData.contactsAndShortcuts),
         NoResults(SearchPreviewData.noResults),
         PermissionBanner(SearchPreviewData.permissionBanner),
+        SuspendedApp(SearchPreviewData.suspendedApp),
     }
 
     companion object {

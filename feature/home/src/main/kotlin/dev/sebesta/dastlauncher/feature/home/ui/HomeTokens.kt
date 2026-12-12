@@ -67,7 +67,7 @@ internal object HomeTokens {
     /** The header's bottom edge sits this far above the top line. */
     val HeaderGap = 8.dp
 
-    /** Material 3's opacity for disabled content: paused, suspended and archived apps stay tappable but dimmed. */
+    /** Material 3's opacity for disabled content: paused-work and archived apps stay tappable but dimmed. */
     const val DIMMED_ALPHA = 0.38f
 
     /** The column's top line, the first favourite's place and the landing line, as a share of usable height. */

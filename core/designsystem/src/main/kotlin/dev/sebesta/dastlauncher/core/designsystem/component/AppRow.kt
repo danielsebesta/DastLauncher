@@ -41,6 +41,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
  *   the visual badge.
  * @param statusTags short states shown as text tags and spoken after the profile ("Paused", "New").
  * @param dimmed draws the row at the disabled opacity while it stays clickable, as for paused work apps.
+ * @param suspended draws the label in the secondary (variant) colour, as for an app the system has paused; the
+ *   caller greys the icon out with `AppIcon(desaturated = true)`, and the row is not dimmed as a whole.
  * @param backdrop what the row is drawn on: the wallpaper on home, or a surface such as the search screen.
  * @param trailing a mark at the end of the row, such as the best-match key in search; read with the row.
  * @param customActions extra accessibility actions, so Switch Access users reach what gestures do.
@@ -58,6 +60,7 @@ fun AppRow(
     profileLabel: String? = null,
     statusTags: List<String> = emptyList(),
     dimmed: Boolean = false,
+    suspended: Boolean = false,
     backdrop: Backdrop = Backdrop.Wallpaper,
     trailing: (@Composable () -> Unit)? = null,
     customActions: List<CustomAccessibilityAction> = emptyList(),
@@ -89,7 +92,7 @@ fun AppRow(
                 .then(if (backdrop == Backdrop.Wallpaper) Modifier.onWallpaperScrim() else Modifier)
                 .padding(horizontal = Spacing.ExtraSmall),
         ) {
-            AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop)
+            AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop, suspended = suspended)
             preview?.invoke()
         }
         if (notificationCount > 0) NotificationCountBadge(count = notificationCount)
@@ -98,10 +101,12 @@ fun AppRow(
 }
 
 @Composable
-private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backdrop) {
+private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backdrop, suspended: Boolean) {
+    val colors = DastTheme.onWallpaperColors
+    val scheme = MaterialTheme.colorScheme
     val color = when (backdrop) {
-        Backdrop.Wallpaper -> DastTheme.onWallpaperColors.onWallpaper
-        Backdrop.Surface -> MaterialTheme.colorScheme.onSurface
+        Backdrop.Wallpaper -> if (suspended) colors.onWallpaperVariant else colors.onWallpaper
+        Backdrop.Surface -> if (suspended) scheme.onSurfaceVariant else scheme.onSurface
     }
     CompositionLocalProvider(LocalContentColor provides color) {
         FlowRow(

@@ -16,11 +16,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
+import dev.sebesta.dastlauncher.core.designsystem.component.SUSPENDED_ICON_ALPHA
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -43,6 +47,8 @@ import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
  * to give (it was removed, or its profile is locked).
  *
  * @param badge drawn over the bottom end corner, typically a profile badge.
+ * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused
+ *   (home design brief, section 11); the letter shown without a loader is treated the same way.
  */
 @Composable
 fun AppIcon(
@@ -52,14 +58,33 @@ fun AppIcon(
     modifier: Modifier = Modifier,
     size: Dp = Sizes.AppIcon,
     badge: (@Composable () -> Unit)? = null,
+    desaturated: Boolean = false,
 ) {
+    val effectiveModifier = if (desaturated) modifier.suspendedIcon() else modifier
     val loader = LocalAppIconLoader.current
     if (loader == null) {
-        AppIconContainer(shape = shape, modifier = modifier, size = size, badge = badge) { LetterIcon(label, shape) }
+        AppIconContainer(shape = shape, modifier = effectiveModifier, size = size, badge = badge) {
+            LetterIcon(label, shape)
+        }
     } else {
-        LoadedAppIcon(loader, id, label, shape, size, modifier, badge)
+        LoadedAppIcon(loader, id, label, shape, size, effectiveModifier, badge)
     }
 }
+
+/** Greyscale (saturation 0) at [SUSPENDED_ICON_ALPHA]: how a suspended app's icon is drawn. */
+private fun Modifier.suspendedIcon(): Modifier = graphicsLayer {
+    alpha = SUSPENDED_ICON_ALPHA
+    colorFilter = ColorFilter.colorMatrix(GREYSCALE_MATRIX)
+}
+
+private val GREYSCALE_MATRIX = ColorMatrix(
+    floatArrayOf(
+        0.213f, 0.715f, 0.072f, 0f, 0f,
+        0.213f, 0.715f, 0.072f, 0f, 0f,
+        0.213f, 0.715f, 0.072f, 0f, 0f,
+        0f, 0f, 0f, 1f, 0f,
+    ),
+)
 
 /** What the system said about an icon: null for an icon that cannot be loaded. */
 private class KindAnswer(val kind: AppIconKind?)

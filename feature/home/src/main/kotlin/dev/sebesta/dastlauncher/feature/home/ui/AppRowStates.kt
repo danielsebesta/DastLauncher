@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.feature.home.R
  * @property profileLabel spoken after the name for work and private apps ("Gmail, work, paused").
  * @property tags the short text tags drawn under the name, in the order they are spoken.
  * @property dimmed the app cannot be opened right now, but a tap still asks the system.
+ * @property suspended the system has paused the app: the icon is greyscale and faint and the label takes the
+ *   secondary colour, but the row is not dimmed as a whole and a tap still launches it (the system explains).
  * @property showsWorkBadge the icon carries the work badge.
  */
 @Immutable
@@ -21,6 +23,7 @@ internal data class AppRowStates(
     val profileLabel: String?,
     val tags: List<String>,
     val dimmed: Boolean,
+    val suspended: Boolean,
     val showsWorkBadge: Boolean,
 ) {
     /** The states in speaking order, or null when the row is a plain personal app. */
@@ -47,7 +50,8 @@ internal fun rememberAppRowStates(app: AppEntry): AppRowStates {
     return AppRowStates(
         profileLabel = profileLabel,
         tags = tags,
-        dimmed = app.isProfilePaused || app.isSuspended || app.isArchived,
+        dimmed = app.isProfilePaused || app.isArchived,
+        suspended = app.isSuspended,
         showsWorkBadge = app.profileKind == ProfileKind.Work || app.profileKind == ProfileKind.Clone,
     )
 }

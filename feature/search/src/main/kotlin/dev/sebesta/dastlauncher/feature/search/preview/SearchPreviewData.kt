@@ -35,6 +35,7 @@ internal object SearchPreviewData {
 
     val maps = app("Maps")
     val mail = app("Mail", ProfileKind.Work, Availability.Paused)
+    val frozen = app("Frozen", availability = Availability.Suspended)
     val music = app("Music")
     val calculator = app("Calculator")
     val camera = app("Camera")
@@ -59,6 +60,16 @@ internal object SearchPreviewData {
     )
 
     val resultsFieldAtTop = results.copy(fieldPosition = FieldPosition.Top)
+
+    val suspendedApp = SearchUiState(
+        text = "fr",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Apps, listOf(frozen, maps))),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = frozen.key,
+        filters = listOf(SearchSource.Apps),
+    )
 
     val calculation = SearchUiState(
         text = "200 + 15%",

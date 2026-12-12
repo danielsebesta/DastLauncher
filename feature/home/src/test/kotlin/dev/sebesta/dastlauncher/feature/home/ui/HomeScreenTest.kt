@@ -586,6 +586,19 @@ class HomeScreenTest {
     }
 
     @Test
+    fun aSuspendedAppIsReadAsPausedAndStillOpens() {
+        val frozen = PreviewData.entry("Frozen", "A").copy(isSuspended = true)
+        show(listOnly(entries = listOf(frozen)))
+
+        val row = compose.onNodeWithText("Frozen", useUnmergedTree = false).fetchSemanticsNode()
+        assertEquals(string(R.string.home_tag_paused), row.config[SemanticsProperties.StateDescription])
+
+        // Not blocked: the tap launches normally and the system shows its own explanation.
+        compose.onNodeWithText("Frozen").performClick()
+        assertTrue(events.any { it is HomeEvent.AppLaunchRequested && it.app == frozen })
+    }
+
+    @Test
     fun aPlainPersonalAppHasNoStateDescription() {
         show(listOnly())
 

@@ -33,7 +33,6 @@
   <string name="search_profile_work">Work</string>
   <string name="search_profile_private">Private</string>
   <string name="search_tag_paused">Paused</string>
-  <string name="search_tag_suspended">Suspended</string>
 
   <string name="search_action_copy">Copy</string>
   <string name="search_action_copy_number">Copy %1$s</string>

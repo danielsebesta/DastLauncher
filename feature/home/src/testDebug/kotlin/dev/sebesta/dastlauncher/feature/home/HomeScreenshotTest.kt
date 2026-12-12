@@ -90,6 +90,15 @@ internal class HomeScreenshotTest(
 
         /** Home as it looks after "Look around first", or on any start while another app is the home app. */
         NotHomeCard(ready().copy(showNotHomeCard = true)),
+
+        /** A favourite the system has suspended: greyscale icon, secondary label colour, "Paused" tag. */
+        SuspendedApp(
+            ready().copy(
+                favourites = PreviewData.favourites.mapIndexed { index, entry ->
+                    if (index == 0) entry.copy(isSuspended = true) else entry
+                },
+            ),
+        ),
     }
 
     companion object {

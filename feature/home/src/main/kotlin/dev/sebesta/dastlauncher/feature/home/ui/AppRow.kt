@@ -126,8 +126,8 @@ internal fun AppRow(
         horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RowIcon(app, states.showsWorkBadge)
-        AppRowText(app.label, states.tags, preview, Modifier.weight(1f, fill = false))
+        RowIcon(app, states.showsWorkBadge, states.suspended)
+        AppRowText(app.label, states.tags, preview, states.suspended, Modifier.weight(1f, fill = false))
         NotificationBadge(notifications)
     }
 }
@@ -143,6 +143,7 @@ private fun AppRowText(
     label: String,
     tags: List<String>,
     preview: RowNotificationPreview?,
+    suspended: Boolean,
     modifier: Modifier = Modifier,
 ) {
     // The scrim is only drawn, so it does not move the text; it hugs the label where the wallpaper needs it.
@@ -156,7 +157,7 @@ private fun AppRowText(
                 fontSize = HomeTokens.RowLabelSize,
                 lineHeight = HomeTokens.RowLabelLineHeight,
             ).onWallpaperShadow(),
-            color = onWallpaper(),
+            color = if (suspended) onWallpaperVariant() else onWallpaper(),
             textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
@@ -182,12 +183,13 @@ private fun AppRowText(
 }
 
 @Composable
-private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean) {
+private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean) {
     AppIcon(
         id = app.id,
         label = app.label,
         shape = AppIconShape.System,
         size = HomeTokens.AppIconSize,
+        desaturated = suspended,
         badge = if (showsWorkBadge) {
             { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
         } else {
@@ -249,6 +251,20 @@ private fun AppRowPausedWorkPreview() {
         val scope = rememberCoroutineScope()
         AppRow(
             app = PreviewApp.copy(profileKind = ProfileKind.Work, isProfilePaused = true, isNew = true),
+            layer = RowLayer.AppList,
+            environment = previewEnvironment(scope, ThumbSide.Right),
+            alpha = { 1f },
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun AppRowSuspendedPreview() {
+    DastLauncherTheme {
+        val scope = rememberCoroutineScope()
+        AppRow(
+            app = PreviewApp.copy(isSuspended = true),
             layer = RowLayer.AppList,
             environment = previewEnvironment(scope, ThumbSide.Right),
             alpha = { 1f },

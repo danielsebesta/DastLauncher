@@ -31,21 +31,31 @@ internal fun AppResultRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // A suspended app is spoken as "Paused" (home design brief, section 11), like a paused work app.
+    val suspended = row.availability == Availability.Suspended
     val tags = listOfNotNull(
         when (row.availability) {
             Availability.Available -> null
-            Availability.Suspended -> stringResource(R.string.search_tag_suspended)
-            Availability.Paused -> stringResource(R.string.search_tag_paused)
+            Availability.Suspended, Availability.Paused -> stringResource(R.string.search_tag_paused)
         },
     )
     AppRow(
         label = row.label,
         onClick = onClick,
-        icon = { AppIcon(id = row.appId, label = row.label, shape = AppIconShape.System, badge = row.profile.badge()) },
+        icon = {
+            AppIcon(
+                id = row.appId,
+                label = row.label,
+                shape = AppIconShape.System,
+                badge = row.profile.badge(),
+                desaturated = suspended,
+            )
+        },
         modifier = modifier.highlightedIf(highlighted),
         profileLabel = row.profile.label(),
         statusTags = tags,
-        dimmed = row.availability != Availability.Available,
+        dimmed = row.availability == Availability.Paused,
+        suspended = suspended,
         backdrop = Backdrop.Surface,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
@@ -98,5 +108,13 @@ private fun AppResultRowWithIconPreview() {
 private fun PausedWorkAppResultRowPreview() {
     SearchPreviewTheme {
         AppResultRow(row = SearchPreviewData.mail, highlighted = false, onClick = {})
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun SuspendedAppResultRowPreview() {
+    SearchPreviewTheme {
+        AppResultRow(row = SearchPreviewData.frozen, highlighted = false, onClick = {})
     }
 }

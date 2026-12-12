@@ -1,0 +1,184 @@
+package dev.sebesta.dastlauncher.feature.apppopup.ui
+
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.logic.ShortcutSection
+import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutLabel
+
+@Composable
+internal fun ShortcutBlock(
+    section: ShortcutSection,
+    onEvent: (AppPopupEvent) -> Unit,
+    onCreateChoices: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    when (section) {
+        ShortcutSection.Hidden -> Unit
+
+        ShortcutSection.NeedsHome -> HomeRoleLine(onEvent = onEvent, modifier = modifier)
+
+        is ShortcutSection.Listed -> ListedShortcuts(
+            section = section,
+            onEvent = onEvent,
+            onCreateChoices = onCreateChoices,
+            modifier = modifier,
+        )
+    }
+}
+
+@Composable
+private fun HomeRoleLine(
+    onEvent: (AppPopupEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth()) {
+        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
+        Text(
+            text = stringResource(R.string.apppopup_shortcuts_need_home),
+            modifier = Modifier.padding(horizontal = Spacing.Large),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        TextButton(onClick = { onEvent(AppPopupEvent.SetAsHome) }) {
+            Text(text = stringResource(R.string.apppopup_set_as_home))
+        }
+    }
+}
+
+@Composable
+private fun ListedShortcuts(
+    section: ShortcutSection.Listed,
+    onEvent: (AppPopupEvent) -> Unit,
+    onCreateChoices: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth()) {
+        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
+        for (shortcut in section.shortcuts) {
+            ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent)
+        }
+        if (section.creations.isNotEmpty()) {
+            PopupRow(
+                label = stringResource(R.string.apppopup_create_shortcut),
+                click = RowClick(onClick = { openCreation(section, onEvent, onCreateChoices) }),
+                leading = { Icon(Icons.Filled.Add, contentDescription = null) },
+            )
+        }
+    }
+}
+
+private fun openCreation(
+    section: ShortcutSection.Listed,
+    onEvent: (AppPopupEvent) -> Unit,
+    onCreateChoices: () -> Unit,
+) {
+    val only = section.creations.singleOrNull()
+    if (only != null) onEvent(AppPopupEvent.CreateShortcut(only.id)) else onCreateChoices()
+}
+
+@Composable
+private fun ShortcutRow(
+    shortcut: PopupShortcut,
+    canPin: Boolean,
+    onEvent: (AppPopupEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val style = MaterialTheme.typography.bodyLarge
+    val measurer = rememberTextMeasurer()
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val textWidth = (constraints.maxWidth - reservedPx(canPin)).coerceAtLeast(0)
+        val longFits = remember(shortcut.longLabel, textWidth) {
+            shortcut.longLabel.isNotBlank() &&
+                !measurer.measure(
+                    text = shortcut.longLabel,
+                    style = style,
+                    maxLines = 1,
+                    constraints = Constraints(maxWidth = textWidth),
+                ).hasVisualOverflow
+        }
+        PopupRow(
+            label = shortcutLabel(shortcut.shortLabel, shortcut.longLabel, longFits),
+            click = RowClick(onClick = { onEvent(AppPopupEvent.LaunchShortcut(shortcut.id)) }),
+            leading = { LetterIcon(label = shortcut.shortLabel, profile = ProfileKind.Personal) },
+            trailing = {
+                if (canPin) {
+                    PinButton(pinned = shortcut.pinned, onClick = {
+                        onEvent(AppPopupEvent.PinShortcut(shortcut.id, pinned = !shortcut.pinned))
+                    })
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun reservedPx(canPin: Boolean): Int {
+    val pin = if (canPin) Sizes.MinTouchTarget + Spacing.Medium else Spacing.ExtraSmall
+    val width = Sizes.AppIcon + Spacing.Medium + pin + Spacing.Large + Spacing.Large
+    return with(LocalDensity.current) { width.roundToPx() }
+}
+
+@Composable
+private fun PinButton(
+    pinned: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(
+        if (pinned) R.string.apppopup_remove_favourite else R.string.apppopup_add_favourite,
+    )
+    val icon = if (pinned) Icons.Filled.Star else Icons.Outlined.StarBorder
+    if (pinned) {
+        FilledIconButton(onClick = onClick, modifier = modifier) {
+            Icon(imageVector = icon, contentDescription = description)
+        }
+    } else {
+        IconButton(onClick = onClick, modifier = modifier) {
+            Icon(imageVector = icon, contentDescription = description)
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun ShortcutBlockPreview() {
+    DastLauncherTheme {
+        ShortcutBlock(
+            section = ShortcutSection.Listed(
+                shortcuts = listOf(
+                    PopupShortcut("go", "Navigate", "Navigate home", rank = 0, manifest = true),
+                ),
+                creations = emptyList(),
+                canPin = true,
+            ),
+            onEvent = {},
+            onCreateChoices = {},
+        )
+    }
+}

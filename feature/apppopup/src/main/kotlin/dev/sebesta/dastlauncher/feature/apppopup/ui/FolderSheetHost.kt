@@ -1,0 +1,169 @@
+package dev.sebesta.dastlauncher.feature.apppopup.ui
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
+import dev.sebesta.dastlauncher.feature.apppopup.logic.commitFolderName
+import dev.sebesta.dastlauncher.feature.apppopup.logic.visibleMembers
+
+@Composable
+internal fun FolderSheetHost(
+    content: FolderSheetContent,
+    environment: SheetEnvironment,
+    onDismiss: () -> Unit,
+    onEvent: (AppPopupEvent) -> Unit,
+) {
+    var editing by remember(content.folderId) { mutableStateOf(false) }
+    var renaming by remember(content.folderId) { mutableStateOf(false) }
+    var adding by remember(content.folderId) { mutableStateOf(false) }
+    var confirmingDelete by remember(content.folderId) { mutableStateOf(false) }
+    val topNotice = environment.notice.takeIf { !renaming && !adding && !confirmingDelete }
+    PopupSheet(environment = environment.copy(notice = topNotice), onDismiss = onDismiss, onEvent = onEvent) {
+        FolderPage(
+            content = content,
+            editing = editing,
+            controls = FolderControls(
+                onDismiss = onDismiss,
+                onEvent = onEvent,
+                onEditMembers = { editing = true },
+                onDone = { editing = false },
+                onRename = { renaming = true },
+                onAddApps = { adding = true },
+                onDelete = { confirmingDelete = true },
+            ),
+        )
+    }
+    if (renaming) {
+        PopupSheet(environment = environment, onDismiss = { renaming = false }, onEvent = onEvent) {
+            FolderRenamePage(
+                name = content.name,
+                onRename = { renamed ->
+                    onEvent(AppPopupEvent.Rename(renamed))
+                    renaming = false
+                },
+                onCancel = { renaming = false },
+            )
+        }
+    }
+    if (adding) {
+        PopupSheet(environment = environment, onDismiss = { adding = false }, onEvent = onEvent) {
+            AddAppsPage(
+                candidates = content.candidates,
+                onMembership = { id, member -> onEvent(AppPopupEvent.CandidateMembership(id, member)) },
+                onCancel = { adding = false },
+            )
+        }
+    }
+    if (confirmingDelete) {
+        DeleteFolderDialog(
+            onConfirm = {
+                confirmingDelete = false
+                onEvent(AppPopupEvent.ConfirmDeleteFolder)
+            },
+            onDismiss = { confirmingDelete = false },
+        )
+    }
+}
+
+@Composable
+private fun FolderPage(
+    content: FolderSheetContent,
+    editing: Boolean,
+    controls: FolderControls,
+) {
+    val count = visibleMembers(content.members).size
+    Column(Modifier.fillMaxWidth().padding(bottom = Spacing.Large)) {
+        SheetHeader(
+            header = HeaderModel(title = content.name, subtitle = memberCountText(count)),
+            onClose = controls.onDismiss,
+        )
+        FolderMemberBlock(
+            members = content.members,
+            editing = editing,
+            onEvent = controls.onEvent,
+            onAddApps = controls.onAddApps,
+            onDone = controls.onDone,
+        )
+        if (!editing) {
+            BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
+            ActionBlock(items = folderActionItems(), onAction = { onFolderAction(it, controls) })
+        }
+    }
+}
+
+private fun onFolderAction(action: SheetAction, controls: FolderControls) {
+    when (action) {
+        SheetAction.Rename -> controls.onRename()
+
+        SheetAction.EditMembers -> controls.onEditMembers()
+
+        SheetAction.DeleteFolder -> controls.onDelete()
+
+        SheetAction.Favourite,
+        SheetAction.RemoveFavourite,
+        SheetAction.Folder,
+        SheetAction.Edit,
+        SheetAction.Hide,
+        SheetAction.AddWidget,
+        SheetAction.AppInfo,
+        SheetAction.Uninstall,
+        SheetAction.OpenApp,
+        SheetAction.RemoveFromFavourites,
+        -> Unit
+    }
+}
+
+@Composable
+private fun FolderRenamePage(
+    name: String,
+    onRename: (String) -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val initial = name.take(PopupMetrics.MAX_FOLDER_NAME_LENGTH)
+    var field by remember(name) {
+        mutableStateOf(TextFieldValue(initial, TextRange(0, initial.length)))
+    }
+    val commit = commitFolderName(field.text)
+    Column(modifier.fillMaxWidth()) {
+        SheetHeader(
+            header = HeaderModel(title = stringResource(R.string.apppopup_rename)),
+            onClose = onCancel,
+            takeFocus = false,
+        )
+        NameField(
+            value = field,
+            onValueChange = { field = it },
+            placeholder = stringResource(R.string.apppopup_folder_name_prefill),
+            maxLength = PopupMetrics.MAX_FOLDER_NAME_LENGTH,
+            onDone = { commit?.let(onRename) },
+            modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+        )
+        Button(
+            onClick = { commit?.let(onRename) },
+            enabled = commit != null,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(Spacing.Large),
+        ) {
+            Text(text = stringResource(R.string.apppopup_done))
+        }
+    }
+}

@@ -1,0 +1,27 @@
+plugins {
+    id("dastlauncher.android.library")
+    id("dastlauncher.android.compose")
+    id("dastlauncher.hilt")
+}
+
+android {
+    namespace = "dev.sebesta.dastlauncher.feature.apppopup"
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
+dependencies {
+    implementation(project(":core:designsystem"))
+    implementation(project(":core:model"))
+    implementation(libs.androidx.compose.material.icons.extended)
+
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.robolectric)
+}

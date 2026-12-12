@@ -1,0 +1,70 @@
+package dev.sebesta.dastlauncher.feature.apppopup
+
+/** What the user did in a sheet. The host launches, stores and closes; this module does not. */
+sealed interface AppPopupEvent {
+    /** Scrim, drag, predictive back, or the close button. */
+    data object Close : AppPopupEvent
+
+    data class LaunchApp(val entryId: String) : AppPopupEvent
+
+    data class LaunchShortcut(val shortcutId: String) : AppPopupEvent
+
+    data class LaunchMember(val memberId: String) : AppPopupEvent
+
+    /** [add] true appends the entry to favourites; false removes it from favourites, not from folders. */
+    data class Favourite(val entryId: String, val add: Boolean) : AppPopupEvent
+
+    /** [pinned] false unpins the shortcut everywhere. */
+    data class PinShortcut(val shortcutId: String, val pinned: Boolean) : AppPopupEvent
+
+    data class FolderMembership(val folderId: String, val member: Boolean) : AppPopupEvent
+
+    data class CreateFolder(val name: String) : AppPopupEvent
+
+    data class Rename(val name: String) : AppPopupEvent
+
+    data object ResetName : AppPopupEvent
+
+    data object ChangeIcon : AppPopupEvent
+
+    data object ResetIcon : AppPopupEvent
+
+    data class Hide(val visibility: Visibility) : AppPopupEvent
+
+    data object AddWidget : AppPopupEvent
+
+    data object AppInfo : AppPopupEvent
+
+    data object Uninstall : AppPopupEvent
+
+    data class CreateShortcut(val creationId: String) : AppPopupEvent
+
+    data object SetAsHome : AppPopupEvent
+
+    data object TurnOnWork : AppPopupEvent
+
+    data object OpenSuspended : AppPopupEvent
+
+    data object RestoreArchived : AppPopupEvent
+
+    data object OpenOwningApp : AppPopupEvent
+
+    data object RemoveFromFavourites : AppPopupEvent
+
+    data class OpenMember(val memberId: String) : AppPopupEvent
+
+    /** Close the member sheet and show the folder again. */
+    data object BackToFolder : AppPopupEvent
+
+    data class MoveMember(val memberId: String, val up: Boolean) : AppPopupEvent
+
+    data class RemoveMember(val memberId: String) : AppPopupEvent
+
+    data class CandidateMembership(val entryId: String, val member: Boolean) : AppPopupEvent
+
+    data object ConfirmDeleteFolder : AppPopupEvent
+
+    data object Undo : AppPopupEvent
+
+    data object DismissNotice : AppPopupEvent
+}

@@ -1,0 +1,38 @@
+package dev.sebesta.dastlauncher.feature.apppopup
+
+import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+
+/**
+ * Everything the app sheet draws for one entry.
+ *
+ * The host fills this from memory. This module does not read installed apps, shortcuts or notifications.
+ *
+ * @property profileLabel the system's name for a work, clone or private profile, when it has one.
+ * @property suspendedReason the system's explanation, shown as "Paused by …". Blank uses the generic line.
+ * @property hasWidget true when the user has added the one widget this sheet can hold.
+ */
+@Immutable
+data class AppSheetContent(
+    val entryId: String,
+    val shownName: String,
+    val systemLabel: String,
+    val profile: ProfileKind,
+    val profileLabel: String? = null,
+    val workPaused: Boolean = false,
+    val suspended: Boolean = false,
+    val suspendedReason: String? = null,
+    val archived: Boolean = false,
+    val hidden: Boolean = false,
+    val isNew: Boolean = false,
+    val isFavourite: Boolean = false,
+    val isSystemApp: Boolean = false,
+    val publishesWidgets: Boolean = false,
+    val hasCustomIcon: Boolean = false,
+    val hasWidget: Boolean = false,
+    val isHome: Boolean = true,
+    val visibility: Visibility = Visibility.Shown,
+    val shortcuts: List<PopupShortcut> = emptyList(),
+    val creations: List<ShortcutCreation> = emptyList(),
+    val folders: List<FolderSummary> = emptyList(),
+)

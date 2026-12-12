@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
+import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -31,7 +32,8 @@ import javax.inject.Singleton
  *
  * A snapshot reads every profile. It fails when the system cannot be asked or lists nothing for the personal
  * profile; then the previous index stays as it is and the snapshot is retried. Between snapshots, package events read
- * the affected packages again. Nothing here is written anywhere.
+ * the affected packages again. The index is never written to disk; the only writes are launch history, through
+ * [LaunchHistory].
  */
 @Singleton
 // One small function per queue command reads better than fewer large ones.
@@ -44,6 +46,7 @@ internal class PlatformAppIndexRepository(
     private val iconLoader: AppIconLoader,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
+    private val launchHistory: LaunchHistory,
 ) : AppIndexRepository {
     @Inject
     constructor(
@@ -54,7 +57,8 @@ internal class PlatformAppIndexRepository(
         iconLoader: AppIconLoader,
         @AppsScope scope: CoroutineScope,
         @IoDispatcher io: CoroutineDispatcher,
-    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, scope, io)
+        launchHistory: LaunchHistory,
+    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, scope, io, launchHistory)
 
     private sealed interface Command {
         data object Snapshot : Command
@@ -189,6 +193,9 @@ internal class PlatformAppIndexRepository(
             collation = read.collation
             known = read.state
             isLoaded = true
+            // A successful snapshot is authoritative: history of apps it no longer lists (uninstalled while the
+            // process was dead, a removed profile) is forgotten. A failed snapshot never reaches this.
+            launchHistory.pruneTo(presentKeys(read.state))
         }
         publish()
     }
@@ -209,13 +216,38 @@ internal class PlatformAppIndexRepository(
             known = known.withActivities(profileSerial, read)
             publish()
             packageNames.forEach { changes.tryEmit(PackageChange(profileSerial, it)) }
+            forgetRemovedPackages(profile, packageNames)
         }
     }
 
-    private fun recordLaunch(id: AppEntryId) {
-        if (known.profile(id.profileSerial)?.kind == ProfileKind.Private) return
+    // The single launch path: LaunchCoordinator (home) and SearchOpener both call markLaunched after a successful
+    // AppLauncher.launch, so recording here counts every launch from every surface exactly once.
+    private suspend fun recordLaunch(id: AppEntryId) {
+        val kind = known.profile(id.profileSerial)?.kind ?: return
+        if (kind == ProfileKind.Private) return
         known.activity(id)?.let { launchMarks.recordLaunch(id, it.firstInstallTime) }
+        if (id.packageName == platform.ownPackageName) return
+        launchHistoryKey(id, kind)?.let { launchHistory.recordLaunch(it) }
     }
+
+    /** A package the system no longer lists in this profile (uninstalled, disabled) loses its launch history. */
+    private suspend fun forgetRemovedPackages(profile: PlatformProfile, packageNames: List<String>) {
+        val libraryProfile = profile.kind.toLibraryProfileKind() ?: return
+        val listed = known.activitiesOf(profile.serial).mapTo(mutableSetOf()) { it.packageName }
+        packageNames.filterNot { it in listed }.forEach { launchHistory.forgetPackage(it, libraryProfile) }
+    }
+
+    private fun presentKeys(state: IndexState) =
+        state.profiles
+            .filter { it.kind != ProfileKind.Private }
+            .flatMap { profile ->
+                state.activitiesOf(profile.serial).mapNotNull { activity ->
+                    launchHistoryKey(
+                        AppEntryId(activity.packageName, activity.activityName, profile.serial),
+                        profile.kind,
+                    )
+                }
+            }
 
     /**
      * App index spec rule 64: when the private space locks or stops, its entries, its icon state and the icon loader's

@@ -24,5 +24,18 @@ internal object LibraryModule {
         @ApplicationContext context: Context,
     ): LibraryStore = RoomLibraryStore(database, context.packageName)
 
+    @Provides
+    @Singleton
+    fun launchHistoryDatabase(@ApplicationContext context: Context): LaunchHistoryDatabase =
+        Room.databaseBuilder<LaunchHistoryDatabase>(context, LAUNCH_HISTORY_DATABASE_NAME).build()
+
+    @Provides
+    @Singleton
+    fun launchHistory(
+        database: LaunchHistoryDatabase,
+        @ApplicationContext context: Context,
+    ): LaunchHistory = RoomLaunchHistory(database, context.packageName)
+
     private const val DATABASE_NAME = "library.db"
+    private const val LAUNCH_HISTORY_DATABASE_NAME = "launch-history.db"
 }

@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.personal
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.private
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.work
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
+import dev.sebesta.dastlauncher.data.library.AppKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -31,6 +32,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -58,11 +60,12 @@ class AppIndexRepositoryTest {
         marks: LaunchMarkStore = InMemoryLaunchMarkStore(
             clock(),
         ),
+        history: FakeLaunchHistory = FakeLaunchHistory(),
     ): PlatformAppIndexRepository {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
-        return PlatformAppIndexRepository(platform, homeApp, marks, clock(), icons, scope, dispatcher)
+        return PlatformAppIndexRepository(platform, homeApp, marks, clock(), icons, scope, dispatcher, history)
     }
 
     private val AppIndex.labels get() = entries.map { it.label }
@@ -538,6 +541,57 @@ class AppIndexRepositoryTest {
 
         assertEquals(setOf(AppEntryId("p", "p.Main", personal.serial)), marks.marks.value.launchedInstallTimes.keys)
         assertFalse(repository.index.value.privateSpace!!.entries.single().isNew)
+    }
+
+    @Test
+    fun `a successful launch is recorded once and private and own launches are not`() = test {
+        platform.profiles = listOf(personal, work, private)
+        platform.set(0, activity("p", "Alpha"), activity(platform.ownPackageName, "DastLauncher"))
+        platform.set(10, activity("p", "Alpha"))
+        platform.set(11, activity("secret", "Secret"))
+        homeApp.value = true
+        val history = FakeLaunchHistory()
+        val repository = repository(history = history)
+        advanceUntilIdle()
+
+        repository.markLaunched(AppEntryId("p", "p.Main", personal.serial))
+        repository.markLaunched(AppEntryId("p", "p.Main", work.serial))
+        repository.markLaunched(AppEntryId("secret", "secret.Main", private.serial))
+        repository.markLaunched(AppEntryId(platform.ownPackageName, "${platform.ownPackageName}.Main", personal.serial))
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf(
+                AppKey(
+                    "p",
+                    "p.Main",
+                    LibraryProfileKind.Personal,
+                ),
+                AppKey(
+                    "p",
+                    "p.Main",
+                    LibraryProfileKind.Work,
+                ),
+            ),
+            history.recorded,
+        )
+    }
+
+    @Test
+    fun `an uninstalled package loses its launch history`() = test {
+        platform.set(0, activity("gone", "Gone"), activity("kept", "Kept"))
+        val history = FakeLaunchHistory()
+        val repository = repository(history = history)
+        advanceUntilIdle()
+
+        platform.uninstall(0, "gone")
+        platform.send(PlatformEvent.PackagesChanged(0, listOf("gone")))
+        advanceUntilIdle()
+
+        assertEquals(
+            listOf("gone" to LibraryProfileKind.Personal),
+            history.forgottenPackages,
+        )
     }
 
     @Test

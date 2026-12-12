@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
+    implementation(project(":data:library"))
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.androidx.test.core)

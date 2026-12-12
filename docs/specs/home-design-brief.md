@@ -1,0 +1,193 @@
+# Home design brief
+
+Status: binding for all home, search, rail, popup and settings UI work. Where another spec disagrees on a number in
+this file, this file wins and the other spec must be updated in the same PR.
+
+Source: maintainer review of the phone build on 2026-12-12 ("it looks like Niagara from a fast train: the spacing is
+random"). The goal is the Niagara experience (behaviour, rhythm, one-thumb reach) in our own Material 3 Expressive
+look. Never copy Niagara assets, code or pixel-identical visuals.
+
+## 1. Geometry: one grid, no guessed paddings
+
+- Every dimension is a multiple of 4 dp, and comes from `HomeTokens` / design-system tokens. No literal `dp` values in
+  feature code.
+- One vertical axis: header, rows, section letters and cards all start at **24 dp** from the start edge (mirrored for
+  the left thumb, where the rail sits on the left and rows start after the rail strip).
+
+### App row
+
+| Part | Value |
+|---|---|
+| Hit target | full width, from the screen start edge to the rail strip; tapping right of a short label still opens the app |
+| Start padding | 24 dp |
+| Icon | 40 dp, one shared mask shape |
+| Icon → label gap | 16 dp |
+| Label | 1 line, ellipsis, `Medium` weight (see typography) |
+| Notification preview | 1 line under the label, 2 dp gap, smaller, `onWallpaperVariant` |
+| Row height | 56 dp; 64 dp with a preview line |
+| Decoration | none at rest (no cards, no borders); press feedback is a rounded-rect ripple, 16 dp corners |
+| Label end | at least 8 dp before the rail strip |
+
+### Rail
+
+- Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
+- Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
+- The rail spans from the favourites' top to above the action button (section 3).
+- Scrubbing: glyphs bow away from the edge in a spring wave; the letter bubble sits **56–64 dp** in from the finger so
+  the thumb never covers it; haptic tick per section change.
+- **Home at rest shows no A–Z list.** Rail glyphs at rest: hidden by default (an invisible touch strip stays live; the
+  glyphs fade in on touch or when the list is open), with a setting "Show alphabet on home". The maintainer may flip the
+  default after the phone test.
+
+### Vertical layout of home
+
+- Header (glance): starts at status-bar inset + 32 dp, on the 24 dp axis. Clock → date gap at most 4 dp, date →
+  context line (battery, alarm, calendar) at most 8 dp. 28–40 dp of free space under the header.
+- Favourites sit in the lower two thirds, in thumb reach, directly under the header.
+- Nothing else on home at rest: header, optional media card / widget, favourites, the action button. No section letters,
+  no list rows, no lone search icon in a top corner.
+
+## 2. Insets: gesture navigation first, three buttons must also work
+
+- `enableEdgeToEdge()`; on API 29+ `window.isNavigationBarContrastEnforced = false` (no grey bar over the wallpaper with
+  three-button navigation). Light/dark navigation icons follow the wallpaper's dark-text hint.
+- Never hard-code bottom space. Every list's bottom `contentPadding` = `WindowInsets.navigationBars` bottom + the action
+  button zone (56 dp + 16 dp + 16 dp = 88 dp). Nothing may draw under the navigation bar or the action button.
+- The action button and the rail's bottom end use `navigationBarsPadding()`. Horizontal navigation-bar insets
+  (landscape, three buttons on the side) are respected too.
+- System-gesture exclusion for the rail only when `WindowInsets.systemGestures` is non-zero on that edge (gesture
+  navigation), bottom-anchored, at most 200 dp (already merged in #61).
+- Every screen is checked with both gesture and three-button navigation (phone checklist).
+
+## 3. The action button (bottom corner on the thumb side)
+
+This replaces the "No FAB" line in `docs/PLAN.md` section 4 (deliberate change by the maintainer).
+
+- 56 dp, `primaryContainer` / `onPrimaryContainer`, bottom corner on the thumb side, `navigationBarsPadding()` + 16 dp
+  from the bottom, 20 dp from the side edge.
+- Tap: primary action (default **Search**; Camera or any app/shortcut selectable in settings).
+- Swipe up from the button: secondary action (default **Camera**).
+- Long-press: choose the button's actions (jumps to the setting).
+- M3 Expressive shape morph: rounded shape at rest (20 dp corners), springs to a different corner radius on press with
+  the expressive fast spatial spec.
+- When the action is Search, the lone search icon in the top corner is removed.
+
+## 4. Gestures (muscle memory; all of them must work on home)
+
+| Gesture | Result |
+|---|---|
+| Swipe up anywhere on home | Search, keyboard up at once, field at the bottom above the keyboard |
+| Swipe down anywhere on home | notification shade (#73); never fights the list scroll |
+| Swipe a row toward the thumb | Row popup (shortcuts, notifications, widget) growing from the row |
+| Long-press a row | App sheet (rename, change icon, hide, remove from favourites, info, uninstall) |
+| Home key while on home at rest | Search after 1500 ms settle (D3, #73); closes an open sheet/list first |
+| Long-press empty space or the header | launcher settings / edit favourites |
+| Touch and drag the rail strip | scrub the A–Z list |
+
+## 5. Layers: wallpaper, dimming, Material You scrim
+
+1. **Wallpaper**: always visible behind home (`Theme.Wallpaper`, transparent Compose root, no opaque `Surface`).
+2. **Home dim**: optional, default about 20–30 % black or a soft vertical gradient behind text only; adjustable in
+   settings (0–60 %). On light wallpapers on-wallpaper text gets a light shadow.
+3. **Solid Material You scrim** for the A–Z list, search and full popups: animate in (about 200 ms, expressive effects
+   spec) a near-opaque `surface` / `surfaceContainerLow` (92–100 % alpha) from the dynamic scheme, so every list is fully
+   readable; it animates out with predictive back.
+
+## 6. Material You and M3 Expressive, where it shows
+
+- Rows stay calm on the wallpaper. Colour lives in the controls: action button, letter bubble, active rail glyph,
+  notification dot, media card, search field, sheet containers — all from the dynamic scheme (API 31+), fallback
+  palette below.
+- Themed (monochrome) icons on API 33+ when the user enables them, tinted to `primaryContainer` /
+  `onPrimaryContainer`; one shared icon mask for adaptive icons; legacy icons without a white plate.
+- Sheets and the search surface: 28 dp corners, `surfaceContainer`.
+- Settings use M3 Expressive grouped lists: each group is a column of `surfaceContainerHigh` items with 2 dp gaps; the
+  first and last item get 20 dp outer corners, inner corners 4 dp.
+- Motion: `MotionScheme.expressive()` everywhere (rail wave, search sheet, action button, glance slot changes);
+  reduced motion swaps to the reduced scheme.
+
+## 7. Typography: Allo
+
+- Bundle the Allo variable font (built on Inter metrics, rounded axis `ROND`, SIL OFL 1.1) in
+  `core/designsystem/src/main/res/font/`, with its `OFL.txt` and a NOTICE entry. Verify the licence and the source
+  URL before adding it; Latin Extended-A must cover Czech (Č Š Ž Ř Ě Ů). Cyrillic/Greek fall back to the system font.
+- Use variation settings per role (`FontVariation.Settings`, minSdk 29 supports variable fonts):
+
+| Role | wght | opsz | ROND | Features |
+|---|---|---|---|---|
+| Clock, letter bubble (display) | 600 | 32 | 90 | `tnum` |
+| App labels | 500 | 14 | 50 | — |
+| Secondary text (date, battery, previews, settings descriptions) | 400 | 14 | 50 | — |
+
+- Wire it through the M3 `Typography` in `core/designsystem` so every component picks it up; a font setting may switch
+  back to the system font.
+
+## 8. Settings entry points
+
+- `SettingsActivity` (own activity, opaque M3 Expressive theme) with groups: Appearance and wallpaper, Icons and font,
+  Button and gestures, Favourites and hidden apps, Notifications and glance, Backup.
+- Reached from: the last item of the A–Z list, the launcher's own app entry, long-press on empty home space, and search
+  ("DastLauncher settings").
+
+## 9. Launch and return animations
+
+- Launch: every icon tracks its window bounds; launches pass those `sourceBounds` to
+  `LauncherApps.startMainActivity` with `ActivityOptions.makeClipRevealAnimation` (or scale-up) anchored on the icon.
+- Return from an app (resume after really leaving the window, not after closing our own sheet): a short expressive
+  settle of home (scale 0.96 → 1, alpha 0.85 → 1, about 220 ms) and, if the last launched app's row is visible, a
+  spring pulse on its icon (1.12 → 1). Reduced motion: none.
+- If the app was launched from the A–Z list, reset home to rest in `onStop()`, never in `onResume()`, so nothing jumps
+  on return.
+- API 30+: `WallpaperManager.setWallpaperZoomOut` slightly zoomed while the list/search is open and released to 0 on
+  return to home.
+- Predictive back for every own layer (list, search, popups).
+- No I/O or index recomputation on the resume path; the first frame after return must not wait for the list.
+- A true window-to-icon return morph needs the system recents component; out of reach for a third-party launcher.
+
+## 10. Ordering
+
+1. Layers and insets (sections 2, 5) and the row/rail geometry (section 1), since everything else sits on them.
+2. Action button and gestures (sections 3, 4).
+3. Typography and colour (sections 6, 7).
+4. Settings entry points (section 8), then launch/return animations (section 9).
+
+Each step ships with re-recorded goldens (light, dark, 200 % font, RTL, left thumb) and is checked on the phone with
+gesture and three-button navigation.
+
+## 11. System states
+
+### Theme: system / light / dark / pure black
+
+- Setting: Follow system (default) · Light · Dark · Pure black (AMOLED).
+- Surfaces and overlays (A–Z scrim, search, popups, media card, action button, settings) follow the chosen theme plus
+  the dynamic scheme. Pure black puts the A–Z scrim, search and settings backgrounds on `#000000`; controls and cards
+  keep a light tint from the wallpaper.
+- Text drawn directly on the wallpaper never follows the theme: it follows the wallpaper's brightness
+  (`WallpaperColors.HINT_SUPPORTS_DARK_TEXT`) and the home dim. A dark wallpaper gets light text even in the light theme,
+  and the other way round.
+
+### Suspended apps (extreme battery saver, Digital Wellbeing timers, focus mode, bedtime, device admin)
+
+- One mechanism covers all of them: `ApplicationInfo.FLAG_SUSPENDED`, updated through
+  `LauncherApps.Callback.onPackagesSuspended` / `onPackagesUnsuspended`; the app index carries `isSuspended`.
+- Look: icon desaturated (saturation 0) at about 60 % alpha, label in `onWallpaperVariant`, TalkBack state "Paused".
+- Tap: do not block. Launch normally; Android shows its own "app paused" dialog.
+
+### Do Not Disturb, bedtime, battery saver, screen saver
+
+- A notification whose `Ranking.matchesInterruptionFilter()` is false (suppressed by DND / modes) gets no row badge or
+  preview on home; setting "Respect Do Not Disturb", default on. It still appears in the Row popup.
+- `NotificationManager.currentInterruptionFilter` drives a small moon glyph in the header's context line while DND is on.
+- Bedtime switches the system to dark and suspends apps; the two rules above cover it.
+- Battery saver (`PowerManager.isPowerSaveMode`, `ACTION_POWER_SAVE_MODE_CHANGED`): with "Follow system" the theme goes
+  dark; heavy effects pause (wallpaper zoom, rail wave animation reduced, no return pulse).
+- Never set `FLAG_KEEP_SCREEN_ON` on the home window, so the screen saver can start while charging.
+
+## 12. Icon shapes
+
+- Setting with a live preview. Classic: System (device mask) · Circle · Squircle · Rounded square · Square · Teardrop.
+  Expressive (`androidx.compose.material3.MaterialShapes` from graphics-shapes): Cookie 4 · Cookie 7 · Clover 4 ·
+  Arch · Soft burst · Pebble.
+- Adaptive icons are clipped to the chosen shape. Legacy (non-adaptive) icons get a backing plate in the chosen shape
+  (`surfaceContainerHighest`, or a colour sampled from the icon's edge) so the list never looks ragged.
+- Optional micro-interaction: the shape morphs (`Morph`) on press in the preview and on the action button.

@@ -218,6 +218,10 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | Web and typed-value actions as chips by the field | Rows in the list | Late results cannot move them, and they stay within thumb reach |
 | Contacts and events matched by our own matcher | The providers' filter queries | Their accent and case rules are not documented, and Czech names must match |
 
+### 2.15 Images in results
+
+72. Contact photos are read through the contacts provider into memory for the rows on screen and released when the rows leave it. They are never given to a disk cache, and any image loader used for them is the shared factory with the disk cache off (notifications spec rule 35). The contact model overrides `toString()` so that a name, number or email never appears in a log line, a crash report or a test-failure message (notifications spec rule 36).
+
 ## 3. States
 
 | State | What shows | Way out |

@@ -98,6 +98,11 @@ Every touch has one owner from the moment it lands until the last finger lifts. 
 
 53. The long-press asks for the **App sheet** and the row swipe asks for the **Row popup** (see vocabulary); decided 2026-12-12, as in Niagara. Their contents belong to the app popup spec. Until that work lands, the first implementation shows one small sheet for both, with "Open", "Add to favourites" or "Remove from favourites", and "App info", so every gesture has a place to go and so favourites can be edited on a phone.
 
+### 2.8 Touch height and shielded height
+
+54. **Touch height is not shielded height.** The strip's touch height (rule 23) is the rail column plus half a pitch above and below, which is up to about 72 % of the usable height plus a pitch. The shielded height, the part of the strip registered as a gesture-exclusion rectangle, is at most 200 dp (section 6). The two are separate numbers. A touch that lands in the strip is the rail's from the first frame (rule 40) whether or not that point is shielded.
+55. **The shielded band is bottom-anchored.** When the strip is taller than 200 dp, the shielded part is the lowest 200 dp of the strip, not a band centred on the rest height. Reason: when an app asks for more than the limit, the system keeps the lowest part of what was asked for, so a bottom-anchored band is what the user gets with or without the home-activity exemption, and the behaviour does not change with a condition the app cannot observe. The part of the strip above the band is unshielded: a touch that starts there may be taken by the back gesture when it moves inward, which the arbiter treats as a cancel (rule 44) with no side effect. The band's top edge is not drawn.
+
 ## 3. States
 
 | State | What shows | Way out |
@@ -158,13 +163,14 @@ There is no setting for the landing line, the wave's size or the pitch in 1.0: t
 
 **The gesture-exclusion limit.** The API reference for `View.setSystemGestureExclusionRects` says the system limits the vertical extent of exclusion rectangles it takes into account to **200 dp**, and that "the limit does not apply while the navigation bar is stickily hidden, nor to the input method and home activity". The reference page for gesture navigation says the back gesture is an inward swipe from either edge and that the home and quick-switch gestures at the bottom cannot be excluded. Consequences:
 
-- **Decision:** with the home role held, the whole strip is registered as one exclusion rectangle. Without the home role, the strip's exclusion is cut to a band of 200 dp, centred on the thumb's resting height (the vertical centre of the rail column), because the cap applies. The rail must work in both cases: a touch that starts outside the excluded band may be taken by the system, which the arbiter handles as a cancel (rule 44).
+- **What the system source does** (read in the AOSP `DisplayContent.calculateSystemGestureExclusion` on 2026-12-12; the public reference states only the 200 dp figure, so this is not a documented guarantee): the limit is counted separately for the left and the right edge, in the window order from top to bottom, so every window above us spends from the same 200 dp; the rectangles of a window are consumed from the bottom up, and a rectangle that does not fit is cut so that its **bottom** part survives. A window is exempt when the system has typed its activity as a home activity, which `ActivityRecord.setActivityType` does when the activity is created from an intent whose action is MAIN with the single category HOME and the start is the system's. An activity created by a launcher-icon intent, or started by DastLauncher with an explicit component, is not typed as home. That is why the home activity carries no launcher category (settings spec rule 69).
+- **Decision:** with the home role held, the whole strip is registered as one exclusion rectangle; if the exemption does not hold, the system keeps the lowest 200 dp of it. Without the home role, DastLauncher registers the lowest 200 dp of the strip itself (rule 55). The protected band is the same in both cases. The rail must work in both: a touch that starts outside the shielded band may be taken by the system, which the arbiter handles as a cancel (rule 44).
 - Exclusion rectangles are registered only for the strip on the thumb side and never for the other edge. No rectangle is registered while the rail is faded out (rule 37).
 - The rail's bottom stays above the bottom system-gesture inset, because exclusion cannot protect that area.
 - Gesture and three-button navigation are both supported. With three-button navigation the rectangles do nothing.
 
 **Not confirmed in official documentation** (to check on the maintainer's phone, PixelOS on Android 14 with gesture navigation, and on the Android 17 emulator):
-- That the "home activity" exemption applies to an app that holds the home role but is not yet the focused home window, and that it applies per window and not only on stock Pixel software.
+- That the "home activity" exemption applies on the maintainer's PixelOS build and on the Android 17 emulator. The source says it depends on the activity's type, not on holding the role (see above); the type is visible in `dumpsys activity activities`.
 - How a vendor's back-gesture sensitivity setting changes the width the system treats as the back region, and whether our default strip width of 48 dp always covers it.
 - That `SEGMENT_TICK` feels distinct from `SEGMENT_FREQUENT_TICK` on the Poco X3 Pro's vibration motor.
 
@@ -188,7 +194,7 @@ State machines (unit tests, no device):
 8. Touch arbiter: a row swipe emits armed at 72 dp, disarmed when moving back below it, and on lifting emits a commit when armed and a cancel when not; a cancel from the system emits cancel only.
 9. Touch arbiter: a cancel from any owner returns to idle without commit, launch or open; a second finger is ignored; the first finger lifting ends the gesture; a reset cancels the owner.
 10. Column positioning state machine: touch-down on a letter with the column at rest goes to scrubbing; release goes to parked; the home entry goes to at rest; cancel returns to the state before touch-down (including from rest); Back and Home return to at rest; opening the list from the accessibility action parks at the first section.
-11. Gesture exclusion planner: with no limit the strip is returned whole; with a 200 dp limit a taller strip is cut to 200 dp centred on the rest height and never leaves the strip; a strip shorter than the limit is returned whole; the thumb side picks the left or the right edge.
+11. Gesture exclusion planner: with no limit the strip is returned whole; with a 200 dp limit a taller strip is cut to its lowest 200 dp (rule 55) and never leaves the strip; a strip shorter than the limit is returned whole; the thumb side picks the left or the right edge.
 12. Wave and bubble: the wave offset peaks at the finger, is symmetric, falls to under 1 % at five pitches, and is capped at 56 dp; the bubble stays inside the window and the rail span for the first and the last entry, on both thumb sides, and never overlaps a 48 dp circle around the finger.
 13. Rail layout: pitch is within 14–26 dp for 5 to 40 entries; 33 entries on a 640 dp usable height give the 14 dp minimum and the thinned glyph rule; 12 entries give 26 dp.
 
@@ -205,7 +211,7 @@ Compose tests (JVM, Robolectric):
 Scripted scenario on a phone or emulator (maintainer checks, not automated in this change):
 
 21. Set as home. Touch "C": the list is at C in the first frame; each letter change ticks; lift and the list stays; Back returns to home.
-22. With gesture navigation on, scrub from the top to the bottom of the rail along the thumb edge: no back navigation happens with the home role held. On a build without the home role, a scrub that starts in the lower part of the rail may be taken by the system and ends cleanly, with the list as it was.
+22. With gesture navigation on (the phone is switched to it first, PLAN M3), scrub from the top to the bottom of the rail along the thumb edge: no back navigation happens with the home role held. Check `adb shell dumpsys activity activities` shows the home activity typed as home. On a build without the home role, a scrub that starts in the lower part of the rail may be taken by the system and ends cleanly, with the list as it was.
 23. Swipe a row toward the thumb edge past 72 dp and lift: the row springs back and the Row popup grows out of it. Swipe it 40 dp: it springs back and nothing opens.
 24. Long-press a row: the App sheet opens; lifting does not scroll the list.
 25. Launch an app from the favourites and from the list part of the column: the launch animates from the row, and the column does not move while it runs.

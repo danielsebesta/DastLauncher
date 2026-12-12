@@ -97,6 +97,8 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 
 33. Notification keys, titles, body text, sender names, actions, `PendingIntent`s, `RemoteInput`s, reply drafts, `MediaController` tokens, and album-art bitmaps live strictly in RAM (`StateFlow`s inside `data:notifications` and `data:media`).
 34. None of this data is ever written to Room, DataStore, SharedPreferences, internal/external files, Coil disk caches, or `Log` output.
+35. **No disk cache for any image from a notification.** Large icons, sender avatars (`Person` icons), message images and album art are decoded from the platform's `Icon` or `Bitmap` straight into memory. They are never given to an image loader that has a disk cache. Any loader used for them is built by the one shared factory that sets the disk cache to none and the disk cache policy to disabled (the app-icon loader in `data:icons` already does), and the notification and media code has no other way to make a loader. A test lists the app's cache and files directories after a scripted session with avatars and album art and finds them empty of image files.
+36. **Models do not print their content.** Every type that holds notification content (the notification record, its actions, a message, a person, a media session's metadata and a reply draft) overrides `toString()` to print only its type name and a short non-reversible tag, such as the count of fields or a hash of the key, never a title, text, sender, URI or key. Kotlin's `data class` generates `toString()` from every property unless the class body declares one ([Kotlin data classes](https://kotlinlang.org/docs/data-classes.html)), so the override is required, not optional. The reason is that an object's text form lands in log lines, exception messages, crash reports and test-failure output, all of which leave memory. A unit test for each type asserts that its `toString()` contains none of its sentinel strings.
 
 ## 3. States
 
@@ -173,6 +175,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 13. Media card appears when a test `MediaSession` enters `STATE_PLAYING`, updates on track metadata change, survives swipe-hide locally without pausing playback, stays 15 minutes when `STATE_PAUSED` (or hides immediately if setting is Off), and collapses immediately on `STATE_STOPPED` or session release.
 14. Locking Private Space or pausing the work profile clears all notifications and media sessions for that `UserHandle` from memory within 1 second.
 15. After a scripted session receiving notifications with distinctive sentinel strings and playing media with album art, inspecting the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
+16. `toString()` of every type in rule 36 contains none of its sentinel strings (one unit test each), and no image file exists in the cache or files directory after a session with avatars and album art (rule 35).
 
 ## 9. Out of scope for 1.0
 

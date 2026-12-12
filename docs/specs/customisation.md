@@ -97,6 +97,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 48. Whatever the pair, a scrim sits behind a text region when its contrast against the dimmed wallpaper colour is under 4.5:1 (an adaptive scrim), and a fixed scrim sits there when the wallpaper reports no colours. The scrim is a theme treatment; screens do not set it. Opacity is computed in the theme.
 49. The pair is recomputed when the wallpaper colours change, when the dim changes and when the window is first shown. Reading the colours can block, so it happens off the main thread. Until the first answer arrives, the fixed scrim and light text are used, and the swap, when it comes, is a crossfade (an instant swap under reduced motion).
 50. These roles follow the wallpaper, not the theme. Dark theme with a bright wallpaper keeps dark text on home.
+51. **A global hint cannot vouch for a region.** The platform's wallpaper colours are computed for the whole picture and are at most a primary, a secondary and a tertiary colour, so a wallpaper that is dark overall can have a bright patch behind the favourites, and rules 47–48 would pick light text with no scrim. The wallpaper's pixels cannot be read to check (`getDrawable` throws a `SecurityException` from Android 14 unless the app has all-files access, which the plan rules out). So the text zones, which are the favourites block, the glance header and the notification previews, always keep a **minimum scrim** behind the text even when rule 48 computes none; the glance and favourites zones use a soft edge (a gradient that fades out beyond the text) so that it reads as shading and not as a box. The minimum is a theme token chosen in the M2 audit on worst-case wallpapers (a near-white patch behind favourites under light text, a near-black patch under dark text) and recorded in [design/color.md](../design/color.md); its alpha is computed in the theme and never set by a screen. A text shadow may be added for icons and glyphs, but it is not counted towards the 4.5:1 floor, because contrast is measured against the scrimmed backdrop. "Wallpaper dim" (rule 46) stays the user's own way to darken further.
 
 ### 2.10 Choices made
 
@@ -214,6 +215,7 @@ Checked against developer.android.com on 2026-12-12.
 20. An export contains the section 7 values and no wallpaper, font file, scheme or picked image; an import with an unknown font name falls back to Roboto Flex and lists it.
 21. With TalkBack on, every control in section 4 can be read and changed; with Switch Access, the slider and colour picker can be operated without dragging.
 22. At font scale 2.0 the pane shows "Show sample", the Theme group is a list picker, and nothing is clipped; screenshot tests of Appearance pass in light, dark, black, 200 % font, RTL and Left thumb side.
+23. Screenshot tests with a mostly dark wallpaper that has a near-white patch behind the favourites, and the mirror case, show the text at 4.5:1 or better against the pixels behind it, measured in the test, with the hint reporting "no scrim needed" (rule 51).
 
 ## 9. Out of scope for 1.0
 

@@ -12,8 +12,8 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 
 1. DastLauncher uses **one `AppWidgetHost`** instance (with one fixed host ID) across every surface. There is no 2D cell grid and no multi-page home desktop.
 2. Widgets live in three places:
-   - **Home inline slot** (optional, setting On by default): is the first item of the home column, under the Glance header and above the Media card when present and the Favourites, on compact/medium windows, or inside the supporting pane on expanded windows (`>= 840 dp`). Holds at most **one** widget or **one** widget stack on compact/medium windows so Favourites always stay within lower-screen thumb reach. Leaves a horizontal margin clear of the Rail's touch strip (`niagara.md` §8).
-   - **Widget page** (optional, setting On by default): a dedicated single-column vertical scrolling list of widgets and widget stacks, reached by swiping toward the non-thumb side on Home (or via Home menu `"Widgets"`, or an accessibility action). On expanded windows (`>= 840 dp`), the supporting pane displays Glance and the Widget page list together without needing a swipe, staying wholly on one side of any hinge (`PLAN.md` §4).
+   - **Home inline slot** (optional, setting On by default): is the first item of the home column, under the Glance header and above the Media card when present and the Favourites, on compact/medium windows, or, **post-1.0** (PLAN section 3), inside the supporting pane on expanded windows (`>= 840 dp`); in 1.0 the one-column layout applies at every width. Holds at most **one** widget or **one** widget stack on compact/medium windows so Favourites always stay within lower-screen thumb reach. Leaves a horizontal margin clear of the Rail's touch strip (`niagara.md` §8).
+   - **Widget page** (optional, setting On by default): a dedicated single-column vertical scrolling list of widgets and widget stacks, reached by swiping toward the non-thumb side on Home (or via Home menu `"Widgets"`, or an accessibility action). Post-1.0: on expanded windows (`>= 840 dp`), the supporting pane displays Glance and the Widget page list together without needing a swipe, staying wholly on one side of any hinge (`PLAN.md` §4).
    - **Row popup** (at most **one** widget per app): added via the App sheet's `"Add widget"` action (filtered to that app's providers). Renders in that app's Row popup, the popup that grows out of the row on a row swipe ([app-popup.md](app-popup.md) rule 55), above notifications and shortcuts, capped at 30 % of window height.
 3. Every hosted widget fills the column width (minus standard horizontal padding and, on Home inline, the Rail's touch strip exclusion margin). Height is explicit in dp and user-resizable.
 
@@ -91,6 +91,12 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
 28. **Work profile (and clone profiles):** work widgets are listed in the picker with the system work badge, bound with the work profile's `UserHandle`, and configured via `startAppWidgetConfigureActivityForResult`. While the work profile is **paused** (`UserManager.isQuietModeEnabled`), work widgets stay in place beneath a dimmed `"Work apps paused"` overlay with a `"Turn on"` tap target; touches do not reach the underlying widget. When resumed, views refresh automatically.
 29. **Private Space (Android 15+):** Android does not allow home-screen widgets from Private Space apps, and DastLauncher stores nothing about Private Space. Private Space profiles are excluded from the widget picker, Home, the Widget page, Row popups, and pin requests.
 
+### 2.8 The host view and touches
+
+30. **Own host view.** Hosted widgets are created through `AppWidgetHost.createView` and shown as a DastLauncher subclass of `AppWidgetHostView`. The platform class is a plain `FrameLayout`: it does not intercept touches, so every child of the widget sees them first. The subclass owns three things: (a) it overrides touch interception so that the gesture arbiter ([home-and-rail.md](home-and-rail.md) section 2.5) can claim a touch, for the long-press that opens the widget's edit menu and for the horizontal drag that pages a stack, while a vertical drag on a scrollable child stays with the widget (rule 7); (b) it passes the arbiter's cancel through to the children; (c) it clips itself to the system corner radius (rule 18).
+31. **Touch hand-off.** A touch that starts on a widget is undecided until the touch slop or the long-press time passes, like a row (home-and-rail rule 41). Until then the widget's children get the touch. When the arbiter claims it, the subclass takes the touch from the children, who receive a cancel. A widget that asks its parent not to intercept (a child calls the platform's disallow-intercept request) keeps the touch for as long as it asks, except for the long-press, which the user can always use to reach "Resize", "Reconfigure" and "Remove" (rule 8); that long-press is also offered as the custom accessibility action "Widget options".
+32. **Lifecycle and sizing.** `startListening` runs in `onStart` and `stopListening` in `onStop` of the home activity (rule 22), and not while the settings activity is in front. Size is reported through `updateAppWidgetSize` as in rule 16. The host's own padding is not subtracted again by the app: the platform subtracts the host view's default padding itself, so the sizes passed are the view's full size.
+
 ## 3. States
 
 | State | What shows | Way out |
@@ -135,6 +141,8 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - **Generated previews (API 35+):** `AppWidgetProviderInfo.generatedPreviewCategories` and `AppWidgetManager.getWidgetPreview()` allow live `RemoteViews` previews in the picker. Confirmed.
 - **Rounded corners (API 31+):** `@android:dimen/system_app_widget_background_radius` and `system_app_widget_inner_radius`, enforced with host outline clipping on `AppWidgetHostView`. Confirmed.
 - **Pin requests:** `LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET`, `getPinItemRequest`, `PinItemRequest.REQUEST_TYPE_APPWIDGET`, `getAppWidgetProviderInfo`, `accept(Bundle)` (API 26+). Requires `ROLE_HOME`. Confirmed.
+- **Host view (API 21+, checked 2026-12-12):** "Build a widget host" says the system creates an `AppWidgetHostView` by default and that "the host can create its own subclass". The AOSP class extends `FrameLayout` and has no touch interception of its own and no corner clipping, so both are the host's job. In Compose, the guide on gestures says a parent can see and consume an event in the Initial pass before its child; whether an `AndroidView` still gets a touch a Compose parent consumed in that pass is not stated, which is why rule 30 does the hand-off inside the View hierarchy instead of relying on `pointerInput`. `RequestDisallowInterceptTouchEvent` is the Compose-side analogue of the View call. Confirmed except that last point.
+- **Corner radius (API 31+):** `android.R.dimen.system_app_widget_background_radius` and `system_app_widget_inner_radius` are public (`R.dimen`, API 31); the Android 12 widgets page says the launcher crops the widget's background to the rounded corner and that the radius varies by device and launcher.
 - **Force-stopped widgets (Android 15+):** Android 15 disables/greys out widgets whose provider package is force-stopped until the user reopens the app; DastLauncher lets the system render that disabled state without treating the widget as uninstalled. Confirmed.
 
 ## 7. Data
@@ -160,6 +168,8 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 12. Exporting a backup contains zero `appWidgetId` or `profileSerial` integers; importing it onto a fresh emulator creates `"Set up"` placeholders (or `"App not installed"` when absent), and tapping `"Set up"` binds and configures one widget at a time.
 13. Pausing the work profile overlays work widgets with `"Work apps paused"` and blocks touches to them; Private Space exposes zero providers in the picker and accepts zero widgets.
 14. Switch Access can add, page a stack, resize height via `+` / `-` steppers, reorder on the Widget page, and remove a widget without dragging or swiping.
+15. The host view subclass (rules 30–31): a vertical drag on a scrollable test widget scrolls the widget and not Home; a horizontal drag on a stack pages it; a long-press on a widget opens its edit menu even when the child consumes touches; a system back-gesture cancel reaches the child as a cancel. Tested with a fake child view in Robolectric and once on a device with a real collection widget.
+16. `startListening` is not called while the settings activity is in front (rule 32), checked with a fake host.
 
 ## 9. Out of scope for 1.0
 
@@ -182,3 +192,6 @@ Free-form 2D widget grid; horizontal resizing; custom built-in launcher widgets 
 - [Support generated widget previews (Android Developers)](https://developer.android.com/develop/ui/views/appwidgets/generated-previews)
 - [Provide rounded corners for widgets (Android Developers)](https://developer.android.com/develop/ui/views/appwidgets/styles#rounded-corners)
 - [LauncherApps.PinItemRequest (Android Developers)](https://developer.android.com/reference/android/content/pm/LauncherApps.PinItemRequest)
+- [Android 12 widget improvements (Android Developers)](https://developer.android.com/about/versions/12/features/widgets)
+- [android.R.dimen (Android Developers)](https://developer.android.com/reference/android/R.dimen)
+- [Understand gestures in Compose (Android Developers)](https://developer.android.com/develop/ui/compose/touch-input/pointer-input/understand-gestures)

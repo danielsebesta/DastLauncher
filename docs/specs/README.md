@@ -40,3 +40,8 @@ Use these words the same way in every spec.
 | Profile | A personal, work or private user space, as Android defines it |
 | Home role | Being the device's default home app |
 | Thumb side | The screen edge nearest the user's thumb; right by default, mirrored by one setting |
+
+## Conventions
+
+- **Post-1.0 layouts.** Wherever a spec describes expanded width (840 dp and up), a supporting pane, list-detail settings or hinge avoidance, that behaviour is post-1.0 ([PLAN.md](../PLAN.md) section 3). 1.0 builds the one-column layout at every width. The rules stay in the specs so the layout can be added later; they are not 1.0 acceptance criteria.
+- **Rule numbers are stable.** A new rule goes at the end of its section with the next free number, even when it belongs next to an older rule; say so in the rule.

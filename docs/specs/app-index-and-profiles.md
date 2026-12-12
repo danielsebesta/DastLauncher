@@ -152,6 +152,16 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 60. Cancelling leaves everything as it was. After confirmation, the entry is gone from every surface within 1 s of the removal event (rule 9). When a package has several entries, they all go.
 61. When device policy or a work-profile restriction forbids uninstalling, the system's dialog explains why.
 
+### DastLauncher's own entry
+
+62. DastLauncher's own settings entry is an ordinary entry in the index and appears in the A–Z list under its name, as the escape hatch to settings that rule 13 of the settings spec lists first. Its app sheet offers no "Hide" and no "Rename" (settings spec rule 71); hidden-level import of its own entry is ignored. It opens the settings activity, not home.
+
+### Private Space in memory
+
+63. **Private entries never reach a disk cache or the image loader's memory cache.** A private entry's icon is requested with the loader's memory cache policy disabled and the disk cache policy disabled, so the icon exists only in the index's own private state and the composable that draws it. (The app-icon loader already has no disk cache; the memory policy is the new part.) As a second guard, when the space locks the loader's memory cache entries for the private profile are removed by key, not by clearing the whole cache.
+64. **Eviction on lock.** On `ACTION_PROFILE_UNAVAILABLE` for the private profile, which the platform sends when quiet mode is turned on for it and only to registered receivers, the index drops every private entry, the icon state, the shortcut cache and any open private app sheet within the 1 s of rule 53. The receiver is registered while the process is alive; a process that starts while the space is locked starts without private entries.
+65. **No content in text form.** The private-space model and every private entry override `toString()` to print only a type name and a count. The same applies to the entry's shortcut and badge types. The reason and the test are the same as notifications spec rule 36. Private apps cannot be favourited, put in folders, hidden, renamed, given a custom icon or counted in usage (rule 56): there is no override to store, so nothing can reach the database, the settings store or an export.
+
 ## 3. States
 
 | State | What shows | Way out |
@@ -246,6 +256,8 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 19. Uninstall opens the system dialog: Cancel changes nothing, and confirming removes the entry. A system app offers no Uninstall.
 20. TalkBack reads "Gmail, work, paused" for a paused work app.
 21. The merged manifest contains no `QUERY_ALL_PACKAGES` and no `INTERNET` (build check).
+22. A scripted private-space session (unlock, scroll, launch, lock) leaves the loader's memory cache without a private key within 1 s of the lock broadcast (rules 63–64), the image cache directories empty, and no private label, package name or icon in `toString()` of the private model or of an entry, nor in a failed assertion message that prints them (rule 65).
+23. The own entry (rule 62) is in the list on a fresh install, opens settings, and its app sheet has no Hide and no Rename.
 
 ## 9. Out of scope for 1.0
 

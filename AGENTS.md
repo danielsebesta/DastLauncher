@@ -41,7 +41,7 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 
 1. **Clean room.** Never copy or translate code, assets, strings, colour palettes or identifiers from another launcher. Do not open GPL sources or decompiled apps while writing code. The only exception is permissively licensed code (Apache-2.0, MIT, BSD) recorded in `NOTICE`.
 2. **No network.** The app does not declare the `INTERNET` permission. Do not add it or any library that needs it.
-3. **No user data leaves memory unless the spec says so.** Notification content is never written to disk. Nothing about Private Space apps is persisted or exported.
+3. **No user data leaves memory unless the spec says so.** Notification content is never written to disk, to a cache or to a log. Nothing about Private Space apps is persisted or exported. A model that holds notification, contact or Private Space content overrides `toString()` so it never prints that content.
 4. **Check the docs, not your memory.** Material 3 1.5, Navigation 3 and Room 3 are recent. Look up the current official API before using it, and never invent a version number: versions live only in `gradle/libs.versions.toml`.
 5. **Stable APIs first.** An experimental API needs an `@OptIn` in one place inside `core/designsystem` (or the owning data module), wrapped behind our own function.
 

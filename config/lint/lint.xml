@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <lint>
+  <issue id="PropertyEscape">
+    <ignore path="local.properties" />
+  </issue>
   <!-- Dependency updates come through Renovate pull requests. These checks query remote repositories, so the same
        commit could pass today and fail tomorrow. -->
   <issue id="AndroidGradlePluginVersion" severity="ignore" />

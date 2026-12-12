@@ -18,7 +18,7 @@ Read before you start:
 
 ## Build and test
 
-You need the Android SDK with platform 37.2 (`androidCompileSdk` in `gradle/libs.versions.toml` is the source of truth) and JDK 17 or newer to run Gradle. The code compiles and its tests run on JDK 21, which the Gradle toolchain downloads if it is not installed. Point Gradle at the SDK in `local.properties` in the repository root, which is git-ignored, or set `ANDROID_HOME`:
+You need the Android SDK with platform 37.2 (`androidCompileSdk` in `gradle/libs.versions.toml` is the source of truth) and JDK 17 or newer to run Gradle. The code compiles and its tests run on JDK 21, which the Gradle toolchain downloads if it is not installed. Point Gradle at the SDK in `local.properties` in the repository root, which is git-ignored, or set `ANDROID_HOME`; on Windows, `ANDROID_HOME` is the simplest option:
 
 ```properties
 sdk.dir=/path/to/Android/Sdk

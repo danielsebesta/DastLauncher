@@ -1,0 +1,56 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  semantic-pr-title:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate pull request title
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            refactor
+            perf
+            test
+            docs
+            build
+            ci
+            chore
+            revert
+          scopes: |
+            home
+            rail
+            search
+            apppopup
+            widgets
+            settings
+            onboarding
+            designsystem
+            apps
+            icons
+            notifications
+            media
+            glance
+            backup
+            database
+            plan
+            research
+            deps
+          requireScope: false
+          subjectPattern: '^[a-z](?!.*\.$).{0,71}$'
+          subjectPatternError: 'The subject must be lower case, at most 72 characters, and end without a period: "${subject}"'

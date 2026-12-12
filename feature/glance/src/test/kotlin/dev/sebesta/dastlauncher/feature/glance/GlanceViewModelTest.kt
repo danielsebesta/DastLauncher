@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -31,6 +32,7 @@ internal class GlanceViewModelTest {
     private val clock = FakeGlanceClock(GlanceTimeText(context))
     private val slots = FakeGlanceSlots()
     private val launcher = FakeGlanceLauncher()
+    private val calendarAccess = FakeCalendarAccess()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -38,7 +40,7 @@ internal class GlanceViewModelTest {
         TimeZone.setDefault(zoneAtStart)
     }
 
-    private fun viewModel() = GlanceViewModel(clock, slots, launcher)
+    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess)
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
@@ -178,6 +180,59 @@ internal class GlanceViewModelTest {
         viewModel().onEvent(GlanceEvent.SlotTapped)
 
         assertEquals(emptyList<String>(), launcher.opened)
+    }
+
+    @Test
+    fun tappingTheCalendarPromptAsksTheScreenForThePermission() {
+        slots.slot = GlanceSlot.CalendarPrompt
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.SlotTapped)
+
+        assertTrue(viewModel.uiState.value.calendarPermissionToAsk)
+        assertEquals(emptyList<String>(), launcher.opened)
+    }
+
+    @Test
+    fun denyingTheCalendarPermissionHidesThePrompt() {
+        slots.slot = GlanceSlot.CalendarPrompt
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.SlotTapped)
+
+        viewModel.onEvent(GlanceEvent.CalendarPermissionAnswered(granted = false))
+
+        assertTrue(calendarAccess.dismissed)
+        assertFalse(viewModel.uiState.value.calendarPermissionToAsk)
+    }
+
+    @Test
+    fun grantingTheCalendarPermissionRereadsTheSlot() {
+        slots.slot = GlanceSlot.CalendarPrompt
+        val viewModel = viewModel()
+        calendarAccess.grantedState = true
+        slots.slot = GlanceSlot.CalendarEvent(
+            title = "Dentist",
+            timeText = "in 25 minutes",
+            beginMillis = 1L,
+            endMillis = 2L,
+            eventId = 7L,
+        )
+
+        viewModel.onEvent(GlanceEvent.CalendarPermissionAnswered(granted = true))
+
+        assertFalse(calendarAccess.dismissed)
+        assertEquals(1, calendarAccess.refreshes)
+        assertEquals("Dentist", (viewModel.uiState.value.slot as GlanceSlot.CalendarEvent).title)
+        assertFalse(viewModel.uiState.value.calendarPermissionToAsk)
+    }
+
+    @Test
+    fun resumingRereadsTheCalendarPermission() {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.Resumed)
+
+        assertEquals(1, calendarAccess.refreshes)
     }
 
     @Test

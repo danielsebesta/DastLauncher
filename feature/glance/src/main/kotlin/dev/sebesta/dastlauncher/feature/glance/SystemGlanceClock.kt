@@ -5,8 +5,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.database.ContentObserver
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
+import android.provider.CalendarContract
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -14,8 +18,8 @@ import kotlinx.coroutines.flow.callbackFlow
 import javax.inject.Inject
 
 /**
- * The device's own clock: the wall time, the text [GlanceTimeText] writes for it, and the broadcasts that mean any of
- * the header's three lines may have changed.
+ * The device's own clock: the wall time, the text [GlanceTimeText] writes for it, and the broadcasts and calendar
+ * changes that mean any of the header's three lines may have changed.
  */
 internal class SystemGlanceClock @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -28,7 +32,20 @@ internal class SystemGlanceClock @Inject constructor(
             }
         }
         register(receiver)
-        awaitClose { context.unregisterReceiver(receiver) }
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                trySend(Unit)
+            }
+        }
+        context.contentResolver.registerContentObserver(
+            CalendarContract.Events.CONTENT_URI,
+            true,
+            observer,
+        )
+        awaitClose {
+            context.unregisterReceiver(receiver)
+            context.contentResolver.unregisterContentObserver(observer)
+        }
     }
 
     override fun nowMillis(): Long = System.currentTimeMillis()

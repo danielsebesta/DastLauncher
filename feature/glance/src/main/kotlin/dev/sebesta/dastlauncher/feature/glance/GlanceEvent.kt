@@ -8,6 +8,15 @@ sealed interface GlanceEvent {
     /** Opens the calendar app at today, or the app the user bound to the date. */
     data object DateTapped : GlanceEvent
 
-    /** Opens whatever the adaptive slot shows: the alarm, or Settings > Battery. */
+    /** Opens whatever the adaptive slot shows: the next event, the alarm, or Settings > Battery. */
     data object SlotTapped : GlanceEvent
+
+    /**
+     * The system dialog that tapping the calendar prompt opened has closed. Granting it shows the next event;
+     * denying it hides the prompt.
+     */
+    data class CalendarPermissionAnswered(val granted: Boolean) : GlanceEvent
+
+    /** The header came back to the foreground, so the calendar permission is read again. */
+    data object Resumed : GlanceEvent
 }

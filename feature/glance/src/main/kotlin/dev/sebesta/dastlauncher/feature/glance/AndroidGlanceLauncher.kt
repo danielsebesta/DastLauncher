@@ -26,6 +26,8 @@ internal class AndroidGlanceLauncher @Inject constructor(
 
     override fun openSlot(slot: GlanceSlot) {
         when (slot) {
+            is GlanceSlot.CalendarEvent -> start(intents.event(slot))
+            GlanceSlot.CalendarPrompt -> Unit
             is GlanceSlot.Alarm -> openAlarm()
             is GlanceSlot.Battery -> start(intents.battery())
         }

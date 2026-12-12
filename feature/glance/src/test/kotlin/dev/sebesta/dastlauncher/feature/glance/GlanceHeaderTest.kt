@@ -75,6 +75,33 @@ internal class GlanceHeaderTest {
     }
 
     @Test
+    fun aCalendarEventReadsItsTitleAndTimeAndOpensTheEvent() {
+        show(GlancePreviewData.nextEvent)
+
+        compose.onNodeWithText(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30"))
+            .performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
+        assertEquals(
+            context.getString(R.string.glance_action_open_event),
+            label(context.getString(R.string.glance_slot_calendar_event, "Dentist", "16:30")),
+        )
+    }
+
+    @Test
+    fun aCalendarPromptAsksToShowTheNextEventAndAllowsCalendarAccess() {
+        show(GlancePreviewData.calendarPrompt)
+
+        compose.onNodeWithText(context.getString(R.string.glance_slot_calendar_prompt)).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.SlotTapped), events)
+        assertEquals(
+            context.getString(R.string.glance_action_allow_calendar),
+            label(context.getString(R.string.glance_slot_calendar_prompt)),
+        )
+    }
+
+    @Test
     fun aBatterySlotReadsItsPercentAndOpensTheBatterySettings() {
         show(GlancePreviewData.charging)
 

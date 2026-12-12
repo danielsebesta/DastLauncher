@@ -29,10 +29,32 @@ internal interface GlanceModule {
     @Binds
     fun battery(source: PlatformBatterySource): BatterySource
 
+    @Binds
+    @Singleton
+    fun calendarAccess(access: AndroidCalendarAccess): CalendarAccess
+
+    @Binds
+    fun nextCalendar(source: PlatformNextCalendarSource): NextCalendarSource
+
     companion object {
-        /** The slot's priority order (glance spec 2.3). Calendar events rank first; their rule joins this list. */
+        /**
+         * The slot's priority order (glance spec 2.3): an imminent calendar event, the alarm, the battery, a later
+         * calendar event, and last the prompt that asks for `READ_CALENDAR`.
+         */
         @Provides
-        fun slotRules(alarm: NextAlarmSlotRule, battery: BatterySlotRule): List<GlanceSlotRule> =
-            listOf(alarm, battery)
+        fun slotRules(
+            source: NextCalendarSource,
+            access: CalendarAccess,
+            text: CalendarEventText,
+            alarm: NextAlarmSlotRule,
+            battery: BatterySlotRule,
+            prompt: CalendarPromptSlotRule,
+        ): List<GlanceSlotRule> = listOf(
+            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Imminent),
+            alarm,
+            battery,
+            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Later),
+            prompt,
+        )
     }
 }

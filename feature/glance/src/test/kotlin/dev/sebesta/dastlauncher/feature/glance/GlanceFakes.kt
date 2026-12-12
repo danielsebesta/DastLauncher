@@ -47,3 +47,31 @@ internal class FakeNextAlarmSource(var trigger: Long? = null) : NextAlarmSource 
 internal class FakeBatterySource(var snapshot: BatterySnapshot? = null) : BatterySource {
     override fun snapshot(): BatterySnapshot? = snapshot
 }
+
+/** The calendar events the rule reads, set by the test; [queries] records each window it was asked for. */
+internal class FakeNextCalendarSource(var events: List<CalendarEventSnapshot> = emptyList()) : NextCalendarSource {
+    val queries = mutableListOf<Pair<Long, Long>>()
+
+    override fun upcoming(fromMillis: Long, untilMillis: Long): List<CalendarEventSnapshot> {
+        queries += fromMillis to untilMillis
+        return events
+    }
+}
+
+/** The calendar permission, set by the test; [refreshes] counts how often the header read it again. */
+internal class FakeCalendarAccess(var grantedState: Boolean = false) : CalendarAccess {
+    var refreshes: Int = 0
+    var dismissed: Boolean = false
+
+    override val granted: Boolean get() = grantedState
+
+    override val promptVisible: Boolean get() = !grantedState && !dismissed
+
+    override fun refresh() {
+        refreshes += 1
+    }
+
+    override fun dismissPrompt() {
+        dismissed = true
+    }
+}

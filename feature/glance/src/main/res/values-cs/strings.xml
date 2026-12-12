@@ -4,9 +4,22 @@
   <string name="glance_action_open_calendar">Otevřít kalendář</string>
   <string name="glance_action_open_alarm">Otevřít budík</string>
   <string name="glance_action_open_battery">Otevřít nastavení baterie</string>
+  <string name="glance_action_open_event">Otevřít událost</string>
+  <string name="glance_action_allow_calendar">Povolit přístup ke kalendáři</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
   <string name="glance_slot_charging">Nabíjí se · %1$d%%</string>
   <string name="glance_slot_low_battery">Slabá baterie · %1$d%%</string>
   <string name="glance_slot_battery_saver">Spořič baterie · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Zobrazit další událost</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">začíná právě teď</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">za %1$d minutu</item>
+    <item quantity="few">za %1$d minuty</item>
+    <item quantity="many">za %1$d minut</item>
+    <item quantity="other">za %1$d minut</item>
+  </plurals>
 </resources>

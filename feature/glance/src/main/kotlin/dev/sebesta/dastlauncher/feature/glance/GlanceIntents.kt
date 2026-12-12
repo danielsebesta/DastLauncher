@@ -13,14 +13,20 @@ import javax.inject.Inject
 internal class GlanceIntents @Inject constructor(
     private val preferences: GlancePreferences,
 ) {
-    /** The clock, at its alarms or in the clock app the device has. */
-    fun clock(): List<Intent> = candidates(bound(preferences.clockTapTarget), alarms(), timers())
+    /** The clock, at its alarms or in the clock app the device has. A clock app that does not answer the alarms
+     * screen usually still answers the timers one. */
+    fun clock(): List<Intent> =
+        candidates(bound(preferences.clockTapTarget), alarms(), Intent(AlarmClock.ACTION_SHOW_TIMERS))
 
     /** The calendar, on today's day when the provider accepts it. */
     fun calendar(nowMillis: Long): List<Intent> =
         candidates(bound(preferences.dateTapTarget), atToday(nowMillis), calendarApp())
 
     fun alarm(): List<Intent> = listOf(alarms())
+
+    /** One calendar occurrence, at its own time, in the calendar app that owns the event. */
+    fun event(event: GlanceSlot.CalendarEvent): List<Intent> =
+        candidates(eventIntent(event), calendarApp())
 
     fun battery(): List<Intent> = listOf(Intent(Intent.ACTION_POWER_USAGE_SUMMARY))
 
@@ -35,8 +41,14 @@ internal class GlanceIntents @Inject constructor(
 
     private fun alarms() = Intent(AlarmClock.ACTION_SHOW_ALARMS)
 
-    /** A clock app that does not answer the alarms screen usually still answers this one. */
-    private fun timers() = Intent(AlarmClock.ACTION_SHOW_TIMERS)
+    /** The event's own URI with its occurrence's times, which is how the calendar app opens that occurrence. */
+    private fun eventIntent(event: GlanceSlot.CalendarEvent): Intent {
+        val uri = CalendarContract.Events.CONTENT_URI.buildUpon().appendPath(event.eventId.toString()).build()
+        return Intent(Intent.ACTION_VIEW, uri)
+            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, event.beginMillis)
+            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, event.endMillis)
+            .putExtra(CalendarContract.EXTRA_EVENT_ID, event.eventId)
+    }
 
     /** The calendar provider's time URI opens the calendar on that day, not merely at its front screen. */
     private fun atToday(millis: Long): Intent = Intent(

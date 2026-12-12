@@ -10,6 +10,18 @@ internal object GlancePreviewData {
 
     val alarm = idle.copy(slot = GlanceSlot.Alarm(time = "07:00"))
 
+    val nextEvent = idle.copy(
+        slot = GlanceSlot.CalendarEvent(
+            title = "Dentist",
+            timeText = "16:30",
+            beginMillis = 0L,
+            endMillis = 0L,
+            eventId = 0L,
+        ),
+    )
+
+    val calendarPrompt = idle.copy(slot = GlanceSlot.CalendarPrompt)
+
     val charging = idle.copy(slot = GlanceSlot.Battery(percent = 68, kind = GlanceSlot.Battery.Kind.Charging))
 
     val lowBattery = idle.copy(slot = GlanceSlot.Battery(percent = 15, kind = GlanceSlot.Battery.Kind.Low))

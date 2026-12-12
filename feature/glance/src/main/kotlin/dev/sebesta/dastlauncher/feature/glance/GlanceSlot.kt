@@ -3,13 +3,37 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.compose.runtime.Immutable
 
 /**
- * The one contextual item the header shows below the date (glance spec 2.3).
- *
- * Calendar events rank above both of these, but they need `READ_CALENDAR` and are not part of the first cut; they
- * join as another rule in `GlanceModule`'s list.
+ * The one contextual item the header shows below the date (glance spec 2.3). An imminent calendar event ranks
+ * first, then the alarm and the battery, then a later calendar event, and last the prompt that asks for the
+ * calendar permission.
  */
 @Immutable
 sealed interface GlanceSlot {
+    /**
+     * The next timed calendar event, with its start already written the way the header shows it.
+     *
+     * @property beginMillis when this occurrence starts, for opening it.
+     * @property endMillis when this occurrence ends, for opening it.
+     * @property eventId the event the occurrence belongs to, for opening it.
+     */
+    @Immutable
+    data class CalendarEvent(
+        val title: String,
+        val timeText: String,
+        val beginMillis: Long,
+        val endMillis: Long,
+        val eventId: Long,
+    ) : GlanceSlot {
+        /** An event title is the user's content, so only its length is printed, never the title itself. */
+        override fun toString(): String =
+            "CalendarEvent(titleChars=${title.length}, timeText=$timeText, beginMillis=$beginMillis, " +
+                "endMillis=$endMillis, eventId=$eventId)"
+    }
+
+    /** The prompt that asks for `READ_CALENDAR`, shown while the permission is missing and not dismissed. */
+    @Immutable
+    data object CalendarPrompt : GlanceSlot
+
     /** The next alarm, already written the way the device writes a time. */
     @Immutable
     data class Alarm(val time: String) : GlanceSlot

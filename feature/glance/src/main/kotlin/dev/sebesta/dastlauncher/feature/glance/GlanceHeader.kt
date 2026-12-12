@@ -144,6 +144,10 @@ private fun SlotItem(slot: GlanceSlot, onClick: () -> Unit, modifier: Modifier =
 
 @Composable
 private fun slotText(slot: GlanceSlot): String = when (slot) {
+    is GlanceSlot.CalendarEvent -> stringResource(R.string.glance_slot_calendar_event, slot.title, slot.timeText)
+
+    GlanceSlot.CalendarPrompt -> stringResource(R.string.glance_slot_calendar_prompt)
+
     is GlanceSlot.Alarm -> stringResource(R.string.glance_slot_alarm, slot.time)
 
     is GlanceSlot.Battery -> when (slot.kind) {
@@ -155,11 +159,15 @@ private fun slotText(slot: GlanceSlot): String = when (slot) {
 
 @Composable
 private fun slotActionLabel(slot: GlanceSlot): String = when (slot) {
+    is GlanceSlot.CalendarEvent -> stringResource(R.string.glance_action_open_event)
+    GlanceSlot.CalendarPrompt -> stringResource(R.string.glance_action_allow_calendar)
     is GlanceSlot.Alarm -> stringResource(R.string.glance_action_open_alarm)
     is GlanceSlot.Battery -> stringResource(R.string.glance_action_open_battery)
 }
 
 private fun slotIcon(slot: GlanceSlot): Int = when (slot) {
+    is GlanceSlot.CalendarEvent -> R.drawable.glance_ic_calendar
+    GlanceSlot.CalendarPrompt -> R.drawable.glance_ic_calendar
     is GlanceSlot.Alarm -> R.drawable.glance_ic_alarm
     is GlanceSlot.Battery -> R.drawable.glance_ic_battery
 }

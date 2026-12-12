@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+  <!-- Asked for only when the user taps the header's "Show next event" prompt, never at startup. -->
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+
   <!-- The header's tap targets start other apps; these queries let the system tell us whether one exists. No
        permission, and nothing here is read from another app. -->
   <queries>

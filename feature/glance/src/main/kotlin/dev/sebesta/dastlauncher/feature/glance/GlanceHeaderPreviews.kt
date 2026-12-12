@@ -35,6 +35,26 @@ private fun GlanceHeaderWithoutSlotPreview() {
     }
 }
 
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderWithNextEventPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.nextEvent, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderWithCalendarPromptPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(
+            state = GlancePreviewData.calendarPrompt,
+            onEvent = {},
+            modifier = Modifier.padding(Spacing.Large),
+        )
+    }
+}
+
 @Preview
 @Composable
 private fun GlanceHeaderOnABusyWallpaperPreview() {

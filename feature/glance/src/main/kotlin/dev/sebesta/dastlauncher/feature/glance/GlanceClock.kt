@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
  * The wall clock behind the header, and how it reads.
  *
  * [changes] emits whenever any of the three lines can differ: every minute, on a time, date, time-zone or locale
- * change, on a new next alarm, and on a battery change.
+ * change, on a new next alarm, on a battery change, and on a calendar change.
  *
  * The text methods format on every call, in the user's locale and in the device's 12- or 24-hour format, so a format
  * change needs no restart.

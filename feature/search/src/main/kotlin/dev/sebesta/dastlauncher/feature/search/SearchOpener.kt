@@ -1,0 +1,82 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.search.EntryResult
+import dev.sebesta.dastlauncher.data.search.SearchResult
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
+import dev.sebesta.dastlauncher.data.search.ToolResult
+import dev.sebesta.dastlauncher.data.search.TypedValueResult
+import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.apps.searchableApps
+import dev.sebesta.dastlauncher.data.search.apps.usageKey
+import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
+import dev.sebesta.dastlauncher.data.usage.UsageKey
+import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
+import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
+import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
+import dev.sebesta.dastlauncher.feature.search.model.ActionChip
+import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import javax.inject.Inject
+
+/**
+ * Opens what a result row, a chip or the best match stands for: an app in its own profile, a contact in the contacts
+ * app, a shortcut, the browser or the dialler. Search only decides what to do with the [SearchOutcome], so a tap and
+ * Enter behave alike.
+ */
+internal class SearchOpener @Inject constructor(
+    private val appIndex: AppIndexRepository,
+    private val appLauncher: AppLauncher,
+    private val contactOpener: ContactOpener,
+    private val shortcutLauncher: ShortcutLauncher,
+    private val copier: ResultCopier,
+    private val chipRunner: ChipRunner,
+) {
+    fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
+        is EntryResult -> openEntry(result)
+        is ToolResult.Calculation -> copy((result.result as? CalculatorResult.Value)?.text)
+        is ToolResult.Conversion -> copy(result.result.lines.firstOrNull()?.number)
+        is TypedValueResult -> run(ActionChip.Typed(result.value.actions.first(), result.value))
+        is WebResult -> run(ActionChip.Web(result.engine.id, result.engine.name, text, result.url))
+    }
+
+    /** An app opens through its index entry, which carries the right profile; the row's label is for the message. */
+    fun openApp(id: AppEntryId?, label: String): SearchOutcome {
+        val app = appIndex.index.value.searchableApps().firstOrNull { it.id == id }
+        if (app == null || !appLauncher.launch(app.id)) {
+            if (id != null) appIndex.recheckPackage(id.packageName, id.profileSerial)
+            return SearchOutcome.Kept(SearchMessage.AppUnavailable(label))
+        }
+        appIndex.markLaunched(app.id)
+        return SearchOutcome.Opened(app.usageKey())
+    }
+
+    fun openContact(lookupUri: String, usageKey: UsageKey?): SearchOutcome =
+        if (contactOpener.open(lookupUri)) SearchOutcome.Opened(usageKey) else nothingCanOpen()
+
+    fun openShortcut(shortcutId: String, usageKey: UsageKey?): SearchOutcome =
+        if (shortcutLauncher.start(shortcutId)) SearchOutcome.Opened(usageKey) else nothingCanOpen()
+
+    fun run(chip: ActionChip): SearchOutcome =
+        if (chipRunner.run(chip)) SearchOutcome.Opened() else nothingCanOpen()
+
+    /** Copying keeps search open; Android 13 and later show their own confirmation (rule 54). */
+    fun copy(text: String?): SearchOutcome =
+        if (text != null && copier.copy(text)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
+
+    private fun openEntry(result: EntryResult): SearchOutcome = when (result.source) {
+        SearchSource.Apps -> openApp(appIndex.index.value.appIdOf(result), result.entry.title)
+
+        SearchSource.Contacts -> openContact(result.id, result.entry.usageKey)
+
+        SearchSource.Shortcuts -> openShortcut(result.id, result.entry.usageKey)
+
+        SearchSource.Tools, SearchSource.Settings, SearchSource.Calendar, SearchSource.Files,
+        SearchSource.TypedValues, SearchSource.Web,
+        -> SearchOutcome.Kept(null)
+    }
+
+    private fun nothingCanOpen() = SearchOutcome.Kept(SearchMessage.NothingCanOpen)
+}

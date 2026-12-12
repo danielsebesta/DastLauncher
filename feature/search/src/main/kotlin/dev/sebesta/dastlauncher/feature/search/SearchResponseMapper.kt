@@ -62,10 +62,34 @@ internal class SearchResponseMapper(private val index: AppIndex) {
     }
 
     private fun rowOf(result: SearchResult): SearchRow? = when (result) {
-        is EntryResult -> appsBySearchId[result.id]?.toRow()
+        is EntryResult -> rowOfEntry(result)
         is ToolResult.Calculation -> SearchRow.Calculation(result.result)
         is ToolResult.Conversion -> SearchRow.Conversion(result.result.lines)
         is TypedValueResult, is WebResult -> null
+    }
+
+    /** An app row needs its index entry, for the profile it opens in; a contact and a shortcut carry all they need. */
+    private fun rowOfEntry(result: EntryResult): SearchRow? = when (result.source) {
+        SearchSource.Apps -> appsBySearchId[result.id]?.toRow()
+
+        SearchSource.Contacts -> SearchRow.Contact(
+            lookupUri = result.id,
+            name = result.entry.title,
+            number = result.entry.subtitle,
+            usageKey = result.entry.usageKey,
+        )
+
+        SearchSource.Shortcuts -> SearchRow.Shortcut(
+            shortcutId = result.id,
+            label = result.entry.title,
+            appLabel = result.entry.subtitle.orEmpty(),
+            usageKey = result.entry.usageKey,
+        )
+
+        // Device settings, calendar and files have no provider yet.
+        SearchSource.Settings, SearchSource.Calendar, SearchSource.Files,
+        SearchSource.Tools, SearchSource.TypedValues, SearchSource.Web,
+        -> null
     }
 
     private fun chipsOf(response: SearchResponse): List<ActionChip> = response.chips.flatMap { result ->
@@ -89,7 +113,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
 
     /** The key of the row or chip that Enter opens; null for an answer that has nothing to open, such as `5/0`. */
     private fun keyOf(result: SearchResult, chips: List<ActionChip>): String? = when (result) {
-        is EntryResult -> appsBySearchId[result.id]?.toRow()?.key
+        is EntryResult -> rowOfEntry(result)?.key
 
         is ToolResult.Calculation ->
             SearchRow.CALCULATOR_KEY.takeIf { result.result is CalculatorResult.Value }

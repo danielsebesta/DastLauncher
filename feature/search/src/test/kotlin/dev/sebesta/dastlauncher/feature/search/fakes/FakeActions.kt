@@ -3,7 +3,9 @@ package dev.sebesta.dastlauncher.feature.search.fakes
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
+import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
@@ -22,6 +24,24 @@ internal class FakeAppLauncher(var succeeds: Boolean = true) : AppLauncher {
 
     override fun openAppInfo(id: AppEntryId, sourceBounds: SourceBounds?): Boolean =
         error("Search never opens app info")
+}
+
+internal class FakeContactOpener(var succeeds: Boolean = true) : ContactOpener {
+    val opened = mutableListOf<String>()
+
+    override fun open(lookupUri: String): Boolean {
+        opened += lookupUri
+        return succeeds
+    }
+}
+
+internal class FakeShortcutLauncher(var succeeds: Boolean = true) : ShortcutLauncher {
+    val started = mutableListOf<String>()
+
+    override fun start(id: String): Boolean {
+        started += id
+        return succeeds
+    }
 }
 
 internal class FakeResultCopier(var needsMessage: Boolean = false) : ResultCopier {
@@ -46,6 +66,8 @@ internal class FakeBannerSource : SearchBannerSource {
     override val banners = MutableStateFlow<List<SearchBanner>>(emptyList())
     val confirmed = mutableListOf<SearchBanner>()
     val dismissed = mutableListOf<SearchBanner>()
+    var refreshed = 0
+        private set
 
     override fun confirm(banner: SearchBanner) {
         confirmed += banner
@@ -53,5 +75,9 @@ internal class FakeBannerSource : SearchBannerSource {
 
     override suspend fun dismiss(banner: SearchBanner) {
         dismissed += banner
+    }
+
+    override fun refresh() {
+        refreshed++
     }
 }

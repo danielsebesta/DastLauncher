@@ -49,7 +49,8 @@ private fun AppEntry.toSearchEntry() = SearchEntry(
     },
 )
 
-private fun ModelProfileKind.toUsageKind(): UsageProfileKind = when (this) {
+/** Shortcut rows count in the same profiles, so they read this mapping too. */
+internal fun ModelProfileKind.toUsageKind(): UsageProfileKind = when (this) {
     ModelProfileKind.Personal -> UsageProfileKind.Personal
     ModelProfileKind.Work, ModelProfileKind.Clone -> UsageProfileKind.Work
     ModelProfileKind.Private -> UsageProfileKind.Private

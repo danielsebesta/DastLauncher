@@ -117,6 +117,39 @@ internal object SearchPreviewData {
         filters = listOf(SearchSource.Apps),
     )
 
+    val contactsAndShortcuts = SearchUiState(
+        text = "pet",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(SearchSource.Apps, listOf(app("Petrol"))),
+                SearchBlock.Rows(
+                    SearchSource.Contacts,
+                    listOf(
+                        SearchRow.Contact(
+                            "content://com.android.contacts/contacts/lookup/petr/1",
+                            "Petr Novák",
+                            "777 123 456",
+                            null,
+                        ),
+                        SearchRow.Contact(
+                            "content://com.android.contacts/contacts/lookup/petra/2",
+                            "Petra Nováková",
+                            null,
+                            null,
+                        ),
+                    ),
+                ),
+                SearchBlock.Rows(
+                    SearchSource.Shortcuts,
+                    listOf(SearchRow.Shortcut("0|com.example.mail|compose", "Compose", "Mail", null)),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = app("Petrol").key,
+        filters = listOf(SearchSource.Apps, SearchSource.Contacts, SearchSource.Shortcuts),
+    )
+
     val loadingApps = SearchUiState(
         text = "ma",
         body = SearchBody.Results(emptyList(), appsLoading = true),

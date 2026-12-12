@@ -101,6 +101,12 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
     when (val row = item.row) {
         is SearchRow.App -> AppResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.AppClicked(row)) })
 
+        is SearchRow.Contact ->
+            ContactResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.ContactClicked(row)) })
+
+        is SearchRow.Shortcut ->
+            ShortcutResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.ShortcutClicked(row)) })
+
         is SearchRow.Calculation ->
             CalculationResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
 

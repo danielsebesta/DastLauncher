@@ -1,22 +1,35 @@
 package dev.sebesta.dastlauncher.data.search
 
+import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
+import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
+import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
+import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactsPermission
+import dev.sebesta.dastlauncher.data.search.contacts.ContactSource
 import dev.sebesta.dastlauncher.data.search.normalize.IcuLatinTransliterator
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
+import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
+import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
+import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
+import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
+import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.tools.Calculator
 import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.map
 import java.util.Locale
 import javax.inject.Singleton
@@ -28,7 +41,25 @@ internal interface SearchModule {
     @Multibinds
     fun providers(): Set<SearchProvider>
 
+    @Binds
+    fun contactsPermission(permission: AndroidContactsPermission): ContactsPermission
+
+    @Binds
+    fun contactSource(source: AndroidContactSource): ContactSource
+
+    @Binds
+    fun shortcutSource(source: AndroidShortcutSource): ShortcutSource
+
+    @Binds
+    fun shortcutLauncher(launcher: LauncherAppsShortcutLauncher): ShortcutLauncher
+
     companion object {
+        @Provides
+        @Singleton
+        @SearchScope
+        fun searchScope(@IoDispatcher dispatcher: CoroutineDispatcher): CoroutineScope =
+            CoroutineScope(SupervisorJob() + dispatcher)
+
         @Provides
         @Singleton
         fun textNormalizer(): TextNormalizer = TextNormalizer(IcuLatinTransliterator.createOrNull())
@@ -44,6 +75,24 @@ internal interface SearchModule {
         @IntoSet
         fun appsProvider(index: AppIndexRepository, factory: EntryProviderFactory): SearchProvider =
             factory.create(SearchSource.Apps, index.index.map { it.toSearchEntries() })
+
+        @Provides
+        @IntoSet
+        fun contactsProvider(
+            permission: ContactsPermission,
+            contacts: ContactSource,
+            factory: EntryProviderFactory,
+            @SearchScope scope: CoroutineScope,
+        ): SearchProvider = ContactsProvider(permission, contacts, factory, scope)
+
+        @Provides
+        @IntoSet
+        fun shortcutsProvider(
+            index: AppIndexRepository,
+            shortcuts: ShortcutSource,
+            factory: EntryProviderFactory,
+            @SearchScope scope: CoroutineScope,
+        ): SearchProvider = ShortcutsProvider(index.index, shortcuts, factory, scope)
 
         @Provides
         @IntoSet

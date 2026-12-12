@@ -25,6 +25,8 @@ import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
+import dev.sebesta.dastlauncher.data.usage.UsageKey
+import dev.sebesta.dastlauncher.data.usage.UsageKind
 
 internal const val WORK_SERIAL = 10L
 
@@ -46,6 +48,30 @@ internal fun indexOf(vararg apps: AppEntry) = AppIndex(
 internal fun appResult(app: AppEntry, tier: MatchTier = MatchTier.Prefix) = EntryResult(
     SearchEntry(SearchSource.Apps, app.id.toSearchId(), app.label),
     FieldMatch(tier, FieldRole.Shown, 0, 0, 0, emptyList()),
+    usageLevel = 0,
+)
+
+internal fun contactResult(name: String, number: String? = null, key: String = "petr") = EntryResult(
+    SearchEntry(
+        source = SearchSource.Contacts,
+        id = "content://com.android.contacts/contacts/lookup/$key/1",
+        title = name,
+        subtitle = number,
+        usageKey = UsageKey(UsageKind.Contact, key),
+    ),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    usageLevel = 0,
+)
+
+internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com.example.mail|compose") = EntryResult(
+    SearchEntry(
+        source = SearchSource.Shortcuts,
+        id = id,
+        title = label,
+        subtitle = appLabel,
+        usageKey = UsageKey(UsageKind.Shortcut, id),
+    ),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
     usageLevel = 0,
 )
 

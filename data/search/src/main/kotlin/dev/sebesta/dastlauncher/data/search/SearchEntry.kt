@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.data.usage.UsageKey
  *
  * @property id unique within [source]; the last tie-break of a ranking, so the order is the same on every run
  * @property title the shown name; field 0 of a match
+ * @property subtitle a second line for the row, such as a contact's main number or a shortcut's app; never matched
  * @property fields further texts that find the item (original name, other name order, package name, synonyms)
  * @property usageKey where the item's openings are counted, or null when they are not
  * @property boosted a favourite app or a starred contact, never below usage level 1
@@ -18,6 +19,7 @@ class SearchEntry(
     val source: SearchSource,
     val id: String,
     val title: String,
+    val subtitle: String? = null,
     val fields: List<SearchField> = emptyList(),
     val usageKey: UsageKey? = null,
     val profile: ProfileKind = ProfileKind.Personal,

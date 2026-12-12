@@ -16,4 +16,7 @@ internal interface SearchBannerSource {
 
     /** "Turn off": the source stops being searched and its card does not return (acceptance 12). */
     suspend fun dismiss(banner: SearchBanner)
+
+    /** Reads the sources' state again: after the system's answer, and whenever the screen comes back to the front. */
+    fun refresh()
 }

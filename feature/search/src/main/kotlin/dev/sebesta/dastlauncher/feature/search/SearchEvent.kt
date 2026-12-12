@@ -17,12 +17,11 @@ internal sealed interface SearchEvent {
     /** The screen has closed; search forgets the request. */
     data object CloseHandled : SearchEvent
 
-    data class AppClicked(val app: SearchRow.App) : SearchEvent
+    /** The system dialog that a card's Allow opened has closed, so search reads the permission again (section 3). */
+    data object PermissionAnswered : SearchEvent
 
-    /** A calculator or converter row was tapped; [text] is what it copies. */
-    data class ResultCopied(val text: String) : SearchEvent
-
-    data class ChipClicked(val chip: ActionChip) : SearchEvent
+    /** The screen is in front again, after the device settings may have changed a permission (rule 68). */
+    data object Resumed : SearchEvent
 
     /** [source] is null for "All". */
     data class FilterSelected(val source: SearchSource?) : SearchEvent
@@ -32,4 +31,18 @@ internal sealed interface SearchEvent {
     data class BannerDismissed(val banner: SearchBanner) : SearchEvent
 
     data object MessageShown : SearchEvent
+
+    data class AppClicked(val app: SearchRow.App) : Acted
+
+    data class ContactClicked(val contact: SearchRow.Contact) : Acted
+
+    data class ShortcutClicked(val shortcut: SearchRow.Shortcut) : Acted
+
+    data class ChipClicked(val chip: ActionChip) : Acted
+
+    /** A calculator or converter row was tapped; [text] is what it copies. */
+    data class ResultCopied(val text: String) : Acted
+
+    /** Something in the results was tapped: a row or a chip, which opens what it stands for (rule 31). */
+    sealed interface Acted : SearchEvent
 }

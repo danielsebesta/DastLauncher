@@ -20,7 +20,7 @@ class MatchTierTest {
         source: SearchSource = SearchSource.Apps,
         fields: List<SearchField> = emptyList(),
     ): FieldMatch? {
-        val entry = IndexedEntry(SearchEntry(source, name, name, fields), withTransliteration)
+        val entry = IndexedEntry(SearchEntry(source, name, name, fields = fields), withTransliteration)
         return EntryMatcher.match(SearchQuery(text, withTransliteration).name, entry)
     }
 

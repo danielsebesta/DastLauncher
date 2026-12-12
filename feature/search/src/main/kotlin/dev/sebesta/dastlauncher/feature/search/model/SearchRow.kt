@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.usage.UsageKey
 
 /** One row of a block, as the screen draws it. [key] is stable across runs, for the list and for the best match. */
 @Immutable
@@ -19,6 +20,26 @@ internal sealed interface SearchRow {
         val availability: Availability,
     ) : SearchRow {
         override val key: String get() = "app:${appId.profileSerial}/${appId.packageName}/${appId.activityName}"
+    }
+
+    /** A contact found by name. [lookupUri] is what the contacts app opens; [usageKey] counts the opening. */
+    data class Contact(
+        val lookupUri: String,
+        val name: String,
+        val number: String?,
+        val usageKey: UsageKey?,
+    ) : SearchRow {
+        override val key: String get() = "contact:$lookupUri"
+    }
+
+    /** A shortcut of another app. [shortcutId] is the id the search provider gave, which starts the shortcut. */
+    data class Shortcut(
+        val shortcutId: String,
+        val label: String,
+        val appLabel: String,
+        val usageKey: UsageKey?,
+    ) : SearchRow {
+        override val key: String get() = "shortcut:$shortcutId"
     }
 
     data class Calculation(val result: CalculatorResult) : SearchRow {

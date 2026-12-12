@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.ContactsPermission
 import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.apps.usageKey
@@ -11,22 +12,28 @@ import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
+import dev.sebesta.dastlauncher.data.usage.UsageKey
+import dev.sebesta.dastlauncher.data.usage.UsageKind
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
 import dev.sebesta.dastlauncher.feature.search.fakes.app
 import dev.sebesta.dastlauncher.feature.search.fakes.appResult
 import dev.sebesta.dastlauncher.feature.search.fakes.calculation
+import dev.sebesta.dastlauncher.feature.search.fakes.contactResult
 import dev.sebesta.dastlauncher.feature.search.fakes.conversion
 import dev.sebesta.dastlauncher.feature.search.fakes.duckDuckGo
 import dev.sebesta.dastlauncher.feature.search.fakes.failedCalculation
 import dev.sebesta.dastlauncher.feature.search.fakes.indexOf
 import dev.sebesta.dastlauncher.feature.search.fakes.response
+import dev.sebesta.dastlauncher.feature.search.fakes.shortcutResult
 import dev.sebesta.dastlauncher.feature.search.fakes.typedValue
 import dev.sebesta.dastlauncher.feature.search.fakes.webResult
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
@@ -57,12 +64,15 @@ class SearchViewModelTest {
     private val index = FakeAppIndexRepository(indexOf(maps, workMail))
     private val usage = RecordingUsageStore()
     private val launcher = FakeAppLauncher()
+    private val contactOpener = FakeContactOpener()
+    private val shortcutLauncher = FakeShortcutLauncher()
     private val copier = FakeResultCopier()
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
 
     private fun TestScope.viewModel(): SearchViewModel {
-        val viewModel = SearchViewModel(engine, index, usage, launcher, copier, chips, banners)
+        val opener = SearchOpener(index, launcher, contactOpener, shortcutLauncher, copier, chips)
+        val viewModel = SearchViewModel(engine, index, usage, opener, banners)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }
@@ -75,6 +85,11 @@ class SearchViewModelTest {
 
     private fun SearchViewModel.appRows(): List<SearchRow> =
         (state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>().single().rows
+
+    private fun SearchViewModel.rowsOf(source: SearchSource): List<SearchRow> =
+        (state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>()
+            .first { it.source == source }
+            .rows
 
     private suspend fun answer(
         text: String,
@@ -363,6 +378,103 @@ class SearchViewModelTest {
         engine.run("ma").emit(response("ma"))
 
         assertEquals(SearchBody.Results(emptyList(), appsLoading = true), viewModel.state.body)
+    }
+
+    @Test
+    fun `a contact row opens the contact, records the opening and closes search`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("petr")
+        val hit = contactResult("Petr Novák", "777 123 456")
+        answer("petr", SearchSource.Contacts, hit, best = hit)
+
+        val row = viewModel.rowsOf(SearchSource.Contacts).single() as SearchRow.Contact
+        assertEquals("777 123 456", row.number)
+        viewModel.onEvent(SearchEvent.ContactClicked(row))
+
+        assertEquals(listOf("content://com.android.contacts/contacts/lookup/petr/1"), contactOpener.opened)
+        assertEquals(listOf(UsageKey(UsageKind.Contact, "petr")), usage.opened)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `Enter on a contact opens it when no app matches`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("petr")
+        val hit = contactResult("Petr Novák")
+        answer("petr", SearchSource.Contacts, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(1, contactOpener.opened.size)
+        assertTrue(launcher.started.isEmpty())
+    }
+
+    @Test
+    fun `a contact that no app can open keeps search open with a message`() = runTest {
+        contactOpener.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("petr")
+        val hit = contactResult("Petr Novák")
+        answer("petr", SearchSource.Contacts, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(usage.opened.isEmpty())
+    }
+
+    @Test
+    fun `a shortcut row starts the shortcut and records it under its own kind`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("comp")
+        val hit = shortcutResult("Compose", "Mail")
+        answer("comp", SearchSource.Shortcuts, hit, best = hit)
+
+        val row = viewModel.rowsOf(SearchSource.Shortcuts).single() as SearchRow.Shortcut
+        assertEquals("Mail", row.appLabel)
+        viewModel.onEvent(SearchEvent.ShortcutClicked(row))
+
+        assertEquals(listOf("0|com.example.mail|compose"), shortcutLauncher.started)
+        assertEquals(listOf(UsageKey(UsageKind.Shortcut, "0|com.example.mail|compose")), usage.opened)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `a shortcut that no longer starts keeps search open with a message`() = runTest {
+        shortcutLauncher.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("comp")
+        val hit = shortcutResult("Compose", "Mail")
+        answer("comp", SearchSource.Shortcuts, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(usage.opened.isEmpty())
+    }
+
+    @Test
+    fun `a card's Allow asks the screen for the permission its source needs`() = runTest {
+        banners.banners.value = listOf(SearchBanner.Contacts)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.BannerConfirmed(SearchBanner.Contacts))
+        assertEquals(ContactsPermission.PERMISSION, viewModel.state.permissionToAsk)
+
+        viewModel.onEvent(SearchEvent.PermissionAnswered)
+        assertNull(viewModel.state.permissionToAsk)
+        assertEquals(1, banners.refreshed)
+    }
+
+    @Test
+    fun `coming back to the front reads the sources again`() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.Resumed)
+
+        assertEquals(1, banners.refreshed)
     }
 
     @Test

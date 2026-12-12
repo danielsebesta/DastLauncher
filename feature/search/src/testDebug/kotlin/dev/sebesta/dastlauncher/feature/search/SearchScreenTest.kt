@@ -71,6 +71,18 @@ internal class SearchScreenTest {
     }
 
     @Test
+    fun aContactRowOpensTheContactAndAShortcutRowStartsItsShortcut() {
+        show(SearchPreviewData.contactsAndShortcuts)
+        composeRule.onNodeWithText("Petr Novák").performClick()
+        composeRule.onNodeWithText("Compose").performClick()
+
+        val contact = events.filterIsInstance<SearchEvent.ContactClicked>().single()
+        assertEquals("content://com.android.contacts/contacts/lookup/petr/1", contact.contact.lookupUri)
+        val shortcut = events.filterIsInstance<SearchEvent.ShortcutClicked>().single()
+        assertEquals("0|com.example.mail|compose", shortcut.shortcut.shortcutId)
+    }
+
+    @Test
     fun aWebChipRunsWhenTapped() {
         show(SearchPreviewData.noResults)
         composeRule.onNodeWithText("DuckDuckGo").performClick()

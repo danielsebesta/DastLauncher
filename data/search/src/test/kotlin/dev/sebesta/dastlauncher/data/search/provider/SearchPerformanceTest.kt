@@ -39,7 +39,7 @@ class SearchPerformanceTest {
         } else {
             listOf(SearchField("com.example.${name.lowercase().filter(Char::isLetter)}", FieldRole.Package))
         }
-        SearchEntry(source, "$source-$it", name, fields)
+        SearchEntry(source, "$source-$it", name, fields = fields)
     }
 
     private fun search(text: String, index: List<IndexedEntry>) {

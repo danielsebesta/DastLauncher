@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
  * @property bestMatchKey the row or chip that Enter opens, or null while it is undecided or nothing can be opened.
  * @property filters the sources that have a block, for the filter chips; empty while there is no block.
  * @property selectedFilter the one block shown in full, or null for all of them.
+ * @property permissionToAsk a permission the screen must request for a card's source, or null.
  * @property closeRequested the screen should close; it tells the view model when it has.
  */
 @Immutable
@@ -28,5 +29,6 @@ internal data class SearchUiState(
     val selectedFilter: SearchSource? = null,
     val message: SearchMessage? = null,
     val fieldPosition: FieldPosition = FieldPosition.Bottom,
+    val permissionToAsk: String? = null,
     val closeRequested: Boolean = false,
 )

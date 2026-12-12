@@ -3,30 +3,15 @@ package dev.sebesta.dastlauncher.feature.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
-import dev.sebesta.dastlauncher.data.apps.AppLauncher
-import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
-import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.search.SearchSource
-import dev.sebesta.dastlauncher.data.search.ToolResult
-import dev.sebesta.dastlauncher.data.search.TypedValueResult
-import dev.sebesta.dastlauncher.data.search.WebResult
-import dev.sebesta.dastlauncher.data.search.apps.searchableApps
-import dev.sebesta.dastlauncher.data.search.apps.toSearchId
-import dev.sebesta.dastlauncher.data.search.apps.usageKey
-import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.usage.UsageStore
-import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
-import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
-import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
-import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -47,9 +32,7 @@ class SearchViewModel @Inject internal constructor(
     private val engine: SearchEngine,
     private val appIndex: AppIndexRepository,
     private val usage: UsageStore,
-    private val appLauncher: AppLauncher,
-    private val copier: ResultCopier,
-    private val chipRunner: ChipRunner,
+    private val opener: SearchOpener,
     private val bannerSource: SearchBannerSource,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
@@ -78,16 +61,29 @@ class SearchViewModel @Inject internal constructor(
     internal fun onEvent(event: SearchEvent) {
         when (event) {
             is SearchEvent.TextChanged -> changeText(event.text)
+
             SearchEvent.EnterPressed -> pressEnter()
+
             SearchEvent.CloseRequested -> close()
+
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
-            is SearchEvent.AppClicked -> launch(event.app.appId, event.app.label)
-            is SearchEvent.ResultCopied -> copy(event.text)
-            is SearchEvent.ChipClicked -> run(event.chip)
+
             is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
-            is SearchEvent.BannerConfirmed -> bannerSource.confirm(event.banner)
+
+            is SearchEvent.BannerConfirmed -> confirm(event.banner)
+
             is SearchEvent.BannerDismissed -> viewModelScope.launch { bannerSource.dismiss(event.banner) }
+
+            SearchEvent.PermissionAnswered -> {
+                local.update { it.copy(permissionToAsk = null) }
+                bannerSource.refresh()
+            }
+
+            SearchEvent.Resumed -> bannerSource.refresh()
+
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
+
+            is SearchEvent.Acted -> actOnTap(event)
         }
     }
 
@@ -102,6 +98,7 @@ class SearchViewModel @Inject internal constructor(
                 text = local.text,
                 body = SearchBody.Idle(suggestedApps.from(index)),
                 message = local.message,
+                permissionToAsk = local.permissionToAsk,
                 closeRequested = local.closeRequested,
             )
         }
@@ -114,6 +111,7 @@ class SearchViewModel @Inject internal constructor(
             filters = mapped.filters,
             selectedFilter = local.selectedFilter?.takeIf { it in mapped.filters },
             message = local.message,
+            permissionToAsk = local.permissionToAsk,
             closeRequested = local.closeRequested,
         )
     }
@@ -134,39 +132,36 @@ class SearchViewModel @Inject internal constructor(
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
         enterPending = false
-        current.bestMatch?.let(::open)
+        current.bestMatch?.let { best -> act(opener.open(best, local.value.text.trim())) }
     }
 
-    private fun open(result: SearchResult) {
-        val text = local.value.text.trim()
-        when (result) {
-            is EntryResult -> launch(appIndex.index.value.appIdOf(result), result.entry.title)
-            is ToolResult.Calculation -> (result.result as? CalculatorResult.Value)?.let { copy(it.text) }
-            is ToolResult.Conversion -> result.result.lines.firstOrNull()?.let { copy(it.number) }
-            is TypedValueResult -> run(ActionChip.Typed(result.value.actions.first(), result.value))
-            is WebResult -> run(ActionChip.Web(result.engine.id, result.engine.name, text, result.url))
+    private fun actOnTap(event: SearchEvent.Acted) {
+        val outcome = when (event) {
+            is SearchEvent.AppClicked -> opener.openApp(event.app.appId, event.app.label)
+            is SearchEvent.ContactClicked -> opener.openContact(event.contact.lookupUri, event.contact.usageKey)
+            is SearchEvent.ShortcutClicked -> opener.openShortcut(event.shortcut.shortcutId, event.shortcut.usageKey)
+            is SearchEvent.ChipClicked -> opener.run(event.chip)
+            is SearchEvent.ResultCopied -> opener.copy(event.text)
+        }
+        act(outcome)
+    }
+
+    /** A row or chip that opened closes search; one that did not keeps it open and says why (rules 6 and section 3). */
+    private fun act(outcome: SearchOutcome) {
+        when (outcome) {
+            is SearchOutcome.Opened -> {
+                outcome.usageKey?.let { key -> viewModelScope.launch { usage.recordOpen(key) } }
+                close(discardText = true)
+            }
+
+            is SearchOutcome.Kept -> outcome.message?.let { message -> local.update { it.copy(message = message) } }
         }
     }
 
-    /** Opens through the index entry, which carries the right profile; the row's own label is only for the message. */
-    private fun launch(id: AppEntryId?, label: String) {
-        val app = appIndex.index.value.searchableApps().firstOrNull { it.id == id }
-        if (app == null || !appLauncher.launch(app.id)) {
-            showMessage(SearchMessage.AppUnavailable(label))
-            if (id != null) appIndex.recheckPackage(id.packageName, id.profileSerial)
-            return
-        }
-        appIndex.markLaunched(app.id)
-        app.usageKey()?.let { key -> viewModelScope.launch { usage.recordOpen(key) } }
-        close(discardText = true)
-    }
-
-    private fun copy(text: String) {
-        if (copier.copy(text)) showMessage(SearchMessage.Copied)
-    }
-
-    private fun run(chip: ActionChip) {
-        if (chipRunner.run(chip)) close(discardText = true) else showMessage(SearchMessage.NothingCanOpen)
+    /** A card's Allow needs a runtime permission, which only the screen can ask for (section 3). */
+    private fun confirm(banner: SearchBanner) {
+        bannerSource.confirm(banner)
+        banner.permission?.let { permission -> local.update { it.copy(permissionToAsk = permission) } }
     }
 
     private fun close(discardText: Boolean = false) {
@@ -174,12 +169,11 @@ class SearchViewModel @Inject internal constructor(
         local.update { it.copy(text = if (discardText) "" else it.text, closeRequested = true) }
     }
 
-    private fun showMessage(message: SearchMessage) = local.update { it.copy(message = message) }
-
     private data class LocalState(
         val text: String = "",
         val selectedFilter: SearchSource? = null,
         val message: SearchMessage? = null,
+        val permissionToAsk: String? = null,
         val closeRequested: Boolean = false,
     )
 }

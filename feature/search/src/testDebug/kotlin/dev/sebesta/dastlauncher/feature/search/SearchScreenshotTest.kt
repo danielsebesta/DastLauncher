@@ -63,6 +63,7 @@ internal class SearchScreenshotTest(
         Results(SearchPreviewData.results),
         ResultsFieldAtTop(SearchPreviewData.resultsFieldAtTop),
         Calculator(SearchPreviewData.calculation),
+        ContactsAndShortcuts(SearchPreviewData.contactsAndShortcuts),
         NoResults(SearchPreviewData.noResults),
         PermissionBanner(SearchPreviewData.permissionBanner),
     }

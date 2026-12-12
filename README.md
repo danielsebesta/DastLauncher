@@ -52,7 +52,6 @@ benchmark/         macrobenchmarks (cold start, app list scroll, alphabet rail) 
 build-logic/       Gradle convention plugins
 config/            detekt and Android Lint configuration
 core/
-  backup/          versioned backup document codec
   common/          coroutine dispatchers
   contrast/        wallpaper contrast and scrim decisions
   database/        Room 3 smoke test only (no production schema here; the library tables live in data/library)
@@ -73,6 +72,7 @@ core/
   ui/              shared UI: app icon, home-role request, notification-access explainer
   widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
 data/
+  backup/          versioned backup document codec
   apps/            the in-memory app index across profiles, launching, shortcuts
   homerole/        whether DastLauncher is the home app, and the request to become it
   icons/           Coil app-icon loading: fetcher, adaptive and monochrome icons

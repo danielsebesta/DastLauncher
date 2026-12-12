@@ -1,0 +1,141 @@
+package dev.sebesta.dastlauncher.data.backup.internal
+
+import dev.sebesta.dastlauncher.data.backup.BackupCodec
+import dev.sebesta.dastlauncher.data.backup.BackupDocument
+import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupRead
+import dev.sebesta.dastlauncher.data.backup.BackupReady
+import dev.sebesta.dastlauncher.data.backup.BackupRefused
+import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.ReadRefusal
+import java.time.LocalDate
+
+internal fun decodeBackup(bytes: ByteArray): BackupRead {
+    val oversized = bytes.size > BackupCodec.MAX_DOCUMENT_BYTES
+    val text = if (oversized) null else decodeUtf8(bytes.withoutBom())
+    return when {
+        oversized -> BackupRefused(ReadRefusal.TOO_LARGE)
+        text == null -> BackupRefused(ReadRefusal.UNREADABLE)
+        else -> decodeText(text)
+    }
+}
+
+private fun decodeText(text: String): BackupRead {
+    var failure: BackupRead? = null
+    val root = try {
+        parseJson(text)
+    } catch (error: JsonSyntax) {
+        failure = refused(error)
+        null
+    }
+    val obj = root as? JsonValue.Obj
+    return when {
+        failure != null -> failure
+        obj == null -> BackupRefused(ReadRefusal.UNREADABLE)
+        else -> decodeDocument(obj)
+    }
+}
+
+private fun decodeDocument(obj: JsonValue.Obj): BackupRead = when (val header = readHeader(obj)) {
+    HeaderResult.WrongFormat -> BackupRefused(ReadRefusal.WRONG_FORMAT)
+    HeaderResult.Unreadable -> BackupRefused(ReadRefusal.UNREADABLE)
+    is HeaderResult.Ok -> documentFrom(obj, header)
+}
+
+private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupReady {
+    val settingsRead = readSettings(obj.fields["settings"])
+    val webRead = readWeb(obj.fields["webSearch"])
+    val settingsInvalid = !settingsRead.valid || !webRead.valid
+    val favourites = readSection(obj, "favourites", ::readFavourite)
+    val folders = readSection(obj, "folders", ::readFolder)
+    val layoutInvalid = !favourites.valid || !folders.valid
+    val renames = readSection(obj, "renames", ::readRename)
+    val hidden = readSection(obj, "hiddenApps", ::readHidden)
+    val icons = readSection(obj, "iconChoices", ::readIcon)
+    val widgets = readSection(obj, "widgets", ::readWidget)
+    val usage = readUsageSection(obj)
+    return BackupReady(
+        document = BackupDocument(
+            formatVersion = header.version,
+            appVersion = header.appVersion,
+            writtenOn = header.writtenOn,
+            settings = if (settingsInvalid) BackupSettings().resolved() else settingsRead.settings,
+            webSearch = if (settingsInvalid) standardWebSearch() else webRead.choice,
+            layout = BackupLayout(
+                favourites = if (layoutInvalid) emptyList() else favourites.values,
+                folders = if (layoutInvalid) emptyList() else folders.values,
+                renames = if (renames.valid) renames.values else emptyList(),
+                hiddenApps = if (hidden.valid) hidden.values else emptyList(),
+                iconChoices = if (icons.valid) icons.values else emptyList(),
+                widgets = if (widgets.valid) widgets.values else emptyList(),
+            ),
+            usageHistory = if (usage.valid) usage.values else null,
+        ),
+        invalidSections = invalidSections(
+            mapOf(
+                BackupSection.SETTINGS to settingsInvalid,
+                BackupSection.FAVOURITES_AND_FOLDERS to layoutInvalid,
+                BackupSection.RENAMES to !renames.valid,
+                BackupSection.HIDDEN_APPS to !hidden.valid,
+                BackupSection.ICON_CHOICES to !icons.valid,
+                BackupSection.WIDGETS to !widgets.valid,
+                BackupSection.USAGE_HISTORY to !usage.valid,
+            ),
+        ),
+    )
+}
+
+private fun invalidSections(flags: Map<BackupSection, Boolean>): Set<BackupSection> =
+    flags.filterValues { invalid -> invalid }.keys
+
+private fun readUsageSection(obj: JsonValue.Obj): UsageSection {
+    val parsed = if ("usageHistory" in obj.fields) readSection(obj, "usageHistory", ::readUsage) else null
+    return if (parsed == null) {
+        UsageSection(valid = true, values = null)
+    } else if (parsed.valid) {
+        UsageSection(valid = true, values = parsed.values)
+    } else {
+        UsageSection(valid = false, values = null)
+    }
+}
+
+private fun readHeader(obj: JsonValue.Obj): HeaderResult {
+    val nameField = obj.fields["formatName"]
+    return when {
+        nameField != null && nameField !is JsonValue.Str -> HeaderResult.Unreadable
+        nameField !is JsonValue.Str || nameField.value != BackupCodec.FORMAT_NAME -> HeaderResult.WrongFormat
+        else -> readSupportedHeader(obj)
+    }
+}
+
+private fun readSupportedHeader(obj: JsonValue.Obj): HeaderResult {
+    val version = (obj.fields["formatVersion"] as? JsonValue.Num)?.raw?.toIntOrNull()
+    val appVersion = (obj.fields["appVersion"] as? JsonValue.Str)?.value?.takeIf { it.isNotBlank() }
+    val writtenOn = parseDate((obj.fields["writtenOn"] as? JsonValue.Str)?.value)
+    val versionOk = version != null && version >= OLDEST_FORMAT_VERSION
+    val textOk = appVersion != null && writtenOn != null
+    return if (!versionOk || !textOk) {
+        HeaderResult.Unreadable
+    } else {
+        HeaderResult.Ok(version, appVersion, writtenOn)
+    }
+}
+
+private sealed interface HeaderResult {
+    data class Ok(val version: Int, val appVersion: String, val writtenOn: LocalDate) : HeaderResult
+
+    data object WrongFormat : HeaderResult
+
+    data object Unreadable : HeaderResult
+}
+
+private data class UsageSection(val valid: Boolean, val values: List<dev.sebesta.dastlauncher.data.backup.UsageRecord>?)
+
+@Suppress("SwallowedException")
+private fun refused(error: JsonSyntax): BackupRead {
+    val unused = error.message
+    return if (unused == null) BackupRefused(ReadRefusal.UNREADABLE) else BackupRefused(ReadRefusal.UNREADABLE)
+}
+
+private const val OLDEST_FORMAT_VERSION: Int = 1

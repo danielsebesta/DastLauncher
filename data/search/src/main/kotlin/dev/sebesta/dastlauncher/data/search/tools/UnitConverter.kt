@@ -18,18 +18,23 @@ class UnitConverter(locale: Locale) {
         val targets = quantity.target?.let { listOf(it) } ?: defaultTargets(quantity)
         if (targets.isEmpty()) return null
         val base = quantity.source.toBase(quantity.value)
-        return ConversionResult(targets.map { ConversionLine(format(it.fromBase(base)), it.symbol) })
+        return ConversionResult(
+            quantity = "${formatter.formatExact(quantity.scanned)} ${quantity.source.symbol}",
+            lines = targets.map { ConversionLine(format(it.fromBase(base)), it.symbol) },
+        )
     }
 
-    private class Quantity(val value: Double, val source: UnitDef, val target: UnitDef?)
+    /** [value] is the conversion arithmetic; [scanned] is the same number exactly as read, for the echo. */
+    private class Quantity(val value: Double, val scanned: BigDecimal, val source: UnitDef, val target: UnitDef?)
 
     private fun parseQuantity(text: String): Quantity? {
         val negative = text.startsWith('-') || text.startsWith('−')
         val scanned = scanNumber(text, if (negative) 1 else 0) ?: return null
         val rest = text.substring(scanned.end).trim()
         if (rest.isEmpty()) return null
-        val value = scanned.value.toDouble().let { if (negative) -it else it }
-        return UnitCatalog.find(rest)?.let { Quantity(value, it, null) } ?: explicitTarget(value, rest)
+        val signed = if (negative) scanned.value.negate() else scanned.value
+        return UnitCatalog.find(rest)?.let { Quantity(signed.toDouble(), signed, it, null) }
+            ?: explicitTarget(signed.toDouble(), signed, rest)
     }
 
     private fun scanNumber(text: String, start: Int): NumberScanner.Scanned? {
@@ -38,11 +43,15 @@ class UnitConverter(locale: Locale) {
         return numbers.scan(text, start)
     }
 
-    private fun explicitTarget(value: Double, rest: String): Quantity? =
+    private fun explicitTarget(value: Double, scanned: BigDecimal, rest: String): Quantity? =
         splits(rest).firstNotNullOfOrNull { (source, target) ->
             val from = UnitCatalog.find(source)
             val to = UnitCatalog.find(target)
-            if (from != null && to != null && from.dimension == to.dimension) Quantity(value, from, to) else null
+            if (from != null && to != null && from.dimension == to.dimension) {
+                Quantity(value, scanned, from, to)
+            } else {
+                null
+            }
         }
 
     /** Every way to cut the text at a separator: the symbols `>`, `→` and `=`, or a word set apart by spaces. */

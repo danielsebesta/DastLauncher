@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.SearchBody
@@ -78,7 +79,11 @@ internal object SearchPreviewData {
             listOf(
                 SearchBlock.Rows(
                     SearchSource.Tools,
-                    listOf(SearchRow.Conversion(listOf(ConversionLine("3.10686", "mi")))),
+                    listOf(
+                        SearchRow.Conversion(
+                            ConversionResult("5 km", listOf(ConversionLine("3.10686", "mi"))),
+                        ),
+                    ),
                 ),
             ),
         ),

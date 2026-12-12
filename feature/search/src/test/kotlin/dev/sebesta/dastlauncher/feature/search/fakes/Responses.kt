@@ -86,7 +86,8 @@ internal fun calculation(expression: String, text: String) = ToolResult.Calculat
 internal fun failedCalculation(expression: String) =
     ToolResult.Calculation(CalculatorResult.Failure(expression, CalculationError.DivisionByZero))
 
-internal fun conversion(vararg lines: ConversionLine) = ToolResult.Conversion(ConversionResult(lines.toList()))
+internal fun conversion(quantity: String, vararg lines: ConversionLine) =
+    ToolResult.Conversion(ConversionResult(quantity, lines.toList()))
 
 internal fun typedValue(value: TypedValue) = TypedValueResult(value)
 

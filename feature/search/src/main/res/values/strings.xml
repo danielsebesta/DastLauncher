@@ -37,6 +37,8 @@
   <string name="search_action_copy_number">Copy %1$s</string>
   <string name="search_calculation_description">%1$s equals %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s equals %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
   <string name="search_error_division_by_zero">Cannot divide by zero</string>
   <string name="search_error_too_large">The result is too large</string>
   <string name="search_error_outside_domain">Not defined for this value</string>

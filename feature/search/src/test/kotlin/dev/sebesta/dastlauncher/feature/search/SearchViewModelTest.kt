@@ -304,7 +304,7 @@ class SearchViewModelTest {
     fun `Enter on a conversion copies the first number`() = runTest {
         val viewModel = viewModel()
         viewModel.type("5 km to mi")
-        val result = conversion(ConversionLine("3.10686", "mi"))
+        val result = conversion("5 km", ConversionLine("3.10686", "mi"))
         answer("5 km to mi", SearchSource.Tools, result, best = result)
 
         viewModel.enter()

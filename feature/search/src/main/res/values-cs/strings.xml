@@ -37,6 +37,8 @@
   <string name="search_action_copy_number">Kopírovat %1$s</string>
   <string name="search_calculation_description">%1$s se rovná %2$s</string>
   <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s se rovná %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
   <string name="search_error_division_by_zero">Nelze dělit nulou</string>
   <string name="search_error_too_large">Výsledek je příliš velký</string>
   <string name="search_error_outside_domain">Pro tuto hodnotu není definováno</string>

@@ -100,6 +100,15 @@ internal class SearchScreenTest {
     }
 
     @Test
+    fun aConversionRowEchoesTheInputAndCopiesItsNumber() {
+        show(SearchPreviewData.conversion)
+        composeRule.onNodeWithText("5 km").assertIsDisplayed()
+        composeRule.onNodeWithText("= 3.10686 mi").performClick()
+
+        assertTrue(SearchEvent.ResultCopied("3.10686") in events)
+    }
+
+    @Test
     fun thePermissionCardOffersAllowAndTurnOff() {
         show(SearchPreviewData.permissionBanner)
         composeRule.onNodeWithText("Allow").assertIsDisplayed().performClick()

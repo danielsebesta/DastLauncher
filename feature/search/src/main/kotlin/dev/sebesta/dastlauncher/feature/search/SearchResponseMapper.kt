@@ -64,7 +64,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
     private fun rowOf(result: SearchResult): SearchRow? = when (result) {
         is EntryResult -> rowOfEntry(result)
         is ToolResult.Calculation -> SearchRow.Calculation(result.result)
-        is ToolResult.Conversion -> SearchRow.Conversion(result.result.lines)
+        is ToolResult.Conversion -> SearchRow.Conversion(result.result)
         is TypedValueResult, is WebResult -> null
     }
 

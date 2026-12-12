@@ -120,6 +120,20 @@ class UnitConverterTest {
     }
 
     @Test
+    fun `the input is echoed with the locale's number and the source symbol`() {
+        assertEquals("5 km", en.convert("5 km in mi")!!.quantity)
+        assertEquals("5 km", en.convert("5km na míle")!!.quantity)
+        assertEquals("1,5 km", cs.convert("1,5 km na mi")!!.quantity)
+        assertEquals("1,5 km", cs.convert("1.5 km na míle")!!.quantity)
+        assertEquals("2.5 km", en.convert("2,5 km to mi")!!.quantity)
+        assertEquals("20 °C", en.convert("20 c")!!.quantity)
+        assertEquals("-40 °C", en.convert("-40 c to f")!!.quantity)
+        assertEquals("1000 m", en.convert("1 000 m to km")!!.quantity)
+        assertEquals("0,5 km", cs.convert(".5 km na mi")!!.quantity)
+        assertEquals("123456789012345 m", en.convert("123456789012345 m to km")!!.quantity)
+    }
+
+    @Test
     fun `a conversion to the same unit is allowed`() {
         assertEquals(listOf("5 km"), lines(en, "5 km to km"))
     }

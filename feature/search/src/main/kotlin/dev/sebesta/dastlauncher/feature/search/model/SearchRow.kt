@@ -5,7 +5,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
-import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 
 /** One row of a block, as the screen draws it. [key] is stable across runs, for the list and for the best match. */
@@ -46,7 +46,8 @@ internal sealed interface SearchRow {
         override val key: String get() = CALCULATOR_KEY
     }
 
-    data class Conversion(val lines: List<ConversionLine>) : SearchRow {
+    /** [ConversionResult.quantity] echoes the input above the lines, the way the calculator echoes its expression. */
+    data class Conversion(val result: ConversionResult) : SearchRow {
         override val key: String get() = CONVERTER_KEY
     }
 

@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.data.search.tools.CalculationError
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
+import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
@@ -49,7 +50,8 @@ internal fun CalculationResultRow(
 private fun Modifier.copyable(value: CalculatorResult.Value?, onCopy: (String) -> Unit): Modifier =
     if (value == null) this else combinedClickable(onClick = { onCopy(value.text) })
 
-/** The unit converter's lines. Tapping a line copies its number; long-pressing copies the number and its unit. */
+/** The unit converter's lines, with the input echoed above the first one. Tapping a line copies its number;
+ *  long-pressing copies the number and its unit. */
 @Composable
 internal fun ConversionResultRow(
     row: SearchRow.Conversion,
@@ -58,16 +60,21 @@ internal fun ConversionResultRow(
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
-        row.lines.forEachIndexed { index, line ->
+        row.result.lines.forEachIndexed { index, line ->
+            val answer = stringResource(R.string.search_conversion_result, line.text)
+            val description = stringResource(R.string.search_conversion_description, row.result.quantity, answer)
+            val copyNumber = stringResource(R.string.search_action_copy_number, line.number)
             ToolListItem(
-                headline = line.text,
-                overline = null,
+                headline = answer,
+                overline = row.result.quantity.takeIf { index == 0 },
                 highlighted = highlighted && index == 0,
-                modifier = Modifier.combinedClickable(
-                    onClickLabel = stringResource(R.string.search_action_copy_number, line.number),
-                    onClick = { onCopy(line.number) },
-                    onLongClick = { onCopy(line.text) },
-                ),
+                modifier = Modifier
+                    .semantics { contentDescription = description }
+                    .combinedClickable(
+                        onClickLabel = copyNumber,
+                        onClick = { onCopy(line.number) },
+                        onLongClick = { onCopy(line.text) },
+                    ),
             )
         }
     }
@@ -122,7 +129,9 @@ private fun CalculationErrorRowPreview() {
 private fun ConversionResultRowPreview() {
     SearchPreviewTheme {
         ConversionResultRow(
-            row = SearchRow.Conversion(listOf(ConversionLine("68", "°F"), ConversionLine("293.15", "K"))),
+            row = SearchRow.Conversion(
+                ConversionResult("20 °C", listOf(ConversionLine("68", "°F"), ConversionLine("293.15", "K"))),
+            ),
             highlighted = false,
             onCopy = {},
         )

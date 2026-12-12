@@ -193,4 +193,17 @@ class CalculatorTest {
     fun `the expression is kept for display`() {
         assertEquals("2 + 3", Calculator(en).evaluate("  2 + 3 ")?.expression)
     }
+
+    @Test
+    fun `the shown expression uses each number as evaluated, in the locale's form`() {
+        assertEquals("3,14 * 2", Calculator(cs).evaluate("3.14 * 2")?.expression)
+        assertEquals("1,5 + 1", Calculator(cs).evaluate("1.5 + 1")?.expression)
+        assertEquals("1.5 + 1", Calculator(en).evaluate("1,5 + 1")?.expression)
+        assertEquals("1000 + 1", Calculator(en).evaluate("1,000 + 1")?.expression)
+        assertEquals("1 + 1", Calculator(cs).evaluate("1.000 + 1")?.expression)
+        assertEquals("1000 + 1", Calculator(en).evaluate("1 000 + 1")?.expression)
+        assertEquals("0,5 + 1", Calculator(cs).evaluate(",5 + 1")?.expression)
+        assertEquals("123456789012345 + 1", Calculator(en).evaluate("123456789012345 + 1")?.expression)
+        assertEquals("1,5/0", Calculator(cs).evaluate("1.5/0")?.expression)
+    }
 }

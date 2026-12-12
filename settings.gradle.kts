@@ -23,16 +23,12 @@ dependencyResolutionManagement {
 rootProject.name = "DastLauncher"
 
 include(":app")
-include(":core:common")
-include(":core:database")
-include(":core:designsystem")
-include(":core:model")
-include(":core:testing")
-include(":core:ui")
-include(":data:apps")
-include(":data:homerole")
-include(":data:icons")
-include(":data:search")
-include(":data:usage")
-include(":feature:home")
-include(":feature:search")
+
+// Every module under core/, data/ and feature/ with a build script is included, so adding a module
+// does not touch this file and parallel pull requests do not conflict here.
+listOf("core", "data", "feature").forEach { group ->
+    rootDir.resolve(group).listFiles()
+        ?.filter { it.resolve("build.gradle.kts").isFile }
+        ?.sortedBy { it.name }
+        ?.forEach { include(":$group:${it.name}") }
+}

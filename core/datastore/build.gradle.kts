@@ -1,0 +1,16 @@
+plugins {
+    id("dastlauncher.android.library")
+    id("dastlauncher.hilt")
+}
+
+android {
+    namespace = "dev.sebesta.dastlauncher.core.datastore"
+}
+
+dependencies {
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.kotlinx.coroutines.core)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+}

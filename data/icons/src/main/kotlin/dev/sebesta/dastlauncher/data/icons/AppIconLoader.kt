@@ -25,6 +25,19 @@ interface AppIconLoader {
     val revision: StateFlow<Int>
 
     /**
+     * The Private Space's profile serial once the app index knows one, or null. Icons of that profile are asked for
+     * with the memory cache off, so a private app's picture does not stay behind once its row is gone (app index spec
+     * rule 63).
+     */
+    val privateProfileSerial: StateFlow<Long?>
+
+    /**
+     * Tells the loader which profile is the Private Space. The app index calls it as it sees the space appear, lock and
+     * go away, and nothing else does, so no other surface can decide to keep a private icon.
+     */
+    fun setPrivateProfileSerial(serial: Long?)
+
+    /**
      * What the icon of [id] is, or null when it cannot be loaded (the app is gone, the profile is locked, or [style] is
      * [IconStyle.Monochrome] and the app has no such layer). Decides whether the icon needs a plate.
      */

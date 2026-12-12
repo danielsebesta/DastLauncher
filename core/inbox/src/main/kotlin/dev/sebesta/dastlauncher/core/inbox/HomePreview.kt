@@ -10,4 +10,9 @@ data class HomePreview(
     val profile: ProfileRef,
     val text: String,
     val postedAtMillis: Long,
-)
+) {
+    /** Notifications spec rule 36: the preview text is notification content, so only its length is printed. */
+    override fun toString(): String =
+        "HomePreview(keyHash=${key.hashCode()}, profile=${profile.kind}, textChars=${text.length}, " +
+            "postedAtMillis=$postedAtMillis)"
+}

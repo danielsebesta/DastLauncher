@@ -12,4 +12,12 @@ data class PrivateSpace(
     val isLocked: Boolean,
     val isHiddenWhenLocked: Boolean?,
     val entries: List<AppEntry>,
-)
+) {
+    /**
+     * The count and the flags only: the labels of the private apps are never printed, so nothing of the space can reach
+     * a log line, an exception message or a test-failure message (app index spec rule 65, AGENTS.md hard rule 3).
+     */
+    override fun toString(): String =
+        "PrivateSpace(serial=$serial, isLocked=$isLocked, isHiddenWhenLocked=$isHiddenWhenLocked, " +
+            "entryCount=${entries.size})"
+}

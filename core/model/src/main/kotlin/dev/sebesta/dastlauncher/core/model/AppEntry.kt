@@ -22,4 +22,12 @@ data class AppEntry(
     val isProfilePaused: Boolean = false,
     val isNew: Boolean = false,
     val isSystemApp: Boolean = false,
-)
+) {
+    /**
+     * Never the label, the package or the section: a Private Space entry's name may not reach a log line, an exception
+     * message or a test-failure message (app index spec rule 65, AGENTS.md hard rule 3). Only the flags are printed.
+     */
+    override fun toString(): String =
+        "AppEntry(profileKind=$profileKind, isSuspended=$isSuspended, isArchived=$isArchived, " +
+            "isProfilePaused=$isProfilePaused, isNew=$isNew, isSystemApp=$isSystemApp)"
+}

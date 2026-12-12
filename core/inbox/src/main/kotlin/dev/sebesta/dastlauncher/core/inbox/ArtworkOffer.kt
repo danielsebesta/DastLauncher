@@ -7,4 +7,7 @@ package dev.sebesta.dastlauncher.core.inbox
 data class ArtworkOffer(
     val uri: String? = null,
     val inlineBitmap: Boolean = false,
-)
+) {
+    /** Notifications spec rule 36: an artwork URI is never printed, only whether the system offered one. */
+    override fun toString(): String = "ArtworkOffer(hasUri=${uri != null}, inlineBitmap=$inlineBitmap)"
+}

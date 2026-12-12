@@ -6,4 +6,8 @@ data class MediaTrack(
     val artist: String = "",
     val trackKey: String = "",
     val artwork: ArtworkOffer = ArtworkOffer(),
-)
+) {
+    /** Notifications spec rule 36: a track title and an artist are content, so only how long they are is printed. */
+    override fun toString(): String =
+        "MediaTrack(titleChars=${title.length}, artistChars=${artist.length}, artwork=$artwork)"
+}

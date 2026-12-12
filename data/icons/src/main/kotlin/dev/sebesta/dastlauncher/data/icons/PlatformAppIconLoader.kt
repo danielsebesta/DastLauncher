@@ -20,8 +20,15 @@ internal class PlatformAppIconLoader @Inject constructor(
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
 ) : AppIconLoader {
     private val forgotten = MutableStateFlow(0)
+    private val privateProfile = MutableStateFlow<Long?>(null)
 
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
+
+    override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()
+
+    override fun setPrivateProfileSerial(serial: Long?) {
+        privateProfile.value = serial
+    }
 
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
         withContext(dispatcher) { pipeline.kindOf(id, style) }

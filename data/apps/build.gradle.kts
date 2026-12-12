@@ -12,6 +12,7 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
     implementation(project(":data:homerole"))
+    implementation(project(":data:icons"))
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.androidx.test.core)

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +41,7 @@ internal class PlatformAppIndexRepository(
     homeApp: Flow<Boolean>,
     private val launchMarks: LaunchMarkStore,
     private val clock: WallClock,
+    private val iconLoader: AppIconLoader,
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
 ) : AppIndexRepository {
@@ -49,9 +51,10 @@ internal class PlatformAppIndexRepository(
         homeRole: HomeRoleRepository,
         launchMarks: LaunchMarkStore,
         clock: WallClock,
+        iconLoader: AppIconLoader,
         @AppsScope scope: CoroutineScope,
         @IoDispatcher io: CoroutineDispatcher,
-    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, scope, io)
+    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, scope, io)
 
     private sealed interface Command {
         data object Snapshot : Command
@@ -63,6 +66,8 @@ internal class PlatformAppIndexRepository(
         data class HomeApp(val isHomeApp: Boolean) : Command
 
         data class Launched(val id: AppEntryId) : Command
+
+        data class ProfileUnavailable(val profileSerial: Long?) : Command
 
         data object Publish : Command
 
@@ -131,6 +136,8 @@ internal class PlatformAppIndexRepository(
 
             is PlatformEvent.LoadingProgressChanged ->
                 commands.trySend(Command.LoadingProgress(event.profileSerial, event.packageName, event.progress))
+
+            is PlatformEvent.ProfileUnavailable -> commands.trySend(Command.ProfileUnavailable(event.profileSerial))
         }
     }
 
@@ -160,6 +167,8 @@ internal class PlatformAppIndexRepository(
             }
 
             is Command.Launched -> recordLaunch(command.id)
+
+            is Command.ProfileUnavailable -> evictUnavailableProfile(command.profileSerial)
 
             Command.Publish -> publish()
 
@@ -208,9 +217,24 @@ internal class PlatformAppIndexRepository(
         known.activity(id)?.let { launchMarks.recordLaunch(id, it.firstInstallTime) }
     }
 
+    /**
+     * App index spec rule 64: when the private space locks or stops, its entries, its icon state and the icon loader's
+     * keys for it go at once, before a snapshot can confirm anything, because the snapshot may be slow or fail while
+     * the space is locked. A work profile pausing is left to the snapshot, which reads its quiet mode.
+     */
+    private fun evictUnavailableProfile(serial: Long?) {
+        val profile = serial?.let(known::profile) ?: known.profiles.firstOrNull { it.kind == ProfileKind.Private }
+        if (profile?.kind == ProfileKind.Private) {
+            known = known.withLockedProfile(profile.serial)
+            iconLoader.invalidateProfile(profile.serial)
+            publish()
+        }
+        requestSnapshot()
+    }
+
     private fun publish() {
         val collation = collation
-        state.value = if (!isLoaded || collation == null) {
+        val index = if (!isLoaded || collation == null) {
             AppIndex.Loading.copy(
                 status = if (coldStartTimedOut) AppIndexStatus.Unavailable else AppIndexStatus.Loading,
             )
@@ -218,6 +242,9 @@ internal class PlatformAppIndexRepository(
             AppIndexBuilder(collation, launchMarks.marks.value, clock.now())
                 .build(known.profiles, known.activities, isHomeApp)
         }
+        state.value = index
+        // App index spec rule 63: the loader asks for the private space's icons with its memory cache off.
+        iconLoader.setPrivateProfileSerial(index.privateSpace?.serial)
         scheduleNewTagExpiry()
     }
 

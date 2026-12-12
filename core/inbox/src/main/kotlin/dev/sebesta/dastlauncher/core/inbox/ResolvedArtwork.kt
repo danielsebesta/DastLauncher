@@ -4,7 +4,9 @@ package dev.sebesta.dastlauncher.core.inbox
 internal data class ResolvedArtwork(
     val contentUri: String?,
     val inline: Boolean,
-)
+) {
+    override fun toString(): String = "ResolvedArtwork(hasContentUri=${contentUri != null}, inline=$inline)"
+}
 
 /** Keeps inline art and content URIs. http and https URIs are dropped so nothing tries to fetch them. */
 internal fun ArtworkOffer.retainingLocalOnly(): ResolvedArtwork {

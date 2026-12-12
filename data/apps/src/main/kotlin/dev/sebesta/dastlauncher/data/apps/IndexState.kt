@@ -32,6 +32,16 @@ internal data class IndexState(
         return IndexState(profiles.filter { it.serial !in serials }, activities - serials)
     }
 
+    /**
+     * The profile locked or went unavailable: its entries leave at once, and the profile stays so that it can be
+     * unlocked again. App index spec rule 64 requires the entries to be gone before any snapshot can confirm it.
+     */
+    fun withLockedProfile(serial: Long): IndexState =
+        IndexState(
+            profiles = profiles.map { if (it.serial == serial) it.copy(isQuietModeEnabled = true) else it },
+            activities = activities - serial,
+        )
+
     /** When the first "New" tag among the shared profiles runs out, or null when none is showing. */
     fun nextNewTagExpiry(marks: LaunchMarks, now: Long): Long? =
         profiles.filter { it.kind != ProfileKind.Private }

@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.activity
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.personal
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.private
 import dev.sebesta.dastlauncher.data.apps.FakeAppPlatform.Companion.work
+import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
@@ -53,6 +54,7 @@ class AppIndexRepositoryTest {
     }
 
     private fun TestScope.repository(
+        icons: AppIconLoader = RecordingAppIconLoader(),
         marks: LaunchMarkStore = InMemoryLaunchMarkStore(
             clock(),
         ),
@@ -60,7 +62,7 @@ class AppIndexRepositoryTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
-        return PlatformAppIndexRepository(platform, homeApp, marks, clock(), scope, dispatcher)
+        return PlatformAppIndexRepository(platform, homeApp, marks, clock(), icons, scope, dispatcher)
     }
 
     private val AppIndex.labels get() = entries.map { it.label }
@@ -453,13 +455,72 @@ class AppIndexRepositoryTest {
     }
 
     @Test
+    fun `the private space is emptied within the second the profile goes unavailable`() = test {
+        platform.profiles = listOf(personal, private)
+        platform.set(0, activity("p", "Alpha"))
+        platform.set(11, activity("secret", SENTINEL))
+        homeApp.value = true
+        val icons = RecordingAppIconLoader()
+        val repository = repository(icons = icons)
+        advanceUntilIdle()
+        assertEquals(listOf(SENTINEL), repository.index.value.privateSpace?.entries?.map { it.label })
+
+        // The snapshot cannot confirm anything: the broadcast alone has to empty the space and forget its icons.
+        platform.failing = true
+        platform.send(PlatformEvent.ProfileUnavailable(private.serial))
+        advanceTimeBy(TimeUnit.SECONDS.toMillis(1))
+
+        val index = repository.index.value
+        assertTrue(index.privateSpace?.isLocked == true)
+        assertTrue(index.privateSpace?.entries?.isEmpty() == true)
+        assertFalse(index.toString().contains(SENTINEL))
+        assertEquals(listOf(private.serial), icons.forgottenProfiles)
+    }
+
+    @Test
+    fun `a work profile going unavailable leaves the private space and its icons alone`() = test {
+        platform.profiles = listOf(personal, work, private)
+        platform.set(0, activity("p", "Alpha"))
+        platform.set(10, activity("w", "Work Mail"))
+        platform.set(11, activity("secret", SENTINEL))
+        homeApp.value = true
+        val icons = RecordingAppIconLoader()
+        val repository = repository(icons = icons)
+        advanceUntilIdle()
+
+        platform.send(PlatformEvent.ProfileUnavailable(work.serial))
+        advanceUntilIdle()
+
+        assertEquals(listOf(SENTINEL), repository.index.value.privateSpace?.entries?.map { it.label })
+        assertTrue(icons.forgottenProfiles.isEmpty())
+    }
+
+    @Test
+    fun `the icon loader is told which profile is the private space`() = test {
+        platform.profiles = listOf(personal, private)
+        platform.set(0, activity("p", "Alpha"))
+        platform.set(11, activity("secret", SENTINEL))
+        homeApp.value = true
+        val icons = RecordingAppIconLoader()
+        repository(icons = icons)
+        advanceUntilIdle()
+
+        assertEquals(private.serial, icons.privateProfileSerial.value)
+
+        homeApp.value = false
+        advanceUntilIdle()
+
+        assertNull(icons.privateProfileSerial.value)
+    }
+
+    @Test
     fun `a private app is never recorded as launched`() = test {
         platform.profiles = listOf(personal, private)
         platform.set(0, activity("p", "Alpha", firstInstallTime = FIRST_RUN + 1))
         platform.set(11, activity("secret", "Secret", firstInstallTime = FIRST_RUN + 1))
         homeApp.value = true
         val marks = InMemoryLaunchMarkStore(clock())
-        val repository = repository(marks)
+        val repository = repository(marks = marks)
         advanceUntilIdle()
 
         repository.markLaunched(AppEntryId("secret", "secret.Main", private.serial))
@@ -518,5 +579,6 @@ class AppIndexRepositoryTest {
     private companion object {
         const val FIRST_RUN = 1_800_000_000_000L
         const val RETRY_FIRST_MS = 500L
+        const val SENTINEL = "SENTINEL-LEAK"
     }
 }

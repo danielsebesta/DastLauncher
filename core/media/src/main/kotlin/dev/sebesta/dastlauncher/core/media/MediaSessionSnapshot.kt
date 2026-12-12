@@ -23,4 +23,9 @@ data class MediaSessionSnapshot(
     val hiddenTrack: MediaTrackIdentity? = null,
     /** When [playbackState] is [MediaPlaybackState.Paused], moment it entered paused for the 15-minute window. */
     val pausedAt: Instant? = null,
-)
+) {
+    /** Notifications spec rule 36: the app's package stays out, and the track prints its own redaction. */
+    override fun toString(): String =
+        "MediaSessionSnapshot(profileKind=$profileKind, playbackState=$playbackState, listOrder=$listOrder, " +
+            "track=$track)"
+}

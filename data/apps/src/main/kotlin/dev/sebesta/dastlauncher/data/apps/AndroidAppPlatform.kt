@@ -84,13 +84,7 @@ internal class AndroidAppPlatform @Inject constructor(
         val callback = PackageCallback { trySend(it) }
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                trySend(
-                    if (intent.action == Intent.ACTION_LOCALE_CHANGED) {
-                        PlatformEvent.LocaleChanged
-                    } else {
-                        PlatformEvent.ProfilesChanged
-                    },
-                )
+                trySend(platformEventOf(intent, userManager))
             }
         }
         launcherApps.registerCallback(callback, Handler(Looper.getMainLooper()))

@@ -33,6 +33,10 @@ class PreviewAppIconLoader(context: Context) : AppIconLoader {
 
     override val revision: StateFlow<Int> = MutableStateFlow(0)
 
+    override val privateProfileSerial: StateFlow<Long?> = MutableStateFlow(null)
+
+    override fun setPrivateProfileSerial(serial: Long?) = Unit
+
     override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
         withContext(Dispatchers.Default) { pipeline.kindOf(id, style) }
 

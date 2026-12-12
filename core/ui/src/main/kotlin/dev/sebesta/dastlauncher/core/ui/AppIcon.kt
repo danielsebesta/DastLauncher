@@ -19,7 +19,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import coil3.compose.AsyncImage
-import coil3.request.ImageRequest
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -28,8 +27,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.AppIconKind
 import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
-
-private const val REVISION_KEY = "iconRevision"
 
 /**
  * The icon of one app, in the user's [shape]. It draws with the loader that [ProvideAppIconLoader] gave; a legacy
@@ -93,9 +90,9 @@ private fun LoadedAppIcon(
 @Composable
 private fun IconImage(loader: AppIconLoader, id: AppEntryId, revision: Int, label: String) {
     val context = LocalContext.current
-    // The revision is part of the cache key, so an icon that is already on screen is asked for again after an update.
-    val request = remember(context, id, revision) {
-        ImageRequest.Builder(context).data(id).memoryCacheKeyExtra(REVISION_KEY, revision.toString()).build()
+    val privateProfileSerial by loader.privateProfileSerial.collectAsState()
+    val request = remember(context, id, revision, privateProfileSerial) {
+        iconImageRequest(context, id, revision, privateProfileSerial)
     }
     var failed by remember(request) { mutableStateOf(false) }
     AsyncImage(

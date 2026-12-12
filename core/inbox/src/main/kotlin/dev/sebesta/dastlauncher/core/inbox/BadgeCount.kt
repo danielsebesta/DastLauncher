@@ -9,4 +9,8 @@ data class BadgeCount(
     val profile: ProfileRef,
     val count: Int,
     val exceedsCap: Boolean,
-)
+) {
+    /** Notifications spec rule 36: the count is what the badge says; the package may be a private app's. */
+    override fun toString(): String =
+        "BadgeCount(profile=${profile.kind}, count=$count, exceedsCap=$exceedsCap)"
+}

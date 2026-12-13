@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 object OnboardingFlow {
     fun start(input: OnboardingInput): OnboardingState {
         val finished = input.onboardingFinished && !input.transferredDataFound

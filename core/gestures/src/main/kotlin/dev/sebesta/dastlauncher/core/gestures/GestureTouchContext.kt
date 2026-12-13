@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.gestures
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 /**
  * Facts about the surface under the finger at touch-down.
  *

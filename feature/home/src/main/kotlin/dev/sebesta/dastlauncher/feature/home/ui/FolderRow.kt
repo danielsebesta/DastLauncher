@@ -29,11 +29,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /**
  * A folder among the favourites, drawn like an app row: the first apps' icons in a small grid in the icon's place, the

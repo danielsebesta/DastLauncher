@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 sealed interface OnboardingEvent {
     data class ChooseThumbSide(val side: ThumbSide) : OnboardingEvent
 

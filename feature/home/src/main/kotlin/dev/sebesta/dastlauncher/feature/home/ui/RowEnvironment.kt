@@ -4,9 +4,9 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlin.math.roundToInt
 
 /** What every row of the column needs from the screen around it. */

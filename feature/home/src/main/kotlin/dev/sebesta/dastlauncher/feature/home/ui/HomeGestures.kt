@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
@@ -20,7 +21,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout

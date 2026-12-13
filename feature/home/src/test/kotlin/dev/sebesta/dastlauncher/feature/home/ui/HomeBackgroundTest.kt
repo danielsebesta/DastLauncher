@@ -7,11 +7,11 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule

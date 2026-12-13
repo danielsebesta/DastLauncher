@@ -1,20 +1,6 @@
-package dev.sebesta.dastlauncher.core.thumbside
+package dev.sebesta.dastlauncher.core.gestures
 
-/**
- * Which hand home is mirrored for. Default is [Right] in every locale.
- *
- * One setting mirrors every physical edge: the rail, row swipe toward the thumb, and row swipe toward the other side.
- * The value is a physical edge; it does not flip with layout direction.
- */
-enum class ThumbSide {
-    Left,
-    Right,
-    ;
-
-    companion object {
-        val Default: ThumbSide = Right
-    }
-}
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /** The physical edge where the rail and its touch strip sit for [thumbSide]. */
 fun thumbEdge(thumbSide: ThumbSide = ThumbSide.Default): PhysicalEdge =

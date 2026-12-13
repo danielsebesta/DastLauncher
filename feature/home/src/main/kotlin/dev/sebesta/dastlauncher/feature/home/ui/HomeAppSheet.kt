@@ -15,6 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
@@ -29,12 +30,10 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.OptionsNotice
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.toHomeEvent
 import dev.sebesta.dastlauncher.feature.home.toSheetContent
 import dev.sebesta.dastlauncher.feature.home.toVisibility
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide as SheetThumbSide
 
 /** The app sheet of `:feature:apppopup`, opened by a long-press on a row, drawing the entry's real icon. */
 @Composable
@@ -50,7 +49,7 @@ internal fun HomeAppSheet(
     val context = LocalContext.current
     val notice = options.notice?.toPopupNotice()
     val state = remember(options.content, thumbSide, notice) {
-        AppPopupUiState(PopupPage.App(options.content), thumbSide.toSheetSide(), notice = notice)
+        AppPopupUiState(PopupPage.App(options.content), thumbSide, notice = notice)
     }
     AppPopupScreen(
         state = state,
@@ -98,11 +97,6 @@ internal fun HomeAppSheet(
 private fun OptionsNotice.toPopupNotice(): PopupNotice = when (this) {
     is OptionsNotice.VisibilityChanged -> PopupNotice.VisibilityChanged(level.toVisibility())
     OptionsNotice.ActionFailed -> PopupNotice.Failed(stringResource(R.string.home_options_action_failed))
-}
-
-internal fun ThumbSide.toSheetSide() = when (this) {
-    ThumbSide.Left -> SheetThumbSide.Left
-    ThumbSide.Right -> SheetThumbSide.Right
 }
 
 @Preview

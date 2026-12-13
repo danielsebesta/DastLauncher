@@ -3,10 +3,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailGeometry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout

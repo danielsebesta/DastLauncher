@@ -1,5 +1,6 @@
-package dev.sebesta.dastlauncher.core.thumbside
+package dev.sebesta.dastlauncher.core.gestures
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

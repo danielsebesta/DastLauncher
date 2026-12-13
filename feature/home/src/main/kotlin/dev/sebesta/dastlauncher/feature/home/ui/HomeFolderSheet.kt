@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
@@ -12,7 +13,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 
 /**
  * The Folder sheet of `:feature:apppopup`, opened by a folder row: the folder's apps, with Rename, Edit members and
@@ -26,7 +26,7 @@ internal fun HomeFolderSheet(
     onEvent: (HomeEvent) -> Unit,
 ) {
     val state = remember(content, thumbSide) {
-        AppPopupUiState(PopupPage.Folder(content), thumbSide.toSheetSide())
+        AppPopupUiState(PopupPage.Folder(content), thumbSide)
     }
     AppPopupScreen(state = state, onEvent = { onEvent(HomeFolderEvent.Sheet(it)) })
 }

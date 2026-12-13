@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 data class OnboardingInput(
     val entry: OnboardingEntry,
     val holdsHomeRole: Boolean = false,

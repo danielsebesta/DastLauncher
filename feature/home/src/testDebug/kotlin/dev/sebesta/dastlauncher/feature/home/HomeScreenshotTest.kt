@@ -24,9 +24,9 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith

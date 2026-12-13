@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 internal fun readyState(context: OnboardingContext): OnboardingState = OnboardingState.Ready(
     context.withRole(
         holdsHomeRole = true,

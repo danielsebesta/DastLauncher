@@ -21,8 +21,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.sheetFrame
 

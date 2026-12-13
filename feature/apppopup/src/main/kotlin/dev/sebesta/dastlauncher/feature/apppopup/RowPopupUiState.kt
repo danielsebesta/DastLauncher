@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /**
  * What the row popup draws.

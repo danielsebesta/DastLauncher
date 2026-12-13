@@ -1,16 +1,15 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.ui.rowId
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide as HomeThumbSide
 
 /**
  * Builds the popup from the entry as the index has it now, so a paused work profile that resumes, or an app that
@@ -27,11 +26,6 @@ internal fun RowPopupSession.toHomeRowPopup(app: AppEntry, isHomeApp: Boolean, t
         notice = notice,
     ),
 )
-
-internal fun HomeThumbSide.toPopup(): ThumbSide = when (this) {
-    HomeThumbSide.Left -> ThumbSide.Left
-    HomeThumbSide.Right -> ThumbSide.Right
-}
 
 // Pinned shortcuts are not favourites yet, so the rows carry no "Add to favourites" button.
 private fun AppEntry.toSheetContent(shortcuts: List<AppShortcut>, isHomeApp: Boolean) = AppSheetContent(

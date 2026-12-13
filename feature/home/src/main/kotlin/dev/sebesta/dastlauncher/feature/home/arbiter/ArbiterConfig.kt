@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.arbiter
 
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /**
  * Distances are in pixels. The defaults are the numbers of home and rail spec rules 41 and 42: a move is horizontal

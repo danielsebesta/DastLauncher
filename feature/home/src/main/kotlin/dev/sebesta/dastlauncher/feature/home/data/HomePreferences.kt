@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.data
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /** The settings this feature reads (home and rail spec, section 4; design brief sections 1, 3 and 5). */
 @Immutable

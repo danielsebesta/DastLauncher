@@ -11,9 +11,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.rowPopupFrame
 import dev.sebesta.dastlauncher.feature.apppopup.logic.thumbSpan

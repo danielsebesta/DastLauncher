@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.unit.Density
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.GestureExclusionPlanner
 import dev.sebesta.dastlauncher.feature.home.rail.PxRect
 

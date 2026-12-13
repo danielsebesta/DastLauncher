@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.logic
 
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppCandidate
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
@@ -10,7 +11,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

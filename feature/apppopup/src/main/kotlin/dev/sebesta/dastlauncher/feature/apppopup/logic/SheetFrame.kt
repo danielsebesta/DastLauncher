@@ -2,8 +2,8 @@ package dev.sebesta.dastlauncher.feature.apppopup.logic
 
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
 
 /** Where the sheet sits: [width] wide, [x] from the physical left. */
 internal data class SheetFrame(

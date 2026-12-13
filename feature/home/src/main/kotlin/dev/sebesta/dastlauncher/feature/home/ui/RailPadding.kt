@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.max
 
 /**

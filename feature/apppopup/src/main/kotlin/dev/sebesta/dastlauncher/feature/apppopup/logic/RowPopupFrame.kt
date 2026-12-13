@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup.logic
 
 import androidx.compose.ui.geometry.Rect
-import dev.sebesta.dastlauncher.feature.apppopup.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.max
 import kotlin.math.min
 

@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.arbiter
 
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

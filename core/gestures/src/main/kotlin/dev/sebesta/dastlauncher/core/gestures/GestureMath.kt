@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.core.gestures
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.abs
 import kotlin.math.sqrt
 

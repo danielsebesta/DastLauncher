@@ -40,7 +40,6 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
-import dev.sebesta.dastlauncher.feature.home.popup.toPopup
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -415,7 +414,7 @@ class HomeViewModel @Inject internal constructor(
             },
             rowPopup = local.rowPopup?.let { session ->
                 index.entryOf(session.app)?.let {
-                    session.toHomeRowPopup(it, isHomeApp, preferences.thumbSide.toPopup())
+                    session.toHomeRowPopup(it, isHomeApp, preferences.thumbSide)
                 }
             },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },

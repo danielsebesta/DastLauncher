@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 internal fun started(
     entry: OnboardingEntry = OnboardingEntry.LauncherIcon,
     holdsHomeRole: Boolean = false,

@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.core.onboarding
 
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+
 data class OnboardingContext(
     val thumbSide: ThumbSide = ThumbSide.Right,
     val role: RoleProgress = RoleProgress(),

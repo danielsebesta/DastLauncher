@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /**
  * Puts the letter bubble inward of the wave's peak and above the finger, where the thumb is not (home and rail

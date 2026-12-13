@@ -46,6 +46,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
@@ -54,7 +55,6 @@ import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
-import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
 import kotlinx.coroutines.CoroutineScope
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 

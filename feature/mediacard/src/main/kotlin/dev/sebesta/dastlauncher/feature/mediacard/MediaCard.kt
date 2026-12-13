@@ -29,9 +29,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewData
-import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewTheme
-import dev.sebesta.dastlauncher.feature.mediacard.preview.PreviewMediaCardConditions
 
 /**
  * Home media controls above favourites (spec 2.6). Stateless: the caller binds session data and handles
@@ -128,13 +125,5 @@ private fun MediaCardBody(
                 TransportButtonGroup(transport = state.transport, onEvent = onEvent)
             }
         }
-    }
-}
-
-@PreviewMediaCardConditions
-@Composable
-private fun MediaCardPreview() {
-    MediaCardPreviewTheme {
-        MediaCard(state = MediaCardPreviewData.playing, onEvent = {})
     }
 }

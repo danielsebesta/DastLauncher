@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalDensity
@@ -21,6 +22,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
+import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
@@ -47,9 +49,8 @@ private val ScreenshotVariant.wallpaper: MediaCardTestWallpaper
 
 /**
  * Records the media card in playing, paused, no-art and long-title/multi-session states across light, dark,
- * 200 % font scale, RTL (with Arabic sample strings), in dark at 200 % font scale, and a low-contrast wallpaper
- * that triggers the container scrim. [ScreenshotVariant.SeedColour] is not recorded: the module's preview theme
- * lives in `src/main` and seeds from the default colour, so a seeded scheme needs a production-source change.
+ * 200 % font scale, RTL (with Arabic sample strings), in dark at 200 % font scale, a seeded colour scheme and a
+ * low-contrast wallpaper that triggers the container scrim.
  *
  * Record with `./gradlew :feature:mediacard:recordRoborazziDebug`; any other test run compares against the
  * goldens in `src/test/screenshots`.
@@ -72,7 +73,11 @@ internal class MediaCardScreenshotTest(
                 LocalDensity provides Density(density.density, fontScale = variant.fontScale),
                 LocalLayoutDirection provides variant.layoutDirection,
             ) {
-                MediaCardPreviewTheme(darkTheme = variant.darkTheme, wallpaper = variant.wallpaper.hint) {
+                MediaCardPreviewTheme(
+                    darkTheme = variant.darkTheme,
+                    wallpaper = variant.wallpaper.hint,
+                    seedColor = variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                ) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -171,6 +176,7 @@ internal class MediaCardScreenshotTest(
                 ScreenshotVariant.Rtl,
                 ScreenshotVariant.DarkFontScale200,
                 ScreenshotVariant.LowContrast,
+                ScreenshotVariant.SeedColour,
             ).map { variant -> arrayOf(state, variant) }
         }
     }

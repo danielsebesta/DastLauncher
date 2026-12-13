@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
+import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 
 /** Badge counts stop here so the marker can read 99+. */
@@ -101,6 +102,7 @@ private fun SequencedNotification.toHomePreview(text: String): HomePreview = Hom
     profile = notification.app.profile,
     text = text,
     postedAtMillis = notification.postedAtMillis,
+    clearable = notification.flags.clearable,
 )
 
 private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
@@ -110,6 +112,7 @@ private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
     postedAtMillis = notification.postedAtMillis,
     clearable = notification.flags.clearable,
     progress = notification.content.progress?.takeIf { it.isPresent() },
+    actions = notification.actions.map { SheetAction(id = it.id, label = it.label) },
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

@@ -98,6 +98,10 @@ internal fun HomeSurface(
         highlighted = gestures.highlighted,
         notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
         onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
+        onPreviewOpen = { app, key, source ->
+            onEvent(HomeEvent.NotificationPreviewTapped(app, key, source))
+        },
+        onPreviewDismiss = { key -> onEvent(HomeEvent.NotificationPreviewDismissed(key)) },
         onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
         onFolder = { folderId -> onEvent(HomeFolderEvent.Opened(folderId)) },
         onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },

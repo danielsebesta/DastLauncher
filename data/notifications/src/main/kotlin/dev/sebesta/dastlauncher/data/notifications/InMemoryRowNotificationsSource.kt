@@ -36,9 +36,48 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
 
+    /** Filled by the listener service, the only component that can cancel a notification in the system. */
+    internal val intentHandlers = NotificationIntentHandlerRegistration()
+
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = rowsState.asStateFlow()
 
     override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = sheetsState.asStateFlow()
+
+    override fun open(key: String): Boolean = synchronized(lock) {
+        val intent = store.find(key)?.contentIntent ?: return@synchronized false
+        val handler = intentHandlers.current() ?: return@synchronized false
+        if (!handler.fire(intent)) return@synchronized false
+        // An auto-cancel notification is gone the moment its intent fired, not when the system confirms (rule 17).
+        if (store.onOpened(key)) {
+            storedKeys = storedKeys - key
+            publish()
+        }
+        true
+    }
+
+    override fun perform(key: String, actionId: String): Boolean = synchronized(lock) {
+        val intent = store.find(key)?.actions?.firstOrNull { it.id == actionId }?.intent
+            ?: return@synchronized false
+        intentHandlers.current()?.fire(intent) ?: false
+    }
+
+    override fun dismiss(key: String) = synchronized(lock) {
+        val record = store.find(key) ?: return@synchronized
+        if (!record.flags.clearable) return@synchronized
+        intentHandlers.current()?.cancel(key)
+        store.remove(key)
+        storedKeys = storedKeys - key
+        publish()
+    }
+
+    override fun dismissAll(keys: List<String>) = synchronized(lock) {
+        val clearableKeys = keys.filter { store.find(it)?.flags?.clearable == true }
+        if (clearableKeys.isEmpty()) return@synchronized
+        intentHandlers.current()?.cancelAll(clearableKeys)
+        clearableKeys.forEach(store::remove)
+        storedKeys = storedKeys - clearableKeys.toSet()
+        publish()
+    }
 
     init {
         // The choice is watched here, not only at snapshot time, so flipping it re-draws the rows at once.
@@ -111,6 +150,7 @@ internal fun HomePreview.toRowPreview() = RowNotificationPreview(
     key = key,
     text = text,
     postedAtMillis = postedAtMillis,
+    clearable = clearable,
 )
 
 private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, ProfileRef>): Map<NotificationAppKey, T> =

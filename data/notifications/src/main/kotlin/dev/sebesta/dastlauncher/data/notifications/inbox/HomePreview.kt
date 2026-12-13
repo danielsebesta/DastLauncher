@@ -11,6 +11,7 @@ internal data class HomePreview(
     val profile: ProfileRef,
     val text: String,
     val postedAtMillis: Long,
+    val clearable: Boolean = true,
 ) {
     /** Notifications spec rule 36: the preview text is notification content, so only its length is printed. */
     override fun toString(): String =

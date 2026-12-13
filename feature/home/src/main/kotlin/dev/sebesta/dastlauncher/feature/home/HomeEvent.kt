@@ -48,6 +48,24 @@ sealed interface HomeEvent {
 
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
+    /**
+     * A tap on the newest notification under [app]'s row: its own intent fires when it has one, and only then is
+     * the app not launched (notifications spec rule 17).
+     */
+    data class NotificationPreviewTapped(
+        val app: AppEntry,
+        val key: String,
+        val bounds: SourceBounds?,
+    ) : HomeEvent {
+        /** The key is notification content's identifier, so it never prints (spec §2.8). */
+        override fun toString(): String = "NotificationPreviewTapped(app=${app.label}, bounds=$bounds)"
+    }
+
+    /** "Dismiss preview" on a favourite row: cancels that notification in the system. */
+    data class NotificationPreviewDismissed(val key: String) : HomeEvent {
+        override fun toString(): String = "NotificationPreviewDismissed"
+    }
+
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent
 
     /** The row swipe toward the thumb edge, or "Notifications and shortcuts": open the Row popup out of [bounds]. */

@@ -22,6 +22,8 @@ internal class RowEnvironment(
     val highlighted: RowRef?,
     val notifications: RowNotifications,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
+    val onPreviewOpen: (AppEntry, String, SourceBounds?) -> Unit,
+    val onPreviewDismiss: (String) -> Unit,
     val onOptions: (AppEntry) -> Unit,
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,

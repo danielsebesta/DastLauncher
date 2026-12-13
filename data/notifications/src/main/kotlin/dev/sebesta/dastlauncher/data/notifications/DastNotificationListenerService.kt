@@ -60,6 +60,8 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     private val worker: ExecutorService = Executors.newSingleThreadExecutor()
 
+    private var intentHandler: NotificationIntentHandler? = null
+
     /** A locked Private Space or paused profile must lose its rows at once, not on the next removal callback. */
     private val profileUnavailable = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -86,6 +88,8 @@ class DastNotificationListenerService : NotificationListenerService() {
         }
         // The system reaches protected broadcasts on a not-exported receiver too.
         ContextCompat.registerReceiver(this, profileUnavailable, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // Cancelling goes through this service; the store asks the handler instead of holding the service itself.
+        intentHandler = ListenerNotificationIntentHandler(this).also { notifications.intentHandlers.register(it) }
     }
 
     /** A full snapshot replaces whatever was in memory, so a missed callback cannot leave a stale record (rule 6). */
@@ -101,6 +105,7 @@ class DastNotificationListenerService : NotificationListenerService() {
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = resync()
 
     override fun onDestroy() {
+        intentHandler?.let { notifications.intentHandlers.unregister(it) }
         try {
             unregisterReceiver(profileUnavailable)
         } catch (_: IllegalArgumentException) {

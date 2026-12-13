@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
+import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
+import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,6 +22,22 @@ class NotificationPrivacyTest {
         )
 
         assertNothingLeaks(indicator.toString())
+    }
+
+    @Test
+    fun `a sheet card never prints its title, body or action labels`() {
+        val card = SheetEntry(
+            key = SENTINEL_KEY,
+            title = SENTINEL_TITLE,
+            body = SENTINEL_BODY,
+            postedAtMillis = 1_000L,
+            clearable = true,
+            progress = null,
+            actions = listOf(SheetAction(id = "0", label = SENTINEL_BODY)),
+        )
+
+        assertNothingLeaks(card.toString())
+        assertNothingLeaks(card.actions.single().toString())
     }
 
     @Test

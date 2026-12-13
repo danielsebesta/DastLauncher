@@ -16,4 +16,22 @@ interface RowNotificationsSource {
 
     /** Every stored notification of each app, split into normal and silent, for that app's Row popup. */
     val sheets: Flow<Map<NotificationAppKey, AppSheet>>
+
+    /**
+     * Fires the stored notification's own intent. True when it fired; false when there is nothing to fire, so a
+     * preview tap can fall back to launching the app (spec §2.3 rule 17).
+     */
+    fun open(key: String): Boolean = false
+
+    /**
+     * Cancels one clearable notification in the system and drops it from memory at once. A notification that
+     * cannot be cleared stays.
+     */
+    fun dismiss(key: String) = Unit
+
+    /** Cancels every given clearable notification of one app and drops them from memory (spec §2.5 rule 24). */
+    fun dismissAll(keys: List<String>) = Unit
+
+    /** Runs one of a notification's own action buttons by its id. True when its intent fired. */
+    fun perform(key: String, actionId: String): Boolean = false
 }

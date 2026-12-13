@@ -14,6 +14,7 @@ import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
@@ -54,6 +55,8 @@ internal class StatusBarNotificationMapper @Inject constructor(
         content = contentOf(notification.notification),
         ranking = NotificationRanking(importance, matchesInterruptionFilter),
         flags = flagsOf(notification),
+        contentIntent = notification.notification.contentIntent,
+        actions = actionsOf(notification.notification),
     )
 
     private fun labelOf(packageName: String): String = runCatching {
@@ -154,3 +157,18 @@ internal class StatusBarNotificationMapper @Inject constructor(
         const val ABSENT_PROGRESS = -1
     }
 }
+
+/**
+ * The notification's own buttons, under the index the system gave them. An action that takes a typed reply is
+ * left out: firing its intent without the reply text would send an empty answer, and no reply field exists yet.
+ */
+private fun actionsOf(notification: Notification): List<IncomingAction> =
+    notification.actions.orEmpty().mapIndexedNotNull { index, action ->
+        val label = action.title?.toString().orEmpty()
+        val intent = action.actionIntent
+        if (label.isBlank() || intent == null || !action.remoteInputs.isNullOrEmpty()) {
+            null
+        } else {
+            IncomingAction(id = index.toString(), label = label, intent = intent)
+        }
+    }

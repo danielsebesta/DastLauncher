@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -20,6 +22,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
@@ -31,6 +34,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
@@ -43,7 +47,8 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSyst
  * left, the label right of it. This adapter only wires what the column adds around the row: its window bounds
  * for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight, and the keyboard
  * shortcut to the row popup. The surface is laid out left to right (see HomeContent), so the design system's
- * start edge is the physical left edge here, whichever the thumb side is (home and rail spec rule 6).
+ * start edge is the physical left edge here, whichever the thumb side is (home and rail spec rule 6). The preview
+ * under a favourite opens that notification instead of the app (notifications spec rule 17).
  */
 @Composable
 internal fun AppRow(
@@ -57,8 +62,13 @@ internal fun AppRow(
     val bounds = environment.bounds
     val optionsLabel = stringResource(R.string.home_app_action_options)
     val rowPopupLabel = stringResource(R.string.home_app_action_row_popup)
+    val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
+    val dismissPreviewLabel = stringResource(R.string.home_app_action_dismiss_preview)
     val openRowPopup: () -> Unit = {
         bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
+    }
+    val openPreview: (String) -> Unit = { key ->
+        environment.onPreviewOpen(app, key, bounds.boundsOf(layer, id)?.toSourceBounds())
     }
     val states = rememberAppRowStates(app)
     val notifications = environment.notifications.of(app.id)
@@ -75,18 +85,13 @@ internal fun AppRow(
         icon = { RowIcon(app, states.showsWorkBadge, states.suspended, states.dimmed) },
         modifier = modifier.rowChrome(environment, layer, id, alpha, openRowPopup),
         preview = preview?.let { shown ->
-            {
-                NotificationPreviewLine(
-                    text = shown.text.replace('\n', ' '),
-                    unread = true,
-                )
-            }
+            { TappablePreviewLine(shown, openNotificationLabel, openPreview) }
         },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
         suspended = states.suspended,
-        customActions = listOf(
+        customActions = listOfNotNull(
             CustomAccessibilityAction(optionsLabel) {
                 environment.onOptions(app)
                 true
@@ -95,6 +100,12 @@ internal fun AppRow(
                 openRowPopup()
                 true
             },
+        ) + previewActions(
+            preview,
+            openNotificationLabel,
+            dismissPreviewLabel,
+            openPreview,
+            environment.onPreviewDismiss,
         ),
         onClickLabel = stringResource(R.string.home_app_action_open),
         showLabel = showsLabel,
@@ -103,6 +114,50 @@ internal fun AppRow(
         contentPadding = PaddingValues(vertical = HomeTokens.RowVerticalPadding),
     )
 }
+
+/**
+ * The preview line as its own tap target: a tap on the preview itself opens the notification, not the app
+ * (spec rule 17), while the row's own tap still launches the app.
+ */
+@Composable
+private fun TappablePreviewLine(
+    preview: RowNotificationPreview,
+    openLabel: String,
+    onOpen: (String) -> Unit,
+) {
+    Box(
+        modifier = Modifier.clickable(role = Role.Button, onClickLabel = openLabel) {
+            onOpen(preview.key)
+        },
+    ) {
+        NotificationPreviewLine(
+            text = preview.text.replace('\n', ' '),
+            unread = true,
+        )
+    }
+}
+
+/** TalkBack's way to the same two preview choices, on the row itself (spec §5). */
+private fun previewActions(
+    preview: RowNotificationPreview?,
+    openLabel: String,
+    dismissLabel: String,
+    onOpen: (String) -> Unit,
+    onDismiss: (String) -> Unit,
+): List<CustomAccessibilityAction> = listOfNotNull(
+    preview?.let { shown ->
+        CustomAccessibilityAction(openLabel) {
+            onOpen(shown.key)
+            true
+        }
+    },
+    preview?.takeIf { it.clearable }?.let { shown ->
+        CustomAccessibilityAction(dismissLabel) {
+            onDismiss(shown.key)
+            true
+        }
+    },
+)
 
 /**
  * What the column adds around a row's own layout: the scrub alpha and swipe offset, the row's window bounds for
@@ -237,6 +292,8 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     highlighted = null,
     notifications = RowNotifications.None,
     onLaunch = { _, _ -> },
+    onPreviewOpen = { _, _, _ -> },
+    onPreviewDismiss = {},
     onOptions = {},
     onFolder = {},
     onRowPopup = { _, _ -> },

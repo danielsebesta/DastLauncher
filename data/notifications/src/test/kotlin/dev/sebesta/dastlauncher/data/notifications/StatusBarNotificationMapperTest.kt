@@ -1,7 +1,11 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.Notification
+import android.app.PendingIntent
+import android.app.RemoteInput
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import android.os.Process
@@ -14,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -143,6 +148,61 @@ class StatusBarNotificationMapperTest {
         assertFalse(mapped.ranking.matchesInterruptionFilter)
     }
 
+    @Test
+    fun `the content intent arrives with the notification`() {
+        val intent = pendingIntent(11)
+        val mapped = mapped(notificationWith { it.setContentIntent(intent) })
+
+        assertSame(intent, mapped.contentIntent)
+        assertTrue(mapped.actions.isEmpty())
+    }
+
+    @Test
+    fun `a standard action arrives with its label and intent`() {
+        val intent = pendingIntent(12)
+        val action = Notification.Action.Builder(0, "Mute", intent).build()
+        val mapped = mapped(notificationWith { it.addAction(action) })
+
+        assertEquals(1, mapped.actions.size)
+        assertEquals("Mute", mapped.actions.single().label)
+        assertSame(intent, mapped.actions.single().intent)
+    }
+
+    @Test
+    fun `an action that takes a typed reply is left out`() {
+        val reply = Notification.Action.Builder(0, "Reply", pendingIntent(13))
+            .addRemoteInput(RemoteInput.Builder("reply").setLabel("Reply").build())
+            .build()
+        val mapped = mapped(notificationWith { it.addAction(reply) })
+
+        assertTrue(mapped.actions.isEmpty())
+    }
+
+    @Test
+    fun `the mapped record prints neither its text nor its action labels`() {
+        val mapped = mapped(
+            notificationWith { builder ->
+                builder.setContentTitle(SENTINEL_TITLE)
+                builder.setContentText(SENTINEL_BODY)
+                builder.setContentIntent(pendingIntent(14))
+                builder.addAction(Notification.Action.Builder(0, SENTINEL_ACTION, pendingIntent(15)).build())
+            },
+        )
+
+        val printed = mapped.toString()
+        listOf(SENTINEL_TITLE, SENTINEL_BODY, SENTINEL_ACTION).forEach { sentinel ->
+            assertFalse("$sentinel leaked through $printed", printed.contains(sentinel))
+        }
+        assertFalse(mapped.actions.single().toString().contains(SENTINEL_ACTION))
+    }
+
+    private fun pendingIntent(requestCode: Int): PendingIntent = PendingIntent.getActivity(
+        context,
+        requestCode,
+        Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com/$requestCode")),
+        PendingIntent.FLAG_IMMUTABLE,
+    )
+
     private fun mapped(notification: Notification, postTime: Long = 1_000L) =
         mapper.map(statusBar(notification, postTime), NotificationImportance.DEFAULT, matchesInterruptionFilter = true)
 
@@ -184,5 +244,8 @@ class StatusBarNotificationMapperTest {
     private companion object {
         const val CHANNEL = "messages"
         const val PACKAGE_NAME = "com.example.chat"
+        const val SENTINEL_TITLE = "sentinel-title-8a3f"
+        const val SENTINEL_BODY = "sentinel-body-5c1d"
+        const val SENTINEL_ACTION = "sentinel-action-2b7e"
     }
 }

@@ -4,14 +4,15 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource as NotificationStoreSource
 
 /**
- * The Row popup's cards for one app, read from the in-memory notification store. The store is read-only for now, so
- * the card buttons ([open], dismiss and the notification's own actions) do nothing until the listener exposes them.
+ * The Row popup's cards for one app, read from the in-memory notification store. The card buttons go back to the
+ * same store: opening fires the notification's own intent there, dismissing cancels it through the listener.
  */
 internal class SheetNotifications(private val store: NotificationStoreSource) : RowNotificationsSource {
     override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> =
@@ -19,6 +20,22 @@ internal class SheetNotifications(private val store: NotificationStoreSource) : 
             val sheet = sheets[NotificationAppKey(packageName, profileSerial)] ?: return@map emptyList()
             sheet.primary.map { it.toCard(silent = false) } + sheet.silent.map { it.toCard(silent = true) }
         }
+
+    override fun open(key: String) {
+        store.open(key)
+    }
+
+    override fun dismiss(key: String) {
+        store.dismiss(key)
+    }
+
+    override fun dismissAll(keys: List<String>) {
+        store.dismissAll(keys)
+    }
+
+    override fun perform(key: String, actionId: String) {
+        store.perform(key, actionId)
+    }
 }
 
 private fun SheetEntry.toCard(silent: Boolean): RowNotification {
@@ -32,6 +49,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         silent = silent,
         progress = bar?.fraction(),
         indeterminate = bar?.indeterminate == true,
+        actions = actions.map { RowNotificationAction(id = it.id, label = it.label) },
     )
 }
 

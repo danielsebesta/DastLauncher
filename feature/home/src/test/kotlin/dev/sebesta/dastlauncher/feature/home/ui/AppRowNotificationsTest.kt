@@ -3,18 +3,27 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.content.Context
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,6 +40,10 @@ class AppRowNotificationsTest {
 
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val messages = PreviewData.favourites.first { it.label == "Messages" }
+    private val launched = mutableListOf<AppEntry>()
+    private val previewOpened = mutableListOf<String>()
+    private val previewDismissed = mutableListOf<String>()
+    private val previewText = "Anna: On my way"
 
     @Test
     fun `a favourite row shows the newest notification under its name`() {
@@ -63,6 +76,31 @@ class AppRowNotificationsTest {
     }
 
     @Test
+    fun `tapping the preview opens the notification instead of the app`() {
+        show(RowLayer.Favourites)
+
+        val preview = compose.onNode(hasText(previewText), useUnmergedTree = true)
+            .fetchSemanticsNode()
+            .boundsInRoot
+        compose.onRoot().performTouchInput { click(preview.center) }
+        compose.waitForIdle()
+
+        assertEquals(listOf("chat-1"), previewOpened)
+        assertTrue(launched.isEmpty())
+    }
+
+    @Test
+    fun `tapping the label still launches the app`() {
+        show(RowLayer.Favourites)
+
+        compose.onNodeWithText(messages.label).performClick()
+
+        assertEquals(listOf(messages), launched)
+        assertTrue(previewOpened.isEmpty())
+        assertTrue(previewDismissed.isEmpty())
+    }
+
+    @Test
     fun `a row without notifications shows neither`() {
         show(RowLayer.Favourites, RowNotifications.None)
 
@@ -86,7 +124,9 @@ class AppRowNotificationsTest {
                         swipe = RowSwipeState(rememberCoroutineScope()),
                         highlighted = null,
                         notifications = notifications,
-                        onLaunch = { _, _ -> },
+                        onLaunch = { app, _ -> launched += app },
+                        onPreviewOpen = { _, key, _ -> previewOpened += key },
+                        onPreviewDismiss = { key -> previewDismissed += key },
                         onOptions = {},
                         onFolder = {},
                         onRowPopup = { _, _ -> },
@@ -106,7 +146,7 @@ class AppRowNotificationsTest {
                     key = key,
                     count = 2,
                     exceedsCap = false,
-                    preview = RowNotificationPreview("chat-1", "Anna: On my way", 1_000L),
+                    preview = RowNotificationPreview("chat-1", previewText, 1_000L),
                 ),
             ),
         )

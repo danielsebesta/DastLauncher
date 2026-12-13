@@ -34,8 +34,13 @@ internal class NotificationStore(
         memory.remove(key)
     }
 
-    /** Drops the notification when it is auto-cancel, because Home already launched it. */
-    fun onOpened(key: String) = synchronized(lock) {
+    /** The stored record for [key], or null when it is not kept. Its intents never leave this module. */
+    fun find(key: String): IncomingNotification? = synchronized(lock) {
+        memory.find(key)
+    }
+
+    /** Drops the notification when it is auto-cancel, because Home already launched it. True when dropped. */
+    fun onOpened(key: String): Boolean = synchronized(lock) {
         memory.onOpened(key)
     }
 

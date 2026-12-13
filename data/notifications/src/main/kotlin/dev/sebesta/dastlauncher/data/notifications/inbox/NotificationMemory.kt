@@ -23,11 +23,14 @@ internal class NotificationMemory(
         records.remove(key)
     }
 
-    fun onOpened(key: String) {
-        val current = records[key] ?: return
-        if (current.notification.flags.autoCancel) {
-            records.remove(key)
-        }
+    fun find(key: String): IncomingNotification? = records[key]?.notification
+
+    /** True when the record was dropped, which is only the auto-cancel case. */
+    fun onOpened(key: String): Boolean {
+        val current = records[key] ?: return false
+        if (!current.notification.flags.autoCancel) return false
+        records.remove(key)
+        return true
     }
 
     fun setProfileAvailable(profileId: String, available: Boolean) {

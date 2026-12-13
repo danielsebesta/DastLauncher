@@ -64,7 +64,7 @@ class HomeViewModel @Inject internal constructor(
     preferencesSource: HomePreferencesSource,
     homeRoleRepository: HomeRoleRepository,
     private val appLauncher: AppLauncher,
-    rowNotifications: RowNotificationsSource,
+    private val rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
     usageBreakerRepository: UsageBreakerRepository,
     appShortcuts: AppShortcuts,
@@ -199,7 +199,8 @@ class HomeViewModel @Inject internal constructor(
 
     /**
      * The transient notices and the cards above the favourites: a refused shade or camera, the snackbar asking to be
-     * cleared once shown, dismissing the not-home or recently installed card, and media transport.
+     * cleared once shown, dismissing the not-home or recently installed card, media transport, and the preview
+     * under a favourite row opening its notification or being dismissed.
      */
     private fun onNoticeAndCardEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.NotificationShadeUnavailable -> {
@@ -229,6 +230,20 @@ class HomeViewModel @Inject internal constructor(
 
         is HomeEvent.MediaCardAction -> {
             mediaPlayback.onCardEvent(event.action)
+            true
+        }
+
+        // The notification's own intent fires first; only without one, or when it refuses, does the app itself
+        // open, exactly as a tap on the row would (notifications spec rule 17).
+        is HomeEvent.NotificationPreviewTapped -> {
+            if (!rowNotifications.open(event.key)) {
+                launches.launch(event.app, event.bounds)
+            }
+            true
+        }
+
+        is HomeEvent.NotificationPreviewDismissed -> {
+            rowNotifications.dismiss(event.key)
             true
         }
 

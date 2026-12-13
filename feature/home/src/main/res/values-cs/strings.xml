@@ -18,6 +18,8 @@
   <string name="home_app_action_open">Otevřít</string>
   <string name="home_app_action_options">Možnosti aplikace</string>
   <string name="home_app_action_row_popup">Oznámení a zkratky</string>
+  <string name="home_app_action_open_notification">Otevřít oznámení</string>
+  <string name="home_app_action_dismiss_preview">Skrýt náhled</string>
   <string name="home_folder_action_open">Otevřít složku</string>
   <plurals name="home_folder_app_count">
     <item quantity="one">%1$d aplikace</item>

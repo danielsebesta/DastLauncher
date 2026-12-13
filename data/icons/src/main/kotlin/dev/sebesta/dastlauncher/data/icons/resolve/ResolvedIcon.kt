@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
+
 /**
  * The icon to draw. The caller loads the named drawable. This type never means "draw nothing".
  */
@@ -37,4 +39,15 @@ internal sealed interface ResolvedIcon {
 
     /** The icon the app ships. */
     data object PlatformIcon : ResolvedIcon
+
+    data class BundledSymbol(
+        val symbolName: String,
+        val codepoint: Int,
+        val tintRole: IconGlyphTintRole,
+    ) : ResolvedIcon
+
+    data class BundledMonogram(
+        val text: String,
+        val tintRole: IconGlyphTintRole,
+    ) : ResolvedIcon
 }

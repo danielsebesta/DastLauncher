@@ -6,6 +6,12 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party code that is copied into this repository keeps its original
 copyright and licence headers and is listed below with its source.
 
+Material Symbols Rounded (subset, material_symbols_rounded_subset.ttf in data/icons)
+  Licence: Apache-2.0
+  Source:  https://github.com/google/material-design-icons — variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf (master, fetched 2026-12-13)
+  Copyright Google LLC
+  Used in: data/icons (bundled launcher symbol glyphs; see data/icons/material_symbols_rounded_subset-ASSET-NOTES.md)
+
 Allo (variable font, AlloVariable.ttf bundled as allo.ttf in core/designsystem)
   Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/allo-OFL.txt)
   Source:  https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip and https://github.com/joshpuckett/allo

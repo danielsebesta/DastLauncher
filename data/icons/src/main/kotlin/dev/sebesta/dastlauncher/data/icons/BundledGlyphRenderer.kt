@@ -1,0 +1,65 @@
+package dev.sebesta.dastlauncher.data.icons
+
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.Typeface
+import android.os.Build
+import androidx.core.graphics.createBitmap
+
+/**
+ * Draws the bundled glyphs: one Material Symbols codepoint or a one/two-letter monogram, tinted for its plate
+ * role. Extracted from [IconRenderer] when both the silhouette fallback and the bundled glyphs landed there.
+ */
+internal object BundledGlyphRenderer {
+    private const val MATERIAL_SYMBOL_VARIATION = "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24"
+
+    /** Draws one codepoint from the bundled Material Symbols font, tinted for its plate role. */
+    fun renderBundledSymbol(
+        typeface: Typeface,
+        codepoint: Int,
+        tintArgb: Int,
+        sizePx: Int,
+    ): RenderedIcon {
+        val bitmap = createBitmap(sizePx, sizePx)
+        drawGlyph(Canvas(bitmap), typeface, String(Character.toChars(codepoint)), tintArgb, sizePx, scale = 0.62f)
+        return RenderedIcon(bitmap, AppIconKind.Symbol)
+    }
+
+    /** Draws a one- or two-letter monogram with the bundled Allo face. */
+    fun renderBundledMonogram(
+        typeface: Typeface,
+        text: String,
+        tintArgb: Int,
+        sizePx: Int,
+    ): RenderedIcon {
+        val bitmap = createBitmap(sizePx, sizePx)
+        val scale = if (text.length == 1) 0.42f else 0.34f
+        drawGlyph(Canvas(bitmap), typeface, text, tintArgb, sizePx, scale = scale)
+        return RenderedIcon(bitmap, AppIconKind.Monogram)
+    }
+
+    private fun drawGlyph(
+        canvas: Canvas,
+        typeface: Typeface,
+        text: String,
+        tintArgb: Int,
+        sizePx: Int,
+        scale: Float,
+    ) {
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = tintArgb
+            this.typeface = typeface
+            textSize = sizePx * scale
+            textAlign = Paint.Align.CENTER
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                fontVariationSettings = MATERIAL_SYMBOL_VARIATION
+            }
+        }
+        val bounds = Rect()
+        paint.getTextBounds(text, 0, text.length, bounds)
+        val x = sizePx / 2f
+        val y = sizePx / 2f - bounds.exactCenterY()
+        canvas.drawText(text, x, y, paint)
+    }
+}

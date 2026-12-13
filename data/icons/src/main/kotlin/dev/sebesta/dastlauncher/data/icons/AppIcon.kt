@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,6 +19,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 
 /**
@@ -145,8 +147,17 @@ private fun IconImage(
     val context = LocalContext.current
     val privateProfileSerial by loader.privateProfileSerial.collectAsState()
     val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
-    val request = remember(context, id, revision, privateProfileSerial, mask, style) {
-        iconImageRequest(context, id, revision, privateProfileSerial, mask, style)
+    val scheme = MaterialTheme.colorScheme
+    val palette = remember(scheme) {
+        IconGlyphTintPalette.fromCompose(
+            onPrimaryContainer = scheme.onPrimaryContainer,
+            onSecondaryContainer = scheme.onSecondaryContainer,
+            onTertiaryContainer = scheme.onTertiaryContainer,
+            onSurfaceVariant = scheme.onSurfaceVariant,
+        )
+    }
+    val request = remember(context, id, revision, privateProfileSerial, mask, style, palette) {
+        iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette)
     }
     var failed by remember(request) { mutableStateOf(false) }
     PlainAppIcon(

@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
+import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
+
 /**
  * Chooses the icon for one launcher activity.
  *
@@ -26,6 +28,16 @@ internal object IconResolver {
                 ResolvedIcon.PackDrawable(choice.packPackage, choice.drawableName, themed = choice.themed)
 
             choice is PerAppIconChoice.PickedImage && choice.loads -> ResolvedIcon.PickedImage
+
+            choice is PerAppIconChoice.BundledSymbol -> {
+                val codepoint = MaterialSymbolCatalog.codepointOf(choice.symbolName) ?: return null
+                ResolvedIcon.BundledSymbol(choice.symbolName, codepoint, choice.tintRole)
+            }
+
+            choice is PerAppIconChoice.Monogram -> {
+                val text = choice.text.normalizedMonogram() ?: return null
+                ResolvedIcon.BundledMonogram(text, choice.tintRole)
+            }
 
             else -> null
         }

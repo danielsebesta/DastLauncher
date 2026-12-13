@@ -16,4 +16,10 @@ enum class AppIconKind {
      * wants one, and a plate would show through its transparent corners.
      */
     PackArt,
+
+    /** A bundled Material Symbol glyph on a themed plate. */
+    Symbol,
+
+    /** A bundled monogram on a themed plate. */
+    Monogram,
 }

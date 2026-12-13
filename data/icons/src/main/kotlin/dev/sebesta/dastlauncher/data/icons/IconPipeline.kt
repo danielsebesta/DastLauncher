@@ -9,9 +9,12 @@ import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.choice.AutomaticPerAppIconChoiceSource
+import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
 import java.util.Calendar
 import javax.inject.Inject
@@ -29,12 +32,15 @@ private const val FALLBACK_DENSITY_DPI = 320
 internal class IconPipeline @Inject constructor(
     private val platform: IconPlatform,
     private val packSource: IconPackSource? = null,
+    private val choiceSource: PerAppIconChoiceSource = AutomaticPerAppIconChoiceSource,
+    private val glyphTypefaces: BundledGlyphTypefaces? = null,
 ) {
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
     fun render(request: IconRequest): RenderedIcon? {
-        val choice = Choice(request.id, themed = request.style == IconStyle.Monochrome)
+        val stored = choiceSource.storedChoice(request.id)
+        val choice = Choice(request.id, themed = request.style == IconStyle.Monochrome, stored = stored)
         val excludedPacks = mutableSetOf<String>()
         var rendered: RenderedIcon? = null
         var settled = false
@@ -56,7 +62,8 @@ internal class IconPipeline @Inject constructor(
         val key = kindCacheKey(id, style)
         kinds.get(key)?.let { return it }
         val themed = style == IconStyle.Monochrome
-        val choice = Choice(id, themed)
+        val stored = choiceSource.storedChoice(id)
+        val choice = Choice(id, themed, stored)
         val excludedPacks = mutableSetOf<String>()
         var kind: AppIconKind? = null
         var settled = false
@@ -142,9 +149,35 @@ internal class IconPipeline @Inject constructor(
     }
 
     /** Resolves one entry against the packs in use, loading the platform icon only when the answer needs it. */
+    private fun renderBundled(resolved: ResolvedIcon, request: IconRequest): RenderedIcon? {
+        val faces = glyphTypefaces ?: return null
+        val tint = request.glyphTintPalette.colorFor(
+            when (resolved) {
+                is ResolvedIcon.BundledSymbol -> resolved.tintRole
+                is ResolvedIcon.BundledMonogram -> resolved.tintRole
+                else -> return null
+            },
+        )
+        return when (resolved) {
+            is ResolvedIcon.BundledSymbol ->
+                BundledGlyphRenderer.renderBundledSymbol(
+                    faces.materialSymbols,
+                    resolved.codepoint,
+                    tint,
+                    request.sizePx,
+                )
+
+            is ResolvedIcon.BundledMonogram ->
+                BundledGlyphRenderer.renderBundledMonogram(faces.monogram, resolved.text, tint, request.sizePx)
+
+            else -> null
+        }
+    }
+
     private inner class Choice(
         private val id: AppEntryId,
         private val themed: Boolean,
+        private val stored: PerAppIconChoice,
     ) {
         private var platformIcon: Drawable? = null
         private var platformLoaded = false
@@ -169,6 +202,9 @@ internal class IconPipeline @Inject constructor(
 
         fun renderStep(excludedPacks: Set<String>, request: IconRequest): RenderStep =
             when (val resolved = resolve(excludedPacks)) {
+                is ResolvedIcon.BundledSymbol, is ResolvedIcon.BundledMonogram ->
+                    RenderStep.Done(renderBundled(resolved, request))
+
                 is ResolvedIcon.PackDrawable -> packRenderStep(resolved, request)
 
                 ResolvedIcon.PlatformMonochrome -> RenderStep.Done(
@@ -198,6 +234,10 @@ internal class IconPipeline @Inject constructor(
 
         fun kindStep(excludedPacks: Set<String>): KindStep =
             when (val resolved = resolve(excludedPacks)) {
+                is ResolvedIcon.BundledSymbol -> KindStep.Done(AppIconKind.Symbol)
+
+                is ResolvedIcon.BundledMonogram -> KindStep.Done(AppIconKind.Monogram)
+
                 is ResolvedIcon.PackDrawable -> {
                     val drawable = packDrawable(resolved)
                     if (drawable == null) {
@@ -225,6 +265,7 @@ internal class IconPipeline @Inject constructor(
             IconResolveRequest(
                 packageName = id.packageName,
                 className = id.activityName,
+                choice = stored,
                 themedIcons = themed,
                 apiLevel = Build.VERSION.SDK_INT,
                 platformHasMonochrome = platformHasMonochrome,

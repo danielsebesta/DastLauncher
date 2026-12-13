@@ -4,6 +4,7 @@ import android.content.Context
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 
 private const val REVISION_KEY = "iconRevision"
 
@@ -24,11 +25,13 @@ internal fun iconImageRequest(
     privateProfileSerial: Long?,
     mask: IconMask,
     style: IconStyle = IconStyle.Colour,
+    glyphTintPalette: IconGlyphTintPalette = IconGlyphTintPalette.Untinted,
 ): ImageRequest {
     val builder = ImageRequest.Builder(context)
         .data(id)
         .iconMask(mask)
         .iconStyle(style)
+        .iconGlyphTintPalette(glyphTintPalette)
         .memoryCacheKeyExtra(REVISION_KEY, revision.toString())
     if (id.profileSerial == privateProfileSerial) {
         builder.memoryCachePolicy(CachePolicy.DISABLED)

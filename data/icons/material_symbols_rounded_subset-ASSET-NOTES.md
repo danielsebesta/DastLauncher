@@ -1,0 +1,15 @@
+# Material Symbols Rounded (subset)
+
+- **Family:** Material Symbols Rounded variable font (Apache-2.0)
+- **Upstream:** https://github.com/google/material-design-icons
+- **File:** `variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf` on `master` (fetched 2026-12-13)
+- **Bundled as:** `material_symbols_rounded_subset.ttf` (59 codepoints, ~133 KiB)
+- **Regenerate:** from repo root, with fontTools 4.68+ installed:
+
+```bash
+# Download upstream once, then:
+python data/icons/tools/subset_material_symbols.py /path/to/MaterialSymbolsRounded.ttf \
+  data/icons/src/main/res/font/material_symbols_rounded_subset.ttf
+```
+
+Substitutions applied when subsetting: `phone` → `phone_in_talk`, `directions_train` → `train`.

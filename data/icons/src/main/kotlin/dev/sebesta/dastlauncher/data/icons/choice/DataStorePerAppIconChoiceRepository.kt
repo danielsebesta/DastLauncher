@@ -1,0 +1,79 @@
+package dev.sebesta.dastlauncher.data.icons.choice
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.IconsScope
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+internal class DataStorePerAppIconChoiceRepository @Inject constructor(
+    private val store: DataStore<Preferences>,
+    @IconsScope private val scope: CoroutineScope,
+) : PerAppIconChoiceRepository, PerAppIconChoiceSource {
+    override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = store.data
+        .catch { error -> if (error is IOException) emit(emptyPreferences()) else throw error }
+        .map { preferences -> preferences.asChoiceMap() }
+
+    override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice) {
+        store.edit { preferences ->
+            val key = preferenceKey(id)
+            val encoded = IconChoiceCodec.encode(choice)
+            if (encoded == null) preferences.remove(key) else preferences[key] = encoded
+        }
+    }
+
+    override suspend fun clearChoice(id: AppEntryId) {
+        setChoice(id, PerAppIconChoice.Automatic)
+    }
+
+    override fun storedChoice(id: AppEntryId): PerAppIconChoice = snapshotChoices[id] ?: PerAppIconChoice.Automatic
+
+    @Volatile
+    private var snapshotChoices: Map<AppEntryId, PerAppIconChoice> = emptyMap()
+
+    init {
+        scope.launch {
+            choices.collect { snapshotChoices = it }
+        }
+    }
+
+    private fun Preferences.asChoiceMap(): Map<AppEntryId, PerAppIconChoice> = asMap()
+        .mapNotNull { (key, value) ->
+            val id = key.name.decodeEntryId() ?: return@mapNotNull null
+            val choice = (value as? String)?.let(IconChoiceCodec::decode) ?: return@mapNotNull null
+            id to choice
+        }
+        .toMap()
+
+    private fun preferenceKey(id: AppEntryId) = stringPreferencesKey(id.encodeStoreKey())
+
+    private fun AppEntryId.encodeStoreKey(): String = "$profileSerial|$packageName|$activityName"
+
+    private companion object {
+        private const val KEY_FIELDS = 3
+    }
+
+    private fun String.decodeEntryId(): AppEntryId? {
+        val parts = split("|", limit = KEY_FIELDS)
+        if (parts.size != KEY_FIELDS) return null
+        val serial = parts[0].toLongOrNull() ?: return null
+        return AppEntryId(parts[1], parts[2], profileSerial = serial)
+    }
+}
+
+/** Blocking read of the latest stored choice for [IconPipeline]. */
+internal interface PerAppIconChoiceSource {
+    fun storedChoice(id: AppEntryId): PerAppIconChoice
+}

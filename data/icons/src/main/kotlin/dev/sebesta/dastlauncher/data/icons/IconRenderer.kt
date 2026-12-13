@@ -3,6 +3,9 @@ package dev.sebesta.dastlauncher.data.icons
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
@@ -36,6 +39,7 @@ internal object IconRenderer {
             AppIconKind.Legacy -> drawFitted(canvas, drawable, sizePx)
             AppIconKind.Adaptive -> drawAdaptive(canvas, drawable as AdaptiveIconDrawable, mask, sizePx)
             AppIconKind.PackArt -> drawFitted(canvas, drawable, sizePx)
+            AppIconKind.Symbol, AppIconKind.Monogram -> error("use BundledGlyphRenderer")
         }
         return RenderedIcon(bitmap, kind)
     }

@@ -25,17 +25,24 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast]. */
+/**
+ * The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast], dark for the
+ * dark variants (including [ScreenshotVariant.DarkFontScale200], whose dark theme would otherwise fall through to
+ * the light wallpaper).
+ */
 private val ScreenshotVariant.wallpaper: GlancePreviewWallpaper
     get() = when (this) {
-        ScreenshotVariant.Dark -> GlancePreviewWallpaper.Dark
+        ScreenshotVariant.Dark, ScreenshotVariant.DarkFontScale200 -> GlancePreviewWallpaper.Dark
         ScreenshotVariant.LowContrast -> GlancePreviewWallpaper.Busy
         else -> GlancePreviewWallpaper.Light
     }
 
 /**
- * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, and on a busy wallpaper. The
- * header draws no box behind its text; on home the dim and the text shadow keep it legible (design brief 1 and 5).
+ * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, in dark at 200 % font scale,
+ * and on a busy wallpaper. The header draws no box behind its text; on home the dim and the text shadow keep it
+ * legible (design brief 1 and 5). [ScreenshotVariant.SeedColour] is not recorded: the header draws only
+ * on-wallpaper roles, which the resolver derives from the wallpaper hint alone, so a seeded scheme renders
+ * byte-identically to [ScreenshotVariant.Light].
  *
  * Record with `./gradlew :feature:glance:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -89,6 +96,7 @@ internal class GlanceHeaderScreenshotTest(
                 ScreenshotVariant.Dark,
                 ScreenshotVariant.FontScale200,
                 ScreenshotVariant.Rtl,
+                ScreenshotVariant.DarkFontScale200,
                 ScreenshotVariant.LowContrast,
             ).map { variant -> arrayOf(state, variant) }
         }

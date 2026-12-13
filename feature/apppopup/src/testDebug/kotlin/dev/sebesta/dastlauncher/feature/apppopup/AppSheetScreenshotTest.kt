@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -28,7 +29,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Records the app, folder and overlay sheet pages over a plain page: the full app sheet in light, dark,
- * 200 % font scale, right to left and with reduced motion, and the other pages and states in light.
+ * 200 % font scale, right to left, in dark at 200 % font scale, in a seeded colour scheme and with reduced motion,
+ * and the other pages and states in light.
  *
  * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the
  * goldens in `src/test/screenshots`.
@@ -51,7 +53,9 @@ internal class AppSheetScreenshotTest(private val case: Case) {
             ) {
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    colorSource = ColorSource.Seed(
+                        variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = variant.reducedMotion,
                 ) {
@@ -88,6 +92,8 @@ internal class AppSheetScreenshotTest(private val case: Case) {
                 ScreenshotVariant.Dark,
                 ScreenshotVariant.FontScale200,
                 ScreenshotVariant.Rtl,
+                ScreenshotVariant.DarkFontScale200,
+                ScreenshotVariant.SeedColour,
                 ScreenshotVariant.ReducedMotion,
             ).forEach { add(arrayOf(Case(AppSheetScene.AppFull, it))) }
             AppSheetScene.entries.filter { it != AppSheetScene.AppFull }.forEach {

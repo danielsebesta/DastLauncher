@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -25,6 +26,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.ui.ActionBlock
@@ -37,8 +39,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the action block on its own: the full app action set at 1x and at 200 % font scale, and the same set
- * with long Czech labels, whose longest words are as wide as the English "favourites" at 1x.
+ * Records the action block on its own: the full app action set at 1x, at 200 % font scale, in dark at
+ * 200 % font scale and in a seeded colour scheme, and the same set with long Czech labels, whose longest words
+ * are as wide as the English "favourites" at 1x.
  *
  * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the goldens
  * in `src/test/screenshots`.
@@ -61,17 +64,37 @@ internal class ActionBlockScreenshotTest {
     }
 
     @Test
+    fun fullAtDark200Percent() {
+        capture("ActionBlock_Full_DarkFontScale200.png", fontScale = 2f, darkTheme = true) { FullActions() }
+    }
+
+    @Test
+    fun fullSeedColour() {
+        capture("ActionBlock_Full_SeedColour.png", seedColorArgb = ScreenshotVariant.SeedColour.seedColorArgb) {
+            FullActions()
+        }
+    }
+
+    @Test
     fun longCzechLabelsAt1x() {
         capture("ActionBlock_CzechLong_Light.png") { CzechActions() }
     }
 
-    private fun capture(fileName: String, fontScale: Float = 1f, content: @Composable () -> Unit) {
+    private fun capture(
+        fileName: String,
+        fontScale: Float = 1f,
+        darkTheme: Boolean = false,
+        seedColorArgb: Long? = null,
+        content: @Composable () -> Unit,
+    ) {
         composeRule.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = fontScale)) {
                 DastLauncherTheme(
-                    darkTheme = false,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    darkTheme = darkTheme,
+                    colorSource = ColorSource.Seed(
+                        seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = WallpaperHint.NoColors,
                 ) {
                     Box(

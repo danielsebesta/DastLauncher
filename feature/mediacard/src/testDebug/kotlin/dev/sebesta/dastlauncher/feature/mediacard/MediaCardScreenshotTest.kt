@@ -33,18 +33,23 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast]. */
+/**
+ * The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast], dark for the
+ * dark variants (including [ScreenshotVariant.DarkFontScale200], whose dark theme would otherwise fall through to
+ * the light wallpaper).
+ */
 private val ScreenshotVariant.wallpaper: MediaCardTestWallpaper
     get() = when (this) {
-        ScreenshotVariant.Dark -> MediaCardTestWallpaper.Dark
+        ScreenshotVariant.Dark, ScreenshotVariant.DarkFontScale200 -> MediaCardTestWallpaper.Dark
         ScreenshotVariant.LowContrast -> MediaCardTestWallpaper.Busy
         else -> MediaCardTestWallpaper.Light
     }
 
 /**
  * Records the media card in playing, paused, no-art and long-title/multi-session states across light, dark,
- * 200 % font scale, RTL (with Arabic sample strings) and a low-contrast wallpaper that triggers the container
- * scrim.
+ * 200 % font scale, RTL (with Arabic sample strings), in dark at 200 % font scale, and a low-contrast wallpaper
+ * that triggers the container scrim. [ScreenshotVariant.SeedColour] is not recorded: the module's preview theme
+ * lives in `src/main` and seeds from the default colour, so a seeded scheme needs a production-source change.
  *
  * Record with `./gradlew :feature:mediacard:recordRoborazziDebug`; any other test run compares against the
  * goldens in `src/test/screenshots`.
@@ -164,6 +169,7 @@ internal class MediaCardScreenshotTest(
                 ScreenshotVariant.Dark,
                 ScreenshotVariant.FontScale200,
                 ScreenshotVariant.Rtl,
+                ScreenshotVariant.DarkFontScale200,
                 ScreenshotVariant.LowContrast,
             ).map { variant -> arrayOf(state, variant) }
         }

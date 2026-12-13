@@ -60,6 +60,15 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `the system font starts off and can be turned on`() = runBlocking {
+        assertEquals(false, store.useSystemFont.first())
+
+        store.setUseSystemFont(true)
+
+        assertEquals(true, store.useSystemFont.first())
+    }
+
+    @Test
     fun `writing an empty list clears the packs`() = runBlocking {
         store.setIconPacks(listOf("pack.one"))
         store.setIconPacks(emptyList())

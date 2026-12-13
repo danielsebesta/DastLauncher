@@ -6,6 +6,13 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party code that is copied into this repository keeps its original
 copyright and licence headers and is listed below with its source.
 
+Allo (variable font, AlloVariable.ttf bundled as allo.ttf in core/designsystem)
+  Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/allo-OFL.txt)
+  Source:  https://allo.joshpuckett.me/downloads/Allo-1.2.4.zip and https://github.com/joshpuckett/allo
+  Copyright 2026 Josh Puckett (https://joshpuckett.me); portions adapted from Inter,
+  Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter), also under the SIL OFL 1.1.
+  Used in: core/designsystem (res/font/allo.ttf), with its variable axes wght, opsz and ROND pinned per type role.
+
 ARK-Launcher
   Licence: Apache-2.0
   Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f

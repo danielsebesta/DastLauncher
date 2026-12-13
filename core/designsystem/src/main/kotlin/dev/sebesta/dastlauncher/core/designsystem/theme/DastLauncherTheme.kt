@@ -24,12 +24,14 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
  * @param wallpaperDim the black overlay the user puts over the wallpaper, from 0 to 1.
  * @param reducedMotion true while the system's animations are off.
  * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
+ * @param useSystemFont true uses the platform font instead of the bundled Allo variable font.
  */
 @Composable
 fun DastLauncherTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     colorSource: ColorSource = ColorSource.Wallpaper,
     pitchBlack: Boolean = false,
+    useSystemFont: Boolean = false,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
     reducedMotion: Boolean = rememberReducedMotion(),
@@ -42,6 +44,7 @@ fun DastLauncherTheme(
         pitchBlack = pitchBlack,
         wallpaperSeed = wallpaper.colors.firstOrNull(),
     )
+    val typography = remember(useSystemFont) { dastTypography(useSystemFont) }
     val onWallpaperColors = remember(wallpaper, wallpaperDim) { resolveOnWallpaperColors(wallpaper, wallpaperDim) }
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,
@@ -53,7 +56,7 @@ fun DastLauncherTheme(
             colorScheme = colorScheme,
             motionScheme = motionSchemeFor(expressive = false, reducedMotion = reducedMotion),
             shapes = DastShapes,
-            typography = DastTypography,
+            typography = typography,
             content = content,
         )
     }
@@ -66,6 +69,7 @@ fun DastLauncherTheme(
 @Composable
 fun DastLauncherTheme(
     themeMode: ThemeMode,
+    useSystemFont: Boolean = false,
     colorSource: ColorSource = ColorSource.Wallpaper,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
@@ -77,6 +81,7 @@ fun DastLauncherTheme(
         darkTheme = resolved.darkTheme,
         colorSource = colorSource,
         pitchBlack = resolved.pitchBlack,
+        useSystemFont = useSystemFont,
         wallpaper = wallpaper,
         wallpaperDim = wallpaperDim,
         reducedEffects = resolved.reducedEffects,

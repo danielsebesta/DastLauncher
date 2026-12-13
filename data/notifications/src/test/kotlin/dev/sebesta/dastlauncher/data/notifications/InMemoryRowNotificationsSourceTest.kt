@@ -241,6 +241,7 @@ class InMemoryRowNotificationsSourceTest {
 
 private class FakeLauncherSettingsStore : LauncherSettingsStore {
     private val respect = MutableStateFlow(true)
+    private val systemFont = MutableStateFlow(false)
 
     override val iconPacks: Flow<List<String>> = MutableStateFlow(emptyList())
 
@@ -259,4 +260,10 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     override val iconShape: Flow<String?> = MutableStateFlow(null)
 
     override suspend fun setIconShape(key: String) = Unit
+
+    override val useSystemFont: Flow<Boolean> = systemFont
+
+    override suspend fun setUseSystemFont(value: Boolean) {
+        systemFont.value = value
+    }
 }

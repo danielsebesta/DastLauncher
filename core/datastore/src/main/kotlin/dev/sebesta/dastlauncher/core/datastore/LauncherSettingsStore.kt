@@ -42,4 +42,12 @@ interface LauncherSettingsStore {
 
     /** Remembers the icon shape under its stable [key]. */
     suspend fun setIconShape(key: String)
+
+    /**
+     * True when the bundled Allo font is off and the system font is used instead. False (the default) means Allo.
+     */
+    val useSystemFont: Flow<Boolean>
+
+    /** Sets whether the system font replaces the bundled Allo font. */
+    suspend fun setUseSystemFont(value: Boolean)
 }

@@ -44,7 +44,8 @@ class HomeActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.System)
-            DastLauncherTheme(themeMode = themeMode) {
+            val useSystemFont by settings.useSystemFont.collectAsStateWithLifecycle(initialValue = false)
+            DastLauncherTheme(themeMode = themeMode, useSystemFont = useSystemFont) {
                 OnboardingRoute()
             }
         }

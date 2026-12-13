@@ -156,6 +156,7 @@ class AppIconLoaderTest {
 private class FakeLauncherSettingsStore : LauncherSettingsStore {
     private val packs = MutableStateFlow<List<String>>(emptyList())
     private val respectDoNotDisturbState = MutableStateFlow(true)
+    private val systemFont = MutableStateFlow(false)
 
     override val iconPacks: Flow<List<String>> = packs
 
@@ -179,5 +180,11 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
 
     override suspend fun setIconShape(key: String) {
         shape.value = key
+    }
+
+    override val useSystemFont: Flow<Boolean> = systemFont
+
+    override suspend fun setUseSystemFont(value: Boolean) {
+        systemFont.value = value
     }
 }

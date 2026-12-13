@@ -63,12 +63,21 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[ICON_SHAPE] = key }
     }
 
+    override val useSystemFont: Flow<Boolean> = store.data.map { preferences ->
+        preferences[USE_SYSTEM_FONT] ?: false
+    }
+
+    override suspend fun setUseSystemFont(value: Boolean) {
+        store.edit { preferences -> preferences[USE_SYSTEM_FONT] = value }
+    }
+
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")
+        val USE_SYSTEM_FONT = booleanPreferencesKey("use_system_font")
         const val PACK_SEPARATOR = "\n"
     }
 }

@@ -58,6 +58,7 @@ class IconsViewModelTest {
         override val iconShape: Flow<String?> = shape
         override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
         override val respectDoNotDisturb: Flow<Boolean> = MutableStateFlow(true)
+        override val useSystemFont: Flow<Boolean> = MutableStateFlow(false)
 
         override suspend fun setIconPacks(ordered: List<String>) {
             packs.value = ordered
@@ -66,6 +67,8 @@ class IconsViewModelTest {
         override suspend fun setIconShape(key: String) {
             shape.value = key
         }
+
+        override suspend fun setUseSystemFont(value: Boolean) = Unit
 
         override suspend fun setRespectDoNotDisturb(respect: Boolean) = Unit
 

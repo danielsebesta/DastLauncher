@@ -28,6 +28,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
@@ -55,7 +58,7 @@ internal fun FolderRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = HomeTokens.RowMinHeight)
+            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer {
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(key)
@@ -83,26 +86,29 @@ internal fun FolderRow(
 
 @Composable
 private fun FolderText(name: String, count: String, modifier: Modifier = Modifier) {
-    // No box behind the label at rest (design brief section 1): the home dim and the text shadow carry legibility.
+    // The resolver's scrim sits behind the text only when the wallpaper needs it; the text shadow lifts the rest.
+    val wallpaperColors = DastTheme.onWallpaperColors
     Column(
-        modifier.padding(start = HomeTokens.IconLabelGap),
+        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
         horizontalAlignment = Alignment.Start,
     ) {
         Text(
             text = name,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontSize = HomeTokens.RowLabelSize,
-                lineHeight = HomeTokens.RowLabelLineHeight,
-            ).onWallpaperShadow(),
-            color = onWallpaper(),
+            style = wallpaperColors.shadowed(
+                MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = HomeTokens.RowLabelSize,
+                    lineHeight = HomeTokens.RowLabelLineHeight,
+                ),
+            ),
+            color = wallpaperColors.onWallpaper,
             textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
         )
         Text(
             text = count,
-            style = MaterialTheme.typography.bodyMedium.onWallpaperShadow(),
-            color = onWallpaperVariant(),
+            style = wallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),
+            color = wallpaperColors.onWallpaperVariant,
             modifier = Modifier.padding(top = HomeTokens.TagGap),
         )
     }
@@ -112,7 +118,7 @@ private fun FolderText(name: String, count: String, modifier: Modifier = Modifie
 @Composable
 private fun FolderIcons(members: List<AppEntry>) {
     Column(
-        Modifier.size(HomeTokens.AppIconSize),
+        Modifier.size(Sizes.AppIconLarge),
         verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap, Alignment.CenterVertically),
         horizontalAlignment = Alignment.Start,
     ) {

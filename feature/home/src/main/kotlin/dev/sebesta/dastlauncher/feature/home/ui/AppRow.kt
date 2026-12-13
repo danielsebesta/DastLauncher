@@ -46,6 +46,9 @@ import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewL
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.component.StatusTag
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -89,9 +92,9 @@ internal fun AppRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = HomeTokens.RowMinHeight)
+            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer {
-                this.alpha = alpha() * if (states.dimmed) HomeTokens.DIMMED_ALPHA else 1f
+                this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(id)
             }
             .onGloballyPositioned { bounds.update(layer, id, it.boundsInWindow()) }
@@ -128,22 +131,20 @@ internal fun AppRow(
         horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppRowContent(app, states.showsWorkBadge, states.suspended, states.tags, showsLabel, preview, notifications)
+        AppRowContent(app, states, showsLabel, preview, notifications)
     }
 }
 
 @Composable
 private fun RowScope.AppRowContent(
     app: AppEntry,
-    showsWorkBadge: Boolean,
-    suspended: Boolean,
-    tags: List<String>,
+    states: AppRowStates,
     showsLabel: Boolean,
     preview: RowNotificationPreview?,
     notifications: AppNotifications?,
 ) {
-    RowIcon(app, showsWorkBadge, suspended)
-    if (showsLabel) AppRowText(app.label, tags, preview, suspended, Modifier.weight(1f, fill = false))
+    RowIcon(app, states.showsWorkBadge, states.suspended, states.dimmed)
+    if (showsLabel) AppRowText(app.label, states.tags, preview, states.suspended, Modifier.weight(1f, fill = false))
     NotificationBadge(notifications)
 }
 
@@ -161,24 +162,27 @@ private fun AppRowText(
     suspended: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    // No box behind the label at rest (design brief section 1): the home dim and the text shadow carry legibility.
+    // The resolver's scrim sits behind the text only when the wallpaper needs it; the text shadow lifts the rest.
+    val wallpaperColors = DastTheme.onWallpaperColors
     Column(
-        modifier.padding(start = HomeTokens.IconLabelGap),
+        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
         horizontalAlignment = Alignment.Start,
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyLarge.copy(
-                fontSize = HomeTokens.RowLabelSize,
-                lineHeight = HomeTokens.RowLabelLineHeight,
-            ).onWallpaperShadow(),
-            color = if (suspended) onWallpaperVariant() else onWallpaper(),
+            style = wallpaperColors.shadowed(
+                MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = HomeTokens.RowLabelSize,
+                    lineHeight = HomeTokens.RowLabelLineHeight,
+                ),
+            ),
+            color = if (suspended) wallpaperColors.onWallpaperVariant else wallpaperColors.onWallpaper,
             textAlign = TextAlign.Start,
             overflow = TextOverflow.Ellipsis,
             maxLines = 2,
         )
         if (tags.isNotEmpty()) {
-            CompositionLocalProvider(LocalContentColor provides onWallpaperVariant()) {
+            CompositionLocalProvider(LocalContentColor provides wallpaperColors.onWallpaperVariant) {
                 FlowRow(horizontalArrangement = Arrangement.Absolute.Left) {
                     // The row's state description speaks the tags, so the tags themselves stay silent.
                     tags.forEach { tag ->
@@ -198,11 +202,12 @@ private fun AppRowText(
 }
 
 @Composable
-private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean) {
+private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean, dimmed: Boolean) {
     AppIcon(
         id = app.id,
         label = app.label,
-        size = HomeTokens.AppIconSize,
+        modifier = if (dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier,
+        size = Sizes.AppIconLarge,
         desaturated = suspended,
         badge = if (showsWorkBadge) {
             { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
@@ -211,6 +216,12 @@ private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean) 
         },
     )
 }
+
+/**
+ * Material 3's opacity for disabled content, applied to the icon only: a paused-work or archived row stays tappable,
+ * so its label and tags keep the full on-wallpaper contrast and the tag carries the state.
+ */
+private const val DIMMED_ICON_ALPHA = 0.38f
 
 private val PreviewApp = PreviewData.entry("Messages", "M")
 

@@ -13,7 +13,8 @@ import dev.sebesta.dastlauncher.feature.home.R
  *
  * @property profileLabel spoken after the name for work and private apps ("Gmail, work, paused").
  * @property tags the short text tags drawn under the name, in the order they are spoken.
- * @property dimmed the app cannot be opened right now, but a tap still asks the system.
+ * @property dimmed the app cannot be opened right now, but a tap still asks the system; only the icon is dimmed, so
+ *   the label and tags keep full contrast.
  * @property suspended the system has paused the app: the icon is greyscale and faint and the label takes the
  *   secondary colour, but the row is not dimmed as a whole and a tap still launches it (the system explains).
  * @property showsWorkBadge the icon carries the work badge.

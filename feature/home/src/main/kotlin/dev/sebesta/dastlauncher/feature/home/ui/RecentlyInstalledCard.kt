@@ -90,7 +90,7 @@ private fun RecentlyInstalledRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AppIcon(id = app.id, label = app.label, size = HomeTokens.AppIconSize)
+            AppIcon(id = app.id, label = app.label, size = Sizes.AppIconLarge)
             Text(
                 text = app.label,
                 style = MaterialTheme.typography.titleMedium,

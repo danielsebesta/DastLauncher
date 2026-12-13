@@ -16,6 +16,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.feature.home.R
 
 /**
@@ -27,7 +30,7 @@ internal fun SettingsEntryRow(alpha: () -> Float, onClick: () -> Unit, modifier:
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = HomeTokens.RowMinHeight)
+            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer { this.alpha = alpha() }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(vertical = HomeTokens.RowVerticalPadding),
@@ -36,8 +39,9 @@ internal fun SettingsEntryRow(alpha: () -> Float, onClick: () -> Unit, modifier:
         Text(
             text = stringResource(R.string.home_settings_row),
             style = MaterialTheme.typography.titleLarge,
-            color = onWallpaperVariant(),
+            color = DastTheme.onWallpaperColors.onWallpaperVariant,
             textAlign = TextAlign.Start,
+            modifier = Modifier.onWallpaperScrim(),
         )
     }
 }

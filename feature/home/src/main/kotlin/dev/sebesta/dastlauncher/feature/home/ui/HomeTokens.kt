@@ -4,12 +4,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 
-/** The sizes of home and rail, in one place until the design system carries them (home and rail spec 2.1 to 2.3). */
+/** The sizes of home and rail that are home's own, in one place (home and rail spec 2.1 to 2.3). */
 internal object HomeTokens {
-    /** The row pitch: 64 dp from one row's top to the next, taller only when the label wraps (spec rule 5). */
-    val RowMinHeight = 64.dp
     val RowVerticalPadding = 4.dp
-    val AppIconSize = 48.dp
     val RowLabelSize = 20.sp
     val RowLabelLineHeight = 28.sp
 
@@ -79,9 +76,6 @@ internal object HomeTokens {
 
     /** What the action button keeps free above the navigation bar: 56 + 16 + 16 dp. Lists end above it. */
     val ActionButtonZone = 88.dp
-
-    /** Material 3's opacity for disabled content: paused-work and archived apps stay tappable but dimmed. */
-    const val DIMMED_ALPHA = 0.38f
 
     /**
      * The lowest the column's top line may be: favourites sit in the lower two thirds, in thumb reach, directly

@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
@@ -230,6 +231,9 @@ internal fun rememberHomeGestures(
         HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, column)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    // The rail wave takes the expressive scheme; row swipe releases stay standard with the list and sheets.
+    var railSpec = spatialSpec
+    ExpressiveMotion { railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>() }
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
         (state.favourites + state.sections.flatMap { it.entries } + state.privateSpace?.entries.orEmpty())
             .associateBy { rowId(it.id) }
@@ -237,7 +241,7 @@ internal fun rememberHomeGestures(
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
-    gestures.controller.motionSpec = spatialSpec
+    gestures.controller.motionSpec = railSpec
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec

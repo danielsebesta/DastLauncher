@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -38,7 +39,7 @@ internal fun HomeContent(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
 ) {
-    val reducedMotion by rememberReducedMotion()
+    val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
     val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() || state.mediaCard != null

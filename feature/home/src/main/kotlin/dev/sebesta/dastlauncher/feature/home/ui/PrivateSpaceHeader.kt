@@ -18,6 +18,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 
@@ -38,9 +41,9 @@ internal fun PrivateSpaceHeader(
         Text(
             text = stringResource(R.string.home_private_title),
             style = MaterialTheme.typography.titleLarge,
-            color = onWallpaper(),
+            color = DastTheme.onWallpaperColors.onWallpaper,
             textAlign = TextAlign.Start,
-            modifier = Modifier.semantics { heading() },
+            modifier = Modifier.onWallpaperScrim().semantics { heading() },
         )
     }
     val button: @Composable () -> Unit = {
@@ -51,7 +54,7 @@ internal fun PrivateSpaceHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = HomeTokens.RowMinHeight)
+            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer { this.alpha = alpha() }
             .padding(vertical = HomeTokens.RowVerticalPadding),
         horizontalArrangement = Arrangement.Absolute.Left,

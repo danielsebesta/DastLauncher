@@ -8,7 +8,13 @@ object Sizes {
     val MinTouchTarget = 48.dp
     val AppIcon = 40.dp
     val AppIconSmall = 32.dp
+
+    /** The icon on a home row, larger than the design system's generic row icon. */
+    val AppIconLarge = 48.dp
     val AppRowMinHeight = 56.dp
+
+    /** The home row pitch: 64 dp from one row's top to the next, taller only when the label wraps. */
+    val HomeRowMinHeight = 64.dp
     val MediaArtwork = 56.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp

@@ -26,7 +26,7 @@ internal class RailPaint(
 @Composable
 internal fun rememberRailPaint(): RailPaint {
     val density = LocalDensity.current
-    val color = onWallpaper()
+    val color = DastTheme.onWallpaperColors.onWallpaper
     val accent = MaterialTheme.colorScheme.primary
     val reducedEffects = DastTheme.reducedEffects
     return remember(density, color, accent, reducedEffects) {

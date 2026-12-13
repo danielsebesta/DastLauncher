@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,8 +21,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
@@ -164,15 +165,16 @@ private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnviro
 
 @Composable
 private fun NoFavouritesLine(alpha: () -> Float) {
+    val wallpaperColors = DastTheme.onWallpaperColors
     Text(
         text = stringResource(R.string.home_empty_favourites),
-        style = MaterialTheme.typography.bodyLarge.onWallpaperShadow(),
-        color = onWallpaperVariant(),
+        style = wallpaperColors.shadowed(MaterialTheme.typography.bodyLarge),
+        color = wallpaperColors.onWallpaperVariant,
         textAlign = TextAlign.Start,
         modifier = Modifier
-            .fillMaxWidth()
             .graphicsLayer { this.alpha = alpha() }
-            .padding(vertical = HomeTokens.RowVerticalPadding),
+            .padding(vertical = HomeTokens.RowVerticalPadding)
+            .onWallpaperScrim(),
     )
 }
 
@@ -185,7 +187,7 @@ private fun HomeColumnPreview() {
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
-            contentPadding = railPadding(ThumbSide.Right, stripWidth = 48.dp),
+            contentPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
         )
     }
@@ -200,7 +202,7 @@ private fun HomeColumnNoFavouritesLeftPreview() {
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
-            contentPadding = railPadding(ThumbSide.Left, stripWidth = 48.dp),
+            contentPadding = railPadding(ThumbSide.Left, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
         )
     }
@@ -224,7 +226,7 @@ private fun HomeColumnScrubbingPreview() {
             mask = ColumnMask(entry = 1, othersAlpha = { 0f }),
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
-            contentPadding = railPadding(ThumbSide.Right, stripWidth = 48.dp),
+            contentPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = false,
         )
     }

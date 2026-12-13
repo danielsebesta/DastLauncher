@@ -19,6 +19,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
@@ -40,7 +43,7 @@ internal fun WorkAppsRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = HomeTokens.RowMinHeight)
+            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer { this.alpha = alpha() }
             .toggleable(
                 value = running,
@@ -63,18 +66,19 @@ internal fun WorkAppsRow(
 @Composable
 private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
     val textAlign = TextAlign.Start
-    Column(modifier, horizontalAlignment = Alignment.Start) {
+    val wallpaperColors = DastTheme.onWallpaperColors
+    Column(modifier.onWallpaperScrim(), horizontalAlignment = Alignment.Start) {
         Text(
             text = stringResource(R.string.home_work_apps_title),
             style = MaterialTheme.typography.titleLarge,
-            color = onWallpaper(),
+            color = wallpaperColors.onWallpaper,
             textAlign = textAlign,
         )
         if (!canPause) {
             Text(
                 text = stringResource(R.string.home_work_apps_needs_home_app),
                 style = MaterialTheme.typography.bodyMedium,
-                color = onWallpaperVariant(),
+                color = wallpaperColors.onWallpaperVariant,
                 textAlign = textAlign,
             )
         }

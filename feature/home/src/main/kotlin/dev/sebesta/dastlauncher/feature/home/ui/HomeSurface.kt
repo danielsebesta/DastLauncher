@@ -27,6 +27,8 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
+import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -251,7 +253,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val density = LocalDensity.current
     val preferences = scene.state.preferences
     val metrics = scene.metrics
-    val fadeDistance = with(density) { HomeTokens.RowMinHeight.toPx() }
+    val fadeDistance = with(density) { Sizes.HomeRowMinHeight.toPx() }
     Box(
         Modifier
             .align(Alignment.TopStart)
@@ -300,24 +302,27 @@ private fun ActionButtonAction.toEvent(): HomeEvent = when (this) {
     ActionButtonAction.Camera -> HomeEvent.CameraRequested
 }
 
+/** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */
 @Composable
 private fun RailPane(scene: HomeScene) {
     val controller = scene.gestures.controller
-    AlphabetRail(
-        entries = scene.entries,
-        layout = scene.metrics.layout,
-        controller = controller,
-        committedEntry = scene.column.shownEntry,
-        onJump = scene.column::jumpTo,
-        restVisibility = if (scene.state.preferences.showAlphabetOnHome) {
-            { 1f }
-        } else {
-            { scene.scrim.visible }
-        },
-    )
-    LetterBubble(
-        entry = scene.entries.getOrNull(controller.selectedEntry.intValue),
-        layout = scene.metrics.layout,
-        controller = controller,
-    )
+    ExpressiveMotion {
+        AlphabetRail(
+            entries = scene.entries,
+            layout = scene.metrics.layout,
+            controller = controller,
+            committedEntry = scene.column.shownEntry,
+            onJump = scene.column::jumpTo,
+            restVisibility = if (scene.state.preferences.showAlphabetOnHome) {
+                { 1f }
+            } else {
+                { scene.scrim.visible }
+            },
+        )
+        LetterBubble(
+            entry = scene.entries.getOrNull(controller.selectedEntry.intValue),
+            layout = scene.metrics.layout,
+            controller = controller,
+        )
+    }
 }

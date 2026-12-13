@@ -38,6 +38,17 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 - While you work on one module, run only its tasks, for example `./gradlew :app:testDebugUnitTest :app:detekt`.
 - CI sets `CI=true`, which turns Android Lint warnings into errors. Locally they are only reported, so run `CI=true ./gradlew lint` to see what CI will reject.
 
+### Local CI (primary gate while Actions minutes are unavailable)
+
+GitHub-hosted minutes for this private repo ran out on 2026-12-13, so `.github/workflows/ci.yml` is **manual-only** (`workflow_dispatch`); `tools/ci.ps1` is the primary gate until minutes are restored. Run it before opening a pull request:
+
+```powershell
+.\tools\ci.ps1            # all shards, sequentially on this machine
+.\tools\ci.ps1 -Shard lint
+```
+
+The shard map is `.github/workflows/ci.yml` (lint, test-a, test-b, test-c, test-d) and `tools/ci.ps1` copies those command lists verbatim — keep both in sync when a module with tests is added, removed or renamed. The script sets `CI=true`, resolves the SDK via `ANDROID_HOME` or the git-ignored `local.properties`, uses the default shared Gradle home (warm cache; the isolated homes below are only for parallel agents), and fails if any selected shard fails. To re-enable GitHub CI, restore the `pull_request`/`push` triggers in `ci.yml` as a one-line revert of its trigger block.
+
 ### Parallel agents
 
 Never run two agents or worktrees against the default shared `GRADLE_USER_HOME` (`~/.gradle`). Concurrent daemons writing one build cache race each other (KSP snapshot and cache entries have been corrupted this way, including a poisoned `:app:lintAnalyzeDebug` entry keyed without `local.properties`). Give each concurrent agent its own isolated home, and share only the downloaded wrapper distributions, which are read-only once fetched:

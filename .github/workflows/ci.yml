@@ -1,15 +1,15 @@
 name: CI
 
+# Manual-only while GitHub-hosted minutes are unavailable: this private repo
+# exhausted its Actions minutes on 2026-12-13, so jobs fail at startup with a
+# spending-limit annotation. The primary CI gate is local instead -
+# tools/ci.ps1 mirrors the shard commands below verbatim (keep in sync both
+# ways). This workflow stays the canonical Linux run for when minutes are
+# restored; re-enabling is a one-line revert of the trigger block below to
+# pull_request / push as before. pr-title.yml is untouched and likewise will
+# not run while the billing wall persists.
 on:
-  pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+  workflow_dispatch:
 
 permissions:
   contents: read

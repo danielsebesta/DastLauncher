@@ -6,6 +6,9 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dev.sebesta.dastlauncher.feature.search.SearchTextMemory
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
 /** The one place that decides how search opens contacts, copies results and hands chips to other apps. */
@@ -30,10 +33,19 @@ internal interface SearchDataModule {
     @Binds
     fun launcherSettingsOpener(opener: IntentLauncherSettingsOpener): LauncherSettingsOpener
 
+    @Binds
+    fun privateSpaceSettingsOpener(opener: AndroidPrivateSpaceSettingsOpener): PrivateSpaceSettingsOpener
+
     companion object {
         /** Rule 5: the text kept for the next open lives in memory, so every search shares this one instance. */
         @Provides
         @Singleton
         fun searchTextMemory(): SearchTextMemory = SearchTextMemory()
+
+        /** The opener's own scope for work that outlives the tap, such as the Private Space unlock. */
+        @Provides
+        @Singleton
+        @SearchOpenerScope
+        fun searchOpenerScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     }
 }

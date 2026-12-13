@@ -16,12 +16,14 @@ import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
@@ -96,6 +98,7 @@ class SearchViewModelTest {
             chips,
             store,
             launcherSettingsOpener,
+            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
         )
         val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, preferences)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }

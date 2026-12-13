@@ -18,6 +18,7 @@ import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
 import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
@@ -38,6 +39,7 @@ internal class SearchOpener @Inject constructor(
     private val chipRunner: ChipRunner,
     private val storeSearch: StoreSearch,
     private val launcherSettingsOpener: LauncherSettingsOpener,
+    private val privateSpaceSearchOpener: PrivateSpaceSearchOpener,
 ) {
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
@@ -89,24 +91,31 @@ internal class SearchOpener @Inject constructor(
     private fun copyBoolean(value: Boolean): SearchOutcome =
         if (copier.copyBoolean(value)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
 
-    private fun openEntry(result: EntryResult): SearchOutcome = when (result.source) {
-        SearchSource.Apps -> openApp(appIndex.index.value.appIdOf(result), result.entry.title)
+    /**
+     * Routes the synthetic Private Space row (app index rule 55) to its unlock or setup flow, and every
+     * other entry by its source.
+     */
+    private fun openEntry(result: EntryResult): SearchOutcome {
+        privateSpaceSearchOpener.openIfSynthetic(result)?.let { return it }
+        return when (result.source) {
+            SearchSource.Apps -> openApp(appIndex.index.value.appIdOf(result), result.entry.title)
 
-        SearchSource.Contacts -> openContact(result.id, result.entry.usageKey)
+            SearchSource.Contacts -> openContact(result.id, result.entry.usageKey)
 
-        SearchSource.Shortcuts -> openShortcut(result.id, result.entry.usageKey)
+            SearchSource.Shortcuts -> openShortcut(result.id, result.entry.usageKey)
 
-        // Only DastLauncher's own settings has a provider so far; other settings rows open nothing yet.
-        SearchSource.Settings ->
-            if (result.id == LauncherSettingsEntry.ID) {
-                openSettings(result.entry.usageKey)
-            } else {
-                SearchOutcome.Kept(null)
-            }
+            // Only DastLauncher's own settings has a provider so far; other settings rows open nothing yet.
+            SearchSource.Settings ->
+                if (result.id == LauncherSettingsEntry.ID) {
+                    openSettings(result.entry.usageKey)
+                } else {
+                    SearchOutcome.Kept(null)
+                }
 
-        SearchSource.Tools, SearchSource.Calendar, SearchSource.Files,
-        SearchSource.TypedValues, SearchSource.Web,
-        -> SearchOutcome.Kept(null)
+            SearchSource.Tools, SearchSource.Calendar, SearchSource.Files,
+            SearchSource.TypedValues, SearchSource.Web,
+            -> SearchOutcome.Kept(null)
+        }
     }
 
     private fun nothingCanOpen() = SearchOutcome.Kept(SearchMessage.NothingCanOpen)

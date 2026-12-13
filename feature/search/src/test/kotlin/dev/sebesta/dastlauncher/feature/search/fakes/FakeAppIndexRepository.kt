@@ -15,6 +15,7 @@ internal class FakeAppIndexRepository(initial: AppIndex = AppIndex.Loading) : Ap
     override val packageChanges: Flow<PackageChange> = emptyFlow()
     val launched = mutableListOf<AppEntryId>()
     val rechecked = mutableListOf<Pair<String, Long>>()
+    val profilePauses = mutableListOf<Pair<Long, Boolean>>()
 
     override fun refresh() = Unit
 
@@ -26,5 +27,8 @@ internal class FakeAppIndexRepository(initial: AppIndex = AppIndex.Loading) : Ap
         launched += id
     }
 
-    override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean) = ProfilePauseResult.Requested
+    override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean): ProfilePauseResult {
+        profilePauses += profileSerial to paused
+        return ProfilePauseResult.Requested
+    }
 }

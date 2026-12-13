@@ -9,6 +9,9 @@ internal sealed interface TouchTarget {
 
     data class Row(val key: String) : TouchTarget
 
+    /** The widget in the column. Its own views handle taps and drags; only a long-press is the arbiter's. */
+    data object Widget : TouchTarget
+
     /** Bare wallpaper in the header zone, above the column. */
     data object Other : TouchTarget
 

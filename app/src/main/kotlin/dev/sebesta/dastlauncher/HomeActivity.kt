@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
@@ -12,6 +13,7 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.feature.search.SearchKey
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
 import javax.inject.Inject
 
@@ -23,6 +25,9 @@ import javax.inject.Inject
 class HomeActivity : ComponentActivity() {
     @Inject
     lateinit var settings: LauncherSettingsStore
+
+    @Inject
+    lateinit var widgetResults: WidgetActivityResults
 
     /**
      * What a hardware key that opens search from home does; the home surface registers it while it is on screen, so
@@ -49,5 +54,12 @@ class HomeActivity : ComponentActivity() {
                 OnboardingRoute()
             }
         }
+    }
+
+    // The widget host starts the provider's configure screen, so its answer can only come back here.
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        widgetResults.dispatch(requestCode, resultCode)
     }
 }

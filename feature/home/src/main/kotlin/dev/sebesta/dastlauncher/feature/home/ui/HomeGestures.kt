@@ -13,6 +13,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -36,6 +37,9 @@ internal class HomeGestures(
     private val haptics: RailHaptics,
     private val column: HomeColumnState,
 ) {
+    /** Shared with the widget host: where the widget is, and who to tell about its long-press. */
+    val widgetSlot = WidgetSlotState()
+
     var highlighted by mutableStateOf<RowRef?>(null)
         private set
 
@@ -65,10 +69,12 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
-        touchedRow = if (inRail) null else bounds.rowAt(position.x, position.y)
+        val inWidget = widgetSlot.bounds?.contains(position) == true
+        touchedRow = if (inRail || inWidget) null else bounds.rowAt(position.x, position.y)
         return when {
             actionButtonBounds.contains(position) -> TouchTarget.ActionButton
             inRail -> TouchTarget.Rail
+            inWidget -> TouchTarget.Widget
             else -> touchedRow?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
         }
     }
@@ -92,6 +98,16 @@ internal class HomeGestures(
 
             ArbiterEffect.EmptySpaceSwipeDownCommitted ->
                 if (!touchStartedInSystemRegion) onEvent(HomeEvent.NotificationShadeRequested)
+
+            ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
+                haptics.tick(TickStrength.Boundary)
+                onEvent(HomeEvent.AddWidgetRequested)
+            }
+
+            ArbiterEffect.WidgetLongPressed -> {
+                haptics.tick(TickStrength.Boundary)
+                widgetSlot.onLongPress?.invoke()
+            }
 
             else -> return false
         }

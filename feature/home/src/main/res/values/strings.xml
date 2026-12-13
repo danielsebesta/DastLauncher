@@ -13,6 +13,7 @@
   <string name="home_action_search">Search</string>
   <string name="home_action_notifications">Notifications</string>
   <string name="home_notification_shade_unavailable">Android doesn’t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
+  <string name="home_action_add_widget">Add widget</string>
   <string name="home_app_action_open">Open</string>
   <string name="home_app_action_options">App options</string>
   <string name="home_app_action_row_popup">Notifications and shortcuts</string>

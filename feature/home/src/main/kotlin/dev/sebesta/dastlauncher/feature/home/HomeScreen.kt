@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
@@ -35,6 +36,7 @@ fun HomeScreen(
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
+    widget: (@Composable (WidgetSlotState) -> Unit)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     Box(modifier.fillMaxSize()) {
@@ -44,7 +46,7 @@ fun HomeScreen(
             HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
 
             is HomeUiState.Ready -> {
-                HomeContent(state, onEvent, header = header)
+                HomeContent(state, onEvent, header = header, widget = widget)
                 state.rowPopup?.let { RowPopupHost(it, onEvent) }
                 state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
                 state.optionsFor?.let { options ->

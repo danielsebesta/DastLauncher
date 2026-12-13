@@ -40,6 +40,9 @@ sealed interface HomeEvent {
     /** An overlay the host owns (search) is above home, or closed; closing it breaks the settle (rule 13.3). */
     data class SearchCoveredChanged(val covered: Boolean) : HomeEvent
 
+    /** A long-press on empty space: the host opens the widget picker. */
+    data object AddWidgetRequested : HomeEvent
+
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent

@@ -12,7 +12,7 @@ internal object TouchArbiter {
         is ArbiterInput.Down -> down(state, input)
         is ArbiterInput.Move -> if (input.pointer == state.pointer) move(state, input, config) else unchanged(state)
         is ArbiterInput.Up -> if (input.pointer == state.pointer) up(state) else unchanged(state)
-        ArbiterInput.LongPressElapsed -> longPress(state)
+        ArbiterInput.LongPressElapsed -> longPress(state, config)
         ArbiterInput.Cancel -> cancel(state)
     }
 
@@ -57,6 +57,8 @@ internal object TouchArbiter {
         val horizontal = abs(dx) > config.horizontalBias * abs(dy)
         val target = state.target
         return when {
+            target == TouchTarget.Widget -> ArbiterTransition(ArbiterState.WidgetOwned(state.pointer))
+
             config.atRest && isUpwardSwipe(dx, dy, config) &&
                 (target == TouchTarget.Other || config.searchFromColumn) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
@@ -139,13 +141,22 @@ internal object TouchArbiter {
         else -> ArbiterTransition(ArbiterState.Idle)
     }
 
-    private fun longPress(state: ArbiterState): ArbiterTransition {
+    private fun longPress(state: ArbiterState, config: ArbiterConfig): ArbiterTransition {
         if (state !is ArbiterState.Undecided) return unchanged(state)
-        val target = state.target
-        return if (target is TouchTarget.Row) {
-            ArbiterTransition(ArbiterState.RowLongPress(state.pointer), listOf(ArbiterEffect.LongPressed(target.key)))
-        } else {
-            ArbiterTransition(ArbiterState.Unowned(state.pointer))
+        val pointer = state.pointer
+        return when (val target = state.target) {
+            is TouchTarget.Row ->
+                ArbiterTransition(ArbiterState.RowLongPress(pointer), listOf(ArbiterEffect.LongPressed(target.key)))
+
+            TouchTarget.Widget ->
+                ArbiterTransition(ArbiterState.WidgetLongPress(pointer), listOf(ArbiterEffect.WidgetLongPressed))
+
+            TouchTarget.Other, TouchTarget.Gap -> {
+                val effects = if (config.atRest) listOf(ArbiterEffect.EmptySpaceLongPressed) else emptyList()
+                ArbiterTransition(ArbiterState.Unowned(pointer), effects)
+            }
+
+            TouchTarget.Rail, TouchTarget.ActionButton -> ArbiterTransition(ArbiterState.Unowned(pointer))
         }
     }
 

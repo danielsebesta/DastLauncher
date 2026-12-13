@@ -49,6 +49,14 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
+    /** The finger is on the widget and moves with it. The arbiter only watches, so the widget keeps every touch. */
+    data class WidgetOwned(val pointer: Long) : ArbiterState
+
+    /** A long-press on the widget claimed the touch for the options; the widget's own views no longer see it. */
+    data class WidgetLongPress(val pointer: Long) : ArbiterState {
+        override val consumesTouches: Boolean get() = true
+    }
+
     data class RowLongPress(val pointer: Long) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
@@ -72,5 +80,7 @@ internal val ArbiterState.pointer: Long?
         is ArbiterState.RowSwipe -> pointer
         is ArbiterState.EmptySpaceSwipe -> pointer
         is ArbiterState.RowLongPress -> pointer
+        is ArbiterState.WidgetOwned -> pointer
+        is ArbiterState.WidgetLongPress -> pointer
         is ArbiterState.Unowned -> pointer
     }

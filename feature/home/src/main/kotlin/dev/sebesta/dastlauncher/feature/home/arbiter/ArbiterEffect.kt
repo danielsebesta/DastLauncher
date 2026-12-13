@@ -33,4 +33,10 @@ internal sealed interface ArbiterEffect {
     data object EmptySpaceSwipeDownCommitted : ArbiterEffect
 
     data class LongPressed(val key: String) : ArbiterEffect
+
+    /** A long-press on the widget in the column. */
+    data object WidgetLongPressed : ArbiterEffect
+
+    /** A long-press on empty space, which asks for the widget picker until the home menu exists. */
+    data object EmptySpaceLongPressed : ArbiterEffect
 }

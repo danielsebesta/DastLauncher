@@ -16,6 +16,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
@@ -29,6 +30,9 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpe
  *   as one that closes an overlay rather than as the binding (gestures spec rule 13), and the overlay closing
  *   breaks the settle.
  * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
+ * @param onAddWidget called when the user asks for the widget picker: a long-press on empty space or the "Add widget"
+ *   action. Null when the host has no widgets.
+ * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
  */
 @Composable
 fun HomeRoute(
@@ -37,6 +41,8 @@ fun HomeRoute(
     covered: Boolean = false,
     viewModel: HomeViewModel = hiltViewModel(),
     header: @Composable () -> Unit = {},
+    onAddWidget: (() -> Unit)? = null,
+    widget: (@Composable (WidgetSlotState) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
@@ -64,6 +70,7 @@ fun HomeRoute(
     }
 
     val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
+    val currentOnAddWidget by rememberUpdatedState(onAddWidget)
     val requestHomeRole = rememberHomeRoleRequest()
     HomeScreen(
         state = uiState,
@@ -81,10 +88,13 @@ fun HomeRoute(
 
                 HomeEvent.ActionButtonSettingsRequested -> buttonTargets.openButtonSettings()
 
+                HomeEvent.AddWidgetRequested -> currentOnAddWidget?.invoke()
+
                 else -> viewModel.onEvent(event)
             }
         },
         modifier = modifier,
         header = header,
+        widget = widget,
     )
 }

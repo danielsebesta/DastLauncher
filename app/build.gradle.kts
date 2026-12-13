@@ -47,6 +47,7 @@ dependencies {
     implementation(project(":feature:glance"))
     implementation(project(":feature:home"))
     implementation(project(":feature:search"))
+    implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

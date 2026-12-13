@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widgets_picker_title">Add widget</string>
+  <string name="widgets_picker_search">Search widgets</string>
+  <string name="widgets_picker_empty">No widgets match</string>
+  <string name="widgets_picker_group_work">%1$s, work</string>
+  <string name="widgets_picker_size_cells">Cells: %1$d × %2$d</string>
+  <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
+  <string name="widgets_picker_preview">%1$s preview</string>
+  <string name="widgets_not_added">Widget wasn\'t added</string>
+  <string name="widgets_options">Widget options</string>
+  <string name="widgets_action_replace">Replace widget</string>
+  <string name="widgets_action_remove">Remove</string>
+  <string name="widgets_label_work">%1$s, work</string>
+  <string name="widgets_unavailable">Widget unavailable</string>
+  <string name="widgets_unavailable_replace">Replace</string>
+  <string name="widgets_could_not_load">Widget couldn\'t load</string>
+  <string name="widgets_reload">Reload</string>
+</resources>

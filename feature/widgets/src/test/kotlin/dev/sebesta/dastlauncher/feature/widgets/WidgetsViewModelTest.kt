@@ -1,0 +1,207 @@
+package dev.sebesta.dastlauncher.feature.widgets
+
+import android.app.Activity
+import android.content.ComponentName
+import androidx.lifecycle.SavedStateHandle
+import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
+import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
+import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
+import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
+import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
+import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetCatalog
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class WidgetsViewModelTest {
+    private val dispatcher = StandardTestDispatcher()
+    private lateinit var database: WidgetDatabase
+    private val host = FakeWidgetHostGateway()
+    private val manager = FakeWidgetManagerGateway()
+    private val results = WidgetActivityResults()
+    private val configure = ComponentName("dev.example", "dev.example.Configure")
+    private val needsSetup = providerInfo(configure = configure)
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(dispatcher)
+        database = inMemoryDatabase()
+        manager.offer(needsSetup)
+    }
+
+    @After
+    fun tearDown() {
+        database.close()
+        Dispatchers.resetMain()
+    }
+
+    private val store get() = RoomWidgetPlacementStore(database)
+
+    private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) = WidgetsViewModel(
+        store = store,
+        coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
+        catalog = object : WidgetCatalog {
+            override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> = emptyList()
+
+            override fun preview(selection: ProviderSelection): WidgetPreview = WidgetPreview.None
+        },
+        session = WidgetHostSession(host, manager, WidgetHostLifecycle(host), WidgetOrphanSweeper(host)),
+        results = results,
+        dispatcher = dispatcher,
+        savedState = saved,
+    )
+
+    /** What an earlier process left behind: a widget waiting on the provider's configure screen. */
+    private suspend fun leftWhileConfiguring(): WidgetBindStep.Configure =
+        WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()).begin(selection(needsSetup), widthDp = 360)
+            as WidgetBindStep.Configure
+
+    @Test
+    fun `a cold start with nothing on its way frees a half added widget and a stray id`() = runTest(dispatcher) {
+        leftWhileConfiguring()
+        host.hold(99)
+
+        viewModel()
+        advanceUntilIdle()
+
+        assertTrue(store.list().isEmpty())
+        assertTrue(host.getAppWidgetIds().isEmpty())
+    }
+
+    @Test
+    fun `after process death the configure result finishes the add`() = runTest(dispatcher) {
+        val step = leftWhileConfiguring()
+        val saved = SavedStateHandle(mapOf(WidgetsViewModel.KEY_PENDING to step.uuid))
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_OK)
+
+        val viewModel = viewModel(saved)
+        advanceUntilIdle()
+
+        assertEquals(step.appWidgetId, viewModel.uiState.value.homeInline?.appWidgetId)
+        assertEquals(setOf(step.appWidgetId), host.getAppWidgetIds())
+        assertNull(saved.get<String>(WidgetsViewModel.KEY_PENDING))
+    }
+
+    @Test
+    fun `after process death a cancelled configure result frees the id and says so`() = runTest(dispatcher) {
+        val step = leftWhileConfiguring()
+        val saved = SavedStateHandle(mapOf(WidgetsViewModel.KEY_PENDING to step.uuid))
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_CANCELED)
+
+        val viewModel = viewModel(saved)
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.homeInline)
+        assertEquals(WidgetsMessage.NotAdded, viewModel.uiState.value.message)
+        assertTrue(host.getAppWidgetIds().isEmpty())
+        assertTrue(store.list().isEmpty())
+    }
+
+    @Test
+    fun `a result that arrives before anything listens is still delivered`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(needsSetup)))
+        advanceUntilIdle()
+
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_OK)
+        advanceUntilIdle()
+
+        assertEquals(host.getAppWidgetIds().single(), viewModel.uiState.value.homeInline?.appWidgetId)
+    }
+
+    @Test
+    fun `a result with no add in progress is ignored`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_CANCELED)
+        advanceUntilIdle()
+
+        assertNull(viewModel.uiState.value.message)
+        assertNull(results.pending.value)
+    }
+
+    @Test
+    fun `picking a widget that needs setup asks the activity to open the configure screen`() =
+        runTest(dispatcher) {
+            val viewModel = viewModel()
+            advanceUntilIdle()
+
+            viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(needsSetup)))
+            advanceUntilIdle()
+
+            val effect = viewModel.effects.first() as WidgetsEffect.OpenConfigure
+            assertEquals(host.getAppWidgetIds().single(), effect.appWidgetId)
+        }
+
+    @Test
+    fun `picking a widget that needs consent asks the activity to open the bind screen`() = runTest(dispatcher) {
+        manager.bindAllowed = false
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(needsSetup)))
+        advanceUntilIdle()
+
+        assertTrue(viewModel.effects.first() is WidgetsEffect.OpenBindConsent)
+    }
+
+    @Test
+    fun `the picker opens, searches and closes`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.PickerOpened)
+        viewModel.onEvent(WidgetsEvent.QueryChanged("clock"))
+        advanceUntilIdle()
+        assertEquals("clock", viewModel.uiState.value.picker?.query)
+
+        viewModel.onEvent(WidgetsEvent.PickerClosed)
+        assertNull(viewModel.uiState.value.picker)
+    }
+
+    @Test
+    fun `options open only when there is a widget`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+
+        assertEquals(false, viewModel.uiState.value.optionsOpen)
+    }
+
+    @Test
+    fun `starting and stopping home starts and stops listening`() = runTest(dispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(WidgetsEvent.Started)
+        assertTrue(host.listening)
+        viewModel.onEvent(WidgetsEvent.Stopped)
+        assertEquals(false, host.listening)
+    }
+}

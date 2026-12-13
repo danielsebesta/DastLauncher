@@ -40,6 +40,8 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  * @property showList whether the A–Z list follows the favourites. Home at rest shows no list (design brief section
  *   1); it is there only while the list is open behind its scrim.
  * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
+ * @property widget the inline widget, drawn between the card and the favourites (widgets spec rule 2); null when the
+ *   host has no widgets.
  */
 internal class ColumnContent(
     val favourites: List<HomeFavourite>,
@@ -47,6 +49,7 @@ internal class ColumnContent(
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
     val showList: Boolean = true,
+    val widget: (@Composable () -> Unit)? = null,
 )
 
 /**
@@ -89,6 +92,9 @@ internal fun HomeColumn(
     ) {
         content.card?.let { card ->
             item(key = "card") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() } }
+        }
+        content.widget?.let { widget ->
+            item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
         }
         favouriteItems(content.favourites, environment, mask)
         if (content.showList) {

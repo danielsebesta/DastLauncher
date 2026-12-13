@@ -12,7 +12,8 @@ import dev.sebesta.dastlauncher.feature.home.data.ThumbSide
  * vertical when it rises more than [verticalBias] times its sideways travel and counts once it has risen
  * [swipeArmDistance]. It starts anywhere when [searchFromColumn] is true, which is while the favourites fit on the
  * screen; otherwise only in the header zone, so favourites that overflow still scroll. Also only at rest is a
- * downward movement in the column left to the gestures spec, because there is nothing to scroll.
+ * downward movement in the column left to the gestures spec, because there is nothing to scroll. A long-press on
+ * empty space asks for the widget picker, also only at rest.
  */
 internal data class ArbiterConfig(
     val slop: Float,

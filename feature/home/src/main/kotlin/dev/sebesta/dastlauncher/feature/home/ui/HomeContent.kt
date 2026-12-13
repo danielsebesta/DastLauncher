@@ -17,6 +17,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
@@ -27,6 +28,7 @@ import kotlinx.coroutines.flow.drop
  * scrim, and the touch arbiter that ties them together.
  *
  * @param header the glance header, drawn at the top of the header zone; it takes no height while empty.
+ * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
  */
 @Composable
 internal fun HomeContent(
@@ -34,14 +36,16 @@ internal fun HomeContent(
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
+    widget: (@Composable (WidgetSlotState) -> Unit)? = null,
 ) {
     val reducedMotion by rememberReducedMotion()
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
     val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() || state.mediaCard != null
-    val itemIndexes = remember(hasLeadingCard, state.favouriteItems.size, state.sections) {
+    val hasWidget = widget != null
+    val itemIndexes = remember(hasLeadingCard, hasWidget, state.favouriteItems.size, state.sections) {
         entryItemIndexes(
-            leadingItems = if (hasLeadingCard) 1 else 0,
+            leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
             state.favouriteItems.size,
             state.sections,
         )
@@ -80,6 +84,7 @@ internal fun HomeContent(
                 HomeSurface(
                     scene = HomeScene(state, metrics, entries, gestures, column, scrim),
                     header = header,
+                    widget = widget,
                     onHeaderHeight = { headerHeight = it },
                     onEvent = onEvent,
                 )

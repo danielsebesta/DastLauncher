@@ -1,0 +1,51 @@
+package dev.sebesta.dastlauncher.feature.widgets
+
+import android.appwidget.AppWidgetProviderInfo
+import android.content.ComponentName
+import android.content.Context
+import android.os.Process
+import androidx.room3.Room
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import kotlinx.coroutines.Dispatchers
+
+internal val ExampleProvider = ComponentName("dev.example", "dev.example.Widget")
+
+internal fun providerInfo(
+    provider: ComponentName = ExampleProvider,
+    configure: ComponentName? = null,
+    features: Int = 0,
+) = AppWidgetProviderInfo().also {
+    it.provider = provider
+    it.configure = configure
+    it.widgetFeatures = features
+}
+
+internal fun selection(info: AppWidgetProviderInfo = providerInfo()) =
+    ProviderSelection(info = info, profile = Process.myUserHandle(), label = "Example", heightDp = 120)
+
+internal fun placement(
+    uuid: String = "uuid",
+    appWidgetId: Int? = 7,
+    pending: Boolean = false,
+    surface: WidgetSurface = WidgetSurface.HomeInline,
+) = WidgetPlacement(
+    uuid = uuid,
+    appWidgetId = appWidgetId,
+    provider = WidgetProviderIdentity(ExampleProvider.packageName, ExampleProvider.className),
+    profileKind = WidgetProfileKind.Personal,
+    profileSerial = 0L,
+    surface = surface,
+    heightDp = 120,
+    savedLabel = "Example",
+    isPendingConfig = pending,
+)
+
+internal fun inMemoryDatabase(): WidgetDatabase = Room.inMemoryDatabaseBuilder<WidgetDatabase>(
+    ApplicationProvider.getApplicationContext<Context>(),
+).setQueryCoroutineContext(Dispatchers.Unconfined).build()

@@ -1,0 +1,38 @@
+package dev.sebesta.dastlauncher.feature.widgets.bind
+
+import android.content.Context
+import android.content.pm.LauncherApps
+import android.os.Build
+import android.os.Process
+import android.os.UserHandle
+import android.os.UserManager
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+internal class AndroidWidgetProfiles @Inject constructor(
+    @ApplicationContext context: Context,
+) : WidgetProfiles {
+    private val launcherApps = checkNotNull(context.getSystemService(LauncherApps::class.java))
+    private val userManager = checkNotNull(context.getSystemService(UserManager::class.java))
+
+    override fun hostable(): List<UserHandle> = launcherApps.profiles.filter {
+        kindOf(it) !=
+            WidgetProfileKind.PrivateSpace
+    }
+
+    override fun kindOf(profile: UserHandle): WidgetProfileKind = when {
+        isPrivateSpace(profile) -> WidgetProfileKind.PrivateSpace
+        profile == Process.myUserHandle() -> WidgetProfileKind.Personal
+        else -> WidgetProfileKind.Work
+    }
+
+    override fun serialOf(profile: UserHandle): Long? = userManager.getSerialNumberForUser(profile).takeIf { it >= 0 }
+
+    private fun isPrivateSpace(profile: UserHandle): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
+        return launcherApps.getLauncherUserInfo(profile)?.userType == UserManager.USER_TYPE_PROFILE_PRIVATE
+    }
+}

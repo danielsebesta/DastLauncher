@@ -1,0 +1,68 @@
+package dev.sebesta.dastlauncher.feature.widgets.data
+
+import androidx.room3.Entity
+import androidx.room3.PrimaryKey
+import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+
+@Entity(tableName = "widget_placements")
+internal data class WidgetPlacementEntity(
+    @PrimaryKey val uuid: String,
+    val appWidgetId: Int?,
+    val providerPackage: String,
+    val providerClass: String,
+    val profileKind: String,
+    val profileSerial: Long?,
+    val surface: String,
+    val heightDp: Int,
+    val savedLabel: String,
+    val isPendingConfig: Boolean,
+)
+
+internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
+    uuid = uuid,
+    appWidgetId = appWidgetId,
+    provider = WidgetProviderIdentity(providerPackage, providerClass),
+    profileKind = if (profileKind == PROFILE_WORK) WidgetProfileKind.Work else WidgetProfileKind.Personal,
+    profileSerial = profileSerial,
+    surface = surface.toSurface(),
+    heightDp = heightDp,
+    savedLabel = savedLabel,
+    isPendingConfig = isPendingConfig,
+)
+
+/** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
+internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
+    require(profileKind != WidgetProfileKind.PrivateSpace)
+    return WidgetPlacementEntity(
+        uuid = uuid,
+        appWidgetId = appWidgetId,
+        providerPackage = provider.packageName,
+        providerClass = provider.className,
+        profileKind = if (profileKind == WidgetProfileKind.Work) PROFILE_WORK else PROFILE_PERSONAL,
+        profileSerial = profileSerial,
+        surface = surface.stored(),
+        heightDp = heightDp,
+        savedLabel = savedLabel,
+        isPendingConfig = isPendingConfig,
+    )
+}
+
+internal fun WidgetSurface.stored(): String = when (this) {
+    WidgetSurface.HomeInline -> SURFACE_HOME_INLINE
+    WidgetSurface.WidgetPage -> SURFACE_WIDGET_PAGE
+    WidgetSurface.AppSheet -> SURFACE_ROW_POPUP
+}
+
+private fun String.toSurface(): WidgetSurface = when (this) {
+    SURFACE_WIDGET_PAGE -> WidgetSurface.WidgetPage
+    SURFACE_ROW_POPUP -> WidgetSurface.AppSheet
+    else -> WidgetSurface.HomeInline
+}
+
+private const val PROFILE_PERSONAL = "personal"
+private const val PROFILE_WORK = "work"
+private const val SURFACE_HOME_INLINE = "home_inline"
+private const val SURFACE_WIDGET_PAGE = "widget_page"
+private const val SURFACE_ROW_POPUP = "row_popup"

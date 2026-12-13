@@ -415,6 +415,64 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun aLongPressOnEmptySpaceAsksForTheWidgetPickerWhileHomeIsAtRest() {
+        val header = searchRun().down(TouchTarget.Other).feed(ArbiterInput.LongPressElapsed)
+        val gap = searchRun().down(TouchTarget.Gap).feed(ArbiterInput.LongPressElapsed)
+
+        listOf(header, gap).forEach {
+            assertEquals(ArbiterState.Unowned(1), it.state)
+            assertEquals(listOf<ArbiterEffect>(ArbiterEffect.EmptySpaceLongPressed), it.effects)
+        }
+    }
+
+    @Test
+    fun aLongPressOnEmptySpaceAsksForNothingWhileTheColumnIsScrolled() {
+        val run = run().down(TouchTarget.Other).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.Unowned(1), run.state)
+        assertTrue(run.effects.isEmpty())
+    }
+
+    @Test
+    fun aTouchOnTheWidgetStaysWithTheWidgetWhateverTheDirection() {
+        val up = run().down(TouchTarget.Widget).move(500f, 300f)
+        val sideways = run().down(TouchTarget.Widget).move(700f, 500f)
+        val searchUp = searchRun().down(TouchTarget.Widget).move(500f, 300f)
+
+        listOf(up, sideways, searchUp).forEach {
+            assertEquals(ArbiterState.WidgetOwned(1), it.state)
+            assertFalse(it.state.consumesTouches)
+            assertTrue(it.effects.isEmpty())
+        }
+    }
+
+    @Test
+    fun aLongPressOnTheWidgetClaimsTheTouchForItsOptions() {
+        val run = searchRun().down(TouchTarget.Widget).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.WidgetLongPress(1), run.state)
+        assertTrue(run.state.consumesTouches)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.WidgetLongPressed), run.effects)
+    }
+
+    @Test
+    fun aTouchThatMovedOnTheWidgetIsNotALongPressAnyMore() {
+        val run = run().down(TouchTarget.Widget).move(500f, 300f).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.WidgetOwned(1), run.state)
+        assertTrue(run.effects.isEmpty())
+    }
+
+    @Test
+    fun liftingEndsTheWidgetTouches() {
+        assertEquals(ArbiterState.Idle, run().down(TouchTarget.Widget).move(500f, 300f).up().state)
+        assertEquals(
+            ArbiterState.Idle,
+            run().down(TouchTarget.Widget).feed(ArbiterInput.LongPressElapsed).up().state,
+        )
+    }
+
+    @Test
     fun aSystemCancelEndsEveryOwnerWithoutACommit() {
         val rail = run().down(TouchTarget.Rail).clearEffects().feed(ArbiterInput.Cancel)
         val swipe = run().down(row).move(700f, 500f).clearEffects().feed(ArbiterInput.Cancel)

@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -49,6 +50,7 @@ internal fun HomeSurface(
     onHeaderHeight: (Int) -> Unit,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
+    widget: (@Composable (WidgetSlotState) -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val viewConfiguration = LocalViewConfiguration.current
@@ -97,7 +99,7 @@ internal fun HomeSurface(
         ListScrimLayer(scene.scrim)
         HeaderZone(scene, header, onHeaderHeight)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            ColumnPane(scene, environment, onEvent)
+            ColumnPane(scene, environment, onEvent, widget)
             ActionButtonPane(scene, onEvent)
             if (!scene.state.sheetOpen) RailPane(scene)
         }
@@ -116,14 +118,18 @@ private fun rememberProfileRows(state: HomeUiState.Ready, onEvent: (HomeEvent) -
     }
 
 @Composable
-private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (HomeEvent) -> Unit) {
+private fun ColumnPane(
+    scene: HomeScene,
+    environment: RowEnvironment,
+    onEvent: (HomeEvent) -> Unit,
+    widget: (@Composable (WidgetSlotState) -> Unit)?,
+) {
     val density = LocalDensity.current
     val state = scene.state
     val column = scene.column
     val metrics = scene.metrics
-    val openAppList = stringResource(R.string.home_action_open_app_list)
-    val search = stringResource(R.string.home_action_search)
-    val notifications = stringResource(R.string.home_action_notifications)
+    val actions = columnActions(scene, onEvent)
+    val widgetSlot = scene.gestures.widgetSlot
     val profileRows = rememberProfileRows(state, onEvent)
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15). At rest
     // the list is not in the column at all, so there is nothing to spare room for.
@@ -135,6 +141,7 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
             profileRows = profileRows,
             card = leadingCard(state, onEvent),
             showList = column.listOpen,
+            widget = widget?.let { slot -> { slot(widgetSlot) } },
         ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,
@@ -149,23 +156,34 @@ private fun ColumnPane(scene: HomeScene, environment: RowEnvironment, onEvent: (
         modifier = Modifier
             .padding(top = with(density) { metrics.columnStart.toDp() })
             .columnFades(column.reducedMotion, metrics.bottomClearance)
-            .semantics {
-                customActions = listOf(
-                    CustomAccessibilityAction(openAppList) {
-                        column.jumpTo(entry = 1.coerceAtMost(scene.entries.lastIndex))
-                        true
-                    },
-                    CustomAccessibilityAction(search) {
-                        onEvent(HomeEvent.OpenSearchRequested)
-                        true
-                    },
-                    // The non-gesture route to the shade (gestures spec rule 18).
-                    CustomAccessibilityAction(notifications) {
-                        onEvent(HomeEvent.NotificationShadeRequested)
-                        true
-                    },
-                )
-            },
+            .semantics { customActions = actions },
+    )
+}
+
+@Composable
+private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<CustomAccessibilityAction> {
+    val openAppList = stringResource(R.string.home_action_open_app_list)
+    val search = stringResource(R.string.home_action_search)
+    val notifications = stringResource(R.string.home_action_notifications)
+    val addWidget = stringResource(R.string.home_action_add_widget)
+    return listOf(
+        CustomAccessibilityAction(openAppList) {
+            scene.column.jumpTo(entry = 1.coerceAtMost(scene.entries.lastIndex))
+            true
+        },
+        CustomAccessibilityAction(search) {
+            onEvent(HomeEvent.OpenSearchRequested)
+            true
+        },
+        // The non-gesture route to the shade (gestures spec rule 18).
+        CustomAccessibilityAction(notifications) {
+            onEvent(HomeEvent.NotificationShadeRequested)
+            true
+        },
+        CustomAccessibilityAction(addWidget) {
+            onEvent(HomeEvent.AddWidgetRequested)
+            true
+        },
     )
 }
 

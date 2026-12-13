@@ -1,0 +1,21 @@
+package dev.sebesta.dastlauncher.feature.widgets.data
+
+import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+
+/**
+ * One saved widget slot. [appWidgetId] is device-local and null once it is known to be gone. While
+ * [isPendingConfig] is true the widget is still being bound or configured and is not shown.
+ */
+data class WidgetPlacement(
+    val uuid: String,
+    val appWidgetId: Int?,
+    val provider: WidgetProviderIdentity,
+    val profileKind: WidgetProfileKind,
+    val profileSerial: Long?,
+    val surface: WidgetSurface,
+    val heightDp: Int,
+    val savedLabel: String,
+    val isPendingConfig: Boolean,
+)

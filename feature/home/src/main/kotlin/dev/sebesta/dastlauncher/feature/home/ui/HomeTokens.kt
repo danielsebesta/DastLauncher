@@ -43,6 +43,7 @@ internal object HomeTokens {
     val GlyphFontSize = 18.sp
     val StarGlyphSize = 18.dp
     val SymbolsGlyphRadius = 4.dp
+    val GearGlyphSize = 18.dp
     val BubbleGlyphSize = 24.dp
     val DotRadius = 2.dp
 

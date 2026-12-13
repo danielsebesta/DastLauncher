@@ -19,6 +19,7 @@ internal class RailPaint(
     val glyphInset: Float,
     val starSize: Float,
     val circleRadius: Float,
+    val gearSize: Float,
     val dotRadius: Float,
     val thinPitch: Float,
 )
@@ -43,6 +44,7 @@ internal fun rememberRailPaint(): RailPaint {
                 glyphInset = HomeTokens.GlyphEdgeInset.toPx(),
                 starSize = HomeTokens.StarGlyphSize.toPx(),
                 circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
+                gearSize = HomeTokens.GearGlyphSize.toPx(),
                 dotRadius = HomeTokens.DotRadius.toPx(),
                 // Bigger glyphs need more room before every second one has to give way to a dot.
                 thinPitch = HomeTokens.ThinningPitch.toPx() *

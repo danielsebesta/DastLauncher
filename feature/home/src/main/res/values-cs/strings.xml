@@ -4,6 +4,7 @@
   <string name="home_rail_state">%1$s, sekce %2$d z %3$d</string>
   <string name="home_rail_favourites">Oblíbené</string>
   <string name="home_rail_symbols">Čísla a symboly</string>
+  <string name="home_rail_settings">Nastavení</string>
   <string name="home_rail_action_previous">Předchozí sekce</string>
   <string name="home_rail_action_next">Další sekce</string>
   <string name="home_rail_action_first">První sekce</string>

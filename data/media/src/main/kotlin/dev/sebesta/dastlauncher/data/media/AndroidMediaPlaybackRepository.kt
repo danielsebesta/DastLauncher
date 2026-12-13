@@ -114,6 +114,12 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         recompute()
     }
 
+    override fun showCard() {
+        val state = tracker[builder.visibleKey ?: return] ?: return
+        tracker.put(state.copy(locallyHidden = false, hiddenTrack = null))
+        recompute()
+    }
+
     override fun openSession() {
         val controller = tracker[builder.visibleKey ?: return]?.controller ?: return
         val activity = controller.sessionActivity()

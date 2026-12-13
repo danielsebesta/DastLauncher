@@ -128,7 +128,8 @@ class HomeScreenTest {
 
         val info = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
         assertEquals(0f, info.current)
-        assertEquals(PreviewData.sections.size.toFloat(), info.range.endInclusive)
+        // Favourites + every letter section + the terminal Settings gear.
+        assertEquals((PreviewData.sections.size + 1).toFloat(), info.range.endInclusive)
     }
 
     @Test
@@ -140,7 +141,7 @@ class HomeScreenTest {
             R.string.home_rail_state,
             string(R.string.home_rail_favourites),
             1,
-            PreviewData.sections.size + 1,
+            PreviewData.sections.size + 2,
         )
         assertEquals(expected, description)
     }

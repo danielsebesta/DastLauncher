@@ -110,14 +110,16 @@ internal fun HomeColumn(
         if (content.showList) {
             item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask)
-            val lastAlpha = { mask.alphaOf(rowEntry = LAST_ENTRY) }
-            profileItems(content.profileRows, environment, lastAlpha)
-            item(key = "settings") { SettingsEntryRow(lastAlpha, content.onOpenSettings) }
+            // Profile rows sit after "#" and before Settings; not rail entries yet, so they fade with any scrub.
+            val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
+            profileItems(content.profileRows, environment, profileAlpha)
+            settingsSection(content.sections.size, content.onOpenSettings, mask)
         }
     }
 }
 
-private const val LAST_ENTRY = Int.MAX_VALUE
+/** Profile rows never match a scrubbed rail entry, so they stay masked while scrubbing. */
+private const val PROFILE_MASK_ENTRY = Int.MAX_VALUE
 
 private fun LazyListScope.favouriteItems(
     favourites: List<HomeFavourite>,

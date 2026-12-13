@@ -25,6 +25,9 @@ interface MediaPlaybackRepository {
     /** Hides the card for the visible session without pausing playback (spec 2.6 rule 28). */
     fun hideCard()
 
+    /** Shows the card again after [hideCard], for the session playing now (parity M2 header toggle). */
+    fun showCard()
+
     /** Opens the playing app, through its session activity or its launcher entry as a fallback. */
     fun openSession()
 

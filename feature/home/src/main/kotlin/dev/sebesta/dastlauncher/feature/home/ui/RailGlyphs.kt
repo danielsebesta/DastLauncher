@@ -6,8 +6,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.graphics.drawscope.Fill
@@ -21,6 +23,10 @@ import kotlin.math.sin
 private const val STAR_POINTS = 5
 private const val STAR_INNER_SHARE = 0.42f
 private const val OUTLINE_SHARE = 0.11f
+private const val GEAR_TEETH = 6
+private const val GEAR_TOOTH_OUT = 1f
+private const val GEAR_TOOTH_IN = 0.72f
+private const val GEAR_HOLE = 0.28f
 
 /** The favourites glyph: a star, outlined at rest and filled while selected, so selection is not colour alone. */
 internal fun DrawScope.drawStarGlyph(center: Offset, size: Float, color: Color, alpha: Float, filled: Boolean) {
@@ -42,6 +48,27 @@ internal fun DrawScope.drawCircleGlyph(center: Offset, radius: Float, color: Col
     drawCircle(color, radius, center, alpha, glyphStyle(radius * 2f, filled))
 }
 
+/**
+ * The Settings glyph: a gear drawn as a path, not U+2699, so it stays non-tofu at every font scale and mirrors with
+ * the rail on the Left thumb side (home and rail spec rule 18).
+ */
+internal fun DrawScope.drawGearGlyph(center: Offset, size: Float, color: Color, alpha: Float, filled: Boolean) {
+    val outer = size / 2f
+    val tooth = outer * GEAR_TOOTH_OUT
+    val valley = outer * GEAR_TOOTH_IN
+    val hole = outer * GEAR_HOLE
+    val path = Path().apply { fillType = PathFillType.EvenOdd }
+    repeat(GEAR_TEETH * 2) { step ->
+        val radius = if (step % 2 == 0) tooth else valley
+        val angle = -PI / 2 + step * PI / GEAR_TEETH
+        val point = Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
+        if (step == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+    }
+    path.close()
+    path.addOval(Rect(center.x - hole, center.y - hole, center.x + hole, center.y + hole))
+    drawPath(path, color, alpha, glyphStyle(size, filled))
+}
+
 private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fill else Stroke(size * OUTLINE_SHARE)
 
 /** The filled star shown in the letter bubble while the favourites entry is selected. */
@@ -52,8 +79,22 @@ internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
     }
 }
 
+/** The filled gear shown in the letter bubble while the Settings entry is selected. */
+@Composable
+internal fun GearGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(HomeTokens.BubbleGlyphSize)) {
+        drawGearGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f, filled = true)
+    }
+}
+
 @Preview
 @Composable
 private fun StarGlyphPreview() {
     DastLauncherTheme { StarGlyph(MaterialTheme.colorScheme.onSurface) }
+}
+
+@Preview
+@Composable
+private fun GearGlyphPreview() {
+    DastLauncherTheme { GearGlyph(MaterialTheme.colorScheme.onSurface) }
 }

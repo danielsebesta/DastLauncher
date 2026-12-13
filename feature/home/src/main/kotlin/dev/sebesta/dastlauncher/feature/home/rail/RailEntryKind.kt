@@ -5,6 +5,9 @@ internal enum class RailEntryKind {
     Favourites,
     Section,
 
-    /** The circle at the bottom: the "#" section of apps that start with no letter. */
+    /** The circle for the "#" section of apps that start with no letter. */
     Symbols,
+
+    /** The gear after "#": jumps to the terminal Settings section (home and rail spec rule 18). */
+    Settings,
 }

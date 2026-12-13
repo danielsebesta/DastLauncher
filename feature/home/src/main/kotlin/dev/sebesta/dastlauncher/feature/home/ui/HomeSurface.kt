@@ -373,10 +373,16 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
             }
             .onSizeChanged { measured = it }
             .graphicsLayer { alpha = controller.strength.value.coerceIn(0f, 1f) },
-        glyph = if (entry?.kind == RailEntryKind.Favourites) {
-            { StarGlyph(glyphColor) }
-        } else {
-            null
+        glyph = when (entry?.kind) {
+            RailEntryKind.Favourites -> {
+                { StarGlyph(glyphColor) }
+            }
+
+            RailEntryKind.Settings -> {
+                { GearGlyph(glyphColor) }
+            }
+
+            else -> null
         },
     )
 }

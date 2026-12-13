@@ -151,6 +151,7 @@ private fun railState(entries: List<RailEntry>, committedEntry: Int): RailSemant
 internal fun entryName(entry: RailEntry): String = when (entry.kind) {
     RailEntryKind.Favourites -> stringResource(R.string.home_rail_favourites)
     RailEntryKind.Symbols -> stringResource(R.string.home_rail_symbols)
+    RailEntryKind.Settings -> stringResource(R.string.home_rail_settings)
     RailEntryKind.Section -> entry.label
 }
 
@@ -255,6 +256,7 @@ private fun DrawScope.drawEntry(
     when (entry.kind) {
         RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, glyphColor, alpha, highlighted)
         RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, glyphColor, alpha, highlighted)
+        RailEntryKind.Settings -> drawGearGlyph(center, paint.gearSize, glyphColor, alpha, highlighted)
         RailEntryKind.Section -> drawLetter()
     }
 }

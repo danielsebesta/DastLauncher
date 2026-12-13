@@ -97,6 +97,12 @@ internal class HomeScreenshotTest(
         /** "Show alphabet on home" on: the rail's glyphs show at rest too. */
         AlphabetShown(ready().copy(preferences = HomePreferences(showAlphabetOnHome = true))),
         ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
+
+        /** Terminal Settings section at the list bottom, with the gear rail entry selected. */
+        ListBottom(
+            ready(),
+            interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
+        ),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
         /** Home as it looks after "Look around first", or on any start while another app is the home app. */

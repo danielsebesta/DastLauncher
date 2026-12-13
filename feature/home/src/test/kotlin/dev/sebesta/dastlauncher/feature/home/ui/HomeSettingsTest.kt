@@ -102,7 +102,7 @@ class HomeSettingsTest {
         setRailProgress(3f)
         assertTrue(headingNodes("C").isNotEmpty())
 
-        // The preview apps include one named "Settings", so the row is the last node with that text.
+        // The preview apps include one named "Settings", so the terminal row is the last node with that text.
         val list = compose.onNode(hasScrollAction())
         val lastIndex = list.fetchSemanticsNode().config[SemanticsProperties.CollectionInfo].rowCount - 1
         list.performSemanticsAction(SemanticsActions.ScrollToIndex) { it(lastIndex) }
@@ -110,6 +110,18 @@ class HomeSettingsTest {
         compose.onAllNodesWithText(string(R.string.home_settings_row)).onLast().assertIsDisplayed().performClick()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.OpenSettingsRequested), events)
+    }
+
+    @Test
+    fun jumpingToTheSettingsRailEntryLandsOnTheSettingsSection() {
+        show(ready())
+
+        val settingsEntry = PreviewData.sections.size + 1f
+        setRailProgress(settingsEntry)
+
+        val progress = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+        assertEquals(settingsEntry, progress)
+        compose.onAllNodesWithText(string(R.string.home_settings_row)).onLast().assertIsDisplayed()
     }
 
     @Test

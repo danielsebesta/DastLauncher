@@ -13,6 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -78,6 +79,33 @@ class RoomWidgetPlacementStoreTest {
         assertEquals(WidgetProfileKind.Personal, saved.profileKind)
         second.close()
         context.deleteDatabase("widgets-test.db")
+    }
+
+    @Test
+    fun `a resized height persists across closing and reopening the database`() = runTest {
+        fun open() = Room.databaseBuilder<WidgetDatabase>(context, "widgets-resize-test.db")
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        val first = open()
+        RoomWidgetPlacementStore(first).save(placement(uuid = "a", appWidgetId = 5))
+        RoomWidgetPlacementStore(first).resize("a", 180)
+        first.close()
+
+        val second = open()
+        assertEquals(180, RoomWidgetPlacementStore(second).list().single().heightDp)
+        second.close()
+        context.deleteDatabase("widgets-resize-test.db")
+    }
+
+    @Test
+    fun `resizing an unknown placement stores nothing`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+
+        store.resize("missing", 180)
+
+        assertTrue(store.list().isEmpty())
+        database.close()
     }
 
     @Test

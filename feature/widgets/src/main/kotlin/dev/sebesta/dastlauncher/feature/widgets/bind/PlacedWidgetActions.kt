@@ -1,0 +1,56 @@
+package dev.sebesta.dastlauncher.feature.widgets.bind
+
+import android.app.Activity
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * What can still be done to a widget that is already placed: resize it within its provider's bounds, and run its
+ * configure screen again for the same widget id (widgets spec rules 14 and 17). Neither action adds or removes a
+ * placement, so a backing-out here never frees the widget id the way cancelling a first configure does.
+ */
+@Singleton
+internal class PlacedWidgetActions @Inject constructor(
+    private val manager: WidgetManagerGateway,
+    private val store: WidgetPlacementStore,
+) {
+    /** The configure screen for [uuid]'s widget, or null when there is nothing to reconfigure. */
+    suspend fun beginReconfigure(uuid: String): WidgetBindStep.Reconfigure? {
+        val placement = committedRow(uuid) ?: return null
+        val appWidgetId = placement.appWidgetId ?: return null
+        val info = manager.getAppWidgetInfo(appWidgetId) ?: return null
+        if (!WidgetReconfigurePolicy.canReconfigure(info)) return null
+        return WidgetBindStep.Reconfigure(uuid, appWidgetId)
+    }
+
+    /** True only when the provider accepted the new setup; either answer keeps the placed widget. */
+    suspend fun onReconfigureResult(uuid: String, resultCode: Int): Boolean {
+        val kept = committedRow(uuid) != null
+        return kept && resultCode == Activity.RESULT_OK
+    }
+
+    /**
+     * Clamps [requestedHeightDp] to the provider's bounds for a window [windowHeightDp] tall and persists it, so
+     * the hosted view takes the new height and reports its size. Null when the widget is gone, still being added,
+     * or its provider has a fixed height.
+     */
+    suspend fun resizeHeight(
+        uuid: String,
+        requestedHeightDp: Int,
+        windowHeightDp: Int,
+        density: Float,
+    ): Int? {
+        val placement = committedRow(uuid) ?: return null
+        val info = placement.appWidgetId?.let(manager::getAppWidgetInfo) ?: return null
+        if (!WidgetResizePolicy.isVerticallyResizable(info)) return null
+        val heightDp = WidgetResizePolicy.bounds(info, windowHeightDp, density).clamp(requestedHeightDp)
+        store.resize(uuid, heightDp)
+        return heightDp
+    }
+
+    private suspend fun committedRow(uuid: String): WidgetPlacement? =
+        store.get(uuid)?.takeIf { !it.isPendingConfig }
+}

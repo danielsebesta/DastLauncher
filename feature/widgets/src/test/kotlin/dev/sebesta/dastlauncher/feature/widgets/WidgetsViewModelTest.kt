@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.widgets
 import android.app.Activity
 import android.content.ComponentName
 import androidx.lifecycle.SavedStateHandle
+import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
@@ -64,6 +65,7 @@ class WidgetsViewModelTest {
     private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) = WidgetsViewModel(
         store = store,
         coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
+        actions = PlacedWidgetActions(manager, store),
         catalog = object : WidgetCatalog {
             override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> = emptyList()
 
@@ -193,6 +195,104 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.OptionsOpened)
 
         assertEquals(false, viewModel.uiState.value.optionsOpen)
+    }
+
+    @Test
+    fun `options advertise resize and reconfigure only when the provider supports them`() = runTest(dispatcher) {
+        val info = providerInfo(
+            configure = configure,
+            features = android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL,
+            resizeMode = android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH,
+            minResizeHeight = 96,
+            maxResizeHeight = 200,
+        )
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+
+        assertTrue(viewModel.uiState.value.canResize)
+        assertTrue(viewModel.uiState.value.canReconfigure)
+        assertEquals(96, viewModel.uiState.value.resizeBounds?.minDp)
+    }
+
+    @Test
+    fun `a fixed height provider without a configure screen advertises neither`() = runTest(dispatcher) {
+        val info = providerInfo(resizeMode = android.appwidget.AppWidgetProviderInfo.RESIZE_NONE)
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.ResizeRequested)
+
+        assertEquals(false, viewModel.uiState.value.canResize)
+        assertEquals(false, viewModel.uiState.value.canReconfigure)
+        assertEquals(false, viewModel.uiState.value.resizing)
+    }
+
+    @Test
+    fun `resize mode persists the height clamped to the provider bounds`() = runTest(dispatcher) {
+        val info = providerInfo(
+            resizeMode = android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH,
+            minResizeHeight = 96,
+            maxResizeHeight = 200,
+        )
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.WindowSized(360, 800, 1f))
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.ResizeRequested)
+        assertTrue(viewModel.uiState.value.resizing)
+
+        viewModel.onEvent(WidgetsEvent.HeightChanged(999))
+        advanceUntilIdle()
+
+        assertEquals(200, viewModel.uiState.value.homeInline?.heightDp)
+        assertEquals(200, store.get(requireNotNull(viewModel.uiState.value.homeInline?.uuid))?.heightDp)
+
+        viewModel.onEvent(WidgetsEvent.ResizeFinished)
+        assertEquals(false, viewModel.uiState.value.resizing)
+    }
+
+    @Test
+    fun `reconfigure asks to open the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
+        val info = providerInfo(
+            configure = configure,
+            features = android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL,
+            resizeMode = android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH,
+        )
+        val saved = SavedStateHandle()
+        val viewModel = viewModel(saved)
+        advanceUntilIdle()
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        val placedId = viewModel.uiState.value.homeInline?.appWidgetId
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        viewModel.onEvent(WidgetsEvent.ReconfigureRequested)
+        advanceUntilIdle()
+
+        val effect = viewModel.effects.first() as WidgetsEffect.OpenConfigure
+        assertEquals(placedId, effect.appWidgetId)
+
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_CANCELED)
+        advanceUntilIdle()
+
+        assertEquals(placedId, viewModel.uiState.value.homeInline?.appWidgetId)
+        assertNull(viewModel.uiState.value.message)
+        assertNull(saved.get<String>(WidgetsViewModel.KEY_RECONFIGURE))
+        assertEquals(setOf(placedId), host.getAppWidgetIds())
     }
 
     @Test

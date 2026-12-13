@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
+import android.appwidget.AppWidgetHostView
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -10,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
@@ -29,6 +31,10 @@ internal fun HomeInlineWidgetSlot(
     onReplace: () -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier = Modifier,
+    resizing: Boolean = false,
+    resizeBounds: WidgetHeightBounds? = null,
+    onResizeHeight: (Int) -> Unit = {},
+    onResizeEnd: () -> Unit = {},
 ) {
     if (placement == null) return
     val slotModifier = modifier.padding(vertical = Spacing.Small)
@@ -61,18 +67,60 @@ internal fun HomeInlineWidgetSlot(
             modifier = slotModifier,
         )
 
-        else -> HostedWidgetView(
+        else -> PlacedWidgetContent(
+            placement = placement,
             view = view,
-            label = if (placement.profileKind == WidgetProfileKind.Work) {
-                stringResource(R.string.widgets_label_work, placement.savedLabel)
-            } else {
-                placement.savedLabel
-            },
-            heightDp = placement.heightDp,
-            optionsActionLabel = stringResource(R.string.widgets_options),
             slot = slot,
             onOptions = onOptions,
+            resizing = resizing,
+            resizeBounds = resizeBounds,
+            onResizeHeight = onResizeHeight,
+            onResizeEnd = onResizeEnd,
             modifier = slotModifier,
         )
+    }
+}
+
+/** The hosted widget itself, inside the resize frame while resizing and plain otherwise. */
+@Composable
+private fun PlacedWidgetContent(
+    placement: WidgetPlacement,
+    view: AppWidgetHostView,
+    slot: WidgetSlotState,
+    onOptions: () -> Unit,
+    resizing: Boolean,
+    resizeBounds: WidgetHeightBounds?,
+    onResizeHeight: (Int) -> Unit,
+    onResizeEnd: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val hostedLabel = if (placement.profileKind == WidgetProfileKind.Work) {
+        stringResource(R.string.widgets_label_work, placement.savedLabel)
+    } else {
+        placement.savedLabel
+    }
+    val optionsLabel = stringResource(R.string.widgets_options)
+    val hosted: @Composable (Int, Modifier) -> Unit = { heightDp, hostedModifier ->
+        HostedWidgetView(
+            view = view,
+            label = hostedLabel,
+            heightDp = heightDp,
+            optionsActionLabel = optionsLabel,
+            slot = slot,
+            onOptions = onOptions,
+            modifier = hostedModifier,
+        )
+    }
+    val bounds = resizeBounds
+    if (resizing && bounds != null) {
+        WidgetResizeFrame(
+            currentHeightDp = placement.heightDp,
+            bounds = bounds,
+            onHeightChange = onResizeHeight,
+            onDone = onResizeEnd,
+            modifier = modifier,
+        ) { previewHeightDp -> hosted(previewHeightDp, Modifier) }
+    } else {
+        hosted(placement.heightDp, modifier)
     }
 }

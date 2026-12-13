@@ -9,6 +9,15 @@
   <string name="widgets_picker_preview">%1$s preview</string>
   <string name="widgets_not_added">Widget wasn\'t added</string>
   <string name="widgets_options">Widget options</string>
+  <string name="widgets_action_resize">Resize</string>
+  <string name="widgets_action_reconfigure">Reconfigure</string>
+  <string name="widgets_action_fixed_height">Fixed height</string>
+  <string name="widgets_resize_done">Done</string>
+  <string name="widgets_resize_increase">Increase height</string>
+  <string name="widgets_resize_decrease">Decrease height</string>
+  <string name="widgets_resize_height_dp">%1$d dp</string>
+  <string name="widgets_resize_increase_symbol">+</string>
+  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_replace">Replace widget</string>
   <string name="widgets_action_remove">Remove</string>
   <string name="widgets_label_work">%1$s, work</string>

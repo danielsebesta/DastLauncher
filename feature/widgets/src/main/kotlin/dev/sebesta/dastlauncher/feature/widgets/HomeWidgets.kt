@@ -19,7 +19,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
+import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
@@ -57,30 +59,14 @@ fun rememberHomeWidgets(viewModel: WidgetsViewModel = hiltViewModel()): HomeWidg
 
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(WidgetsEvent.Started) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(WidgetsEvent.Stopped) }
-    LaunchedEffect(widthDp, heightDp) {
-        viewModel.onEvent(WidgetsEvent.WindowSized(widthDp, heightDp))
+    LaunchedEffect(widthDp, heightDp, density.density) {
+        viewModel.onEvent(WidgetsEvent.WindowSized(widthDp, heightDp, density.density))
     }
     LaunchedEffect(viewModel, activity) {
         viewModel.effects.collect { activity?.let { host -> open(host, viewModel, it) } }
     }
 
-    state.picker?.let { picker ->
-        WidgetPickerSheet(
-            state = picker,
-            onQueryChange = { viewModel.onEvent(WidgetsEvent.QueryChanged(it)) },
-            loadPreview = viewModel::preview,
-            onSelect = { viewModel.onEvent(WidgetsEvent.ProviderSelected(it)) },
-            onDismiss = { viewModel.onEvent(WidgetsEvent.PickerClosed) },
-        )
-    }
-    state.homeInline?.takeIf { state.optionsOpen }?.let { placement ->
-        WidgetOptionsSheet(
-            label = placement.savedLabel,
-            onReplace = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
-            onRemove = { viewModel.onEvent(WidgetsEvent.RemoveRequested) },
-            onDismiss = { viewModel.onEvent(WidgetsEvent.OptionsClosed) },
-        )
-    }
+    WidgetSheets(state, viewModel::onEvent, viewModel::preview)
     val snackbarHost = remember { SnackbarHostState() }
     val notAdded = stringResource(R.string.widgets_not_added)
     LaunchedEffect(state.message) {
@@ -101,9 +87,43 @@ fun rememberHomeWidgets(viewModel: WidgetsViewModel = hiltViewModel()): HomeWidg
                     onOptions = { viewModel.onEvent(WidgetsEvent.OptionsOpened) },
                     onReplace = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
                     onRemove = { viewModel.onEvent(WidgetsEvent.RemoveRequested) },
+                    resizing = current.resizing,
+                    resizeBounds = current.resizeBounds,
+                    onResizeHeight = { viewModel.onEvent(WidgetsEvent.HeightChanged(it)) },
+                    onResizeEnd = { viewModel.onEvent(WidgetsEvent.ResizeFinished) },
                 )
             },
             messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
+        )
+    }
+}
+
+/** The picker and the widget options, each only while its state says it is open. */
+@Composable
+private fun WidgetSheets(
+    state: WidgetsUiState,
+    onEvent: (WidgetsEvent) -> Unit,
+    loadPreview: suspend (ProviderSelection) -> WidgetPreview,
+) {
+    state.picker?.let { picker ->
+        WidgetPickerSheet(
+            state = picker,
+            onQueryChange = { onEvent(WidgetsEvent.QueryChanged(it)) },
+            loadPreview = loadPreview,
+            onSelect = { onEvent(WidgetsEvent.ProviderSelected(it)) },
+            onDismiss = { onEvent(WidgetsEvent.PickerClosed) },
+        )
+    }
+    state.homeInline?.takeIf { state.optionsOpen }?.let { placement ->
+        WidgetOptionsSheet(
+            label = placement.savedLabel,
+            canResize = state.canResize,
+            canReconfigure = state.canReconfigure,
+            onResize = { onEvent(WidgetsEvent.ResizeRequested) },
+            onReconfigure = { onEvent(WidgetsEvent.ReconfigureRequested) },
+            onReplace = { onEvent(WidgetsEvent.PickerOpened) },
+            onRemove = { onEvent(WidgetsEvent.RemoveRequested) },
+            onDismiss = { onEvent(WidgetsEvent.OptionsClosed) },
         )
     }
 }

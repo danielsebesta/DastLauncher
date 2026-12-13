@@ -6,11 +6,11 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.UserHandle
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetInitialHeight
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProfiles
+import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.math.roundToInt
@@ -45,11 +45,7 @@ internal class AndroidWidgetCatalog @Inject constructor(
     override fun preview(selection: ProviderSelection): WidgetPreview = previews.load(selection)
 
     private fun item(info: AppWidgetProviderInfo, profile: UserHandle, safeWindowHeightDp: Int): WidgetProviderItem {
-        val bounds = WidgetHeightBounds.forProvider(
-            safeWindowHeightDp = safeWindowHeightDp,
-            minResizeHeightDp = info.minResizeHeightOrZero().toDp(),
-            maxResizeHeightDp = info.maxResizeHeightOrZero().toDp(),
-        )
+        val bounds = WidgetResizePolicy.bounds(info, safeWindowHeightDp, density)
         val height = WidgetInitialHeight.of(
             targetCellHeight = info.targetCellHeightOrZero(),
             minHeightDp = info.minHeight.toDp(),
@@ -74,12 +70,6 @@ internal class AndroidWidgetCatalog @Inject constructor(
 
     private fun AppWidgetProviderInfo.targetCellHeightOrZero(): Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) targetCellHeight else 0
-
-    private fun AppWidgetProviderInfo.minResizeHeightOrZero(): Int =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) minResizeHeight else 0
-
-    private fun AppWidgetProviderInfo.maxResizeHeightOrZero(): Int =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) maxResizeHeight else 0
 
     private fun appLabel(info: AppWidgetProviderInfo, profile: UserHandle): String = runCatching {
         launcherApps.getApplicationInfo(

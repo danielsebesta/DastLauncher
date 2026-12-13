@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import dev.sebesta.dastlauncher.feature.widgets.bind.CancelReason
+import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
@@ -43,6 +44,8 @@ class WidgetBindCoordinatorTest {
     fun tearDown() = database.close()
 
     private fun coordinator() = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles())
+
+    private val actions get() = PlacedWidgetActions(manager, store)
 
     @Test
     fun `a widget the app may bind and that needs no setup is placed at once`() = runTest {
@@ -226,6 +229,89 @@ class WidgetBindCoordinatorTest {
         assertTrue(store.list().isEmpty())
     }
 
+    @Test
+    fun `resizing clamps the height to the provider bounds and persists it`() = runTest {
+        val info = providerInfo(
+            resizeMode = AppWidgetProviderInfo.RESIZE_BOTH,
+            minResizeHeight = RESIZED_MIN_DP,
+            maxResizeHeight = RESIZED_MAX_DP,
+        )
+        manager.offer(info)
+        val placed = (coordinator.begin(selection(info), widthDp = 360) as WidgetBindStep.Placed).commit.placed
+
+        val resized = actions.resizeHeight(placed.uuid, TOO_TALL_DP, WINDOW_HEIGHT_DP, DENSITY)
+
+        assertEquals(RESIZED_MAX_DP, resized)
+        assertEquals(RESIZED_MAX_DP, store.get(placed.uuid)?.heightDp)
+    }
+
+    @Test
+    fun `a provider with a fixed height cannot be resized`() = runTest {
+        val info = providerInfo(resizeMode = AppWidgetProviderInfo.RESIZE_NONE)
+        manager.offer(info)
+        val placed = (coordinator.begin(selection(info), widthDp = 360) as WidgetBindStep.Placed).commit.placed
+
+        val resized = actions.resizeHeight(placed.uuid, TOO_TALL_DP, WINDOW_HEIGHT_DP, DENSITY)
+
+        assertNull(resized)
+        assertEquals(120, store.get(placed.uuid)?.heightDp)
+    }
+
+    @Test
+    fun `reconfigure opens the configure screen for the placed widget`() = runTest {
+        val info = providerInfo(configure = configure)
+        manager.offer(info)
+        val placed = (coordinator.begin(selection(info), widthDp = 360) as WidgetBindStep.Configure)
+        coordinator.onConfigureResult(placed.uuid, Activity.RESULT_OK)
+
+        val step = actions.beginReconfigure(placed.uuid)
+
+        assertEquals(WidgetBindStep.Reconfigure(placed.uuid, placed.appWidgetId), step)
+    }
+
+    @Test
+    fun `a provider without a configure screen has nothing to reconfigure`() = runTest {
+        val placed = (coordinator.begin(selection(), widthDp = 360) as WidgetBindStep.Placed).commit.placed
+
+        assertNull(actions.beginReconfigure(placed.uuid))
+    }
+
+    @Test
+    fun `finishing reconfigure keeps the same binding`() = runTest {
+        val info = providerInfo(configure = configure)
+        manager.offer(info)
+        val pending = coordinator.begin(selection(info), widthDp = 360) as WidgetBindStep.Configure
+        coordinator.onConfigureResult(pending.uuid, Activity.RESULT_OK)
+
+        val applied = actions.onReconfigureResult(pending.uuid, Activity.RESULT_OK)
+
+        assertTrue(applied)
+        assertEquals(setOf(pending.appWidgetId), host.getAppWidgetIds())
+        assertEquals(pending.uuid, store.list().single().uuid)
+    }
+
+    @Test
+    fun `backing out of reconfigure keeps the placed widget`() = runTest {
+        val info = providerInfo(configure = configure)
+        manager.offer(info)
+        val pending = coordinator.begin(selection(info), widthDp = 360) as WidgetBindStep.Configure
+        coordinator.onConfigureResult(pending.uuid, Activity.RESULT_OK)
+
+        val applied = actions.onReconfigureResult(pending.uuid, Activity.RESULT_CANCELED)
+
+        assertFalse(applied)
+        assertEquals(setOf(pending.appWidgetId), host.getAppWidgetIds())
+        assertEquals(pending.uuid, store.list().single().uuid)
+    }
+
     private suspend fun WidgetPlacementStore.observeHomeInlineNow() =
         list().firstOrNull { !it.isPendingConfig }
+
+    private companion object {
+        const val RESIZED_MIN_DP = 96
+        const val RESIZED_MAX_DP = 200
+        const val TOO_TALL_DP = 999
+        const val WINDOW_HEIGHT_DP = 800
+        const val DENSITY = 1f
+    }
 }

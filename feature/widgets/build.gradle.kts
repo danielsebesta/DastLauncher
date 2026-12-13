@@ -1,6 +1,7 @@
 plugins {
     id("dastlauncher.android.library")
     id("dastlauncher.android.compose")
+    id("dastlauncher.android.roborazzi")
     id("dastlauncher.hilt")
     id("dastlauncher.room")
 }

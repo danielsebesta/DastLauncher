@@ -19,5 +19,8 @@ interface WidgetPlacementStore {
      */
     suspend fun commit(uuid: String): WidgetCommit?
 
+    /** Persists a resized height for an existing placement; the caller clamps it to the provider's bounds first. */
+    suspend fun resize(uuid: String, heightDp: Int)
+
     suspend fun delete(uuid: String)
 }

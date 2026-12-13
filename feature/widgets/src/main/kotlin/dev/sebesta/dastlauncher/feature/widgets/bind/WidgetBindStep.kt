@@ -11,6 +11,9 @@ internal sealed interface WidgetBindStep {
     /** The provider's configure screen opens through the host; its answer comes back as a configure result. */
     data class Configure(val uuid: String, val appWidgetId: Int) : WidgetBindStep
 
+    /** The configure screen re-opens for a widget that is already placed; its answer keeps the placement either way. */
+    data class Reconfigure(val uuid: String, val appWidgetId: Int) : WidgetBindStep
+
     data class Placed(val commit: WidgetCommit) : WidgetBindStep
 
     data class Cancelled(val reason: CancelReason) : WidgetBindStep

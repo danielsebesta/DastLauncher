@@ -20,10 +20,16 @@ internal fun providerInfo(
     provider: ComponentName = ExampleProvider,
     configure: ComponentName? = null,
     features: Int = 0,
+    resizeMode: Int = 0,
+    minResizeHeight: Int = 0,
+    maxResizeHeight: Int = 0,
 ) = AppWidgetProviderInfo().also {
     it.provider = provider
     it.configure = configure
     it.widgetFeatures = features
+    it.resizeMode = resizeMode
+    it.minResizeHeight = minResizeHeight
+    it.maxResizeHeight = maxResizeHeight
 }
 
 internal fun selection(info: AppWidgetProviderInfo = providerInfo()) =

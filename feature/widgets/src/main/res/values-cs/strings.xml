@@ -9,6 +9,15 @@
   <string name="widgets_picker_preview">Náhled: %1$s</string>
   <string name="widgets_not_added">Widget se nepřidal</string>
   <string name="widgets_options">Možnosti widgetu</string>
+  <string name="widgets_action_resize">Změnit velikost</string>
+  <string name="widgets_action_reconfigure">Znovu nastavit</string>
+  <string name="widgets_action_fixed_height">Pevná výška</string>
+  <string name="widgets_resize_done">Hotovo</string>
+  <string name="widgets_resize_increase">Zvětšit výšku</string>
+  <string name="widgets_resize_decrease">Zmenšit výšku</string>
+  <string name="widgets_resize_height_dp">%1$d dp</string>
+  <string name="widgets_resize_increase_symbol">+</string>
+  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_replace">Nahradit widget</string>
   <string name="widgets_action_remove">Odebrat</string>
   <string name="widgets_label_work">%1$s, práce</string>

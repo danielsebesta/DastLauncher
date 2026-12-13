@@ -30,5 +30,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         }
     }
 
+    override suspend fun resize(uuid: String, heightDp: Int) = dao.updateHeight(uuid, heightDp)
+
     override suspend fun delete(uuid: String) = dao.delete(uuid)
 }

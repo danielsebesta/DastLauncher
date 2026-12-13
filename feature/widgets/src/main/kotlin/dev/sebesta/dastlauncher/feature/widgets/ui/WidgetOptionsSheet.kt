@@ -25,14 +25,18 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.widgets.R
 
 /**
- * What a long-press on the widget, or the "Widget options" action, opens: replace or remove. Resize and reconfigure
- * join it with the resize work. The modal sheet is still experimental in Material 3, so the opt-in lives here, as in
- * the home app sheet.
+ * What a long-press on the widget, or the "Widget options" action, opens: resize (or a fixed-height note when the
+ * provider cannot resize vertically), reconfigure when the provider has a configure screen, then replace or remove.
+ * The modal sheet is still experimental in Material 3, so the opt-in lives here, as in the home app sheet.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WidgetOptionsSheet(
     label: String,
+    canResize: Boolean,
+    canReconfigure: Boolean,
+    onResize: () -> Unit,
+    onReconfigure: () -> Unit,
     onReplace: () -> Unit,
     onRemove: () -> Unit,
     onDismiss: () -> Unit,
@@ -42,15 +46,46 @@ internal fun WidgetOptionsSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(Modifier.navigationBarsPadding()) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
-            )
-            OptionItem(stringResource(R.string.widgets_action_replace), onReplace)
-            OptionItem(stringResource(R.string.widgets_action_remove), onRemove)
+        WidgetOptionsContent(
+            label = label,
+            canResize = canResize,
+            canReconfigure = canReconfigure,
+            onResize = onResize,
+            onReconfigure = onReconfigure,
+            onReplace = onReplace,
+            onRemove = onRemove,
+        )
+    }
+}
+
+/** The sheet's rows without the sheet itself, so previews and screenshot tests draw the same options. */
+@Composable
+internal fun WidgetOptionsContent(
+    label: String,
+    canResize: Boolean,
+    canReconfigure: Boolean,
+    onResize: () -> Unit,
+    onReconfigure: () -> Unit,
+    onReplace: () -> Unit,
+    onRemove: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.navigationBarsPadding()) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+        )
+        if (canResize) {
+            OptionItem(stringResource(R.string.widgets_action_resize), onResize)
+        } else {
+            FixedHeightItem(stringResource(R.string.widgets_action_fixed_height))
         }
+        if (canReconfigure) {
+            OptionItem(stringResource(R.string.widgets_action_reconfigure), onReconfigure)
+        }
+        OptionItem(stringResource(R.string.widgets_action_replace), onReplace)
+        OptionItem(stringResource(R.string.widgets_action_remove), onRemove)
     }
 }
 
@@ -68,8 +103,68 @@ private fun OptionItem(text: String, onClick: () -> Unit) {
     }
 }
 
-@Preview
+@Composable
+private fun FixedHeightItem(text: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.MinTouchTarget)
+            .padding(horizontal = Spacing.Large),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Preview(widthDp = 360)
 @Composable
 private fun WidgetOptionsSheetPreview() {
-    DastLauncherTheme { WidgetOptionsSheet(label = "Weather", onReplace = {}, onRemove = {}, onDismiss = {}) }
+    DastLauncherTheme {
+        WidgetOptionsSheet(
+            label = "Weather",
+            canResize = true,
+            canReconfigure = true,
+            onResize = {},
+            onReconfigure = {},
+            onReplace = {},
+            onRemove = {},
+            onDismiss = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun WidgetOptionsContentPreview() {
+    DastLauncherTheme {
+        WidgetOptionsContent(
+            label = "Weather",
+            canResize = true,
+            canReconfigure = true,
+            onResize = {},
+            onReconfigure = {},
+            onReplace = {},
+            onRemove = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun WidgetOptionsFixedHeightPreview() {
+    DastLauncherTheme {
+        WidgetOptionsContent(
+            label = "Clock",
+            canResize = false,
+            canReconfigure = false,
+            onResize = {},
+            onReconfigure = {},
+            onReplace = {},
+            onRemove = {},
+        )
+    }
 }

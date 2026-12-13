@@ -22,6 +22,9 @@ internal interface WidgetPlacementDao {
     @Upsert
     suspend fun upsert(entity: WidgetPlacementEntity)
 
+    @Query("UPDATE widget_placements SET heightDp = :heightDp WHERE uuid = :uuid")
+    suspend fun updateHeight(uuid: String, heightDp: Int)
+
     @Query("DELETE FROM widget_placements WHERE uuid = :uuid")
     suspend fun delete(uuid: String)
 }

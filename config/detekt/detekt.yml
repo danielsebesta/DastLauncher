@@ -2,11 +2,22 @@
 
 naming:
   FunctionNaming:
-    # Composable functions are named like types.
+    # Composable functions are named like types. Full analysis resolves annotations
+    # to their FQCN (AnnotationExcluder, AnalysisMode.Full), so both names are listed.
     ignoreAnnotated:
       - Composable
+      - androidx.compose.runtime.Composable
 
 complexity:
+  LongParameterList:
+    # detekt 2.0.0-alpha.8 has one cap (allowedFunctionParameters: 5, fires when the
+    # count is greater) and no second cap for @Composable. ignoreDefaultParameters
+    # would still flag SettingsSliderRow, which has 6 parameters without defaults.
+    # The annotation suppressor is the composable-specific control. Ordinary
+    # functions and constructors stay at 5.
+    ignoreAnnotated:
+      - Composable
+      - androidx.compose.runtime.Composable
   TooManyFunctions:
     # The default test-folder excludes, plus this repo's testDebug source set (Robolectric tests for the debug
     # variant), which the default `**/test/**` glob does not match.
@@ -22,9 +33,23 @@ style:
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
   UnusedPrivateFunction:
-    # Previews are private and only called by the tooling.
+    # Previews are private and only called by the tooling. The suppressor matches the
+    # annotation on the function, not meta-annotations, so a multi-preview annotation
+    # that is itself marked @Preview needs its own entry. Full analysis matches the
+    # resolved FQCN; the simple name stays for light analysis.
     ignoreAnnotated:
       - Preview
+      - androidx.compose.ui.tooling.preview.Preview
+      - PreviewConditions
+      - dev.sebesta.dastlauncher.core.designsystem.preview.PreviewConditions
+      - PreviewSettingsConditions
+      - dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
+      - PreviewSearchConditions
+      - dev.sebesta.dastlauncher.feature.search.preview.PreviewSearchConditions
+      - PreviewMediaCardConditions
+      - dev.sebesta.dastlauncher.feature.mediacard.preview.PreviewMediaCardConditions
+      - PreviewGlanceConditions
+      - dev.sebesta.dastlauncher.feature.glance.preview.PreviewGlanceConditions
   # Token discipline (F-20, WP-1): feature code reads colours, shapes and motion from the theme in
   # core/designsystem, never from raw literals. Constructor calls are matched by their <init> signature.
   # Color.Transparent and Color.Black mask/indicator values are property accesses, not calls, so they stay

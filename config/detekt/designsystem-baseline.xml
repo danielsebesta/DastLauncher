@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MissingReadOnlyComposable:EmptyState.kt:@Composable private fun emptyStateColors: Pair&lt;Color, Color&gt;</ID>
+    <ID>MissingReadOnlyComposable:InlineBanner.kt:@Composable private fun messageColor: Color</ID>
+    <ID>MissingReadOnlyComposable:OnWallpaperScrim.kt:@Composable fun Modifier.onWallpaperScrim: Modifier</ID>
+  </CurrentIssues>
+</SmellBaseline>

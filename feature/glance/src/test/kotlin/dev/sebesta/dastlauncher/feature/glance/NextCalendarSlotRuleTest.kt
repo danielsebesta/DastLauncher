@@ -29,6 +29,7 @@ internal class NextCalendarSlotRuleTest {
     private val access = FakeCalendarAccess(grantedState = true)
     private val alarm = FakeNextAlarmSource()
     private val battery = FakeBatterySource()
+    private val preferences = FakeMutableGlancePreferences(nextEvent = true)
 
     private val now = moment(12, 14, 5)
 
@@ -47,6 +48,7 @@ internal class NextCalendarSlotRuleTest {
         access,
         CalendarEventText(context, timeText),
         NextCalendarSlotRule.Window.Imminent,
+        preferences,
     )
 
     private fun later() = NextCalendarSlotRule(
@@ -54,12 +56,19 @@ internal class NextCalendarSlotRuleTest {
         access,
         CalendarEventText(context, timeText),
         NextCalendarSlotRule.Window.Later,
+        preferences,
     )
 
-    private fun prompt() = CalendarPromptSlotRule(access)
+    private fun prompt() = CalendarPromptSlotRule(access, preferences)
 
     private fun slots(): GlanceSlots = DeviceGlanceSlots(
-        listOf(imminent(), NextAlarmSlotRule(clock, alarm), BatterySlotRule(battery), later(), prompt()),
+        listOf(
+            imminent(),
+            NextAlarmSlotRule(clock, alarm),
+            BatterySlotRule(battery, preferences),
+            later(),
+            prompt(),
+        ),
     )
 
     private fun event(
@@ -201,6 +210,25 @@ internal class NextCalendarSlotRuleTest {
     }
 
     @Test
+    fun nextEventOffHidesEventsAndThePrompt() {
+        val off = FakeMutableGlancePreferences(nextEvent = false)
+        access.grantedState = false
+        source.events = listOf(event(begin = now + 10.minutes.inWholeMilliseconds))
+
+        assertNull(
+            NextCalendarSlotRule(
+                source,
+                access,
+                CalendarEventText(context, timeText),
+                NextCalendarSlotRule.Window.Imminent,
+                off,
+            ).slotAt(now),
+        )
+        assertNull(CalendarPromptSlotRule(access, off).slotAt(now))
+        assertTrue(source.queries.isEmpty())
+    }
+
+    @Test
     fun aDismissedPromptStaysHidden() {
         access.grantedState = false
         access.dismissPrompt()
@@ -264,7 +292,13 @@ internal class NextCalendarSlotRuleTest {
         val czechText = CalendarEventText(czechContext, GlanceTimeText(czechContext))
         source.events = listOf(event(begin = now + 2.minutes.inWholeMilliseconds))
 
-        val rule = NextCalendarSlotRule(source, access, czechText, NextCalendarSlotRule.Window.Imminent)
+        val rule = NextCalendarSlotRule(
+            source,
+            access,
+            czechText,
+            NextCalendarSlotRule.Window.Imminent,
+            preferences,
+        )
         val czechSlot = rule.slotAt(now) as GlanceSlot.CalendarEvent
 
         assertEquals("za 2 minuty", czechSlot.timeText)

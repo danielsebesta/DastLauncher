@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
@@ -43,6 +44,15 @@ internal class GlanceHeaderTest {
         compose.onNodeWithText("14:30").performClick()
 
         assertEquals(listOf<GlanceEvent>(GlanceEvent.ClockTapped), events)
+    }
+
+    @Test
+    fun longPressingTheClockOpensTheHomeMenuWithoutOpeningTheClock() {
+        show()
+
+        compose.onNodeWithText("14:30").performSemanticsAction(SemanticsActions.OnLongClick)
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.HeaderLongPressed), events)
     }
 
     @Test

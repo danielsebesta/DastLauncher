@@ -1,0 +1,146 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import android.content.Context
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** The glance / home menu sheet: rows by state, and switches that leave as glance events. */
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h640dp-xhdpi")
+internal class GlanceHomeMenuTest {
+    @get:Rule
+    val compose = createComposeRule()
+
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val events = mutableListOf<GlanceEvent>()
+    private var addWidget = 0
+    private var openSettings = 0
+    private var goFavourites = 0
+    private var moveResize = 0
+    private var dismissed = 0
+
+    private fun show(
+        state: GlanceHomeMenuState = GlanceHomeMenuState(
+            nextEvent = false,
+            batteryPercentage = false,
+            mediaControlsAvailable = false,
+            mediaControlsHidden = false,
+        ),
+        widgetPlaced: Boolean = false,
+    ) {
+        compose.setContent {
+            GlancePreviewTheme {
+                GlanceHomeMenuContent(
+                    state = state,
+                    onEvent = { events += it },
+                    host = GlanceHomeMenuHost(
+                        onAddWidget = { addWidget++ },
+                        onOpenSettings = { openSettings++ },
+                        onGoToFavourites = { goFavourites++ },
+                        onMoveResizeWidget = { moveResize++ },
+                        widgetPlaced = widgetPlaced,
+                    ),
+                    onDismiss = { dismissed++ },
+                )
+            }
+        }
+    }
+
+    @Test
+    fun theGlanceGroupShowsClockCalendarAddWidgetAndBattery() {
+        show()
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_clock_style)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_calendar)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_add_widget)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_battery_percentage)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_move_resize_widget)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_show_media)).assertDoesNotExist()
+    }
+
+    @Test
+    fun moveResizeShowsOnlyWhenAWidgetIsPlaced() {
+        show(widgetPlaced = true)
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_move_resize_widget)).assertIsDisplayed()
+    }
+
+    @Test
+    fun mediaSwitchShowsOnlyWhenASessionQualifies() {
+        show(
+            state = GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = true,
+                mediaControlsHidden = true,
+            ),
+        )
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_show_media)).assertIsDisplayed()
+    }
+
+    @Test
+    fun calendarAndBatterySwitchesWriteThroughGlanceEvents() {
+        show(
+            state = GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = false,
+                mediaControlsHidden = false,
+            ),
+        )
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_calendar)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_battery_percentage)).performClick()
+
+        assertEquals(
+            listOf(
+                GlanceEvent.NextEventChanged(true),
+                GlanceEvent.BatteryPercentageChanged(true),
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun quickActionsCallTheHomeHostAndDismiss() {
+        show(widgetPlaced = true)
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_add_widget)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_move_resize_widget)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_go_to_favourites)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_menu_settings)).performClick()
+
+        assertEquals(1, addWidget)
+        assertEquals(1, moveResize)
+        assertEquals(1, goFavourites)
+        assertEquals(1, openSettings)
+        assertEquals(4, dismissed)
+    }
+
+    @Test
+    fun mediaSwitchTogglesVisibility() {
+        show(
+            state = GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = true,
+                mediaControlsHidden = false,
+            ),
+        )
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_show_media)).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
+    }
+}

@@ -15,6 +15,7 @@ internal class NextCalendarSlotRule(
     private val access: CalendarAccess,
     private val text: CalendarEventText,
     private val window: Window,
+    private val preferences: GlancePreferences,
 ) : GlanceSlotRule {
     /** Which slice of the next 24 hours this rule answers for. */
     internal enum class Window {
@@ -26,7 +27,7 @@ internal class NextCalendarSlotRule(
     }
 
     override fun slotAt(nowMillis: Long): GlanceSlot? {
-        if (!access.granted) return null
+        if (!preferences.nextEvent || !access.granted) return null
         val imminentDeadline = nowMillis + IMMINENT_LEAD.inWholeMilliseconds
         val laterDeadline = nowMillis + WINDOW.inWholeMilliseconds
         val next = source.upcoming(nowMillis, laterDeadline)

@@ -6,7 +6,8 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -42,6 +43,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
  *
  * @param onEvent called for a tap on the clock, on the date and on the slot.
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GlanceHeader(
     state: GlanceUiState,
@@ -52,12 +54,22 @@ fun GlanceHeader(
         modifier = modifier.padding(vertical = Spacing.ExtraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
-        Clock(clock = state.clock, onClick = { onEvent(GlanceEvent.ClockTapped) })
-        Date(date = state.date, onClick = { onEvent(GlanceEvent.DateTapped) })
+        val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
+        Clock(
+            clock = state.clock,
+            onClick = { onEvent(GlanceEvent.ClockTapped) },
+            onLongClick = onLongPress,
+        )
+        Date(
+            date = state.date,
+            onClick = { onEvent(GlanceEvent.DateTapped) },
+            onLongClick = onLongPress,
+        )
         Slot(
             slot = state.slot,
             doNotDisturbOn = state.doNotDisturbOn,
             onClick = { onEvent(GlanceEvent.SlotTapped) },
+            onLongClick = onLongPress,
         )
         if (state.slot == null && state.doNotDisturbOn) DoNotDisturbMoonRow()
         if (state.mediaControlsAvailable) {
@@ -95,12 +107,24 @@ private fun MediaVisibilityToggle(hidden: Boolean, onClick: () -> Unit, modifier
  * wrap it. A time keeps its left-to-right digit order in a right-to-left layout, as formatted text already does.
  */
 @Composable
-private fun Clock(clock: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Clock(
+    clock: String,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val label = stringResource(R.string.glance_action_open_clock)
+    val menuLabel = stringResource(R.string.glance_action_open_menu)
     Text(
         text = clock,
         modifier = modifier
-            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .combinedClickable(
+                onClickLabel = label,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClickLabel = menuLabel,
+                onLongClick = onLongClick,
+            )
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
         style = DastTheme.onWallpaperColors.shadowed(glanceClockTextStyle()),
@@ -112,12 +136,24 @@ private fun Clock(clock: String, onClick: () -> Unit, modifier: Modifier = Modif
 
 /** The date: baseline type, one phrase, and a second line rather than a clipped one at a large font scale. */
 @Composable
-private fun Date(date: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun Date(
+    date: String,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val label = stringResource(R.string.glance_action_open_calendar)
+    val menuLabel = stringResource(R.string.glance_action_open_menu)
     Text(
         text = date,
         modifier = modifier
-            .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+            .combinedClickable(
+                onClickLabel = label,
+                role = Role.Button,
+                onClick = onClick,
+                onLongClickLabel = menuLabel,
+                onLongClick = onLongClick,
+            )
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
         style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.titleMedium),
         color = DastTheme.onWallpaperColors.onWallpaperVariant,
@@ -135,6 +171,7 @@ private fun Slot(
     slot: GlanceSlot?,
     doNotDisturbOn: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     ExpressiveMotion {
@@ -149,7 +186,14 @@ private fun Slot(
             },
             label = "glance slot",
         ) { current ->
-            if (current != null) SlotItem(slot = current, doNotDisturbOn = doNotDisturbOn, onClick = onClick)
+            if (current != null) {
+                SlotItem(
+                    slot = current,
+                    doNotDisturbOn = doNotDisturbOn,
+                    onClick = onClick,
+                    onLongClick = onLongClick,
+                )
+            }
         }
     }
 }
@@ -159,11 +203,19 @@ private fun SlotItem(
     slot: GlanceSlot,
     doNotDisturbOn: Boolean,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val menuLabel = stringResource(R.string.glance_action_open_menu)
     Row(
         modifier = modifier
-            .clickable(onClickLabel = slotActionLabel(slot), role = Role.Button, onClick = onClick)
+            .combinedClickable(
+                onClickLabel = slotActionLabel(slot),
+                role = Role.Button,
+                onClick = onClick,
+                onLongClickLabel = menuLabel,
+                onLongClick = onLongClick,
+            )
             .padding(horizontal = Spacing.Small, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -219,6 +271,7 @@ private fun slotText(slot: GlanceSlot): String = when (slot) {
         GlanceSlot.Battery.Kind.Charging -> stringResource(R.string.glance_slot_charging, slot.percent)
         GlanceSlot.Battery.Kind.Low -> stringResource(R.string.glance_slot_low_battery, slot.percent)
         GlanceSlot.Battery.Kind.Saver -> stringResource(R.string.glance_slot_battery_saver, slot.percent)
+        GlanceSlot.Battery.Kind.Percent -> stringResource(R.string.glance_slot_battery_percent, slot.percent)
     }
 }
 

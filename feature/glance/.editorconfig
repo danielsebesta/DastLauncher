@@ -1,0 +1,3 @@
+[*.{kt,kts}]
+# Extends the root allowlist with the home-menu host Local used by GlanceRoute inside HomeContent.
+compose_allowed_composition_locals = LocalOnWallpaperColors,LocalWallpaperHint,LocalReducedMotion,LocalReducedEffects,LocalSampleWallpaper,LocalPreviewDarkTheme,LocalAppIconLoader,LocalAppIconShape,LocalGlanceHomeMenuHost

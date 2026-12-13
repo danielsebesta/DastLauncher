@@ -1,10 +1,15 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import javax.inject.Singleton
 
 @Module
@@ -40,11 +45,20 @@ internal interface GlanceModule {
     @Singleton
     fun mediaVisibility(visibility: RepositoryGlanceMediaVisibility): GlanceMediaVisibility
 
+    @Binds
+    @Singleton
+    fun preferences(preferences: DataStoreGlancePreferences): GlancePreferences
+
+    @Binds
+    @Singleton
+    fun mutablePreferences(preferences: DataStoreGlancePreferences): MutableGlancePreferences
+
     companion object {
-        /** The header's settings until the settings screen can change them: the spec defaults. */
         @Provides
+        @IntoSet
         @Singleton
-        fun preferences(): GlancePreferences = DefaultGlancePreferences()
+        fun glancePreferencesResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(GLANCE_PREFERENCES_STORE, context.glancePreferencesStore)
 
         /**
          * The slot's priority order (glance spec 2.3): an imminent calendar event, the alarm, the battery, a later
@@ -55,14 +69,15 @@ internal interface GlanceModule {
             source: NextCalendarSource,
             access: CalendarAccess,
             text: CalendarEventText,
+            preferences: GlancePreferences,
             alarm: NextAlarmSlotRule,
             battery: BatterySlotRule,
             prompt: CalendarPromptSlotRule,
         ): List<GlanceSlotRule> = listOf(
-            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Imminent),
+            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Imminent, preferences),
             alarm,
             battery,
-            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Later),
+            NextCalendarSlotRule(source, access, text, NextCalendarSlotRule.Window.Later, preferences),
             prompt,
         )
     }

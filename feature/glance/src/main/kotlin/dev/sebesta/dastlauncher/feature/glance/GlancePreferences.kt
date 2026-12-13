@@ -4,9 +4,9 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 
 /**
  * The header's settings (glance spec section 4). The tap targets are what the header opens today; the switches
- * below drive the pure slot choice in `domain` ([dev.sebesta.dastlauncher.feature.glance.domain.chooseGlanceHeader]),
- * and the settings screen that writes any of them arrives with the settings milestone. [DefaultGlancePreferences]
- * holds the fresh-install defaults matching the spec.
+ * below drive the slot rules and the pure choice in `domain`. [MutableGlancePreferences] / DataStore persists
+ * next-event and battery mode from the glance home-menu sheet; [DefaultGlancePreferences] holds the fresh-install
+ * defaults matching the spec.
  */
 internal interface GlancePreferences {
     /** "Clock tap opens": the system Clock app at its alarms by default. */

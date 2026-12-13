@@ -8,11 +8,29 @@
   <string name="glance_action_allow_calendar">Povolit přístup ke kalendáři</string>
   <string name="glance_action_hide_media">Skrýt ovládání médií</string>
   <string name="glance_action_show_media">Zobrazit ovládání médií</string>
+  <string name="glance_action_open_menu">Otevřít nabídku plochy</string>
+
+  <string name="glance_menu_title">Nabídka plochy</string>
+  <string name="glance_menu_clock_style">Styl hodin</string>
+  <string name="glance_menu_clock_style_default">Výchozí</string>
+  <string name="glance_menu_clock_style_done">Hotovo</string>
+  <string name="glance_menu_clock_style_cancel">Zrušit</string>
+  <string name="glance_menu_calendar">Kalendář</string>
+  <string name="glance_menu_calendar_summary">Zobrazit další událost v záhlaví</string>
+  <string name="glance_menu_add_widget">Přidat vlastní widget</string>
+  <string name="glance_menu_move_resize_widget">Přesunout / změnit velikost widgetu</string>
+  <string name="glance_menu_show_media">Zobrazit přehrávač médií</string>
+  <string name="glance_menu_battery_percentage">Zobrazit procenta baterie</string>
+  <string name="glance_menu_battery_percentage_summary">Vždy zobrazit baterii v záhlaví</string>
+  <string name="glance_menu_go_to_favourites">Přejít na oblíbené</string>
+  <string name="glance_menu_go_to_favourites_summary">Dlouhým stiskem oblíbené je přeskládáte</string>
+  <string name="glance_menu_settings">Nastavení DastLauncher</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
   <string name="glance_slot_charging">Nabíjí se · %1$d%%</string>
   <string name="glance_slot_low_battery">Slabá baterie · %1$d%%</string>
   <string name="glance_slot_battery_saver">Spořič baterie · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Baterie · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Zobrazit další událost</string>
   <string name="glance_do_not_disturb_on">Režim Nerušit je zapnutý</string>

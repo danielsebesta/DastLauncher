@@ -25,4 +25,16 @@ data class GlanceUiState(
     val calendarPermissionToAsk: Boolean = false,
     val mediaControlsAvailable: Boolean = false,
     val mediaControlsHidden: Boolean = false,
-)
+    /** True while the glance / home menu sheet opened by a header long-press is showing. */
+    val menuOpen: Boolean = false,
+    val nextEvent: Boolean = false,
+    val batteryPercentage: Boolean = false,
+) {
+    val menu: GlanceHomeMenuState
+        get() = GlanceHomeMenuState(
+            nextEvent = nextEvent,
+            batteryPercentage = batteryPercentage,
+            mediaControlsAvailable = mediaControlsAvailable,
+            mediaControlsHidden = mediaControlsHidden,
+        )
+}

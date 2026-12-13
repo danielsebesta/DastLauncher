@@ -4,6 +4,8 @@ import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,6 +37,7 @@ internal class GlanceViewModelTest {
     private val calendarAccess = FakeCalendarAccess()
     private val doNotDisturb = FakeDoNotDisturbSource()
     private val mediaVisibility = FakeGlanceMediaVisibility()
+    private val preferences = FakeMutableGlancePreferences()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -42,7 +45,8 @@ internal class GlanceViewModelTest {
         TimeZone.setDefault(zoneAtStart)
     }
 
-    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb, mediaVisibility)
+    private fun viewModel() =
+        GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb, mediaVisibility, preferences)
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
@@ -222,6 +226,29 @@ internal class GlanceViewModelTest {
         viewModel().onEvent(GlanceEvent.ClockTapped)
 
         assertEquals(listOf(FakeGlanceLauncher.CLOCK), launcher.opened)
+    }
+
+    @Test
+    fun aHeaderLongPressOpensAndDismissesTheMenu() {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.HeaderLongPressed)
+        assertTrue(viewModel.uiState.value.menuOpen)
+
+        viewModel.onEvent(GlanceEvent.MenuDismissed)
+        assertFalse(viewModel.uiState.value.menuOpen)
+    }
+
+    @Test
+    fun menuSwitchesWriteThroughPreferences() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.NextEventChanged(true))
+        viewModel.onEvent(GlanceEvent.BatteryPercentageChanged(true))
+
+        assertTrue(preferences.nextEvent)
+        assertTrue(viewModel.uiState.value.batteryPercentage)
+        assertEquals(BatteryMode.Always, preferences.batteryMode)
     }
 
     @Test

@@ -1,7 +1,44 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/** In-memory glance preferences for view-model and slot-rule tests. */
+internal class FakeMutableGlancePreferences(
+    nextEvent: Boolean = false,
+    batteryMode: BatteryMode = BatteryMode.Smart,
+) : MutableGlancePreferences {
+    private val state = MutableStateFlow(
+        DefaultGlancePreferences(nextEvent = nextEvent, batteryMode = batteryMode),
+    )
+
+    override val changes: StateFlow<GlancePreferences> = state.asStateFlow()
+
+    override val clockTapTarget: GlanceTapTarget get() = state.value.clockTapTarget
+
+    override val dateTapTarget: GlanceTapTarget get() = state.value.dateTapTarget
+
+    override val nextEvent: Boolean get() = state.value.nextEvent
+
+    override val nextAlarm: Boolean get() = state.value.nextAlarm
+
+    override val batteryMode: BatteryMode get() = state.value.batteryMode
+
+    override val showRunningTimer: Boolean get() = state.value.showRunningTimer
+
+    override val weather: Boolean get() = state.value.weather
+
+    override suspend fun setNextEvent(on: Boolean) {
+        state.value = state.value.copy(nextEvent = on)
+    }
+
+    override suspend fun setBatteryPercentage(on: Boolean) {
+        state.value = state.value.copy(batteryMode = if (on) BatteryMode.Always else BatteryMode.Smart)
+    }
+}
 
 /** The media card's visibility as the test sets it; [calls] records each hide and show. */
 internal class FakeGlanceMediaVisibility(shown: Boolean = false) : GlanceMediaVisibility {

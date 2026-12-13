@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.glance
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -19,6 +20,7 @@ internal class GlanceSlotsTest {
     private val clock = FakeGlanceClock(GlanceTimeText(context))
     private val alarm = FakeNextAlarmSource()
     private val battery = FakeBatterySource()
+    private val preferences = FakeMutableGlancePreferences()
 
     private val now = Calendar.getInstance().apply {
         clear()
@@ -26,7 +28,7 @@ internal class GlanceSlotsTest {
     }.timeInMillis
 
     private fun slots(): GlanceSlots = DeviceGlanceSlots(
-        listOf(NextAlarmSlotRule(clock, alarm), BatterySlotRule(battery)),
+        listOf(NextAlarmSlotRule(clock, alarm), BatterySlotRule(battery, preferences)),
     )
 
     private val fourHoursAway get() = now + 4.hours.inWholeMilliseconds
@@ -78,6 +80,17 @@ internal class GlanceSlotsTest {
         battery.snapshot = BatterySnapshot(percent = 80, isCharging = false, isPowerSave = false)
 
         assertNull(slots().slotAt(now))
+    }
+
+    @Test
+    fun alwaysModeShowsACalmPercentWhenNothingElseApplies() {
+        val always = FakeMutableGlancePreferences(batteryMode = BatteryMode.Always)
+        battery.snapshot = BatterySnapshot(percent = 80, isCharging = false, isPowerSave = false)
+
+        assertEquals(
+            GlanceSlot.Battery(percent = 80, kind = GlanceSlot.Battery.Kind.Percent),
+            DeviceGlanceSlots(listOf(BatterySlotRule(battery, always))).slotAt(now),
+        )
     }
 
     @Test

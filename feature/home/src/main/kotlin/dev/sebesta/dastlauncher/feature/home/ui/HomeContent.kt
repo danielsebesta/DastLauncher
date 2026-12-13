@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -19,8 +20,11 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
+import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import kotlinx.coroutines.flow.drop
 
@@ -43,27 +47,7 @@ internal fun HomeContent(
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
-    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
-        state.mediaCard != null || setupCards != null
-    val hasWidget = widget != null
-    val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
-        (state.privateSpace?.let { 1 + it.entries.size } ?: 0)
-    val itemIndexes = remember(
-        hasLeadingCard,
-        hasWidget,
-        state.favouriteItems.size,
-        state.suggestedApps.size,
-        state.sections,
-        trailingBeforeSettings,
-    ) {
-        entryItemIndexes(
-            leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
-            state.favouriteItems.size,
-            state.sections,
-            suggestionCount = state.suggestedApps.size,
-            trailingItemsBeforeSettings = trailingBeforeSettings,
-        )
-    }
+    val itemIndexes = rememberHomeItemIndexes(state, widget != null, setupCards != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     val scrim = rememberListScrim(column.listOpen, reducedMotion)
     var headerHeight by remember { mutableIntStateOf(0) }
@@ -82,29 +66,98 @@ internal fun HomeContent(
             // and the app list. Set once, high in the hierarchy, as the interoperability guide asks.
             .semantics { testTagsAsResourceId = true },
     ) {
-        val metrics = rememberHomeMetrics(
-            width = constraints.maxWidth.toFloat(),
-            height = constraints.maxHeight.toFloat(),
-            entryCount = entries.size,
-            preferences = state.preferences,
+        HomeReadySurface(
+            state = state,
+            entries = entries,
+            column = column,
+            scrim = scrim,
             headerHeight = headerHeight,
+            onHeaderHeight = { headerHeight = it },
+            onEvent = onEvent,
+            currentOnEvent = currentOnEvent,
+            reducedMotion = reducedMotion,
+            header = header,
+            widget = widget,
+            setupCards = setupCards,
         )
-        val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion) { currentOnEvent(it) }
-        // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
-        // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
-            WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
-                HomeSurface(
-                    scene = HomeScene(state, metrics, entries, gestures, column, scrim),
-                    header = header,
-                    widget = widget,
-                    setupCards = setupCards,
-                    onHeaderHeight = { headerHeight = it },
-                    onEvent = onEvent,
-                )
-            }
+    }
+}
+
+@Composable
+private fun BoxWithConstraintsScope.HomeReadySurface(
+    state: HomeUiState.Ready,
+    entries: List<RailEntry>,
+    column: HomeColumnState,
+    scrim: ListScrim,
+    headerHeight: Int,
+    onHeaderHeight: (Int) -> Unit,
+    onEvent: (HomeEvent) -> Unit,
+    currentOnEvent: (HomeEvent) -> Unit,
+    reducedMotion: Boolean,
+    header: @Composable () -> Unit,
+    widget: (@Composable (WidgetSlotState) -> Unit)?,
+    setupCards: (@Composable () -> Unit)?,
+) {
+    val metrics = rememberHomeMetrics(
+        width = constraints.maxWidth.toFloat(),
+        height = constraints.maxHeight.toFloat(),
+        entryCount = entries.size,
+        preferences = state.preferences,
+        headerHeight = headerHeight,
+    )
+    val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion) { currentOnEvent(it) }
+    val menuHost = GlanceHomeMenuHost(
+        onAddWidget = { currentOnEvent(HomeEvent.AddWidgetRequested) },
+        onOpenSettings = { currentOnEvent(HomeEvent.OpenSettingsRequested) },
+        onGoToFavourites = { column.returnToRest() },
+        onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
+        widgetPlaced = gestures.widgetSlot.bounds != null,
+    )
+    // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
+    // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
+    CompositionLocalProvider(
+        LocalLayoutDirection provides LayoutDirection.Ltr,
+        LocalGlanceHomeMenuHost provides menuHost,
+    ) {
+        // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
+        WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
+            HomeSurface(
+                scene = HomeScene(state, metrics, entries, gestures, column, scrim),
+                header = header,
+                widget = widget,
+                setupCards = setupCards,
+                onHeaderHeight = onHeaderHeight,
+                onEvent = onEvent,
+            )
         }
+    }
+}
+
+@Composable
+private fun rememberHomeItemIndexes(
+    state: HomeUiState.Ready,
+    hasWidget: Boolean,
+    hasSetupCards: Boolean,
+): List<Int> {
+    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
+        state.mediaCard != null || hasSetupCards
+    val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
+        (state.privateSpace?.let { 1 + it.entries.size } ?: 0)
+    return remember(
+        hasLeadingCard,
+        hasWidget,
+        state.favouriteItems.size,
+        state.suggestedApps.size,
+        state.sections,
+        trailingBeforeSettings,
+    ) {
+        entryItemIndexes(
+            leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
+            state.favouriteItems.size,
+            state.sections,
+            suggestionCount = state.suggestedApps.size,
+            trailingItemsBeforeSettings = trailingBeforeSettings,
+        )
     }
 }
 

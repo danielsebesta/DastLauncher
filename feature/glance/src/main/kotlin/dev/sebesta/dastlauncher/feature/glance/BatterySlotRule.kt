@@ -1,23 +1,34 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import javax.inject.Inject
 
 /**
- * The battery, on its Smart default: charging, low, or saving power. A healthy battery at rest says nothing, so the
- * line collapses instead of reporting a number the user never asked for (spec 2.3, item 3).
+ * Battery in the adaptive slot (glance spec 2.3 item 3): Smart shows charging, low, or saver; Always also shows a
+ * calm percent when nothing else applies; Off hides the battery entirely.
  */
 internal class BatterySlotRule @Inject constructor(
     private val battery: BatterySource,
+    private val preferences: GlancePreferences,
 ) : GlanceSlotRule {
     override fun slotAt(nowMillis: Long): GlanceSlot? {
+        val mode = preferences.batteryMode
+        if (mode == BatteryMode.Off) return null
         val snapshot = battery.snapshot() ?: return null
-        val kind = when {
+        val alertKind = when {
             snapshot.isCharging -> GlanceSlot.Battery.Kind.Charging
             snapshot.percent <= LOW_PERCENT -> GlanceSlot.Battery.Kind.Low
             snapshot.isPowerSave -> GlanceSlot.Battery.Kind.Saver
-            else -> return null
+            else -> null
         }
-        return GlanceSlot.Battery(percent = snapshot.percent, kind = kind)
+        return when {
+            alertKind != null -> GlanceSlot.Battery(percent = snapshot.percent, kind = alertKind)
+
+            mode == BatteryMode.Always ->
+                GlanceSlot.Battery(percent = snapshot.percent, kind = GlanceSlot.Battery.Kind.Percent)
+
+            else -> null
+        }
     }
 
     private companion object {

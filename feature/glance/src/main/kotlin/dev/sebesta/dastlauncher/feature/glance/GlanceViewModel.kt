@@ -3,9 +3,11 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -25,12 +27,15 @@ class GlanceViewModel @Inject internal constructor(
     private val calendarAccess: CalendarAccess,
     private val doNotDisturb: DoNotDisturbSource,
     private val mediaVisibility: GlanceMediaVisibility,
+    private val preferences: MutableGlancePreferences,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
     @Volatile private var mediaCardShown = false
 
     @Volatile private var mediaHiddenByHeader = false
+
+    private var menuOpen = false
 
     private val mutableState = MutableStateFlow(read())
 
@@ -54,6 +59,9 @@ class GlanceViewModel @Inject internal constructor(
                 mutableState.value = read()
             }
         }
+        viewModelScope.launch {
+            preferences.changes.collect { mutableState.value = read() }
+        }
     }
 
     fun onEvent(event: GlanceEvent) {
@@ -65,6 +73,25 @@ class GlanceViewModel @Inject internal constructor(
             GlanceEvent.SlotTapped -> openSlot()
 
             GlanceEvent.MediaVisibilityToggled -> toggleMediaCard()
+
+            GlanceEvent.HeaderLongPressed -> {
+                menuOpen = true
+                mutableState.value = read()
+            }
+
+            GlanceEvent.MenuDismissed -> {
+                menuOpen = false
+                mutableState.value = read()
+            }
+
+            is GlanceEvent.NextEventChanged -> viewModelScope.launch {
+                preferences.setNextEvent(event.enabled)
+                if (!event.enabled) calendarAccess.dismissPrompt()
+            }
+
+            is GlanceEvent.BatteryPercentageChanged -> viewModelScope.launch {
+                preferences.setBatteryPercentage(event.enabled)
+            }
 
             is GlanceEvent.CalendarPermissionAnswered -> answerCalendarPermission(event.granted)
 
@@ -91,7 +118,7 @@ class GlanceViewModel @Inject internal constructor(
     private fun openSlot() {
         val slot = mutableState.value.slot ?: return
         if (slot == GlanceSlot.CalendarPrompt) {
-            mutableState.value = mutableState.value.copy(calendarPermissionToAsk = true)
+            mutableState.update { it.copy(calendarPermissionToAsk = true) }
         } else {
             launcher.openSlot(slot)
         }
@@ -112,6 +139,9 @@ class GlanceViewModel @Inject internal constructor(
             doNotDisturbOn = doNotDisturbOn,
             mediaControlsAvailable = mediaCardShown || mediaHiddenByHeader,
             mediaControlsHidden = mediaHiddenByHeader && !mediaCardShown,
+            menuOpen = menuOpen,
+            nextEvent = preferences.nextEvent,
+            batteryPercentage = preferences.batteryMode == BatteryMode.Always,
         )
     }
 }

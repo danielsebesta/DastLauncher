@@ -1,0 +1,90 @@
+package dev.sebesta.dastlauncher.feature.glance
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+import javax.inject.Singleton
+
+internal const val GLANCE_PREFERENCES_STORE = "glance_preferences"
+
+internal val Context.glancePreferencesStore: DataStore<Preferences> by preferencesDataStore(
+    name = GLANCE_PREFERENCES_STORE,
+)
+
+/**
+ * Persisted glance header switches (glance spec §4). Reads stay synchronous for slot rules; writes go through
+ * DataStore and refresh the in-memory snapshot.
+ */
+@Singleton
+internal class DataStoreGlancePreferences internal constructor(
+    private val store: DataStore<Preferences>,
+) : MutableGlancePreferences {
+    @Inject
+    constructor(@ApplicationContext context: Context) : this(context.glancePreferencesStore)
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val snapshot = MutableStateFlow(DefaultGlancePreferences())
+
+    override val changes: StateFlow<GlancePreferences> = snapshot.asStateFlow()
+
+    init {
+        scope.launch {
+            store.data.map(::decode).collect { snapshot.value = it }
+        }
+    }
+
+    override val clockTapTarget: GlanceTapTarget get() = snapshot.value.clockTapTarget
+
+    override val dateTapTarget: GlanceTapTarget get() = snapshot.value.dateTapTarget
+
+    override val nextEvent: Boolean get() = snapshot.value.nextEvent
+
+    override val nextAlarm: Boolean get() = snapshot.value.nextAlarm
+
+    override val batteryMode: BatteryMode get() = snapshot.value.batteryMode
+
+    override val showRunningTimer: Boolean get() = snapshot.value.showRunningTimer
+
+    override val weather: Boolean get() = snapshot.value.weather
+
+    override suspend fun setNextEvent(on: Boolean) {
+        store.edit { preferences -> preferences[NEXT_EVENT] = on }
+    }
+
+    /**
+     * Niagara's "Show battery percentage": on forces [BatteryMode.Always], off restores the adaptive
+     * [BatteryMode.Smart] default from the glance spec.
+     */
+    override suspend fun setBatteryPercentage(on: Boolean) {
+        store.edit { preferences ->
+            preferences[BATTERY_MODE] = if (on) BatteryMode.Always.name else BatteryMode.Smart.name
+        }
+    }
+
+    private companion object {
+        val NEXT_EVENT = booleanPreferencesKey("next_event")
+        val BATTERY_MODE = stringPreferencesKey("battery_mode")
+
+        fun decode(preferences: Preferences): DefaultGlancePreferences = DefaultGlancePreferences(
+            nextEvent = preferences[NEXT_EVENT] ?: false,
+            batteryMode = preferences[BATTERY_MODE]?.let { name ->
+                BatteryMode.entries.firstOrNull { it.name == name }
+            } ?: BatteryMode.Smart,
+        )
+    }
+}

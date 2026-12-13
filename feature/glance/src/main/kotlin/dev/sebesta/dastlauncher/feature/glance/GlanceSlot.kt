@@ -38,10 +38,10 @@ sealed interface GlanceSlot {
     @Immutable
     data class Alarm(val time: String) : GlanceSlot
 
-    /** The battery, shown while it asks for attention or while the device charges. */
+    /** The battery, shown while it asks for attention, while charging, or always when mode is Always. */
     @Immutable
     data class Battery(val percent: Int, val kind: Kind) : GlanceSlot {
-        /** Which of the three battery messages the slot shows. */
-        enum class Kind { Charging, Low, Saver }
+        /** Which battery message the slot shows. [Percent] is the calm Always-mode reading. */
+        enum class Kind { Charging, Low, Saver, Percent }
     }
 }

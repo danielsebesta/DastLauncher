@@ -8,11 +8,29 @@
   <string name="glance_action_allow_calendar">Allow calendar access</string>
   <string name="glance_action_hide_media">Hide media controls</string>
   <string name="glance_action_show_media">Show media controls</string>
+  <string name="glance_action_open_menu">Open home menu</string>
+
+  <string name="glance_menu_title">Home menu</string>
+  <string name="glance_menu_clock_style">Clock style</string>
+  <string name="glance_menu_clock_style_default">Default</string>
+  <string name="glance_menu_clock_style_done">Done</string>
+  <string name="glance_menu_clock_style_cancel">Cancel</string>
+  <string name="glance_menu_calendar">Calendar</string>
+  <string name="glance_menu_calendar_summary">Show the next event in the header</string>
+  <string name="glance_menu_add_widget">Add custom widget</string>
+  <string name="glance_menu_move_resize_widget">Move / resize widget</string>
+  <string name="glance_menu_show_media">Show media player</string>
+  <string name="glance_menu_battery_percentage">Show battery percentage</string>
+  <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
+  <string name="glance_menu_go_to_favourites">Go to favourites</string>
+  <string name="glance_menu_go_to_favourites_summary">Long-press a favourite to reorder</string>
+  <string name="glance_menu_settings">DastLauncher settings</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>
   <string name="glance_slot_charging">Charging · %1$d%%</string>
   <string name="glance_slot_low_battery">Low battery · %1$d%%</string>
   <string name="glance_slot_battery_saver">Battery saver · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Battery · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Show next event</string>
   <string name="glance_do_not_disturb_on">Do Not Disturb on</string>

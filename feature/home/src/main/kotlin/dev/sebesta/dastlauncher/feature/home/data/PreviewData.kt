@@ -9,7 +9,11 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 
-/** Sample apps for previews and tests. Czech letters are included so the rail's widest case can be seen. */
+/**
+ * Sample apps for previews and tests. Czech letters are included so the rail's widest case can be seen, and Arabic
+ * and mixed-direction labels so the right-to-left variants render real right-to-left text. The Arabic label files
+ * under the Latin letter its transliteration gives, as the app index does for a script the list does not carry.
+ */
 internal object PreviewData {
     const val PERSONAL_SERIAL = 0L
     const val WORK_SERIAL = 10L
@@ -17,8 +21,8 @@ internal object PreviewData {
 
     private val sectionLabels = linkedMapOf(
         "A" to listOf("Alarm", "Aplikace"),
-        "B" to listOf("Banka", "Browser"),
-        "C" to listOf("Calendar", "Camera", "Clock"),
+        "B" to listOf("Banka", "بريد", "Browser"),
+        "C" to listOf("Calculator حاسبة 2", "Calendar", "Camera", "Clock"),
         "Č" to listOf("Čtečka"),
         "Ch" to listOf("Chat"),
         "D" to listOf("Docs", "Drive"),

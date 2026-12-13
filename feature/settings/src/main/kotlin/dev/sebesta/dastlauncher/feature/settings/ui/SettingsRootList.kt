@@ -28,6 +28,7 @@ internal fun SettingsRootList(
                 onClick = { page?.let { onEvent(SettingsEvent.PageOpened(it)) } },
                 summary = if (page == null) comingSoon else null,
                 enabled = page != null && !state.isLoading,
+                showChevron = page != null,
             )
         }
     }

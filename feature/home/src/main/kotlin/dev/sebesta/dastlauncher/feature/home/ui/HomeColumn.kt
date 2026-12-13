@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
@@ -174,6 +175,19 @@ private fun LazyListScope.suggestionItems(
     mask: ColumnMask,
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
+    if (suggestions.isNotEmpty()) {
+        // A quiet caption sets the suggested rows apart from the favourites above them (maintainer polish).
+        item(key = "suggestions-heading") {
+            Text(
+                text = stringResource(R.string.home_suggestions_heading),
+                modifier = Modifier
+                    .graphicsLayer { this.alpha = alpha() }
+                    .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
+                style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
+                color = DastTheme.onWallpaperColors.onWallpaperVariant,
+            )
+        }
+    }
     items(suggestions, key = { "suggestion:${rowId(it.id)}" }) { app ->
         AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
     }

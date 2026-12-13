@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -49,8 +50,10 @@ fun SectionHeader(
             Backdrop.Wallpaper -> Text(
                 text = text,
                 modifier = Modifier.onWallpaperScrim().padding(horizontal = Spacing.ExtraSmall),
-                style = MaterialTheme.typography.labelLarge,
-                color = DastTheme.onWallpaperColors.onWallpaperVariant,
+                // Full-strength semibold on the wallpaper (maintainer polish): the variant tone read too faint
+                // while scanning the list fast. Surface headers below already take the primary role.
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                color = DastTheme.onWallpaperColors.onWallpaper,
             )
 
             Backdrop.Surface -> Text(

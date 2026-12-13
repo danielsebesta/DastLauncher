@@ -213,8 +213,9 @@ internal fun rememberHomeColumnState(
 
 /**
  * The first item of each rail entry, for a column that starts with [leadingItems] cards, then [favouriteCount]
- * favourites and [suggestionCount] suggestions at their end (spec rules 4 and 13, parity H5). The home entry is the
- * start of the column; Settings is always last after [trailingItemsBeforeSettings] profile rows (rule 18).
+ * favourites and [suggestionCount] suggestions at their end, under a caption item when any suggestion shows
+ * (spec rules 4 and 13, parity H5). The home entry is the start of the column; Settings is always last after
+ * [trailingItemsBeforeSettings] profile rows (rule 18).
  */
 internal fun entryItemIndexes(
     leadingItems: Int,
@@ -223,7 +224,8 @@ internal fun entryItemIndexes(
     suggestionCount: Int = 0,
     trailingItemsBeforeSettings: Int = 0,
 ): List<Int> {
-    val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionCount + 1
+    val suggestionsHeading = if (suggestionCount > 0) 1 else 0
+    val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionsHeading + suggestionCount + 1
     var next = firstSection
     val sectionIndexes = sections.map { section -> next.also { next += 1 + section.entries.size } }
     next += trailingItemsBeforeSettings

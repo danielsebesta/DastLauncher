@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -25,7 +26,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the ready screen of a first run in light, dark, 200 % font scale and right to left.
+ * Records the ready screen of a first run in light, dark, 200 % font scale and right to left, in dark at 200 %
+ * font scale and in a seeded colour scheme.
  *
  * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -47,7 +49,9 @@ internal class ReadyScreenshotTest(private val variant: ScreenshotVariant) {
             ) {
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    colorSource = ColorSource.Seed(
+                        variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
@@ -73,6 +77,8 @@ internal class ReadyScreenshotTest(private val variant: ScreenshotVariant) {
             ScreenshotVariant.Dark,
             ScreenshotVariant.FontScale200,
             ScreenshotVariant.Rtl,
+            ScreenshotVariant.DarkFontScale200,
+            ScreenshotVariant.SeedColour,
         ).map { arrayOf(it) }
     }
 }

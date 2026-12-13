@@ -1,0 +1,186 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import android.net.Uri
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.sebesta.dastlauncher.data.backup.BackupCodec
+import dev.sebesta.dastlauncher.data.backup.BackupRead
+import dev.sebesta.dastlauncher.data.backup.BackupReady
+import dev.sebesta.dastlauncher.data.backup.BackupRefused
+import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.ImportOutcome
+import dev.sebesta.dastlauncher.data.backup.ImportPlan
+import dev.sebesta.dastlauncher.data.backup.ImportRefused
+import dev.sebesta.dastlauncher.data.backup.ImportSummary
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+
+/**
+ * The backup page's state machine: write one file, read one file, ask before replacing, replace only when asked
+ * (settings spec rules 43 and 51-59).
+ *
+ * Nothing is written to storage until "Replace" on the confirmation, and nothing is applied when the user cancels a
+ * picker, clears every section or closes a dialog. The pickers themselves are the host's: this holds the answers.
+ *
+ * @param today the date an export writes and names its file after, injectable so a test names one day (rule 43).
+ */
+internal class BackupViewModel(
+    private val exportRequests: ExportRequestSource,
+    private val importRequests: ImportRequestSource,
+    private val applier: BackupApplier,
+    private val documents: BackupDocuments,
+    private val installOrigin: InstallOriginSource,
+    private val today: () -> LocalDate = { LocalDate.now() },
+) : ViewModel() {
+    private val machine = MutableStateFlow(BackupUiState())
+
+    val uiState: StateFlow<BackupUiState> = machine.asStateFlow()
+
+    private var exportDate: LocalDate? = null
+    private var ready: BackupReady? = null
+    private var plan: ImportPlan? = null
+    private var selected: Set<BackupSection> = BackupSection.entries.toSet()
+
+    /** The name the save picker offers; the file the export then writes carries the same date (rule 43). */
+    fun suggestedFileName(): String {
+        val writtenOn = today()
+        exportDate = writtenOn
+        return "${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION"
+    }
+
+    fun onEvent(event: BackupEvent) {
+        when (event) {
+            // The host opens a system picker; the page changes nothing until it answers.
+            BackupEvent.ExportRequested, BackupEvent.ImportRequested -> Unit
+
+            // The host opens the picker again, and the refusal it replaces is gone with it (rules 52 and 53).
+            BackupEvent.ChooseAnotherFileRequested -> machine.update { it.copy(step = BackupStep.Idle) }
+
+            // A cancelled picker writes nothing and says nothing (rule 43, section 3).
+            BackupEvent.ExportCancelled -> machine.update { it.copy(step = BackupStep.Idle) }
+
+            BackupEvent.ImportCancelled -> forget()
+
+            is BackupEvent.ExportTargetChosen -> export(event.uri)
+
+            is BackupEvent.ImportSourceChosen -> read(event.uri)
+
+            is BackupEvent.SectionToggled -> toggle(event.section)
+
+            BackupEvent.RestoreConfirmed -> restore()
+
+            BackupEvent.RestoreCancelled, BackupEvent.Dismissed -> forget()
+
+            BackupEvent.NoticeShown -> machine.update { it.copy(notice = null) }
+
+            BackupEvent.PickerMissing -> machine.update {
+                it.copy(step = BackupStep.Idle, notice = BackupNotice.PickerMissing)
+            }
+        }
+    }
+
+    private fun export(uri: Uri) {
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Exporting, notice = null) }
+            val writtenOn = exportDate ?: today()
+            val written = guarded {
+                val document = BackupCodec.export(exportRequests.exportRequest(writtenOn))
+                documents.write(uri, BackupCodec.serialise(document).encodeToByteArray())
+            }
+            val notice = if (written.isSuccess) {
+                // A provider's own path segment is an opaque document id, so the notice names the offered file.
+                BackupNotice.Exported("${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION")
+            } else {
+                BackupNotice.ExportFailed
+            }
+            machine.update { it.copy(step = BackupStep.Idle, notice = notice) }
+        }
+    }
+
+    private fun read(uri: Uri) {
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Reading, notice = null) }
+            machine.update { it.copy(step = stepFor(uri)) }
+        }
+    }
+
+    private suspend fun stepFor(uri: Uri): BackupStep {
+        // The install-ID check of rules 66-68 runs before any store opens; the file waits until it is this install's.
+        val origin = guarded { installOrigin.origin() }
+            .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
+        if (origin.discardsStoredData) return BackupStep.Refused(BackupRefusal.OTHER_INSTALL)
+        val bytes = guarded { documents.read(uri) }
+            .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
+        return when (val read = BackupCodec.parse(bytes)) {
+            is BackupRefused -> BackupStep.Refused(BackupRefusal.of(read.reason))
+            is BackupReady -> plan(read, selected)
+        }
+    }
+
+    private suspend fun plan(ready: BackupReady, sections: Set<BackupSection>): BackupStep {
+        val outcome = guarded { BackupCodec.planImport(importRequests.importRequest(ready, sections)) }
+            .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
+        return when (outcome) {
+            is ImportRefused -> BackupStep.Refused(BackupRefusal.of(outcome.reason))
+            is ImportSummary -> confirm(ready, outcome.plan, sections)
+        }
+    }
+
+    private fun confirm(ready: BackupReady, plan: ImportPlan, sections: Set<BackupSection>): BackupStep {
+        this.ready = ready
+        this.plan = plan
+        selected = sections
+        return BackupStep.Confirm(restoreSummary(ready.document, plan, sections))
+    }
+
+    private fun toggle(section: BackupSection) {
+        val ready = ready ?: return
+        val updated = if (section in selected) selected - section else selected + section
+        // A restore with nothing ticked writes nothing, so the last box does not clear (rule 56).
+        if (updated.isEmpty()) return
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Reading) }
+            machine.update { it.copy(step = plan(ready, updated)) }
+        }
+    }
+
+    private fun restore() {
+        val plan = plan ?: return
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Applying) }
+            val outcome = guarded { applier.apply(plan) }
+            val step = if (outcome.isSuccess) {
+                BackupStep.Done(restoreReport(plan))
+            } else {
+                BackupStep.Refused(BackupRefusal.RESTORE_FAILED)
+            }
+            machine.update { it.copy(step = step) }
+        }
+    }
+
+    /** Back to the two rows, with nothing remembered: the next import reads and plans from its own file. */
+    private fun forget() {
+        ready = null
+        plan = null
+        selected = BackupSection.entries.toSet()
+        machine.update { it.copy(step = BackupStep.Idle) }
+    }
+
+    /** Runs [block], turning a provider's or a store's failure into what the page reports; a cancel still cancels. */
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun <T> guarded(block: suspend () -> T): Result<T> =
+        try {
+            Result.success(block())
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            Result.failure(failure)
+        }
+}
+
+private const val FILE_EXTENSION: String = ".json"

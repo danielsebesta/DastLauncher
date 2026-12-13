@@ -149,5 +149,80 @@
   <string name="settings_gesture_lock_disclosure_not_now">Not now</string>
   <string name="settings_gestures_reset">Reset gestures to defaults</string>
   <string name="settings_gestures_reset_summary">Every binding back to what it was first set to. The lock service is left alone</string>
+  <string name="backup_note">The file is not encrypted. Anyone who has it can read it.</string>
+  <string name="backup_export_title">Export to a file</string>
+  <string name="backup_export_summary">Settings, favourites, folders, hidden apps, icon choices and widgets</string>
+  <string name="backup_import_title">Import from a file</string>
+  <string name="backup_import_summary">Replaces the sections you tick; nothing is merged</string>
+  <string name="backup_exported">Backup written to %1$s</string>
+  <string name="backup_export_failed">The backup could not be written</string>
+  <string name="backup_picker_missing">This phone has no file picker</string>
+  <string name="backup_progress_exporting">Writing the file</string>
+  <string name="backup_progress_reading">Reading the file</string>
+  <string name="backup_progress_applying">Restoring</string>
+  <string name="backup_refusal_title">Nothing was changed</string>
+  <string name="backup_refusal_choose_another">Choose another file</string>
+  <string name="backup_refusal_close">Close</string>
+  <string name="backup_error_invalid_file">The file is invalid.</string>
+  <string name="backup_error_wrong_format">The file is not a DastLauncher backup.</string>
+  <string name="backup_error_too_large">The file is larger than 5 MB.</string>
+  <string name="backup_error_app_list_not_loaded">Your app list has not loaded yet. Try again in a moment.</string>
+  <string name="backup_error_other_install">The data in this phone came from another install. Restart DastLauncher so it can be cleared, then import the file again.</string>
+  <string name="backup_error_read_failed">The file could not be read.</string>
+  <string name="backup_error_write_failed">The file could not be written.</string>
+  <string name="backup_error_restore_failed">The restore failed. Nothing was changed.</string>
+  <string name="backup_confirm_title">Replace what this file carries?</string>
+  <string name="backup_confirm_written">Written %1$s by DastLauncher %2$s</string>
+  <string name="backup_confirm_theme">Theme: %1$s</string>
+  <string name="backup_confirm_dim">Wallpaper dim: %1$d%%</string>
+  <string name="backup_confirm_sections">Sections</string>
+  <string name="backup_confirm_invalid">Not restored: %1$s</string>
+  <string name="backup_confirm_replace">Replace</string>
+  <string name="backup_confirm_cancel">Cancel</string>
+  <string name="backup_changes_none">No change</string>
+  <plurals name="backup_changes_count">
+    <item quantity="one">%d change</item>
+    <item quantity="other">%d changes</item>
+  </plurals>
+  <plurals name="backup_confirm_skipped">
+    <item quantity="one">%d item is skipped</item>
+    <item quantity="other">%d items are skipped</item>
+  </plurals>
+  <plurals name="backup_missing_apps">
+    <item quantity="one">%d app in the file is not installed</item>
+    <item quantity="other">%d apps in the file are not installed</item>
+  </plurals>
+  <plurals name="backup_missing_icon_packs">
+    <item quantity="one">%d icon pack is not installed</item>
+    <item quantity="other">%d icon packs are not installed</item>
+  </plurals>
+  <plurals name="backup_missing_work_profiles">
+    <item quantity="one">%d work item has no work profile here</item>
+    <item quantity="other">%d work items have no work profile here</item>
+  </plurals>
+  <string name="backup_note_newer_version">Some settings from a newer version will be skipped</string>
+  <string name="backup_note_apps_may_be_installing">Some apps may still be installing. Importing this file again later is safe.</string>
+  <string name="backup_note_search_button_repaired">The glance search button was turned on so settings stay reachable</string>
+  <string name="backup_note_labels_repaired">App labels were turned on so every app has a name</string>
+  <string name="backup_report_title">Restored</string>
+  <string name="backup_report_nothing">Nothing changed: every section you ticked already matched the file</string>
+  <string name="backup_report_close">Close</string>
+  <string name="backup_report_section_line">%1$s · %2$s</string>
+  <string name="backup_report_skipped_line">%1$s · %2$s</string>
+  <string name="backup_report_invalid">Not restored: %1$s</string>
+  <string name="backup_skip_missing_app">app not installed</string>
+  <string name="backup_skip_missing_icon_pack">icon pack not installed</string>
+  <string name="backup_skip_missing_work_profile">no work profile on this phone</string>
+  <string name="backup_section_settings">Settings</string>
+  <string name="backup_section_favourites">Favourites and folders</string>
+  <string name="backup_section_renames">Renames</string>
+  <string name="backup_section_hidden">Hidden apps</string>
+  <string name="backup_section_icons">Icon choices</string>
+  <string name="backup_section_widgets">Widgets</string>
+  <string name="backup_section_usage">Usage history</string>
+  <string name="backup_theme_system">System</string>
+  <string name="backup_theme_light">Light</string>
+  <string name="backup_theme_dark">Dark</string>
+  <string name="backup_theme_pure_black">Black</string>
 </resources>
 

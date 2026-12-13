@@ -1,0 +1,305 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import android.net.Uri
+import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.backup.BackupCodec
+import dev.sebesta.dastlauncher.data.backup.BackupReady
+import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.InstallOrigin
+import dev.sebesta.dastlauncher.data.backup.SettingKey
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.BackupFixtures
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeBackupApplier
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeBackupDocuments
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeExportRequests
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeImportRequests
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallOrigin
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+/**
+ * The backup page without a system picker: the fakes answer the document provider, the stores and the install-ID
+ * check, so every test stays a unit test that plans, refuses and writes in memory.
+ */
+@RunWith(RobolectricTestRunner::class)
+class BackupViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val exportRequests = FakeExportRequests()
+    private val importRequests = FakeImportRequests()
+    private val applier = FakeBackupApplier()
+    private val documents = FakeBackupDocuments()
+    private val installOrigin = FakeInstallOrigin()
+
+    private val documentUri: Uri = Uri.parse("content://documents/primary:Download/backup.json")
+
+    private fun viewModel() = BackupViewModel(
+        exportRequests = exportRequests,
+        importRequests = importRequests,
+        applier = applier,
+        documents = documents,
+        installOrigin = installOrigin,
+        today = { BackupFixtures.writtenOn },
+    )
+
+    /** The bytes a working export writes, the same document a working import reads back. */
+    private fun exportedBytes(): ByteArray =
+        BackupCodec.serialise(BackupCodec.export(BackupFixtures.exportRequest(BackupFixtures.writtenOn)))
+            .encodeToByteArray()
+
+    private fun importableViewModel() {
+        documents.toRead = exportedBytes()
+    }
+
+    @Test
+    fun theExportWritesTheCodecDocumentToThePickedUri() = runTest {
+        val viewModel = viewModel()
+
+        assertEquals("DastLauncher backup 2026-12-13.json", viewModel.suggestedFileName())
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        advanceUntilIdle()
+
+        val read = BackupCodec.parse(documents.written.getValue(documentUri))
+        assertTrue(read is BackupReady)
+        val document = (read as BackupReady).document
+        assertEquals(SettingKey.THEME_DARK, document.settings.choices[SettingKey.THEME])
+        assertEquals(40, document.settings.numbers[SettingKey.HOME_DIM_PERCENT])
+        viewModel.uiState.test {
+            val state = awaitItem()
+            assertEquals(BackupStep.Idle, state.step)
+            assertEquals(BackupNotice.Exported("DastLauncher backup 2026-12-13.json"), state.notice)
+        }
+    }
+
+    @Test
+    fun aCancelledExportWritesNothingAndSaysNothing() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.suggestedFileName()
+        viewModel.onEvent(BackupEvent.ExportCancelled)
+
+        assertTrue(documents.written.isEmpty())
+        viewModel.uiState.test {
+            val state = awaitItem()
+            assertEquals(BackupStep.Idle, state.step)
+            assertNull(state.notice)
+        }
+    }
+
+    @Test
+    fun aFailedExportReportsItAndChangesNothing() = runTest {
+        documents.writeFailure = IllegalStateException("provider refused")
+        val viewModel = viewModel()
+
+        viewModel.suggestedFileName()
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        advanceUntilIdle()
+
+        viewModel.uiState.test {
+            val state = awaitItem()
+            assertEquals(BackupStep.Idle, state.step)
+            assertEquals(BackupNotice.ExportFailed, state.notice)
+        }
+    }
+
+    @Test
+    fun aCancelledImportReadsNothingAndAppliesNothing() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportCancelled)
+
+        assertEquals(0, documents.reads)
+        assertTrue(applier.applied.isEmpty())
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aMalformedFileIsRefusedAndNothingIsApplied() = runTest {
+        documents.toRead = "{ not a backup".encodeToByteArray()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.INVALID_FILE), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun aForeignJsonFileIsRefused() = runTest {
+        documents.toRead = """{"formatName": "another app", "formatVersion": 1}""".encodeToByteArray()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.WRONG_FORMAT), viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aFileOverTheCeilingIsRefused() = runTest {
+        documents.toRead = ByteArray(BackupCodec.MAX_DOCUMENT_BYTES + 1)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.TOO_LARGE), viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun anUnreadableFileIsRefused() = runTest {
+        documents.readFailure = IllegalStateException("provider refused")
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.READ_FAILED), viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun anotherInstallsDataIsRefusedBeforeTheFileIsEvenRead() = runTest {
+        installOrigin.current = InstallOrigin.TRANSFERRED
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(0, documents.reads)
+        assertEquals(BackupStep.Refused(BackupRefusal.OTHER_INSTALL), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun anUnloadedAppIndexRefusesTheImport() = runTest {
+        importableViewModel()
+        val viewModel = BackupViewModel(
+            exportRequests = exportRequests,
+            importRequests = FakeImportRequests(device = BackupFixtures.emptyDevice),
+            applier = applier,
+            documents = documents,
+            installOrigin = installOrigin,
+            today = { BackupFixtures.writtenOn },
+        )
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.APP_LIST_NOT_LOADED), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun nothingIsWrittenUntilTheUserReplaces() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        val step = viewModel.uiState.value.step
+        assertTrue(step is BackupStep.Confirm)
+        assertTrue(applier.applied.isEmpty())
+
+        viewModel.onEvent(BackupEvent.RestoreConfirmed)
+        advanceUntilIdle()
+
+        assertEquals(1, applier.applied.size)
+        val plan = applier.applied.single()
+        assertEquals(SettingKey.THEME_DARK, plan.applied.settings?.choices?.get(SettingKey.THEME))
+        assertEquals(40, plan.applied.settings?.numbers?.get(SettingKey.HOME_DIM_PERCENT))
+        assertTrue(viewModel.uiState.value.step is BackupStep.Done)
+    }
+
+    @Test
+    fun aCancelledRestoreAppliesNothing() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.RestoreCancelled)
+
+        assertTrue(applier.applied.isEmpty())
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aClearedSectionIsPlannedWithoutAndNotApplied() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.SectionToggled(BackupSection.HIDDEN_APPS))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.RestoreConfirmed)
+        advanceUntilIdle()
+
+        val plan = applier.applied.single()
+        assertNull(plan.applied.hiddenApps)
+        assertEquals(BackupSection.entries.toSet() - BackupSection.HIDDEN_APPS, importRequests.selected)
+    }
+
+    @Test
+    fun theLastClearedSectionStaysSoARestoreAlwaysHasSomethingToWrite() = runTest {
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        BackupSection.entries.drop(1).forEach { section ->
+            viewModel.onEvent(BackupEvent.SectionToggled(section))
+            advanceUntilIdle()
+        }
+        val beforeLastToggle = viewModel.uiState.value.step
+        viewModel.onEvent(BackupEvent.SectionToggled(BackupSection.entries.first()))
+        advanceUntilIdle()
+
+        assertEquals(beforeLastToggle, viewModel.uiState.value.step)
+        val summary = (viewModel.uiState.value.step as BackupStep.Confirm).summary
+        assertTrue(summary.canRestore)
+        assertEquals(listOf(BackupSection.entries.first()), summary.selectedSections)
+    }
+
+    @Test
+    fun aFailedRestoreIsRefusedWithStorageUntouched() = runTest {
+        applier.failure = IllegalStateException("store refused")
+        importableViewModel()
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.RestoreConfirmed)
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.RESTORE_FAILED), viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aNewerFormatVersionStillConfirmsWithItsWarning() = runTest {
+        val newer = exportedBytes()
+            .decodeToString()
+            .replace("\"formatVersion\": 1", "\"formatVersion\": 3")
+            .encodeToByteArray()
+        documents.toRead = newer
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        val step = viewModel.uiState.value.step
+        assertTrue(step is BackupStep.Confirm)
+        assertTrue((step as BackupStep.Confirm).summary.warnings.contains(BackupNote.NewerVersion))
+    }
+}

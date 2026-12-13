@@ -94,3 +94,15 @@ ARK-Launcher (Private Space no-trace patterns)
            core/data/.../PrivateSpaceNoTraceTest.kt and PrivateIconsForgottenTest.kt to this module's fakes,
            and PlatformAppIndexRepository.kt forgets the private profile's icons on the publish transition
            out of the unlocked state). Rewritten; no code copied verbatim.
+ARK-Launcher (backup flow)
+  Licence: Apache-2.0
+  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
+  Copyright 2026 ARK-Launcher contributors
+  Used in: feature/settings/backup (ResolverBackupDocuments.kt is adapted from feature/backup's DocumentExport.kt
+           and DocumentWrite.kt: the "wt" truncating write with its plain-write fallback for providers that refuse the
+           mode, and the read cut at one byte over the format's ceiling instead of buffering a whole file;
+           BackupViewModel.kt maps provider and codec failures to page states the way BackupImport.kt maps its events
+           to texts, and RestoreConfirmDialog.kt follows RestoreConfirm.kt's confirmation-then-apply flow, with the
+           codec's own messages held as English constants the way ExportTexts.kt holds its texts). Rewritten around
+           DastLauncher's BackupCodec, injectable document and store seams, and the resource strings of the backup
+           package; no donor file is copied whole and no donor screen is reused.

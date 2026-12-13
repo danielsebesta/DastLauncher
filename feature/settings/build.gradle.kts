@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
     implementation(project(":data:apps"))
+    implementation(project(":data:backup"))
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
     implementation(project(":data:library"))

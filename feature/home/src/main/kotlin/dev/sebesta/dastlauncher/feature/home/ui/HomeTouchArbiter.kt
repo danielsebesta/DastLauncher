@@ -55,6 +55,10 @@ internal fun Modifier.homeTouchArbiter(
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
+                        // Consume by the state before this batch as well as after it: an Up that ends a
+                        // long-press (or swipe, or rail scrub) moves the arbiter back to Idle, and checking
+                        // only the new state would let that Up reach the row underneath as a tap.
+                        val consumedBefore = holder.state.consumesTouches
                         for (change in event.changes) {
                             when {
                                 change.changedToDownIgnoreConsumed() -> {
@@ -75,7 +79,7 @@ internal fun Modifier.homeTouchArbiter(
                                 change.positionChangedIgnoreConsumed() -> feed(change.toMove())
                             }
                         }
-                        if (holder.state.consumesTouches) event.changes.forEach { it.consume() }
+                        if (consumedBefore || holder.state.consumesTouches) event.changes.forEach { it.consume() }
                     }
                 }
             }

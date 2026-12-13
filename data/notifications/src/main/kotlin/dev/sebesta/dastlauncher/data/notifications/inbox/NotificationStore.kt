@@ -7,7 +7,7 @@ package dev.sebesta.dastlauncher.data.notifications.inbox
  * and revoking access drops every record.
  */
 internal class NotificationStore(
-    private val ownPackageName: String,
+    internal val ownPackageName: String,
     settings: NotificationSettings = NotificationSettings(),
 ) {
     private val lock = Any()

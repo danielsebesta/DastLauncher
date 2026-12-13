@@ -11,6 +11,7 @@ import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactsPermission
@@ -84,8 +85,17 @@ internal interface SearchModule {
 
         @Provides
         @IntoSet
-        fun appsProvider(index: AppIndexRepository, factory: EntryProviderFactory): SearchProvider =
-            factory.create(SearchSource.Apps, index.index.map { it.toSearchEntries() })
+        fun appsProvider(
+            @ApplicationContext context: Context,
+            index: AppIndexRepository,
+            factory: EntryProviderFactory,
+        ): SearchProvider = factory.create(
+            SearchSource.Apps,
+            index.index.map { appIndex ->
+                appIndex.toSearchEntries() +
+                    listOfNotNull(appIndex.privateSpaceSearchEntry(context))
+            },
+        )
 
         @Provides
         @IntoSet

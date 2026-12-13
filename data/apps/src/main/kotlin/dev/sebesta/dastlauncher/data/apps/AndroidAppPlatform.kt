@@ -55,6 +55,9 @@ internal class AndroidAppPlatform @Inject constructor(
 
     override val ownPackageName: String = context.packageName
 
+    override val supportsPrivateSpace: Boolean =
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
+
     override fun profiles(): List<PlatformProfile> = launcherApps.profiles.mapNotNull { user ->
         val serial = userManager.getSerialNumberForUser(user).takeIf { it >= 0 } ?: return@mapNotNull null
         // A profile the system does not describe may be a private space we were not told of: list it nowhere.

@@ -29,8 +29,37 @@ class AppIndexBuilderTest {
         marks: LaunchMarks = LaunchMarks(firstRunAt = 0),
         now: Long = 0,
         ownPackageName: String = OWN_PACKAGE,
-    ) = AppIndexBuilder(LabelCollation(listOf(Locale.ENGLISH)), marks, now, ownPackageName)
-        .build(profiles, activities, isHomeApp)
+        supportsPrivateSpace: Boolean = false,
+    ) = AppIndexBuilder(
+        LabelCollation(listOf(Locale.ENGLISH)),
+        marks,
+        now,
+        ownPackageName,
+        supportsPrivateSpace,
+    ).build(profiles, activities, isHomeApp)
+
+    @Test
+    fun `the private entry is available on a supporting device with the home role, even with no space`() {
+        val index = build(
+            listOf(personal),
+            mapOf(0L to listOf(activity("p", "Alpha"))),
+            supportsPrivateSpace = true,
+        )
+
+        assertTrue(index.isPrivateSpaceEntryAvailable)
+        assertNull(index.privateSpace)
+    }
+
+    @Test
+    fun `the private entry is unavailable without support or without the home role`() {
+        val activities = mapOf(0L to listOf(activity("p", "Alpha")))
+
+        assertFalse(build(listOf(personal), activities).isPrivateSpaceEntryAvailable)
+        assertFalse(
+            build(listOf(personal), activities, isHomeApp = false, supportsPrivateSpace = true)
+                .isPrivateSpaceEntryAvailable,
+        )
+    }
 
     @Test
     fun `personal, work and clone apps share one list, with the profile on each entry`() {

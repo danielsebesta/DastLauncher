@@ -16,6 +16,7 @@ internal class AppIndexBuilder(
     private val marks: LaunchMarks,
     private val now: Long,
     private val ownPackageName: String,
+    private val supportsPrivateSpace: Boolean = false,
 ) {
     fun build(
         profiles: List<PlatformProfile>,
@@ -30,6 +31,8 @@ internal class AppIndexBuilder(
             sections = sectionsOf(sorted(shared.flatMap { entriesOf(it, activities, customisation) })),
             profiles = shared.map { AppProfile(it.serial, it.kind, it.isQuietModeEnabled) },
             canPauseProfiles = isHomeApp,
+            // Rule 55's entry exists on Android 15+ with the home role, even when no space exists yet.
+            isPrivateSpaceEntryAvailable = supportsPrivateSpace && isHomeApp,
             privateSpace = private?.let { profile ->
                 PrivateSpace(
                     serial = profile.serial,

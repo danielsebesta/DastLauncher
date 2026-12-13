@@ -10,10 +10,13 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.os.Process
 import android.os.UserHandle
+import android.os.UserManager
 import android.service.notification.StatusBarNotification
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
+import dev.sebesta.dastlauncher.data.notifications.notices.NotificationPrivateFacts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -30,7 +33,7 @@ import org.robolectric.annotation.Config
 @Config(sdk = [36])
 class StatusBarNotificationMapperTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val mapper = StatusBarNotificationMapper(context)
+    private val mapper = StatusBarNotificationMapper(context, FakeAppIndexRepository())
 
     @Test
     fun `title and body arrive as the row's text`() {
@@ -129,6 +132,39 @@ class StatusBarNotificationMapperTest {
 
         assertEquals(ProfileKind.PERSONAL, mapped.app.profile.kind)
         assertNotNull(mapped.app.profile.id)
+    }
+
+    @Test
+    fun `an undescribed profile is private, never a clone`() {
+        assertEquals(ProfileKind.PRIVATE, profileKindForUserType(null))
+        assertEquals(ProfileKind.WORK, profileKindForUserType(UserManager.USER_TYPE_PROFILE_MANAGED))
+        assertEquals(ProfileKind.PRIVATE, profileKindForUserType(UserManager.USER_TYPE_PROFILE_PRIVATE))
+        assertEquals(ProfileKind.CLONE, profileKindForUserType(UserManager.USER_TYPE_PROFILE_CLONE))
+    }
+
+    @Test
+    fun `a locked private profile skips the label lookup`() {
+        val locked = NotificationPrivateFacts(
+            isPrivateSpaceProfile = true,
+            isPrivateSpaceLocked = true,
+            isWorkProfilePaused = false,
+            isProfileKnown = true,
+        )
+        val unlocked = locked.copy(isPrivateSpaceLocked = false)
+
+        assertTrue(locked.skipLabelLookup(ProfileKind.PRIVATE, AppIndexStatus.Ready))
+        assertTrue(locked.skipLabelLookup(ProfileKind.PRIVATE, AppIndexStatus.Loading))
+        assertFalse(unlocked.skipLabelLookup(ProfileKind.PRIVATE, AppIndexStatus.Ready))
+        assertFalse(unlocked.skipLabelLookup(ProfileKind.PERSONAL, AppIndexStatus.Ready))
+        assertFalse(null.skipLabelLookup(ProfileKind.PERSONAL, AppIndexStatus.Ready))
+        assertTrue(
+            NotificationPrivateFacts(true, true, false, isProfileKnown = false)
+                .skipLabelLookup(ProfileKind.WORK, AppIndexStatus.Ready),
+        )
+        assertFalse(
+            NotificationPrivateFacts(true, true, false, isProfileKnown = false)
+                .skipLabelLookup(ProfileKind.WORK, AppIndexStatus.Loading),
+        )
     }
 
     @Test

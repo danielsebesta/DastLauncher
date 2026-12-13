@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
@@ -34,12 +35,17 @@ class AppSearchEntriesTest {
         isProfilePaused = paused,
     )
 
-    private fun index(vararg apps: AppEntry, privateSpace: PrivateSpace? = null) = AppIndex(
+    private fun index(
+        vararg apps: AppEntry,
+        privateSpace: PrivateSpace? = null,
+        entryAvailable: Boolean = false,
+    ) = AppIndex(
         status = AppIndexStatus.Ready,
         sections = listOf(AppSection("A", apps.toList())),
         profiles = emptyList(),
         canPauseProfiles = true,
         privateSpace = privateSpace,
+        isPrivateSpaceEntryAvailable = entryAvailable,
     )
 
     @Test
@@ -113,5 +119,58 @@ class AppSearchEntriesTest {
         val secret = app("Vault", ProfileKind.Private, serial = 20)
         val locked = PrivateSpace(20, true, null, listOf(secret))
         assertEquals(listOf("Maps"), index(app("Maps"), privateSpace = locked).toSearchEntries().map { it.title })
+    }
+
+    @Test
+    fun `a locked existing space offers the synthetic unlock entry and leaks no private label`() {
+        val secret = app("Vault", ProfileKind.Private, serial = 20)
+        val locked = PrivateSpace(20, true, null, listOf(secret))
+        val built = index(app("Maps"), privateSpace = locked, entryAvailable = true)
+
+        val synthetic = built.privateSpaceSearchEntry("Private space", "Soukromý prostor")
+
+        assertEquals(PrivateSpaceSearchEntry.ID_UNLOCK, synthetic?.id)
+        assertEquals("Private space", synthetic?.title)
+        assertEquals(listOf("Soukromý prostor"), synthetic?.fields?.map { it.text })
+        assertEquals(UsageProfileKind.Private, synthetic?.profile)
+        assertNull(synthetic?.usageKey)
+        val offered = built.toSearchEntries() + listOfNotNull(synthetic)
+        assertEquals(listOf("Maps", "Private space"), offered.map { it.title })
+        assertFalse(offered.any { it.title == "Vault" || it.fields.any { field -> field.text.contains("Vault") } })
+        assertFalse(synthetic.toString().contains("Vault"))
+    }
+
+    @Test
+    fun `with no space yet a supporting device offers the synthetic setup entry`() {
+        val synthetic = index(app("Maps"), entryAvailable = true)
+            .privateSpaceSearchEntry("Private space", "Soukromý prostor")
+
+        assertEquals(PrivateSpaceSearchEntry.ID_SETUP, synthetic?.id)
+        assertEquals("Private space", synthetic?.title)
+    }
+
+    @Test
+    fun `with no space and no entry signal there is no synthetic result`() {
+        assertNull(index(app("Maps")).privateSpaceSearchEntry("Private space", "Soukromý prostor"))
+    }
+
+    @Test
+    fun `a locked existing space offers unlock even when the availability flag was not carried`() {
+        val locked = PrivateSpace(20, true, null, emptyList())
+
+        assertEquals(
+            PrivateSpaceSearchEntry.ID_UNLOCK,
+            index(app("Maps"), privateSpace = locked).privateSpaceSearchEntry("Private space", "Soukromý prostor")?.id,
+        )
+    }
+
+    @Test
+    fun `an unlocked space offers no synthetic entry and its real entries are unchanged`() {
+        val secret = app("Vault", ProfileKind.Private, serial = 20)
+        val unlocked = PrivateSpace(20, false, null, listOf(secret))
+        val built = index(app("Maps"), privateSpace = unlocked, entryAvailable = true)
+
+        assertNull(built.privateSpaceSearchEntry("Private space", "Soukromý prostor"))
+        assertEquals(listOf("Maps", "Vault"), built.toSearchEntries().map { it.title })
     }
 }

@@ -11,6 +11,8 @@ import java.util.Locale
 internal class FakeAppPlatform : AppPlatform {
     override val ownPackageName = "dev.sebesta.dastlauncher"
 
+    override var supportsPrivateSpace = false
+
     var profiles = listOf(personal)
     var locales = listOf(Locale.ENGLISH)
     var failing = false

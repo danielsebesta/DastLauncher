@@ -2,6 +2,10 @@ package dev.sebesta.dastlauncher.data.notifications
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
@@ -25,6 +29,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
 /**
  * The wiring between what the listener hands over and what a row or the Row popup reads. The listener's Android parts
@@ -33,9 +38,11 @@ import org.junit.Test
 class InMemoryRowNotificationsSourceTest {
     private val chat = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     private val settings = FakeLauncherSettingsStore()
+    private val appIndex = FakeAppIndexRepository()
     private val source = InMemoryRowNotificationsSource(
         NotificationStore(OWN_PACKAGE),
         settings,
+        appIndex,
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     )
 
@@ -197,6 +204,73 @@ class InMemoryRowNotificationsSourceTest {
     }
 
     @Test
+    fun `a locked private notification reaches neither rows nor sheets once the index is ready`() = runTest {
+        appIndex.state.value = readyIndex(privateLocked = true)
+        source.replaceAll(
+            listOf(
+                message(key = "chat-1"),
+                message(key = "secret-1", serial = PRIVATE_SERIAL, profileKind = ProfileKind.PRIVATE),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertEquals(setOf(chat), source.rows.first().keys)
+        assertEquals(setOf(chat), source.sheets.first().keys)
+        assertEquals(1, source.rows.first()[chat]?.count)
+    }
+
+    @Test
+    fun `an unlocked private notification badges its row and sheet without a home preview`() = runTest {
+        appIndex.state.value = readyIndex(privateLocked = false)
+        source.replaceAll(
+            listOf(message(key = "secret-1", serial = PRIVATE_SERIAL, profileKind = ProfileKind.PRIVATE)),
+            InterruptionFilter.ALL,
+        )
+
+        val key = NotificationAppKey("com.example.chat", PRIVATE_SERIAL)
+        val row = requireNotNull(source.rows.first()[key])
+        assertEquals(1, row.count)
+        assertNull(row.preview)
+        assertEquals(listOf("secret-1"), source.sheets.first()[key]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `a serial no profile of a ready index knows is dropped as locked private`() = runTest {
+        appIndex.state.value = readyIndex(privateLocked = false)
+        source.replaceAll(
+            listOf(message(key = "ghost-1", serial = UNKNOWN_SERIAL, profileKind = ProfileKind.CLONE)),
+            InterruptionFilter.ALL,
+        )
+
+        assertTrue(source.rows.first().isEmpty())
+        assertTrue(source.sheets.first().isEmpty())
+    }
+
+    @Test
+    fun `locking the space in the index purges its stored notifications`() = runTest {
+        appIndex.state.value = readyIndex(privateLocked = false)
+        val key = NotificationAppKey("com.example.chat", PRIVATE_SERIAL)
+        source.replaceAll(
+            listOf(message(key = "secret-1", serial = PRIVATE_SERIAL, profileKind = ProfileKind.PRIVATE)),
+            InterruptionFilter.ALL,
+        )
+        assertEquals(1, source.rows.first()[key]?.count)
+
+        source.applyIndex(readyIndex(privateLocked = true))
+
+        assertTrue(source.rows.first().isEmpty())
+        assertTrue(source.sheets.first().isEmpty())
+    }
+
+    private fun readyIndex(privateLocked: Boolean) = AppIndex(
+        status = AppIndexStatus.Ready,
+        sections = emptyList(),
+        profiles = listOf(AppProfile(PERSONAL_SERIAL, ModelProfileKind.Personal, isPaused = false)),
+        canPauseProfiles = true,
+        privateSpace = PrivateSpace(PRIVATE_SERIAL, privateLocked, null, emptyList()),
+    )
+
+    @Test
     fun `revoking access empties every surface`() = runTest {
         source.replaceAll(listOf(message(key = "chat-1")), InterruptionFilter.ALL)
         source.clear()
@@ -236,6 +310,7 @@ class InMemoryRowNotificationsSourceTest {
         const val PERSONAL_SERIAL = 0L
         const val WORK_SERIAL = 10L
         const val PRIVATE_SERIAL = 20L
+        const val UNKNOWN_SERIAL = 99L
     }
 }
 

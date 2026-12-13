@@ -12,6 +12,8 @@ import android.os.UserManager
 import android.service.notification.StatusBarNotification
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
@@ -25,6 +27,9 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
+import dev.sebesta.dastlauncher.data.notifications.notices.NotificationPrivateFacts
+import dev.sebesta.dastlauncher.data.notifications.notices.dropsAsLockedPrivate
+import dev.sebesta.dastlauncher.data.notifications.notices.notificationPrivateFacts
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -37,6 +42,7 @@ import javax.inject.Singleton
 @Singleton
 internal class StatusBarNotificationMapper @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val appIndex: AppIndexRepository,
 ) {
     private val userManager = context.getSystemService(UserManager::class.java)
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
@@ -45,21 +51,32 @@ internal class StatusBarNotificationMapper @Inject constructor(
         notification: StatusBarNotification,
         importance: NotificationImportance,
         matchesInterruptionFilter: Boolean,
-    ): IncomingNotification = IncomingNotification(
-        key = notification.key,
-        app = AppTarget(
-            packageName = notification.packageName,
-            label = labelOf(notification.packageName),
-            profile = profileOf(notification.user),
-        ),
-        postedAtMillis = notification.postTime,
-        content = contentOf(notification.notification),
-        ranking = NotificationRanking(importance, matchesInterruptionFilter),
-        flags = flagsOf(notification),
-        contentIntent = notification.notification.contentIntent,
-        actions = actionsOf(notification.notification),
-        replyAction = replyActionOf(notification.notification),
-    )
+    ): IncomingNotification {
+        val profile = profileOf(notification.user)
+        val index = appIndex.index.value
+        val facts = profile.id.toLongOrNull()?.let(index::notificationPrivateFacts)
+        return IncomingNotification(
+            key = notification.key,
+            app = AppTarget(
+                packageName = notification.packageName,
+                // A locked private profile's label is never resolved: the package name is all a dropped record
+                // may carry, and asking the system for the label of a locked space could leak it into memory.
+                label = if (facts.skipLabelLookup(profile.kind, index.status)) {
+                    notification.packageName
+                } else {
+                    labelOf(notification.packageName)
+                },
+                profile = profile,
+            ),
+            postedAtMillis = notification.postTime,
+            content = contentOf(notification.notification),
+            ranking = NotificationRanking(importance, matchesInterruptionFilter),
+            flags = flagsOf(notification),
+            contentIntent = notification.notification.contentIntent,
+            actions = actionsOf(notification.notification),
+            replyAction = replyActionOf(notification.notification),
+        )
+    }
 
     private fun labelOf(packageName: String): String = runCatching {
         context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(packageName, 0)).toString()
@@ -82,11 +99,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
 
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     private fun typedKindOf(user: UserHandle): ProfileKind =
-        when (runCatching { launcherApps.getLauncherUserInfo(user) }.getOrNull()?.userType) {
-            UserManager.USER_TYPE_PROFILE_MANAGED -> ProfileKind.WORK
-            UserManager.USER_TYPE_PROFILE_PRIVATE -> ProfileKind.PRIVATE
-            else -> ProfileKind.CLONE
-        }
+        profileKindForUserType(runCatching { launcherApps.getLauncherUserInfo(user) }.getOrNull()?.userType)
 
     private fun contentOf(notification: Notification): NotificationContent {
         val extras = notification.extras
@@ -191,3 +204,22 @@ private fun replyActionOf(notification: Notification): IncomingReplyAction? =
             remoteInput = input,
         )
     }.firstOrNull()
+
+/**
+ * The kind of a profile the system described (Android 15+). A profile the system does not describe at all may be
+ * a private space we were not told of, so it fails safe to [ProfileKind.PRIVATE] instead of clone: a clone is
+ * shown on home rows, a private space never is.
+ */
+internal fun profileKindForUserType(userType: String?): ProfileKind = when (userType) {
+    UserManager.USER_TYPE_PROFILE_MANAGED -> ProfileKind.WORK
+    UserManager.USER_TYPE_PROFILE_PRIVATE -> ProfileKind.PRIVATE
+    null -> ProfileKind.PRIVATE
+    else -> ProfileKind.CLONE
+}
+
+/**
+ * Whether the poster's label must not be resolved: a locked private profile (known from the index, or unknown
+ * with a ready index), or a profile typed private while the index is still loading.
+ */
+internal fun NotificationPrivateFacts?.skipLabelLookup(kind: ProfileKind, status: AppIndexStatus): Boolean =
+    this?.let { it.dropsAsLockedPrivate(status) || (kind == ProfileKind.PRIVATE && it.isPrivateSpaceLocked) } == true

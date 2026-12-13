@@ -29,6 +29,9 @@ import java.util.Locale
 internal interface AppPlatform {
     val ownPackageName: String
 
+    /** The device runs Android 15+, the first version with a Private Space. A fixed fact of the device. */
+    val supportsPrivateSpace: Boolean
+
     /** Every profile DastLauncher can access, the personal one included. */
     fun profiles(): List<PlatformProfile>
 

@@ -286,8 +286,13 @@ internal class PlatformAppIndexRepository(
                 status = if (coldStartTimedOut) AppIndexStatus.Unavailable else AppIndexStatus.Loading,
             )
         } else {
-            AppIndexBuilder(collation, launchMarks.marks.value, clock.now(), platform.ownPackageName)
-                .build(known.profiles, known.activities, isHomeApp, customisation)
+            AppIndexBuilder(
+                collation,
+                launchMarks.marks.value,
+                clock.now(),
+                platform.ownPackageName,
+                platform.supportsPrivateSpace,
+            ).build(known.profiles, known.activities, isHomeApp, customisation)
         }
         state.value = index
         // Every path that locks, hides or removes the private space (the unavailable broadcast, a snapshot that

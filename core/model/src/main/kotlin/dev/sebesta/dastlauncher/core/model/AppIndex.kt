@@ -8,6 +8,9 @@ package dev.sebesta.dastlauncher.core.model
  * @property profiles every personal, work and clone profile, personal first.
  * @property canPauseProfiles DastLauncher holds the home role, which pausing and locking profiles need.
  * @property privateSpace null on Android 14 and lower, without the home role, or when no private space exists.
+ * @property isPrivateSpaceEntryAvailable the device can offer the Private Space search entry (app index rule 55):
+ *   Android 15+ with the home role. True even when [privateSpace] is null because no space exists yet, which is
+ *   exactly the case [privateSpace] alone cannot tell apart from a locked space.
  */
 data class AppIndex(
     val status: AppIndexStatus,
@@ -15,6 +18,7 @@ data class AppIndex(
     val profiles: List<AppProfile>,
     val canPauseProfiles: Boolean,
     val privateSpace: PrivateSpace?,
+    val isPrivateSpaceEntryAvailable: Boolean = false,
 ) {
     val entries: List<AppEntry> get() = sections.flatMap { it.entries }
 

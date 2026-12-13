@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.HomePreview
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
@@ -8,6 +11,9 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationSettings
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
+import dev.sebesta.dastlauncher.data.notifications.notices.NotificationVisibility
+import dev.sebesta.dastlauncher.data.notifications.notices.classifyNotificationVisibility
+import dev.sebesta.dastlauncher.data.notifications.notices.notificationVisibilityInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,14 +31,18 @@ import javax.inject.Singleton
  * that are no longer there.
  */
 @Singleton
+// One small function per surface operation reads better than fewer large ones.
+@Suppress("TooManyFunctions")
 internal class InMemoryRowNotificationsSource @Inject constructor(
     private val store: NotificationStore,
     settingsStore: LauncherSettingsStore,
+    private val appIndex: AppIndexRepository,
     @NotificationsScope scope: CoroutineScope,
 ) : RowNotificationsSource {
     private val lock = Any()
     private var storedKeys: Set<String> = emptySet()
     private var settings = NotificationSettings()
+    private var unlockedPrivateSerial: Long? = null
     private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
 
@@ -95,6 +105,27 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     init {
         // The choice is watched here, not only at snapshot time, so flipping it re-draws the rows at once.
         scope.launch { settingsStore.respectDoNotDisturb.collect(::setRespectDoNotDisturb) }
+        // The index is the production source of the visibility facts: locking the private space, pausing a
+        // profile or losing the space purges its rows here too, not only on the system's broadcast (spec §2.7).
+        scope.launch { appIndex.index.collect(::applyIndex) }
+    }
+
+    /** Mirrors every ready index into the store's profile availability; a lock purges that profile at once. */
+    internal fun applyIndex(index: AppIndex) = synchronized(lock) {
+        if (index.status != AppIndexStatus.Ready) return@synchronized
+        index.profiles.forEach { profile ->
+            store.setProfileAvailable(profile.serial.toString(), available = !profile.isPaused)
+        }
+        val space = index.privateSpace
+        if (space != null) {
+            store.setProfileAvailable(space.serial.toString(), available = !space.isLocked)
+        }
+        val unlockedSerial = space?.takeUnless { it.isLocked }?.serial
+        if (unlockedPrivateSerial != null && unlockedPrivateSerial != unlockedSerial) {
+            store.setProfileAvailable(requireNotNull(unlockedPrivateSerial).toString(), available = false)
+        }
+        unlockedPrivateSerial = unlockedSerial
+        publish()
     }
 
     /** Applies the Do Not Disturb choice; with it off, suppressed notifications badge and preview as before. */
@@ -108,7 +139,25 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     /** Replaces the stored set with one snapshot read from the system (spec §2.1 rule 6). */
     fun replaceAll(notifications: List<IncomingNotification>, filter: InterruptionFilter) = synchronized(lock) {
         store.setInterruptionFilter(filter)
-        val next = notifications.associateBy { it.key }
+        // The classifier's input is built here, from the record and the index: locked-private records — a known
+        // locked space, or a serial no profile of a ready index knows — classify as dropped (spec rule 8), so
+        // they reach neither a preview nor a badge nor a sheet. An unlocked private record is kept: the
+        // projection gives it a badge and a sheet in the private section only, never a home preview.
+        val index = appIndex.index.value
+        val groupChildren = notifications
+            .filter { it.flags.group?.summary == false }
+            .mapTo(mutableSetOf()) { notification -> notification.groupIdentity() }
+        val kept = notifications.filterNot { notification ->
+            val input = index.notificationVisibilityInput(
+                notification = notification,
+                ownPackageName = store.ownPackageName,
+                hasActiveGroupChild = notification.flags.group?.summary == true &&
+                    notification.groupIdentity() in groupChildren,
+                settings = settings,
+            )
+            classifyNotificationVisibility(input) == NotificationVisibility.Drop
+        }
+        val next = kept.associateBy { it.key }
         (storedKeys - next.keys).forEach(store::remove)
         next.values.forEach(store::replace)
         storedKeys = next.keys
@@ -174,3 +223,6 @@ private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, Prof
 
 /** The inbox keeps a profile as text; the number it was built from is the profile's own serial. */
 private fun ProfileRef.serialOrNull(): Long? = id.toLongOrNull()
+
+private fun IncomingNotification.groupIdentity(): String =
+    "${app.packageName}|${app.profile.id}|${flags.group?.key}"

@@ -48,6 +48,7 @@ class NotificationActionsTest {
     private val source = InMemoryRowNotificationsSource(
         NotificationStore(OWN_PACKAGE),
         FakeSettingsStore(),
+        FakeAppIndexRepository(),
         CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     ).also { it.intentHandlers.register(handler) }
 
@@ -275,6 +276,7 @@ class NotificationActionsTest {
         val unhandled = InMemoryRowNotificationsSource(
             NotificationStore(OWN_PACKAGE),
             FakeSettingsStore(),
+            FakeAppIndexRepository(),
             CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
         )
         unhandled.replaceAll(

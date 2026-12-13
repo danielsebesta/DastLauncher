@@ -57,7 +57,6 @@ core/
   designsystem/    Material 3 Expressive theme, tokens, shared components, wallpaper contrast and scrim decisions
   gestures/        home gesture recogniser and binding logic, including physical-edge/logical-swipe mapping
   model/           domain models: app entries, the app index, sections, profiles and thumb side
-  pins/            shortcut and widget pin-request decisions
   testing/         shared test rules
   ui/              shared UI: app icon, home-role request, notification-access explainer
 data/

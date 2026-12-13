@@ -11,6 +11,7 @@ dependencies {
     api(project(":core:model"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
+    implementation(project(":data:widgets"))
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

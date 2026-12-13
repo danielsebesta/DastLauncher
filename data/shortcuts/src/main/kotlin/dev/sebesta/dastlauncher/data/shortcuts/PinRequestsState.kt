@@ -1,9 +1,9 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
 /**
  * In-memory pin-request state. Without the home role the system does not deliver requests and nothing is kept here.
  */
-data class PinRequestsState(
+internal data class PinRequestsState(
     val holdsHomeRole: Boolean,
     val sheet: PinConfirmationSheet?,
 ) {

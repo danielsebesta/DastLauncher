@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.widgets
 
 enum class WidgetPinDestination {
     HomeInline,

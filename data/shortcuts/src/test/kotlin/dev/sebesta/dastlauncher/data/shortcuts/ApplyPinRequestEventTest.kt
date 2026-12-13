@@ -1,10 +1,11 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
-import dev.sebesta.dastlauncher.core.pins.PinRequestFixture.privateShortcut
-import dev.sebesta.dastlauncher.core.pins.PinRequestFixture.receive
-import dev.sebesta.dastlauncher.core.pins.PinRequestFixture.shortcut
-import dev.sebesta.dastlauncher.core.pins.PinRequestFixture.widget
-import dev.sebesta.dastlauncher.core.pins.PinRequestFixture.workShortcut
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestFixture.privateShortcut
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestFixture.receive
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestFixture.shortcut
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestFixture.widget
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestFixture.workShortcut
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

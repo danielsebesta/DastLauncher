@@ -1,10 +1,10 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
 /**
  * Facts about an incoming pin request that the confirmation UI needs.
  * Platform types stay outside this module; the host maps them here.
  */
-data class PinRequest(
+internal data class PinRequest(
     val kind: PinRequestKind,
     val packageName: String,
     val itemId: String,

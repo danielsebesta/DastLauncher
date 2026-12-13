@@ -1,6 +1,8 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
-fun applyPinRequestEvent(
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
+
+internal fun applyPinRequestEvent(
     state: PinRequestsState,
     event: PinRequestEvent,
 ): PinRequestTransition = when (event) {

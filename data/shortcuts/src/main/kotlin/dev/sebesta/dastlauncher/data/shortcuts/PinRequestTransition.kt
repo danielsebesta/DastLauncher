@@ -1,6 +1,6 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
-data class PinRequestTransition(
+internal data class PinRequestTransition(
     val state: PinRequestsState,
     val effects: List<PinRequestEffect> = emptyList(),
 )

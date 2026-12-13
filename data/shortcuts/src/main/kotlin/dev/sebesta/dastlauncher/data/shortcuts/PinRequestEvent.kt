@@ -1,6 +1,8 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
 
-sealed interface PinRequestEvent {
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
+
+internal sealed interface PinRequestEvent {
     data class HomeRoleChanged(
         val holdsHomeRole: Boolean,
     ) : PinRequestEvent

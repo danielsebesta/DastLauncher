@@ -1,4 +1,6 @@
-package dev.sebesta.dastlauncher.core.pins
+package dev.sebesta.dastlauncher.data.shortcuts
+
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 
 internal object PinRequestFixture {
     val shortcut = PinRequest(

@@ -57,6 +57,16 @@ class RailLayoutTest {
     }
 
     @Test
+    fun theRailNeverExtendsBelowTheBottomLimitAboveTheActionButton() {
+        // columnBottom is already above the action button zone (HomeMetrics); even the full Czech
+        // alphabet at minimum pitch ends exactly there, never into the button.
+        val layout = layout(40)
+
+        assertEquals(624f, layout.geometry.bottom, 0.001f)
+        assertEquals(layout.geometry.bottom + layout.geometry.pitch / 2, layout.strip.bottom, 0.001f)
+    }
+
+    @Test
     fun theStripIsFlushWithTheThumbEdgeAndMirrors() {
         assertEquals(312f, layout(10).strip.left, 0f)
         assertEquals(360f, layout(10).strip.right, 0f)

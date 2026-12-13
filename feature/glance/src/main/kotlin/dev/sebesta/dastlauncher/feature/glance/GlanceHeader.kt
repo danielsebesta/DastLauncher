@@ -118,8 +118,7 @@ private fun Date(date: String, onClick: () -> Unit, modifier: Modifier = Modifie
         text = date,
         modifier = modifier
             .clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
-            .defaultMinSize(minHeight = Sizes.MinTouchTarget),
+            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
         style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.titleMedium),
         color = DastTheme.onWallpaperColors.onWallpaperVariant,
         maxLines = 2,
@@ -164,9 +163,8 @@ private fun SlotItem(
 ) {
     Row(
         modifier = modifier
-            .defaultMinSize(minHeight = Sizes.MinTouchTarget)
             .clickable(onClickLabel = slotActionLabel(slot), role = Role.Button, onClick = onClick)
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
+            .padding(horizontal = Spacing.Small, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (doNotDisturbOn) DoNotDisturbMoon()
@@ -202,9 +200,7 @@ private fun DoNotDisturbMoon(modifier: Modifier = Modifier) {
 @Composable
 private fun DoNotDisturbMoonRow(modifier: Modifier = Modifier) {
     Row(
-        modifier = modifier
-            .defaultMinSize(minHeight = Sizes.MinTouchTarget)
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
+        modifier = modifier.padding(horizontal = Spacing.Small, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DoNotDisturbMoon()

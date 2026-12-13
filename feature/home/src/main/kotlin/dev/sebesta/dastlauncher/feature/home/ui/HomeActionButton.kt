@@ -62,7 +62,7 @@ internal fun HomeActionButton(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
                 .clip(roundedCornerShape(corner))
-                .background(MaterialTheme.colorScheme.primaryContainer)
+                .background(MaterialTheme.colorScheme.primary)
                 .combinedClickable(
                     interactionSource = interactions,
                     indication = ripple(),
@@ -87,7 +87,7 @@ internal fun HomeActionButton(
             Icon(
                 painter = painterResource(actionIcon(tap)),
                 contentDescription = actionLabel(tap),
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(Sizes.RowIcon),
             )
         }

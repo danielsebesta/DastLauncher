@@ -22,6 +22,8 @@ internal class RailPaint(
     val gearSize: Float,
     val dotRadius: Float,
     val thinPitch: Float,
+    val glyphShadowRadius: Float,
+    val glyphShadowDy: Float,
 )
 
 @Composable
@@ -49,6 +51,8 @@ internal fun rememberRailPaint(): RailPaint {
                 // Bigger glyphs need more room before every second one has to give way to a dot.
                 thinPitch = HomeTokens.ThinningPitch.toPx() *
                     density.fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE),
+                glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
+                glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
             )
         }
     }

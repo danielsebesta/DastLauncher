@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -238,7 +239,17 @@ private fun DrawScope.drawRail(
             } else {
                 val text = if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
                 val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
-                drawText(text, color = glyphColor, topLeft = topLeft, alpha = alpha)
+                drawText(
+                    text,
+                    color = glyphColor,
+                    topLeft = topLeft,
+                    alpha = alpha,
+                    shadow = Shadow(
+                        color = Color.Black.copy(alpha = alpha * HomeTokens.GLYPH_SHADOW_ALPHA),
+                        offset = Offset(0f, paint.glyphShadowDy),
+                        blurRadius = paint.glyphShadowRadius,
+                    ),
+                )
             }
         }
     }
@@ -254,10 +265,31 @@ private fun DrawScope.drawEntry(
     drawLetter: DrawScope.() -> Unit,
 ) {
     when (entry.kind) {
-        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, glyphColor, alpha, highlighted)
-        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, glyphColor, alpha, highlighted)
-        RailEntryKind.Settings -> drawGearGlyph(center, paint.gearSize, glyphColor, alpha, highlighted)
         RailEntryKind.Section -> drawLetter()
+
+        else -> {
+            // The same soft shadow the letters get from drawText, drawn as an offset dark copy.
+            val shadowCenter = center + Offset(0f, paint.glyphShadowDy)
+            val shadowAlpha = alpha * HomeTokens.GLYPH_SHADOW_ALPHA
+            drawKindGlyph(entry, shadowCenter, Color.Black, shadowAlpha, false, paint)
+            drawKindGlyph(entry, center, glyphColor, alpha, highlighted, paint)
+        }
+    }
+}
+
+private fun DrawScope.drawKindGlyph(
+    entry: RailEntry,
+    center: Offset,
+    color: Color,
+    alpha: Float,
+    highlighted: Boolean,
+    paint: RailPaint,
+) {
+    when (entry.kind) {
+        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, color, alpha, highlighted)
+        RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, color, alpha, highlighted)
+        RailEntryKind.Settings -> drawGearGlyph(center, paint.gearSize, color, alpha, highlighted)
+        RailEntryKind.Section -> Unit
     }
 }
 

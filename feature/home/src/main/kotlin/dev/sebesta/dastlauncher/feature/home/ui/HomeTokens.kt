@@ -46,6 +46,12 @@ internal object HomeTokens {
     val StarGlyphSize = 18.dp
     val SymbolsGlyphRadius = 4.dp
     val GearGlyphSize = 18.dp
+
+    /** Soft drop shadow under rail glyphs over bright wallpaper (maintainer polish, 2026-12-13). */
+    val GlyphShadowRadius = 2.dp
+    val GlyphShadowDy = 1.dp
+
+    const val GLYPH_SHADOW_ALPHA = 0.35f
     val BubbleGlyphSize = 24.dp
     val DotRadius = 2.dp
 

@@ -13,6 +13,10 @@ import kotlin.math.roundToInt
  * What every row of the column needs from the screen around it.
  *
  * @property showFavouriteLabels favourite rows draw their name; their icon is always drawn (settings spec rule 37).
+ * @property drag the favourites drag preview; idle at rest, so rows draw exactly as they always have.
+ * @property reducedMotion true when placement changes must be immediate rather than animated.
+ * @property onReorderFavourite a favourite row asked to move from one block position to another, by the
+ *   "Move up" and "Move down" actions: the non-gesture route to the same write-through a drag commits.
  */
 @Immutable
 internal class RowEnvironment(
@@ -28,6 +32,9 @@ internal class RowEnvironment(
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
     val showFavouriteLabels: Boolean = true,
+    val drag: FavouriteDragState = FavouriteDragState(),
+    val reducedMotion: Boolean = false,
+    val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
 )
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"

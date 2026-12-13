@@ -38,7 +38,12 @@ internal object TouchArbiter {
 
             is ArbiterState.RailOwned -> ArbiterTransition(state, listOf(ArbiterEffect.RailMove(input.x, input.y)))
 
-            is ArbiterState.RowSwipe -> swipe(state, edgePull(state.downX, input.x, config), config)
+            // The pull is how far toward the thumb edge the finger is, after the slop, so the row does not
+            // jump when the swipe begins.
+            is ArbiterState.RowSwipe ->
+                swipe(state, max(0f, (input.x - state.downX) * config.thumbSide.edgeSign - config.slop), config)
+
+            is ArbiterState.RowLongPress -> drag(state, input, config)
 
             is ArbiterState.EmptySpaceSwipe ->
                 state.rise(if (state.downward) input.y - state.downY else state.downY - input.y, config)
@@ -77,7 +82,7 @@ internal object TouchArbiter {
 
             target is TouchTarget.Row && dx * config.thumbSide.edgeSign > 0f -> {
                 val started = ArbiterState.RowSwipe(state.pointer, target.key, state.downX, pull = 0f, armed = false)
-                swipe(started, edgePull(state.downX, input.x, config), config)
+                swipe(started, max(0f, (input.x - state.downX) * config.thumbSide.edgeSign - config.slop), config)
             }
 
             else -> ArbiterTransition(ArbiterState.Unowned(state.pointer))
@@ -95,9 +100,25 @@ internal object TouchArbiter {
         )
     }
 
-    /** How far toward the thumb edge the finger is, after the slop, so the row does not jump when the swipe begins. */
-    private fun edgePull(downX: Float, x: Float, config: ArbiterConfig): Float =
-        max(0f, (x - downX) * config.thumbSide.edgeSign - config.slop)
+    /**
+     * Movement after a long-press on a favourite row. A hold stays a hold until the finger moves vertically
+     * beyond the slop: sideways travel never starts the drag, and once dragging the row owns the touch, so a
+     * later sideways wobble cannot hand it back (rule 43a).
+     */
+    private fun drag(
+        state: ArbiterState.RowLongPress,
+        input: ArbiterInput.Move,
+        config: ArbiterConfig,
+    ): ArbiterTransition {
+        if (!state.favourite) return unchanged(state)
+        val dy = input.y - state.downY
+        val dx = input.x - state.downX
+        val vertical = abs(dx) < config.horizontalBias * abs(dy)
+        val dragging = state.dragging || (abs(dy) > config.slop && vertical)
+        val next = state.copy(dragging = dragging, offsetY = dy)
+        val effects = if (dragging) listOf(ArbiterEffect.DragMoved(state.key, dy)) else emptyList()
+        return ArbiterTransition(next, effects)
+    }
 
     private fun swipe(state: ArbiterState.RowSwipe, pull: Float, config: ArbiterConfig): ArbiterTransition {
         val armed = pull >= config.swipeArmDistance
@@ -123,6 +144,15 @@ internal object TouchArbiter {
             ArbiterTransition(ArbiterState.Idle, listOf(effect))
         }
 
+        is ArbiterState.RowLongPress -> ArbiterTransition(
+            ArbiterState.Idle,
+            when {
+                !state.favourite -> emptyList()
+                state.dragging -> listOf(ArbiterEffect.DragCommitted(state.key, state.offsetY))
+                else -> listOf(ArbiterEffect.LongPressed(state.key))
+            },
+        )
+
         is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
             ArbiterState.Idle,
             if (state.armed) {
@@ -145,8 +175,21 @@ internal object TouchArbiter {
         if (state !is ArbiterState.Undecided) return unchanged(state)
         val pointer = state.pointer
         return when (val target = state.target) {
-            is TouchTarget.Row ->
-                ArbiterTransition(ArbiterState.RowLongPress(pointer), listOf(ArbiterEffect.LongPressed(target.key)))
+            is TouchTarget.Row -> {
+                val armed = ArbiterState.RowLongPress(
+                    pointer,
+                    target.key,
+                    state.downX,
+                    state.downY,
+                    favourite = target.favourite,
+                )
+                val effect = if (target.favourite) {
+                    ArbiterEffect.DragArmed(target.key)
+                } else {
+                    ArbiterEffect.LongPressed(target.key)
+                }
+                ArbiterTransition(armed, listOf(effect))
+            }
 
             TouchTarget.Widget ->
                 ArbiterTransition(ArbiterState.WidgetLongPress(pointer), listOf(ArbiterEffect.WidgetLongPressed))
@@ -165,6 +208,11 @@ internal object TouchArbiter {
 
         is ArbiterState.RowSwipe ->
             ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.SwipeCancelled(state.key)))
+
+        is ArbiterState.RowLongPress -> ArbiterTransition(
+            ArbiterState.Idle,
+            if (state.favourite) listOf(ArbiterEffect.DragCancelled(state.key)) else emptyList(),
+        )
 
         else -> ArbiterTransition(ArbiterState.Idle)
     }

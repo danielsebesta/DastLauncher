@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -37,6 +38,7 @@ internal class HomeGestures(
     val swipe: RowSwipeState,
     private val haptics: RailHaptics,
     private val column: HomeColumnState,
+    val drag: FavouriteDragState = FavouriteDragState(),
 ) {
     /** Shared with the widget host: where the widget is, and who to tell about its long-press. */
     val widgetSlot = WidgetSlotState()
@@ -49,6 +51,13 @@ internal class HomeGestures(
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
+
+    /** The favourites block's row keys in order, refreshed on every composition; a drag arms against it. */
+    var favouriteKeys: List<String> = emptyList()
+
+    /** The touch slop in pixels: a favourite only counts as dragged once the finger passes it after arming. */
+    var dragThreshold = 0f
+
     private var touchedRow: RowRef? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
@@ -74,13 +83,16 @@ internal class HomeGestures(
         touchedRow = if (inRail || inWidget) null else bounds.rowAt(position.x, position.y)
         return when {
             actionButtonBounds.contains(position) -> TouchTarget.ActionButton
+
             inRail -> TouchTarget.Rail
+
             inWidget -> TouchTarget.Widget
-            else -> touchedRow?.let { TouchTarget.Row(it.id) } ?: gapOrHeader(position)
+
+            else -> touchedRow?.let { row ->
+                TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
+            } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
         }
     }
-
-    private fun gapOrHeader(position: Offset) = if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 
     fun handle(effect: ArbiterEffect) {
         if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
@@ -153,9 +165,53 @@ internal class HomeGestures(
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
 
             is ArbiterEffect.LongPressed -> {
+                // On a favourite row this is a hold that never turned into a drag: the arm falls away and
+                // the sheet opens on lift, as it always did at the long-press time on a list row.
+                drag.clearArmed(effect.key)
                 haptics.tick(TickStrength.Boundary)
                 requestOptions(effect.key)
             }
+
+            is ArbiterEffect.DragArmed,
+            is ArbiterEffect.DragMoved,
+            is ArbiterEffect.DragCommitted,
+            is ArbiterEffect.DragCancelled,
+            -> handleDrag(effect)
+
+            else -> Unit
+        }
+    }
+
+    private fun handleDrag(effect: ArbiterEffect) {
+        when (effect) {
+            is ArbiterEffect.DragArmed -> {
+                haptics.tick(TickStrength.Boundary)
+                // Arm against the heights the bounds registry knows; a favourite scrolled out of view has
+                // no measured height yet, so it borrows the dragged row's. Without even that there is
+                // nothing to drag against, and the sheet opens as it always did.
+                val draggedHeight = bounds.boundsOf(RowLayer.Favourites, effect.key)?.height
+                if (draggedHeight == null) {
+                    requestOptions(effect.key)
+                } else {
+                    val heights = favouriteKeys.map {
+                        bounds.boundsOf(RowLayer.Favourites, it)?.height ?: draggedHeight
+                    }
+                    if (!drag.arm(effect.key, favouriteKeys, heights, dragThreshold)) {
+                        requestOptions(effect.key)
+                    }
+                }
+            }
+
+            is ArbiterEffect.DragMoved -> if (drag.dragTo(effect.offsetY)) {
+                haptics.tick(TickStrength.Letter)
+            }
+
+            is ArbiterEffect.DragCommitted -> {
+                drag.dragTo(effect.offsetY)
+                drag.commit()?.let { (from, to) -> onEvent(HomeEvent.Reorder(from, to)) }
+            }
+
+            is ArbiterEffect.DragCancelled -> drag.cancel()
 
             else -> Unit
         }
@@ -246,6 +302,8 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
+    gestures.favouriteKeys = state.favouriteItems.map(::favouriteRowKey)
+    gestures.dragThreshold = LocalViewConfiguration.current.touchSlop
     gestures.optionsOpen = state.sheetOpen
     gestures.onEvent = onEvent
     gestures.topLine = metrics.topLine

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +11,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,6 +23,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -121,19 +124,50 @@ private fun LazyListScope.favouriteItems(
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
         item(key = "no-favourites") { NoFavouritesLine(alpha) }
-    } else {
-        items(favourites, key = ::favouriteKey) { favourite ->
-            when (favourite) {
-                is HomeFavourite.App -> AppRow(favourite.entry, RowLayer.Favourites, environment, alpha)
-                is HomeFavourite.Folder -> FolderRow(favourite, environment, alpha)
-            }
+        return
+    }
+    // While a favourite is dragged the column shows the drag's preview order, and siblings take their new
+    // slots with the placement animation unless motion is reduced. At rest the drag is idle, the order is
+    // the block's own, and no row carries the animation modifier (rule 43a).
+    val drag = environment.drag
+    val shown = drag.previewKeys?.let { preview ->
+        favourites.sortedBy { favourite ->
+            preview.indexOf(favouriteRowKey(favourite)).takeIf { it >= 0 } ?: Int.MAX_VALUE
+        }
+    } ?: favourites
+    val placement = if (environment.reducedMotion) null else spring<IntOffset>()
+    itemsIndexed(shown, key = { _, favourite -> favouriteKey(favourite) }) { _, favourite ->
+        val index = favourites.indexOf(favourite)
+        val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placement) else Modifier
+        when (favourite) {
+            is HomeFavourite.App -> AppRow(
+                favourite.entry,
+                RowLayer.Favourites,
+                environment,
+                alpha,
+                modifier = rowModifier,
+                favouriteIndex = index,
+                favouriteCount = favourites.size,
+            )
+
+            is HomeFavourite.Folder -> FolderRow(
+                favourite,
+                environment,
+                alpha,
+                rowModifier,
+                favouriteIndex = index,
+                favouriteCount = favourites.size,
+            )
         }
     }
 }
 
-private fun favouriteKey(favourite: HomeFavourite): String = when (favourite) {
-    is HomeFavourite.App -> "favourite:${rowId(favourite.entry.id)}"
-    is HomeFavourite.Folder -> "favourite:${folderRowId(favourite.id)}"
+internal fun favouriteKey(favourite: HomeFavourite): String = "favourite:${favouriteRowKey(favourite)}"
+
+/** The key a favourite row goes by in the bounds registry and the touch arbiter, without the list prefix. */
+internal fun favouriteRowKey(favourite: HomeFavourite): String = when (favourite) {
+    is HomeFavourite.App -> rowId(favourite.entry.id)
+    is HomeFavourite.Folder -> folderRowId(favourite.id)
 }
 
 private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: RowEnvironment, mask: ColumnMask) {

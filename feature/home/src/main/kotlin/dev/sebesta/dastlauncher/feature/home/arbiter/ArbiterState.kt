@@ -57,7 +57,20 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
-    data class RowLongPress(val pointer: Long) : ArbiterState {
+    /**
+     * The long-press time passed on a row. On a favourite row the press is only armed: [dragging] turns
+     * true once the finger moves vertically beyond the slop, [offsetY] is its total displacement from
+     * where it came down, and lifting then commits the drag instead of asking for the sheet.
+     */
+    data class RowLongPress(
+        val pointer: Long,
+        val key: String = "",
+        val downX: Float = 0f,
+        val downY: Float = 0f,
+        val favourite: Boolean = false,
+        val dragging: Boolean = false,
+        val offsetY: Float = 0f,
+    ) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 

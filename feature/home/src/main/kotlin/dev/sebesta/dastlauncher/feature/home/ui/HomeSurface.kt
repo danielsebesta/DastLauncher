@@ -106,6 +106,9 @@ internal fun HomeSurface(
         onFolder = { folderId -> onEvent(HomeFolderEvent.Opened(folderId)) },
         onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },
         showFavouriteLabels = scene.state.preferences.showFavouriteLabels,
+        drag = gestures.drag,
+        reducedMotion = column.reducedMotion,
+        onReorderFavourite = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
     )
 
     Box(

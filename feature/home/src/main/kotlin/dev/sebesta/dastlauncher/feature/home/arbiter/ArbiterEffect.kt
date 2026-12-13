@@ -34,6 +34,18 @@ internal sealed interface ArbiterEffect {
 
     data class LongPressed(val key: String) : ArbiterEffect
 
+    /** The long-press time passed on a favourite row: the row is armed for a possible drag. */
+    data class DragArmed(val key: String) : ArbiterEffect
+
+    /** A dragging favourite row follows the finger; [offsetY] is its displacement from where it came down. */
+    data class DragMoved(val key: String, val offsetY: Float) : ArbiterEffect
+
+    /** A dragging favourite row lifted; [offsetY] is where it ended from where it came down. */
+    data class DragCommitted(val key: String, val offsetY: Float) : ArbiterEffect
+
+    /** A favourite drag was taken away; nothing was written and the original order stands. */
+    data class DragCancelled(val key: String) : ArbiterEffect
+
     /** A long-press on the widget in the column. */
     data object WidgetLongPressed : ArbiterEffect
 

@@ -389,14 +389,94 @@ class TouchArbiterTest {
     fun theLongPressTimeOnARowAsksForTheSheetOnceAndNeverScrolls() {
         val run = run().down(row).feed(ArbiterInput.LongPressElapsed)
 
-        assertEquals(ArbiterState.RowLongPress(1), run.state)
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f), run.state)
         assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
 
         run.clearEffects().move(500f, 900f).feed(ArbiterInput.LongPressElapsed)
 
-        assertEquals(ArbiterState.RowLongPress(1), run.state)
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f), run.state)
         assertTrue(run.effects.isEmpty())
         assertTrue(run.state.consumesTouches)
+    }
+
+    @Test
+    fun theLongPressTimeOnAFavouriteRowArmsADragInsteadOfAskingForTheSheet() {
+        val run = run().down(TouchTarget.Row("row", favourite = true)).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragArmed("row")), run.effects)
+        assertTrue(run.state.consumesTouches)
+    }
+
+    @Test
+    fun aFavouriteHoldThatNeverDragsAsksForTheSheetOnLift() {
+        val run = run().down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .move(503f, 508f)
+            .clearEffects()
+            .up()
+
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aFavouriteDragFollowsTheFingerAndCommitsOnceOnLift() {
+        val run = run().down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .clearEffects()
+
+        run.move(500f, 560f)
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragMoved("row", 60f)), run.effects)
+
+        run.clearEffects().move(500f, 620f).clearEffects().up()
+
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCommitted("row", 120f)), run.effects)
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aSidewaysMoveAfterArmingDoesNotStartAFavouriteDrag() {
+        val run = run().down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .clearEffects()
+
+        run.move(700f, 500f)
+
+        assertTrue(run.effects.isEmpty())
+        assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
+
+        run.clearEffects().up()
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
+    }
+
+    @Test
+    fun aSystemCancelOfAFavouriteDragCancelsWithoutACommit() {
+        val run = run().down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .move(500f, 600f)
+            .clearEffects()
+            .feed(ArbiterInput.Cancel)
+
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragCancelled("row")), run.effects)
+        assertEquals(ArbiterState.Idle, run.state)
+    }
+
+    @Test
+    fun aVerticalFavouriteDragWorksWithEitherThumbSide() {
+        val right = run().down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .clearEffects()
+            .move(500f, 580f)
+        val left = Run(config.copy(thumbSide = ThumbSide.Left))
+            .down(TouchTarget.Row("row", favourite = true))
+            .feed(ArbiterInput.LongPressElapsed)
+            .clearEffects()
+            .move(500f, 580f)
+
+        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragMoved("row", 80f)), right.effects)
+        assertEquals(right.effects, left.effects)
+        assertEquals(right.state, left.state)
     }
 
     @Test

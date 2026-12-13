@@ -7,7 +7,11 @@ internal sealed interface TouchTarget {
     /** The action button; it runs its own tap, long-press and swipe up (design brief section 3). */
     data object ActionButton : TouchTarget
 
-    data class Row(val key: String) : TouchTarget
+    /**
+     * A row of the column. [favourite] says it sits in the favourites block, where a long-press can be
+     * held into a drag that reorders the block instead of opening the sheet at once (rule 43a).
+     */
+    data class Row(val key: String, val favourite: Boolean = false) : TouchTarget
 
     /** The widget in the column. Its own views handle taps and drags; only a long-press is the arbiter's. */
     data object Widget : TouchTarget

@@ -19,6 +19,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -44,6 +45,8 @@ internal fun FolderRow(
     environment: RowEnvironment,
     alpha: () -> Float,
     modifier: Modifier = Modifier,
+    favouriteIndex: Int = -1,
+    favouriteCount: Int = 0,
 ) {
     val key = folderRowId(folder.id)
     val bounds = environment.bounds
@@ -58,7 +61,9 @@ internal fun FolderRow(
             .graphicsLayer {
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(key)
+                translationY = environment.drag.translationOf(key)
             }
+            .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
             .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it.boundsInWindow()) }
             .then(
                 if (environment.highlighted == RowRef(RowLayer.Favourites, key)) {
@@ -68,6 +73,7 @@ internal fun FolderRow(
                 },
             ),
         preview = { FolderCount(count) },
+        customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount),
         profileLabel = count,
         onClickLabel = stringResource(R.string.home_folder_action_open),
         minHeight = Sizes.HomeRowMinHeight,

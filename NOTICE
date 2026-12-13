@@ -52,3 +52,20 @@ Android Open Source Project, Launcher3
   Used in: feature/widgets (DastAppWidgetHost and DastAppWidgetHostView: the host that creates its own host view, the
            rounded-corner clip and the size report, after LauncherWidgetHolder and LauncherAppWidgetHostView). Each
            adapted file keeps the Apache-2.0 header and says what was changed.
+
+Index Launcher
+  Licence: MIT
+  Source:  https://github.com/idan/indexlauncher, commit fbac7e4cbdb5e06b65bb6355d251953e3dba7b73
+  Copyright (c) 2026 Idan Gazit
+  Used in: feature/home (FavouriteDragMachine: the dragged row's centre crossing its siblings' centres to
+           pick the target slot, the local preview order that only a completed drop writes through, and
+           hold-without-drag lifting as a plain long-press, after ui/FavoriteReorderState.kt). The adapted
+           file keeps the MIT header and says what was changed; the edge auto-scroll is not taken.
+
+Slate (slate-braniik)
+  Licence: MIT
+  Source:  https://github.com/braniik/Slate, commit 5bc40982b984ea6bca79dc179f552d693ad4775e
+  Copyright (c) 2026 Branislav Matula
+  Used in: feature/home (FavouriteDragMachine: the centre-crossing swap with the drag offset kept
+           continuous across a swap, after ui/drawer/list/HomeList.kt). The adapted file keeps the MIT
+           header and says what was changed.

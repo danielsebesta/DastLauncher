@@ -102,7 +102,7 @@ class HomeGesturesTest {
         bounds.update(RowLayer.Favourites, "maps", Rect(0f, 600f, 900f, 700f))
         bounds.update(RowLayer.AppList, "phone", Rect(0f, 900f, 900f, 1000f))
 
-        assertEquals(TouchTarget.Row("maps"), gestures.classify(Offset(400f, 650f)))
+        assertEquals(TouchTarget.Row("maps", favourite = true), gestures.classify(Offset(400f, 650f)))
         assertEquals(TouchTarget.Row("phone"), gestures.classify(Offset(400f, 950f)))
     }
 
@@ -174,5 +174,55 @@ class HomeGesturesTest {
 
         assertEquals(null, column.scrubbedEntry)
         assertTrue(events.isEmpty())
+    }
+
+    private fun favouriteDrag() {
+        bounds.update(RowLayer.Favourites, "a", Rect(0f, 600f, 900f, 700f))
+        bounds.update(RowLayer.Favourites, "b", Rect(0f, 700f, 900f, 800f))
+        bounds.update(RowLayer.Favourites, "c", Rect(0f, 800f, 900f, 900f))
+        gestures.favouriteKeys = listOf("a", "b", "c")
+        gestures.dragThreshold = 10f
+    }
+
+    @Test
+    fun aFavouriteDragCommitsExactlyOneReorderOnLift() {
+        favouriteDrag()
+
+        gestures.handle(ArbiterEffect.DragArmed("a"))
+        gestures.handle(ArbiterEffect.DragMoved("a", 60f))
+        gestures.handle(ArbiterEffect.DragMoved("a", 120f))
+        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        // A repeated commit effect sees no armed machine and writes nothing more.
+        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.Reorder(0, 1)), events)
+        assertFalse(gestures.drag.armed)
+    }
+
+    @Test
+    fun aCancelledFavouriteDragWritesNothingAndRestoresTheOrder() {
+        favouriteDrag()
+
+        gestures.handle(ArbiterEffect.DragArmed("a"))
+        gestures.handle(ArbiterEffect.DragMoved("a", 250f))
+        gestures.handle(ArbiterEffect.DragCancelled("a"))
+
+        assertTrue(events.isEmpty())
+        assertFalse(gestures.drag.armed)
+    }
+
+    @Test
+    fun aFavouriteHoldOpensTheOptionsOnLiftAndDropsTheArm() {
+        favouriteDrag()
+        val app = dev.sebesta.dastlauncher.feature.home.data.PreviewData.entry("Maps", "M")
+        gestures.appsById = mapOf(rowId(app.id) to app)
+        bounds.update(RowLayer.Favourites, rowId(app.id), Rect(0f, 600f, 900f, 700f))
+        gestures.favouriteKeys = listOf(rowId(app.id))
+
+        gestures.handle(ArbiterEffect.DragArmed(rowId(app.id)))
+        gestures.handle(ArbiterEffect.LongPressed(rowId(app.id)))
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(app)), events)
+        assertFalse(gestures.drag.armed)
     }
 }

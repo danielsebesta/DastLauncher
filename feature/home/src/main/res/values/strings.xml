@@ -20,6 +20,8 @@
   <string name="home_app_action_row_popup">Notifications and shortcuts</string>
   <string name="home_app_action_open_notification">Open notification</string>
   <string name="home_app_action_dismiss_preview">Dismiss preview</string>
+  <string name="home_app_action_move_up">Move up</string>
+  <string name="home_app_action_move_down">Move down</string>
   <string name="home_folder_action_open">Open folder</string>
   <plurals name="home_folder_app_count">
     <item quantity="one">%1$d app</item>

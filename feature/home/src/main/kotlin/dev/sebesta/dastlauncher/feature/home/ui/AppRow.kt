@@ -24,6 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -57,6 +58,8 @@ internal fun AppRow(
     environment: RowEnvironment,
     alpha: () -> Float,
     modifier: Modifier = Modifier,
+    favouriteIndex: Int = -1,
+    favouriteCount: Int = 0,
 ) {
     val id = rowId(app.id)
     val bounds = environment.bounds
@@ -100,7 +103,7 @@ internal fun AppRow(
                 openRowPopup()
                 true
             },
-        ) + previewActions(
+        ) + favouriteMoveActions(environment, favouriteIndex, favouriteCount) + previewActions(
             preview,
             openNotificationLabel,
             dismissPreviewLabel,
@@ -174,7 +177,9 @@ private fun Modifier.rowChrome(
     graphicsLayer {
         this.alpha = alpha()
         translationX = environment.swipe.offsetOf(id)
+        translationY = environment.drag.translationOf(id)
     }
+        .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
         .onGloballyPositioned { environment.bounds.update(layer, id, it.boundsInWindow()) }
         .then(
             if (environment.highlighted == RowRef(layer, id)) {

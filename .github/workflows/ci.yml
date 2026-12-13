@@ -2,8 +2,14 @@ name: CI
 
 on:
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 
 permissions:
   contents: read
@@ -12,8 +18,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Parallel shards on separate runners; the aggregator job below keeps the
+# historical "build" status check name. GitHub Actions has no YAML anchors,
+# so the setup steps repeat per job. settings.gradle.kts auto-includes every
+# module under core/, data/ and feature/, but the test shards list modules
+# explicitly: when adding a module with tests, add its test task to one shard.
+# JVM library modules (dastlauncher.jvm.library) have `test`, Android modules
+# have `testDebugUnitTest`.
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -36,8 +49,8 @@ jobs:
             sdkmanager --sdk_root="$SDK" "platforms;android-37.2"
           fi
 
-      - name: Build and test
-        run: ./gradlew check assembleDebug --stacktrace
+      - name: Detekt, Spotless and Android Lint
+        run: ./gradlew detekt spotlessCheck lintDebug --stacktrace
         env:
           CI: "true"
 
@@ -45,7 +58,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: reports
+          name: reports-lint
           path: |
             **/build/reports/tests/**
             **/build/reports/lint-results*
@@ -53,3 +66,189 @@ jobs:
             **/build/reports/spotless/**
           if-no-files-found: ignore
           retention-days: 7
+
+  test-a:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK platform
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ ! -d "$SDK/platforms/android-37.2" ]; then
+            yes | sdkmanager --sdk_root="$SDK" --licenses > /dev/null || true
+            sdkmanager --sdk_root="$SDK" "platforms;android-37.2"
+          fi
+
+      - name: App, home and core ui tests, debug APK and benchmark build
+        run: ./gradlew :app:testDebugUnitTest :feature:home:testDebugUnitTest :core:ui:testDebugUnitTest :app:assembleDebug :benchmark:assemble --stacktrace
+        env:
+          CI: "true"
+
+      - name: Upload test, lint and detekt reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-test-a
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results*
+            **/build/reports/detekt/**
+            **/build/reports/spotless/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  test-b:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK platform
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ ! -d "$SDK/platforms/android-37.2" ]; then
+            yes | sdkmanager --sdk_root="$SDK" --licenses > /dev/null || true
+            sdkmanager --sdk_root="$SDK" "platforms;android-37.2"
+          fi
+
+      - name: Designsystem and screenshot feature tests
+        run: ./gradlew :core:designsystem:testDebugUnitTest :feature:apppopup:testDebugUnitTest :feature:glance:testDebugUnitTest :feature:mediacard:testDebugUnitTest :feature:usagebreaker:testDebugUnitTest :data:media:testDebugUnitTest :data:notifications:testDebugUnitTest --stacktrace
+        env:
+          CI: "true"
+
+      - name: Upload test, lint and detekt reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-test-b
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results*
+            **/build/reports/detekt/**
+            **/build/reports/spotless/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  test-c:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK platform
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ ! -d "$SDK/platforms/android-37.2" ]; then
+            yes | sdkmanager --sdk_root="$SDK" --licenses > /dev/null || true
+            sdkmanager --sdk_root="$SDK" "platforms;android-37.2"
+          fi
+
+      - name: Search and settings tests
+        run: ./gradlew :feature:search:testDebugUnitTest :feature:settings:testDebugUnitTest :data:search:testDebugUnitTest --stacktrace
+        env:
+          CI: "true"
+
+      - name: Upload test, lint and detekt reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-test-c
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results*
+            **/build/reports/detekt/**
+            **/build/reports/spotless/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  test-d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Install Android SDK platform
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ ! -d "$SDK/platforms/android-37.2" ]; then
+            yes | sdkmanager --sdk_root="$SDK" --licenses > /dev/null || true
+            sdkmanager --sdk_root="$SDK" "platforms;android-37.2"
+          fi
+
+      - name: Remaining module tests
+        run: ./gradlew :core:datastore:testDebugUnitTest :core:gestures:test :core:model:test :core:pins:test :data:apps:testDebugUnitTest :data:backup:test :data:icons:testDebugUnitTest :data:library:testDebugUnitTest :data:settings:testDebugUnitTest :data:shortcuts:testDebugUnitTest :data:usage:testDebugUnitTest :data:usagebreaker:testDebugUnitTest :data:widgets:test :feature:widgets:testDebugUnitTest --stacktrace
+        env:
+          CI: "true"
+
+      - name: Upload test, lint and detekt reports
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-test-d
+          path: |
+            **/build/reports/tests/**
+            **/build/reports/lint-results*
+            **/build/reports/detekt/**
+            **/build/reports/spotless/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [lint, test-a, test-b, test-c, test-d]
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Require every upstream job to pass
+        env:
+          LINT_RESULT: ${{ needs.lint.result }}
+          TEST_A_RESULT: ${{ needs.test-a.result }}
+          TEST_B_RESULT: ${{ needs.test-b.result }}
+          TEST_C_RESULT: ${{ needs.test-c.result }}
+          TEST_D_RESULT: ${{ needs.test-d.result }}
+        run: |
+          failed=0
+          for result in "$LINT_RESULT" "$TEST_A_RESULT" "$TEST_B_RESULT" "$TEST_C_RESULT" "$TEST_D_RESULT"; do
+            if [ "$result" != "success" ]; then
+              echo "Upstream job result: $result"
+              failed=1
+            fi
+          done
+          exit "$failed"

@@ -28,7 +28,7 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 
 | Command | What it does |
 |---|---|
-| `./gradlew check assembleDebug` | What CI runs: unit tests, detekt and Spotless in every module, Android Lint in the Android modules, then the debug APK. Run it before you open a pull request |
+| `./gradlew check assembleDebug` | Everything CI runs, in one local command: unit tests, detekt and Spotless in every module, Android Lint in the Android modules, then the debug APK. CI splits the same work over parallel jobs. Run it before you open a pull request |
 | `./gradlew test` | Unit tests, including the Robolectric and Compose UI tests |
 | `./gradlew spotlessApply` | Formats Kotlin sources and Gradle scripts. `spotlessCheck`, part of `check`, only reports |
 | `./gradlew detekt` | Static analysis with the Compose rules, configured in `config/detekt/detekt.yml` |
@@ -37,6 +37,21 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 
 - While you work on one module, run only its tasks, for example `./gradlew :app:testDebugUnitTest :app:detekt`.
 - CI sets `CI=true`, which turns Android Lint warnings into errors. Locally they are only reported, so run `CI=true ./gradlew lint` to see what CI will reject.
+
+### Parallel agents
+
+Never run two agents or worktrees against the default shared `GRADLE_USER_HOME` (`~/.gradle`). Concurrent daemons writing one build cache race each other (KSP snapshot and cache entries have been corrupted this way, including a poisoned `:app:lintAnalyzeDebug` entry keyed without `local.properties`). Give each concurrent agent its own isolated home, and share only the downloaded wrapper distributions, which are read-only once fetched:
+
+```powershell
+$env:GRADLE_USER_HOME = "$env:TEMP\dl-gradle-home-<agent-name>"
+New-Item -ItemType Directory -Force "$env:GRADLE_USER_HOME\wrapper"
+New-Item -ItemType Junction -Path "$env:GRADLE_USER_HOME\wrapper\dists" -Target "$env:USERPROFILE\.gradle\wrapper\dists"
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"   # instead of local.properties
+```
+
+The first run in a fresh home downloads the dependencies again (measured locally: `spotlessCheck` took 183 s isolated against 28 s with the warm shared home); later runs are normal. Do not junction the caches — sharing them is what caused the races. Set `CI=true` in the same shell so Lint matches CI.
+
+`StoreRegistrationTest` (`:core:datastore`) scans the whole source tree at test time, so the build cache can consider it up to date after a store is added in another module. After adding or renaming a persistent store elsewhere, rerun it with `--no-build-cache` or `cleanTestDebugUnitTest` (for example `./gradlew :core:datastore:cleanTestDebugUnitTest :core:datastore:testDebugUnitTest`).
 
 ## Hard rules
 

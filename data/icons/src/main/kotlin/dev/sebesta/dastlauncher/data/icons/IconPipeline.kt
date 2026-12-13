@@ -178,10 +178,12 @@ internal class IconPipeline @Inject constructor(
                 )
 
                 else -> RenderStep.Done(
-                    if (themed) {
-                        null
-                    } else {
-                        platformDrawable()?.let { drawable ->
+                    platformDrawable()?.let { drawable ->
+                        // A themed request with no pack art and no monochrome layer gets a silhouette of the
+                        // platform icon, never its colours, so every icon reads as themed.
+                        if (themed) {
+                            IconRenderer.renderSilhouette(drawable, request.mask, request.sizePx)
+                        } else {
                             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
                         }
                     },
@@ -210,7 +212,9 @@ internal class IconPipeline @Inject constructor(
                 )
 
                 else -> KindStep.Done(
-                    if (themed) null else platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Colour) },
+                    platformDrawable()?.let { drawable ->
+                        if (themed) AppIconKind.Monochrome else IconRenderer.kindOf(drawable, IconStyle.Colour)
+                    },
                 )
             }
 

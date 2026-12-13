@@ -2,13 +2,21 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 import kotlin.math.min
 import kotlin.math.roundToInt
+
+/**
+ * Source alpha at or above which a pixel counts as ink in a silhouette: half coverage. Anti-aliased edge pixels at
+ * or over half coverage belong to the glyph, fainter ones are halo and shadow fringe that must not turn into ink.
+ */
+private const val SILHOUETTE_ALPHA_THRESHOLD = 128
 
 /** Draws a platform drawable into a square bitmap. */
 internal object IconRenderer {
@@ -47,6 +55,51 @@ internal object IconRenderer {
         val bitmap = createBitmap(sizePx, sizePx)
         drawFitted(Canvas(bitmap), drawable, sizePx)
         return RenderedIcon(bitmap, AppIconKind.Monochrome)
+    }
+
+    /**
+     * A silhouette of [drawable] for a themed request with no monochrome glyph to draw, so a themed icon never
+     * falls back to the app's colours. The source is the adaptive foreground layer when there is one (the glyph
+     * shape, as with a monochrome layer), otherwise the drawable as a whole, fitted as a legacy icon is. Pixels are
+     * kept or dropped on source alpha alone: alpha is the coverage that carries the glyph's shape, and gating on
+     * luminance as well would erase legitimate white glyphs, whose polarity against an unknown ground is arbitrary.
+     * Kept pixels are one opaque ink colour and dropped ones transparent, so the bitmap is an alpha mask the screen
+     * tints exactly as it tints a monochrome glyph; the reported kind is [AppIconKind.Monochrome] for that reason.
+     * [mask] cuts an adaptive foreground with the device mask, as a colour adaptive icon is cut, and never cuts a
+     * single-layer picture, matching [render].
+     */
+    fun renderSilhouette(drawable: Drawable, mask: IconMask, sizePx: Int): RenderedIcon {
+        val source = createBitmap(sizePx, sizePx)
+        drawSilhouetteSource(Canvas(source), drawable, mask, sizePx)
+        return RenderedIcon(silhouetteOf(source), AppIconKind.Monochrome)
+    }
+
+    private fun drawSilhouetteSource(canvas: Canvas, drawable: Drawable, mask: IconMask, sizePx: Int) {
+        val foreground = (drawable as? AdaptiveIconDrawable)?.foreground
+        when {
+            foreground == null -> drawFitted(canvas, drawable, sizePx)
+
+            mask == IconMask.System -> {
+                // A throwaway adaptive icon puts the foreground alone through the drawable's own device mask.
+                val masked = AdaptiveIconDrawable(ColorDrawable(Color.TRANSPARENT), foreground)
+                masked.setBounds(0, 0, sizePx, sizePx)
+                masked.draw(canvas)
+            }
+
+            else -> drawLayers(canvas, sizePx, foreground)
+        }
+    }
+
+    private fun silhouetteOf(source: Bitmap): Bitmap {
+        val pixels = IntArray(source.width * source.height)
+        source.getPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
+        for (index in pixels.indices) {
+            pixels[index] =
+                if (Color.alpha(pixels[index]) >= SILHOUETTE_ALPHA_THRESHOLD) Color.BLACK else Color.TRANSPARENT
+        }
+        return createBitmap(source.width, source.height).apply {
+            setPixels(pixels, 0, source.width, 0, 0, source.width, source.height)
+        }
     }
 
     private fun monochromeLayer(drawable: Drawable): Drawable? =

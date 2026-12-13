@@ -5,7 +5,6 @@ import android.graphics.drawable.ColorDrawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -138,6 +137,10 @@ class IconPipelinePackTest {
         platform.icons[entry] = { ColorDrawable(Color.RED) }
 
         assertEquals(Color.RED, checkNotNull(plain.render(request())).bitmap.getPixel(0, 0))
-        assertNull(plain.render(request(IconStyle.Monochrome)))
+
+        // Themed with neither a pack nor a monochrome layer: a silhouette keeps the icon themed, in ink, not red.
+        val silhouette = checkNotNull(plain.render(request(IconStyle.Monochrome)))
+        assertEquals(AppIconKind.Monochrome, silhouette.kind)
+        assertEquals(Color.BLACK, silhouette.bitmap.getPixel(0, 0))
     }
 }

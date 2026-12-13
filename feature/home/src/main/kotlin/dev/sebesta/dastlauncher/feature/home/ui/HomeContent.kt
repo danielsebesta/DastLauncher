@@ -38,11 +38,13 @@ internal fun HomeContent(
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
+    setupCards: (@Composable () -> Unit)? = null,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
     val entries = remember(state.sections) { railEntries(state.sections) }
-    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() || state.mediaCard != null
+    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
+        state.mediaCard != null || setupCards != null
     val hasWidget = widget != null
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
         (state.privateSpace?.let { 1 + it.entries.size } ?: 0)
@@ -97,6 +99,7 @@ internal fun HomeContent(
                     scene = HomeScene(state, metrics, entries, gestures, column, scrim),
                     header = header,
                     widget = widget,
+                    setupCards = setupCards,
                     onHeaderHeight = { headerHeight = it },
                     onEvent = onEvent,
                 )

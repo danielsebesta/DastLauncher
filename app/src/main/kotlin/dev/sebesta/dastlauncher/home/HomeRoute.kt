@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
@@ -36,6 +37,9 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                         header = { GlanceRoute() },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
+                        setupCards = {
+                            SetupCardsRoute(onOpenSettings = { _ -> context.startActivity(settingsIntent(context)) })
+                        },
                     )
                 },
                 search = { initialText, onClose -> SearchRoute(onClose = onClose, initialText = initialText) },

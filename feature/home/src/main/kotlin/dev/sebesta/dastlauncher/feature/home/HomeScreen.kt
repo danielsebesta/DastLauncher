@@ -37,6 +37,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
+    setupCards: (@Composable () -> Unit)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     Box(modifier.fillMaxSize()) {
@@ -46,7 +47,7 @@ fun HomeScreen(
             HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
 
             is HomeUiState.Ready -> {
-                HomeContent(state, onEvent, header = header, widget = widget)
+                HomeContent(state, onEvent, header = header, widget = widget, setupCards = setupCards)
                 state.rowPopup?.let { RowPopupHost(it, onEvent) }
                 state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
                 state.optionsFor?.let { options ->

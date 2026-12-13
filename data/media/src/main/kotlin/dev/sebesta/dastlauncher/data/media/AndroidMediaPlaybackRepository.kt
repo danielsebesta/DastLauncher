@@ -25,7 +25,11 @@ import kotlin.time.Duration.Companion.milliseconds
  *
  * All session state is touched on the main thread: controller callbacks arrive on the main handler, commands come
  * from the UI, and the app-index collection runs on [MediaScope].
+ *
+ * Twelve functions: the transport commands, the card lifecycle (hide/show/open/step) and the session plumbing in
+ * one facade over the tracker; splitting it is tracked follow-up.
  */
+@Suppress("TooManyFunctions")
 @Singleton
 internal class AndroidMediaPlaybackRepository @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -115,8 +119,8 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     }
 
     override fun showCard() {
-        val state = tracker[builder.visibleKey ?: return] ?: return
-        tracker.put(state.copy(locallyHidden = false, hiddenTrack = null))
+        val hidden = tracker.values().firstOrNull { it.locallyHidden } ?: return
+        tracker.put(hidden.copy(locallyHidden = false, hiddenTrack = null))
         recompute()
     }
 

@@ -36,6 +36,8 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
  * @param onAddWidget called when the user asks for the widget picker: a long-press on empty space or the "Add widget"
  *   action. Null when the host has no widgets.
  * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
+ * @param setupCards the dismissible setup cards in the leading slot, after the recently installed card; the host
+ *   supplies them (they live in `:feature:settings`) and null leaves the slot to the cards home owns.
  */
 @Composable
 fun HomeRoute(
@@ -47,6 +49,7 @@ fun HomeRoute(
     header: @Composable () -> Unit = {},
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
+    setupCards: (@Composable () -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
@@ -106,6 +109,7 @@ fun HomeRoute(
         modifier = modifier,
         header = header,
         widget = widget,
+        setupCards = setupCards,
     )
 }
 

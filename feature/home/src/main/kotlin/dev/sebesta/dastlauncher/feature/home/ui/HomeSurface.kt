@@ -69,6 +69,7 @@ internal fun HomeSurface(
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
+    setupCards: (@Composable () -> Unit)? = null,
 ) {
     val density = LocalDensity.current
     val viewConfiguration = LocalViewConfiguration.current
@@ -107,7 +108,7 @@ internal fun HomeSurface(
         ListScrimLayer(scene.scrim)
         HeaderZone(scene, header, onHeaderHeight)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            ColumnPane(scene, environment, onEvent, widget)
+            ColumnPane(scene, environment, onEvent, widget, setupCards)
             ActionButtonPane(scene, onEvent)
             if (!scene.state.sheetOpen && scene.state.preferences.showRail) RailPane(scene)
         }
@@ -131,6 +132,7 @@ private fun ColumnPane(
     environment: RowEnvironment,
     onEvent: (HomeEvent) -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
+    setupCards: (@Composable () -> Unit)?,
 ) {
     val density = LocalDensity.current
     val state = scene.state
@@ -148,7 +150,7 @@ private fun ColumnPane(
             sections = state.sections,
             onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
             profileRows = profileRows,
-            card = leadingCard(state, onEvent),
+            card = leadingCard(state, onEvent, setupCards),
             showList = column.listOpen,
             widget = widget?.let { slot -> { slot(widgetSlot) } },
             suggestions = state.suggestedApps,
@@ -220,9 +222,14 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Mo
  * not-home card while another app is home (onboarding spec rule 5), then the recently installed card. Returns null
  * when none applies so the favourites keep the column's top line.
  */
-private fun leadingCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): (@Composable () -> Unit)? {
+private fun leadingCard(
+    state: HomeUiState.Ready,
+    onEvent: (HomeEvent) -> Unit,
+    setupCards: (@Composable () -> Unit)?,
+): (@Composable () -> Unit)? {
     val media = state.mediaCard
-    if (media == null && !state.showNotHomeCard && state.recentlyInstalled.isEmpty()) return null
+    val hasLeadingState = media != null || state.showNotHomeCard || state.recentlyInstalled.isNotEmpty()
+    if (!hasLeadingState && setupCards == null) return null
     return {
         Column {
             media?.let { card ->
@@ -244,6 +251,9 @@ private fun leadingCard(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit):
                     onAddToFavourites = { onEvent(HomeEvent.AddFavourite(it)) },
                     onDismiss = { onEvent(HomeEvent.RecentlyInstalledDismissed(it)) },
                 )
+            }
+            setupCards?.let { cards ->
+                Box(Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small)) { cards() }
             }
         }
     }

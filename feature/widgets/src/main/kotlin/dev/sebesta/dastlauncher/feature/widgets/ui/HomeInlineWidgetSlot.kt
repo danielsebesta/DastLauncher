@@ -10,7 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession

@@ -6,8 +6,8 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.UserHandle
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.core.widgets.WidgetHeightBounds
-import dev.sebesta.dastlauncher.core.widgets.WidgetInitialHeight
+import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.data.widgets.WidgetInitialHeight
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProfiles

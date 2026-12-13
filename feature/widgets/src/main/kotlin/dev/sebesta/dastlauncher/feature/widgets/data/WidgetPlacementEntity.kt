@@ -2,9 +2,9 @@ package dev.sebesta.dastlauncher.feature.widgets.data
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
-import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
-import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 
 @Entity(tableName = "widget_placements")
 internal data class WidgetPlacementEntity(

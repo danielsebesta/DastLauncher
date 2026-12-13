@@ -18,7 +18,7 @@ dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
-    implementation(project(":core:widgets"))
+    implementation(project(":data:widgets"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

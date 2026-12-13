@@ -36,7 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetPickerState
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection

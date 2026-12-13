@@ -7,7 +7,7 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import javax.inject.Inject
 import javax.inject.Singleton
 

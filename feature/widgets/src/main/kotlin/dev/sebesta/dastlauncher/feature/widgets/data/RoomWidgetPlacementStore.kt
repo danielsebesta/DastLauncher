@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
 import androidx.room3.withWriteTransaction
-import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 

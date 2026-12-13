@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.picker
 
 import android.os.UserHandle
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 
 /** One app's widgets in the picker. A work app is its own group, so the same app in two profiles never mixes. */

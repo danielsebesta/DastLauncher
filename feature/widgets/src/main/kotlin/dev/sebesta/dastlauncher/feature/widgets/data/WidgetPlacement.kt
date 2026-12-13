@@ -1,8 +1,8 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
-import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
-import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 
 /**
  * One saved widget slot. [appWidgetId] is device-local and null once it is known to be gone. While

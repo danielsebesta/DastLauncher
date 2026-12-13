@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.widgets
 import android.content.Context
 import androidx.room3.Room
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import kotlinx.coroutines.Dispatchers

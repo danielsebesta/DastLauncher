@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.host
 
-import dev.sebesta.dastlauncher.core.widgets.WidgetIdSweep
+import dev.sebesta.dastlauncher.data.widgets.WidgetIdSweep
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import javax.inject.Inject
 import javax.inject.Singleton

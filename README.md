@@ -62,7 +62,6 @@ core/
   settings/        settings model: sections, gesture bindings and lock-out detection
   testing/         shared test rules
   ui/              shared UI: app icon, home-role request, notification-access explainer
-  widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
 data/
   backup/          versioned backup document codec
   apps/            the in-memory app index across profiles, launching, shortcuts
@@ -76,6 +75,7 @@ data/
   shortcuts/       installed apps' shortcuts (manifest, dynamic and pinned), read in memory through the platform launcher API
   usage/           how often and how recently items were opened (in-memory store)
   usagebreaker/    the apps flagged to pause before opening (flagged set and its gate, stored in DataStore)
+  widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
 feature/
   apppopup/        app and folder sheet screens (built, not yet wired into home)
   glance/          clock and date header shown on home, plus its pure slot-choice logic (calendar, alarm, battery, weather)

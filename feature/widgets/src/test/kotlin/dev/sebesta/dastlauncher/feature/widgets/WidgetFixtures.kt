@@ -6,9 +6,9 @@ import android.content.Context
 import android.os.Process
 import androidx.room3.Room
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
-import dev.sebesta.dastlauncher.core.widgets.WidgetProviderIdentity
-import dev.sebesta.dastlauncher.core.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement

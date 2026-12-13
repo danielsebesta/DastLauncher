@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.bind
 
 import android.os.UserHandle
-import dev.sebesta.dastlauncher.core.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 
 /** Which profiles may host widgets and what kind each is. Private Space never hosts one (widgets spec rule 29). */
 internal interface WidgetProfiles {

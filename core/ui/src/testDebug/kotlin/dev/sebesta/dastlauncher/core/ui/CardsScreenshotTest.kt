@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -28,8 +29,10 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records this module's cards and explanations in light, dark, 200 % font scale and right to left; the loaded icon
- * only in light and dark, as its picture does not change with font scale or direction.
+ * Records this module's cards and explanations in light, dark, 200 % font scale and right to left, in dark at
+ * 200 % font scale and in a seeded colour scheme. The loaded icon is recorded only in light, dark and the seeded
+ * scheme: its fixed-size, text-free picture does not change with font scale or direction, so its dark 200 % capture
+ * was byte-identical to its dark capture and is not recorded.
  *
  * Record with `./gradlew :core:ui:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -52,7 +55,9 @@ internal class CardsScreenshotTest(private val case: Case) {
             ) {
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    colorSource = ColorSource.Seed(
+                        variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
@@ -115,9 +120,15 @@ internal class CardsScreenshotTest(private val case: Case) {
                     ScreenshotVariant.Dark,
                     ScreenshotVariant.FontScale200,
                     ScreenshotVariant.Rtl,
+                    ScreenshotVariant.DarkFontScale200,
+                    ScreenshotVariant.SeedColour,
                 ).forEach { variant -> add(arrayOf(Case(scene, variant))) }
             }
-            listOf(ScreenshotVariant.Light, ScreenshotVariant.Dark).forEach { variant ->
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.SeedColour,
+            ).forEach { variant ->
                 add(arrayOf(Case(CardsScene.AppIconLoaded, variant)))
             }
         }

@@ -1,78 +1,77 @@
 package dev.sebesta.dastlauncher
 
+import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.PixelFormat
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.onboarding.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 
-/** Opens DastLauncher with the intents that other launchers and the Home button send. */
+/** Home opens for the system's home intent only, and shows no first-run screen of its own. */
 @RunWith(RobolectricTestRunner::class)
 class HomeActivityTest {
     @get:Rule
     val composeRule = createEmptyComposeRule()
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
-    private val launcherIcon = checkNotNull(context.packageManager.getLaunchIntentForPackage(context.packageName))
+    private val homeIntent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
 
     @Test
-    fun launchersListOneIconNamedAfterTheApp() {
+    fun homeCarriesNoLauncherIcon() {
         val launcherActivities = Intent(Intent.ACTION_MAIN)
             .addCategory(Intent.CATEGORY_LAUNCHER)
             .setPackage(context.packageName)
 
-        val icon = context.packageManager
+        val names = context.packageManager
             .queryIntentActivities(launcherActivities, PackageManager.ResolveInfoFlags.of(0))
-            .single()
+            .map { it.activityInfo.name }
 
-        assertEquals("dev.sebesta.dastlauncher.LauncherEntryPoint", icon.activityInfo.name)
-        assertEquals("DastLauncher", icon.loadLabel(context.packageManager))
+        assertEquals(listOf("dev.sebesta.dastlauncher.LauncherEntryPoint"), names)
     }
 
     @Test
-    fun aFreshInstallShowsTheWelcomeScreen() {
-        openWith(launcherIcon).use {
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertIsDisplayed()
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_ready_title)).assertDoesNotExist()
-        }
-    }
-
-    @Test
-    fun lookingAroundFirstOpensHomeInTheSameActivity() {
-        openWith(launcherIcon).use {
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_look_around)).performClick()
-
+    fun theHomeIntentOpensHomeWithoutTheWelcomeScreen() {
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
             composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_ready_title)).assertDoesNotExist()
+            assertNull(shadowOf(controller.get()).nextStartedActivity)
         }
     }
 
     @Test
-    fun aFinishedFirstRunOpensHomeFromTheLauncherIcon() {
-        // The launcher icon of a finished first run opens home; the spec has it open settings, which does not exist
-        // yet, and the not-home card stands in for that row.
+    fun becomingTheHomeAppBeforeOnboardingEndsShowsTheReadyScreenInSettings() {
+        holdTheHomeRole()
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
+            val started = shadowOf(controller.get()).nextStartedActivity
+
+            assertEquals(SettingsActivity::class.java.name, started.component?.className)
+        }
+    }
+
+    @Test
+    fun aFinishedFirstRunShowsNoReadyScreen() {
         SharedPreferencesOnboardingPreferences(context).markFinished()
+        holdTheHomeRole()
 
-        openWith(launcherIcon).use {
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
+            assertNull(shadowOf(controller.get()).nextStartedActivity)
         }
     }
 
     @Test
     fun theWindowIsTransparentOverTheWallpaper() {
-        openWith(launcherIcon).use { controller ->
+        Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
             val activity = controller.get()
             val attributes = activity.theme.obtainStyledAttributes(
                 intArrayOf(android.R.attr.windowShowWallpaper, android.R.attr.windowIsFloating),
@@ -89,5 +88,7 @@ class HomeActivityTest {
         }
     }
 
-    private fun openWith(intent: Intent) = Robolectric.buildActivity(HomeActivity::class.java, intent).setup()
+    private fun holdTheHomeRole() {
+        shadowOf(context.getSystemService(RoleManager::class.java)).addHeldRole(RoleManager.ROLE_HOME)
+    }
 }

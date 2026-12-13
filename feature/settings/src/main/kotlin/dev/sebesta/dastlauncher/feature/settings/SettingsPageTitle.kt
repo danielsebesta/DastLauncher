@@ -1,0 +1,13 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import androidx.annotation.StringRes
+
+/** The title of a page, which the header shows. */
+@StringRes
+internal fun SettingsPage.title(): Int = when (this) {
+    SettingsPage.Root -> R.string.settings_title
+    SettingsPage.Appearance -> R.string.settings_section_appearance
+    SettingsPage.Home -> R.string.settings_section_home
+    SettingsPage.Search -> R.string.settings_section_search
+    SettingsPage.About -> R.string.settings_section_about
+}

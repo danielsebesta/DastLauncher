@@ -1,0 +1,91 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
+import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
+
+/**
+ * Settings on their own opaque surface, in the theme the user chose. Back on a page returns to the root, which is
+ * where settings always open (settings spec rule 14).
+ */
+@Composable
+fun SettingsScreen(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    BackHandler(enabled = state.page != SettingsPage.Root) { onEvent(SettingsEvent.PageClosed) }
+    Surface(modifier = modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            SettingsHeader(
+                title = stringResource(state.page.title()),
+                onBack = if (state.page == SettingsPage.Root) {
+                    null
+                } else {
+                    { onEvent(SettingsEvent.PageClosed) }
+                },
+            )
+            val pageModifier = Modifier.weight(1f)
+            when (state.page) {
+                SettingsPage.Root -> SettingsRootList(state, onEvent, pageModifier)
+                SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, pageModifier)
+                SettingsPage.Home -> HomeSettingsPage(state, onEvent, pageModifier)
+                SettingsPage.Search -> SearchSettingsPage(state, onEvent, pageModifier)
+                SettingsPage.About -> AboutSettingsPage(state, onEvent, pageModifier)
+            }
+        }
+    }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenRootPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.root, onEvent = {}) }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenAppearancePreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.appearance, onEvent = {}) }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenHomePreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.home, onEvent = {}) }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenSearchPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.search, onEvent = {}) }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenAboutPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.about, onEvent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun SettingsScreenLoadingPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsUiState(), onEvent = {}) }
+}

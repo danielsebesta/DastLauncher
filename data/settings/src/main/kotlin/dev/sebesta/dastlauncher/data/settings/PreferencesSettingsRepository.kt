@@ -1,0 +1,104 @@
+package dev.sebesta.dastlauncher.data.settings
+
+import androidx.datastore.core.CorruptionException
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import java.io.IOException
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The settings in one Preferences DataStore file. The theme choice is delegated to [LauncherSettingsStore], which
+ * keeps it in the same file; the values here are stored under stable names that survive storage changes, so an
+ * export can carry them (settings spec rule 50); the names are the ones of the backup format.
+ *
+ * A damaged file is treated as empty, which leaves every value at its default (settings spec section 3).
+ */
+@Singleton
+internal class PreferencesSettingsRepository @Inject constructor(
+    @SettingsDataStore private val dataStore: DataStore<Preferences>,
+    private val launcherSettings: LauncherSettingsStore,
+) : SettingsRepository {
+    private val values: Flow<Preferences> = dataStore.data.catch { cause ->
+        if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
+    }
+
+    override val appearance: Flow<AppearanceSettings> =
+        combine(values, launcherSettings.themeMode) { preferences, theme ->
+            AppearanceSettings(
+                theme = theme,
+                accent = preferences.accent(),
+                wallpaperDimPercent = preferences[StoredKeys.WallpaperDim].toDimPercent(),
+            )
+        }
+
+    override val home: Flow<HomeSettings> = values.map { preferences ->
+        HomeSettings(
+            thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
+            showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
+            showRail = preferences[StoredKeys.ShowRail] ?: true,
+            tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
+        )
+    }
+
+    override suspend fun setTheme(theme: ThemeMode) {
+        launcherSettings.setThemeMode(theme)
+    }
+
+    override suspend fun setAccent(accent: AccentSource) {
+        dataStore.edit { preferences ->
+            when (accent) {
+                AccentSource.Wallpaper -> preferences[StoredKeys.AccentSource] = WALLPAPER
+
+                is AccentSource.Preset -> {
+                    preferences[StoredKeys.AccentSource] = PRESET
+                    preferences[StoredKeys.PresetAccent] = accent.name
+                }
+
+                is AccentSource.Custom -> {
+                    preferences[StoredKeys.AccentSource] = CUSTOM
+                    preferences[StoredKeys.CustomAccent] = accent.argb
+                }
+            }
+        }
+    }
+
+    override suspend fun setPitchBlack(on: Boolean) {
+        if (on) {
+            launcherSettings.setThemeMode(ThemeMode.PureBlack)
+        } else if (launcherSettings.themeMode.first() == ThemeMode.PureBlack) {
+            launcherSettings.setThemeMode(ThemeMode.Dark)
+        }
+    }
+
+    override suspend fun setWallpaperDim(percent: Int) {
+        dataStore.edit { it[StoredKeys.WallpaperDim] = percent.toDimPercent() }
+    }
+
+    override suspend fun setThumbSide(side: ThumbSide) {
+        dataStore.edit { it[StoredKeys.ThumbSide] = side.name.lowercase() }
+    }
+
+    override suspend fun setShowFavouriteLabels(on: Boolean) {
+        dataStore.edit { it[StoredKeys.ShowLabels] = on }
+    }
+
+    override suspend fun setShowRail(on: Boolean) {
+        dataStore.edit { it[StoredKeys.ShowRail] = on }
+    }
+
+    override suspend fun setTickPerLetter(on: Boolean) {
+        dataStore.edit { it[StoredKeys.TickPerLetter] = on }
+    }
+}

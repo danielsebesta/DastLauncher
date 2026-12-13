@@ -9,7 +9,11 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import kotlin.math.roundToInt
 
-/** What every row of the column needs from the screen around it. */
+/**
+ * What every row of the column needs from the screen around it.
+ *
+ * @property showFavouriteLabels favourite rows draw their name; their icon is always drawn (settings spec rule 37).
+ */
 @Immutable
 internal class RowEnvironment(
     val thumbSide: ThumbSide,
@@ -21,9 +25,14 @@ internal class RowEnvironment(
     val onOptions: (AppEntry) -> Unit,
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
+    val showFavouriteLabels: Boolean = true,
 )
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"
 
-internal fun Rect.toSourceBounds() =
-    SourceBounds(left.roundToInt(), top.roundToInt(), right.roundToInt(), bottom.roundToInt())
+internal fun Rect.toSourceBounds() = SourceBounds(
+    left.roundToInt(),
+    top.roundToInt(),
+    right.roundToInt(),
+    bottom.roundToInt(),
+)

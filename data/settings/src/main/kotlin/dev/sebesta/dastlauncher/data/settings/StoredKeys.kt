@@ -1,0 +1,20 @@
+package dev.sebesta.dastlauncher.data.settings
+
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+
+/**
+ * The stable names the settings are stored under: the ones of the backup format. The theme choice is not here
+ * because `:core:datastore` keeps it.
+ */
+internal object StoredKeys {
+    val AccentSource = stringPreferencesKey("accent_source")
+    val PresetAccent = stringPreferencesKey("preset_accent")
+    val CustomAccent = intPreferencesKey("custom_accent")
+    val WallpaperDim = intPreferencesKey("wallpaper_dim_percent")
+    val ThumbSide = stringPreferencesKey("thumb_side")
+    val ShowLabels = booleanPreferencesKey("show_labels")
+    val ShowRail = booleanPreferencesKey("rail_on_home")
+    val TickPerLetter = booleanPreferencesKey("rail_haptic_tick")
+}

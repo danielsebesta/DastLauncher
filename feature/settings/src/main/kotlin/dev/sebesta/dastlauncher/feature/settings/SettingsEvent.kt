@@ -1,0 +1,42 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+
+/** What the user does in settings. */
+sealed interface SettingsEvent {
+    data class PageOpened(val page: SettingsPage) : SettingsEvent
+
+    /** Back on a page: settings return to the root. */
+    data object PageClosed : SettingsEvent
+
+    /** Settings came to the foreground; the home role is read again (settings spec rule 11). */
+    data object Resumed : SettingsEvent
+
+    data class ThemeSelected(val theme: ThemeMode) : SettingsEvent
+
+    data class AccentChanged(val accent: AccentSource) : SettingsEvent
+
+    data class PitchBlackChanged(val on: Boolean) : SettingsEvent
+
+    data class WallpaperDimChanged(val percent: Int) : SettingsEvent
+
+    data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
+
+    data class ShowFavouriteLabelsChanged(val on: Boolean) : SettingsEvent
+
+    data class ShowRailChanged(val on: Boolean) : SettingsEvent
+
+    data class TickPerLetterChanged(val on: Boolean) : SettingsEvent
+
+    data class WebEngineSelected(val id: String) : SettingsEvent
+
+    /** The "Home screen app" row: the host opens the system's default-home-app page. */
+    data object OpenHomeSettingsRequested : SettingsEvent
+
+    /** The "App info" row: the host opens the system's page for DastLauncher. */
+    data object OpenAppInfoRequested : SettingsEvent
+
+    data class OpenLinkRequested(val link: SettingsLink) : SettingsEvent
+}

@@ -6,32 +6,31 @@ import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
-import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
-import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
+import dev.sebesta.dastlauncher.home.FirstRunGate
+import dev.sebesta.dastlauncher.home.HomeRoute
+import dev.sebesta.dastlauncher.theme.AppTheme
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * The one activity: home, and the screens of the first run. Which of them shows follows the home role and whether
- * onboarding is finished, not which intent opened it (onboarding spec rules 1, 5, 8 and 11).
+ * Home and nothing else. The system's home intent starts it; DastLauncher's own icon opens [SettingsActivity], which
+ * carries onboarding and settings in a task of their own (settings spec rule 69).
  */
 @AndroidEntryPoint
 class HomeActivity : ComponentActivity() {
     @Inject
-    lateinit var settings: LauncherSettingsStore
+    internal lateinit var firstRunGate: FirstRunGate
 
     @Inject
     lateinit var widgetResults: WidgetActivityResults
 
     /**
      * What a hardware key that opens search from home does; the home surface registers it while it is on screen, so
-     * keys pressed on the first-run screens do nothing (search rule 1). Null means no surface wants one.
+     * keys pressed while home is not showing do nothing (search rule 1). Null means no surface wants one.
      */
     internal var searchKeyListener: ((String) -> Unit)? = null
 
@@ -47,11 +46,26 @@ class HomeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (savedInstanceState == null) showReadyScreenOnFirstStartAsHome()
         setContent {
-            val themeMode by settings.themeMode.collectAsStateWithLifecycle(initialValue = ThemeMode.System)
-            val useSystemFont by settings.useSystemFont.collectAsStateWithLifecycle(initialValue = false)
-            DastLauncherTheme(themeMode = themeMode, useSystemFont = useSystemFont) {
-                OnboardingRoute()
+            AppTheme {
+                HomeRoute()
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.hasCategory(Intent.CATEGORY_HOME)) lifecycleScope.launch { firstRunGate.homePressed() }
+    }
+
+    /** Onboarding spec rule 8: becoming the home app by any path shows the Ready screen once. */
+    private fun showReadyScreenOnFirstStartAsHome() {
+        lifecycleScope.launch {
+            if (firstRunGate.readyIsPending()) {
+                startActivity(
+                    Intent(this@HomeActivity, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
             }
         }
     }

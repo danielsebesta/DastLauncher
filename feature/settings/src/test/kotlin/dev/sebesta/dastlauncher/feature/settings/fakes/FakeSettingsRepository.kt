@@ -1,0 +1,56 @@
+package dev.sebesta.dastlauncher.feature.settings.fakes
+
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+/** Holds the settings in memory and answers each write at once, like the stored values do. */
+class FakeSettingsRepository : SettingsRepository {
+    private val appearanceState = MutableStateFlow(AppearanceSettings())
+    private val homeState = MutableStateFlow(HomeSettings())
+
+    override val appearance: StateFlow<AppearanceSettings> = appearanceState
+    override val home: StateFlow<HomeSettings> = homeState
+
+    override suspend fun setTheme(theme: ThemeMode) {
+        appearanceState.value = appearanceState.value.copy(theme = theme)
+    }
+
+    override suspend fun setAccent(accent: AccentSource) {
+        appearanceState.value = appearanceState.value.copy(accent = accent)
+    }
+
+    override suspend fun setPitchBlack(on: Boolean) {
+        val theme = when {
+            on -> ThemeMode.PureBlack
+            appearanceState.value.theme == ThemeMode.PureBlack -> ThemeMode.Dark
+            else -> appearanceState.value.theme
+        }
+        appearanceState.value = appearanceState.value.copy(theme = theme)
+    }
+
+    override suspend fun setWallpaperDim(percent: Int) {
+        appearanceState.value = appearanceState.value.copy(wallpaperDimPercent = percent)
+    }
+
+    override suspend fun setThumbSide(side: ThumbSide) {
+        homeState.value = homeState.value.copy(thumbSide = side)
+    }
+
+    override suspend fun setShowFavouriteLabels(on: Boolean) {
+        homeState.value = homeState.value.copy(showFavouriteLabels = on)
+    }
+
+    override suspend fun setShowRail(on: Boolean) {
+        homeState.value = homeState.value.copy(showRail = on)
+    }
+
+    override suspend fun setTickPerLetter(on: Boolean) {
+        homeState.value = homeState.value.copy(tickPerLetter = on)
+    }
+}

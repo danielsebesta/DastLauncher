@@ -43,6 +43,9 @@ sealed interface HomeEvent {
     /** A long-press on empty space: the host opens the widget picker. */
     data object AddWidgetRequested : HomeEvent
 
+    /** The "Settings" row at the end of the app list: the host shows settings. */
+    data object OpenSettingsRequested : HomeEvent
+
     data class AppLaunchRequested(val app: AppEntry, val bounds: SourceBounds?) : HomeEvent
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent

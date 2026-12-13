@@ -1,20 +1,37 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The stored home settings over the defaults of the settings that have no stored value yet. */
+/**
+ * Home's settings as the stored settings hold them, from both settings stores: the home-at-rest choices in
+ * `:core:datastore` and the appearance and rail choices in `:data:settings`. A change applies while home is on
+ * screen.
+ */
 @Singleton
-internal class StoredHomePreferencesSource @Inject constructor(store: HomeSettingsStore) : HomePreferencesSource {
-    override val preferences: Flow<HomePreferences> = store.settings.map { settings ->
+internal class StoredHomePreferencesSource @Inject constructor(
+    store: HomeSettingsStore,
+    settings: SettingsRepository,
+) : HomePreferencesSource {
+    override val preferences: Flow<HomePreferences> = combine(
+        store.settings,
+        settings.home,
+        settings.appearance,
+    ) { stored, home, appearance ->
         HomePreferences(
-            showAlphabetOnHome = settings.showAlphabetOnHome,
-            homeDimPercent = settings.homeDimPercent,
-            actionButtonTap = settings.actionButtonTap,
-            actionButtonSwipeUp = settings.actionButtonSwipeUp,
+            thumbSide = home.thumbSide,
+            tickPerLetter = home.tickPerLetter,
+            showAlphabetOnHome = stored.showAlphabetOnHome,
+            homeDimPercent = stored.homeDimPercent,
+            actionButtonTap = stored.actionButtonTap,
+            actionButtonSwipeUp = stored.actionButtonSwipeUp,
+            showRail = home.showRail,
+            showFavouriteLabels = home.showFavouriteLabels,
+            wallpaperDimPercent = appearance.wallpaperDimPercent,
         )
     }
 }

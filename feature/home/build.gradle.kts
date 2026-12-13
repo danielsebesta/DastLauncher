@@ -30,6 +30,7 @@ dependencies {
     implementation(project(":feature:usagebreaker"))
     implementation(project(":data:shortcuts"))
     implementation(project(":feature:apppopup"))
+    implementation(project(":data:settings"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.datastore.preferences)

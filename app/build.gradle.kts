@@ -44,9 +44,11 @@ dependencies {
     implementation(project(":data:icons"))
     implementation(project(":data:library"))
     implementation(project(":data:notifications"))
+    implementation(project(":data:settings"))
     implementation(project(":feature:glance"))
     implementation(project(":feature:home"))
     implementation(project(":feature:search"))
+    implementation(project(":feature:settings"))
     implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)

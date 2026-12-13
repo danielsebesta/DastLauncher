@@ -24,6 +24,12 @@ internal fun railPadding(
 ): PaddingValues = PaddingValues.Absolute(
     left = contentStart(thumbSide, stripWidth),
     top = top,
-    right = if (thumbSide == ThumbSide.Right) stripWidth else HomeTokens.RowEndMargin,
+    right = if (thumbSide ==
+        ThumbSide.Right
+    ) {
+        max(stripWidth.value, HomeTokens.RowEndMargin.value).dp
+    } else {
+        HomeTokens.RowEndMargin
+    },
     bottom = bottom,
 )

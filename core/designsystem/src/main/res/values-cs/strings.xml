@@ -2,6 +2,7 @@
 <resources>
   <string name="designsystem_unread_notification">Nepřečtené oznámení: %1$s</string>
   <string name="designsystem_notification">Oznámení: %1$s</string>
+  <string name="designsystem_action_back">Zpět</string>
   <plurals name="designsystem_notification_count">
     <item quantity="one">%1$d oznámení</item>
     <item quantity="few">%1$d oznámení</item>

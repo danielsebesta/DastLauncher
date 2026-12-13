@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.home
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
@@ -18,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
  */
 @Composable
 fun HomeRoute(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
     ProvideLauncherIcons {
         val widgets = rememberHomeWidgets()
         Box(modifier.fillMaxSize()) {
@@ -25,6 +30,7 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                 home = { onOpenSearch, covered, homeModifier ->
                     FeatureHomeRoute(
                         onOpenSearch = { onOpenSearch("") },
+                        onOpenSettings = { context.startActivity(settingsIntent(context)) },
                         modifier = homeModifier,
                         covered = covered,
                         header = { GlanceRoute() },
@@ -38,3 +44,7 @@ fun HomeRoute(modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** Settings run in a task of their own, so they stay in Recents and reopen where they were left (spec rule 14). */
+private fun settingsIntent(context: Context) =
+    Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

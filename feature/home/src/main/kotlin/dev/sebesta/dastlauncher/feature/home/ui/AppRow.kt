@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -33,6 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -81,6 +83,7 @@ internal fun AppRow(
     val notifications = environment.notifications.of(app.id)
     // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
     val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
+    val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     Row(
@@ -108,6 +111,7 @@ internal fun AppRow(
                 environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
             }
             .semantics {
+                if (!showsLabel) contentDescription = app.label
                 states.spoken?.let { stateDescription = it }
                 customActions = listOf(
                     CustomAccessibilityAction(optionsLabel) {
@@ -124,10 +128,23 @@ internal fun AppRow(
         horizontalArrangement = Arrangement.Absolute.Left,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RowIcon(app, states.showsWorkBadge, states.suspended)
-        AppRowText(app.label, states.tags, preview, states.suspended, Modifier.weight(1f, fill = false))
-        NotificationBadge(notifications)
+        AppRowContent(app, states.showsWorkBadge, states.suspended, states.tags, showsLabel, preview, notifications)
     }
+}
+
+@Composable
+private fun RowScope.AppRowContent(
+    app: AppEntry,
+    showsWorkBadge: Boolean,
+    suspended: Boolean,
+    tags: List<String>,
+    showsLabel: Boolean,
+    preview: RowNotificationPreview?,
+    notifications: AppNotifications?,
+) {
+    RowIcon(app, showsWorkBadge, suspended)
+    if (showsLabel) AppRowText(app.label, tags, preview, suspended, Modifier.weight(1f, fill = false))
+    NotificationBadge(notifications)
 }
 
 @Composable

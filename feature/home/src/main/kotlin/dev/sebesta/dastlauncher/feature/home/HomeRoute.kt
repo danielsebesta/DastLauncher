@@ -29,6 +29,8 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpe
  * @param covered whether an overlay the host owns, such as search, is above home. Home then treats a Home press
  *   as one that closes an overlay rather than as the binding (gestures spec rule 13), and the overlay closing
  *   breaks the settle.
+ * @param onOpenSettings called when the user taps the "Settings" row at the end of the app list, or uses the
+ *   "Settings" action. The host decides how settings are shown.
  * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
  * @param onAddWidget called when the user asks for the widget picker: a long-press on empty space or the "Add widget"
  *   action. Null when the host has no widgets.
@@ -37,6 +39,7 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpe
 @Composable
 fun HomeRoute(
     onOpenSearch: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     covered: Boolean = false,
     viewModel: HomeViewModel = hiltViewModel(),
@@ -71,6 +74,7 @@ fun HomeRoute(
 
     val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
     val currentOnAddWidget by rememberUpdatedState(onAddWidget)
+    val currentOnOpenSettings by rememberUpdatedState(onOpenSettings)
     val requestHomeRole = rememberHomeRoleRequest()
     HomeScreen(
         state = uiState,
@@ -80,6 +84,8 @@ fun HomeRoute(
 
                 HomeEvent.NotificationShadeRequested ->
                     if (!shadeOpener.open()) viewModel.onEvent(HomeEvent.NotificationShadeUnavailable)
+
+                HomeEvent.OpenSettingsRequested -> currentOnOpenSettings()
 
                 HomeEvent.SetAsHomeRequested -> requestHomeRole()
 

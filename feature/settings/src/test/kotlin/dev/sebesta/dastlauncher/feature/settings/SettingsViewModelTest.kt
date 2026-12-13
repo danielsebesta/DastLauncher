@@ -1,0 +1,154 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class SettingsViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val settings = FakeSettingsRepository()
+    private val webEngines = FakeWebEngineRepository()
+    private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true)
+
+    private fun viewModel() = SettingsViewModel(settings, webEngines, homeRole, appVersion = { VERSION })
+
+    @Test
+    fun opensOnTheRootWithTheStoredValues() = runTest {
+        settings.setTheme(ThemeMode.Dark)
+        settings.setThumbSide(ThumbSide.Left)
+        webEngines.select("seznam")
+
+        viewModel().uiState.test {
+            val state = awaitItem()
+            assertEquals(SettingsPage.Root, state.page)
+            assertEquals(ThemeMode.Dark, state.appearance.theme)
+            assertEquals(ThumbSide.Left, state.home.thumbSide)
+            assertEquals("seznam", state.webEngineId)
+            assertEquals(VERSION, state.appVersion)
+            assertTrue(state.isHomeApp)
+            assertEquals(false, state.isLoading)
+        }
+    }
+
+    @Test
+    fun beforeTheFirstReadTheRowsAreStillLoading() {
+        assertEquals(true, viewModel().uiState.value.isLoading)
+    }
+
+    @Test
+    fun openingASectionShowsItAndBackReturnsToTheRoot() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.PageOpened(SettingsPage.Appearance))
+            assertEquals(SettingsPage.Appearance, awaitItem().page)
+
+            viewModel.onEvent(SettingsEvent.PageClosed)
+            assertEquals(SettingsPage.Root, awaitItem().page)
+        }
+    }
+
+    @Test
+    fun everyAppearanceChoiceIsStored() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.ThemeSelected(ThemeMode.Light))
+            assertEquals(ThemeMode.Light, awaitItem().appearance.theme)
+
+            viewModel.onEvent(SettingsEvent.PitchBlackChanged(on = true))
+            assertEquals(true, awaitItem().appearance.pitchBlack)
+
+            viewModel.onEvent(SettingsEvent.AccentChanged(AccentSource.Preset("Teal")))
+            assertEquals(AccentSource.Preset("Teal"), awaitItem().appearance.accent)
+
+            viewModel.onEvent(SettingsEvent.AccentChanged(AccentSource.Custom(0xFF1E88E5.toInt())))
+            assertEquals(AccentSource.Custom(0xFF1E88E5.toInt()), awaitItem().appearance.accent)
+
+            viewModel.onEvent(SettingsEvent.WallpaperDimChanged(percent = 40))
+            assertEquals(40, awaitItem().appearance.wallpaperDimPercent)
+        }
+    }
+
+    @Test
+    fun everyHomeChoiceIsStored() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.ThumbSideSelected(ThumbSide.Left))
+            assertEquals(ThumbSide.Left, awaitItem().home.thumbSide)
+
+            viewModel.onEvent(SettingsEvent.ShowFavouriteLabelsChanged(on = false))
+            assertEquals(false, awaitItem().home.showFavouriteLabels)
+
+            viewModel.onEvent(SettingsEvent.ShowRailChanged(on = false))
+            assertEquals(false, awaitItem().home.showRail)
+
+            viewModel.onEvent(SettingsEvent.TickPerLetterChanged(on = false))
+            assertEquals(false, awaitItem().home.tickPerLetter)
+        }
+    }
+
+    @Test
+    fun theWebEngineIsChosenThroughTheSearchStore() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.WebEngineSelected("brave"))
+
+            assertEquals("brave", awaitItem().webEngineId)
+        }
+    }
+
+    @Test
+    fun resumingReadsTheHomeRoleAgain() = runTest {
+        homeRole.isHomeAppOnDevice = false
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertTrue(awaitItem().isHomeApp)
+
+            viewModel.onEvent(SettingsEvent.Resumed)
+            advanceUntilIdle()
+
+            assertEquals(false, awaitItem().isHomeApp)
+        }
+    }
+
+    @Test
+    fun theRowsThatLeaveSettingsChangeNothingInStorage() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.OpenHomeSettingsRequested)
+            viewModel.onEvent(SettingsEvent.OpenAppInfoRequested)
+            viewModel.onEvent(SettingsEvent.OpenLinkRequested(SettingsLink.Changelog))
+            advanceUntilIdle()
+
+            expectNoEvents()
+        }
+    }
+
+    private companion object {
+        const val VERSION = "0.1.0"
+    }
+}

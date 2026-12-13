@@ -36,7 +36,7 @@ Home is one surface over the wallpaper: empty wallpaper at the top, then the gla
 **Entries**
 
 18. The rail lists, from top to bottom: a **favourites entry** drawn as a star glyph (it jumps back to the favourites, at rest), then one entry per section that has at least one visible entry, in the list's order, and last the "#" section, if it exists, drawn as a small circle glyph. Sections that do not exist have no entry, so the rail is as long as the user's own alphabet, not the full alphabet. Entries for the work apps row and for the private space are added by the profile work and sit after "#"; this spec reserves their place.
-19. The rail has no off switch (settings spec rule 35). While the index is loading, the rail is drawn at low emphasis and does not respond; when the index fails, the rail is hidden.
+19. The rail can be hidden with the "Show the rail" switch in Settings > Home (settings spec rule 35); hidden, the column keeps scrolling and the "Open app list" action stays. While the index is loading, the rail is drawn at low emphasis and does not respond; when the index fails, the rail is hidden.
 20. Czech has up to 33 entries (Č, Ch, Ř, Š and Ž are sections of their own, app index spec rules 22 and 27). The rail must fit them (rules 21 and 22).
 
 **Geometry**
@@ -125,10 +125,10 @@ The owner of each setting's screen is the settings spec; the default here wins o
 | Setting | Where | Default |
 |---|---|---|
 | Thumb side: Left, Right | Settings > Home, and the welcome screen | Right |
-| Touch strip width | Settings > App list and rail | 48 dp (40–96 dp) |
-| Show only the current letter while scrubbing | Settings > App list and rail | On |
-| Haptic tick per letter | Settings > App list and rail | On |
-| Lifting over an app opens it | Settings > App list and rail | Off |
+| Touch strip width | Settings > Home | 48 dp (40–96 dp) |
+| Show only the current letter while scrubbing | Settings > Home | On |
+| Haptic tick per letter | Settings > Home | On |
+| Lifting over an app opens it | Settings > Home | Off |
 | Show icons / Show labels | Settings > Appearance | On / On |
 
 There is no setting for the landing line, the wave's size or the pitch in 1.0: these are tuned once. (Research: both Grace and Victoria expose raw physics values and they became a support burden.)

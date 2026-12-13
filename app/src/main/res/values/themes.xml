@@ -2,4 +2,7 @@
 <resources>
   <!-- A transparent window over the system wallpaper; Compose draws everything else. -->
   <style name="Theme.DastLauncher" parent="android:Theme.Material.Wallpaper.NoTitleBar" />
+
+  <!-- Settings sit on their own opaque surface, not over the wallpaper. -->
+  <style name="Theme.DastLauncher.Settings" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>

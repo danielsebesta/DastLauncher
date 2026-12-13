@@ -7,7 +7,7 @@ sealed interface OnboardingEvent {
     /** That system screen came back, whatever the answer was (rule 4). */
     data object HomeRoleRequestAnswered : OnboardingEvent
 
-    /** "Look around first": home in the same activity, without the role (rule 5). */
+    /** "Look around first": the host opens home, without the role (rule 5). */
     data object LookAroundRequested : OnboardingEvent
 
     /** "Pick favourites" on Ready: the app picker opens (rule 7). */

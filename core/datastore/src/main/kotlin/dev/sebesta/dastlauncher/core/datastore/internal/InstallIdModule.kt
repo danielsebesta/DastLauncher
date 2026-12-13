@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.core.datastore.internal
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -12,6 +14,7 @@ import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -28,5 +31,10 @@ internal interface InstallIdModule {
         @IntoSet
         fun settingsResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(SETTINGS_STORE, context.settingsStore)
+
+        /** The one settings file: the install check and the settings repository must share one open store. */
+        @Provides
+        @SettingsDataStore
+        fun settingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> = context.settingsStore
     }
 }

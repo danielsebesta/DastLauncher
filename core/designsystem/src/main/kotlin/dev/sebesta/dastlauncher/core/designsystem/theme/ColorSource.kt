@@ -15,3 +15,6 @@ sealed interface ColorSource {
     /** A scheme generated from one colour: a preset or a colour the user picked. */
     data class Seed(val color: Color) : ColorSource
 }
+
+/** The colour a user picked, stored as one ARGB [Int], as a seed for [ColorSource.Seed]. */
+fun colorFromArgb(argb: Int): Color = Color(argb)

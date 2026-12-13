@@ -5,8 +5,8 @@ import androidx.compose.runtime.Immutable
 /**
  * Where onboarding stands: docs/specs/settings-backup-onboarding.md rules 1 to 8 and 11.
  *
- * Onboarding is over after the first run either way: it is marked finished once DastLauncher holds the role, and the
- * home screen needs no flag of its own because every feature reads the role where it needs it.
+ * Onboarding is over after the first run either way: it is marked finished once DastLauncher holds the role, and
+ * settings need no flag of its own because every feature reads the role where it needs it.
  */
 sealed interface OnboardingUiState {
     /** Neither the role nor the finished flag has reached the screen yet. */
@@ -32,6 +32,6 @@ sealed interface OnboardingUiState {
     /** "Pick favourites" on Ready: the multi-select app list, then home (rule 7). */
     data object Picker : OnboardingUiState
 
-    /** Home, which needs no role: the not-home card appears while the role is missing (rules 5, 9, 10 and 11). */
-    data object Home : OnboardingUiState
+    /** Settings, which need no role: they follow the first run, with or without the role (rules 9 and 11). */
+    data object Settings : OnboardingUiState
 }

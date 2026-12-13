@@ -48,7 +48,7 @@ internal fun rememberHomeMetrics(
         WindowInsets.safeDrawing.getBottom(density),
         WindowInsets.mandatorySystemGestures.getBottom(density),
     ).toFloat()
-    val stripWidth = with(density) { preferences.stripWidthDp.dp.toPx() }
+    val stripWidth = with(density) { preferences.railWidthDp.dp.toPx() }
     val thumbSide = preferences.thumbSide
     return remember(width, height, topInset, bottomInset, entryCount, stripWidth, thumbSide, headerHeight, density) {
         val usableHeight = (height - topInset - bottomInset).coerceAtLeast(0f)

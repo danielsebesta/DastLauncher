@@ -1,0 +1,98 @@
+package dev.sebesta.dastlauncher.feature.home.data
+
+import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
+import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
+
+class StoredHomePreferencesSourceTest {
+    @Test
+    fun homeReadsTheStoredHomeAndDimSettings() = runTest {
+        val source = StoredHomePreferencesSource(
+            FixedHomeSettingsStore(
+                StoredHomeSettings(
+                    showAlphabetOnHome = true,
+                    homeDimPercent = 40,
+                    actionButtonTap = ActionButtonAction.Camera,
+                    actionButtonSwipeUp = ActionButtonAction.Search,
+                ),
+            ),
+            FixedSettings(
+                appearance = AppearanceSettings(wallpaperDimPercent = 40),
+                home = HomeSettings(
+                    thumbSide = ThumbSide.Left,
+                    showFavouriteLabels = false,
+                    showRail = false,
+                    tickPerLetter = false,
+                ),
+            ),
+        )
+
+        assertEquals(
+            HomePreferences(
+                thumbSide = ThumbSide.Left,
+                tickPerLetter = false,
+                showAlphabetOnHome = true,
+                homeDimPercent = 40,
+                actionButtonTap = ActionButtonAction.Camera,
+                actionButtonSwipeUp = ActionButtonAction.Search,
+                showRail = false,
+                showFavouriteLabels = false,
+                wallpaperDimPercent = 40,
+            ),
+            source.preferences.first(),
+        )
+    }
+
+    @Test
+    fun aHiddenRailTakesNoWidthFromTheColumn() {
+        assertEquals(0, HomePreferences(showRail = false).railWidthDp)
+        assertEquals(HomePreferences.DEFAULT_STRIP_WIDTH_DP, HomePreferences().railWidthDp)
+    }
+
+    private class FixedHomeSettingsStore(settings: StoredHomeSettings) : HomeSettingsStore {
+        override val settings: Flow<StoredHomeSettings> = flowOf(settings)
+
+        override suspend fun setShowAlphabetOnHome(show: Boolean) = error("Not written in this test")
+
+        override suspend fun setHomeDimPercent(percent: Int) = error("Not written in this test")
+
+        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) =
+            error("Not written in this test")
+    }
+
+    private class FixedSettings(
+        appearance: AppearanceSettings,
+        home: HomeSettings,
+    ) : SettingsRepository {
+        override val appearance: Flow<AppearanceSettings> = flowOf(appearance)
+        override val home: Flow<HomeSettings> = flowOf(home)
+
+        override suspend fun setTheme(theme: ThemeMode) = error("Not written in this test")
+
+        override suspend fun setAccent(accent: AccentSource) = error("Not written in this test")
+
+        override suspend fun setPitchBlack(on: Boolean) = error("Not written in this test")
+
+        override suspend fun setWallpaperDim(percent: Int) = error("Not written in this test")
+
+        override suspend fun setThumbSide(side: ThumbSide) = error("Not written in this test")
+
+        override suspend fun setShowFavouriteLabels(on: Boolean) = error("Not written in this test")
+
+        override suspend fun setShowRail(on: Boolean) = error("Not written in this test")
+
+        override suspend fun setTickPerLetter(on: Boolean) = error("Not written in this test")
+    }
+}

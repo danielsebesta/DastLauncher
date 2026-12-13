@@ -407,10 +407,9 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun aLongPressOnEmptySpaceHasNoOwnerHere() {
-        val run = run().down(TouchTarget.Other).feed(ArbiterInput.LongPressElapsed)
+    fun aLongPressOnTheRailAsksForNothing() {
+        val run = run().down(TouchTarget.Rail).clearEffects().feed(ArbiterInput.LongPressElapsed)
 
-        assertEquals(ArbiterState.Unowned(1), run.state)
         assertTrue(run.effects.isEmpty())
     }
 

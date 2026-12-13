@@ -64,11 +64,11 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Settings structure
 
-24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then ten sections.
-25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, glance header, search button); **App list and rail** (rail, hidden apps); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Widgets**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, licences, source, troubleshooting).
+24. The settings root shows, from top: the search bar; a "Needs attention" group, present only when it has entries (not home, access missing for a switched-on feature, listener disconnected, a repaired lock-out, settings reset after a read failure); then eight sections.
+25. Sections and what they hold: **Appearance** (theme, accent, wallpaper dim, font, icons, language); **Home** (home screen app, thumb side, favourites, favourite names, glance header, search button, rail and its tick, hidden apps, widgets); **Search** (sources, Enter, web search, usage learning); **Notifications and media**; **Gestures** (actions, lock service); **Profiles and privacy** (work, Private Space, privacy statement); **Backup and reset**; **About** (version, app info, change default launcher, changelog, licence, source, troubleshooting).
 26. Every change takes effect immediately and is saved; there is no Save button. A value that fails to save reverts and a snackbar says so.
 27. Controls: a switch row for on/off (the whole row toggles); a slider with its value shown for ranges; a connected button group for two to four short exclusive choices; a list picker (row showing the value, opening a dialog of radio buttons that applies on tap) for longer choices; a colour picker sheet for colours (wallpaper colours, presets, and hue, chroma and tone sliders with a hex field; Material 3 has no colour picker); a reorderable list with drag handles and move actions for ordered choices; the app picker for app targets. Destructive actions are error-coloured text buttons with a confirmation dialog.
-28. Appearance, and App list and rail, open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
+28. Appearance and Home open with a live sample pane of home over the real wallpaper that redraws while a control moves. Adjusting the rail strip width also paints the strip on the real screen edge.
 29. **Post-1.0** (PLAN section 3; 1.0 settings are one pane at every width). On windows 840 dp and wider, settings use list-detail: sections on the start side, the open section beside them; neither pane spans a hinge. Narrower windows show one pane at a time. Settings follow the layout direction and are not mirrored by thumb side, because they are read, not thumbed.
 30. Settings stay calm: standard motion only, no expressive shapes.
 
@@ -81,7 +81,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ### Lock-out detection
 
-35. The App list cannot become unreachable: the rail has no off switch, and home exposes "Open app list" as an accessibility action.
+35. The App list cannot become unreachable: with the rail hidden the column still scrolls, and home exposes "Open app list" as an accessibility action.
 36. Search stays reachable while at least one of these is on: a gesture bound to "Open search", or the search button in the glance header. Turning off or rebinding the last one is refused: the control keeps its value and a dialog explains what to enable first, with a button that goes there.
 37. Favourite rows must show an icon, a label or both. Turning off the last one is refused the same way.
 38. When settings arrive from an import, a reset or a damaged file in a refused combination, DastLauncher turns the glance search button or labels back on and adds a "Needs attention" entry saying what it changed.
@@ -186,11 +186,12 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 | Home | Clock tap opens / Date tap opens | App picker | Clock app / Calendar app | glance |
 | Home | Weather from an installed app | Switch and app picker | Off | glance |
 | Home | Search button in glance header | Switch (rule 36) | On | this spec |
-| App list and rail | Touch strip width | Slider | Rail spec | rail |
-| App list and rail | Lifting over an app opens it | Switch | Off | rail |
-| App list and rail | Show only the current letter while scrubbing | Switch | On | rail |
-| App list and rail | Haptic tick per letter | Switch | On | rail |
-| App list and rail | Hidden apps | Opens list with levels | None hidden | app list |
+| Home | Show the rail | Switch (rule 35) | On | rail |
+| Home | Touch strip width | Slider | Rail spec | rail |
+| Home | Lifting over an app opens it | Switch | Off | rail |
+| Home | Show only the current letter while scrubbing | Switch | On | rail |
+| Home | Haptic tick per letter | Switch | On | rail |
+| Home | Hidden apps | Opens list with levels | None hidden | app list |
 | Search | Sources: apps, shortcuts, contacts, calendar, launcher settings, files, calculator, unit converter | Switch each | All on | search |
 | Search | Enter opens the best match | Switch | On | search |
 | Search | Web search engine | List picker | Browser's default search | search |
@@ -256,7 +257,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 10. On Android 13+ with the APK installed from a file, the notification-access sheet shows the three-step guide, and completing it grants access.
 11. Denying contacts permanently routes "Continue" to the App info page.
 12. Every change in section 4 takes effect without leaving the screen; a screenshot test shows the sample pane after each Appearance change.
-13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Thumb side, Theme, App list and rail, Export and Language.
+13. Searching settings for "left-handed", "dark", "drawer", "export" and "jazyk" finds Thumb side, Theme, Home, Export and Language.
 14. Post-1.0 (rule 29): at 840 dp and wider, settings show two panes; at 600 dp, one. In 1.0 settings show one pane at every width.
 15. Unbinding "Open search" from every gesture while the glance search button is off is refused with a dialog; the same holds for icons and labels.
 16. Importing a file with search fully disabled turns the glance search button on and adds a "Needs attention" entry.

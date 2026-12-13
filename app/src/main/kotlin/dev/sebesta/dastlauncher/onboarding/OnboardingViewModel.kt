@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -31,8 +32,11 @@ class OnboardingViewModel @Inject internal constructor(
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
 
+    // Noted on the same emission that carries the role, so a screen never sees "has been home" with a stale role.
+    private var hasBeenHome = false
+
     val uiState: StateFlow<OnboardingUiState> = combine(
-        homeRole.isHomeApp,
+        homeRole.isHomeApp.onEach { hasBeenHome = hasBeenHome || it },
         preferences.isFinished,
         local,
     ) { isHomeApp, finished, local -> stateOf(isHomeApp, finished, local) }
@@ -43,10 +47,10 @@ class OnboardingViewModel @Inject internal constructor(
         )
 
     init {
-        // Rule 11: once the role has been held, losing it leads to home with the card rather than back to welcome.
+        // Rule 11: once the role has been held, losing it leads to settings rather than back to welcome.
         viewModelScope.launch {
             homeRole.isHomeApp.collect { isHomeApp ->
-                local.update { it.copy(hasBeenHome = it.hasBeenHome || isHomeApp, picking = it.picking && isHomeApp) }
+                local.update { it.copy(picking = it.picking && isHomeApp) }
             }
         }
     }
@@ -58,7 +62,8 @@ class OnboardingViewModel @Inject internal constructor(
 
             OnboardingEvent.HomeRoleRequestAnswered -> countAnswer()
 
-            OnboardingEvent.LookAroundRequested -> local.update { it.copy(lookAround = true) }
+            // Home is another activity; the host opens it.
+            OnboardingEvent.LookAroundRequested -> Unit
 
             OnboardingEvent.PickFavouritesRequested -> local.update { it.copy(picking = true) }
 
@@ -93,7 +98,7 @@ class OnboardingViewModel @Inject internal constructor(
 
         isHomeApp && !finished -> OnboardingUiState.Ready
 
-        finished || local.lookAround || local.hasBeenHome -> OnboardingUiState.Home
+        finished || hasBeenHome -> OnboardingUiState.Settings
 
         else -> OnboardingUiState.Welcome(
             roleWasDeclined = local.declines > 0,
@@ -104,8 +109,6 @@ class OnboardingViewModel @Inject internal constructor(
     /** Only this start's progress: nothing here is worth keeping once the app is gone. */
     private data class LocalState(
         val declines: Int = 0,
-        val lookAround: Boolean = false,
-        val hasBeenHome: Boolean = false,
         val picking: Boolean = false,
     )
 }

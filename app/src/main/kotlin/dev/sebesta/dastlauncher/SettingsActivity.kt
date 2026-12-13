@@ -1,0 +1,58 @@
+package dev.sebesta.dastlauncher
+
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.core.net.toUri
+import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.feature.settings.SettingsRoute
+import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
+import dev.sebesta.dastlauncher.theme.AppTheme
+
+/**
+ * Onboarding and settings on their own opaque surface, in a task of their own so they stay in Recents and reopen where
+ * they were left (settings spec rules 14 and 69). The system's Home press returns to home without any help from here.
+ */
+@AndroidEntryPoint
+class SettingsActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            AppTheme {
+                OnboardingRoute(
+                    onOpenHome = ::openHome,
+                    settings = {
+                        SettingsRoute(
+                            onOpenHomeSettings = { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
+                            onOpenAppInfo = ::openAppInfo,
+                            onOpenLink = { link -> openLink(link.url) },
+                        )
+                    },
+                )
+            }
+        }
+    }
+
+    /** A phone without a browser has nowhere to show the page, and nothing else to do about it. */
+    private fun openLink(url: String) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+        } catch (_: ActivityNotFoundException) {
+            Unit
+        }
+    }
+
+    private fun openAppInfo() {
+        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
+    }
+
+    private fun openHome() {
+        startActivity(Intent(this, HomeActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        finish()
+    }
+}

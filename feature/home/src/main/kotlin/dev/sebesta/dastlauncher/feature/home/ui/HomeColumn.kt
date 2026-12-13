@@ -42,10 +42,12 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
  * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
  * @property widget the inline widget, drawn between the card and the favourites (widgets spec rule 2); null when the
  *   host has no widgets.
+ * @property onOpenSettings the "Settings" row at the end of the column was tapped.
  */
 internal class ColumnContent(
     val favourites: List<HomeFavourite>,
     val sections: List<AppSection>,
+    val onOpenSettings: () -> Unit,
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
     val showList: Boolean = true,
@@ -100,7 +102,9 @@ internal fun HomeColumn(
         if (content.showList) {
             item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask)
-            profileItems(content.profileRows, environment, alpha = { mask.alphaOf(rowEntry = LAST_ENTRY) })
+            val lastAlpha = { mask.alphaOf(rowEntry = LAST_ENTRY) }
+            profileItems(content.profileRows, environment, lastAlpha)
+            item(key = "settings") { SettingsEntryRow(lastAlpha, content.onOpenSettings) }
         }
     }
 }
@@ -177,7 +181,7 @@ private fun NoFavouritesLine(alpha: () -> Float) {
 private fun HomeColumnPreview() {
     DastLauncherTheme {
         HomeColumn(
-            content = ColumnContent(PreviewData.favouriteItems, PreviewData.sections),
+            content = ColumnContent(PreviewData.favouriteItems, PreviewData.sections, onOpenSettings = {}),
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
@@ -192,7 +196,7 @@ private fun HomeColumnPreview() {
 private fun HomeColumnNoFavouritesLeftPreview() {
     DastLauncherTheme {
         HomeColumn(
-            content = ColumnContent(emptyList(), PreviewData.sections),
+            content = ColumnContent(emptyList(), PreviewData.sections, onOpenSettings = {}),
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
@@ -211,6 +215,7 @@ private fun HomeColumnScrubbingPreview() {
             content = ColumnContent(
                 favourites = PreviewData.favouriteItems,
                 sections = PreviewData.sections.takeLast(2),
+                onOpenSettings = {},
                 profileRows = ProfileRows(
                     workApps = WorkApps(isPaused = true, canPause = true),
                     privateSpace = PrivateSpace(PreviewData.PRIVATE_SERIAL, false, null, listOf(vault)),

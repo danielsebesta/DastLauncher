@@ -146,7 +146,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 ### 2.10 Lock-out prevention
 
 45. No combination of bindings, switches, imports or resets may leave the user unable to reach search, settings or the app list. These routes hold regardless of the gestures:
-    - **App list:** the rail has no off switch ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 35).
+    - **App list:** the column still scrolls with the rail hidden ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 35).
     - **Settings:** the row at the end of the app list, the "DastLauncher settings" search result (found even when the launcher-settings source is off), the DastLauncher entry in other launchers, and the app-preferences gear the system shows ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 13). The home menu adds "Settings" too.
     - **Search:** at least one of a binding to Open search or the glance search button is on ([settings-backup-onboarding.md](settings-backup-onboarding.md) rule 36).
 46. Because settings have four routes that no switch controls, no gesture binding is a lock-out risk for settings, and all seven bindings may be Nothing.

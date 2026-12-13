@@ -1,0 +1,94 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
+
+private val StopSharingAfterLastSubscriber = 5.seconds
+
+/**
+ * Holds the open page and follows the stored values. A control writes at once; there is no Save button (settings
+ * spec rule 26).
+ */
+@HiltViewModel
+class SettingsViewModel @Inject internal constructor(
+    private val settings: SettingsRepository,
+    private val webEngines: WebEngineRepository,
+    private val homeRole: HomeRoleRepository,
+    appVersion: AppVersionSource,
+) : ViewModel() {
+    private val page = MutableStateFlow(SettingsPage.Root)
+    private val versionName = appVersion.versionName()
+
+    val uiState: StateFlow<SettingsUiState> = combine(
+        page,
+        settings.appearance,
+        settings.home,
+        webEngines.engine,
+        homeRole.isHomeApp,
+    ) { page, appearance, home, engine, isHomeApp ->
+        SettingsUiState(
+            page = page,
+            appearance = appearance,
+            home = home,
+            webEngineId = engine.id,
+            isHomeApp = isHomeApp,
+            appVersion = versionName,
+            isLoading = false,
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+        initialValue = SettingsUiState(appVersion = versionName),
+    )
+
+    fun onEvent(event: SettingsEvent) {
+        when (event) {
+            is SettingsEvent.PageOpened -> page.value = event.page
+
+            SettingsEvent.PageClosed -> page.value = SettingsPage.Root
+
+            SettingsEvent.Resumed -> homeRole.refresh()
+
+            is SettingsEvent.ThemeSelected -> save { setTheme(event.theme) }
+
+            is SettingsEvent.AccentChanged -> save { setAccent(event.accent) }
+
+            is SettingsEvent.PitchBlackChanged -> save { setPitchBlack(event.on) }
+
+            is SettingsEvent.WallpaperDimChanged -> save { setWallpaperDim(event.percent) }
+
+            is SettingsEvent.ThumbSideSelected -> save { setThumbSide(event.side) }
+
+            is SettingsEvent.ShowFavouriteLabelsChanged -> save { setShowFavouriteLabels(event.on) }
+
+            is SettingsEvent.ShowRailChanged -> save { setShowRail(event.on) }
+
+            is SettingsEvent.TickPerLetterChanged -> save { setTickPerLetter(event.on) }
+
+            is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
+
+            // The host opens a system page or the browser; nothing is stored.
+            SettingsEvent.OpenHomeSettingsRequested,
+            SettingsEvent.OpenAppInfoRequested,
+            is SettingsEvent.OpenLinkRequested,
+            -> Unit
+        }
+    }
+
+    private fun save(change: suspend SettingsRepository.() -> Unit) {
+        viewModelScope.launch { settings.change() }
+    }
+}

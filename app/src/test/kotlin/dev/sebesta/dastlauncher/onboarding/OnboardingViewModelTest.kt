@@ -37,7 +37,7 @@ class OnboardingViewModelTest {
             assertEquals(OnboardingUiState.Ready, awaitItem())
 
             viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Home, awaitItem())
+            assertEquals(OnboardingUiState.Settings, awaitItem())
         }
     }
 
@@ -81,18 +81,15 @@ class OnboardingViewModelTest {
             homeRole.isHomeAppOnDevice = false
             viewModel.refreshHomeRole()
 
-            assertEquals(OnboardingUiState.Home, awaitItem())
+            assertEquals(OnboardingUiState.Settings, awaitItem())
         }
     }
 
     @Test
-    fun lookingAroundAndThenGrantingTheRoleInSettingsShowsReadyOnce() = runTest {
+    fun grantingTheRoleInSystemSettingsShowsReadyOnce() = runTest {
         val viewModel = viewModel()
         viewModel.loadedUiState().test {
             assertEquals(OnboardingUiState.Welcome(), awaitItem())
-
-            viewModel.onEvent(OnboardingEvent.LookAroundRequested)
-            assertEquals(OnboardingUiState.Home, awaitItem())
 
             // The user picks DastLauncher in the system's settings, so nothing reports an answer here.
             homeRole.isHomeAppOnDevice = true
@@ -100,7 +97,7 @@ class OnboardingViewModelTest {
             assertEquals(OnboardingUiState.Ready, awaitItem())
 
             viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Home, awaitItem())
+            assertEquals(OnboardingUiState.Settings, awaitItem())
 
             viewModel.refreshHomeRole()
             expectNoEvents()
@@ -108,11 +105,11 @@ class OnboardingViewModelTest {
     }
 
     @Test
-    fun aFinishedFirstRunGoesStraightToHomeWithoutTheRole() = runTest {
+    fun aFinishedFirstRunGoesStraightToSettingsWithoutTheRole() = runTest {
         val finished = OnboardingViewModel(homeRole, FakeOnboardingPreferences(finished = true))
 
         finished.loadedUiState().test {
-            assertEquals(OnboardingUiState.Home, awaitItem())
+            assertEquals(OnboardingUiState.Settings, awaitItem())
         }
     }
 
@@ -158,7 +155,7 @@ class OnboardingViewModelTest {
             assertEquals(OnboardingUiState.Picker, awaitItem())
 
             viewModel.onEvent(OnboardingEvent.ReadyPassed)
-            assertEquals(OnboardingUiState.Home, awaitItem())
+            assertEquals(OnboardingUiState.Settings, awaitItem())
         }
         assertTrue(preferences.isFinishedNow)
     }

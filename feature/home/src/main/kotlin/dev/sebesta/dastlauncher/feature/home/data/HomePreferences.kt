@@ -19,7 +19,13 @@ data class HomePreferences(
     val homeDimPercent: Int = HomeSettings.DEFAULT_DIM_PERCENT,
     val actionButtonTap: ActionButtonAction = ActionButtonAction.Search,
     val actionButtonSwipeUp: ActionButtonAction = ActionButtonAction.Camera,
+    val showRail: Boolean = true,
+    val showFavouriteLabels: Boolean = true,
+    val wallpaperDimPercent: Int = 0,
 ) {
+    /** The width the rail takes from the column; none while the rail is hidden. */
+    val railWidthDp: Int get() = if (showRail) stripWidthDp else 0
+
     companion object {
         const val DEFAULT_STRIP_WIDTH_DP = 48
     }

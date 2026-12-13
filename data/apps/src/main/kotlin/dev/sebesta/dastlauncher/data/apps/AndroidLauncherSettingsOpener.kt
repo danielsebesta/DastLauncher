@@ -6,15 +6,16 @@ import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/** Starts the single activity with [LauncherSettingsIntent.EXTRA_OPEN_SETTINGS], in DastLauncher's own task. */
+/** Starts the settings activity, in the settings task of DastLauncher, or brings that task forward. */
 internal class AndroidLauncherSettingsOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : LauncherSettingsOpener {
     override fun open(): Boolean {
         val intent = Intent()
-            .setClassName(context, LauncherSettingsIntent.HOME_ACTIVITY_CLASS)
-            .putExtra(LauncherSettingsIntent.EXTRA_OPEN_SETTINGS, true)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .setClassName(context, LauncherSettingsIntent.SETTINGS_ACTIVITY_CLASS)
+            .addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP,
+            )
         return try {
             context.startActivity(intent)
             true

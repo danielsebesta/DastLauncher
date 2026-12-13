@@ -16,18 +16,23 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.ui.openHomeAppSettings
 import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
-import dev.sebesta.dastlauncher.home.HomeRoute
 
 /**
- * The app's root: the welcome and Ready screens until the first run is over, and home afterwards, with or without the
- * home role (onboarding spec rules 1 to 8 and 11).
+ * The root of the settings activity: the welcome and Ready screens until the first run is over, and [settings]
+ * afterwards, with or without the home role (onboarding spec rules 1 to 8 and 11).
  *
  * The role is read again on every start and resume, so the screen follows the user into and out of the role without
- * a dialog. Opening the launcher icon of a finished first run lands on home; the spec has it open settings, which
- * does not exist yet, and the not-home card takes the place of the Settings > Home row until it does.
+ * a dialog.
+ *
+ * @param onOpenHome "Look around first" and "Start empty" lead to home, which lives in its own activity.
  */
 @Composable
-fun OnboardingRoute(modifier: Modifier = Modifier, viewModel: OnboardingViewModel = hiltViewModel()) {
+fun OnboardingRoute(
+    onOpenHome: () -> Unit,
+    settings: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: OnboardingViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val requestHomeRole = rememberHomeRoleRequest(
@@ -42,14 +47,23 @@ fun OnboardingRoute(modifier: Modifier = Modifier, viewModel: OnboardingViewMode
     when (val state = uiState) {
         OnboardingUiState.Loading -> Unit
 
-        OnboardingUiState.Home -> HomeRoute(modifier = modifier)
+        OnboardingUiState.Settings -> settings()
 
-        OnboardingUiState.Ready -> ReadyScreen(onEvent = viewModel::onEvent, modifier = modifier)
+        OnboardingUiState.Ready -> ReadyScreen(
+            onEvent = { event ->
+                viewModel.onEvent(event)
+                if (event == OnboardingEvent.ReadyPassed) onOpenHome()
+            },
+            modifier = modifier,
+        )
 
         OnboardingUiState.Picker -> FavouritePickerRoute(
             modifier = modifier,
             // Rule 7: the ticked apps are stored and the first run is over, so home shows them.
-            onDone = { viewModel.onEvent(OnboardingEvent.ReadyPassed) },
+            onDone = {
+                viewModel.onEvent(OnboardingEvent.ReadyPassed)
+                onOpenHome()
+            },
             onCancel = { viewModel.onEvent(OnboardingEvent.PickerDismissed) },
         )
 
@@ -62,6 +76,8 @@ fun OnboardingRoute(modifier: Modifier = Modifier, viewModel: OnboardingViewMode
                     // leads to the system's default-home-app screen instead.
                     OnboardingEvent.HomeRoleRequested ->
                         if (state.opensHomeSettings) context.openHomeAppSettings() else requestHomeRole()
+
+                    OnboardingEvent.LookAroundRequested -> onOpenHome()
 
                     else -> viewModel.onEvent(event)
                 }

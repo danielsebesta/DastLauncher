@@ -16,15 +16,19 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -70,11 +74,12 @@ class HomeScreenTest {
 
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
 
-    private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
-        favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
-        preferences = HomePreferences(thumbSide = thumbSide),
-    )
+    private fun ready(thumbSide: ThumbSide = ThumbSide.Right, preferences: HomePreferences? = null) =
+        HomeUiState.Ready(
+            favouriteItems = PreviewData.favouriteItems,
+            sections = PreviewData.sections,
+            preferences = preferences ?: HomePreferences(thumbSide = thumbSide),
+        )
 
     // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
     // actions, and the settle itself is covered by HomePressDeciderTest.

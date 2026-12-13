@@ -32,12 +32,19 @@
       </intent-filter>
     </activity>
 
+    <activity
+      android:name=".SettingsActivity"
+      android:exported="false"
+      android:launchMode="standard"
+      android:taskAffinity="dev.sebesta.dastlauncher.settings"
+      android:theme="@style/Theme.DastLauncher.Settings" />
+
     <!-- The icon in other launchers' app lists. They store this name for pinned icons, so it must not change once
          the app is published. -->
     <activity-alias
       android:name=".LauncherEntryPoint"
       android:exported="true"
-      android:targetActivity=".HomeActivity">
+      android:targetActivity=".SettingsActivity">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
 

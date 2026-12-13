@@ -1,6 +1,6 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
-data class GestureBindings(
+internal data class GestureBindings(
     val swipeUp: GestureAction,
     val swipeDown: GestureAction,
     val doubleTap: GestureAction,

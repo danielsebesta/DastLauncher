@@ -1,5 +1,6 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.feature.settings
 
+import dev.sebesta.dastlauncher.data.settings.SettingId
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

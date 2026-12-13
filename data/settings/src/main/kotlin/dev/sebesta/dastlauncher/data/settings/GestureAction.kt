@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
 /** Actions the home gestures and Home-while-home can be bound to. */
-enum class GestureAction {
+internal enum class GestureAction {
     Nothing,
     OpenSearch,
     OpenAppList,

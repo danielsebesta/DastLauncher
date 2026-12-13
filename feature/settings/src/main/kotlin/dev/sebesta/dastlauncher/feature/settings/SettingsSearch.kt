@@ -1,5 +1,7 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.feature.settings
 
+import dev.sebesta.dastlauncher.data.settings.SettingId
+import dev.sebesta.dastlauncher.data.settings.SettingSection
 import java.text.Normalizer
 import java.util.Locale
 
@@ -7,7 +9,7 @@ import java.util.Locale
  * Finds settings by section name, row title and the spec's synonyms.
  * Matching ignores case and accents. Results are setting ids in list order.
  */
-object SettingsSearch {
+internal object SettingsSearch {
     fun search(query: String): List<SettingId> {
         val queryWords = words(normalize(query))
         if (queryWords.isEmpty()) {

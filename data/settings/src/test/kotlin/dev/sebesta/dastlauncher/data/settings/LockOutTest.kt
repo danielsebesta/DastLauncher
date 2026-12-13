@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Test

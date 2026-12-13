@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
 enum class SettingSection {
     Appearance,

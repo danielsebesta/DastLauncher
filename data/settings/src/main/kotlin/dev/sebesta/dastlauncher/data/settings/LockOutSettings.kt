@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
 /** The setting values that can make search or favourite rows unreachable. */
-data class LockOutSettings(
+internal data class LockOutSettings(
     val showIcons: Boolean,
     val showLabels: Boolean,
     val glanceSearchButton: Boolean,

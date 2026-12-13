@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.settings
+package dev.sebesta.dastlauncher.data.settings
 
 enum class SettingId(val section: SettingSection) {
     Theme(SettingSection.Appearance),

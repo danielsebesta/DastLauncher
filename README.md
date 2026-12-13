@@ -59,7 +59,6 @@ core/
   model/           domain models: app entries, the app index, sections, profiles and thumb side
   onboarding/      onboarding flow logic and what works without the home role
   pins/            shortcut and widget pin-request decisions
-  settings/        settings model: sections, gesture bindings and lock-out detection
   testing/         shared test rules
   ui/              shared UI: app icon, home-role request, notification-access explainer
 data/
@@ -71,7 +70,7 @@ data/
   media/           media playback sessions, transport controls and the playback-card content (which session the card shows)
   notifications/   the notification listener service, per-app notification models and visibility rules, and the in-memory row state
   search/          ranking engine and providers: apps, contacts, shortcuts, calculator, unit converter
-  settings/        the stored settings as flows: appearance (theme, accent, wallpaper dim) and home choices (thumb side, labels, rail)
+  settings/        the stored settings as flows: appearance (theme, accent, wallpaper dim), home choices (thumb side, labels, rail), setting ids and lock-out detection
   shortcuts/       installed apps' shortcuts (manifest, dynamic and pinned), read in memory through the platform launcher API
   usage/           how often and how recently items were opened (in-memory store)
   usagebreaker/    the apps flagged to pause before opening (flagged set and its gate, stored in DataStore)
@@ -82,7 +81,7 @@ feature/
   home/            the one-column home: favourites, alphabet rail, app list
   mediacard/       playback card UI (built, not yet wired into home)
   search/          the search screen over home
-  settings/        the settings screens: root list and appearance, home, search and about pages
+  settings/        the settings screens: root list and appearance, home, search and about pages, plus settings search
   usagebreaker/    the pause screen before a flagged app opens: countdown, open anyway and not now
   widgets/         widget hosting on home: picker, bind flow, placement store and the home widget slot
 docs/

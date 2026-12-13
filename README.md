@@ -57,7 +57,6 @@ core/
   designsystem/    Material 3 Expressive theme, tokens, shared components, wallpaper contrast and scrim decisions
   gestures/        home gesture recogniser and binding logic, including physical-edge/logical-swipe mapping
   model/           domain models: app entries, the app index, sections, profiles and thumb side
-  onboarding/      onboarding flow logic and what works without the home role
   pins/            shortcut and widget pin-request decisions
   testing/         shared test rules
   ui/              shared UI: app icon, home-role request, notification-access explainer
@@ -81,7 +80,7 @@ feature/
   home/            the one-column home: favourites, alphabet rail, app list
   mediacard/       playback card UI (built, not yet wired into home)
   search/          the search screen over home
-  settings/        the settings screens: root list and appearance, home, search and about pages, plus settings search
+  settings/        the settings screens and first-run onboarding: root list and appearance, home, search and about pages, plus settings search and the welcome/Ready/favourites picker
   usagebreaker/    the pause screen before a flagged app opens: countdown, open anyway and not now
   widgets/         widget hosting on home: picker, bind flow, placement store and the home widget slot
 docs/

@@ -10,13 +10,18 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
+    implementation(project(":data:apps"))
     implementation(project(":data:homerole"))
+    implementation(project(":data:icons"))
+    implementation(project(":data:library"))
     implementation(project(":data:search"))
     implementation(project(":data:settings"))
 
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel)

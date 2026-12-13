@@ -10,7 +10,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.net.toUri
 import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.feature.settings.SettingsRoute
-import dev.sebesta.dastlauncher.onboarding.OnboardingRoute
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.OnboardingRoute
+import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.theme.AppTheme
 
 /**
@@ -24,16 +25,20 @@ class SettingsActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AppTheme {
-                OnboardingRoute(
-                    onOpenHome = ::openHome,
-                    settings = {
-                        SettingsRoute(
-                            onOpenHomeSettings = { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
-                            onOpenAppInfo = ::openAppInfo,
-                            onOpenLink = { link -> openLink(link.url) },
-                        )
-                    },
-                )
+                // The favourites picker draws app icons, so the loader and shape are provided at this root: the
+                // picker lives in feature/settings, which cannot reach the app's icon wiring.
+                ProvideLauncherIcons {
+                    OnboardingRoute(
+                        onOpenHome = ::openHome,
+                        settings = {
+                            SettingsRoute(
+                                onOpenHomeSettings = { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
+                                onOpenAppInfo = ::openAppInfo,
+                                onOpenLink = { link -> openLink(link.url) },
+                            )
+                        },
+                    )
+                }
             }
         }
     }

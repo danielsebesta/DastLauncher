@@ -8,7 +8,7 @@ import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.onboarding.SharedPreferencesOnboardingPreferences
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -56,7 +56,9 @@ class SettingsActivityTest {
     @Test
     fun aFreshInstallShowsTheWelcomeScreen() {
         open().use {
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertIsDisplayed()
+            composeRule.onNodeWithText(
+                context.getString(SettingsR.string.onboarding_welcome_tagline),
+            ).assertIsDisplayed()
             composeRule.onNodeWithText(context.getString(SettingsR.string.settings_title)).assertDoesNotExist()
         }
     }
@@ -67,14 +69,18 @@ class SettingsActivityTest {
 
         open().use {
             composeRule.onNodeWithText(context.getString(SettingsR.string.settings_title)).assertIsDisplayed()
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
+            composeRule.onNodeWithText(
+                context.getString(SettingsR.string.onboarding_welcome_tagline),
+            ).assertDoesNotExist()
         }
     }
 
     @Test
     fun lookingAroundFirstOpensHomeAndLeavesTheWelcomeScreen() {
         open().use { controller ->
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_look_around)).performClick()
+            composeRule.onNodeWithText(
+                context.getString(SettingsR.string.onboarding_welcome_look_around),
+            ).performClick()
 
             val started = shadowOf(controller.get()).nextStartedActivity
             assertEquals(HomeActivity::class.java.name, started.component?.className)

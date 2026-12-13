@@ -1,7 +1,7 @@
 package dev.sebesta.dastlauncher.home
 
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
-import dev.sebesta.dastlauncher.onboarding.OnboardingPreferences
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.OnboardingPreferences
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 

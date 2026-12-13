@@ -8,7 +8,7 @@ import android.graphics.PixelFormat
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.onboarding.SharedPreferencesOnboardingPreferences
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -18,6 +18,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
+import dev.sebesta.dastlauncher.feature.settings.R as SettingsR
 
 /** Home opens for the system's home intent only, and shows no first-run screen of its own. */
 @RunWith(RobolectricTestRunner::class)
@@ -44,7 +45,9 @@ class HomeActivityTest {
     @Test
     fun theHomeIntentOpensHomeWithoutTheWelcomeScreen() {
         Robolectric.buildActivity(HomeActivity::class.java, homeIntent).setup().use { controller ->
-            composeRule.onNodeWithText(context.getString(R.string.onboarding_welcome_tagline)).assertDoesNotExist()
+            composeRule.onNodeWithText(
+                context.getString(SettingsR.string.onboarding_welcome_tagline),
+            ).assertDoesNotExist()
             assertNull(shadowOf(controller.get()).nextStartedActivity)
         }
     }

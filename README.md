@@ -53,38 +53,38 @@ build-logic/       Gradle convention plugins
 config/            detekt and Android Lint configuration
 core/
   common/          coroutine dispatchers
-  contrast/        wallpaper contrast and scrim decisions
-  database/        Room 3 smoke test only (no production schema here; the library tables live in data/library)
   datastore/       DataStore-backed install-ID guard (discards data restored from another install)
-  designsystem/    Material 3 Expressive theme, tokens and shared components
-  gestures/        home gesture recogniser and binding logic
-  iconresolve/     icon-pack priority and per-app icon choice resolution
-  inbox/           per-app notification models for the row popup
-  media/           which media session the playback card shows
-  model/           domain models: app entries, the app index, sections and profiles
-  notices/         notification visibility classification and filtering rules
+  designsystem/    Material 3 Expressive theme, tokens, shared components, wallpaper contrast and scrim decisions
+  gestures/        home gesture recogniser and binding logic, including physical-edge/logical-swipe mapping
+  model/           domain models: app entries, the app index, sections, profiles and thumb side
   onboarding/      onboarding flow logic and what works without the home role
   pins/            shortcut and widget pin-request decisions
   settings/        settings model: sections, gesture bindings and lock-out detection
   testing/         shared test rules
-  thumbside/       left/right thumb-side mirroring
   ui/              shared UI: app icon, home-role request, notification-access explainer
   widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
 data/
   backup/          versioned backup document codec
   apps/            the in-memory app index across profiles, launching, shortcuts
   homerole/        whether DastLauncher is the home app, and the request to become it
-  icons/           Coil app-icon loading: fetcher, adaptive and monochrome icons
+  icons/           Coil app-icon loading: fetcher, adaptive and monochrome icons, icon-pack priority and per-app icon choice
   library/         Room store for favourites, folders, hidden apps and custom labels
-  notifications/   the notification listener service and its in-memory row state
+  media/           media playback sessions, transport controls and the playback-card content (which session the card shows)
+  notifications/   the notification listener service, per-app notification models and visibility rules, and the in-memory row state
   search/          ranking engine and providers: apps, contacts, shortcuts, calculator, unit converter
+  settings/        the stored settings as flows: appearance (theme, accent, wallpaper dim) and home choices (thumb side, labels, rail)
+  shortcuts/       installed apps' shortcuts (manifest, dynamic and pinned), read in memory through the platform launcher API
   usage/           how often and how recently items were opened (in-memory store)
+  usagebreaker/    the apps flagged to pause before opening (flagged set and its gate, stored in DataStore)
 feature/
   apppopup/        app and folder sheet screens (built, not yet wired into home)
   glance/          clock and date header shown on home, plus its pure slot-choice logic (calendar, alarm, battery, weather)
   home/            the one-column home: favourites, alphabet rail, app list
   mediacard/       playback card UI (built, not yet wired into home)
   search/          the search screen over home
+  settings/        the settings screens: root list and appearance, home, search and about pages
+  usagebreaker/    the pause screen before a flagged app opens: countdown, open anyway and not now
+  widgets/         widget hosting on home: picker, bind flow, placement store and the home widget slot
 docs/
   PLAN.md          decisions, architecture, milestones
   CLEAN_ROOM.md    what we may take from other launchers

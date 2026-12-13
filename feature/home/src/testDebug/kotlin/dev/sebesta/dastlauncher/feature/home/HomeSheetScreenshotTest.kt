@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -32,7 +33,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Records the sheets and dialog home hosts over the home column on its wallpaper: the paused work prompt, the
  * folder sheet opened by a folder row and the app sheet opened by a long press, in light, dark, pure black,
- * 200 % font scale and right to left.
+ * 200 % font scale and right to left, in dark at 200 % font scale and in a seeded colour scheme.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -58,7 +59,9 @@ internal class HomeSheetScreenshotTest(
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
                     pitchBlack = variant.pitchBlack,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    colorSource = ColorSource.Seed(
+                        variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
@@ -115,6 +118,8 @@ internal class HomeSheetScreenshotTest(
                 ScreenshotVariant.Dark,
                 ScreenshotVariant.FontScale200,
                 ScreenshotVariant.Rtl,
+                ScreenshotVariant.DarkFontScale200,
+                ScreenshotVariant.SeedColour,
                 ScreenshotVariant.PureBlack,
             ).map { variant -> arrayOf(scene, variant) }
         }

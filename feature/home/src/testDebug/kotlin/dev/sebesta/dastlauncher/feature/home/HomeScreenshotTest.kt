@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -37,9 +38,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the home column in light, dark, 200 % font scale and right to left, and the open A to Z list in pure black:
- * at rest with only the header, the favourites (folders included) and the action button, and with the A–Z list open
- * behind its scrim.
+ * Records the home column in light, dark, 200 % font scale and right to left, in dark at 200 % font scale and in a
+ * seeded colour scheme, and the open A to Z list in pure black: at rest with only the header, the favourites
+ * (folders included) and the action button, and with the A–Z list open behind its scrim.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -65,7 +66,9 @@ internal class HomeScreenshotTest(
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
                     pitchBlack = variant.pitchBlack,
-                    colorSource = ColorSource.Seed(DefaultSeedColor),
+                    colorSource = ColorSource.Seed(
+                        variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
+                    ),
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
@@ -123,6 +126,8 @@ internal class HomeScreenshotTest(
                 ScreenshotVariant.Dark,
                 ScreenshotVariant.FontScale200,
                 ScreenshotVariant.Rtl,
+                ScreenshotVariant.DarkFontScale200,
+                ScreenshotVariant.SeedColour,
                 ScreenshotVariant.PureBlack,
             )
                 .filter { variant -> variant != ScreenshotVariant.PureBlack || screen == ScreenState.ScrolledToC }

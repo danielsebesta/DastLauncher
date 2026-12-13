@@ -19,7 +19,7 @@ import javax.inject.Singleton
 
 @Singleton
 internal class DataStorePerAppIconChoiceRepository @Inject constructor(
-    private val store: DataStore<Preferences>,
+    @IconChoiceDataStore private val store: DataStore<Preferences>,
     @IconsScope private val scope: CoroutineScope,
 ) : PerAppIconChoiceRepository, PerAppIconChoiceSource {
     override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = store.data

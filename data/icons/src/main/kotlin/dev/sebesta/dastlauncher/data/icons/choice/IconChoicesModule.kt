@@ -26,6 +26,7 @@ internal interface IconChoicesModule {
     companion object {
         @Provides
         @Singleton
+        @IconChoiceDataStore
         fun iconChoiceStore(@ApplicationContext context: Context): DataStore<Preferences> =
             context.perAppIconChoiceStore
 

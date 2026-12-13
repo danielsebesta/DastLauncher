@@ -16,7 +16,7 @@ import java.io.IOException
 import javax.inject.Inject
 
 internal class DataStoreSearchPreferences @Inject constructor(
-    private val store: DataStore<Preferences>,
+    @SearchPreferencesDataStore private val store: DataStore<Preferences>,
     @SearchScope scope: CoroutineScope,
 ) : SearchPreferences {
     /** A settings file that cannot be read leaves the defaults in place instead of failing search itself. */

@@ -13,6 +13,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
     implementation(project(":data:apps"))
+    implementation(project(":data:icons"))
     implementation(project(":data:search"))
     implementation(project(":data:usage"))
 

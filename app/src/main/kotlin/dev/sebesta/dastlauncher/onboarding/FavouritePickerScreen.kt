@@ -35,7 +35,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.core.ui.AppIcon
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 
 /**
  * The first run's favourites picker (onboarding spec rule 7): one tickable row per app the phone has, in lettered

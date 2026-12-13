@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.ui
+package dev.sebesta.dastlauncher.data.icons
 
 import android.app.Application
 import android.graphics.drawable.ColorDrawable
@@ -18,10 +18,6 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.AppIconKind
-import dev.sebesta.dastlauncher.data.icons.AppIconLoader
-import dev.sebesta.dastlauncher.data.icons.IconStyle
-import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

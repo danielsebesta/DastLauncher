@@ -12,9 +12,9 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.model.ProfileKind
-import dev.sebesta.dastlauncher.core.ui.AppIcon
-import dev.sebesta.dastlauncher.core.ui.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow

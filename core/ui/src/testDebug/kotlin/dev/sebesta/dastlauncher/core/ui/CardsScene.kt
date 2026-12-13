@@ -16,13 +16,13 @@ import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.core.ui.notifications.RestrictedSettingsGuide
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
+import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 
 internal const val LOADED_ICON_TAG = "loaded adaptive icon"
 internal const val LOADED_LEGACY_TAG = "loaded legacy icon"
 
 private val MapsId = AppEntryId("preview.maps", "Main", profileSerial = 0)
-private val CalendarId = AppEntryId("preview.calendar", "MainActivity", profileSerial = 0)
-private val MailId = AppEntryId("preview.mail", "InboxActivity", profileSerial = 0)
 private val NotesId = AppEntryId("preview.notes", "Odd", profileSerial = 0)
 
 /**
@@ -36,9 +36,9 @@ internal enum class CardsScene(val render: @Composable () -> Unit) {
             modifier = Modifier.padding(Spacing.Large),
             horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
         ) {
-            AppIcon(id = MapsId, label = "Maps", shape = AppIconShape.Circle)
-            AppIcon(id = CalendarId, label = "Calendar", shape = AppIconShape.RoundedSquare)
-            AppIcon(id = MailId, label = "Mail", shape = AppIconShape.Circle, desaturated = true)
+            AppIcon(label = "Maps", shape = AppIconShape.Circle, showLetter = true)
+            AppIcon(label = "Calendar", shape = AppIconShape.RoundedSquare, showLetter = true)
+            AppIcon(label = "Mail", shape = AppIconShape.Circle, desaturated = true, showLetter = true)
         }
     }),
     AppIconLoaded({
@@ -49,13 +49,13 @@ internal enum class CardsScene(val render: @Composable () -> Unit) {
                 horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
             ) {
                 // An even-length activity name is an adaptive icon in the preview loader, an odd one legacy.
-                AppIcon(
+                LoadedAppIcon(
                     id = MapsId,
                     label = "Maps",
                     shape = AppIconShape.RoundedSquare,
                     modifier = Modifier.testTag(LOADED_ICON_TAG),
                 )
-                AppIcon(
+                LoadedAppIcon(
                     id = NotesId,
                     label = "Notes",
                     shape = AppIconShape.Circle,

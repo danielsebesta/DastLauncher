@@ -1,11 +1,9 @@
-package dev.sebesta.dastlauncher.core.ui
+package dev.sebesta.dastlauncher.data.icons
 
 import android.content.Context
 import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.IconMask
-import dev.sebesta.dastlauncher.data.icons.iconMask
 
 private const val REVISION_KEY = "iconRevision"
 

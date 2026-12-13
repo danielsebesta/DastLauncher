@@ -17,7 +17,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
-import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
+import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 

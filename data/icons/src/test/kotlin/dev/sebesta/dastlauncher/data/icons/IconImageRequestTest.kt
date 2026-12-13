@@ -1,10 +1,9 @@
-package dev.sebesta.dastlauncher.core.ui
+package dev.sebesta.dastlauncher.data.icons
 
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import coil3.request.CachePolicy
 import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.IconMask
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

@@ -1,9 +1,8 @@
-package dev.sebesta.dastlauncher.core.ui
+package dev.sebesta.dastlauncher.data.icons
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
-import dev.sebesta.dastlauncher.data.icons.AppIconLoader
 
 internal val LocalAppIconLoader = staticCompositionLocalOf<AppIconLoader?> { null }
 

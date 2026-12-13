@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.ui
+package dev.sebesta.dastlauncher.data.homerole
 
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
-import dev.sebesta.dastlauncher.data.homerole.RequestHomeRole
 
 /**
  * Asks to make DastLauncher the home app: the system's home-role dialog, or the system's default-home-app screen when

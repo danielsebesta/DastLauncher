@@ -1,5 +1,6 @@
 plugins {
     id("dastlauncher.android.library")
+    id("dastlauncher.android.compose")
     id("dastlauncher.hilt")
 }
 
@@ -10,4 +11,5 @@ android {
 dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.compose)
 }

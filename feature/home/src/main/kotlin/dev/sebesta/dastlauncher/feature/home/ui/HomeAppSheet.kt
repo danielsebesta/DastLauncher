@@ -16,11 +16,9 @@ import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
-import dev.sebesta.dastlauncher.core.ui.notifications.openAppInfoSettings
-import dev.sebesta.dastlauncher.core.ui.notifications.openNotificationAccessSettings
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice

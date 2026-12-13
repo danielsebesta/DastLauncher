@@ -14,8 +14,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.sebesta.dastlauncher.core.ui.openHomeAppSettings
-import dev.sebesta.dastlauncher.core.ui.rememberHomeRoleRequest
+import dev.sebesta.dastlauncher.data.homerole.openHomeAppSettings
+import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 
 /**
  * The root of the settings activity: the welcome and Ready screens until the first run is over, and [settings]

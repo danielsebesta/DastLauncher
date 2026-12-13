@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.ui.AppIcon
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.home.HomeEvent

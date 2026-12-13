@@ -12,15 +12,11 @@ android {
 
 dependencies {
     api(project(":core:designsystem"))
-    api(project(":data:homerole"))
-    api(project(":data:icons"))
-    implementation(project(":data:notifications"))
-
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.coil.compose)
 
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(project(":core:testing"))
+    testImplementation(project(":data:icons"))
+    testImplementation(libs.androidx.activity.compose)
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.junit)

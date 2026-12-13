@@ -143,4 +143,7 @@ sealed interface HomeEvent {
 
     /** The recently installed card's "Dismiss" for [app]: this install stays off the card. */
     data class RecentlyInstalledDismissed(val app: AppEntry) : HomeEvent
+
+    /** A suggestion row's dismiss action for [app]: this suggestion stays hidden for good. */
+    data class SuggestionDismissed(val app: AppEntry) : HomeEvent
 }

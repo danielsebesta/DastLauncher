@@ -57,6 +57,9 @@ class AppThemeViewModelTest {
 
         override suspend fun setTickPerLetter(on: Boolean) = error(NOT_USED)
 
+        override suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean) =
+            error(NOT_USED)
+
         private companion object {
             const val NOT_USED: String = "Not used in this test"
         }

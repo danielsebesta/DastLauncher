@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -28,6 +30,7 @@ import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -60,13 +63,13 @@ internal fun AppRow(
     modifier: Modifier = Modifier,
     favouriteIndex: Int = -1,
     favouriteCount: Int = 0,
+    isSuggestion: Boolean = false,
 ) {
     val id = rowId(app.id)
     val bounds = environment.bounds
-    val optionsLabel = stringResource(R.string.home_app_action_options)
-    val rowPopupLabel = stringResource(R.string.home_app_action_row_popup)
     val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
     val dismissPreviewLabel = stringResource(R.string.home_app_action_dismiss_preview)
+    val dismissSuggestionLabel = stringResource(R.string.home_suggestion_dismiss)
     val openRowPopup: () -> Unit = {
         bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
     }
@@ -87,19 +90,22 @@ internal fun AppRow(
         },
         icon = { RowIcon(app, states.showsWorkBadge, states.suspended, states.dimmed) },
         modifier = modifier.rowChrome(environment, layer, id, alpha, openRowPopup),
-        preview = preview?.let { shown ->
-            { TappablePreviewLine(shown, openNotificationLabel, openPreview) }
+        preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
+        trailing = if (isSuggestion) {
+            { SuggestionDismissButton(app, environment, dismissSuggestionLabel) }
+        } else {
+            null
         },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
         suspended = states.suspended,
         customActions = listOfNotNull(
-            CustomAccessibilityAction(optionsLabel) {
+            CustomAccessibilityAction(stringResource(R.string.home_app_action_options)) {
                 environment.onOptions(app)
                 true
             },
-            CustomAccessibilityAction(rowPopupLabel) {
+            CustomAccessibilityAction(stringResource(R.string.home_app_action_row_popup)) {
                 openRowPopup()
                 true
             },
@@ -109,7 +115,9 @@ internal fun AppRow(
             dismissPreviewLabel,
             openPreview,
             environment.onPreviewDismiss,
-        ),
+        ) + suggestionActions(isSuggestion, dismissSuggestionLabel) {
+            environment.onDismissSuggestion(app)
+        },
         onClickLabel = stringResource(R.string.home_app_action_open),
         showLabel = showsLabel,
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
@@ -139,28 +147,6 @@ private fun TappablePreviewLine(
         )
     }
 }
-
-/** TalkBack's way to the same two preview choices, on the row itself (spec §5). */
-private fun previewActions(
-    preview: RowNotificationPreview?,
-    openLabel: String,
-    dismissLabel: String,
-    onOpen: (String) -> Unit,
-    onDismiss: (String) -> Unit,
-): List<CustomAccessibilityAction> = listOfNotNull(
-    preview?.let { shown ->
-        CustomAccessibilityAction(openLabel) {
-            onOpen(shown.key)
-            true
-        }
-    },
-    preview?.takeIf { it.clearable }?.let { shown ->
-        CustomAccessibilityAction(dismissLabel) {
-            onDismiss(shown.key)
-            true
-        }
-    },
-)
 
 /**
  * What the column adds around a row's own layout: the scrub alpha and swipe offset, the row's window bounds for

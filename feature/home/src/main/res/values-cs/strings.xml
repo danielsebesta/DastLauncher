@@ -61,4 +61,5 @@
   <string name="home_recently_installed_dismiss">Skrýt</string>
   <string name="home_recently_installed_add_favourite">Přidat do oblíbených</string>
   <string name="home_media_session_position">%1$d/%2$d</string>
+  <string name="home_suggestion_dismiss">Zamítnout návrh</string>
 </resources>

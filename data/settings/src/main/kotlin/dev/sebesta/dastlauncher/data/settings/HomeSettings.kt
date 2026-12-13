@@ -9,10 +9,15 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  *   with neither (settings spec rule 37).
  * @param showRail the alphabet rail is drawn on home.
  * @param tickPerLetter the rail ticks on every change of letter, when the system's touch feedback allows it.
+ * @param showSuggestions the most-used apps fill the end of the favourites block (parity H5). On by default.
+ * @param sortWithinSectionByUsage apps inside each letter order by launch usage instead of alphabetically
+ *   (parity L6). Off by default, so alphabetical order is unchanged.
  */
 data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
     val showFavouriteLabels: Boolean = true,
     val showRail: Boolean = true,
     val tickPerLetter: Boolean = true,
+    val showSuggestions: Boolean = true,
+    val sortWithinSectionByUsage: Boolean = false,
 )

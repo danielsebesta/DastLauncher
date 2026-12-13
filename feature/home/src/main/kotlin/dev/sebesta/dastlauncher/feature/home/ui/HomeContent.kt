@@ -44,11 +44,18 @@ internal fun HomeContent(
     val entries = remember(state.sections) { railEntries(state.sections) }
     val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() || state.mediaCard != null
     val hasWidget = widget != null
-    val itemIndexes = remember(hasLeadingCard, hasWidget, state.favouriteItems.size, state.sections) {
+    val itemIndexes = remember(
+        hasLeadingCard,
+        hasWidget,
+        state.favouriteItems.size,
+        state.suggestedApps.size,
+        state.sections,
+    ) {
         entryItemIndexes(
             leadingItems = (if (hasLeadingCard) 1 else 0) + (if (hasWidget) 1 else 0),
             state.favouriteItems.size,
             state.sections,
+            suggestionCount = state.suggestedApps.size,
         )
     }
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)

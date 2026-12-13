@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import kotlin.math.roundToInt
 
@@ -17,6 +21,7 @@ import kotlin.math.roundToInt
  * @property reducedMotion true when placement changes must be immediate rather than animated.
  * @property onReorderFavourite a favourite row asked to move from one block position to another, by the
  *   "Move up" and "Move down" actions: the non-gesture route to the same write-through a drag commits.
+ * @property onDismissSuggestion dismisses one suggested row; only suggestion rows call it (parity H5).
  */
 @Immutable
 internal class RowEnvironment(
@@ -35,7 +40,34 @@ internal class RowEnvironment(
     val drag: FavouriteDragState = FavouriteDragState(),
     val reducedMotion: Boolean = false,
     val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
+    val onDismissSuggestion: (AppEntry) -> Unit = {},
 )
+
+/** Everything a row needs from the screen around it, wired to home events. */
+@Composable
+internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): RowEnvironment {
+    val gestures = scene.gestures
+    return RowEnvironment(
+        thumbSide = scene.state.preferences.thumbSide,
+        bounds = gestures.bounds,
+        swipe = gestures.swipe,
+        highlighted = gestures.highlighted,
+        notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
+        onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
+        onPreviewOpen = { app, key, source ->
+            onEvent(HomeEvent.NotificationPreviewTapped(app, key, source))
+        },
+        onPreviewDismiss = { key -> onEvent(HomeEvent.NotificationPreviewDismissed(key)) },
+        onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
+        onFolder = { folderId -> onEvent(HomeFolderEvent.Opened(folderId)) },
+        onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },
+        showFavouriteLabels = scene.state.preferences.showFavouriteLabels,
+        drag = gestures.drag,
+        reducedMotion = scene.column.reducedMotion,
+        onReorderFavourite = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
+        onDismissSuggestion = { app -> onEvent(HomeEvent.SuggestionDismissed(app)) },
+    )
+}
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"
 

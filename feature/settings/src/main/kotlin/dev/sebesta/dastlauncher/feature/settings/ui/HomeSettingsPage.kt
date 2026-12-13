@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +22,8 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
 /**
  * The Home rows this version can apply: the home role, which is also the way out to another launcher (settings spec
- * rule 12), the thumb side (rule 39), the favourite labels (rule 37) and the rail with its tick (home and rail spec
- * rules 19 and 30).
+ * rule 12), the thumb side (rule 39), the favourite labels (rule 37), the rail with its tick (home and rail spec
+ * rules 19 and 30), the suggested most-used apps (parity H5) and sorting inside a letter by usage (parity L6).
  */
 @Composable
 internal fun HomeSettingsPage(
@@ -42,33 +43,7 @@ internal fun HomeSettingsPage(
                 enabled = enabled,
             )
         }
-        item(key = "favourite-labels") {
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_favourite_labels_title),
-                summary = stringResource(R.string.settings_favourite_labels_summary),
-                checked = state.home.showFavouriteLabels,
-                onCheckedChange = { onEvent(SettingsEvent.ShowFavouriteLabelsChanged(it)) },
-                enabled = enabled,
-            )
-        }
-        item(key = "rail") {
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_rail_title),
-                summary = stringResource(R.string.settings_rail_summary),
-                checked = state.home.showRail,
-                onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
-                enabled = enabled,
-            )
-        }
-        item(key = "tick") {
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_tick_title),
-                summary = stringResource(R.string.settings_tick_summary),
-                checked = state.home.tickPerLetter,
-                onCheckedChange = { onEvent(SettingsEvent.TickPerLetterChanged(it)) },
-                enabled = enabled && state.home.showRail,
-            )
-        }
+        homeSwitchRows(state, onEvent, enabled)
     }
     if (choosingThumbSide) {
         ThumbSideDialog(
@@ -78,6 +53,59 @@ internal fun HomeSettingsPage(
                 onEvent(SettingsEvent.ThumbSideSelected(side))
             },
             onDismiss = { choosingThumbSide = false },
+        )
+    }
+}
+
+/** The Home page's switches: favourite labels, the rail with its tick, and the usage-based orderings (H5, L6). */
+private fun LazyListScope.homeSwitchRows(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    enabled: Boolean,
+) {
+    item(key = "favourite-labels") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_favourite_labels_title),
+            summary = stringResource(R.string.settings_favourite_labels_summary),
+            checked = state.home.showFavouriteLabels,
+            onCheckedChange = { onEvent(SettingsEvent.ShowFavouriteLabelsChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    item(key = "rail") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_rail_title),
+            summary = stringResource(R.string.settings_rail_summary),
+            checked = state.home.showRail,
+            onCheckedChange = { onEvent(SettingsEvent.ShowRailChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    item(key = "tick") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_tick_title),
+            summary = stringResource(R.string.settings_tick_summary),
+            checked = state.home.tickPerLetter,
+            onCheckedChange = { onEvent(SettingsEvent.TickPerLetterChanged(it)) },
+            enabled = enabled && state.home.showRail,
+        )
+    }
+    item(key = "suggestions") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_suggestions_title),
+            summary = stringResource(R.string.settings_suggestions_summary),
+            checked = state.home.showSuggestions,
+            onCheckedChange = { onEvent(SettingsEvent.ShowSuggestionsChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    item(key = "sort-by-usage") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_sort_by_usage_title),
+            summary = stringResource(R.string.settings_sort_by_usage_summary),
+            checked = state.home.sortWithinSectionByUsage,
+            onCheckedChange = { onEvent(SettingsEvent.SortWithinSectionByUsageChanged(it)) },
+            enabled = enabled,
         )
     }
 }

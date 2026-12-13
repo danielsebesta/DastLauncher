@@ -212,11 +212,17 @@ internal fun rememberHomeColumnState(
 }
 
 /**
- * The first item of each rail entry, for a column that starts with [leadingItems] cards and then [favouriteCount]
- * favourites (spec rules 4 and 13). The home entry is the start of the column.
+ * The first item of each rail entry, for a column that starts with [leadingItems] cards, then [favouriteCount]
+ * favourites and [suggestionCount] suggestions at their end (spec rules 4 and 13, parity H5). The home entry is the
+ * start of the column.
  */
-internal fun entryItemIndexes(leadingItems: Int, favouriteCount: Int, sections: List<AppSection>): List<Int> {
-    val firstSection = leadingItems + favouritesItemCount(favouriteCount) + 1
+internal fun entryItemIndexes(
+    leadingItems: Int,
+    favouriteCount: Int,
+    sections: List<AppSection>,
+    suggestionCount: Int = 0,
+): List<Int> {
+    val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionCount + 1
     var next = firstSection
     return listOf(0) + sections.map { section -> next.also { next += 1 + section.entries.size } }
 }

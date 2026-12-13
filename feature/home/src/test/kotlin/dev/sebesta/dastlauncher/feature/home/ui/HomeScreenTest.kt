@@ -787,6 +787,7 @@ class HomeScreenTest {
 
         compose.onAllNodesWithText(string(R.string.home_not_home_message)).assertCountEquals(0)
     }
+
     private fun mediaCard(title: String = "Song") = HomeMediaCard(
         content = MediaCardContent(
             packageName = "music.app",

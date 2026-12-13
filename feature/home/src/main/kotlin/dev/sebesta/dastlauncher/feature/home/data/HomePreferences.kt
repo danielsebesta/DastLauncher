@@ -22,6 +22,10 @@ data class HomePreferences(
     val actionButtonSwipeUp: ActionButtonAction = ActionButtonAction.Camera,
     val showRail: Boolean = true,
     val showFavouriteLabels: Boolean = true,
+    /** The suggested most-used apps at the end of the favourites block (parity H5). */
+    val showSuggestions: Boolean = true,
+    /** Apps inside each letter ordered by launch usage instead of alphabetically (parity L6). */
+    val sortWithinSectionByUsage: Boolean = false,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

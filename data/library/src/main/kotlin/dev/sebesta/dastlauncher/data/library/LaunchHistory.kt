@@ -14,6 +14,12 @@ interface LaunchHistory {
     /** The [n] highest-scored apps, highest first. Scores are decayed to the moment of collection. */
     fun topApps(n: Int): Flow<List<LaunchHistoryEntry>>
 
+    /**
+     * Every recorded app, highest first, decayed like [topApps]. Home reads this to rank suggestions and to score
+     * every entry inside a letter, where limiting to a top few would starve the filter of candidates.
+     */
+    fun ranked(): Flow<List<LaunchHistoryEntry>> = topApps(Int.MAX_VALUE)
+
     /** The app's decayed score (0 when nothing is recorded), decayed to the moment of collection. */
     fun scoreOf(app: AppKey): Flow<Double>
 

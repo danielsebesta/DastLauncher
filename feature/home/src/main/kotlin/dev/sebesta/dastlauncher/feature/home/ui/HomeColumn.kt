@@ -48,6 +48,7 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
  * @property widget the inline widget, drawn between the card and the favourites (widgets spec rule 2); null when the
  *   host has no widgets.
  * @property onOpenSettings the "Settings" row at the end of the column was tapped.
+ * @property suggestions the most-used apps filling the end of the favourites block (parity H5), most-used first.
  */
 internal class ColumnContent(
     val favourites: List<HomeFavourite>,
@@ -57,6 +58,7 @@ internal class ColumnContent(
     val card: (@Composable () -> Unit)? = null,
     val showList: Boolean = true,
     val widget: (@Composable () -> Unit)? = null,
+    val suggestions: List<AppEntry> = emptyList(),
 )
 
 /**
@@ -104,6 +106,7 @@ internal fun HomeColumn(
             item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
         }
         favouriteItems(content.favourites, environment, mask)
+        suggestionItems(content.suggestions, environment, mask)
         if (content.showList) {
             item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask)
@@ -159,6 +162,18 @@ private fun LazyListScope.favouriteItems(
                 favouriteCount = favourites.size,
             )
         }
+    }
+}
+
+/** The suggestions at the end of the favourites block: favourite rows with a dismiss action (parity H5). */
+private fun LazyListScope.suggestionItems(
+    suggestions: List<AppEntry>,
+    environment: RowEnvironment,
+    mask: ColumnMask,
+) {
+    val alpha = { mask.alphaOf(rowEntry = 0) }
+    items(suggestions, key = { "suggestion:${rowId(it.id)}" }) { app ->
+        AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
     }
 }
 

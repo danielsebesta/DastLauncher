@@ -29,6 +29,8 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeLibrarySource
+import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
+import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -37,6 +39,7 @@ import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
+import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -104,6 +107,7 @@ class HomeViewModelTest {
         rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
         recentlyInstalledHolder = recentlyInstalledHolder,
         mediaPlayback = media,
+        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

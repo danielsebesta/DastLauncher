@@ -13,13 +13,14 @@ internal class RoomLaunchHistory(
 ) : LaunchHistory {
     override fun topApps(n: Int): Flow<List<LaunchHistoryEntry>> {
         if (n <= 0) return flowOf(emptyList())
-        return database.launchHistoryDao().observe().map { rows ->
-            val now = clock()
-            rows.map { row -> row.toEntry().decayedTo(now) }
-                .sortedWith(ENTRY_ORDER)
-                .take(n)
-        }
+        return ranked().map { it.take(n) }
     }
+
+    override fun ranked(): Flow<List<LaunchHistoryEntry>> =
+        database.launchHistoryDao().observe().map { rows ->
+            val now = clock()
+            rows.map { row -> row.toEntry().decayedTo(now) }.sortedWith(ENTRY_ORDER)
+        }
 
     override fun scoreOf(app: AppKey): Flow<Double> {
         val identity = app.identity() ?: return flowOf(0.0)

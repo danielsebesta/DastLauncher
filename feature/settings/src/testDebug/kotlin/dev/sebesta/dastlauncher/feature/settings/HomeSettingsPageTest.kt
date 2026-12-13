@@ -1,10 +1,13 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
@@ -23,6 +26,24 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
                 SettingsEvent.ShowFavouriteLabelsChanged(on = true),
                 SettingsEvent.ShowRailChanged(on = false),
                 SettingsEvent.TickPerLetterChanged(on = false),
+            ),
+            events,
+        )
+    }
+
+    @Test
+    fun theSuggestionAndUsageSortSwitchesToggleAtOnce() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Suggested apps"))
+        composeRule.onNodeWithText("Suggested apps").performClick()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Sort each letter by usage"))
+        composeRule.onNodeWithText("Sort each letter by usage").performClick()
+
+        assertEquals(
+            listOf<SettingsEvent>(
+                SettingsEvent.ShowSuggestionsChanged(on = false),
+                SettingsEvent.SortWithinSectionByUsageChanged(on = true),
             ),
             events,
         )

@@ -36,6 +36,8 @@ class StoredHomePreferencesSourceTest {
                     showFavouriteLabels = false,
                     showRail = false,
                     tickPerLetter = false,
+                    showSuggestions = false,
+                    sortWithinSectionByUsage = true,
                 ),
             ),
         )
@@ -50,6 +52,8 @@ class StoredHomePreferencesSourceTest {
                 actionButtonSwipeUp = ActionButtonAction.Search,
                 showRail = false,
                 showFavouriteLabels = false,
+                showSuggestions = false,
+                sortWithinSectionByUsage = true,
             ),
             source.preferences.first(),
         )
@@ -98,5 +102,10 @@ class StoredHomePreferencesSourceTest {
         override suspend fun setShowRail(on: Boolean) = error("Not written in this test")
 
         override suspend fun setTickPerLetter(on: Boolean) = error("Not written in this test")
+
+        override suspend fun setUsageBasedHomeOrder(
+            showSuggestions: Boolean,
+            sortWithinSectionByUsage: Boolean,
+        ) = error("Not written in this test")
     }
 }

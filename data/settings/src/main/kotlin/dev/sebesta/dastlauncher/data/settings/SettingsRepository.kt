@@ -46,4 +46,11 @@ interface SettingsRepository {
     suspend fun setShowRail(on: Boolean)
 
     suspend fun setTickPerLetter(on: Boolean)
+
+    /**
+     * The two usage-based home orderings together: the suggested most-used apps at the end of the favourites block
+     * (parity H5) and ordering apps inside each letter by usage instead of alphabetically (parity L6). One write for
+     * both, so neither toggle can revert the other.
+     */
+    suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean)
 }

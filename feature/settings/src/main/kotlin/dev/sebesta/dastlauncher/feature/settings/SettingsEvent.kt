@@ -35,6 +35,12 @@ sealed interface SettingsEvent {
 
     data class TickPerLetterChanged(val on: Boolean) : SettingsEvent
 
+    /** The suggested most-used apps at the end of the favourites block (parity H5). */
+    data class ShowSuggestionsChanged(val on: Boolean) : SettingsEvent
+
+    /** Ordering apps inside each letter by usage instead of alphabetically (parity L6). */
+    data class SortWithinSectionByUsageChanged(val on: Boolean) : SettingsEvent
+
     data class WebEngineSelected(val id: String) : SettingsEvent
 
     /** The "Home screen app" row: the host opens the system's default-home-app page. */

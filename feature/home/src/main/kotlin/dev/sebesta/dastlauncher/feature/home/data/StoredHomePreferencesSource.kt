@@ -30,6 +30,8 @@ internal class StoredHomePreferencesSource @Inject constructor(
             actionButtonSwipeUp = stored.actionButtonSwipeUp,
             showRail = home.showRail,
             showFavouriteLabels = home.showFavouriteLabels,
+            showSuggestions = home.showSuggestions,
+            sortWithinSectionByUsage = home.sortWithinSectionByUsage,
         )
     }
 }

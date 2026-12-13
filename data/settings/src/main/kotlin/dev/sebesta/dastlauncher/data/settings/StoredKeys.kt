@@ -16,4 +16,6 @@ internal object StoredKeys {
     val ShowLabels = booleanPreferencesKey("show_labels")
     val ShowRail = booleanPreferencesKey("rail_on_home")
     val TickPerLetter = booleanPreferencesKey("rail_haptic_tick")
+    val ShowSuggestions = booleanPreferencesKey("show_suggested_apps")
+    val SortWithinSectionByUsage = booleanPreferencesKey("sort_within_section_by_usage")
 }

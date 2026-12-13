@@ -34,11 +34,22 @@ internal interface HomeDataModule {
         source: DataStoreRecentlyInstalledDismissalSource,
     ): RecentlyInstalledDismissalSource
 
+    @Binds
+    fun suggestionDismissalSource(
+        source: DataStoreSuggestionDismissalSource,
+    ): SuggestionDismissalSource
+
     companion object {
         @Provides
         @IntoSet
         @Singleton
         fun recentlyInstalledResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(RECENTLY_INSTALLED_STORE, context.recentlyInstalledStore)
+
+        @Provides
+        @IntoSet
+        @Singleton
+        fun suggestedAppsResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(SUGGESTED_APPS_STORE, context.suggestedAppsStore)
     }
 }

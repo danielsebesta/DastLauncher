@@ -62,6 +62,10 @@
   <string name="settings_rail_summary">The alphabet strip on the edge. Off, scroll the list or use the Open app list action</string>
   <string name="settings_tick_title">Tick on every letter</string>
   <string name="settings_tick_summary">A small vibration while you slide along the rail, if the system allows touch feedback</string>
+  <string name="settings_suggestions_title">Suggested apps</string>
+  <string name="settings_suggestions_summary">Your most-used apps fill the end of your favourites. A dismissed suggestion stays hidden</string>
+  <string name="settings_sort_by_usage_title">Sort each letter by usage</string>
+  <string name="settings_sort_by_usage_summary">Inside every letter, the most-used apps first. Off keeps alphabetical order</string>
   <string name="settings_web_engine_title">Web search engine</string>
   <string name="settings_web_engine_system">System web search</string>
   <string name="settings_about_version">Version</string>

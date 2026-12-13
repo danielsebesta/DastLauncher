@@ -91,25 +91,7 @@ internal fun HomeSurface(
             searchFromColumn = searchFromColumn,
         )
     }
-    val environment = RowEnvironment(
-        thumbSide = thumbSide,
-        bounds = gestures.bounds,
-        swipe = gestures.swipe,
-        highlighted = gestures.highlighted,
-        notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) },
-        onLaunch = { app, source -> onEvent(HomeEvent.AppLaunchRequested(app, source)) },
-        onPreviewOpen = { app, key, source ->
-            onEvent(HomeEvent.NotificationPreviewTapped(app, key, source))
-        },
-        onPreviewDismiss = { key -> onEvent(HomeEvent.NotificationPreviewDismissed(key)) },
-        onOptions = { app -> onEvent(HomeEvent.AppOptionsRequested(app)) },
-        onFolder = { folderId -> onEvent(HomeFolderEvent.Opened(folderId)) },
-        onRowPopup = { app, source -> onEvent(HomeEvent.RowPopupRequested(app, source)) },
-        showFavouriteLabels = scene.state.preferences.showFavouriteLabels,
-        drag = gestures.drag,
-        reducedMotion = column.reducedMotion,
-        onReorderFavourite = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
-    )
+    val environment = rowEnvironment(scene, onEvent)
 
     Box(
         modifier
@@ -169,6 +151,7 @@ private fun ColumnPane(
             card = leadingCard(state, onEvent),
             showList = column.listOpen,
             widget = widget?.let { slot -> { slot(widgetSlot) } },
+            suggestions = state.suggestedApps,
         ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,

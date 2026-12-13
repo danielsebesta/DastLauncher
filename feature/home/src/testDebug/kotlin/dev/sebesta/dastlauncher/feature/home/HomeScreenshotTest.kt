@@ -113,10 +113,30 @@ internal class HomeScreenshotTest(
 
         /** A folder after the plain favourites: stacked icons, its name and how many apps it holds. */
         FolderRow(ready().copy(favouriteItems = PreviewData.favouriteItemsWithFolder)),
+
+        /** The most-used apps filling the end of the favourites block, each with its dismiss button (parity H5). */
+        SuggestedApps(
+            ready().copy(
+                favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
+                suggestedApps = PreviewData.suggestedApps,
+            ),
+        ),
+
+        /** The same block after the first suggestion was dismissed: it is gone, the rest stay (parity H5). */
+        SuggestionDismissed(
+            ready().copy(
+                favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
+                suggestedApps = PreviewData.suggestedApps.drop(FIRST_SUGGESTION),
+            ),
+        ),
     }
 
     companion object {
         private const val SCREEN_TAG = "screen"
+        private const val FIRST_SUGGESTION = 1
+
+        /** Favourites kept in the suggestion states so the suggestion rows stay on the first screen. */
+        private const val VISIBLE_FAVOURITES = 3
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")

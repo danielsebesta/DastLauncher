@@ -62,4 +62,11 @@ class FakeSettingsRepository : SettingsRepository {
     override suspend fun setTickPerLetter(on: Boolean) {
         homeState.value = homeState.value.copy(tickPerLetter = on)
     }
+
+    override suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean) {
+        homeState.value = homeState.value.copy(
+            showSuggestions = showSuggestions,
+            sortWithinSectionByUsage = sortWithinSectionByUsage,
+        )
+    }
 }

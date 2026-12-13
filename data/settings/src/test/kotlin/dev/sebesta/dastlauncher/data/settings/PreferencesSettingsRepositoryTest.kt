@@ -198,10 +198,18 @@ class PreferencesSettingsRepositoryTest {
             it[booleanPreferencesKey("show_labels")] = false
             it[booleanPreferencesKey("rail_on_home")] = false
             it[booleanPreferencesKey("rail_haptic_tick")] = false
+            it[booleanPreferencesKey("show_suggested_apps")] = false
+            it[booleanPreferencesKey("sort_within_section_by_usage")] = true
         }
 
         assertEquals(
-            HomeSettings(showFavouriteLabels = false, showRail = false, tickPerLetter = false),
+            HomeSettings(
+                showFavouriteLabels = false,
+                showRail = false,
+                tickPerLetter = false,
+                showSuggestions = false,
+                sortWithinSectionByUsage = true,
+            ),
             repository.home.first(),
         )
     }

@@ -80,6 +80,10 @@ internal object PreviewData {
 
     val favouriteItems: List<HomeFavourite> = favourites.map(HomeFavourite::App)
 
+    /** Sample suggestions for previews: most-used apps that are not favourites (parity H5). */
+    val suggestedApps: List<AppEntry> =
+        listOf("Spotify", "Weather", "Gallery").map { label -> apps.first { it.label == label } }
+
     const val PREVIEW_FOLDER_ID = 1L
 
     private val previewFolder = HomeFavourite.Folder(

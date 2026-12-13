@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
@@ -17,8 +18,10 @@ import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
@@ -42,6 +45,9 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
+import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
+import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
+import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -71,6 +77,7 @@ class HomeViewModel @Inject internal constructor(
     rowPopupData: RowPopupData,
     private val recentlyInstalledHolder: RecentlyInstalledHolder,
     private val mediaPlayback: MediaPlaybackRepository,
+    private val suggestedAppsHolder: SuggestedAppsHolder,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val mediaPresenter = MediaCardPresenter()
@@ -102,6 +109,17 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             recentlyInstalledHolder.dismissed.collect { dismissed ->
                 local.update { it.copy(dismissedRecentlyInstalled = dismissed) }
+            }
+        }
+        // Launch history and suggestion dismissals travel through LocalState for the same reason (parity H5, L6).
+        viewModelScope.launch {
+            suggestedAppsHolder.rankedHistory.collect { history ->
+                local.update { it.copy(launchHistory = history) }
+            }
+        }
+        viewModelScope.launch {
+            suggestedAppsHolder.dismissed.collect { dismissed ->
+                local.update { it.copy(dismissedSuggestions = dismissed) }
             }
         }
     }
@@ -225,6 +243,11 @@ class HomeViewModel @Inject internal constructor(
 
         is HomeEvent.RecentlyInstalledDismissed -> {
             viewModelScope.launch { recentlyInstalledHolder.dismiss(event.app) }
+            true
+        }
+
+        is HomeEvent.SuggestionDismissed -> {
+            viewModelScope.launch { suggestedAppsHolder.dismiss(event.app) }
             true
         }
 
@@ -403,7 +426,17 @@ class HomeViewModel @Inject internal constructor(
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         return HomeUiState.Ready(
             favouriteItems = favouriteItems,
-            sections = index.homeSections(),
+            sections = index.homeSections(
+                sortByUsage = preferences.sortWithinSectionByUsage,
+                scores = launchScores(local.launchHistory),
+            ),
+            suggestedApps = suggestedApps(
+                entries = index.entries,
+                history = local.launchHistory,
+                favouriteItems = favouriteItems,
+                dismissedKeys = local.dismissedSuggestions,
+                enabled = preferences.showSuggestions,
+            ),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = privateSpace,
             preferences = preferences,
@@ -518,6 +551,10 @@ class HomeViewModel @Inject internal constructor(
         val searchRequests: Int = 0,
         /** Installs dismissed from the recently installed card, as stored; kept across a stop like the card above. */
         val dismissedRecentlyInstalled: Set<RecentlyInstalledKey> = emptySet(),
+        /** Every recorded launch, decayed, highest first; feeds the suggestions and the usage sort (parity H5, L6). */
+        val launchHistory: List<LaunchHistoryEntry> = emptyList(),
+        /** Suggestions dismissed by the user, as stored; kept across a stop like the history above. */
+        val dismissedSuggestions: Set<AppKey> = emptySet(),
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
@@ -532,6 +569,8 @@ class HomeViewModel @Inject internal constructor(
             restRequests = restRequests + 1,
             searchRequests = searchRequests,
             dismissedRecentlyInstalled = dismissedRecentlyInstalled,
+            launchHistory = launchHistory,
+            dismissedSuggestions = dismissedSuggestions,
         )
     }
 }

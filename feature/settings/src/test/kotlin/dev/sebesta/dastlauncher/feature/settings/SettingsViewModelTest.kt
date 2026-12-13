@@ -111,6 +111,12 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.TickPerLetterChanged(on = false))
             assertEquals(false, awaitItem().home.tickPerLetter)
+
+            viewModel.onEvent(SettingsEvent.ShowSuggestionsChanged(on = false))
+            assertEquals(false, awaitItem().home.showSuggestions)
+
+            viewModel.onEvent(SettingsEvent.SortWithinSectionByUsageChanged(on = true))
+            assertEquals(true, awaitItem().home.sortWithinSectionByUsage)
         }
     }
 

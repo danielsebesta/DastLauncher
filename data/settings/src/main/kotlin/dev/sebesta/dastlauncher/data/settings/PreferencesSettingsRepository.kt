@@ -61,6 +61,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
             showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
             showRail = preferences[StoredKeys.ShowRail] ?: true,
             tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
+            showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
+            sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
         )
     }
 
@@ -120,5 +122,12 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setTickPerLetter(on: Boolean) {
         dataStore.edit { it[StoredKeys.TickPerLetter] = on }
+    }
+
+    override suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean) {
+        dataStore.edit {
+            it[StoredKeys.ShowSuggestions] = showSuggestions
+            it[StoredKeys.SortWithinSectionByUsage] = sortWithinSectionByUsage
+        }
     }
 }

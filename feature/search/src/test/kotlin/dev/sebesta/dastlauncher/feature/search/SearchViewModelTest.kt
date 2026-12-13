@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
@@ -38,6 +39,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.duckDuckGo
 import dev.sebesta.dastlauncher.feature.search.fakes.failedCalculation
 import dev.sebesta.dastlauncher.feature.search.fakes.indexOf
 import dev.sebesta.dastlauncher.feature.search.fakes.response
+import dev.sebesta.dastlauncher.feature.search.fakes.settingsResult
 import dev.sebesta.dastlauncher.feature.search.fakes.shortcutResult
 import dev.sebesta.dastlauncher.feature.search.fakes.typedValue
 import dev.sebesta.dastlauncher.feature.search.fakes.webResult
@@ -75,6 +77,7 @@ class SearchViewModelTest {
     private val launcher = FakeAppLauncher()
     private val contactOpener = FakeContactOpener()
     private val shortcutLauncher = FakeShortcutLauncher()
+    private val launcherSettingsOpener = FakeLauncherSettingsOpener()
     private val copier = FakeResultCopier()
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
@@ -84,7 +87,16 @@ class SearchViewModelTest {
     private val memory = SearchTextMemory { now }
 
     private fun TestScope.viewModel(): SearchViewModel {
-        val opener = SearchOpener(index, launcher, contactOpener, shortcutLauncher, copier, chips, store)
+        val opener = SearchOpener(
+            index,
+            launcher,
+            contactOpener,
+            shortcutLauncher,
+            copier,
+            chips,
+            store,
+            launcherSettingsOpener,
+        )
         val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, preferences)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
@@ -482,6 +494,74 @@ class SearchViewModelTest {
         assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
         assertFalse(viewModel.state.closeRequested)
         assertTrue(usage.opened.isEmpty())
+    }
+
+    @Test
+    fun `the settings entry shows as its own row and Enter opens settings`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("settings")
+        val hit = settingsResult()
+        answer("settings", SearchSource.Settings, hit, best = hit)
+
+        val state = viewModel.state
+        val row = viewModel.rowsOf(SearchSource.Settings).single() as SearchRow.Settings
+        assertEquals("DastLauncher settings", row.label)
+        assertEquals(row.key, state.bestMatchKey)
+        assertEquals(listOf(SearchSource.Settings), state.filters)
+
+        viewModel.enter()
+
+        assertEquals(1, launcherSettingsOpener.opened)
+        assertEquals(listOf(UsageKey(UsageKind.Setting, row.id)), usage.opened)
+        assertTrue(viewModel.state.closeRequested)
+        assertTrue(launcher.started.isEmpty())
+    }
+
+    @Test
+    fun `tapping the settings row opens settings the same way`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("nastaveni")
+        val hit = settingsResult()
+        answer("nastaveni", SearchSource.Settings, hit, best = hit)
+
+        val row = viewModel.rowsOf(SearchSource.Settings).single() as SearchRow.Settings
+        viewModel.onEvent(SearchEvent.SettingsClicked(row))
+
+        assertEquals(1, launcherSettingsOpener.opened)
+        assertEquals(listOf(UsageKey(UsageKind.Setting, row.id)), usage.opened)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `settings that cannot open keep search open with a message`() = runTest {
+        launcherSettingsOpener.succeeds = false
+        val viewModel = viewModel()
+        viewModel.type("settings")
+        val hit = settingsResult()
+        answer("settings", SearchSource.Settings, hit, best = hit)
+
+        viewModel.enter()
+
+        assertEquals(1, launcherSettingsOpener.opened)
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+        assertFalse(viewModel.state.closeRequested)
+        assertTrue(usage.opened.isEmpty())
+    }
+
+    @Test
+    fun `no settings row without a matching answer, and none among the suggestions`() = runTest {
+        usage.recordOpen(maps.usageKey()!!)
+        val viewModel = viewModel()
+        assertEquals(
+            listOf("Maps"),
+            (viewModel.state.body as SearchBody.Idle).suggestions.map { it.label },
+        )
+
+        viewModel.type("xyzzy")
+        engine.run("xyzzy").emit(response("xyzzy"))
+
+        assertEquals(SearchBody.NoResults, viewModel.state.body)
+        assertEquals(0, launcherSettingsOpener.opened)
     }
 
     @Test

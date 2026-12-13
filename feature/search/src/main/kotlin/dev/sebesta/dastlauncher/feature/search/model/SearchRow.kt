@@ -42,6 +42,15 @@ internal sealed interface SearchRow {
         override val key: String get() = "shortcut:$shortcutId"
     }
 
+    /** DastLauncher's own settings: the route no setting can turn off (settings spec rule 13). */
+    data class Settings(
+        val id: String,
+        val label: String,
+        val usageKey: UsageKey?,
+    ) : SearchRow {
+        override val key: String get() = "setting:$id"
+    }
+
     data class Calculation(val result: CalculatorResult) : SearchRow {
         override val key: String get() = CALCULATOR_KEY
     }

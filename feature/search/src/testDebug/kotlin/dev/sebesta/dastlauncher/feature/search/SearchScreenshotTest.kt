@@ -65,6 +65,7 @@ internal class SearchScreenshotTest(
         Calculator(SearchPreviewData.calculation),
         Conversion(SearchPreviewData.conversion),
         ContactsAndShortcuts(SearchPreviewData.contactsAndShortcuts),
+        LauncherSettings(SearchPreviewData.launcherSettings),
         NoResults(SearchPreviewData.noResults),
         PermissionBanner(SearchPreviewData.permissionBanner),
         SuspendedApp(SearchPreviewData.suspendedApp),

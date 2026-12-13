@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
@@ -167,6 +168,20 @@ internal object SearchPreviewData {
         chips = listOf(duckDuckGo),
         bestMatchKey = app("Petrol").key,
         filters = listOf(SearchSource.Apps, SearchSource.Contacts, SearchSource.Shortcuts),
+    )
+
+    val launcherSettingsRow = SearchRow.Settings(LauncherSettingsEntry.ID, "DastLauncher settings", null)
+
+    val launcherSettings = SearchUiState(
+        text = "settings",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(SearchSource.Settings, listOf(launcherSettingsRow)),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = launcherSettingsRow.key,
+        filters = listOf(SearchSource.Settings),
     )
 
     val loadingApps = SearchUiState(

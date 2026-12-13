@@ -47,6 +47,8 @@ internal sealed interface SearchEvent {
 
     data class ShortcutClicked(val shortcut: SearchRow.Shortcut) : Acted
 
+    data class SettingsClicked(val settings: SearchRow.Settings) : Acted
+
     data class ChipClicked(val chip: ActionChip) : Acted
 
     /** The app-store row was tapped; the store searches for [text]. */

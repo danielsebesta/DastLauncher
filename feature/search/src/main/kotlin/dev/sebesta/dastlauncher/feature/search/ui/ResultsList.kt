@@ -113,6 +113,9 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
         is SearchRow.Shortcut ->
             ShortcutResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.ShortcutClicked(row)) })
 
+        is SearchRow.Settings ->
+            SettingsResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.SettingsClicked(row)) })
+
         is SearchRow.Calculation ->
             CalculationResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
 

@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.data.search
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
@@ -23,6 +25,7 @@ import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
+import dev.sebesta.dastlauncher.data.search.settings.launcherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
@@ -33,6 +36,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.util.Locale
@@ -111,6 +115,15 @@ internal interface SearchModule {
         @Provides
         @IntoSet
         fun typedValueProvider(): SearchProvider = TypedValueProvider()
+
+        // DastLauncher's own settings: the settings result no setting can turn off (settings spec rule 13).
+        @Provides
+        @IntoSet
+        fun launcherSettingsProvider(
+            @ApplicationContext context: Context,
+            factory: EntryProviderFactory,
+        ): SearchProvider =
+            factory.create(SearchSource.Settings, flowOf(listOf(context.launcherSettingsEntry())))
 
         // Only the chosen engine is enabled until engines can be enabled one by one (rule 59). Its last value is kept
         // so the chip is ready in the frame of the keystroke (rule 69).

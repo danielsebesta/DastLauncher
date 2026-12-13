@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
+import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
@@ -44,6 +45,16 @@ internal class FakeShortcutLauncher(var succeeds: Boolean = true) : ShortcutLaun
 
     override fun start(id: String): Boolean {
         started += id
+        return succeeds
+    }
+}
+
+internal class FakeLauncherSettingsOpener(var succeeds: Boolean = true) : LauncherSettingsOpener {
+    var opened = 0
+        private set
+
+    override fun open(): Boolean {
+        opened++
         return succeeds
     }
 }

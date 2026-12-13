@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.search.TypedValueResult
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.searchableApps
 import dev.sebesta.dastlauncher.data.search.apps.toSearchId
+import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
@@ -86,8 +87,15 @@ internal class SearchResponseMapper(private val index: AppIndex) {
             usageKey = result.entry.usageKey,
         )
 
-        // Device settings, calendar and files have no provider yet.
-        SearchSource.Settings, SearchSource.Calendar, SearchSource.Files,
+        // Only DastLauncher's own settings has a provider so far; device settings, calendar and files have none yet.
+        SearchSource.Settings ->
+            if (result.id == LauncherSettingsEntry.ID) {
+                SearchRow.Settings(result.id, result.entry.title, result.entry.usageKey)
+            } else {
+                null
+            }
+
+        SearchSource.Calendar, SearchSource.Files,
         SearchSource.Tools, SearchSource.TypedValues, SearchSource.Web,
         -> null
     }

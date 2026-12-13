@@ -30,6 +30,8 @@ internal class SearchActor(
                 opener.openShortcut(event.shortcut.shortcutId, event.shortcut.usageKey),
             )
 
+            is SearchEvent.SettingsClicked -> act(opener.openSettings(event.settings.usageKey))
+
             is SearchEvent.ChipClicked -> act(opener.run(event.chip))
 
             is SearchEvent.ResultCopied -> act(opener.copy(event.text))

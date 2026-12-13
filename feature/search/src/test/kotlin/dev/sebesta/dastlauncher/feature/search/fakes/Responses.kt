@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.search.apps.toSearchId
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
+import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculationError
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
@@ -72,6 +73,12 @@ internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com
         usageKey = UsageKey(UsageKind.Shortcut, id),
     ),
     FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    usageLevel = 0,
+)
+
+internal fun settingsResult(title: String = "DastLauncher settings") = EntryResult(
+    LauncherSettingsEntry.entry(title, "Nastavení DastLauncheru"),
+    FieldMatch(MatchTier.WordStart, FieldRole.Shown, 0, 1, 12, emptyList()),
     usageLevel = 0,
 )
 

@@ -92,6 +92,17 @@ internal class SearchScreenTest {
     }
 
     @Test
+    fun theSettingsRowOpensSettingsAndCarriesTheEnterMarkAsBestMatch() {
+        show(SearchPreviewData.launcherSettings)
+        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open it.", useUnmergedTree = true)
+            .assertCountEquals(1)
+        composeRule.onNodeWithText("DastLauncher settings").assertIsDisplayed().performClick()
+
+        val click = events.filterIsInstance<SearchEvent.SettingsClicked>().single()
+        assertEquals("DastLauncher settings", click.settings.label)
+    }
+
+    @Test
     fun aWebChipRunsWhenTapped() {
         show(SearchPreviewData.noResults)
         composeRule.onNodeWithText("DuckDuckGo").performClick()

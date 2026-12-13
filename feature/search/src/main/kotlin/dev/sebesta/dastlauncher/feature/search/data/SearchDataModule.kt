@@ -27,6 +27,9 @@ internal interface SearchDataModule {
     @Binds
     fun bannerSource(source: ContactsBannerSource): SearchBannerSource
 
+    @Binds
+    fun launcherSettingsOpener(opener: IntentLauncherSettingsOpener): LauncherSettingsOpener
+
     companion object {
         /** Rule 5: the text kept for the next open lives in memory, so every search shares this one instance. */
         @Provides

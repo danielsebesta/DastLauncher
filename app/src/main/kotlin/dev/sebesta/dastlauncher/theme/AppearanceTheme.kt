@@ -15,12 +15,11 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 @Composable
 internal fun AppearanceTheme(
     appearance: AppearanceSettings,
-    useSystemFont: Boolean,
     content: @Composable () -> Unit,
 ) {
     DastLauncherTheme(
         themeMode = appearance.theme,
-        useSystemFont = useSystemFont,
+        useSystemFont = appearance.useSystemFont,
         colorSource = appearance.accent.toColorSource(),
         content = content,
     )

@@ -12,6 +12,5 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun AppTheme(viewModel: AppThemeViewModel = hiltViewModel(), content: @Composable () -> Unit) {
     val appearance by viewModel.appearance.collectAsStateWithLifecycle()
-    val useSystemFont by viewModel.useSystemFont.collectAsStateWithLifecycle()
-    AppearanceTheme(appearance = appearance, useSystemFont = useSystemFont, content = content)
+    AppearanceTheme(appearance = appearance, content = content)
 }

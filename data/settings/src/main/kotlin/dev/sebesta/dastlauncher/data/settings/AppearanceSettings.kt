@@ -18,7 +18,8 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  * @param iconShape the shape every app icon is cut to; [AppIconShape.System] (the device's own mask) until the user
  *   chooses one. Kept by `:core:datastore` under its stable key, like the theme.
  * @param useSystemFont true uses the platform font instead of the bundled Allo font; false (the default) is Allo.
- *   Kept by `:core:datastore` beside the theme, so this is a second read of that one stored choice, not a new one.
+ *   Kept by `:core:datastore` beside the theme and read into this one appearance model; the theme reads it from
+ *   here, never from the store directly.
  */
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,

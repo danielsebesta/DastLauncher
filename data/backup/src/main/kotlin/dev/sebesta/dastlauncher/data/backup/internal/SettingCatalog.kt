@@ -49,10 +49,23 @@ internal fun BackupSettings.resolved(): BackupSettings {
             is ListDef -> lists[definition.key] = this.lists[definition.key].orEmpty().filter { it.isNotBlank() }
         }
     }
+    migrateLegacyDim(numbers)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
     // One canonical theme pair on the way through: export, encode and decode all resolve, so a legacy backup and a
     // pure-black one land on the same fields whatever wrote them.
     return BackupTheme.withChoice(resolved, BackupTheme.effectiveChoice(this))
+}
+
+/**
+ * One-way migration of the legacy dim wire key onto the canonical one: a backup written before the rename carries
+ * only [SettingKey.LEGACY_WALLPAPER_DIM_PERCENT], so its value (clamped to the canonical range) becomes the dim.
+ * When the canonical key is present it wins and the legacy value is dropped; the legacy key is never in
+ * [SettingCatalog.definitions], so it is never written back out.
+ */
+private fun BackupSettings.migrateLegacyDim(numbers: MutableMap<String, Int>) {
+    if (SettingKey.HOME_DIM_PERCENT in this.numbers) return
+    val legacy = this.numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] ?: return
+    numbers[SettingKey.HOME_DIM_PERCENT] = legacy.coerceIn(0, HOME_DIM_MAX)
 }
 
 private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
@@ -94,7 +107,7 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     ),
     TextDef(SettingKey.PRESET_ACCENT, "first"),
     TextDef(SettingKey.CUSTOM_ACCENT, ""),
-    NumberDef(SettingKey.WALLPAPER_DIM_PERCENT, 0, 0..WALLPAPER_DIM_MAX),
+    NumberDef(SettingKey.HOME_DIM_PERCENT, 0, 0..HOME_DIM_MAX),
     TextDef(SettingKey.FONT, "bundled"),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
@@ -190,6 +203,6 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     FlagDef(SettingKey.INCLUDE_USAGE_HISTORY, false),
 )
 
-private const val WALLPAPER_DIM_MAX: Int = 80
+private const val HOME_DIM_MAX: Int = 80
 private const val TOUCH_STRIP_DEFAULT: Int = 48
 private const val TOUCH_STRIP_MAX: Int = 240

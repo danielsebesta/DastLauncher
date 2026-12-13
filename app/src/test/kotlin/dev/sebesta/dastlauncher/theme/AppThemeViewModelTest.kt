@@ -1,0 +1,64 @@
+package dev.sebesta.dastlauncher.theme
+
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+class AppThemeViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val settings = FakeSettingsRepository()
+
+    @Test
+    fun theFontChoiceComesThroughTheAppearanceSettings() = runTest {
+        val viewModel = AppThemeViewModel(settings)
+
+        assertEquals(false, viewModel.appearance.value.useSystemFont)
+
+        settings.appearance.value = AppearanceSettings(useSystemFont = true)
+
+        assertEquals(true, viewModel.appearance.value.useSystemFont)
+    }
+
+    private class FakeSettingsRepository : SettingsRepository {
+        override val appearance = MutableStateFlow(AppearanceSettings())
+
+        override val home: Flow<HomeSettings> = MutableStateFlow(HomeSettings())
+
+        override suspend fun setTheme(theme: ThemeMode) = error(NOT_USED)
+
+        override suspend fun setAccent(accent: AccentSource) = error(NOT_USED)
+
+        override suspend fun setPitchBlack(on: Boolean) = error(NOT_USED)
+
+        override suspend fun setWallpaperDim(percent: Int) = error(NOT_USED)
+
+        override suspend fun setIconShape(shape: AppIconShape) = error(NOT_USED)
+
+        override suspend fun setUseSystemFont(on: Boolean) = error(NOT_USED)
+
+        override suspend fun setThumbSide(side: ThumbSide) = error(NOT_USED)
+
+        override suspend fun setShowFavouriteLabels(on: Boolean) = error(NOT_USED)
+
+        override suspend fun setShowRail(on: Boolean) = error(NOT_USED)
+
+        override suspend fun setTickPerLetter(on: Boolean) = error(NOT_USED)
+
+        private companion object {
+            const val NOT_USED: String = "Not used in this test"
+        }
+    }
+}

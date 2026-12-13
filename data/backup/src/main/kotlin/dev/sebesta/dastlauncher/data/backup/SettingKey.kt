@@ -14,7 +14,10 @@ object SettingKey {
     const val ACCENT_CUSTOM: String = "custom"
     const val PRESET_ACCENT: String = "preset_accent"
     const val CUSTOM_ACCENT: String = "custom_accent"
-    const val WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"
+    const val HOME_DIM_PERCENT: String = "home_dim_percent"
+
+    /** Read-only legacy name for the dim: migrated to [HOME_DIM_PERCENT] on import, never written. */
+    const val LEGACY_WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"
     const val FONT: String = "font"
     const val ICON_PACK_PACKAGES: String = "icon_pack_packages"
     const val THEMED_ICONS: String = "themed_icons"

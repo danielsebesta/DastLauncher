@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.backup.WebSearchId
@@ -40,8 +41,17 @@ private fun settingsFrom(obj: JsonValue.Obj): BackupSettings {
             null -> Unit
         }
     }
+    legacyDim(obj)?.let { numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] = it }
     return BackupSettings(flags, numbers, texts, choices, lists)
 }
+
+/**
+ * The legacy dim value, if the file carries one: unknown keys are otherwise ignored, but this one is carried
+ * through so resolved() can migrate it onto the canonical key. It has no definition, so the encoder never writes
+ * it back out.
+ */
+private fun legacyDim(obj: JsonValue.Obj): Int? =
+    obj.fields[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT]?.asInt()
 
 private fun webShape(obj: JsonValue.Obj): Boolean {
     val enginesOk = when (val engines = obj.fields["engines"]) {

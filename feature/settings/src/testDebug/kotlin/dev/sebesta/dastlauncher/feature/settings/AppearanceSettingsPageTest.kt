@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -21,7 +22,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theThemeRowAppliesTheChoiceItOffers() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNodeWithText("Theme").performClick()
+        composeRule.onNode(hasText("Theme") and hasClickAction()).performClick()
         composeRule.onNodeWithText("Light").performClick()
 
         assertEquals(SettingsEvent.ThemeSelected(ThemeMode.Light), events.single())
@@ -89,9 +90,23 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theSystemFontRowTogglesAtOnce() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNodeWithText("System font").performScrollTo().performClick()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("System font"))
+        composeRule.onNodeWithText("System font").performClick()
 
         assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
+    }
+
+    @Test
+    fun appearanceGroupsAndIconPackRowOpenThePicker() {
+        show(SettingsPreviewData.appearance)
+
+        composeRule.onNode(hasText("Theme") and hasClickAction()).assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Text and icons"))
+        composeRule.onNodeWithText("Text and icons").assertIsDisplayed()
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Icon pack"))
+        composeRule.onNodeWithText("Icon pack").performClick()
+
+        assertEquals(SettingsEvent.PageOpened(SettingsPage.IconPacks), events.single())
     }
 
     @Test

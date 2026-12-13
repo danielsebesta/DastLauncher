@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
@@ -31,6 +32,7 @@ class SettingsViewModelTest {
     private val webEngines = FakeWebEngineRepository()
     private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true)
     private val lockStatus = FakeLockServiceStatus()
+    private val iconPackSettings = FakeGlobalIconPackSettings()
 
     private fun viewModel() = SettingsViewModel(
         settings = settings,
@@ -39,6 +41,7 @@ class SettingsViewModelTest {
         appIndex = FakeAppIndexRepository(),
         lockStatus = lockStatus,
         appVersion = { VERSION },
+        iconPackSettings = iconPackSettings,
     )
 
     @Test
@@ -56,6 +59,21 @@ class SettingsViewModelTest {
             assertEquals(VERSION, state.appVersion)
             assertTrue(state.isHomeApp)
             assertEquals(false, state.isLoading)
+        }
+    }
+
+    @Test
+    fun installedPacksAreListedAndTheGlobalChoiceIsStored() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            val initial = awaitItem()
+            assertEquals(emptyList<String>(), initial.selectedIconPacks)
+            assertEquals(2, initial.installedIconPacks.size)
+
+            viewModel.onEvent(SettingsEvent.IconPackSelected("org.example.themed"))
+
+            assertEquals(listOf("org.example.themed"), awaitItem().selectedIconPacks)
+            assertEquals(listOf("org.example.themed"), iconPackSettings.selectedValue)
         }
     }
 

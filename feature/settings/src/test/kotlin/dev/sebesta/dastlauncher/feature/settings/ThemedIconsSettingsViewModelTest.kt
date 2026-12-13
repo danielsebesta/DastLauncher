@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
@@ -28,6 +29,7 @@ class ThemedIconsSettingsViewModelTest {
         appIndex = FakeAppIndexRepository(),
         lockStatus = FakeLockServiceStatus(),
         appVersion = { "0.1.0" },
+        iconPackSettings = FakeGlobalIconPackSettings(),
     )
 
     @Test

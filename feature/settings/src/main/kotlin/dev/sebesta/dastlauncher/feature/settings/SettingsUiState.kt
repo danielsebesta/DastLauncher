@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
@@ -26,5 +27,7 @@ data class SettingsUiState(
     val webEngineId: String = WebEngine.Default.id,
     val isHomeApp: Boolean = false,
     val appVersion: String = "",
+    val selectedIconPacks: List<String> = emptyList(),
+    val installedIconPacks: List<InstalledIconPackOption> = emptyList(),
     val isLoading: Boolean = true,
 )

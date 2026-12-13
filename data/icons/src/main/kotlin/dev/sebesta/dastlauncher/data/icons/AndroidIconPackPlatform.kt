@@ -125,7 +125,13 @@ internal class AndroidIconPackPlatform @Inject constructor(
         } else {
             packageManager.getPackageInfo(packPackage, 0)
         }
-        InstalledIconPack(packPackage, info.longVersionCode, info.lastUpdateTime, themed)
+        InstalledIconPack(
+            packageName = packPackage,
+            versionCode = info.longVersionCode,
+            lastUpdateTime = info.lastUpdateTime,
+            themed = themed,
+            label = info.applicationInfo?.loadLabel(packageManager)?.toString() ?: packPackage,
+        )
     } catch (_: PackageManager.NameNotFoundException) {
         // The pack can disappear between discovery and the stamp; the next refresh reports it again.
         null

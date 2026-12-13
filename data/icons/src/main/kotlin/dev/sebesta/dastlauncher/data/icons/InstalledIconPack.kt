@@ -9,4 +9,5 @@ internal data class InstalledIconPack(
     val versionCode: Long,
     val lastUpdateTime: Long,
     val themed: Boolean,
+    val label: String = packageName,
 )

@@ -9,13 +9,13 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsPage
  *
  * @param page the page the section opens, or null while its logic is not built and its row says so.
  */
-internal enum class SettingsSection(@StringRes val title: Int, val page: SettingsPage?) {
-    Appearance(R.string.settings_section_appearance, SettingsPage.Appearance),
-    Home(R.string.settings_section_home, SettingsPage.Home),
-    Search(R.string.settings_section_search, SettingsPage.Search),
-    Notifications(R.string.settings_section_notifications, null),
-    Gestures(R.string.settings_section_gestures, SettingsPage.Gestures),
-    Privacy(R.string.settings_section_privacy, null),
-    Backup(R.string.settings_section_backup, SettingsPage.Backup),
-    About(R.string.settings_section_about, SettingsPage.About),
+internal enum class SettingsSection(@StringRes val title: Int, val page: SettingsPage?, val symbol: String) {
+    Appearance(R.string.settings_section_appearance, SettingsPage.Appearance, "image"),
+    Home(R.string.settings_section_home, SettingsPage.Home, "home"),
+    Search(R.string.settings_section_search, SettingsPage.Search, "search"),
+    Notifications(R.string.settings_section_notifications, null, "music_note"),
+    Gestures(R.string.settings_section_gestures, SettingsPage.Gestures, "settings"),
+    Privacy(R.string.settings_section_privacy, null, "lock"),
+    Backup(R.string.settings_section_backup, SettingsPage.Backup, "upload"),
+    About(R.string.settings_section_about, SettingsPage.About, "menu_book"),
 }

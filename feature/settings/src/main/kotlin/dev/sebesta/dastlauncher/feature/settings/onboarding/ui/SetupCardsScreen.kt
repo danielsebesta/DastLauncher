@@ -1,18 +1,15 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
 import dev.sebesta.dastlauncher.feature.settings.R
 
 /**
@@ -27,14 +24,7 @@ internal fun SetupCardsScreen(
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         state.cards.forEach { card ->
-            // A translucent surface behind the transparent banner (maintainer polish, 2026-12-13): the
-            // wallpaper-only card with its thin outline read poorly over bright wallpaper areas.
-            Box(
-                Modifier.background(
-                    MaterialTheme.colorScheme.surfaceContainer.copy(alpha = SETUP_CARD_ALPHA),
-                    MaterialTheme.shapes.medium,
-                ),
-            ) {
+            WallpaperCardSurface {
                 InlineBanner(
                     title = stringResource(card.titleRes()),
                     message = stringResource(card.messageRes()),
@@ -42,7 +32,6 @@ internal fun SetupCardsScreen(
                     onConfirm = { onEvent(SetupCardsEvent.OpenRequested(card)) },
                     dismissLabel = stringResource(R.string.onboarding_setup_card_dismiss),
                     onDismiss = { onEvent(SetupCardsEvent.Dismissed(card)) },
-                    backdrop = Backdrop.Wallpaper,
                 )
             }
         }
@@ -60,8 +49,6 @@ private fun SetupCard.messageRes(): Int = when (this) {
     SetupCard.Features -> R.string.onboarding_setup_card_features_message
     SetupCard.AccessibilityNote -> R.string.onboarding_setup_card_accessibility_message
 }
-
-private const val SETUP_CARD_ALPHA = 0.8f
 
 @Preview(widthDp = 360)
 @Composable

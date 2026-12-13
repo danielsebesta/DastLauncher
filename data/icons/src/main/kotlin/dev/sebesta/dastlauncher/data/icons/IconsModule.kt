@@ -26,6 +26,9 @@ internal interface IconsModule {
     @Binds
     fun iconPackPlatform(platform: AndroidIconPackPlatform): IconPackPlatform
 
+    @Binds
+    fun installedIconPackCatalog(source: IconPackSource): InstalledIconPackCatalog
+
     companion object {
         @Provides
         @Singleton

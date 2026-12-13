@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.content.res.Resources
 import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
@@ -13,6 +14,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.xmlpull.v1.XmlPullParserException
 import java.io.IOException
 import javax.inject.Inject
@@ -29,8 +31,8 @@ import javax.inject.Singleton
 @Singleton
 internal class IconPackSource @Inject constructor(
     private val platform: IconPackPlatform,
-    @IoDispatcher dispatcher: CoroutineDispatcher,
-) {
+    @IoDispatcher private val dispatcher: CoroutineDispatcher,
+) : InstalledIconPackCatalog {
     private val scope = CoroutineScope(SupervisorJob() + dispatcher)
     private val lock = Any()
     private var activePacks: List<String> = emptyList()
@@ -40,6 +42,7 @@ internal class IconPackSource @Inject constructor(
 
     private val active = MutableStateFlow<List<IconPackCatalog>>(emptyList())
     private val discovered = MutableStateFlow<List<IconPackCatalog>>(emptyList())
+    private val installedOptions = MutableStateFlow<List<InstalledIconPackOption>>(emptyList())
     private val changes = MutableStateFlow(0)
 
     /** The catalogs in use, in the order the settings store chose; a pack that is gone reads as not installed. */
@@ -47,6 +50,17 @@ internal class IconPackSource @Inject constructor(
 
     /** Every installed pack the last refresh found, parsed, for a settings surface to list. */
     val discoveredCatalogs: StateFlow<List<IconPackCatalog>> = discovered.asStateFlow()
+
+    override val installedIconPacks: StateFlow<List<InstalledIconPackOption>> = installedOptions.asStateFlow()
+
+    override suspend fun refreshCatalog() = withContext(dispatcher) { doRefresh() }
+
+    override suspend fun previewIcon(packageName: String): Drawable? = withContext(dispatcher) {
+        val pack = discovered.value.firstOrNull { it.packageName == packageName } ?: return@withContext null
+        val drawableName = pack.items.firstOrNull { it.drawable in pack.drawableNames }?.drawable
+            ?: return@withContext null
+        drawable(packageName, drawableName, Resources.getSystem().displayMetrics.densityDpi)
+    }
 
     /** Counts every finished refresh; the first value is the state before any refresh ran. */
     val revision: StateFlow<Int> = changes.asStateFlow()
@@ -105,6 +119,9 @@ internal class IconPackSource @Inject constructor(
             knownPacks = entries.map { entry -> entry.catalog.packageName }.toSet() + activeSnapshot
         }
         discovered.value = entries.map { entry -> entry.catalog }
+        installedOptions.value = installed.map { pack ->
+            InstalledIconPackOption(pack.packageName, pack.label, pack.themed)
+        }.sortedBy { it.label.lowercase() }
         active.value = activeSnapshot.map { packPackage ->
             entries.firstOrNull { entry -> entry.catalog.packageName == packPackage }?.catalog
                 ?: IconPackCatalog(packageName = packPackage, installed = false, readable = false)
@@ -149,21 +166,21 @@ internal class IconPackSource @Inject constructor(
         null
     }
 
-    private fun knownDrawableNames(
-        items: List<IconPackCatalog.Item>,
-        calendars: List<IconPackCatalog.Calendar>,
-    ): Set<String> {
-        val names = items.map { item -> item.drawable }.toMutableSet()
-        val calendarNames = calendars.flatMap { calendar ->
-            (1..IconResolver.CALENDAR_DAY_COUNT).map { day -> calendar.prefix + day }
-        }
-        return names + calendarNames
-    }
-
     private data class CachedPack(
         val stamp: String,
         val catalog: IconPackCatalog,
     )
 
     private fun InstalledIconPack.stamp(): String = "$versionCode:$lastUpdateTime"
+}
+
+private fun knownDrawableNames(
+    items: List<IconPackCatalog.Item>,
+    calendars: List<IconPackCatalog.Calendar>,
+): Set<String> {
+    val names = items.map { item -> item.drawable }.toMutableSet()
+    val calendarNames = calendars.flatMap { calendar ->
+        (1..IconResolver.CALENDAR_DAY_COUNT).map { day -> calendar.prefix + day }
+    }
+    return names + calendarNames
 }

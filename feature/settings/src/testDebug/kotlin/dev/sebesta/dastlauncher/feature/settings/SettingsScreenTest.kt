@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollToNodeAction
@@ -10,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -39,8 +41,33 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
             "Backup and reset",
             "About",
         )
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("About"))
-        titles.forEach { composeRule.onNodeWithText(it).assertExists() }
+        titles.forEach { title ->
+            composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(title))
+            composeRule.onNodeWithText(title).assertIsDisplayed()
+        }
+    }
+
+    @Test
+    fun rootHeadersAreHeadingsAndSectionBadgesAreDecorative() {
+        show()
+
+        var node = composeRule.onNodeWithText("Personalisation", useUnmergedTree = true)
+            .fetchSemanticsNode()
+        var isHeading = false
+        repeat(6) {
+            if (!isHeading) {
+                isHeading = try {
+                    node.config[SemanticsProperties.Heading]
+                    true
+                } catch (_: IllegalStateException) {
+                    false
+                }
+                node = node.parent ?: return@repeat
+            }
+        }
+        assertEquals(true, isHeading)
+        val appearanceGlyph = String(Character.toChars(checkNotNull(MaterialSymbolCatalog.codepointOf("image"))))
+        composeRule.onNodeWithText(appearanceGlyph).assertDoesNotExist()
     }
 
     @Test
@@ -55,6 +82,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun aWaitingSectionCannotBeOpened() {
         show()
 
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Profiles and privacy"))
         composeRule.onNodeWithText("Profiles and privacy").assertIsNotEnabled()
         assertEquals(emptyList<SettingsEvent>(), events)
     }

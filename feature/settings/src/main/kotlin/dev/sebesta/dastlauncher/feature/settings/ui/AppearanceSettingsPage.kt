@@ -1,8 +1,8 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,23 +11,28 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
+import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
 /**
  * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
- * wallpaper-colour and slider parts of the colour picker, clock, density and icon pack rows wait for their own
- * milestones.
+ * wallpaper-colour and slider parts of the colour picker, clock and density rows wait for their own milestones.
  */
 @Composable
 internal fun AppearanceSettingsPage(
@@ -38,16 +43,49 @@ internal fun AppearanceSettingsPage(
     var dialog by remember { mutableStateOf<AppearanceDialog?>(null) }
     val appearance = state.appearance
     val enabled = !state.isLoading
-    LazyColumn(modifier = modifier) {
-        item(key = "theme") {
+    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        item(key = "theme-heading") {
+            SectionHeader(
+                stringResource(R.string.appearance_group_theme),
+                backdrop = Backdrop.Surface,
+            )
+        }
+        item(key = "theme-group") {
+            AppearanceThemeGroup(appearance, enabled, onEvent) { dialog = it }
+        }
+        item(key = "text-icons-heading") {
+            SectionHeader(stringResource(R.string.appearance_group_text_icons), backdrop = Backdrop.Surface)
+        }
+        item(key = "text-icons-group") {
+            AppearanceTextIconsGroup(
+                appearance = appearance,
+                selectedIconPacks = state.selectedIconPacks,
+                installedIconPacks = state.installedIconPacks,
+                enabled = enabled,
+                onEvent = onEvent,
+            ) { dialog = it }
+        }
+    }
+    AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
+}
+
+@Composable
+private fun AppearanceThemeGroup(
+    appearance: AppearanceSettings,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+    openDialog: (AppearanceDialog) -> Unit,
+) {
+    SegmentedCardGroup {
+        item {
             SettingsValueRow(
                 title = stringResource(R.string.settings_theme_title),
                 value = stringResource(appearance.theme.label()),
-                onClick = { dialog = AppearanceDialog.Theme },
+                onClick = { openDialog(AppearanceDialog.Theme) },
                 enabled = enabled,
             )
         }
-        item(key = "pitch-black") {
+        item {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_pitch_black_title),
                 summary = stringResource(R.string.settings_pitch_black_summary),
@@ -56,16 +94,18 @@ internal fun AppearanceSettingsPage(
                 enabled = enabled,
             )
         }
-        item(key = "accent-source") {
+        item {
             SettingsValueRow(
                 title = stringResource(R.string.settings_accent_source_title),
                 value = stringResource(appearance.accent.kind().label),
-                onClick = { dialog = AppearanceDialog.AccentSource },
+                onClick = { openDialog(AppearanceDialog.AccentSource) },
                 enabled = enabled,
             )
         }
-        accentDetailRow(appearance.accent, enabled) { dialog = it }
-        item(key = "wallpaper-dim") {
+        if (appearance.accent != AccentSource.Wallpaper) {
+            item { AccentDetailRow(appearance.accent, enabled, openDialog) }
+        }
+        item {
             SettingsSliderRow(
                 title = stringResource(R.string.settings_wallpaper_dim_title),
                 value = appearance.homeDimPercent,
@@ -76,14 +116,64 @@ internal fun AppearanceSettingsPage(
                 enabled = enabled,
             )
         }
-        fontThemedIconsAndShapeRows(appearance, enabled, onEvent) { dialog = AppearanceDialog.IconShape }
     }
-    AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
+}
+
+@Composable
+private fun AppearanceTextIconsGroup(
+    appearance: AppearanceSettings,
+    selectedIconPacks: List<String>,
+    installedIconPacks: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+    openDialog: (AppearanceDialog) -> Unit,
+) {
+    SegmentedCardGroup {
+        item {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_system_font_title),
+                summary = stringResource(R.string.settings_system_font_summary),
+                checked = appearance.useSystemFont,
+                onCheckedChange = { onEvent(SettingsEvent.SystemFontChanged(it)) },
+                enabled = enabled,
+            )
+        }
+        item {
+            SettingsSwitchRow(
+                title = stringResource(R.string.settings_themed_icons_title),
+                summary = stringResource(themedIconsSummary()),
+                checked = appearance.themedIcons,
+                onCheckedChange = { onEvent(SettingsEvent.ThemedIconsChanged(it)) },
+                enabled = enabled,
+            )
+        }
+        item {
+            SettingsValueRow(
+                title = stringResource(R.string.settings_icon_shape_title),
+                value = stringResource(appearance.iconShape.label()),
+                onClick = { openDialog(AppearanceDialog.IconShape) },
+                enabled = enabled,
+            )
+        }
+        item {
+            val selected = selectedIconPacks.firstOrNull()
+            val value = installedIconPacks.firstOrNull { it.packageName == selected }?.label
+                ?: selected
+                ?: stringResource(R.string.settings_icon_pack_system)
+            SettingsNavigationRow(
+                title = stringResource(R.string.settings_icon_packs_title),
+                summary = value,
+                onClick = { onEvent(SettingsEvent.PageOpened(SettingsPage.IconPacks)) },
+                enabled = enabled,
+            )
+        }
+    }
 }
 
 private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, IconShape }
 
-private fun LazyListScope.accentDetailRow(
+@Composable
+private fun AccentDetailRow(
     accent: AccentSource,
     enabled: Boolean,
     open: (AppearanceDialog) -> Unit,
@@ -91,7 +181,7 @@ private fun LazyListScope.accentDetailRow(
     when (accent) {
         AccentSource.Wallpaper -> Unit
 
-        is AccentSource.Preset -> item(key = "accent-detail") {
+        is AccentSource.Preset -> {
             SettingsValueRow(
                 title = stringResource(R.string.settings_accent_preset_title),
                 value = stringResource((AccentPreset.named(accent.name) ?: AccentPreset.entries.first()).label()),
@@ -100,7 +190,7 @@ private fun LazyListScope.accentDetailRow(
             )
         }
 
-        is AccentSource.Custom -> item(key = "accent-detail") {
+        is AccentSource.Custom -> {
             SettingsValueRow(
                 title = stringResource(R.string.settings_accent_custom_title),
                 value = "#" + AccentHex.format(accent.argb),
@@ -108,40 +198,6 @@ private fun LazyListScope.accentDetailRow(
                 enabled = enabled,
             )
         }
-    }
-}
-
-private fun LazyListScope.fontThemedIconsAndShapeRows(
-    appearance: AppearanceSettings,
-    enabled: Boolean,
-    onEvent: (SettingsEvent) -> Unit,
-    openIconShape: () -> Unit,
-) {
-    item(key = "system-font") {
-        SettingsSwitchRow(
-            title = stringResource(R.string.settings_system_font_title),
-            summary = stringResource(R.string.settings_system_font_summary),
-            checked = appearance.useSystemFont,
-            onCheckedChange = { onEvent(SettingsEvent.SystemFontChanged(it)) },
-            enabled = enabled,
-        )
-    }
-    item(key = "themed-icons") {
-        SettingsSwitchRow(
-            title = stringResource(R.string.settings_themed_icons_title),
-            summary = stringResource(themedIconsSummary()),
-            checked = appearance.themedIcons,
-            onCheckedChange = { onEvent(SettingsEvent.ThemedIconsChanged(it)) },
-            enabled = enabled,
-        )
-    }
-    item(key = "icon-shape") {
-        SettingsValueRow(
-            title = stringResource(R.string.settings_icon_shape_title),
-            value = stringResource(appearance.iconShape.label()),
-            onClick = openIconShape,
-            enabled = enabled,
-        )
     }
 }
 

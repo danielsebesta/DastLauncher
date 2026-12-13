@@ -239,5 +239,15 @@
   <string name="backup_theme_light">Světlý</string>
   <string name="backup_theme_dark">Tmavý</string>
   <string name="backup_theme_pure_black">Černý</string>
+  <string name="appearance_group_theme">Motiv</string>
+  <string name="appearance_group_text_icons">Text a ikony</string>
+  <string name="settings_icon_packs_title">Balíček ikon</string>
+  <string name="settings_icon_pack_system">Systémové</string>
+  <string name="settings_icon_pack_themed">Balíček tematických ikon</string>
+  <string name="settings_icon_pack_system_summary">Používat ikony jednotlivých aplikací</string>
+  <string name="settings_icon_pack_picker_heading">Vyberte globální balíček ikon</string>
+  <string name="settings_group_personalisation">Přizpůsobení</string>
+  <string name="settings_group_features">Hledání a ovládání</string>
+  <string name="settings_group_privacy">Soukromí a informace</string>
 </resources>
 

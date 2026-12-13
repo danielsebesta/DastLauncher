@@ -31,6 +31,8 @@ sealed interface SettingsEvent {
 
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 
+    data class IconPackSelected(val packageName: String?) : SettingsEvent
+
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 
     data class ShowFavouriteLabelsChanged(val on: Boolean) : SettingsEvent

@@ -46,6 +46,7 @@ fun SettingsRoute(
                 else -> viewModel.onEvent(event)
             }
         },
+        onLoadIconPackPreview = viewModel::loadIconPackPreview,
         modifier = modifier,
     )
 }

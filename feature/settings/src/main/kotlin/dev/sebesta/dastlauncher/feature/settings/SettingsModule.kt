@@ -9,6 +9,9 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 internal interface SettingsModule {
     @Binds
+    fun globalIconPackSettings(settings: DataGlobalIconPackSettings): GlobalIconPackSettings
+
+    @Binds
     fun appVersionSource(source: PackageAppVersionSource): AppVersionSource
 
     @Binds

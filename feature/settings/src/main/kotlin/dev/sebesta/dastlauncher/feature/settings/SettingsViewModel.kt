@@ -33,10 +33,18 @@ class SettingsViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val lockStatus: LockServiceStatus,
     appVersion: AppVersionSource,
+    private val iconPackSettings: GlobalIconPackSettings,
 ) : ViewModel() {
+    suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
+
     private val page = MutableStateFlow(SettingsPage.Root)
     private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
+
+    private val iconPackPickerState = combine(
+        iconPackSettings.selectedPackages,
+        iconPackSettings.installedPacks,
+    ) { selected, installed -> IconPackPickerState(selected, installed) }
 
     val uiState: StateFlow<SettingsUiState> = combine(
         combine(
@@ -59,11 +67,14 @@ class SettingsViewModel @Inject internal constructor(
         settings.gestures,
         appIndex.index,
         lockServiceEnabled,
-    ) { base, gestures, index, lockEnabled ->
+        iconPackPickerState,
+    ) { base, gestures, index, lockEnabled, packState ->
         base.copy(
             gestures = gestures,
             gestureAppOptions = index.toGestureAppOptions(),
             lockServiceEnabled = lockEnabled,
+            selectedIconPacks = packState.selected,
+            installedIconPacks = packState.installed,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -73,7 +84,12 @@ class SettingsViewModel @Inject internal constructor(
 
     fun onEvent(event: SettingsEvent) {
         when (event) {
-            is SettingsEvent.PageOpened -> page.value = event.page
+            is SettingsEvent.PageOpened -> {
+                page.value = event.page
+                if (event.page == SettingsPage.IconPacks) {
+                    viewModelScope.launch { iconPackSettings.refreshCatalog() }
+                }
+            }
 
             SettingsEvent.PageClosed -> page.value = SettingsPage.Root
 
@@ -109,6 +125,8 @@ class SettingsViewModel @Inject internal constructor(
             is SettingsEvent.SystemFontChanged -> save { setUseSystemFont(event.on) }
 
             is SettingsEvent.ThemedIconsChanged -> save { setThemedIcons(event.on) }
+
+            is SettingsEvent.IconPackSelected -> viewModelScope.launch { iconPackSettings.select(event.packageName) }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
 
@@ -183,3 +201,8 @@ class SettingsViewModel @Inject internal constructor(
         viewModelScope.launch { settings.change() }
     }
 }
+
+private data class IconPackPickerState(
+    val selected: List<String>,
+    val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
+)

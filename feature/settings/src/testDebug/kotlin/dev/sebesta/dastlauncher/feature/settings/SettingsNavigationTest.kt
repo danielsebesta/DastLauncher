@@ -11,6 +11,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
@@ -44,7 +45,9 @@ internal class SettingsNavigationTest {
             FakeHomeRoleRepository(isHomeAppOnDevice = true),
             FakeAppIndexRepository(),
             FakeLockServiceStatus(),
-        ) { "0.1.0" }
+            appVersion = AppVersionSource { "0.1.0" },
+            iconPackSettings = FakeGlobalIconPackSettings(),
+        )
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()
             SettingsPreviewTheme { SettingsScreen(state = state, onEvent = viewModel::onEvent) }

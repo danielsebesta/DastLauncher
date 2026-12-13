@@ -5,6 +5,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -54,6 +55,14 @@ class AppRowNotificationsTest {
     }
 
     @Test
+    fun `an icon only favourite row is named by its label without drawing it`() {
+        show(RowLayer.Favourites, showFavouriteLabels = false)
+
+        compose.onNodeWithContentDescription(messages.label).assertExists()
+        compose.onAllNodesWithText(messages.label).assertCountEquals(0)
+    }
+
+    @Test
     fun `a row without notifications shows neither`() {
         show(RowLayer.Favourites, RowNotifications.None)
 
@@ -61,7 +70,11 @@ class AppRowNotificationsTest {
         compose.onAllNodesWithContentDescription(countDescription(2)).assertCountEquals(0)
     }
 
-    private fun show(layer: RowLayer, notifications: RowNotifications = indicators()) {
+    private fun show(
+        layer: RowLayer,
+        notifications: RowNotifications = indicators(),
+        showFavouriteLabels: Boolean = true,
+    ) {
         compose.setContent {
             DastLauncherTheme {
                 AppRow(
@@ -77,6 +90,7 @@ class AppRowNotificationsTest {
                         onOptions = {},
                         onFolder = {},
                         onRowPopup = { _, _ -> },
+                        showFavouriteLabels = showFavouriteLabels,
                     ),
                     alpha = { 1f },
                 )

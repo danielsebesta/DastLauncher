@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -7,6 +12,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.DrawStyle
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -36,3 +43,17 @@ internal fun DrawScope.drawCircleGlyph(center: Offset, radius: Float, color: Col
 }
 
 private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fill else Stroke(size * OUTLINE_SHARE)
+
+/** The filled star shown in the letter bubble while the favourites entry is selected. */
+@Composable
+internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(HomeTokens.BubbleGlyphSize)) {
+        drawStarGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f, filled = true)
+    }
+}
+
+@Preview
+@Composable
+private fun StarGlyphPreview() {
+    DastLauncherTheme { StarGlyph(MaterialTheme.colorScheme.onSurface) }
+}

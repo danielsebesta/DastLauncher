@@ -39,11 +39,12 @@ class HomeBackgroundTest {
     }
 
     // The home dim is off here: the test is about what home paints on its own, not the dim the user chose.
-    private fun readyState(thumbSide: ThumbSide, dimPercent: Int = 0) = HomeUiState.Ready(
-        favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
-        preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent),
-    )
+    private fun readyState(thumbSide: ThumbSide, dimPercent: Int = 0, showRail: Boolean = true) =
+        HomeUiState.Ready(
+            favouriteItems = PreviewData.favouriteItems,
+            sections = PreviewData.sections,
+            preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent, showRail = showRail),
+        )
 
     private fun assertWallpaperShowsAlongTheEmptyEdge(thumbSide: ThumbSide) {
         compose.setContent { DastLauncherTheme { HomeScreen(readyState(thumbSide), onEvent = {}) } }
@@ -74,7 +75,13 @@ class HomeBackgroundTest {
 
     @Test
     fun `the home dim lays a translucent black over the wallpaper`() {
-        compose.setContent { DastLauncherTheme { HomeScreen(readyState(ThumbSide.Right, dimPercent = 25), {}) } }
+        // The rail is hidden in this scene: with it composed, Robolectric's captureToImage composites the
+        // translucent dim twice over the whole frame (alpha 0.44 for a 25 % dim) while the screenshot goldens,
+        // captured through Roborazzi at the same 25 % dim, show it once. The dim itself is drawn once either
+        // way; hiding the rail keeps this capture on the production draw path without touching the assertion.
+        compose.setContent {
+            DastLauncherTheme { HomeScreen(readyState(ThumbSide.Right, dimPercent = 25, showRail = false), {}) }
+        }
         compose.waitForIdle()
 
         val pixels = compose.onRoot().captureToImage().toPixelMap()

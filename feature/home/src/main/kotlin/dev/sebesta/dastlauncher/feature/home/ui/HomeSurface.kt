@@ -7,12 +7,17 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -25,9 +30,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
+import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
@@ -39,7 +48,14 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
+import dev.sebesta.dastlauncher.feature.home.rail.BubbleLayout
+import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
+import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
+import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
+import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 /**
  * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb
@@ -319,10 +335,58 @@ private fun RailPane(scene: HomeScene) {
                 { scene.scrim.visible }
             },
         )
-        LetterBubble(
+        RailLetterBubble(
             entry = scene.entries.getOrNull(controller.selectedEntry.intValue),
             layout = scene.metrics.layout,
             controller = controller,
         )
     }
+}
+
+/**
+ * The bubble that names the selected entry, kept inward of the wave and above the thumb (spec rule 28). The
+ * design system draws it; home only places it, by the measured size of the bubble it actually draws, so the
+ * placement clamps hold for the expressive bubble at every font scale.
+ */
+@Composable
+private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: RailController) {
+    val density = LocalDensity.current
+    val gap = with(density) { HomeTokens.BubbleGap.toPx() }
+    val lift = with(density) { HomeTokens.BubbleLift.toPx() }
+    val reach = WaveReach(
+        base = with(density) { HomeTokens.WaveBase.toPx() },
+        deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
+        cap = with(density) { HomeTokens.WaveCap.toPx() },
+        share = waveShare(DastTheme.reducedEffects),
+    )
+    var measured by remember { mutableStateOf(IntSize.Zero) }
+    val fallbackDiameter = with(density) { Sizes.LetterBubble.toPx() }
+    val diameter = if (measured == IntSize.Zero) fallbackDiameter else max(measured.width, measured.height).toFloat()
+    val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
+
+    LetterBubble(
+        letter = entry?.label.orEmpty(),
+        modifier = Modifier
+            .offset {
+                val placement = BubbleLayout.place(
+                    fingerY = controller.fingerY.floatValue,
+                    diameter = diameter,
+                    gap = gap,
+                    lift = lift,
+                    waveReach = reach.at(controller.edgeDistance.floatValue),
+                    layout = layout,
+                )
+                IntOffset(
+                    (placement.centerX - diameter / 2f).roundToInt(),
+                    (placement.centerY - diameter / 2f).roundToInt(),
+                )
+            }
+            .onSizeChanged { measured = it }
+            .graphicsLayer { alpha = controller.strength.value.coerceIn(0f, 1f) },
+        glyph = if (entry?.kind == RailEntryKind.Favourites) {
+            { StarGlyph(glyphColor) }
+        } else {
+            null
+        },
+    )
 }

@@ -19,11 +19,15 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  * The large letter shown clear of the thumb while the rail is scrubbed. It grows with the font scale.
  *
  * Hidden from accessibility services: the rail is the adjustable control and announces the letter itself.
+ *
+ * @param glyph drawn in place of [letter] when the selected rail entry has no letter, such as the favourites
+ *   star; null shows [letter].
  */
 @Composable
 fun LetterBubble(
     letter: String,
     modifier: Modifier = Modifier,
+    glyph: (@Composable () -> Unit)? = null,
 ) {
     Box(
         modifier = modifier
@@ -33,12 +37,16 @@ fun LetterBubble(
             .padding(Spacing.Large),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = letter,
-            style = MaterialTheme.typography.displaySmall,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-        )
+        if (glyph != null) {
+            glyph()
+        } else {
+            Text(
+                text = letter,
+                style = MaterialTheme.typography.displaySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+            )
+        }
     }
 }

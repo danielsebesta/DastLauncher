@@ -53,7 +53,6 @@ internal object HomeTokens {
     /** The part of the wave reach that is left while battery saver is on. */
     const val REDUCED_WAVE_SHARE = 0.5f
 
-    val BubbleSize = 56.dp
     val BubbleGap = 16.dp
     val BubbleLift = 48.dp
 
@@ -89,5 +88,4 @@ internal object HomeTokens {
     /** The share of the button's width a swipe up must travel to run the button's second action. */
     const val ACTION_SWIPE_SHARE = 0.75f
     const val MAX_GLYPH_FONT_SCALE = 1.3f
-    const val MAX_BUBBLE_FONT_SCALE = 2f
 }

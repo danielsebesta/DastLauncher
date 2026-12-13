@@ -4,6 +4,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -24,6 +25,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -46,6 +48,14 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
  * @param backdrop what the row is drawn on: the wallpaper on home, or a surface such as the search screen.
  * @param trailing a mark at the end of the row, such as the best-match key in search; read with the row.
  * @param customActions extra accessibility actions, so Switch Access users reach what gestures do.
+ * @param onClickLabel what TalkBack reads for the tap action, for example "Open"; null reads the generic action.
+ * @param showLabel false draws the icon (and badge and trailing) with no name column, for icon-only favourite
+ *   rows; [label] is still the row's accessible name.
+ * @param notificationCountExceedsCap true when [notificationCount] was capped, so the badge reads and shows as
+ *   over the cap ("99+").
+ * @param minHeight the row's minimum height; home rows use the taller home pitch.
+ * @param contentPadding inset inside the row's click and highlight area; home zeroes the horizontal inset
+ *   because the column already pads the rows to their start margin.
  */
 @Composable
 fun AppRow(
@@ -64,38 +74,49 @@ fun AppRow(
     backdrop: Backdrop = Backdrop.Wallpaper,
     trailing: (@Composable () -> Unit)? = null,
     customActions: List<CustomAccessibilityAction> = emptyList(),
+    onClickLabel: String? = null,
+    showLabel: Boolean = true,
+    notificationCountExceedsCap: Boolean = false,
+    minHeight: Dp = Sizes.AppRowMinHeight,
+    contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
 ) {
     val states = listOfNotNull(profileLabel) + statusTags
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.AppRowMinHeight)
+            .heightIn(min = minHeight)
             .combinedClickable(
                 onClick = onClick,
+                onClickLabel = onClickLabel,
                 onLongClick = onLongClick,
                 onLongClickLabel = onLongClickLabel,
                 role = Role.Button,
             )
             .semantics(mergeDescendants = true) {
+                if (!showLabel) contentDescription = label
                 if (states.isNotEmpty()) stateDescription = states.joinToString(", ")
                 if (customActions.isNotEmpty()) this.customActions = customActions
             }
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
-            .alpha(if (dimmed) DISABLED_CONTENT_ALPHA else 1f),
+            .padding(contentPadding)
+            .then(if (dimmed) Modifier.alpha(DISABLED_CONTENT_ALPHA) else Modifier),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon()
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .then(if (backdrop == Backdrop.Wallpaper) Modifier.onWallpaperScrim() else Modifier)
-                .padding(horizontal = Spacing.ExtraSmall),
-        ) {
-            AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop, suspended = suspended)
-            preview?.invoke()
+        if (showLabel) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .then(if (backdrop == Backdrop.Wallpaper) Modifier.onWallpaperScrim() else Modifier)
+                    .padding(horizontal = Spacing.ExtraSmall),
+            ) {
+                AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop, suspended = suspended)
+                preview?.invoke()
+            }
         }
-        if (notificationCount > 0) NotificationCountBadge(count = notificationCount)
+        if (notificationCount > 0) {
+            NotificationCountBadge(count = notificationCount, exceedsCap = notificationCountExceedsCap)
+        }
         trailing?.invoke()
     }
 }

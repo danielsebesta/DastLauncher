@@ -1,13 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,27 +18,25 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
 /**
- * A folder among the favourites, drawn like an app row: the first apps' icons in a small grid in the icon's place, the
- * name and how many apps it holds. No card, no border (home design brief 1). A tap, a long-press or a swipe toward
- * the thumb opens its Folder sheet, which is where its apps are (folders spec rule 2).
+ * A folder among the favourites, drawn like an app row by the design system's [DesignSystemAppRow]: the first
+ * apps' icons in a small grid in the icon's place, the name and how many apps it holds. No card, no border
+ * (home design brief 1). A tap, a long-press or a swipe toward the thumb opens its Folder sheet, which is where
+ * its apps are (folders spec rule 2). Like [AppRow], this adapter only wires the swipe offset, the scrub alpha
+ * and highlight, and the row's window bounds.
  */
 @Composable
 internal fun FolderRow(
@@ -55,10 +50,11 @@ internal fun FolderRow(
     val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
-    Row(
+    DesignSystemAppRow(
+        label = folder.name,
+        onClick = { environment.onFolder(folder.id) },
+        icon = { FolderIcons(folder.members) },
         modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.HomeRowMinHeight)
             .graphicsLayer {
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(key)
@@ -70,48 +66,23 @@ internal fun FolderRow(
                 } else {
                     Modifier
                 },
-            )
-            .clickable(onClickLabel = stringResource(R.string.home_folder_action_open)) {
-                environment.onFolder(folder.id)
-            }
-            .semantics { stateDescription = count }
-            .padding(vertical = HomeTokens.RowVerticalPadding),
-        horizontalArrangement = Arrangement.Absolute.Left,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FolderIcons(folder.members)
-        FolderText(folder.name, count, Modifier.weight(1f, fill = false))
-    }
+            ),
+        preview = { FolderCount(count) },
+        profileLabel = count,
+        onClickLabel = stringResource(R.string.home_folder_action_open),
+        minHeight = Sizes.HomeRowMinHeight,
+        contentPadding = PaddingValues(vertical = HomeTokens.RowVerticalPadding),
+    )
 }
 
+/** How many apps the folder holds, under its name; the row's state description speaks the same count. */
 @Composable
-private fun FolderText(name: String, count: String, modifier: Modifier = Modifier) {
-    // The resolver's scrim sits behind the text only when the wallpaper needs it; the text shadow lifts the rest.
-    val wallpaperColors = DastTheme.onWallpaperColors
-    Column(
-        modifier.padding(start = HomeTokens.IconLabelGap).onWallpaperScrim(),
-        horizontalAlignment = Alignment.Start,
-    ) {
-        Text(
-            text = name,
-            style = wallpaperColors.shadowed(
-                MaterialTheme.typography.bodyLarge.copy(
-                    fontSize = HomeTokens.RowLabelSize,
-                    lineHeight = HomeTokens.RowLabelLineHeight,
-                ),
-            ),
-            color = wallpaperColors.onWallpaper,
-            textAlign = TextAlign.Start,
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 2,
-        )
-        Text(
-            text = count,
-            style = wallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),
-            color = wallpaperColors.onWallpaperVariant,
-            modifier = Modifier.padding(top = HomeTokens.TagGap),
-        )
-    }
+private fun FolderCount(count: String) {
+    Text(
+        text = count,
+        style = MaterialTheme.typography.bodyMedium,
+        color = DastTheme.onWallpaperColors.onWallpaperVariant,
+    )
 }
 
 /** The first four apps' icons in two rows of two, filling the icon's place. */

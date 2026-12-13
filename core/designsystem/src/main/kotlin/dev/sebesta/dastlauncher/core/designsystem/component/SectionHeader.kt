@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
  * navigation moves from one to the next.
  *
  * @param contentDescription what TalkBack reads instead of [text], for example "Numbers and symbols" for "#".
+ * @param contentPadding inset before the heading text; home zeroes it because the column already pads the
+ *   headers to the rows' start margin.
  */
 @Composable
 fun SectionHeader(
@@ -29,12 +32,13 @@ fun SectionHeader(
     modifier: Modifier = Modifier,
     backdrop: Backdrop = Backdrop.Wallpaper,
     contentDescription: String? = null,
+    contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large),
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .padding(horizontal = Spacing.Large)
+            .padding(contentPadding)
             .semantics {
                 heading()
                 if (contentDescription != null) this.contentDescription = contentDescription

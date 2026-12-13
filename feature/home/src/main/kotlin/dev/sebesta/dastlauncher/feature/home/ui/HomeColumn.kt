@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -139,7 +140,18 @@ private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: 
     sections.forEachIndexed { index, section ->
         val alpha = { mask.alphaOf(rowEntry = index + 1) }
         item(key = "section:${section.label}") {
-            SectionHeader(section.label, alpha)
+            val description = if (section.label == AppSection.OTHER) {
+                stringResource(R.string.home_rail_symbols)
+            } else {
+                stringResource(R.string.home_section_heading, section.label)
+            }
+            // The column already pads the headers to the rows' start margin, so the header takes no inset.
+            SectionHeader(
+                text = section.label,
+                modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                contentDescription = description,
+                contentPadding = PaddingValues(),
+            )
         }
         items(section.entries, key = { "row:${rowId(it.id)}" }) { app ->
             AppRow(app, RowLayer.AppList, environment, alpha)

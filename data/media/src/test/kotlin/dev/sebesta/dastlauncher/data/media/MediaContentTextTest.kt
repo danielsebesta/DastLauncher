@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertFalse

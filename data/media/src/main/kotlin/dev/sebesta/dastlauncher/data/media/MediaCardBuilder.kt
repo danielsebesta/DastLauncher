@@ -1,10 +1,5 @@
 package dev.sebesta.dastlauncher.data.media
 
-import dev.sebesta.dastlauncher.core.media.MediaCardSelection
-import dev.sebesta.dastlauncher.core.media.MediaCardSelector
-import dev.sebesta.dastlauncher.core.media.MediaPlaybackState
-import dev.sebesta.dastlauncher.core.media.MediaProfileAvailability
-import dev.sebesta.dastlauncher.core.media.MediaSessionSnapshot
 import java.time.Instant
 
 /**

@@ -2,8 +2,6 @@ package dev.sebesta.dastlauncher.feature.home
 
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
-import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.core.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
@@ -19,6 +17,8 @@ import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.media.MediaCardContent
+import dev.sebesta.dastlauncher.data.media.MediaTrackIdentity
+import dev.sebesta.dastlauncher.data.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey

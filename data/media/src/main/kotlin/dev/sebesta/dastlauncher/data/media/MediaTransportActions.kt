@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 /** Subset of `PlaybackState` transport flags exposed on the Home media card (spec 2.6 rule 27). */
-data class MediaTransportActions(
+internal data class MediaTransportActions(
     val supportsSkipToPrevious: Boolean = false,
     val supportsSkipToNext: Boolean = false,
     val supportsPlay: Boolean = false,

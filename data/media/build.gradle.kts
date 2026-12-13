@@ -8,7 +8,6 @@ android {
 }
 
 dependencies {
-    api(project(":core:media"))
     api(project(":core:model"))
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))

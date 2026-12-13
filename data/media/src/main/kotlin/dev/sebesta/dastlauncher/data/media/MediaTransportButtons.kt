@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 /** Enabled transport controls for the visible card. Omitted actions are not shown. */
 data class MediaTransportButtons(

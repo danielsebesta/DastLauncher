@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.data.media
 
-import dev.sebesta.dastlauncher.core.media.MediaPlaybackState
-import dev.sebesta.dastlauncher.core.media.MediaSessionSnapshot
-import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.core.media.MediaTransportActions
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Instant
 

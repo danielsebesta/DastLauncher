@@ -5,8 +5,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.core.media.MediaCardSelector
-import dev.sebesta.dastlauncher.core.media.MediaPlaybackState
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import kotlinx.coroutines.CoroutineScope
@@ -21,7 +19,7 @@ import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * Keeps the active media sessions in memory and feeds [dev.sebesta.dastlauncher.core.media.MediaCardSelector] to
+ * Keeps the active media sessions in memory and feeds [MediaCardSelector] to
  * choose the card (spec 2.6). Without an enabled notification listener there is no access and [card] stays null.
  * Everything here is process memory only.
  *

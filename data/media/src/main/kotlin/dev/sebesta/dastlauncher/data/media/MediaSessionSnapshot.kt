@@ -1,10 +1,10 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Instant
 
 /** One active media session as seen by the launcher, without Android framework types. */
-data class MediaSessionSnapshot(
+internal data class MediaSessionSnapshot(
     val packageName: String,
     /** Stable identity the data layer uses to route commands and hide state back to the session. */
     val key: String,

@@ -1,10 +1,10 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Duration
 import java.time.Instant
 
-object MediaCardSelector {
+internal object MediaCardSelector {
     val pausedVisibleDuration: Duration = Duration.ofMinutes(15)
 
     fun select(

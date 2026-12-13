@@ -1,7 +1,7 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 /** Result of choosing which media card Home should show (spec 2.6). */
-data class MediaCardSelection(
+internal data class MediaCardSelection(
     val visibleSession: MediaSessionSnapshot?,
     val transport: MediaTransportButtons?,
     /**

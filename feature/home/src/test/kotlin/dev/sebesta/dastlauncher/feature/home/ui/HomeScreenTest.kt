@@ -32,13 +32,13 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.core.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.media.MediaCardContent
+import dev.sebesta.dastlauncher.data.media.MediaTrackIdentity
+import dev.sebesta.dastlauncher.data.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeMediaCard
 import dev.sebesta.dastlauncher.feature.home.HomeScreen

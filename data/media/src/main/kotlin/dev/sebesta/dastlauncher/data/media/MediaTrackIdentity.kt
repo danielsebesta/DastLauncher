@@ -1,4 +1,4 @@
-package dev.sebesta.dastlauncher.core.media
+package dev.sebesta.dastlauncher.data.media
 
 /**
  * Stable identity for the current track on a session. The data layer updates this when metadata changes so hide/unhide

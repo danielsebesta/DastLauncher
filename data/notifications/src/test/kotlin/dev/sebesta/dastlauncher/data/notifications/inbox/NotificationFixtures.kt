@@ -40,19 +40,3 @@ internal fun sampleNotification(
     ranking = ranking,
     flags = flags,
 )
-
-internal fun sampleSession(
-    id: String = "session",
-    phase: PlaybackPhase = PlaybackPhase.PLAYING,
-    listOrder: Int = 0,
-    track: MediaTrack = MediaTrack(title = "Track", artist = "Artist"),
-    profile: ProfileRef = sampleProfile(),
-    packageName: String = "dev.example.music",
-): IncomingMediaSession = IncomingMediaSession(
-    id = id,
-    packageName = packageName,
-    profile = profile,
-    phase = phase,
-    listOrder = listOrder,
-    track = track,
-)

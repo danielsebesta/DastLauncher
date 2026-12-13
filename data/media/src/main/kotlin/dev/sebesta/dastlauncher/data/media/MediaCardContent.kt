@@ -1,8 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
 import android.graphics.Bitmap
-import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.core.media.MediaTransportButtons
 
 /**
  * Everything the Home media card needs to draw, resolved from the chosen session (spec 2.6). Artwork is a bitmap

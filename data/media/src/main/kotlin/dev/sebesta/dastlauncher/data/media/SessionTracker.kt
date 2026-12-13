@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
 import android.media.session.MediaController
-import dev.sebesta.dastlauncher.core.media.MediaPlaybackState
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Instant
 

@@ -4,11 +4,8 @@ import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.session.PlaybackState
 import android.os.SystemClock
-import dev.sebesta.dastlauncher.core.media.MediaPlaybackState
-import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.core.media.MediaTransportActions
 
-/** Maps `PlaybackState`/`MediaMetadata` onto the framework-free core media model. */
+/** Maps `PlaybackState`/`MediaMetadata` onto the framework-free media model. */
 internal object SessionFields {
     fun playbackStateOf(playback: PlaybackState?): MediaPlaybackState =
         when (playback?.state) {

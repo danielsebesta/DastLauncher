@@ -23,6 +23,8 @@ concurrency:
 # so the setup steps repeat per job. settings.gradle.kts auto-includes every
 # module under core/, data/ and feature/, but the test shards list modules
 # explicitly: when adding a module with tests, add its test task to one shard.
+# Update these lists whenever a module is added, removed or renamed: a stale
+# task (e.g. :core:pins:test after #132) fails the whole shard at task-graph time.
 # JVM library modules (dastlauncher.jvm.library) have `test`, Android modules
 # have `testDebugUnitTest`.
 jobs:
@@ -214,7 +216,7 @@ jobs:
           fi
 
       - name: Remaining module tests
-        run: ./gradlew :core:datastore:testDebugUnitTest :core:gestures:test :core:model:test :core:pins:test :data:apps:testDebugUnitTest :data:backup:test :data:icons:testDebugUnitTest :data:library:testDebugUnitTest :data:settings:testDebugUnitTest :data:shortcuts:testDebugUnitTest :data:usage:testDebugUnitTest :data:usagebreaker:testDebugUnitTest :data:widgets:test :feature:widgets:testDebugUnitTest --stacktrace
+        run: ./gradlew :core:datastore:testDebugUnitTest :core:gestures:test :core:model:test :data:apps:testDebugUnitTest :data:backup:test :data:icons:testDebugUnitTest :data:library:testDebugUnitTest :data:settings:testDebugUnitTest :data:shortcuts:testDebugUnitTest :data:usage:testDebugUnitTest :data:usagebreaker:testDebugUnitTest :data:widgets:test :feature:widgets:testDebugUnitTest --stacktrace
         env:
           CI: "true"
 

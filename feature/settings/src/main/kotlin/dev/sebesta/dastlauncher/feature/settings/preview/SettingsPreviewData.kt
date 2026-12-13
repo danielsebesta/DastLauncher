@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.preview
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
@@ -18,6 +19,7 @@ internal object SettingsPreviewData {
             theme = ThemeMode.PureBlack,
             accent = AccentSource.Preset("Teal"),
             homeDimPercent = 30,
+            iconShape = AppIconShape.Circle,
         ),
         isLoading = false,
     )

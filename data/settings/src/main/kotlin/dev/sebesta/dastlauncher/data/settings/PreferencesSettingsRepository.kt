@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
@@ -20,10 +21,11 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * The settings in one Preferences DataStore file. The theme choice is delegated to [LauncherSettingsStore], which
- * keeps it in the same file, and the wallpaper dim to [HomeSettingsStore], which has kept that one value for home
- * since before the slider existed; the values here are stored under stable names that survive storage changes, so an
- * export can carry them (settings spec rule 50); the names are the ones of the backup format.
+ * The settings in one Preferences DataStore file. The theme, icon shape and font choices are delegated to
+ * [LauncherSettingsStore], which keeps them in the same file, and the wallpaper dim to [HomeSettingsStore], which has
+ * kept that one value for home since before the slider existed; the values here are stored under stable names that
+ * survive storage changes, so an export can carry them (settings spec rule 50); the names are the ones of the backup
+ * format.
  *
  * A damaged file is treated as empty, which leaves every value at its default (settings spec section 3).
  */
@@ -37,14 +39,21 @@ internal class PreferencesSettingsRepository @Inject constructor(
         if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
     }
 
-    override val appearance: Flow<AppearanceSettings> =
-        combine(values, launcherSettings.themeMode, homeSettings.settings) { preferences, theme, stored ->
-            AppearanceSettings(
-                theme = theme,
-                accent = preferences.accent(),
-                homeDimPercent = stored.homeDimPercent,
-            )
-        }
+    override val appearance: Flow<AppearanceSettings> = combine(
+        values,
+        launcherSettings.themeMode,
+        launcherSettings.iconShape,
+        launcherSettings.useSystemFont,
+        homeSettings.settings,
+    ) { preferences, theme, iconShapeKey, useSystemFont, stored ->
+        AppearanceSettings(
+            theme = theme,
+            accent = preferences.accent(),
+            homeDimPercent = stored.homeDimPercent,
+            iconShape = AppIconShape.fromKey(iconShapeKey),
+            useSystemFont = useSystemFont,
+        )
+    }
 
     override val home: Flow<HomeSettings> = values.map { preferences ->
         HomeSettings(
@@ -87,6 +96,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setWallpaperDim(percent: Int) {
         homeSettings.setHomeDimPercent(percent.toDimPercent())
+    }
+
+    override suspend fun setIconShape(shape: AppIconShape) {
+        launcherSettings.setIconShape(shape.key)
+    }
+
+    override suspend fun setUseSystemFont(on: Boolean) {
+        launcherSettings.setUseSystemFont(on)
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

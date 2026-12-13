@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.fakes
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
@@ -36,6 +37,14 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setWallpaperDim(percent: Int) {
         appearanceState.value = appearanceState.value.copy(homeDimPercent = percent)
+    }
+
+    override suspend fun setIconShape(shape: AppIconShape) {
+        appearanceState.value = appearanceState.value.copy(iconShape = shape)
+    }
+
+    override suspend fun setUseSystemFont(on: Boolean) {
+        appearanceState.value = appearanceState.value.copy(useSystemFont = on)
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

@@ -1,10 +1,15 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -69,6 +74,24 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
 
         composeRule.onNodeWithText("Enter six hex digits, for example 1E88E5").assertIsDisplayed()
         assertEquals(emptyList<SettingsEvent>(), events)
+    }
+
+    @Test
+    fun theIconShapeRowAppliesTheChoiceItOffers() {
+        show(SettingsPreviewData.appearance)
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Icon shape"))
+        composeRule.onNodeWithText("Icon shape").performClick()
+        composeRule.onNodeWithText("Squircle").performClick()
+
+        assertEquals(SettingsEvent.IconShapeSelected(AppIconShape.Squircle), events.single())
+    }
+
+    @Test
+    fun theSystemFontRowTogglesAtOnce() {
+        show(SettingsPreviewData.appearance)
+        composeRule.onNodeWithText("System font").performScrollTo().performClick()
+
+        assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
     }
 
     @Test

@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.CoroutineScope
@@ -66,6 +67,37 @@ class PreferencesSettingsRepositoryTest {
 
         assertEquals(ThemeMode.Dark, repository.appearance.first().theme)
         assertEquals(ThemeMode.Dark, launcherSettings.themeMode.first())
+    }
+
+    @Test
+    fun theIconShapeIsKeptByTheLauncherSettingsStore() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        repository.setIconShape(AppIconShape.Circle)
+
+        assertEquals(AppIconShape.Circle, repository.appearance.first().iconShape)
+        assertEquals(AppIconShape.Circle.key, launcherSettings.iconShape.first())
+    }
+
+    @Test
+    fun anIconShapeKeyThisVersionDoesNotKnowReadsAsSystem() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        launcherSettings.setIconShape("shape_from_a_later_version")
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        assertEquals(AppIconShape.System, repository.appearance.first().iconShape)
+    }
+
+    @Test
+    fun theSystemFontChoiceIsKeptByTheLauncherSettingsStore() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        repository.setUseSystemFont(on = true)
+
+        assertEquals(true, repository.appearance.first().useSystemFont)
+        assertEquals(true, launcherSettings.useSystemFont.first())
     }
 
     @Test

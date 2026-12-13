@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
@@ -21,6 +22,10 @@ sealed interface SettingsEvent {
     data class PitchBlackChanged(val on: Boolean) : SettingsEvent
 
     data class WallpaperDimChanged(val percent: Int) : SettingsEvent
+
+    data class IconShapeSelected(val shape: AppIconShape) : SettingsEvent
+
+    data class SystemFontChanged(val on: Boolean) : SettingsEvent
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 

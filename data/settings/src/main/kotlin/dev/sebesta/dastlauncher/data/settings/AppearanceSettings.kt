@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
@@ -14,11 +15,17 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  *   This is the one dim: the value `:core:datastore` has always kept for home ([StoredHomeSettings.homeDimPercent]),
  *   so an install that predates the slider keeps its dim and its shipped default instead of falling to the
  *   slider's own 0 %.
+ * @param iconShape the shape every app icon is cut to; [AppIconShape.System] (the device's own mask) until the user
+ *   chooses one. Kept by `:core:datastore` under its stable key, like the theme.
+ * @param useSystemFont true uses the platform font instead of the bundled Allo font; false (the default) is Allo.
+ *   Kept by `:core:datastore` beside the theme, so this is a second read of that one stored choice, not a new one.
  */
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
     val accent: AccentSource = AccentSource.Wallpaper,
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
+    val iconShape: AppIconShape = AppIconShape.System,
+    val useSystemFont: Boolean = false,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack

@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -23,8 +24,9 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
 /**
- * The Appearance rows this version can apply (customisation spec section 4). The sample pane, the wallpaper-colour
- * and slider parts of the colour picker, font, clock, density and icon rows wait for their own milestones.
+ * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
+ * wallpaper-colour and slider parts of the colour picker, clock, density, icon pack and themed icon rows wait for
+ * their own milestones.
  */
 @Composable
 internal fun AppearanceSettingsPage(
@@ -73,11 +75,12 @@ internal fun AppearanceSettingsPage(
                 enabled = enabled,
             )
         }
+        fontAndIconShapeRows(appearance, enabled, onEvent) { dialog = AppearanceDialog.IconShape }
     }
     AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
 }
 
-private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent }
+private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, IconShape }
 
 private fun LazyListScope.accentDetailRow(
     accent: AccentSource,
@@ -104,6 +107,31 @@ private fun LazyListScope.accentDetailRow(
                 enabled = enabled,
             )
         }
+    }
+}
+
+private fun LazyListScope.fontAndIconShapeRows(
+    appearance: AppearanceSettings,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+    openIconShape: () -> Unit,
+) {
+    item(key = "system-font") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_system_font_title),
+            summary = stringResource(R.string.settings_system_font_summary),
+            checked = appearance.useSystemFont,
+            onCheckedChange = { onEvent(SettingsEvent.SystemFontChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    item(key = "icon-shape") {
+        SettingsValueRow(
+            title = stringResource(R.string.settings_icon_shape_title),
+            value = stringResource(appearance.iconShape.label()),
+            onClick = openIconShape,
+            enabled = enabled,
+        )
     }
 }
 
@@ -151,6 +179,17 @@ private fun AppearanceDialogs(
             onDismiss = onClose,
         )
 
+        AppearanceDialog.IconShape -> SettingsChoiceDialog(
+            title = stringResource(R.string.settings_icon_shape_title),
+            choices = AppIconShape.entries.map { SettingsChoice(it, stringResource(it.label())) },
+            selected = appearance.iconShape,
+            onSelect = {
+                onClose()
+                onEvent(SettingsEvent.IconShapeSelected(it))
+            },
+            onDismiss = onClose,
+        )
+
         AppearanceDialog.CustomAccent -> CustomAccentDialog(
             currentArgb = (appearance.accent as? AccentSource.Custom)?.argb ?: firstAccentArgb(),
             onSave = {
@@ -180,6 +219,8 @@ private fun AppearanceSettingsPageDarkPreview() {
                     theme = ThemeMode.PureBlack,
                     accent = AccentSource.Preset("Teal"),
                     homeDimPercent = 30,
+                    iconShape = AppIconShape.RoundedSquare,
+                    useSystemFont = true,
                 ),
                 isLoading = false,
             ),

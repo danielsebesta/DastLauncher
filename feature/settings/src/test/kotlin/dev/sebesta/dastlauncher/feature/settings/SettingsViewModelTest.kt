@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -84,6 +85,12 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.WallpaperDimChanged(percent = 40))
             assertEquals(40, awaitItem().appearance.homeDimPercent)
+
+            viewModel.onEvent(SettingsEvent.IconShapeSelected(AppIconShape.Squircle))
+            assertEquals(AppIconShape.Squircle, awaitItem().appearance.iconShape)
+
+            viewModel.onEvent(SettingsEvent.SystemFontChanged(on = true))
+            assertEquals(true, awaitItem().appearance.useSystemFont)
         }
     }
 

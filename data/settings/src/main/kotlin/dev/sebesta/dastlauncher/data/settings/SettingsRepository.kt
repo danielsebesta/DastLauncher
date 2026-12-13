@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
@@ -9,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
  * reaches the screens that show it at once; there is no save step.
  *
  * A stored value that cannot be read, or that names an option this version does not know, falls back to its default
- * and never breaks the others. The theme choice itself is kept by `:core:datastore`.
+ * and never breaks the others. The theme, icon shape and font choices themselves are kept by `:core:datastore`.
  */
 interface SettingsRepository {
     val appearance: Flow<AppearanceSettings>
@@ -31,6 +32,12 @@ interface SettingsRepository {
      * step, are moved to the nearest allowed one before they are stored.
      */
     suspend fun setWallpaperDim(percent: Int)
+
+    /** The shape every app icon is cut to, kept by `:core:datastore` under its stable key. */
+    suspend fun setIconShape(shape: AppIconShape)
+
+    /** True uses the platform font instead of the bundled Allo font, kept by `:core:datastore`. */
+    suspend fun setUseSystemFont(on: Boolean)
 
     suspend fun setThumbSide(side: ThumbSide)
 

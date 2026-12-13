@@ -62,29 +62,30 @@ class SettingsViewModel @Inject internal constructor(
 
             SettingsEvent.Resumed -> homeRole.refresh()
 
-            is SettingsEvent.ThemeSelected -> save { setTheme(event.theme) }
-
-            is SettingsEvent.AccentChanged -> save { setAccent(event.accent) }
-
-            is SettingsEvent.PitchBlackChanged -> save { setPitchBlack(event.on) }
-
-            is SettingsEvent.WallpaperDimChanged -> save { setWallpaperDim(event.percent) }
-
-            is SettingsEvent.ThumbSideSelected -> save { setThumbSide(event.side) }
-
-            is SettingsEvent.ShowFavouriteLabelsChanged -> save { setShowFavouriteLabels(event.on) }
-
-            is SettingsEvent.ShowRailChanged -> save { setShowRail(event.on) }
-
-            is SettingsEvent.TickPerLetterChanged -> save { setTickPerLetter(event.on) }
-
-            is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
-
             // The host opens a system page or the browser; nothing is stored.
             SettingsEvent.OpenHomeSettingsRequested,
             SettingsEvent.OpenAppInfoRequested,
             is SettingsEvent.OpenLinkRequested,
             -> Unit
+
+            else -> saveChoice(event)
+        }
+    }
+
+    private fun saveChoice(event: SettingsEvent) {
+        when (event) {
+            is SettingsEvent.ThemeSelected -> save { setTheme(event.theme) }
+            is SettingsEvent.AccentChanged -> save { setAccent(event.accent) }
+            is SettingsEvent.PitchBlackChanged -> save { setPitchBlack(event.on) }
+            is SettingsEvent.WallpaperDimChanged -> save { setWallpaperDim(event.percent) }
+            is SettingsEvent.IconShapeSelected -> save { setIconShape(event.shape) }
+            is SettingsEvent.SystemFontChanged -> save { setUseSystemFont(event.on) }
+            is SettingsEvent.ThumbSideSelected -> save { setThumbSide(event.side) }
+            is SettingsEvent.ShowFavouriteLabelsChanged -> save { setShowFavouriteLabels(event.on) }
+            is SettingsEvent.ShowRailChanged -> save { setShowRail(event.on) }
+            is SettingsEvent.TickPerLetterChanged -> save { setTickPerLetter(event.on) }
+            is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
+            else -> Unit
         }
     }
 

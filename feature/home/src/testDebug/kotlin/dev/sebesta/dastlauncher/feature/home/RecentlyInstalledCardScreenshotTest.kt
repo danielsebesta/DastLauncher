@@ -13,12 +13,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.ui.RecentlyInstalledCard
@@ -79,9 +79,10 @@ internal class RecentlyInstalledCardScreenshotTest(private val variant: Screensh
                 }
             }
         }
-        composeRule.onNodeWithTag(CARD_TAG).captureRoboImage(
+        composeRule.onNodeWithTag(CARD_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/RecentlyInstalledCard_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 

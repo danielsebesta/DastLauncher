@@ -11,13 +11,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
@@ -66,9 +66,10 @@ internal class FavouritePickerScreenshotTest(
                 }
             }
         }
-        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
+        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/FavouritePicker${state.suffix}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 

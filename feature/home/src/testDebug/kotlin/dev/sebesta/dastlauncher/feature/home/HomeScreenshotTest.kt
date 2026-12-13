@@ -21,12 +21,12 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
@@ -80,9 +80,10 @@ internal class HomeScreenshotTest(
             }
         }
         screen.interact(composeRule)
-        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
+        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/${screen.name}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 

@@ -12,12 +12,12 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
@@ -69,9 +69,10 @@ internal class BackupScreenshotTest(
         }
         // A dialog draws in its own window, so it is captured as the dialog node; the rows as the page node.
         val node = if (screen.isDialog) composeRule.onNode(isDialog()) else composeRule.onNodeWithTag(PAGE_TAG)
-        node.captureRoboImage(
+        node.captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/Backup${screen.name}_${variant.name}.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 

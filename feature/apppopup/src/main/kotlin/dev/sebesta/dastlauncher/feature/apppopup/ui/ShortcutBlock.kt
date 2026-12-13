@@ -64,6 +64,7 @@ private fun HomeRoleLine(
             text = stringResource(R.string.apppopup_shortcuts_need_home),
             modifier = Modifier.padding(horizontal = Spacing.Large),
             style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         TextButton(onClick = { onEvent(AppPopupEvent.SetAsHome) }) {
             Text(text = stringResource(R.string.apppopup_set_as_home))
@@ -87,7 +88,13 @@ private fun ListedShortcuts(
             PopupRow(
                 label = stringResource(R.string.apppopup_create_shortcut),
                 click = RowClick(onClick = { openCreation(section, onEvent, onCreateChoices) }),
-                leading = { Icon(Icons.Filled.Add, contentDescription = null) },
+                leading = {
+                    Icon(
+                        Icons.Filled.Add,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurface,
+                    )
+                },
             )
         }
     }
@@ -160,7 +167,11 @@ private fun PinButton(
         }
     } else {
         IconButton(onClick = onClick, modifier = modifier) {
-            Icon(imageVector = icon, contentDescription = description)
+            Icon(
+                imageVector = icon,
+                contentDescription = description,
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
         }
     }
 }

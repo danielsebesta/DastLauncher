@@ -96,6 +96,7 @@ internal fun SheetHeader(
             Icon(
                 imageVector = Icons.Filled.Close,
                 contentDescription = stringResource(R.string.apppopup_close),
+                tint = MaterialTheme.colorScheme.onSurface,
             )
         }
     }
@@ -112,6 +113,7 @@ private fun HeaderCopy(
         Text(
             text = header.title,
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )

@@ -1,13 +1,12 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.testing.assertIsHeading
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -36,9 +35,8 @@ class SectionHeaderTest {
         }
 
         composeRule.onNodeWithContentDescription("Numbers and symbols").assertExists()
-        val heading = composeRule.onNodeWithContentDescription("Numbers and symbols", useUnmergedTree = false)
-            .fetchSemanticsNode()
-        assertTrue(SemanticsProperties.Heading in heading.config)
+        composeRule.onNodeWithContentDescription("Numbers and symbols", useUnmergedTree = false)
+            .assertIsHeading()
         // Only the wallpaper text's own 4 dp scrim inset remains: 8 px at xhdpi.
         val left = composeRule.onNodeWithText("#", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.left
         assertEquals(8f, left, 2f)

@@ -11,5 +11,6 @@ dependencies {
     api(libs.kotlinx.coroutines.test)
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.ui.unit)
+    api(libs.androidx.compose.ui.test.junit4)
     api(libs.roborazzi)
 }

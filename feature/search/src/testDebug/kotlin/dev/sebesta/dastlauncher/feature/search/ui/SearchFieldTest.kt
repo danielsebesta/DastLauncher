@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.testing.assertMinTouchTargetHeight
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -163,9 +164,8 @@ internal class SearchFieldTest {
     fun containerIsASingleLineSearchBarAtLeastTouchTargetHigh() {
         show("maps")
 
-        val bounds = editableNode().getUnclippedBoundsInRoot()
-        val height = bounds.bottom - bounds.top
-        assertTrue("field height $height is below a touch target", height >= 48.dp)
+        editableNode().assertMinTouchTargetHeight()
+        val height = editableNode().getUnclippedBoundsInRoot().let { it.bottom - it.top }
         assertTrue("field height $height is not a single line bar", height < 72.dp)
         composeRule.onNodeWithText("maps").assertIsDisplayed()
     }

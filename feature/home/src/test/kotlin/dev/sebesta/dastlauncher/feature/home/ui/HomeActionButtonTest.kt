@@ -3,14 +3,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.content.Context
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
-import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.SemanticsMatcher
-import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -19,6 +15,9 @@ import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.testing.assertHasContentDescription
+import dev.sebesta.dastlauncher.core.testing.assertHasRole
+import dev.sebesta.dastlauncher.core.testing.assertMinTouchTarget
 import dev.sebesta.dastlauncher.feature.home.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -98,10 +97,17 @@ class HomeActionButtonTest {
     fun talkBackReadsTheTapActionAsTheButtonsName() {
         show()
 
-        compose.onNodeWithContentDescription(string(R.string.home_action_search)).assertExists()
         button()
+            .assertHasContentDescription(string(R.string.home_action_search))
             .assertHasClickAction()
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .assertHasRole(Role.Button)
+    }
+
+    @Test
+    fun theButtonMeetsTheMinimumTouchTarget() {
+        show()
+
+        button().assertMinTouchTarget()
     }
 
     @Test
@@ -120,7 +126,7 @@ class HomeActionButtonTest {
     fun aCameraTapActionIsNamedCamera() {
         show(tap = ActionButtonAction.Camera)
 
-        compose.onNodeWithContentDescription(string(R.string.home_action_camera)).assertExists()
+        button().assertHasContentDescription(string(R.string.home_action_camera))
         assertEquals(
             string(R.string.home_action_camera),
             button().fetchSemanticsNode().config.getOrNull(SemanticsActions.OnClick)?.label,

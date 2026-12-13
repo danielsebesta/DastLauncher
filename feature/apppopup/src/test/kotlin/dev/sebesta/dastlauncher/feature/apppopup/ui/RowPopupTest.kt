@@ -13,6 +13,7 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -20,6 +21,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -165,21 +167,47 @@ class RowPopupTest {
     }
 
     @Test
-    fun aCardOpensDismissesAndRunsItsOwnAction() {
+    fun aCardOpensAndRunsItsOwnAction() {
         show(state())
 
         compose.onNodeWithText("Title a").performClick()
-        compose.onNodeWithContentDescription(string(R.string.apppopup_dismiss_notification)).performClick()
         compose.onNodeWithText("Act a").performClick()
 
         assertEquals(
             listOf(
                 AppPopupEvent.OpenNotification("a"),
-                AppPopupEvent.DismissNotification("a"),
                 AppPopupEvent.NotificationAction("a", "act-a"),
             ),
             events,
         )
+    }
+
+    @Test
+    fun swipingAClearableCardUsesTheSameUndoWindow() {
+        show(state())
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithTag("notification-a").performTouchInput { swipeLeft() }
+        compose.mainClock.advanceTimeByFrame()
+
+        compose.onNodeWithText(string(R.string.apppopup_undo)).assertIsDisplayed()
+        assertTrue(events.none { it is AppPopupEvent.DismissNotification })
+        compose.onNodeWithText(string(R.string.apppopup_undo)).performTouchInput { click() }
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithText("Title a").assertIsDisplayed()
+    }
+
+    @Test
+    fun swipingANonClearableCardStaysAndExplains() {
+        show(state(notifications = listOf(card("a", clearable = false))))
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithTag("notification-a").performTouchInput { swipeLeft() }
+        compose.mainClock.advanceTimeByFrame()
+
+        compose.onNodeWithText(string(R.string.apppopup_cant_dismiss)).assertIsDisplayed()
+        compose.onNodeWithText("Title a").assertIsDisplayed()
+        assertTrue(events.isEmpty())
     }
 
     @Test

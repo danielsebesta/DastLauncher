@@ -14,10 +14,11 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
+import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.headerTags
+import dev.sebesta.dastlauncher.feature.apppopup.logic.managementActions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutSection
 import dev.sebesta.dastlauncher.feature.apppopup.logic.showsNotifications
-import dev.sebesta.dastlauncher.feature.apppopup.logic.showsWidget
 import dev.sebesta.dastlauncher.feature.apppopup.logic.stateLine
 
 @Composable
@@ -29,32 +30,81 @@ internal fun AppSheetPage(
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
+    nowMillis: Long = System.currentTimeMillis(),
 ) {
     val line = content.stateLine()
     val ownPackageName = LocalContext.current.packageName
+    val offered = content.actions(ownPackageName)
     Column(modifier.fillMaxWidth().padding(bottom = Spacing.Large)) {
-        SheetHeader(
+        AppSheetHeader(
             header = content.toHeader(ownPackageName),
-            onClose = { onEvent(AppPopupEvent.Close) },
             onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) },
+            onAppInfo = { onEvent(AppPopupEvent.AppInfo) },
+            onUninstall = if (offered.contains(SheetAction.Uninstall)) {
+                { onEvent(AppPopupEvent.Uninstall) }
+            } else {
+                null
+            },
             icon = icon,
         )
         if (line != null) StateLineRow(line = line, onEvent = onEvent)
-        if (content.showsWidget() && widget != null) widget()
-        if (content.showsNotifications() && notifications != null) {
-            BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
-            notifications()
-        }
         ShortcutBlock(
             section = content.shortcutSection(),
             onEvent = onEvent,
             onCreateChoices = { onOverlay(AppOverlay.CreateShortcut) },
+            grouped = true,
         )
-        BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
-        ActionBlock(
-            items = appActionItems(content, ownPackageName),
-            onAction = { onAppAction(it, content, onEvent, onOverlay) },
-        )
+        if (content.showsNotifications()) {
+            AppSheetNotifications(
+                content = content,
+                onEvent = onEvent,
+                notifications = notifications,
+                nowMillis = nowMillis,
+            )
+        }
+        AppSheetExtras(content = content, onEvent = onEvent, widget = widget)
+        val management = content.managementActions(ownPackageName)
+        if (management.isNotEmpty()) {
+            BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
+            AppSheetActionGroup(
+                actions = management,
+                favouriteSelected = content.isFavourite,
+                onAction = { onAppAction(it, content, onEvent, onOverlay) },
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppSheetNotifications(
+    content: AppSheetContent,
+    onEvent: (AppPopupEvent) -> Unit,
+    notifications: (@Composable () -> Unit)?,
+    nowMillis: Long,
+) {
+    val cards = content.activeNotifications
+    val prompt = content.notificationAccessOff
+    if (!prompt && cards.isEmpty() && notifications == null) return
+    Column(Modifier.fillMaxWidth()) {
+        BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
+        if (prompt) {
+            NotificationAccessPrompt(
+                onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
+                onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+            )
+        }
+        if (cards.isNotEmpty()) {
+            RowNotificationsBlock(
+                notifications = cards,
+                nowMillis = nowMillis,
+                onEvent = onEvent,
+                segmented = true,
+                showHeading = false,
+            )
+        }
+        notifications?.invoke()
     }
 }
 

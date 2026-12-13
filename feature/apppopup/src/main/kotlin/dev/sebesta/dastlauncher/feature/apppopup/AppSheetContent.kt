@@ -40,4 +40,8 @@ data class AppSheetContent(
     val folders: List<FolderSummary> = emptyList(),
     val packageName: String = "",
     val capabilities: SheetCapabilities = SheetCapabilities(),
+    /** Active notifications for this entry. Empty leaves the block out; the row popup keeps its own list. */
+    val activeNotifications: List<RowNotification> = emptyList(),
+    /** True while notification access is off and the sheet should offer the compact access prompt. */
+    val notificationAccessOff: Boolean = false,
 )

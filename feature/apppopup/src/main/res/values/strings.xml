@@ -74,6 +74,12 @@
   <string name="apppopup_reply_hint">Type a reply</string>
   <string name="apppopup_send_reply">Send reply</string>
   <string name="apppopup_reply_failed">Couldn\'t send reply</string>
+  <string name="apppopup_tile_favourite">Favourite</string>
+  <string name="apppopup_notification_access">Turn on notification access to see notifications here</string>
+  <string name="apppopup_notification_access_allow">Allow</string>
+  <string name="apppopup_notification_access_not_now">Not now</string>
+  <string name="apppopup_notification_dismissed">Notification dismissed</string>
+  <string name="apppopup_cant_dismiss">Can\'t be dismissed</string>
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d member</item>
     <item quantity="other">%1$d members</item>

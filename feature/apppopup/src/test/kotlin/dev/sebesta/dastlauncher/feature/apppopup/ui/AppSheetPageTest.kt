@@ -3,7 +3,10 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import android.content.Context
 import androidx.compose.material3.Text
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
@@ -33,39 +36,71 @@ class AppSheetPageTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
 
     @Test
-    fun blocksStayInOrderWithTheActionGridLast() {
+    fun blocksStayInOrderWithTheActionsLast() {
         show(app())
 
         val name = top("Maps")
-        val widget = top(WIDGET)
+        val shortcuts = top(context.getString(R.string.apppopup_heading_shortcuts))
         val notes = top(context.getString(R.string.apppopup_heading_notifications))
         val note = top(NOTE)
-        val shortcuts = top(context.getString(R.string.apppopup_heading_shortcuts))
+        val widget = top(WIDGET)
         val actions = top(context.getString(R.string.apppopup_heading_actions))
-        assertTrue(name < widget)
-        assertTrue(widget < notes)
+        val favourite = top(context.getString(R.string.apppopup_tile_favourite))
+        assertTrue(name < shortcuts)
+        assertTrue(shortcuts < notes)
         assertTrue(notes < note)
-        assertTrue(note < shortcuts)
-        assertTrue(shortcuts < actions)
-        assertTrue(actions < top(context.getString(R.string.apppopup_uninstall)))
+        assertTrue(note < widget)
+        assertTrue(widget < actions)
+        assertTrue(actions < favourite)
     }
 
     @Test
-    fun uninstallIsTheLowestAction() {
+    fun uninstallSitsInTheHeaderWhenTheAppCanBeRemoved() {
         show(app())
 
-        val uninstall = top(context.getString(R.string.apppopup_uninstall))
-        val info = top(context.getString(R.string.apppopup_app_info))
-        assertTrue(info <= uninstall)
+        val uninstall = topDescription(context.getString(R.string.apppopup_uninstall))
+        val favourite = top(context.getString(R.string.apppopup_tile_favourite))
+        assertTrue(uninstall < favourite)
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
+    }
+
+    @Test
+    fun headerButtonsFollowWhatTheEntryCanDo() {
+        show(app())
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).performClick()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).performClick()
+        assertEquals(listOf(AppPopupEvent.AppInfo, AppPopupEvent.Uninstall), events)
+    }
+
+    @Test
+    fun favouriteTileIsSelectedOnlyWhenTheEntryIsFavourited() {
+        show(app(isFavourite = true))
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsSelected()
+        compose.onNodeWithText(context.getString(R.string.apppopup_folder)).assertIsNotSelected()
+    }
+
+    @Test
+    fun favouriteTileIsNotSelectedWhenTheEntryIsNot() {
+        show(app())
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsNotSelected()
     }
 
     @Test
     fun favouriteClickReportsTheEntry() {
         show(app())
 
-        compose.onNodeWithText(context.getString(R.string.apppopup_add_favourite)).performClick()
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).performClick()
 
         assertEquals(listOf(AppPopupEvent.Favourite(entryId = "maps", add = true)), events)
+    }
+
+    @Test
+    fun removingAFavouriteReportsIt() {
+        show(app(isFavourite = true))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.Favourite(entryId = "maps", add = false)), events)
     }
 
     @Test
@@ -77,13 +112,13 @@ class AppSheetPageTest {
             ),
         )
 
-        absent(R.string.apppopup_add_favourite)
+        absent(R.string.apppopup_tile_favourite)
         absent(R.string.apppopup_folder)
         absent(R.string.apppopup_edit)
         absent(R.string.apppopup_hide)
         absent(R.string.apppopup_create_shortcut)
-        compose.onNodeWithText(context.getString(R.string.apppopup_app_info)).assertExists()
-        compose.onNodeWithText(context.getString(R.string.apppopup_uninstall)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertExists()
         compose.onNodeWithText("Navigate", substring = true).assertExists()
     }
 
@@ -91,7 +126,43 @@ class AppSheetPageTest {
     fun systemAppHasNoUninstall() {
         show(app(isSystemApp = true))
 
-        absent(R.string.apppopup_uninstall)
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
+    }
+
+    @Test
+    fun theLaunchersOwnEntryHasNoEditHideOrUninstall() {
+        show(app(packageName = context.packageName))
+
+        absent(R.string.apppopup_edit)
+        absent(R.string.apppopup_hide)
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theAccessPromptOffersAllowAndNotNow() {
+        show(app(notificationAccessOff = true))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_allow)).performClick()
+        assertEquals(listOf(AppPopupEvent.AllowNotificationAccess), events)
+    }
+
+    @Test
+    fun dismissingTheAccessPromptReportsIt() {
+        show(app(notificationAccessOff = true))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_not_now)).performClick()
+        assertEquals(listOf(AppPopupEvent.DismissNotificationAccess), events)
+    }
+
+    @Test
+    fun theAccessPromptIsHiddenWhenAccessIsOn() {
+        show(app())
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertDoesNotExist()
     }
 
     @Test
@@ -110,7 +181,7 @@ class AppSheetPageTest {
 
         compose.onNodeWithText(context.getString(R.string.apppopup_work_paused)).assertIsDisplayed()
         compose.onNodeWithText("Navigate").assertDoesNotExist()
-        compose.onNodeWithText(context.getString(R.string.apppopup_add_favourite)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.apppopup_turn_on)).performClick()
         assertEquals(listOf(AppPopupEvent.TurnOnWork), events)
     }
@@ -184,6 +255,9 @@ class AppSheetPageTest {
 
     private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
+    private fun topDescription(text: String) =
+        compose.onNodeWithContentDescription(text).fetchSemanticsNode().positionInRoot.y
+
     private fun absent(id: Int) {
         compose.onNodeWithText(context.getString(id)).assertDoesNotExist()
     }
@@ -197,12 +271,16 @@ class AppSheetPageTest {
         reason: String? = null,
         archived: Boolean = false,
         creations: List<ShortcutCreation> = emptyList(),
+        isFavourite: Boolean = false,
+        packageName: String = "",
+        notificationAccessOff: Boolean = false,
     ) = AppSheetContent(
         entryId = "maps",
         shownName = "Maps",
         systemLabel = "Maps",
         profile = profile,
         isSystemApp = isSystemApp,
+        isFavourite = isFavourite,
         isHome = isHome,
         workPaused = workPaused,
         suspended = suspended,
@@ -219,6 +297,8 @@ class AppSheetPageTest {
             ),
         ),
         creations = creations,
+        packageName = packageName,
+        notificationAccessOff = notificationAccessOff,
     )
 
     private companion object {

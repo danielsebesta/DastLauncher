@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -16,11 +15,12 @@ import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.data.icons.AppIcon
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupUiState
+import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.AppOptions
@@ -46,41 +46,43 @@ internal fun HomeAppSheet(
     var cardDismissed by rememberSaveable(app.id) { mutableStateOf(false) }
     val context = LocalContext.current
     val notice = options.notice?.toPopupNotice()
-    val state = remember(options.content, thumbSide, notice) {
-        AppPopupUiState(PopupPage.App(options.content), thumbSide, notice = notice)
+    // The compact access prompt lives inside the sheet content now; home only tracks the explanation step and the
+    // dismissal, so the prompt never reappears on Home by itself (notifications spec rule 2).
+    val content = options.content.copy(
+        notificationAccessOff = !notificationAccessGranted && !cardDismissed && !explanationShown,
+    )
+    val state = remember(content, thumbSide, notice) {
+        AppPopupUiState(PopupPage.App(content), thumbSide, notice = notice)
     }
     AppPopupScreen(
         state = state,
-        onEvent = { event -> event.toHomeEvent(app)?.let(onEvent) },
-        notifications = if (notificationAccessGranted || cardDismissed) {
-            null
-        } else {
-            {
-                // Until the Row popup lands, the sheet is where an app's notifications are asked for: the user opened
-                // it, so the access card never appears on Home by itself (notifications spec rule 2).
-                if (explanationShown) {
-                    NotificationAccessExplanation(
-                        onContinue = { context.openNotificationAccessSettings() },
-                        onOpenAccess = { context.openNotificationAccessSettings() },
-                        onOpenAppInfo = { context.openAppInfoSettings() },
-                        onNotNow = {
-                            explanationShown = false
-                            cardDismissed = true
-                        },
-                    )
-                } else {
-                    NotificationAccessCard(
-                        onAllow = { explanationShown = true },
-                        onNotNow = { cardDismissed = true },
-                        modifier = Modifier.padding(horizontal = HomeTokens.RowEndMargin),
-                    )
-                }
+        onEvent = { event ->
+            when (event) {
+                AppPopupEvent.AllowNotificationAccess -> explanationShown = true
+                AppPopupEvent.DismissNotificationAccess -> cardDismissed = true
+                else -> event.toHomeEvent(app)?.let(onEvent)
             }
+        },
+        notifications = if (explanationShown) {
+            {
+                NotificationAccessExplanation(
+                    onContinue = { context.openNotificationAccessSettings() },
+                    onOpenAccess = { context.openNotificationAccessSettings() },
+                    onOpenAppInfo = { context.openAppInfoSettings() },
+                    onNotNow = {
+                        explanationShown = false
+                        cardDismissed = true
+                    },
+                )
+            }
+        } else {
+            null
         },
         appIcon = {
             AppIcon(
                 id = app.id,
                 label = app.label,
+                size = AppSheetTokens.HeaderIcon,
                 badge = if (app.profileKind == ProfileKind.Work) {
                     { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
                 } else {

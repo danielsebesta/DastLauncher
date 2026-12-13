@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -38,17 +39,19 @@ internal fun ShortcutBlock(
     onEvent: (AppPopupEvent) -> Unit,
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
+    grouped: Boolean = false,
 ) {
     when (section) {
         ShortcutSection.Hidden -> Unit
 
-        ShortcutSection.NeedsHome -> HomeRoleLine(onEvent = onEvent, modifier = modifier)
+        ShortcutSection.NeedsHome -> HomeRoleLine(onEvent = onEvent, modifier = modifier, grouped = grouped)
 
         is ShortcutSection.Listed -> ListedShortcuts(
             section = section,
             onEvent = onEvent,
             onCreateChoices = onCreateChoices,
             modifier = modifier,
+            grouped = grouped,
         )
     }
 }
@@ -57,9 +60,23 @@ internal fun ShortcutBlock(
 private fun HomeRoleLine(
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    grouped: Boolean = false,
 ) {
     Column(modifier.fillMaxWidth()) {
         BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
+        if (grouped) {
+            SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
+                item { HomeRoleCopy(onEvent) }
+            }
+        } else {
+            HomeRoleCopy(onEvent)
+        }
+    }
+}
+
+@Composable
+private fun HomeRoleCopy(onEvent: (AppPopupEvent) -> Unit) {
+    Column {
         Text(
             text = stringResource(R.string.apppopup_shortcuts_need_home),
             modifier = Modifier.padding(horizontal = Spacing.Large),
@@ -78,26 +95,47 @@ private fun ListedShortcuts(
     onEvent: (AppPopupEvent) -> Unit,
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
+    grouped: Boolean = false,
 ) {
     Column(modifier.fillMaxWidth()) {
         BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
-        for (shortcut in section.shortcuts) {
-            ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent)
-        }
-        if (section.creations.isNotEmpty()) {
-            PopupRow(
-                label = stringResource(R.string.apppopup_create_shortcut),
-                click = RowClick(onClick = { openCreation(section, onEvent, onCreateChoices) }),
-                leading = {
-                    Icon(
-                        Icons.Filled.Add,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                },
-            )
+        if (grouped) {
+            SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
+                section.shortcuts.forEach { shortcut ->
+                    item { ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent) }
+                }
+                if (section.creations.isNotEmpty()) {
+                    item { CreateShortcutRow(section, onEvent, onCreateChoices) }
+                }
+            }
+        } else {
+            for (shortcut in section.shortcuts) {
+                ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent)
+            }
+            if (section.creations.isNotEmpty()) {
+                CreateShortcutRow(section, onEvent, onCreateChoices)
+            }
         }
     }
+}
+
+@Composable
+private fun CreateShortcutRow(
+    section: ShortcutSection.Listed,
+    onEvent: (AppPopupEvent) -> Unit,
+    onCreateChoices: () -> Unit,
+) {
+    PopupRow(
+        label = stringResource(R.string.apppopup_create_shortcut),
+        click = RowClick(onClick = { openCreation(section, onEvent, onCreateChoices) }),
+        leading = {
+            Icon(
+                Icons.Filled.Add,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+        },
+    )
 }
 
 private fun openCreation(

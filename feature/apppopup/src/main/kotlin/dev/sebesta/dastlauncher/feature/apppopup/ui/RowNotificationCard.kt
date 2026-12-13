@@ -1,10 +1,14 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import android.text.format.DateUtils
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -13,14 +17,19 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +40,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,29 +56,124 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun RowNotificationCard(
     notification: RowNotification,
     nowMillis: Long,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    contained: Boolean = true,
+    onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
+    onRejectDismiss: () -> Unit = {},
+    settled: Boolean = true,
 ) {
-    Surface(
-        onClick = { onEvent(AppPopupEvent.OpenNotification(notification.key)) },
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.ExtraSmall),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
-    ) {
-        Column(Modifier.padding(start = Spacing.Medium, top = Spacing.Small, bottom = Spacing.Small)) {
-            Row(verticalAlignment = Alignment.Top) {
-                CardText(notification, nowMillis, Modifier.weight(1f))
-                if (notification.clearable) DismissButton(notification.key, onEvent)
+    val dismissState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            when {
+                value == SwipeToDismissBoxValue.Settled -> true
+
+                notification.clearable -> {
+                    onArmDismiss(notification.key)
+                    true
+                }
+
+                else -> {
+                    onRejectDismiss()
+                    false
+                }
             }
+        },
+    )
+    LaunchedEffect(settled) {
+        if (settled && dismissState.currentValue != SwipeToDismissBoxValue.Settled) {
+            dismissState.reset()
+        }
+    }
+    val inset = if (contained) {
+        Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.ExtraSmall)
+    } else {
+        Modifier
+    }
+    Box(modifier.fillMaxWidth().then(inset)) {
+        SwipeToDismissBox(
+            state = dismissState,
+            modifier = Modifier.fillMaxWidth().testTag("notification-${notification.key}"),
+            enableDismissFromStartToEnd = true,
+            enableDismissFromEndToStart = true,
+            backgroundContent = { DismissBackdrop() },
+        ) {
+            NotificationBody(
+                notification = notification,
+                nowMillis = nowMillis,
+                onEvent = onEvent,
+                contained = contained,
+            )
+        }
+        // A sibling of the swipe box, so a tap reaches Dismiss instead of starting a drag.
+        if (notification.clearable) {
+            DismissButton(
+                key = notification.key,
+                onArmDismiss = onArmDismiss,
+                modifier = Modifier.align(Alignment.TopEnd),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DismissBackdrop() {
+    Box(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Delete,
+            contentDescription = null,
+            modifier = Modifier.padding(horizontal = Spacing.Large),
+            tint = MaterialTheme.colorScheme.onErrorContainer,
+        )
+    }
+}
+
+@Composable
+private fun NotificationBody(
+    notification: RowNotification,
+    nowMillis: Long,
+    onEvent: (AppPopupEvent) -> Unit,
+    contained: Boolean,
+) {
+    val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
+    val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
+    val column: @Composable () -> Unit = {
+        Column(
+            Modifier.padding(start = Spacing.Medium, top = Spacing.Small, bottom = Spacing.Small).then(endPad),
+        ) {
+            CardText(notification, nowMillis, Modifier.fillMaxWidth())
             CardProgress(notification)
             CardActions(notification, onEvent)
             ReplySection(notification, onEvent)
+        }
+    }
+    Box(Modifier.fillMaxWidth()) {
+        if (contained) {
+            Surface(
+                onClick = open,
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surfaceContainerHighest,
+            ) {
+                column()
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .clickable(onClickLabel = notification.title, role = Role.Button, onClick = open),
+            ) {
+                column()
+            }
         }
     }
 }
@@ -100,10 +206,10 @@ private fun CardText(notification: RowNotification, nowMillis: Long, modifier: M
 }
 
 @Composable
-private fun DismissButton(key: String, onEvent: (AppPopupEvent) -> Unit) {
+private fun DismissButton(key: String, onArmDismiss: (String) -> Unit, modifier: Modifier = Modifier) {
     IconButton(
-        onClick = { onEvent(AppPopupEvent.DismissNotification(key)) },
-        modifier = Modifier.size(Sizes.MinTouchTarget),
+        onClick = { onArmDismiss(key) },
+        modifier = modifier.size(Sizes.MinTouchTarget),
     ) {
         Icon(
             imageVector = Icons.Filled.Close,

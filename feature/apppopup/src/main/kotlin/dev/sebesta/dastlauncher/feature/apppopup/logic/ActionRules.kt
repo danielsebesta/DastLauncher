@@ -30,6 +30,21 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
     }
 }
 
+/** Favourite, Folder, Edit and Hide: the connected group. App info and Uninstall live in the header. */
+internal fun AppSheetContent.managementActions(ownPackageName: String): List<SheetAction> =
+    actions(ownPackageName).filter { it.isManagement() }
+
+private fun SheetAction.isManagement(): Boolean = when (this) {
+    SheetAction.Favourite,
+    SheetAction.RemoveFavourite,
+    SheetAction.Folder,
+    SheetAction.Edit,
+    SheetAction.Hide,
+    -> true
+
+    else -> false
+}
+
 private fun AppSheetContent.privateActions(): List<SheetAction> = buildList {
     add(SheetAction.AppInfo)
     if (!isSystemApp) add(SheetAction.Uninstall)

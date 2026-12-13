@@ -40,6 +40,25 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
         AppSheetPage(content = appContent(suspended = true, suspendedReason = "the system"), onEvent = {
         }, onOverlay = {})
     }),
+    AppAccessOff({
+        AppSheetPage(
+            content = appContent().copy(notificationAccessOff = true),
+            onEvent = {},
+            onOverlay = {},
+        )
+    }),
+    AppNotifications({
+        AppSheetPage(
+            content = appContent().copy(
+                activeNotifications = listOf(
+                    RowNotification(key = "a", title = "Alice", body = "On my way", postedAtMillis = 0),
+                ),
+            ),
+            onEvent = {},
+            onOverlay = {},
+            nowMillis = 0,
+        )
+    }),
     FolderMembers({
         FolderMemberBlock(members = folderMembers(), editing = false, onEvent = {}, onAddApps = {}, onDone = {})
     }),

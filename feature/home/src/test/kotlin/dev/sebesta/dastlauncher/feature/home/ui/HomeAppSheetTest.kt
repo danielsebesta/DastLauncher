@@ -9,7 +9,9 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -88,11 +90,11 @@ class HomeAppSheetTest {
         longPress("Phone")
 
         assertTrue(events.any { it is HomeEvent.AppOptionsRequested && it.app == phone })
-        compose.onNodeWithText(string(SheetR.string.apppopup_remove_favourite)).assertIsDisplayed()
+        compose.onNodeWithText(string(SheetR.string.apppopup_tile_favourite)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_edit)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_hide)).assertIsDisplayed()
-        compose.onNodeWithText(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
-        compose.onNodeWithText(string(SheetR.string.apppopup_uninstall)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(string(SheetR.string.apppopup_uninstall)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_folder)).assertIsDisplayed()
     }
 
@@ -101,9 +103,9 @@ class HomeAppSheetTest {
         show()
         longPress("Phone")
 
-        compose.onNodeWithText(string(SheetR.string.apppopup_app_info)).performClick()
+        compose.onNodeWithContentDescription(string(SheetR.string.apppopup_app_info)).performClick()
         longPress("Phone")
-        compose.onNodeWithText(string(SheetR.string.apppopup_uninstall)).performClick()
+        compose.onNodeWithContentDescription(string(SheetR.string.apppopup_uninstall)).performClick()
 
         assertEquals(
             listOf(HomeEvent.AppInfoRequested(phone), HomeEvent.UninstallRequested(phone)),
@@ -127,9 +129,9 @@ class HomeAppSheetTest {
 
         longPress("Phone")
 
-        compose.onNodeWithText(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
+        compose.onNodeWithContentDescription(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
         compose.onAllNodesWithText(string(SheetR.string.apppopup_edit)).assertCountEquals(0)
         compose.onAllNodesWithText(string(SheetR.string.apppopup_hide)).assertCountEquals(0)
-        compose.onAllNodesWithText(string(SheetR.string.apppopup_uninstall)).assertCountEquals(0)
+        compose.onAllNodesWithContentDescription(string(SheetR.string.apppopup_uninstall)).assertCountEquals(0)
     }
 }

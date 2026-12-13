@@ -13,10 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
-import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignR
 
@@ -26,6 +27,7 @@ internal fun LetterIcon(
     label: String,
     profile: ProfileKind,
     modifier: Modifier = Modifier,
+    size: Dp = Sizes.AppIcon,
 ) {
     val badge: (@Composable () -> Unit)? = when (profile) {
         ProfileKind.Personal -> null
@@ -38,7 +40,7 @@ internal fun LetterIcon(
             { ProfileBadge(painter = rememberVectorPainter(Icons.Filled.Lock)) }
         }
     }
-    AppIconContainer(modifier = modifier, badge = badge) {
+    AppIconContainer(modifier = modifier, badge = badge, size = size) {
         Box(
             modifier = Modifier
                 .fillMaxSize()

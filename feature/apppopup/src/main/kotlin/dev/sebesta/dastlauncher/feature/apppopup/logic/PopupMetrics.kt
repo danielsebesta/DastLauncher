@@ -21,4 +21,10 @@ internal object PopupMetrics {
     const val WIDE_ACTION_COLUMNS = 6
     const val LARGE_FONT_SCALE = 2f
     val ActionMinWidth = 64.dp
+
+    /**
+     * How long a cleared notification stays restorable before the dismiss is committed.
+     * Notifications spec rule 24: the card comes back if removal is not confirmed within this window.
+     */
+    const val DISMISS_UNDO_MILLIS = 1_000L
 }

@@ -74,6 +74,12 @@
   <string name="apppopup_reply_hint">Napište odpověď</string>
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
+  <string name="apppopup_tile_favourite">Oblíbené</string>
+  <string name="apppopup_notification_access">Zapněte přístup k oznámením, ať se tu oznámení ukazují</string>
+  <string name="apppopup_notification_access_allow">Povolit</string>
+  <string name="apppopup_notification_access_not_now">Teď ne</string>
+  <string name="apppopup_notification_dismissed">Oznámení zahozeno</string>
+  <string name="apppopup_cant_dismiss">Nejde zahodit</string>
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d člen</item>
     <item quantity="few">%1$d členové</item>

@@ -86,4 +86,10 @@ sealed interface AppPopupEvent {
     data class ReplyNotification(val key: String, val actionId: String, val text: String) : AppPopupEvent {
         override fun toString(): String = "ReplyNotification(textChars=${text.length})"
     }
+
+    /** Allow on the sheet's notification-access prompt. The host opens the explanation, then system settings. */
+    data object AllowNotificationAccess : AppPopupEvent
+
+    /** Not now on the sheet's notification-access prompt. */
+    data object DismissNotificationAccess : AppPopupEvent
 }

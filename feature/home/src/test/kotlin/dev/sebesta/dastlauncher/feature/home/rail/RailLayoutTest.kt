@@ -30,11 +30,12 @@ class RailLayoutTest {
     }
 
     @Test
-    fun aFewEntriesGetTheMaximumAndHangFromTheTopOfTheFavourites() {
+    fun aFewEntriesGetTheMaximumAndSitAtTheBottomOfTheRailSpan() {
         val layout = layout(5)
 
         assertEquals(40f, layout.geometry.pitch, 0f)
-        assertEquals(300f, layout.geometry.top, 0f)
+        assertEquals(424f, layout.geometry.top, 0f)
+        assertEquals(624f, layout.geometry.bottom, 0.001f)
     }
 
     @Test

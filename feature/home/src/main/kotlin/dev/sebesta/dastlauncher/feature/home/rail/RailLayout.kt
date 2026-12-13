@@ -20,8 +20,9 @@ internal data class RailLayout(
     companion object {
         /**
          * The rail spans from [railTop], the top of the favourites, to [columnBottom] in equal slots (home and rail
-         * spec rule 21). With few entries the slots stop at [maxPitch] and the rail hangs from [railTop]; with so many
-         * that [minPitch] applies it grows upward from [columnBottom].
+         * spec rule 21). With few entries the slots stop at [maxPitch] and the rail sits at [columnBottom], in the
+         * thumb zone above the action button; with so many that [minPitch] applies it likewise grows upward from
+         * [columnBottom]. Only an uncapped count fills the whole span.
          */
         fun compute(
             windowWidth: Float,
@@ -36,7 +37,11 @@ internal data class RailLayout(
             val count = max(entryCount, 1)
             val span = max(columnBottom - railTop, 0f)
             val pitch = (span / count).coerceIn(minPitch, maxPitch)
-            val top = min(railTop, columnBottom - pitch * count)
+            val top = if (pitch >= maxPitch) {
+                columnBottom - pitch * count
+            } else {
+                min(railTop, columnBottom - pitch * count)
+            }
             val geometry = RailGeometry(top, pitch, entryCount)
             val bottom = top + pitch * count
             val left = if (thumbSide == ThumbSide.Right) windowWidth - stripWidth else 0f

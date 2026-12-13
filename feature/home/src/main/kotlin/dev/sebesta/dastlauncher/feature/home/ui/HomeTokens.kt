@@ -37,7 +37,9 @@ internal object HomeTokens {
     val BottomFade = 24.dp
 
     val MinPitch = 14.dp
-    val MaxPitch = 40.dp
+
+    /** The widest slot: tighter than the old 40 dp so a sparse alphabet reads as one strip (maintainer, 2026-12-13). */
+    val MaxPitch = 24.dp
     val ThinningPitch = 18.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp

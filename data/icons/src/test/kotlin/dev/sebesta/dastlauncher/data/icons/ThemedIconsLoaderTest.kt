@@ -38,15 +38,24 @@ class ThemedIconsLoaderTest {
     private val pipeline = IconPipeline(platform)
     private val settings = FakeSettingsRepository()
 
-    private fun loader(): PlatformAppIconLoader = PlatformAppIconLoader(
-        pipeline = pipeline,
-        imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
-        dispatcher = Dispatchers.Unconfined,
-        packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
-        settingsStore = FakeLauncherSettingsStore(),
-        settingsRepository = settings,
-        scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-    )
+    private fun loader(): PlatformAppIconLoader {
+        val packPlatform = FakeIconPackPlatform()
+        val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
+        val wired = IconPipeline(platform, packSource)
+        return PlatformAppIconLoader(
+            context = context,
+            pipeline = wired,
+            imageLoader = createIconImageLoader(context, wired, platform, Dispatchers.Unconfined),
+            dispatcher = Dispatchers.Unconfined,
+            packSource = packSource,
+            packPlatform = packPlatform,
+            hostConfiguration = IconHostConfiguration(context),
+            wallpaperAccentStamp = WallpaperAccentStamp(context),
+            settingsStore = FakeLauncherSettingsStore(),
+            settingsRepository = settings,
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+        )
+    }
 
     @Test
     fun themedIconsStartOffAndFollowTheStoredSwitch() = runTest {

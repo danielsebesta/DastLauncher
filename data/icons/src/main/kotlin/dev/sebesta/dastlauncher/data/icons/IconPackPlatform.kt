@@ -25,4 +25,7 @@ internal interface IconPackPlatform {
 
     /** Drops what the platform kept for the pack, after it was updated, changed or removed. */
     fun forget(packPackage: String)
+
+    /** Drops every cached pack resource set, after the host configuration changes. */
+    fun forgetAll() = Unit
 }

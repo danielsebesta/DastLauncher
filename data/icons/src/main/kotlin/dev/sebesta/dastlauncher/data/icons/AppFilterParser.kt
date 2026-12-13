@@ -67,10 +67,16 @@ internal object AppFilterParser {
         return if (component == null || prefix.isEmpty()) null else IconPackCatalog.Calendar(component, prefix)
     }
 
-    /** The raw component string; null when it is not a `ComponentInfo{package/class}` at all. */
-    private fun componentName(raw: String?): String? = raw?.trim()?.takeIf { componentInfo.matches(it) }
+    /** The raw component string: exact component, generic `:KEY`, or `ComponentInfo{…}:KEY`. */
+    private fun componentName(raw: String?): String? {
+        val trimmed = raw?.trim().orEmpty()
+        if (trimmed.isEmpty()) return null
+        return trimmed.takeIf { componentInfo.matches(it) || genericKey.matches(it) || suffixedKey.matches(it) }
+    }
 
     private val componentInfo = Regex("""ComponentInfo\{[^/{}]+/[^{}]+}""")
+    private val genericKey = Regex("""^:[A-Z][A-Z0-9_]*$""")
+    private val suffixedKey = Regex("""ComponentInfo\{[^/{}]+/[^{}]+\}(:[A-Z][A-Z0-9_]*)$""")
 }
 
 /** One pack's mapping as the file wrote it. */

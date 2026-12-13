@@ -52,6 +52,14 @@
 
       <category android:name="app.lawnchair.icons.THEMED_ICON" />
     </intent>
+    <intent>
+      <action android:name="com.fede.launcher.THEME_ICONPACK" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+
+      <category android:name="com.fede.launcher.THEME_ICONPACK" />
+    </intent>
   </queries>
 
 </manifest>

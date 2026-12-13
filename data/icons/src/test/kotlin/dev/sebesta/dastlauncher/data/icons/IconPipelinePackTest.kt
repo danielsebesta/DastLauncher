@@ -106,7 +106,7 @@ class IconPipelinePackTest {
     }
 
     @Test
-    fun `when the named drawable is gone the back and upon layers are composed instead`() {
+    fun `legacy iconback and iconmask layers are ignored when the named drawable is missing`() {
         pack(
             packageName = "pack.high",
             drawable = "gone_icon",
@@ -120,15 +120,14 @@ class IconPipelinePackTest {
         )
         packPlatform.drawables.remove("pack.high" to "gone_icon")
         packPlatform.drawables["pack.high" to "ic_back"] = { ColorDrawable(Color.GREEN) }
-        packPlatform.drawables["pack.high" to "ic_mask"] = { ColorDrawable(Color.WHITE) }
         packPlatform.drawables["pack.high" to "ic_upon"] = { ColorDrawable(Color.BLUE) }
         platform.icons[entry] = { ColorDrawable(Color.RED) }
         usePacks("pack.high")
 
         val rendered = checkNotNull(pipeline.render(request()))
 
-        assertEquals(Color.BLUE, rendered.bitmap.getPixel(12, 12))
-        assertEquals(Color.GREEN, rendered.bitmap.getPixel(0, 0))
+        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(AppIconKind.Legacy, rendered.kind)
     }
 
     @Test

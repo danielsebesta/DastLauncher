@@ -1,7 +1,9 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.content.Context
 import android.graphics.Bitmap
 import coil3.ImageLoader
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -11,6 +13,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -19,10 +25,14 @@ import javax.inject.Singleton
 
 @Singleton
 internal class PlatformAppIconLoader @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val pipeline: IconPipeline,
     @AppIconImages override val imageLoader: ImageLoader,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val packSource: IconPackSource,
+    private val packPlatform: IconPackPlatform,
+    private val hostConfiguration: IconHostConfiguration,
+    private val wallpaperAccentStamp: WallpaperAccentStamp,
     private val settingsStore: LauncherSettingsStore,
     settingsRepository: SettingsRepository,
     @IconsScope scope: CoroutineScope,
@@ -47,11 +57,29 @@ internal class PlatformAppIconLoader @Inject constructor(
         scope.launch {
             packSource.revision.collect { finished ->
                 if (finished == 0) return@collect
-                pipeline.forgetAllKinds()
-                imageLoader.memoryCache?.clear()
-                forgotten.update { value -> value + 1 }
+                forgetFinishedIcons()
             }
         }
+        scope.launch {
+            combine(
+                settingsStore.themeMode,
+                settingsRepository.appearance,
+            ) { mode, appearance ->
+                val host = context.resources.configuration
+                val effective = IconThemeConfiguration.effective(host, mode)
+                hostConfiguration.update(effective)
+                IconThemeConfiguration.appearanceKey(appearance, wallpaperAccentStamp.current())
+            }.distinctUntilChanged().drop(1).collect { _ ->
+                packPlatform.forgetAll()
+                forgetFinishedIcons()
+            }
+        }
+    }
+
+    private fun forgetFinishedIcons() {
+        pipeline.forgetAllKinds()
+        imageLoader.memoryCache?.clear()
+        forgotten.update { value -> value + 1 }
     }
 
     override fun setPrivateProfileSerial(serial: Long?) {

@@ -114,7 +114,7 @@ internal class IconPipeline @Inject constructor(
             IconRenderer.renderPackGlyph(drawable, request.sizePx)
 
         drawable is AdaptiveIconDrawable ->
-            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
         else -> IconRenderer.renderPackArt(drawable, request.sizePx)
     }

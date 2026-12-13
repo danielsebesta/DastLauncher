@@ -4,7 +4,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
-import android.os.Build
 import androidx.core.graphics.createBitmap
 
 /**
@@ -52,9 +51,7 @@ internal object BundledGlyphRenderer {
             this.typeface = typeface
             textSize = sizePx * scale
             textAlign = Paint.Align.CENTER
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                fontVariationSettings = MATERIAL_SYMBOL_VARIATION
-            }
+            fontVariationSettings = MATERIAL_SYMBOL_VARIATION
         }
         val bounds = Rect()
         paint.getTextBounds(text, 0, text.length, bounds)

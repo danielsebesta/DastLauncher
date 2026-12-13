@@ -7,11 +7,12 @@ import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.AdaptiveIconDrawable
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.graphics.withClip
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import kotlin.math.min
 import kotlin.math.roundToInt
 
@@ -30,7 +31,13 @@ internal object IconRenderer {
         else -> AppIconKind.Legacy
     }
 
-    fun render(drawable: Drawable, mask: IconMask, style: IconStyle, sizePx: Int): RenderedIcon? {
+    fun render(
+        drawable: Drawable,
+        mask: IconMask,
+        style: IconStyle,
+        sizePx: Int,
+        appIconShape: AppIconShape = AppIconShape.System,
+    ): RenderedIcon? {
         val kind = kindOf(drawable, style) ?: return null
         val bitmap = createBitmap(sizePx, sizePx)
         val canvas = Canvas(bitmap)
@@ -41,7 +48,13 @@ internal object IconRenderer {
             AppIconKind.PackArt -> drawFitted(canvas, drawable, sizePx)
             AppIconKind.Symbol, AppIconKind.Monogram -> error("use BundledGlyphRenderer")
         }
-        return RenderedIcon(bitmap, kind)
+        val output =
+            if (kind == AppIconKind.Adaptive && mask == IconMask.None && appIconShape != AppIconShape.System) {
+                IconShapeClipPath.clip(bitmap, appIconShape, sizePx)
+            } else {
+                bitmap
+            }
+        return RenderedIcon(output, kind)
     }
 
     /**
@@ -85,7 +98,7 @@ internal object IconRenderer {
 
             mask == IconMask.System -> {
                 // A throwaway adaptive icon puts the foreground alone through the drawable's own device mask.
-                val masked = AdaptiveIconDrawable(ColorDrawable(Color.TRANSPARENT), foreground)
+                val masked = AdaptiveIconDrawable(Color.TRANSPARENT.toDrawable(), foreground)
                 masked.setBounds(0, 0, sizePx, sizePx)
                 masked.draw(canvas)
             }

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.icons
 import android.util.Xml
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -62,6 +63,20 @@ class AppFilterParserTest {
         assertEquals(listOf("good_icon"), parsed.items.map { it.drawable })
         assertEquals(emptyList<String>(), parsed.calendars.map { it.prefix })
         assertNull(parsed.composition)
+    }
+
+    @Test
+    fun `generic component keys are kept`() {
+        val xml = """
+            <resources>
+              <item component=":CAMERA" drawable="camera_icon" />
+              <item component="ComponentInfo{com.example.phone/com.example.phone.Dialer}:PHONE" drawable="phone_icon" />
+            </resources>
+        """
+        val parsed = AppFilterParser.parse(parserOf(xml))
+        assertEquals(":CAMERA", parsed.items[0].component)
+        assertEquals("camera_icon", parsed.items[0].drawable)
+        assertTrue(parsed.items[1].component.endsWith(":PHONE"))
     }
 
     @Test

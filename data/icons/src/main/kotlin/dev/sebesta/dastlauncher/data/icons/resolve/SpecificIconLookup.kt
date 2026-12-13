@@ -25,7 +25,9 @@ internal object SpecificIconLookup {
     private fun fromPack(pack: IconPackCatalog, request: IconResolveRequest): ResolvedIcon? {
         val prefix = calendarPrefix(pack, request)
         val dayName = prefix?.let { CalendarSeries.drawableName(it, request.dayOfMonth, pack.drawableNames) }
-        val drawableName = dayName ?: StaticIconMatch.drawable(pack, request.packageName, request.className)
+        val drawableName = dayName
+            ?: StaticIconMatch.drawable(pack, request.packageName, request.className)
+            ?: GenericIconMatch.drawable(pack, request.packageName, request.className, request.applicationCategory)
         return drawableName?.let { ResolvedIcon.PackDrawable(pack.packageName, it, themed = pack.themed) }
     }
 

@@ -7,7 +7,6 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.drawable.AdaptiveIconDrawable
-import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
@@ -96,6 +95,6 @@ private class PreviewIconPlatform : IconPlatform {
         // Inside the 66 dp safe zone of the 108 dp layer, as a real glyph is: filling the layer would be
         // clipped to a near-square by the layer overhang when it is drawn.
         Canvas(bitmap).drawCircle(centre, centre, centre * SAFE_ZONE_FRACTION, paint)
-        return BitmapDrawable(null, bitmap)
+        return bitmap.toDrawable(android.content.res.Resources.getSystem())
     }
 }

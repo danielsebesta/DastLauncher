@@ -40,15 +40,8 @@ class AppIconLoaderTest {
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val platform = FakeIconPlatform(defaultSizePx = 48, memoryClassMb = 1)
     private val pipeline = IconPipeline(platform)
-    private val loader = PlatformAppIconLoader(
-        pipeline = pipeline,
-        imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
-        dispatcher = Dispatchers.Unconfined,
-        packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
-        settingsStore = FakeLauncherSettingsStore(),
-        settingsRepository = FakeSettingsRepository(),
-        scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-    )
+    private val packPlatform = FakeIconPackPlatform()
+    private val loader = platformLoader(platform, packPlatform)
     private val personal = AppEntryId("com.example.mail", "com.example.mail.Main", 0)
     private val work = personal.copy(profileSerial = 10)
 
@@ -138,19 +131,22 @@ class AppIconLoaderTest {
         loader.imageLoader.execute(request(personal))
         platform.loads.clear()
         val settings = FakeLauncherSettingsStore()
-        val packLoader = PlatformAppIconLoader(
-            pipeline = pipeline,
-            imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
-            dispatcher = Dispatchers.Unconfined,
-            packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
-            settingsStore = settings,
-            settingsRepository = FakeSettingsRepository(),
-            scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
-        )
+        val packLoader = platformLoader(platform, FakeIconPackPlatform(), settings)
 
         settings.setIconPacks(listOf("pack.one"))
 
         assertTrue(packLoader.revision.value > 0)
+    }
+
+    @Test
+    fun `theme and accent changes forget finished icons`() = runTest {
+        val settings = FakeLauncherSettingsStore()
+        val appearance = FakeSettingsRepository()
+        val themedLoader = platformLoader(platform, packPlatform, settings, appearance)
+        val before = themedLoader.revision.value
+        settings.setThemeMode(ThemeMode.Dark)
+        appearance.setAccent(AccentSource.Custom(0xFF112233.toInt()))
+        assertTrue(themedLoader.revision.value > before)
     }
 
     @Test
@@ -161,6 +157,30 @@ class AppIconLoaderTest {
         assertEquals(24, loader.profileBadge(10)?.width)
         assertEquals(null, loader.profileBadge(0))
     }
+}
+
+private fun platformLoader(
+    platform: FakeIconPlatform,
+    packPlatform: FakeIconPackPlatform,
+    settings: FakeLauncherSettingsStore = FakeLauncherSettingsStore(),
+    settingsRepository: FakeSettingsRepository = FakeSettingsRepository(),
+): PlatformAppIconLoader {
+    val context = ApplicationProvider.getApplicationContext<Application>()
+    val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
+    val pipeline = IconPipeline(platform, packSource)
+    return PlatformAppIconLoader(
+        context = context,
+        pipeline = pipeline,
+        imageLoader = createIconImageLoader(context, pipeline, platform, Dispatchers.Unconfined),
+        dispatcher = Dispatchers.Unconfined,
+        packSource = packSource,
+        packPlatform = packPlatform,
+        hostConfiguration = IconHostConfiguration(context),
+        wallpaperAccentStamp = WallpaperAccentStamp(context),
+        settingsStore = settings,
+        settingsRepository = settingsRepository,
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+    )
 }
 
 private class FakeLauncherSettingsStore : LauncherSettingsStore {
@@ -180,9 +200,13 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
         respectDoNotDisturbState.value = respect
     }
 
-    override val themeMode: Flow<ThemeMode> = MutableStateFlow(ThemeMode.System)
+    private val themeModeState = MutableStateFlow(ThemeMode.System)
 
-    override suspend fun setThemeMode(mode: ThemeMode) = Unit
+    override val themeMode: Flow<ThemeMode> = themeModeState
+
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        themeModeState.value = mode
+    }
 
     private val shape = MutableStateFlow<String?>(null)
 
@@ -209,7 +233,9 @@ private class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setTheme(theme: ThemeMode) = Unit
 
-    override suspend fun setAccent(accent: AccentSource) = Unit
+    override suspend fun setAccent(accent: AccentSource) {
+        appearanceState.value = appearanceState.value.copy(accent = accent)
+    }
 
     override suspend fun setPitchBlack(on: Boolean) = Unit
 

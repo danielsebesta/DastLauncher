@@ -20,4 +20,5 @@ internal data class IconResolveRequest(
     val packs: List<IconPackCatalog> = emptyList(),
     val appCalendar: AppCalendarSeries? = null,
     val dayOfMonth: Int,
+    val applicationCategory: Int? = null,
 )

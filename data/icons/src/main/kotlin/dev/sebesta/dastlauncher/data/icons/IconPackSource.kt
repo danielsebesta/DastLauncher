@@ -77,12 +77,9 @@ internal class IconPackSource @Inject constructor(
     /** Reads the packs now, on the caller's thread. Callers run this off the main thread; tests call it directly. */
     fun refreshNow() = doRefresh()
 
-    /** The pack's named drawable, or its composed fallback layers when the named one cannot be loaded. */
-    fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? {
-        platform.loadDrawable(packPackage, drawableName, densityDpi)?.let { return it }
-        val composition = synchronized(lock) { cache[packPackage]?.composition } ?: return null
-        return ComposedPackDrawable.create(platform, packPackage, composition, densityDpi)
-    }
+    /** The pack's named drawable at the launcher density. Missing drawables do not compose legacy iconback layers. */
+    fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? =
+        platform.loadDrawable(packPackage, drawableName, densityDpi)
 
     private fun scheduleRefresh() {
         synchronized(lock) {
@@ -139,7 +136,7 @@ internal class IconPackSource @Inject constructor(
             readable = parsed != null,
             themed = pack.themed,
         )
-        return CachedPack(pack.stamp(), catalog, parsed?.composition)
+        return CachedPack(pack.stamp(), catalog)
     }
 
     private fun drawableListOf(packPackage: String): List<String>? = try {
@@ -166,7 +163,6 @@ internal class IconPackSource @Inject constructor(
     private data class CachedPack(
         val stamp: String,
         val catalog: IconPackCatalog,
-        val composition: PackComposition?,
     )
 
     private fun InstalledIconPack.stamp(): String = "$versionCode:$lastUpdateTime"

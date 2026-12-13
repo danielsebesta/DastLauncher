@@ -23,6 +23,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.drawable.Drawable
 import android.os.Build
@@ -42,9 +43,10 @@ import javax.inject.Singleton
 @Singleton
 internal class AndroidIconPackPlatform @Inject constructor(
     @ApplicationContext private val context: Context,
+    private val hostConfiguration: IconHostConfiguration,
 ) : IconPackPlatform {
     private val packageManager = context.packageManager
-    private val resources = HashMap<String, Resources?>()
+    private val resources = HashMap<PackResourceKey, Resources?>()
 
     override fun installedPacks(): List<InstalledIconPack> {
         val themedPacks = matches(THEMED_SIGNATURE).toSet()
@@ -96,7 +98,12 @@ internal class AndroidIconPackPlatform @Inject constructor(
 
     @Synchronized
     override fun forget(packPackage: String) {
-        resources.remove(packPackage)
+        resources.keys.removeAll { key -> key.packPackage == packPackage }
+    }
+
+    @Synchronized
+    override fun forgetAll() {
+        resources.clear()
     }
 
     /** Every pack that answers [signature], as an action and as a category on a main activity. */
@@ -125,12 +132,11 @@ internal class AndroidIconPackPlatform @Inject constructor(
     }
 
     @Synchronized
-    private fun resourcesOf(packPackage: String): Resources? = resources.getOrPut(packPackage) {
-        try {
-            packageManager.getResourcesForApplication(packPackage)
-        } catch (_: PackageManager.NameNotFoundException) {
-            null
-        }
+    private fun resourcesOf(packPackage: String): Resources? {
+        val uiMode = hostConfiguration.configuration.value.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        val key = PackResourceKey(packPackage, uiMode)
+        val host = hostConfiguration.configuration.value
+        return resources.getOrPut(key) { loadPackResources(packageManager, packPackage, host) }
     }
 
     private fun opened(stream: InputStream): OpenedXml {
@@ -152,6 +158,7 @@ internal class AndroidIconPackPlatform @Inject constructor(
             "com.gau.go.launcherex.theme",
             "com.anddoes.launcher.THEME",
             "com.teslacoilsw.launcher.THEME",
+            "com.fede.launcher.THEME_ICONPACK",
         )
         const val THEMED_SIGNATURE = "app.lawnchair.icons.THEMED_ICON"
     }

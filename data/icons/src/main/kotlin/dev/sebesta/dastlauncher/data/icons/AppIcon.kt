@@ -156,8 +156,8 @@ private fun IconImage(
             onSurfaceVariant = scheme.onSurfaceVariant,
         )
     }
-    val request = remember(context, id, revision, privateProfileSerial, mask, style, palette) {
-        iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette)
+    val request = remember(context, id, revision, privateProfileSerial, mask, style, palette, shape) {
+        iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette, shape)
     }
     var failed by remember(request) { mutableStateOf(false) }
     PlainAppIcon(

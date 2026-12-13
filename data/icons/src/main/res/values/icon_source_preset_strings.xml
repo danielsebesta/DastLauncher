@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="icon_source_preset_system">System icons</string>
+  <string name="icon_source_preset_material_you">Material You</string>
+  <string name="icon_source_preset_material_symbols">Material Symbols</string>
+</resources>

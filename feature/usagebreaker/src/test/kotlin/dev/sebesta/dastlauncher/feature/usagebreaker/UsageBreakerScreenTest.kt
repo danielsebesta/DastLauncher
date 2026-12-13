@@ -1,16 +1,23 @@
 package dev.sebesta.dastlauncher.feature.usagebreaker
 
 import android.content.Context
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,6 +77,48 @@ class UsageBreakerScreenTest {
         assertEquals(listOf(UsageBreakerEvent.OpenAnyway), events)
     }
 
+    private fun showAtDoubleFontScale(canOpenAnyway: Boolean) {
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(density.density, fontScale = FONT_SCALE_DOUBLE),
+            ) {
+                DastLauncherTheme {
+                    UsageBreakerScreen(state(canOpenAnyway), onEvent = { events += it })
+                }
+            }
+        }
+    }
+
+    private fun assertNotNowReachableByScrolling() {
+        val notNowText = context.getString(R.string.usagebreaker_not_now)
+        val scrollable = compose.onNode(hasScrollAction())
+        val viewportBottom = scrollable.fetchSemanticsNode().boundsInRoot.bottom
+        val notNow = compose.onNodeWithText(notNowText)
+
+        // At 200 % the content is taller than the viewport, so "Not now" starts clipped at its bottom edge.
+        assertTrue(notNow.fetchSemanticsNode().boundsInRoot.bottom >= viewportBottom)
+
+        scrollable.performScrollToNode(hasText(notNowText))
+
+        notNow.assertIsDisplayed().performClick()
+        assertEquals(listOf(UsageBreakerEvent.NotNow), events)
+    }
+
+    @Test
+    fun notNowScrollsIntoViewAtDoubleFontScaleWhilePausing() {
+        showAtDoubleFontScale(canOpenAnyway = false)
+
+        assertNotNowReachableByScrolling()
+    }
+
+    @Test
+    fun notNowScrollsIntoViewAtDoubleFontScaleWhenFinished() {
+        showAtDoubleFontScale(canOpenAnyway = true)
+
+        assertNotNowReachableByScrolling()
+    }
+
     @Test
     fun notNowReportsEvenWhileTheCountdownRuns() {
         show(canOpenAnyway = false)
@@ -77,5 +126,9 @@ class UsageBreakerScreenTest {
         compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).performClick()
 
         assertEquals(listOf(UsageBreakerEvent.NotNow), events)
+    }
+
+    private companion object {
+        const val FONT_SCALE_DOUBLE = 2f
     }
 }

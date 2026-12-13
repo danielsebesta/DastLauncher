@@ -47,7 +47,7 @@ GitHub-hosted minutes for this private repo ran out on 2026-12-13, so `.github/w
 .\tools\ci.ps1 -Shard lint
 ```
 
-The shard map is `.github/workflows/ci.yml` (lint, test-a, test-b, test-c, test-d) and `tools/ci.ps1` copies those command lists verbatim — keep both in sync when a module with tests is added, removed or renamed. The script sets `CI=true`, resolves the SDK via `ANDROID_HOME` or the git-ignored `local.properties`, uses the default shared Gradle home (warm cache; the isolated homes below are only for parallel agents), and fails if any selected shard fails. To re-enable GitHub CI, restore the `pull_request`/`push` triggers in `ci.yml` as a one-line revert of its trigger block.
+The shard map is `.github/workflows/ci.yml` (lint, test-a, test-b, test-c, test-d) and `tools/ci.ps1` copies those command lists verbatim — keep both in sync when a module with tests is added, removed or renamed. The script sets `CI=true`, resolves the SDK via `ANDROID_HOME` or the git-ignored `local.properties`, uses the default shared Gradle home (warm cache; the isolated homes below are only for parallel agents), and fails if any selected shard fails. After shard a builds the debug APK, the merged debug manifest is audited in the CI script (`tools/check-merged-manifest.ps1`): INTERNET must never appear there. To re-enable GitHub CI, restore the `pull_request`/`push` triggers in `ci.yml` as a one-line revert of its trigger block.
 
 ### Parallel agents
 

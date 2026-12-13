@@ -9,7 +9,11 @@
     when a module is added, removed or renamed (a stale task fails the whole
     shard at task-graph time). ci.yml carries a cross-reference back to here.
     Shard A already carries the assembleDebug coverage (:app:assembleDebug and
-    :benchmark:assemble), so no extra assemble step is added.
+    :benchmark:assemble), so no extra assemble step is added. After shard a's
+    Gradle run, tools\check-merged-manifest.ps1 audits the FINAL merged debug
+    manifest and fails the shard if android.permission.INTERNET appears in it
+    (AGENTS.md hard rule 2: a library could merge it in without any source
+    manifest declaring it).
 
     On GitHub the shards run in parallel on separate runners. On this single
     machine they run SEQUENTIALLY - honestly the same shape as the pre-shard
@@ -105,6 +109,26 @@ try {
         $watch = [System.Diagnostics.Stopwatch]::StartNew()
         & $gradlew @tasks
         $code = $LASTEXITCODE
+        if ($code -eq 0 -and $name -eq 'a') {
+            # Merged-manifest guard: shard a built :app:assembleDebug, so the
+            # merged debug manifest exists now. Fail the shard if INTERNET
+            # merged in from any module or library (hard rule 2).
+            Write-Host '--- merged manifest check : android.permission.INTERNET must never appear ---' -ForegroundColor Cyan
+            $manifestCheck = Join-Path $RepoRoot 'tools\check-merged-manifest.ps1'
+            if (Test-Path $manifestCheck) {
+                & $manifestCheck
+                $manifestCode = $LASTEXITCODE
+            } else {
+                Write-Host "ci.ps1: merged manifest check script not found: '$manifestCheck'." -ForegroundColor Red
+                $manifestCode = 2
+            }
+            if ($manifestCode -ne 0) {
+                Write-Host "--- merged manifest check : FAIL (exit $manifestCode) ---" -ForegroundColor Red
+                $code = $manifestCode
+            } else {
+                Write-Host '--- merged manifest check : PASS ---' -ForegroundColor Green
+            }
+        }
         $watch.Stop()
         $seconds = [math]::Round($watch.Elapsed.TotalSeconds, 1)
         if ($code -eq 0) {

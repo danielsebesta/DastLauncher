@@ -21,6 +21,8 @@ dependencies {
     implementation(project(":data:library"))
     implementation(project(":data:search"))
     implementation(project(":data:settings"))
+    implementation(project(":data:widgets"))
+    implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)

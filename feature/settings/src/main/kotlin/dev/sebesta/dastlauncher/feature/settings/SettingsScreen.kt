@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -24,7 +26,8 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
 
 /**
  * Settings on their own opaque surface, in the theme the user chose. Back on a page returns to the root, which is
- * where settings always open (settings spec rule 14).
+ * where settings always open (settings spec rule 14). The backup page is the one branch that holds its own view
+ * model, because its state machine and pickers are not part of the settings state this screen hoists.
  */
 @Composable
 fun SettingsScreen(
@@ -50,6 +53,7 @@ fun SettingsScreen(
                 SettingsPage.Home -> HomeSettingsPage(state, onEvent, pageModifier)
                 SettingsPage.Search -> SearchSettingsPage(state, onEvent, pageModifier)
                 SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, pageModifier)
+                SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = pageModifier)
                 SettingsPage.About -> AboutSettingsPage(state, onEvent, pageModifier)
             }
         }

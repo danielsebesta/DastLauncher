@@ -1,7 +1,10 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import android.content.ContentResolver
+import android.content.Context
+import android.content.ContextWrapper
 import android.net.Uri
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -10,6 +13,7 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import javax.inject.Inject
 
 /**
  * [BackupDocuments] over the system's document providers, for the URI the save and open pickers return.
@@ -18,7 +22,20 @@ import java.io.OutputStream
  * when the user agrees to write over one, and nothing tells that file from one the picker has just made: it can be
  * the only backup there is (flow adapted from ark-launcher's DocumentExport.kt and DocumentWrite.kt).
  */
-internal class ResolverBackupDocuments(private val resolver: ContentResolver) : BackupDocuments {
+internal class ResolverBackupDocuments @Inject constructor(
+    @ApplicationContext context: Context,
+) : BackupDocuments {
+    private val resolver: ContentResolver = context.contentResolver
+
+    /** The resolver a test already has, wrapped so the primary constructor above stays the only way in. */
+    internal constructor(resolver: ContentResolver) : this(ResolverContext(resolver))
+
+    private class ResolverContext(resolver: ContentResolver) : ContextWrapper(null) {
+        private val contentResolver: ContentResolver = resolver
+
+        override fun getContentResolver(): ContentResolver = contentResolver
+    }
+
     @Suppress("TooGenericExceptionCaught")
     override suspend fun read(uri: Uri): ByteArray = withContext(Dispatchers.IO) {
         try {

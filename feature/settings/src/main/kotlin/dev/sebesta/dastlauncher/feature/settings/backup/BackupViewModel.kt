@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupRead
 import dev.sebesta.dastlauncher.data.backup.BackupReady
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import javax.inject.Inject
 
 /**
  * The backup page's state machine: write one file, read one file, ask before replacing, replace only when asked
@@ -27,16 +29,29 @@ import java.time.LocalDate
  * Nothing is written to storage until "Replace" on the confirmation, and nothing is applied when the user cancels a
  * picker, clears every section or closes a dialog. The pickers themselves are the host's: this holds the answers.
  *
- * @param today the date an export writes and names its file after, injectable so a test names one day (rule 43).
+ * @param today the date an export writes and names its file after, injectable so a test names one day (rule 43);
+ * the production constructor leaves it at the device date.
  */
-internal class BackupViewModel(
+@HiltViewModel
+internal class BackupViewModel @Inject constructor(
     private val exportRequests: ExportRequestSource,
     private val importRequests: ImportRequestSource,
     private val applier: BackupApplier,
     private val documents: BackupDocuments,
     private val installOrigin: InstallOriginSource,
-    private val today: () -> LocalDate = { LocalDate.now() },
 ) : ViewModel() {
+    internal constructor(
+        exportRequests: ExportRequestSource,
+        importRequests: ImportRequestSource,
+        applier: BackupApplier,
+        documents: BackupDocuments,
+        installOrigin: InstallOriginSource,
+        today: () -> LocalDate,
+    ) : this(exportRequests, importRequests, applier, documents, installOrigin) {
+        this.today = today
+    }
+
+    private var today: () -> LocalDate = { LocalDate.now() }
     private val machine = MutableStateFlow(BackupUiState())
 
     val uiState: StateFlow<BackupUiState> = machine.asStateFlow()

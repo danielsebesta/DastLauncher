@@ -1,0 +1,362 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.backup.AppReference
+import dev.sebesta.dastlauncher.data.backup.AppliedBackup
+import dev.sebesta.dastlauncher.data.backup.AppliedExtras
+import dev.sebesta.dastlauncher.data.backup.BackupCodec
+import dev.sebesta.dastlauncher.data.backup.BackupFolder
+import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.ExportRequest
+import dev.sebesta.dastlauncher.data.backup.Favourite
+import dev.sebesta.dastlauncher.data.backup.ImportCounts
+import dev.sebesta.dastlauncher.data.backup.ImportPlan
+import dev.sebesta.dastlauncher.data.backup.SettingKey
+import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
+import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.LibraryStore
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import java.time.LocalDate
+import java.util.UUID
+import javax.inject.Inject
+import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
+import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
+import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
+import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
+import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlacement
+import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
+
+/**
+ * Writes a confirmed [ImportPlan] into the live stores, section by section, and nothing else (rules 56 and 58).
+ *
+ * Before anything is written it keeps the rule-59 copy of the current state (in the undo copy store, for "Undo
+ * last import"; the page has no Undo action yet, so the copy is kept and not consumed here) and captures the same
+ * state in memory. A write that fails re-applies the captured sections that were attempted and then rethrows, so
+ * the page reports that nothing changed. That rollback is best-effort, not a transaction across the settings
+ * store, the library and the widget store, and it is the most these stores' APIs can promise.
+ *
+ * What has no live store is not written, and is not silently counted as written by this applier:
+ * - Icon choices: no persistent per-app icon choice store exists, so the section has nowhere to go.
+ * - Usage history: the launch history can be cleared and appended to, but cannot restore a score and a last-used
+ *   moment, and the search usage store exposes neither enumeration nor a setter. Fabricating records would
+ *   corrupt the ranking the history exists for.
+ * - Settings keys with no live setter (the glance, search-source, notification, media and rail values, the
+ *   included-usage switch, onboarding finished, the clock, date and weather targets): the codec has already
+ *   resolved them, and they are ignored here.
+ * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
+ *   selected.
+ * - Widget host and stack fields: the widget placement store holds provider, profile, surface, height and label
+ *   only, so a restored placement starts pending (a "Set up" placeholder, rule 60) with no device widget id.
+ * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
+ *   created.
+ *
+ * A library write the store refuses (an `false` answer, for example for an app already present) fails the section
+ * like a thrown error, so nothing is half-applied without the rollback above seeing it.
+ */
+@Suppress("TooManyFunctions")
+internal class StoreBackupApplier @Inject constructor(
+    private val settings: SettingsRepository,
+    private val launcherSettings: LauncherSettingsStore,
+    private val searchPreferences: SearchPreferences,
+    private val webEngines: WebEngineRepository,
+    private val library: LibraryStore,
+    private val widgetPlacements: WidgetPlacementStore,
+    private val appIndex: AppIndexRepository,
+    private val reader: StoreBackupReader,
+    private val undoCopy: BackupUndoCopyStore,
+    private val appVersion: AppVersionSource,
+) : BackupApplier {
+    @Suppress("TooGenericExceptionCaught")
+    override suspend fun apply(plan: ImportPlan) {
+        val before = capture()
+        undoCopy.save(undoBytes(before))
+        val attempted = mutableSetOf<BackupSection>()
+        try {
+            applySectionsOf(plan, attempted)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            rollback(before, attempted, failure)
+            throw failure
+        }
+    }
+
+    private suspend fun applySectionsOf(plan: ImportPlan, attempted: MutableSet<BackupSection>) {
+        if (plan.applied.settings != null) {
+            attempted += BackupSection.SETTINGS
+            applySettings(plan)
+        }
+        if (plan.applied.favourites != null || plan.applied.folders != null) {
+            attempted += BackupSection.FAVOURITES_AND_FOLDERS
+            applyFavouritesAndFolders(plan.applied.favourites.orEmpty(), plan.applied.folders.orEmpty())
+        }
+        if (plan.applied.renames != null) {
+            attempted += BackupSection.RENAMES
+            applyRenames(plan.applied.renames.orEmpty())
+        }
+        if (plan.applied.hiddenApps != null) {
+            attempted += BackupSection.HIDDEN_APPS
+            applyHidden(plan.applied.hiddenApps.orEmpty())
+        }
+        if (plan.extras.widgets != null) {
+            attempted += BackupSection.WIDGETS
+            applyWidgets(plan.extras.widgets.orEmpty())
+        }
+    }
+
+    private suspend fun applySettings(plan: ImportPlan) {
+        val backupSettings = plan.applied.settings ?: return
+        settings.setTheme(BackupSettingsMapping.themeOf(backupSettings))
+        settings.setAccent(BackupSettingsMapping.accentOf(backupSettings))
+        backupSettings.numbers[SettingKey.HOME_DIM_PERCENT]?.let { settings.setWallpaperDim(it) }
+        settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
+        settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
+        settings.setThumbSide(
+            when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
+                SettingKey.THUMB_LEFT -> ThumbSide.Left
+                else -> ThumbSide.Right
+            },
+        )
+        backupSettings.flags[SettingKey.SHOW_LABELS]?.let { settings.setShowFavouriteLabels(it) }
+        backupSettings.flags[SettingKey.RAIL_HAPTIC_TICK]?.let { settings.setTickPerLetter(it) }
+        backupSettings.lists[SettingKey.ICON_PACK_PACKAGES]?.let { launcherSettings.setIconPacks(it) }
+        backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }
+        backupSettings.flags[SettingKey.SEARCH_LAUNCH_SINGLE_MATCH]?.let { searchPreferences.setAutoLaunch(it) }
+        settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
+        plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
+    }
+
+    /** Replaces favourites and folders together: clear the rows, then add the planned rows in their order. */
+    private suspend fun applyFavouritesAndFolders(favourites: List<Favourite>, folders: List<BackupFolder>) {
+        for (folder in library.folders.first()) {
+            requireWritten(library.deleteFolder(folder.id))
+        }
+        for (target in currentFavouriteTargets()) {
+            requireWritten(library.removeFavourite(target))
+        }
+        for (row in mergedRows(favourites, folders)) {
+            when (row) {
+                is Row.AppRow -> requireWritten(library.addFavourite(LibraryTarget.App(row.app.toLibraryKey())))
+                is Row.FolderRow -> addFolder(row.folder)
+            }
+        }
+    }
+
+    private suspend fun addFolder(folder: BackupFolder) {
+        val first = folder.items.firstOrNull() ?: return
+        val folderId = library.createFolder(folder.name, LibraryTarget.App(first.toLibraryKey()))
+            ?: throw IllegalStateException(WRITE_REFUSED)
+        for (member in folder.items.drop(1)) {
+            requireWritten(library.addFolderMember(folderId, LibraryTarget.App(member.toLibraryKey())))
+        }
+    }
+
+    /** Replaces the custom labels: clear every current one, then set the planned ones. */
+    private suspend fun applyRenames(renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>) {
+        for (label in library.customLabels.first()) {
+            requireWritten(library.rename(label.target, ""))
+        }
+        for (rename in renames) {
+            requireWritten(library.rename(LibraryTarget.App(rename.app.toLibraryKey()), rename.label))
+        }
+    }
+
+    /** Replaces the hidden apps: show every currently hidden app, then hide the planned ones. */
+    private suspend fun applyHidden(hiddenApps: List<BackupHiddenApp>) {
+        for (hidden in library.hiddenApps.first()) {
+            requireWritten(library.setHiddenLevel(hidden.key, HiddenLevel.Shown))
+        }
+        for (hidden in hiddenApps) {
+            requireWritten(library.setHiddenLevel(hidden.app.toLibraryKey(), hidden.level.toLibraryLevel()))
+        }
+    }
+
+    /** Replaces the placements with pending placeholders for the planned providers (rule 60). */
+    private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
+        for (placement in widgetPlacements.list()) {
+            widgetPlacements.delete(placement.uuid)
+        }
+        val profiles = appIndex.index.value.profiles
+        for (widget in widgets) {
+            widgetPlacements.save(
+                WidgetPlacement(
+                    uuid = UUID.randomUUID().toString(),
+                    appWidgetId = null,
+                    provider = WidgetProviderIdentity(widget.providerPackage, widget.providerClass),
+                    profileKind = widget.profileKind.toWidgetProfileKind(),
+                    profileSerial = profileSerialOf(widget.profileKind, profiles),
+                    surface = widget.layout.surface.toWidgetSurface(),
+                    heightDp = widget.layout.heightDp,
+                    savedLabel = widget.layout.savedLabel,
+                    isPendingConfig = true,
+                ),
+            )
+        }
+    }
+
+    private suspend fun currentFavouriteTargets(): List<LibraryTarget> =
+        library.favourites.first().mapNotNull { item ->
+            when (item) {
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.App -> LibraryTarget.App(item.key)
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut -> LibraryTarget.Shortcut(item.key)
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Folder -> null
+            }
+        }
+
+    private suspend fun capture(): Snapshot = Snapshot(
+        stored = reader.stored(),
+        settings = reader.backupSettings(),
+        webSearch = reader.webSearch(),
+        layout = reader.layout(),
+    )
+
+    /** The rule-59 copy of [before], as one backup document of the current state (usage excluded, as on export). */
+    private fun undoBytes(before: Snapshot): ByteArray {
+        val request = ExportRequest(
+            appVersion = appVersion.versionName(),
+            writtenOn = LocalDate.now(),
+            includeUsageHistory = false,
+            settings = before.settings,
+            webSearch = before.webSearch,
+            stored = before.stored,
+        )
+        return BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
+    }
+
+    /**
+     * Best-effort restore of the attempted sections from [before]; every other failure is suppressed onto [failure].
+     */
+    @Suppress("TooGenericExceptionCaught")
+    private suspend fun rollback(before: Snapshot, attempted: Set<BackupSection>, failure: Exception) {
+        val restore = restorePlanOf(before)
+        for (section in attempted) {
+            try {
+                applySection(section, restore)
+            } catch (rollbackFailure: Exception) {
+                failure.addSuppressed(rollbackFailure)
+            }
+        }
+    }
+
+    private suspend fun applySection(section: BackupSection, plan: ImportPlan) {
+        when (section) {
+            BackupSection.SETTINGS -> applySettings(plan)
+
+            BackupSection.FAVOURITES_AND_FOLDERS ->
+                applyFavouritesAndFolders(plan.applied.favourites.orEmpty(), plan.applied.folders.orEmpty())
+
+            BackupSection.RENAMES -> applyRenames(plan.applied.renames.orEmpty())
+
+            BackupSection.HIDDEN_APPS -> applyHidden(plan.applied.hiddenApps.orEmpty())
+
+            BackupSection.WIDGETS -> applyWidgets(plan.extras.widgets.orEmpty())
+
+            BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
+        }
+    }
+
+    private fun restorePlanOf(before: Snapshot): ImportPlan = ImportPlan(
+        warnings = emptyList(),
+        counts = ImportCounts(missingApps = 0, missingIconPacks = 0, missingWorkProfiles = 0),
+        skipped = emptyList(),
+        invalidSections = emptySet(),
+        applied = AppliedBackup(
+            settings = before.settings,
+            webSearch = before.webSearch,
+            favourites = before.layout.favourites,
+            folders = before.layout.folders,
+            renames = before.layout.renames,
+            hiddenApps = before.layout.hiddenApps,
+            iconChoices = null,
+        ),
+        extras = AppliedExtras(
+            widgets = before.layout.widgets,
+            usageHistory = null,
+            repairs = emptyList(),
+            changedCounts = emptyMap(),
+        ),
+    )
+
+    private data class Snapshot(
+        val stored: StoredLauncherData,
+        val settings: BackupSettings,
+        val webSearch: WebSearchChoice,
+        val layout: BackupLayout,
+    )
+
+    private sealed interface Row {
+        val order: Int
+
+        data class AppRow(val app: AppReference, override val order: Int) : Row
+
+        data class FolderRow(val folder: BackupFolder, override val order: Int) : Row
+    }
+
+    private companion object {
+        /** The favourite rows and folder rows of a section merged by their orders, the order they are written in. */
+        fun mergedRows(favourites: List<Favourite>, folders: List<BackupFolder>): List<Row> =
+            (favourites.map { Row.AppRow(it.app, it.order) } + folders.map { Row.FolderRow(it, it.order) })
+                .sortedBy { it.order }
+    }
+}
+
+private const val WRITE_REFUSED: String = "A library write was refused while restoring a backup"
+
+private fun requireWritten(written: Boolean) {
+    if (!written) throw IllegalStateException(WRITE_REFUSED)
+}
+
+private fun AppReference.toLibraryKey(): AppKey = AppKey(
+    packageName = packageName,
+    activityClass = activityName,
+    profile = when (profileKind) {
+        BackupProfileKind.PERSONAL -> LibraryProfileKind.Personal
+        BackupProfileKind.WORK -> LibraryProfileKind.Work
+    },
+)
+
+private fun BackupHiddenLevel.toLibraryLevel(): HiddenLevel = when (this) {
+    BackupHiddenLevel.SEARCH_ONLY -> HiddenLevel.SearchOnly
+    BackupHiddenLevel.NEVER -> HiddenLevel.Never
+}
+
+private fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (this) {
+    BackupProfileKind.PERSONAL -> WidgetProfileKind.Personal
+    BackupProfileKind.WORK -> WidgetProfileKind.Work
+}
+
+private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {
+    BackupWidgetSurface.HOME_INLINE -> WidgetSurface.HomeInline
+    BackupWidgetSurface.WIDGET_PAGE -> WidgetSurface.WidgetPage
+    BackupWidgetSurface.APP_SHEET -> WidgetSurface.AppSheet
+}
+
+private fun profileSerialOf(
+    kind: BackupProfileKind,
+    profiles: List<dev.sebesta.dastlauncher.core.model.AppProfile>,
+): Long? {
+    val wanted = when (kind) {
+        BackupProfileKind.PERSONAL -> listOf(ModelProfileKind.Personal)
+        BackupProfileKind.WORK -> listOf(ModelProfileKind.Work, ModelProfileKind.Clone)
+    }
+    return profiles.firstOrNull { profile -> profile.kind in wanted }?.serial
+}

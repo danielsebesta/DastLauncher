@@ -7,5 +7,6 @@ enum class SettingsPage {
     Home,
     Search,
     Gestures,
+    Backup,
     About,
 }

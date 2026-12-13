@@ -16,6 +16,6 @@ internal enum class SettingsSection(@StringRes val title: Int, val page: Setting
     Notifications(R.string.settings_section_notifications, null),
     Gestures(R.string.settings_section_gestures, SettingsPage.Gestures),
     Privacy(R.string.settings_section_privacy, null),
-    Backup(R.string.settings_section_backup, null),
+    Backup(R.string.settings_section_backup, SettingsPage.Backup),
     About(R.string.settings_section_about, SettingsPage.About),
 }

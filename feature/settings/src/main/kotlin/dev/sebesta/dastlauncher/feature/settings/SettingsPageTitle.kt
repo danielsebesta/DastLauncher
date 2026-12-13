@@ -10,5 +10,6 @@ internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.Home -> R.string.settings_section_home
     SettingsPage.Search -> R.string.settings_section_search
     SettingsPage.Gestures -> R.string.settings_section_gestures
+    SettingsPage.Backup -> R.string.settings_section_backup
     SettingsPage.About -> R.string.settings_section_about
 }

@@ -1,0 +1,221 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.data.backup.AppReference
+import dev.sebesta.dastlauncher.data.backup.AppRename
+import dev.sebesta.dastlauncher.data.backup.BackupFolder
+import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.Favourite
+import dev.sebesta.dastlauncher.data.backup.StoredEntry
+import dev.sebesta.dastlauncher.data.backup.StoredFolderMembership
+import dev.sebesta.dastlauncher.data.backup.StoredIdentity
+import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
+import dev.sebesta.dastlauncher.data.backup.StoredProfile
+import dev.sebesta.dastlauncher.data.backup.StoredUsage
+import dev.sebesta.dastlauncher.data.backup.UsageKind
+import dev.sebesta.dastlauncher.data.backup.UsageRecord
+import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
+import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.library.FolderMember
+import dev.sebesta.dastlauncher.data.library.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.LaunchHistory
+import dev.sebesta.dastlauncher.data.library.LibraryStore
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.search.typed.WebEngine
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import kotlinx.coroutines.flow.first
+import javax.inject.Inject
+import kotlin.math.roundToLong
+import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
+import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
+import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
+import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
+
+/**
+ * Reads the live stores the way a backup carries them: the settings, the web search choice, the layout merged into
+ * the entry records the exporter splits again, the widget placements and the launch history.
+ *
+ * Only app targets travel: the backup format names apps by package, activity and profile kind, so a pinned
+ * shortcut (a favourite row or a folder member) and its custom label have no record to carry them and are left out.
+ * The profile serial a live entry has on this phone is device-local: the codec never writes it, so the stored
+ * records carry a placeholder the exporter drops. Per-app icon choices have no persistent store today, so they
+ * export as none. Usage is the launch history of apps launched from DastLauncher; the search usage store exposes
+ * no enumeration to read the rest from.
+ */
+internal class StoreBackupReader @Inject constructor(
+    private val settings: SettingsRepository,
+    private val launcherSettings: LauncherSettingsStore,
+    private val searchPreferences: SearchPreferences,
+    private val webEngines: WebEngineRepository,
+    private val library: LibraryStore,
+    private val launchHistory: LaunchHistory,
+    private val widgetPlacements: WidgetPlacementStore,
+) {
+    suspend fun backupSettings(): BackupSettings = BackupSettingsMapping.fromLive(
+        appearance = settings.appearance.first(),
+        home = settings.home.first(),
+        gestures = settings.gestures.first(),
+        iconPacks = launcherSettings.iconPacks.first(),
+        respectDoNotDisturb = launcherSettings.respectDoNotDisturb.first(),
+        launchSingleMatch = searchPreferences.autoLaunch.first(),
+    )
+
+    suspend fun webSearch(): WebSearchChoice {
+        val chosen = webEngines.engine.first()
+        return WebSearchChoice(
+            defaultEngineId = chosen.id,
+            engines = WebEngine.Defaults.map { engine ->
+                WebSearchEngine(id = engine.id, enabled = engine.id == chosen.id, name = null, address = null)
+            },
+        )
+    }
+
+    /** The launch history as backup usage records: one app record per launched app, its decayed score as a long. */
+    suspend fun usage(): List<UsageRecord> = launchHistory.ranked().first().mapNotNull { entry ->
+        val kind = entry.key.profile.toBackupKind() ?: return@mapNotNull null
+        UsageRecord(
+            kind = UsageKind.APP,
+            key = "${entry.key.packageName}/${entry.key.activityClass}",
+            profileKind = kind,
+            score = entry.score.roundToLong(),
+            lastUsedEpochMillis = entry.lastLaunchedMillis,
+        )
+    }
+
+    /** The current layout as the codec's layout records, for the import comparison. */
+    suspend fun layout(): BackupLayout {
+        val favourites = library.favourites.first()
+        val folders = library.folders.first()
+        val labels = library.customLabels.first()
+        val hiddenApps = library.hiddenApps.first()
+        return BackupLayout(
+            favourites = favourites.mapNotNull { item ->
+                val app = (item as? FavouriteItem.App)?.key?.toAppReference() ?: return@mapNotNull null
+                Favourite(app, favourites.indexOf(item))
+            },
+            folders = folders.map { folder -> folder.toBackupFolder(favourites, folders.indexOf(folder)) },
+            renames = labels.mapNotNull { label ->
+                val app = (label.target as? LibraryTarget.App)?.key?.toAppReference() ?: return@mapNotNull null
+                AppRename(app, label.label)
+            },
+            hiddenApps = hiddenApps.mapNotNull { hidden ->
+                val app = hidden.key.toAppReference() ?: return@mapNotNull null
+                val level = hidden.level.toBackupLevel() ?: return@mapNotNull null
+                BackupHiddenApp(app, level)
+            },
+            iconChoices = emptyList(),
+            widgets = widgetPlacements.list().mapNotNull { placement -> placement.toBackupPlacement() },
+        )
+    }
+
+    /** Every live record merged by app identity, as the exporter expects them. */
+    suspend fun stored(): StoredLauncherData {
+        val favourites = library.favourites.first()
+        val folders = library.folders.first()
+        val labels = library.customLabels.first()
+        val hiddenApps = library.hiddenApps.first()
+        val entries = linkedMapOf<StoredIdentity, EntryBuilder>()
+        fun builderFor(key: AppKey): EntryBuilder? {
+            val profile = key.profile.toStoredProfile() ?: return null
+            val identity = StoredIdentity(key.packageName, key.activityClass, profile, UNKNOWN_PROFILE_SERIAL)
+            return entries.getOrPut(identity) { EntryBuilder() }
+        }
+        favourites.forEachIndexed { index, item ->
+            (item as? FavouriteItem.App)?.let { builderFor(it.key)?.favouriteOrder = index }
+        }
+        for (folder in folders) {
+            val order = folderOrderIn(favourites, folder, folders.indexOf(folder))
+            for (member in folder.members) {
+                (member as? FolderMember.App)?.let {
+                    builderFor(it.key)?.folder =
+                        StoredFolderMembership(folder.name, order)
+                }
+            }
+        }
+        for (label in labels) {
+            (label.target as? LibraryTarget.App)?.let { builderFor(it.key)?.customLabel = label.label }
+        }
+        for (hidden in hiddenApps) {
+            val level = hidden.level.toBackupLevel() ?: continue
+            builderFor(hidden.key)?.hiddenLevel = level
+        }
+        return StoredLauncherData(
+            entries = entries.map { (identity, builder) -> builder.toStoredEntry(identity) },
+            widgets = widgetPlacements.list().map { placement -> placement.toStoredWidget() },
+            usage = usage().map { record ->
+                StoredUsage(
+                    kind = record.kind,
+                    key = record.key,
+                    profile = record.profileKind.toStoredProfile(),
+                    profileSerial = UNKNOWN_PROFILE_SERIAL,
+                    score = record.score,
+                    lastUsedEpochMillis = record.lastUsedEpochMillis,
+                )
+            },
+        )
+    }
+}
+
+private class EntryBuilder(
+    var favouriteOrder: Int? = null,
+    var folder: StoredFolderMembership? = null,
+    var customLabel: String? = null,
+    var hiddenLevel: BackupHiddenLevel? = null,
+) {
+    fun toStoredEntry(identity: StoredIdentity): StoredEntry = StoredEntry(
+        identity = identity,
+        favouriteOrder = favouriteOrder,
+        folder = folder,
+        customLabel = customLabel,
+        hiddenLevel = hiddenLevel,
+        icon = null,
+    )
+}
+
+private const val UNKNOWN_PROFILE_SERIAL: Long = 0L
+
+private fun folderOrderIn(favourites: List<FavouriteItem>, folder: Folder, folderIndex: Int): Int {
+    val rowIndex = favourites.indexOfFirst { item -> item is FavouriteItem.Folder && item.id == folder.id }
+    return if (rowIndex >= 0) rowIndex else folderIndex
+}
+
+private fun Folder.toBackupFolder(favourites: List<FavouriteItem>, folderIndex: Int): BackupFolder = BackupFolder(
+    name = name,
+    order = folderOrderIn(favourites, this, folderIndex),
+    items = members.mapNotNull { member -> (member as? FolderMember.App)?.key?.toAppReference() },
+)
+
+private fun AppKey.toAppReference(): AppReference? {
+    val kind = profile.toBackupKind() ?: return null
+    return AppReference(packageName, activityClass, kind)
+}
+
+private fun LibraryProfileKind.toBackupKind(): BackupProfileKind? = when (this) {
+    LibraryProfileKind.Personal -> BackupProfileKind.PERSONAL
+    LibraryProfileKind.Work -> BackupProfileKind.WORK
+    LibraryProfileKind.Private -> null
+}
+
+private fun BackupProfileKind.toStoredProfile(): StoredProfile = when (this) {
+    BackupProfileKind.PERSONAL -> StoredProfile.PERSONAL
+    BackupProfileKind.WORK -> StoredProfile.WORK
+}
+
+private fun LibraryProfileKind.toStoredProfile(): StoredProfile? = when (this) {
+    LibraryProfileKind.Personal -> StoredProfile.PERSONAL
+    LibraryProfileKind.Work -> StoredProfile.WORK
+    LibraryProfileKind.Private -> null
+}
+
+private fun HiddenLevel.toBackupLevel(): BackupHiddenLevel? = when (this) {
+    HiddenLevel.Shown -> null
+    HiddenLevel.SearchOnly -> BackupHiddenLevel.SEARCH_ONLY
+    HiddenLevel.Never -> BackupHiddenLevel.NEVER
+}

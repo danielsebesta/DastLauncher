@@ -1,0 +1,157 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.BackupTheme
+import dev.sebesta.dastlauncher.data.backup.SettingKey
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
+
+/**
+ * The one translation between the live settings stores and the settings of a backup.
+ *
+ * Only the values a live store holds are written here; the codec resolves the rest of its catalog to defaults on
+ * export, so a value this version has no store for (the glance switch, the search sources, the included-usage
+ * switch, ...) reads back as its default instead of travelling. Reversing the translation writes only the values
+ * with a setter; the rest of a file's settings are ignored on import. The theme travels as the legacy-consistent
+ * pair [BackupTheme] defines, and the dim under its canonical key [SettingKey.HOME_DIM_PERCENT], the one the live
+ * appearance settings expose.
+ */
+internal object BackupSettingsMapping {
+    /** The backup settings holding the live values, before the codec resolves them. */
+    fun fromLive(
+        appearance: AppearanceSettings,
+        home: HomeSettings,
+        gestures: GestureBindings,
+        iconPacks: List<String>,
+        respectDoNotDisturb: Boolean,
+        launchSingleMatch: Boolean,
+    ): BackupSettings {
+        val choices = mutableMapOf<String, String>()
+        val texts = mutableMapOf<String, String>()
+        choices[SettingKey.THUMB_SIDE] = when (home.thumbSide) {
+            ThumbSide.Left -> SettingKey.THUMB_LEFT
+            ThumbSide.Right -> SettingKey.THUMB_RIGHT
+        }
+        texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
+        texts[SettingKey.FONT] = if (appearance.useSystemFont) FONT_SYSTEM else FONT_BUNDLED
+        accentTexts(appearance.accent, choices, texts)
+        gestureChoices(gestures, choices, texts)
+        val base = BackupSettings(
+            flags = mapOf(
+                SettingKey.SHOW_LABELS to home.showFavouriteLabels,
+                SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
+                SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
+                SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
+            ),
+            numbers = mapOf(SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent),
+            texts = texts,
+            choices = choices,
+            lists = mapOf(SettingKey.ICON_PACK_PACKAGES to iconPacks),
+        )
+        return BackupTheme.withChoice(base, themeWire(appearance.theme))
+    }
+
+    /** The live theme [settings] effectively holds, read back through the codec's one theme mapping. */
+    fun themeOf(settings: BackupSettings): ThemeMode = when (BackupTheme.effectiveChoice(settings)) {
+        SettingKey.THEME_LIGHT -> ThemeMode.Light
+        SettingKey.THEME_DARK -> ThemeMode.Dark
+        SettingKey.THEME_PURE_BLACK -> ThemeMode.PureBlack
+        else -> ThemeMode.System
+    }
+
+    /** The live accent [settings] holds; an unreadable custom colour falls back to the wallpaper accent. */
+    fun accentOf(settings: BackupSettings): AccentSource = when (settings.choices[SettingKey.ACCENT_SOURCE]) {
+        SettingKey.ACCENT_PRESET ->
+            AccentSource.Preset(
+                settings.texts[SettingKey.PRESET_ACCENT]?.takeIf { it.isNotBlank() }
+                    ?: AccentPreset.entries.first().name,
+            )
+
+        SettingKey.ACCENT_CUSTOM ->
+            settings.texts[SettingKey.CUSTOM_ACCENT]
+                ?.let { AccentHex.parse(it) }
+                ?.let { AccentSource.Custom(it) }
+                ?: AccentSource.Wallpaper
+
+        else -> AccentSource.Wallpaper
+    }
+
+    /** The seven live bindings [settings] holds, gesture by gesture. */
+    fun gesturesOf(settings: BackupSettings): GestureBindings {
+        val defaults = GestureBindings.Defaults
+        return GestureBindings(
+            swipeUp = action(settings, SettingKey.GESTURE_SWIPE_UP, defaults.swipeUp),
+            swipeDown = action(settings, SettingKey.GESTURE_SWIPE_DOWN, defaults.swipeDown),
+            doubleTap = action(settings, SettingKey.GESTURE_DOUBLE_TAP, defaults.doubleTap),
+            longPress = action(settings, SettingKey.GESTURE_LONG_PRESS, defaults.longPress),
+            rowSwipeTowardThumb =
+            action(settings, SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB, defaults.rowSwipeTowardThumb),
+            rowSwipeTowardOther =
+            action(settings, SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER, defaults.rowSwipeTowardOther),
+            homeWhileHome = action(settings, SettingKey.GESTURE_HOME_WHILE_HOME, defaults.homeWhileHome),
+        )
+    }
+
+    /** Whether [settings] asks for the platform font rather than the bundled one. */
+    fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
+
+    private fun accentTexts(
+        accent: AccentSource,
+        choices: MutableMap<String, String>,
+        texts: MutableMap<String, String>,
+    ) {
+        when (accent) {
+            AccentSource.Wallpaper -> choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_WALLPAPER
+
+            is AccentSource.Preset -> {
+                choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_PRESET
+                texts[SettingKey.PRESET_ACCENT] = accent.name
+            }
+
+            is AccentSource.Custom -> {
+                choices[SettingKey.ACCENT_SOURCE] = SettingKey.ACCENT_CUSTOM
+                texts[SettingKey.CUSTOM_ACCENT] = AccentHex.format(accent.argb)
+            }
+        }
+    }
+
+    private fun gestureChoices(
+        gestures: GestureBindings,
+        choices: MutableMap<String, String>,
+        texts: MutableMap<String, String>,
+    ) {
+        val wired = listOf(
+            SettingKey.GESTURE_SWIPE_UP to gestures.swipeUp,
+            SettingKey.GESTURE_SWIPE_DOWN to gestures.swipeDown,
+            SettingKey.GESTURE_DOUBLE_TAP to gestures.doubleTap,
+            SettingKey.GESTURE_LONG_PRESS to gestures.longPress,
+            SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB to gestures.rowSwipeTowardThumb,
+            SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER to gestures.rowSwipeTowardOther,
+            SettingKey.GESTURE_HOME_WHILE_HOME to gestures.homeWhileHome,
+        )
+        for ((wireKey, action) in wired) {
+            choices[wireKey] = GestureBackupMapping.toWire(action)
+            texts.putAll(GestureBackupMapping.payloadTexts(wireKey, action))
+        }
+    }
+
+    private fun action(settings: BackupSettings, wireKey: String, default: GestureAction) =
+        GestureBackupMapping.fromWire(settings.choices[wireKey], settings.texts, wireKey, default)
+
+    private fun themeWire(theme: ThemeMode): String = when (theme) {
+        ThemeMode.System -> SettingKey.THEME_SYSTEM
+        ThemeMode.Light -> SettingKey.THEME_LIGHT
+        ThemeMode.Dark -> SettingKey.THEME_DARK
+        ThemeMode.PureBlack -> SettingKey.THEME_PURE_BLACK
+    }
+
+    private const val FONT_SYSTEM: String = "system"
+    private const val FONT_BUNDLED: String = "bundled"
+}

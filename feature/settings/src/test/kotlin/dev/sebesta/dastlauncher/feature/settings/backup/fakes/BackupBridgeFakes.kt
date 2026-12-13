@@ -1,0 +1,354 @@
+package dev.sebesta.dastlauncher.feature.settings.backup.fakes
+
+import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
+import dev.sebesta.dastlauncher.core.datastore.InstallState
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.library.FolderMember
+import dev.sebesta.dastlauncher.data.library.HiddenApp
+import dev.sebesta.dastlauncher.data.library.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.LaunchHistory
+import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
+import dev.sebesta.dastlauncher.data.library.LibraryStore
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ProfileKind
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.backup.BackupUndoCopyStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetCommit
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.update
+import java.io.IOException
+
+/** An in-memory [LibraryStore] with the room store's answers for the writes the bridges make. */
+internal class InMemoryBackupLibraryStore(
+    favourites: List<FavouriteItem> = emptyList(),
+    folders: List<Folder> = emptyList(),
+    labels: List<CustomLabel> = emptyList(),
+    hidden: List<HiddenApp> = emptyList(),
+) : LibraryStore {
+    val favouritesState = MutableStateFlow(favourites)
+    val foldersState = MutableStateFlow(folders)
+    val labelsState = MutableStateFlow(labels)
+    val hiddenState = MutableStateFlow(hidden)
+
+    /** The next [addFavourite] answers false once, like a store refusing a write mid-restore. */
+    var failNextAddFavourite: Boolean = false
+
+    override val favourites: Flow<List<FavouriteItem>> = favouritesState
+    override val folders: Flow<List<Folder>> = foldersState
+    override val customLabels: Flow<List<CustomLabel>> = labelsState
+    override val hiddenApps: Flow<List<HiddenApp>> = hiddenState
+
+    override suspend fun addFavourite(target: LibraryTarget): Boolean {
+        if (failNextAddFavourite) {
+            failNextAddFavourite = false
+            return false
+        }
+        val item = target.toFavouriteItem() ?: return false
+        if (item in favouritesState.value) return false
+        favouritesState.update { it + item }
+        return true
+    }
+
+    override suspend fun removeFavourite(target: LibraryTarget): Boolean {
+        val item = target.toFavouriteItem() ?: return false
+        if (item !in favouritesState.value && !inAnyFolder(target)) return false
+        favouritesState.update { current -> current.filterNot { it == item } }
+        removeFromFolders(target)
+        return true
+    }
+
+    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean {
+        val current = favouritesState.value
+        if (fromIndex !in current.indices || toIndex !in current.indices) return false
+        favouritesState.update { list ->
+            val moved = list.toMutableList()
+            moved.add(toIndex, moved.removeAt(fromIndex))
+            moved
+        }
+        return true
+    }
+
+    override suspend fun createFolder(name: String, member: LibraryTarget): Long? {
+        val folderName = name.trim().takeIf { it.isNotEmpty() } ?: return null
+        val folderMember = member.toFolderMember() ?: return null
+        val id = nextFolderId()
+        foldersState.update { it + Folder(id, folderName, listOf(folderMember)) }
+        favouritesState.update { it + FavouriteItem.Folder(id) }
+        return id
+    }
+
+    override suspend fun renameFolder(folderId: Long, name: String): Boolean {
+        if (foldersState.value.none { it.id == folderId }) return false
+        foldersState.update { list -> list.map { if (it.id == folderId) it.copy(name = name) else it } }
+        return true
+    }
+
+    override suspend fun deleteFolder(folderId: Long): Boolean {
+        if (foldersState.value.none { it.id == folderId }) return false
+        foldersState.update { list -> list.filterNot { it.id == folderId } }
+        favouritesState.update { list -> list.filterNot { it == FavouriteItem.Folder(folderId) } }
+        return true
+    }
+
+    override suspend fun addFolderMember(folderId: Long, member: LibraryTarget): Boolean {
+        val folderMember = member.toFolderMember() ?: return false
+        val folder = foldersState.value.firstOrNull { it.id == folderId } ?: return false
+        if (folderMember in folder.members) return false
+        foldersState.update { list ->
+            list.map { if (it.id == folderId) it.copy(members = it.members + folderMember) else it }
+        }
+        return true
+    }
+
+    override suspend fun removeFolderMember(folderId: Long, member: LibraryTarget): Boolean {
+        val folderMember = member.toFolderMember() ?: return false
+        val folder = foldersState.value.firstOrNull { it.id == folderId } ?: return false
+        if (folderMember !in folder.members) return false
+        if (folder.members.size == 1) return deleteFolder(folderId)
+        foldersState.update { list ->
+            list.map { if (it.id == folderId) it.copy(members = it.members - folderMember) else it }
+        }
+        return true
+    }
+
+    override suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean {
+        val folderMember = member.toFolderMember() ?: return false
+        val folder = foldersState.value.firstOrNull { it.id == folderId } ?: return false
+        val fromIndex = folder.members.indexOf(folderMember)
+        if (fromIndex < 0 || toIndex !in folder.members.indices) return false
+        foldersState.update { list ->
+            list.map { current ->
+                if (current.id != folderId) {
+                    current
+                } else {
+                    val moved = current.members.toMutableList()
+                    moved.add(toIndex, moved.removeAt(fromIndex))
+                    current.copy(members = moved)
+                }
+            }
+        }
+        return true
+    }
+
+    override suspend fun rename(target: LibraryTarget, text: String): Boolean {
+        val stored = target.toFavouriteItem() ?: return false
+        if (target is LibraryTarget.Shortcut && !isPinned(target, stored)) return false
+        labelsState.update { list ->
+            val without = list.filterNot { it.target == target }
+            if (text.isBlank()) without else without + CustomLabel(target, text)
+        }
+        return true
+    }
+
+    override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean {
+        if (key.profile == ProfileKind.Private) return false
+        hiddenState.update { list ->
+            val without = list.filterNot { it.key == key }
+            if (level == HiddenLevel.Shown) without else without + HiddenApp(key, level)
+        }
+        return true
+    }
+
+    private fun nextFolderId(): Long = (foldersState.value.maxOfOrNull { it.id } ?: 0L) + 1
+
+    private fun inAnyFolder(target: LibraryTarget): Boolean {
+        val member = target.toFolderMember() ?: return false
+        return foldersState.value.any { member in it.members }
+    }
+
+    private fun isPinned(target: LibraryTarget, item: FavouriteItem): Boolean =
+        item in favouritesState.value || inAnyFolder(target)
+
+    private fun removeFromFolders(target: LibraryTarget) {
+        val member = target.toFolderMember() ?: return
+        for (folder in foldersState.value.toList()) {
+            if (member in folder.members) {
+                if (folder.members.size == 1) {
+                    foldersState.update { list -> list.filterNot { it.id == folder.id } }
+                    favouritesState.update { list -> list.filterNot { it == FavouriteItem.Folder(folder.id) } }
+                } else {
+                    foldersState.update { list ->
+                        list.map { if (it.id == folder.id) it.copy(members = it.members - member) else it }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun LibraryTarget.toFavouriteItem(): FavouriteItem? = when (this) {
+    is LibraryTarget.App -> FavouriteItem.App(key).takeIf { key.profile != ProfileKind.Private }
+    is LibraryTarget.Shortcut -> FavouriteItem.Shortcut(key).takeIf { key.profile != ProfileKind.Private }
+}
+
+private fun LibraryTarget.toFolderMember(): FolderMember? = when (this) {
+    is LibraryTarget.App -> FolderMember.App(key).takeIf { key.profile != ProfileKind.Private }
+    is LibraryTarget.Shortcut -> FolderMember.Shortcut(key).takeIf { key.profile != ProfileKind.Private }
+}
+
+/** Holds the widget placements in memory, the pending flag included. */
+internal class InMemoryWidgetPlacementStore(
+    placements: List<WidgetPlacement> = emptyList(),
+) : WidgetPlacementStore {
+    val placementsState = MutableStateFlow(placements)
+
+    override fun observeHomeInline(): Flow<WidgetPlacement?> =
+        placementsState.map { list -> list.firstOrNull { !it.isPendingConfig } }
+
+    override suspend fun list(): List<WidgetPlacement> = placementsState.value
+
+    override suspend fun get(uuid: String): WidgetPlacement? = placementsState.value.firstOrNull { it.uuid == uuid }
+
+    override suspend fun save(placement: WidgetPlacement) {
+        placementsState.update { list -> list.filterNot { it.uuid == placement.uuid } + placement }
+    }
+
+    override suspend fun commit(uuid: String): WidgetCommit? {
+        val placed = get(uuid)?.takeIf { it.isPendingConfig } ?: return null
+        val replaced = placementsState.value.filter {
+            it.surface == placed.surface && it.uuid != uuid &&
+                !it.isPendingConfig
+        }
+        placementsState.update { list ->
+            list.filterNot { candidate ->
+                candidate.uuid != uuid && candidate.surface == placed.surface &&
+                    !candidate.isPendingConfig
+            }
+                .map { if (it.uuid == uuid) it.copy(isPendingConfig = false) else it }
+        }
+        return WidgetCommit(placed.copy(isPendingConfig = false), replaced)
+    }
+
+    override suspend fun resize(uuid: String, heightDp: Int) {
+        placementsState.update { list -> list.map { if (it.uuid == uuid) it.copy(heightDp = heightDp) else it } }
+    }
+
+    override suspend fun delete(uuid: String) {
+        placementsState.update { list -> list.filterNot { it.uuid == uuid } }
+    }
+}
+
+/** Holds the launcher settings store's values in memory. */
+internal class FakeLauncherSettingsStore(
+    iconPacks: List<String> = emptyList(),
+    respectDoNotDisturb: Boolean = true,
+) : LauncherSettingsStore {
+    val iconPacksState = MutableStateFlow(iconPacks)
+    val themeState = MutableStateFlow(ThemeMode.System)
+    val respectState = MutableStateFlow(respectDoNotDisturb)
+
+    override val iconPacks: StateFlow<List<String>> = iconPacksState
+    override val respectDoNotDisturb: Flow<Boolean> = respectState
+    override val themeMode: Flow<ThemeMode> = themeState
+    override val iconShape: Flow<String?> = MutableStateFlow(null)
+    override val useSystemFont: Flow<Boolean> = MutableStateFlow(false)
+
+    override suspend fun setIconPacks(ordered: List<String>) {
+        iconPacksState.value = ordered.filter { it.isNotBlank() }.distinct()
+    }
+
+    override suspend fun setRespectDoNotDisturb(respect: Boolean) {
+        respectState.value = respect
+    }
+
+    override suspend fun setThemeMode(mode: ThemeMode) {
+        themeState.value = mode
+    }
+
+    override suspend fun setIconShape(key: String) = Unit
+
+    override suspend fun setUseSystemFont(value: Boolean) = Unit
+}
+
+/** Holds the search preferences in memory. */
+internal class FakeSearchPreferences(autoLaunch: Boolean = false) : SearchPreferences {
+    val autoLaunchState = MutableStateFlow(autoLaunch)
+
+    override val autoLaunch: StateFlow<Boolean> = autoLaunchState
+
+    override suspend fun setAutoLaunch(enabled: Boolean) {
+        autoLaunchState.value = enabled
+    }
+}
+
+/** Holds launch history entries in memory. */
+internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()) : LaunchHistory {
+    val entriesState = MutableStateFlow(entries)
+
+    override fun topApps(n: Int): Flow<List<LaunchHistoryEntry>> =
+        entriesState.map { list -> list.sortedByDescending { it.score }.take(n) }
+
+    override fun scoreOf(app: AppKey): Flow<Double> =
+        entriesState.map { list -> list.firstOrNull { it.key == app }?.score ?: 0.0 }
+
+    override suspend fun recordLaunch(app: AppKey): Boolean {
+        if (app.profile == ProfileKind.Private) return false
+        entriesState.update { list ->
+            val existing = list.firstOrNull { it.key == app }
+            val updated = LaunchHistoryEntry(app, (existing?.score ?: 0.0) + 1, System.currentTimeMillis())
+            list.filterNot { it.key == app } + updated
+        }
+        return true
+    }
+
+    override suspend fun forgetApp(app: AppKey) {
+        entriesState.update { list -> list.filterNot { it.key == app } }
+    }
+
+    override suspend fun forgetPackage(packageName: String, profile: ProfileKind) {
+        entriesState.update { list ->
+            list.filterNot { it.key.packageName == packageName && it.key.profile == profile }
+        }
+    }
+
+    override suspend fun pruneTo(present: List<AppKey>) {
+        entriesState.update { list -> list.filter { it.key in present } }
+    }
+
+    override suspend fun clear() {
+        entriesState.value = emptyList()
+    }
+}
+
+/** Answers the install-ID guard with the state a test names, counting the checks. */
+internal class FakeInstallIdGuard(var state: InstallState = InstallState.Unchanged) : InstallIdGuard {
+    var checks: Int = 0
+        private set
+
+    override fun check(): InstallState {
+        checks += 1
+        return state
+    }
+}
+
+/** Records the undo copy instead of writing it to a file. */
+internal class FakeUndoCopyStore : BackupUndoCopyStore {
+    var savedBytes: ByteArray? = null
+        private set
+
+    override suspend fun save(bytes: ByteArray) {
+        savedBytes = bytes
+    }
+}
+
+/** A settings repository whose gesture write fails the way a damaged store fails. */
+internal class FailingSettingsRepository(
+    private val delegate: FakeSettingsRepository,
+) : SettingsRepository by delegate {
+    override suspend fun setGestures(
+        bindings: dev.sebesta.dastlauncher.core.gestures.GestureBindings,
+    ): Unit = throw IOException("store refused")
+}

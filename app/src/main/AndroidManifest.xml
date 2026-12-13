@@ -4,6 +4,12 @@
     <!-- Pulling down the notification shade from a swipe on home (gestures spec section 6). -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
+    <!-- Uninstall from the app sheet fires Intent.ACTION_DELETE at the system UninstallerActivity
+         (data/apps LauncherAppsActivityStarter). Since API 28 that activity silently finishes without
+         this normal permission when targetSdk >= 28, so the dialog never appears. The user still
+         confirms in the system dialog; no runtime prompt. Audited by tools/check-merged-manifest.ps1. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
   <application
     android:name=".DastLauncherApplication"
     android:allowBackup="false"

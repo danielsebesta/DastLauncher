@@ -34,6 +34,7 @@ fun SettingsNavigationRow(
             null
         },
         supportingContent = summary?.let { { Text(text = it) } },
+        colors = calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
         Text(text = title)

@@ -29,6 +29,7 @@ fun SettingsValueRow(
         enabled = enabled,
         leadingContent = icon?.let { { Icon(painter = it, contentDescription = null) } },
         supportingContent = { Text(text = value) },
+        colors = calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
         Text(text = title)

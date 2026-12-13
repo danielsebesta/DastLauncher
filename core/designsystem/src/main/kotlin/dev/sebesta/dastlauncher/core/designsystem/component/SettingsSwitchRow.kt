@@ -34,6 +34,7 @@ fun SettingsSwitchRow(
         leadingContent = icon?.let { { Icon(painter = it, contentDescription = null) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         supportingContent = summary?.let { { Text(text = it) } },
+        colors = calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
         Text(text = title)

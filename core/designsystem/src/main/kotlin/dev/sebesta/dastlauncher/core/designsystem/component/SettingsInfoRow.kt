@@ -10,7 +10,11 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 /** A fact the user can read but not change or open, such as a version. It is one focus stop reading title and value. */
 @Composable
 fun SettingsInfoRow(title: String, value: String, modifier: Modifier = Modifier) {
-    ListItem(modifier = modifier, supportingContent = { Text(text = value) }) {
+    ListItem(
+        modifier = modifier,
+        supportingContent = { Text(text = value) },
+        colors = calmListItemColors(),
+    ) {
         Text(text = title)
     }
 }

@@ -49,6 +49,7 @@ fun SettingsSliderRow(
                 steps = (valueRange.last - valueRange.first) / step - 1,
             )
         },
+        colors = calmListItemColors(),
     ) {
         Text(text = title)
     }

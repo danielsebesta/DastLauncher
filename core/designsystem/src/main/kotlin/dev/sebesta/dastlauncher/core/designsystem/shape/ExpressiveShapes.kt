@@ -2,6 +2,7 @@
 
 package dev.sebesta.dastlauncher.core.designsystem.shape
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.toShape
@@ -9,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.unit.Dp
 import androidx.graphics.shapes.CornerRounding
 import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.rectangle
@@ -88,3 +90,9 @@ private fun rememberSystemIconShape(): Shape {
 /** The rail's letter bubble: a scalloped shape, one of the expressive moments. */
 @Composable
 fun letterBubbleShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
+
+/**
+ * A rounded-corner shape of [corner] radius, for a corner that moves continuously between token values (the home
+ * action button tightening while pressed). A corner that rests at one step uses `MaterialTheme.shapes` instead.
+ */
+fun roundedCornerShape(corner: Dp): Shape = RoundedCornerShape(corner)

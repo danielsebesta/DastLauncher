@@ -8,7 +8,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
@@ -30,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.home.R
@@ -61,7 +61,7 @@ internal fun HomeActionButton(
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
-                .clip(RoundedCornerShape(corner))
+                .clip(roundedCornerShape(corner))
                 .background(MaterialTheme.colorScheme.primaryContainer)
                 .combinedClickable(
                     interactionSource = interactions,

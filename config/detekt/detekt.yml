@@ -6,17 +6,69 @@ naming:
     ignoreAnnotated:
       - Composable
 
+complexity:
+  TooManyFunctions:
+    # The default test-folder excludes, plus this repo's testDebug source set (Robolectric tests for the debug
+    # variant), which the default `**/test/**` glob does not match.
+    excludes: ['**/test/**', '**/testDebug/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/androidHostTest/**', '**/jsTest/**', '**/webTest/**', '**/iosTest/**']
+
 style:
   ReturnCount:
     max: 3
     excludeGuardClauses: true
   MagicNumber:
+    # The default test-folder excludes, plus testDebug as above.
+    excludes: ['**/test/**', '**/testDebug/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/androidHostTest/**', '**/jsTest/**', '**/webTest/**', '**/iosTest/**', '**/*.kts']
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
   UnusedPrivateFunction:
     # Previews are private and only called by the tooling.
     ignoreAnnotated:
       - Preview
+  # Token discipline (F-20, WP-1): feature code reads colours, shapes and motion from the theme in
+  # core/designsystem, never from raw literals. Constructor calls are matched by their <init> signature.
+  # Color.Transparent and Color.Black mask/indicator values are property accesses, not calls, so they stay
+  # legal. Raw values stay legal where they belong: inside core/designsystem and in preview/test code.
+  ForbiddenMethodCall:
+    active: true
+    excludes:
+      - '**/core/designsystem/**'
+      - '**/preview/**'
+      - '**/test/**'
+      - '**/testDebug/**'
+      - '**/androidTest/**'
+    methods:
+      - reason: 'Raw colours belong in core/designsystem; use a MaterialTheme.colorScheme role (or an on-wallpaper role) in feature code.'
+        value: 'androidx.compose.ui.graphics.Color.<init>'
+      - reason: 'Raw colours belong in core/designsystem; use a MaterialTheme.colorScheme role (or an on-wallpaper role) in feature code.'
+        value: 'androidx.compose.ui.graphics.Color'
+      - reason: 'Raw corner radii belong in core/designsystem; use a MaterialTheme.shapes step, or the designsystem wrapper for a corner that animates between token values.'
+        value: 'androidx.compose.foundation.shape.RoundedCornerShape.<init>'
+      - reason: 'Raw corner radii belong in core/designsystem; use a MaterialTheme.shapes step, or the designsystem wrapper for a corner that animates between token values.'
+        value: 'androidx.compose.foundation.shape.RoundedCornerShape'
+      - reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
+        value: 'androidx.compose.animation.core.tween'
+      - reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
+        value: 'androidx.compose.animation.core.keyframes'
+  # ForbiddenMethodCall needs type resolution; this import ban is the always-on layer for the shape and
+  # duration factories. The Color import stays legal: Color.Transparent/Black mask and indicator values
+  # are property accesses, not raw colours (F-20 calls them acceptable), and their constructors are
+  # covered by ForbiddenMethodCall above.
+  ForbiddenImport:
+    active: true
+    excludes:
+      - '**/core/designsystem/**'
+      - '**/preview/**'
+      - '**/test/**'
+      - '**/testDebug/**'
+      - '**/androidTest/**'
+    forbiddenImports:
+      - value: 'androidx.compose.foundation.shape.RoundedCornerShape'
+        reason: 'Raw corner radii belong in core/designsystem; use a MaterialTheme.shapes step, or the designsystem wrapper for a corner that animates between token values.'
+      - value: 'androidx.compose.animation.core.tween'
+        reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
+      - value: 'androidx.compose.animation.core.keyframes'
+        reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
 
 # Compose rules (io.nlopez.compose.rules:detekt) are off until enabled here. Opt-in rules stay off unless noted.
 Compose:

@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home
 
-import dev.sebesta.dastlauncher.core.inbox.AppSheet
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -10,6 +9,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts

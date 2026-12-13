@@ -8,8 +8,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
-import dev.sebesta.dastlauncher.core.inbox.NotificationSettings
-import dev.sebesta.dastlauncher.core.inbox.NotificationStore
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationSettings
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob

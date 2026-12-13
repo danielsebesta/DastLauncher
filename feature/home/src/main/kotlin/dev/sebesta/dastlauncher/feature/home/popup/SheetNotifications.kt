@@ -1,8 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
-import dev.sebesta.dastlauncher.core.inbox.ProgressReport
-import dev.sebesta.dastlauncher.core.inbox.SheetEntry
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
+import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import kotlinx.coroutines.flow.Flow

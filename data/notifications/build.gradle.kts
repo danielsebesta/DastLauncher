@@ -10,7 +10,6 @@ android {
 }
 
 dependencies {
-    api(project(":core:inbox"))
     api(libs.kotlinx.coroutines.core)
 
     implementation(project(":core:common"))

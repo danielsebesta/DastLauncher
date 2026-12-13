@@ -8,8 +8,8 @@ import android.os.Process
 import android.os.UserHandle
 import android.service.notification.StatusBarNotification
 import androidx.test.core.app.ApplicationProvider
-import dev.sebesta.dastlauncher.core.inbox.NotificationImportance
-import dev.sebesta.dastlauncher.core.inbox.ProfileKind
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
+import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

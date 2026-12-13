@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.data.notifications
 
-import dev.sebesta.dastlauncher.core.inbox.AppSheet
+import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import kotlinx.coroutines.flow.Flow
 
 /**

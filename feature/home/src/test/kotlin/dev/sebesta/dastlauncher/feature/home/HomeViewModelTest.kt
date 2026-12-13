@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home
 
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
-import dev.sebesta.dastlauncher.core.inbox.AppSheet
 import dev.sebesta.dastlauncher.core.media.MediaTrackIdentity
 import dev.sebesta.dastlauncher.core.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -24,6 +23,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts

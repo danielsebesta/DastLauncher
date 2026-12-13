@@ -1,13 +1,13 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
-import dev.sebesta.dastlauncher.core.inbox.AppSheet
-import dev.sebesta.dastlauncher.core.inbox.HomePreview
-import dev.sebesta.dastlauncher.core.inbox.IncomingNotification
-import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
-import dev.sebesta.dastlauncher.core.inbox.NotificationSettings
-import dev.sebesta.dastlauncher.core.inbox.NotificationStore
-import dev.sebesta.dastlauncher.core.inbox.ProfileRef
+import dev.sebesta.dastlauncher.data.notifications.inbox.HomePreview
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationSettings
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationStore
+import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow

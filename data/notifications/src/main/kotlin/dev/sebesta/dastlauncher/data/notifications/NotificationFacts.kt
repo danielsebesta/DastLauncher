@@ -2,8 +2,8 @@ package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.NotificationManager
 import android.service.notification.NotificationListenerService
-import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
-import dev.sebesta.dastlauncher.core.inbox.NotificationImportance
+import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
+import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationImportance
 
 /** Ranking importance as the inbox compares it, defaulting to the system's own default when it is unknown. */
 internal fun notificationImportanceOf(importance: Int?): NotificationImportance = when (importance) {

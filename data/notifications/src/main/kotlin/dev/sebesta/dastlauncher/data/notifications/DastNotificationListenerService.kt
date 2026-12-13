@@ -38,7 +38,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.AndroidEntryPoint
-import dev.sebesta.dastlauncher.core.inbox.InterruptionFilter
+import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException

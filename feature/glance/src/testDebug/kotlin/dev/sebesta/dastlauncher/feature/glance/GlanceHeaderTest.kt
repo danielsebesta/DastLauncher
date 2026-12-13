@@ -139,6 +139,38 @@ internal class GlanceHeaderTest {
     }
 
     @Test
+    fun aShownMediaCardOffersToHideItFromTheHeader() {
+        show(GlancePreviewData.mediaShown)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_hide_media))
+            .assertIsDisplayed()
+            .performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
+    }
+
+    @Test
+    fun aHiddenMediaCardOffersToShowItFromTheHeader() {
+        show(GlancePreviewData.mediaHidden)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_show_media))
+            .assertIsDisplayed()
+            .performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
+    }
+
+    @Test
+    fun withoutMediaThereIsNoToggle() {
+        show(GlancePreviewData.idle)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_hide_media))
+            .assertDoesNotExist()
+        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_show_media))
+            .assertDoesNotExist()
+    }
+
+    @Test
     fun anEmptySlotDrawsNothing() {
         show(GlancePreviewData.idle)
 

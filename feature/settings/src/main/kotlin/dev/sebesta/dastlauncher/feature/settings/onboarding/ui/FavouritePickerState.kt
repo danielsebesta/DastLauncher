@@ -7,6 +7,9 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
  * The favourites picker's rows and the user's ticks (onboarding spec rule 7: "Pick favourites", a multi-select app
  * list, then home).
  *
+ * @property suggestions the first run's suggestions as their own section above the lettered list, in the order
+ *   they were suggested. They start ticked and stay in the section while ticked or unticked, so no row moves
+ *   under the finger; the same apps also appear in their lettered sections below, with the same tick.
  * @property sections every app that can be picked, grouped in the app index's lettered sections (the index sorts
  *   with the system collation, Czech digraphs included) and narrowed by [query]. The order never changes while
  *   the user ticks, so rows do not move under the finger.
@@ -17,6 +20,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
  */
 @Immutable
 internal data class FavouritePickerState(
+    val suggestions: List<FavouritePickerRow> = emptyList(),
     val sections: List<FavouritePickerSection> = emptyList(),
     val query: String = "",
     val selectedCount: Int = 0,
@@ -24,7 +28,7 @@ internal data class FavouritePickerState(
     val isDone: Boolean = false,
     val isCancelled: Boolean = false,
 ) {
-    /** Every visible row, in display order. */
+    /** Every row of the lettered all-apps list, in display order. */
     val rows: List<FavouritePickerRow> get() = sections.flatMap { it.rows }
 }
 

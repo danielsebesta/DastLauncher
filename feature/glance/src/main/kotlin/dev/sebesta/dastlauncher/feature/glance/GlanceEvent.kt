@@ -11,6 +11,9 @@ sealed interface GlanceEvent {
     /** Opens whatever the adaptive slot shows: the next event, the alarm, or Settings > Battery. */
     data object SlotTapped : GlanceEvent
 
+    /** Hides the media card when it shows, or shows it again when the user hid it from the header. */
+    data object MediaVisibilityToggled : GlanceEvent
+
     /**
      * The system dialog that tapping the calendar prompt opened has closed. Granting it shows the next event;
      * denying it hides the prompt.

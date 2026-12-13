@@ -6,6 +6,8 @@
   <string name="glance_action_open_battery">Open battery settings</string>
   <string name="glance_action_open_event">Open the event</string>
   <string name="glance_action_allow_calendar">Allow calendar access</string>
+  <string name="glance_action_hide_media">Hide media controls</string>
+  <string name="glance_action_show_media">Show media controls</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>
   <string name="glance_slot_charging">Charging · %1$d%%</string>

@@ -6,6 +6,8 @@
   <string name="glance_action_open_battery">Otevřít nastavení baterie</string>
   <string name="glance_action_open_event">Otevřít událost</string>
   <string name="glance_action_allow_calendar">Povolit přístup ke kalendáři</string>
+  <string name="glance_action_hide_media">Skrýt ovládání médií</string>
+  <string name="glance_action_show_media">Zobrazit ovládání médií</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
   <string name="glance_slot_charging">Nabíjí se · %1$d%%</string>

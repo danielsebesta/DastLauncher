@@ -18,11 +18,20 @@ class SharedPreferencesOnboardingPreferences @Inject constructor(
 ) : OnboardingPreferences {
     private val preferences = context.getSharedPreferences(ONBOARDING_PREFERENCES, Context.MODE_PRIVATE)
     private val finished = MutableStateFlow(preferences.getBoolean(KEY_FINISHED, false))
+    private val dismissedCards =
+        MutableStateFlow(SetupCard.entries.filter { preferences.getBoolean(it.preferenceKey, false) }.toSet())
 
     override val isFinished: Flow<Boolean> = finished.asStateFlow()
+
+    override val dismissedSetupCards: Flow<Set<SetupCard>> = dismissedCards.asStateFlow()
 
     override fun markFinished() {
         preferences.edit { putBoolean(KEY_FINISHED, true) }
         finished.value = true
+    }
+
+    override fun dismissSetupCard(card: SetupCard) {
+        preferences.edit { putBoolean(card.preferenceKey, true) }
+        dismissedCards.value = dismissedCards.value + card
     }
 }

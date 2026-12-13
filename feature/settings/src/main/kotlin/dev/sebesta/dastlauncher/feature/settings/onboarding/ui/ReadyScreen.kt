@@ -52,6 +52,15 @@ internal fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier 
                 text = stringResource(R.string.onboarding_ready_message),
                 style = MaterialTheme.typography.bodyLarge,
             )
+            Text(
+                text = stringResource(R.string.onboarding_ready_pressing_home),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = stringResource(R.string.onboarding_ready_later),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Spacer(Modifier.height(Spacing.Small))
             Button(
                 onClick = { onEvent(OnboardingEvent.PickFavouritesRequested) },

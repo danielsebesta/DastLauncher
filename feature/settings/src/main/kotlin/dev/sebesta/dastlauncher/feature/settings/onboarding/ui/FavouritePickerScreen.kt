@@ -38,9 +38,9 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 
 /**
- * The first run's favourites picker (onboarding spec rule 7): one tickable row per app the phone has, in lettered
- * sections, a running count, the search field at the bottom above one Done button. The suggested rows start
- * ticked; the user can untick them.
+ * The first run's favourites picker (onboarding spec rule 7): a search field, then the suggestions as their own
+ * ticked section, then one tickable row per app the phone has in lettered sections, a running count and one Done
+ * button. The suggested rows start ticked; the user can untick them where they stand.
  *
  * A row is one toggleable target: the whole row ticks, TalkBack reads it as a checkbox with its state, and the row
  * keeps its place in the list while it is ticked.
@@ -75,7 +75,6 @@ internal fun FavouritePickerScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            PickerList(state, onEvent, Modifier.weight(1f))
             OutlinedTextField(
                 value = state.query,
                 onValueChange = { onEvent(FavouritePickerEvent.QueryChanged(it)) },
@@ -83,6 +82,7 @@ internal fun FavouritePickerScreen(
                 placeholder = { Text(stringResource(R.string.onboarding_picker_search)) },
                 singleLine = true,
             )
+            PickerList(state, onEvent, Modifier.weight(1f))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.End),
@@ -114,25 +114,31 @@ private fun PickerList(
     when {
         state.isLoading -> CenteredMessage(stringResource(R.string.onboarding_picker_loading), modifier)
 
-        state.rows.isEmpty() -> EmptyState(
+        state.rows.isEmpty() && state.suggestions.isEmpty() -> EmptyState(
             title = stringResource(R.string.onboarding_picker_no_match),
             modifier = modifier,
             backdrop = Backdrop.Surface,
         )
 
         else -> LazyColumn(modifier = modifier.fillMaxWidth()) {
+            if (state.suggestions.isNotEmpty()) {
+                item(key = "section-suggestions") {
+                    SectionHeading(stringResource(R.string.onboarding_picker_suggestions))
+                }
+                items(
+                    state.suggestions,
+                    key = { row -> "suggestion-${rowKey(row)}" },
+                ) { row ->
+                    PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
+                }
+            }
             state.sections.forEach { section ->
                 item(key = "section-${section.label}") {
-                    Text(
-                        text = section.label,
-                        modifier = Modifier.semantics { heading() }.padding(vertical = Spacing.Small),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    SectionHeading(section.label)
                 }
                 items(
                     section.rows,
-                    key = { row -> "${row.id.packageName}/${row.id.activityName}/${row.id.profileSerial}" },
+                    key = { row -> "app-${rowKey(row)}" },
                 ) { row ->
                     PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
                 }
@@ -140,6 +146,19 @@ private fun PickerList(
         }
     }
 }
+
+@Composable
+private fun SectionHeading(label: String) {
+    Text(
+        text = label,
+        modifier = Modifier.semantics { heading() }.padding(vertical = Spacing.Small),
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+private fun rowKey(row: FavouritePickerRow): String =
+    "${row.id.packageName}/${row.id.activityName}/${row.id.profileSerial}"
 
 @Composable
 private fun CenteredMessage(text: String, modifier: Modifier = Modifier) {
@@ -177,6 +196,10 @@ private fun PickerRow(row: FavouritePickerRow, onToggle: () -> Unit) {
 }
 
 private val PreviewPickerState = FavouritePickerState(
+    suggestions = listOf(
+        FavouritePickerRow(previewId("messaging"), "Messages", isSelected = true),
+        FavouritePickerRow(previewId("dialer"), "Phone", isSelected = true),
+    ),
     sections = listOf(
         FavouritePickerSection(
             "C",

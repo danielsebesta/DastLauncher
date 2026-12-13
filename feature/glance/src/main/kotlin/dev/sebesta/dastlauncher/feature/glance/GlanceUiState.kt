@@ -12,6 +12,9 @@ import androidx.compose.runtime.Immutable
  *   moon glyph beside the slot, or on its own when no slot qualifies.
  * @property calendarPermissionToAsk true once, when the prompt was tapped and the screen should ask for
  *   `READ_CALENDAR`; only the screen can show the system dialog.
+ * @property mediaControlsAvailable true while a media session qualifies for the card, shown or hidden by the
+ *   user from the header; the header's media toggle shows only then.
+ * @property mediaControlsHidden true when the user hid the card from the header for the current track.
  */
 @Immutable
 data class GlanceUiState(
@@ -20,4 +23,6 @@ data class GlanceUiState(
     val slot: GlanceSlot? = null,
     val doNotDisturbOn: Boolean = false,
     val calendarPermissionToAsk: Boolean = false,
+    val mediaControlsAvailable: Boolean = false,
+    val mediaControlsHidden: Boolean = false,
 )

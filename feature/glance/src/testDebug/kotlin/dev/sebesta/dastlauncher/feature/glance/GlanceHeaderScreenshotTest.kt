@@ -83,6 +83,8 @@ internal class GlanceHeaderScreenshotTest(
         Alarm(GlancePreviewData.alarm),
         DoNotDisturb(GlancePreviewData.doNotDisturb),
         Charging(GlancePreviewData.charging),
+        MediaShown(GlancePreviewData.mediaShown),
+        MediaHidden(GlancePreviewData.mediaHidden),
     }
 
     companion object {

@@ -63,6 +63,22 @@ private fun GlanceHeaderWithCalendarPromptPreview() {
     }
 }
 
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderWithMediaShownPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.mediaShown, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
+@PreviewGlanceConditions
+@Composable
+private fun GlanceHeaderWithMediaHiddenPreview() {
+    GlancePreviewTheme {
+        GlanceHeader(state = GlancePreviewData.mediaHidden, onEvent = {}, modifier = Modifier.padding(Spacing.Large))
+    }
+}
+
 @Preview
 @Composable
 private fun GlanceHeaderOnABusyWallpaperPreview() {

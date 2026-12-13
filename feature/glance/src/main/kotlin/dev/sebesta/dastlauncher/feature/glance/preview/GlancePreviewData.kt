@@ -29,4 +29,10 @@ internal object GlancePreviewData {
     val lowBattery = idle.copy(slot = GlanceSlot.Battery(percent = 15, kind = GlanceSlot.Battery.Kind.Low))
 
     val batterySaver = idle.copy(slot = GlanceSlot.Battery(percent = 34, kind = GlanceSlot.Battery.Kind.Saver))
+
+    /** A media card shows, so the header offers to hide it. */
+    val mediaShown = idle.copy(mediaControlsAvailable = true, mediaControlsHidden = false)
+
+    /** The user hid the media card from the header, so the header offers to show it again. */
+    val mediaHidden = idle.copy(mediaControlsAvailable = true, mediaControlsHidden = true)
 }

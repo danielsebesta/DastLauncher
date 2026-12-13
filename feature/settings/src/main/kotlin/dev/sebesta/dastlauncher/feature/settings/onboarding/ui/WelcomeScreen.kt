@@ -59,6 +59,16 @@ internal fun WelcomeScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            // Before the role is asked for: what switching home apps does, and how to switch back.
+            Text(
+                text = stringResource(R.string.onboarding_welcome_what_happens),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Text(
+                text = stringResource(R.string.onboarding_welcome_switch_back),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Spacer(Modifier.height(Spacing.Small))
             // Rule 4: the dialog came back without the role, so the screen says where to find it later.
             if (state.roleWasDeclined) {

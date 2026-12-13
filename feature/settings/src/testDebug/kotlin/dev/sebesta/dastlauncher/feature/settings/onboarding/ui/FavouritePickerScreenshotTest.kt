@@ -77,6 +77,7 @@ internal class FavouritePickerScreenshotTest(
         SearchNarrowed(
             suggested().copy(
                 query = "ar",
+                suggestions = emptyList(),
                 sections = suggested().sections.mapNotNull { section ->
                     val rows = section.rows.filter { it.label.contains("ar") }
                     if (rows.isEmpty()) null else section.copy(rows = rows)
@@ -84,7 +85,7 @@ internal class FavouritePickerScreenshotTest(
             ),
             "Search",
         ),
-        NoMatch(suggested().copy(query = "zz", sections = emptyList()), "NoMatch"),
+        NoMatch(suggested().copy(query = "zz", suggestions = emptyList(), sections = emptyList()), "NoMatch"),
     }
 
     companion object {
@@ -104,6 +105,10 @@ internal class FavouritePickerScreenshotTest(
         }
 
         private fun suggested() = FavouritePickerState(
+            suggestions = listOf(
+                row("messaging", "Messages", isSelected = true),
+                row("dialer", "Phone", isSelected = true),
+            ),
             sections = listOf(
                 FavouritePickerSection("C", listOf(row("camera", "Camera", isSelected = false))),
                 FavouritePickerSection(

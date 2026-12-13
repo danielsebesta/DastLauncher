@@ -11,6 +11,7 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":data:media"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.extended)

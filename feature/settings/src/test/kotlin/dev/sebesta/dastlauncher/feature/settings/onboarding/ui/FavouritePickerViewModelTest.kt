@@ -39,6 +39,41 @@ class FavouritePickerViewModelTest {
     }
 
     @Test
+    fun theSuggestionsLeadThePickerTicked() = runTest {
+        val state = picker().uiState.value
+
+        assertEquals(listOf("Phone", "Messages"), state.suggestions.map { it.label })
+        assertTrue(state.suggestions.all { it.isSelected })
+        // The lettered all-apps list below still holds every app, suggestions included.
+        assertEquals(listOf("Maps", "Messages", "Phone"), state.rows.map { it.label }.sorted())
+    }
+
+    @Test
+    fun untickingASuggestionLeavesItInPlace() = runTest {
+        val viewModel = picker()
+
+        viewModel.onEvent(FavouritePickerEvent.Toggled(phone.id))
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(listOf("Phone", "Messages"), state.suggestions.map { it.label })
+        assertFalse(state.suggestions.first().isSelected)
+        assertEquals(1, state.selectedCount)
+    }
+
+    @Test
+    fun searchingHidesTheSuggestionsSection() = runTest {
+        val viewModel = picker()
+
+        viewModel.onEvent(FavouritePickerEvent.QueryChanged("map"))
+        advanceUntilIdle()
+
+        val state = viewModel.uiState.value
+        assertEquals(emptyList<FavouritePickerRow>(), state.suggestions)
+        assertEquals(listOf("Maps"), state.rows.map { it.label })
+    }
+
+    @Test
     fun doesNotPreselectAnAppThePhoneDoesNotHave() = runTest {
         index.current.value = readyIndex(maps)
 

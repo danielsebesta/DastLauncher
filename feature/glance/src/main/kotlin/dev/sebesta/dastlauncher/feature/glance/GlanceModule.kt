@@ -36,6 +36,10 @@ internal interface GlanceModule {
     @Binds
     fun nextCalendar(source: PlatformNextCalendarSource): NextCalendarSource
 
+    @Binds
+    @Singleton
+    fun mediaVisibility(visibility: RepositoryGlanceMediaVisibility): GlanceMediaVisibility
+
     companion object {
         /** The header's settings until the settings screen can change them: the spec defaults. */
         @Provides

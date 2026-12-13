@@ -17,8 +17,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * The favourites picker as the user meets it: a ticked suggestion, ticking another app, narrowing the list from
- * the search field at the bottom and finishing with Done.
+ * The favourites picker as the user meets it: the ticked suggestions section above the lettered list, ticking
+ * another app, narrowing the list from the search field and finishing with Done.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -77,6 +77,28 @@ internal class FavouritePickerScreenTest {
         composeRule.onNodeWithText("Search apps").performTextInput("map")
 
         assertEquals(listOf<FavouritePickerEvent>(FavouritePickerEvent.QueryChanged("map")), events)
+    }
+
+    @Test
+    fun theSuggestionsSectionLeadsTickedAndTicksInPlace() {
+        val withSuggestions = state.copy(
+            suggestions = listOf(FavouritePickerRow(phoneId, "Phone", isSelected = true)),
+            sections = listOf(
+                FavouritePickerSection(
+                    "M",
+                    listOf(FavouritePickerRow(mapsId, "Maps", isSelected = false)),
+                ),
+            ),
+        )
+        composeRule.setContent {
+            DastLauncherTheme { FavouritePickerScreen(state = withSuggestions, onEvent = { events.add(it) }) }
+        }
+
+        composeRule.onNodeWithText("Suggested").assertExists()
+        composeRule.onNodeWithText("Phone").assertIsOn()
+        composeRule.onNodeWithText("Phone").performClick()
+
+        assertEquals(listOf<FavouritePickerEvent>(FavouritePickerEvent.Toggled(phoneId)), events)
     }
 
     @Test

@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,6 +60,33 @@ fun GlanceHeader(
             onClick = { onEvent(GlanceEvent.SlotTapped) },
         )
         if (state.slot == null && state.doNotDisturbOn) DoNotDisturbMoonRow()
+        if (state.mediaControlsAvailable) {
+            MediaVisibilityToggle(
+                hidden = state.mediaControlsHidden,
+                onClick = { onEvent(GlanceEvent.MediaVisibilityToggled) },
+            )
+        }
+    }
+}
+
+/**
+ * The header's media switch: hides the playing card without pausing it, and brings it back. It is there only
+ * while a session qualifies, shown or hidden by the user, and its label says which way it switches.
+ */
+@Composable
+private fun MediaVisibilityToggle(hidden: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val label =
+        stringResource(if (hidden) R.string.glance_action_show_media else R.string.glance_action_hide_media)
+    IconButton(
+        onClick = onClick,
+        modifier = modifier.padding(horizontal = Spacing.Small).size(Sizes.MinTouchTarget),
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.MusicNote,
+            contentDescription = label,
+            tint = DastTheme.onWallpaperColors.onWallpaperVariant,
+            modifier = Modifier.size(Sizes.RowIcon),
+        )
     }
 }
 

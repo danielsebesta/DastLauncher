@@ -27,7 +27,8 @@ private val StopSharingAfterLastSubscriber = 5.seconds
  * right, and one write to the favourites store when they are done.
  *
  * The tick order is the order home shows, so ticking "Maps" before "Phone" puts Maps above Phone. The list itself
- * never reorders, so a tick never moves the row out from under the finger.
+ * never reorders, so a tick never moves the row out from under the finger. The suggestions lead as their own
+ * section above the lettered all-apps list and start ticked; unticking one leaves it in place, unticked.
  */
 @HiltViewModel
 internal class FavouritePickerViewModel @Inject internal constructor(
@@ -37,6 +38,7 @@ internal class FavouritePickerViewModel @Inject internal constructor(
 ) : ViewModel() {
     private val query = MutableStateFlow("")
     private val ticks = MutableStateFlow<List<AppEntryId>>(emptyList())
+    private val suggestions = MutableStateFlow<List<AppEntryId>>(emptyList())
     private val leaving = MutableStateFlow(Leaving())
     private var suggested = false
 
@@ -45,7 +47,10 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         query,
         ticks,
         leaving,
-    ) { index, query, ticks, leaving -> stateOf(index, query, ticks, leaving) }
+        suggestions,
+    ) { index, query, ticks, leaving, suggestions ->
+        stateOf(index, query, ticks, leaving, suggestions)
+    }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -59,7 +64,9 @@ internal class FavouritePickerViewModel @Inject internal constructor(
             val index = appIndex.index.first { it.status == AppIndexStatus.Ready }
             if (!suggested) {
                 suggested = true
-                ticks.value = FavouriteSuggestions.of(index.pickableApps(), defaultAppPackages.packages())
+                val picked = FavouriteSuggestions.of(index.pickableApps(), defaultAppPackages.packages())
+                suggestions.value = picked
+                ticks.value = picked
             }
         }
     }
@@ -92,10 +99,21 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         query: String,
         ticks: List<AppEntryId>,
         leaving: Leaving,
+        suggestedIds: List<AppEntryId>,
     ): FavouritePickerState {
         val picked = ticks.toSet()
         val needle = query.trim()
+        val byId = index.pickableApps().associateBy { it.id }
         return FavouritePickerState(
+            // The suggestions section leads the list and is not narrowed by the search: it is the short way
+            // in, and the lettered list below is where a search looks.
+            suggestions = if (needle.isEmpty()) {
+                suggestedIds.mapNotNull { id ->
+                    byId[id]?.let { entry -> FavouritePickerRow(entry.id, entry.label, entry.id in picked) }
+                }
+            } else {
+                emptyList()
+            },
             sections = index.sections.mapNotNull { section ->
                 val rows = section.entries
                     .filter { !it.isSuspended && !it.isArchived }

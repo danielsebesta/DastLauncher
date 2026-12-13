@@ -24,8 +24,13 @@ class GlanceViewModel @Inject internal constructor(
     private val launcher: GlanceLauncher,
     private val calendarAccess: CalendarAccess,
     private val doNotDisturb: DoNotDisturbSource,
+    private val mediaVisibility: GlanceMediaVisibility,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
+
+    @Volatile private var mediaCardShown = false
+
+    @Volatile private var mediaHiddenByHeader = false
 
     private val mutableState = MutableStateFlow(read())
 
@@ -41,6 +46,14 @@ class GlanceViewModel @Inject internal constructor(
                 mutableState.value = read()
             }
         }
+        viewModelScope.launch {
+            mediaVisibility.isCardShown.collect { shown ->
+                mediaCardShown = shown
+                // A card that shows again (a new track after a hide) is shown, whatever hid it before.
+                if (shown) mediaHiddenByHeader = false
+                mutableState.value = read()
+            }
+        }
     }
 
     fun onEvent(event: GlanceEvent) {
@@ -51,6 +64,8 @@ class GlanceViewModel @Inject internal constructor(
 
             GlanceEvent.SlotTapped -> openSlot()
 
+            GlanceEvent.MediaVisibilityToggled -> toggleMediaCard()
+
             is GlanceEvent.CalendarPermissionAnswered -> answerCalendarPermission(event.granted)
 
             GlanceEvent.Resumed -> {
@@ -58,6 +73,19 @@ class GlanceViewModel @Inject internal constructor(
                 mutableState.value = read()
             }
         }
+    }
+
+    private fun toggleMediaCard() {
+        if (mediaHiddenByHeader && !mediaCardShown) {
+            mediaVisibility.showCard()
+            mediaHiddenByHeader = false
+        } else if (mediaCardShown) {
+            mediaVisibility.hideCard()
+            mediaHiddenByHeader = true
+        } else {
+            return
+        }
+        mutableState.value = read()
     }
 
     private fun openSlot() {
@@ -82,6 +110,8 @@ class GlanceViewModel @Inject internal constructor(
             date = clock.dateText(now),
             slot = slots.slotAt(now),
             doNotDisturbOn = doNotDisturbOn,
+            mediaControlsAvailable = mediaCardShown || mediaHiddenByHeader,
+            mediaControlsHidden = mediaHiddenByHeader && !mediaCardShown,
         )
     }
 }

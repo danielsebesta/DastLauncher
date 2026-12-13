@@ -34,6 +34,7 @@ internal class GlanceViewModelTest {
     private val launcher = FakeGlanceLauncher()
     private val calendarAccess = FakeCalendarAccess()
     private val doNotDisturb = FakeDoNotDisturbSource()
+    private val mediaVisibility = FakeGlanceMediaVisibility()
     private val zoneAtStart: TimeZone = TimeZone.getDefault()
 
     @After
@@ -41,7 +42,7 @@ internal class GlanceViewModelTest {
         TimeZone.setDefault(zoneAtStart)
     }
 
-    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb)
+    private fun viewModel() = GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb, mediaVisibility)
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
@@ -159,6 +160,61 @@ internal class GlanceViewModelTest {
         doNotDisturb.setOn(false)
 
         assertFalse(viewModel.uiState.value.doNotDisturbOn)
+    }
+
+    @Test
+    fun aShownMediaCardOffersTheToggleShown() {
+        mediaVisibility.setShown(true)
+
+        val state = viewModel().uiState.value
+
+        assertTrue(state.mediaControlsAvailable)
+        assertFalse(state.mediaControlsHidden)
+    }
+
+    @Test
+    fun togglingHidesThenShowsTheMediaCard() {
+        mediaVisibility.setShown(true)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.MediaVisibilityToggled)
+        mediaVisibility.setShown(false)
+
+        var state = viewModel.uiState.value
+        assertEquals(listOf("hide"), mediaVisibility.calls)
+        assertTrue(state.mediaControlsAvailable)
+        assertTrue(state.mediaControlsHidden)
+
+        viewModel.onEvent(GlanceEvent.MediaVisibilityToggled)
+
+        state = viewModel.uiState.value
+        assertEquals(listOf("hide", "show"), mediaVisibility.calls)
+        assertFalse(state.mediaControlsHidden)
+    }
+
+    @Test
+    fun aMediaCardThatShowsAgainClearsTheHiddenState() {
+        mediaVisibility.setShown(true)
+        val viewModel = viewModel()
+        viewModel.onEvent(GlanceEvent.MediaVisibilityToggled)
+        mediaVisibility.setShown(false)
+
+        // The next track brings the card back on its own (the data layer's hide rule).
+        mediaVisibility.setShown(true)
+
+        val state = viewModel().uiState.value
+        assertTrue(state.mediaControlsAvailable)
+        assertFalse(state.mediaControlsHidden)
+    }
+
+    @Test
+    fun togglingWithNoMediaAsksForNothing() {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(GlanceEvent.MediaVisibilityToggled)
+
+        assertEquals(emptyList<String>(), mediaVisibility.calls)
+        assertFalse(viewModel.uiState.value.mediaControlsAvailable)
     }
 
     @Test

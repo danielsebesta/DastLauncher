@@ -3,6 +3,27 @@ package dev.sebesta.dastlauncher.feature.glance
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
+/** The media card's visibility as the test sets it; [calls] records each hide and show. */
+internal class FakeGlanceMediaVisibility(shown: Boolean = false) : GlanceMediaVisibility {
+    private val shownState = MutableStateFlow(shown)
+
+    override val isCardShown: Flow<Boolean> = shownState
+
+    val calls = mutableListOf<String>()
+
+    fun setShown(shown: Boolean) {
+        shownState.value = shown
+    }
+
+    override fun hideCard() {
+        calls += "hide"
+    }
+
+    override fun showCard() {
+        calls += "show"
+    }
+}
+
 /** Do Not Disturb as the test sets it; [on] starts the flow at the given state. */
 internal class FakeDoNotDisturbSource(on: Boolean = false) : DoNotDisturbSource {
     private val state = MutableStateFlow(on)

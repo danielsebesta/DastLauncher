@@ -15,6 +15,9 @@ sealed interface MediaCardEvent {
     /** Local hide without pausing playback (spec 2.6 rule 28). */
     data object Hide : MediaCardEvent
 
+    /** Brings a card hidden with [Hide] back without starting or stopping playback. */
+    data object Show : MediaCardEvent
+
     /** Step to the next active session when [MediaCardState.sessionSwitcherLabel] is shown. */
     data object StepSession : MediaCardEvent
 }

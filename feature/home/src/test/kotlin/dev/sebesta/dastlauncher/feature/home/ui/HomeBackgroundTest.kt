@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.graphics.drawable.ColorDrawable
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -20,9 +21,14 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import kotlin.math.abs
 
 // The strip along the edge away from the thumb holds no row, no rail and no button below the header.
 private const val EMPTY_EDGE_PX = 6
+private const val EXPECTED_DIM_ALPHA = 0.25f
+private const val DIM_ALPHA_TOLERANCE = 0.02f
+private const val DIM_CAPTURE_ATTEMPTS = 20
+private const val DIM_CAPTURE_RETRY_DELAY_MS = 100L
 
 /** Home is drawn over the wallpaper, so nothing at its root may paint an opaque background. */
 @RunWith(RobolectricTestRunner::class)
@@ -73,6 +79,40 @@ class HomeBackgroundTest {
         assertWallpaperShowsAlongTheEmptyEdge(ThumbSide.Left)
     }
 
+    /**
+     * Captures the edge pixel until the sampled alpha is the single 25 % dim, or fails with the last alpha seen.
+     *
+     * Polling is legitimate here only because production drawing the dim once is proven independently of this
+     * capture path: the Roborazzi goldens at the same default 25 % dim (captured through a different path) show a
+     * single dim, and WallpaperDim draws it once in `drawBehind`. What varies per capture is the copy itself:
+     * under Robolectric, `captureToImage` forces no redraw and `PixelCopy` may hand back the window surface before
+     * the native render thread has swapped the dim frame in, while `waitForIdle` only promises Compose idle. A
+     * stale copy samples alpha 0.0; a persistent 0.0, or a persistent double composited 0.44, still fails after
+     * [DIM_CAPTURE_ATTEMPTS] attempts, so the assertion keeps its strength and tolerance. Each retry waits a
+     * little real time, because a burst of captures alone can finish before a loaded render thread has swapped
+     * the new frame in (10 back-to-back captures took 0.3 s). Forcing a redraw instead would be wrong here:
+     * Robolectric does not clear its emulated surface between draws, so each forced frame stacks another 25 %
+     * dim onto the sampled pixel (alpha climbing toward 1.0) — the same stacking behind the 0.44 seen with the
+     * rail composed.
+     */
+    private fun captureTheDimEdge(): Color {
+        var lastEdge = Color.Transparent
+        for (attempt in 1..DIM_CAPTURE_ATTEMPTS) {
+            compose.waitForIdle()
+            val pixels = compose.onRoot().captureToImage().toPixelMap()
+            lastEdge = pixels[1, pixels.height / 2]
+            if (abs(lastEdge.alpha - EXPECTED_DIM_ALPHA) <= DIM_ALPHA_TOLERANCE) return lastEdge
+            if (attempt < DIM_CAPTURE_ATTEMPTS) Thread.sleep(DIM_CAPTURE_RETRY_DELAY_MS)
+        }
+        assertEquals(
+            "wallpaper dim alpha after $DIM_CAPTURE_ATTEMPTS capture attempts",
+            EXPECTED_DIM_ALPHA,
+            lastEdge.alpha,
+            DIM_ALPHA_TOLERANCE,
+        )
+        return lastEdge
+    }
+
     @Test
     fun `the home dim lays a translucent black over the wallpaper`() {
         // The rail is hidden in this scene: with it composed, Robolectric's captureToImage composites the
@@ -82,12 +122,10 @@ class HomeBackgroundTest {
         compose.setContent {
             DastLauncherTheme { HomeScreen(readyState(ThumbSide.Right, dimPercent = 25, showRail = false), {}) }
         }
-        compose.waitForIdle()
 
-        val pixels = compose.onRoot().captureToImage().toPixelMap()
-        val edge = pixels[1, pixels.height / 2]
+        val edge = captureTheDimEdge()
 
-        assertEquals(0.25f, edge.alpha, 0.02f)
+        assertEquals(EXPECTED_DIM_ALPHA, edge.alpha, DIM_ALPHA_TOLERANCE)
         assertEquals(0f, edge.red, 0.01f)
     }
 

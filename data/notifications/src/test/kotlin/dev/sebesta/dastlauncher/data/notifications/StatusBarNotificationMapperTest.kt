@@ -169,13 +169,61 @@ class StatusBarNotificationMapperTest {
     }
 
     @Test
-    fun `an action that takes a typed reply is left out`() {
-        val reply = Notification.Action.Builder(0, "Reply", pendingIntent(13))
-            .addRemoteInput(RemoteInput.Builder("reply").setLabel("Reply").build())
+    fun `an action that takes a typed reply is captured apart from the standard actions`() {
+        val intent = pendingIntent(13)
+        val reply = Notification.Action.Builder(0, "Reply", intent)
+            .addRemoteInput(
+                RemoteInput.Builder(SENTINEL_REPLY_KEY)
+                    .setLabel(SENTINEL_REPLY_LABEL)
+                    .setChoices(arrayOf<CharSequence>(SENTINEL_CHOICE))
+                    .setAllowFreeFormInput(true)
+                    .build(),
+            )
             .build()
         val mapped = mapped(notificationWith { it.addAction(reply) })
 
         assertTrue(mapped.actions.isEmpty())
+        val captured = mapped.replyAction
+        assertNotNull(captured)
+        assertEquals("0", captured?.id)
+        assertEquals("Reply", captured?.label)
+        assertSame(intent, captured?.intent)
+        assertEquals(SENTINEL_REPLY_KEY, captured?.remoteInput?.resultKey)
+        assertEquals(SENTINEL_REPLY_LABEL, captured?.remoteInput?.label?.toString())
+        assertEquals(listOf(SENTINEL_CHOICE), captured?.remoteInput?.choices?.map { it.toString() })
+        assertTrue(captured?.remoteInput?.allowFreeFormInput == true)
+    }
+
+    @Test
+    fun `an action whose inputs allow no free-form text is not captured as a reply`() {
+        val reply = Notification.Action.Builder(0, "Reply", pendingIntent(16))
+            .addRemoteInput(
+                RemoteInput.Builder(SENTINEL_REPLY_KEY)
+                    .setChoices(arrayOf<CharSequence>(SENTINEL_CHOICE))
+                    .setAllowFreeFormInput(false)
+                    .build(),
+            )
+            .build()
+        val mapped = mapped(notificationWith { it.addAction(reply) })
+
+        assertTrue(mapped.actions.isEmpty())
+        assertNull(mapped.replyAction)
+    }
+
+    @Test
+    fun `a standard action and a reply action arrive side by side`() {
+        val reply = Notification.Action.Builder(0, SENTINEL_REPLY_ACTION, pendingIntent(17))
+            .addRemoteInput(RemoteInput.Builder(SENTINEL_REPLY_KEY).setAllowFreeFormInput(true).build())
+            .build()
+        val mapped = mapped(
+            notificationWith { builder ->
+                builder.addAction(Notification.Action.Builder(0, "Mute", pendingIntent(18)).build())
+                builder.addAction(reply)
+            },
+        )
+
+        assertEquals(listOf("Mute"), mapped.actions.map { it.label })
+        assertEquals("1", mapped.replyAction?.id)
     }
 
     @Test
@@ -186,12 +234,32 @@ class StatusBarNotificationMapperTest {
                 builder.setContentText(SENTINEL_BODY)
                 builder.setContentIntent(pendingIntent(14))
                 builder.addAction(Notification.Action.Builder(0, SENTINEL_ACTION, pendingIntent(15)).build())
+                builder.addAction(
+                    Notification.Action.Builder(0, SENTINEL_REPLY_ACTION, pendingIntent(19))
+                        .addRemoteInput(
+                            RemoteInput.Builder(SENTINEL_REPLY_KEY)
+                                .setLabel(SENTINEL_REPLY_LABEL)
+                                .setChoices(arrayOf<CharSequence>(SENTINEL_CHOICE))
+                                .setAllowFreeFormInput(true)
+                                .build(),
+                        )
+                        .build(),
+                )
             },
         )
 
-        val printed = mapped.toString()
-        listOf(SENTINEL_TITLE, SENTINEL_BODY, SENTINEL_ACTION).forEach { sentinel ->
-            assertFalse("$sentinel leaked through $printed", printed.contains(sentinel))
+        val sentinels = listOf(
+            SENTINEL_TITLE,
+            SENTINEL_BODY,
+            SENTINEL_ACTION,
+            SENTINEL_REPLY_ACTION,
+            SENTINEL_REPLY_KEY,
+            SENTINEL_REPLY_LABEL,
+            SENTINEL_CHOICE,
+        )
+        val printed = listOf(mapped.toString(), mapped.replyAction.toString())
+        sentinels.forEach { sentinel ->
+            printed.forEach { text -> assertFalse("$sentinel leaked through $text", text.contains(sentinel)) }
         }
         assertFalse(mapped.actions.single().toString().contains(SENTINEL_ACTION))
     }
@@ -247,5 +315,9 @@ class StatusBarNotificationMapperTest {
         const val SENTINEL_TITLE = "sentinel-title-8a3f"
         const val SENTINEL_BODY = "sentinel-body-5c1d"
         const val SENTINEL_ACTION = "sentinel-action-2b7e"
+        const val SENTINEL_REPLY_ACTION = "sentinel-reply-action-9d4a"
+        const val SENTINEL_REPLY_KEY = "sentinel-reply-key-7c2e"
+        const val SENTINEL_REPLY_LABEL = "sentinel-reply-label-4f8b"
+        const val SENTINEL_CHOICE = "sentinel-choice-6a1d"
     }
 }

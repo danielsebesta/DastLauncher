@@ -257,6 +257,28 @@ class RowPopupViewModelTest {
     }
 
     @Test
+    fun aSentReplyClosesThePopupAndARefusedOneKeepsItWithANotice() = runTest {
+        val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            notifications.cards.value = listOf(card)
+            expectMostRecentItem().popup()
+
+            notifications.replyResult = false
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "On my way")))
+            assertEquals(PopupNotice.ReplyFailed, expectMostRecentItem().popup()!!.ui.notice)
+
+            notifications.replyResult = true
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
+            assertNull(expectMostRecentItem().popup())
+            // Only the text lengths were recorded, never the typed replies.
+            assertEquals(listOf("reply:k:0:9", "reply:k:0:12"), notifications.calls)
+        }
+    }
+
+    @Test
     fun aPausedWorkAppsPopupCarriesThePausedStateAndFillsInWhenTheProfileResumes() = runTest {
         index.current.value = pausedWork(true)
         val viewModel = viewModel()
@@ -313,6 +335,7 @@ class RowPopupViewModelTest {
     private class RecordingNotifications : RowNotificationsSource {
         val cards = MutableStateFlow<List<RowNotification>>(emptyList())
         val calls = mutableListOf<String>()
+        var replyResult = true
 
         override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> = cards
 
@@ -322,6 +345,11 @@ class RowPopupViewModelTest {
 
         override fun dismiss(key: String) {
             calls += "dismiss:$key"
+        }
+
+        override fun reply(key: String, actionId: String, text: String): Boolean {
+            calls += "reply:$key:$actionId:${text.length}"
+            return replyResult
         }
     }
 }

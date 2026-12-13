@@ -21,6 +21,12 @@ interface RowNotificationsSource {
 
     fun perform(key: String, actionId: String) = Unit
 
+    /**
+     * Sends [text] as the typed reply of the card's reply action. True when the reply intent fired, so the host
+     * can close the popup; false keeps the popup and its draft. The text is never stored or printed.
+     */
+    fun reply(key: String, actionId: String, text: String): Boolean = false
+
     companion object {
         /** The default while no notification listener is wired in. */
         val None: RowNotificationsSource = NoRowNotifications

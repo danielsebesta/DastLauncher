@@ -22,4 +22,7 @@ sealed interface PopupNotice {
 
     /** A pinned shortcut is disabled. [message] is the app's own text when it gave one. */
     data class ShortcutDisabled(val message: String?) : PopupNotice
+
+    /** A typed reply could not be sent; the draft stays in the card's field for a retry. */
+    data object ReplyFailed : PopupNotice
 }

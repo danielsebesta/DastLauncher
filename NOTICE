@@ -36,6 +36,15 @@ Vulcan Launcher
            was open). Rewritten around Room placements; the file header names the source and the change. The MIT
            licence text is in the Vulcan Launcher repository's LICENSE file.
 
+Lumen
+  Licence: Apache-2.0
+  Source:  https://github.com/faizhussain7/Lumen, commit 9ee1839dd90e6736eed11bb0317ec87f8d38a4c7
+  Copyright 2026 Mohammed Faiz Hussain
+  Used in: data/notifications (IncomingReplyAction.kt: the capture of a notification action's first free-form
+           RemoteInput together with its intent, adapted from the NoticeAction mapping in Media.kt). The adapted
+           file keeps the Apache-2.0 header and says what was changed. Lumen's bundled font (SIL OFL 1.1) and
+           its Open-Meteo weather data (CC BY 4.0) are not taken.
+
 Android Open Source Project, Launcher3
   Licence: Apache-2.0
   Source:  https://android.googlesource.com/platform/packages/apps/Launcher3, commit 2663cf0a414bd603d6a833cb691cea76eb1897b7

@@ -61,6 +61,19 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         intentHandlers.current()?.fire(intent) ?: false
     }
 
+    override fun reply(key: String, actionId: String, text: String): Boolean = synchronized(lock) {
+        val replyAction = store.find(key)?.replyAction?.takeIf { it.id == actionId }
+            ?: return@synchronized false
+        val handler = intentHandlers.current() ?: return@synchronized false
+        if (!handler.fireReply(replyAction.intent, replyAction.remoteInput, text)) return@synchronized false
+        // A sent reply is the delivery the owning app asked for; an auto-cancel one is gone at once, as on open.
+        if (store.onOpened(key)) {
+            storedKeys = storedKeys - key
+            publish()
+        }
+        true
+    }
+
     override fun dismiss(key: String) = synchronized(lock) {
         val record = store.find(key) ?: return@synchronized
         if (!record.flags.clearable) return@synchronized

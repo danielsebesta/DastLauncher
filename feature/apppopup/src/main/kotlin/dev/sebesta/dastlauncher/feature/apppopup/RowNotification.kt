@@ -21,8 +21,10 @@ data class RowNotification(
     val progress: Float? = null,
     val indeterminate: Boolean = false,
     val actions: List<RowNotificationAction> = emptyList(),
+    val reply: RowNotificationReply? = null,
 ) {
     /** Notifications spec rule 36: the text and the key never reach a log, an exception or a failure message. */
     override fun toString(): String =
-        "RowNotification(titleChars=${title.length}, bodyChars=${body.length}, actions=${actions.size})"
+        "RowNotification(titleChars=${title.length}, bodyChars=${body.length}, actions=${actions.size}, " +
+            "hasReply=${reply != null})"
 }

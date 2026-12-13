@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.PendingIntent
+import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -10,6 +11,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
@@ -171,6 +173,143 @@ class NotificationActionsTest {
         assertEquals(listOf(archive), handler.fired)
     }
 
+    @Test
+    fun `replying fires the reply intent with the captured input and drops an auto-cancel notification`() = runTest {
+        val intent = pendingIntent(6)
+        val input = replyInput()
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    flags = NotificationFlags(autoCancel = true),
+                    replyAction = IncomingReplyAction(id = "0", label = "Reply", intent = intent, remoteInput = input),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertTrue(source.reply("chat-1", "0", SENTINEL_REPLY_TEXT))
+
+        assertEquals(listOf(RecordedReply(intent, input, SENTINEL_REPLY_TEXT)), handler.replies)
+        assertTrue(source.rows.first().isEmpty())
+        assertTrue(source.sheets.first().isEmpty())
+    }
+
+    @Test
+    fun `replying keeps a notification that is not auto-cancel`() = runTest {
+        val intent = pendingIntent(7)
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    replyAction = IncomingReplyAction(
+                        id = "0",
+                        label = "Reply",
+                        intent = intent,
+                        remoteInput = replyInput(),
+                    ),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertTrue(source.reply("chat-1", "0", SENTINEL_REPLY_TEXT))
+
+        assertEquals(1, handler.replies.size)
+        assertEquals(listOf("chat-1"), source.sheets.first()[CHAT]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `a refused reply keeps the notification`() = runTest {
+        handler.replyResult = false
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    flags = NotificationFlags(autoCancel = true),
+                    replyAction = IncomingReplyAction(
+                        id = "0",
+                        label = "Reply",
+                        intent = pendingIntent(8),
+                        remoteInput = replyInput(),
+                    ),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertFalse(source.reply("chat-1", "0", SENTINEL_REPLY_TEXT))
+
+        assertEquals(1, handler.replies.size)
+        assertEquals(listOf("chat-1"), source.sheets.first()[CHAT]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `replying to a missing notification or action fires nothing`() = runTest {
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    replyAction = IncomingReplyAction(
+                        id = "0",
+                        label = "Reply",
+                        intent = pendingIntent(9),
+                        remoteInput = replyInput(),
+                    ),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertFalse(source.reply("chat-1", "9", SENTINEL_REPLY_TEXT))
+        assertFalse(source.reply("missing", "0", SENTINEL_REPLY_TEXT))
+        // A reply action is never fired empty through the standard perform path.
+        assertFalse(source.perform("chat-1", "0"))
+
+        assertTrue(handler.replies.isEmpty())
+        assertTrue(handler.fired.isEmpty())
+    }
+
+    @Test
+    fun `replying without a handler fires nothing and keeps the notification`() = runTest {
+        val unhandled = InMemoryRowNotificationsSource(
+            NotificationStore(OWN_PACKAGE),
+            FakeSettingsStore(),
+            CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
+        )
+        unhandled.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    replyAction = IncomingReplyAction(
+                        id = "0",
+                        label = "Reply",
+                        intent = pendingIntent(10),
+                        remoteInput = replyInput(),
+                    ),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        assertFalse(unhandled.reply("chat-1", "0", SENTINEL_REPLY_TEXT))
+        assertEquals(listOf("chat-1"), unhandled.sheets.first()[CHAT]?.primary?.map { it.key })
+    }
+
+    @Test
+    fun `the reply fill-in carries the text under the input's own key`() {
+        val intent = replyFillInIntent(replyInput(), SENTINEL_REPLY_TEXT)
+
+        val results = RemoteInput.getResultsFromIntent(intent)
+        assertEquals(SENTINEL_REPLY_TEXT, results.getCharSequence(SENTINEL_REPLY_KEY)?.toString())
+        assertFalse(results.containsKey("some-other-key"))
+    }
+
+    private fun replyInput(): RemoteInput = RemoteInput.Builder(SENTINEL_REPLY_KEY)
+        .setLabel("Reply")
+        .setAllowFreeFormInput(true)
+        .build()
+
     private fun pendingIntent(requestCode: Int): PendingIntent = PendingIntent.getActivity(
         context,
         requestCode,
@@ -183,6 +322,7 @@ class NotificationActionsTest {
         flags: NotificationFlags = NotificationFlags(),
         contentIntent: PendingIntent? = null,
         actions: List<IncomingAction> = emptyList(),
+        replyAction: IncomingReplyAction? = null,
     ) = IncomingNotification(
         key = key,
         app = AppTarget(
@@ -196,17 +336,27 @@ class NotificationActionsTest {
         flags = flags,
         contentIntent = contentIntent,
         actions = actions,
+        replyAction = replyAction,
     )
+
+    private data class RecordedReply(val intent: PendingIntent, val remoteInput: RemoteInput, val text: String)
 
     private class RecordingHandler : NotificationIntentHandler {
         var fireResult = true
+        var replyResult = true
         val fired = mutableListOf<PendingIntent>()
+        val replies = mutableListOf<RecordedReply>()
         val cancelled = mutableListOf<String>()
         val cancelledAll = mutableListOf<List<String>>()
 
         override fun fire(intent: PendingIntent): Boolean {
             fired += intent
             return fireResult
+        }
+
+        override fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean {
+            replies += RecordedReply(intent, remoteInput, text.toString())
+            return replyResult
         }
 
         override fun cancel(key: String) {
@@ -221,6 +371,8 @@ class NotificationActionsTest {
     private companion object {
         const val OWN_PACKAGE = "dev.sebesta.dastlauncher"
         const val PERSONAL_SERIAL = 0L
+        const val SENTINEL_REPLY_KEY = "sentinel-reply-key-7c2e"
+        const val SENTINEL_REPLY_TEXT = "sentinel-reply-text-3b9c"
         val CHAT = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     }
 }

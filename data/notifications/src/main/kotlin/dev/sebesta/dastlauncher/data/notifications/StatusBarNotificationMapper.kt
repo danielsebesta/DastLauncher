@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingReplyAction
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationFlags
 import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationGroup
@@ -57,6 +58,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
         flags = flagsOf(notification),
         contentIntent = notification.notification.contentIntent,
         actions = actionsOf(notification.notification),
+        replyAction = replyActionOf(notification.notification),
     )
 
     private fun labelOf(packageName: String): String = runCatching {
@@ -160,7 +162,8 @@ internal class StatusBarNotificationMapper @Inject constructor(
 
 /**
  * The notification's own buttons, under the index the system gave them. An action that takes a typed reply is
- * left out: firing its intent without the reply text would send an empty answer, and no reply field exists yet.
+ * left out here: firing its intent without the reply text would send an empty answer. It is captured separately
+ * by [replyActionOf] instead.
  */
 private fun actionsOf(notification: Notification): List<IncomingAction> =
     notification.actions.orEmpty().mapIndexedNotNull { index, action ->
@@ -172,3 +175,19 @@ private fun actionsOf(notification: Notification): List<IncomingAction> =
             IncomingAction(id = index.toString(), label = label, intent = intent)
         }
     }
+
+/**
+ * The first action that takes a typed reply, with its first input that allows free-form text (Lumen's NoticeAction
+ * mapping: an input without that allowance has no text field to fill, so the action stays uncaptured).
+ */
+private fun replyActionOf(notification: Notification): IncomingReplyAction? =
+    notification.actions.orEmpty().mapIndexedNotNull { index, action ->
+        val intent = action.actionIntent ?: return@mapIndexedNotNull null
+        val input = action.remoteInputs?.firstOrNull { it.allowFreeFormInput } ?: return@mapIndexedNotNull null
+        IncomingReplyAction(
+            id = index.toString(),
+            label = action.title?.toString().orEmpty(),
+            intent = intent,
+            remoteInput = input,
+        )
+    }.firstOrNull()

@@ -78,4 +78,12 @@ sealed interface AppPopupEvent {
     data class ClearNotifications(val keys: List<String>) : AppPopupEvent
 
     data class NotificationAction(val key: String, val actionId: String) : AppPopupEvent
+
+    /**
+     * The [text] typed into a card's inline reply field. The text is a reply draft and never leaves memory,
+     * so [toString] prints only its length (spec §2.8 rule 36).
+     */
+    data class ReplyNotification(val key: String, val actionId: String, val text: String) : AppPopupEvent {
+        override fun toString(): String = "ReplyNotification(textChars=${text.length})"
+    }
 }

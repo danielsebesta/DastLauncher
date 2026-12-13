@@ -9,9 +9,10 @@ data class SheetEntry(
     val clearable: Boolean,
     val progress: ProgressReport?,
     val actions: List<SheetAction> = emptyList(),
+    val reply: SheetReply? = null,
 ) {
     /** Notifications spec rule 36: the card's title and body are notification content, so only lengths are printed. */
     override fun toString(): String =
         "SheetEntry(keyHash=${key.hashCode()}, titleChars=${title.length}, bodyChars=${body.length}, " +
-            "clearable=$clearable, actions=${actions.size})"
+            "clearable=$clearable, actions=${actions.size}, hasReply=${reply != null})"
 }

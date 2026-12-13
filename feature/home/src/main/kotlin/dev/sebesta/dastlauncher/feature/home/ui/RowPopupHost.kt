@@ -43,6 +43,7 @@ private fun AppPopupEvent.toHomeEvent(popup: HomeRowPopup): HomeEvent? = when (t
     is AppPopupEvent.DismissNotification,
     is AppPopupEvent.ClearNotifications,
     is AppPopupEvent.NotificationAction,
+    is AppPopupEvent.ReplyNotification,
     AppPopupEvent.DismissNotice,
     -> HomeEvent.RowPopupEvent(this)
 

@@ -62,11 +62,24 @@ internal class RowPopupModel(
         val id = openFor ?: return
         when (event) {
             is AppPopupEvent.LaunchShortcut -> startShortcut(id, event.shortcutId)
+
             is AppPopupEvent.OpenNotification -> leave { data.notifications.open(event.key) }
+
             is AppPopupEvent.NotificationAction -> leave { data.notifications.perform(event.key, event.actionId) }
+
+            is AppPopupEvent.ReplyNotification -> if (data.notifications.reply(event.key, event.actionId, event.text)) {
+                close()
+            } else {
+                // The reply did not fire: the popup stays open with the draft, and the host reports the failure.
+                publish { it?.copy(notice = PopupNotice.ReplyFailed) }
+            }
+
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
+
             is AppPopupEvent.ClearNotifications -> data.notifications.dismissAll(event.keys)
+
             AppPopupEvent.DismissNotice -> publish { it?.copy(notice = null) }
+
             else -> Unit
         }
     }

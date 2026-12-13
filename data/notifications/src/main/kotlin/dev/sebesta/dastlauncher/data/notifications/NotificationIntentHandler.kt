@@ -2,7 +2,10 @@ package dev.sebesta.dastlauncher.data.notifications
 
 import android.app.ActivityOptions
 import android.app.PendingIntent
+import android.app.RemoteInput
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.service.notification.NotificationListenerService
@@ -18,6 +21,12 @@ import androidx.annotation.RequiresApi
 internal interface NotificationIntentHandler {
     /** Sends [intent]. False when the system refused it, so the caller can fall back to opening the app. */
     fun fire(intent: PendingIntent): Boolean
+
+    /**
+     * Sends [intent] with [text] packed under [remoteInput]'s result key. False when the system refused it, so
+     * the caller keeps the typed text for a retry. The text is never stored or printed.
+     */
+    fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean = false
 
     fun cancel(key: String)
 
@@ -51,6 +60,9 @@ internal class ListenerNotificationIntentHandler(
 ) : NotificationIntentHandler {
     override fun fire(intent: PendingIntent): Boolean = firePendingIntent(intent)
 
+    override fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean =
+        firePendingIntentReply(service, intent, remoteInput, text)
+
     override fun cancel(key: String) {
         service.cancelNotification(key)
     }
@@ -81,6 +93,41 @@ internal fun firePendingIntent(intent: PendingIntent): Boolean = try {
     false
 } catch (_: ActivityNotFoundException) {
     // The intent's target is gone; the caller falls back to the app.
+    false
+}
+
+/**
+ * The fill-in intent that carries one typed reply under [remoteInput]'s result key, packed the way the system
+ * reads it back (spec §2.5 rule 23). The text goes only into this intent; nothing here is written or printed.
+ */
+internal fun replyFillInIntent(remoteInput: RemoteInput, text: CharSequence): Intent {
+    val results = Bundle().apply { putCharSequence(remoteInput.resultKey, text) }
+    return Intent().also { RemoteInput.addResultsToIntent(arrayOf(remoteInput), it, results) }
+}
+
+/**
+ * Sends one reply through its action's intent, lending the same foreground start privilege as
+ * [firePendingIntent]. A refused intent keeps the caller's draft: the caller reports the failure, and nothing
+ * about the notification or the text is printed.
+ */
+internal fun firePendingIntentReply(
+    context: Context,
+    intent: PendingIntent,
+    remoteInput: RemoteInput,
+    text: CharSequence,
+): Boolean = try {
+    val fillIn = replyFillInIntent(remoteInput, text)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        intent.send(context, 0, fillIn, null, null, context.packageName, backgroundActivityOptions())
+    } else {
+        intent.send(context, 0, fillIn, null, null)
+    }
+    true
+} catch (_: PendingIntent.CanceledException) {
+    false
+} catch (_: SecurityException) {
+    false
+} catch (_: ActivityNotFoundException) {
     false
 }
 

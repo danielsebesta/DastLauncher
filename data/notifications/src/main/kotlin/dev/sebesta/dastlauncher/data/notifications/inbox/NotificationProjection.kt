@@ -3,6 +3,7 @@ import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 
 /** Badge counts stop here so the marker can read 99+. */
 internal const val MAX_VISIBLE_BADGE_COUNT = 99
@@ -113,6 +114,9 @@ private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
     clearable = notification.flags.clearable,
     progress = notification.content.progress?.takeIf { it.isPresent() },
     actions = notification.actions.map { SheetAction(id = it.id, label = it.label) },
+    reply = notification.replyAction?.let {
+        SheetReply(id = it.id, label = it.remoteInput.label?.toString().orEmpty())
+    },
 )
 
 private fun SequencedNotification.toProgress(): AppProgress {

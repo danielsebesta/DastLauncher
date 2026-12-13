@@ -9,7 +9,9 @@ import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -35,6 +37,8 @@ class SheetNotificationsTest {
         assertEquals(listOf("loud", "quiet"), cards.map { it.key })
         assertEquals(listOf(false, true), cards.map { it.silent })
         assertEquals(listOf(RowNotificationAction("0", "Mute")), cards.first().actions)
+        assertEquals(RowNotificationReply("1", "Reply"), cards.first().reply)
+        assertEquals(null, cards.last().reply)
         assertEquals(0.4f, cards.first().progress)
     }
 
@@ -56,6 +60,16 @@ class SheetNotificationsTest {
         )
     }
 
+    @Test
+    fun `reply goes to the store by key and reports whether it fired`() {
+        assertEquals(true, source.reply("loud", "1", "On my way"))
+        store.replyResult = false
+        assertEquals(false, source.reply("loud", "1", "Still typing"))
+
+        // The fake records only the text length, never the typed reply itself.
+        assertEquals(listOf("reply:loud:1:9", "reply:loud:1:12"), store.calls)
+    }
+
     private fun sheet() = AppSheet(
         packageName = PACKAGE,
         profile = ProfileRef(id = SERIAL.toString(), kind = ProfileKind.PERSONAL),
@@ -68,6 +82,7 @@ class SheetNotificationsTest {
                 clearable = true,
                 progress = ProgressReport(current = 40, max = 100, progressStyle = true),
                 actions = listOf(SheetAction(id = "0", label = "Mute")),
+                reply = SheetReply(id = "1", label = "Reply"),
             ),
         ),
         silent = listOf(
@@ -85,6 +100,7 @@ class SheetNotificationsTest {
     private class RecordingStore : RowNotificationsSource {
         val sheetState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
         val calls = mutableListOf<String>()
+        var replyResult = true
 
         override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = MutableStateFlow(emptyMap())
 
@@ -105,6 +121,11 @@ class SheetNotificationsTest {
         override fun perform(key: String, actionId: String): Boolean {
             calls += "perform:$key:$actionId"
             return true
+        }
+
+        override fun reply(key: String, actionId: String, text: String): Boolean {
+            calls += "reply:$key:$actionId:${text.length}"
+            return replyResult
         }
     }
 

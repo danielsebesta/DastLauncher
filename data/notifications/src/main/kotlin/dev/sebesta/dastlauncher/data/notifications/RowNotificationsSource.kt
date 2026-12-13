@@ -34,4 +34,11 @@ interface RowNotificationsSource {
 
     /** Runs one of a notification's own action buttons by its id. True when its intent fired. */
     fun perform(key: String, actionId: String): Boolean = false
+
+    /**
+     * Sends [text] as the typed reply of the action [actionId] on the notification [key]. True when the reply
+     * intent fired; an auto-cancel notification is then dropped at once, as on open. False keeps the
+     * notification and the caller keeps the text for a retry. The text is never stored or printed.
+     */
+    fun reply(key: String, actionId: String, text: String): Boolean = false
 }

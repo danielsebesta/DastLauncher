@@ -8,19 +8,32 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -54,6 +67,7 @@ internal fun RowNotificationCard(
             }
             CardProgress(notification)
             CardActions(notification, onEvent)
+            ReplySection(notification, onEvent)
         }
     }
 }
@@ -117,6 +131,68 @@ private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) 
             TextButton(onClick = { onEvent(AppPopupEvent.NotificationAction(notification.key, action.id)) }) {
                 Text(text = action.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+        }
+    }
+}
+
+/**
+ * The card's inline reply: a Reply button where the notification offers one, then a text field and Send inside
+ * the card. The draft lives only in this card's memory. Sending reports the event and leaves the field as it
+ * is: the host closes the popup when the reply fired (the draft goes with the card), and keeps it open with the
+ * draft when it did not.
+ */
+@Composable
+private fun ReplySection(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit) {
+    val reply = notification.reply ?: return
+    var open by remember(notification.key, reply.id) { mutableStateOf(false) }
+    var draft by remember(notification.key, reply.id) { mutableStateOf("") }
+    if (!open) {
+        TextButton(onClick = { open = true }) {
+            Text(text = stringResource(R.string.apppopup_reply))
+        }
+        return
+    }
+    ReplyField(
+        label = reply.label,
+        value = draft,
+        onValueChange = { draft = it },
+        onSend = {
+            if (draft.isNotBlank()) {
+                onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, draft))
+            }
+        },
+    )
+}
+
+@Composable
+private fun ReplyField(label: String, value: String, onValueChange: (String) -> Unit, onSend: () -> Unit) {
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(end = Spacing.Small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = Modifier.weight(1f).focusRequester(focus),
+            label = { Text(text = label.ifBlank { stringResource(R.string.apppopup_reply) }) },
+            placeholder = { Text(text = stringResource(R.string.apppopup_reply_hint)) },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Send,
+            ),
+            keyboardActions = KeyboardActions(onSend = { onSend() }),
+        )
+        IconButton(
+            onClick = onSend,
+            enabled = value.isNotBlank(),
+            modifier = Modifier.size(Sizes.MinTouchTarget),
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.Send,
+                contentDescription = stringResource(R.string.apppopup_send_reply),
+            )
         }
     }
 }

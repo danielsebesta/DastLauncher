@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -36,6 +37,8 @@ internal class SheetNotifications(private val store: NotificationStoreSource) : 
     override fun perform(key: String, actionId: String) {
         store.perform(key, actionId)
     }
+
+    override fun reply(key: String, actionId: String, text: String): Boolean = store.reply(key, actionId, text)
 }
 
 private fun SheetEntry.toCard(silent: Boolean): RowNotification {
@@ -50,6 +53,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         progress = bar?.fraction(),
         indeterminate = bar?.indeterminate == true,
         actions = actions.map { RowNotificationAction(id = it.id, label = it.label) },
+        reply = reply?.let { RowNotificationReply(id = it.id, label = it.label) },
     )
 }
 

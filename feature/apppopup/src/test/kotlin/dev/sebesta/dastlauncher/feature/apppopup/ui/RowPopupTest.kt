@@ -8,13 +8,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ApplicationProvider
@@ -28,9 +31,11 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -49,7 +54,12 @@ class RowPopupTest {
 
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
 
-    private fun card(key: String, clearable: Boolean = true, silent: Boolean = false) = RowNotification(
+    private fun card(
+        key: String,
+        clearable: Boolean = true,
+        silent: Boolean = false,
+        reply: RowNotificationReply? = null,
+    ) = RowNotification(
         key = key,
         title = "Title $key",
         body = "Body $key",
@@ -57,6 +67,7 @@ class RowPopupTest {
         clearable = clearable,
         silent = silent,
         actions = listOf(RowNotificationAction("act-$key", "Act $key")),
+        reply = reply,
     )
 
     private fun content(
@@ -169,6 +180,38 @@ class RowPopupTest {
             ),
             events,
         )
+    }
+
+    @Test
+    fun aCardWithoutAReplyActionOffersNoReply() {
+        show(state())
+
+        compose.onNodeWithText(string(R.string.apppopup_reply)).assertDoesNotExist()
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).assertDoesNotExist()
+    }
+
+    @Test
+    fun replyOpensAFieldAndSendReportsTheTypedText() {
+        show(state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply")))))
+
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.ReplyNotification("a", "reply-a", SENTINEL_REPLY_TEXT)), events)
+        // The typed draft never reaches a log through the event's text form (spec rule 36).
+        assertFalse(events.single().toString().contains(SENTINEL_REPLY_TEXT))
+    }
+
+    @Test
+    fun sendStaysDisabledWhileTheReplyFieldIsBlank() {
+        show(state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "")))))
+
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply))
+            .assertIsNotEnabled()
+        assertTrue(events.isEmpty())
     }
 
     @Test
@@ -361,5 +404,6 @@ class RowPopupTest {
 
     private companion object {
         const val WIDGET = "Widget"
+        const val SENTINEL_REPLY_TEXT = "sentinel-reply-text-3b9c"
     }
 }

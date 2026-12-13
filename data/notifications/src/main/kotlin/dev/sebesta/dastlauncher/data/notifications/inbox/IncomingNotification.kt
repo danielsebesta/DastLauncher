@@ -17,9 +17,11 @@ internal data class IncomingNotification(
     val flags: NotificationFlags = NotificationFlags(),
     val contentIntent: PendingIntent? = null,
     val actions: List<IncomingAction> = emptyList(),
+    val replyAction: IncomingReplyAction? = null,
 ) {
     /** Notifications spec rule 36: the key is printed only as a hash, and the content through its own redaction. */
     override fun toString(): String =
         "IncomingNotification(keyHash=${key.hashCode()}, app=$app, postedAtMillis=$postedAtMillis, " +
-            "content=$content, hasContentIntent=${contentIntent != null}, actions=${actions.size})"
+            "content=$content, hasContentIntent=${contentIntent != null}, actions=${actions.size}, " +
+            "hasReplyAction=${replyAction != null})"
 }

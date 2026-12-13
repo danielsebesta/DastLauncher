@@ -37,6 +37,9 @@
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_system_font_title">Systémové písmo</string>
   <string name="settings_system_font_summary">Použít systémové písmo místo vestavěného písma Allo</string>
+  <string name="settings_themed_icons_title">Tématické ikony</string>
+  <string name="settings_themed_icons_summary">Zabarvit monochromatickou vrstvu aplikace barvou zvýraznění</string>
+  <string name="settings_themed_icons_summary_before_api33">Potřebuje sadu ikon v tematickém stylu pro tuto verzi Androidu</string>
   <string name="settings_icon_shape_title">Tvar ikon</string>
   <string name="settings_icon_shape_system">Systémový</string>
   <string name="settings_icon_shape_circle">Kruh</string>

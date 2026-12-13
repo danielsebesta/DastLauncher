@@ -50,6 +50,10 @@ class FakeSettingsRepository : SettingsRepository {
         appearanceState.value = appearanceState.value.copy(useSystemFont = on)
     }
 
+    override suspend fun setThemedIcons(on: Boolean) {
+        appearanceState.value = appearanceState.value.copy(themedIcons = on)
+    }
+
     override suspend fun setThumbSide(side: ThumbSide) {
         homeState.value = homeState.value.copy(thumbSide = side)
     }

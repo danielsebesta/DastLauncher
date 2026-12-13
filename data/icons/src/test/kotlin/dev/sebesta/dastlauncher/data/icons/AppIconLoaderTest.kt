@@ -9,13 +9,21 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.size.Size
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -38,6 +46,7 @@ class AppIconLoaderTest {
         dispatcher = Dispatchers.Unconfined,
         packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
         settingsStore = FakeLauncherSettingsStore(),
+        settingsRepository = FakeSettingsRepository(),
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     )
     private val personal = AppEntryId("com.example.mail", "com.example.mail.Main", 0)
@@ -135,6 +144,7 @@ class AppIconLoaderTest {
             dispatcher = Dispatchers.Unconfined,
             packSource = IconPackSource(FakeIconPackPlatform(), Dispatchers.Unconfined),
             settingsStore = settings,
+            settingsRepository = FakeSettingsRepository(),
             scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
         )
 
@@ -187,4 +197,41 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     override suspend fun setUseSystemFont(value: Boolean) {
         systemFont.value = value
     }
+}
+
+/** Holds the appearance in memory; the loader under test only follows its themed switch. */
+private class FakeSettingsRepository : SettingsRepository {
+    private val appearanceState = MutableStateFlow(AppearanceSettings())
+
+    override val appearance: StateFlow<AppearanceSettings> = appearanceState
+    override val home: Flow<HomeSettings> = MutableStateFlow(HomeSettings())
+    override val gestures: Flow<GestureBindings> = MutableStateFlow(GestureBindings.Defaults)
+
+    override suspend fun setTheme(theme: ThemeMode) = Unit
+
+    override suspend fun setAccent(accent: AccentSource) = Unit
+
+    override suspend fun setPitchBlack(on: Boolean) = Unit
+
+    override suspend fun setWallpaperDim(percent: Int) = Unit
+
+    override suspend fun setIconShape(shape: AppIconShape) = Unit
+
+    override suspend fun setUseSystemFont(on: Boolean) = Unit
+
+    override suspend fun setThemedIcons(on: Boolean) {
+        appearanceState.value = appearanceState.value.copy(themedIcons = on)
+    }
+
+    override suspend fun setThumbSide(side: ThumbSide) = Unit
+
+    override suspend fun setShowFavouriteLabels(on: Boolean) = Unit
+
+    override suspend fun setShowRail(on: Boolean) = Unit
+
+    override suspend fun setTickPerLetter(on: Boolean) = Unit
+
+    override suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean) = Unit
+
+    override suspend fun setGestures(bindings: GestureBindings) = Unit
 }

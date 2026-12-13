@@ -52,6 +52,8 @@ class AppThemeViewModelTest {
 
         override suspend fun setUseSystemFont(on: Boolean) = error(NOT_USED)
 
+        override suspend fun setThemedIcons(on: Boolean) = error(NOT_USED)
+
         override suspend fun setThumbSide(side: ThumbSide) = error(NOT_USED)
 
         override suspend fun setShowFavouriteLabels(on: Boolean) = error(NOT_USED)

@@ -97,6 +97,8 @@ class StoredHomePreferencesSourceTest {
 
         override suspend fun setUseSystemFont(on: Boolean) = error("Not written in this test")
 
+        override suspend fun setThemedIcons(on: Boolean) = error("Not written in this test")
+
         override suspend fun setThumbSide(side: ThumbSide) = error("Not written in this test")
 
         override suspend fun setShowFavouriteLabels(on: Boolean) = error("Not written in this test")

@@ -25,7 +25,8 @@ import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
  * `core/ui` [PlainAppIcon]. This is the wiring half of that pair: it asks the loader what the icon is, builds its
  * Coil request and resolves its picture, so the seven call sites in `app`, `feature/home` and `feature/search`
  * only hand it an entry. Without a loader, as in a test or a preview that does not need real icons, the plain icon
- * draws the app's first letter.
+ * draws the app's first letter. While the loader's themed switch is on, the icon is asked for in
+ * [IconStyle.Monochrome] and falls back to colour for an app with no glyph, so the switch applies at once.
  *
  * @param badge drawn over the bottom end corner, typically a profile badge.
  * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused.
@@ -56,8 +57,8 @@ fun AppIcon(
     }
 }
 
-/** What the system said about an icon: null for an icon that cannot be loaded. */
-private class KindAnswer(val kind: AppIconKind?)
+/** What the system said about an icon: null for an icon that cannot be loaded, and the style it was asked in. */
+private class KindAnswer(val kind: AppIconKind?, val style: IconStyle)
 
 @Composable
 private fun LoadedAppIcon(
@@ -71,8 +72,10 @@ private fun LoadedAppIcon(
     desaturated: Boolean = false,
 ) {
     val revision by loader.revision.collectAsState()
-    val answer by produceState<KindAnswer?>(initialValue = null, id, loader, revision) {
-        value = KindAnswer(loader.kindOf(id))
+    val themedIcons by loader.themedIcons.collectAsState()
+    val requestedStyle = if (themedIcons) IconStyle.Monochrome else IconStyle.Colour
+    val answer by produceState<KindAnswer?>(initialValue = null, id, loader, revision, requestedStyle) {
+        value = kindAnswer(loader, id, requestedStyle)
     }
     val kind = answer?.kind
     when {
@@ -106,8 +109,22 @@ private fun LoadedAppIcon(
             badge = badge,
             desaturated = desaturated,
             legacy = kind == AppIconKind.Legacy,
+            themed = kind == AppIconKind.Monochrome,
+            style = answer?.style ?: requestedStyle,
         )
     }
+}
+
+/**
+ * The kind of [id] in [requestedStyle], or in colour when themed icons are asked for but this app has no glyph to
+ * give: a mixed list keeps its normal icon, unchanged (icon packs spec rule 40).
+ */
+private suspend fun kindAnswer(loader: AppIconLoader, id: AppEntryId, requestedStyle: IconStyle): KindAnswer {
+    val kind = loader.kindOf(id, requestedStyle)
+    if (requestedStyle != IconStyle.Monochrome || kind != null) {
+        return KindAnswer(kind, requestedStyle)
+    }
+    return KindAnswer(loader.kindOf(id, IconStyle.Colour), IconStyle.Colour)
 }
 
 @Composable
@@ -122,12 +139,14 @@ private fun IconImage(
     badge: (@Composable () -> Unit)? = null,
     desaturated: Boolean = false,
     legacy: Boolean = false,
+    themed: Boolean = false,
+    style: IconStyle = IconStyle.Colour,
 ) {
     val context = LocalContext.current
     val privateProfileSerial by loader.privateProfileSerial.collectAsState()
     val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
-    val request = remember(context, id, revision, privateProfileSerial, mask) {
-        iconImageRequest(context, id, revision, privateProfileSerial, mask)
+    val request = remember(context, id, revision, privateProfileSerial, mask, style) {
+        iconImageRequest(context, id, revision, privateProfileSerial, mask, style)
     }
     var failed by remember(request) { mutableStateOf(false) }
     PlainAppIcon(
@@ -138,6 +157,7 @@ private fun IconImage(
         badge = badge,
         desaturated = desaturated,
         legacy = legacy,
+        themed = themed,
         showLetter = failed,
     ) {
         AsyncImage(

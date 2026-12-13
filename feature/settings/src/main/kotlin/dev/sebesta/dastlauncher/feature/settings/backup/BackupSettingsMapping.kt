@@ -47,6 +47,7 @@ internal object BackupSettingsMapping {
             flags = mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
+                SettingKey.THEMED_ICONS to appearance.themedIcons,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
             ),
@@ -101,6 +102,9 @@ internal object BackupSettingsMapping {
 
     /** Whether [settings] asks for the platform font rather than the bundled one. */
     fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
+
+    /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */
+    fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false
 
     private fun accentTexts(
         accent: AccentSource,

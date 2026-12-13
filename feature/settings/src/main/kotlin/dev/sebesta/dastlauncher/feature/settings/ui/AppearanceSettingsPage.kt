@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import android.os.Build
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
@@ -25,8 +26,8 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
 /**
  * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
- * wallpaper-colour and slider parts of the colour picker, clock, density, icon pack and themed icon rows wait for
- * their own milestones.
+ * wallpaper-colour and slider parts of the colour picker, clock, density and icon pack rows wait for their own
+ * milestones.
  */
 @Composable
 internal fun AppearanceSettingsPage(
@@ -75,7 +76,7 @@ internal fun AppearanceSettingsPage(
                 enabled = enabled,
             )
         }
-        fontAndIconShapeRows(appearance, enabled, onEvent) { dialog = AppearanceDialog.IconShape }
+        fontThemedIconsAndShapeRows(appearance, enabled, onEvent) { dialog = AppearanceDialog.IconShape }
     }
     AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
 }
@@ -110,7 +111,7 @@ private fun LazyListScope.accentDetailRow(
     }
 }
 
-private fun LazyListScope.fontAndIconShapeRows(
+private fun LazyListScope.fontThemedIconsAndShapeRows(
     appearance: AppearanceSettings,
     enabled: Boolean,
     onEvent: (SettingsEvent) -> Unit,
@@ -125,6 +126,15 @@ private fun LazyListScope.fontAndIconShapeRows(
             enabled = enabled,
         )
     }
+    item(key = "themed-icons") {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_themed_icons_title),
+            summary = stringResource(themedIconsSummary()),
+            checked = appearance.themedIcons,
+            onCheckedChange = { onEvent(SettingsEvent.ThemedIconsChanged(it)) },
+            enabled = enabled,
+        )
+    }
     item(key = "icon-shape") {
         SettingsValueRow(
             title = stringResource(R.string.settings_icon_shape_title),
@@ -134,6 +144,14 @@ private fun LazyListScope.fontAndIconShapeRows(
         )
     }
 }
+
+/** Below API 33 there is no platform monochrome layer to tint, so a themed look needs a themed pack (spec rule 41). */
+private fun themedIconsSummary(): Int =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        R.string.settings_themed_icons_summary
+    } else {
+        R.string.settings_themed_icons_summary_before_api33
+    }
 
 @Composable
 private fun AppearanceDialogs(
@@ -221,6 +239,7 @@ private fun AppearanceSettingsPageDarkPreview() {
                     homeDimPercent = 30,
                     iconShape = AppIconShape.RoundedSquare,
                     useSystemFont = true,
+                    themedIcons = true,
                 ),
                 isLoading = false,
             ),

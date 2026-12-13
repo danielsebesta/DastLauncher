@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.Flow
  * A stored value that cannot be read, or that names an option this version does not know, falls back to its default
  * and never breaks the others. The theme, icon shape and font choices themselves are kept by `:core:datastore`.
  *
- * Twelve writers by design (the usage-order pair is one method since #153, gesture bindings since the unification):
+ * Thirteen writers by design (the usage-order pair is one method since #153, gesture bindings since the unification):
  * splitting this interface is tracked follow-up, not done by suppression alone.
  */
 @Suppress("TooManyFunctions")
@@ -47,6 +47,9 @@ interface SettingsRepository {
 
     /** True uses the platform font instead of the bundled Allo font, kept by `:core:datastore`. */
     suspend fun setUseSystemFont(on: Boolean)
+
+    /** True draws monochrome layers as themed glyphs where an app offers one; false (the default) is colour. */
+    suspend fun setThemedIcons(on: Boolean)
 
     suspend fun setThumbSide(side: ThumbSide)
 

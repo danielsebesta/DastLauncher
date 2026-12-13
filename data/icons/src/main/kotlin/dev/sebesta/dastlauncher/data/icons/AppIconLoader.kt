@@ -32,6 +32,12 @@ interface AppIconLoader {
     val privateProfileSerial: StateFlow<Long?>
 
     /**
+     * Whether icons are asked for as themed monochrome glyphs (customisation spec rule 20). A screen showing an icon
+     * follows it, so turning the switch re-asks every shown icon in the other style at once.
+     */
+    val themedIcons: StateFlow<Boolean>
+
+    /**
      * Tells the loader which profile is the Private Space. The app index calls it as it sees the space appear, lock and
      * go away, and nothing else does, so no other surface can decide to keep a private icon.
      */

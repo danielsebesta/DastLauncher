@@ -108,6 +108,8 @@ class SettingsViewModel @Inject internal constructor(
 
             is SettingsEvent.SystemFontChanged -> save { setUseSystemFont(event.on) }
 
+            is SettingsEvent.ThemedIconsChanged -> save { setThemedIcons(event.on) }
+
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
 
             is SettingsEvent.GestureActionSelected,

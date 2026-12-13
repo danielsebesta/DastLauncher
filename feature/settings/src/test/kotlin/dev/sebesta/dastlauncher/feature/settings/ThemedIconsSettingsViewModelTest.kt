@@ -1,0 +1,45 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+
+/** The themed-icons switch: the row writes at once and the stored value comes straight back in the read model. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class ThemedIconsSettingsViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val settings = FakeSettingsRepository()
+
+    private fun viewModel() = SettingsViewModel(
+        settings = settings,
+        webEngines = FakeWebEngineRepository(),
+        homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true),
+        appIndex = FakeAppIndexRepository(),
+        lockStatus = FakeLockServiceStatus(),
+        appVersion = { "0.1.0" },
+    )
+
+    @Test
+    fun themedIconsAreOffUntilTheSwitchTurnsThemOn() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(false, awaitItem().appearance.themedIcons)
+
+            viewModel.onEvent(SettingsEvent.ThemedIconsChanged(on = true))
+
+            assertEquals(true, awaitItem().appearance.themedIcons)
+            assertEquals(true, settings.appearance.value.themedIcons)
+        }
+    }
+}

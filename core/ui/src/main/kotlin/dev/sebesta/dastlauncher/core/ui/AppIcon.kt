@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +39,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
  * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused
  *   (home design brief, section 11); the letter shown without an icon is treated the same way.
  * @param legacy whether the drawn icon is a single-layer picture, which sits on a plate in a chosen shape.
+ * @param themed whether [icon] is a monochrome glyph: it is tinted in `onPrimaryContainer` on a
+ *   `primaryContainer` plate (customisation spec rule 21), in every shape.
  * @param showLetter draws the first letter of [label] over [icon], for an app with no icon to give.
  * @param icon the already-resolved icon picture, or null while it is not (yet) there.
  */
@@ -50,6 +53,7 @@ fun AppIcon(
     badge: (@Composable () -> Unit)? = null,
     desaturated: Boolean = false,
     legacy: Boolean = false,
+    themed: Boolean = false,
     showLetter: Boolean = false,
     icon: (@Composable () -> Unit)? = null,
 ) {
@@ -59,13 +63,43 @@ fun AppIcon(
         shape = shape,
         modifier = effectiveModifier,
         // Without an icon the letter is the whole content, clipped by the container as the old no-loader path did.
-        clip = icon == null || !platformCuts,
-        plate = !platformCuts && legacy,
+        clip = icon == null || !platformCuts || themed,
+        plate = !platformCuts && legacy && !themed,
         size = size,
         badge = badge,
     ) {
-        icon?.invoke()
+        if (themed && icon != null) {
+            ThemedGlyph(shape, size, icon)
+        } else {
+            icon?.invoke()
+        }
         if (showLetter) LetterIcon(label, shape)
+    }
+}
+
+// The same margin a plated legacy icon keeps inside its plate, so a glyph and a legacy icon read at one size.
+private const val GLYPH_INSET_FRACTION = 0.14f
+
+/** A monochrome glyph on its plate: the plate fills [shape], the glyph is shrunk inside it and tinted to sit on it. */
+@Composable
+private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> Unit) {
+    val plateColour = MaterialTheme.colorScheme.primaryContainer
+    val glyphTint = MaterialTheme.colorScheme.onPrimaryContainer
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clip(shape.toShape())
+            .background(plateColour),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(size * GLYPH_INSET_FRACTION)
+                .graphicsLayer { colorFilter = ColorFilter.tint(glyphTint) },
+        ) {
+            icon()
+        }
     }
 }
 

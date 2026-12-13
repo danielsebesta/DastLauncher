@@ -55,6 +55,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             homeDimPercent = stored.homeDimPercent,
             iconShape = AppIconShape.fromKey(iconShapeKey),
             useSystemFont = useSystemFont,
+            themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
         )
     }
 
@@ -124,6 +125,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setUseSystemFont(on: Boolean) {
         launcherSettings.setUseSystemFont(on)
+    }
+
+    override suspend fun setThemedIcons(on: Boolean) {
+        dataStore.edit { it[StoredKeys.ThemedIcons] = on }
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

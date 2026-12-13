@@ -20,6 +20,8 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  * @param useSystemFont true uses the platform font instead of the bundled Allo font; false (the default) is Allo.
  *   Kept by `:core:datastore` beside the theme and read into this one appearance model; the theme reads it from
  *   here, never from the store directly.
+ * @param themedIcons true draws an app's monochrome layer as a tinted glyph where the app offers one (customisation
+ *   spec rule 20, off by default); apps without one keep their colour icon. Stored here under the backup name.
  */
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
@@ -27,6 +29,7 @@ data class AppearanceSettings(
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
     val iconShape: AppIconShape = AppIconShape.System,
     val useSystemFont: Boolean = false,
+    val themedIcons: Boolean = false,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack

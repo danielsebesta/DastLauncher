@@ -5,6 +5,7 @@ import coil3.ImageLoader
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,19 +24,26 @@ internal class PlatformAppIconLoader @Inject constructor(
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
     private val packSource: IconPackSource,
     private val settingsStore: LauncherSettingsStore,
+    settingsRepository: SettingsRepository,
     @IconsScope scope: CoroutineScope,
 ) : AppIconLoader {
     private val forgotten = MutableStateFlow(0)
     private val privateProfile = MutableStateFlow<Long?>(null)
+    private val themed = MutableStateFlow(false)
 
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
     override val privateProfileSerial: StateFlow<Long?> = privateProfile.asStateFlow()
 
+    override val themedIcons: StateFlow<Boolean> = themed.asStateFlow()
+
     init {
         // The packs in use come from the settings store; a finished refresh forgets every finished icon, because
         // any of them may have been drawn from the pack that just changed.
         scope.launch { settingsStore.iconPacks.collect { packs -> packSource.setActivePacks(packs) } }
+        // The themed switch likewise: shown icons follow it, and the style is part of their cache keys, so a
+        // switch needs no forgetting - the other style is simply another entry.
+        scope.launch { settingsRepository.appearance.collect { appearance -> themed.value = appearance.themedIcons } }
         scope.launch {
             packSource.revision.collect { finished ->
                 if (finished == 0) return@collect

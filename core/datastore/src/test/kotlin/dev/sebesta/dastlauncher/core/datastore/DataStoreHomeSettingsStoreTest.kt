@@ -27,9 +27,9 @@ class DataStoreHomeSettingsStoreTest {
     }
 
     @Test
-    fun `a fresh install hides the alphabet and searches on tap and opens the camera on swipe up`() = runBlocking {
+    fun `a fresh install shows the alphabet and searches on tap and opens the camera on swipe up`() = runBlocking {
         assertEquals(HomeSettings(), store.settings.first())
-        assertEquals(false, store.settings.first().showAlphabetOnHome)
+        assertEquals(true, store.settings.first().showAlphabetOnHome)
         assertEquals(ActionButtonAction.Search, store.settings.first().actionButtonTap)
         assertEquals(ActionButtonAction.Camera, store.settings.first().actionButtonSwipeUp)
     }

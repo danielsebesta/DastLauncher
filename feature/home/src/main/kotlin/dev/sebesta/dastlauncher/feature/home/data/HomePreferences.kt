@@ -13,8 +13,9 @@ data class HomePreferences(
     val maskWhileScrubbing: Boolean = true,
     val tickPerLetter: Boolean = true,
     val launchOnLift: Boolean = false,
-    /** "Show alphabet on home": the rail's glyphs at rest. Off, the strip still answers touches. */
-    val showAlphabetOnHome: Boolean = false,
+    /** "Show alphabet on home": the rail's glyphs at rest (default on, maintainer decision 2026-12-13). Off, the
+     * strip still answers touches and the glyphs appear with the list. */
+    val showAlphabetOnHome: Boolean = true,
     /** The black dim over the wallpaper behind home, in percent. */
     val homeDimPercent: Int = HomeSettings.DEFAULT_DIM_PERCENT,
     val actionButtonTap: ActionButtonAction = ActionButtonAction.Search,

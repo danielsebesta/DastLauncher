@@ -29,7 +29,7 @@ class StoredHomePreferencesSourceTest {
                 ),
             ),
             FixedSettings(
-                appearance = AppearanceSettings(wallpaperDimPercent = 40),
+                appearance = AppearanceSettings(),
                 home = HomeSettings(
                     thumbSide = ThumbSide.Left,
                     showFavouriteLabels = false,
@@ -49,7 +49,6 @@ class StoredHomePreferencesSourceTest {
                 actionButtonSwipeUp = ActionButtonAction.Search,
                 showRail = false,
                 showFavouriteLabels = false,
-                wallpaperDimPercent = 40,
             ),
             source.preferences.first(),
         )

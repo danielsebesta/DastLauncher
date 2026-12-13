@@ -83,7 +83,7 @@ class SettingsViewModelTest {
             assertEquals(AccentSource.Custom(0xFF1E88E5.toInt()), awaitItem().appearance.accent)
 
             viewModel.onEvent(SettingsEvent.WallpaperDimChanged(percent = 40))
-            assertEquals(40, awaitItem().appearance.wallpaperDimPercent)
+            assertEquals(40, awaitItem().appearance.homeDimPercent)
         }
     }
 

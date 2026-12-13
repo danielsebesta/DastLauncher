@@ -17,7 +17,7 @@ internal object SettingsPreviewData {
         appearance = AppearanceSettings(
             theme = ThemeMode.PureBlack,
             accent = AccentSource.Preset("Teal"),
-            wallpaperDimPercent = 30,
+            homeDimPercent = 30,
         ),
         isLoading = false,
     )

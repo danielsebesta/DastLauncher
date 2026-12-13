@@ -65,9 +65,9 @@ internal fun AppearanceSettingsPage(
         item(key = "wallpaper-dim") {
             SettingsSliderRow(
                 title = stringResource(R.string.settings_wallpaper_dim_title),
-                value = appearance.wallpaperDimPercent,
-                valueRange = 0..AppearanceSettings.MAX_WALLPAPER_DIM_PERCENT,
-                step = AppearanceSettings.WALLPAPER_DIM_STEP_PERCENT,
+                value = appearance.homeDimPercent,
+                valueRange = 0..AppearanceSettings.MAX_HOME_DIM_PERCENT,
+                step = AppearanceSettings.HOME_DIM_STEP_PERCENT,
                 valueLabel = { stringResource(R.string.settings_wallpaper_dim_value, it) },
                 onValueChangeFinished = { onEvent(SettingsEvent.WallpaperDimChanged(it)) },
                 enabled = enabled,
@@ -179,7 +179,7 @@ private fun AppearanceSettingsPageDarkPreview() {
                 appearance = AppearanceSettings(
                     theme = ThemeMode.PureBlack,
                     accent = AccentSource.Preset("Teal"),
-                    wallpaperDimPercent = 30,
+                    homeDimPercent = 30,
                 ),
                 isLoading = false,
             ),

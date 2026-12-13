@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -16,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -99,7 +97,6 @@ internal fun HomeSurface(
                 onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
             ),
     ) {
-        WallpaperDim(scene.state.preferences.wallpaperDimPercent)
         ListScrimLayer(scene.scrim)
         HeaderZone(scene, header, onHeaderHeight)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
@@ -109,14 +106,6 @@ internal fun HomeSurface(
         }
     }
 }
-
-/** Black between the wallpaper and everything on home; sheets and search have their own scrims (customisation r46). */
-@Composable
-private fun WallpaperDim(percent: Int) {
-    if (percent > 0) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = percent / PERCENT_FULL)))
-}
-
-private const val PERCENT_FULL = 100f
 
 @Composable
 private fun rememberProfileRows(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): ProfileRows =

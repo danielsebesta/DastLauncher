@@ -21,7 +21,6 @@ data class HomePreferences(
     val actionButtonSwipeUp: ActionButtonAction = ActionButtonAction.Camera,
     val showRail: Boolean = true,
     val showFavouriteLabels: Boolean = true,
-    val wallpaperDimPercent: Int = 0,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

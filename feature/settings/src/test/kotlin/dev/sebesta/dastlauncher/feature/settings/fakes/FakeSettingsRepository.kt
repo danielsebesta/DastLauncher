@@ -35,7 +35,7 @@ class FakeSettingsRepository : SettingsRepository {
     }
 
     override suspend fun setWallpaperDim(percent: Int) {
-        appearanceState.value = appearanceState.value.copy(wallpaperDimPercent = percent)
+        appearanceState.value = appearanceState.value.copy(homeDimPercent = percent)
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

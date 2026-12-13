@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
 /**
  * How DastLauncher looks (customisation spec section 4). Feature screens never read this: the theme applies it.
@@ -8,19 +9,22 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
  * The theme is the design system's [ThemeMode], kept by `:core:datastore`; [ThemeMode.PureBlack] is the black
  * background choice, so there is no second switch to keep in step with it.
  *
- * @param wallpaperDimPercent how much black is drawn between the wallpaper and home, from 0 to
- *   [MAX_WALLPAPER_DIM_PERCENT] in steps of [WALLPAPER_DIM_STEP_PERCENT] (customisation spec rule 46).
+ * @param homeDimPercent how much black is drawn between the wallpaper and home, from 0 to
+ *   [MAX_HOME_DIM_PERCENT] in steps of [HOME_DIM_STEP_PERCENT] (customisation spec rule 46, slider steps only).
+ *   This is the one dim: the value `:core:datastore` has always kept for home ([StoredHomeSettings.homeDimPercent]),
+ *   so an install that predates the slider keeps its dim and its shipped default instead of falling to the
+ *   slider's own 0 %.
  */
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
     val accent: AccentSource = AccentSource.Wallpaper,
-    val wallpaperDimPercent: Int = 0,
+    val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack
 
     companion object {
-        const val MAX_WALLPAPER_DIM_PERCENT = 80
-        const val WALLPAPER_DIM_STEP_PERCENT = 5
+        const val MAX_HOME_DIM_PERCENT = StoredHomeSettings.MAX_DIM_PERCENT
+        const val HOME_DIM_STEP_PERCENT = 5
     }
 }

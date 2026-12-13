@@ -16,8 +16,9 @@ internal fun Preferences.accent(): AccentSource = when (get(StoredKeys.AccentSou
 internal fun String?.toThumbSide(): ThumbSide =
     ThumbSide.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ThumbSide.Right
 
-internal fun Int?.toDimPercent(): Int {
-    val step = AppearanceSettings.WALLPAPER_DIM_STEP_PERCENT
-    val clamped = (this ?: 0).coerceIn(0, AppearanceSettings.MAX_WALLPAPER_DIM_PERCENT)
+/** The slider's steps: a written dim lands on the nearest step inside the range, wherever it is stored. */
+internal fun Int.toDimPercent(): Int {
+    val step = AppearanceSettings.HOME_DIM_STEP_PERCENT
+    val clamped = coerceIn(0, AppearanceSettings.MAX_HOME_DIM_PERCENT)
     return (clamped + step / 2) / step * step
 }

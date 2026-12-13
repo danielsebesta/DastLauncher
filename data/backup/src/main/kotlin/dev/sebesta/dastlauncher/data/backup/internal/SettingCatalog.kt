@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 
 internal sealed interface SettingDef {
@@ -48,7 +49,10 @@ internal fun BackupSettings.resolved(): BackupSettings {
             is ListDef -> lists[definition.key] = this.lists[definition.key].orEmpty().filter { it.isNotBlank() }
         }
     }
-    return BackupSettings(flags, numbers, texts, choices, lists)
+    val resolved = BackupSettings(flags, numbers, texts, choices, lists)
+    // One canonical theme pair on the way through: export, encode and decode all resolve, so a legacy backup and a
+    // pure-black one land on the same fields whatever wrote them.
+    return BackupTheme.withChoice(resolved, BackupTheme.effectiveChoice(this))
 }
 
 private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
@@ -75,7 +79,12 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     ChoiceDef(
         SettingKey.THEME,
         SettingKey.THEME_SYSTEM,
-        setOf(SettingKey.THEME_SYSTEM, SettingKey.THEME_LIGHT, SettingKey.THEME_DARK),
+        setOf(
+            SettingKey.THEME_SYSTEM,
+            SettingKey.THEME_LIGHT,
+            SettingKey.THEME_DARK,
+            SettingKey.THEME_PURE_BLACK,
+        ),
     ),
     FlagDef(SettingKey.BLACK_BACKGROUND, false),
     ChoiceDef(

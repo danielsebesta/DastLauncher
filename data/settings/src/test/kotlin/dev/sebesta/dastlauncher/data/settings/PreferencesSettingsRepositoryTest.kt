@@ -7,6 +7,8 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
+import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -21,14 +23,16 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
 /**
  * The stored settings, read and written through a DataStore file of their own in a temporary directory. The theme
- * choice is delegated to a [LauncherSettingsStore] fake, whose own storage `:core:datastore` tests.
+ * choice and the dim are delegated to fakes, whose own storage `:core:datastore` tests.
  *
  * Each test writes at most once to the file. DataStore replaces its file by renaming a temporary file over it, which
  * the JVM on Windows refuses while the target exists; a second write in one file therefore fails there and nowhere
@@ -47,7 +51,7 @@ class PreferencesSettingsRepositoryTest {
 
     @Test
     fun emptyFileReadsEveryDefault() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
 
         assertEquals(AppearanceSettings(), repository.appearance.first())
         assertEquals(HomeSettings(), repository.home.first())
@@ -56,7 +60,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theThemeIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings)
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
 
         repository.setTheme(ThemeMode.Dark)
 
@@ -67,7 +71,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theBlackBackgroundSwitchSelectsPureBlack() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings)
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
 
         repository.setPitchBlack(on = true)
 
@@ -82,7 +86,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aPresetAccentIsStoredByName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
 
         repository.setAccent(AccentSource.Preset("Teal"))
 
@@ -94,7 +98,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aCustomAccentIsStoredAsOneColour() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
 
         repository.setAccent(AccentSource.Custom(0xFF1E88E5.toInt()))
 
@@ -105,7 +109,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun anAccentWhoseColourIsMissingReadsAsTheWallpaper() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
         store.edit { it[stringPreferencesKey("accent_source")] = "custom" }
 
         assertEquals(AccentSource.Wallpaper, repository.appearance.first().accent)
@@ -114,27 +118,39 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theWallpaperDimIsKeptInsideItsRangeAndSteps() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val homeSettings = FakeHomeSettingsStore()
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), homeSettings)
 
         repository.setWallpaperDim(percent = 97)
 
-        assertEquals(80, repository.appearance.first().wallpaperDimPercent)
-        assertEquals(80, store.data.first()[intPreferencesKey("wallpaper_dim_percent")])
+        assertEquals(80, repository.appearance.first().homeDimPercent)
+        assertEquals(80, homeSettings.settings.first().homeDimPercent)
+        assertNull(store.data.first()[intPreferencesKey("wallpaper_dim_percent")])
     }
 
     @Test
-    fun aDimOffTheStepReadsAsTheNearestStep() = runTest {
-        val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
-        store.edit { it[intPreferencesKey("wallpaper_dim_percent")] = 33 }
+    fun aDimOffTheStepIsStoredAtTheNearestStep() = runTest {
+        val homeSettings = FakeHomeSettingsStore()
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), homeSettings)
 
-        assertEquals(35, repository.appearance.first().wallpaperDimPercent)
+        repository.setWallpaperDim(percent = 33)
+
+        assertEquals(35, homeSettings.settings.first().homeDimPercent)
+        assertEquals(35, repository.appearance.first().homeDimPercent)
+    }
+
+    @Test
+    fun theDimComesFromTheHomeSettingsStore() = runTest {
+        val homeSettings = FakeHomeSettingsStore(StoredHomeSettings(homeDimPercent = 40))
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), homeSettings)
+
+        assertEquals(40, repository.appearance.first().homeDimPercent)
     }
 
     @Test
     fun theThumbSideIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
 
         repository.setThumbSide(ThumbSide.Left)
 
@@ -145,7 +161,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theHomeSwitchesAreStoredUnderTheirNames() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
         store.edit {
             it[booleanPreferencesKey("show_labels")] = false
             it[booleanPreferencesKey("rail_on_home")] = false
@@ -161,7 +177,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aValueFromAnotherVersionFallsBackToItsDefault() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
         store.edit {
             it[stringPreferencesKey("thumb_side")] = "Middle"
             it[stringPreferencesKey("accent_source")] = "gradient"
@@ -174,10 +190,10 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aWrittenThemeSurvivesReopeningThroughTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        PreferencesSettingsRepository(store(), launcherSettings).setTheme(ThemeMode.Light)
+        PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore()).setTheme(ThemeMode.Light)
         stopStores()
 
-        val repository = PreferencesSettingsRepository(store(), launcherSettings)
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
         assertEquals(ThemeMode.Light, repository.appearance.first().theme)
     }
 
@@ -185,7 +201,7 @@ class PreferencesSettingsRepositoryTest {
     fun aDamagedFileReadsAsDefaults() = runTest {
         val file = File(temporaryFolder.root, FILE_NAME)
         file.writeText("not a preferences file")
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore())
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
 
         assertEquals(AppearanceSettings(), repository.appearance.first())
     }
@@ -194,6 +210,26 @@ class PreferencesSettingsRepositoryTest {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scopes += scope
         return PreferenceDataStoreFactory.create(scope = scope) { File(temporaryFolder.root, FILE_NAME) }
+    }
+
+    private class FakeHomeSettingsStore(
+        initial: StoredHomeSettings = StoredHomeSettings(),
+    ) : HomeSettingsStore {
+        private val stored = MutableStateFlow(initial)
+
+        override val settings: Flow<StoredHomeSettings> = stored
+
+        override suspend fun setShowAlphabetOnHome(show: Boolean) {
+            stored.value = stored.value.copy(showAlphabetOnHome = show)
+        }
+
+        override suspend fun setHomeDimPercent(percent: Int) {
+            stored.value = stored.value.copy(homeDimPercent = percent)
+        }
+
+        override suspend fun setActionButtonActions(tap: ActionButtonAction, swipeUp: ActionButtonAction) {
+            stored.value = stored.value.copy(actionButtonTap = tap, actionButtonSwipeUp = swipeUp)
+        }
     }
 
     private class FakeLauncherSettingsStore : LauncherSettingsStore {

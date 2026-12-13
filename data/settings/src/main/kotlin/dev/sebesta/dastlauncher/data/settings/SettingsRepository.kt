@@ -26,7 +26,10 @@ interface SettingsRepository {
      */
     suspend fun setPitchBlack(on: Boolean)
 
-    /** Values outside the range, or off the step, are moved to the nearest allowed one. */
+    /**
+     * The one wallpaper dim, kept by `:core:datastore` as home's dim. Values outside the range, or off the
+     * step, are moved to the nearest allowed one before they are stored.
+     */
     suspend fun setWallpaperDim(percent: Int)
 
     suspend fun setThumbSide(side: ThumbSide)

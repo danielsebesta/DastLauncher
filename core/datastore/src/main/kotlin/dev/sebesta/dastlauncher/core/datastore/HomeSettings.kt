@@ -16,6 +16,9 @@ data class HomeSettings(
 ) {
     companion object {
         const val DEFAULT_DIM_PERCENT = 25
-        const val MAX_DIM_PERCENT = 60
+
+        // The ceiling the settings slider and the backup format already name (customisation rule 46); the shipped
+        // default above stays the shipped installs' value, so widening the ceiling moves nothing for them.
+        const val MAX_DIM_PERCENT = 80
     }
 }

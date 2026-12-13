@@ -8,8 +8,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Home's settings as the stored settings hold them, from both settings stores: the home-at-rest choices in
- * `:core:datastore` and the appearance and rail choices in `:data:settings`. A change applies while home is on
+ * Home's settings as the stored settings hold them, from both settings stores: the home-at-rest choices, dim
+ * included, in `:core:datastore` and the rail choices in `:data:settings`. A change applies while home is on
  * screen.
  */
 @Singleton
@@ -20,8 +20,7 @@ internal class StoredHomePreferencesSource @Inject constructor(
     override val preferences: Flow<HomePreferences> = combine(
         store.settings,
         settings.home,
-        settings.appearance,
-    ) { stored, home, appearance ->
+    ) { stored, home ->
         HomePreferences(
             thumbSide = home.thumbSide,
             tickPerLetter = home.tickPerLetter,
@@ -31,7 +30,6 @@ internal class StoredHomePreferencesSource @Inject constructor(
             actionButtonSwipeUp = stored.actionButtonSwipeUp,
             showRail = home.showRail,
             showFavouriteLabels = home.showFavouriteLabels,
-            wallpaperDimPercent = appearance.wallpaperDimPercent,
         )
     }
 }

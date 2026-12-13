@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -20,7 +21,8 @@ import javax.inject.Singleton
 
 /**
  * The settings in one Preferences DataStore file. The theme choice is delegated to [LauncherSettingsStore], which
- * keeps it in the same file; the values here are stored under stable names that survive storage changes, so an
+ * keeps it in the same file, and the wallpaper dim to [HomeSettingsStore], which has kept that one value for home
+ * since before the slider existed; the values here are stored under stable names that survive storage changes, so an
  * export can carry them (settings spec rule 50); the names are the ones of the backup format.
  *
  * A damaged file is treated as empty, which leaves every value at its default (settings spec section 3).
@@ -29,17 +31,18 @@ import javax.inject.Singleton
 internal class PreferencesSettingsRepository @Inject constructor(
     @SettingsDataStore private val dataStore: DataStore<Preferences>,
     private val launcherSettings: LauncherSettingsStore,
+    private val homeSettings: HomeSettingsStore,
 ) : SettingsRepository {
     private val values: Flow<Preferences> = dataStore.data.catch { cause ->
         if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
     }
 
     override val appearance: Flow<AppearanceSettings> =
-        combine(values, launcherSettings.themeMode) { preferences, theme ->
+        combine(values, launcherSettings.themeMode, homeSettings.settings) { preferences, theme, stored ->
             AppearanceSettings(
                 theme = theme,
                 accent = preferences.accent(),
-                wallpaperDimPercent = preferences[StoredKeys.WallpaperDim].toDimPercent(),
+                homeDimPercent = stored.homeDimPercent,
             )
         }
 
@@ -83,7 +86,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setWallpaperDim(percent: Int) {
-        dataStore.edit { it[StoredKeys.WallpaperDim] = percent.toDimPercent() }
+        homeSettings.setHomeDimPercent(percent.toDimPercent())
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

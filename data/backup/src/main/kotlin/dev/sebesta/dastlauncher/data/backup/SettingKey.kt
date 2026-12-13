@@ -6,6 +6,7 @@ object SettingKey {
     const val THEME_SYSTEM: String = "system"
     const val THEME_LIGHT: String = "light"
     const val THEME_DARK: String = "dark"
+    const val THEME_PURE_BLACK: String = "pure_black"
     const val BLACK_BACKGROUND: String = "black_background"
     const val ACCENT_SOURCE: String = "accent_source"
     const val ACCENT_WALLPAPER: String = "wallpaper"

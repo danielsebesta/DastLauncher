@@ -48,6 +48,9 @@ class DataStoreHomeSettingsStoreTest {
 
     @Test
     fun `the dim is clamped to its range`() = runBlocking {
+        store.setHomeDimPercent(75)
+        assertEquals(75, store.settings.first().homeDimPercent)
+
         store.setHomeDimPercent(95)
         assertEquals(HomeSettings.MAX_DIM_PERCENT, store.settings.first().homeDimPercent)
 

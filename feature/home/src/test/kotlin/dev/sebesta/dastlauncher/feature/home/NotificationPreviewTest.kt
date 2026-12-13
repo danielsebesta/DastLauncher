@@ -75,6 +75,7 @@ class NotificationPreviewTest {
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+        settings = FakeSettingsRepository(),
     )
 
     @Test

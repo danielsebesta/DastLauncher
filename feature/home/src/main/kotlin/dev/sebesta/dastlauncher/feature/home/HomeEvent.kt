@@ -31,6 +31,9 @@ sealed interface HomeEvent {
     /** The shade call failed; home shows why (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeEvent
 
+    /** The lock service is off, so a Lock screen binding could not run; home shows why. */
+    data object ScreenLockUnavailable : HomeEvent
+
     /** A touch on home ended; it breaks the Home-press settle (gestures spec rule 13.3). */
     data object TouchEnded : HomeEvent
 

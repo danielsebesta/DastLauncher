@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -27,6 +28,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
@@ -78,6 +80,7 @@ class HomeViewModel @Inject internal constructor(
     private val recentlyInstalledHolder: RecentlyInstalledHolder,
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
+    private val settings: SettingsRepository,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val mediaPresenter = MediaCardPresenter()
@@ -94,8 +97,11 @@ class HomeViewModel @Inject internal constructor(
     }
 
     // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
-    // a Home press may run its binding (decision D3). Gesture bindings are not persisted yet, so the defaults rule.
+    // a Home press may run its binding (decision D3). The bindings are the stored ones, followed live.
     private val homePress = HomePressDecider(clock = { System.nanoTime() / NANOS_PER_MS })
+
+    /** The stored bindings home runs; the defaults rule until the first read lands. */
+    private var currentGestures = GestureBindings.Defaults
     private var inForeground = false
     private var columnAtRest = true
     private var appListOpen = false
@@ -105,6 +111,7 @@ class HomeViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
+        viewModelScope.launch { settings.gestures.collect { currentGestures = it } }
         // The dismissals travel through LocalState so the five-way combine below stays as it is.
         viewModelScope.launch {
             recentlyInstalledHolder.dismissed.collect { dismissed ->
@@ -221,6 +228,11 @@ class HomeViewModel @Inject internal constructor(
      * under a favourite row opening its notification or being dismissed.
      */
     private fun onNoticeAndCardEvent(event: HomeEvent): Boolean = when (event) {
+        HomeEvent.ScreenLockUnavailable -> {
+            local.update { it.copy(message = HomeMessage.ScreenLockUnavailable) }
+            true
+        }
+
         HomeEvent.NotificationShadeUnavailable -> {
             local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
             true
@@ -472,6 +484,7 @@ class HomeViewModel @Inject internal constructor(
             message = local.message,
             restRequests = local.restRequests,
             searchRequests = local.searchRequests,
+            lockRequests = local.lockRequests,
         )
     }
 
@@ -514,7 +527,7 @@ class HomeViewModel @Inject internal constructor(
             !inForeground -> HomePressSituation.ReturningFromElsewhere
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }
-        when (val decision = homePress.onHomePressed(situation, GestureBindings.Defaults)) {
+        when (val decision = homePress.onHomePressed(situation, currentGestures)) {
             HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
                 rowPopups.close()
                 sheet.cancelOpening()
@@ -531,12 +544,16 @@ class HomeViewModel @Inject internal constructor(
             HomePressDecision.ShowHomeAtRest ->
                 local.update { it.copy(restRequests = it.restRequests + 1) }
 
-            is HomePressDecision.Run ->
-                if (decision.action == GestureAction.OpenSearch) {
-                    local.update { it.copy(searchRequests = it.searchRequests + 1) }
-                }
+            is HomePressDecision.Run -> runBoundHomeAction(
+                action = decision.action,
+                entries = appIndex.index.value.entries,
+                launch = { id -> appLauncher.launch(id) },
+                onOpenSearch = { local.update { it.copy(searchRequests = it.searchRequests + 1) } },
+                onLockScreen = { local.update { it.copy(lockRequests = it.lockRequests + 1) } },
+            )
         }
     }
+
     private data class LocalState(
         val sheet: SheetState = SheetState(),
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
@@ -549,6 +566,8 @@ class HomeViewModel @Inject internal constructor(
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
         val searchRequests: Int = 0,
+        /** Rises each time a settled Home press runs its Lock screen binding; the route locks or reports. */
+        val lockRequests: Int = 0,
         /** Installs dismissed from the recently installed card, as stored; kept across a stop like the card above. */
         val dismissedRecentlyInstalled: Set<RecentlyInstalledKey> = emptySet(),
         /** Every recorded launch, decayed, highest first; feeds the suggestions and the usage sort (parity H5, L6). */
@@ -568,11 +587,48 @@ class HomeViewModel @Inject internal constructor(
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = restRequests + 1,
             searchRequests = searchRequests,
+            lockRequests = lockRequests,
             dismissedRecentlyInstalled = dismissedRecentlyInstalled,
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
         )
     }
+}
+
+/**
+ * Runs the binding a settled Home press resolved to, as far as home itself can: search and lock raise
+ * their counters for the route to carry out, a bound app launches when it is still installed in its
+ * profile, and every other action is left to the surface that owns it.
+ */
+private fun runBoundHomeAction(
+    action: GestureAction,
+    entries: List<AppEntry>,
+    launch: (AppEntryId) -> Boolean,
+    onOpenSearch: () -> Unit,
+    onLockScreen: () -> Unit,
+) {
+    when (action) {
+        GestureAction.OpenSearch -> onOpenSearch()
+
+        GestureAction.LockScreen -> onLockScreen()
+
+        is GestureAction.OpenApp -> {
+            val entry = entries.firstOrNull { candidate ->
+                candidate.id.packageName == action.packageName &&
+                    candidate.id.activityName == action.activityName &&
+                    candidate.profileKind.toBoundProfile() == action.profile
+            }
+            if (entry != null) launch(entry.id)
+        }
+
+        else -> Unit
+    }
+}
+
+private fun ProfileKind.toBoundProfile(): BoundAppProfile = when (this) {
+    ProfileKind.Personal -> BoundAppProfile.Personal
+    ProfileKind.Work, ProfileKind.Clone -> BoundAppProfile.Work
+    ProfileKind.Private -> BoundAppProfile.Work
 }
 
 private const val NANOS_PER_MS = 1_000_000L

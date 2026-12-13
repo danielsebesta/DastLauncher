@@ -12,6 +12,10 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +60,27 @@ class PreferencesSettingsRepositoryTest {
 
         assertEquals(AppearanceSettings(), repository.appearance.first())
         assertEquals(HomeSettings(), repository.home.first())
+        assertEquals(GestureBindings.Defaults, repository.gestures.first())
+    }
+
+    @Test
+    fun aGestureBindingIsStoredAndReadBack() = runTest {
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val action = GestureAction.OpenApp("com.example.maps", "com.example.maps.Main", BoundAppProfile.Personal)
+
+        repository.setGestures(GestureBindings.Defaults.with(ConfigurableGesture.DoubleTap, action))
+
+        assertEquals(action, repository.gestures.first().doubleTap)
+        assertEquals(GestureBindings.Defaults.swipeUp, repository.gestures.first().swipeUp)
+    }
+
+    @Test
+    fun legacyOpenAnAppReadsAsNothing() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("gesture_swipe_up")] = "OpenAnApp" }
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(GestureAction.Nothing, repository.gestures.first().swipeUp)
     }
 
     @Test

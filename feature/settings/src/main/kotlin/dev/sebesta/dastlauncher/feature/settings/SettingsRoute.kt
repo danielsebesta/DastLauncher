@@ -16,12 +16,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  *   where the user can hand the role to another launcher (settings spec rule 12).
  * @param onOpenAppInfo called by the "App info" row. The host opens the system's page for DastLauncher.
  * @param onOpenLink called by the About links. The host hands the address to the browser.
+ * @param onOpenAccessibilitySettings called by the gestures page's lock service rows. The host opens the
+ *   system's accessibility settings, where the user turns the lock service on or off themselves.
  */
 @Composable
 fun SettingsRoute(
     onOpenHomeSettings: () -> Unit,
     onOpenAppInfo: () -> Unit,
     onOpenLink: (SettingsLink) -> Unit,
+    onOpenAccessibilitySettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -31,6 +34,7 @@ fun SettingsRoute(
     val currentOnOpenHomeSettings by rememberUpdatedState(onOpenHomeSettings)
     val currentOnOpenAppInfo by rememberUpdatedState(onOpenAppInfo)
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
+    val currentOnOpenAccessibilitySettings by rememberUpdatedState(onOpenAccessibilitySettings)
     SettingsScreen(
         state = uiState,
         onEvent = { event ->
@@ -38,6 +42,7 @@ fun SettingsRoute(
                 SettingsEvent.OpenHomeSettingsRequested -> currentOnOpenHomeSettings()
                 SettingsEvent.OpenAppInfoRequested -> currentOnOpenAppInfo()
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
+                SettingsEvent.OpenAccessibilitySettingsRequested -> currentOnOpenAccessibilitySettings()
                 else -> viewModel.onEvent(event)
             }
         },

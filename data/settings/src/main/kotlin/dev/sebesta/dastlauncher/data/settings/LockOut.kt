@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import dev.sebesta.dastlauncher.core.gestures.SearchLockOut
+
 /**
  * A combination that traps the user, with the setting an import turns back on.
  * The app list is absent: the rail has no off switch.
@@ -10,7 +12,7 @@ internal enum class LockOut(val wayOut: SettingId) {
 }
 
 internal fun lockOuts(settings: LockOutSettings): List<LockOut> = buildList {
-    val searchReachable = settings.glanceSearchButton || settings.gestures.bindsOpenSearch()
+    val searchReachable = SearchLockOut.isSearchReachable(settings.gestures, settings.glanceSearchButton)
     if (!searchReachable) {
         add(LockOut.SearchUnreachable)
     }

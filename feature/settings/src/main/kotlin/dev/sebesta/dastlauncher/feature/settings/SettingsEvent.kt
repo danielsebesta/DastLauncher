@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 
@@ -42,6 +44,15 @@ sealed interface SettingsEvent {
     data class SortWithinSectionByUsageChanged(val on: Boolean) : SettingsEvent
 
     data class WebEngineSelected(val id: String) : SettingsEvent
+
+    /** One binding row picked an action; an app choice is already resolved to its package and profile. */
+    data class GestureActionSelected(val gesture: ConfigurableGesture, val action: GestureAction) : SettingsEvent
+
+    /** "Reset this section": every binding back to its default (gestures spec rule 29). */
+    data object GesturesResetRequested : SettingsEvent
+
+    /** The lock service rows: the host opens the system's accessibility settings page. */
+    data object OpenAccessibilitySettingsRequested : SettingsEvent
 
     /** The "Home screen app" row: the host opens the system's default-home-app page. */
     data object OpenHomeSettingsRequested : SettingsEvent

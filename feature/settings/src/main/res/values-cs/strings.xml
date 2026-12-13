@@ -101,4 +101,42 @@
     <item quantity="many">%d aplikace vybráno</item>
     <item quantity="other">%d aplikací vybráno</item>
   </plurals>
+  <string name="settings_gesture_group_home">Domov</string>
+  <string name="settings_gesture_group_rows">Řádky aplikací</string>
+  <string name="settings_gesture_swipe_up">Přejetí prstem nahoru na domovské obrazovce</string>
+  <string name="settings_gesture_swipe_down">Přejetí prstem dolů na domovské obrazovce</string>
+  <string name="settings_gesture_double_tap">Dvojité klepnutí na prázdné místo</string>
+  <string name="settings_gesture_long_press">Dlouhé stisknutí prázdného místa</string>
+  <string name="settings_gesture_home_while_home">Stisknutí tlačítka Domů na domovské obrazovce</string>
+  <string name="settings_gesture_row_swipe_toward_thumb">Přejetí řádku směrem k palci</string>
+  <string name="settings_gesture_row_swipe_toward_other">Přejetí řádku směrem od palce</string>
+  <string name="settings_action_nothing">Nic</string>
+  <string name="settings_action_open_search">Otevřít hledání</string>
+  <string name="settings_action_open_app_list">Otevřít seznam aplikací</string>
+  <string name="settings_action_open_widget_page">Otevřít stránku widgetů</string>
+  <string name="settings_action_open_home_menu">Otevřít nabídku domova</string>
+  <string name="settings_action_notification_shade">Panel oznámení</string>
+  <string name="settings_action_quick_settings">Rychlá nastavení</string>
+  <string name="settings_action_lock_screen">Zamknout obrazovku</string>
+  <string name="settings_action_open_settings">Otevřít nastavení</string>
+  <string name="settings_action_open_app_sheet">Otevřít nabídku řádku</string>
+  <string name="settings_action_open_app_info">Informace o aplikaci</string>
+  <string name="settings_action_open_app">Otevřít aplikaci</string>
+  <string name="settings_gesture_needs_lock_service">Vyžaduje službu zámku</string>
+  <string name="settings_gesture_app_picker_search">Hledat aplikace</string>
+  <string name="settings_gesture_app_picker_no_match">Žádná aplikace neodpovídá</string>
+  <string name="settings_gesture_lock_service_title">Služba zámku obrazovky</string>
+  <string name="settings_gesture_lock_service_on">Zapnuto</string>
+  <string name="settings_gesture_lock_service_off">Vypnuto</string>
+  <string name="settings_gesture_lock_service_turn_on">Zapnout</string>
+  <string name="settings_gesture_lock_service_open_settings">Otevřít nastavení přístupnosti</string>
+  <string name="settings_gesture_lock_service_summary_off">Umožňuje gestu zamknout obrazovku. Android ji ukazuje jako službu přístupnosti</string>
+  <string name="settings_gesture_lock_service_summary_on">Zapnuto. Vypnete ji v systémovém nastavení přístupnosti</string>
+  <string name="settings_gesture_lock_disclosure_title">Povolit DastLauncheru zamykat obrazovku?</string>
+  <string name="settings_gesture_lock_disclosure_body">Android to nazývá služba přístupnosti. DastLauncher ji používá k jediné věci: stiskne tlačítko zámku, když o to požádáte. Nečte vaši obrazovku, vaše psaní ani vaše aplikace. Kdykoli ji můžete vypnout. Android může občas zobrazit připomínku o této službě; je to normální.</string>
+  <string name="settings_gesture_lock_disclosure_continue">Pokračovat</string>
+  <string name="settings_gesture_lock_disclosure_not_now">Teď ne</string>
+  <string name="settings_gestures_reset">Obnovit výchozí gesta</string>
+  <string name="settings_gestures_reset_summary">Každé gesto zpět na původní akci. Služba zámku zůstane beze změny</string>
 </resources>
+

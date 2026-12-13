@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
@@ -48,6 +49,7 @@ fun SettingsScreen(
                 SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, pageModifier)
                 SettingsPage.Home -> HomeSettingsPage(state, onEvent, pageModifier)
                 SettingsPage.Search -> SearchSettingsPage(state, onEvent, pageModifier)
+                SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, pageModifier)
                 SettingsPage.About -> AboutSettingsPage(state, onEvent, pageModifier)
             }
         }
@@ -82,6 +84,12 @@ private fun SettingsScreenSearchPreview() {
 @Composable
 private fun SettingsScreenAboutPreview() {
     SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.about, onEvent = {}) }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun SettingsScreenGesturesPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.gestures, onEvent = {}) }
 }
 
 @Preview(widthDp = 360, heightDp = 640)

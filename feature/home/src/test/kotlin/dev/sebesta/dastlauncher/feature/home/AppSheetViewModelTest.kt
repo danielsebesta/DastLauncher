@@ -99,6 +99,7 @@ class AppSheetViewModelTest {
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+        settings = FakeSettingsRepository(),
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->

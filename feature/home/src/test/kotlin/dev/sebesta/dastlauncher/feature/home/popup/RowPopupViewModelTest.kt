@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource
 import dev.sebesta.dastlauncher.feature.home.FakeMediaPlaybackRepository
+import dev.sebesta.dastlauncher.feature.home.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.home.FakeUsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -100,6 +101,7 @@ class RowPopupViewModelTest {
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+        settings = FakeSettingsRepository(),
     )
 
     private fun HomeUiState.popup() = (this as HomeUiState.Ready).rowPopup

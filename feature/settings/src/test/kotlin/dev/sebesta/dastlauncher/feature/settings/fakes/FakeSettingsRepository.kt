@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.fakes
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -14,9 +15,11 @@ import kotlinx.coroutines.flow.StateFlow
 class FakeSettingsRepository : SettingsRepository {
     private val appearanceState = MutableStateFlow(AppearanceSettings())
     private val homeState = MutableStateFlow(HomeSettings())
+    private val gesturesState = MutableStateFlow(GestureBindings.Defaults)
 
     override val appearance: StateFlow<AppearanceSettings> = appearanceState
     override val home: StateFlow<HomeSettings> = homeState
+    override val gestures: StateFlow<GestureBindings> = gesturesState
 
     override suspend fun setTheme(theme: ThemeMode) {
         appearanceState.value = appearanceState.value.copy(theme = theme)
@@ -68,5 +71,9 @@ class FakeSettingsRepository : SettingsRepository {
             showSuggestions = showSuggestions,
             sortWithinSectionByUsage = sortWithinSectionByUsage,
         )
+    }
+
+    override suspend fun setGestures(bindings: GestureBindings) {
+        gesturesState.value = bindings
     }
 }

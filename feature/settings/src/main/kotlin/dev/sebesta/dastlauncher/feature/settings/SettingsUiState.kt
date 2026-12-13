@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
@@ -17,6 +18,11 @@ data class SettingsUiState(
     val page: SettingsPage = SettingsPage.Root,
     val appearance: AppearanceSettings = AppearanceSettings(),
     val home: HomeSettings = HomeSettings(),
+    val gestures: GestureBindings = GestureBindings.Defaults,
+    /** The apps the gestures page's app picker may bind, in index order. */
+    val gestureAppOptions: List<GestureAppOption> = emptyList(),
+    /** Whether the lock service is allowed in the system accessibility settings, read on every resume. */
+    val lockServiceEnabled: Boolean = false,
     val webEngineId: String = WebEngine.Default.id,
     val isHomeApp: Boolean = false,
     val appVersion: String = "",

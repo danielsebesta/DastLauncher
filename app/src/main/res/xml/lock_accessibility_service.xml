@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deliberately minimal, adapted from ARK-Launcher's lock_accessibility_service.xml (Apache-2.0) with
+  mu-launcher's empty package list (MIT): no accessibilityEventTypes (the service receives no events),
+  no window-content access, no gestures. Locking the screen is the only thing it ever does.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRequestEnhancedWebAccessibility="false"
+    android:canRequestFilterKeyEvents="false"
+    android:canRequestTouchExplorationMode="false"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/lock_service_description"
+    android:packageNames="" />

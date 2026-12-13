@@ -79,6 +79,7 @@ class HomeViewModelTest {
     private val dismissals = FakeRecentlyInstalledDismissals()
     private val recentlyInstalledHolder = RecentlyInstalledHolder(dismissals) { NOW }
     private val media = FakeMediaPlaybackRepository()
+    private val gestureSettings = FakeSettingsRepository()
 
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
@@ -108,6 +109,7 @@ class HomeViewModelTest {
         recentlyInstalledHolder = recentlyInstalledHolder,
         mediaPlayback = media,
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+        settings = gestureSettings,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

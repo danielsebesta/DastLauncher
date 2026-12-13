@@ -10,6 +10,8 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -29,6 +31,7 @@ import javax.inject.Singleton
  *
  * A damaged file is treated as empty, which leaves every value at its default (settings spec section 3).
  */
+@Suppress("TooManyFunctions")
 @Singleton
 internal class PreferencesSettingsRepository @Inject constructor(
     @SettingsDataStore private val dataStore: DataStore<Preferences>,
@@ -63,6 +66,21 @@ internal class PreferencesSettingsRepository @Inject constructor(
             tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
             showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
             sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
+        )
+    }
+
+    override val gestures: Flow<GestureBindings> = values.map { preferences ->
+        val defaults = GestureBindings.Defaults
+        GestureBindings(
+            swipeUp = preferences[StoredKeys.GestureSwipeUp].toBoundGesture(defaults.swipeUp),
+            swipeDown = preferences[StoredKeys.GestureSwipeDown].toBoundGesture(defaults.swipeDown),
+            doubleTap = preferences[StoredKeys.GestureDoubleTap].toBoundGesture(defaults.doubleTap),
+            longPress = preferences[StoredKeys.GestureLongPress].toBoundGesture(defaults.longPress),
+            rowSwipeTowardThumb =
+            preferences[StoredKeys.GestureRowSwipeTowardThumb].toBoundGesture(defaults.rowSwipeTowardThumb),
+            rowSwipeTowardOther =
+            preferences[StoredKeys.GestureRowSwipeTowardOther].toBoundGesture(defaults.rowSwipeTowardOther),
+            homeWhileHome = preferences[StoredKeys.GestureHomeWhileHome].toBoundGesture(defaults.homeWhileHome),
         )
     }
 
@@ -130,4 +148,22 @@ internal class PreferencesSettingsRepository @Inject constructor(
             it[StoredKeys.SortWithinSectionByUsage] = sortWithinSectionByUsage
         }
     }
+
+    override suspend fun setGestures(bindings: GestureBindings) {
+        dataStore.edit { preferences ->
+            ConfigurableGesture.entries.forEach { gesture ->
+                preferences[gesture.storedKey()] = bindings[gesture].toStoredValue()
+            }
+        }
+    }
+}
+
+private fun ConfigurableGesture.storedKey(): Preferences.Key<String> = when (this) {
+    ConfigurableGesture.SwipeUp -> StoredKeys.GestureSwipeUp
+    ConfigurableGesture.SwipeDown -> StoredKeys.GestureSwipeDown
+    ConfigurableGesture.DoubleTap -> StoredKeys.GestureDoubleTap
+    ConfigurableGesture.LongPress -> StoredKeys.GestureLongPress
+    ConfigurableGesture.RowSwipeTowardThumb -> StoredKeys.GestureRowSwipeTowardThumb
+    ConfigurableGesture.RowSwipeTowardOther -> StoredKeys.GestureRowSwipeTowardOther
+    ConfigurableGesture.HomeWhileHome -> StoredKeys.GestureHomeWhileHome
 }

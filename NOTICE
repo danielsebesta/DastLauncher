@@ -24,9 +24,25 @@ ARK-Launcher
            the Resources cache, the appfilter parse loop and the drawable lookup). Each adapted file keeps the
            Apache-2.0 header and says what was changed. Rewritten in DastLauncher's packages around serial numbers,
            a single event queue and a fake for tests.
+   Also used in: feature/home (gesture/LockAccessibilityService.kt is adapted from ARK lock-only
+           accessibility service: it holds one running instance and does nothing but
+           performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)) and app (res/xml/lock_accessibility_service.xml,
+           adapted from ARK config: no event types, no window content). ARK HomeSwipeTarget precedence
+           (a touch starting on an app or folder wins over the drawer swipe; the system gesture zone is
+           never ours) was consulted for the settings picker row-swipe exclusions.
   ARK-Launcher's own NOTICE credits the Android Open Source Project's Launcher3 (Apache-2.0) for patterns in code
   that DastLauncher did not take; nothing from Launcher3 itself is included here.
 
+mu-launcher (Finn Glas original, Josia Pietsch modifications)
+  Licence: MIT
+  Source:  https://github.com/jrpie/launcher, commit c244d45bf9cd745dbff7d2a3949756bcc5f7eb66
+  Copyright (c) 2020 Finn Glas (https://github.com/finnmglas/Launcher)
+  Modifications Copyright (c) 2025 Josia Pietsch
+  Used in: feature/settings (ui/GesturesSettingsPage.kt: the gesture-as-data table behind the picker - each
+           gesture row names the actions it may run, as mu-launcher actions/Gesture.kt does) and
+           feature/home (gesture/AndroidScreenLocker.kt: one lock interface, enabled-check then lock,
+           in the shape of mu-launcher actions/lock/*). Adapted to the sealed binding model and Compose;
+           no Views code was taken. The MIT licence text is in the mu-launcher repository LICENSE file.
 Vulcan Launcher
   Licence: MIT
   Source:  https://github.com/krishnanunnir/vulcan-launcher, commit 736ab7b49f239843ddc3b1b418d6d67392a14413

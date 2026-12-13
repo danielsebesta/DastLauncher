@@ -77,6 +77,7 @@ internal class SettingsScreenshotTest(
         Appearance(SettingsPreviewData.appearance),
         Home(SettingsPreviewData.home),
         Search(SettingsPreviewData.search),
+        Gestures(SettingsPreviewData.gestures),
         About(SettingsPreviewData.about),
     }
 

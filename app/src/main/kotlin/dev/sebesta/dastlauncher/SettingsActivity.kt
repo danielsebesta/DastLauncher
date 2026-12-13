@@ -35,6 +35,9 @@ class SettingsActivity : ComponentActivity() {
                                 onOpenHomeSettings = { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
                                 onOpenAppInfo = ::openAppInfo,
                                 onOpenLink = { link -> openLink(link.url) },
+                                onOpenAccessibilitySettings = {
+                                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                                },
                             )
                         },
                     )

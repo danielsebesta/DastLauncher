@@ -10,6 +10,7 @@ android {
 dependencies {
     api(project(":core:datastore"))
     api(project(":core:model"))
+    api(project(":core:gestures"))
     api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.datastore.preferences)
 

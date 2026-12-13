@@ -90,6 +90,7 @@ class HomeSuggestionsViewModelTest {
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()) { NOW },
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = suggestedAppsHolder,
+        settings = FakeSettingsRepository(),
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

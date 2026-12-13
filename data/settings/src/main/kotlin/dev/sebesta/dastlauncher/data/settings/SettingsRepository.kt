@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
 
@@ -11,11 +13,18 @@ import kotlinx.coroutines.flow.Flow
  *
  * A stored value that cannot be read, or that names an option this version does not know, falls back to its default
  * and never breaks the others. The theme, icon shape and font choices themselves are kept by `:core:datastore`.
+ *
+ * Twelve writers by design (the usage-order pair is one method since #153, gesture bindings since the unification):
+ * splitting this interface is tracked follow-up, not done by suppression alone.
  */
+@Suppress("TooManyFunctions")
 interface SettingsRepository {
     val appearance: Flow<AppearanceSettings>
 
     val home: Flow<HomeSettings>
+
+    /** The seven gesture bindings (gestures spec section 2.6); defaults until each is changed. */
+    val gestures: Flow<GestureBindings>
 
     suspend fun setTheme(theme: ThemeMode)
 
@@ -53,4 +62,8 @@ interface SettingsRepository {
      * both, so neither toggle can revert the other.
      */
     suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean)
+
+    /** Stores the whole binding map at once; [dev.sebesta.dastlauncher.core.gestures.GestureBindings.Defaults]
+     * resets the section. The lock service is a system switch and is never part of this. */
+    suspend fun setGestures(bindings: GestureBindings)
 }

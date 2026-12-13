@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -82,6 +83,7 @@ class StoredHomePreferencesSourceTest {
     ) : SettingsRepository {
         override val appearance: Flow<AppearanceSettings> = flowOf(appearance)
         override val home: Flow<HomeSettings> = flowOf(home)
+        override val gestures: Flow<GestureBindings> = flowOf(GestureBindings.Defaults)
 
         override suspend fun setTheme(theme: ThemeMode) = error("Not written in this test")
 
@@ -107,5 +109,7 @@ class StoredHomePreferencesSourceTest {
             showSuggestions: Boolean,
             sortWithinSectionByUsage: Boolean,
         ) = error("Not written in this test")
+
+        override suspend fun setGestures(bindings: GestureBindings) = error("Not written in this test")
     }
 }

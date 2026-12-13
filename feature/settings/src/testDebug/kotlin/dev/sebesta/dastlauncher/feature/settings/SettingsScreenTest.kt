@@ -55,7 +55,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun aWaitingSectionCannotBeOpened() {
         show()
 
-        composeRule.onNodeWithText("Gestures").assertIsNotEnabled()
+        composeRule.onNodeWithText("Profiles and privacy").assertIsNotEnabled()
         assertEquals(emptyList<SettingsEvent>(), events)
     }
 

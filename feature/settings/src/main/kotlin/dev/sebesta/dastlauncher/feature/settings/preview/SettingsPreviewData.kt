@@ -2,10 +2,13 @@ package dev.sebesta.dastlauncher.feature.settings.preview
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
@@ -34,6 +37,29 @@ internal object SettingsPreviewData {
     val search = SettingsUiState(
         page = SettingsPage.Search,
         webEngineId = "seznam",
+        isLoading = false,
+    )
+
+    val gestures = SettingsUiState(
+        page = SettingsPage.Gestures,
+        gestures = GestureBindings.Defaults,
+        gestureAppOptions = listOf(
+            GestureAppOption(
+                packageName = "com.example.maps",
+                activityName = "com.example.maps.Main",
+                profileSerial = 0,
+                label = "Maps",
+                profile = BoundAppProfile.Personal,
+            ),
+            GestureAppOption(
+                packageName = "com.example.camera",
+                activityName = "com.example.camera.Main",
+                profileSerial = 0,
+                label = "Camera",
+                profile = BoundAppProfile.Personal,
+            ),
+        ),
+        lockServiceEnabled = false,
         isLoading = false,
     )
 

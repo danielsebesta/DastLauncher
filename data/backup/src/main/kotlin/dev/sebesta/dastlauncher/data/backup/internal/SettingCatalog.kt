@@ -75,13 +75,51 @@ private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
 
 private fun BackupSettings.choiceOrDefault(definition: ChoiceDef): String {
     val raw = choices[definition.key]
+    if (definition.key in GESTURE_WIRE_KEYS) {
+        // The deleted payload-less enum entry named no app, so it migrates to unbound, never to a default
+        // that invents an action; an app action without its payload texts is unbound for the same reason.
+        if (raw == SettingKey.OPEN_AN_APP || raw == "OpenAnApp") return SettingKey.NOTHING
+        if (raw == SettingKey.OPEN_APP && !gestureAppPayloadPresent(definition.key)) return SettingKey.NOTHING
+    }
     return if (raw != null && raw in definition.allowed) raw else definition.default
+}
+
+private fun BackupSettings.gestureAppPayloadPresent(wireKey: String): Boolean =
+    gesturePayloadKeys(wireKey).any { !texts[it].isNullOrBlank() }
+
+/** The seven gesture wire keys, in binding order; an app target adds its three texts under each key. */
+internal val GESTURE_WIRE_KEYS: List<String> = listOf(
+    SettingKey.GESTURE_SWIPE_UP,
+    SettingKey.GESTURE_SWIPE_DOWN,
+    SettingKey.GESTURE_DOUBLE_TAP,
+    SettingKey.GESTURE_LONG_PRESS,
+    SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB,
+    SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER,
+    SettingKey.GESTURE_HOME_WHILE_HOME,
+)
+
+private fun gesturePayloadKeys(wireKey: String): List<String> = listOf(
+    "${wireKey}_app_package",
+    "${wireKey}_app_activity",
+    "${wireKey}_app_profile",
+)
+
+private fun gesturePayloadDefinitions(): List<SettingDef> = GESTURE_WIRE_KEYS.flatMap { wireKey ->
+    gesturePayloadKeys(wireKey).map { payloadKey -> TextDef(payloadKey, "") }
 }
 
 private fun buildDefinitions(): List<SettingDef> {
     val gestures = setOf(
         SettingKey.OPEN_SEARCH,
+        SettingKey.OPEN_APP_LIST,
+        SettingKey.OPEN_WIDGET_PAGE,
         SettingKey.NOTIFICATION_SHADE,
+        SettingKey.QUICK_SETTINGS,
+        SettingKey.LOCK_SCREEN,
+        SettingKey.OPEN_SETTINGS,
+        SettingKey.OPEN_APP_SHEET,
+        SettingKey.OPEN_APP_INFO,
+        SettingKey.OPEN_APP,
         SettingKey.NOTHING,
         SettingKey.HOME_MENU,
     )
@@ -195,13 +233,16 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     ChoiceDef(SettingKey.GESTURE_SWIPE_DOWN, SettingKey.NOTIFICATION_SHADE, gestures),
     ChoiceDef(SettingKey.GESTURE_DOUBLE_TAP, SettingKey.NOTHING, gestures),
     ChoiceDef(SettingKey.GESTURE_LONG_PRESS, SettingKey.HOME_MENU, gestures),
+    ChoiceDef(SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB, SettingKey.OPEN_APP_SHEET, gestures),
+    ChoiceDef(SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER, SettingKey.NOTHING, gestures),
+    ChoiceDef(SettingKey.GESTURE_HOME_WHILE_HOME, SettingKey.OPEN_SEARCH, gestures),
     ChoiceDef(
         SettingKey.WORK_APPS_PLACEMENT,
         SettingKey.WORK_APPS_OWN_SECTION,
         setOf(SettingKey.WORK_APPS_OWN_SECTION),
     ),
     FlagDef(SettingKey.INCLUDE_USAGE_HISTORY, false),
-)
+) + gesturePayloadDefinitions()
 
 private const val HOME_DIM_MAX: Int = 80
 private const val TOUCH_STRIP_DEFAULT: Int = 48

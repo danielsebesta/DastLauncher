@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -11,6 +13,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -27,26 +30,40 @@ class SettingsViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
     private val webEngines: WebEngineRepository,
     private val homeRole: HomeRoleRepository,
+    private val appIndex: AppIndexRepository,
+    private val lockStatus: LockServiceStatus,
     appVersion: AppVersionSource,
 ) : ViewModel() {
     private val page = MutableStateFlow(SettingsPage.Root)
+    private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
 
     val uiState: StateFlow<SettingsUiState> = combine(
-        page,
-        settings.appearance,
-        settings.home,
-        webEngines.engine,
-        homeRole.isHomeApp,
-    ) { page, appearance, home, engine, isHomeApp ->
-        SettingsUiState(
-            page = page,
-            appearance = appearance,
-            home = home,
-            webEngineId = engine.id,
-            isHomeApp = isHomeApp,
-            appVersion = versionName,
-            isLoading = false,
+        combine(
+            page,
+            settings.appearance,
+            settings.home,
+            webEngines.engine,
+            homeRole.isHomeApp,
+        ) { page, appearance, home, engine, isHomeApp ->
+            SettingsUiState(
+                page = page,
+                appearance = appearance,
+                home = home,
+                webEngineId = engine.id,
+                isHomeApp = isHomeApp,
+                appVersion = versionName,
+                isLoading = false,
+            )
+        },
+        settings.gestures,
+        appIndex.index,
+        lockServiceEnabled,
+    ) { base, gestures, index, lockEnabled ->
+        base.copy(
+            gestures = gestures,
+            gestureAppOptions = index.toGestureAppOptions(),
+            lockServiceEnabled = lockEnabled,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -60,11 +77,15 @@ class SettingsViewModel @Inject internal constructor(
 
             SettingsEvent.PageClosed -> page.value = SettingsPage.Root
 
-            SettingsEvent.Resumed -> homeRole.refresh()
+            SettingsEvent.Resumed -> {
+                homeRole.refresh()
+                lockServiceEnabled.value = lockStatus.isEnabled()
+            }
 
             // The host opens a system page or the browser; nothing is stored.
             SettingsEvent.OpenHomeSettingsRequested,
             SettingsEvent.OpenAppInfoRequested,
+            SettingsEvent.OpenAccessibilitySettingsRequested,
             is SettingsEvent.OpenLinkRequested,
             -> Unit
 
@@ -76,12 +97,23 @@ class SettingsViewModel @Inject internal constructor(
         if (saveHomeChoice(event)) return
         when (event) {
             is SettingsEvent.ThemeSelected -> save { setTheme(event.theme) }
+
             is SettingsEvent.AccentChanged -> save { setAccent(event.accent) }
+
             is SettingsEvent.PitchBlackChanged -> save { setPitchBlack(event.on) }
+
             is SettingsEvent.WallpaperDimChanged -> save { setWallpaperDim(event.percent) }
+
             is SettingsEvent.IconShapeSelected -> save { setIconShape(event.shape) }
+
             is SettingsEvent.SystemFontChanged -> save { setUseSystemFont(event.on) }
+
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
+
+            is SettingsEvent.GestureActionSelected,
+            SettingsEvent.GesturesResetRequested,
+            -> saveGestureChoice(event)
+
             else -> Unit
         }
     }
@@ -129,6 +161,20 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         else -> false
+    }
+
+    private fun saveGestureChoice(event: SettingsEvent) {
+        viewModelScope.launch {
+            val bindings = when (event) {
+                is SettingsEvent.GestureActionSelected ->
+                    settings.gestures.first().with(event.gesture, event.action)
+
+                SettingsEvent.GesturesResetRequested -> GestureBindings.Defaults
+
+                else -> return@launch
+            }
+            settings.setGestures(bindings)
+        }
     }
 
     private fun save(change: suspend SettingsRepository.() -> Unit) {

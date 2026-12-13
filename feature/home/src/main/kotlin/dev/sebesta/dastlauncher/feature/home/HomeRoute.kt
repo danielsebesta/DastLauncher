@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
+import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
 
 /**
  * Home with its view model: the entry point the app shows while DastLauncher is the home app.
@@ -52,11 +53,14 @@ fun HomeRoute(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(HomeEvent.Stopped) }
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
 
-    val searchRequests = (uiState as? HomeUiState.Ready)?.searchRequests ?: 0
+    val ready = uiState as? HomeUiState.Ready
     val currentOnOpenSearchForRequest by rememberUpdatedState(onOpenSearch)
-    LaunchedEffect(searchRequests) {
-        if (searchRequests > 0) currentOnOpenSearchForRequest()
-    }
+    RequestEffects(
+        searchRequests = ready?.searchRequests ?: 0,
+        lockRequests = ready?.lockRequests ?: 0,
+        onOpenSearch = { currentOnOpenSearchForRequest() },
+        onLockUnavailable = { viewModel.onEvent(HomeEvent.ScreenLockUnavailable) },
+    )
 
     val context = LocalContext.current
     val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
@@ -103,4 +107,23 @@ fun HomeRoute(
         header = header,
         widget = widget,
     )
+}
+
+/** The count-driven requests home raises: search to show, and a lock the service may refuse. */
+@Composable
+private fun RequestEffects(
+    searchRequests: Int,
+    lockRequests: Int,
+    onOpenSearch: () -> Unit,
+    onLockUnavailable: () -> Unit,
+) {
+    val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
+    val currentOnLockUnavailable by rememberUpdatedState(onLockUnavailable)
+    LaunchedEffect(searchRequests) {
+        if (searchRequests > 0) currentOnOpenSearch()
+    }
+    val screenLocker = remember { AndroidScreenLocker() }
+    LaunchedEffect(lockRequests) {
+        if (lockRequests > 0 && !screenLocker.lock()) currentOnLockUnavailable()
+    }
 }

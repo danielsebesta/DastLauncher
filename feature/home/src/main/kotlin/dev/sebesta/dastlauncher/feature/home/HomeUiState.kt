@@ -51,6 +51,8 @@ sealed interface HomeUiState {
         val restRequests: Int = 0,
         /** Rises each time Home pressed on a settled home runs its Open search binding; the host shows search. */
         val searchRequests: Int = 0,
+        /** Rises each time Home pressed on a settled home runs its Lock screen binding; the route locks. */
+        val lockRequests: Int = 0,
         /** The media card at the head of the home column; null when no session qualifies (spec 2.6). */
         val mediaCard: HomeMediaCard? = null,
     ) : HomeUiState {
@@ -69,6 +71,9 @@ sealed interface HomeMessage {
 
     /** The platform refused the notification shade (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeMessage
+
+    /** The lock service is off, so a Lock screen binding cannot run (gestures spec rules 41-42). */
+    data object ScreenLockUnavailable : HomeMessage
 
     /** No app took the still-image camera intent of the action button. */
     data object CameraUnavailable : HomeMessage

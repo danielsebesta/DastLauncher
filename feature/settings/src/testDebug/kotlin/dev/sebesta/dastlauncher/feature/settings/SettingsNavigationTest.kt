@@ -12,8 +12,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -40,6 +42,8 @@ internal class SettingsNavigationTest {
             settings,
             FakeWebEngineRepository(),
             FakeHomeRoleRepository(isHomeAppOnDevice = true),
+            FakeAppIndexRepository(),
+            FakeLockServiceStatus(),
         ) { "0.1.0" }
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()

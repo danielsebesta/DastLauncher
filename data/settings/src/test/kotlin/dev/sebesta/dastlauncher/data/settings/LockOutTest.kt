@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -14,10 +16,9 @@ class LockOutTest {
         val found = lockOuts(
             settings(
                 glanceSearchButton = false,
-                gestures = GestureBindings(
+                gestures = GestureBindings.AllNothing.copy(
                     swipeUp = GestureAction.LockScreen,
                     swipeDown = GestureAction.NotificationShade,
-                    doubleTap = GestureAction.Nothing,
                     longPress = GestureAction.OpenHomeMenu,
                 ),
             ),
@@ -29,18 +30,15 @@ class LockOutTest {
 
     @Test
     fun anyOpenSearchGestureKeepsSearchReachable() {
-        val closed = GestureBindings(
-            swipeUp = GestureAction.Nothing,
-            swipeDown = GestureAction.Nothing,
-            doubleTap = GestureAction.Nothing,
-            longPress = GestureAction.Nothing,
-        )
+        val closed = GestureBindings.AllNothing
         val openOnOneGesture = listOf(
             closed.copy(swipeUp = GestureAction.OpenSearch),
             closed.copy(swipeDown = GestureAction.OpenSearch),
             closed.copy(doubleTap = GestureAction.OpenSearch),
             closed.copy(longPress = GestureAction.OpenSearch),
-            closed.copy(homePressedWhileHome = GestureAction.OpenSearch),
+            closed.copy(rowSwipeTowardThumb = GestureAction.OpenSearch),
+            closed.copy(rowSwipeTowardOther = GestureAction.OpenSearch),
+            closed.copy(homeWhileHome = GestureAction.OpenSearch),
         )
 
         openOnOneGesture.forEach { gestures ->
@@ -55,17 +53,7 @@ class LockOutTest {
     fun glanceSearchButtonKeepsSearchReachable() {
         assertEquals(
             emptyList<LockOut>(),
-            lockOuts(
-                settings(
-                    glanceSearchButton = true,
-                    gestures = GestureBindings(
-                        swipeUp = GestureAction.Nothing,
-                        swipeDown = GestureAction.Nothing,
-                        doubleTap = GestureAction.Nothing,
-                        longPress = GestureAction.Nothing,
-                    ),
-                ),
-            ),
+            lockOuts(settings(glanceSearchButton = true, gestures = GestureBindings.AllNothing)),
         )
     }
 
@@ -90,10 +78,8 @@ class LockOutTest {
                 showIcons = false,
                 showLabels = false,
                 glanceSearchButton = false,
-                gestures = GestureBindings(
-                    swipeUp = GestureAction.Nothing,
+                gestures = GestureBindings.AllNothing.copy(
                     swipeDown = GestureAction.NotificationShade,
-                    doubleTap = GestureAction.Nothing,
                     longPress = GestureAction.OpenHomeMenu,
                 ),
             ),
@@ -108,12 +94,7 @@ class LockOutTest {
         showIcons: Boolean = true,
         showLabels: Boolean = true,
         glanceSearchButton: Boolean = true,
-        gestures: GestureBindings = GestureBindings(
-            swipeUp = GestureAction.OpenSearch,
-            swipeDown = GestureAction.NotificationShade,
-            doubleTap = GestureAction.Nothing,
-            longPress = GestureAction.OpenHomeMenu,
-        ),
+        gestures: GestureBindings = GestureBindings.Defaults,
     ) = LockOutSettings(
         showIcons = showIcons,
         showLabels = showLabels,

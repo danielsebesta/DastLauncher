@@ -18,4 +18,13 @@ internal object StoredKeys {
     val TickPerLetter = booleanPreferencesKey("rail_haptic_tick")
     val ShowSuggestions = booleanPreferencesKey("show_suggested_apps")
     val SortWithinSectionByUsage = booleanPreferencesKey("sort_within_section_by_usage")
+
+    // The seven gesture bindings (gestures spec section 7), under the backup wire names.
+    val GestureSwipeUp = stringPreferencesKey("gesture_swipe_up")
+    val GestureSwipeDown = stringPreferencesKey("gesture_swipe_down")
+    val GestureDoubleTap = stringPreferencesKey("gesture_double_tap")
+    val GestureLongPress = stringPreferencesKey("gesture_long_press")
+    val GestureRowSwipeTowardThumb = stringPreferencesKey("gesture_row_swipe_toward_thumb")
+    val GestureRowSwipeTowardOther = stringPreferencesKey("gesture_row_swipe_toward_other")
+    val GestureHomeWhileHome = stringPreferencesKey("gesture_home_while_home")
 }

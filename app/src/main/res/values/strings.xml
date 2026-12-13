@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncher lock screen</string>
+  <string name="lock_service_description">Locks the screen when a gesture you set asks it to. It never reads the screen, your typing or your apps.</string>
 </resources>

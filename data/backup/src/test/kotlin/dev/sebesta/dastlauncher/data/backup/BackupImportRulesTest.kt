@@ -124,6 +124,7 @@ class BackupImportRulesTest {
                     SettingKey.GESTURE_SWIPE_DOWN to SettingKey.NOTHING,
                     SettingKey.GESTURE_DOUBLE_TAP to SettingKey.NOTHING,
                     SettingKey.GESTURE_LONG_PRESS to SettingKey.NOTHING,
+                    SettingKey.GESTURE_HOME_WHILE_HOME to SettingKey.NOTHING,
                 ),
             ),
         )

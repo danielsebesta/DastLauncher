@@ -10,4 +10,7 @@ import dagger.hilt.components.SingletonComponent
 internal interface SettingsModule {
     @Binds
     fun appVersionSource(source: PackageAppVersionSource): AppVersionSource
+
+    @Binds
+    fun lockServiceStatus(source: AndroidLockServiceStatus): LockServiceStatus
 }

@@ -99,4 +99,42 @@
     <item quantity="one">%d app selected</item>
     <item quantity="other">%d apps selected</item>
   </plurals>
+  <string name="settings_gesture_group_home">Home</string>
+  <string name="settings_gesture_group_rows">App rows</string>
+  <string name="settings_gesture_swipe_up">Swipe up on home</string>
+  <string name="settings_gesture_swipe_down">Swipe down on home</string>
+  <string name="settings_gesture_double_tap">Double-tap on empty space</string>
+  <string name="settings_gesture_long_press">Long-press on empty space</string>
+  <string name="settings_gesture_home_while_home">Home pressed while home</string>
+  <string name="settings_gesture_row_swipe_toward_thumb">Swipe a row toward your thumb</string>
+  <string name="settings_gesture_row_swipe_toward_other">Swipe a row away from your thumb</string>
+  <string name="settings_action_nothing">Nothing</string>
+  <string name="settings_action_open_search">Open search</string>
+  <string name="settings_action_open_app_list">Open app list</string>
+  <string name="settings_action_open_widget_page">Open widget page</string>
+  <string name="settings_action_open_home_menu">Open home menu</string>
+  <string name="settings_action_notification_shade">Notification shade</string>
+  <string name="settings_action_quick_settings">Quick settings</string>
+  <string name="settings_action_lock_screen">Lock screen</string>
+  <string name="settings_action_open_settings">Open settings</string>
+  <string name="settings_action_open_app_sheet">Open row popup</string>
+  <string name="settings_action_open_app_info">Open app info</string>
+  <string name="settings_action_open_app">Open an app</string>
+  <string name="settings_gesture_needs_lock_service">Needs lock service</string>
+  <string name="settings_gesture_app_picker_search">Search apps</string>
+  <string name="settings_gesture_app_picker_no_match">No app matches</string>
+  <string name="settings_gesture_lock_service_title">Lock screen service</string>
+  <string name="settings_gesture_lock_service_on">On</string>
+  <string name="settings_gesture_lock_service_off">Off</string>
+  <string name="settings_gesture_lock_service_turn_on">Turn on</string>
+  <string name="settings_gesture_lock_service_open_settings">Open accessibility settings</string>
+  <string name="settings_gesture_lock_service_summary_off">Lets a gesture lock the screen. Android shows it as an accessibility service</string>
+  <string name="settings_gesture_lock_service_summary_on">On. Turn it off in the system accessibility settings</string>
+  <string name="settings_gesture_lock_disclosure_title">Allow DastLauncher to lock the screen?</string>
+  <string name="settings_gesture_lock_disclosure_body">Android calls this an accessibility service. DastLauncher uses it for one thing: pressing the lock button when you ask it to. It does not read your screen, your typing or your apps. You can turn it off at any time. Android may show a reminder about this service now and then; that is normal.</string>
+  <string name="settings_gesture_lock_disclosure_continue">Continue</string>
+  <string name="settings_gesture_lock_disclosure_not_now">Not now</string>
+  <string name="settings_gestures_reset">Reset gestures to defaults</string>
+  <string name="settings_gestures_reset_summary">Every binding back to what it was first set to. The lock service is left alone</string>
 </resources>
+

@@ -90,8 +90,24 @@ object SettingKey {
     const val GESTURE_SWIPE_DOWN: String = "gesture_swipe_down"
     const val GESTURE_DOUBLE_TAP: String = "gesture_double_tap"
     const val GESTURE_LONG_PRESS: String = "gesture_long_press"
+    const val GESTURE_ROW_SWIPE_TOWARD_THUMB: String = "gesture_row_swipe_toward_thumb"
+    const val GESTURE_ROW_SWIPE_TOWARD_OTHER: String = "gesture_row_swipe_toward_other"
+    const val GESTURE_HOME_WHILE_HOME: String = "gesture_home_while_home"
     const val OPEN_SEARCH: String = "open_search"
+    const val OPEN_APP_LIST: String = "open_app_list"
+    const val OPEN_WIDGET_PAGE: String = "open_widget_page"
     const val NOTIFICATION_SHADE: String = "notification_shade"
+    const val QUICK_SETTINGS: String = "quick_settings"
+    const val LOCK_SCREEN: String = "lock_screen"
+    const val OPEN_SETTINGS: String = "open_settings"
+    const val OPEN_APP_SHEET: String = "open_app_sheet"
+    const val OPEN_APP_INFO: String = "open_app_info"
+
+    /** The sealed model's app action; its target travels in the per-gesture app texts of the catalog. */
+    const val OPEN_APP: String = "open_app"
+
+    /** Read-only legacy name of the deleted payload-less enum entry: reads as unbound, never written. */
+    const val OPEN_AN_APP: String = "open_an_app"
     const val NOTHING: String = "nothing"
     const val HOME_MENU: String = "home_menu"
     const val WORK_APPS_PLACEMENT: String = "work_apps_placement"

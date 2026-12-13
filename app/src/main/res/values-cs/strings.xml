@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">Zámek obrazovky DastLauncher</string>
+  <string name="lock_service_description">Zamkne obrazovku, když to požádá gesto, které jste nastavili. Nikdy nečte obrazovku, vaše psaní ani vaše aplikace.</string>
 </resources>

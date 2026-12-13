@@ -21,12 +21,7 @@ internal fun repairLockOut(settings: BackupSettings): Pair<BackupSettings, List<
 }
 
 private fun searchReachable(settings: BackupSettings): Boolean {
-    val gestures = listOf(
-        settings.choices.getValue(SettingKey.GESTURE_SWIPE_UP),
-        settings.choices.getValue(SettingKey.GESTURE_SWIPE_DOWN),
-        settings.choices.getValue(SettingKey.GESTURE_DOUBLE_TAP),
-        settings.choices.getValue(SettingKey.GESTURE_LONG_PRESS),
-    )
+    val gestures = GESTURE_WIRE_KEYS.map { wireKey -> settings.choices.getValue(wireKey) }
     val gestureOpensSearch = gestures.any { it == SettingKey.OPEN_SEARCH }
     return gestureOpensSearch || settings.flags.getValue(SettingKey.GLANCE_SEARCH_BUTTON)
 }

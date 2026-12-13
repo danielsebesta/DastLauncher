@@ -3,12 +3,17 @@ package dev.sebesta.dastlauncher.feature.settings
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
@@ -25,8 +30,16 @@ class SettingsViewModelTest {
     private val settings = FakeSettingsRepository()
     private val webEngines = FakeWebEngineRepository()
     private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true)
+    private val lockStatus = FakeLockServiceStatus()
 
-    private fun viewModel() = SettingsViewModel(settings, webEngines, homeRole, appVersion = { VERSION })
+    private fun viewModel() = SettingsViewModel(
+        settings = settings,
+        webEngines = webEngines,
+        homeRole = homeRole,
+        appIndex = FakeAppIndexRepository(),
+        lockStatus = lockStatus,
+        appVersion = { VERSION },
+    )
 
     @Test
     fun opensOnTheRootWithTheStoredValues() = runTest {
@@ -163,5 +176,46 @@ class SettingsViewModelTest {
 
     private companion object {
         const val VERSION = "0.1.0"
+    }
+
+    @Test
+    fun aGestureChoiceIsStoredAndShown() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(
+                SettingsEvent.GestureActionSelected(ConfigurableGesture.SwipeDown, GestureAction.LockScreen),
+            )
+
+            assertEquals(GestureAction.LockScreen, awaitItem().gestures.swipeDown)
+            assertEquals(GestureBindings.Defaults.swipeUp, settings.gestures.value.swipeUp)
+        }
+    }
+
+    @Test
+    fun resettingGesturesRestoresEveryDefault() = runTest {
+        settings.setGestures(GestureBindings.Defaults.with(ConfigurableGesture.SwipeUp, GestureAction.Nothing))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.GesturesResetRequested)
+
+            assertEquals(GestureBindings.Defaults, awaitItem().gestures)
+        }
+    }
+
+    @Test
+    fun theLockServiceStateIsReadAgainOnResume() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(false, awaitItem().lockServiceEnabled)
+
+            lockStatus.enabled = true
+            viewModel.onEvent(SettingsEvent.Resumed)
+
+            assertEquals(true, awaitItem().lockServiceEnabled)
+        }
     }
 }

@@ -69,3 +69,12 @@ Slate (slate-braniik)
   Used in: feature/home (FavouriteDragMachine: the centre-crossing swap with the drag offset kept
            continuous across a swap, after ui/drawer/list/HomeList.kt). The adapted file keeps the MIT
            header and says what was changed.
+
+ARK-Launcher (Private Space no-trace patterns)
+  Licence: Apache-2.0
+  Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f
+  Copyright 2026 ARK-Launcher contributors
+  Used in: data/apps (PrivateSpacePrivacyTest.kt adapts the no-trace and icons-forgotten test patterns of
+           core/data/.../PrivateSpaceNoTraceTest.kt and PrivateIconsForgottenTest.kt to this module's fakes,
+           and PlatformAppIndexRepository.kt forgets the private profile's icons on the publish transition
+           out of the unlocked state). Rewritten; no code copied verbatim.

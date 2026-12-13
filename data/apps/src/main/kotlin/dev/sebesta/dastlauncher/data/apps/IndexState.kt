@@ -52,4 +52,9 @@ internal data class IndexState(
                 }
             }
             .minOfOrNull { it.firstInstallTime + NEW_TAG_DURATION_MS }
+
+    /** Profile kinds and per-profile counts only: no activity label or package of any profile ever prints. */
+    override fun toString(): String =
+        "IndexState(profiles=${profiles.map { "${it.kind}(${it.serial},${it.isQuietModeEnabled})" }}, " +
+            "activityCounts=${activities.mapValues { it.value.size }})"
 }

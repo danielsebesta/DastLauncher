@@ -22,8 +22,14 @@ internal class SnapshotReader(private val platform: AppPlatform) {
     }
 
     /** The activities of one profile after these packages were read again. Throws when the system cannot be read. */
-    fun readPackages(profile: PlatformProfile, packageNames: List<String>, current: List<PlatformActivity>) =
-        current.filterNot { it.packageName in packageNames } + packageNames.flatMap { packageName ->
+    fun readPackages(
+        profile: PlatformProfile,
+        packageNames: List<String>,
+        current: List<PlatformActivity>,
+    ): List<PlatformActivity> {
+        // A locked private space gives nothing back, whatever it listed before (app index rules 50 and 64).
+        if (profile.kind == ProfileKind.Private && profile.isQuietModeEnabled) return emptyList()
+        return current.filterNot { it.packageName in packageNames } + packageNames.flatMap { packageName ->
             val listed = platform.activities(profile.serial, packageName)
             // A paused profile may list nothing; its apps stay where they are, shown as paused.
             if (listed.isEmpty() && profile.isQuietModeEnabled) {
@@ -32,6 +38,7 @@ internal class SnapshotReader(private val platform: AppPlatform) {
                 listed
             }
         }
+    }
 
     private fun activitiesOf(profile: PlatformProfile, previous: IndexState): List<PlatformActivity> {
         // A locked private space is not asked, and what it listed before is forgotten.

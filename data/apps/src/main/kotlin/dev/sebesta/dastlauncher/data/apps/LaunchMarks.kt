@@ -13,4 +13,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 internal data class LaunchMarks(
     val firstRunAt: Long,
     val launchedInstallTimes: Map<AppEntryId, Long> = emptyMap(),
-)
+) {
+    /** Counts only: the identities held here name installed apps and must not reach a log line. */
+    override fun toString(): String =
+        "LaunchMarks(firstRunAt=$firstRunAt, launchedCount=${launchedInstallTimes.size})"
+}

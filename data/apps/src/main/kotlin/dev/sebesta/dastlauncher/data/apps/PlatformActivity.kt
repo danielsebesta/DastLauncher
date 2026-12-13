@@ -10,4 +10,12 @@ internal data class PlatformActivity(
     val isArchived: Boolean = false,
     val loadingProgress: Float = 1f,
     val isSystemApp: Boolean = false,
-)
+) {
+    /**
+     * Flags only: the label and component name of a private app are private content and never print
+     * (app index spec rule 65, AGENTS.md hard rule 3).
+     */
+    override fun toString(): String =
+        "PlatformActivity(isSuspended=$isSuspended, isArchived=$isArchived, loadingProgress=$loadingProgress, " +
+            "isSystemApp=$isSystemApp)"
+}

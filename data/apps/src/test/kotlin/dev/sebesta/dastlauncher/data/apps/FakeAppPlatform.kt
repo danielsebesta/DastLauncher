@@ -63,6 +63,8 @@ internal class FakeAppPlatform : AppPlatform {
     override fun requestQuietMode(profileSerial: Long, enabled: Boolean): Boolean {
         quietModeError?.let { throw it }
         quietModeRequests += profileSerial to enabled
+        // The system confirms the quiet mode before returning, so later reads report it.
+        profiles = profiles.map { if (it.serial == profileSerial) it.copy(isQuietModeEnabled = enabled) else it }
         return true
     }
 

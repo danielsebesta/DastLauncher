@@ -92,6 +92,7 @@ internal class PlatformAppIndexRepository(
     private var customisation = AppCustomisation()
     private var isHomeApp = false
     private var isLoaded = false
+    private var privateUnlockedSerial: Long? = null
     private var coldStartTimedOut = false
     private var collation: LabelCollation? = null
     private var failedSnapshots = 0
@@ -125,17 +126,21 @@ internal class PlatformAppIndexRepository(
         commands.trySend(Command.Launched(id))
     }
 
-    override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean): ProfilePauseResult =
+    override suspend fun setProfilePaused(profileSerial: Long, paused: Boolean): ProfilePauseResult {
         try {
             withContext(io) { platform.requestQuietMode(profileSerial, paused) }
-            ProfilePauseResult.Requested
         } catch (ignored: SecurityException) {
-            ProfilePauseResult.NotHomeApp
+            return ProfilePauseResult.NotHomeApp
         } catch (e: CancellationException) {
             throw e
         } catch (ignored: Exception) {
-            ProfilePauseResult.Failed
+            return ProfilePauseResult.Failed
         }
+        // Locking empties the profile through the queue at once; the snapshot it queues then reconciles with
+        // what the system confirms. For a work profile the eviction handler only queues that snapshot.
+        if (paused) commands.trySend(Command.ProfileUnavailable(profileSerial))
+        return ProfilePauseResult.Requested
+    }
 
     private fun onPlatformEvent(event: PlatformEvent) {
         when (event) {
@@ -269,7 +274,6 @@ internal class PlatformAppIndexRepository(
         val profile = serial?.let(known::profile) ?: known.profiles.firstOrNull { it.kind == ProfileKind.Private }
         if (profile?.kind == ProfileKind.Private) {
             known = known.withLockedProfile(profile.serial)
-            iconLoader.invalidateProfile(profile.serial)
             publish()
         }
         requestSnapshot()
@@ -286,6 +290,15 @@ internal class PlatformAppIndexRepository(
                 .build(known.profiles, known.activities, isHomeApp, customisation)
         }
         state.value = index
+        // Every path that locks, hides or removes the private space (the unavailable broadcast, a snapshot that
+        // finds it locked or gone, losing the home role) republishes without its unlocked entries. Forgetting
+        // the icons here, on that transition only, covers all of them exactly once.
+        val unlockedSerial = index.privateSpace?.takeUnless { it.isLocked }?.serial
+        val forgottenSerial = privateUnlockedSerial
+        if (forgottenSerial != null && forgottenSerial != unlockedSerial) {
+            iconLoader.invalidateProfile(forgottenSerial)
+        }
+        privateUnlockedSerial = unlockedSerial
         // App index spec rule 63: the loader asks for the private space's icons with its memory cache off.
         iconLoader.setPrivateProfileSerial(index.privateSpace?.serial)
         scheduleNewTagExpiry()

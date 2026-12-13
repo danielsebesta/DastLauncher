@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
@@ -57,16 +58,25 @@ internal class AppIndexBuilder(
     ): AppEntry {
         val id = AppEntryId(activity.packageName, activity.activityName, profile.serial)
         val systemLabel = displayLabel(activity.label, activity.packageName)
-        // A renamed entry sorts and files by its custom label, and search keeps the system label (app index rule 29).
-        val label = customisation.labelOf(activity.packageName, activity.activityName, profile.kind) ?: systemLabel
         val isPrivate = profile.kind == ProfileKind.Private
+        // A renamed entry sorts and files by its custom label, and search keeps the system label (app index rule 29).
+        // A private entry is never renamed or hidden (rule 56), so no stored customisation ever reaches it.
+        val label = if (isPrivate) {
+            systemLabel
+        } else {
+            customisation.labelOf(activity.packageName, activity.activityName, profile.kind) ?: systemLabel
+        }
         return AppEntry(
             id = id,
             label = label,
             profileKind = profile.kind,
             section = collation.sortKey(label).section,
             systemLabel = systemLabel,
-            hiddenLevel = customisation.hiddenLevelOf(activity.packageName, activity.activityName, profile.kind),
+            hiddenLevel = if (isPrivate) {
+                HiddenLevel.Shown
+            } else {
+                customisation.hiddenLevelOf(activity.packageName, activity.activityName, profile.kind)
+            },
             isSuspended = activity.isSuspended,
             isArchived = activity.isArchived,
             loadingPercent = activity.loadingProgress.takeIf { it < 1f }?.let { (it * PERCENT).toInt() },

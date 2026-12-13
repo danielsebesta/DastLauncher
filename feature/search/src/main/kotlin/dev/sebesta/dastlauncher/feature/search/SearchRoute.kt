@@ -1,25 +1,33 @@
 package dev.sebesta.dastlauncher.feature.search
 
-import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import kotlinx.coroutines.CancellationException
 
 /**
  * Search with its view model: the entry that a navigation host shows. Focus goes to the field and the keyboard opens
  * as soon as it is on screen; Back closes search. A permission card's Allow reaches the system dialog from here,
  * because only a screen can show one (section 3).
+ *
+ * Predictive back fades the search surface so home shows through; with reduced motion, or on older APIs that only
+ * deliver a completed back, the existing [SearchEvent.CloseRequested] commit runs with no mid-gesture preview.
  *
  * @param initialText the character a hardware key typed on home before search opened, empty when it was not a key
  *   (rule 1). The last search's text comes back on its own when it is younger than thirty seconds (rule 5).
@@ -34,7 +42,21 @@ fun SearchRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
-    BackHandler { viewModel.onEvent(SearchEvent.CloseRequested) }
+    val reducedMotion = DastTheme.reducedMotion
+    var backProgress by remember { mutableFloatStateOf(0f) }
+    PredictiveBackHandler { progress ->
+        try {
+            progress.collect { event ->
+                backProgress = if (reducedMotion) 0f else event.progress
+            }
+            viewModel.onEvent(SearchEvent.CloseRequested)
+        } catch (cancelled: CancellationException) {
+            backProgress = 0f
+            throw cancelled
+        } finally {
+            backProgress = 0f
+        }
+    }
     val latestOnClose by rememberUpdatedState(onClose)
     LaunchedEffect(uiState.closeRequested) {
         if (uiState.closeRequested) {
@@ -59,5 +81,12 @@ fun SearchRoute(
         keyboard?.show()
     }
 
-    SearchScreen(state = uiState, onEvent = viewModel::onEvent, modifier = modifier, focusRequester = focusRequester)
+    SearchScreen(
+        state = uiState,
+        onEvent = viewModel::onEvent,
+        modifier = modifier.graphicsLayer {
+            alpha = searchBackAlpha(backProgress, reducedMotion)
+        },
+        focusRequester = focusRequester,
+    )
 }

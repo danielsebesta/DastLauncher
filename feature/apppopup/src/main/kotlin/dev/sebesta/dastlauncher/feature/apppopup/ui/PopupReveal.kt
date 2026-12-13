@@ -14,7 +14,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.logic.popupBackGrowth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -61,7 +61,7 @@ internal class PopupReveal(
     }
 
     suspend fun follow(backProgress: Float) {
-        if (!reducedMotion) shown.snapTo(1f - backProgress * PopupMetrics.ROW_POPUP_BACK_SHRINK)
+        shown.snapTo(popupBackGrowth(backProgress, reducedMotion))
     }
 
     suspend fun restore() {

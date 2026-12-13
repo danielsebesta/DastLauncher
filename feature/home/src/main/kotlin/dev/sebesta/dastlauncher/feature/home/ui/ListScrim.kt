@@ -11,12 +11,14 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import kotlinx.coroutines.CancellationException
 
 private const val ON_SCRIM_FROM = 0.5f
 
@@ -32,7 +34,7 @@ internal class ListScrim {
     var backProgress by mutableFloatStateOf(0f)
 
     /** How much of the scrim shows now, from 0 to 1. */
-    val visible: Float get() = fraction.value * (1f - backProgress)
+    val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
     /** Past half way, content on the scrim takes the surface roles instead of the on-wallpaper ones. */
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
@@ -63,18 +65,41 @@ internal fun ListScrimLayer(scrim: ListScrim, modifier: Modifier = Modifier) {
 
 /**
  * Back and predictive back close the open list and return a scrolled column to rest; at rest home takes no back
- * gesture. While the gesture is in progress the scrim follows it down.
+ * gesture. While the gesture is in progress the scrim and the column follow it toward rest; with reduced motion the
+ * commit is instant and there is no mid-gesture preview. On older APIs without progressive events the Flow completes
+ * at once and [HomeColumnState.returnToRest] runs, matching the previous BackHandler commit.
  */
 @Composable
 internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {
-    PredictiveBackHandler(enabled = column.listOpen || !column.atRest) { progress ->
+    // Stays true for the whole gesture so scrolling the column toward rest cannot disable this handler mid-swipe.
+    var previewing by remember { mutableStateOf(false) }
+    PredictiveBackHandler(enabled = previewing || column.listOpen || !column.atRest) { progress ->
+        previewing = true
+        val startIndex = column.listState.firstVisibleItemIndex
+        val startOffset = column.listState.firstVisibleItemScrollOffset
+        val previewColumn = !column.atRest || startIndex > 0 || startOffset > 0
         try {
-            progress.collect { event -> if (column.listOpen) scrim.backProgress = event.progress }
-            scrim.fraction.snapTo(scrim.visible)
-            scrim.backProgress = 0f
-            column.returnToRest()
+            progress.collect { event ->
+                if (column.reducedMotion) return@collect
+                if (column.listOpen) scrim.backProgress = event.progress
+                if (previewColumn) {
+                    val preview = columnBackPreviewScroll(event.progress, startIndex, startOffset)
+                    column.listState.requestScrollToItem(preview.index, preview.offset)
+                }
+            }
+            if (column.listOpen) {
+                scrim.fraction.snapTo(scrim.visible)
+                scrim.backProgress = 0f
+            }
+            column.returnToRest(animated = !column.reducedMotion)
+        } catch (cancelled: CancellationException) {
+            if (previewColumn && !column.reducedMotion) {
+                column.listState.requestScrollToItem(startIndex, startOffset)
+            }
+            throw cancelled
         } finally {
             scrim.backProgress = 0f
+            previewing = false
         }
     }
 }

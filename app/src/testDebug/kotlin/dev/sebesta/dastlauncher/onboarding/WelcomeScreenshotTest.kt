@@ -15,6 +15,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -75,7 +77,12 @@ internal class WelcomeScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { screen ->
-            ScreenshotVariant.entries.map { variant -> arrayOf(screen, variant) }
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.FontScale200,
+                ScreenshotVariant.Rtl,
+            ).map { variant -> arrayOf(screen, variant) }
         }
     }
 }

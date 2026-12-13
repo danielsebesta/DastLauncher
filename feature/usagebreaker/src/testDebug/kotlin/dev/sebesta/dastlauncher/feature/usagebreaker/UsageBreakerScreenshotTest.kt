@@ -15,6 +15,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 import org.junit.Rule
 import org.junit.Test
@@ -99,7 +101,12 @@ internal class UsageBreakerScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = PauseScene.entries.flatMap { scene ->
-            ScreenshotVariant.entries.map { variant -> arrayOf(scene, variant) }
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.FontScale200,
+                ScreenshotVariant.Rtl,
+            ).map { variant -> arrayOf(scene, variant) }
         }
     }
 }

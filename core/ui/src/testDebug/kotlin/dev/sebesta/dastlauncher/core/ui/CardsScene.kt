@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessCard
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.core.ui.notifications.RestrictedSettingsGuide

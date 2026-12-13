@@ -13,14 +13,25 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
+import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewWallpaper
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+/** The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast]. */
+private val ScreenshotVariant.wallpaper: GlancePreviewWallpaper
+    get() = when (this) {
+        ScreenshotVariant.Dark -> GlancePreviewWallpaper.Dark
+        ScreenshotVariant.LowContrast -> GlancePreviewWallpaper.Busy
+        else -> GlancePreviewWallpaper.Light
+    }
 
 /**
  * Records the header on its wallpaper in light, dark, 200 % font scale, right to left, and on a busy wallpaper. The
@@ -73,7 +84,13 @@ internal class GlanceHeaderScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { state ->
-            ScreenshotVariant.entries.map { variant -> arrayOf(state, variant) }
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.FontScale200,
+                ScreenshotVariant.Rtl,
+                ScreenshotVariant.LowContrast,
+            ).map { variant -> arrayOf(state, variant) }
         }
     }
 }

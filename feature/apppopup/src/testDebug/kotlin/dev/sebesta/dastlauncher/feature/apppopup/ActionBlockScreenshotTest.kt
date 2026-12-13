@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.ui.ActionBlock
 import dev.sebesta.dastlauncher.feature.apppopup.ui.ActionItem

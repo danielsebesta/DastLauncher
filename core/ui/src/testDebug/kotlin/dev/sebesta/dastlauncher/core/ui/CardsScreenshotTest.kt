@@ -18,6 +18,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -108,7 +110,12 @@ internal class CardsScreenshotTest(private val case: Case) {
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun parameters(): List<Array<Any>> = buildList {
             CardsScene.entries.filter { it != CardsScene.AppIconLoaded }.forEach { scene ->
-                ScreenshotVariant.entries.forEach { variant -> add(arrayOf(Case(scene, variant))) }
+                listOf(
+                    ScreenshotVariant.Light,
+                    ScreenshotVariant.Dark,
+                    ScreenshotVariant.FontScale200,
+                    ScreenshotVariant.Rtl,
+                ).forEach { variant -> add(arrayOf(Case(scene, variant))) }
             }
             listOf(ScreenshotVariant.Light, ScreenshotVariant.Dark).forEach { variant ->
                 add(arrayOf(Case(CardsScene.AppIconLoaded, variant)))

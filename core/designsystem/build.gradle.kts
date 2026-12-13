@@ -13,4 +13,5 @@ dependencies {
     implementation(libs.materialkolor)
 
     debugImplementation(libs.androidx.activity.compose)
+    testImplementation(project(":core:testing"))
 }

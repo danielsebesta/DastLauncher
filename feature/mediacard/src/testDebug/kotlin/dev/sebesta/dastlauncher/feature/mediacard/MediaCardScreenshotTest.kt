@@ -22,6 +22,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewData
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewTheme
 import org.junit.Rule
@@ -30,6 +32,14 @@ import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+
+/** The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast]. */
+private val ScreenshotVariant.wallpaper: MediaCardTestWallpaper
+    get() = when (this) {
+        ScreenshotVariant.Dark -> MediaCardTestWallpaper.Dark
+        ScreenshotVariant.LowContrast -> MediaCardTestWallpaper.Busy
+        else -> MediaCardTestWallpaper.Light
+    }
 
 /**
  * Records the media card in playing, paused, no-art and long-title/multi-session states across light, dark,
@@ -149,7 +159,13 @@ internal class MediaCardScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { state ->
-            ScreenshotVariant.entries.map { variant -> arrayOf(state, variant) }
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.FontScale200,
+                ScreenshotVariant.Rtl,
+                ScreenshotVariant.LowContrast,
+            ).map { variant -> arrayOf(state, variant) }
         }
     }
 }

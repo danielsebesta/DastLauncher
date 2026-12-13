@@ -17,6 +17,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -81,7 +83,13 @@ internal class RowPopupScreenshotTest(private val case: Case) {
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun parameters(): List<Array<Any>> = buildList {
-            ScreenshotVariant.entries.forEach { add(arrayOf(Case(RowPopupScene.Full, it))) }
+            listOf(
+                ScreenshotVariant.Light,
+                ScreenshotVariant.Dark,
+                ScreenshotVariant.FontScale200,
+                ScreenshotVariant.Rtl,
+                ScreenshotVariant.ReducedMotion,
+            ).forEach { add(arrayOf(Case(RowPopupScene.Full, it))) }
             RowPopupScene.entries.filter { it != RowPopupScene.Full }.forEach {
                 add(arrayOf(Case(it, ScreenshotVariant.Light)))
             }

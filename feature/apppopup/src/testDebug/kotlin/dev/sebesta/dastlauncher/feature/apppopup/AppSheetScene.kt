@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Composable
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.CreateShortcutPage

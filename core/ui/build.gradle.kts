@@ -20,6 +20,7 @@ dependencies {
     implementation(libs.coil.compose)
 
     testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(project(":core:testing"))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.junit)

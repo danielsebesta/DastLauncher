@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
+import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
@@ -68,7 +69,9 @@ class SearchViewModelTest {
     private val workMail = app("Mail", ProfileKind.Work)
     private val engine = FakeSearchEngine()
     private val index = FakeAppIndexRepository(indexOf(maps, workMail))
-    private val usage = RecordingUsageStore()
+
+    // Frozen clock: wall-clock decay could push a fixture score just below its usage-level bound mid-test.
+    private val usage = RecordingUsageStore(InMemoryUsageStore(clock = { 0L }))
     private val launcher = FakeAppLauncher()
     private val contactOpener = FakeContactOpener()
     private val shortcutLauncher = FakeShortcutLauncher()

@@ -16,18 +16,28 @@ internal data class WidgetPickerListModel(
 }
 
 internal sealed interface WidgetPickerListEntry {
+    data object SuggestionsHeader : WidgetPickerListEntry
+
     data class LetterHeader(val letter: String) : WidgetPickerListEntry
 
-    data class AppHeader(val group: WidgetProviderGroup) : WidgetPickerListEntry
+    data class AppHeader(val group: WidgetProviderGroup, val suggested: Boolean) : WidgetPickerListEntry
 
-    data class Provider(val group: WidgetProviderGroup, val item: WidgetProviderItem) : WidgetPickerListEntry
+    data class Provider(
+        val group: WidgetProviderGroup,
+        val item: WidgetProviderItem,
+        val suggested: Boolean,
+    ) : WidgetPickerListEntry
 }
 
 /**
  * Builds the list and rail letters. Groups are sorted by section letter ( [AppSection.OTHER] last), then
  * app label, matching the home list's letter order without importing home code.
  */
-internal fun widgetPickerListModel(groups: List<WidgetProviderGroup>): WidgetPickerListModel {
+internal fun widgetPickerListModel(
+    groups: List<WidgetProviderGroup>,
+    suggestions: List<WidgetProviderGroup> = emptyList(),
+    expandedKeys: Set<String> = emptySet(),
+): WidgetPickerListModel {
     if (groups.isEmpty()) {
         return WidgetPickerListModel(entries = emptyList(), letters = emptyList(), letterFirstIndexes = emptyMap())
     }
@@ -40,6 +50,12 @@ internal fun widgetPickerListModel(groups: List<WidgetProviderGroup>): WidgetPic
     val entries = mutableListOf<WidgetPickerListEntry>()
     val letters = mutableListOf<String>()
     val letterFirstIndexes = linkedMapOf<String, Int>()
+    if (suggestions.isNotEmpty()) {
+        letterFirstIndexes[SUGGESTIONS_RAIL_LETTER] = 0
+        letters += SUGGESTIONS_RAIL_LETTER
+        entries += WidgetPickerListEntry.SuggestionsHeader
+        suggestions.forEach { group -> appendGroup(entries, group, suggested = true, expandedKeys) }
+    }
     var currentLetter: String? = null
     for (group in sorted) {
         val letter = sectionLetter(group.appLabel)
@@ -49,14 +65,25 @@ internal fun widgetPickerListModel(groups: List<WidgetProviderGroup>): WidgetPic
             letters += letter
             entries += WidgetPickerListEntry.LetterHeader(letter)
         }
-        entries += WidgetPickerListEntry.AppHeader(group)
-        group.providers.forEach { entries += WidgetPickerListEntry.Provider(group, it) }
+        appendGroup(entries, group, suggested = false, expandedKeys)
     }
     return WidgetPickerListModel(
         entries = entries,
         letters = letters,
         letterFirstIndexes = letterFirstIndexes,
     )
+}
+
+private fun appendGroup(
+    entries: MutableList<WidgetPickerListEntry>,
+    group: WidgetProviderGroup,
+    suggested: Boolean,
+    expandedKeys: Set<String>,
+) {
+    entries += WidgetPickerListEntry.AppHeader(group, suggested)
+    if (group.pickerGroupKey() in expandedKeys) {
+        group.providers.forEach { entries += WidgetPickerListEntry.Provider(group, it, suggested) }
+    }
 }
 
 /**

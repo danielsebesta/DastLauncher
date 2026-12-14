@@ -137,6 +137,14 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun updateQuery(query: String) = refreshPicker(query)
 
+        override fun togglePickerGroup(groupKey: String) {
+            state.update { current ->
+                val picker = current.picker ?: return@update current
+                val expanded = if (picker.expandedGroupKey == groupKey) null else groupKey
+                current.copy(picker = picker.copy(expandedGroupKey = expanded))
+            }
+        }
+
         override fun addWidget(selection: ProviderSelection) = add(selection)
 
         override fun clearMessage() = state.update { it.copy(message = null) }

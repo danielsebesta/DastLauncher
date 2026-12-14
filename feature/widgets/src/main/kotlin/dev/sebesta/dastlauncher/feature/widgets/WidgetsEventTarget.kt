@@ -14,6 +14,7 @@ internal interface WidgetsEventTarget {
     fun openPicker(mode: WidgetPlacementMode)
     fun closePicker()
     fun updateQuery(query: String)
+    fun togglePickerGroup(groupKey: String)
     fun addWidget(selection: ProviderSelection)
     fun clearMessage()
 }
@@ -38,6 +39,7 @@ internal fun dispatchWidgetsEvent(
         is WidgetsEvent.ReplaceWidgetRequested,
         WidgetsEvent.PickerClosed,
         is WidgetsEvent.QueryChanged,
+        is WidgetsEvent.PickerGroupToggled,
         is WidgetsEvent.ProviderSelected,
         -> dispatchPickerEvent(event, state, target)
 
@@ -65,6 +67,8 @@ private fun dispatchPickerEvent(
         WidgetsEvent.PickerClosed -> target.closePicker()
 
         is WidgetsEvent.QueryChanged -> target.updateQuery(event.query)
+
+        is WidgetsEvent.PickerGroupToggled -> target.togglePickerGroup(event.groupKey)
 
         is WidgetsEvent.ProviderSelected -> target.addWidget(event.selection)
 

@@ -38,6 +38,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.feature.widgets.R
+import dev.sebesta.dastlauncher.feature.widgets.picker.SUGGESTIONS_RAIL_LETTER
 import kotlin.math.roundToInt
 
 /**
@@ -86,13 +87,14 @@ private fun Modifier.railSemantics(
 ): Modifier {
     val railName = stringResource(R.string.widgets_picker_rail_name)
     val symbolsDescription = stringResource(R.string.widgets_picker_rail_symbols)
+    val suggestionsDescription = stringResource(R.string.widgets_picker_suggestions)
     val stateDescription = stringResource(
         R.string.widgets_picker_rail_state,
-        letterAnnouncement(letters[committed], symbolsDescription),
+        letterAnnouncement(letters[committed], symbolsDescription, suggestionsDescription),
         committed + 1,
         letters.size,
     )
-    val jumpActions = railJumpActions(letters, committed, symbolsDescription, onJump)
+    val jumpActions = railJumpActions(letters, committed, symbolsDescription, suggestionsDescription, onJump)
     return semantics {
         contentDescription = railName
         this.stateDescription = stateDescription
@@ -156,14 +158,22 @@ private fun indexAt(y: Float, height: Float, count: Int): Int {
     return (y / (height / count)).toInt().coerceIn(0, count - 1)
 }
 
-private fun letterAnnouncement(letter: String, symbolsDescription: String): String =
-    if (letter == AppSection.OTHER) symbolsDescription else letter
+private fun letterAnnouncement(
+    letter: String,
+    symbolsDescription: String,
+    suggestionsDescription: String,
+): String = when (letter) {
+    AppSection.OTHER -> symbolsDescription
+    SUGGESTIONS_RAIL_LETTER -> suggestionsDescription
+    else -> letter
+}
 
 @Composable
 private fun railJumpActions(
     letters: List<String>,
     selectedIndex: Int,
     symbolsDescription: String,
+    suggestionsDescription: String,
     onJump: (Int) -> Unit,
 ): List<CustomAccessibilityAction> {
     val previous = stringResource(R.string.widgets_picker_rail_action_previous)
@@ -201,7 +211,9 @@ private fun railJumpActions(
         )
         letters.forEachIndexed { index, letter ->
             add(
-                CustomAccessibilityAction(letterAnnouncement(letter, symbolsDescription)) {
+                CustomAccessibilityAction(
+                    letterAnnouncement(letter, symbolsDescription, suggestionsDescription),
+                ) {
                     onJump(index)
                     true
                 },
@@ -215,7 +227,7 @@ private fun railJumpActions(
 private fun WidgetPickerRailPreview() {
     DastLauncherTheme {
         WidgetPickerRail(
-            letters = listOf("A", "B", "C", AppSection.OTHER),
+            letters = listOf(SUGGESTIONS_RAIL_LETTER, "A", "B", "C", AppSection.OTHER),
             selectedIndex = 1,
             onJump = {},
         )

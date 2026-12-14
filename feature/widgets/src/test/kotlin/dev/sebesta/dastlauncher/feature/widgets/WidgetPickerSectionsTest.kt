@@ -5,11 +5,14 @@ import android.os.Process
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
+import dev.sebesta.dastlauncher.feature.widgets.picker.SUGGESTIONS_RAIL_LETTER
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListEntry
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderItem
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
+import dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey
 import dev.sebesta.dastlauncher.feature.widgets.picker.sectionLetter
+import dev.sebesta.dastlauncher.feature.widgets.picker.suggestWidgetGroups
 import dev.sebesta.dastlauncher.feature.widgets.picker.widgetPickerListModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -67,7 +70,11 @@ class WidgetPickerSectionsTest {
         assertEquals(listOf("C"), model.letters)
         assertNull(model.firstIndexFor("A"))
         assertEquals(0, model.firstIndexFor("C"))
-        assertEquals(1, model.entries.count { it is WidgetPickerListEntry.Provider })
+        assertEquals(1, model.entries.count { it is WidgetPickerListEntry.AppHeader })
+        assertEquals(0, model.entries.count { it is WidgetPickerListEntry.Provider })
+
+        val expanded = widgetPickerListModel(filtered, expandedKeys = setOf(filtered.single().pickerGroupKey()))
+        assertEquals(1, expanded.entries.count { it is WidgetPickerListEntry.Provider })
     }
 
     @Test
@@ -76,6 +83,31 @@ class WidgetPickerSectionsTest {
         assertEquals("Č", sectionLetter("červená", Locale.forLanguageTag("cs")))
         assertEquals(AppSection.OTHER, sectionLetter("123 Photos", Locale.ENGLISH))
         assertEquals(AppSection.OTHER, sectionLetter("", Locale.ENGLISH))
+    }
+
+    @Test
+    fun `suggestions occupy the first rail letter and stay collapsed until expanded`() {
+        val groups = listOf(
+            group("Browser", "com.browser", "Tabs"),
+            group("Clock", "com.clock", "Alarm"),
+        )
+        val suggestions = suggestWidgetGroups(groups)
+        val collapsed = widgetPickerListModel(groups, suggestions)
+
+        assertEquals(listOf(SUGGESTIONS_RAIL_LETTER, "B", "C"), collapsed.letters)
+        assertEquals(0, collapsed.firstIndexFor(SUGGESTIONS_RAIL_LETTER))
+        assertTrue(collapsed.entries.first() is WidgetPickerListEntry.SuggestionsHeader)
+        val clockHeader = collapsed.entries[1] as WidgetPickerListEntry.AppHeader
+        assertEquals("Clock", clockHeader.group.appLabel)
+        assertTrue(clockHeader.suggested)
+        assertTrue(collapsed.entries.none { it is WidgetPickerListEntry.Provider })
+
+        val expanded = widgetPickerListModel(
+            groups,
+            suggestions,
+            setOf(suggestions.single().pickerGroupKey()),
+        )
+        assertEquals(2, expanded.entries.count { it is WidgetPickerListEntry.Provider })
     }
 
     private fun group(appLabel: String, packageName: String, widgetLabel: String): WidgetProviderGroup {

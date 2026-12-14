@@ -23,6 +23,8 @@ internal data class WidgetsUiState(
 internal data class WidgetPickerState(
     val query: String = "",
     val groups: List<WidgetProviderGroup> = emptyList(),
+    /** [dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey] of the open app row, if any. */
+    val expandedGroupKey: String? = null,
 )
 
 internal enum class WidgetsMessage {

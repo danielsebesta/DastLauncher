@@ -21,6 +21,9 @@ internal sealed interface WidgetsEvent {
 
     data class QueryChanged(val query: String) : WidgetsEvent
 
+    /** Opens that app's widget previews, or closes them when the row is already open. */
+    data class PickerGroupToggled(val groupKey: String) : WidgetsEvent
+
     data class ProviderSelected(val selection: ProviderSelection) : WidgetsEvent
 
     data object OptionsOpened : WidgetsEvent

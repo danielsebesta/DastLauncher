@@ -183,6 +183,11 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
         assertEquals("clock", viewModel.uiState.value.picker?.query)
 
+        viewModel.onEvent(WidgetsEvent.PickerGroupToggled("com.clock:Personal:0"))
+        assertEquals("com.clock:Personal:0", viewModel.uiState.value.picker?.expandedGroupKey)
+        viewModel.onEvent(WidgetsEvent.PickerGroupToggled("com.clock:Personal:0"))
+        assertNull(viewModel.uiState.value.picker?.expandedGroupKey)
+
         viewModel.onEvent(WidgetsEvent.PickerClosed)
         assertNull(viewModel.uiState.value.picker)
     }

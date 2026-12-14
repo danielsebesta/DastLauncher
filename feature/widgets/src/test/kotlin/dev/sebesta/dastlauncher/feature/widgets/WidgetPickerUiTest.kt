@@ -3,7 +3,14 @@ package dev.sebesta.dastlauncher.feature.widgets
 import android.content.ComponentName
 import android.os.Process
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -14,6 +21,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performSemanticsAction
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.testing.assertHasRole
+import dev.sebesta.dastlauncher.core.testing.assertMinTouchTargetHeight
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
@@ -39,23 +48,37 @@ class WidgetPickerUiTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun `row tap selects the provider for bind`() {
+    fun `app row expands and the widget row selects the provider`() {
         val clock = item("com.alza", "Alza clock")
         val selected = mutableListOf<ProviderSelection>()
+        var state by mutableStateOf(
+            WidgetPickerState(groups = listOf(group("Alza", "com.alza", listOf(clock)))),
+        )
         compose.setContent {
             DastLauncherTheme {
                 WidgetPickerContent(
-                    state = WidgetPickerState(
-                        groups = listOf(group("Alza", "com.alza", listOf(clock))),
-                    ),
+                    state = state,
                     onQueryChange = {},
+                    onToggleGroup = { key ->
+                        state = state.copy(expandedGroupKey = if (state.expandedGroupKey == key) null else key)
+                    },
                     loadPreview = { WidgetPreview.None },
                     onSelect = { selected += it },
                 )
             }
         }
 
-        compose.onNodeWithText("Alza clock").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Alza")
+            .assertHasRole(Role.Button)
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed"))
+            .assertMinTouchTargetHeight()
+        compose.onNodeWithText("1 widget").assertIsDisplayed()
+        compose.onAllNodesWithText("Alza clock").assertCountEquals(0)
+
+        compose.onNodeWithText("Alza").performClick()
+        compose.onNodeWithText("Alza")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Expanded"))
+        compose.onNodeWithText("Alza clock").assertIsDisplayed().assertMinTouchTargetHeight().performClick()
         assertEquals(listOf(clock.selection), selected)
     }
 
@@ -71,12 +94,14 @@ class WidgetPickerUiTest {
                         ),
                     ),
                     onQueryChange = {},
+                    onToggleGroup = {},
                     loadPreview = { WidgetPreview.None },
                     onSelect = {},
                 )
             }
         }
         compose.onAllNodesWithTag(WidgetPickerTestTags.RAIL).assertCountEquals(0)
+        compose.onAllNodesWithText("Suggestions").assertCountEquals(0)
         compose.onNodeWithText("Tabs").assertIsDisplayed()
         compose.onAllNodesWithText("Alza clock").assertCountEquals(0)
     }
@@ -94,35 +119,43 @@ class WidgetPickerUiTest {
                         ),
                     ),
                     onQueryChange = {},
+                    onToggleGroup = {},
                     loadPreview = { WidgetPreview.None },
                     onSelect = {},
                 )
             }
         }
+        compose.onNodeWithText("Suggestions").assertIsDisplayed()
         compose.onNodeWithTag(WidgetPickerTestTags.RAIL).assertIsDisplayed()
             .performSemanticsAction(SemanticsActions.SetProgress) { progress ->
-                progress(2f)
+                progress(3f)
             }
-        compose.onNodeWithText("Agenda").assertIsDisplayed()
-        compose.onNodeWithText("Calendar").assertIsDisplayed()
+        compose.onNodeWithText("C").assertIsDisplayed()
+        compose.onAllNodesWithText("Calendar").assertCountEquals(2)
     }
 
     @Test
-    fun `each provider row can show a preview`() {
+    fun `each provider row can show a preview once the app is expanded`() {
         var loads = 0
+        var state by mutableStateOf(
+            WidgetPickerState(
+                groups = listOf(
+                    group(
+                        "Alza",
+                        "com.alza",
+                        listOf(item("com.alza", "Alza clock"), item("com.alza", "Alza weather")),
+                    ),
+                ),
+            ),
+        )
         compose.setContent {
             DastLauncherTheme {
                 WidgetPickerContent(
-                    state = WidgetPickerState(
-                        groups = listOf(
-                            group(
-                                "Alza",
-                                "com.alza",
-                                listOf(item("com.alza", "Alza clock"), item("com.alza", "Alza weather")),
-                            ),
-                        ),
-                    ),
+                    state = state,
                     onQueryChange = {},
+                    onToggleGroup = { key ->
+                        state = state.copy(expandedGroupKey = if (state.expandedGroupKey == key) null else key)
+                    },
                     loadPreview = {
                         loads++
                         WidgetPreview.None
@@ -131,6 +164,10 @@ class WidgetPickerUiTest {
                 )
             }
         }
+        compose.waitForIdle()
+        assertEquals(0, loads)
+        compose.onNodeWithText("2 widgets").assertIsDisplayed()
+        compose.onNodeWithText("Alza").performClick()
         compose.onNodeWithText("Alza clock").assertIsDisplayed()
         compose.onNodeWithText("Alza weather").assertIsDisplayed()
         compose.waitForIdle()

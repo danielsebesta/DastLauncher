@@ -2,9 +2,12 @@ package dev.sebesta.dastlauncher.feature.widgets.picker
 
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
+import android.graphics.Bitmap
 import android.os.Build
 import android.os.UserHandle
+import androidx.core.graphics.drawable.toBitmap
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
@@ -24,22 +27,38 @@ internal class AndroidWidgetCatalog @Inject constructor(
     private val launcherApps = checkNotNull(context.getSystemService(LauncherApps::class.java))
     private val density get() = context.resources.displayMetrics.density
 
-    override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> = profiles.hostable()
-        .flatMap { profile ->
-            manager.getInstalledProvidersForProfile(profile).map { item(it, profile, safeWindowHeightDp) }
-        }
-        .filter { it.matches(query.trim()) }
-        .groupBy { it.selection.info.provider.packageName to it.selection.profile }
-        .map { (key, items) ->
-            WidgetProviderGroup(
-                appLabel = appLabel(items.first().selection.info, key.second),
-                packageName = key.first,
-                profile = key.second,
-                profileKind = profiles.kindOf(key.second),
-                providers = items.sortedBy { it.selection.label.lowercase() },
-            )
-        }
-        .sortedBy { it.appLabel.lowercase() }
+    override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> {
+        val factsCache = mutableMapOf<Pair<String, UserHandle>, AppFacts>()
+        fun facts(packageName: String, profile: UserHandle): AppFacts =
+            factsCache.getOrPut(packageName to profile) { loadAppFacts(packageName, profile) }
+
+        return profiles.hostable()
+            .flatMap { profile ->
+                manager.getInstalledProvidersForProfile(profile).map { item(it, profile, safeWindowHeightDp) }
+            }
+            .filter { item ->
+                val packageName = item.selection.info.provider.packageName
+                matchesWidgetQuery(
+                    query,
+                    facts(packageName, item.selection.profile).label,
+                    listOf(item.selection.label),
+                )
+            }
+            .groupBy { it.selection.info.provider.packageName to it.selection.profile }
+            .map { (key, items) ->
+                val app = facts(key.first, key.second)
+                WidgetProviderGroup(
+                    appLabel = app.label,
+                    packageName = key.first,
+                    profile = key.second,
+                    profileKind = profiles.kindOf(key.second),
+                    providers = items.sortedBy { it.selection.label.lowercase() },
+                    icon = app.icon,
+                    appCategory = app.category,
+                )
+            }
+            .sortedBy { it.appLabel.lowercase() }
+    }
 
     override fun preview(selection: ProviderSelection): WidgetPreview = previews.load(selection)
 
@@ -65,18 +84,22 @@ internal class AndroidWidgetCatalog @Inject constructor(
     private fun AppWidgetProviderInfo.targetCellHeightOrZero(): Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) targetCellHeight else 0
 
-    private fun appLabel(info: AppWidgetProviderInfo, profile: UserHandle): String = runCatching {
-        launcherApps.getApplicationInfo(
-            info.provider.packageName,
-            0,
-            profile,
-        ).loadLabel(context.packageManager).toString()
-    }.getOrDefault(info.provider.packageName)
+    private fun loadAppFacts(packageName: String, profile: UserHandle): AppFacts {
+        val info = runCatching { launcherApps.getApplicationInfo(packageName, 0, profile) }.getOrNull()
+            ?: return AppFacts(packageName, icon = null, category = null)
+        val label = runCatching { info.loadLabel(context.packageManager).toString() }.getOrDefault(packageName)
+        val category = info.category.takeUnless { it == ApplicationInfo.CATEGORY_UNDEFINED }
+        return AppFacts(label, icon = iconOrNull(info), category = category)
+    }
+
+    private fun iconOrNull(info: ApplicationInfo): Bitmap? = runCatching {
+        val drawable = info.loadIcon(context.packageManager) ?: return@runCatching null
+        val width = drawable.intrinsicWidth
+        val height = drawable.intrinsicHeight
+        if (width <= 0 || height <= 0) null else drawable.toBitmap(width, height)
+    }.getOrNull()
 
     private fun Int.toDp(): Int = (this / density).roundToInt()
-
-    private fun WidgetProviderItem.matches(query: String): Boolean =
-        query.isEmpty() ||
-            selection.label.contains(query, ignoreCase = true) ||
-            appLabel(selection.info, selection.profile).contains(query, ignoreCase = true)
 }
+
+private data class AppFacts(val label: String, val icon: Bitmap?, val category: Int?)

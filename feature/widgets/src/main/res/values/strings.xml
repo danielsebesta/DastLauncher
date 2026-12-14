@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widgets_picker_title">Add widget</string>
+  <string name="widgets_picker_title">Select a widget</string>
+  <string name="widgets_picker_subtitle">Pick a widget to add to Home</string>
+  <string name="widgets_picker_suggestions">Suggestions</string>
+  <string name="widgets_picker_expanded">Expanded</string>
+  <string name="widgets_picker_collapsed">Collapsed</string>
+  <plurals name="widgets_picker_widget_count">
+    <item quantity="one">%1$d widget</item>
+    <item quantity="other">%1$d widgets</item>
+  </plurals>
   <string name="widgets_picker_search">Search widgets</string>
   <string name="widgets_picker_empty">No widgets match</string>
   <string name="widgets_picker_group_work">%1$s, work</string>

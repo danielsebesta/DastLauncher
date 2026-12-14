@@ -118,6 +118,7 @@ private fun WidgetSheets(
         WidgetPickerSheet(
             state = picker,
             onQueryChange = { onEvent(WidgetsEvent.QueryChanged(it)) },
+            onToggleGroup = { onEvent(WidgetsEvent.PickerGroupToggled(it)) },
             loadPreview = loadPreview,
             onSelect = { onEvent(WidgetsEvent.ProviderSelected(it)) },
             onDismiss = { onEvent(WidgetsEvent.PickerClosed) },

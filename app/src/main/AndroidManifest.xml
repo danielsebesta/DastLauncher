@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Pulling down the notification shade from a swipe on home (gestures spec section 6). -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
@@ -14,6 +15,7 @@
     android:name=".DastLauncherApplication"
     android:allowBackup="false"
     android:enableOnBackInvokedCallback="true"
+    tools:targetApi="33"
     android:dataExtractionRules="@xml/data_extraction_rules"
     android:fullBackupContent="@xml/backup_rules"
     android:icon="@mipmap/ic_launcher"

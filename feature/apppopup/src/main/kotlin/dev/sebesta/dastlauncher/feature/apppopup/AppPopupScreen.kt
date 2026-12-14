@@ -5,6 +5,7 @@ import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -18,6 +19,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.sampleAppState
  * App sheet, shortcut sheet or folder sheet.
  *
  * [appIcon] replaces the stand-in letter icon in the app sheet's header; the host draws the entry's real icon.
+ * [loadShortcutIcon] reads a shortcut's own icon, [sizePx] wide, off the main thread; without it, or when it finds
+ * nothing, a letter stands in.
  * [state] is the subject: header, shortcuts, limits and which actions apply. The sheet does not read
  * installed apps, shortcuts or notifications. [widget] and [notifications] are drawn, in that order,
  * only when [state] says those blocks are visible.
@@ -34,11 +37,13 @@ fun AppPopupScreen(
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     val environment = SheetEnvironment(
         thumbSide = state.thumbSide,
         fold = state.fold,
         notice = state.notice,
+        loadShortcutIcon = loadShortcutIcon,
     )
     Box(modifier) {
         SheetPage(

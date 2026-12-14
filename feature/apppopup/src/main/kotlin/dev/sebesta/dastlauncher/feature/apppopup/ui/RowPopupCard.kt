@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -29,6 +30,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.logic.RowPopupBlocks
 import dev.sebesta.dastlauncher.feature.apppopup.logic.blocks
 
 /**
@@ -44,6 +46,7 @@ internal fun RowPopupCard(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     val content = state.content
     val blocks = state.blocks(hasWidgetSlot = widget != null)
@@ -85,21 +88,33 @@ internal fun RowPopupCard(
             if (blocks.notifications.isNotEmpty()) {
                 RowNotificationsBlock(notifications = blocks.notifications, nowMillis = nowMillis, onEvent = onEvent)
             }
-            ShortcutBlock(section = blocks.shortcuts, onEvent = onEvent, onCreateChoices = {})
-            if (blocks.isEmpty) {
-                Text(
-                    text = stringResource(R.string.apppopup_nothing_to_show),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            ShortcutsOrNothing(blocks = blocks, onEvent = onEvent, loadShortcutIcon = loadShortcutIcon)
             TextButton(
                 onClick = { onEvent(AppPopupEvent.MoreOptions) },
                 modifier = Modifier.padding(horizontal = Spacing.Small).heightIn(min = Sizes.MinTouchTarget),
             ) {
                 Text(text = stringResource(R.string.apppopup_more_options))
             }
+        }
+    }
+}
+
+/** The shortcut block, or the "Nothing to show" line when no block above it had anything either. */
+@Composable
+private fun ShortcutsOrNothing(
+    blocks: RowPopupBlocks,
+    onEvent: (AppPopupEvent) -> Unit,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        ShortcutBlock(section = blocks.shortcuts, onEvent = onEvent, onCreateChoices = {}, loadIcon = loadShortcutIcon)
+        if (blocks.isEmpty) {
+            Text(
+                text = stringResource(R.string.apppopup_nothing_to_show),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.milliseconds
@@ -20,12 +21,15 @@ private val ShortcutReadWait = 150.milliseconds
  * Opens and closes the Row popup and keeps what it shows. [publish] writes the session into the screen's state.
  *
  * The popup opens with its shortcuts already read when the cache has them or the read takes at most 150 ms (app popup
- * spec rules 11 and 56); otherwise it opens without them and adds them when the read completes.
+ * spec rules 11 and 56); otherwise it opens without them and adds them when the read completes. When the read and the
+ * notification store both answered in that time and there is nothing to show, the popup does not open: [onEmpty]
+ * gets the entry, and the host opens its App sheet instead.
  */
 internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,
     private val publish: ((RowPopupSession?) -> RowPopupSession?) -> Unit,
+    private val onEmpty: (AppEntry) -> Unit = {},
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
@@ -35,8 +39,21 @@ internal class RowPopupModel(
         openFor = app.id
         job = scope.launch {
             val read = async { data.shortcuts.cached(app) ?: data.shortcuts.load(app) }
+            val cards = async { data.notifications.notifications(app.id.packageName, app.id.profileSerial).first() }
             val first = withTimeoutOrNull(ShortcutReadWait) { read.await() }
-            publish { RowPopupSession(app.id, bounds, shortcuts = first.orEmpty()) }
+            // The store is in memory, so its first answer is there by now; if it is not, the popup opens to be safe.
+            val firstCards = if (cards.isCompleted) cards.await() else null
+            cards.cancel()
+            if (first != null && firstCards != null &&
+                rowPopupHasNothingToShow(app, data.shortcuts.isHost(), first, firstCards)
+            ) {
+                openFor = null
+                onEmpty(app)
+                return@launch
+            }
+            publish {
+                RowPopupSession(app.id, bounds, shortcuts = first.orEmpty(), notifications = firstCards.orEmpty())
+            }
             launch { collectNotifications(app) }
             if (first == null) {
                 val late = read.await()

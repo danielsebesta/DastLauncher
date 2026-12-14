@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.popup
 
+import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
@@ -26,6 +27,8 @@ internal class FakeShortcutRepository : ShortcutRepository {
         delay(readTime)
         return read
     }
+
+    override suspend fun icon(app: AppEntry, shortcutId: String, sizePx: Int): Bitmap? = null
 
     override fun start(app: AppEntryId, shortcutId: String): Boolean {
         started += app to shortcutId

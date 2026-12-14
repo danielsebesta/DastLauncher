@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -34,6 +35,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.samplePopupState
  * @param icon the row's own icon, drawn in the header; a letter stands in when it is null.
  * @param widget the one widget the user added to this app, shown only when [state] allows it.
  * @param nowMillis the clock the notification times are relative to.
+ * @param loadShortcutIcon reads a shortcut's own icon, [sizePx] wide, off the main thread; a letter stands in while
+ * it is null or finds nothing. The host keeps the same function for the same entry, so icons are not read twice.
  */
 @Composable
 fun RowPopup(
@@ -43,6 +46,7 @@ fun RowPopup(
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     nowMillis: () -> Long = System::currentTimeMillis,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     ExpressiveMotion {
         val reveal = rememberPopupReveal(onClose = { onEvent(AppPopupEvent.Close) })
@@ -70,6 +74,7 @@ fun RowPopup(
                     onClose = reveal::close,
                     icon = icon,
                     widget = widget,
+                    loadShortcutIcon = loadShortcutIcon,
                 )
             }
             PopupNoticeHost(

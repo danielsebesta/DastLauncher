@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.shortcuts
 
+import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -16,9 +17,13 @@ internal class PlatformShortcutRepository @Inject constructor(
     @IoDispatcher private val io: CoroutineDispatcher,
 ) : ShortcutRepository {
     private val cache = ConcurrentHashMap<AppEntryId, List<AppShortcut>>()
+    private val icons = MemoryLru<ShortcutIconKey, ShortcutIconSlot>(ICON_BUDGET_BYTES) { it.byteCount }
 
     init {
-        platform.onShortcutsChanged { packageName -> cache.keys.removeIf { it.packageName == packageName } }
+        platform.onShortcutsChanged { packageName ->
+            cache.keys.removeIf { it.packageName == packageName }
+            icons.removeIf { it.packageName == packageName }
+        }
     }
 
     override fun isHost(): Boolean = platform.isHost()
@@ -37,5 +42,19 @@ internal class PlatformShortcutRepository @Inject constructor(
         return read
     }
 
+    override suspend fun icon(app: AppEntry, shortcutId: String, sizePx: Int): Bitmap? {
+        if (sizePx <= 0 || !platform.isHost()) return null
+        val key = ShortcutIconKey(app.id.packageName, shortcutId, app.id.profileSerial, sizePx)
+        icons[key]?.let { return it.bitmap }
+        val read = withContext(io) { platform.icon(app.id, shortcutId, sizePx) }
+        if (app.profileKind != ProfileKind.Private) icons.put(key, ShortcutIconSlot(read))
+        return read
+    }
+
     override fun start(app: AppEntryId, shortcutId: String): Boolean = platform.start(app, shortcutId)
+
+    private companion object {
+        /** About fifty icons at the row size on a high-density screen: every shortcut of the last ten apps opened. */
+        const val ICON_BUDGET_BYTES = 4 * 1024 * 1024
+    }
 }

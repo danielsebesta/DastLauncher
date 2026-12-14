@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -29,6 +31,7 @@ import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
+import dev.sebesta.dastlauncher.feature.home.ui.PopupFallbackTick
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
@@ -42,6 +45,7 @@ fun HomeScreen(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     Box(modifier.fillMaxSize()) {
@@ -55,8 +59,9 @@ fun HomeScreen(
                 // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
                 val overlayDirection = LocalLayoutDirection.current
                 HomeContent(state, onEvent, header = header, widget = widget, setupCards = setupCards)
+                PopupFallbackTick(state.popupFallbacks)
                 CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
-                    state.rowPopup?.let { RowPopupHost(it, onEvent) }
+                    state.rowPopup?.let { RowPopupHost(it, onEvent, loadShortcutIcon = loadShortcutIcon) }
                     state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
                     state.optionsFor?.let { options ->
                         HomeAppSheet(
@@ -65,6 +70,7 @@ fun HomeScreen(
                             notificationAccessGranted = state.notificationAccessGranted,
                             onEvent = onEvent,
                             loadIconPackPreview = loadIconPackPreview,
+                            loadShortcutIcon = loadShortcutIcon,
                         )
                     }
                     state.pausedPrompt?.let { app ->

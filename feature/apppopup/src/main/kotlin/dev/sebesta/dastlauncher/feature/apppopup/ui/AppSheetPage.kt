@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,6 +35,7 @@ internal fun AppSheetPage(
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     nowMillis: Long = System.currentTimeMillis(),
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     val line = content.stateLine()
     val ownPackageName = LocalContext.current.packageName
@@ -56,6 +58,7 @@ internal fun AppSheetPage(
             onEvent = onEvent,
             onCreateChoices = { onOverlay(AppOverlay.CreateShortcut) },
             grouped = true,
+            loadIcon = loadShortcutIcon,
         )
         if (content.showsNotifications()) {
             AppSheetNotifications(

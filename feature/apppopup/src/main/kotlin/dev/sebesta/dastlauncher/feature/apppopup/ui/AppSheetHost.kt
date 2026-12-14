@@ -37,6 +37,7 @@ internal fun AppSheetHost(
             icon = icon,
             widget = widget,
             notifications = notifications,
+            loadShortcutIcon = environment.loadShortcutIcon,
         )
     }
     AppSheetOverlay(

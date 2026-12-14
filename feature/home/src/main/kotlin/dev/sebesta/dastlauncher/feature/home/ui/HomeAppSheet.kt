@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -14,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
@@ -42,8 +44,10 @@ internal fun HomeAppSheet(
     onEvent: (HomeEvent) -> Unit,
     notificationAccessGranted: Boolean = true,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val app = options.app
+    val shortcutIcons = rememberShortcutIcons(app, loadShortcutIcon)
     var explanationShown by rememberSaveable(app.id) { mutableStateOf(false) }
     var cardDismissed by rememberSaveable(app.id) { mutableStateOf(false) }
     val context = LocalContext.current
@@ -66,6 +70,7 @@ internal fun HomeAppSheet(
             }
         },
         loadIconPackPreview = loadIconPackPreview,
+        loadShortcutIcon = shortcutIcons,
         notifications = if (explanationShown) {
             {
                 NotificationAccessExplanation(

@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
@@ -102,6 +103,10 @@ class HomeViewModel @Inject internal constructor(
         data = rowPopupData,
         scope = viewModelScope,
         publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
+        onEmpty = { app ->
+            local.update { it.copy(popupFallbacks = it.popupFallbacks + 1) }
+            sheet.open(app)
+        },
     )
 
     /** The app sheet reads cards only for its current entry and only while notification access is granted. */
@@ -182,6 +187,10 @@ class HomeViewModel @Inject internal constructor(
 
     /** The representative icon of an installed pack, for the icon picker's rows. */
     suspend fun loadIconPackPreview(packageName: String) = iconPacks.previewIcon(packageName)
+
+    /** A shortcut's own icon for the Row popup and the App sheet, from the shortcut repository's memory cache. */
+    suspend fun loadShortcutIcon(app: AppEntry, shortcutId: String, sizePx: Int) =
+        rowPopupData.shortcuts.icon(app, shortcutId, sizePx)
 
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
@@ -620,17 +629,14 @@ class HomeViewModel @Inject internal constructor(
                 rows.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
             },
-            rowPopup = local.rowPopup?.let { session ->
-                index.entryOf(session.app)?.let {
-                    session.toHomeRowPopup(it, isHomeApp, preferences.thumbSide)
-                }
-            },
+            rowPopup = local.rowPopup?.let { index.rowPopupOf(it, isHomeApp, preferences.thumbSide) },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             breakerPause = local.breakerPause?.let { pending ->
                 index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) }
             },
             message = local.message,
             restRequests = local.restRequests,
+            popupFallbacks = local.popupFallbacks,
             searchRequests = local.searchRequests,
             lockRequests = local.lockRequests,
         )
@@ -737,6 +743,9 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    private fun AppIndex.rowPopupOf(session: RowPopupSession, isHomeApp: Boolean, thumbSide: ThumbSide) =
+        entryOf(session.app)?.let { session.toHomeRowPopup(it, isHomeApp, thumbSide) }
+
     private data class LocalState(
         val sheet: SheetState = SheetState(),
         /** Empty-space long-press home menu (gestures r17–20). */
@@ -753,6 +762,8 @@ class HomeViewModel @Inject internal constructor(
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
         val searchRequests: Int = 0,
+        /** Rises each time a row swipe found nothing for the Row popup and opened the App sheet instead. */
+        val popupFallbacks: Int = 0,
         /** Rises each time a settled Home press runs its Lock screen binding; the route locks or reports. */
         val lockRequests: Int = 0,
         /** Installs dismissed from the recently installed card, as stored; kept across a stop like the card above. */
@@ -776,6 +787,7 @@ class HomeViewModel @Inject internal constructor(
             notHomeCardDismissed = notHomeCardDismissed,
             restRequests = restRequests + 1,
             searchRequests = searchRequests,
+            popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
             dismissedRecentlyInstalled = dismissedRecentlyInstalled,
             launchHistory = launchHistory,

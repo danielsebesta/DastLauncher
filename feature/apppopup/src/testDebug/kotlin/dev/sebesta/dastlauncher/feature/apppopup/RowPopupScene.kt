@@ -34,6 +34,14 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
             notifications = listOf(RowNotification("a", "Alice", "On my way", postedAtMillis = NOW - TWO_MINUTES)),
         ),
     ),
+
+    /** No widget and no notifications: a tight card of header and shortcuts, one with its own icon, one without. */
+    ShortcutsOnly(
+        RowPopupUiState(
+            content = content(),
+            anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
+        ),
+    ),
     Empty(
         RowPopupUiState(
             content = content(shortcuts = emptyList()),

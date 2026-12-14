@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.shortcuts
 
+import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -73,6 +74,49 @@ class PlatformShortcutRepositoryTest {
         assertEquals(listOf(app().id to "a"), platform.started)
     }
 
+    @Test
+    fun anIconReadOnceIsKeptForTheSameShortcutProfileAndSize() = runTest {
+        val repository = repository()
+
+        repository.icon(app(), "a", sizePx = 96)
+        repository.icon(app(), "a", sizePx = 96)
+        repository.icon(app(), "b", sizePx = 96)
+        repository.icon(app(), "a", sizePx = 120)
+
+        assertEquals(listOf("a" to 96, "b" to 96, "a" to 120), platform.iconReads)
+    }
+
+    @Test
+    fun aChangeReportDropsThatPackagesIcons() = runTest {
+        val repository = repository()
+        repository.icon(app(), "a", sizePx = 96)
+
+        platform.changed("com.example")
+        repository.icon(app(), "a", sizePx = 96)
+
+        assertEquals(2, platform.iconReads.size)
+    }
+
+    @Test
+    fun privateSpaceIconsAreNeverKept() = runTest {
+        val repository = repository()
+        val private = app(profile = ProfileKind.Private)
+
+        repository.icon(private, "a", sizePx = 96)
+        repository.icon(private, "a", sizePx = 96)
+
+        assertEquals(2, platform.iconReads.size)
+    }
+
+    @Test
+    fun withoutTheHomeRoleNoIconIsAskedFor() = runTest {
+        val repository = repository()
+        platform.host = false
+
+        assertNull(repository.icon(app(), "a", sizePx = 96))
+        assertEquals(0, platform.iconReads.size)
+    }
+
     private fun TestScope.repository() = PlatformShortcutRepository(platform, StandardTestDispatcher(testScheduler))
 
     private fun app(packageName: String = "com.example", profile: ProfileKind = ProfileKind.Personal) = AppEntry(
@@ -98,6 +142,7 @@ class PlatformShortcutRepositoryTest {
         var shortcuts: List<AppShortcut> = emptyList()
         var queries = 0
         val started = mutableListOf<Pair<AppEntryId, String>>()
+        val iconReads = mutableListOf<Pair<String, Int>>()
         private var listener: (String) -> Unit = {}
 
         override fun isHost() = host
@@ -110,6 +155,12 @@ class PlatformShortcutRepositoryTest {
         override fun start(app: AppEntryId, shortcutId: String): Boolean {
             started += app to shortcutId
             return true
+        }
+
+        // A plain unit test cannot make a Bitmap, so the fake reports "no icon", which the cache keeps all the same.
+        override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? {
+            iconReads += shortcutId to sizePx
+            return null
         }
 
         override fun onShortcutsChanged(listener: (packageName: String) -> Unit) {

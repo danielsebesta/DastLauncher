@@ -44,7 +44,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 ### 2.3 Shortcuts
 
 12. The block lists the entry's manifest and dynamic shortcuts for that activity and profile: manifest shortcuts first, then dynamic ones, each group in the app's own rank order. It shows at most 5. **Choice:** 5. Reason: most apps publish 4 or fewer, and more rows push the actions out of thumb reach. The Row popup shows the same block with the same rows (rule 55).
-13. A row shows the shortcut's icon and its short label; the long label is used instead when it fits on one line. Tapping it starts the shortcut and closes the sheet.
+13. A row shows the shortcut's own icon, without a profile badge and drawn as a circle (a conversation shortcut's contact photo fills it), or a letter when the app gave none, and its short label; the long label is used instead when it fits on one line. Tapping it starts the shortcut and closes the sheet.
 14. Each row has a trailing icon button, "Add to favourites". For a shortcut that is already a favourite or folder member the button is filled and labelled "Remove from favourites"; tapping it unpins and removes it everywhere, with a snackbar offering Undo.
 15. Shortcuts are read per app when an app sheet first needs them, kept in memory, and refreshed when the system reports that the app's shortcuts changed. Nothing about them is written to disk except pinned shortcuts (section 7).
 16. A disabled shortcut (the app turned it off) is not listed in the block. A disabled pinned shortcut stays on home dimmed; tapping it shows the app's disabled message in a snackbar, or "This shortcut is no longer available" when the app gave none.
@@ -148,7 +148,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
     5. Shortcuts: the block of rules 12 to 19, with the same rows and buttons.
     6. One text button, "More options", which replaces the popup with the App sheet of the same entry.
 
-    When blocks 3 to 5 are all empty the card shows one line, "Nothing to show for this app", above the button, so the swipe always answers.
+    When the app has no shortcut to list and no notification, and no state line or home-role line explains it, the popup does not open: one light tick plays and the App sheet of the same entry opens instead, so the swipe always answers with something to do (decided by the maintainer, 2026-12-14). Only when that cannot be known within the 150 ms of rule 56 (a cold shortcut read) does the card open and, if the blocks stay empty, show one line, "Nothing to show for this app", above the button.
 56. The popup opens with its content already laid out: the widget from the host, notifications from the in-memory store, shortcuts from the cache under the 150 ms wait of rule 11. When an inline reply field takes focus the card is lifted above the keyboard and may grow to 85 % of the window height.
 57. **Closing.** Back (predictive back shrinks the card into its row), a tap on the scrim, the Home button or gesture, any action that leaves home (launching the app, a shortcut or a notification), and "More options". The entry disappearing follows rule 7. One popup or sheet is on screen at a time: opening another replaces it.
 58. **States.** The state line and its effects follow rule 30, and the popup hides what the state makes unavailable: with work apps paused it hides widget, notifications and shortcuts and keeps the state line and "More options"; with a suspended app it hides shortcuts; with an archived app it hides shortcuts and widget; without the home role the shortcut block is the home-role line of rule 18. A Private Space entry's popup shows notifications and shortcuts only (rule 19), has no widget ([widgets.md](widgets.md) rule 29), closes within 1 s of the space locking and leaves nothing in memory.
@@ -159,7 +159,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | State | What shows | Way out |
 |---|---|---|
 | Shortcut cache cold | Sheet or popup waits at most 150 ms, then opens without shortcuts and adds them | The read completes |
-| Row popup, nothing to show | One line "Nothing to show for this app" and "More options" | "More options", or close |
+| Row popup, nothing to show | One light tick, and the App sheet opens instead; after a cold shortcut read the card shows "Nothing to show for this app" and "More options" | The App sheet, or "More options" |
 | App has no shortcuts | No shortcut block | Normal |
 | Not the home app | Shortcut block line with "Set as home"; pin requests never arrive | "Set as home" |
 | Notification access missing | The notifications card of [notifications-and-media.md](notifications-and-media.md) rule 5, in the Row popup only; the App sheet never shows it | "Allow" or "Not now" |
@@ -238,7 +238,7 @@ Checked against developer.android.com on 2026-12-12.
 20. After a scripted session with notifications open in a Row popup, no notification text is found on disk (shared check with [notifications-and-media.md](notifications-and-media.md) criterion 15).
 21. Row swipe past 72 dp and release: the row springs back and the popup grows from the row's bounds, with the row as its header; with the row near the bottom of the window the popup opens upward; both stay inside the window insets and on the thumb side, and under reduced motion it fades in with no growth.
 22. The popup closes on Back, a scrim tap and Home; a swipe of 70 dp opens nothing; "More options" replaces the popup with the same entry's App sheet; opening a second popup or sheet leaves one on screen.
-23. An app with no notifications, shortcuts or widget shows "Nothing to show for this app" and "More options" in its popup.
+23. An app with no notifications and no shortcuts, with a warm shortcut cache, opens its App sheet with one light tick instead of a popup; after a cold read that finds nothing, the popup shows "Nothing to show for this app" and "More options".
 24. DastLauncher's own entry opens settings on tap, and its sheet offers no Edit (rename), Hide or Uninstall, whatever hidden level a stale record names for its package.
 
 ## 9. Out of scope for 1.0

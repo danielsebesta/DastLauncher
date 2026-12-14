@@ -6,7 +6,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -64,7 +68,16 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                             .background(MaterialTheme.colorScheme.background)
                             .testTag(SCREEN_TAG),
                     ) {
-                        RowPopup(state = case.scene.state, onEvent = {}, nowMillis = { NOW })
+                        RowPopup(
+                            state = case.scene.state,
+                            onEvent = {},
+                            nowMillis = { NOW },
+                            loadShortcutIcon = if (case.scene == RowPopupScene.ShortcutsOnly) {
+                                { id: String, size: Int -> sampleIcon(id, size) }
+                            } else {
+                                null
+                            },
+                        )
                     }
                 }
             }
@@ -76,12 +89,22 @@ internal class RowPopupScreenshotTest(private val case: Case) {
         )
     }
 
+    /** A stand-in photo for the first shortcut; the second has none, so its letter shows. */
+    private fun sampleIcon(shortcutId: String, sizePx: Int): ImageBitmap? {
+        if (shortcutId != "navigate") return null
+        val bitmap = ImageBitmap(sizePx, sizePx)
+        val radius = sizePx / 2f
+        Canvas(bitmap).drawCircle(Offset(radius, radius), radius, Paint().apply { color = Color(PHOTO_COLOUR) })
+        return bitmap
+    }
+
     data class Case(val scene: RowPopupScene, val variant: ScreenshotVariant) {
         override fun toString() = "${scene.name}_${variant.name}"
     }
 
     companion object {
         private const val SCREEN_TAG = "screen"
+        private const val PHOTO_COLOUR = 0xFF2E7D6B
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")

@@ -12,6 +12,7 @@ dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(project(":core:common"))
     implementation(project(":data:widgets"))
+    implementation(libs.androidx.core.ktx)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

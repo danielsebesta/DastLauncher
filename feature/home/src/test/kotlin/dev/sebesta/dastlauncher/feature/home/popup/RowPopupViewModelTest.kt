@@ -178,6 +178,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun dismissingStoppingAndPressingHomeEachCloseIt() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
@@ -193,6 +194,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun moreOptionsReplacesThePopupWithTheAppSheet() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
@@ -209,6 +211,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun launchingFromThePopupClosesIt() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
@@ -223,6 +226,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun startingAShortcutClosesThePopupAndAFailureKeepsItWithANotice() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
@@ -245,6 +249,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun notificationsAppearWhenTheSourceHasThemAndGoToTheSourceWhenUsed() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
         val viewModel = viewModel()
         viewModel.uiState.test {
@@ -266,6 +271,7 @@ class RowPopupViewModelTest {
 
     @Test
     fun aSentReplyClosesThePopupAndARefusedOneKeepsItWithANotice() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
         val card = RowNotification(key = "k", title = "Alice", body = "On my way", postedAtMillis = 0)
         val viewModel = viewModel()
         viewModel.uiState.test {
@@ -292,7 +298,8 @@ class RowPopupViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
-            viewModel.onEvent(HomeEvent.RowPopupRequested(teams, bounds))
+            // The row hands over the entry as the index has it, paused.
+            viewModel.onEvent(HomeEvent.RowPopupRequested(teams.copy(isProfilePaused = true), bounds))
             assertTrue(expectMostRecentItem().popup()!!.ui.content.workPaused)
 
             index.current.value = pausedWork(false)
@@ -317,6 +324,54 @@ class RowPopupViewModelTest {
             index.current.value = privateSpace(locked = true, vault)
 
             assertNull(expectMostRecentItem().popup())
+        }
+    }
+
+    @Test
+    fun anAppWithNothingToShowOpensItsAppSheetInsteadAndTicksOnce() = runTest {
+        shortcuts.cache = listOf(shortcut("off", enabled = false))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertNull(ready.rowPopup)
+            assertEquals(maps, ready.optionsFor!!.app)
+            assertEquals(1, ready.popupFallbacks)
+        }
+    }
+
+    @Test
+    fun anAppWithNotificationsButNoShortcutsStillOpensItsPopup() = runTest {
+        notifications.cards.value = listOf(RowNotification(key = "k", title = "A", body = "B", postedAtMillis = 0))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertEquals(listOf("k"), ready.rowPopup!!.ui.notifications.map { it.key })
+            assertNull(ready.optionsFor)
+            assertEquals(0, ready.popupFallbacks)
+        }
+    }
+
+    @Test
+    fun aColdCacheThatFindsNothingLateKeepsThePopupOpen() = runTest {
+        shortcuts.readTime = 1_000
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            advanceTimeBy(1_200)
+            runCurrent()
+
+            val ready = expectMostRecentItem() as HomeUiState.Ready
+            assertNotNull(ready.rowPopup)
+            assertNull(ready.optionsFor)
         }
     }
 

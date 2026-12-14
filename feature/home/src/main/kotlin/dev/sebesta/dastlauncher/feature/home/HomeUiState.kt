@@ -58,6 +58,8 @@ sealed interface HomeUiState {
         val restRequests: Int = 0,
         /** Rises each time Home pressed on a settled home runs its Open search binding; the host shows search. */
         val searchRequests: Int = 0,
+        /** Rises each time a row swipe found nothing for the Row popup and opened the App sheet; home ticks once. */
+        val popupFallbacks: Int = 0,
         /** Rises each time Home pressed on a settled home runs its Lock screen binding; the route locks. */
         val lockRequests: Int = 0,
         /** The media card at the head of the home column; null when no session qualifies (spec 2.6). */

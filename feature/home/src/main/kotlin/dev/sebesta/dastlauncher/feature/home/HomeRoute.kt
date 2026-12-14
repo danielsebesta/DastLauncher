@@ -108,6 +108,7 @@ fun HomeRoute(
         widget = widget,
         setupCards = setupCards,
         loadIconPackPreview = viewModel::loadIconPackPreview,
+        loadShortcutIcon = viewModel::loadShortcutIcon,
     )
 }
 

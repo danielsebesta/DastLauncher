@@ -17,6 +17,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -26,7 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
@@ -40,6 +40,7 @@ internal fun ShortcutBlock(
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     when (section) {
         ShortcutSection.Hidden -> Unit
@@ -52,6 +53,7 @@ internal fun ShortcutBlock(
             onCreateChoices = onCreateChoices,
             modifier = modifier,
             grouped = grouped,
+            loadIcon = loadIcon,
         )
     }
 }
@@ -96,13 +98,14 @@ private fun ListedShortcuts(
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
         BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
         if (grouped) {
             SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
                 section.shortcuts.forEach { shortcut ->
-                    item { ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent) }
+                    item { ShortcutRow(shortcut, canPin = section.canPin, onEvent = onEvent, loadIcon = loadIcon) }
                 }
                 if (section.creations.isNotEmpty()) {
                     item { CreateShortcutRow(section, onEvent, onCreateChoices) }
@@ -110,7 +113,7 @@ private fun ListedShortcuts(
             }
         } else {
             for (shortcut in section.shortcuts) {
-                ShortcutRow(shortcut = shortcut, canPin = section.canPin, onEvent = onEvent)
+                ShortcutRow(shortcut, canPin = section.canPin, onEvent = onEvent, loadIcon = loadIcon)
             }
             if (section.creations.isNotEmpty()) {
                 CreateShortcutRow(section, onEvent, onCreateChoices)
@@ -153,6 +156,7 @@ private fun ShortcutRow(
     canPin: Boolean,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     val style = MaterialTheme.typography.bodyLarge
     val measurer = rememberTextMeasurer()
@@ -170,7 +174,7 @@ private fun ShortcutRow(
         PopupRow(
             label = shortcutLabel(shortcut.shortLabel, shortcut.longLabel, longFits),
             click = RowClick(onClick = { onEvent(AppPopupEvent.LaunchShortcut(shortcut.id)) }),
-            leading = { LetterIcon(label = shortcut.shortLabel, profile = ProfileKind.Personal) },
+            leading = { ShortcutIcon(shortcutId = shortcut.id, label = shortcut.shortLabel, load = loadIcon) },
             trailing = {
                 if (canPin) {
                     PinButton(pinned = shortcut.pinned, onClick = {

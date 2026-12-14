@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
+import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
 import android.os.UserHandle
@@ -20,6 +21,7 @@ internal class AndroidShortcutPlatform @Inject constructor(
 ) : ShortcutPlatform {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
+    private val densityDpi = context.resources.displayMetrics.densityDpi
 
     override fun isHost(): Boolean = launcherApps.hasShortcutHostPermission()
 
@@ -50,6 +52,23 @@ internal class AndroidShortcutPlatform @Inject constructor(
             false
         } catch (_: ActivityNotFoundException) {
             false
+        }
+    }
+
+    override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? {
+        val user = user(app.profileSerial) ?: return null
+        val query = LauncherApps.ShortcutQuery()
+            .setQueryFlags(QUERY_FLAGS)
+            .setPackage(app.packageName)
+            .setShortcutIds(listOf(shortcutId))
+        return try {
+            val info = launcherApps.getShortcuts(query, user)?.firstOrNull() ?: return null
+            // The unbadged call: the row already says which profile the app belongs to.
+            launcherApps.getShortcutIconDrawable(info, densityDpi)?.toCircleBitmap(sizePx)
+        } catch (_: SecurityException) {
+            null
+        } catch (_: IllegalStateException) {
+            null
         }
     }
 

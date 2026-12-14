@@ -43,4 +43,16 @@ internal sealed interface BackupEvent {
 
     /** The system has no documents UI: the host could not open a picker. */
     data object PickerMissing : BackupEvent
+
+    /** "Reset all settings": the confirmation dialog is showing. */
+    data object ResetRequested : BackupEvent
+
+    /** The user confirmed the reset dialog: restore section-4 defaults (rule 41). */
+    data object ResetConfirmed : BackupEvent
+
+    /** The reset confirmation was dismissed: nothing changes. */
+    data object ResetCancelled : BackupEvent
+
+    /** Undo after a reset, for the rest of the session (rule 41). */
+    data object UndoResetRequested : BackupEvent
 }

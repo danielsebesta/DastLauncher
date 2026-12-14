@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import android.net.Uri
 import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
@@ -41,12 +42,15 @@ class BackupViewModelTest {
 
     private val documentUri: Uri = Uri.parse("content://documents/primary:Download/backup.json")
 
+    private val settingsDefaultsReset = FakeSettingsDefaultsReset()
+
     private fun viewModel() = BackupViewModel(
         exportRequests = exportRequests,
         importRequests = importRequests,
         applier = applier,
         documents = documents,
         installOrigin = installOrigin,
+        settingsDefaultsReset = settingsDefaultsReset,
         today = { BackupFixtures.writtenOn },
     )
 
@@ -189,6 +193,7 @@ class BackupViewModelTest {
             applier = applier,
             documents = documents,
             installOrigin = installOrigin,
+            settingsDefaultsReset = settingsDefaultsReset,
             today = { BackupFixtures.writtenOn },
         )
 
@@ -301,5 +306,47 @@ class BackupViewModelTest {
         val step = viewModel.uiState.value.step
         assertTrue(step is BackupStep.Confirm)
         assertTrue((step as BackupStep.Confirm).summary.warnings.contains(BackupNote.NewerVersion))
+    }
+
+    @Test
+    fun resetAllSettingsClearsThroughTheRegistryAndOffersUndo() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        assertEquals(BackupStep.ConfirmReset, viewModel.uiState.value.step)
+
+        viewModel.onEvent(BackupEvent.ResetConfirmed)
+        advanceUntilIdle()
+
+        assertEquals(1, settingsDefaultsReset.resetCount)
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertEquals(BackupNotice.SettingsReset, viewModel.uiState.value.notice)
+
+        viewModel.onEvent(BackupEvent.UndoResetRequested)
+        advanceUntilIdle()
+
+        assertEquals(1, applier.applied.size)
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertNull(viewModel.uiState.value.notice)
+    }
+
+    @Test
+    fun cancellingResetLeavesStoresAlone() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ResetRequested)
+        viewModel.onEvent(BackupEvent.ResetCancelled)
+
+        assertEquals(0, settingsDefaultsReset.resetCount)
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+}
+
+private class FakeSettingsDefaultsReset : SettingsDefaultsReset {
+    var resetCount: Int = 0
+        private set
+
+    override suspend fun reset() {
+        resetCount++
     }
 }

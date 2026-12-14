@@ -24,7 +24,19 @@ internal class InstallResetRegistry @Inject constructor(
         get() = stores.map { it.name }
 
     suspend fun resetAll() {
-        val failures = stores.mapNotNull { store ->
+        reset(stores)
+    }
+
+    /**
+     * Resets only the stores whose [ResettableStore.name] is in [names]. Unknown names are ignored so a settings-
+     * defaults reset can name the section-4 stores without touching the library or usage (rule 41).
+     */
+    suspend fun resetNamed(names: Set<String>) {
+        reset(stores.filter { it.name in names })
+    }
+
+    private suspend fun reset(targets: List<ResettableStore>) {
+        val failures = targets.mapNotNull { store ->
             runCatching { store.reset() }.exceptionOrNull()?.let { store.name to it }
         }
         if (failures.isNotEmpty()) {

@@ -39,9 +39,14 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("The file is not encrypted. Anyone who has it can read it.").assertIsDisplayed()
         composeRule.onNodeWithText("Export to a file").performClick()
         composeRule.onNodeWithText("Import from a file").performClick()
+        composeRule.onNodeWithText("Reset all settings").performClick()
 
         assertEquals(
-            listOf(BackupEvent.ExportRequested, BackupEvent.ImportRequested),
+            listOf(
+                BackupEvent.ExportRequested,
+                BackupEvent.ImportRequested,
+                BackupEvent.ResetRequested,
+            ),
             events,
         )
     }

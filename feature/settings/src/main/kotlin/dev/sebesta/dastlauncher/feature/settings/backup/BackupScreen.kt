@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -10,6 +11,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -18,7 +20,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -26,8 +27,9 @@ import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditio
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 
 /**
- * The body of the "Backup and reset" page: export and import rows, the note about the file, the line an export
- * reports on, and whichever dialog the step draws over them (settings spec rules 43 and 51-59).
+ * The body of the "Backup and reset" page: export, import and reset rows in the same grouped card style as the
+ * settings root, the note about the file, the line an export or reset reports on, and whichever dialog the step
+ * draws over them (settings spec rules 41, 43 and 51-59).
  *
  * The page is a body, not a route: the host draws the page header and answers the two pickers, so nothing here opens
  * a system page by itself.
@@ -39,30 +41,31 @@ internal fun BackupScreen(
     modifier: Modifier = Modifier,
 ) {
     // Back waits while a file is written or read: the system may end the page under an unfinished write (rule 58).
-    BackHandler(enabled = state.isBusy) {}
+    // The reset confirmation dismisses on Back instead of leaving the page.
+    BackHandler(enabled = state.step == BackupStep.ConfirmReset) { onEvent(BackupEvent.ResetCancelled) }
+    BackHandler(enabled = state.isBusy && state.step != BackupStep.ConfirmReset) {}
     // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            LazyColumn(modifier = Modifier.weight(1f)) {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+            ) {
                 item(key = "note") { BackupFileNote() }
-                item(key = "export") {
-                    SettingsNavigationRow(
-                        title = stringResource(R.string.backup_export_title),
-                        onClick = { onEvent(BackupEvent.ExportRequested) },
-                        summary = stringResource(R.string.backup_export_summary),
-                        enabled = !state.isBusy,
-                    )
-                }
-                item(key = "import") {
-                    SettingsNavigationRow(
-                        title = stringResource(R.string.backup_import_title),
-                        onClick = { onEvent(BackupEvent.ImportRequested) },
-                        summary = stringResource(R.string.backup_import_summary),
-                        enabled = !state.isBusy,
-                    )
+                item(key = "actions") {
+                    BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
                 }
                 state.notice?.let { notice ->
-                    item(key = "notice") { BackupNoticeLine(notice = notice) }
+                    item(key = "notice") {
+                        BackupNoticeLine(
+                            notice = notice,
+                            onUndoReset = if (notice == BackupNotice.SettingsReset) {
+                                { onEvent(BackupEvent.UndoResetRequested) }
+                            } else {
+                                null
+                            },
+                        )
+                    }
                 }
             }
             state.step.progressLabel()?.let { label ->
@@ -70,6 +73,11 @@ internal fun BackupScreen(
             }
         }
     }
+    BackupStepDialogs(state = state, onEvent = onEvent)
+}
+
+@Composable
+private fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Unit) {
     when (val step = state.step) {
         is BackupStep.Refused -> BackupRefusalDialog(
             refusal = step.refusal,
@@ -89,6 +97,11 @@ internal fun BackupScreen(
             onClose = { onEvent(BackupEvent.Dismissed) },
         )
 
+        BackupStep.ConfirmReset -> BackupResetDialog(
+            onConfirm = { onEvent(BackupEvent.ResetConfirmed) },
+            onDismiss = { onEvent(BackupEvent.ResetCancelled) },
+        )
+
         BackupStep.Idle, BackupStep.Exporting, BackupStep.Reading, BackupStep.Applying -> Unit
     }
 }
@@ -103,17 +116,26 @@ internal fun BackupFileNote(modifier: Modifier = Modifier) {
     )
 }
 
-/** What an export answers with, read aloud once when it appears (rule 43). */
+/** What an export or reset answers with, read aloud once when it appears (rule 43 and 41). */
 @Composable
-internal fun BackupNoticeLine(notice: BackupNotice, modifier: Modifier = Modifier) {
-    Text(
-        text = noticeText(notice),
+internal fun BackupNoticeLine(
+    notice: BackupNotice,
+    modifier: Modifier = Modifier,
+    onUndoReset: (() -> Unit)? = null,
+) {
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
             .semantics { liveRegion = LiveRegionMode.Polite },
-        style = MaterialTheme.typography.bodyMedium,
-    )
+    ) {
+        Text(text = noticeText(notice), style = MaterialTheme.typography.bodyMedium)
+        if (onUndoReset != null) {
+            TextButton(onClick = onUndoReset) {
+                Text(stringResource(R.string.backup_reset_undo))
+            }
+        }
+    }
 }
 
 /** The linear progress of a file being read or written, named for a reader that cannot see the bar. */

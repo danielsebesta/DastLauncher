@@ -15,12 +15,16 @@ import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
+import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface InstallIdModule {
     @Binds
     fun installIdGuard(guard: StoredInstallIdGuard): InstallIdGuard
+
+    @Binds
+    fun settingsDefaultsReset(reset: RegistrySettingsDefaultsReset): SettingsDefaultsReset
 
     /** Stores are contributed with `@IntoSet` by the module that owns them; see [ResettableStore]. */
     @Multibinds

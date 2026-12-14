@@ -4,12 +4,11 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
-import dev.sebesta.dastlauncher.data.backup.BackupRead
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupRefused
 import dev.sebesta.dastlauncher.data.backup.BackupSection
-import dev.sebesta.dastlauncher.data.backup.ImportOutcome
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
@@ -24,7 +23,7 @@ import javax.inject.Inject
 
 /**
  * The backup page's state machine: write one file, read one file, ask before replacing, replace only when asked
- * (settings spec rules 43 and 51-59).
+ * (settings spec rules 43 and 51-59), and reset section-4 defaults through [SettingsDefaultsReset] (rule 41).
  *
  * Nothing is written to storage until "Replace" on the confirmation, and nothing is applied when the user cancels a
  * picker, clears every section or closes a dialog. The pickers themselves are the host's: this holds the answers.
@@ -33,12 +32,14 @@ import javax.inject.Inject
  * the production constructor leaves it at the device date.
  */
 @HiltViewModel
+@Suppress("TooManyFunctions")
 internal class BackupViewModel @Inject constructor(
     private val exportRequests: ExportRequestSource,
     private val importRequests: ImportRequestSource,
     private val applier: BackupApplier,
     private val documents: BackupDocuments,
     private val installOrigin: InstallOriginSource,
+    private val settingsDefaultsReset: SettingsDefaultsReset,
 ) : ViewModel() {
     internal constructor(
         exportRequests: ExportRequestSource,
@@ -46,8 +47,9 @@ internal class BackupViewModel @Inject constructor(
         applier: BackupApplier,
         documents: BackupDocuments,
         installOrigin: InstallOriginSource,
+        settingsDefaultsReset: SettingsDefaultsReset,
         today: () -> LocalDate,
-    ) : this(exportRequests, importRequests, applier, documents, installOrigin) {
+    ) : this(exportRequests, importRequests, applier, documents, installOrigin, settingsDefaultsReset) {
         this.today = today
     }
 
@@ -60,6 +62,7 @@ internal class BackupViewModel @Inject constructor(
     private var ready: BackupReady? = null
     private var plan: ImportPlan? = null
     private var selected: Set<BackupSection> = BackupSection.entries.toSet()
+    private var resetUndoBytes: ByteArray? = null
 
     /** The name the save picker offers; the file the export then writes carries the same date (rule 43). */
     fun suggestedFileName(): String {
@@ -96,6 +99,30 @@ internal class BackupViewModel @Inject constructor(
             BackupEvent.PickerMissing -> machine.update {
                 it.copy(step = BackupStep.Idle, notice = BackupNotice.PickerMissing)
             }
+
+            BackupEvent.ResetRequested,
+            BackupEvent.ResetCancelled,
+            BackupEvent.ResetConfirmed,
+            BackupEvent.UndoResetRequested,
+            -> onResetEvent(event)
+        }
+    }
+
+    private fun onResetEvent(event: BackupEvent) {
+        when (event) {
+            BackupEvent.ResetRequested -> {
+                if (machine.value.step == BackupStep.Idle) {
+                    machine.update { it.copy(step = BackupStep.ConfirmReset, notice = null) }
+                }
+            }
+
+            BackupEvent.ResetCancelled -> machine.update { it.copy(step = BackupStep.Idle) }
+
+            BackupEvent.ResetConfirmed -> resetSettings()
+
+            BackupEvent.UndoResetRequested -> undoReset()
+
+            else -> Unit
         }
     }
 
@@ -175,6 +202,47 @@ internal class BackupViewModel @Inject constructor(
                 BackupStep.Refused(BackupRefusal.RESTORE_FAILED)
             }
             machine.update { it.copy(step = step) }
+        }
+    }
+
+    private fun resetSettings() {
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Applying, notice = null) }
+            val snapshot = guarded {
+                BackupCodec.serialise(BackupCodec.export(exportRequests.exportRequest(today()))).encodeToByteArray()
+            }
+            resetUndoBytes = snapshot.getOrNull()
+            val cleared = guarded { settingsDefaultsReset.reset() }
+            machine.update {
+                it.copy(
+                    step = BackupStep.Idle,
+                    notice = if (cleared.isSuccess) BackupNotice.SettingsReset else null,
+                )
+            }
+            if (cleared.isFailure) resetUndoBytes = null
+        }
+    }
+
+    private fun undoReset() {
+        val bytes = resetUndoBytes ?: return
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Applying, notice = null) }
+            guarded {
+                when (val read = BackupCodec.parse(bytes)) {
+                    is BackupRefused -> error("undo snapshot unreadable")
+
+                    is BackupReady -> when (
+                        val outcome = BackupCodec.planImport(
+                            importRequests.importRequest(read, setOf(BackupSection.SETTINGS)),
+                        )
+                    ) {
+                        is ImportRefused -> error("undo plan refused")
+                        is ImportSummary -> applier.apply(outcome.plan)
+                    }
+                }
+            }
+            resetUndoBytes = null
+            machine.update { it.copy(step = BackupStep.Idle, notice = null) }
         }
     }
 

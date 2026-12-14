@@ -3,6 +3,13 @@
   <!-- A transparent window over the system wallpaper; Compose draws everything else. -->
   <style name="Theme.DastLauncher" parent="android:Theme.Material.Wallpaper.NoTitleBar" />
 
-  <!-- Settings sit on their own opaque surface, not over the wallpaper. -->
-  <style name="Theme.DastLauncher.Settings" parent="android:Theme.Material.Light.NoActionBar" />
+  <!--
+    Settings sit on their own opaque surface, not over the wallpaper. Material (not Light) so the first frame before
+    Compose applies SystemBarStyle already expects light status icons on a dark scaffold.
+  -->
+  <style name="Theme.DastLauncher.Settings" parent="android:Theme.Material.NoActionBar">
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLightStatusBar">false</item>
+  </style>
 </resources>

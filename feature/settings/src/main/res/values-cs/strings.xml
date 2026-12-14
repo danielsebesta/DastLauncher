@@ -161,6 +161,13 @@
   <string name="backup_export_summary">Nastavení, oblíbené, složky, skryté aplikace, volby ikon a widgety</string>
   <string name="backup_import_title">Importovat ze souboru</string>
   <string name="backup_import_summary">Nahradí zaškrtnuté části; nic se neslučuje</string>
+  <string name="backup_reset_title">Obnovit všechna nastavení</string>
+  <string name="backup_reset_summary">Vrátí všechny výchozí hodnoty. Oblíbené, složky, přejmenování, skryté aplikace, volby ikon, widgety a historie používání zůstanou</string>
+  <string name="backup_reset_body">Oblíbené, složky, přejmenování, skryté aplikace, volby ikon, widgety a historie používání zůstanou. Všechno ostatní se vrátí na výchozí hodnoty. Do konce této relace můžete Zpět.</string>
+  <string name="backup_reset_confirm">Obnovit</string>
+  <string name="backup_reset_cancel">Zrušit</string>
+  <string name="backup_reset_done">Nastavení byla obnovena na výchozí</string>
+  <string name="backup_reset_undo">Zpět</string>
   <string name="backup_exported">Záloha uložena do %1$s</string>
   <string name="backup_export_failed">Zálohu se nepodařilo uložit</string>
   <string name="backup_picker_missing">Tento telefon nemá výběr souborů</string>

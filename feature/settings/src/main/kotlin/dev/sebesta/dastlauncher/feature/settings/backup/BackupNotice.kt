@@ -13,4 +13,7 @@ internal sealed interface BackupNotice {
 
     /** This phone has no documents UI, so the picker never opened: nothing was read and nothing was written. */
     data object PickerMissing : BackupNotice
+
+    /** Section-4 defaults were restored; Undo is offered for the rest of the session (rule 41). */
+    data object SettingsReset : BackupNotice
 }

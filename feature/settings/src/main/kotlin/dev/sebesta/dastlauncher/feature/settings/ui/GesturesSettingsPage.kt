@@ -1,12 +1,12 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -27,8 +27,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
+import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -58,43 +60,13 @@ internal fun GesturesSettingsPage(
     var choosing by remember { mutableStateOf<ConfigurableGesture?>(null) }
     var pickingAppFor by remember { mutableStateOf<ConfigurableGesture?>(null) }
     var showDisclosure by remember { mutableStateOf(false) }
-    val enabled = !state.isLoading
-    LazyColumn(modifier = modifier) {
-        item(key = "group-home") { GroupHeader(stringResource(R.string.settings_gesture_group_home)) }
-        items(HomeGestures, key = { gesture -> "home-$gesture" }) { gesture ->
-            BindingRow(state, gesture, enabled) { choosing = gesture }
-        }
-        item(key = "group-rows") { GroupHeader(stringResource(R.string.settings_gesture_group_rows)) }
-        items(RowGestures, key = { gesture -> "rows-$gesture" }) { gesture ->
-            BindingRow(state, gesture, enabled) { choosing = gesture }
-        }
-        item(key = "group-lock") { GroupHeader(stringResource(R.string.settings_gesture_lock_service_title)) }
-        item(key = "lock-status") {
-            LockStatusRow(state, enabled) {
-                if (state.lockServiceEnabled) {
-                    onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
-                } else {
-                    showDisclosure = true
-                }
-            }
-        }
-        item(key = "lock-action") {
-            LockActionRow(
-                state = state,
-                enabled = enabled,
-                onTurnOn = { showDisclosure = true },
-                onOpenSettings = { onEvent(SettingsEvent.OpenAccessibilitySettingsRequested) },
-            )
-        }
-        item(key = "reset") {
-            SettingsNavigationRow(
-                title = stringResource(R.string.settings_gestures_reset),
-                summary = stringResource(R.string.settings_gestures_reset_summary),
-                onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
-                enabled = enabled,
-            )
-        }
-    }
+    GesturesSettingsList(
+        state = state,
+        onEvent = onEvent,
+        onChoose = { choosing = it },
+        onShowDisclosure = { showDisclosure = true },
+        modifier = modifier,
+    )
     GestureDialogHost(
         state = state,
         onEvent = onEvent,
@@ -105,6 +77,107 @@ internal fun GesturesSettingsPage(
         onPickingAppFor = { pickingAppFor = it },
         onShowDisclosure = { showDisclosure = it },
     )
+}
+
+@Composable
+private fun GesturesSettingsList(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    onChoose: (ConfigurableGesture) -> Unit,
+    onShowDisclosure: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val enabled = !state.isLoading
+    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+        item(key = "group-home") {
+            GestureBindingGroup(
+                heading = stringResource(R.string.settings_gesture_group_home),
+                gestures = HomeGestures,
+                state = state,
+                enabled = enabled,
+                onChoose = onChoose,
+            )
+        }
+        item(key = "group-rows") {
+            GestureBindingGroup(
+                heading = stringResource(R.string.settings_gesture_group_rows),
+                gestures = RowGestures,
+                state = state,
+                enabled = enabled,
+                onChoose = onChoose,
+            )
+        }
+        item(key = "group-lock") {
+            GestureLockGroup(
+                state = state,
+                enabled = enabled,
+                onEvent = onEvent,
+                onShowDisclosure = onShowDisclosure,
+            )
+        }
+        item(key = "reset") {
+            SegmentedCardGroup {
+                item {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.settings_gestures_reset),
+                        summary = stringResource(R.string.settings_gestures_reset_summary),
+                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                        enabled = enabled,
+                        showChevron = false,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GestureBindingGroup(
+    heading: String,
+    gestures: List<ConfigurableGesture>,
+    state: SettingsUiState,
+    enabled: Boolean,
+    onChoose: (ConfigurableGesture) -> Unit,
+) {
+    Column {
+        GroupHeader(heading)
+        SegmentedCardGroup {
+            items(gestures) { gesture ->
+                BindingRow(state, gesture, enabled) { onChoose(gesture) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GestureLockGroup(
+    state: SettingsUiState,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+    onShowDisclosure: () -> Unit,
+) {
+    Column {
+        GroupHeader(stringResource(R.string.settings_gesture_lock_service_title))
+        SegmentedCardGroup {
+            item {
+                LockStatusRow(state, enabled) {
+                    if (state.lockServiceEnabled) {
+                        onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
+                    } else {
+                        onShowDisclosure()
+                    }
+                }
+            }
+            item {
+                LockActionRow(
+                    state = state,
+                    enabled = enabled,
+                    onTurnOn = onShowDisclosure,
+                    onOpenSettings = { onEvent(SettingsEvent.OpenAccessibilitySettingsRequested) },
+                )
+            }
+        }
+    }
 }
 
 @Composable

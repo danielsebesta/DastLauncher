@@ -1,0 +1,87 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import android.graphics.drawable.Drawable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
+import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
+import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
+
+/**
+ * One settings section under the page header, with the calm predictive-back shrink applied to the whole column.
+ */
+@Composable
+internal fun SettingsSubPage(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    backProgress: Float,
+    reducedMotion: Boolean,
+    onLoadIconPackPreview: (suspend (String) -> Drawable?)?,
+) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .graphicsLayer {
+                val scale = settingsBackScale(backProgress, reducedMotion)
+                scaleX = scale
+                scaleY = scale
+                alpha = settingsBackAlpha(backProgress, reducedMotion)
+            },
+    ) {
+        SettingsHeader(
+            title = stringResource(state.page.title()),
+            onBack = { onEvent(SettingsEvent.PageClosed) },
+        )
+        SettingsSubPageBody(
+            state = state,
+            onEvent = onEvent,
+            onLoadIconPackPreview = onLoadIconPackPreview,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun SettingsSubPageBody(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    onLoadIconPackPreview: (suspend (String) -> Drawable?)?,
+    modifier: Modifier = Modifier,
+) {
+    when (state.page) {
+        SettingsPage.Root -> Unit
+
+        SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.IconPacks -> IconPackPickerPage(
+            state = state,
+            onEvent = onEvent,
+            modifier = modifier,
+            onLoadPreview = onLoadIconPackPreview,
+        )
+
+        SettingsPage.Home -> HomeSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = modifier)
+
+        SettingsPage.About -> AboutSettingsPage(state, onEvent, modifier)
+    }
+}

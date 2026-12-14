@@ -50,4 +50,15 @@ class InstallResetRegistryTest {
     fun namesAreListedInOrder() {
         assertEquals(listOf("a", "b"), InstallResetRegistry(setOf(FakeStore("b"), FakeStore("a"))).names)
     }
+
+    @Test
+    fun resetNamedClearsOnlyTheNamedStores() = runTest {
+        val settings = FakeStore("settings")
+        val library = FakeStore("library.db")
+
+        InstallResetRegistry(setOf(settings, library)).resetNamed(setOf("settings"))
+
+        assertEquals(1, settings.resets)
+        assertEquals(0, library.resets)
+    }
 }

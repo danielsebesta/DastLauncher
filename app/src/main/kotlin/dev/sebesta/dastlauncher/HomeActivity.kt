@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.feature.search.SearchKey
@@ -13,6 +12,7 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
 import dev.sebesta.dastlauncher.theme.AppTheme
+import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -45,7 +45,8 @@ class HomeActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
+        enableLauncherEdgeToEdge(darkTheme = true)
         if (savedInstanceState == null) showReadyScreenOnFirstStartAsHome()
         setContent {
             AppTheme {

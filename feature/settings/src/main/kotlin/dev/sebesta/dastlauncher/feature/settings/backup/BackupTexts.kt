@@ -52,6 +52,7 @@ internal fun noticeText(notice: BackupNotice): String = when (notice) {
     is BackupNotice.Exported -> stringResource(R.string.backup_exported, notice.fileName)
     BackupNotice.ExportFailed -> stringResource(R.string.backup_export_failed)
     BackupNotice.PickerMissing -> stringResource(R.string.backup_picker_missing)
+    BackupNotice.SettingsReset -> stringResource(R.string.backup_reset_done)
 }
 
 /** What the progress row says while the page waits, or null when it is not waiting. */

@@ -159,6 +159,13 @@
   <string name="backup_export_summary">Settings, favourites, folders, hidden apps, icon choices and widgets</string>
   <string name="backup_import_title">Import from a file</string>
   <string name="backup_import_summary">Replaces the sections you tick; nothing is merged</string>
+  <string name="backup_reset_title">Reset all settings</string>
+  <string name="backup_reset_summary">Restores every default. Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay</string>
+  <string name="backup_reset_body">Favourites, folders, renames, hidden apps, icon choices, widgets and usage history stay. Everything else goes back to its default. You can Undo for the rest of this session.</string>
+  <string name="backup_reset_confirm">Reset</string>
+  <string name="backup_reset_cancel">Cancel</string>
+  <string name="backup_reset_done">Settings were reset to defaults</string>
+  <string name="backup_reset_undo">Undo</string>
   <string name="backup_exported">Backup written to %1$s</string>
   <string name="backup_export_failed">The backup could not be written</string>
   <string name="backup_picker_missing">This phone has no file picker</string>

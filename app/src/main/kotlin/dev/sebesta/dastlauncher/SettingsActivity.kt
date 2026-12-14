@@ -6,13 +6,13 @@ import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.core.net.toUri
 import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.feature.settings.SettingsRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.OnboardingRoute
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.theme.AppTheme
+import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 
 /**
  * Onboarding and settings on their own opaque surface, in a task of their own so they stay in Recents and reopen where
@@ -22,7 +22,8 @@ import dev.sebesta.dastlauncher.theme.AppTheme
 class SettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
+        enableLauncherEdgeToEdge(darkTheme = true)
         setContent {
             AppTheme {
                 // The favourites picker draws app icons, so the loader and shape are provided at this root: the

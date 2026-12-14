@@ -22,4 +22,7 @@ internal sealed interface BackupStep {
 
     /** The plan was written and [report] says what changed and what was skipped (rules 57-59). */
     data class Done(val report: RestoreReport) : BackupStep
+
+    /** "Reset all settings" confirmation is open; nothing is written until it is confirmed (rule 41). */
+    data object ConfirmReset : BackupStep
 }

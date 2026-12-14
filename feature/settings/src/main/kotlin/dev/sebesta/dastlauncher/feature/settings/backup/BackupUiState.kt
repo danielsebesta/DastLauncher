@@ -13,7 +13,10 @@ internal data class BackupUiState(
     val step: BackupStep = BackupStep.Idle,
     val notice: BackupNotice? = null,
 ) {
-    /** True while a file is read or written: the rows wait and Back does nothing (settings spec section 3). */
+    /** True while a file is read or written, or settings are reset: the rows wait and Back does nothing. */
     val isBusy: Boolean
-        get() = step == BackupStep.Exporting || step == BackupStep.Reading || step == BackupStep.Applying
+        get() = step == BackupStep.Exporting ||
+            step == BackupStep.Reading ||
+            step == BackupStep.Applying ||
+            step == BackupStep.ConfirmReset
 }

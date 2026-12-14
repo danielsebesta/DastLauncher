@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -43,6 +44,8 @@ import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
+internal const val ICON_PACK_PICKER_LIST_TEST_TAG = "icon-pack-picker-list"
+
 @Composable
 internal fun IconPackPickerPage(
     state: SettingsUiState,
@@ -56,7 +59,10 @@ internal fun IconPackPickerPage(
         state.appearance.themedIcons,
         state.appearance.materialSymbolsDefault,
     )
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+    LazyColumn(
+        modifier = modifier.testTag(ICON_PACK_PICKER_LIST_TEST_TAG),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Small),
+    ) {
         item(key = "icon-pack-description") {
             SectionHeader(
                 text = stringResource(R.string.settings_icon_pack_picker_heading),
@@ -87,6 +93,13 @@ internal fun IconPackPickerPage(
                     )
                 }
             }
+        }
+        if (selectedPreset == IconSourcePreset.MaterialSymbols) {
+            unknownAppIconFallbackSection(
+                selected = state.appearance.unknownAppIconFallback,
+                enabled = !state.isLoading,
+                onEvent = onEvent,
+            )
         }
     }
 }
@@ -155,6 +168,23 @@ private fun IconPackPickerPagePreview() {
                 installedIconPacks = listOf(
                     InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                     InstalledIconPackOption("example.themed", "Sample themed icons", themed = true),
+                ),
+            ),
+            onEvent = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 720)
+@Composable
+private fun IconPackPickerPageMaterialSymbolsPreview() {
+    DastLauncherTheme {
+        IconPackPickerPage(
+            state = SettingsUiState(
+                isLoading = false,
+                appearance = AppearanceSettings(materialSymbolsDefault = true),
+                installedIconPacks = listOf(
+                    InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                 ),
             ),
             onEvent = {},

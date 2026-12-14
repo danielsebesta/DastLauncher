@@ -30,6 +30,9 @@ internal interface IconPlatform {
 
     fun forgetPackage(packageName: String) = Unit
 
+    /** Up to two letters from the launcher activity label for unknown-app monograms. */
+    fun monogramForLauncherActivity(id: AppEntryId): String = "?"
+
     /**
      * A transparent square of [sizePx] with the system's badge for the profile drawn on it, and the badge's place in
      * [badgeBounds]. Null when the profile has no badge or is not there.

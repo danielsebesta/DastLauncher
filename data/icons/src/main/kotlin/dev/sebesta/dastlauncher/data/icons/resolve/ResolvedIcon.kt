@@ -49,5 +49,6 @@ internal sealed interface ResolvedIcon {
     data class BundledMonogram(
         val text: String,
         val tintRole: IconGlyphTintRole,
+        val ring: Boolean = false,
     ) : ResolvedIcon
 }

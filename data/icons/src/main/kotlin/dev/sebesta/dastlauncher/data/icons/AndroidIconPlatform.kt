@@ -27,6 +27,7 @@ internal class AndroidIconPlatform @Inject constructor(
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
     private val activityManager = context.getSystemService(ActivityManager::class.java)
+    private val labelCache = LauncherActivityLabelCache()
     private val intentClassifier = MaterialSymbolIntentClassifier(
         SymbolIntentResolver { packageName, query ->
             val intent = Intent(query.action).setPackage(packageName)
@@ -59,9 +60,22 @@ internal class AndroidIconPlatform @Inject constructor(
     @Synchronized
     override fun symbolForIntents(id: AppEntryId): String? = intentClassifier.symbolFor(id.packageName)
 
+    override fun monogramForLauncherActivity(id: AppEntryId): String {
+        val user = userOf(id.profileSerial) ?: return "?"
+        return labelCache.monogramFor(id) {
+            val activities = try {
+                launcherApps.getActivityList(id.packageName, user)
+            } catch (_: SecurityException) {
+                return@monogramFor null
+            }
+            activities.firstOrNull { it.componentName.className == id.activityName }?.label
+        }
+    }
+
     @Synchronized
     override fun forgetPackage(packageName: String) {
         intentClassifier.forget(packageName)
+        labelCache.forget(packageName)
     }
 
     override fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable? {

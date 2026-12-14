@@ -46,6 +46,7 @@ class IconResolverFallbackTest {
             platformHasMonochrome = true,
             dayOfMonth = FIRST_DAY,
             materialSymbolsDefault = true,
+            unknownAppMonogram = "UN",
         )
         assertEquals(
             ResolvedIcon.BundledMonogram(

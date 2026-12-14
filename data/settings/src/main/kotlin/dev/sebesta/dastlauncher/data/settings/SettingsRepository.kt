@@ -54,6 +54,9 @@ interface SettingsRepository {
     /** Whether automatic entries use the bundled Material Symbols defaults after pack lookup. */
     suspend fun setMaterialSymbolsDefault(on: Boolean) = Unit
 
+    /** Monogram or ring for unknown apps when Material Symbols is the global icon source. */
+    suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) = Unit
+
     suspend fun setThumbSide(side: ThumbSide)
 
     suspend fun setShowFavouriteLabels(on: Boolean)

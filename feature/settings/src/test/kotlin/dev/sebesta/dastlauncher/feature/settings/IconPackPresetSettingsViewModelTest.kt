@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
@@ -109,6 +110,25 @@ class IconPackPresetSettingsViewModelTest {
                 state.appearance.themedIcons,
                 state.appearance.materialSymbolsDefault,
             ),
+        )
+    }
+
+    @Test
+    fun selectingRingFallbackUpdatesAppearance() = runTest {
+        settings.setMaterialSymbolsDefault(true)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(SettingsEvent.UnknownAppIconFallbackSelected(UnknownAppIconFallback.Ring))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        assertEquals(UnknownAppIconFallback.Ring, settings.appearance.value.unknownAppIconFallback)
+        assertEquals(
+            UnknownAppIconFallback.Ring,
+            viewModel.uiState.value.appearance.unknownAppIconFallback,
         )
     }
 

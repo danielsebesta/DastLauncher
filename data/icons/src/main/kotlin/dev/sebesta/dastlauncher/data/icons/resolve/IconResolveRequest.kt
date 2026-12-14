@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
+
 /**
  * Everything needed to choose an icon, with no Android resources attached.
  *
@@ -23,4 +25,7 @@ internal data class IconResolveRequest(
     val applicationCategory: Int? = null,
     val materialSymbolsDefault: Boolean = false,
     val intentSymbol: String? = null,
+    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Monogram,
+    /** Label-derived monogram when [unknownAppIconFallback] is [UnknownAppIconFallback.Monogram]. */
+    val unknownAppMonogram: String = "?",
 )

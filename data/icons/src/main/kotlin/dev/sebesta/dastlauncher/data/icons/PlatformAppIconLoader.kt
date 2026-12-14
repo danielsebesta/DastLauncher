@@ -57,6 +57,7 @@ internal class PlatformAppIconLoader @Inject constructor(
             settingsRepository.appearance.collect { appearance ->
                 themed.value = appearance.themedIcons
                 pipeline.setMaterialSymbolsDefault(appearance.materialSymbolsDefault)
+                pipeline.setUnknownAppIconFallback(appearance.unknownAppIconFallback)
             }
         }
         scope.launch {

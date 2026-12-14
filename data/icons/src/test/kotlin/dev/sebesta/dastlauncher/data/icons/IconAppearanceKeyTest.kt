@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test
@@ -21,6 +22,20 @@ class IconAppearanceKeyTest {
         assertNotEquals(
             IconThemeConfiguration.appearanceKey(base.copy(themedIcons = true), WALLPAPER_STAMP),
             IconThemeConfiguration.appearanceKey(base.copy(materialSymbolsDefault = true), WALLPAPER_STAMP),
+        )
+    }
+
+    @Test
+    fun `unknown app ring mode changes the appearance key`() {
+        assertNotEquals(
+            IconThemeConfiguration.appearanceKey(base.copy(materialSymbolsDefault = true), WALLPAPER_STAMP),
+            IconThemeConfiguration.appearanceKey(
+                base.copy(
+                    materialSymbolsDefault = true,
+                    unknownAppIconFallback = UnknownAppIconFallback.Ring,
+                ),
+                WALLPAPER_STAMP,
+            ),
         )
     }
 

@@ -43,6 +43,23 @@ class IconRendererBundledTest {
     }
 
     @Test
+    fun `bundled ring draws a stroked circle`() {
+        val icon = BundledGlyphRenderer.renderBundledMonogram(
+            faces.monogram,
+            "",
+            tint.onPrimaryContainer,
+            SIZE,
+            ring = true,
+        )
+        assertEquals(AppIconKind.Monogram, icon.kind)
+        assertTrue(
+            (SIZE / 4 until SIZE * 3 / 4 step 8).any { y ->
+                (SIZE / 4 until SIZE * 3 / 4 step 8).any { x -> Color.alpha(icon.bitmap.getPixel(x, y)) > 200 }
+            },
+        )
+    }
+
+    @Test
     fun `bundled monograms draw a tinted non-blank glyph`() {
         val icon = BundledGlyphRenderer.renderBundledMonogram(faces.monogram, "DL", tint.onPrimaryContainer, SIZE)
         assertEquals(AppIconKind.Monogram, icon.kind)

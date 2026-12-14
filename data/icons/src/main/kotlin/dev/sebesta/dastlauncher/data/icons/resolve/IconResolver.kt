@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 
 /**
  * Chooses the icon for one launcher activity.
@@ -23,7 +24,7 @@ internal object IconResolver {
             ?: globalSymbol(request)
             ?: platformIcon(request)
 
-    /** A curated catalog mapping after packs; unknown apps get a stable package-derived monogram. */
+    /** A curated catalog mapping after packs; unknown apps get a label monogram or a ring. */
     private fun globalSymbol(request: IconResolveRequest): ResolvedIcon? {
         if (!request.materialSymbolsDefault || request.choice !is PerAppIconChoice.Automatic) return null
         val symbol = dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCategoryDefaults.symbolFor(
@@ -40,10 +41,14 @@ internal object IconResolver {
                 )
             }
         }
-        return glyph ?: ResolvedIcon.BundledMonogram(
-            request.packageName.substringAfterLast('.').take(2).uppercase().ifBlank { "?" },
-            dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary,
-        )
+        val tint = dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary
+        return glyph ?: when (request.unknownAppIconFallback) {
+            UnknownAppIconFallback.Ring ->
+                ResolvedIcon.BundledMonogram(text = "", tintRole = tint, ring = true)
+
+            UnknownAppIconFallback.Monogram ->
+                ResolvedIcon.BundledMonogram(request.unknownAppMonogram, tint)
+        }
     }
 
     private fun chosenDrawable(request: IconResolveRequest): ResolvedIcon? {

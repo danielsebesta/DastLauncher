@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 
 /** What the user does in settings. */
 sealed interface SettingsEvent {
@@ -37,6 +38,8 @@ sealed interface SettingsEvent {
 
     /** An installed icon pack, or null for System defaults. Prefer [IconSourcePresetSelected] for presets. */
     data class IconPackSelected(val packageName: String?) : SettingsEvent
+
+    data class UnknownAppIconFallbackSelected(val fallback: UnknownAppIconFallback) : SettingsEvent
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 

@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import java.util.Calendar
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -38,6 +39,9 @@ internal class IconPipeline @Inject constructor(
 ) {
     @Volatile
     private var materialSymbolsDefault = false
+
+    @Volatile
+    private var unknownAppIconFallback = UnknownAppIconFallback.Monogram
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
@@ -96,6 +100,12 @@ internal class IconPipeline @Inject constructor(
     fun setMaterialSymbolsDefault(enabled: Boolean) {
         if (materialSymbolsDefault == enabled) return
         materialSymbolsDefault = enabled
+        forgetAllKinds()
+    }
+
+    fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
+        if (unknownAppIconFallback == fallback) return
+        unknownAppIconFallback = fallback
         forgetAllKinds()
     }
 
@@ -178,7 +188,13 @@ internal class IconPipeline @Inject constructor(
                 )
 
             is ResolvedIcon.BundledMonogram ->
-                BundledGlyphRenderer.renderBundledMonogram(faces.monogram, resolved.text, tint, request.sizePx)
+                BundledGlyphRenderer.renderBundledMonogram(
+                    faces.monogram,
+                    resolved.text,
+                    tint,
+                    request.sizePx,
+                    ring = resolved.ring,
+                )
 
             else -> null
         }
@@ -290,6 +306,12 @@ internal class IconPipeline @Inject constructor(
                 },
                 materialSymbolsDefault = materialSymbolsDefault,
                 intentSymbol = if (materialSymbolsDefault) platform.symbolForIntents(id) else null,
+                unknownAppIconFallback = unknownAppIconFallback,
+                unknownAppMonogram = if (materialSymbolsDefault) {
+                    platform.monogramForLauncherActivity(id)
+                } else {
+                    "?"
+                },
             ),
         )
     }

@@ -47,12 +47,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
         launcherSettings.iconShape,
         launcherSettings.useSystemFont,
         launcherSettings.materialSymbolsDefault,
-    ) { theme, iconShapeKey, useSystemFont, symbolsDefault ->
+        launcherSettings.unknownAppIconFallbackKey,
+    ) { theme, iconShapeKey, useSystemFont, symbolsDefault, unknownFallbackKey ->
         AppearanceSettings(
             theme = theme,
             iconShape = AppIconShape.fromKey(iconShapeKey),
             useSystemFont = useSystemFont,
             materialSymbolsDefault = symbolsDefault,
+            unknownAppIconFallback = UnknownAppIconFallback.fromStorageKey(unknownFallbackKey),
         )
     }
 
@@ -141,6 +143,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setMaterialSymbolsDefault(on: Boolean) = launcherSettings.setMaterialSymbolsDefault(on)
+
+    override suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
+        launcherSettings.setUnknownAppIconFallbackKey(fallback.storageKey)
+    }
 
     override suspend fun setThumbSide(side: ThumbSide) {
         dataStore.edit { it[StoredKeys.ThumbSide] = side.name.lowercase() }

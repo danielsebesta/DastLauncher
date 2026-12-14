@@ -112,21 +112,8 @@ class SettingsViewModel @Inject internal constructor(
 
     private fun saveChoice(event: SettingsEvent) {
         if (saveHomeChoice(event)) return
+        if (saveAppearanceChoice(event)) return
         when (event) {
-            is SettingsEvent.ThemeSelected -> save { setTheme(event.theme) }
-
-            is SettingsEvent.AccentChanged -> save { setAccent(event.accent) }
-
-            is SettingsEvent.PitchBlackChanged -> save { setPitchBlack(event.on) }
-
-            is SettingsEvent.WallpaperDimChanged -> save { setWallpaperDim(event.percent) }
-
-            is SettingsEvent.IconShapeSelected -> save { setIconShape(event.shape) }
-
-            is SettingsEvent.SystemFontChanged -> save { setUseSystemFont(event.on) }
-
-            is SettingsEvent.ThemedIconsChanged -> save { setThemedIcons(event.on) }
-
             is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
 
             is SettingsEvent.IconPackSelected -> viewModelScope.launch {
@@ -142,6 +129,50 @@ class SettingsViewModel @Inject internal constructor(
 
             else -> Unit
         }
+    }
+
+    private fun saveAppearanceChoice(event: SettingsEvent): Boolean = when (event) {
+        is SettingsEvent.ThemeSelected -> {
+            save { setTheme(event.theme) }
+            true
+        }
+
+        is SettingsEvent.AccentChanged -> {
+            save { setAccent(event.accent) }
+            true
+        }
+
+        is SettingsEvent.PitchBlackChanged -> {
+            save { setPitchBlack(event.on) }
+            true
+        }
+
+        is SettingsEvent.WallpaperDimChanged -> {
+            save { setWallpaperDim(event.percent) }
+            true
+        }
+
+        is SettingsEvent.IconShapeSelected -> {
+            save { setIconShape(event.shape) }
+            true
+        }
+
+        is SettingsEvent.SystemFontChanged -> {
+            save { setUseSystemFont(event.on) }
+            true
+        }
+
+        is SettingsEvent.ThemedIconsChanged -> {
+            save { setThemedIcons(event.on) }
+            true
+        }
+
+        is SettingsEvent.UnknownAppIconFallbackSelected -> {
+            save { setUnknownAppIconFallback(event.fallback) }
+            true
+        }
+
+        else -> false
     }
 
     /** The Home page choices, including the two usage-based orderings which are stored in one write. */

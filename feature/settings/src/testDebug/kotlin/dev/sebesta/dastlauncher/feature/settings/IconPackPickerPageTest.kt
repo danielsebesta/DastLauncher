@@ -6,12 +6,31 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
+import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
+import org.robolectric.annotation.Config
 
+@Config(qualifiers = "w360dp-h1200dp-xhdpi")
 internal class IconPackPickerPageTest : SettingsScreenTestBase() {
+    @Before
+    fun clearEvents() {
+        events.clear()
+    }
+
+    private fun showPicker(state: SettingsUiState) {
+        composeRule.setContent {
+            SettingsPreviewTheme {
+                IconPackPickerPage(state = state, onEvent = { events += it })
+            }
+        }
+    }
+
     @Test
     fun listsPresetsBeforeInstalledPacksAndDedupesSystem() {
         show(SettingsPreviewData.iconPacks)
@@ -76,6 +95,41 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
             IconSourcePreset.MaterialYou,
             selectedIconSourcePreset(emptyList(), themedIcons = true),
         )
+    }
+
+    @Test
+    fun unknownAppsChoicesShowForMaterialSymbols() {
+        showPicker(
+            SettingsPreviewData.iconPacks.copy(
+                appearance = AppearanceSettings(materialSymbolsDefault = true),
+                selectedIconPacks = emptyList(),
+            ),
+        )
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Unknown apps").assertIsDisplayed()
+        composeRule.onNodeWithText("Monogram").assertIsDisplayed()
+        composeRule.onNodeWithText("Ring").assertIsDisplayed()
+    }
+
+    @Test
+    fun unknownAppsChoicesHideWithoutMaterialSymbols() {
+        showPicker(SettingsPreviewData.iconPacks)
+        assertEquals(0, composeRule.onAllNodesWithText("Unknown apps").fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun selectingRingEmitsUnknownAppFallbackEvent() {
+        showPicker(
+            SettingsPreviewData.iconPacks.copy(
+                appearance = AppearanceSettings(
+                    materialSymbolsDefault = true,
+                    unknownAppIconFallback = UnknownAppIconFallback.Monogram,
+                ),
+                selectedIconPacks = emptyList(),
+            ),
+        )
+        composeRule.onNodeWithText("Ring").performClick()
+        assertEquals(SettingsEvent.UnknownAppIconFallbackSelected(UnknownAppIconFallback.Ring), events.single())
     }
 
     @Test

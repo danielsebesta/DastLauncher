@@ -250,6 +250,11 @@
   <string name="settings_icon_pack_preset_material_you_summary">Systémové monochromatické ikony, pokud je aplikace nabízí</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Vestavěné glyfy Material Symbols, kde existuje výchozí</string>
   <string name="settings_icon_pack_picker_heading">Vyberte globální balíček ikon</string>
+  <string name="settings_unknown_app_icons_heading">Neznámé aplikace</string>
+  <string name="settings_unknown_app_icon_monogram">Monogram</string>
+  <string name="settings_unknown_app_icon_monogram_summary">Písmena z názvu aplikace</string>
+  <string name="settings_unknown_app_icon_ring">Kruh</string>
+  <string name="settings_unknown_app_icon_ring_summary">Jednoduchý obrys bez písmen</string>
   <string name="settings_group_personalisation">Přizpůsobení</string>
   <string name="settings_group_features">Hledání a ovládání</string>
   <string name="settings_group_privacy">Soukromí a informace</string>

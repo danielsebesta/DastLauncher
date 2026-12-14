@@ -238,6 +238,11 @@
   <string name="settings_icon_pack_preset_material_you_summary">Platform monochrome icons when the app offers them</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Bundled Material Symbols glyphs where a default exists</string>
   <string name="settings_icon_pack_picker_heading">Choose one global icon pack</string>
+  <string name="settings_unknown_app_icons_heading">Unknown apps</string>
+  <string name="settings_unknown_app_icon_monogram">Monogram</string>
+  <string name="settings_unknown_app_icon_monogram_summary">Letters from the app name</string>
+  <string name="settings_unknown_app_icon_ring">Ring</string>
+  <string name="settings_unknown_app_icon_ring_summary">A simple outline, no letters</string>
   <string name="settings_group_personalisation">Personalisation</string>
   <string name="settings_group_features">Search and controls</string>
   <string name="settings_group_privacy">Privacy and information</string>

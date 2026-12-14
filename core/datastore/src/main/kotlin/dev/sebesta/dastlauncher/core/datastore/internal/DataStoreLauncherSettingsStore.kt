@@ -48,6 +48,20 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
+    override val unknownAppIconFallbackKey: Flow<String> = store.data.map { preferences ->
+        preferences[UNKNOWN_APP_ICON_FALLBACK] ?: DEFAULT_UNKNOWN_APP_ICON_FALLBACK
+    }
+
+    override suspend fun setUnknownAppIconFallbackKey(key: String) {
+        store.edit { preferences ->
+            if (key == DEFAULT_UNKNOWN_APP_ICON_FALLBACK) {
+                preferences.remove(UNKNOWN_APP_ICON_FALLBACK)
+            } else {
+                preferences[UNKNOWN_APP_ICON_FALLBACK] = key
+            }
+        }
+    }
+
     override val respectDoNotDisturb: Flow<Boolean> = store.data.map { preferences ->
         preferences[RESPECT_DO_NOT_DISTURB] ?: DEFAULT_RESPECT_DO_NOT_DISTURB
     }
@@ -85,6 +99,8 @@ internal class DataStoreLauncherSettingsStore(
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")
+        val UNKNOWN_APP_ICON_FALLBACK = stringPreferencesKey("unknown_app_icon_fallback")
+        const val DEFAULT_UNKNOWN_APP_ICON_FALLBACK = "monogram"
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")

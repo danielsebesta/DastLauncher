@@ -26,6 +26,11 @@ interface LauncherSettingsStore {
 
     suspend fun setMaterialSymbolsDefault(enabled: Boolean) = Unit
 
+    /** Storage key for icons of unknown apps when Material Symbols is on (`monogram` or `ring`). */
+    val unknownAppIconFallbackKey: Flow<String> get() = flowOf("monogram")
+
+    suspend fun setUnknownAppIconFallbackKey(key: String) = Unit
+
     /**
      * Whether home hides notifications the system suppressed under the current interruption filter
      * (Do Not Disturb and modes). On by default: turning it off shows every badge and preview as before.

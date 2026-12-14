@@ -31,11 +31,27 @@ internal object BundledGlyphRenderer {
         text: String,
         tintArgb: Int,
         sizePx: Int,
+        ring: Boolean = false,
     ): RenderedIcon {
         val bitmap = createBitmap(sizePx, sizePx)
-        val scale = if (text.length == 1) 0.42f else 0.34f
-        drawGlyph(Canvas(bitmap), typeface, text, tintArgb, sizePx, scale = scale)
+        if (ring) {
+            drawRing(Canvas(bitmap), tintArgb, sizePx)
+        } else {
+            val scale = if (text.length == 1) 0.42f else 0.34f
+            drawGlyph(Canvas(bitmap), typeface, text, tintArgb, sizePx, scale = scale)
+        }
         return RenderedIcon(bitmap, AppIconKind.Monogram)
+    }
+
+    private fun drawRing(canvas: Canvas, tintArgb: Int, sizePx: Int) {
+        val inset = sizePx * 0.22f
+        val stroke = sizePx * 0.045f
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = tintArgb
+            style = Paint.Style.STROKE
+            strokeWidth = stroke
+        }
+        canvas.drawCircle(sizePx / 2f, sizePx / 2f, sizePx / 2f - inset, paint)
     }
 
     private fun drawGlyph(

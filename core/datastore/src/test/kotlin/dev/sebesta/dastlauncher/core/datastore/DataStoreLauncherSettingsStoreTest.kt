@@ -44,6 +44,15 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `unknown app fallback defaults to monogram and persists ring`() = runBlocking {
+        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
+        store.setUnknownAppIconFallbackKey("ring")
+        assertEquals("ring", store.unknownAppIconFallbackKey.first())
+        store.setUnknownAppIconFallbackKey("monogram")
+        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
+    }
+
+    @Test
     fun `material symbols default is off for existing installs and persists when enabled`() = runBlocking {
         assertEquals(false, store.materialSymbolsDefault.first())
         store.setMaterialSymbolsDefault(true)

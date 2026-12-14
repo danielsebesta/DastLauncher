@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -33,6 +34,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.R
+import dev.sebesta.dastlauncher.feature.search.SearchEvent
+import dev.sebesta.dastlauncher.feature.search.SearchMenuState
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
 /**
@@ -53,6 +56,8 @@ internal fun SearchField(
     onEnter: () -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
+    menu: SearchMenuState = SearchMenuState(),
+    onMenuEvent: (SearchEvent) -> Unit = {},
 ) {
     val label = stringResource(R.string.search_field_label)
     val searchBarState = rememberSearchBarState(SearchBarValue.Expanded)
@@ -77,17 +82,18 @@ internal fun SearchField(
                     Icon(painterResource(R.drawable.search_ic_back), stringResource(R.string.search_action_close))
                 }
             },
-            trailingIcon = if (fieldState.text.isNotEmpty()) {
-                {
-                    IconButton(onClick = { fieldState.clearText() }) {
-                        Icon(
-                            painterResource(R.drawable.search_ic_clear),
-                            stringResource(R.string.search_action_clear),
-                        )
+            trailingIcon = {
+                Row {
+                    SearchOptionsMenu(menu = menu, onEvent = onMenuEvent)
+                    if (fieldState.text.isNotEmpty()) {
+                        IconButton(onClick = { fieldState.clearText() }) {
+                            Icon(
+                                painterResource(R.drawable.search_ic_clear),
+                                stringResource(R.string.search_action_clear),
+                            )
+                        }
                     }
                 }
-            } else {
-                null
             },
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,

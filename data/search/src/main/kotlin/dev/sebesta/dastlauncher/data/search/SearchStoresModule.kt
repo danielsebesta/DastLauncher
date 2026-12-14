@@ -11,6 +11,8 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.search.WebPrivacyAcknowledgements
 import dev.sebesta.dastlauncher.data.search.preferences.SEARCH_SETTINGS_STORE
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferencesDataStore
 import dev.sebesta.dastlauncher.data.search.preferences.searchSettingsStore
@@ -36,8 +38,14 @@ internal object SearchStoresModule {
 
     @Provides
     @Singleton
-    fun webEngineRepository(@ApplicationContext context: Context): WebEngineRepository =
+    fun dataStoreWebEngineRepository(@ApplicationContext context: Context): DataStoreWebEngineRepository =
         DataStoreWebEngineRepository(context.webEngineStore)
+
+    @Provides
+    fun webEngineRepository(repository: DataStoreWebEngineRepository): WebEngineRepository = repository
+
+    @Provides
+    fun webPrivacyAcknowledgements(repository: DataStoreWebEngineRepository): WebPrivacyAcknowledgements = repository
 
     @Provides
     @IntoSet

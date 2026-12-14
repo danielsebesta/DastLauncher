@@ -60,4 +60,16 @@ class DataStoreWebEngineRepositoryTest {
         store.edit { it[stringPreferencesKey("web_engine")] = "gone" }
         assertEquals(WebEngine.Default, DataStoreWebEngineRepository(store).engine.first())
     }
+
+    @Test
+    fun `an engine is acknowledged on its own and none is never stored`() = runTest(UnconfinedTestDispatcher()) {
+        val repository = DataStoreWebEngineRepository(store())
+
+        assertEquals(emptySet<String>(), repository.acknowledgedIds.first())
+        repository.acknowledge("google")
+        repository.acknowledge(WebEngine.None.id)
+        repository.acknowledge("nope")
+
+        assertEquals(setOf("google"), repository.acknowledgedIds.first { it.isNotEmpty() })
+    }
 }

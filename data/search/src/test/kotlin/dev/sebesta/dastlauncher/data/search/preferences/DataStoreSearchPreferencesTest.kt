@@ -38,4 +38,31 @@ class DataStoreSearchPreferencesTest {
 
         assertTrue(preferences.autoLaunch.first { it })
     }
+
+    @Test
+    fun `contacts calculator and suggestions are on until turned off`() = runTest {
+        val preferences = preferences()
+
+        assertTrue(preferences.contacts.first())
+        preferences.setContacts(false)
+        assertFalse(preferences.contacts.first { !it })
+    }
+
+    @Test
+    fun `the calculator stays off once it is turned off`() = runTest {
+        val preferences = preferences()
+
+        preferences.setCalculator(false)
+
+        assertFalse(preferences.calculator.first { !it })
+    }
+
+    @Test
+    fun `empty-field suggestions stay off once they are turned off`() = runTest {
+        val preferences = preferences()
+
+        preferences.setEmptyFieldSuggestions(false)
+
+        assertFalse(preferences.emptyFieldSuggestions.first { !it })
+    }
 }

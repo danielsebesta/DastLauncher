@@ -36,6 +36,9 @@ internal interface SearchDataModule {
     @Binds
     fun privateSpaceSettingsOpener(opener: AndroidPrivateSpaceSettingsOpener): PrivateSpaceSettingsOpener
 
+    @Binds
+    fun swipeUpSearch(search: SettingsSwipeUpSearch): SwipeUpSearch
+
     companion object {
         /** Rule 5: the text kept for the next open lives in memory, so every search shares this one instance. */
         @Provides

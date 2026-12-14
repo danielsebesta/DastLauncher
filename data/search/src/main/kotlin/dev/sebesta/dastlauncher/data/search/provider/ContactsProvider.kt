@@ -31,15 +31,22 @@ internal class ContactsProvider(
     private val contacts: ContactSource,
     factory: EntryProviderFactory,
     scope: CoroutineScope,
+    contactsOn: Flow<Boolean> = flowOf(true),
 ) : SearchProvider {
     override val source = SearchSource.Contacts
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private val entries: Flow<List<SearchEntry>> = permission.granted.flatMapLatest { granted ->
-        if (granted) {
-            contacts.changes.onStart { emit(Unit) }.map { contacts.read().toSearchEntries() }
-        } else {
+    private val entries: Flow<List<SearchEntry>> = contactsOn.flatMapLatest { enabled ->
+        if (!enabled) {
             flowOf(emptyList())
+        } else {
+            permission.granted.flatMapLatest { granted ->
+                if (granted) {
+                    contacts.changes.onStart { emit(Unit) }.map { contacts.read().toSearchEntries() }
+                } else {
+                    flowOf(emptyList())
+                }
+            }
         }
     }.shareWhileSearching(scope)
 

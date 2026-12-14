@@ -59,4 +59,23 @@ internal sealed interface SearchEvent {
 
     /** Something in the results was tapped: a row or a chip, which opens what it stands for (rule 31). */
     sealed interface Acted : SearchEvent
+
+    /** A change from the field menu. Each value is what should be stored. */
+    sealed interface MenuChange : SearchEvent {
+        data class Contacts(val on: Boolean) : MenuChange
+
+        data class Calculator(val on: Boolean) : MenuChange
+
+        data class Suggestions(val on: Boolean) : MenuChange
+
+        data class SwipeUp(val on: Boolean) : MenuChange
+
+        data class Engine(val id: String) : MenuChange
+    }
+
+    /** The user allows the prompted engine to receive the typed text. */
+    data object PrivacyNoteConfirmed : SearchEvent
+
+    /** The user keeps the typed text on the device. */
+    data object PrivacyNoteDismissed : SearchEvent
 }

@@ -9,7 +9,7 @@ import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
-import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
@@ -41,7 +41,7 @@ class SearchViewModel @Inject internal constructor(
     private val bannerSource: SearchBannerSource,
     private val storeSearch: StoreSearch,
     private val memory: SearchTextMemory,
-    private val preferences: SearchPreferences,
+    private val menu: SearchMenuHost,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
     private val response = MutableStateFlow<SearchResponse?>(null)
@@ -55,6 +55,8 @@ class SearchViewModel @Inject internal constructor(
     private var composing = false
     private var autoLaunchedFor: String? = null
 
+    private val menuState = menu.state(viewModelScope)
+
     private val actor = SearchActor(
         opener = opener,
         usage = usage,
@@ -63,16 +65,25 @@ class SearchViewModel @Inject internal constructor(
         onMessage = { message -> if (message != null) local.update { it.copy(message = message) } },
     )
 
+    private val handOff = SearchWebGate(
+        menu = menu,
+        acknowledgedIds = { menuState.value.acknowledgedEngineIds },
+        scope = viewModelScope,
+        onPrompt = { note -> local.update { it.copy(privacyNote = note) } },
+        send = { chip -> actor.onActed(SearchEvent.ChipClicked(chip)) },
+    )
+
     internal val uiState: StateFlow<SearchUiState> = combine(
         local,
         response,
         appIndex.index,
         bannerSource.banners,
-    ) { local, response, index, banners -> build(local, response, index, banners) }
+        menuState,
+    ) { local, response, index, banners, options -> build(local, response, index, banners, options) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
-        viewModelScope.launch { preferences.autoLaunch.collect { autoLaunch = it } }
+        viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch {
             // The engine cancels the previous run whenever the text changes, so a late answer never reaches `response`.
             engine.search(local.map { it.text }.distinctUntilChanged()).collect {
@@ -84,7 +95,7 @@ class SearchViewModel @Inject internal constructor(
     }
 
     internal fun onEvent(event: SearchEvent) {
-        if (onBannerEvent(event)) return
+        if (onBannerEvent(event) || handOff.onEvent(event)) return
         when (event) {
             is SearchEvent.Opened -> open(event.initialText)
             is SearchEvent.TextChanged -> changeText(event.text, event.composing)
@@ -130,16 +141,20 @@ class SearchViewModel @Inject internal constructor(
         response: SearchResponse?,
         index: AppIndex,
         banners: List<SearchBanner>,
+        options: SearchMenuState,
     ): SearchUiState {
         if (local.text.isBlank()) {
+            val suggestions = if (options.suggestions) suggestedApps.from(index) else emptyList()
             return SearchUiState(
                 text = local.text,
-                body = SearchBody.Idle(suggestedApps.from(index)),
+                body = SearchBody.Idle(suggestions),
                 message = local.message,
                 fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,
                 opening = local.opening,
                 closeRequested = local.closeRequested,
+                menu = options,
+                privacyNote = local.privacyNote,
             )
         }
         val mapped = SearchResponseMapper(index).map(response, banners, local.selectedFilter)
@@ -156,6 +171,8 @@ class SearchViewModel @Inject internal constructor(
             permissionToAsk = local.permissionToAsk,
             opening = local.opening,
             closeRequested = local.closeRequested,
+            menu = options,
+            privacyNote = local.privacyNote,
         )
     }
 
@@ -197,7 +214,13 @@ class SearchViewModel @Inject internal constructor(
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
         enterPending = false
-        current.bestMatch?.let { best -> actor.openBest(best, local.value.text.trim()) }
+        val best = current.bestMatch ?: return
+        val text = current.text.trim()
+        if (best is WebResult) {
+            handOff.openResult(best.engine.id, text, best.url) { actor.openBest(best, text) }
+        } else {
+            actor.openBest(best, text)
+        }
     }
 
     /**
@@ -226,7 +249,7 @@ class SearchViewModel @Inject internal constructor(
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
-        local.update { it.copy(text = text, closeRequested = true) }
+        local.update { it.copy(text = text, closeRequested = true, privacyNote = null) }
     }
 
     private data class LocalState(
@@ -238,5 +261,6 @@ class SearchViewModel @Inject internal constructor(
         val closeRequested: Boolean = false,
         val fieldText: FieldTextRequest? = null,
         val opening: String? = null,
+        val privacyNote: WebPrivacyPrompt? = null,
     )
 }

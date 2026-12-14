@@ -38,6 +38,8 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
+import dev.sebesta.dastlauncher.feature.search.ui.WebPrivacyDialog
+import dev.sebesta.dastlauncher.feature.search.ui.searchEngineLabel
 import dev.sebesta.dastlauncher.feature.search.ui.text
 import kotlinx.coroutines.flow.filterIsInstance
 
@@ -79,6 +81,14 @@ internal fun SearchScreen(
     HideKeyboardWhenListIsDragged(listState)
     val snackbarHost = rememberSnackbarHost(state, onEvent)
 
+    val note = state.privacyNote
+    if (note != null) {
+        WebPrivacyDialog(
+            engineName = searchEngineLabel(note.engineId),
+            onConfirm = { onEvent(SearchEvent.PrivacyNoteConfirmed) },
+            onDismiss = { onEvent(SearchEvent.PrivacyNoteDismissed) },
+        )
+    }
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.surface) {
         SearchColumn(
             state = state,
@@ -122,6 +132,8 @@ private fun SearchColumn(
                 onEnter = { onEvent(SearchEvent.EnterPressed) },
                 onClose = { onEvent(SearchEvent.CloseRequested) },
                 modifier = if (focusRequester == null) field else field.focusRequester(focusRequester),
+                menu = state.menu,
+                onMenuEvent = onEvent,
             )
         }
         val chipsContent = @Composable {

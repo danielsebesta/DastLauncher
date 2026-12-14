@@ -15,6 +15,7 @@ dependencies {
     implementation(project(":data:apps"))
     implementation(project(":data:icons"))
     implementation(project(":data:search"))
+    implementation(project(":data:settings"))
     implementation(project(":data:usage"))
 
     implementation(libs.androidx.activity.compose)

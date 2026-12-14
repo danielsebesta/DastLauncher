@@ -60,4 +60,19 @@
   <string name="search_banner_allow">Allow</string>
   <string name="search_banner_set_home">Set as home app</string>
   <string name="search_banner_turn_off">Turn off</string>
+
+  <string name="search_action_options">Search options</string>
+  <string name="search_menu_engine">Web search engine</string>
+  <string name="search_menu_contacts">Contacts</string>
+  <string name="search_menu_suggestions">Suggested apps</string>
+  <string name="search_menu_calculator">Calculator</string>
+  <string name="search_menu_swipe_up">Swipe up to search</string>
+  <string name="search_engine_none">None</string>
+  <string name="search_engine_none_summary">Nothing is sent to the web</string>
+  <string name="search_engine_system">System web search</string>
+  <string name="search_menu_engine_note">Your browser sends the text to this engine, not DastLauncher.</string>
+  <string name="search_privacy_title">Search the web</string>
+  <string name="search_privacy_message">The text you typed leaves this device. Your browser sends it to %1$s, not DastLauncher.</string>
+  <string name="search_privacy_confirm">Search</string>
+  <string name="search_privacy_cancel">Cancel</string>
 </resources>

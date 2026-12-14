@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -32,11 +33,15 @@ class ContactsProviderTest {
         contact("Petr Novák", familyFirst = "Novák Petr", number = "777 654 321", key = "petr"),
     )
 
-    private fun TestScope.provider(source: ContactSource = contacts) = ContactsProvider(
+    private fun TestScope.provider(
+        source: ContactSource = contacts,
+        contactsOn: Flow<Boolean> = flowOf(true),
+    ) = ContactsProvider(
         permission,
         source,
         EntryProviderFactory(InMemoryUsageStore(), withTransliteration),
         backgroundScope,
+        contactsOn,
     )
 
     @Test
@@ -76,6 +81,17 @@ class ContactsProviderTest {
 
         assertEquals(listOf("Šimon Novák"), provider.titles("sim"))
         assertEquals(listOf("Šimon Novák"), provider.titles("SIMONN"))
+    }
+
+    @Test
+    fun `contacts turned off are not read`() = runTest {
+        val provider = provider(contactsOn = MutableStateFlow(false))
+
+        assertTrue(provider.rows("sim").isEmpty())
+        runCurrent()
+
+        assertEquals(0, contacts.reads)
+        assertEquals(0, contacts.changesStarted)
     }
 
     @Test

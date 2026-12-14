@@ -60,4 +60,19 @@
   <string name="search_banner_allow">Povolit</string>
   <string name="search_banner_set_home">Nastavit jako domovskou aplikaci</string>
   <string name="search_banner_turn_off">Vypnout</string>
+
+  <string name="search_action_options">Možnosti hledání</string>
+  <string name="search_menu_engine">Webový vyhledávač</string>
+  <string name="search_menu_contacts">Kontakty</string>
+  <string name="search_menu_suggestions">Navrhované aplikace</string>
+  <string name="search_menu_calculator">Kalkulačka</string>
+  <string name="search_menu_swipe_up">Potažení nahoru otevře hledání</string>
+  <string name="search_engine_none">Žádný</string>
+  <string name="search_engine_none_summary">Na web se nic neodešle</string>
+  <string name="search_engine_system">Systémové hledání na webu</string>
+  <string name="search_menu_engine_note">Text odešle tomuto vyhledávači váš prohlížeč, ne DastLauncher.</string>
+  <string name="search_privacy_title">Hledat na webu</string>
+  <string name="search_privacy_message">Napsaný text opustí toto zařízení. Váš prohlížeč ho odešle službě %1$s, ne DastLauncher.</string>
+  <string name="search_privacy_confirm">Hledat</string>
+  <string name="search_privacy_cancel">Zrušit</string>
 </resources>

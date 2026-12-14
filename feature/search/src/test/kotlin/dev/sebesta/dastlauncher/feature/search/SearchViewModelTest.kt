@@ -23,12 +23,16 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeMenuEngines
 import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.WORK_SERIAL
 import dev.sebesta.dastlauncher.feature.search.fakes.app
@@ -85,6 +89,10 @@ class SearchViewModelTest {
     private val banners = FakeBannerSource()
     private val store = FakeStoreSearch()
     private val preferences = FakeSearchPreferences()
+    private val options = FakeSearchOptionPreferences()
+    private val engines = FakeMenuEngines()
+    private val privacy = FakeWebPrivacy()
+    private val swipeUp = FakeSwipeUpSearch()
     private var now = 0L
     private val memory = SearchTextMemory { now }
 
@@ -100,7 +108,8 @@ class SearchViewModelTest {
             launcherSettingsOpener,
             PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
         )
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, preferences)
+        val menu = SearchMenuHost(preferences, options, engines, privacy, swipeUp)
+        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, menu)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }

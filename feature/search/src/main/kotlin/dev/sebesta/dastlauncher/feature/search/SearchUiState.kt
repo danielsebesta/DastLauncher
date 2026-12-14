@@ -24,6 +24,8 @@ import dev.sebesta.dastlauncher.feature.search.model.StoreApp
  * @property permissionToAsk a permission the screen must request for a card's source, or null.
  * @property opening the app that auto-launch opens, for the screen reader's announcement (rule 40).
  * @property closeRequested the screen should close; it tells the view model when it has.
+ * @property menu the search options the field menu shows and writes.
+ * @property privacyNote the web hand-off waiting for confirm or cancel, or null when nothing is waiting.
  */
 @Immutable
 internal data class SearchUiState(
@@ -40,4 +42,6 @@ internal data class SearchUiState(
     val permissionToAsk: String? = null,
     val opening: String? = null,
     val closeRequested: Boolean = false,
+    val menu: SearchMenuState = SearchMenuState(),
+    val privacyNote: WebPrivacyPrompt? = null,
 )

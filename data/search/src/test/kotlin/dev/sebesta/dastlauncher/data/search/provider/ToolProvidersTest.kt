@@ -109,6 +109,18 @@ class ToolProvidersTest {
     }
 
     @Test
+    fun `the calculator option hides a calculation and leaves a conversion`() = runTest {
+        val off = ToolsProvider(Calculator(locale), UnitConverter(locale), MutableStateFlow(false))
+        val calculation = DefaultSearchEngine(listOf(off), withTransliteration).search("2+2").first { it.isComplete }
+        assertTrue(calculation.blocks.none { it.source == SearchSource.Tools })
+
+        val conversion = DefaultSearchEngine(listOf(off), withTransliteration)
+            .search("5 km > mi")
+            .first { it.isComplete }
+        assertTrue(conversion.blocks.single().results.single() is ToolResult.Conversion)
+    }
+
+    @Test
     fun `when nothing matches the default web chip is the best match`() = runTest {
         val response = run("zzqx", FakeAppProvider(listOf(TestApp("Chrome"))))
         assertTrue(response.blocks.isEmpty())

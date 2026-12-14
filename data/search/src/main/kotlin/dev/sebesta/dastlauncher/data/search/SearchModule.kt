@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.search.contacts.ContactSource
 import dev.sebesta.dastlauncher.data.search.normalize.IcuLatinTransliterator
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import dev.sebesta.dastlauncher.data.search.preferences.DataStoreSearchPreferences
+import dev.sebesta.dastlauncher.data.search.preferences.SearchOptionPreferences
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
@@ -65,6 +66,9 @@ internal interface SearchModule {
     @Binds
     fun searchPreferences(preferences: DataStoreSearchPreferences): SearchPreferences
 
+    @Binds
+    fun searchOptionPreferences(preferences: DataStoreSearchPreferences): SearchOptionPreferences
+
     companion object {
         @Provides
         @Singleton
@@ -104,7 +108,8 @@ internal interface SearchModule {
             contacts: ContactSource,
             factory: EntryProviderFactory,
             @SearchScope scope: CoroutineScope,
-        ): SearchProvider = ContactsProvider(permission, contacts, factory, scope)
+            options: SearchOptionPreferences,
+        ): SearchProvider = ContactsProvider(permission, contacts, factory, scope, options.contacts)
 
         @Provides
         @IntoSet
@@ -117,9 +122,9 @@ internal interface SearchModule {
 
         @Provides
         @IntoSet
-        fun toolsProvider(): SearchProvider {
+        fun toolsProvider(options: SearchOptionPreferences): SearchProvider {
             val locale = Locale.getDefault()
-            return ToolsProvider(Calculator(locale), UnitConverter(locale))
+            return ToolsProvider(Calculator(locale), UnitConverter(locale), options.calculator)
         }
 
         @Provides

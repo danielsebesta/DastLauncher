@@ -86,6 +86,8 @@ internal val duckDuckGo = WebEngine.Defaults.first()
 
 internal fun webResult(text: String) = WebResult(duckDuckGo, duckDuckGo.urlFor(text))
 
+internal fun webResultNone() = WebResult(WebEngine.None, null)
+
 internal fun calculation(expression: String, text: String) = ToolResult.Calculation(
     CalculatorResult.Value(expression, text),
 )

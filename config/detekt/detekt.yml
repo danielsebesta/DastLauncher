@@ -116,6 +116,7 @@ Compose:
       - LocalPreviewDarkTheme
       - LocalAppIconLoader
       - LocalAppIconShape
+      - LocalInsideWallpaperCard
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

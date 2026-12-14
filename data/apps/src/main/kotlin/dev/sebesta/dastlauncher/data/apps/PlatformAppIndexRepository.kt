@@ -101,6 +101,9 @@ internal class PlatformAppIndexRepository(
 
     override val index: StateFlow<AppIndex> = state.asStateFlow()
 
+    override val firstRunAtMillis: Long
+        get() = launchMarks.marks.value.firstRunAt
+
     override val packageChanges: Flow<PackageChange> = changes
 
     init {

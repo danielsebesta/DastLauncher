@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,10 +16,15 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -53,6 +59,9 @@ internal fun PopupSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     val scroll = rememberScrollState()
+    // Capture before the dialog window: under Robolectric / after home's LTR surface, the dialog view can
+    // otherwise ignore LocalLayoutDirection and draw LTR.
+    val layoutDirection = LocalLayoutDirection.current
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         modifier = placed,
@@ -61,31 +70,45 @@ internal fun PopupSheet(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         dragHandle = { BottomSheetDefaults.DragHandle() },
         content = {
-            Box(Modifier.fillMaxWidth().navigationBarsPadding()) {
-                Column(
-                    Modifier
-                        .heightIn(max = window.height * PopupMetrics.MAX_HEIGHT_FRACTION)
-                        .fillMaxWidth(),
-                ) {
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                ApplyDialogLayoutDirection(layoutDirection)
+                Box(Modifier.fillMaxWidth().navigationBarsPadding()) {
                     Column(
                         Modifier
-                            .weight(1f, fill = false)
-                            .verticalScroll(scroll)
+                            .heightIn(max = window.height * PopupMetrics.MAX_HEIGHT_FRACTION)
                             .fillMaxWidth(),
                     ) {
-                        content()
+                        Column(
+                            Modifier
+                                .weight(1f, fill = false)
+                                .verticalScroll(scroll)
+                                .fillMaxWidth(),
+                        ) {
+                            content()
+                        }
                     }
+                    PopupNoticeHost(
+                        notice = environment.notice,
+                        onEvent = onEvent,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(Spacing.Large),
+                    )
                 }
-                PopupNoticeHost(
-                    notice = environment.notice,
-                    onEvent = onEvent,
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(Spacing.Large),
-                )
             }
         },
     )
+}
+
+@Composable
+private fun ApplyDialogLayoutDirection(direction: LayoutDirection) {
+    val view = LocalView.current
+    SideEffect {
+        view.layoutDirection = when (direction) {
+            LayoutDirection.Rtl -> View.LAYOUT_DIRECTION_RTL
+            LayoutDirection.Ltr -> View.LAYOUT_DIRECTION_LTR
+        }
+    }
 }
 
 @Preview

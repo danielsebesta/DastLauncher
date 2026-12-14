@@ -40,13 +40,18 @@ object DastTheme {
     val reducedEffects: Boolean
         @Composable @ReadOnlyComposable
         get() = LocalReducedEffects.current
+
+    /** The home-screen wallpaper colour hint, used for contrast and system-bar icon appearance on Home. */
+    val wallpaperHint: WallpaperHint
+        @Composable @ReadOnlyComposable
+        get() = LocalWallpaperHint.current
 }
 
 internal val LocalOnWallpaperColors = staticCompositionLocalOf {
     resolveOnWallpaperColors(WallpaperHint.NoColors, dim = 0f)
 }
 
-internal val LocalWallpaperHint = staticCompositionLocalOf { WallpaperHint.NoColors }
+val LocalWallpaperHint = staticCompositionLocalOf { WallpaperHint.NoColors }
 
 internal val LocalReducedMotion = staticCompositionLocalOf { false }
 

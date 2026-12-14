@@ -19,6 +19,12 @@ internal sealed interface TouchTarget {
     /** Bare wallpaper in the header zone, above the column. */
     data object Other : TouchTarget
 
+    /**
+     * The glance header (clock, date or slot). The arbiter does not claim long-presses here so the header can open
+     * its quick-settings sheet (glance-header rule 11); empty space beside it stays [Other].
+     */
+    data object Header : TouchTarget
+
     /** A gap in the column: inside its area, but not on a row. */
     data object Gap : TouchTarget
 }

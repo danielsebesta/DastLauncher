@@ -104,6 +104,9 @@ internal class HomeGestures(
     /** The action button's bounds in the window; a touch there is the button's own. */
     var actionButtonBounds: Rect = Rect.Zero
 
+    /** The glance header's bounds; a long-press there opens the glance sheet, not the home menu. */
+    var headerBounds: Rect = Rect.Zero
+
     /** Where the column starts; a touch above it is in the header zone. */
     var topLine = 0f
 
@@ -121,17 +124,15 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inWidget = widgetSlot.bounds?.contains(position) == true
         touchedRow = if (inRail || inWidget) null else bounds.rowAt(position.x, position.y)
-        val target = when {
-            actionButtonBounds.contains(position) -> TouchTarget.ActionButton
-
-            inRail -> TouchTarget.Rail
-
-            inWidget -> TouchTarget.Widget
-
-            else -> touchedRow?.let { row ->
-                TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
-            } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
-        }
+        val target = touchTargetAt(
+            position = position,
+            actionButtonBounds = actionButtonBounds,
+            headerBounds = headerBounds,
+            inRail = inRail,
+            inWidget = inWidget,
+            touchedRow = touchedRow,
+            topLine = topLine,
+        )
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }
@@ -385,6 +386,28 @@ private fun rememberRailConfig(layout: RailLayout, entries: List<RailEntry>, pre
             )
         }
     }
+}
+
+private fun touchTargetAt(
+    position: Offset,
+    actionButtonBounds: Rect,
+    headerBounds: Rect,
+    inRail: Boolean,
+    inWidget: Boolean,
+    touchedRow: RowRef?,
+    topLine: Float,
+): TouchTarget = when {
+    actionButtonBounds.contains(position) -> TouchTarget.ActionButton
+
+    headerBounds.contains(position) -> TouchTarget.Header
+
+    inRail -> TouchTarget.Rail
+
+    inWidget -> TouchTarget.Widget
+
+    else -> touchedRow?.let { row ->
+        TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
+    } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 }
 
 private const val NANOS_PER_MS = 1_000_000L

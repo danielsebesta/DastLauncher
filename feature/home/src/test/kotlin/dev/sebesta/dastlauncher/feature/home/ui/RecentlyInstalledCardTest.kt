@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -50,24 +51,28 @@ class RecentlyInstalledCardTest {
     }
 
     @Test
-    fun theCardListsEachAppWithItsActions() {
+    fun theCardListsEachAppWithIconActionsAndNoOpenButton() {
         show(listOf(camera, maps))
 
         compose.onNodeWithText(string(R.string.home_recently_installed_title)).assertIsDisplayed()
         compose.onNodeWithText("Camera").assertIsDisplayed()
         compose.onNodeWithText("Maps").assertIsDisplayed()
-        compose.onAllNodesWithText(string(R.string.home_app_action_open)).assertCountEquals(2)
-        compose.onAllNodesWithText(string(R.string.home_recently_installed_add_favourite)).assertCountEquals(2)
-        compose.onAllNodesWithText(string(R.string.home_recently_installed_dismiss)).assertCountEquals(2)
+        compose.onAllNodesWithText(string(R.string.home_app_action_open)).assertCountEquals(0)
+        compose.onAllNodesWithContentDescription(string(R.string.home_recently_installed_add_favourite))
+            .assertCountEquals(2)
+        compose.onAllNodesWithContentDescription(string(R.string.home_recently_installed_dismiss))
+            .assertCountEquals(2)
     }
 
     @Test
-    fun openAddToFavouritesAndDismissAskForThatApp() {
+    fun tappingTheRowOpensAndIconButtonsFavouriteAndDismiss() {
         show(listOf(camera, maps))
 
-        compose.onAllNodesWithText(string(R.string.home_app_action_open))[1].performClick()
-        compose.onAllNodesWithText(string(R.string.home_recently_installed_add_favourite))[0].performClick()
-        compose.onAllNodesWithText(string(R.string.home_recently_installed_dismiss))[0].performClick()
+        compose.onNodeWithText("Maps").performClick()
+        compose.onAllNodesWithContentDescription(string(R.string.home_recently_installed_add_favourite))[0]
+            .performClick()
+        compose.onAllNodesWithContentDescription(string(R.string.home_recently_installed_dismiss))[0]
+            .performClick()
 
         assertEquals(listOf(maps), opened)
         assertEquals(listOf(camera), favourited)

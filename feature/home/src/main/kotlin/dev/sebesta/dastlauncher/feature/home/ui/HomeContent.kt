@@ -127,6 +127,11 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
         widgetPlaced = gestures.widgetSlot.bounds != null,
     )
+    val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
+    // Opaque list scrim or any sheet over the top: status bar follows the theme; otherwise the wallpaper hint.
+    ApplyHomeSystemBars(opaqueTop = scrim.coversWallpaper || state.sheetOpen)
+    // Locale / screenshot Rtl direction for sheets; the column stays LTR for the physical thumb edge.
+    val contentDirection = LocalLayoutDirection.current
     // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
     // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
     CompositionLocalProvider(
@@ -136,7 +141,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
             HomeSurface(
-                scene = HomeScene(state, metrics, entries, gestures, column, scrim),
+                scene = scene,
                 header = header,
                 widget = widget,
                 setupCards = setupCards,
@@ -144,14 +149,16 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 onEvent = forwardEvent,
             )
             if (state.homeMenuOpen) {
-                // Widgets page preference is not yet on HomePreferences; show the row so the picker
-                // stays reachable (gestures r17). Gate on the page switch once home can read it.
-                HomeMenuSheet(
-                    showWidgetsRow = true,
-                    onEvent = forwardEvent,
-                    onDismiss = { forwardEvent(HomeEvent.HomeMenuDismissed) },
-                    showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
-                )
+                CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+                    // Widgets page preference is not yet on HomePreferences; show the row so the picker
+                    // stays reachable (gestures r17). Gate on the page switch once home can read it.
+                    HomeMenuSheet(
+                        showWidgetsRow = true,
+                        onEvent = forwardEvent,
+                        onDismiss = { forwardEvent(HomeEvent.HomeMenuDismissed) },
+                        showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
+                    )
+                }
             }
         }
     }

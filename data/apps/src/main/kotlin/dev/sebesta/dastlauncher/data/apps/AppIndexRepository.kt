@@ -14,6 +14,13 @@ interface AppIndexRepository {
     val index: StateFlow<AppIndex>
 
     /**
+     * When DastLauncher first ran on this device. Apps installed at or before this time are not "recently
+     * installed" (same cutoff as the New tag). Default 0 keeps fakes and tests permissive.
+     */
+    val firstRunAtMillis: Long
+        get() = 0L
+
+    /**
      * One value for each package the index read again after the system reported it changed, sent once the new state is
      * in [index]. Surfaces that cache something per package, such as icons, forget it here. Hot: a collector sees only
      * what happens after it starts, and a slow collector may miss changes.

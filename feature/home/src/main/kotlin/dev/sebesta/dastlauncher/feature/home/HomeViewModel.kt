@@ -582,6 +582,7 @@ class HomeViewModel @Inject internal constructor(
                 entries = index.entries,
                 favouriteIds = favourites.map { it.id }.toSet(),
                 dismissedKeys = local.dismissedRecentlyInstalled,
+                firstRunAtMillis = appIndex.firstRunAtMillis,
             ),
             optionsFor = local.sheet.entry?.let { id ->
                 index.entryOf(id)?.let { entry ->

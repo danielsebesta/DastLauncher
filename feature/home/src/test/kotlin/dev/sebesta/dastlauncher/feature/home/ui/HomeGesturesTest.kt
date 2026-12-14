@@ -125,6 +125,14 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun aTouchOnTheGlanceHeaderIsTheHeaderNotEmptySpace() {
+        gestures.headerBounds = Rect(24f, 100f, 400f, 280f)
+
+        assertEquals(TouchTarget.Header, gestures.classify(Offset(120f, 180f)))
+        assertEquals(TouchTarget.Other, gestures.classify(Offset(500f, 180f)))
+    }
+
+    @Test
     fun aTouchInTheStripIsTheRailEvenOverARow() {
         bounds.update(RowLayer.Favourites, "maps", Rect(0f, 1500f, 1080f, 1600f))
 

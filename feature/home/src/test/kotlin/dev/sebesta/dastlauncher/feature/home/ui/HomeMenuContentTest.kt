@@ -50,7 +50,7 @@ class HomeMenuContentTest {
         compose.onNodeWithText(string(R.string.home_action_search)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_action_open_app_list)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_widgets)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_action_add_widget)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.home_menu_edit_favourites)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_menu_wallpaper)).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_settings_row)).assertIsDisplayed()
@@ -66,17 +66,13 @@ class HomeMenuContentTest {
     }
 
     @Test
-    fun widgetsAndAddWidgetBothRequestThePicker() {
+    fun widgetsRequestsThePickerOnce() {
         show()
 
         compose.onNodeWithText(string(R.string.home_menu_widgets)).performClick()
-        compose.onNodeWithText(string(R.string.home_action_add_widget)).performClick()
 
-        assertEquals(2, dismissed)
-        assertEquals(
-            listOf(HomeEvent.AddWidgetRequested, HomeEvent.AddWidgetRequested),
-            events,
-        )
+        assertEquals(1, dismissed)
+        assertEquals(listOf(HomeEvent.AddWidgetRequested), events)
     }
 
     @Test

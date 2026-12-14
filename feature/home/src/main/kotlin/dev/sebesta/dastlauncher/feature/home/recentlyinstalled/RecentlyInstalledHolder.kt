@@ -18,9 +18,10 @@ internal const val RECENTLY_INSTALLED_MAX_SHOWN = 3
 /**
  * Decides which apps the recently installed card on home lists, and remembers the dismissals.
  *
- * An app is listed when it was first installed inside [RECENTLY_INSTALLED_WINDOW_MILLIS], it is not already a
- * favourite, it is not DastLauncher's own entry, and the user has not dismissed this install of it. Private
- * entries never qualify: nothing about them reaches a stored key or this list (app index rule 56).
+ * An app is listed when it was first installed after DastLauncher's first run, inside
+ * [RECENTLY_INSTALLED_WINDOW_MILLIS], it is not a preinstalled system app, it is not already a favourite, it is not
+ * DastLauncher's own entry, and the user has not dismissed this install of it. Private entries never qualify: nothing
+ * about them reaches a stored key or this list (app index rule 56).
  */
 @Singleton
 internal class RecentlyInstalledHolder internal constructor(
@@ -36,6 +37,7 @@ internal class RecentlyInstalledHolder internal constructor(
         entries: List<AppEntry>,
         favouriteIds: Set<AppEntryId>,
         dismissedKeys: Set<RecentlyInstalledKey>,
+        firstRunAtMillis: Long = 0L,
         windowMillis: Long = RECENTLY_INSTALLED_WINDOW_MILLIS,
     ): List<AppEntry> {
         val now = nowMillis()
@@ -43,8 +45,9 @@ internal class RecentlyInstalledHolder internal constructor(
             .filter { entry ->
                 entry.profileKind != ProfileKind.Private &&
                     !entry.isSelf &&
+                    !entry.isSystemApp &&
                     entry.id !in favouriteIds &&
-                    entry.firstInstallTimeMillis > 0 &&
+                    entry.firstInstallTimeMillis > firstRunAtMillis &&
                     now - entry.firstInstallTimeMillis in 0 until windowMillis &&
                     RecentlyInstalledKey.of(entry) !in dismissedKeys
             }

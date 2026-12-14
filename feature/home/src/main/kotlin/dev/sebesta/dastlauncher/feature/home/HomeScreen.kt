@@ -9,12 +9,14 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
@@ -49,37 +51,42 @@ fun HomeScreen(
             HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
 
             is HomeUiState.Ready -> {
+                // Capture locale/screenshot direction before HomeContent forces LTR for the thumb edge, then
+                // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
+                val overlayDirection = LocalLayoutDirection.current
                 HomeContent(state, onEvent, header = header, widget = widget, setupCards = setupCards)
-                state.rowPopup?.let { RowPopupHost(it, onEvent) }
-                state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
-                state.optionsFor?.let { options ->
-                    HomeAppSheet(
-                        options = options,
-                        thumbSide = state.preferences.thumbSide,
-                        notificationAccessGranted = state.notificationAccessGranted,
-                        onEvent = onEvent,
-                        loadIconPackPreview = loadIconPackPreview,
-                    )
-                }
-                state.pausedPrompt?.let { app ->
-                    PausedWorkDialog(
-                        app = app,
-                        onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
-                        onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
-                    )
-                }
-                state.breakerPause?.let { pause ->
-                    UsageBreakerPause(
-                        appLabel = pause.appLabel,
-                        onEvent = { event ->
-                            onEvent(
-                                when (event) {
-                                    UsageBreakerEvent.OpenAnyway -> HomeEvent.UsageBreakerOpenAnyway
-                                    UsageBreakerEvent.NotNow -> HomeEvent.UsageBreakerNotNow
-                                },
-                            )
-                        },
-                    )
+                CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
+                    state.rowPopup?.let { RowPopupHost(it, onEvent) }
+                    state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
+                    state.optionsFor?.let { options ->
+                        HomeAppSheet(
+                            options = options,
+                            thumbSide = state.preferences.thumbSide,
+                            notificationAccessGranted = state.notificationAccessGranted,
+                            onEvent = onEvent,
+                            loadIconPackPreview = loadIconPackPreview,
+                        )
+                    }
+                    state.pausedPrompt?.let { app ->
+                        PausedWorkDialog(
+                            app = app,
+                            onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
+                            onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
+                        )
+                    }
+                    state.breakerPause?.let { pause ->
+                        UsageBreakerPause(
+                            appLabel = pause.appLabel,
+                            onEvent = { event ->
+                                onEvent(
+                                    when (event) {
+                                        UsageBreakerEvent.OpenAnyway -> HomeEvent.UsageBreakerOpenAnyway
+                                        UsageBreakerEvent.NotNow -> HomeEvent.UsageBreakerNotNow
+                                    },
+                                )
+                            },
+                        )
+                    }
                 }
                 MessageHost(state.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })
             }

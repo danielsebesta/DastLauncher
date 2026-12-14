@@ -143,7 +143,7 @@ internal class AndroidAppPlatform @Inject constructor(
             isSuspended = flags and ApplicationInfo.FLAG_SUSPENDED != 0,
             isArchived = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && applicationInfo.isArchived,
             loadingProgress = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) loadingProgress else 1f,
-            isSystemApp = flags and ApplicationInfo.FLAG_SYSTEM != 0,
+            isSystemApp = flags and (ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0,
         )
     }
 

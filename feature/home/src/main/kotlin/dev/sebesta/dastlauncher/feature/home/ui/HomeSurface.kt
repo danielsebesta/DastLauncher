@@ -181,7 +181,12 @@ private fun ColumnPane(
         userScrollEnabled = !column.masked,
         modifier = Modifier
             .padding(top = with(density) { metrics.columnStart.toDp() })
-            .columnFades(column.reducedMotion, metrics.bottomClearance)
+            .columnFades(
+                reducedMotion = column.reducedMotion,
+                bottomInset = metrics.bottomClearance,
+                // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only.
+                fadeBottom = column.listState.canScrollForward,
+            )
             .semantics { customActions = actions },
     )
 }
@@ -230,13 +235,14 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
 
 /**
  * The column spans the window under the status bar; what scrolls up to its top edge or down to the bottom
- * [bottomInset], above the navigation bar and the action button, fades out. With reduced motion each is a clip.
+ * [bottomInset], above the navigation bar and the action button, fades out while more content remains below.
+ * With reduced motion, or when the list cannot scroll further down, the bottom edge is a hard clip only.
  */
 @Composable
-private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float): Modifier {
+private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fadeBottom: Boolean): Modifier {
     val density = LocalDensity.current
     val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
-    val bottom = if (reducedMotion) 0f else with(density) { HomeTokens.BottomFade.toPx() }
+    val bottom = if (reducedMotion || !fadeBottom) 0f else with(density) { HomeTokens.BottomFade.toPx() }
     return then(if (top > 0f) Modifier.fadeUnderTopLine(top) else Modifier)
         .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom)
 }
@@ -277,7 +283,7 @@ private fun leadingCard(
                 )
             }
             setupCards?.let { cards ->
-                Box(Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small)) { cards() }
+                Box(Modifier.padding(vertical = Spacing.Small)) { cards() }
             }
         }
     }
@@ -312,7 +318,11 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             },
         contentAlignment = Alignment.TopStart,
     ) {
-        Box(Modifier.onSizeChanged { onHeight(it.height) }) { header() }
+        Box(
+            Modifier
+                .onSizeChanged { onHeight(it.height) }
+                .onGloballyPositioned { scene.gestures.headerBounds = it.boundsInWindow() },
+        ) { header() }
     }
 }
 

@@ -22,13 +22,20 @@ class RecentlyInstalledHolderTest {
         installedAt: Long,
         kind: ProfileKind = ProfileKind.Personal,
         isSelf: Boolean = false,
+        isSystemApp: Boolean = false,
     ) = PreviewData.entry(label, label.first().toString(), kind).copy(
         firstInstallTimeMillis = installedAt,
         isSelf = isSelf,
+        isSystemApp = isSystemApp,
     )
 
-    private fun visible(vararg entries: AppEntry) =
-        holder.visibleApps(entries.toList(), favouriteIds = emptySet(), dismissedKeys = emptySet())
+    private fun visible(vararg entries: AppEntry, firstRunAt: Long = FIRST_RUN) =
+        holder.visibleApps(
+            entries.toList(),
+            favouriteIds = emptySet(),
+            dismissedKeys = emptySet(),
+            firstRunAtMillis = firstRunAt,
+        )
 
     @Test
     fun anAppInstalledInsideTheWindowIsShownAndOneOutsideItIsNot() {
@@ -63,9 +70,21 @@ class RecentlyInstalledHolderTest {
             entries = listOf(favourite, own, secret),
             favouriteIds = setOf(favourite.id),
             dismissedKeys = emptySet(),
+            firstRunAtMillis = FIRST_RUN,
         )
 
         assertTrue(shown.isEmpty())
+    }
+
+    @Test
+    fun aSystemAppOrAnAppInstalledAtOrBeforeFirstRunIsNotShown() {
+        val system = app("Settings", NOW - 1_000, isSystemApp = true)
+        val beforeFirstRun = app("Photos", FIRST_RUN - 1)
+        val atFirstRun = app("YouTube", FIRST_RUN)
+        // Still inside the 72-hour window, but after the launcher's first run.
+        val afterFirstRun = app("Fresh", NOW - TimeUnit.HOURS.toMillis(1))
+
+        assertEquals(listOf(afterFirstRun), visible(system, beforeFirstRun, atFirstRun, afterFirstRun))
     }
 
     @Test
@@ -75,14 +94,14 @@ class RecentlyInstalledHolderTest {
         holder.dismiss(fresh)
         val nextHolder = RecentlyInstalledHolder(dismissals) { NOW }
         val dismissedKeys = dismissals.dismissed.first()
-        val shown = nextHolder.visibleApps(listOf(fresh), emptySet(), dismissedKeys)
+        val shown = nextHolder.visibleApps(listOf(fresh), emptySet(), dismissedKeys, firstRunAtMillis = FIRST_RUN)
 
         assertTrue(shown.isEmpty())
 
         val reinstalled = fresh.copy(firstInstallTimeMillis = NOW - TimeUnit.HOURS.toMillis(1))
         assertEquals(
             listOf(reinstalled),
-            nextHolder.visibleApps(listOf(reinstalled), emptySet(), dismissedKeys),
+            nextHolder.visibleApps(listOf(reinstalled), emptySet(), dismissedKeys, firstRunAtMillis = FIRST_RUN),
         )
     }
 
@@ -98,5 +117,6 @@ class RecentlyInstalledHolderTest {
 
     private companion object {
         const val NOW = 1_700_000_000_000L
+        const val FIRST_RUN = NOW - 2_592_000_000L // 30 days
     }
 }

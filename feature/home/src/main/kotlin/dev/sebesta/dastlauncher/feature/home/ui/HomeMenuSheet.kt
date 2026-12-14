@@ -110,10 +110,12 @@ private fun SegmentedCardGroupScope.homeMenuRows(
     onChoose: (HomeEvent) -> Unit,
 ) {
     homeMenuPrimaryRows(onChoose)
+    // One widgets row: preference gate uses "Widgets", otherwise the always-available "Add widget".
     if (showWidgetsRow) {
         menuRow(R.string.home_menu_widgets, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
+    } else {
+        menuRow(R.string.home_action_add_widget, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
     }
-    menuRow(R.string.home_action_add_widget, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
     item {
         SettingsNavigationRow(
             title = stringResource(R.string.home_menu_edit_favourites),

@@ -5,6 +5,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.em
 
 /**
  * The glance clock's type: Material 3's emphasised display style, which nothing else in the app uses
@@ -15,6 +18,34 @@ import androidx.compose.ui.text.TextStyle
 @Composable
 @ReadOnlyComposable
 fun glanceClockTextStyle(): TextStyle = MaterialTheme.typography.displayMediumEmphasized
+
+/**
+ * Large, heavy Allo type with tabular digits for the two-line glance clock. The line height is relative to the font
+ * size and trimmed, because auto-size changes the size and a fixed display line height leaves a wide gap between
+ * the hours and the minutes.
+ */
+@Composable
+@ReadOnlyComposable
+fun glanceBoldClockTextStyle(): TextStyle = MaterialTheme.typography.displayLargeEmphasized.copy(
+    fontFamily = glanceBoldClockFamily,
+    fontWeight = FontWeight.Black,
+    fontFeatureSettings = "tnum",
+    lineHeight = BoldClockLineHeight,
+    lineHeightStyle = LineHeightStyle(
+        alignment = LineHeightStyle.Alignment.Center,
+        trim = LineHeightStyle.Trim.Both,
+    ),
+)
+
+/** Auto-size for the two-line clock: it may grow to the large display step, since each line holds only two digits. */
+@Composable
+@ReadOnlyComposable
+fun glanceBoldClockAutoSize(): TextAutoSize = TextAutoSize.StepBased(
+    minFontSize = MaterialTheme.typography.headlineSmallEmphasized.fontSize,
+    maxFontSize = MaterialTheme.typography.displayLargeEmphasized.fontSize,
+)
+
+private val BoldClockLineHeight = 0.86.em
 
 /**
  * The clock's step-down: the largest emphasised size between the headline and the display steps that keeps the time

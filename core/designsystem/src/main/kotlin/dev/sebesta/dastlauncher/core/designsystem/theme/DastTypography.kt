@@ -68,6 +68,8 @@ internal fun dastTypography(useSystemFont: Boolean): Typography {
 }
 
 private val AlloDisplayFamily = alloFamily(weight = 600f, opticalSize = 32f, roundness = 90f)
+private val AlloBoldClockFamily = alloFamily(weight = 800f, opticalSize = 32f, roundness = 90f)
+internal val glanceBoldClockFamily: FontFamily = AlloBoldClockFamily
 private val AlloLabelFamily = alloFamily(weight = 500f, opticalSize = 14f, roundness = 50f)
 private val AlloBodyFamily = alloFamily(weight = 400f, opticalSize = 14f, roundness = 50f)
 

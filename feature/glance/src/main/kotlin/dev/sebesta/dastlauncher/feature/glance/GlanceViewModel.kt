@@ -93,6 +93,10 @@ class GlanceViewModel @Inject internal constructor(
                 preferences.setBatteryPercentage(event.enabled)
             }
 
+            is GlanceEvent.ClockStyleChanged -> viewModelScope.launch {
+                preferences.setClockStyle(event.style)
+            }
+
             is GlanceEvent.CalendarPermissionAnswered -> answerCalendarPermission(event.granted)
 
             GlanceEvent.Resumed -> {
@@ -142,6 +146,7 @@ class GlanceViewModel @Inject internal constructor(
             menuOpen = menuOpen,
             nextEvent = preferences.nextEvent,
             batteryPercentage = preferences.batteryMode == BatteryMode.Always,
+            clockStyle = preferences.clockStyle,
         )
     }
 }

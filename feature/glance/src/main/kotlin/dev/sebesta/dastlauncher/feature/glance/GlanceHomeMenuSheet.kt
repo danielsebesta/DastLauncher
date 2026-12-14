@@ -110,7 +110,11 @@ internal fun GlanceHomeMenuContent(
     }
     if (choosingClockStyle) {
         ClockStylePicker(
-            onSelect = { choosingClockStyle = false },
+            selected = state.clockStyle,
+            onSelect = {
+                onEvent(GlanceEvent.ClockStyleChanged(it))
+                choosingClockStyle = false
+            },
             onDismiss = { choosingClockStyle = false },
         )
     }
@@ -128,7 +132,13 @@ private fun GlanceAndWidgetsGroup(
         item {
             SettingsValueRow(
                 title = stringResource(R.string.glance_menu_clock_style),
-                value = stringResource(R.string.glance_menu_clock_style_default),
+                value = stringResource(
+                    if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
+                        R.string.glance_menu_clock_style_bold
+                    } else {
+                        R.string.glance_menu_clock_style_default
+                    },
+                ),
                 onClick = onChooseClockStyle,
                 icon = menuIcon(Icons.Outlined.Schedule),
             )
@@ -233,29 +243,43 @@ private fun QuickActionsGroup(host: GlanceHomeMenuHost, onDismiss: () -> Unit) {
  * this picker exposes that single preset until Appearance grows a real clock-style page.
  */
 @Composable
-private fun ClockStylePicker(onSelect: () -> Unit, onDismiss: () -> Unit) {
-    val label = stringResource(R.string.glance_menu_clock_style_default)
+private fun ClockStylePicker(
+    selected: GlanceClockStyle,
+    onSelect: (GlanceClockStyle) -> Unit,
+    onDismiss: () -> Unit,
+) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(R.string.glance_menu_clock_style)) },
         text = {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(selected = true, onClick = onSelect, role = Role.RadioButton)
-                    .padding(vertical = Spacing.Small),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = true, onClick = onSelect)
-                Text(
-                    text = label,
-                    modifier = Modifier.padding(start = Spacing.Small),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
+            Column {
+                listOf(
+                    GlanceClockStyle.Default to R.string.glance_menu_clock_style_default,
+                    GlanceClockStyle.BoldTwoLine to R.string.glance_menu_clock_style_bold,
+                ).forEach { (style, label) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(
+                                selected = selected == style,
+                                onClick = { onSelect(style) },
+                                role = Role.RadioButton,
+                            )
+                            .padding(vertical = Spacing.Small),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected == style, onClick = { onSelect(style) })
+                        Text(
+                            text = stringResource(label),
+                            modifier = Modifier.padding(start = Spacing.Small),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
+                }
             }
         },
         confirmButton = {
-            TextButton(onClick = onSelect) {
+            TextButton(onClick = onDismiss) {
                 Text(text = stringResource(R.string.glance_menu_clock_style_done))
             }
         },

@@ -29,4 +29,6 @@ internal interface GlancePreferences {
 
     /** Whether the weather chip may show. Off by default. */
     val weather: Boolean
+
+    val clockStyle: GlanceClockStyle
 }

@@ -29,11 +29,13 @@ data class GlanceUiState(
     val menuOpen: Boolean = false,
     val nextEvent: Boolean = false,
     val batteryPercentage: Boolean = false,
+    val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
 ) {
     val menu: GlanceHomeMenuState
         get() = GlanceHomeMenuState(
             nextEvent = nextEvent,
             batteryPercentage = batteryPercentage,
+            clockStyle = clockStyle,
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,
         )

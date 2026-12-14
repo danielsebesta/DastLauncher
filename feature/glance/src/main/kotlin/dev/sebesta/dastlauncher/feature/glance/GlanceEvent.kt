@@ -29,6 +29,8 @@ sealed interface GlanceEvent {
      */
     data class BatteryPercentageChanged(val enabled: Boolean) : GlanceEvent
 
+    data class ClockStyleChanged(val style: GlanceClockStyle) : GlanceEvent
+
     /**
      * The system dialog that tapping the calendar prompt opened has closed. Granting it shows the next event;
      * denying it hides the prompt.

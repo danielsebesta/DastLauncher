@@ -55,18 +55,43 @@ fun GlanceHeader(
         horizontalAlignment = Alignment.Start,
     ) {
         val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
-        Clock(
-            clock = state.clock,
-            onClick = { onEvent(GlanceEvent.ClockTapped) },
-            onLongClick = onLongPress,
-        )
-        Date(
-            date = state.date,
-            onClick = { onEvent(GlanceEvent.DateTapped) },
-            onLongClick = onLongPress,
-        )
+        if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
+            BoldTwoLineClock(
+                clock = state.clock,
+                onClick = { onEvent(GlanceEvent.ClockTapped) },
+                onLongClick = onLongPress,
+            )
+        } else {
+            Clock(
+                clock = state.clock,
+                onClick = { onEvent(GlanceEvent.ClockTapped) },
+                onLongClick = onLongPress,
+            )
+        }
+        val inlineBattery = state.clockStyle == GlanceClockStyle.BoldTwoLine && state.slot is GlanceSlot.Battery
+        if (inlineBattery) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Date(
+                    date = state.date,
+                    onClick = { onEvent(GlanceEvent.DateTapped) },
+                    onLongClick = onLongPress,
+                )
+                SlotItem(
+                    slot = state.slot,
+                    doNotDisturbOn = false,
+                    onClick = { onEvent(GlanceEvent.SlotTapped) },
+                    onLongClick = onLongPress,
+                )
+            }
+        } else {
+            Date(
+                date = state.date,
+                onClick = { onEvent(GlanceEvent.DateTapped) },
+                onLongClick = onLongPress,
+            )
+        }
         Slot(
-            slot = state.slot,
+            slot = if (inlineBattery) null else state.slot,
             doNotDisturbOn = state.doNotDisturbOn,
             onClick = { onEvent(GlanceEvent.SlotTapped) },
             onLongClick = onLongPress,

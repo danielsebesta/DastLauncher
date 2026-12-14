@@ -13,6 +13,7 @@
   <string name="glance_menu_title">Home menu</string>
   <string name="glance_menu_clock_style">Clock style</string>
   <string name="glance_menu_clock_style_default">Default</string>
+  <string name="glance_menu_clock_style_bold">Bold two-line</string>
   <string name="glance_menu_clock_style_done">Done</string>
   <string name="glance_menu_clock_style_cancel">Cancel</string>
   <string name="glance_menu_calendar">Calendar</string>

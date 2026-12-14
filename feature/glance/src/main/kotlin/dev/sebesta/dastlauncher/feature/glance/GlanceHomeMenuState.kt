@@ -10,4 +10,5 @@ data class GlanceHomeMenuState(
     val batteryPercentage: Boolean,
     val mediaControlsAvailable: Boolean,
     val mediaControlsHidden: Boolean,
+    val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
 )

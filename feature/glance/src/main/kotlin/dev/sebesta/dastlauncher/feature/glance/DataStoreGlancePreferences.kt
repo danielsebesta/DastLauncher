@@ -62,6 +62,8 @@ internal class DataStoreGlancePreferences internal constructor(
 
     override val weather: Boolean get() = snapshot.value.weather
 
+    override val clockStyle: GlanceClockStyle get() = snapshot.value.clockStyle
+
     override suspend fun setNextEvent(on: Boolean) {
         store.edit { preferences -> preferences[NEXT_EVENT] = on }
     }
@@ -76,15 +78,23 @@ internal class DataStoreGlancePreferences internal constructor(
         }
     }
 
+    override suspend fun setClockStyle(style: GlanceClockStyle) {
+        store.edit { preferences -> preferences[CLOCK_STYLE] = style.name }
+    }
+
     private companion object {
         val NEXT_EVENT = booleanPreferencesKey("next_event")
         val BATTERY_MODE = stringPreferencesKey("battery_mode")
+        val CLOCK_STYLE = stringPreferencesKey("clock_style")
 
         fun decode(preferences: Preferences): DefaultGlancePreferences = DefaultGlancePreferences(
             nextEvent = preferences[NEXT_EVENT] ?: false,
             batteryMode = preferences[BATTERY_MODE]?.let { name ->
                 BatteryMode.entries.firstOrNull { it.name == name }
             } ?: BatteryMode.Smart,
+            clockStyle = preferences[CLOCK_STYLE]?.let { name ->
+                GlanceClockStyle.entries.firstOrNull { it.name == name }
+            } ?: GlanceClockStyle.Default,
         )
     }
 }

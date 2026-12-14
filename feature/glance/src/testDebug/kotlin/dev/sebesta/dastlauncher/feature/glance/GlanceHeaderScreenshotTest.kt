@@ -85,6 +85,7 @@ internal class GlanceHeaderScreenshotTest(
         Charging(GlancePreviewData.charging),
         MediaShown(GlancePreviewData.mediaShown),
         MediaHidden(GlancePreviewData.mediaHidden),
+        BoldTwoLine(GlancePreviewData.idle.copy(clockStyle = GlanceClockStyle.BoldTwoLine)),
     }
 
     companion object {
@@ -93,14 +94,24 @@ internal class GlanceHeaderScreenshotTest(
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
         fun parameters(): List<Array<Any>> = ScreenState.entries.flatMap { state ->
-            listOf(
-                ScreenshotVariant.Light,
-                ScreenshotVariant.Dark,
-                ScreenshotVariant.FontScale200,
-                ScreenshotVariant.Rtl,
-                ScreenshotVariant.DarkFontScale200,
-                ScreenshotVariant.LowContrast,
-            ).map { variant -> arrayOf(state, variant) }
+            val variants = if (state == ScreenState.BoldTwoLine) {
+                listOf(
+                    ScreenshotVariant.Light,
+                    ScreenshotVariant.Dark,
+                    ScreenshotVariant.FontScale200,
+                    ScreenshotVariant.Rtl,
+                )
+            } else {
+                listOf(
+                    ScreenshotVariant.Light,
+                    ScreenshotVariant.Dark,
+                    ScreenshotVariant.FontScale200,
+                    ScreenshotVariant.Rtl,
+                    ScreenshotVariant.DarkFontScale200,
+                    ScreenshotVariant.LowContrast,
+                )
+            }
+            variants.map { variant -> arrayOf(state, variant) }
         }
     }
 }

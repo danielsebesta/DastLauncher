@@ -15,4 +15,5 @@ internal data class DefaultGlancePreferences(
     override val batteryMode: BatteryMode = BatteryMode.Smart,
     override val showRunningTimer: Boolean = true,
     override val weather: Boolean = false,
+    override val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
 ) : GlancePreferences

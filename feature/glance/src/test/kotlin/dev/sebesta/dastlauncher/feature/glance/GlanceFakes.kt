@@ -31,12 +31,18 @@ internal class FakeMutableGlancePreferences(
 
     override val weather: Boolean get() = state.value.weather
 
+    override val clockStyle: GlanceClockStyle get() = state.value.clockStyle
+
     override suspend fun setNextEvent(on: Boolean) {
         state.value = state.value.copy(nextEvent = on)
     }
 
     override suspend fun setBatteryPercentage(on: Boolean) {
         state.value = state.value.copy(batteryMode = if (on) BatteryMode.Always else BatteryMode.Smart)
+    }
+
+    override suspend fun setClockStyle(style: GlanceClockStyle) {
+        state.value = state.value.copy(clockStyle = style)
     }
 }
 

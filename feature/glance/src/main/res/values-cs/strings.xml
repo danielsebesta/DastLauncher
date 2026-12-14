@@ -13,6 +13,7 @@
   <string name="glance_menu_title">Nabídka plochy</string>
   <string name="glance_menu_clock_style">Styl hodin</string>
   <string name="glance_menu_clock_style_default">Výchozí</string>
+  <string name="glance_menu_clock_style_bold">Tučné dvouřádkové</string>
   <string name="glance_menu_clock_style_done">Hotovo</string>
   <string name="glance_menu_clock_style_cancel">Zrušit</string>
   <string name="glance_menu_calendar">Kalendář</string>

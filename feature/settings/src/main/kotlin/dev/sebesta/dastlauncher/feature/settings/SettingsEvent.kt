@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 
 /** What the user does in settings. */
@@ -31,6 +32,10 @@ sealed interface SettingsEvent {
 
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 
+    /** A built-in [IconSourcePreset] row on the icon-pack picker. */
+    data class IconSourcePresetSelected(val preset: IconSourcePreset) : SettingsEvent
+
+    /** An installed icon pack, or null for System defaults. Prefer [IconSourcePresetSelected] for presets. */
     data class IconPackSelected(val packageName: String?) : SettingsEvent
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent

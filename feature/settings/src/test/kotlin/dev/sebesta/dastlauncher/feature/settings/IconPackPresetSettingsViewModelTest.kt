@@ -1,0 +1,127 @@
+package dev.sebesta.dastlauncher.feature.settings
+
+import app.cash.turbine.test
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
+import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class IconPackPresetSettingsViewModelTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val settings = FakeSettingsRepository()
+    private val iconPackSettings = FakeGlobalIconPackSettings()
+
+    private fun viewModel() = SettingsViewModel(
+        settings = settings,
+        webEngines = FakeWebEngineRepository(),
+        homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true),
+        appIndex = FakeAppIndexRepository(),
+        lockStatus = FakeLockServiceStatus(),
+        appVersion = { "0.1.0" },
+        iconPackSettings = iconPackSettings,
+    )
+
+    @Test
+    fun selectingMaterialYouWritesEmptyPacksAndThemedOn() = runTest {
+        iconPackSettings.select("org.example.themed")
+        settings.setThemedIcons(false)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.MaterialYou))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
+        assertTrue(settings.appearance.value.themedIcons)
+        val state = viewModel.uiState.value
+        assertEquals(emptyList<String>(), state.selectedIconPacks)
+        assertTrue(state.appearance.themedIcons)
+        assertEquals(
+            IconSourcePreset.MaterialYou,
+            selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons),
+        )
+    }
+
+    @Test
+    fun selectingSystemClearsToDefaults() = runTest {
+        iconPackSettings.select("org.example.basic")
+        settings.setThemedIcons(true)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.System))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
+        assertFalse(settings.appearance.value.themedIcons)
+        val state = viewModel.uiState.value
+        assertEquals(emptyList<String>(), state.selectedIconPacks)
+        assertFalse(state.appearance.themedIcons)
+        assertEquals(
+            IconSourcePreset.System,
+            selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons),
+        )
+    }
+
+    @Test
+    fun selectingMaterialSymbolsMapsToSystemWritesOnly() = runTest {
+        iconPackSettings.select("org.example.basic")
+        settings.setThemedIcons(true)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(SettingsEvent.IconSourcePresetSelected(IconSourcePreset.MaterialSymbols))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
+        assertFalse(settings.appearance.value.themedIcons)
+        val state = viewModel.uiState.value
+        assertEquals(
+            IconSourcePreset.System,
+            selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons),
+        )
+    }
+
+    @Test
+    fun selectingAnInstalledPackLeavesThemedIconsAlone() = runTest {
+        settings.setThemedIcons(true)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(SettingsEvent.IconPackSelected("org.example.basic"))
+            advanceUntilIdle()
+            cancelAndIgnoreRemainingEvents()
+        }
+
+        val state = viewModel.uiState.value
+        assertEquals(listOf("org.example.basic"), state.selectedIconPacks)
+        assertTrue(state.appearance.themedIcons)
+        assertNull(selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons))
+    }
+}

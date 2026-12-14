@@ -6,6 +6,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -126,6 +127,8 @@ class SettingsViewModel @Inject internal constructor(
 
             is SettingsEvent.ThemedIconsChanged -> save { setThemedIcons(event.on) }
 
+            is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
+
             is SettingsEvent.IconPackSelected -> viewModelScope.launch { iconPackSettings.select(event.packageName) }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
@@ -199,6 +202,26 @@ class SettingsViewModel @Inject internal constructor(
 
     private fun save(change: suspend SettingsRepository.() -> Unit) {
         viewModelScope.launch { settings.change() }
+    }
+
+    /**
+     * Preset writes go through the existing pack-order and themed-icons setters (no combined store API).
+     * Material Symbols has no global-default loader path yet, so it maps to the System writes only.
+     */
+    private suspend fun applyIconSourcePreset(preset: IconSourcePreset) {
+        when (preset) {
+            IconSourcePreset.System,
+            IconSourcePreset.MaterialSymbols,
+            -> {
+                iconPackSettings.select(null)
+                settings.setThemedIcons(false)
+            }
+
+            IconSourcePreset.MaterialYou -> {
+                iconPackSettings.select(null)
+                settings.setThemedIcons(true)
+            }
+        }
     }
 }
 

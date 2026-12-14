@@ -33,10 +33,14 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
+import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
+import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
 @Composable
@@ -46,7 +50,8 @@ internal fun IconPackPickerPage(
     modifier: Modifier = Modifier,
     onLoadPreview: (suspend (String) -> Drawable?)? = null,
 ) {
-    val selected = state.selectedIconPacks.firstOrNull()
+    val selectedPack = state.selectedIconPacks.firstOrNull()
+    val selectedPreset = selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons)
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         item(key = "icon-pack-description") {
             SectionHeader(
@@ -56,14 +61,17 @@ internal fun IconPackPickerPage(
         }
         item(key = "icon-pack-options") {
             SegmentedCardGroup {
-                item {
+                // Material Symbols has no global-default loader support yet (per-app choices only), so it is not
+                // offered as a global preset until that exists; offering it would write System defaults under a
+                // Symbols label and could never show as selected.
+                items(IconSourcePreset.catalog.filter { it != IconSourcePreset.MaterialSymbols }) { preset ->
                     IconPackOptionRow(
-                        label = stringResource(R.string.settings_icon_pack_system),
-                        summary = stringResource(R.string.settings_icon_pack_system_summary),
+                        label = stringResource(preset.labelRes),
+                        summary = stringResource(preset.pickerSummaryRes()),
                         iconPackPackage = null,
-                        selected = selected == null,
+                        selected = selectedPreset == preset,
                         enabled = !state.isLoading,
-                        onClick = { onEvent(SettingsEvent.IconPackSelected(null)) },
+                        onClick = { onEvent(SettingsEvent.IconSourcePresetSelected(preset)) },
                     )
                 }
                 items(state.installedIconPacks) { pack ->
@@ -71,7 +79,7 @@ internal fun IconPackPickerPage(
                         label = pack.label,
                         summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
                         iconPackPackage = pack.packageName,
-                        selected = selected == pack.packageName,
+                        selected = selectedPack == pack.packageName,
                         enabled = !state.isLoading,
                         onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
                         onLoadPreview = onLoadPreview,
@@ -146,6 +154,23 @@ private fun IconPackPickerPagePreview() {
                 installedIconPacks = listOf(
                     InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                     InstalledIconPackOption("example.themed", "Sample themed icons", themed = true),
+                ),
+            ),
+            onEvent = {},
+        )
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun IconPackPickerPageMaterialYouPreview() {
+    DastLauncherTheme {
+        IconPackPickerPage(
+            state = SettingsUiState(
+                isLoading = false,
+                appearance = AppearanceSettings(themedIcons = true),
+                installedIconPacks = listOf(
+                    InstalledIconPackOption("example.pack", "Sample icons", themed = false),
                 ),
             ),
             onEvent = {},

@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 
 /**
  * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
@@ -157,8 +158,10 @@ private fun AppearanceTextIconsGroup(
         }
         item {
             val selected = selectedIconPacks.firstOrNull()
+            val preset = selectedIconSourcePreset(selectedIconPacks, appearance.themedIcons)
             val value = installedIconPacks.firstOrNull { it.packageName == selected }?.label
                 ?: selected
+                ?: preset?.let { stringResource(it.labelRes) }
                 ?: stringResource(R.string.settings_icon_pack_system)
             SettingsNavigationRow(
                 title = stringResource(R.string.settings_icon_packs_title),

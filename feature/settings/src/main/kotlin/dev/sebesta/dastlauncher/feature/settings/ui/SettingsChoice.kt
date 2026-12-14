@@ -7,4 +7,9 @@ import androidx.compose.ui.graphics.Color
  *
  * @param swatch a colour drawn beside the name, for a choice that is a colour.
  */
-internal class SettingsChoice<out T>(val value: T, val label: String, val swatch: Color? = null)
+internal class SettingsChoice<out T>(
+    val value: T,
+    val label: String,
+    val swatch: Color? = null,
+    val summary: String? = null,
+)

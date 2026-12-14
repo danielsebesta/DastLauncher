@@ -62,7 +62,16 @@ internal fun <T> SettingsChoiceDialog(
                     ) {
                         RadioButton(selected = isSelected, onClick = null)
                         choice.swatch?.let { Swatch(it) }
-                        Text(text = choice.label, style = MaterialTheme.typography.bodyLarge)
+                        Column {
+                            Text(text = choice.label, style = MaterialTheme.typography.bodyLarge)
+                            choice.summary?.let { summary ->
+                                Text(
+                                    text = summary,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
                     }
                 }
             }

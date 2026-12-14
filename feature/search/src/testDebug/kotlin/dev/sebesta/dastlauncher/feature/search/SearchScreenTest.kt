@@ -112,6 +112,13 @@ internal class SearchScreenTest {
     }
 
     @Test
+    fun noWebChipsLeavesTheActionRowHidden() {
+        show(SearchPreviewData.noResults.copy(chips = emptyList()))
+
+        composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
+    }
+
+    @Test
     fun thePermissionCardOffersAllowAndTurnOff() {
         show(SearchPreviewData.permissionBanner)
         composeRule.onNodeWithText("Allow").assertIsDisplayed().performClick()

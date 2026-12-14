@@ -70,6 +70,8 @@
   <string name="settings_sort_by_usage_title">Sort each letter by usage</string>
   <string name="settings_sort_by_usage_summary">Inside every letter, the most-used apps first. Off keeps alphabetical order</string>
   <string name="settings_web_engine_title">Web search engine</string>
+  <string name="settings_web_engine_none">None</string>
+  <string name="settings_web_engine_none_summary">Turn off web search</string>
   <string name="settings_web_engine_system">System web search</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">App info</string>

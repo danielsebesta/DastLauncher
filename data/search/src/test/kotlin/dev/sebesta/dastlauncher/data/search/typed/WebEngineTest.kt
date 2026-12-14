@@ -30,15 +30,16 @@ class WebEngineTest {
                 "Bing",
                 "Seznam",
                 "System web search",
+                "None",
             ),
             WebEngine.Defaults.map { it.name },
         )
-        assertTrue(WebEngine.Defaults.dropLast(1).all { WebEngine.isValidAddress(it.address!!) })
+        assertTrue(WebEngine.Defaults.filter { it.address != null }.all { WebEngine.isValidAddress(it.address!!) })
     }
 
     @Test
     fun `every engine puts the text into its own address`() {
-        val urls = WebEngine.Defaults.dropLast(1).associate { it.id to it.urlFor("a b") }
+        val urls = WebEngine.Defaults.filter { it.address != null }.associate { it.id to it.urlFor("a b") }
         assertEquals(
             mapOf(
                 "duckduckgo" to "https://duckduckgo.com/?q=a%20b",
@@ -63,7 +64,7 @@ class WebEngineTest {
 
     @Test
     fun `the system web search takes the text itself`() {
-        assertNull(WebEngine.Defaults.last().urlFor("kočka"))
+        assertNull(WebEngine.byId("system")!!.urlFor("kočka"))
     }
 
     @Test

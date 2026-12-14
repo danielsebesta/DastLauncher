@@ -40,6 +40,13 @@ class DataStoreWebEngineRepositoryTest {
     }
 
     @Test
+    fun `none is stored and read back`() = runTest(UnconfinedTestDispatcher()) {
+        val repository = DataStoreWebEngineRepository(store())
+        repository.select(WebEngine.None.id)
+        assertEquals(WebEngine.None, repository.engine.first())
+    }
+
+    @Test
     fun `an unknown id is ignored`() = runTest(UnconfinedTestDispatcher()) {
         val repository = DataStoreWebEngineRepository(store())
         repository.select("ecosia")

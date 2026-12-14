@@ -24,6 +24,9 @@ data class WebEngine(val id: String, val name: String, val address: String?) {
         /** Rule 59: the engine used until the user picks another. */
         val Default: WebEngine get() = Defaults.first()
 
+        /** No web engine is selected. Local typed-value actions are unaffected. */
+        val None = WebEngine("none", "None", null)
+
         fun byId(id: String?): WebEngine? = Defaults.firstOrNull { it.id == id }
 
         val Defaults = listOf(
@@ -35,6 +38,7 @@ data class WebEngine(val id: String, val name: String, val address: String?) {
             WebEngine("bing", "Bing", "https://www.bing.com/search?q=$PLACEHOLDER"),
             WebEngine("seznam", "Seznam", "https://search.seznam.cz/?q=$PLACEHOLDER"),
             WebEngine("system", "System web search", null),
+            None,
         )
     }
 }

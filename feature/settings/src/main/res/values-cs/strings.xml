@@ -70,6 +70,8 @@
   <string name="settings_sort_by_usage_title">Řadit každé písmeno podle použití</string>
   <string name="settings_sort_by_usage_summary">V rámci každého písmene nejdřív nejčastěji používané aplikace. Vypnuto zachová abecední pořadí</string>
   <string name="settings_web_engine_title">Webový vyhledávač</string>
+  <string name="settings_web_engine_none">Žádný</string>
+  <string name="settings_web_engine_none_summary">Vypnout hledání na webu</string>
   <string name="settings_web_engine_system">Systémové hledání na webu</string>
   <string name="settings_about_version">Verze</string>
   <string name="settings_about_app_info">Informace o aplikaci</string>

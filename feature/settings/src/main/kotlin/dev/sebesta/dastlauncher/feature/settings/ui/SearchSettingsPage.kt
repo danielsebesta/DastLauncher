@@ -41,7 +41,17 @@ internal fun SearchSettingsPage(
     if (choosingEngine) {
         SettingsChoiceDialog(
             title = stringResource(R.string.settings_web_engine_title),
-            choices = WebEngine.Defaults.map { SettingsChoice(it, it.displayName()) },
+            choices = (listOf(WebEngine.None) + WebEngine.Defaults.filterNot { it == WebEngine.None }).map {
+                SettingsChoice(
+                    value = it,
+                    label = it.displayName(),
+                    summary = if (it == WebEngine.None) {
+                        stringResource(R.string.settings_web_engine_none_summary)
+                    } else {
+                        null
+                    },
+                )
+            },
             selected = engine,
             onSelect = {
                 choosingEngine = false
@@ -55,7 +65,11 @@ internal fun SearchSettingsPage(
 /** Engines are brand names and read the same in every language, except the system's own action. */
 @Composable
 private fun WebEngine.displayName(): String =
-    if (address == null) stringResource(R.string.settings_web_engine_system) else name
+    when {
+        this == WebEngine.None -> stringResource(R.string.settings_web_engine_none)
+        address == null -> stringResource(R.string.settings_web_engine_system)
+        else -> name
+    }
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

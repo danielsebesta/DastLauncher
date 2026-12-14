@@ -32,6 +32,12 @@ class WebSearchProviderTest {
     }
 
     @Test
+    fun `none disables web chips`() = runTest {
+        chosen.value = listOf(WebEngine.None)
+        assertEquals(emptyList<WebResult>(), results("cats"))
+    }
+
+    @Test
     fun `blank text gives no chip`() = runTest {
         assertEquals(emptyList<WebResult>(), results("   "))
     }

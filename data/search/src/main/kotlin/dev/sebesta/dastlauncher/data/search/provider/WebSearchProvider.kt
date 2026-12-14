@@ -20,6 +20,6 @@ internal class WebSearchProvider(private val engines: StateFlow<List<WebEngine>>
     override fun search(query: SearchQuery): Flow<List<SearchResult>> {
         val text = query.text.trim()
         if (text.isEmpty()) return flowOf(emptyList())
-        return flowOf(engines.value.map { WebResult(it, it.urlFor(text)) })
+        return flowOf(engines.value.filterNot { it == WebEngine.None }.map { WebResult(it, it.urlFor(text)) })
     }
 }

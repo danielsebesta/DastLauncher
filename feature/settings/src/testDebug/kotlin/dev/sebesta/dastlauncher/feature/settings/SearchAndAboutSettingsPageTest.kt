@@ -23,6 +23,18 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
+    fun noneIsListedFirstWithItsSummaryAndCanBeSelected() {
+        show(SettingsPreviewData.search)
+
+        composeRule.onNodeWithText("Web search engine").performClick()
+        composeRule.onNodeWithText("None").assertIsDisplayed()
+        composeRule.onNodeWithText("Turn off web search").assertIsDisplayed()
+        composeRule.onNodeWithText("None").performClick()
+
+        assertEquals(SettingsEvent.WebEngineSelected("none"), events.single())
+    }
+
+    @Test
     fun theAboutPageShowsTheVersionAndOpensItsLinks() {
         show(SettingsPreviewData.about)
 

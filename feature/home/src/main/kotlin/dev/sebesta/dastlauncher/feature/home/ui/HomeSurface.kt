@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,6 +41,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -83,13 +85,22 @@ internal fun HomeSurface(
         !scene.state.sheetOpen &&
         scene.state.pausedPrompt == null
     val searchFromColumn = !column.listState.canScrollForward
-    val arbiterConfig = remember(viewConfiguration, swipeArm, thumbSide, atRest, searchFromColumn) {
+    val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
+    val arbiterConfig = remember(
+        viewConfiguration,
+        swipeArm,
+        thumbSide,
+        atRest,
+        searchFromColumn,
+        emptySpaceDoubleTapEnabled,
+    ) {
         ArbiterConfig(
             viewConfiguration.touchSlop,
             swipeArm,
             thumbSide,
             atRest = atRest,
             searchFromColumn = searchFromColumn,
+            emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
         )
     }
     val environment = rowEnvironment(scene, onEvent)
@@ -103,6 +114,7 @@ internal fun HomeSurface(
                 classify = gestures::classify,
                 onEffect = gestures::handle,
                 onTouchEnd = { onEvent(HomeEvent.TouchEnded) },
+                onPointerTime = { gestures.eventTimeMs = it },
             ),
     ) {
         ListScrimLayer(scene.scrim)
@@ -158,11 +170,13 @@ private fun ColumnPane(
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,
         environment = environment,
-        contentPadding = railPadding(
-            thumbSide = state.preferences.thumbSide,
-            stripWidth = state.preferences.railWidthDp.dp,
+        contentPadding = PaddingValues(
             top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
             bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
+        ),
+        horizontalPadding = railPadding(
+            thumbSide = state.preferences.thumbSide,
+            stripWidth = state.preferences.railWidthDp.dp,
         ),
         userScrollEnabled = !column.masked,
         modifier = Modifier
@@ -179,7 +193,9 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
     val notifications = stringResource(R.string.home_action_notifications)
     val addWidget = stringResource(R.string.home_action_add_widget)
     val openSettings = stringResource(R.string.home_settings_row)
-    return listOf(
+    val lockScreen = stringResource(R.string.home_action_lock_screen)
+    val lockBound = GestureAction.LockScreen in scene.state.gestures.actions()
+    return listOfNotNull(
         CustomAccessibilityAction(openAppList) {
             scene.column.jumpTo(entry = 1.coerceAtMost(scene.entries.lastIndex))
             true
@@ -196,6 +212,14 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
         CustomAccessibilityAction(addWidget) {
             onEvent(HomeEvent.AddWidgetRequested)
             true
+        },
+        if (lockBound) {
+            CustomAccessibilityAction(lockScreen) {
+                onEvent(HomeEvent.LockScreenRequested)
+                true
+            }
+        } else {
+            null
         },
         CustomAccessibilityAction(openSettings) {
             onEvent(HomeEvent.OpenSettingsRequested)

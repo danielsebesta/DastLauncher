@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -13,7 +12,6 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
-import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
@@ -46,6 +44,8 @@ import dev.sebesta.dastlauncher.feature.home.data.homeSections
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
+import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
+import dev.sebesta.dastlauncher.feature.home.gesture.findBoundApp
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
@@ -137,7 +137,7 @@ class HomeViewModel @Inject internal constructor(
     private val homePress = HomePressDecider(clock = { System.nanoTime() / NANOS_PER_MS })
 
     /** The stored bindings home runs; the defaults rule until the first read lands. */
-    private var currentGestures = GestureBindings.Defaults
+    private val currentGestures = MutableStateFlow(GestureBindings.Defaults)
     private var inForeground = false
     private var columnAtRest = true
     private var appListOpen = false
@@ -147,7 +147,7 @@ class HomeViewModel @Inject internal constructor(
 
     init {
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
-        viewModelScope.launch { settings.gestures.collect { currentGestures = it } }
+        viewModelScope.launch { settings.gestures.collect { currentGestures.value = it } }
         // The dismissals travel through LocalState so the five-way combine below stays as it is.
         viewModelScope.launch {
             recentlyInstalledHolder.dismissed.collect { dismissed ->
@@ -241,8 +241,8 @@ class HomeViewModel @Inject internal constructor(
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val uiState: StateFlow<HomeUiState> =
-        combine(content, mediaCard) { state, card ->
-            (state as? HomeUiState.Ready)?.copy(mediaCard = card) ?: state
+        combine(content, mediaCard, currentGestures) { state, card, gestures ->
+            (state as? HomeUiState.Ready)?.copy(mediaCard = card, gestures = gestures) ?: state
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -252,6 +252,13 @@ class HomeViewModel @Inject internal constructor(
     fun onEvent(event: HomeEvent) {
         if (onForegroundEvent(event)) return
         if (onLibraryEvent(event)) return
+        val handledByGesture = dispatchHomeBoundGesture(
+            event = event,
+            entries = appIndex.index.value.entries,
+            onLockScreen = { local.update { it.copy(lockRequests = it.lockRequests + 1) } },
+            onLaunch = { launches.launch(it, bounds = null) },
+        )
+        if (handledByGesture) return
         when (event) {
             is HomeEvent.AppLaunchRequested -> {
                 rowPopups.close()
@@ -287,6 +294,11 @@ class HomeViewModel @Inject internal constructor(
 
         HomeEvent.NotificationShadeUnavailable -> {
             local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
+            true
+        }
+
+        HomeEvent.QuickSettingsUnavailable -> {
+            local.update { it.copy(message = HomeMessage.QuickSettingsUnavailable) }
             true
         }
 
@@ -673,7 +685,7 @@ class HomeViewModel @Inject internal constructor(
             !inForeground -> HomePressSituation.ReturningFromElsewhere
             else -> HomePressSituation.HomeAtRestAlreadyInFront
         }
-        when (val decision = homePress.onHomePressed(situation, currentGestures)) {
+        when (val decision = homePress.onHomePressed(situation, currentGestures.value)) {
             HomePressDecision.CloseSettings, HomePressDecision.CloseOverlays -> {
                 rowPopups.close()
                 sheet.cancelOpening()
@@ -763,22 +775,12 @@ private fun runBoundHomeAction(
         GestureAction.LockScreen -> onLockScreen()
 
         is GestureAction.OpenApp -> {
-            val entry = entries.firstOrNull { candidate ->
-                candidate.id.packageName == action.packageName &&
-                    candidate.id.activityName == action.activityName &&
-                    candidate.profileKind.toBoundProfile() == action.profile
-            }
+            val entry = findBoundApp(entries, action)
             if (entry != null) launch(entry.id)
         }
 
         else -> Unit
     }
-}
-
-private fun ProfileKind.toBoundProfile(): BoundAppProfile = when (this) {
-    ProfileKind.Personal -> BoundAppProfile.Personal
-    ProfileKind.Work, ProfileKind.Clone -> BoundAppProfile.Work
-    ProfileKind.Private -> BoundAppProfile.Work
 }
 
 private const val NANOS_PER_MS = 1_000_000L

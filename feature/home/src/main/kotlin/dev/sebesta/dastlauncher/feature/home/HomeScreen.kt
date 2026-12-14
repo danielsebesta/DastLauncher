@@ -94,6 +94,7 @@ private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismis
     val text = when (message) {
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
         HomeMessage.NotificationShadeUnavailable -> stringResource(R.string.home_notification_shade_unavailable)
+        HomeMessage.QuickSettingsUnavailable -> stringResource(R.string.home_quick_settings_unavailable)
         HomeMessage.ScreenLockUnavailable -> stringResource(R.string.home_screen_lock_unavailable)
         HomeMessage.CameraUnavailable -> stringResource(R.string.home_camera_unavailable)
         null -> null

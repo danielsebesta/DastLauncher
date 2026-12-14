@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.view.ViewConfiguration
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.material3.MaterialTheme
@@ -11,9 +12,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
@@ -23,7 +26,9 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.gesture.toHomeEvent
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
+import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
@@ -39,6 +44,7 @@ internal class HomeGestures(
     private val haptics: RailHaptics,
     private val column: HomeColumnState,
     val drag: FavouriteDragState = FavouriteDragState(),
+    private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
 ) {
     /** Shared with the widget host: where the widget is, and who to tell about its long-press. */
     val widgetSlot = WidgetSlotState()
@@ -51,6 +57,40 @@ internal class HomeGestures(
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
+    var swipeUpAction: GestureAction = GestureAction.OpenSearch
+    var eventTimeMs: Long? = null
+
+    private val emptySpaceDoubleTap = EmptySpaceDoubleTapTracker()
+    private val railDoubleTap = RailDoubleTapHost(
+        controller = controller,
+        column = column,
+        onHighlight = ::updateHighlight,
+        onEvent = { onEvent },
+    )
+
+    var doubleTapAction: GestureAction
+        get() = emptySpaceDoubleTap.action
+        set(value) {
+            emptySpaceDoubleTap.action = value
+        }
+
+    var doubleTapSlop: Float
+        get() = emptySpaceDoubleTap.slop
+        set(value) {
+            emptySpaceDoubleTap.slop = value
+        }
+
+    var doubleTapTimeoutMs: Long
+        get() = emptySpaceDoubleTap.timeoutMs
+        set(value) {
+            emptySpaceDoubleTap.timeoutMs = value
+        }
+
+    var railDoubleTapConfig: RailDoubleTapConfig
+        get() = railDoubleTap.config
+        set(value) {
+            railDoubleTap.config = value
+        }
 
     /** The favourites block's row keys in order, refreshed on every composition; a drag arms against it. */
     var favouriteKeys: List<String> = emptyList()
@@ -81,7 +121,7 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inWidget = widgetSlot.bounds?.contains(position) == true
         touchedRow = if (inRail || inWidget) null else bounds.rowAt(position.x, position.y)
-        return when {
+        val target = when {
             actionButtonBounds.contains(position) -> TouchTarget.ActionButton
 
             inRail -> TouchTarget.Rail
@@ -92,6 +132,8 @@ internal class HomeGestures(
                 TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
             } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
         }
+        if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
+        return target
     }
 
     fun handle(effect: ArbiterEffect) {
@@ -100,11 +142,39 @@ internal class HomeGestures(
 
     // A swipe that starts under the status bar or in the system gesture area belongs to the system (gestures rule 7).
     private fun handleEmptySpace(effect: ArbiterEffect): Boolean {
+        if (effect !is ArbiterEffect.EmptySpaceTapped) emptySpaceDoubleTap.clear()
         when (effect) {
-            ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
+            ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
+                haptics.tick(TickStrength.Boundary)
+                // Gestures r17–20: empty-space long-press opens the home menu; the picker stays a menu row.
+                onEvent(HomeEvent.HomeMenuRequested)
+            }
+
+            is ArbiterEffect.EmptySpaceTapped ->
+                emptySpaceDoubleTap
+                    .onTap(effect.x, effect.y, eventTimeMs ?: clock(), touchStartedInSystemRegion)
+                    ?.let(onEvent)
+
+            ArbiterEffect.WidgetLongPressed -> {
+                haptics.tick(TickStrength.Boundary)
+                widgetSlot.onLongPress?.invoke()
+            }
+
+            else -> return handleEmptySpaceSwipe(effect)
+        }
+        return true
+    }
+
+    private fun handleEmptySpaceSwipe(effect: ArbiterEffect): Boolean {
+        when (effect) {
+            ArbiterEffect.EmptySpaceSwipeUpArmed -> if (!touchStartedInSystemRegion &&
+                swipeUpAction != GestureAction.Nothing
+            ) {
+                haptics.tick(TickStrength.Boundary)
+            }
 
             ArbiterEffect.EmptySpaceSwipeUpCommitted ->
-                if (!touchStartedInSystemRegion) onEvent(HomeEvent.OpenSearchRequested)
+                if (!touchStartedInSystemRegion) swipeUpAction.toHomeEvent()?.let(onEvent)
 
             ArbiterEffect.EmptySpaceSwipeDownArmed ->
                 if (!touchStartedInSystemRegion) haptics.tick(TickStrength.Boundary)
@@ -112,41 +182,14 @@ internal class HomeGestures(
             ArbiterEffect.EmptySpaceSwipeDownCommitted ->
                 if (!touchStartedInSystemRegion) onEvent(HomeEvent.NotificationShadeRequested)
 
-            ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
-                haptics.tick(TickStrength.Boundary)
-                // Gestures r17–20: empty-space long-press opens the home menu; the picker stays a menu row.
-                onEvent(HomeEvent.HomeMenuRequested)
-            }
-
-            ArbiterEffect.WidgetLongPressed -> {
-                haptics.tick(TickStrength.Boundary)
-                widgetSlot.onLongPress?.invoke()
-            }
-
             else -> return false
         }
         return true
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
-        when (effect) {
-            is ArbiterEffect.RailDown -> {
-                column.onRailTouched()
-                controller.onDown(effect.x, effect.y)
-            }
-
-            is ArbiterEffect.RailMove -> {
-                controller.onMove(effect.x, effect.y)
-                if (controller.choosing.value) updateHighlight(effect.y)
-            }
-
-            ArbiterEffect.RailUp -> controller.onUp()
-
-            ArbiterEffect.RailCancel -> controller.onCancel()
-
-            else -> return false
-        }
-        return true
+        if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
+        return railDoubleTap.handle(effect, eventTimeMs ?: clock())
     }
 
     private fun handleRow(effect: ArbiterEffect) {
@@ -295,6 +338,9 @@ internal fun rememberHomeGestures(
         (state.favourites + state.sections.flatMap { it.entries } + state.privateSpace?.entries.orEmpty())
             .associateBy { rowId(it.id) }
     }
+    val viewConfiguration = LocalViewConfiguration.current
+    val context = LocalContext.current
+    val doubleTapSlop = remember(context) { ViewConfiguration.get(context).scaledDoubleTapSlop.toFloat() }
     gestures.controller.layout = metrics.layout
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
@@ -304,8 +350,19 @@ internal fun rememberHomeGestures(
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
     gestures.favouriteKeys = state.favouriteItems.map(::favouriteRowKey)
-    gestures.dragThreshold = LocalViewConfiguration.current.touchSlop
+    gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
+    gestures.swipeUpAction = state.gestures.swipeUp
+    gestures.doubleTapAction = state.gestures.doubleTap
+    gestures.doubleTapSlop = doubleTapSlop
+    gestures.doubleTapTimeoutMs = viewConfiguration.doubleTapTimeoutMillis
+    gestures.railDoubleTapConfig = RailDoubleTapConfig(
+        enabled = state.gestures.doubleTap == GestureAction.LockScreen,
+        touchSlop = viewConfiguration.touchSlop,
+        doubleTapSlop = doubleTapSlop,
+        doubleTapTimeoutMs = viewConfiguration.doubleTapTimeoutMillis,
+        longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
+    )
     gestures.onEvent = onEvent
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset
@@ -329,3 +386,5 @@ private fun rememberRailConfig(layout: RailLayout, entries: List<RailEntry>, pre
         }
     }
 }
+
+private const val NANOS_PER_MS = 1_000_000L

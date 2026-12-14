@@ -1,0 +1,198 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import android.content.Context
+import androidx.activity.ComponentActivity
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
+import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeMessage
+import dev.sebesta.dastlauncher.feature.home.HomeScreen
+import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w360dp-h720dp-xxhdpi")
+class HomeGesturesUiTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private val events = mutableListOf<HomeEvent>()
+    private val context: Context = ApplicationProvider.getApplicationContext()
+
+    private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
+
+    private fun ready(gestures: GestureBindings = GestureBindings.Defaults) = HomeUiState.Ready(
+        favouriteItems = PreviewData.favouriteItems,
+        sections = PreviewData.sections,
+        preferences = HomePreferences(),
+        gestures = gestures,
+    )
+
+    private fun record(event: HomeEvent) {
+        val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
+            event is HomeEvent.AppListOpenChanged
+        if (!settleSignal) events += event
+    }
+
+    private fun show(state: HomeUiState) {
+        compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = ::record) } }
+    }
+
+    private fun rail() = compose.onNodeWithContentDescription(string(R.string.home_rail_name))
+
+    private fun railProgress() = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].current
+
+    private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
+
+    private fun noListShows() = compose
+        .onAllNodesWithContentDescription(string(R.string.home_section_heading, "A"))
+        .fetchSemanticsNodes().isEmpty() &&
+        compose.onAllNodesWithText("Alarm").fetchSemanticsNodes().isEmpty()
+
+    private fun swipeEmptySpace(dyPx: Float) {
+        compose.onRoot().performTouchInput {
+            down(Offset(300f, 300f))
+            moveBy(Offset(0f, dyPx / 2))
+            moveBy(Offset(0f, dyPx / 2))
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    private fun doubleTapRail() {
+        val strip = rail().fetchSemanticsNode().boundsInRoot
+        val tapPoint = Offset(strip.center.x, strip.top + strip.height * 0.4f)
+        compose.onRoot().performTouchInput {
+            down(tapPoint)
+            advanceEventTime(40L)
+            up()
+            advanceEventTime(80L)
+            down(tapPoint)
+            advanceEventTime(40L)
+            up()
+        }
+        compose.waitForIdle()
+    }
+
+    @Test
+    fun swipingUpWhenBoundToNothingDoesNothing() {
+        show(ready(gestures = GestureBindings.Defaults.with(ConfigurableGesture.SwipeUp, GestureAction.Nothing)))
+
+        swipeEmptySpace(dyPx = -400f)
+
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun swipingUpWhenBoundToLockScreenRequestsLock() {
+        show(ready(gestures = GestureBindings.Defaults.with(ConfigurableGesture.SwipeUp, GestureAction.LockScreen)))
+
+        swipeEmptySpace(dyPx = -400f)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.LockScreenRequested), events)
+    }
+
+    @Test
+    fun doubleTappingTheRailLocksWhenOptedInAndKeepsHomeAtRest() {
+        show(ready(gestures = GestureBindings.Defaults.with(ConfigurableGesture.DoubleTap, GestureAction.LockScreen)))
+
+        doubleTapRail()
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.LockScreenRequested), events)
+        assertTrue(noListShows())
+        assertEquals(TOP_LINE, rowTop("Phone"), 1f)
+    }
+
+    @Test
+    fun singleTapOnTheRailStillOpensTheListWhenRailDoubleTapIsOptedIn() {
+        show(ready(gestures = GestureBindings.Defaults.with(ConfigurableGesture.DoubleTap, GestureAction.LockScreen)))
+        val strip = rail().fetchSemanticsNode().boundsInRoot
+        val tapPoint = Offset(strip.center.x, strip.top + strip.height * 0.4f)
+
+        compose.onRoot().performTouchInput {
+            down(tapPoint)
+            advanceEventTime(40L)
+            up()
+        }
+        compose.waitForIdle()
+
+        assertTrue(events.isEmpty())
+        assertTrue(railProgress() > 0f)
+    }
+
+    @Test
+    fun doubleTappingTheRailDoesNotLockWhenNotOptedIn() {
+        show(ready(gestures = GestureBindings.Defaults))
+
+        doubleTapRail()
+
+        assertTrue(events.none { it == HomeEvent.LockScreenRequested })
+    }
+
+    @Test
+    fun lockScreenUnavailableShowsTheFallbackSnackbarAndAccessibilityActionStaysReachable() {
+        show(
+            ready(gestures = GestureBindings.Defaults.with(ConfigurableGesture.DoubleTap, GestureAction.LockScreen))
+                .copy(message = HomeMessage.ScreenLockUnavailable),
+        )
+
+        compose.onNodeWithText(string(R.string.home_screen_lock_unavailable)).assertIsDisplayed()
+        val action = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
+            .fetchSemanticsNodes()
+            .flatMap { it.config[SemanticsActions.CustomActions] }
+            .first { it.label == string(R.string.home_action_lock_screen) }
+        compose.runOnUiThread { action.action() }
+
+        assertTrue(HomeEvent.LockScreenRequested in events)
+    }
+
+    @Test
+    fun longPressingAnAppInTheListRequestsItsAppSheet() {
+        show(
+            ready().copy(
+                favouriteItems = emptyList(),
+                sections = listOf(AppSection("A", PreviewData.sections.first().entries)),
+            ),
+        )
+        rail().performSemanticsAction(SemanticsActions.SetProgress) { it(1f) }
+        compose.waitForIdle()
+        events.clear()
+
+        compose.onNodeWithText("Alarm").performTouchInput { longClick() }
+        compose.waitForIdle()
+
+        val alarm = PreviewData.sections.first().entries.first { it.label == "Alarm" }
+        assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(alarm)), events)
+    }
+
+    private companion object {
+        const val TOP_LINE = 720f
+    }
+}

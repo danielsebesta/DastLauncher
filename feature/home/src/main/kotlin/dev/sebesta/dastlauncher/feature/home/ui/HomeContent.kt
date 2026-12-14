@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
@@ -149,6 +150,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                     showWidgetsRow = true,
                     onEvent = forwardEvent,
                     onDismiss = { forwardEvent(HomeEvent.HomeMenuDismissed) },
+                    showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
                 )
             }
         }

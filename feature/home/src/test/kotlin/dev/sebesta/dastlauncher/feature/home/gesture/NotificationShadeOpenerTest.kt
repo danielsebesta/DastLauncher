@@ -16,10 +16,13 @@ class NotificationShadeOpenerTest {
     @Test
     fun aSuccessfulCallOpensTheShade() {
         var called = false
-        val opener = AndroidNotificationShadeOpener(context) {
-            called = true
-            true
-        }
+        val opener = AndroidNotificationShadeOpener(
+            context,
+            call = {
+                called = true
+                true
+            },
+        )
 
         assertTrue(opener.open())
         assertTrue(called)
@@ -27,15 +30,35 @@ class NotificationShadeOpenerTest {
 
     @Test
     fun aCallThatRefusesReportsFailure() {
-        val opener = AndroidNotificationShadeOpener(context) { false }
+        val opener = AndroidNotificationShadeOpener(context, call = { false })
 
         assertFalse(opener.open())
     }
 
     @Test
     fun aCallThatThrowsReportsFailureInsteadOfThrowing() {
-        val opener = AndroidNotificationShadeOpener(context) { throw NoSuchMethodException("expandNotificationsPanel") }
+        val opener = AndroidNotificationShadeOpener(
+            context,
+            call = { throw NoSuchMethodException("expandNotificationsPanel") },
+        )
 
         assertFalse(opener.open())
+    }
+
+    @Test
+    fun quickSettingsOpensOrReportsFailure() {
+        var called = false
+        val ok = AndroidNotificationShadeOpener(context, quickSettingsCall = {
+            called = true
+            true
+        })
+        val failing = AndroidNotificationShadeOpener(
+            context,
+            quickSettingsCall = { throw NoSuchMethodException("expandSettingsPanel") },
+        )
+
+        assertTrue(ok.openQuickSettings())
+        assertTrue(called)
+        assertFalse(failing.openQuickSettings())
     }
 }

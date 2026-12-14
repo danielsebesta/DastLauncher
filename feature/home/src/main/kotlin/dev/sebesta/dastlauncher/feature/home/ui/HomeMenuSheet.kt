@@ -10,6 +10,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Apps
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Widgets
@@ -46,6 +47,7 @@ internal fun HomeMenuSheet(
     showWidgetsRow: Boolean,
     onEvent: (HomeEvent) -> Unit,
     onDismiss: () -> Unit,
+    showLockScreenRow: Boolean = false,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -60,6 +62,7 @@ internal fun HomeMenuSheet(
             showWidgetsRow = showWidgetsRow,
             onEvent = onEvent,
             onDismiss = onDismiss,
+            showLockScreenRow = showLockScreenRow,
         )
     }
 }
@@ -72,6 +75,7 @@ internal fun HomeMenuContent(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     wallpaperAvailable: Boolean = wallpaperChooserAvailable(),
+    showLockScreenRow: Boolean = false,
 ) {
     fun choose(event: HomeEvent) {
         onDismiss()
@@ -92,6 +96,7 @@ internal fun HomeMenuContent(
             homeMenuRows(
                 showWidgetsRow = showWidgetsRow,
                 wallpaperAvailable = wallpaperAvailable,
+                showLockScreenRow = showLockScreenRow,
                 onChoose = ::choose,
             )
         }
@@ -101,6 +106,7 @@ internal fun HomeMenuContent(
 private fun SegmentedCardGroupScope.homeMenuRows(
     showWidgetsRow: Boolean,
     wallpaperAvailable: Boolean,
+    showLockScreenRow: Boolean,
     onChoose: (HomeEvent) -> Unit,
 ) {
     homeMenuPrimaryRows(onChoose)
@@ -121,6 +127,9 @@ private fun SegmentedCardGroupScope.homeMenuRows(
         menuRow(R.string.home_menu_wallpaper, Icons.Outlined.Image) { onChoose(HomeEvent.WallpaperRequested) }
     }
     menuRow(R.string.home_settings_row, Icons.Outlined.Settings) { onChoose(HomeEvent.OpenSettingsRequested) }
+    if (showLockScreenRow) {
+        menuRow(R.string.home_action_lock_screen, Icons.Outlined.Lock) { onChoose(HomeEvent.LockScreenRequested) }
+    }
 }
 
 private fun SegmentedCardGroupScope.homeMenuPrimaryRows(onChoose: (HomeEvent) -> Unit) {

@@ -35,11 +35,13 @@ internal fun Modifier.homeTouchArbiter(
     classify: (Offset) -> TouchTarget,
     onEffect: (ArbiterEffect) -> Unit,
     onTouchEnd: () -> Unit = {},
+    onPointerTime: (Long) -> Unit = {},
 ): Modifier {
     val currentConfig by rememberUpdatedState(config)
     val currentClassify by rememberUpdatedState(classify)
     val currentOnEffect by rememberUpdatedState(onEffect)
     val currentOnTouchEnd by rememberUpdatedState(onTouchEnd)
+    val currentOnPointerTime by rememberUpdatedState(onPointerTime)
     val holder = remember { ArbiterHolder() }
 
     return pointerInput(longPressMillis) {
@@ -62,6 +64,7 @@ internal fun Modifier.homeTouchArbiter(
                         for (change in event.changes) {
                             when {
                                 change.changedToDownIgnoreConsumed() -> {
+                                    currentOnPointerTime(change.uptimeMillis)
                                     feed(change.toDown(currentClassify(change.position)))
                                     longPress?.cancel()
                                     longPress = launch {
@@ -72,11 +75,15 @@ internal fun Modifier.homeTouchArbiter(
 
                                 change.changedToUpIgnoreConsumed() -> {
                                     longPress?.cancel()
+                                    currentOnPointerTime(change.uptimeMillis)
                                     feed(ArbiterInput.Up(change.id.value))
                                     currentOnTouchEnd()
                                 }
 
-                                change.positionChangedIgnoreConsumed() -> feed(change.toMove())
+                                change.positionChangedIgnoreConsumed() -> {
+                                    currentOnPointerTime(change.uptimeMillis)
+                                    feed(change.toMove())
+                                }
                             }
                         }
                         if (consumedBefore || holder.state.consumesTouches) event.changes.forEach { it.consume() }

@@ -97,3 +97,18 @@ internal val ArbiterState.pointer: Long?
         is ArbiterState.WidgetLongPress -> pointer
         is ArbiterState.Unowned -> pointer
     }
+
+internal fun ArbiterState.Undecided.emptySpaceTapEffects(config: ArbiterConfig): List<ArbiterEffect> {
+    val isEmptySpace = target == TouchTarget.Other || target == TouchTarget.Gap
+    return if (config.emptySpaceDoubleTapEnabled && config.atRest && isEmptySpace) {
+        listOf(ArbiterEffect.EmptySpaceTapped(downX, downY))
+    } else {
+        emptyList()
+    }
+}
+
+internal fun ArbiterState.RowLongPress.upEffects(): List<ArbiterEffect> = when {
+    !favourite -> emptyList()
+    dragging -> listOf(ArbiterEffect.DragCommitted(key, offsetY))
+    else -> listOf(ArbiterEffect.LongPressed(key))
+}

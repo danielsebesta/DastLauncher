@@ -51,4 +51,7 @@ internal sealed interface ArbiterEffect {
 
     /** A long-press on empty space, which asks for the widget picker until the home menu exists. */
     data object EmptySpaceLongPressed : ArbiterEffect
+
+    /** A quick tap on empty space while at rest, fed to empty-space double-tap detection when enabled. */
+    data class EmptySpaceTapped(val x: Float, val y: Float) : ArbiterEffect
 }

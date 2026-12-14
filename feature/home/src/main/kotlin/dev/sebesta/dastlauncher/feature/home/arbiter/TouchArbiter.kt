@@ -11,7 +11,7 @@ internal object TouchArbiter {
     fun reduce(state: ArbiterState, input: ArbiterInput, config: ArbiterConfig): ArbiterTransition = when (input) {
         is ArbiterInput.Down -> down(state, input)
         is ArbiterInput.Move -> if (input.pointer == state.pointer) move(state, input, config) else unchanged(state)
-        is ArbiterInput.Up -> if (input.pointer == state.pointer) up(state) else unchanged(state)
+        is ArbiterInput.Up -> if (input.pointer == state.pointer) up(state, config) else unchanged(state)
         ArbiterInput.LongPressElapsed -> longPress(state, config)
         ArbiterInput.Cancel -> cancel(state)
     }
@@ -130,8 +130,10 @@ internal object TouchArbiter {
         return ArbiterTransition(state.copy(pull = pull, armed = armed), effects)
     }
 
-    private fun up(state: ArbiterState): ArbiterTransition = when (state) {
+    private fun up(state: ArbiterState, config: ArbiterConfig): ArbiterTransition = when (state) {
         ArbiterState.Idle -> unchanged(state)
+
+        is ArbiterState.Undecided -> ArbiterTransition(ArbiterState.Idle, state.emptySpaceTapEffects(config))
 
         is ArbiterState.RailOwned -> ArbiterTransition(ArbiterState.Idle, listOf(ArbiterEffect.RailUp))
 
@@ -144,27 +146,14 @@ internal object TouchArbiter {
             ArbiterTransition(ArbiterState.Idle, listOf(effect))
         }
 
-        is ArbiterState.RowLongPress -> ArbiterTransition(
-            ArbiterState.Idle,
-            when {
-                !state.favourite -> emptyList()
-                state.dragging -> listOf(ArbiterEffect.DragCommitted(state.key, state.offsetY))
-                else -> listOf(ArbiterEffect.LongPressed(state.key))
-            },
-        )
+        is ArbiterState.RowLongPress -> ArbiterTransition(ArbiterState.Idle, state.upEffects())
 
         is ArbiterState.EmptySpaceSwipe -> ArbiterTransition(
             ArbiterState.Idle,
-            if (state.armed) {
-                listOf(
-                    if (state.downward) {
-                        ArbiterEffect.EmptySpaceSwipeDownCommitted
-                    } else {
-                        ArbiterEffect.EmptySpaceSwipeUpCommitted
-                    },
-                )
-            } else {
-                emptyList()
+            when {
+                !state.armed -> emptyList()
+                state.downward -> listOf(ArbiterEffect.EmptySpaceSwipeDownCommitted)
+                else -> listOf(ArbiterEffect.EmptySpaceSwipeUpCommitted)
             },
         )
 

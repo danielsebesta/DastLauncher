@@ -15,15 +15,20 @@ import android.content.Context
  */
 internal class AndroidNotificationShadeOpener(
     context: Context,
-    private val call: () -> Boolean = { expandNotificationsPanel(context.applicationContext) },
+    private val call: () -> Boolean = { invokePanelMethod(context.applicationContext, "expandNotificationsPanel") },
+    private val quickSettingsCall: () -> Boolean = {
+        invokePanelMethod(context.applicationContext, "expandSettingsPanel")
+    },
 ) : NotificationShadeOpener {
     // Every refusal is the spec's failure case, so the result is all the caller needs; nothing is logged.
     override fun open(): Boolean = runCatching(call).getOrDefault(false)
 
+    override fun openQuickSettings(): Boolean = runCatching(quickSettingsCall).getOrDefault(false)
+
     private companion object {
-        fun expandNotificationsPanel(context: Context): Boolean {
+        fun invokePanelMethod(context: Context, methodName: String): Boolean {
             val manager = context.getSystemService(StatusBarManager::class.java) ?: return false
-            manager.javaClass.getMethod("expandNotificationsPanel").invoke(manager)
+            manager.javaClass.getMethod(methodName).invoke(manager)
             return true
         }
     }

@@ -90,6 +90,7 @@ fun HomeRoute(
         openCamera = { buttonTargets.openCamera() },
         openButtonSettings = { buttonTargets.openButtonSettings() },
         openShade = { shadeOpener.open() },
+        openQuickSettings = { shadeOpener.openQuickSettings() },
         requestHomeRole = { requestHomeRole() },
         openWallpaper = {
             val chooser = Intent(Intent.ACTION_SET_WALLPAPER)
@@ -118,6 +119,7 @@ private class HomeHostActions(
     private val openCamera: () -> Boolean,
     private val openButtonSettings: () -> Unit,
     private val openShade: () -> Boolean,
+    private val openQuickSettings: () -> Boolean,
     private val requestHomeRole: () -> Unit,
     private val openWallpaper: () -> Unit,
     private val forward: (HomeEvent) -> Unit,
@@ -128,6 +130,9 @@ private class HomeHostActions(
 
             HomeEvent.NotificationShadeRequested ->
                 if (!openShade()) forward(HomeEvent.NotificationShadeUnavailable)
+
+            HomeEvent.QuickSettingsRequested ->
+                if (!openQuickSettings()) forward(HomeEvent.QuickSettingsUnavailable)
 
             HomeEvent.OpenSettingsRequested -> openSettings()
 

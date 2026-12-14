@@ -91,10 +91,19 @@ internal class HomeColumnState(
         entryItemIndexes.indexOfLast { it <= first }.coerceAtLeast(0)
     }
 
+    /** The column's position before a first rail tap so a double-tap lock can restore it cleanly. */
+    val snapshot: ColumnSnapshot
+        get() = ColumnSnapshot(
+            list = list,
+            lastScrubbedEntry = lastScrubbedEntry,
+            itemIndex = listState.firstVisibleItemIndex,
+            itemOffset = listState.firstVisibleItemScrollOffset,
+        )
+
     /** A finger came down on the rail strip: the list opens before the first selection moves the column. */
     fun onRailTouched() {
         listOpenBeforeTouch = listOpen
-        reduceList(AppListInput.RailTouched)
+        list = AppListMachine.reduce(list, AppListInput.RailTouched)
     }
 
     fun onSelected(entry: Int) = apply(ColumnInput.Selected(entry))
@@ -102,7 +111,7 @@ internal class HomeColumnState(
     fun onReleased() {
         val atTop = scrubbedEntry == 0
         apply(ColumnInput.Released)
-        reduceList(AppListInput.RailReleased(atTop))
+        list = AppListMachine.reduce(list, AppListInput.RailReleased(atTop))
         if (!listOpen) returnToRest()
     }
 
@@ -115,9 +124,22 @@ internal class HomeColumnState(
     fun returnToRest(animated: Boolean = true) {
         val wasOpen = listOpen
         showTicket++
-        reduceList(AppListInput.ReturnedToRest)
+        list = AppListMachine.reduce(list, AppListInput.ReturnedToRest)
         // An open list snaps back under its fading scrim; only favourites that overflow the screen scroll home.
         apply(ColumnInput.ReturnedToRest, animated && !wasOpen)
+    }
+
+    /** Restores the column after a rail double-tap so tapping the rail twice never leaves the list jumped. */
+    fun restoreSnapshot(snapshot: ColumnSnapshot) {
+        showTicket++
+        if (!snapshot.list.open) {
+            returnToRest(animated = false)
+            return
+        }
+        list = snapshot.list
+        lastScrubbedEntry = snapshot.lastScrubbedEntry
+        position = ColumnPosition.Free
+        listState.requestScrollToItem(snapshot.itemIndex, snapshot.itemOffset)
     }
 
     /** A jump with no finger on the rail: the accessibility action, a key or a set-progress request. */
@@ -125,18 +147,14 @@ internal class HomeColumnState(
         if (entry <= 0) {
             returnToRest()
         } else {
-            reduceList(AppListInput.JumpedTo(entry))
+            list = AppListMachine.reduce(list, AppListInput.JumpedTo(entry))
             apply(ColumnInput.OpenedAt(entry))
         }
     }
 
     /** The column reached its start or left it; ignored while a finger is on the rail. */
     fun onAtTopChanged(atTop: Boolean) {
-        if (scrubbedEntry == null) reduceList(AppListInput.ColumnAtTopChanged(atTop))
-    }
-
-    private fun reduceList(input: AppListInput) {
-        list = AppListMachine.reduce(list, input)
+        if (scrubbedEntry == null) list = AppListMachine.reduce(list, AppListInput.ColumnAtTopChanged(atTop))
     }
 
     private fun apply(input: ColumnInput, animated: Boolean = true) {
@@ -179,6 +197,13 @@ internal class HomeColumnState(
 
     private data class ScrollPosition(val item: Int, val offset: Int)
 }
+
+internal data class ColumnSnapshot(
+    val list: AppListState,
+    val lastScrubbedEntry: Int?,
+    val itemIndex: Int,
+    val itemOffset: Int,
+)
 
 @Composable
 internal fun rememberHomeColumnState(

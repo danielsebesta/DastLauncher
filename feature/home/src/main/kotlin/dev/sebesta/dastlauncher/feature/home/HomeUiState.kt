@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
@@ -25,6 +26,8 @@ sealed interface HomeUiState {
         /** Null when there is no private space, or while it is locked and the system hides it. */
         val privateSpace: PrivateSpace? = null,
         val preferences: HomePreferences = HomePreferences(),
+        /** The user's configured gesture bindings (gestures spec section 2.1, parity X4, S1). */
+        val gestures: GestureBindings = GestureBindings.Defaults,
         /** Eligible count and newest preview per app; empty while notification access is off. */
         val notifications: Map<NotificationAppKey, AppNotifications> = emptyMap(),
         /** Whether the system lets DastLauncher read notifications; while false rows show no indicator. */
@@ -73,6 +76,9 @@ sealed interface HomeMessage {
 
     /** The platform refused the notification shade (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeMessage
+
+    /** The platform refused quick settings (gestures spec rule 41). */
+    data object QuickSettingsUnavailable : HomeMessage
 
     /** The lock service is off, so a Lock screen binding cannot run (gestures spec rules 41-42). */
     data object ScreenLockUnavailable : HomeMessage

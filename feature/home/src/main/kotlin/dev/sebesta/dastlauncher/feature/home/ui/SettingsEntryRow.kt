@@ -1,8 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -65,19 +67,30 @@ private const val SETTINGS_ICON_GEAR_SHARE = 0.55f
  * Terminal Settings section after the letter sections and after "#": a plain Settings heading (Niagara-style; not
  * the favourites' no-heading precedent) and one gear-icon row. The rail entry index is favourites + sections.
  */
-internal fun LazyListScope.settingsSection(sectionCount: Int, onOpenSettings: () -> Unit, mask: ColumnMask) {
+internal fun LazyListScope.settingsSection(
+    sectionCount: Int,
+    onOpenSettings: () -> Unit,
+    mask: ColumnMask,
+    horizontalPadding: PaddingValues = PaddingValues(),
+) {
     val settingsEntry = sectionCount + 1
     val alpha = { mask.alphaOf(rowEntry = settingsEntry) }
     item(key = "section:$SETTINGS_RAIL_KEY") {
         val label = stringResource(R.string.home_settings_row)
-        SectionHeader(
-            text = label,
-            modifier = Modifier.graphicsLayer { this.alpha = alpha() },
-            contentDescription = label,
-            contentPadding = PaddingValues(),
-        )
+        Box(Modifier.padding(horizontalPadding)) {
+            SectionHeader(
+                text = label,
+                modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                contentDescription = label,
+                contentPadding = PaddingValues(),
+            )
+        }
     }
-    item(key = SETTINGS_RAIL_KEY) { SettingsEntryRow(alpha, onOpenSettings) }
+    item(key = SETTINGS_RAIL_KEY) {
+        Box(Modifier.padding(horizontalPadding)) {
+            SettingsEntryRow(alpha, onOpenSettings)
+        }
+    }
 }
 
 @Preview(widthDp = 360)

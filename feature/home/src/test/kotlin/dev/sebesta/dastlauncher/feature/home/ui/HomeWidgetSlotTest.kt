@@ -152,6 +152,19 @@ class HomeWidgetSlotTest {
 
         assertTrue(events.none { it == HomeEvent.OpenSearchRequested })
     }
+
+    @Test
+    fun fullWidthWidgetSpansTheScreenWhileNonWidgetRowsKeepTheirInset() {
+        showWithWidget(mutableListOf())
+
+        val windowWidth = compose.onRoot().fetchSemanticsNode().boundsInRoot.width
+        val widgetBounds = compose.onNodeWithTag(WIDGET_TAG).fetchSemanticsNode().boundsInRoot
+        val firstRowBounds = compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
+
+        assertEquals(0f, widgetBounds.left, 1f)
+        assertEquals(windowWidth, widgetBounds.right, 1f)
+        assertEquals(24f * 3f, firstRowBounds.left, 1f)
+    }
 }
 
 private const val WIDGET_TAG = "widget"

@@ -81,8 +81,9 @@ internal class ColumnMask(val entry: Int?, val othersAlpha: () -> Float) {
  * The one scrolling column: the favourites first, then, while the list is open, the app list with the "Work apps" row
  * and the private space after the last section (home and rail spec rules 1 and 4, design brief section 1).
  *
- * @param contentPadding keeps the rows out from under the rail strip and leaves the spare space that lets the last
- *   section reach the top line.
+ * @param contentPadding vertical padding for the column's top line and bottom clearance.
+ * @param horizontalPadding keeps non-widget items out from under the rail strip while allowing full-width widgets to
+ *   span edge to edge (parity W4).
  */
 @Composable
 internal fun HomeColumn(
@@ -93,6 +94,7 @@ internal fun HomeColumn(
     contentPadding: PaddingValues,
     userScrollEnabled: Boolean,
     modifier: Modifier = Modifier,
+    horizontalPadding: PaddingValues = PaddingValues(),
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag(HomeTestTags.APP_LIST),
@@ -101,20 +103,22 @@ internal fun HomeColumn(
         userScrollEnabled = userScrollEnabled,
     ) {
         content.card?.let { card ->
-            item(key = "card") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() } }
+            item(key = "card") {
+                Box(Modifier.padding(horizontalPadding).graphicsLayer { alpha = mask.alphaOf(0) }) { card() }
+            }
         }
         content.widget?.let { widget ->
             item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
         }
-        favouriteItems(content.favourites, environment, mask)
-        suggestionItems(content.suggestions, environment, mask)
+        favouriteItems(content.favourites, environment, mask, horizontalPadding)
+        suggestionItems(content.suggestions, environment, mask, horizontalPadding)
         if (content.showList) {
             item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
-            sectionItems(content.sections, environment, mask)
+            sectionItems(content.sections, environment, mask, horizontalPadding)
             // Profile rows sit after "#" and before Settings; not rail entries yet, so they fade with any scrub.
             val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
-            profileItems(content.profileRows, environment, profileAlpha)
-            settingsSection(content.sections.size, content.onOpenSettings, mask)
+            profileItems(content.profileRows, environment, profileAlpha, horizontalPadding)
+            settingsSection(content.sections.size, content.onOpenSettings, mask, horizontalPadding)
         }
     }
 }
@@ -126,10 +130,11 @@ private fun LazyListScope.favouriteItems(
     favourites: List<HomeFavourite>,
     environment: RowEnvironment,
     mask: ColumnMask,
+    horizontalPadding: PaddingValues,
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
-        item(key = "no-favourites") { NoFavouritesLine(alpha) }
+        item(key = "no-favourites") { Box(Modifier.padding(horizontalPadding)) { NoFavouritesLine(alpha) } }
         return
     }
     // While a favourite is dragged the column shows the drag's preview order, and siblings take their new
@@ -145,25 +150,27 @@ private fun LazyListScope.favouriteItems(
     itemsIndexed(shown, key = { _, favourite -> favouriteKey(favourite) }) { _, favourite ->
         val index = favourites.indexOf(favourite)
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placement) else Modifier
-        when (favourite) {
-            is HomeFavourite.App -> AppRow(
-                favourite.entry,
-                RowLayer.Favourites,
-                environment,
-                alpha,
-                modifier = rowModifier,
-                favouriteIndex = index,
-                favouriteCount = favourites.size,
-            )
+        Box(Modifier.padding(horizontalPadding)) {
+            when (favourite) {
+                is HomeFavourite.App -> AppRow(
+                    favourite.entry,
+                    RowLayer.Favourites,
+                    environment,
+                    alpha,
+                    modifier = rowModifier,
+                    favouriteIndex = index,
+                    favouriteCount = favourites.size,
+                )
 
-            is HomeFavourite.Folder -> FolderRow(
-                favourite,
-                environment,
-                alpha,
-                rowModifier,
-                favouriteIndex = index,
-                favouriteCount = favourites.size,
-            )
+                is HomeFavourite.Folder -> FolderRow(
+                    favourite,
+                    environment,
+                    alpha,
+                    rowModifier,
+                    favouriteIndex = index,
+                    favouriteCount = favourites.size,
+                )
+            }
         }
     }
 }
@@ -173,23 +180,28 @@ private fun LazyListScope.suggestionItems(
     suggestions: List<AppEntry>,
     environment: RowEnvironment,
     mask: ColumnMask,
+    horizontalPadding: PaddingValues,
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (suggestions.isNotEmpty()) {
         // A quiet caption sets the suggested rows apart from the favourites above them (maintainer polish).
         item(key = "suggestions-heading") {
-            Text(
-                text = stringResource(R.string.home_suggestions_heading),
-                modifier = Modifier
-                    .graphicsLayer { this.alpha = alpha() }
-                    .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
-                style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
-                color = DastTheme.onWallpaperColors.onWallpaperVariant,
-            )
+            Box(Modifier.padding(horizontalPadding)) {
+                Text(
+                    text = stringResource(R.string.home_suggestions_heading),
+                    modifier = Modifier
+                        .graphicsLayer { this.alpha = alpha() }
+                        .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
+                    style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
+                    color = DastTheme.onWallpaperColors.onWallpaperVariant,
+                )
+            }
         }
     }
     items(suggestions, key = { "suggestion:${rowId(it.id)}" }) { app ->
-        AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
+        Box(Modifier.padding(horizontalPadding)) {
+            AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
+        }
     }
 }
 
@@ -201,7 +213,12 @@ internal fun favouriteRowKey(favourite: HomeFavourite): String = when (favourite
     is HomeFavourite.Folder -> folderRowId(favourite.id)
 }
 
-private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: RowEnvironment, mask: ColumnMask) {
+private fun LazyListScope.sectionItems(
+    sections: List<AppSection>,
+    environment: RowEnvironment,
+    mask: ColumnMask,
+    horizontalPadding: PaddingValues,
+) {
     sections.forEachIndexed { index, section ->
         val alpha = { mask.alphaOf(rowEntry = index + 1) }
         item(key = "section:${section.label}") {
@@ -210,32 +227,47 @@ private fun LazyListScope.sectionItems(sections: List<AppSection>, environment: 
             } else {
                 stringResource(R.string.home_section_heading, section.label)
             }
-            // The column already pads the headers to the rows' start margin, so the header takes no inset.
-            SectionHeader(
-                text = section.label,
-                modifier = Modifier.graphicsLayer { this.alpha = alpha() },
-                contentDescription = description,
-                contentPadding = PaddingValues(),
-            )
+            // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
+            Box(Modifier.padding(horizontalPadding)) {
+                SectionHeader(
+                    text = section.label,
+                    modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                    contentDescription = description,
+                    contentPadding = PaddingValues(),
+                )
+            }
         }
         items(section.entries, key = { "row:${rowId(it.id)}" }) { app ->
-            AppRow(app, RowLayer.AppList, environment, alpha)
+            Box(Modifier.padding(horizontalPadding)) {
+                AppRow(app, RowLayer.AppList, environment, alpha)
+            }
         }
     }
 }
 
-private fun LazyListScope.profileItems(rows: ProfileRows, environment: RowEnvironment, alpha: () -> Float) {
+private fun LazyListScope.profileItems(
+    rows: ProfileRows,
+    environment: RowEnvironment,
+    alpha: () -> Float,
+    horizontalPadding: PaddingValues,
+) {
     rows.workApps?.let { workApps ->
         item(key = "work-apps") {
-            WorkAppsRow(workApps, alpha, rows.onWorkPausedChange)
+            Box(Modifier.padding(horizontalPadding)) {
+                WorkAppsRow(workApps, alpha, rows.onWorkPausedChange)
+            }
         }
     }
     rows.privateSpace?.let { space ->
         item(key = "private-space") {
-            PrivateSpaceHeader(space.isLocked, alpha, rows.onPrivateLockChange)
+            Box(Modifier.padding(horizontalPadding)) {
+                PrivateSpaceHeader(space.isLocked, alpha, rows.onPrivateLockChange)
+            }
         }
         items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
-            AppRow(app, RowLayer.AppList, environment, alpha)
+            Box(Modifier.padding(horizontalPadding)) {
+                AppRow(app, RowLayer.AppList, environment, alpha)
+            }
         }
     }
 }
@@ -264,7 +296,8 @@ private fun HomeColumnPreview() {
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
-            contentPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
+            contentPadding = PaddingValues(),
+            horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
         )
     }
@@ -279,7 +312,8 @@ private fun HomeColumnNoFavouritesLeftPreview() {
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
-            contentPadding = railPadding(ThumbSide.Left, stripWidth = Sizes.MinTouchTarget),
+            contentPadding = PaddingValues(),
+            horizontalPadding = railPadding(ThumbSide.Left, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = true,
         )
     }
@@ -303,7 +337,8 @@ private fun HomeColumnScrubbingPreview() {
             mask = ColumnMask(entry = 1, othersAlpha = { 0f }),
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
-            contentPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
+            contentPadding = PaddingValues(),
+            horizontalPadding = railPadding(ThumbSide.Right, stripWidth = Sizes.MinTouchTarget),
             userScrollEnabled = false,
         )
     }

@@ -74,7 +74,10 @@ class HomeScreenTest {
 
     private fun string(id: Int, vararg args: Any) = context.getString(id, *args)
 
-    private fun ready(thumbSide: ThumbSide = ThumbSide.Right, preferences: HomePreferences? = null) =
+    private fun ready(
+        thumbSide: ThumbSide = ThumbSide.Right,
+        preferences: HomePreferences? = null,
+    ) =
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
             sections = PreviewData.sections,

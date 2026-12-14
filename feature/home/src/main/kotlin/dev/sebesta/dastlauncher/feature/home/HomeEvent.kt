@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
@@ -31,6 +32,18 @@ sealed interface HomeEvent {
 
     /** The shade call failed; home shows why (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeEvent
+
+    /** A gesture bound to Quick settings: the host asks the system for quick settings. */
+    data object QuickSettingsRequested : HomeEvent
+
+    /** The quick-settings call failed; home shows why (gestures spec rule 41). */
+    data object QuickSettingsUnavailable : HomeEvent
+
+    /** A gesture bound to Lock screen (rail double-tap, empty-space double-tap or swipe-up). */
+    data object LockScreenRequested : HomeEvent
+
+    /** A gesture bound to Open an app. */
+    data class BoundAppRequested(val action: GestureAction.OpenApp) : HomeEvent
 
     /** The lock service is off, so a Lock screen binding could not run; home shows why. */
     data object ScreenLockUnavailable : HomeEvent

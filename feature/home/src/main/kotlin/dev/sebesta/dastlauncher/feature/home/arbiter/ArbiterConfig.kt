@@ -23,6 +23,7 @@ internal data class ArbiterConfig(
     val atRest: Boolean = false,
     val verticalBias: Float = DEFAULT_VERTICAL_BIAS,
     val searchFromColumn: Boolean = true,
+    val emptySpaceDoubleTapEnabled: Boolean = false,
 ) {
     companion object {
         const val DEFAULT_HORIZONTAL_BIAS = 1.5f

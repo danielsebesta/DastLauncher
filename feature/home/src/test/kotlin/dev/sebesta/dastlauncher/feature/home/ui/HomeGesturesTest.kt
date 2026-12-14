@@ -3,11 +3,14 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
+import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailGeometry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
@@ -233,5 +236,106 @@ class HomeGesturesTest {
 
         assertEquals(listOf<HomeEvent>(HomeEvent.AppOptionsRequested(app)), events)
         assertFalse(gestures.drag.armed)
+    }
+
+    @Test
+    fun swipeUpDispatchesEachConfiguredBindingAndNothingWhenDisabled() {
+        val openApp = GestureAction.OpenApp("preview.maps", "Main", BoundAppProfile.Personal)
+        val cases = listOf(
+            GestureAction.OpenSearch to HomeEvent.OpenSearchRequested,
+            GestureAction.OpenAppList to HomeEvent.OpenAppListRequested,
+            GestureAction.OpenWidgetPage to HomeEvent.AddWidgetRequested,
+            GestureAction.OpenHomeMenu to HomeEvent.HomeMenuRequested,
+            GestureAction.NotificationShade to HomeEvent.NotificationShadeRequested,
+            GestureAction.QuickSettings to HomeEvent.QuickSettingsRequested,
+            GestureAction.LockScreen to HomeEvent.LockScreenRequested,
+            GestureAction.OpenSettings to HomeEvent.OpenSettingsRequested,
+            openApp to HomeEvent.BoundAppRequested(openApp),
+        )
+
+        for ((action, expectedEvent) in cases) {
+            events.clear()
+            ticks.clear()
+            gestures.swipeUpAction = action
+            swipeUpFrom(y = 800f)
+
+            assertEquals(listOf(expectedEvent), events)
+            assertEquals(listOf(TickStrength.Boundary), ticks)
+        }
+
+        events.clear()
+        ticks.clear()
+        gestures.swipeUpAction = GestureAction.Nothing
+        swipeUpFrom(y = 800f)
+
+        assertTrue(events.isEmpty())
+        assertTrue(ticks.isEmpty())
+    }
+
+    @Test
+    fun emptySpaceDoubleTapDispatchesItsBindingAndIgnoresLateOrFarTaps() {
+        gestures.doubleTapAction = GestureAction.LockScreen
+        gestures.doubleTapSlop = 40f
+        gestures.doubleTapTimeoutMs = 300L
+        gestures.classify(Offset(400f, 300f))
+
+        gestures.eventTimeMs = 100L
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(400f, 300f))
+        gestures.eventTimeMs = 200L
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(410f, 305f))
+        assertEquals(listOf<HomeEvent>(HomeEvent.LockScreenRequested), events)
+
+        events.clear()
+        gestures.eventTimeMs = 100L
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(400f, 300f))
+        gestures.eventTimeMs = 500L
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(400f, 300f))
+        assertTrue(events.isEmpty())
+
+        gestures.eventTimeMs = 550L
+        gestures.handle(ArbiterEffect.EmptySpaceTapped(600f, 300f))
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun railDoubleTapLocksWhenOptedInAndRestoresListClosed() {
+        gestures.railDoubleTapConfig = RailDoubleTapConfig(
+            enabled = true,
+            touchSlop = 10f,
+            doubleTapSlop = 40f,
+            doubleTapTimeoutMs = 300L,
+            longPressTimeoutMs = 400L,
+        )
+
+        gestures.eventTimeMs = 100L
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        assertTrue(column.listOpen)
+
+        gestures.eventTimeMs = 150L
+        gestures.handle(ArbiterEffect.RailUp)
+        gestures.eventTimeMs = 220L
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        gestures.eventTimeMs = 260L
+        gestures.handle(ArbiterEffect.RailUp)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.LockScreenRequested), events)
+        assertFalse(column.listOpen)
+    }
+
+    @Test
+    fun railDoubleTapDoesNothingExtraWhenNotOptedIn() {
+        gestures.railDoubleTapConfig = RailDoubleTapConfig(enabled = false)
+
+        gestures.eventTimeMs = 100L
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        gestures.eventTimeMs = 140L
+        gestures.handle(ArbiterEffect.RailUp)
+        gestures.eventTimeMs = 200L
+        gestures.handle(ArbiterEffect.RailDown(1000f, 1540f + 78f))
+        gestures.eventTimeMs = 240L
+        gestures.handle(ArbiterEffect.RailUp)
+
+        assertTrue(events.isEmpty())
+        assertTrue(column.listOpen)
     }
 }

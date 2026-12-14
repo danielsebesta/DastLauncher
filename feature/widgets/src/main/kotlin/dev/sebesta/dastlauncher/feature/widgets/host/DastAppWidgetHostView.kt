@@ -47,6 +47,9 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     /** Where the size goes; replaced in tests, which have no provider to tell. */
     internal var sizeReporter: (AppWidgetHostView, Float, Float) -> Unit = WidgetSizeReport::send
 
+    /** Called on ACTION_DOWN so the multi-widget slot remembers which widget a long-press started on. */
+    internal var onTouchDown: (() -> Unit)? = null
+
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) clipToSystemRadius()
     }
@@ -67,7 +70,10 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        if (ev.actionMasked == MotionEvent.ACTION_DOWN) claimed = false
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+            claimed = false
+            onTouchDown?.invoke()
+        }
         lastX = ev.x
         lastY = ev.y
         return super.dispatchTouchEvent(ev)

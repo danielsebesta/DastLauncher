@@ -8,8 +8,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
@@ -33,50 +37,103 @@ class WidgetOptionsUiTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun `options offer resize and reconfigure when the provider supports them`() {
-        var resizes = 0
-        var reconfigures = 0
+    fun `options offer settings, full width, move, resize, reconfigure, add another, replace and remove`() {
+        val events = mutableListOf<WidgetsEvent>()
         compose.setContent {
             DastLauncherTheme {
                 WidgetOptionsContent(
-                    label = "Weather",
-                    canResize = true,
-                    canReconfigure = true,
-                    onResize = { resizes++ },
-                    onReconfigure = { reconfigures++ },
-                    onReplace = {},
-                    onRemove = {},
+                    state = WidgetOptionsState(
+                        uuid = "w1",
+                        label = "Weather",
+                        canResize = true,
+                        canReconfigure = true,
+                        canOpenSettings = true,
+                        fullWidth = false,
+                        canMoveUp = true,
+                        canMoveDown = true,
+                    ),
+                    onEvent = { events += it },
                 )
             }
         }
 
+        compose.onNodeWithText("Widget settings").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOff().performClick()
+        compose.onNodeWithText("Move").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Move up").assertIsEnabled().performClick()
+        compose.onNodeWithContentDescription("Move down").assertIsEnabled().performClick()
         compose.onNodeWithText("Resize").assertIsDisplayed().performClick()
         compose.onNodeWithText("Reconfigure").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Replace widget").assertIsDisplayed()
-        compose.onNodeWithText("Remove").assertIsDisplayed()
-        assertEquals(1, resizes)
-        assertEquals(1, reconfigures)
+        compose.onNodeWithText("Add another widget").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Replace widget").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Remove").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Replace clock").assertDoesNotExist()
+
+        assertEquals(
+            listOf(
+                WidgetsEvent.SettingsRequested,
+                WidgetsEvent.FullWidthChanged(true),
+                WidgetsEvent.MoveUpRequested,
+                WidgetsEvent.MoveDownRequested,
+                WidgetsEvent.ResizeRequested,
+                WidgetsEvent.ReconfigureRequested,
+                WidgetsEvent.AddAnotherRequested,
+                WidgetsEvent.ReplaceRequested,
+                WidgetsEvent.RemoveRequested,
+            ),
+            events,
+        )
     }
 
     @Test
-    fun `options show fixed height and no reconfigure for a provider without them`() {
+    fun `options hide settings, reconfigure and move when unsupported or single`() {
         compose.setContent {
             DastLauncherTheme {
                 WidgetOptionsContent(
-                    label = "Clock",
-                    canResize = false,
-                    canReconfigure = false,
-                    onResize = {},
-                    onReconfigure = {},
-                    onReplace = {},
-                    onRemove = {},
+                    state = WidgetOptionsState(
+                        uuid = "w1",
+                        label = "Clock",
+                        canResize = false,
+                        canReconfigure = false,
+                        canOpenSettings = false,
+                        fullWidth = true,
+                        canMoveUp = false,
+                        canMoveDown = false,
+                    ),
+                    onEvent = {},
                 )
             }
         }
 
         compose.onNodeWithText("Fixed height").assertIsDisplayed()
+        compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOn()
+        compose.onNodeWithText("Widget settings").assertDoesNotExist()
+        compose.onNodeWithText("Move").assertDoesNotExist()
         compose.onNodeWithText("Resize").assertDoesNotExist()
         compose.onNodeWithText("Reconfigure").assertDoesNotExist()
+        compose.onNodeWithText("Add another widget").assertIsDisplayed()
+        compose.onNodeWithText("Replace widget").assertIsDisplayed()
+        compose.onNodeWithText("Remove").assertIsDisplayed()
+    }
+
+    @Test
+    fun `move disables up at top and down at bottom`() {
+        compose.setContent {
+            DastLauncherTheme {
+                WidgetOptionsContent(
+                    state = WidgetOptionsState(
+                        uuid = "w1",
+                        label = "Weather",
+                        canMoveUp = false,
+                        canMoveDown = true,
+                    ),
+                    onEvent = {},
+                )
+            }
+        }
+
+        compose.onNodeWithContentDescription("Move up").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Move down").assertIsEnabled()
     }
 
     @Test

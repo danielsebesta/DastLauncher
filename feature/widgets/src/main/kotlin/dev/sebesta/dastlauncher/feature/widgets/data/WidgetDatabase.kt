@@ -2,13 +2,29 @@ package dev.sebesta.dastlauncher.feature.widgets.data
 
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
+import androidx.room3.migration.Migration
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
 
 /** Widget placements. Widget content, previews and notification text are not stored. */
 @Database(
     entities = [WidgetPlacementEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 internal abstract class WidgetDatabase : RoomDatabase() {
     abstract fun placements(): WidgetPlacementDao
+
+    companion object {
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "ALTER TABLE widget_placements ADD COLUMN fullWidth INTEGER NOT NULL DEFAULT 0",
+                )
+                connection.execSQL(
+                    "ALTER TABLE widget_placements ADD COLUMN sortOrder INTEGER NOT NULL DEFAULT 0",
+                )
+            }
+        }
+    }
 }

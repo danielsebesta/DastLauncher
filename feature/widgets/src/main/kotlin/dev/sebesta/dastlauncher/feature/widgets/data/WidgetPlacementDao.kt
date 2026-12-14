@@ -7,8 +7,14 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 internal interface WidgetPlacementDao {
-    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 LIMIT 1")
+    @Query(
+        "SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 " +
+            "ORDER BY sortOrder ASC LIMIT 1",
+    )
     fun observeCommitted(surface: String): Flow<WidgetPlacementEntity?>
+
+    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
+    fun observeCommittedList(surface: String): Flow<List<WidgetPlacementEntity>>
 
     @Query("SELECT * FROM widget_placements")
     suspend fun list(): List<WidgetPlacementEntity>
@@ -16,7 +22,7 @@ internal interface WidgetPlacementDao {
     @Query("SELECT * FROM widget_placements WHERE uuid = :uuid")
     suspend fun get(uuid: String): WidgetPlacementEntity?
 
-    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0")
+    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
     suspend fun committed(surface: String): List<WidgetPlacementEntity>
 
     @Upsert
@@ -24,6 +30,12 @@ internal interface WidgetPlacementDao {
 
     @Query("UPDATE widget_placements SET heightDp = :heightDp WHERE uuid = :uuid")
     suspend fun updateHeight(uuid: String, heightDp: Int)
+
+    @Query("UPDATE widget_placements SET fullWidth = :fullWidth WHERE uuid = :uuid")
+    suspend fun updateFullWidth(uuid: String, fullWidth: Boolean)
+
+    @Query("UPDATE widget_placements SET sortOrder = :sortOrder WHERE uuid = :uuid")
+    suspend fun updateSortOrder(uuid: String, sortOrder: Int)
 
     @Query("DELETE FROM widget_placements WHERE uuid = :uuid")
     suspend fun delete(uuid: String)

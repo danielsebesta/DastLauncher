@@ -11,6 +11,12 @@ internal sealed interface WidgetsEvent {
 
     data object PickerOpened : WidgetsEvent
 
+    data object AddAnotherRequested : WidgetsEvent
+
+    data object ReplaceRequested : WidgetsEvent
+
+    data class ReplaceWidgetRequested(val uuid: String) : WidgetsEvent
+
     data object PickerClosed : WidgetsEvent
 
     data class QueryChanged(val query: String) : WidgetsEvent
@@ -19,7 +25,21 @@ internal sealed interface WidgetsEvent {
 
     data object OptionsOpened : WidgetsEvent
 
+    data class WidgetOptionsOpened(val uuid: String) : WidgetsEvent
+
     data object OptionsClosed : WidgetsEvent
+
+    data object SettingsRequested : WidgetsEvent
+
+    data class FullWidthChanged(val fullWidth: Boolean) : WidgetsEvent
+
+    data object MoveUpRequested : WidgetsEvent
+
+    data object MoveDownRequested : WidgetsEvent
+
+    data class WidgetMoveUpRequested(val uuid: String) : WidgetsEvent
+
+    data class WidgetMoveDownRequested(val uuid: String) : WidgetsEvent
 
     data object ResizeRequested : WidgetsEvent
 
@@ -31,6 +51,8 @@ internal sealed interface WidgetsEvent {
     data object ReconfigureRequested : WidgetsEvent
 
     data object RemoveRequested : WidgetsEvent
+
+    data class RemoveWidgetRequested(val uuid: String) : WidgetsEvent
 
     data object MessageShown : WidgetsEvent
 }

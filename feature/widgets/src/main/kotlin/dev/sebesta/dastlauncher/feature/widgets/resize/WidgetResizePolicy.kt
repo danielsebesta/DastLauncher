@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.widgets.resize
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Build
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.data.widgets.WidgetInitialHeight
 import kotlin.math.roundToInt
 
 /**
@@ -21,6 +22,17 @@ internal object WidgetResizePolicy {
             safeWindowHeightDp = windowHeightDp,
             minResizeHeightDp = info.minResizeHeightOrZero().toDp(density),
             maxResizeHeightDp = info.maxResizeHeightOrZero().toDp(density),
+        )
+    }
+
+    /** Natural initial height from [info]'s target cell height or minimum height, clamped to [bounds]. */
+    fun initialHeightDp(info: AppWidgetProviderInfo, windowHeightDp: Int, density: Float): Int {
+        val bounds = bounds(info, windowHeightDp, density)
+        val targetCellHeight = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) info.targetCellHeight else 0
+        return WidgetInitialHeight.of(
+            targetCellHeight = targetCellHeight,
+            minHeightDp = info.minHeight.toDp(density),
+            bounds = bounds,
         )
     }
 

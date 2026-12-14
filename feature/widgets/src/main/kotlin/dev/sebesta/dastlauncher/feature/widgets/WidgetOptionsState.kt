@@ -1,0 +1,50 @@
+package dev.sebesta.dastlauncher.feature.widgets
+
+import android.appwidget.AppWidgetProviderInfo
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetReconfigurePolicy
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetSettingsPolicy
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+
+/**
+ * Which actions the widget options sheet offers for one placed widget (W4 and W5).
+ *
+ * - "Widget settings" appears only when the provider declares a configure activity.
+ * - "Move" (up/down) appears only when there is at least one other placed home widget to reorder against.
+ * - "Resize" appears when the provider is vertically resizable; otherwise "Fixed height" is shown.
+ * - "Reconfigure" appears when the provider supports reconfiguration.
+ * - "Full width", "Add another widget", "Replace widget", and "Remove" always appear.
+ */
+internal data class WidgetOptionsState(
+    val uuid: String,
+    val label: String,
+    val canResize: Boolean = false,
+    val canReconfigure: Boolean = false,
+    val canOpenSettings: Boolean = false,
+    val fullWidth: Boolean = false,
+    val canMoveUp: Boolean = false,
+    val canMoveDown: Boolean = false,
+) {
+    val canMove: Boolean get() = canMoveUp || canMoveDown
+
+    companion object {
+        fun from(
+            placement: WidgetPlacement,
+            allWidgets: List<WidgetPlacement>,
+            info: AppWidgetProviderInfo?,
+        ): WidgetOptionsState {
+            val index = allWidgets.indexOfFirst { it.uuid == placement.uuid }
+            val hasMultiple = allWidgets.size > 1 && index >= 0
+            return WidgetOptionsState(
+                uuid = placement.uuid,
+                label = placement.savedLabel,
+                canResize = WidgetResizePolicy.isVerticallyResizable(info),
+                canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
+                canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
+                fullWidth = placement.fullWidth,
+                canMoveUp = hasMultiple && index > 0,
+                canMoveDown = hasMultiple && index < allWidgets.lastIndex,
+            )
+        }
+    }
+}

@@ -120,4 +120,79 @@ class RoomWidgetPlacementStoreTest {
         }
         database.close()
     }
+
+    @Test
+    fun `full width persists across closing and reopening the database`() = runTest {
+        fun open() = Room.databaseBuilder<WidgetDatabase>(context, "widgets-full-width-test.db")
+            .addMigrations(WidgetDatabase.MIGRATION_1_2)
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        val first = open()
+        RoomWidgetPlacementStore(first).save(placement(uuid = "a", appWidgetId = 5))
+        RoomWidgetPlacementStore(first).setFullWidth("a", true)
+        first.close()
+
+        val second = open()
+        val store = RoomWidgetPlacementStore(second)
+        assertEquals(true, store.list().single().fullWidth)
+        store.setFullWidth("a", false)
+        assertEquals(false, store.get("a")?.fullWidth)
+        second.close()
+        context.deleteDatabase("widgets-full-width-test.db")
+    }
+
+    @Test
+    fun `appends and reorders across restarts`() = runTest {
+        fun open() = Room.databaseBuilder<WidgetDatabase>(context, "w-order.db")
+            .addMigrations(WidgetDatabase.MIGRATION_1_2)
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        val first = open()
+        val store1 = RoomWidgetPlacementStore(first)
+        store1.save(placement(uuid = "a", appWidgetId = 1, pending = true))
+        store1.commitIncremental("a", replaceTargetUuid = null)
+        store1.save(placement(uuid = "b", appWidgetId = 2, pending = true))
+        store1.commitIncremental("b", replaceTargetUuid = null)
+        store1.save(placement(uuid = "c", appWidgetId = 3, pending = true))
+        store1.commitIncremental("c", replaceTargetUuid = null)
+
+        assertEquals(listOf("a", "b", "c"), store1.observeHomeInlineList().first().map { it.uuid })
+
+        store1.moveOrder("b", -1)
+        assertEquals(listOf("b", "a", "c"), store1.observeHomeInlineList().first().map { it.uuid })
+
+        store1.moveOrder("b", -1)
+        assertEquals(listOf("b", "a", "c"), store1.observeHomeInlineList().first().map { it.uuid })
+
+        store1.moveOrder("a", +1)
+        assertEquals(listOf("b", "c", "a"), store1.observeHomeInlineList().first().map { it.uuid })
+        first.close()
+
+        val second = open()
+        assertEquals(
+            listOf("b", "c", "a"),
+            RoomWidgetPlacementStore(second).observeHomeInlineList().first().map { it.uuid },
+        )
+        second.close()
+        context.deleteDatabase("w-order.db")
+    }
+
+    @Test
+    fun `commitReplace swaps only the targeted widget and keeps its position`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1, pending = true))
+        store.commitIncremental("a", replaceTargetUuid = null)
+        store.save(placement(uuid = "b", appWidgetId = 2, pending = true))
+        store.commitIncremental("b", replaceTargetUuid = null)
+        store.save(placement(uuid = "c", appWidgetId = 3, pending = true))
+        store.commitIncremental("c", replaceTargetUuid = null)
+
+        store.save(placement(uuid = "b2", appWidgetId = 4, pending = true))
+        val commit = checkNotNull(store.commitIncremental("b2", replaceTargetUuid = "b"))
+
+        assertEquals(listOf("b"), commit.replaced.map { it.uuid })
+        assertEquals(listOf("a", "b2", "c"), store.observeHomeInlineList().first().map { it.uuid })
+        database.close()
+    }
 }

@@ -1,120 +1,241 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ArrowDownward
+import androidx.compose.material.icons.outlined.ArrowUpward
+import androidx.compose.material.icons.outlined.AspectRatio
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.Height
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.SwapVert
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.widgets.R
+import dev.sebesta.dastlauncher.feature.widgets.WidgetOptionsState
+import dev.sebesta.dastlauncher.feature.widgets.WidgetsEvent
 
 /**
- * What a long-press on the widget, or the "Widget options" action, opens: resize (or a fixed-height note when the
- * provider cannot resize vertically), reconfigure when the provider has a configure screen, then replace or remove.
- * The modal sheet is still experimental in Material 3, so the opt-in lives here, as in the home app sheet.
+ * Calm Material 3 modal bottom sheet opened by long-pressing a widget or triggering "Widget options".
+ * The modal sheet is still experimental in Material 3, so the opt-in lives here, as in the home menus.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WidgetOptionsSheet(
-    label: String,
-    canResize: Boolean,
-    canReconfigure: Boolean,
-    onResize: () -> Unit,
-    onReconfigure: () -> Unit,
-    onReplace: () -> Unit,
-    onRemove: () -> Unit,
+    state: WidgetOptionsState,
+    onEvent: (WidgetsEvent) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        WidgetOptionsContent(
-            label = label,
-            canResize = canResize,
-            canReconfigure = canReconfigure,
-            onResize = onResize,
-            onReconfigure = onReconfigure,
-            onReplace = onReplace,
-            onRemove = onRemove,
-        )
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        shape = BottomSheetDefaults.ExpandedShape,
+    ) {
+        WidgetOptionsContent(state = state, onEvent = onEvent)
     }
 }
 
-/** The sheet's rows without the sheet itself, so previews and screenshot tests draw the same options. */
+/** The sheet's rows without the modal wrapper, so previews and screenshot tests draw the same options. */
 @Composable
 internal fun WidgetOptionsContent(
-    label: String,
-    canResize: Boolean,
-    canReconfigure: Boolean,
-    onResize: () -> Unit,
-    onReconfigure: () -> Unit,
-    onReplace: () -> Unit,
-    onRemove: () -> Unit,
+    state: WidgetOptionsState,
+    onEvent: (WidgetsEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier.navigationBarsPadding()) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .navigationBarsPadding()
+            .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+        verticalArrangement = Arrangement.spacedBy(Spacing.Large),
+    ) {
         Text(
-            text = label,
+            text = state.label,
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+            modifier = Modifier.semantics { heading() },
         )
-        if (canResize) {
-            OptionItem(stringResource(R.string.widgets_action_resize), onResize)
-        } else {
-            FixedHeightItem(stringResource(R.string.widgets_action_fixed_height))
+        SegmentedCardGroup {
+            layoutAndSettingsRows(state = state, onEvent = onEvent)
+            placementRows(onEvent = onEvent)
         }
-        if (canReconfigure) {
-            OptionItem(stringResource(R.string.widgets_action_reconfigure), onReconfigure)
+    }
+}
+
+private fun SegmentedCardGroupScope.layoutAndSettingsRows(
+    state: WidgetOptionsState,
+    onEvent: (WidgetsEvent) -> Unit,
+) {
+    if (state.canOpenSettings) {
+        actionRow(
+            titleRes = R.string.widgets_action_settings,
+            icon = Icons.Outlined.Settings,
+            onClick = { onEvent(WidgetsEvent.SettingsRequested) },
+        )
+    }
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.widgets_action_full_width),
+            summary = stringResource(R.string.widgets_action_full_width_summary),
+            checked = state.fullWidth,
+            onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
+            icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
+        )
+    }
+    if (state.canMove) {
+        item {
+            MoveWidgetRow(
+                canMoveUp = state.canMoveUp,
+                canMoveDown = state.canMoveDown,
+                onMoveUp = { onEvent(WidgetsEvent.MoveUpRequested) },
+                onMoveDown = { onEvent(WidgetsEvent.MoveDownRequested) },
+            )
         }
-        OptionItem(stringResource(R.string.widgets_action_replace), onReplace)
-        OptionItem(stringResource(R.string.widgets_action_remove), onRemove)
+    }
+    if (state.canResize) {
+        actionRow(
+            titleRes = R.string.widgets_action_resize,
+            icon = Icons.Outlined.Height,
+            onClick = { onEvent(WidgetsEvent.ResizeRequested) },
+        )
+    } else {
+        item { FixedHeightRow() }
+    }
+    if (state.canReconfigure) {
+        actionRow(
+            titleRes = R.string.widgets_action_reconfigure,
+            icon = Icons.Outlined.Tune,
+            onClick = { onEvent(WidgetsEvent.ReconfigureRequested) },
+        )
+    }
+}
+
+private fun SegmentedCardGroupScope.placementRows(onEvent: (WidgetsEvent) -> Unit) {
+    actionRow(
+        titleRes = R.string.widgets_action_add_another,
+        icon = Icons.Outlined.Add,
+        onClick = { onEvent(WidgetsEvent.AddAnotherRequested) },
+    )
+    actionRow(
+        titleRes = R.string.widgets_action_replace,
+        icon = Icons.Outlined.SwapHoriz,
+        onClick = { onEvent(WidgetsEvent.ReplaceRequested) },
+    )
+    actionRow(
+        titleRes = R.string.widgets_action_remove,
+        icon = Icons.Outlined.DeleteOutline,
+        onClick = { onEvent(WidgetsEvent.RemoveRequested) },
+    )
+}
+
+private fun SegmentedCardGroupScope.actionRow(
+    titleRes: Int,
+    icon: ImageVector,
+    onClick: () -> Unit,
+) {
+    item {
+        SettingsNavigationRow(
+            title = stringResource(titleRes),
+            onClick = onClick,
+            icon = rememberVectorPainter(icon),
+            showChevron = false,
+        )
     }
 }
 
 @Composable
-private fun OptionItem(text: String, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = Spacing.Large),
-        contentAlignment = Alignment.CenterStart,
+private fun MoveWidgetRow(
+    canMoveUp: Boolean,
+    canMoveDown: Boolean,
+    onMoveUp: () -> Unit,
+    onMoveDown: () -> Unit,
+) {
+    ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = { Icon(painter = rememberVectorPainter(Icons.Outlined.SwapVert), contentDescription = null) },
+        trailingContent = {
+            Row {
+                IconButton(
+                    onClick = onMoveUp,
+                    enabled = canMoveUp,
+                    modifier = Modifier.sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.ArrowUpward,
+                        contentDescription = stringResource(R.string.widgets_action_move_up),
+                    )
+                }
+                IconButton(
+                    onClick = onMoveDown,
+                    enabled = canMoveDown,
+                    modifier = Modifier.sizeIn(minWidth = Sizes.MinTouchTarget, minHeight = Sizes.MinTouchTarget),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.ArrowDownward,
+                        contentDescription = stringResource(R.string.widgets_action_move_down),
+                    )
+                }
+            }
+        },
     ) {
-        Text(text = text, style = MaterialTheme.typography.bodyLarge)
+        Text(text = stringResource(R.string.widgets_action_move))
     }
 }
 
 @Composable
-private fun FixedHeightItem(text: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .padding(horizontal = Spacing.Large),
-        contentAlignment = Alignment.CenterStart,
+private fun FixedHeightRow() {
+    ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        leadingContent = {
+            Icon(
+                painter = rememberVectorPainter(Icons.Outlined.Height),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
     ) {
         Text(
-            text = text,
-            style = MaterialTheme.typography.bodyLarge,
+            text = stringResource(R.string.widgets_action_fixed_height),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -125,13 +246,17 @@ private fun FixedHeightItem(text: String) {
 private fun WidgetOptionsSheetPreview() {
     DastLauncherTheme {
         WidgetOptionsSheet(
-            label = "Weather",
-            canResize = true,
-            canReconfigure = true,
-            onResize = {},
-            onReconfigure = {},
-            onReplace = {},
-            onRemove = {},
+            state = WidgetOptionsState(
+                uuid = "preview",
+                label = "Weather",
+                canResize = true,
+                canReconfigure = true,
+                canOpenSettings = true,
+                fullWidth = false,
+                canMoveUp = true,
+                canMoveDown = true,
+            ),
+            onEvent = {},
             onDismiss = {},
         )
     }
@@ -142,13 +267,17 @@ private fun WidgetOptionsSheetPreview() {
 private fun WidgetOptionsContentPreview() {
     DastLauncherTheme {
         WidgetOptionsContent(
-            label = "Weather",
-            canResize = true,
-            canReconfigure = true,
-            onResize = {},
-            onReconfigure = {},
-            onReplace = {},
-            onRemove = {},
+            state = WidgetOptionsState(
+                uuid = "preview",
+                label = "Weather",
+                canResize = true,
+                canReconfigure = true,
+                canOpenSettings = true,
+                fullWidth = false,
+                canMoveUp = true,
+                canMoveDown = true,
+            ),
+            onEvent = {},
         )
     }
 }
@@ -158,13 +287,17 @@ private fun WidgetOptionsContentPreview() {
 private fun WidgetOptionsFixedHeightPreview() {
     DastLauncherTheme {
         WidgetOptionsContent(
-            label = "Clock",
-            canResize = false,
-            canReconfigure = false,
-            onResize = {},
-            onReconfigure = {},
-            onReplace = {},
-            onRemove = {},
+            state = WidgetOptionsState(
+                uuid = "preview",
+                label = "Clock",
+                canResize = false,
+                canReconfigure = false,
+                canOpenSettings = false,
+                fullWidth = true,
+                canMoveUp = false,
+                canMoveDown = false,
+            ),
+            onEvent = {},
         )
     }
 }

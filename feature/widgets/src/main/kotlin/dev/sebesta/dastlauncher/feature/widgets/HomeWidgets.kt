@@ -22,7 +22,8 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
-import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
+import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
+import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
 
@@ -80,17 +81,25 @@ fun rememberHomeWidgets(viewModel: WidgetsViewModel = hiltViewModel()): HomeWidg
             openPicker = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
             slotContent = { slot ->
                 val current by viewModel.uiState.collectAsStateWithLifecycle()
-                HomeInlineWidgetSlot(
-                    placement = current.homeInline,
+                val slotActions = remember(viewModel, current.resizingUuid, current.resizeBounds) {
+                    HomeInlineSlotActions(
+                        onOptions = { uuid -> viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid)) },
+                        onReplace = { uuid -> viewModel.onEvent(WidgetsEvent.ReplaceWidgetRequested(uuid)) },
+                        onRemove = { uuid -> viewModel.onEvent(WidgetsEvent.RemoveWidgetRequested(uuid)) },
+                        onMoveUp = { uuid -> viewModel.onEvent(WidgetsEvent.WidgetMoveUpRequested(uuid)) },
+                        onMoveDown = { uuid -> viewModel.onEvent(WidgetsEvent.WidgetMoveDownRequested(uuid)) },
+                        resizingUuid = current.resizingUuid,
+                        resizeBounds = current.resizeBounds,
+                        onResizeHeight = { viewModel.onEvent(WidgetsEvent.HeightChanged(it)) },
+                        onResizeEnd = { viewModel.onEvent(WidgetsEvent.ResizeFinished) },
+                    )
+                }
+                HomeInlineWidgetsSlot(
+                    placements = current.homeWidgets,
                     session = viewModel.session,
                     slot = slot,
-                    onOptions = { viewModel.onEvent(WidgetsEvent.OptionsOpened) },
-                    onReplace = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
-                    onRemove = { viewModel.onEvent(WidgetsEvent.RemoveRequested) },
-                    resizing = current.resizing,
-                    resizeBounds = current.resizeBounds,
-                    onResizeHeight = { viewModel.onEvent(WidgetsEvent.HeightChanged(it)) },
-                    onResizeEnd = { viewModel.onEvent(WidgetsEvent.ResizeFinished) },
+                    actions = slotActions,
+                    windowHeightDp = current.windowHeightDp,
                 )
             },
             messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
@@ -114,15 +123,10 @@ private fun WidgetSheets(
             onDismiss = { onEvent(WidgetsEvent.PickerClosed) },
         )
     }
-    state.homeInline?.takeIf { state.optionsOpen }?.let { placement ->
+    state.options?.let { options ->
         WidgetOptionsSheet(
-            label = placement.savedLabel,
-            canResize = state.canResize,
-            canReconfigure = state.canReconfigure,
-            onResize = { onEvent(WidgetsEvent.ResizeRequested) },
-            onReconfigure = { onEvent(WidgetsEvent.ReconfigureRequested) },
-            onReplace = { onEvent(WidgetsEvent.PickerOpened) },
-            onRemove = { onEvent(WidgetsEvent.RemoveRequested) },
+            state = options,
+            onEvent = onEvent,
             onDismiss = { onEvent(WidgetsEvent.OptionsClosed) },
         )
     }

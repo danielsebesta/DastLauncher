@@ -140,6 +140,7 @@ private fun ResizeControls(
         Box(
             modifier = Modifier
                 .heightIn(min = Sizes.MinTouchTarget)
+                .widthIn(min = Sizes.MinTouchTarget)
                 .clickable(role = Role.Button, onClick = onDone)
                 .padding(horizontal = Spacing.Small),
             contentAlignment = Alignment.Center,

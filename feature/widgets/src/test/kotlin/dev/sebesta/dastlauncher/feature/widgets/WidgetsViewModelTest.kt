@@ -304,4 +304,116 @@ class WidgetsViewModelTest {
         viewModel.onEvent(WidgetsEvent.Stopped)
         assertEquals(false, host.listening)
     }
+
+    @Test
+    fun `widget settings opens the configure screen and backing out keeps the widget`() = runTest(dispatcher) {
+        val info = providerInfo(
+            configure = configure,
+            features = android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL,
+        )
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+        val placedId = viewModel.uiState.value.homeInline?.appWidgetId
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        assertEquals(true, viewModel.uiState.value.options?.canOpenSettings)
+        viewModel.onEvent(WidgetsEvent.SettingsRequested)
+        advanceUntilIdle()
+
+        val effect = viewModel.effects.first() as WidgetsEffect.OpenConfigure
+        assertEquals(placedId, effect.appWidgetId)
+
+        results.dispatch(WidgetHostIds.REQUEST_CONFIGURE, Activity.RESULT_CANCELED)
+        advanceUntilIdle()
+        assertEquals(placedId, viewModel.uiState.value.homeInline?.appWidgetId)
+    }
+
+    @Test
+    fun `full width toggle persists per widget and updates open options state`() = runTest(dispatcher) {
+        val info = providerInfo()
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(info)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(info)))
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.OptionsOpened)
+        assertEquals(false, viewModel.uiState.value.options?.fullWidth)
+
+        viewModel.onEvent(WidgetsEvent.FullWidthChanged(true))
+        advanceUntilIdle()
+
+        assertEquals(true, viewModel.uiState.value.homeInline?.fullWidth)
+        assertEquals(true, viewModel.uiState.value.options?.fullWidth)
+        assertEquals(true, store.get(requireNotNull(viewModel.uiState.value.homeInline?.uuid))?.fullWidth)
+    }
+
+    @Test
+    fun `add another appends a second widget and move up down reorders them`() = runTest(dispatcher) {
+        val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
+        val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(firstInfo)
+        manager.offer(secondInfo)
+
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(firstInfo).copy(label = "First")))
+        advanceUntilIdle()
+        val firstUuid = requireNotNull(viewModel.uiState.value.homeInline?.uuid)
+
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(firstUuid))
+        assertEquals(false, viewModel.uiState.value.options?.canMove)
+
+        viewModel.onEvent(WidgetsEvent.AddAnotherRequested)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(secondInfo).copy(label = "Second")))
+        advanceUntilIdle()
+
+        assertEquals(listOf("First", "Second"), viewModel.uiState.value.homeWidgets.map { it.savedLabel })
+
+        val secondUuid = viewModel.uiState.value.homeWidgets[1].uuid
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(secondUuid))
+        assertEquals(true, viewModel.uiState.value.options?.canMoveUp)
+        assertEquals(false, viewModel.uiState.value.options?.canMoveDown)
+
+        viewModel.onEvent(WidgetsEvent.MoveUpRequested)
+        advanceUntilIdle()
+
+        assertEquals(listOf("Second", "First"), viewModel.uiState.value.homeWidgets.map { it.savedLabel })
+        assertEquals(false, viewModel.uiState.value.options?.canMoveUp)
+        assertEquals(true, viewModel.uiState.value.options?.canMoveDown)
+
+        viewModel.onEvent(WidgetsEvent.MoveDownRequested)
+        advanceUntilIdle()
+
+        assertEquals(listOf("First", "Second"), viewModel.uiState.value.homeWidgets.map { it.savedLabel })
+    }
+
+    @Test
+    fun `replace swaps only the selected widget`() = runTest(dispatcher) {
+        val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
+        val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
+        val thirdInfo = providerInfo(ComponentName("dev.example", "dev.example.Third"))
+        val viewModel = viewModel()
+        advanceUntilIdle()
+        manager.offer(firstInfo)
+        manager.offer(secondInfo)
+        manager.offer(thirdInfo)
+
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(firstInfo).copy(label = "First")))
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.AddAnotherRequested)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(secondInfo).copy(label = "Second")))
+        advanceUntilIdle()
+
+        val firstUuid = viewModel.uiState.value.homeWidgets[0].uuid
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(firstUuid))
+        viewModel.onEvent(WidgetsEvent.ReplaceRequested)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(thirdInfo).copy(label = "Third")))
+        advanceUntilIdle()
+
+        assertEquals(listOf("Third", "Second"), viewModel.uiState.value.homeWidgets.map { it.savedLabel })
+    }
 }

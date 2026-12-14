@@ -12,7 +12,8 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResult
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
-import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetReconfigurePolicy
+import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetPlacementMode
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
@@ -42,8 +43,9 @@ class WidgetsViewModel @Inject internal constructor(
     internal val session: WidgetHostSession,
     private val results: WidgetActivityResults,
     @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
-    private val savedState: SavedStateHandle,
+    savedState: SavedStateHandle,
 ) : ViewModel() {
+    private val pendingState = WidgetsPendingState(savedState)
     private val state = MutableStateFlow(WidgetsUiState())
     internal val uiState: StateFlow<WidgetsUiState> = state.asStateFlow()
 
@@ -53,135 +55,159 @@ class WidgetsViewModel @Inject internal constructor(
     private var windowWidthDp = DEFAULT_WIDTH_DP
     private var windowHeightDp = DEFAULT_HEIGHT_DP
     private var windowDensity = DEFAULT_DENSITY
+    private var pickerMode: WidgetPlacementMode = WidgetPlacementMode.Append
+
+    private val placementTarget = object : WidgetsPlacementTarget {
+        override fun openOptions(uuid: String?) {
+            if (uuid != null) applyCapabilities(uuid, enterResize = false)
+        }
+
+        override fun closeOptions() = state.update { it.copy(options = null) }
+
+        override fun startResize() {
+            val uuid = state.value.options?.uuid ?: state.value.homeInline?.uuid ?: return
+            applyCapabilities(uuid, enterResize = true)
+        }
+
+        override fun resizeHeight(heightDp: Int) {
+            val uuid = state.value.resizingUuid ?: state.value.homeInline?.uuid ?: return
+            viewModelScope.launch { actions.resizeHeight(uuid, heightDp, windowHeightDp, windowDensity) }
+        }
+
+        override fun finishResize() = state.update { it.copy(resizingUuid = null, resizeBounds = null) }
+
+        override fun openWidgetConfigure(isSettings: Boolean) {
+            val uuid = state.value.options?.uuid ?: state.value.homeInline?.uuid ?: return
+            state.update { it.copy(options = null) }
+            viewModelScope.launch {
+                val step = if (isSettings) actions.beginWidgetSettings(uuid) else actions.beginReconfigure(uuid)
+                step?.let { handle(it) }
+            }
+        }
+
+        override fun setFullWidth(fullWidth: Boolean) {
+            val uuid = state.value.options?.uuid ?: return
+            viewModelScope.launch { actions.setFullWidth(uuid, fullWidth) }
+        }
+
+        override fun moveWidget(uuid: String?, delta: Int) {
+            if (uuid == null) return
+            viewModelScope.launch { actions.move(uuid, delta) }
+        }
+
+        override fun removeWidget(uuid: String?) {
+            if (uuid == null) return
+            state.update { current ->
+                val clearResize = current.resizingUuid == uuid
+                current.copy(
+                    options = current.options?.takeUnless { it.uuid == uuid },
+                    resizingUuid = if (clearResize) null else current.resizingUuid,
+                    resizeBounds = if (clearResize) null else current.resizeBounds,
+                )
+            }
+            viewModelScope.launch { coordinator.remove(uuid) }
+        }
+    }
+
+    private val eventTarget = object : WidgetsEventTarget {
+        override val placement: WidgetsPlacementTarget = placementTarget
+
+        override fun setListening(listening: Boolean) {
+            if (listening) session.onStart() else session.onStop()
+        }
+
+        override fun updateWindowSize(widthDp: Int, heightDp: Int, density: Float) {
+            windowWidthDp = widthDp
+            windowHeightDp = heightDp
+            windowDensity = density
+            state.update { it.copy(windowHeightDp = heightDp) }
+            val activeUuid = state.value.resizingUuid ?: state.value.options?.uuid
+            if (activeUuid != null) applyCapabilities(activeUuid, enterResize = state.value.resizing)
+        }
+
+        override fun openPicker(mode: WidgetPlacementMode) {
+            pickerMode = mode
+            state.update {
+                it.copy(picker = WidgetPickerState(), options = null, resizingUuid = null, resizeBounds = null)
+            }
+            refreshPicker("")
+        }
+
+        override fun closePicker() = state.update { it.copy(picker = null) }
+
+        override fun updateQuery(query: String) = refreshPicker(query)
+
+        override fun addWidget(selection: ProviderSelection) = add(selection)
+
+        override fun clearMessage() = state.update { it.copy(message = null) }
+    }
 
     init {
         viewModelScope.launch {
-            store.observeHomeInline().collect { placed -> state.update { it.copy(homeInline = placed) } }
+            store.observeHomeInlineList().collect(::onHomeWidgetsChanged)
         }
         viewModelScope.launch {
             // A half-added widget is abandoned unless its result is on the way: [KEY_PENDING] survives process
             // death with the activity's saved state, and the activity result is held until this screen takes it
             // (widgets spec rule 13).
-            val resuming = savedState.contains(KEY_PENDING) ||
-                savedState.contains(KEY_RECONFIGURE) ||
-                results.pending.value != null
+            val resuming = pendingState.hasActiveResult() || results.pending.value != null
             if (!resuming) coordinator.sweepAbandoned()
             session.sweepOrphans(store.list())
         }
         viewModelScope.launch { results.pending.filterNotNull().collect(::finishWithResult) }
     }
 
-    internal fun onEvent(event: WidgetsEvent) {
-        when (event) {
-            WidgetsEvent.Started -> session.onStart()
-
-            WidgetsEvent.Stopped -> session.onStop()
-
-            is WidgetsEvent.WindowSized -> {
-                windowWidthDp = event.widthDp
-                windowHeightDp = event.heightDp
-                windowDensity = event.density
-                if (state.value.optionsOpen || state.value.resizing) refreshWidgetCapabilities()
-            }
-
-            WidgetsEvent.PickerOpened -> openPicker()
-
-            WidgetsEvent.PickerClosed -> state.update { it.copy(picker = null) }
-
-            is WidgetsEvent.QueryChanged -> refreshPicker(event.query)
-
-            is WidgetsEvent.ProviderSelected -> add(event.selection)
-
-            else -> onPlacedWidgetEvent(event)
-        }
-    }
-
-    private fun onPlacedWidgetEvent(event: WidgetsEvent) {
-        when (event) {
-            WidgetsEvent.OptionsOpened -> openOptions()
-
-            WidgetsEvent.OptionsClosed -> state.update { it.copy(optionsOpen = false) }
-
-            WidgetsEvent.ResizeRequested -> startResize()
-
-            is WidgetsEvent.HeightChanged -> {
-                val uuid = state.value.homeInline?.uuid
-                if (uuid != null) {
-                    viewModelScope.launch {
-                        actions.resizeHeight(uuid, event.heightDp, windowHeightDp, windowDensity)
-                    }
-                }
-            }
-
-            WidgetsEvent.ResizeFinished -> state.update { it.copy(resizing = false) }
-
-            WidgetsEvent.ReconfigureRequested -> {
-                val uuid = state.value.homeInline?.uuid
-                if (uuid != null) {
-                    state.update { it.copy(optionsOpen = false) }
-                    viewModelScope.launch { actions.beginReconfigure(uuid)?.let { handle(it) } }
-                }
-            }
-
-            WidgetsEvent.RemoveRequested -> {
-                val uuid = state.value.homeInline?.uuid
-                if (uuid != null) {
-                    state.update { it.copy(optionsOpen = false, resizing = false) }
-                    viewModelScope.launch { coordinator.remove(uuid) }
-                }
-            }
-
-            WidgetsEvent.MessageShown -> state.update { it.copy(message = null) }
-
-            else -> Unit
-        }
-    }
+    internal fun onEvent(event: WidgetsEvent) = dispatchWidgetsEvent(event, state.value, eventTarget)
 
     internal suspend fun preview(selection: ProviderSelection): WidgetPreview = withContext(dispatcher) {
         catalog.preview(selection)
     }
 
-    private fun openPicker() {
-        state.update { it.copy(picker = WidgetPickerState(), optionsOpen = false, resizing = false) }
-        refreshPicker("")
-    }
-
-    private fun openOptions() {
-        if (state.value.homeInline != null) {
-            refreshWidgetCapabilities()
-            state.update { it.copy(optionsOpen = true) }
+    private fun onHomeWidgetsChanged(widgets: List<WidgetPlacement>) {
+        state.update { current ->
+            val currentOptions = current.options?.let { open ->
+                widgets.firstOrNull { it.uuid == open.uuid }?.let { placement ->
+                    WidgetOptionsState.from(placement, widgets, session.infoFor(placement))
+                }
+            }
+            val currentResizing = current.resizingUuid?.takeIf { id -> widgets.any { it.uuid == id } }
+            current.copy(
+                homeWidgets = widgets,
+                options = currentOptions,
+                resizingUuid = currentResizing,
+                resizeBounds = if (currentResizing != null) current.resizeBounds else null,
+            )
         }
     }
 
-    private fun startResize() {
-        refreshWidgetCapabilities()
-        state.update {
-            if (it.homeInline != null && it.canResize) {
-                it.copy(optionsOpen = false, resizing = true)
+    private fun applyCapabilities(uuid: String, enterResize: Boolean) {
+        val widgets = state.value.homeWidgets
+        val placement = widgets.firstOrNull { it.uuid == uuid } ?: return
+        val info = session.infoFor(placement)
+        val bounds = info?.takeIf(WidgetResizePolicy::isVerticallyResizable)
+            ?.let { WidgetResizePolicy.bounds(it, windowHeightDp, windowDensity) }
+        state.update { current ->
+            if (enterResize) {
+                current.copy(
+                    options = null,
+                    resizingUuid = if (bounds != null) uuid else null,
+                    resizeBounds = bounds,
+                )
             } else {
-                it.copy(optionsOpen = false)
+                current.copy(
+                    options = WidgetOptionsState.from(placement, widgets, info),
+                    resizeBounds = bounds,
+                )
             }
         }
     }
 
     private fun add(selection: ProviderSelection) {
+        val mode = pickerMode
+        pendingState.saveMode(mode)
         state.update { it.copy(picker = null) }
-        viewModelScope.launch { handle(coordinator.begin(selection, windowWidthDp)) }
-    }
-
-    /** What the options and the resize frame may offer for the placed widget, read back from its provider. */
-    private fun refreshWidgetCapabilities() {
-        val placement = state.value.homeInline ?: return
-        val info = session.infoFor(placement)
-        val bounds = info?.takeIf(WidgetResizePolicy::isVerticallyResizable)
-            ?.let { WidgetResizePolicy.bounds(it, windowHeightDp, windowDensity) }
-        state.update {
-            it.copy(
-                canResize = bounds != null,
-                canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
-                resizeBounds = bounds,
-            )
-        }
+        val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
+        viewModelScope.launch { handle(coordinator.begin(selection, widthDp, mode)) }
     }
 
     private fun refreshPicker(query: String) {
@@ -197,44 +223,44 @@ class WidgetsViewModel @Inject internal constructor(
 
     private suspend fun finishWithResult(result: WidgetActivityResult) {
         results.take(result)
-        val reconfiguring = savedState.get<String>(KEY_RECONFIGURE)
-        val uuid = savedState.get<String>(KEY_PENDING)
+        val reconfiguring = pendingState.reconfiguringUuid()
+        val uuid = pendingState.pendingUuid()
+        val mode = pendingState.loadMode()
         when {
             result.requestCode == WidgetHostIds.REQUEST_BIND -> {
-                if (uuid != null) handle(coordinator.onBindResult(uuid, result.resultCode))
+                if (uuid != null) handle(coordinator.onBindResult(uuid, result.resultCode, mode))
             }
 
             reconfiguring != null -> {
-                savedState.remove<String>(KEY_RECONFIGURE)
-                // Either answer keeps the placed widget; only the provider's own setup changed.
+                pendingState.clearReconfiguringUuid()
                 actions.onReconfigureResult(reconfiguring, result.resultCode)
             }
 
-            uuid != null -> handle(coordinator.onConfigureResult(uuid, result.resultCode))
+            uuid != null -> handle(coordinator.onConfigureResult(uuid, result.resultCode, mode))
         }
     }
 
     private suspend fun handle(step: WidgetBindStep) {
         when (step) {
             is WidgetBindStep.AskBindConsent -> {
-                savedState[KEY_PENDING] = step.uuid
+                pendingState.setPendingUuid(step.uuid)
                 effectChannel.send(WidgetsEffect.OpenBindConsent(step.intent))
             }
 
             is WidgetBindStep.Configure -> {
-                savedState[KEY_PENDING] = step.uuid
+                pendingState.setPendingUuid(step.uuid)
                 effectChannel.send(WidgetsEffect.OpenConfigure(step.appWidgetId))
             }
 
             is WidgetBindStep.Reconfigure -> {
-                savedState[KEY_RECONFIGURE] = step.uuid
+                pendingState.setReconfiguringUuid(step.uuid)
                 effectChannel.send(WidgetsEffect.OpenConfigure(step.appWidgetId))
             }
 
-            is WidgetBindStep.Placed -> savedState.remove<String>(KEY_PENDING)
+            is WidgetBindStep.Placed -> pendingState.clearPending()
 
             is WidgetBindStep.Cancelled -> {
-                savedState.remove<String>(KEY_PENDING)
+                pendingState.clearPending()
                 if (step.reason != CancelReason.Unknown) state.update { it.copy(message = WidgetsMessage.NotAdded) }
             }
         }
@@ -246,5 +272,6 @@ class WidgetsViewModel @Inject internal constructor(
         const val DEFAULT_WIDTH_DP = 360
         const val DEFAULT_HEIGHT_DP = 640
         const val DEFAULT_DENSITY = 1f
+        private const val DEFAULT_INSET_HORIZONTAL_DP = 32
     }
 }

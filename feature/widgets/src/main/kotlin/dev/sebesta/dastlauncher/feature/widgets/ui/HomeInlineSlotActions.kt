@@ -1,0 +1,18 @@
+package dev.sebesta.dastlauncher.feature.widgets.ui
+
+import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+
+/**
+ * Callbacks and resize state passed to [HomeInlineWidgetsSlot].
+ */
+internal class HomeInlineSlotActions(
+    val onOptions: (String) -> Unit,
+    val onReplace: (String) -> Unit,
+    val onRemove: (String) -> Unit,
+    val onMoveUp: (String) -> Unit = {},
+    val onMoveDown: (String) -> Unit = {},
+    val resizingUuid: String? = null,
+    val resizeBounds: WidgetHeightBounds? = null,
+    val onResizeHeight: (Int) -> Unit = {},
+    val onResizeEnd: () -> Unit = {},
+)

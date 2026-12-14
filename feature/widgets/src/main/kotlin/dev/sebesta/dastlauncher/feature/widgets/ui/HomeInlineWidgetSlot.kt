@@ -1,26 +1,42 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
+import android.appwidget.AppWidgetProviderInfo
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
+import dev.sebesta.dastlauncher.feature.widgets.WidgetsViewModel
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
+import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+import kotlin.math.max
+import kotlin.math.min
 
 /**
- * The widget under the header, or nothing at all: with no widget the slot has no height, so the favourites start where
- * they would without it. A widget whose provider is gone and one that fails to build become cards, never a crash
- * (widgets spec rules 24 and 26).
+ * Single-widget overload retained for callers and tests that render one slot directly.
  */
 @Composable
 internal fun HomeInlineWidgetSlot(
@@ -35,27 +51,135 @@ internal fun HomeInlineWidgetSlot(
     resizeBounds: WidgetHeightBounds? = null,
     onResizeHeight: (Int) -> Unit = {},
     onResizeEnd: () -> Unit = {},
+    windowHeightDp: Int? = null,
 ) {
-    if (placement == null) return
-    val slotModifier = modifier.padding(vertical = Spacing.Small)
+    HomeInlineWidgetsSlot(
+        placements = listOfNotNull(placement),
+        session = session,
+        slot = slot,
+        actions = HomeInlineSlotActions(
+            onOptions = { onOptions() },
+            onReplace = { onReplace() },
+            onRemove = { onRemove() },
+            resizingUuid = placement?.uuid?.takeIf { resizing },
+            resizeBounds = resizeBounds,
+            onResizeHeight = onResizeHeight,
+            onResizeEnd = onResizeEnd,
+        ),
+        modifier = modifier,
+        windowHeightDp = windowHeightDp,
+    )
+}
+
+/**
+ * The widgets under the header, or nothing at all: with no widgets the slot has no height, so the favourites start
+ * where they would without it. A widget whose provider is gone and one that fails to build become cards, never a
+ * crash (widgets spec rules 24 and 26). Each widget may span full width or use the default horizontal inset (W4).
+ */
+@Composable
+internal fun HomeInlineWidgetsSlot(
+    placements: List<WidgetPlacement>,
+    session: WidgetHostSession,
+    slot: WidgetSlotState,
+    actions: HomeInlineSlotActions,
+    modifier: Modifier = Modifier,
+    windowHeightDp: Int? = null,
+) {
+    if (placements.isEmpty()) return
+    val density = LocalDensity.current.density
+    val containerHeightPx = LocalWindowInfo.current.containerSize.height
+    val effectiveWindowHeightDp = windowHeightDp ?: if (containerHeightPx > 0) {
+        with(LocalDensity.current) { containerHeightPx.toDp().value.toInt() }.coerceAtLeast(1)
+    } else {
+        WidgetsViewModel.DEFAULT_HEIGHT_DP
+    }
+
+    val viewsByUuid = remember { mutableStateMapOf<String, AppWidgetHostView>() }
+    val boundsByUuid = remember { mutableStateMapOf<String, Rect>() }
+    var lastTouchedUuid by remember { mutableStateOf<String?>(null) }
+    val currentPlacements by rememberUpdatedState(placements)
+    val currentOnOptions by rememberUpdatedState(actions.onOptions)
+
+    DisposableEffect(slot) {
+        slot.onLongPress = {
+            val current = currentPlacements
+            val targetUuid = lastTouchedUuid?.takeIf { id -> current.any { it.uuid == id } }
+                ?: current.firstOrNull()?.uuid
+            if (targetUuid != null) {
+                (viewsByUuid[targetUuid] as? DastAppWidgetHostView)?.claimTouch()
+                currentOnOptions(targetUuid)
+            }
+        }
+        onDispose {
+            slot.onLongPress = null
+            slot.bounds = null
+        }
+    }
+
+    Column(modifier = modifier.fillMaxWidth()) {
+        placements.forEachIndexed { index, placement ->
+            key(placement.uuid) {
+                SingleInlineWidgetItem(
+                    placement = placement,
+                    index = index,
+                    totalCount = placements.size,
+                    session = session,
+                    windowHeightDp = effectiveWindowHeightDp,
+                    density = density,
+                    actions = actions,
+                    onViewReady = { view ->
+                        if (view != null) viewsByUuid[placement.uuid] = view else viewsByUuid.remove(placement.uuid)
+                    },
+                    onTouchDown = { lastTouchedUuid = placement.uuid },
+                    onBoundsChange = { rect ->
+                        if (rect != null) boundsByUuid[placement.uuid] = rect else boundsByUuid.remove(placement.uuid)
+                        slot.bounds = unionRect(boundsByUuid.values)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SingleInlineWidgetItem(
+    placement: WidgetPlacement,
+    index: Int,
+    totalCount: Int,
+    session: WidgetHostSession,
+    windowHeightDp: Int,
+    density: Float,
+    actions: HomeInlineSlotActions,
+    onViewReady: (AppWidgetHostView?) -> Unit,
+    onTouchDown: () -> Unit,
+    onBoundsChange: (Rect?) -> Unit,
+) {
+    val currentOnViewReady by rememberUpdatedState(onViewReady)
+    val horizontalPadding = if (placement.fullWidth) 0.dp else Spacing.Large
+    val slotModifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = horizontalPadding, vertical = Spacing.Small)
     val appWidgetId = placement.appWidgetId
     val info = remember(appWidgetId) { session.infoFor(placement) }
     var reloads by remember { mutableIntStateOf(0) }
     val view = remember(appWidgetId, reloads) {
-        if (appWidgetId != null &&
-            info != null
-        ) {
+        if (appWidgetId != null && info != null) {
             runCatching { session.createView(appWidgetId, info) }.getOrNull()
         } else {
             null
         }
     }
+    DisposableEffect(view) {
+        currentOnViewReady(view)
+        onDispose { currentOnViewReady(null) }
+    }
+
     when {
         info == null || appWidgetId == null -> WidgetStatusCard(
             message = stringResource(R.string.widgets_unavailable),
             actionLabel = stringResource(R.string.widgets_unavailable_replace),
-            onAction = onReplace,
-            onRemove = onRemove,
+            onAction = { actions.onReplace(placement.uuid) },
+            onRemove = { actions.onRemove(placement.uuid) },
             modifier = slotModifier,
         )
 
@@ -63,19 +187,29 @@ internal fun HomeInlineWidgetSlot(
             message = stringResource(R.string.widgets_could_not_load),
             actionLabel = stringResource(R.string.widgets_reload),
             onAction = { reloads++ },
-            onRemove = onRemove,
+            onRemove = { actions.onRemove(placement.uuid) },
             modifier = slotModifier,
         )
 
         else -> PlacedWidgetContent(
             placement = placement,
+            info = info,
             view = view,
-            slot = slot,
-            onOptions = onOptions,
-            resizing = resizing,
-            resizeBounds = resizeBounds,
-            onResizeHeight = onResizeHeight,
-            onResizeEnd = onResizeEnd,
+            windowHeightDp = windowHeightDp,
+            density = density,
+            moveActions = HostedWidgetMoveActions(
+                moveUpLabel = stringResource(R.string.widgets_action_move_up),
+                onMoveUp = if (index > 0) ({ actions.onMoveUp(placement.uuid) }) else null,
+                moveDownLabel = stringResource(R.string.widgets_action_move_down),
+                onMoveDown = if (index < totalCount - 1) ({ actions.onMoveDown(placement.uuid) }) else null,
+            ),
+            onOptions = { actions.onOptions(placement.uuid) },
+            onTouchDown = onTouchDown,
+            onBoundsChange = onBoundsChange,
+            resizing = actions.resizingUuid == placement.uuid,
+            resizeBounds = actions.resizeBounds,
+            onResizeHeight = actions.onResizeHeight,
+            onResizeEnd = actions.onResizeEnd,
             modifier = slotModifier,
         )
     }
@@ -85,9 +219,14 @@ internal fun HomeInlineWidgetSlot(
 @Composable
 private fun PlacedWidgetContent(
     placement: WidgetPlacement,
+    info: AppWidgetProviderInfo,
     view: AppWidgetHostView,
-    slot: WidgetSlotState,
+    windowHeightDp: Int,
+    density: Float,
+    moveActions: HostedWidgetMoveActions,
     onOptions: () -> Unit,
+    onTouchDown: () -> Unit,
+    onBoundsChange: (Rect?) -> Unit,
     resizing: Boolean,
     resizeBounds: WidgetHeightBounds?,
     onResizeHeight: (Int) -> Unit,
@@ -100,27 +239,56 @@ private fun PlacedWidgetContent(
         placement.savedLabel
     }
     val optionsLabel = stringResource(R.string.widgets_options)
-    val hosted: @Composable (Int, Modifier) -> Unit = { heightDp, hostedModifier ->
+    val effectiveBounds = WidgetResizePolicy.bounds(info, windowHeightDp, density)
+    val resolvedHeightDp = if (placement.heightDp > 0) {
+        effectiveBounds.clamp(placement.heightDp)
+    } else {
+        WidgetResizePolicy.initialHeightDp(info, windowHeightDp, density)
+    }
+    val windowCapDp = maxOf(
+        resolvedHeightDp,
+        windowHeightDp * WidgetHeightMetrics.MAX_WINDOW_PERCENT / 100,
+    )
+    val maxHeightDp = maxOf(effectiveBounds.maxDp, windowCapDp)
+
+    val hosted: @Composable (Int, Int, Modifier) -> Unit = { minHeightDp, maxAllowedDp, hostedModifier ->
         HostedWidgetView(
             view = view,
             label = hostedLabel,
-            heightDp = heightDp,
+            minHeightDp = minHeightDp,
+            maxHeightDp = maxAllowedDp,
             optionsActionLabel = optionsLabel,
-            slot = slot,
             onOptions = onOptions,
+            onTouchDown = onTouchDown,
+            onBoundsChange = onBoundsChange,
             modifier = hostedModifier,
+            moveActions = moveActions,
         )
     }
-    val bounds = resizeBounds
-    if (resizing && bounds != null) {
+    if (resizing && resizeBounds != null) {
         WidgetResizeFrame(
-            currentHeightDp = placement.heightDp,
-            bounds = bounds,
+            currentHeightDp = resolvedHeightDp,
+            bounds = resizeBounds,
             onHeightChange = onResizeHeight,
             onDone = onResizeEnd,
             modifier = modifier,
-        ) { previewHeightDp -> hosted(previewHeightDp, Modifier) }
+        ) { previewHeightDp -> hosted(previewHeightDp, resizeBounds.maxDp, Modifier) }
     } else {
-        hosted(placement.heightDp, modifier)
+        hosted(resolvedHeightDp, maxHeightDp, modifier)
     }
+}
+
+private fun unionRect(rects: Collection<Rect>): Rect? {
+    if (rects.isEmpty()) return null
+    var left = Float.POSITIVE_INFINITY
+    var top = Float.POSITIVE_INFINITY
+    var right = Float.NEGATIVE_INFINITY
+    var bottom = Float.NEGATIVE_INFINITY
+    rects.forEach { rect ->
+        left = min(left, rect.left)
+        top = min(top, rect.top)
+        right = max(right, rect.right)
+        bottom = max(bottom, rect.bottom)
+    }
+    return Rect(left, top, right, bottom)
 }

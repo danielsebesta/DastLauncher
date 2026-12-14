@@ -5,26 +5,32 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.RemoteViews
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 
 /**
  * The only place a platform widget view enters Compose. Home's arbiter owns the touch: it reads where the widget is
- * from [slot], and when it decides a touch is a long-press it calls back here, where the view lets go of the touch.
+ * from [onBoundsChange], and when it decides a touch is a long-press it calls back into the slot, where
+ * [DastAppWidgetHostView.claimTouch] lets go of the touch.
+ *
+ * Uses [heightIn] with [minHeightDp]..[maxHeightDp] and sets [AppWidgetHostView.setMinimumHeight] instead of a
+ * fixed height so wrapping widget content at 200 % font scale can expand up to [maxHeightDp] without clipping.
  *
  * @param label what TalkBack reads for the widget, such as "Weather, work".
  * @param optionsActionLabel the TalkBack action that does what a long-press does.
@@ -33,42 +39,85 @@ import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 internal fun HostedWidgetView(
     view: AppWidgetHostView,
     label: String,
-    heightDp: Int,
+    minHeightDp: Int,
+    maxHeightDp: Int,
     optionsActionLabel: String,
-    slot: WidgetSlotState,
     onOptions: () -> Unit,
+    onTouchDown: () -> Unit,
+    onBoundsChange: (Rect?) -> Unit,
     modifier: Modifier = Modifier,
+    moveActions: HostedWidgetMoveActions = HostedWidgetMoveActions(),
 ) {
     val currentOnOptions by rememberUpdatedState(onOptions)
-    DisposableEffect(view, slot) {
-        slot.onLongPress = {
-            (view as? DastAppWidgetHostView)?.claimTouch()
-            currentOnOptions()
-        }
+    val currentOnTouchDown by rememberUpdatedState(onTouchDown)
+    val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
+    val currentMoveActions by rememberUpdatedState(moveActions)
+    val minHeightPx = with(LocalDensity.current) { minHeightDp.dp.roundToPx() }
+
+    DisposableEffect(view) {
+        (view as? DastAppWidgetHostView)?.onTouchDown = { currentOnTouchDown() }
         onDispose {
-            slot.onLongPress = null
-            slot.bounds = null
+            (view as? DastAppWidgetHostView)?.onTouchDown = null
+            currentOnBoundsChange(null)
         }
     }
-    AndroidView(
-        factory = {
-            (view.parent as? ViewGroup)?.removeView(view)
-            view
-        },
-        modifier = modifier
-            .fillMaxWidth()
-            .height(heightDp.dp)
-            .onGloballyPositioned { slot.bounds = it.boundsInWindow() }
-            .semantics {
-                contentDescription = label
-                customActions = listOf(
-                    CustomAccessibilityAction(optionsActionLabel) {
-                        currentOnOptions()
-                        true
-                    },
-                )
+
+    key(view) {
+        AndroidView(
+            factory = {
+                (view.parent as? ViewGroup)?.removeView(view)
+                view.minimumHeight = minHeightPx
+                view
             },
+            update = { hostView ->
+                if (hostView.minimumHeight != minHeightPx) {
+                    hostView.minimumHeight = minHeightPx
+                    hostView.requestLayout()
+                }
+            },
+            modifier = modifier
+                .fillMaxWidth()
+                .heightIn(min = minHeightDp.dp, max = maxOf(minHeightDp, maxHeightDp).dp)
+                .onGloballyPositioned { currentOnBoundsChange(it.boundsInWindow()) }
+                .semantics {
+                    contentDescription = label
+                    customActions = buildCustomActions(
+                        optionsActionLabel = optionsActionLabel,
+                        onOptions = { currentOnOptions() },
+                        moveActions = currentMoveActions,
+                    )
+                },
+        )
+    }
+}
+
+private fun buildCustomActions(
+    optionsActionLabel: String,
+    onOptions: () -> Unit,
+    moveActions: HostedWidgetMoveActions,
+): List<CustomAccessibilityAction> = buildList {
+    add(
+        CustomAccessibilityAction(optionsActionLabel) {
+            onOptions()
+            true
+        },
     )
+    moveActions.onMoveUp?.let { moveUp ->
+        add(
+            CustomAccessibilityAction(moveActions.moveUpLabel) {
+                moveUp()
+                true
+            },
+        )
+    }
+    moveActions.onMoveDown?.let { moveDown ->
+        add(
+            CustomAccessibilityAction(moveActions.moveDownLabel) {
+                moveDown()
+                true
+            },
+        )
+    }
 }
 
 /** A provider's generated preview, drawn by the platform from its [RemoteViews]. */

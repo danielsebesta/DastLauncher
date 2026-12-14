@@ -18,4 +18,6 @@ data class WidgetPlacement(
     val heightDp: Int,
     val savedLabel: String,
     val isPendingConfig: Boolean,
+    val fullWidth: Boolean = false,
+    val sortOrder: Int = 0,
 )

@@ -6,7 +6,6 @@ import android.content.pm.LauncherApps
 import android.os.Build
 import android.os.UserHandle
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.data.widgets.WidgetInitialHeight
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProfiles
@@ -45,12 +44,7 @@ internal class AndroidWidgetCatalog @Inject constructor(
     override fun preview(selection: ProviderSelection): WidgetPreview = previews.load(selection)
 
     private fun item(info: AppWidgetProviderInfo, profile: UserHandle, safeWindowHeightDp: Int): WidgetProviderItem {
-        val bounds = WidgetResizePolicy.bounds(info, safeWindowHeightDp, density)
-        val height = WidgetInitialHeight.of(
-            targetCellHeight = info.targetCellHeightOrZero(),
-            minHeightDp = info.minHeight.toDp(),
-            bounds = bounds,
-        )
+        val height = WidgetResizePolicy.initialHeightDp(info, safeWindowHeightDp, density)
         val label = info.loadLabel(context.packageManager).orEmpty()
         return WidgetProviderItem(ProviderSelection(info, profile, label, height), sizeHint(info))
     }

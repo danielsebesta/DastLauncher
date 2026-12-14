@@ -32,14 +32,18 @@ internal class WidgetBindCoordinator @Inject constructor(
     private val store: WidgetPlacementStore,
     private val profiles: WidgetProfiles,
 ) {
-    suspend fun begin(selection: ProviderSelection, widthDp: Int): WidgetBindStep {
+    suspend fun begin(
+        selection: ProviderSelection,
+        widthDp: Int,
+        mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
+    ): WidgetBindStep {
         val appWidgetId = host.allocateAppWidgetId()
         val pending = pendingPlacement(appWidgetId, selection)
         store.save(pending)
         val provider = selection.info.provider
         val options = WidgetSizeReport.options(widthDp.toFloat(), selection.heightDp.toFloat())
         return if (manager.bindAppWidgetIdIfAllowed(appWidgetId, selection.profile, provider, options)) {
-            afterBind(pending, selection.info)
+            afterBind(pending, selection.info, mode)
         } else {
             WidgetBindStep.AskBindConsent(
                 uuid = pending.uuid,
@@ -52,22 +56,30 @@ internal class WidgetBindCoordinator @Inject constructor(
         }
     }
 
-    suspend fun onBindResult(uuid: String, resultCode: Int): WidgetBindStep {
+    suspend fun onBindResult(
+        uuid: String,
+        resultCode: Int,
+        mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
+    ): WidgetBindStep {
         val pending = pendingRow(uuid) ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
         val info = pending.appWidgetId?.let(manager::getAppWidgetInfo)
         return if (resultCode == Activity.RESULT_OK && info != null) {
-            afterBind(pending, info)
+            afterBind(pending, info, mode)
         } else {
             discard(pending, CancelReason.BindDenied)
         }
     }
 
-    suspend fun onConfigureResult(uuid: String, resultCode: Int): WidgetBindStep {
+    suspend fun onConfigureResult(
+        uuid: String,
+        resultCode: Int,
+        mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
+    ): WidgetBindStep {
         val pending = pendingRow(uuid) ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
         return if (resultCode ==
             Activity.RESULT_OK
         ) {
-            place(pending)
+            place(pending, mode)
         } else {
             discard(pending, CancelReason.ConfigureCancelled)
         }
@@ -84,15 +96,22 @@ internal class WidgetBindCoordinator @Inject constructor(
         store.delete(uuid)
     }
 
-    private suspend fun afterBind(pending: WidgetPlacement, info: AppWidgetProviderInfo): WidgetBindStep =
-        if (WidgetConfigurePolicy.requiresConfiguration(info)) {
-            WidgetBindStep.Configure(pending.uuid, checkNotNull(pending.appWidgetId))
-        } else {
-            place(pending)
-        }
+    private suspend fun afterBind(
+        pending: WidgetPlacement,
+        info: AppWidgetProviderInfo,
+        mode: WidgetPlacementMode,
+    ): WidgetBindStep = if (WidgetConfigurePolicy.requiresConfiguration(info)) {
+        WidgetBindStep.Configure(pending.uuid, checkNotNull(pending.appWidgetId))
+    } else {
+        place(pending, mode)
+    }
 
-    private suspend fun place(pending: WidgetPlacement): WidgetBindStep {
-        val commit = store.commit(pending.uuid) ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
+    private suspend fun place(pending: WidgetPlacement, mode: WidgetPlacementMode): WidgetBindStep {
+        val commit = when (mode) {
+            WidgetPlacementMode.ReplaceAll -> store.commit(pending.uuid)
+            WidgetPlacementMode.Append -> store.commitIncremental(pending.uuid, replaceTargetUuid = null)
+            is WidgetPlacementMode.Replace -> store.commitIncremental(pending.uuid, replaceTargetUuid = mode.targetUuid)
+        } ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
         commit.replaced.forEach { old -> old.appWidgetId?.let(host::deleteAppWidgetId) }
         return WidgetBindStep.Placed(commit)
     }

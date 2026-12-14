@@ -5,15 +5,20 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 
 internal data class WidgetsUiState(
-    val homeInline: WidgetPlacement? = null,
+    val homeWidgets: List<WidgetPlacement> = emptyList(),
     val picker: WidgetPickerState? = null,
-    val optionsOpen: Boolean = false,
-    val canResize: Boolean = false,
-    val canReconfigure: Boolean = false,
-    val resizing: Boolean = false,
+    val options: WidgetOptionsState? = null,
+    val resizingUuid: String? = null,
     val resizeBounds: WidgetHeightBounds? = null,
     val message: WidgetsMessage? = null,
-)
+    val windowHeightDp: Int = WidgetsViewModel.DEFAULT_HEIGHT_DP,
+) {
+    val homeInline: WidgetPlacement? get() = homeWidgets.firstOrNull()
+    val optionsOpen: Boolean get() = options != null
+    val canResize: Boolean get() = options?.canResize == true
+    val canReconfigure: Boolean get() = options?.canReconfigure == true
+    val resizing: Boolean get() = resizingUuid != null
+}
 
 internal data class WidgetPickerState(
     val query: String = "",

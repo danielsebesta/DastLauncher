@@ -45,7 +45,9 @@ internal interface WidgetsModule {
         @Provides
         @Singleton
         fun widgetDatabase(@ApplicationContext context: Context): WidgetDatabase =
-            Room.databaseBuilder<WidgetDatabase>(context, DATABASE_NAME).build()
+            Room.databaseBuilder<WidgetDatabase>(context, DATABASE_NAME)
+                .addMigrations(WidgetDatabase.MIGRATION_1_2)
+                .build()
 
         @Provides
         @IntoSet

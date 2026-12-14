@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.bind
 
 import android.app.Activity
+import android.appwidget.AppWidgetProviderInfo
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
@@ -8,9 +9,10 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * What can still be done to a widget that is already placed: resize it within its provider's bounds, and run its
- * configure screen again for the same widget id (widgets spec rules 14 and 17). Neither action adds or removes a
- * placement, so a backing-out here never frees the widget id the way cancelling a first configure does.
+ * What can still be done to a widget that is already placed: resize it within its provider's bounds, run its
+ * configure/settings screen again for the same widget id (widgets spec rules 14 and 17), toggle full width, or move
+ * it up or down among placed home widgets. None of these actions removes a placement, so backing out of configure
+ * never frees the widget id the way cancelling a first configure does.
  */
 @Singleton
 internal class PlacedWidgetActions @Inject constructor(
@@ -18,11 +20,21 @@ internal class PlacedWidgetActions @Inject constructor(
     private val store: WidgetPlacementStore,
 ) {
     /** The configure screen for [uuid]'s widget, or null when there is nothing to reconfigure. */
-    suspend fun beginReconfigure(uuid: String): WidgetBindStep.Reconfigure? {
+    suspend fun beginReconfigure(uuid: String): WidgetBindStep.Reconfigure? =
+        beginConfigureForExisting(uuid, WidgetReconfigurePolicy::canReconfigure)
+
+    /** The provider's settings (configure) screen for [uuid]'s widget, or null when none is declared. */
+    suspend fun beginWidgetSettings(uuid: String): WidgetBindStep.Reconfigure? =
+        beginConfigureForExisting(uuid, WidgetSettingsPolicy::hasSettings)
+
+    private suspend fun beginConfigureForExisting(
+        uuid: String,
+        allowed: (AppWidgetProviderInfo?) -> Boolean,
+    ): WidgetBindStep.Reconfigure? {
         val placement = committedRow(uuid) ?: return null
         val appWidgetId = placement.appWidgetId ?: return null
         val info = manager.getAppWidgetInfo(appWidgetId) ?: return null
-        if (!WidgetReconfigurePolicy.canReconfigure(info)) return null
+        if (!allowed(info)) return null
         return WidgetBindStep.Reconfigure(uuid, appWidgetId)
     }
 
@@ -49,6 +61,20 @@ internal class PlacedWidgetActions @Inject constructor(
         val heightDp = WidgetResizePolicy.bounds(info, windowHeightDp, density).clamp(requestedHeightDp)
         store.resize(uuid, heightDp)
         return heightDp
+    }
+
+    /** Toggles whether [uuid] spans full screen width without side padding. */
+    suspend fun setFullWidth(uuid: String, fullWidth: Boolean): Boolean {
+        committedRow(uuid) ?: return false
+        store.setFullWidth(uuid, fullWidth)
+        return true
+    }
+
+    /** Reorders [uuid] by [delta] (-1 up, +1 down) among committed widgets on its surface. */
+    suspend fun move(uuid: String, delta: Int): Boolean {
+        committedRow(uuid) ?: return false
+        store.moveOrder(uuid, delta)
+        return true
     }
 
     private suspend fun committedRow(uuid: String): WidgetPlacement? =

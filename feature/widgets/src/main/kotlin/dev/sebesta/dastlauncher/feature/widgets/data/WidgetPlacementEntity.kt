@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
+import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -18,6 +19,8 @@ internal data class WidgetPlacementEntity(
     val heightDp: Int,
     val savedLabel: String,
     val isPendingConfig: Boolean,
+    @ColumnInfo(defaultValue = "0") val fullWidth: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
 )
 
 internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
@@ -30,6 +33,8 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     heightDp = heightDp,
     savedLabel = savedLabel,
     isPendingConfig = isPendingConfig,
+    fullWidth = fullWidth,
+    sortOrder = sortOrder,
 )
 
 /** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
@@ -46,6 +51,8 @@ internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
         heightDp = heightDp,
         savedLabel = savedLabel,
         isPendingConfig = isPendingConfig,
+        fullWidth = fullWidth,
+        sortOrder = sortOrder,
     )
 }
 

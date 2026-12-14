@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 /** Saves placements: provider, profile, size and the device-local widget id. Never widget content. */
 interface WidgetPlacementStore {
     /** The committed widget under the header, or null. A pending placement is never emitted. */
     fun observeHomeInline(): Flow<WidgetPlacement?>
+
+    /** All committed home inline widgets in display order. Pending placements are never emitted. */
+    fun observeHomeInlineList(): Flow<List<WidgetPlacement>> = observeHomeInline().map { listOfNotNull(it) }
 
     suspend fun list(): List<WidgetPlacement>
 
@@ -19,8 +23,21 @@ interface WidgetPlacementStore {
      */
     suspend fun commit(uuid: String): WidgetCommit?
 
+    /**
+     * Ends the pending state of [uuid] while keeping existing placements on its surface. When [replaceTargetUuid] is
+     * non-null, only that placement is removed and its position in the order is reused; when null, [uuid] is
+     * appended at the end. Null when [uuid] is unknown or already committed.
+     */
+    suspend fun commitIncremental(uuid: String, replaceTargetUuid: String?): WidgetCommit? = commit(uuid)
+
     /** Persists a resized height for an existing placement; the caller clamps it to the provider's bounds first. */
     suspend fun resize(uuid: String, heightDp: Int)
+
+    /** Persists whether an existing placement spans full screen width without side padding. */
+    suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
+
+    /** Moves an existing committed placement by [delta] positions (-1 for up, +1 for down) within its surface. */
+    suspend fun moveOrder(uuid: String, delta: Int) = Unit
 
     suspend fun delete(uuid: String)
 }

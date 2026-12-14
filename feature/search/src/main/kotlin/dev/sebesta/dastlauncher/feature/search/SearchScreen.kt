@@ -1,11 +1,15 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import androidx.compose.foundation.interaction.DragInteraction
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -24,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -34,10 +39,13 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.TextRange
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
+import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
 import dev.sebesta.dastlauncher.feature.search.ui.WebPrivacyDialog
 import dev.sebesta.dastlauncher.feature.search.ui.searchEngineLabel
 import dev.sebesta.dastlauncher.feature.search.ui.text
@@ -54,6 +62,7 @@ private const val RESULTS_ORDER = 2f
  * only gives the field its first text.
  *
  * @param focusRequester when given, the caller moves focus to the field, as the route does when search opens.
+ * @param imeVisible when set, replaces the real IME inset. Production leaves it null and reads [WindowInsets.isImeVisible].
  */
 @Composable
 internal fun SearchScreen(
@@ -61,6 +70,7 @@ internal fun SearchScreen(
     onEvent: (SearchEvent) -> Unit,
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null,
+    imeVisible: Boolean? = null,
 ) {
     val fieldState = rememberTextFieldState(state.text)
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -97,6 +107,7 @@ internal fun SearchScreen(
             focusRequester = focusRequester,
             listState = listState,
             snackbarHost = snackbarHost,
+            imeVisible = imeVisible ?: WindowInsets.isImeVisible,
         )
     }
 }
@@ -110,7 +121,11 @@ private fun SearchColumn(
     focusRequester: FocusRequester?,
     listState: LazyListState,
     snackbarHost: SnackbarHostState,
+    imeVisible: Boolean,
 ) {
+    val ownFocus = remember { FocusRequester() }
+    val requester = focusRequester ?: ownFocus
+    val keyboard = LocalSoftwareKeyboardController.current
     // The field stays above the keyboard: the bottom padding is the keyboard when it is open and the
     // navigation bar when it is not, so the surface never jumps as the IME animates in (rule 2).
     Column(
@@ -131,7 +146,7 @@ private fun SearchColumn(
                 fieldState = fieldState,
                 onEnter = { onEvent(SearchEvent.EnterPressed) },
                 onClose = { onEvent(SearchEvent.CloseRequested) },
-                modifier = if (focusRequester == null) field else field.focusRequester(focusRequester),
+                modifier = field.focusRequester(requester),
                 menu = state.menu,
                 onMenuEvent = onEvent,
             )
@@ -151,11 +166,16 @@ private fun SearchColumn(
             fieldContent()
             chipsContent()
         }
-        ResultsList(
+        SearchResults(
             state = state,
             onEvent = onEvent,
-            modifier = Modifier.weight(1f).semantics { traversalIndex = RESULTS_ORDER },
             listState = listState,
+            imeVisible = imeVisible,
+            onShowKeyboard = {
+                requester.requestFocus()
+                keyboard?.show()
+            },
+            modifier = Modifier.weight(1f),
         )
         SnackbarHost(hostState = snackbarHost)
         if (atBottom) {
@@ -191,6 +211,38 @@ private fun rememberSnackbarHost(state: SearchUiState, onEvent: (SearchEvent) ->
         }
     }
     return host
+}
+
+/** Results, with a keyboard button at the bottom end while the IME is closed. The list clears that button. */
+@Composable
+private fun SearchResults(
+    state: SearchUiState,
+    onEvent: (SearchEvent) -> Unit,
+    listState: LazyListState,
+    imeVisible: Boolean,
+    onShowKeyboard: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier) {
+        val listModifier = if (imeVisible) {
+            Modifier.fillMaxSize()
+        } else {
+            Modifier.fillMaxSize().padding(bottom = Sizes.MinTouchTarget + Spacing.Large)
+        }
+        ResultsList(
+            state = state,
+            onEvent = onEvent,
+            modifier = listModifier.semantics { traversalIndex = RESULTS_ORDER },
+            listState = listState,
+        )
+        SearchKeyboardButton(
+            visible = !imeVisible,
+            onShowKeyboard = onShowKeyboard,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(Spacing.Large),
+        )
+    }
 }
 
 /** Scrolling the results hides the keyboard; tapping the field shows it again (rule 7). */

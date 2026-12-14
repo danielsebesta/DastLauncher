@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import dev.sebesta.dastlauncher.data.search.canAcknowledgeWebTarget
+import dev.sebesta.dastlauncher.data.search.typed.BangParser
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 
 /** Whether typed text may be handed to one engine. */
@@ -19,4 +21,13 @@ internal fun webHandoff(engineId: String, acknowledgedIds: Set<String>): WebHand
     engineId == WebEngine.None.id -> WebHandoff.Never
     engineId in acknowledgedIds -> WebHandoff.Send
     else -> WebHandoff.Ask
+}
+
+/**
+ * The name a privacy note and the sent chip use. Null for the none engine and for an id that is neither a shipped
+ * engine nor a bundled bang, so a confirmation cannot send.
+ */
+internal fun webTargetName(engineId: String): String? {
+    if (!canAcknowledgeWebTarget(engineId)) return null
+    return WebEngine.byId(engineId)?.name ?: BangParser.siteName(engineId)
 }

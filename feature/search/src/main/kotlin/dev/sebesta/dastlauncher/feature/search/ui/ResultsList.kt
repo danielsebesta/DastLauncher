@@ -121,6 +121,9 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
 
         is SearchRow.Conversion ->
             ConversionResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
+
+        is SearchRow.TimeZone ->
+            TimeZoneResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
     }
 }
 

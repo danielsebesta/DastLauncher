@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasStateDescription
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -41,5 +43,19 @@ internal class SearchToolRowsTest {
         composeRule.onNodeWithText("= 3.10686 mi").performClick()
 
         assertTrue(SearchEvent.ResultCopied("3.10686") in events)
+    }
+
+    @Test
+    fun aTimeZoneRowCopiesItsTime() {
+        show(SearchPreviewData.timeZone)
+        composeRule.onNodeWithText("= 07:00 (+1 day)").assertIsDisplayed().performClick()
+
+        assertTrue(SearchEvent.ResultCopied("07:00") in events)
+    }
+
+    @Test
+    fun aHiddenAppRowIsLabelled() {
+        show(SearchPreviewData.hiddenApp)
+        composeRule.onNodeWithText("Notes").assert(hasStateDescription("Hidden"))
     }
 }

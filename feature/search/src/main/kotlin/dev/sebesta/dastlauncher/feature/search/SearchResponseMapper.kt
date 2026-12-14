@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.EntryResult
+import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.ResultBlock
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchResult
@@ -21,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
 
 /**
  * Turns what the engine found into what the screen draws: result rows matched to their index entries, the chips, the
@@ -66,12 +68,13 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is EntryResult -> rowOfEntry(result)
         is ToolResult.Calculation -> SearchRow.Calculation(result.result)
         is ToolResult.Conversion -> SearchRow.Conversion(result.result)
+        is ToolResult.TimeZone -> SearchRow.TimeZone(result.result)
         is TypedValueResult, is WebResult -> null
     }
 
     /** An app row needs its index entry, for the profile it opens in; a contact and a shortcut carry all they need. */
     private fun rowOfEntry(result: EntryResult): SearchRow? = when (result.source) {
-        SearchSource.Apps -> appsBySearchId[result.id]?.toRow()
+        SearchSource.Apps -> appsBySearchId[result.id]?.toRow()?.copy(hidden = result.entry.hidden)
 
         SearchSource.Contacts -> SearchRow.Contact(
             lookupUri = result.id,
@@ -131,6 +134,8 @@ internal class SearchResponseMapper(private val index: AppIndex) {
 
         is ToolResult.Conversion -> SearchRow.CONVERTER_KEY
 
+        is ToolResult.TimeZone -> SearchRow.TIME_ZONE_KEY
+
         is TypedValueResult -> chips.firstOrNull { it is ActionChip.Typed }?.key
 
         is WebResult -> chips.firstOrNull { it.key == "web:${result.engine.id}" }?.key
@@ -145,6 +150,11 @@ internal fun AppEntry.toRow() = SearchRow.App(
         isSuspended -> Availability.Suspended
         isProfilePaused -> Availability.Paused
         else -> Availability.Available
+    },
+    hidden = when (hiddenLevel) {
+        ModelHiddenLevel.Shown -> HiddenLevel.Everywhere
+        ModelHiddenLevel.SearchOnly -> HiddenLevel.SearchOnly
+        ModelHiddenLevel.Never -> HiddenLevel.Never
     },
 )
 

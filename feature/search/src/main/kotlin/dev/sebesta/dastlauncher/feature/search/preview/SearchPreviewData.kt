@@ -3,11 +3,13 @@ package dev.sebesta.dastlauncher.feature.search.preview
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.feature.search.SearchBody
@@ -28,10 +30,11 @@ internal object SearchPreviewData {
         label: String,
         profile: ProfileKind = ProfileKind.Personal,
         availability: Availability = Availability.Available,
+        hidden: HiddenLevel = HiddenLevel.Everywhere,
     ): SearchRow.App {
         val serial = if (profile == ProfileKind.Work) WORK_SERIAL else PERSONAL_SERIAL
         val packageName = "preview.${label.lowercase().replace(' ', '.')}"
-        return SearchRow.App(AppEntryId(packageName, "Main", serial), label, profile, availability)
+        return SearchRow.App(AppEntryId(packageName, "Main", serial), label, profile, availability, hidden)
     }
 
     val maps = app("Maps")
@@ -42,8 +45,15 @@ internal object SearchPreviewData {
     val camera = app("Camera")
     val messages = app("Messages")
     val vault = app("Vault", ProfileKind.Private)
+    val hiddenNotes = app("Notes", hidden = HiddenLevel.SearchOnly)
 
     val duckDuckGo = ActionChip.Web("duckduckgo", "DuckDuckGo", "text", "https://duckduckgo.com/?q=text")
+    val youTubeBang = ActionChip.Web(
+        "bang:yt",
+        "YouTube",
+        "cats",
+        "https://www.youtube.com/results?search_query=cats",
+    )
 
     val empty = SearchUiState()
 
@@ -104,6 +114,38 @@ internal object SearchPreviewData {
         chips = listOf(duckDuckGo),
         bestMatchKey = SearchRow.CONVERTER_KEY,
         filters = listOf(SearchSource.Tools),
+    )
+
+    val timeZone = SearchUiState(
+        text = "15:00 Tokyo",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(
+                    SearchSource.Tools,
+                    listOf(SearchRow.TimeZone(TimeZoneResult("15:00 Tokyo", "07:00", 1))),
+                ),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = SearchRow.TIME_ZONE_KEY,
+        filters = listOf(SearchSource.Tools),
+    )
+
+    val bang = SearchUiState(
+        text = "!yt cats",
+        body = SearchBody.NoResults,
+        chips = listOf(youTubeBang),
+        bestMatchKey = youTubeBang.key,
+    )
+
+    val hiddenApp = SearchUiState(
+        text = "notes",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Apps, listOf(hiddenNotes))),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = hiddenNotes.key,
+        filters = listOf(SearchSource.Apps),
     )
 
     val noResults = SearchUiState(

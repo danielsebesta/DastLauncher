@@ -90,7 +90,7 @@ internal fun ConversionResultRow(
 }
 
 @Composable
-private fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
+internal fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
     // Numbers and expressions read left to right in a right-to-left layout too (section 5).
     val numbers = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
     ListItem(

@@ -4,8 +4,10 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 
 /** One row of a block, as the screen draws it. [key] is stable across runs, for the list and for the best match. */
@@ -18,6 +20,7 @@ internal sealed interface SearchRow {
         val label: String,
         val profile: ProfileKind,
         val availability: Availability,
+        val hidden: HiddenLevel = HiddenLevel.Everywhere,
     ) : SearchRow {
         override val key: String get() = "app:${appId.profileSerial}/${appId.packageName}/${appId.activityName}"
     }
@@ -60,8 +63,13 @@ internal sealed interface SearchRow {
         override val key: String get() = CONVERTER_KEY
     }
 
+    data class TimeZone(val result: TimeZoneResult) : SearchRow {
+        override val key: String get() = TIME_ZONE_KEY
+    }
+
     companion object {
         const val CALCULATOR_KEY = "tool:calculator"
         const val CONVERTER_KEY = "tool:converter"
+        const val TIME_ZONE_KEY = "tool:timezone"
     }
 }

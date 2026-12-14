@@ -52,6 +52,8 @@ internal class SearchOpener @Inject constructor(
 
         is ToolResult.Conversion -> copy(result.result.lines.firstOrNull()?.number)
 
+        is ToolResult.TimeZone -> copy(result.result.time)
+
         is TypedValueResult -> run(ActionChip.Typed(result.value.actions.first(), result.value))
 
         is WebResult -> run(ActionChip.Web(result.engine.id, result.engine.name, text, result.url))

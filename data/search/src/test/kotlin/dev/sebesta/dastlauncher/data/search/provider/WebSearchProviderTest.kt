@@ -41,4 +41,20 @@ class WebSearchProviderTest {
     fun `blank text gives no chip`() = runTest {
         assertEquals(emptyList<WebResult>(), results("   "))
     }
+
+    @Test
+    fun `a bang is one chip for that site even when no engine is selected`() = runTest {
+        chosen.value = listOf(WebEngine.None)
+        val chip = results("!yt cats").single()
+        assertEquals("bang:yt", chip.engine.id)
+        assertEquals("YouTube", chip.engine.name)
+        assertEquals("https://www.youtube.com/results?search_query=cats", chip.url)
+        assertEquals(emptyList<WebResult>(), results("cats"))
+    }
+
+    @Test
+    fun `a bang with no query opens nothing and an unknown bang stays a normal search`() = runTest {
+        assertEquals(emptyList<WebResult>(), results("!yt"))
+        assertEquals("duckduckgo", results("!nope cats").single().engine.id)
+    }
 }

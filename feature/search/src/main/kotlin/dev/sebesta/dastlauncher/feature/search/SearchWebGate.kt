@@ -1,13 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search
 
-import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Decides whether a web hand-off may leave the device. The first time an engine would receive the text, search asks;
- * the none engine never sends and never asks.
+ * Decides whether a web hand-off may leave the device. The first time an engine or a bang would receive the text,
+ * search asks, and the note names that site. The none engine never sends and never asks. A bang is not that
+ * engine: the user typed it, so it asks once and then sends, even while none is selected.
  */
 internal class SearchWebGate(
     private val menu: SearchMenuHost,
@@ -65,10 +65,10 @@ internal class SearchWebGate(
         val note = pending ?: return
         pending = null
         onPrompt(null)
-        val engine = WebEngine.byId(note.engineId)?.takeUnless { it == WebEngine.None } ?: return
+        val name = webTargetName(note.engineId) ?: return
         scope.launch {
             menu.acknowledge(note.engineId)
-            send(ActionChip.Web(engine.id, engine.name, note.text, note.url))
+            send(ActionChip.Web(note.engineId, name, note.text, note.url))
         }
     }
 

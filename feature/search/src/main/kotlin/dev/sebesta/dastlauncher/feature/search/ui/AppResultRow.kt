@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
@@ -37,6 +38,7 @@ internal fun AppResultRow(
             Availability.Available -> null
             Availability.Suspended, Availability.Paused -> stringResource(R.string.search_tag_paused)
         },
+        if (row.hidden != HiddenLevel.Everywhere) stringResource(R.string.search_tag_hidden) else null,
     )
     AppRow(
         label = row.label,
@@ -114,5 +116,13 @@ private fun PausedWorkAppResultRowPreview() {
 private fun SuspendedAppResultRowPreview() {
     SearchPreviewTheme {
         AppResultRow(row = SearchPreviewData.frozen, highlighted = false, onClick = {})
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun HiddenAppResultRowPreview() {
+    SearchPreviewTheme {
+        AppResultRow(row = SearchPreviewData.hiddenNotes, highlighted = false, onClick = {})
     }
 }

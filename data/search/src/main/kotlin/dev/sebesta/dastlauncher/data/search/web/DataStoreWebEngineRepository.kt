@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.WebPrivacyAcknowledgements
+import dev.sebesta.dastlauncher.data.search.canAcknowledgeWebTarget
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -42,7 +43,7 @@ internal class DataStoreWebEngineRepository(private val store: DataStore<Prefere
     }
 
     override suspend fun acknowledge(engineId: String) {
-        if (WebEngine.byId(engineId) == null || engineId == WebEngine.None.id) return
+        if (!canAcknowledgeWebTarget(engineId)) return
         store.edit { prefs ->
             // A new set: DataStore forbids mutating the stored one in place.
             prefs[AcknowledgedEnginesKey] = prefs[AcknowledgedEnginesKey].orEmpty() + engineId

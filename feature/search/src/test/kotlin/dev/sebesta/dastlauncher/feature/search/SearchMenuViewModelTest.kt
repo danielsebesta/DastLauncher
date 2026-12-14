@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.usageKey
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
@@ -175,6 +176,61 @@ class SearchMenuViewModelTest {
     }
 
     @Test
+    fun `a bang asks before it sends and a dismissal sends nothing`() = runTest {
+        privacy.acknowledged.value = emptySet()
+        engines.chosen.value = WebEngine.None
+        val viewModel = viewModel()
+        viewModel.type("!yt cats")
+        val bang = webBang("cats")
+        engine.run("!yt cats").emit(response("!yt cats", chips = listOf(bang), bestMatch = bang))
+
+        viewModel.onEvent(SearchEvent.ChipClicked(youTubeChip("cats")))
+
+        assertTrue(chips.run.isEmpty())
+        assertEquals("bang:yt", viewModel.state.privacyNote?.engineId)
+        assertFalse(viewModel.state.closeRequested)
+
+        viewModel.onEvent(SearchEvent.PrivacyNoteDismissed)
+
+        assertNull(viewModel.state.privacyNote)
+        assertTrue(chips.run.isEmpty())
+        assertTrue(privacy.acknowledged.value.isEmpty())
+    }
+
+    @Test
+    fun `confirming a bang sends it and the next one does not ask again`() = runTest {
+        privacy.acknowledged.value = emptySet()
+        engines.chosen.value = WebEngine.None
+        val viewModel = viewModel()
+        viewModel.type("!yt cats")
+        val bang = webBang("cats")
+        engine.run("!yt cats").emit(response("!yt cats", chips = listOf(bang), bestMatch = bang))
+
+        viewModel.enter()
+
+        assertTrue(chips.run.isEmpty())
+        assertEquals("bang:yt", viewModel.state.privacyNote?.engineId)
+
+        viewModel.onEvent(SearchEvent.PrivacyNoteConfirmed)
+
+        val sent = chips.run.single() as ActionChip.Web
+        assertEquals("bang:yt", sent.engineId)
+        assertEquals("YouTube", sent.engineName)
+        assertEquals("https://www.youtube.com/results?search_query=cats", sent.url)
+        assertTrue(viewModel.state.closeRequested)
+        assertNull(viewModel.state.privacyNote)
+        assertTrue("bang:yt" in privacy.acknowledged.value)
+
+        val again = viewModel()
+        again.type("!yt cats")
+        engine.run("!yt cats").emit(response("!yt cats", chips = listOf(bang), bestMatch = bang))
+        again.enter()
+
+        assertEquals(2, chips.run.size)
+        assertNull(again.state.privacyNote)
+    }
+
+    @Test
     fun `the none engine never sends and never asks`() = runTest {
         privacy.acknowledged.value = setOf(WebEngine.None.id)
         val viewModel = viewModel()
@@ -190,4 +246,16 @@ class SearchMenuViewModelTest {
         assertNull(viewModel.state.privacyNote)
         assertFalse(viewModel.state.closeRequested)
     }
+
+    private fun webBang(query: String) = WebResult(
+        WebEngine("bang:yt", "YouTube", null),
+        "https://www.youtube.com/results?search_query=$query",
+    )
+
+    private fun youTubeChip(query: String) = ActionChip.Web(
+        "bang:yt",
+        "YouTube",
+        query,
+        "https://www.youtube.com/results?search_query=$query",
+    )
 }

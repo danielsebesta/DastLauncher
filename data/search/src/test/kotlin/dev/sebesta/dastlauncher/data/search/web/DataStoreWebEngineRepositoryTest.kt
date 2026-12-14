@@ -72,4 +72,15 @@ class DataStoreWebEngineRepositoryTest {
 
         assertEquals(setOf("google"), repository.acknowledgedIds.first { it.isNotEmpty() })
     }
+
+    @Test
+    fun `a bang is acknowledged on its own`() = runTest(UnconfinedTestDispatcher()) {
+        val repository = DataStoreWebEngineRepository(store())
+
+        repository.acknowledge("bang:yt")
+        repository.acknowledge("nope")
+        repository.acknowledge(WebEngine.None.id)
+
+        assertEquals(setOf("bang:yt"), repository.acknowledgedIds.first { it.isNotEmpty() })
+    }
 }

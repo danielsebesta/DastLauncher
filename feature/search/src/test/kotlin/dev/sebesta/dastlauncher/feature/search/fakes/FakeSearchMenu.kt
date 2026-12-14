@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.search.fakes
 
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.WebPrivacyAcknowledgements
+import dev.sebesta.dastlauncher.data.search.canAcknowledgeWebTarget
 import dev.sebesta.dastlauncher.data.search.preferences.SearchOptionPreferences
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.search.data.SwipeUpSearch
@@ -54,7 +55,7 @@ internal class FakeWebPrivacy(
     override val acknowledgedIds: Flow<Set<String>> = acknowledged
 
     override suspend fun acknowledge(engineId: String) {
-        if (engineId == WebEngine.None.id || WebEngine.byId(engineId) == null) return
+        if (!canAcknowledgeWebTarget(engineId)) return
         acknowledged.value = acknowledged.value + engineId
     }
 }

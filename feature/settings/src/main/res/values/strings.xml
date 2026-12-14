@@ -246,6 +246,8 @@
   <string name="settings_icon_pack_preset_material_symbols_summary">Bundled Material Symbols glyphs where a default exists</string>
   <string name="settings_icon_pack_picker_heading">Choose one global icon pack</string>
   <string name="settings_unknown_app_icons_heading">Unknown apps</string>
+  <string name="settings_unknown_app_icon_own">App’s own icon</string>
+  <string name="settings_unknown_app_icon_own_summary">The icon the app ships with</string>
   <string name="settings_unknown_app_icon_monogram">Monogram</string>
   <string name="settings_unknown_app_icon_monogram_summary">Letters from the app name</string>
   <string name="settings_unknown_app_icon_ring">Ring</string>

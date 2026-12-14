@@ -24,7 +24,10 @@ internal object IconResolver {
             ?: globalSymbol(request)
             ?: platformIcon(request)
 
-    /** A curated catalog mapping after packs; unknown apps get a label monogram or a ring. */
+    /**
+     * A curated catalog mapping after packs. An app it does not cover gets a label monogram or a ring, or, for
+     * [UnknownAppIconFallback.AppIcon], nothing here so that [platformIcon] shows the app's own icon.
+     */
     private fun globalSymbol(request: IconResolveRequest): ResolvedIcon? {
         if (!request.materialSymbolsDefault || request.choice !is PerAppIconChoice.Automatic) return null
         val symbol = dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCategoryDefaults.symbolFor(
@@ -43,6 +46,8 @@ internal object IconResolver {
         }
         val tint = dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary
         return glyph ?: when (request.unknownAppIconFallback) {
+            UnknownAppIconFallback.AppIcon -> null
+
             UnknownAppIconFallback.Ring ->
                 ResolvedIcon.BundledMonogram(text = "", tintRole = tint, ring = true)
 

@@ -3,7 +3,7 @@
 - **Family:** Material Symbols Rounded variable font (Apache-2.0)
 - **Upstream:** https://github.com/google/material-design-icons
 - **File:** `variablefont/MaterialSymbolsRounded[FILL,GRAD,opsz,wght].ttf` on `master` (fetched 2026-12-13)
-- **Bundled as:** `material_symbols_rounded_subset.ttf` (59 codepoints, ~133 KiB)
+- **Bundled as:** `material_symbols_rounded_subset.ttf` (60 codepoints, ~135 KiB)
 - **Regenerate:** from repo root, with fontTools 4.68+ installed:
 
 ```bash

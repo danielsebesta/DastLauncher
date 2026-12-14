@@ -75,6 +75,7 @@ REQUESTED = [
     "receipt_long",
     "qr_code_2",
     "qr_code_scanner",
+    "restart_alt",
 ]
 
 SUBSTITUTIONS: dict[str, str] = {

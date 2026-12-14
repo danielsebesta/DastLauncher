@@ -18,6 +18,6 @@ class MaterialSymbolFontAssetTest {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val size = context.resources.openRawResource(R.font.material_symbols_rounded_subset).use { it.readBytes().size }
         assertTrue(size in 1 until 300 * 1024)
-        assertEquals(59, MaterialSymbolCatalog.all().size)
+        assertEquals(60, MaterialSymbolCatalog.all().size)
     }
 }

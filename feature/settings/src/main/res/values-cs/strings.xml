@@ -258,6 +258,8 @@
   <string name="settings_icon_pack_preset_material_symbols_summary">Vestavěné glyfy Material Symbols, kde existuje výchozí</string>
   <string name="settings_icon_pack_picker_heading">Vyberte globální balíček ikon</string>
   <string name="settings_unknown_app_icons_heading">Neznámé aplikace</string>
+  <string name="settings_unknown_app_icon_own">Vlastní ikona aplikace</string>
+  <string name="settings_unknown_app_icon_own_summary">Ikona, kterou aplikace obsahuje</string>
   <string name="settings_unknown_app_icon_monogram">Monogram</string>
   <string name="settings_unknown_app_icon_monogram_summary">Písmena z názvu aplikace</string>
   <string name="settings_unknown_app_icon_ring">Kruh</string>

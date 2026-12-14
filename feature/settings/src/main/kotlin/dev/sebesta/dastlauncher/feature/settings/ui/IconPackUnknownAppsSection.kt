@@ -10,7 +10,9 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
@@ -24,6 +26,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+
+private const val OWN_ICON_CORNER_FRACTION = 0.3f
 
 internal fun LazyListScope.unknownAppIconFallbackSection(
     selected: UnknownAppIconFallback,
@@ -58,6 +62,9 @@ private fun UnknownAppFallbackRow(
     onClick: () -> Unit,
 ) {
     val (label, summary) = when (fallback) {
+        UnknownAppIconFallback.AppIcon -> stringResource(R.string.settings_unknown_app_icon_own) to
+            stringResource(R.string.settings_unknown_app_icon_own_summary)
+
         UnknownAppIconFallback.Monogram -> stringResource(R.string.settings_unknown_app_icon_monogram) to
             stringResource(R.string.settings_unknown_app_icon_monogram_summary)
 
@@ -69,6 +76,7 @@ private fun UnknownAppFallbackRow(
         enabled = enabled,
         leadingContent = {
             when (fallback) {
+                UnknownAppIconFallback.AppIcon -> UnknownAppOwnIconPreview()
                 UnknownAppIconFallback.Monogram -> UnknownAppMonogramPreview()
                 UnknownAppIconFallback.Ring -> UnknownAppRingPreview()
             }
@@ -93,6 +101,24 @@ internal fun UnknownAppMonogramPreview(modifier: Modifier = Modifier) {
 }
 
 @Composable
+internal fun UnknownAppOwnIconPreview(modifier: Modifier = Modifier) {
+    val tint = MaterialTheme.colorScheme.onSurfaceVariant
+    val size = Sizes.AppIconSmall
+    Canvas(modifier.size(size)) {
+        val stroke = size.toPx() * 0.09f
+        val inset = size.toPx() * 0.2f
+        val side = size.toPx() - 2f * inset
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(inset, inset),
+            size = Size(side, side),
+            cornerRadius = CornerRadius(side * OWN_ICON_CORNER_FRACTION),
+            style = Stroke(width = stroke),
+        )
+    }
+}
+
+@Composable
 internal fun UnknownAppRingPreview(modifier: Modifier = Modifier) {
     val tint = MaterialTheme.colorScheme.onSurfaceVariant
     val size = Sizes.AppIconSmall
@@ -109,4 +135,10 @@ internal fun UnknownAppRingPreview(modifier: Modifier = Modifier) {
 @Composable
 private fun UnknownAppRingPreviewPreview() {
     DastLauncherTheme { UnknownAppRingPreview() }
+}
+
+@Preview
+@Composable
+private fun UnknownAppOwnIconPreviewPreview() {
+    DastLauncherTheme { UnknownAppOwnIconPreview() }
 }

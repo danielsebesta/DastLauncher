@@ -26,8 +26,8 @@ interface LauncherSettingsStore {
 
     suspend fun setMaterialSymbolsDefault(enabled: Boolean) = Unit
 
-    /** Storage key for icons of unknown apps when Material Symbols is on (`monogram` or `ring`). */
-    val unknownAppIconFallbackKey: Flow<String> get() = flowOf("monogram")
+    /** Storage key for icons of unknown apps when Material Symbols is on (`app_icon`, `monogram` or `ring`). */
+    val unknownAppIconFallbackKey: Flow<String> get() = flowOf("app_icon")
 
     suspend fun setUnknownAppIconFallbackKey(key: String) = Unit
 

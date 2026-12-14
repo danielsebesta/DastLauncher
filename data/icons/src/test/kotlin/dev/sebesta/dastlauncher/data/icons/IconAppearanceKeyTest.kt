@@ -40,6 +40,17 @@ class IconAppearanceKeyTest {
     }
 
     @Test
+    fun `every unknown app fallback gives a different key`() {
+        val keys = UnknownAppIconFallback.entries.map { fallback ->
+            IconThemeConfiguration.appearanceKey(
+                base.copy(materialSymbolsDefault = true, unknownAppIconFallback = fallback),
+                WALLPAPER_STAMP,
+            )
+        }
+        assertEquals(keys.size, keys.toSet().size)
+    }
+
+    @Test
     fun `an unrelated appearance change keeps the key`() {
         assertEquals(
             IconThemeConfiguration.appearanceKey(base, WALLPAPER_STAMP),

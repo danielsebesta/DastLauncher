@@ -150,6 +150,15 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
     TextDef(SettingKey.ICON_SHAPE, "system"),
+    ChoiceDef(
+        SettingKey.UNKNOWN_APP_ICON_FALLBACK,
+        SettingKey.UNKNOWN_APP_ICON_OWN,
+        setOf(
+            SettingKey.UNKNOWN_APP_ICON_OWN,
+            SettingKey.UNKNOWN_APP_ICON_MONOGRAM,
+            SettingKey.UNKNOWN_APP_ICON_RING,
+        ),
+    ),
     FlagDef(SettingKey.SHOW_ICONS, true),
     FlagDef(SettingKey.SHOW_LABELS, true),
     ChoiceDef(SettingKey.THUMB_SIDE, SettingKey.THUMB_RIGHT, setOf(SettingKey.THUMB_LEFT, SettingKey.THUMB_RIGHT)),

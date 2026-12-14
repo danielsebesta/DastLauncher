@@ -100,7 +100,7 @@ internal class DataStoreLauncherSettingsStore(
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")
         val UNKNOWN_APP_ICON_FALLBACK = stringPreferencesKey("unknown_app_icon_fallback")
-        const val DEFAULT_UNKNOWN_APP_ICON_FALLBACK = "monogram"
+        const val DEFAULT_UNKNOWN_APP_ICON_FALLBACK = "app_icon"
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")

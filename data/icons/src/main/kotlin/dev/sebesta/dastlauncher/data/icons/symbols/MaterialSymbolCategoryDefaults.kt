@@ -4,7 +4,8 @@ import android.content.pm.ApplicationInfo
 
 /**
  * Category→glyph table: Game→sports_esports, Audio→music_note, Video→movie, Image→photo_library,
- * Social→chat, News→newspaper, Maps→map, Productivity→checklist. The intent classifier maps
+ * Social→chat, News→newspaper, Maps→map, Productivity→checklist, which any standard-intent glyph overrides because
+ * calendars, mail and file managers all file themselves under Productivity. The intent classifier maps
  * dial→phone, SMS→chat, web→public, camera→photo_camera, image content→photo_library,
  * audio content→music_note and video content→movie. A package in the curated table below wins over
  * the category, which wins over the intent: a store category is often wrong for a famous app (Chrome files itself
@@ -16,8 +17,11 @@ object MaterialSymbolCategoryDefaults {
         if (packageName in KEEP_OWN_ICON) {
             null
         } else {
-            packageName.knownPackageSymbol() ?: category.categorySymbol()
-                ?: intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
+            val intent = intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
+            packageName.knownPackageSymbol()
+                ?: intent.takeIf { category == ApplicationInfo.CATEGORY_PRODUCTIVITY }
+                ?: category.categorySymbol()
+                ?: intent
         }
 
     fun symbolFor(category: Int?, packageName: String): String? = symbolFor(category, null, packageName)
@@ -41,9 +45,39 @@ object MaterialSymbolCategoryDefaults {
         "com.brave.browser",
         -> "public"
 
+        "com.android.camera",
         "com.android.camera2",
         "com.google.android.GoogleCamera",
+        "com.sec.android.app.camera",
         -> "photo_camera"
+
+        "com.android.calendar",
+        "com.google.android.calendar",
+        "com.samsung.android.calendar",
+        "ws.xsoh.etar",
+        -> "calendar_today"
+
+        "com.android.settings",
+        "com.samsung.android.app.settings",
+        -> "settings"
+
+        "com.google.android.apps.nbu.files",
+        "com.google.android.documentsui",
+        "com.android.documentsui",
+        "com.android.fileexplorer",
+        "com.sec.android.app.myfiles",
+        "com.samsung.android.app.myfiles",
+        -> "folder"
+
+        "com.google.android.deskclock",
+        "com.android.deskclock",
+        "com.sec.android.app.clockpackage",
+        -> "schedule"
+
+        "com.google.android.calculator",
+        "com.android.calculator2",
+        "com.sec.android.app.popupcalculator",
+        -> "calculate"
 
         "com.google.android.apps.photos",
         "com.android.gallery3d",

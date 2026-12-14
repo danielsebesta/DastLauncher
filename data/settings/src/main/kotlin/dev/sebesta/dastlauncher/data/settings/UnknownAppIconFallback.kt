@@ -1,7 +1,10 @@
 package dev.sebesta.dastlauncher.data.settings
 
-/** How unknown apps look when the Material Symbols global preset is on and no default glyph matches. */
+/** What an app gets when the Material Symbols global preset is on and no default glyph matches it. */
 enum class UnknownAppIconFallback(val storageKey: String) {
+    /** The app's own system icon, as it looks without the preset. */
+    AppIcon("app_icon"),
+
     /** Up to two letters from the app's launcher-visible label. */
     Monogram("monogram"),
 
@@ -10,7 +13,10 @@ enum class UnknownAppIconFallback(val storageKey: String) {
     ;
 
     companion object {
+        val Default: UnknownAppIconFallback = AppIcon
+
+        /** An absent or unreadable key reads as [Default], so a newer or damaged file never breaks the setting. */
         fun fromStorageKey(key: String?): UnknownAppIconFallback =
-            entries.firstOrNull { it.storageKey == key } ?: Monogram
+            entries.firstOrNull { it.storageKey == key } ?: Default
     }
 }

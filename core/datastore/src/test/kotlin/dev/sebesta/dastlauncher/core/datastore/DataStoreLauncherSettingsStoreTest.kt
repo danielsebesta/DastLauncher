@@ -44,12 +44,14 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
-    fun `unknown app fallback defaults to monogram and persists ring`() = runBlocking {
-        assertEquals("monogram", store.unknownAppIconFallbackKey.first())
+    fun `unknown app fallback defaults to the apps own icon and persists every other choice`() = runBlocking {
+        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
         store.setUnknownAppIconFallbackKey("ring")
         assertEquals("ring", store.unknownAppIconFallbackKey.first())
         store.setUnknownAppIconFallbackKey("monogram")
         assertEquals("monogram", store.unknownAppIconFallbackKey.first())
+        store.setUnknownAppIconFallbackKey("app_icon")
+        assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
     }
 
     @Test

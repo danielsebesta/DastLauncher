@@ -45,7 +45,7 @@ internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit
         }
         item {
             BackupActionRow(
-                symbol = "settings",
+                symbol = "restart_alt",
                 title = stringResource(R.string.backup_reset_title),
                 summary = stringResource(R.string.backup_reset_summary),
                 containerColor = scheme.errorContainer,

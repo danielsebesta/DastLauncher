@@ -8,7 +8,7 @@ import androidx.core.graphics.createBitmap
 
 /**
  * Draws the bundled glyphs: one Material Symbols codepoint or a one/two-letter monogram, tinted for its plate
- * role. Extracted from [IconRenderer] when both the silhouette fallback and the bundled glyphs landed there.
+ * role.
  */
 internal object BundledGlyphRenderer {
     // The screen insets a glyph on its plate again, so these fill the bitmap enough to read at list size.

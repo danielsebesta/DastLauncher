@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
 /**
@@ -41,6 +42,7 @@ internal object BackupSettingsMapping {
         }
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
         texts[SettingKey.FONT] = if (appearance.useSystemFont) FONT_SYSTEM else FONT_BUNDLED
+        choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
         accentTexts(appearance.accent, choices, texts)
         gestureChoices(gestures, choices, texts)
         val base = BackupSettings(
@@ -102,6 +104,10 @@ internal object BackupSettingsMapping {
 
     /** Whether [settings] asks for the platform font rather than the bundled one. */
     fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
+
+    /** The unknown-app icon [settings] holds; a missing or unrecognised value reads as the default. */
+    fun unknownAppIconFallbackOf(settings: BackupSettings): UnknownAppIconFallback =
+        UnknownAppIconFallback.fromStorageKey(settings.choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK])
 
     /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */
     fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false

@@ -59,4 +59,5 @@
   <string name="material_symbol_receipt_long">Receipt</string>
   <string name="material_symbol_qr_code_2">QR code</string>
   <string name="material_symbol_qr_code_scanner">QR scanner</string>
+  <string name="material_symbol_restart_alt">Restart</string>
 </resources>

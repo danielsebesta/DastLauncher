@@ -131,6 +131,7 @@ internal class StoreBackupApplier @Inject constructor(
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
         settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))
+        settings.setUnknownAppIconFallback(BackupSettingsMapping.unknownAppIconFallbackOf(backupSettings))
         settings.setThumbSide(
             when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
                 SettingKey.THUMB_LEFT -> ThumbSide.Left

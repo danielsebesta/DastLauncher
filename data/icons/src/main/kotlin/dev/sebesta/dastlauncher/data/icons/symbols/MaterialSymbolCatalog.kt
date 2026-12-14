@@ -74,6 +74,7 @@ object MaterialSymbolCatalog {
         Entry("receipt_long", 0xEF6E, R.string.material_symbol_receipt_long),
         Entry("qr_code_2", 0xE00A, R.string.material_symbol_qr_code_2),
         Entry("qr_code_scanner", 0xF206, R.string.material_symbol_qr_code_scanner),
+        Entry("restart_alt", 0xF053, R.string.material_symbol_restart_alt),
     )
 
     private val byName = entries.associateBy { it.name }

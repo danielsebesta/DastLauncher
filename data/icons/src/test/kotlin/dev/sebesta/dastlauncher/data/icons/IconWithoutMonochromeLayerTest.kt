@@ -1,13 +1,16 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -15,11 +18,19 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 private const val SIZE = 24
+private const val LAYER_SIZE = 108
+private const val DISC_RADIUS = 30f
+private const val GLYPH_HALF_SIDE = 8f
+private const val HALF_ALPHA = 128
 
+/**
+ * With themed icons on, only an app that ships a monochrome layer is shown as a themed glyph; every other app keeps
+ * its own colour icon, as the platform launcher does. DastLauncher draws no glyph of its own from an app's colours.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-class IconSilhouetteTest {
+class IconWithoutMonochromeLayerTest {
     private val platform = FakeIconPlatform()
     private val entry = AppEntryId("com.example.mail", "com.example.mail.Main", 0L)
 
@@ -30,10 +41,7 @@ class IconSilhouetteTest {
         sizePx = SIZE,
     )
 
-    /**
-     * A 24x24 legacy picture: an opaque green band on the left, transparency on the right, and three probe pixels
-     * across the alpha threshold, one of them opaque white so luminance alone never decides the silhouette.
-     */
+    /** A 24x24 legacy picture: an opaque green band on the left and transparency on the right. */
     private fun legacy() = BitmapDrawable(
         null,
         Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply {
@@ -42,56 +50,63 @@ class IconSilhouetteTest {
                     setPixel(x, y, Color.GREEN)
                 }
             }
-            setPixel(6, 2, Color.argb(127, 0, 255, 0))
-            setPixel(7, 2, Color.argb(128, 0, 255, 0))
-            setPixel(8, 2, Color.WHITE)
+        },
+    )
+
+    /** The foreground of Settings, Camera and Files: a filled blue disc with a white glyph in the middle. */
+    private fun discWithGlyph() = BitmapDrawable(
+        null,
+        Bitmap.createBitmap(LAYER_SIZE, LAYER_SIZE, Bitmap.Config.ARGB_8888).apply {
+            val canvas = Canvas(this)
+            val centre = LAYER_SIZE / 2f
+            canvas.drawCircle(centre, centre, DISC_RADIUS, Paint().apply { color = Color.BLUE })
+            canvas.drawRect(
+                centre - GLYPH_HALF_SIDE,
+                centre - GLYPH_HALF_SIDE,
+                centre + GLYPH_HALF_SIDE,
+                centre + GLYPH_HALF_SIDE,
+                Paint().apply { color = Color.WHITE },
+            )
         },
     )
 
     @Test
-    fun `a themed request for a legacy icon without a monochrome layer renders a silhouette, not its colours`() {
+    fun `a themed request for a legacy icon without a monochrome layer keeps its colours`() {
         platform.icons[entry] = { legacy() }
         val pipeline = IconPipeline(platform)
 
-        val silhouette = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
+        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
 
-        assertEquals(AppIconKind.Monochrome, silhouette.kind)
-        assertEquals("opaque source is ink", Color.BLACK, silhouette.bitmap.getPixel(2, 12))
-        assertEquals("transparent source stays transparent", 0, Color.alpha(silhouette.bitmap.getPixel(18, 12)))
-        assertEquals("alpha below the threshold is dropped", 0, Color.alpha(silhouette.bitmap.getPixel(6, 2)))
-        assertEquals("alpha at the threshold is ink", Color.BLACK, silhouette.bitmap.getPixel(7, 2))
-        assertEquals(
-            "an opaque white pixel is ink whatever its luminance",
-            Color.BLACK,
-            silhouette.bitmap.getPixel(8, 2),
-        )
-        assertEquals(AppIconKind.Monochrome, IconPipeline(platform).kindOf(entry, IconStyle.Monochrome))
+        assertEquals(AppIconKind.Legacy, rendered.kind)
+        assertEquals(Color.GREEN, rendered.bitmap.getPixel(2, 12))
+        assertEquals(0, Color.alpha(rendered.bitmap.getPixel(18, 12)))
+        assertEquals(AppIconKind.Legacy, pipeline.kindOf(entry, IconStyle.Monochrome))
     }
 
-    /** A transparent square with an opaque red block in the middle: a glyph that fills a ninth of the layer. */
-    private fun centredBlock() = BitmapDrawable(
-        null,
-        Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply {
-            for (x in SIZE / 3 until SIZE * 2 / 3) {
-                for (y in SIZE / 3 until SIZE * 2 / 3) {
-                    setPixel(x, y, Color.RED)
-                }
-            }
-        },
-    )
-
     @Test
-    fun `a foreground that is a solid plate keeps the colour icon instead of an inked blob`() {
-        platform.icons[entry] = {
-            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ColorDrawable(Color.RED))
-        }
+    fun `a themed adaptive icon with a filled disc and a glyph and no monochrome layer is not inked into a disc`() {
+        platform.icons[entry] = { AdaptiveIconDrawable(ColorDrawable(Color.GREEN), discWithGlyph()) }
         val pipeline = IconPipeline(platform)
 
         val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
 
         assertEquals(AppIconKind.Adaptive, rendered.kind)
-        assertEquals(Color.RED, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
+        assertEquals("the glyph keeps its colour", Color.WHITE, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
+        assertEquals("the disc keeps its colour", Color.BLUE, rendered.bitmap.getPixel(SIZE / 2 + 6, SIZE / 2))
+        assertEquals("the background layer is drawn", Color.GREEN, rendered.bitmap.getPixel(1, 1))
         assertEquals(AppIconKind.Adaptive, pipeline.kindOf(entry, IconStyle.Monochrome))
+    }
+
+    @Test
+    fun `a themed adaptive icon without a monochrome layer keeps its colours under the device mask too`() {
+        platform.icons[entry] = { AdaptiveIconDrawable(ColorDrawable(Color.GREEN), discWithGlyph()) }
+        val pipeline = IconPipeline(platform)
+
+        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome, IconMask.System)))
+
+        assertEquals(AppIconKind.Adaptive, rendered.kind)
+        assertEquals(Color.WHITE, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
+        assertTrue("the system mask still cuts the corners", Color.alpha(rendered.bitmap.getPixel(0, 0)) < HALF_ALPHA)
     }
 
     @Test
@@ -103,30 +118,11 @@ class IconSilhouetteTest {
 
         assertEquals(AppIconKind.Legacy, colour.kind)
         assertEquals(Color.GREEN, colour.bitmap.getPixel(2, 12))
-        assertEquals(Color.WHITE, colour.bitmap.getPixel(8, 2))
-        assertEquals(0, Color.alpha(colour.bitmap.getPixel(18, 12)))
         assertEquals(AppIconKind.Legacy, pipeline.kindOf(entry, IconStyle.Colour))
     }
 
     @Test
-    fun `a themed adaptive icon without a monochrome layer silhouettes its foreground and keeps the device mask`() {
-        platform.icons[entry] = {
-            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), centredBlock())
-        }
-        val pipeline = IconPipeline(platform)
-
-        val unmasked = checkNotNull(pipeline.render(request(IconStyle.Monochrome, IconMask.None)))
-        assertEquals(AppIconKind.Monochrome, unmasked.kind)
-        assertEquals("the red foreground, silhouetted", Color.BLACK, unmasked.bitmap.getPixel(SIZE / 2, SIZE / 2))
-
-        val masked = checkNotNull(pipeline.render(request(IconStyle.Monochrome, IconMask.System)))
-        assertEquals(AppIconKind.Monochrome, masked.kind)
-        assertEquals("the system mask still cuts the corners", 0, Color.alpha(masked.bitmap.getPixel(0, 0)))
-        assertEquals(Color.BLACK, masked.bitmap.getPixel(SIZE / 2, SIZE / 2))
-    }
-
-    @Test
-    fun `an app with a monochrome layer still renders that glyph, not a silhouette`() {
+    fun `an app with a monochrome layer still renders that glyph`() {
         platform.icons[entry] = {
             AdaptiveIconDrawable(
                 ColorDrawable(Color.BLUE),
@@ -144,7 +140,7 @@ class IconSilhouetteTest {
     }
 
     @Test
-    fun `pack art still beats the silhouette in themed mode`() {
+    fun `pack art still beats the platform icon in themed mode`() {
         val packPlatform = FakeIconPackPlatform()
         val packSource = IconPackSource(packPlatform, Dispatchers.Unconfined)
         val pipeline = IconPipeline(platform, packSource)

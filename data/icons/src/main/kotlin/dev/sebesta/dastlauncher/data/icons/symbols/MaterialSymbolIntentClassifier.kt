@@ -17,7 +17,7 @@ internal fun interface SymbolIntentResolver {
  * Maps standard app intents to bundled glyphs, in order: dial→phone, SMS→chat, mail→mail, web→public,
  * camera→photo_camera, contacts→call, calendar→calendar_today, geo→map, image→photo_library,
  * audio→music_note, video→movie, alarms→schedule, documents→folder and settings→settings.
- * All symbols are verified against the shipped 59-glyph catalog by the resolver contract.
+ * All symbols are verified against the shipped glyph catalog by the resolver contract.
  */
 internal class MaterialSymbolIntentClassifier(
     private val resolver: SymbolIntentResolver,

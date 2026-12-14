@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
+import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -46,6 +47,7 @@ class IconResolverFallbackTest {
             platformHasMonochrome = true,
             dayOfMonth = FIRST_DAY,
             materialSymbolsDefault = true,
+            unknownAppIconFallback = UnknownAppIconFallback.Monogram,
             unknownAppMonogram = "UN",
         )
         assertEquals(

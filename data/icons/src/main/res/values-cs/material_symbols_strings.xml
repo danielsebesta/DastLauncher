@@ -59,4 +59,5 @@
   <string name="material_symbol_receipt_long">Účtenka</string>
   <string name="material_symbol_qr_code_2">QR kód</string>
   <string name="material_symbol_qr_code_scanner">QR skener</string>
+  <string name="material_symbol_restart_alt">Restartovat</string>
 </resources>

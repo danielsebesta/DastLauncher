@@ -41,7 +41,7 @@ internal class IconPipeline @Inject constructor(
     private var materialSymbolsDefault = false
 
     @Volatile
-    private var unknownAppIconFallback = UnknownAppIconFallback.Monogram
+    private var unknownAppIconFallback = UnknownAppIconFallback.Default
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
@@ -241,13 +241,7 @@ internal class IconPipeline @Inject constructor(
 
                 else -> RenderStep.Done(
                     platformDrawable()?.let { drawable ->
-                        // A themed request with no pack art and no monochrome layer gets a silhouette of the
-                        // platform icon so it reads as themed, unless that is a solid blob: then the icon stays as is.
-                        if (themed && IconRenderer.hasReadableSilhouette(drawable)) {
-                            IconRenderer.renderSilhouette(drawable, request.mask, request.sizePx)
-                        } else {
-                            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
-                        }
+                        IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
                     },
                 )
             }
@@ -277,15 +271,7 @@ internal class IconPipeline @Inject constructor(
                     platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) },
                 )
 
-                else -> KindStep.Done(
-                    platformDrawable()?.let { drawable ->
-                        if (themed && IconRenderer.hasReadableSilhouette(drawable)) {
-                            AppIconKind.Monochrome
-                        } else {
-                            IconRenderer.kindOf(drawable, IconStyle.Colour)
-                        }
-                    },
-                )
+                else -> KindStep.Done(platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Colour) })
             }
 
         private fun resolveWith(

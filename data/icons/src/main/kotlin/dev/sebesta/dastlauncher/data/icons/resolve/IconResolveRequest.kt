@@ -25,7 +25,7 @@ internal data class IconResolveRequest(
     val applicationCategory: Int? = null,
     val materialSymbolsDefault: Boolean = false,
     val intentSymbol: String? = null,
-    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Monogram,
+    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
     /** Label-derived monogram when [unknownAppIconFallback] is [UnknownAppIconFallback.Monogram]. */
     val unknownAppMonogram: String = "?",
 )

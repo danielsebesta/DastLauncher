@@ -31,7 +31,7 @@ data class AppearanceSettings(
     val useSystemFont: Boolean = false,
     val themedIcons: Boolean = false,
     val materialSymbolsDefault: Boolean = false,
-    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Monogram,
+    val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack

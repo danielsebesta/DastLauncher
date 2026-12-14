@@ -115,6 +115,35 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun theUnknownAppIconDefaultsToTheAppsOwnIcon() = runTest {
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
+    }
+
+    @Test
+    fun everyUnknownAppIconChoiceIsKeptByTheLauncherSettingsStore() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        UnknownAppIconFallback.entries.forEach { fallback ->
+            repository.setUnknownAppIconFallback(fallback)
+
+            assertEquals(fallback, repository.appearance.first().unknownAppIconFallback)
+            assertEquals(fallback.storageKey, launcherSettings.unknownAppIconFallbackKey.first())
+        }
+    }
+
+    @Test
+    fun anUnknownAppIconKeyThisVersionDoesNotKnowReadsAsTheAppsOwnIcon() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        launcherSettings.setUnknownAppIconFallbackKey("choice_from_a_later_version")
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
+    }
+
+    @Test
     fun theSystemFontChoiceIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
         val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
@@ -303,7 +332,9 @@ class PreferencesSettingsRepositoryTest {
         private val respectDnd = MutableStateFlow(true)
         private val shape = MutableStateFlow<String?>(null)
         private val systemFont = MutableStateFlow(false)
+        private val unknownFallback = MutableStateFlow("app_icon")
 
+        override val unknownAppIconFallbackKey: Flow<String> = unknownFallback
         override val iconPacks: Flow<List<String>> = packs
         override val respectDoNotDisturb: Flow<Boolean> = respectDnd
         override val themeMode: StateFlow<ThemeMode> = theme
@@ -328,6 +359,10 @@ class PreferencesSettingsRepositoryTest {
 
         override suspend fun setUseSystemFont(value: Boolean) {
             systemFont.value = value
+        }
+
+        override suspend fun setUnknownAppIconFallbackKey(key: String) {
+            unknownFallback.value = key
         }
     }
 

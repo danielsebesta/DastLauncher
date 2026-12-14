@@ -105,10 +105,23 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         preferences = state.preferences,
         headerHeight = headerHeight,
     )
-    val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion) { currentOnEvent(it) }
+    val forwardEvent: (HomeEvent) -> Unit = { event ->
+        when (event) {
+            // Same jump as the TalkBack "Open app list" action on the column.
+            HomeEvent.OpenAppListRequested ->
+                column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
+
+            // Same as the glance menu's go-to-favourites: favourites at the top line (H4 drag is the edit path).
+            HomeEvent.EditFavouritesRequested -> column.returnToRest()
+
+            else -> Unit
+        }
+        currentOnEvent(event)
+    }
+    val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
     val menuHost = GlanceHomeMenuHost(
-        onAddWidget = { currentOnEvent(HomeEvent.AddWidgetRequested) },
-        onOpenSettings = { currentOnEvent(HomeEvent.OpenSettingsRequested) },
+        onAddWidget = { forwardEvent(HomeEvent.AddWidgetRequested) },
+        onOpenSettings = { forwardEvent(HomeEvent.OpenSettingsRequested) },
         onGoToFavourites = { column.returnToRest() },
         onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
         widgetPlaced = gestures.widgetSlot.bounds != null,
@@ -127,8 +140,17 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 widget = widget,
                 setupCards = setupCards,
                 onHeaderHeight = onHeaderHeight,
-                onEvent = onEvent,
+                onEvent = forwardEvent,
             )
+            if (state.homeMenuOpen) {
+                // Widgets page preference is not yet on HomePreferences; show the row so the picker
+                // stays reachable (gestures r17). Gate on the page switch once home can read it.
+                HomeMenuSheet(
+                    showWidgetsRow = true,
+                    onEvent = forwardEvent,
+                    onDismiss = { forwardEvent(HomeEvent.HomeMenuDismissed) },
+                )
+            }
         }
     }
 }

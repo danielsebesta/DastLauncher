@@ -457,6 +457,12 @@ class HomeViewModel @Inject internal constructor(
                 sheet.close()
             }
 
+            HomeEvent.HomeMenuRequested,
+            HomeEvent.HomeMenuDismissed,
+            HomeEvent.OpenAppListRequested,
+            HomeEvent.EditFavouritesRequested,
+            -> onHomeMenuEvent(event)
+
             is HomeEvent.AppInfoRequested -> {
                 sheet.close()
                 launches.openAppInfo(event.app)
@@ -467,6 +473,28 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
 
             HomeEvent.OptionsNoticeDismissed -> sheet.setNotice(null)
+
+            else -> Unit
+        }
+    }
+
+    private fun onHomeMenuEvent(event: HomeEvent) {
+        when (event) {
+            HomeEvent.HomeMenuRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update { it.copy(homeMenuOpen = true, folderSheet = null) }
+            }
+
+            HomeEvent.HomeMenuDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(homeMenuOpen = false) }
+            }
+
+            // Column actions: dismiss the menu; HomeContent jumps / returns to favourites.
+            HomeEvent.OpenAppListRequested,
+            HomeEvent.EditFavouritesRequested,
+            -> local.update { it.copy(homeMenuOpen = false) }
 
             else -> Unit
         }
@@ -552,6 +580,7 @@ class HomeViewModel @Inject internal constructor(
                     )
                 }
             },
+            homeMenuOpen = local.homeMenuOpen,
             folderSheet = local.folderSheet?.let { id ->
                 rows.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
@@ -651,6 +680,7 @@ class HomeViewModel @Inject internal constructor(
                 local.update {
                     it.copy(
                         sheet = SheetState(),
+                        homeMenuOpen = false,
                         folderSheet = null,
                         pausedPrompt = null,
                         restRequests = it.restRequests + 1,
@@ -673,6 +703,8 @@ class HomeViewModel @Inject internal constructor(
 
     private data class LocalState(
         val sheet: SheetState = SheetState(),
+        /** Empty-space long-press home menu (gestures r17–20). */
+        val homeMenuOpen: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
         val folderSheet: Long? = null,
         val rowPopup: RowPopupSession? = null,
@@ -695,6 +727,7 @@ class HomeViewModel @Inject internal constructor(
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
             get() = sheet.entry != null ||
+                homeMenuOpen ||
                 folderSheet != null ||
                 rowPopup != null ||
                 pausedPrompt != null ||

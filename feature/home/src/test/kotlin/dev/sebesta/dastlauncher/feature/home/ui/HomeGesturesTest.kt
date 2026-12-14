@@ -74,6 +74,15 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun anEmptySpaceLongPressAsksForTheHomeMenu() {
+        gestures.classify(Offset(400f, 800f))
+        gestures.handle(ArbiterEffect.EmptySpaceLongPressed)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.HomeMenuRequested), events)
+        assertEquals(listOf(TickStrength.Boundary), ticks)
+    }
+
+    @Test
     fun aSwipeThatStartsUnderTheStatusBarBelongsToTheSystem() {
         swipeUpFrom(y = 60f)
 

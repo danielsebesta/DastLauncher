@@ -33,8 +33,8 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
  * @param onOpenSettings called when the user taps the "Settings" row at the end of the app list, or uses the
  *   "Settings" action. The host decides how settings are shown.
  * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
- * @param onAddWidget called when the user asks for the widget picker: a long-press on empty space or the "Add widget"
- *   action. Null when the host has no widgets.
+ * @param onAddWidget called when the user asks for the widget picker: the home-menu "Widgets" / "Add widget" rows or
+ *   the "Add widget" TalkBack action. Null when the host has no widgets.
  * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
  * @param setupCards the dismissible setup cards in the leading slot, after the recently installed card; the host
  *   supplies them (they live in `:feature:settings`) and null leaves the slot to the cards home owns.
@@ -83,35 +83,67 @@ fun HomeRoute(
     val currentOnAddWidget by rememberUpdatedState(onAddWidget)
     val currentOnOpenSettings by rememberUpdatedState(onOpenSettings)
     val requestHomeRole = rememberHomeRoleRequest()
-    HomeScreen(
-        state = uiState,
-        onEvent = { event ->
-            when (event) {
-                HomeEvent.OpenSearchRequested -> currentOnOpenSearch()
-
-                HomeEvent.NotificationShadeRequested ->
-                    if (!shadeOpener.open()) viewModel.onEvent(HomeEvent.NotificationShadeUnavailable)
-
-                HomeEvent.OpenSettingsRequested -> currentOnOpenSettings()
-
-                HomeEvent.SetAsHomeRequested -> requestHomeRole()
-
-                HomeEvent.CameraRequested ->
-                    if (!buttonTargets.openCamera()) viewModel.onEvent(HomeEvent.CameraUnavailable)
-
-                HomeEvent.ActionButtonSettingsRequested -> buttonTargets.openButtonSettings()
-
-                HomeEvent.AddWidgetRequested -> currentOnAddWidget?.invoke()
-
-                else -> viewModel.onEvent(event)
+    val hostActions = HomeHostActions(
+        openSearch = { currentOnOpenSearch() },
+        openSettings = { currentOnOpenSettings() },
+        openAddWidget = { currentOnAddWidget?.invoke() },
+        openCamera = { buttonTargets.openCamera() },
+        openButtonSettings = { buttonTargets.openButtonSettings() },
+        openShade = { shadeOpener.open() },
+        requestHomeRole = { requestHomeRole() },
+        openWallpaper = {
+            val chooser = Intent(Intent.ACTION_SET_WALLPAPER)
+            if (chooser.resolveActivity(context.packageManager) != null) {
+                context.startActivity(chooser)
             }
         },
+        forward = viewModel::onEvent,
+    )
+    HomeScreen(
+        state = uiState,
+        onEvent = hostActions::onEvent,
         modifier = modifier,
         header = header,
         widget = widget,
         setupCards = setupCards,
         loadIconPackPreview = viewModel::loadIconPackPreview,
     )
+}
+
+/** Host-owned intents the route carries out without the view model. */
+private class HomeHostActions(
+    private val openSearch: () -> Unit,
+    private val openSettings: () -> Unit,
+    private val openAddWidget: () -> Unit,
+    private val openCamera: () -> Boolean,
+    private val openButtonSettings: () -> Unit,
+    private val openShade: () -> Boolean,
+    private val requestHomeRole: () -> Unit,
+    private val openWallpaper: () -> Unit,
+    private val forward: (HomeEvent) -> Unit,
+) {
+    fun onEvent(event: HomeEvent) {
+        when (event) {
+            HomeEvent.OpenSearchRequested -> openSearch()
+
+            HomeEvent.NotificationShadeRequested ->
+                if (!openShade()) forward(HomeEvent.NotificationShadeUnavailable)
+
+            HomeEvent.OpenSettingsRequested -> openSettings()
+
+            HomeEvent.SetAsHomeRequested -> requestHomeRole()
+
+            HomeEvent.CameraRequested -> if (!openCamera()) forward(HomeEvent.CameraUnavailable)
+
+            HomeEvent.ActionButtonSettingsRequested -> openButtonSettings()
+
+            HomeEvent.AddWidgetRequested -> openAddWidget()
+
+            HomeEvent.WallpaperRequested -> openWallpaper()
+
+            else -> forward(event)
+        }
+    }
 }
 
 /** The count-driven requests home raises: search to show, and a lock the service may refuse. */

@@ -39,6 +39,8 @@ sealed interface HomeUiState {
          */
         val suggestedApps: List<AppEntry> = emptyList(),
         val optionsFor: AppOptions? = null,
+        /** Empty-space long-press home menu (gestures r17–20); distinct from the glance header menu. */
+        val homeMenuOpen: Boolean = false,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
         val folderSheet: FolderSheetContent? = null,
         val rowPopup: HomeRowPopup? = null,
@@ -62,7 +64,7 @@ sealed interface HomeUiState {
 
         /** True while a sheet or popup is open over the column; the rail then stays away and touches stay on it. */
         val sheetOpen: Boolean
-            get() = optionsFor != null || folderSheet != null || rowPopup != null
+            get() = optionsFor != null || folderSheet != null || rowPopup != null || homeMenuOpen
     }
 }
 

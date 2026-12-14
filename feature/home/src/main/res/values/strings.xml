@@ -16,6 +16,11 @@
   <string name="home_screen_lock_unavailable">Locking needs the DastLauncher lock service, and it is off. Turn it on in Settings, under Gestures.</string>
   <string name="home_notification_shade_unavailable">Android doesn’t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
   <string name="home_action_add_widget">Add widget</string>
+  <string name="home_menu_title">Home menu</string>
+  <string name="home_menu_widgets">Widgets</string>
+  <string name="home_menu_edit_favourites">Edit favourites</string>
+  <string name="home_menu_edit_favourites_summary">Long-press a favourite to reorder</string>
+  <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>
   <string name="home_app_action_open">Open</string>
   <string name="home_app_action_options">App options</string>

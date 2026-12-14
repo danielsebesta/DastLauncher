@@ -75,12 +75,12 @@ class HomeWidgetSlotTest {
     }
 
     @Test
-    fun aLongPressOnEmptySpaceAsksForTheWidgetPicker() {
+    fun aLongPressOnEmptySpaceAsksForTheHomeMenu() {
         show(ready())
 
         longPressAt(Offset(300f, 300f))
 
-        assertEquals(listOf<HomeEvent>(HomeEvent.AddWidgetRequested), events)
+        assertEquals(listOf<HomeEvent>(HomeEvent.HomeMenuRequested), events)
     }
 
     @Test

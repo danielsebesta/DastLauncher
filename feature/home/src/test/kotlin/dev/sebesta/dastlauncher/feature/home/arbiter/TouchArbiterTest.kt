@@ -494,7 +494,7 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun aLongPressOnEmptySpaceAsksForTheWidgetPickerWhileHomeIsAtRest() {
+    fun aLongPressOnEmptySpaceRequestsTheHomeMenuWhileHomeIsAtRest() {
         val header = searchRun().down(TouchTarget.Other).feed(ArbiterInput.LongPressElapsed)
         val gap = searchRun().down(TouchTarget.Gap).feed(ArbiterInput.LongPressElapsed)
 

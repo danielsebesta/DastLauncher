@@ -114,7 +114,8 @@ internal class HomeGestures(
 
             ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
                 haptics.tick(TickStrength.Boundary)
-                onEvent(HomeEvent.AddWidgetRequested)
+                // Gestures r17–20: empty-space long-press opens the home menu; the picker stays a menu row.
+                onEvent(HomeEvent.HomeMenuRequested)
             }
 
             ArbiterEffect.WidgetLongPressed -> {

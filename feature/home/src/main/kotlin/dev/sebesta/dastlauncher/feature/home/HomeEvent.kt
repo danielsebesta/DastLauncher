@@ -44,8 +44,29 @@ sealed interface HomeEvent {
     /** An overlay the host owns (search) is above home, or closed; closing it breaks the settle (rule 13.3). */
     data class SearchCoveredChanged(val covered: Boolean) : HomeEvent
 
-    /** A long-press on empty space: the host opens the widget picker. */
+    /** Empty-space long-press at rest: opens the home menu (gestures r17–20). */
+    data object HomeMenuRequested : HomeEvent
+
+    /** The home menu sheet was dismissed. */
+    data object HomeMenuDismissed : HomeEvent
+
+    /** "Add widget" / "Widgets" in the home menu or the TalkBack action: the host opens the widget picker. */
     data object AddWidgetRequested : HomeEvent
+
+    /**
+     * "App list" in the home menu: open the A–Z list the same way the TalkBack action does. HomeContent
+     * jumps the column; the view model only tracks overlay settle.
+     */
+    data object OpenAppListRequested : HomeEvent
+
+    /**
+     * "Edit favourites" in the home menu: return focus to the favourites block (same as the glance menu's
+     * go-to-favourites). There is no separate editor mode yet — H4 drag is the edit path.
+     */
+    data object EditFavouritesRequested : HomeEvent
+
+    /** "Wallpaper" in the home menu: the host opens the system wallpaper chooser (gestures r18). */
+    data object WallpaperRequested : HomeEvent
 
     /** The "Settings" row at the end of the app list: the host shows settings. */
     data object OpenSettingsRequested : HomeEvent

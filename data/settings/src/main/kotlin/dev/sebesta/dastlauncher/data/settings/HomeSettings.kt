@@ -13,6 +13,10 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  * @param sortWithinSectionByUsage apps inside each letter order by launch usage instead of alphabetically
  *   (parity L6). Off by default, so alphabetical order is unchanged.
  * @param blockOffsetDp how far the clock and favourites were moved from their default place, positive down.
+ * @param hideStatusBar home draws without the system status bar; a swipe from the top edge reveals it
+ *   transiently (parity C10). Off by default.
+ * @param rotation whether home may rotate with the device or stays portrait (parity T6). Follows the system
+ *   by default, which is what an unset orientation already did.
  */
 data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
@@ -22,4 +26,6 @@ data class HomeSettings(
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,
     val blockOffsetDp: Int = 0,
+    val hideStatusBar: Boolean = false,
+    val rotation: HomeRotation = HomeRotation.FollowSystem,
 )

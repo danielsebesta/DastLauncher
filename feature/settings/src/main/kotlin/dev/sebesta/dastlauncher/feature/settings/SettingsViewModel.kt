@@ -258,6 +258,16 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.HideStatusBarChanged -> {
+            save { setHideStatusBar(event.on) }
+            true
+        }
+
+        is SettingsEvent.HomeRotationSelected -> {
+            save { setHomeRotation(event.rotation) }
+            true
+        }
+
         else -> false
     }
 

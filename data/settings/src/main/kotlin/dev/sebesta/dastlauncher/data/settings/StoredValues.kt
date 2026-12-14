@@ -16,6 +16,17 @@ internal fun Preferences.accent(): AccentSource = when (get(StoredKeys.AccentSou
 internal fun String?.toThumbSide(): ThumbSide =
     ThumbSide.entries.firstOrNull { it.name.equals(this, ignoreCase = true) } ?: ThumbSide.Right
 
+internal fun HomeRotation.toStoredValue(): String = when (this) {
+    HomeRotation.FollowSystem -> "follow_system"
+    HomeRotation.PortraitOnly -> "portrait_only"
+}
+
+/** A stored rotation this version does not know reads as the system default, like an unreadable thumb side. */
+internal fun String?.toHomeRotation(): HomeRotation = when (this) {
+    "portrait_only" -> HomeRotation.PortraitOnly
+    else -> HomeRotation.FollowSystem
+}
+
 /** The slider's steps: a written dim lands on the nearest step inside the range, wherever it is stored. */
 internal fun Int.toDimPercent(): Int {
     val step = AppearanceSettings.HOME_DIM_STEP_PERCENT

@@ -18,6 +18,8 @@ internal object StoredKeys {
     val TickPerLetter = booleanPreferencesKey("rail_haptic_tick")
     val ShowSuggestions = booleanPreferencesKey("show_suggested_apps")
     val SortWithinSectionByUsage = booleanPreferencesKey("sort_within_section_by_usage")
+    val HideStatusBar = booleanPreferencesKey("hide_status_bar")
+    val HomeRotation = stringPreferencesKey("home_rotation")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
 
     // The seven gesture bindings (gestures spec section 7), under the backup wire names.

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -65,6 +66,18 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setThumbSide(side: ThumbSide) {
         homeState.value = homeState.value.copy(thumbSide = side)
+    }
+
+    override suspend fun setHomeBlockOffset(offsetDp: Int) {
+        homeState.value = homeState.value.copy(blockOffsetDp = offsetDp)
+    }
+
+    override suspend fun setHideStatusBar(on: Boolean) {
+        homeState.value = homeState.value.copy(hideStatusBar = on)
+    }
+
+    override suspend fun setHomeRotation(rotation: HomeRotation) {
+        homeState.value = homeState.value.copy(rotation = rotation)
     }
 
     override suspend fun setShowFavouriteLabels(on: Boolean) {

@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -129,11 +130,22 @@ internal class StoreBackupApplier @Inject constructor(
         settings.setTheme(BackupSettingsMapping.themeOf(backupSettings))
         settings.setAccent(BackupSettingsMapping.accentOf(backupSettings))
         backupSettings.numbers[SettingKey.HOME_DIM_PERCENT]?.let { settings.setWallpaperDim(it) }
+        backupSettings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP]?.let { settings.setHomeBlockOffset(it) }
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
         settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))
         settings.setMaterialSymbolsDefault(backupSettings.materialSymbolsDefault())
         settings.setUnknownAppIconFallback(BackupSettingsMapping.unknownAppIconFallbackOf(backupSettings))
+        applyHomeChoices(backupSettings)
+        backupSettings.lists[SettingKey.ICON_PACK_PACKAGES]?.let { launcherSettings.setIconPacks(it) }
+        backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }
+        backupSettings.flags[SettingKey.SEARCH_LAUNCH_SINGLE_MATCH]?.let { searchPreferences.setAutoLaunch(it) }
+        settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
+        plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
+    }
+
+    /** The home-page choices: thumb side, the rail tick, favourite labels, status bar and rotation. */
+    private suspend fun applyHomeChoices(backupSettings: BackupSettings) {
         settings.setThumbSide(
             when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
                 SettingKey.THUMB_LEFT -> ThumbSide.Left
@@ -142,11 +154,15 @@ internal class StoreBackupApplier @Inject constructor(
         )
         backupSettings.flags[SettingKey.SHOW_LABELS]?.let { settings.setShowFavouriteLabels(it) }
         backupSettings.flags[SettingKey.RAIL_HAPTIC_TICK]?.let { settings.setTickPerLetter(it) }
-        backupSettings.lists[SettingKey.ICON_PACK_PACKAGES]?.let { launcherSettings.setIconPacks(it) }
-        backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }
-        backupSettings.flags[SettingKey.SEARCH_LAUNCH_SINGLE_MATCH]?.let { searchPreferences.setAutoLaunch(it) }
-        settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
-        plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
+        backupSettings.flags[SettingKey.HIDE_STATUS_BAR]?.let { settings.setHideStatusBar(it) }
+        backupSettings.choices[SettingKey.HOME_ROTATION]?.let { wire ->
+            settings.setHomeRotation(
+                when (wire) {
+                    SettingKey.ROTATION_PORTRAIT_ONLY -> HomeRotation.PortraitOnly
+                    else -> HomeRotation.FollowSystem
+                },
+            )
+        }
     }
 
     /** Replaces favourites and folders together: clear the rows, then add the planned rows in their order. */

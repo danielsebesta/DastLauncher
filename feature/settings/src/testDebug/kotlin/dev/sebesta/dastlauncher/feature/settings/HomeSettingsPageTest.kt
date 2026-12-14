@@ -7,6 +7,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -17,6 +19,7 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.home)
         composeRule.onNodeWithText("Show favourite names").performClick()
         composeRule.onNodeWithText("Show the rail").performClick()
+        composeRule.onNodeWithText("Tick on every letter").performScrollTo()
         composeRule.onNodeWithText("Tick on every letter").performClick()
 
         assertEquals(
@@ -56,6 +59,38 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onAllNodesWithText("Right").onFirst().performClick()
 
         assertEquals(SettingsEvent.ThumbSideSelected(ThumbSide.Right), events.single())
+    }
+
+    @Test
+    fun theClockStyleRowOffersTheSameChoiceAsTheGlanceMenu() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNodeWithText("Clock style").performScrollTo()
+        composeRule.onNodeWithText("Clock style").performClick()
+        composeRule.onAllNodesWithText("Bold two-line").onFirst().performClick()
+
+        assertEquals(SettingsEvent.GlanceClockStyleSelected(GlanceClockStyle.BoldTwoLine), events.single())
+    }
+
+    @Test
+    fun theRotationRowOffersBothChoices() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNodeWithText("Rotation").performScrollTo()
+        composeRule.onNodeWithText("Rotation").performClick()
+        composeRule.onAllNodesWithText("Portrait only").onFirst().performClick()
+
+        assertEquals(SettingsEvent.HomeRotationSelected(HomeRotation.PortraitOnly), events.single())
+    }
+
+    @Test
+    fun theHideStatusBarSwitchTogglesAtOnce() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNodeWithText("Hide the status bar").performScrollTo()
+        composeRule.onNodeWithText("Hide the status bar").performClick()
+
+        assertEquals(listOf(SettingsEvent.HideStatusBarChanged(on = true)), events)
     }
 
     @Test

@@ -1,12 +1,18 @@
 package dev.sebesta.dastlauncher
 
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
@@ -27,6 +33,9 @@ class HomeActivity : ComponentActivity() {
 
     @Inject
     lateinit var widgetResults: WidgetActivityResults
+
+    @Inject
+    internal lateinit var settings: SettingsRepository
 
     /**
      * What a hardware key that opens search from home does; the home surface registers it while it is on screen, so
@@ -52,6 +61,25 @@ class HomeActivity : ComponentActivity() {
             AppTheme {
                 HomeRoute()
             }
+        }
+        lifecycleScope.launch {
+            settings.home.collect { home -> applyHomeWindowPolicy(home) }
+        }
+    }
+
+    /** The two home-only window rules: rotation (parity T6) and the hideable status bar (parity C10). */
+    private fun applyHomeWindowPolicy(home: HomeSettings) {
+        requestedOrientation = when (home.rotation) {
+            HomeRotation.FollowSystem -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            HomeRotation.PortraitOnly -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+        }
+        val controller = WindowInsetsControllerCompat(window, window.decorView)
+        if (home.hideStatusBar) {
+            controller.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controller.hide(WindowInsetsCompat.Type.statusBars())
+        } else {
+            controller.show(WindowInsetsCompat.Type.statusBars())
         }
     }
 

@@ -59,6 +59,14 @@
   <string name="settings_thumb_side_title">Strana palce</string>
   <string name="settings_thumb_side_left">Levá</string>
   <string name="settings_thumb_side_right">Pravá</string>
+  <string name="settings_clock_style_title">Styl hodin</string>
+  <string name="settings_clock_style_default">Výchozí</string>
+  <string name="settings_clock_style_bold">Tučné dvouřádkové</string>
+  <string name="settings_hide_status_bar_title">Skrýt stavový řádek</string>
+  <string name="settings_hide_status_bar_summary">Přejetím shora si na okamžik zobrazíte</string>
+  <string name="settings_rotation_title">Otočení</string>
+  <string name="settings_rotation_follow_system">Podle systému</string>
+  <string name="settings_rotation_portrait_only">Pouze na výšku</string>
   <string name="settings_favourite_labels_title">Zobrazit názvy oblíbených</string>
   <string name="settings_favourite_labels_summary">Vypnuto zůstane u každé oblíbené jen ikona</string>
   <string name="settings_rail_title">Zobrazit lištu</string>
@@ -283,6 +291,9 @@
   <string name="settings_search_synonyms_icon_pack">ikony, sada ikon, motiv ikon, material you, material symbols</string>
   <string name="settings_search_synonyms_default_launcher">výchozí aplikace, spouštěč, launcher, domovská aplikace, přepnout zpět</string>
   <string name="settings_search_synonyms_thumb_side">levák, pravák, levá ruka, pravá ruka, zrcadlit</string>
+  <string name="settings_search_synonyms_clock_style">čas, ciferník, číslice, dvouřádkové, glance</string>
+  <string name="settings_search_synonyms_hide_status_bar">stavový řádek, řásek, fullscreen, skrytý řádek, náhled</string>
+  <string name="settings_search_synonyms_rotation">orientace, na šířku, na výšku, otočit</string>
   <string name="settings_search_synonyms_favourite_names">dok, popisky, štítky, jen ikony</string>
   <string name="settings_search_synonyms_rail">šuplík, seznam aplikací, abeceda, a-z, posuvník</string>
   <string name="settings_search_synonyms_tick">haptika, odezva, vibrace, šuplík</string>

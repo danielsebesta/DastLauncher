@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -17,9 +18,20 @@ internal fun HomeSettingsGroup(
     onEvent: (SettingsEvent) -> Unit,
     enabled: Boolean,
     onChooseThumbSide: () -> Unit,
+    clockStyle: GlanceClockStyle,
+    onChooseClockStyle: () -> Unit,
+    onChooseRotation: () -> Unit,
 ) {
     SettingsCardGroup {
-        homePrimaryRows(state, onEvent, enabled, onChooseThumbSide)
+        homePrimaryRows(
+            state,
+            onEvent,
+            enabled,
+            onChooseThumbSide,
+            clockStyle,
+            onChooseClockStyle,
+            onChooseRotation,
+        )
         homeSwitchRows(state, onEvent, enabled)
     }
 }
@@ -29,6 +41,9 @@ private fun SettingsCardGroupScope.homePrimaryRows(
     onEvent: (SettingsEvent) -> Unit,
     enabled: Boolean,
     onChooseThumbSide: () -> Unit,
+    clockStyle: GlanceClockStyle,
+    onChooseClockStyle: () -> Unit,
+    onChooseRotation: () -> Unit,
 ) {
     setting(SearchableSetting.HomeScreenApp) {
         SettingsNavigationRow(
@@ -45,6 +60,22 @@ private fun SettingsCardGroupScope.homePrimaryRows(
             title = stringResource(R.string.settings_thumb_side_title),
             value = stringResource(state.home.thumbSide.label()),
             onClick = onChooseThumbSide,
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.GlanceClockStyle) {
+        SettingsValueRow(
+            title = stringResource(R.string.settings_clock_style_title),
+            value = stringResource(clockStyle.label()),
+            onClick = onChooseClockStyle,
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.HomeRotation) {
+        SettingsValueRow(
+            title = stringResource(R.string.settings_rotation_title),
+            value = stringResource(state.home.rotation.label()),
+            onClick = onChooseRotation,
             enabled = enabled,
         )
     }
@@ -97,6 +128,15 @@ private fun SettingsCardGroupScope.homeSwitchRows(
             summary = stringResource(R.string.settings_sort_by_usage_summary),
             checked = state.home.sortWithinSectionByUsage,
             onCheckedChange = { onEvent(SettingsEvent.SortWithinSectionByUsageChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.HideStatusBar) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_hide_status_bar_title),
+            summary = stringResource(R.string.settings_hide_status_bar_summary),
+            checked = state.home.hideStatusBar,
+            onCheckedChange = { onEvent(SettingsEvent.HideStatusBarChanged(it)) },
             enabled = enabled,
         )
     }

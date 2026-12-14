@@ -15,6 +15,11 @@ object SettingKey {
     const val PRESET_ACCENT: String = "preset_accent"
     const val CUSTOM_ACCENT: String = "custom_accent"
     const val HOME_DIM_PERCENT: String = "home_dim_percent"
+    const val HOME_BLOCK_OFFSET_DP: String = "home_block_offset_dp"
+    const val HIDE_STATUS_BAR: String = "hide_status_bar"
+    const val HOME_ROTATION: String = "home_rotation"
+    const val ROTATION_FOLLOW_SYSTEM: String = "follow_system"
+    const val ROTATION_PORTRAIT_ONLY: String = "portrait_only"
 
     /** Read-only legacy name for the dim: migrated to [HOME_DIM_PERCENT] on import, never written. */
     const val LEGACY_WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"

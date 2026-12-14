@@ -59,6 +59,14 @@
   <string name="settings_thumb_side_title">Thumb side</string>
   <string name="settings_thumb_side_left">Left</string>
   <string name="settings_thumb_side_right">Right</string>
+  <string name="settings_clock_style_title">Clock style</string>
+  <string name="settings_clock_style_default">Default</string>
+  <string name="settings_clock_style_bold">Bold two-line</string>
+  <string name="settings_hide_status_bar_title">Hide the status bar</string>
+  <string name="settings_hide_status_bar_summary">Swipe down from the top edge to peek at it</string>
+  <string name="settings_rotation_title">Rotation</string>
+  <string name="settings_rotation_follow_system">Follow system</string>
+  <string name="settings_rotation_portrait_only">Portrait only</string>
   <string name="settings_favourite_labels_title">Show favourite names</string>
   <string name="settings_favourite_labels_summary">Off leaves only the icon on each favourite</string>
   <string name="settings_rail_title">Show the rail</string>
@@ -271,6 +279,9 @@
   <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols</string>
   <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back</string>
   <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror</string>
+  <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance</string>
+  <string name="settings_search_synonyms_hide_status_bar">status bar, immersive, fullscreen, peek</string>
+  <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer</string>

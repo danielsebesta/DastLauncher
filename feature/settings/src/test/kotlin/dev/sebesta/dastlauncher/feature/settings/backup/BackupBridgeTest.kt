@@ -39,6 +39,7 @@ import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -104,6 +105,9 @@ class BackupBridgeTest {
         assertEquals(false, settings.flags[SettingKey.BLACK_BACKGROUND])
         assertEquals(SettingKey.THUMB_LEFT, settings.choices[SettingKey.THUMB_SIDE])
         assertEquals(40, settings.numbers[SettingKey.HOME_DIM_PERCENT])
+        assertEquals(48, settings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP])
+        assertEquals(true, settings.flags[SettingKey.HIDE_STATUS_BAR])
+        assertEquals(SettingKey.ROTATION_PORTRAIT_ONLY, settings.choices[SettingKey.HOME_ROTATION])
         assertEquals(false, settings.flags[SettingKey.SHOW_LABELS])
         assertEquals(false, settings.flags[SettingKey.RAIL_HAPTIC_TICK])
         assertEquals(false, settings.flags[SettingKey.NOTIFICATION_RESPECT_DND])
@@ -234,6 +238,9 @@ class BackupBridgeTest {
         assertEquals(ThumbSide.Right, home.thumbSide)
         assertTrue(home.showFavouriteLabels)
         assertTrue(home.tickPerLetter)
+        assertEquals(24, home.blockOffsetDp)
+        assertFalse(home.hideStatusBar)
+        assertEquals(HomeRotation.FollowSystem, home.rotation)
         assertEquals(listOf("com.example.newicons"), fixture.launcher.iconPacksState.value)
         assertTrue(fixture.launcher.respectState.value)
         assertFalse(fixture.searchPrefs.autoLaunchState.value)
@@ -423,8 +430,12 @@ class BackupBridgeTest {
             SettingKey.RAIL_HAPTIC_TICK to true,
             SettingKey.NOTIFICATION_RESPECT_DND to true,
             SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to false,
+            SettingKey.HIDE_STATUS_BAR to false,
         ),
-        numbers = mapOf(SettingKey.HOME_DIM_PERCENT to 10),
+        numbers = mapOf(
+            SettingKey.HOME_DIM_PERCENT to 10,
+            SettingKey.HOME_BLOCK_OFFSET_DP to 24,
+        ),
         texts = mapOf(
             SettingKey.PRESET_ACCENT to "Teal",
             SettingKey.ICON_SHAPE to "circle",
@@ -434,6 +445,7 @@ class BackupBridgeTest {
             SettingKey.THEME to SettingKey.THEME_LIGHT,
             SettingKey.ACCENT_SOURCE to SettingKey.ACCENT_PRESET,
             SettingKey.THUMB_SIDE to SettingKey.THUMB_RIGHT,
+            SettingKey.HOME_ROTATION to SettingKey.ROTATION_FOLLOW_SYSTEM,
             SettingKey.GESTURE_SWIPE_UP to SettingKey.OPEN_SEARCH,
             SettingKey.GESTURE_SWIPE_DOWN to SettingKey.NOTIFICATION_SHADE,
             SettingKey.GESTURE_DOUBLE_TAP to SettingKey.NOTHING,
@@ -541,6 +553,9 @@ class BackupBridgeTest {
             settingsRepo.setTheme(ThemeMode.Dark)
             settingsRepo.setWallpaperDim(40)
             settingsRepo.setThumbSide(ThumbSide.Left)
+            settingsRepo.setHomeBlockOffset(48)
+            settingsRepo.setHideStatusBar(true)
+            settingsRepo.setHomeRotation(HomeRotation.PortraitOnly)
             settingsRepo.setShowFavouriteLabels(false)
             settingsRepo.setTickPerLetter(false)
             settingsRepo.setGestures(

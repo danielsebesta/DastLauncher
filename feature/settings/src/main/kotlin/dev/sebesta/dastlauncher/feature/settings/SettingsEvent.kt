@@ -7,7 +7,9 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /** What the user does in settings. */
@@ -53,6 +55,9 @@ sealed interface SettingsEvent {
 
     data class ThumbSideSelected(val side: ThumbSide) : SettingsEvent
 
+    /** The glance header's clock style, kept by the glance preferences the header itself reads. */
+    data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
+
     data class ShowFavouriteLabelsChanged(val on: Boolean) : SettingsEvent
 
     data class ShowRailChanged(val on: Boolean) : SettingsEvent
@@ -64,6 +69,12 @@ sealed interface SettingsEvent {
 
     /** Ordering apps inside each letter by usage instead of alphabetically (parity L6). */
     data class SortWithinSectionByUsageChanged(val on: Boolean) : SettingsEvent
+
+    /** Home hides the system status bar; a swipe from the top edge reveals it transiently (parity C10). */
+    data class HideStatusBarChanged(val on: Boolean) : SettingsEvent
+
+    /** Whether home may rotate with the device or stays portrait (parity T6). */
+    data class HomeRotationSelected(val rotation: HomeRotation) : SettingsEvent
 
     data class WebEngineSelected(val id: String) : SettingsEvent
 

@@ -83,6 +83,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
             showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
             sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
             blockOffsetDp = offsetDp,
+            hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
+            rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
         )
     }
 
@@ -155,6 +157,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setHomeBlockOffset(offsetDp: Int) {
         launcherSettings.setHomeBlockOffsetDp(offsetDp)
+    }
+
+    override suspend fun setHideStatusBar(on: Boolean) {
+        dataStore.edit { it[StoredKeys.HideStatusBar] = on }
+    }
+
+    override suspend fun setHomeRotation(rotation: HomeRotation) {
+        dataStore.edit { it[StoredKeys.HomeRotation] = rotation.toStoredValue() }
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

@@ -123,7 +123,7 @@ private fun buildDefinitions(): List<SettingDef> {
         SettingKey.NOTHING,
         SettingKey.HOME_MENU,
     )
-    return homeDefinitions() + searchDefinitions() + systemDefinitions(gestures)
+    return homeDefinitions() + glanceSettingDefinitions() + searchDefinitions() + systemDefinitions(gestures)
 }
 
 private fun homeDefinitions(): List<SettingDef> = listOf(
@@ -146,6 +146,15 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     TextDef(SettingKey.PRESET_ACCENT, "first"),
     TextDef(SettingKey.CUSTOM_ACCENT, ""),
     NumberDef(SettingKey.HOME_DIM_PERCENT, 0, 0..HOME_DIM_MAX),
+    // The "Move clock & favourites" offset; the range mirrors LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP,
+    // which this JVM module cannot see.
+    NumberDef(SettingKey.HOME_BLOCK_OFFSET_DP, 0, HOME_BLOCK_OFFSET_MIN..HOME_BLOCK_OFFSET_MAX),
+    FlagDef(SettingKey.HIDE_STATUS_BAR, false),
+    ChoiceDef(
+        SettingKey.HOME_ROTATION,
+        SettingKey.ROTATION_FOLLOW_SYSTEM,
+        setOf(SettingKey.ROTATION_FOLLOW_SYSTEM, SettingKey.ROTATION_PORTRAIT_ONLY),
+    ),
     TextDef(SettingKey.FONT, "bundled"),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
@@ -163,28 +172,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.SHOW_ICONS, true),
     FlagDef(SettingKey.SHOW_LABELS, true),
     ChoiceDef(SettingKey.THUMB_SIDE, SettingKey.THUMB_RIGHT, setOf(SettingKey.THUMB_LEFT, SettingKey.THUMB_RIGHT)),
-    FlagDef(SettingKey.GLANCE_NEXT_EVENT, false),
-    FlagDef(SettingKey.GLANCE_NEXT_ALARM, true),
-    ChoiceDef(
-        SettingKey.GLANCE_BATTERY,
-        SettingKey.BATTERY_SMART,
-        setOf(SettingKey.BATTERY_SMART, SettingKey.BATTERY_ALWAYS, SettingKey.BATTERY_OFF),
-    ),
-    // Calendar id lists are device-specific, so the only stored value is the portable default.
-    ChoiceDef(
-        SettingKey.GLANCE_CALENDARS,
-        SettingKey.CALENDARS_FOLLOW_SYSTEM,
-        setOf(SettingKey.CALENDARS_FOLLOW_SYSTEM),
-    ),
-    FlagDef(SettingKey.GLANCE_SHOW_TIMER, true),
-    FlagDef(SettingKey.GLANCE_WEATHER, false),
-    TextDef(SettingKey.GLANCE_WEATHER_PACKAGE, ""),
-    TextDef(SettingKey.CLOCK_TAP_PACKAGE, ""),
-    TextDef(SettingKey.CLOCK_TAP_ACTIVITY, ""),
-    TextDef(SettingKey.DATE_TAP_PACKAGE, ""),
-    TextDef(SettingKey.DATE_TAP_ACTIVITY, ""),
-    FlagDef(SettingKey.GLANCE_SEARCH_BUTTON, true),
-    FlagDef(SettingKey.ONBOARDING_FINISHED, false),
 )
 
 private fun searchDefinitions(): List<SettingDef> = listOf(
@@ -255,5 +242,7 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
 ) + gesturePayloadDefinitions()
 
 private const val HOME_DIM_MAX: Int = 80
+private const val HOME_BLOCK_OFFSET_MIN: Int = -32
+private const val HOME_BLOCK_OFFSET_MAX: Int = 600
 private const val TOUCH_STRIP_DEFAULT: Int = 48
 private const val TOUCH_STRIP_MAX: Int = 240

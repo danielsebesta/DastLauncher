@@ -121,6 +121,18 @@ enum class SearchableSetting(
         listOf(R.string.settings_thumb_side_left, R.string.settings_thumb_side_right),
         R.string.settings_search_synonyms_thumb_side,
     ),
+    GlanceClockStyle(
+        SettingsPage.Home,
+        R.string.settings_clock_style_title,
+        listOf(R.string.settings_clock_style_default, R.string.settings_clock_style_bold),
+        R.string.settings_search_synonyms_clock_style,
+    ),
+    HomeRotation(
+        SettingsPage.Home,
+        R.string.settings_rotation_title,
+        listOf(R.string.settings_rotation_follow_system, R.string.settings_rotation_portrait_only),
+        R.string.settings_search_synonyms_rotation,
+    ),
     FavouriteNames(
         SettingsPage.Home,
         R.string.settings_favourite_labels_title,
@@ -150,6 +162,12 @@ enum class SearchableSetting(
         R.string.settings_sort_by_usage_title,
         listOf(R.string.settings_sort_by_usage_summary),
         R.string.settings_search_synonyms_sort,
+    ),
+    HideStatusBar(
+        SettingsPage.Home,
+        R.string.settings_hide_status_bar_title,
+        listOf(R.string.settings_hide_status_bar_summary),
+        R.string.settings_search_synonyms_hide_status_bar,
     ),
     WebSearchEngine(
         SettingsPage.Search,

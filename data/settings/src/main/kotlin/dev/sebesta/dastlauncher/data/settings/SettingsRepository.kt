@@ -62,6 +62,12 @@ interface SettingsRepository {
     /** Where the user moved home's clock and favourites, kept by `:core:datastore`; 0 is the default place. */
     suspend fun setHomeBlockOffset(offsetDp: Int) = Unit
 
+    /** Home hides the system status bar; a swipe from the top edge reveals it transiently (parity C10). */
+    suspend fun setHideStatusBar(on: Boolean) = Unit
+
+    /** Whether home may rotate with the device or stays portrait (parity T6). */
+    suspend fun setHomeRotation(rotation: HomeRotation) = Unit
+
     suspend fun setShowFavouriteLabels(on: Boolean)
 
     suspend fun setShowRail(on: Boolean)

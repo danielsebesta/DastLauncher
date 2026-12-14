@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
@@ -36,6 +37,10 @@ internal object BackupSettingsMapping {
     ): BackupSettings {
         val choices = mutableMapOf<String, String>()
         val texts = mutableMapOf<String, String>()
+        choices[SettingKey.HOME_ROTATION] = when (home.rotation) {
+            HomeRotation.FollowSystem -> SettingKey.ROTATION_FOLLOW_SYSTEM
+            HomeRotation.PortraitOnly -> SettingKey.ROTATION_PORTRAIT_ONLY
+        }
         choices[SettingKey.THUMB_SIDE] = when (home.thumbSide) {
             ThumbSide.Left -> SettingKey.THUMB_LEFT
             ThumbSide.Right -> SettingKey.THUMB_RIGHT
@@ -53,8 +58,12 @@ internal object BackupSettingsMapping {
                 SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
+                SettingKey.HIDE_STATUS_BAR to home.hideStatusBar,
             ),
-            numbers = mapOf(SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent),
+            numbers = mapOf(
+                SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent,
+                SettingKey.HOME_BLOCK_OFFSET_DP to home.blockOffsetDp,
+            ),
             texts = texts,
             choices = choices,
             lists = mapOf(SettingKey.ICON_PACK_PACKAGES to iconPacks),

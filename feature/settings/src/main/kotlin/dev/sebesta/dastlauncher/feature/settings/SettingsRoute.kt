@@ -8,6 +8,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
+import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 
 /**
  * Settings with its view model: the screen the app opens from the "Settings" row on home.
@@ -27,8 +29,10 @@ fun SettingsRoute(
     onOpenAccessibilitySettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
+    glanceViewModel: GlanceViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val glanceState by glanceViewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(SettingsEvent.Resumed) }
 
     val currentOnOpenHomeSettings by rememberUpdatedState(onOpenHomeSettings)
@@ -40,13 +44,21 @@ fun SettingsRoute(
         onEvent = { event ->
             when (event) {
                 SettingsEvent.OpenHomeSettingsRequested -> currentOnOpenHomeSettings()
+
                 SettingsEvent.OpenAppInfoRequested -> currentOnOpenAppInfo()
+
                 is SettingsEvent.OpenLinkRequested -> currentOnOpenLink(event.link)
+
                 SettingsEvent.OpenAccessibilitySettingsRequested -> currentOnOpenAccessibilitySettings()
+
+                is SettingsEvent.GlanceClockStyleSelected ->
+                    glanceViewModel.onEvent(GlanceEvent.ClockStyleChanged(event.style))
+
                 else -> viewModel.onEvent(event)
             }
         },
         onLoadIconPackPreview = viewModel::loadIconPackPreview,
+        clockStyle = glanceState.clockStyle,
         modifier = modifier,
     )
 }

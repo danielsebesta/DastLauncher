@@ -33,6 +33,7 @@ class BackupSampleTest {
         assertTrue(summary.warnings.isEmpty())
         assertEquals(SettingKey.THEME_DARK, summary.applied.settings?.choices?.getValue(SettingKey.THEME))
         assertEquals(SettingKey.THUMB_LEFT, summary.applied.settings?.choices?.getValue(SettingKey.THUMB_SIDE))
+        assertEquals(0, summary.applied.settings?.numbers?.getValue(SettingKey.HOME_BLOCK_OFFSET_DP))
         assertEquals(true, summary.applied.settings?.flags?.getValue(SettingKey.SHOW_ICONS))
         assertEquals("com.example.mail", summary.applied.favourites?.single()?.app?.packageName)
         assertEquals("Hudba", summary.applied.renames?.single()?.label)

@@ -22,6 +22,13 @@ class BackupRoundTripTest {
     }
 
     @Test
+    fun theHomeBlockOffsetTravelsInTheFile() {
+        val json = BackupCodec.serialise(BackupCodec.export(exportRequest(includeUsageHistory = false)))
+
+        assertTrue(json.contains(""""home_block_offset_dp": 48"""))
+    }
+
+    @Test
     fun exportDropsPrivateSpaceNotificationWidgetIdAndProfileId() {
         val json = BackupCodec.serialise(BackupCodec.export(exportRequest(includeUsageHistory = false)))
 
@@ -69,6 +76,7 @@ private fun exportRequest(includeUsageHistory: Boolean): ExportRequest = ExportR
     settings = BackupSettings(
         choices = mapOf(SettingKey.THEME to SettingKey.THEME_DARK),
         flags = mapOf("show_private_space" to true),
+        numbers = mapOf(SettingKey.HOME_BLOCK_OFFSET_DP to 48),
         lists = mapOf(SettingKey.ICON_PACK_PACKAGES to listOf("com.example.icons")),
     ),
     webSearch = WebSearchChoice(

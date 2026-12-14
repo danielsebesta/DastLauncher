@@ -300,6 +300,37 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun theHiddenStatusBarSwitchIsStoredUnderItsBackupName() = runTest {
+        val store = store()
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        repository.setHideStatusBar(on = true)
+
+        assertEquals(true, repository.home.first().hideStatusBar)
+        assertEquals(true, store.data.first()[booleanPreferencesKey("hide_status_bar")])
+    }
+
+    @Test
+    fun theHomeRotationIsStoredUnderItsBackupName() = runTest {
+        val store = store()
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        repository.setHomeRotation(HomeRotation.PortraitOnly)
+
+        assertEquals(HomeRotation.PortraitOnly, repository.home.first().rotation)
+        assertEquals("portrait_only", store.data.first()[stringPreferencesKey("home_rotation")])
+    }
+
+    @Test
+    fun anUnknownRotationReadsAsFollowSystem() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("home_rotation")] = "sideways" }
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(HomeRotation.FollowSystem, repository.home.first().rotation)
+    }
+
+    @Test
     fun aValueFromAnotherVersionFallsBackToItsDefault() = runTest {
         val store = store()
         val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())

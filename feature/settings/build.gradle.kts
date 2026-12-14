@@ -22,6 +22,7 @@ dependencies {
     implementation(project(":data:search"))
     implementation(project(":data:settings"))
     implementation(project(":data:widgets"))
+    implementation(project(":feature:glance"))
     implementation(project(":feature:widgets"))
 
     implementation(libs.androidx.activity.compose)

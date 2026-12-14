@@ -99,6 +99,13 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
 
     AppPopupEvent.DismissNotice -> HomeEvent.OptionsNoticeDismissed
 
+    is AppPopupEvent.OpenNotification,
+    is AppPopupEvent.DismissNotification,
+    is AppPopupEvent.ClearNotifications,
+    is AppPopupEvent.NotificationAction,
+    is AppPopupEvent.ReplyNotification,
+    -> HomeEvent.AppSheetNotificationEvent(this)
+
     else -> toLibraryEvent(app)
 }
 

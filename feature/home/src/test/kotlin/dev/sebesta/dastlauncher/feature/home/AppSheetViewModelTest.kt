@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -41,6 +42,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -65,6 +67,7 @@ class AppSheetViewModelTest {
     private val launcher = RecordingAppLauncher()
     private val shortcuts = FakeAppShortcuts()
     private val homeRole = MutableStateFlow(true)
+    private val notificationAccessGranted = MutableStateFlow(true)
 
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
@@ -79,6 +82,7 @@ class AppSheetViewModelTest {
     private fun viewModel(
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
+        sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
     ) = HomeViewModel(
         appIndex = index,
         library = library,
@@ -98,7 +102,7 @@ class AppSheetViewModelTest {
             override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
         },
         notificationAccess = object : NotificationAccess {
-            override val granted: Flow<Boolean> = flowOf(true)
+            override val granted: Flow<Boolean> = notificationAccessGranted
 
             override fun refresh() = Unit
 
@@ -106,7 +110,7 @@ class AppSheetViewModelTest {
         },
         usageBreakerRepository = FakeUsageBreakerRepository(),
         appShortcuts = shortcuts,
-        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
+        rowPopupData = RowPopupData(FakeShortcutRepository(), sheetNotifications),
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
@@ -118,7 +122,8 @@ class AppSheetViewModelTest {
     private fun TestScope.started(
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
-    ): HomeViewModel = viewModel(iconChoices, iconPacks).also { viewModel ->
+        sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
+    ): HomeViewModel = viewModel(iconChoices, iconPacks, sheetNotifications).also { viewModel ->
         backgroundScope.launch { viewModel.uiState.collect {} }
         runCurrent()
     }
@@ -127,6 +132,38 @@ class AppSheetViewModelTest {
 
     private fun shortcut(id: String, manifest: Boolean = true, rank: Int = 0) =
         AppShortcut(id, shortLabel = id, longLabel = "", rank = rank, isManifest = manifest, isEnabled = true)
+
+    private class RecordingSheetNotifications : PopupNotificationsSource {
+        val cards = MutableStateFlow<Map<Pair<String, Long>, List<RowNotification>>>(emptyMap())
+        val requested = mutableListOf<Pair<String, Long>>()
+        val calls = mutableListOf<String>()
+
+        override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> {
+            requested += packageName to profileSerial
+            return cards.map { it[packageName to profileSerial].orEmpty() }
+        }
+
+        override fun open(key: String) {
+            calls += "open:$key"
+        }
+
+        override fun dismiss(key: String) {
+            calls += "dismiss:$key"
+        }
+
+        override fun dismissAll(keys: List<String>) {
+            calls += "clear:${keys.joinToString(",")}"
+        }
+
+        override fun perform(key: String, actionId: String) {
+            calls += "perform:$key:$actionId"
+        }
+
+        override fun reply(key: String, actionId: String, text: String): Boolean {
+            calls += "reply:$key:$actionId:${text.length}"
+            return true
+        }
+    }
 
     private fun withOwnEntry() {
         index.current.value = PreviewData.index.copy(
@@ -156,6 +193,57 @@ class AppSheetViewModelTest {
         assertEquals("Maps", options.content.shownName)
         assertEquals(maps.systemLabel, options.content.systemLabel)
         assertFalse(options.content.isFavourite)
+    }
+
+    @Test
+    fun sheetCardsFollowTheOpenEntryAndClearWhenClosedOrAccessIsOff() = runTest {
+        val source = RecordingSheetNotifications()
+        val card = RowNotification("private-key", "Title", "Body", 1L)
+        source.cards.value = mapOf((maps.id.packageName to maps.id.profileSerial) to listOf(card))
+        val viewModel = started(sheetNotifications = source)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        assertEquals(listOf(card), viewModel.options()!!.content.activeNotifications)
+        assertEquals(maps.id.packageName to maps.id.profileSerial, source.requested.last())
+
+        val other = PreviewData.apps.first { it != maps }
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(other))
+        runCurrent()
+        assertTrue(viewModel.options()!!.content.activeNotifications.isEmpty())
+        assertEquals(other.id.packageName to other.id.profileSerial, source.requested.last())
+
+        viewModel.onEvent(HomeEvent.AppOptionsDismissed)
+        runCurrent()
+        assertTrue(viewModel.options() == null)
+
+        notificationAccessGranted.value = false
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        assertTrue(viewModel.options()!!.content.activeNotifications.isEmpty())
+    }
+
+    @Test
+    fun appSheetNotificationEventsReachTheSharedNotificationSource() = runTest {
+        val source = RecordingSheetNotifications()
+        val viewModel = started(sheetNotifications = source)
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+
+        val reply = AppPopupEvent.ReplyNotification("secret-key", "reply", "private reply")
+        assertFalse(reply.toString().contains("private reply"))
+        assertFalse(HomeEvent.AppSheetNotificationEvent(reply).toString().contains("secret-key"))
+        viewModel.onEvent(AppPopupEvent.DismissNotification("key").toHomeEvent(maps)!!)
+        viewModel.onEvent(AppPopupEvent.ClearNotifications(listOf("key", "other")).toHomeEvent(maps)!!)
+        viewModel.onEvent(AppPopupEvent.NotificationAction("key", "open").toHomeEvent(maps)!!)
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        viewModel.onEvent(reply.toHomeEvent(maps)!!)
+        viewModel.onEvent(AppPopupEvent.OpenNotification("key").toHomeEvent(maps)!!)
+
+        assertEquals(
+            listOf("dismiss:key", "clear:key,other", "perform:key:open", "reply:secret-key:reply:13", "open:key"),
+            source.calls,
+        )
+        assertNull(viewModel.options())
     }
 
     @Test

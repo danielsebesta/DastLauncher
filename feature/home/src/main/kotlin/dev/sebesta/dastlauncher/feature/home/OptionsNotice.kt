@@ -9,4 +9,6 @@ sealed interface OptionsNotice {
 
     /** An action could not start: the shortcut is gone, or the system refused the uninstall. */
     data object ActionFailed : OptionsNotice
+
+    data object ReplyFailed : OptionsNotice
 }

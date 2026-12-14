@@ -80,6 +80,11 @@ sealed interface HomeEvent {
     /** What the user chose in the open Row popup, other than launching, "More options" and closing. */
     data class RowPopupEvent(val event: AppPopupEvent) : HomeEvent
 
+    /** A notification card action in the open App sheet. Its payload stays in memory and out of logs. */
+    data class AppSheetNotificationEvent(val event: AppPopupEvent) : HomeEvent {
+        override fun toString(): String = "AppSheetNotificationEvent"
+    }
+
     data object AppOptionsDismissed : HomeEvent
 
     /** The app sheet's favourite action: the row is appended to the end of the block. */

@@ -33,6 +33,8 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -58,6 +60,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -80,7 +85,7 @@ class HomeViewModel @Inject internal constructor(
     private val notificationAccess: NotificationAccess,
     usageBreakerRepository: UsageBreakerRepository,
     appShortcuts: AppShortcuts,
-    rowPopupData: RowPopupData,
+    private val rowPopupData: RowPopupData,
     private val recentlyInstalledHolder: RecentlyInstalledHolder,
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
@@ -99,16 +104,33 @@ class HomeViewModel @Inject internal constructor(
         publish = { change -> local.update { it.copy(rowPopup = change(it.rowPopup)) } },
     )
 
+    /** The app sheet reads cards only for its current entry and only while notification access is granted. */
+    private val sheetNotificationCards = combine(
+        local.map { it.sheet.entry },
+        notificationAccess.granted,
+    ) { entry, granted -> entry.takeIf { granted } }
+        .distinctUntilChanged()
+        .flatMapLatest { entry ->
+            if (entry == null) {
+                flowOf(emptyList())
+            } else {
+                rowPopupData.notifications.notifications(entry.packageName, entry.profileSerial)
+            }
+        }
+
     /** Local pending state, row notifications and listener access travel together to the screen. */
     private val notices = combine(
-        local,
-        rowNotifications.rows,
-        notificationAccess.granted,
-        storedIconChoices,
-        listedPacks,
-    ) { localState, rows, granted, choices, packs ->
-        NoticeState(localState, rows, granted, choices, packs)
-    }
+        combine(
+            local,
+            rowNotifications.rows,
+            notificationAccess.granted,
+            storedIconChoices,
+            listedPacks,
+        ) { localState, rows, granted, choices, packs ->
+            NoticeState(localState, rows, granted, choices, packs)
+        },
+        sheetNotificationCards,
+    ) { state, cards -> state.copy(sheetNotifications = cards) }
 
     // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
     // a Home press may run its binding (decision D3). The bindings are the stored ones, followed live.
@@ -428,6 +450,8 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.RowPopupEvent -> rowPopups.onEvent(event.event)
 
+            is HomeEvent.AppSheetNotificationEvent -> onAppSheetNotificationEvent(event.event)
+
             HomeEvent.AppOptionsDismissed -> {
                 homePress.onUnsettled()
                 sheet.close()
@@ -443,6 +467,34 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
 
             HomeEvent.OptionsNoticeDismissed -> sheet.setNotice(null)
+
+            else -> Unit
+        }
+    }
+
+    private fun onAppSheetNotificationEvent(event: AppPopupEvent) {
+        when (event) {
+            is AppPopupEvent.OpenNotification -> {
+                rowPopupData.notifications.open(event.key)
+                sheet.close()
+            }
+
+            is AppPopupEvent.NotificationAction -> {
+                rowPopupData.notifications.perform(event.key, event.actionId)
+                sheet.close()
+            }
+
+            is AppPopupEvent.ReplyNotification -> {
+                if (rowPopupData.notifications.reply(event.key, event.actionId, event.text)) {
+                    sheet.close()
+                } else {
+                    sheet.setNotice(OptionsNotice.ReplyFailed)
+                }
+            }
+
+            is AppPopupEvent.DismissNotification -> rowPopupData.notifications.dismiss(event.key)
+
+            is AppPopupEvent.ClearNotifications -> rowPopupData.notifications.dismissAll(event.keys)
 
             else -> Unit
         }
@@ -539,6 +591,7 @@ class HomeViewModel @Inject internal constructor(
         val accessGranted: Boolean,
         val iconChoices: Map<AppEntryId, PerAppIconChoice> = emptyMap(),
         val iconPacks: ListedPacks = ListedPacks(),
+        val sheetNotifications: List<RowNotification> = emptyList(),
     )
 
     private fun AppEntry.toOpenSheet(
@@ -558,7 +611,7 @@ class HomeViewModel @Inject internal constructor(
             notice.iconPacks.packs,
             notice.iconPacks.drawableNames,
         ),
-    )
+    ).copy(activeNotifications = notice.sheetNotifications)
 
     private fun changeIcon(event: HomeEvent.ChangeAppIcon) {
         val app = event.app

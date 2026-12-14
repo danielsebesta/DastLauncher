@@ -74,6 +74,16 @@
   <string name="apppopup_reply_hint">Napište odpověď</string>
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
+  <string name="apppopup_sending_reply">Odesílání…</string>
+  <string name="apppopup_no_notifications">Žádná oznámení</string>
+  <string name="apppopup_screen_time">Čas na obrazovce</string>
+  <string name="apppopup_grant_usage_access">Udělit přístup k používání</string>
+  <plurals name="apppopup_screen_time_minutes">
+    <item quantity="one">%1$d minuta dnes</item>
+    <item quantity="few">%1$d minuty dnes</item>
+    <item quantity="many">%1$d minut dnes</item>
+    <item quantity="other">%1$d minuty dnes</item>
+  </plurals>
   <string name="apppopup_tile_favourite">Oblíbené</string>
   <string name="apppopup_tile_icon">Ikona</string>
   <string name="apppopup_icon_system">Výchozí systémová</string>

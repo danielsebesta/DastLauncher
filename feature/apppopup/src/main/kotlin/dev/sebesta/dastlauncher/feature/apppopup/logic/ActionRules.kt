@@ -27,6 +27,8 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
             add(SheetAction.Hide)
         }
         if (publishesWidgets && !workPaused) add(SheetAction.AddWidget)
+        // Hidden when the system has no per-app screen-time screen for the package (parity P8).
+        if (screenTime != null) add(SheetAction.ScreenTime)
         add(SheetAction.AppInfo)
         if (canUninstall && !isOwn) add(SheetAction.Uninstall)
     }

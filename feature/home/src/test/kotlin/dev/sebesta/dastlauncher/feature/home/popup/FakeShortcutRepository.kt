@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import kotlinx.coroutines.delay
 
@@ -34,6 +35,10 @@ internal class FakeShortcutRepository : ShortcutRepository {
         started += app to shortcutId
         return startResult
     }
+
+    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult = PinRequestResult.Requested
+
+    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) = Unit
 
     companion object {
         fun shortcut(id: String, manifest: Boolean = true, enabled: Boolean = true) = AppShortcut(

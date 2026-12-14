@@ -4,14 +4,18 @@ import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Text
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -28,6 +32,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
@@ -97,16 +102,34 @@ class RowPopupTest {
         thumbSide: ThumbSide = ThumbSide.Right,
     ) = RowPopupUiState(content, anchor, notifications, thumbSide)
 
+    private var shown: MutableState<RowPopupUiState>? = null
+
+    /** The first call sets the content; later calls feed the same composition a new state. */
     private fun show(state: RowPopupUiState, reducedMotion: Boolean = false) {
-        compose.setContent {
-            DastLauncherTheme(reducedMotion = reducedMotion) {
-                Box {
-                    RowPopup(state = state, onEvent = { events += it }, widget = { Text(WIDGET) }, nowMillis = { 0 })
+        val holder = shown
+        if (holder != null) {
+            holder.value = state
+        } else {
+            val created = mutableStateOf(state)
+            shown = created
+            compose.setContent {
+                DastLauncherTheme(reducedMotion = reducedMotion) {
+                    Box {
+                        RowPopup(
+                            state = created.value,
+                            onEvent = { events += it },
+                            widget = { Text(WIDGET) },
+                            nowMillis = { 0 },
+                        )
+                    }
                 }
             }
         }
         compose.waitForIdle()
     }
+
+    private fun draftText() =
+        compose.onNode(hasSetTextAction()).fetchSemanticsNode().config[SemanticsProperties.EditableText].text
 
     private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
@@ -243,6 +266,88 @@ class RowPopupTest {
     }
 
     @Test
+    fun quickReplyChipsSendTheChoiceAtOnce() {
+        show(
+            state(
+                notifications = listOf(
+                    card(
+                        "a",
+                        reply = RowNotificationReply(
+                            "reply-a",
+                            "Reply",
+                            choices = listOf("On my way", "Be right there"),
+                        ),
+                    ),
+                ),
+            ),
+        )
+
+        compose.onNodeWithText(string(R.string.apppopup_reply)).assertIsDisplayed()
+        compose.onNodeWithText("On my way").performClick()
+
+        assertEquals(listOf(AppPopupEvent.ReplyNotification("a", "reply-a", "On my way")), events)
+        assertFalse(events.single().toString().contains("On my way"))
+    }
+
+    @Test
+    fun aSendingReplyShowsSendingInsteadOfTheField() {
+        val base = state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply"))))
+        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
+
+        compose.onNodeWithText(string(R.string.apppopup_sending_reply)).assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).assertDoesNotExist()
+    }
+
+    @Test
+    fun theDraftClearsWhenTheSendResolves() {
+        val base = state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply"))))
+        show(base)
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
+        assertEquals(1, events.size)
+
+        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
+        compose.onNodeWithText(string(R.string.apppopup_sending_reply)).assertIsDisplayed()
+
+        show(base)
+        assertEquals("", draftText())
+    }
+
+    @Test
+    fun aFailedReplyKeepsTheDraftInTheField() {
+        val base = state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "Reply"))))
+        show(base)
+        compose.onNodeWithText(string(R.string.apppopup_reply)).performClick()
+        compose.onNode(hasSetTextAction()).performTextInput(SENTINEL_REPLY_TEXT)
+        compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
+
+        show(base.copy(content = base.content.copy(sendingReplyKeys = setOf("a"))))
+        show(base.copy(notice = PopupNotice.ReplyFailed))
+
+        assertEquals(SENTINEL_REPLY_TEXT, draftText())
+    }
+
+    @Test
+    fun thePinButtonPinsTheShortcut() {
+        show(state())
+
+        compose.onNodeWithContentDescription(string(R.string.apppopup_add_favourite)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.PinShortcut("navigate", pinned = true)), events)
+    }
+
+    @Test
+    fun longPressingAShortcutRowPinsItToo() {
+        show(state())
+
+        compose.onNodeWithText("Navigate").performTouchInput { longClick() }
+
+        assertEquals(listOf(AppPopupEvent.PinShortcut("navigate", pinned = true)), events)
+    }
+
+    @Test
     fun sendStaysDisabledWhileTheReplyFieldIsBlank() {
         show(state(notifications = listOf(card("a", reply = RowNotificationReply("reply-a", "")))))
 
@@ -298,10 +403,11 @@ class RowPopupTest {
     }
 
     @Test
-    fun noNotificationsMeansNoNotificationBlock() {
+    fun noNotificationsShowsTheEmptyLineUnderTheHeading() {
         show(state(notifications = emptyList()))
 
-        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.apppopup_no_notifications)).assertIsDisplayed()
         compose.onNodeWithText("Navigate").assertIsDisplayed()
         compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertDoesNotExist()
     }

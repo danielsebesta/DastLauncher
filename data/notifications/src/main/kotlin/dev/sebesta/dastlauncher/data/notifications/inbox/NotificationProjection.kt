@@ -115,7 +115,11 @@ private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
     progress = notification.content.progress?.takeIf { it.isPresent() },
     actions = notification.actions.map { SheetAction(id = it.id, label = it.label) },
     reply = notification.replyAction?.let {
-        SheetReply(id = it.id, label = it.remoteInput.label?.toString().orEmpty())
+        SheetReply(
+            id = it.id,
+            label = it.remoteInput.label?.toString().orEmpty(),
+            choices = it.remoteInput.choices?.map(CharSequence::toString).orEmpty(),
+        )
     },
     lockScreenTitle = notification.lockScreenTitle(),
 )

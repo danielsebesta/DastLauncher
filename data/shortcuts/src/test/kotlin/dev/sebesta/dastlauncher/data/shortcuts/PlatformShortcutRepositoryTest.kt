@@ -137,12 +137,71 @@ class PlatformShortcutRepositoryTest {
         isPinned = false,
     )
 
+    @Test
+    fun aPinRequestWithoutTheHomeRoleMakesNoPlatformCall() = runTest {
+        val repository = repository()
+        platform.host = false
+
+        assertEquals(PinRequestResult.NotHost, repository.requestPin(app().id, "a"))
+        assertEquals(0, platform.pinRequests.size)
+    }
+
+    @Test
+    fun anAcceptedPinRequestDropsTheCachedListSoTheNextReadSeesItPinned() = runTest {
+        val repository = repository()
+        platform.shortcuts = listOf(shortcut("a"))
+        repository.load(app())
+        platform.pinResult = PinRequestResult.Requested
+
+        assertEquals(PinRequestResult.Requested, repository.requestPin(app().id, "a"))
+        assertEquals(listOf(app().id to "a"), platform.pinRequests)
+
+        assertNull(repository.cached(app()))
+    }
+
+    @Test
+    fun aRefusedPinRequestKeepsTheCachedList() = runTest {
+        val repository = repository()
+        platform.shortcuts = listOf(shortcut("a"))
+        repository.load(app())
+        platform.pinResult = PinRequestResult.Gone
+
+        assertEquals(PinRequestResult.Gone, repository.requestPin(app().id, "a"))
+
+        assertEquals(listOf(shortcut("a")), repository.cached(app()))
+    }
+
+    @Test
+    fun thePinnedSetIsReportedWholeAndDropsTheCache() = runTest {
+        val repository = repository()
+        platform.shortcuts = listOf(shortcut("a"))
+        repository.load(app())
+
+        repository.reportPinnedSet(app().id, listOf("a", "b"))
+
+        assertEquals(listOf(app().id to listOf("a", "b")), platform.pinnedSets)
+        assertNull(repository.cached(app()))
+    }
+
+    @Test
+    fun withoutTheHomeRoleNoPinnedSetIsReported() = runTest {
+        val repository = repository()
+        platform.host = false
+
+        repository.reportPinnedSet(app().id, listOf("a"))
+
+        assertEquals(0, platform.pinnedSets.size)
+    }
+
     private class FakePlatform : ShortcutPlatform {
         var host = true
         var shortcuts: List<AppShortcut> = emptyList()
         var queries = 0
+        var pinResult: PinRequestResult = PinRequestResult.Requested
         val started = mutableListOf<Pair<AppEntryId, String>>()
         val iconReads = mutableListOf<Pair<String, Int>>()
+        val pinRequests = mutableListOf<Pair<AppEntryId, String>>()
+        val pinnedSets = mutableListOf<Pair<AppEntryId, List<String>>>()
         private var listener: (String) -> Unit = {}
 
         override fun isHost() = host
@@ -155,6 +214,15 @@ class PlatformShortcutRepositoryTest {
         override fun start(app: AppEntryId, shortcutId: String): Boolean {
             started += app to shortcutId
             return true
+        }
+
+        override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
+            pinRequests += app to shortcutId
+            return pinResult
+        }
+
+        override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
+            pinnedSets += app to shortcutIds
         }
 
         // A plain unit test cannot make a Bitmap, so the fake reports "no icon", which the cache keeps all the same.

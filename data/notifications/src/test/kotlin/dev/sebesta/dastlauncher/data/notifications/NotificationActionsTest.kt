@@ -299,6 +299,33 @@ class NotificationActionsTest {
     }
 
     @Test
+    fun `the quick-reply choices of a reply input reach the popup card`() = runTest {
+        val input = RemoteInput.Builder(SENTINEL_REPLY_KEY)
+            .setLabel("Reply")
+            .setChoices(arrayOf<CharSequence>(SENTINEL_CHOICE_A, SENTINEL_CHOICE_B))
+            .setAllowFreeFormInput(true)
+            .build()
+        source.replaceAll(
+            listOf(
+                message(
+                    key = "chat-1",
+                    replyAction = IncomingReplyAction(
+                        id = "0",
+                        label = "Reply",
+                        intent = pendingIntent(18),
+                        remoteInput = input,
+                    ),
+                ),
+            ),
+            InterruptionFilter.ALL,
+        )
+
+        val card = source.sheets.first()[CHAT]?.primary?.single()
+
+        assertEquals(listOf(SENTINEL_CHOICE_A, SENTINEL_CHOICE_B), card?.reply?.choices)
+    }
+
+    @Test
     fun `the reply fill-in carries the text under the input's own key`() {
         val intent = replyFillInIntent(replyInput(), SENTINEL_REPLY_TEXT)
 
@@ -375,6 +402,8 @@ class NotificationActionsTest {
         const val PERSONAL_SERIAL = 0L
         const val SENTINEL_REPLY_KEY = "sentinel-reply-key-7c2e"
         const val SENTINEL_REPLY_TEXT = "sentinel-reply-text-3b9c"
+        const val SENTINEL_CHOICE_A = "sentinel-choice-a-1a2b"
+        const val SENTINEL_CHOICE_B = "sentinel-choice-b-3c4d"
         val CHAT = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     }
 }

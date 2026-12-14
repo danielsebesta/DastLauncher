@@ -123,6 +123,7 @@ private fun onFolderAction(action: SheetAction, controls: FolderControls) {
         SheetAction.ChangeIcon,
         SheetAction.Hide,
         SheetAction.AddWidget,
+        SheetAction.ScreenTime,
         SheetAction.AppInfo,
         SheetAction.Uninstall,
         SheetAction.OpenApp,

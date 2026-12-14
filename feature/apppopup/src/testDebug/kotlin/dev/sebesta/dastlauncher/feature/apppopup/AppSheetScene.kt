@@ -62,6 +62,20 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
             nowMillis = 0,
         )
     }),
+    AppScreenTime({
+        AppSheetPage(
+            content = appContent().copy(screenTime = ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true)),
+            onEvent = {},
+            onOverlay = {},
+        )
+    }),
+    AppScreenTimeNoAccess({
+        AppSheetPage(
+            content = appContent().copy(screenTime = ScreenTimeInfo(minutesToday = null, usageAccessGranted = false)),
+            onEvent = {},
+            onOverlay = {},
+        )
+    }),
     FolderMembers({
         FolderMemberBlock(members = folderMembers(), editing = false, onEvent = {}, onAddApps = {}, onDone = {})
     }),

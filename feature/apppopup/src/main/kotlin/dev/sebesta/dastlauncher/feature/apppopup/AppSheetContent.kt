@@ -46,4 +46,17 @@ data class AppSheetContent(
     val activeNotifications: List<RowNotification> = emptyList(),
     /** True while notification access is off and the sheet should offer the compact access prompt. */
     val notificationAccessOff: Boolean = false,
-)
+    /**
+     * Keys of the notifications whose inline reply is being sent right now; the host fills this while the reply
+     * intent is in flight and clears it when the send resolves. Keys are notification content (spec §2.8), so
+     * [toString] prints only the count.
+     */
+    val sendingReplyKeys: Set<String> = emptySet(),
+    /** The Screen time row's data; null when the system has no per-app screen-time screen for this package. */
+    val screenTime: ScreenTimeInfo? = null,
+) {
+    /** Notification keys and content never reach a log, so only counts are printed (spec §2.8 rule 36). */
+    override fun toString(): String =
+        "AppSheetContent(notifications=${activeNotifications.size}, sendingReplies=${sendingReplyKeys.size}, " +
+            "hasScreenTime=${screenTime != null})"
+}

@@ -30,4 +30,20 @@ interface ShortcutRepository {
 
     /** Starts the shortcut in the profile of [app]. False when it is gone, disabled or its profile is locked. */
     fun start(app: AppEntryId, shortcutId: String): Boolean
+
+    /**
+     * Asks the system to pin [shortcutId] of [app] to the home screen, the platform call behind the sheet's
+     * "Add to favourites" on a shortcut row (app-popup rules 14 and 51). As the home app the system pins the
+     * shortcut when the request is accepted. Without the home role this is [PinRequestResult.NotHost] and no
+     * platform call is made. A successful request drops the cached list, so the next read sees the shortcut
+     * as pinned.
+     */
+    fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult
+
+    /**
+     * Tells the system the complete set of this launcher's pinned shortcuts for [app]'s package and profile
+     * (app-popup rule 51): the platform call replaces the whole set, so the host passes every pinned id, not a
+     * delta. The cached list is dropped, so the next read reflects the new set.
+     */
+    fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>)
 }

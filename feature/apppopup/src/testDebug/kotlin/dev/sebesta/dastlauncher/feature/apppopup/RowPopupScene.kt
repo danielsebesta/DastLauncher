@@ -15,6 +15,7 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
                     body = "On my way, five minutes",
                     postedAtMillis = NOW - TWO_MINUTES,
                     actions = listOf(RowNotificationAction("mute", "Mute")),
+                    reply = RowNotificationReply("reply-a", "Reply", choices = listOf("On my way", "Be right there")),
                 ),
                 RowNotification(
                     key = "b",
@@ -23,6 +24,23 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
                     postedAtMillis = NOW - TWO_MINUTES * 5,
                     clearable = false,
                     progress = 0.4f,
+                ),
+            ),
+        ),
+    ),
+
+    /** The first card's reply is in flight: the card shows "Sending…" instead of the field. */
+    Sending(
+        RowPopupUiState(
+            content = content().copy(sendingReplyKeys = setOf("a")),
+            anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
+            notifications = listOf(
+                RowNotification(
+                    key = "a",
+                    title = "Alice",
+                    body = "On my way",
+                    postedAtMillis = NOW - TWO_MINUTES,
+                    reply = RowNotificationReply("reply-a", "Reply", choices = listOf("On my way")),
                 ),
             ),
         ),

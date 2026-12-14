@@ -173,7 +173,22 @@ private fun ShortcutRow(
         }
         PopupRow(
             label = shortcutLabel(shortcut.shortLabel, shortcut.longLabel, longFits),
-            click = RowClick(onClick = { onEvent(AppPopupEvent.LaunchShortcut(shortcut.id)) }),
+            click = RowClick(
+                onClick = { onEvent(AppPopupEvent.LaunchShortcut(shortcut.id)) },
+                // The trailing pin button is the non-gesture route to the same action.
+                onLongClick = if (canPin) {
+                    { onEvent(AppPopupEvent.PinShortcut(shortcut.id, pinned = !shortcut.pinned)) }
+                } else {
+                    null
+                },
+                onLongClickLabel = if (canPin) {
+                    stringResource(
+                        if (shortcut.pinned) R.string.apppopup_remove_favourite else R.string.apppopup_add_favourite,
+                    )
+                } else {
+                    null
+                },
+            ),
             leading = { ShortcutIcon(shortcutId = shortcut.id, label = shortcut.shortLabel, load = loadIcon) },
             trailing = {
                 if (canPin) {

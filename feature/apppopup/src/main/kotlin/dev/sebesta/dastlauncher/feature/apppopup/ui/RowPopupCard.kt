@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -86,7 +87,15 @@ internal fun RowPopupCard(
                 )
             }
             if (blocks.notifications.isNotEmpty()) {
-                RowNotificationsBlock(notifications = blocks.notifications, nowMillis = nowMillis, onEvent = onEvent)
+                RowNotificationsBlock(
+                    notifications = blocks.notifications,
+                    nowMillis = nowMillis,
+                    onEvent = onEvent,
+                    sendingKeys = state.content.sendingReplyKeys,
+                    replyFailed = state.notice is PopupNotice.ReplyFailed,
+                )
+            } else if (blocks.notificationsEmpty) {
+                NotificationsEmptyLine()
             }
             ShortcutsOrNothing(blocks = blocks, onEvent = onEvent, loadShortcutIcon = loadShortcutIcon)
             TextButton(
@@ -97,6 +106,18 @@ internal fun RowPopupCard(
             }
         }
     }
+}
+
+/** Access is on and the app has no cards, yet another block still shows: the "No notifications" line (spec §3). */
+@Composable
+private fun NotificationsEmptyLine() {
+    BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
+    Text(
+        text = stringResource(R.string.apppopup_no_notifications),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 /** The shortcut block, or the "Nothing to show" line when no block above it had anything either. */

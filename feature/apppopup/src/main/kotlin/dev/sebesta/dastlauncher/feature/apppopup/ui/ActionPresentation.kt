@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.filled.Widgets
 import androidx.compose.material.icons.outlined.StarBorder
@@ -70,6 +71,7 @@ private val actionLabels = mapOf(
     SheetAction.ChangeIcon to R.string.apppopup_change_icon,
     SheetAction.Hide to R.string.apppopup_hide,
     SheetAction.AddWidget to R.string.apppopup_add_widget,
+    SheetAction.ScreenTime to R.string.apppopup_screen_time,
     SheetAction.AppInfo to R.string.apppopup_app_info,
     SheetAction.Uninstall to R.string.apppopup_uninstall,
     SheetAction.Rename to R.string.apppopup_rename,
@@ -89,6 +91,7 @@ private val actionIcons = mapOf(
     SheetAction.ChangeIcon to Icons.Filled.Palette,
     SheetAction.Hide to Icons.Filled.VisibilityOff,
     SheetAction.AddWidget to Icons.Filled.Widgets,
+    SheetAction.ScreenTime to Icons.Filled.Timer,
     SheetAction.AppInfo to Icons.Filled.Info,
     SheetAction.Uninstall to Icons.Filled.Delete,
     SheetAction.Rename to Icons.Filled.Edit,

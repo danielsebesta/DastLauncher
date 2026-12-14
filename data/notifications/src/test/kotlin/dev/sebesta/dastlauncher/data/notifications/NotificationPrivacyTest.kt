@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.notifications
 
 import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
+import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -39,6 +40,17 @@ class NotificationPrivacyTest {
 
         assertNothingLeaks(card.toString())
         assertNothingLeaks(card.actions.single().toString())
+    }
+
+    @Test
+    fun `a reply affordance never prints its label or quick-reply choices`() {
+        val reply = SheetReply(
+            id = "0",
+            label = SENTINEL_BODY,
+            choices = listOf(SENTINEL_TITLE, SENTINEL_BODY),
+        )
+
+        assertNothingLeaks(reply.toString())
     }
 
     @Test

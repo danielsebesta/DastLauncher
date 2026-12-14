@@ -72,6 +72,25 @@ class RowPopupBlocksTest {
         val blocks = state(hasWidget = false, shortcuts = emptyList(), notifications = emptyList()).blocks(true)
 
         assertTrue(blocks.isEmpty)
+        assertFalse(blocks.notificationsEmpty)
+    }
+
+    @Test
+    fun noNotificationsWithAccessOnShowsTheEmptyLineWhenAnotherBlockRemains() {
+        val blocks = state(notifications = emptyList()).blocks(true)
+
+        assertTrue(blocks.notificationsEmpty)
+        assertFalse(blocks.isEmpty)
+    }
+
+    @Test
+    fun theEmptyLineIsNotShownWhileAccessIsOffOrWorkIsPausedOrNothingElseShows() {
+        val base = state(notifications = emptyList())
+        val accessOff = base.copy(content = base.content.copy(notificationAccessOff = true))
+        assertTrue(accessOff.blocks(true).accessPrompt)
+        assertFalse(accessOff.blocks(true).notificationsEmpty)
+
+        assertFalse(state(workPaused = true, notifications = emptyList()).blocks(true).notificationsEmpty)
     }
 
     @Test

@@ -20,10 +20,7 @@ internal class PlatformShortcutRepository @Inject constructor(
     private val icons = MemoryLru<ShortcutIconKey, ShortcutIconSlot>(ICON_BUDGET_BYTES) { it.byteCount }
 
     init {
-        platform.onShortcutsChanged { packageName ->
-            cache.keys.removeIf { it.packageName == packageName }
-            icons.removeIf { it.packageName == packageName }
-        }
+        platform.onShortcutsChanged { packageName -> dropCache(packageName) }
     }
 
     override fun isHost(): Boolean = platform.isHost()
@@ -52,6 +49,24 @@ internal class PlatformShortcutRepository @Inject constructor(
     }
 
     override fun start(app: AppEntryId, shortcutId: String): Boolean = platform.start(app, shortcutId)
+
+    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
+        if (!platform.isHost()) return PinRequestResult.NotHost
+        val result = platform.requestPin(app, shortcutId)
+        if (result == PinRequestResult.Requested) dropCache(app.packageName)
+        return result
+    }
+
+    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
+        if (!platform.isHost()) return
+        platform.reportPinnedSet(app, shortcutIds)
+        dropCache(app.packageName)
+    }
+
+    private fun dropCache(packageName: String) {
+        cache.keys.removeIf { it.packageName == packageName }
+        icons.removeIf { it.packageName == packageName }
+    }
 
     private companion object {
         /** About fifty icons at the row size on a high-density screen: every shortcut of the last ten apps opened. */

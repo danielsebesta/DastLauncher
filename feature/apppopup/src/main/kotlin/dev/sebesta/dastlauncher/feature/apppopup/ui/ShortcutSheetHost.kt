@@ -120,6 +120,7 @@ private fun onShortcutAction(
         SheetAction.ChangeIcon,
         SheetAction.Hide,
         SheetAction.AddWidget,
+        SheetAction.ScreenTime,
         SheetAction.AppInfo,
         SheetAction.Uninstall,
         SheetAction.EditMembers,

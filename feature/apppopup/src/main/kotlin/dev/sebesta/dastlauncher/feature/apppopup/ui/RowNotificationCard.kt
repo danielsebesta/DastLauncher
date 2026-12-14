@@ -18,6 +18,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,6 +56,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationReply
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -67,6 +70,10 @@ internal fun RowNotificationCard(
     onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
     onRejectDismiss: () -> Unit = {},
     settled: Boolean = true,
+    /** True while this card's reply intent is in flight: the card shows "Sending…" (spec §2.5 rule 23). */
+    sending: Boolean = false,
+    /** True while the host reports the last reply failed, so the typed draft stays in the field. */
+    replyFailed: Boolean = false,
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
@@ -108,6 +115,8 @@ internal fun RowNotificationCard(
                 nowMillis = nowMillis,
                 onEvent = onEvent,
                 contained = contained,
+                sending = sending,
+                replyFailed = replyFailed,
             )
         }
         // A sibling of the swipe box, so a tap reaches Dismiss instead of starting a drag.
@@ -142,6 +151,8 @@ private fun NotificationBody(
     nowMillis: Long,
     onEvent: (AppPopupEvent) -> Unit,
     contained: Boolean,
+    sending: Boolean,
+    replyFailed: Boolean,
 ) {
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
     val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
@@ -152,7 +163,7 @@ private fun NotificationBody(
             CardText(notification, nowMillis, Modifier.fillMaxWidth())
             CardProgress(notification)
             CardActions(notification, onEvent)
-            ReplySection(notification, onEvent)
+            ReplySection(notification, onEvent, sending = sending, replyFailed = replyFailed)
         }
     }
     Box(Modifier.fillMaxWidth()) {
@@ -242,19 +253,57 @@ private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) 
 }
 
 /**
- * The card's inline reply: a Reply button where the notification offers one, then a text field and Send inside
- * the card. The draft lives only in this card's memory. Sending reports the event and leaves the field as it
- * is: the host closes the popup when the reply fired (the draft goes with the card), and keeps it open with the
- * draft when it did not.
+ * The card's inline reply (spec §2.5 rule 23): a Reply chip where the notification offers one, plus one chip per
+ * quick-reply choice the notification gave; a choice sends at once. Reply opens a text field and Send inside
+ * the card. While [sending] the card shows "Sending…" and no field; when the send ends the field clears, unless
+ * [replyFailed] says the host could not send, in which case the typed draft stays for a retry. The draft lives
+ * only in this card's memory.
  */
 @Composable
-private fun ReplySection(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit) {
+private fun ReplySection(
+    notification: RowNotification,
+    onEvent: (AppPopupEvent) -> Unit,
+    sending: Boolean,
+    replyFailed: Boolean,
+) {
     val reply = notification.reply ?: return
     var open by remember(notification.key, reply.id) { mutableStateOf(false) }
     var draft by remember(notification.key, reply.id) { mutableStateOf("") }
+    var wasSending by remember(notification.key, reply.id) { mutableStateOf(false) }
+    LaunchedEffect(sending, replyFailed) {
+        if (wasSending && !sending && !replyFailed) draft = ""
+        wasSending = sending
+    }
+    if (sending) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = Spacing.Small),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CircularProgressIndicator(
+                modifier = Modifier.size(Sizes.RowIcon),
+                strokeWidth = Sizes.StrokeThick,
+            )
+            Text(
+                text = stringResource(R.string.apppopup_sending_reply),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        return
+    }
     if (!open) {
-        TextButton(onClick = { open = true }) {
-            Text(text = stringResource(R.string.apppopup_reply))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+            modifier = Modifier.padding(top = Spacing.ExtraSmall),
+        ) {
+            AssistChip(onClick = { open = true }, label = { Text(text = stringResource(R.string.apppopup_reply)) })
+            for (choice in reply.choices) {
+                AssistChip(
+                    onClick = { onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, choice)) },
+                    label = { Text(text = choice, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                )
+            }
         }
         return
     }
@@ -322,6 +371,7 @@ private fun RowNotificationCardPreview() {
                 postedAtMillis = 0,
                 progress = 0.4f,
                 actions = listOf(RowNotificationAction("mute", "Mute")),
+                reply = RowNotificationReply("reply", "Reply", choices = listOf("On my way", "Be there soon")),
             ),
             nowMillis = 0,
             onEvent = {},

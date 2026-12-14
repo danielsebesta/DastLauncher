@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -234,6 +235,34 @@ class AppSheetPageTest {
         compose.onNodeWithText(context.getString(R.string.apppopup_change_icon)).assertDoesNotExist()
     }
 
+    @Test
+    fun screenTimeRowIsHiddenWhenTheHostHasNoSystemScreen() {
+        show(app())
+        compose.onNodeWithText(context.getString(R.string.apppopup_screen_time)).assertDoesNotExist()
+    }
+
+    @Test
+    fun screenTimeRowShowsTodaysMinutesAndOpensTheSystemScreen() {
+        show(app(screenTime = ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true)))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_screen_time)).assertIsDisplayed()
+        compose.onNodeWithText(context.resources.getQuantityString(R.plurals.apppopup_screen_time_minutes, 42, 42))
+            .assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_screen_time)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.OpenScreenTime), events)
+    }
+
+    @Test
+    fun screenTimeRowWithoutAccessOffersGrantUsageAccess() {
+        show(app(screenTime = ScreenTimeInfo(minutesToday = null, usageAccessGranted = false)))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_screen_time)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.apppopup_grant_usage_access)).performClick()
+
+        assertEquals(listOf(AppPopupEvent.GrantUsageAccess), events)
+    }
+
     private fun show(
         content: AppSheetContent,
     ) {
@@ -271,6 +300,7 @@ class AppSheetPageTest {
         isFavourite: Boolean = false,
         packageName: String = "",
         notificationAccessOff: Boolean = false,
+        screenTime: ScreenTimeInfo? = null,
     ) = AppSheetContent(
         entryId = "maps",
         shownName = "Maps",
@@ -296,6 +326,7 @@ class AppSheetPageTest {
         creations = creations,
         packageName = packageName,
         notificationAccessOff = notificationAccessOff,
+        screenTime = screenTime,
     )
 
     private companion object {

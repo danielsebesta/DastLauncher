@@ -12,6 +12,12 @@ internal interface ShortcutPlatform {
 
     fun start(app: AppEntryId, shortcutId: String): Boolean
 
+    /** Asks the system to pin [shortcutId] of [app] (a ShortcutManager pin request). */
+    fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult
+
+    /** Replaces the launcher's whole pinned set for [app]'s package and profile. */
+    fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>)
+
     /** The shortcut's unbadged icon as a circle [sizePx] wide; null when it has none or cannot be read now. */
     fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap?
 

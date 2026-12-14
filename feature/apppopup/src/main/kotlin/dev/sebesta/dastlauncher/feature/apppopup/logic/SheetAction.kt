@@ -9,6 +9,7 @@ internal enum class SheetAction {
     ChangeIcon,
     Hide,
     AddWidget,
+    ScreenTime,
     AppInfo,
     Uninstall,
     Rename,

@@ -74,6 +74,14 @@
   <string name="apppopup_reply_hint">Type a reply</string>
   <string name="apppopup_send_reply">Send reply</string>
   <string name="apppopup_reply_failed">Couldn\'t send reply</string>
+  <string name="apppopup_sending_reply">Sending…</string>
+  <string name="apppopup_no_notifications">No notifications</string>
+  <string name="apppopup_screen_time">Screen time</string>
+  <string name="apppopup_grant_usage_access">Grant usage access</string>
+  <plurals name="apppopup_screen_time_minutes">
+    <item quantity="one">%1$d min today</item>
+    <item quantity="other">%1$d min today</item>
+  </plurals>
   <string name="apppopup_tile_favourite">Favourite</string>
   <string name="apppopup_tile_icon">Icon</string>
   <string name="apppopup_icon_system">System default</string>

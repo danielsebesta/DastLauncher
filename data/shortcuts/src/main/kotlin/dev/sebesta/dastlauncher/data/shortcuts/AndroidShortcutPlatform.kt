@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
+import android.content.pm.ShortcutManager
 import android.graphics.Bitmap
 import android.os.Handler
 import android.os.Looper
@@ -20,6 +21,7 @@ internal class AndroidShortcutPlatform @Inject constructor(
     @ApplicationContext context: Context,
 ) : ShortcutPlatform {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
+    private val shortcutManager = context.getSystemService(ShortcutManager::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
     private val densityDpi = context.resources.displayMetrics.densityDpi
 
@@ -52,6 +54,40 @@ internal class AndroidShortcutPlatform @Inject constructor(
             false
         } catch (_: ActivityNotFoundException) {
             false
+        }
+    }
+
+    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
+        val user = user(app.profileSerial) ?: return PinRequestResult.Gone
+        if (!shortcutManager.isRequestPinShortcutSupported) return PinRequestResult.NotSupported
+        val query = LauncherApps.ShortcutQuery()
+            .setQueryFlags(
+                LauncherApps.ShortcutQuery.FLAG_MATCH_MANIFEST or LauncherApps.ShortcutQuery.FLAG_MATCH_DYNAMIC,
+            )
+            .setPackage(app.packageName)
+            .setShortcutIds(listOf(shortcutId))
+        return try {
+            val info = launcherApps.getShortcuts(query, user)?.firstOrNull()
+                ?: return PinRequestResult.Gone
+            if (shortcutManager.requestPinShortcut(info, null)) {
+                PinRequestResult.Requested
+            } else {
+                PinRequestResult.NotSupported
+            }
+        } catch (_: SecurityException) {
+            PinRequestResult.NotHost
+        } catch (_: IllegalStateException) {
+            PinRequestResult.Gone
+        }
+    }
+
+    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
+        val user = user(app.profileSerial) ?: return
+        try {
+            // Not cumulative: this call is the launcher's whole pinned set for the package (app-popup rule 51).
+            launcherApps.pinShortcuts(app.packageName, shortcutIds, user)
+        } catch (_: SecurityException) {
+        } catch (_: IllegalStateException) {
         }
     }
 

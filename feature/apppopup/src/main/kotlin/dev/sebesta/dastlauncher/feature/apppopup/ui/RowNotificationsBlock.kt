@@ -60,6 +60,10 @@ internal fun RowNotificationsBlock(
     modifier: Modifier = Modifier,
     segmented: Boolean = false,
     showHeading: Boolean = true,
+    /** Keys whose inline reply is in flight; their cards show "Sending…" (spec §2.5 rule 23). */
+    sendingKeys: Set<String> = emptySet(),
+    /** True while the host reports the last reply failed, so the draft stays in the field. */
+    replyFailed: Boolean = false,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var cantDismiss by remember { mutableStateOf(false) }
@@ -69,6 +73,15 @@ internal fun RowNotificationsBlock(
     val shown = if (expanded) ordered else ordered.take(PopupMetrics.MAX_NOTIFICATION_CARDS)
     val visible = shown.filter { it.key !in undo.hidden }
     val clearable = ordered.filter { it.clearable && it.key !in undo.hidden }.map { it.key }
+    val params = CardParams(
+        nowMillis = nowMillis,
+        onEvent = onEvent,
+        undo = undo,
+        segmented = segmented,
+        onReject = { cantDismiss = true },
+        sendingKeys = sendingKeys,
+        replyFailed = replyFailed,
+    )
     Column(modifier.fillMaxWidth()) {
         if (showHeading) BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
         if (cantDismiss) {
@@ -79,14 +92,7 @@ internal fun RowNotificationsBlock(
                 color = MaterialTheme.colorScheme.error,
             )
         }
-        NotificationCards(
-            notifications = visible,
-            nowMillis = nowMillis,
-            onEvent = onEvent,
-            undo = undo,
-            segmented = segmented,
-            onReject = { cantDismiss = true },
-        )
+        NotificationCards(notifications = visible, params = params)
         NotificationListActions(
             orderedSize = ordered.size,
             expanded = expanded,
@@ -97,44 +103,43 @@ internal fun RowNotificationsBlock(
     }
 }
 
+/** What every card in the list shares, so each card's call site stays one line. */
+private data class CardParams(
+    val nowMillis: Long,
+    val onEvent: (AppPopupEvent) -> Unit,
+    val undo: NotificationDismissUndo,
+    val segmented: Boolean,
+    val onReject: () -> Unit,
+    val sendingKeys: Set<String>,
+    val replyFailed: Boolean,
+)
+
 @Composable
 private fun NotificationCards(
     notifications: List<RowNotification>,
-    nowMillis: Long,
-    onEvent: (AppPopupEvent) -> Unit,
-    undo: NotificationDismissUndo,
-    segmented: Boolean,
-    onReject: () -> Unit,
+    params: CardParams,
 ) {
     Column(Modifier.fillMaxWidth()) {
         if (notifications.isNotEmpty()) {
-            val contained = !segmented
-            if (!segmented) {
+            val contained = !params.segmented
+            if (!params.segmented) {
                 for (index in notifications.indices) {
                     val notification = notifications[index]
                     if (notification.silent && notifications.getOrNull(index - 1)?.silent != true) SilentHeading()
-                    NotificationEntry(notification, nowMillis, onEvent, undo, onReject, contained)
+                    NotificationEntry(notification, params, contained)
                 }
             } else {
                 val normal = notifications.filterNot { it.silent }
                 val silent = notifications.filter { it.silent }
                 if (normal.isNotEmpty()) {
                     SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
-                        normal.forEach { notification ->
-                            item {
-                                NotificationEntry(notification, nowMillis, onEvent, undo, onReject, contained)
-                            }
-                        }
+                        normal.forEach { notification -> item { NotificationEntry(notification, params, contained) } }
                     }
                 }
                 if (silent.isNotEmpty()) {
                     SilentHeading()
                     SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
-                        silent.forEach { notification ->
-                            item {
-                                NotificationEntry(notification, nowMillis, onEvent, undo, onReject, contained)
-                            }
-                        }
+                        silent.forEach { notification -> item { NotificationEntry(notification, params, contained) } }
                     }
                 }
             }
@@ -145,27 +150,26 @@ private fun NotificationCards(
 @Composable
 private fun NotificationEntry(
     notification: RowNotification,
-    nowMillis: Long,
-    onEvent: (AppPopupEvent) -> Unit,
-    undo: NotificationDismissUndo,
-    onReject: () -> Unit,
+    params: CardParams,
     contained: Boolean,
 ) {
-    val pending = notification.key in undo.pending
+    val pending = notification.key in params.undo.pending
     Box(Modifier.fillMaxWidth()) {
-        if (notification.key !in undo.hidden) {
+        if (notification.key !in params.undo.hidden) {
             RowNotificationCard(
                 notification = notification,
-                nowMillis = nowMillis,
-                onEvent = onEvent,
+                nowMillis = params.nowMillis,
+                onEvent = params.onEvent,
                 contained = contained,
-                onArmDismiss = undo::arm,
-                onRejectDismiss = onReject,
+                onArmDismiss = params.undo::arm,
+                onRejectDismiss = params.onReject,
                 settled = !pending,
+                sending = notification.key in params.sendingKeys,
+                replyFailed = params.replyFailed,
             )
         }
         if (pending) {
-            NotificationUndoRow(onUndo = { undo.undo(notification.key) })
+            NotificationUndoRow(onUndo = { params.undo.undo(notification.key) })
         }
     }
 }

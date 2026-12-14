@@ -5,11 +5,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -17,6 +21,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.headerTags
@@ -36,6 +41,7 @@ internal fun AppSheetPage(
     notifications: (@Composable () -> Unit)? = null,
     nowMillis: Long = System.currentTimeMillis(),
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+    replyFailed: Boolean = false,
 ) {
     val line = content.stateLine()
     val ownPackageName = LocalContext.current.packageName
@@ -66,6 +72,7 @@ internal fun AppSheetPage(
                 onEvent = onEvent,
                 notifications = notifications,
                 nowMillis = nowMillis,
+                replyFailed = replyFailed,
             )
         }
         AppSheetExtras(content = content, onEvent = onEvent, widget = widget)
@@ -86,6 +93,51 @@ internal fun AppSheetPage(
                 leading = { Icon(Icons.Filled.Palette, contentDescription = null) },
             )
         }
+        if (SheetAction.ScreenTime in offered) {
+            ScreenTimeRow(content = content, onEvent = onEvent)
+        }
+    }
+}
+
+/**
+ * The Screen time row (parity P8): opens the system's per-app usage screen for the package, and shows today's
+ * usage minutes when access is granted. Without access the row offers "Grant usage access" instead of the
+ * minutes; the row itself is left out entirely when the host has no system screen to open.
+ */
+@Composable
+private fun ScreenTimeRow(
+    content: AppSheetContent,
+    onEvent: (AppPopupEvent) -> Unit,
+) {
+    val info = content.screenTime ?: return
+    val minutes = info.minutesToday
+    PopupRow(
+        label = stringResource(R.string.apppopup_screen_time),
+        click = RowClick(onClick = { onEvent(AppPopupEvent.OpenScreenTime) }),
+        supporting = if (info.usageAccessGranted && minutes != null) {
+            pluralStringResource(R.plurals.apppopup_screen_time_minutes, minutes, minutes)
+        } else {
+            null
+        },
+        leading = { Icon(Icons.Filled.Timer, contentDescription = null) },
+        trailing = {
+            if (!info.usageAccessGranted) {
+                TextButton(onClick = { onEvent(AppPopupEvent.GrantUsageAccess) }) {
+                    Text(text = stringResource(R.string.apppopup_grant_usage_access))
+                }
+            }
+        },
+    )
+}
+
+@Preview
+@Composable
+private fun ScreenTimeRowPreview() {
+    DastLauncherTheme {
+        ScreenTimeRow(
+            content = sampleApp().copy(screenTime = ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true)),
+            onEvent = {},
+        )
     }
 }
 
@@ -95,6 +147,7 @@ private fun AppSheetNotifications(
     onEvent: (AppPopupEvent) -> Unit,
     notifications: (@Composable () -> Unit)?,
     nowMillis: Long,
+    replyFailed: Boolean,
 ) {
     val cards = content.activeNotifications
     if (cards.isEmpty() && notifications == null) return
@@ -107,6 +160,8 @@ private fun AppSheetNotifications(
                 onEvent = onEvent,
                 segmented = true,
                 showHeading = false,
+                sendingKeys = content.sendingReplyKeys,
+                replyFailed = replyFailed,
             )
         }
         notifications?.invoke()
@@ -141,6 +196,8 @@ private fun onAppAction(
         SheetAction.Hide -> onOverlay(AppOverlay.Hide)
 
         SheetAction.AddWidget -> onEvent(AppPopupEvent.AddWidget)
+
+        SheetAction.ScreenTime -> onEvent(AppPopupEvent.OpenScreenTime)
 
         SheetAction.AppInfo -> onEvent(AppPopupEvent.AppInfo)
 

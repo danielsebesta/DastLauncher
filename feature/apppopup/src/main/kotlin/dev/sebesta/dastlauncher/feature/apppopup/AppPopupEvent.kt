@@ -95,4 +95,10 @@ sealed interface AppPopupEvent {
 
     /** Not now on the sheet's notification-access prompt. */
     data object DismissNotificationAccess : AppPopupEvent
+
+    /** The Screen time row: open the system's per-app usage screen for this entry's package. */
+    data object OpenScreenTime : AppPopupEvent
+
+    /** The grant affordance on the Screen time row: open the system's usage-access settings. */
+    data object GrantUsageAccess : AppPopupEvent
 }

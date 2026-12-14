@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
@@ -216,6 +217,33 @@ class SheetRulesTest {
     }
 
     @Test
+    fun screenTimeSitsBetweenAddWidgetAndAppInfoOnlyWhenTheHostHasASystemScreen() {
+        val actions = app(publishesWidgets = true, screenTime = ScreenTimeInfo(42, usageAccessGranted = true))
+            .actions(OWN_PACKAGE)
+
+        assertEquals(
+            listOf(
+                SheetAction.Favourite,
+                SheetAction.Folder,
+                SheetAction.Edit,
+                SheetAction.ChangeIcon,
+                SheetAction.Hide,
+                SheetAction.AddWidget,
+                SheetAction.ScreenTime,
+                SheetAction.AppInfo,
+                SheetAction.Uninstall,
+            ),
+            actions,
+        )
+    }
+
+    @Test
+    fun screenTimeIsLeftOutWithoutASystemScreenAndForPrivateEntries() {
+        assertFalse(SheetAction.ScreenTime in app().actions(OWN_PACKAGE))
+        assertFalse(SheetAction.ScreenTime in app(profile = ProfileKind.Private).actions(OWN_PACKAGE))
+    }
+
+    @Test
     fun hideOffersTheTwoOtherLevels() {
         assertEquals(listOf(Visibility.Never, Visibility.Shown), hideChoices(Visibility.SearchOnly))
         assertEquals(listOf(Visibility.SearchOnly, Visibility.Never), hideChoices(Visibility.Shown))
@@ -319,6 +347,7 @@ class SheetRulesTest {
         shortcuts: List<PopupShortcut> = listOf(shortcut(id = "go", rank = 0, manifest = true)),
         creations: List<ShortcutCreation> = emptyList(),
         capabilities: SheetCapabilities = SheetCapabilities(),
+        screenTime: ScreenTimeInfo? = null,
     ) = AppSheetContent(
         entryId = "maps",
         shownName = "Maps",
@@ -339,6 +368,7 @@ class SheetRulesTest {
         creations = creations,
         packageName = packageName,
         capabilities = capabilities,
+        screenTime = screenTime,
     )
 
     private fun shortcut(id: String, rank: Int, manifest: Boolean, enabled: Boolean = true) = PopupShortcut(

@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
 @Composable
@@ -38,6 +39,7 @@ internal fun AppSheetHost(
             widget = widget,
             notifications = notifications,
             loadShortcutIcon = environment.loadShortcutIcon,
+            replyFailed = environment.notice is PopupNotice.ReplyFailed,
         )
     }
     AppSheetOverlay(

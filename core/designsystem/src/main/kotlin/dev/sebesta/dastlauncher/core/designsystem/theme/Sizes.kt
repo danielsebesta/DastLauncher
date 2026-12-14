@@ -13,8 +13,8 @@ object Sizes {
     val AppIconLarge = 48.dp
     val AppRowMinHeight = 56.dp
 
-    /** Minimum height of each tile in a connected button group. */
-    val ConnectedButtonMinHeight = 56.dp
+    /** Minimum height of each tile in a connected button group (vertical icon + label stack). */
+    val ConnectedButtonMinHeight = 64.dp
 
     /** The home row pitch: 64 dp from one row's top to the next, taller only when the label wraps. */
     val HomeRowMinHeight = 64.dp

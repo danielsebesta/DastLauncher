@@ -172,6 +172,21 @@ private fun ConnectedButtonGroupSpecimen() {
                 },
             )
             ConnectedButtonGroup(
+                options = listOf("Favourite", "Folder", "Edit", "Hide"),
+                selected = "Favourite",
+                onSelect = {},
+                label = { it },
+                icon = { option, isSelected ->
+                    if (option == "Favourite") {
+                        Icon(
+                            imageVector = if (isSelected) FilledStarVector else OutlinedStarVector,
+                            contentDescription = null,
+                            modifier = Modifier.size(Sizes.RowIcon),
+                        )
+                    }
+                },
+            )
+            ConnectedButtonGroup(
                 options = listOf("Left", "Right"),
                 selected = "Right",
                 onSelect = {},

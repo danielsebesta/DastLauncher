@@ -23,8 +23,11 @@ import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -51,6 +54,9 @@ class WidgetsViewModel @Inject internal constructor(
 
     private val effectChannel = Channel<WidgetsEffect>(Channel.BUFFERED)
     internal val effects: Flow<WidgetsEffect> = effectChannel.receiveAsFlow()
+
+    private val hostSignalFlow = MutableSharedFlow<WidgetHostSignal>(extraBufferCapacity = HOST_SIGNAL_BUFFER)
+    internal val hostSignals: SharedFlow<WidgetHostSignal> = hostSignalFlow.asSharedFlow()
 
     private var windowWidthDp = DEFAULT_WIDTH_DP
     private var windowHeightDp = DEFAULT_HEIGHT_DP
@@ -85,6 +91,25 @@ class WidgetsViewModel @Inject internal constructor(
             }
         }
 
+        override fun requestReplaceClock(uuid: String?) {
+            if (uuid == null) {
+                state.update { it.copy(replaceClockUuid = null) }
+                return
+            }
+            state.update { it.copy(options = null, replaceClockUuid = uuid) }
+            signal(WidgetHostSignal.ReplaceClock(uuid))
+        }
+
+        override fun setFillsScreen(uuid: String?, fillsScreen: Boolean) {
+            if (uuid == null) return
+            if (fillsScreen) state.update { it.copy(options = null) }
+            viewModelScope.launch {
+                if (actions.setFillsScreen(uuid, fillsScreen)) {
+                    signal(WidgetHostSignal.FillScreen(uuid, fillsScreen))
+                }
+            }
+        }
+
         override fun setFullWidth(fullWidth: Boolean) {
             val uuid = state.value.options?.uuid ?: return
             viewModelScope.launch { actions.setFullWidth(uuid, fullWidth) }
@@ -97,6 +122,7 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun removeWidget(uuid: String?) {
             if (uuid == null) return
+            signal(WidgetHostSignal.Remove(uuid))
             state.update { current ->
                 val clearResize = current.resizingUuid == uuid
                 current.copy(
@@ -147,6 +173,10 @@ class WidgetsViewModel @Inject internal constructor(
 
         override fun addWidget(selection: ProviderSelection) = add(selection)
 
+        override fun noteAddAnother() {
+            signal(WidgetHostSignal.AddAnother(state.value.options?.uuid))
+        }
+
         override fun clearMessage() = state.update { it.copy(message = null) }
     }
 
@@ -166,6 +196,10 @@ class WidgetsViewModel @Inject internal constructor(
     }
 
     internal fun onEvent(event: WidgetsEvent) = dispatchWidgetsEvent(event, state.value, eventTarget)
+
+    private fun signal(hostSignal: WidgetHostSignal) {
+        hostSignalFlow.tryEmit(hostSignal)
+    }
 
     internal suspend fun preview(selection: ProviderSelection): WidgetPreview = withContext(dispatcher) {
         catalog.preview(selection)
@@ -281,5 +315,6 @@ class WidgetsViewModel @Inject internal constructor(
         const val DEFAULT_HEIGHT_DP = 640
         const val DEFAULT_DENSITY = 1f
         private const val DEFAULT_INSET_HORIZONTAL_DP = 32
+        private const val HOST_SIGNAL_BUFFER = 16
     }
 }

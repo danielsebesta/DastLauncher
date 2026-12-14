@@ -104,6 +104,7 @@ private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlaceme
                 savedLabel = label,
                 fullWidth = obj.bool("fullWidth") ?: false,
                 sortOrder = obj.int("sortOrder")?.coerceAtLeast(0) ?: 0,
+                fillsScreen = obj.bool("fillsScreen") ?: false,
             ),
         )
     } else {

@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
+@Suppress("TooManyFunctions")
 internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : WidgetPlacementStore {
     private val dao get() = database.placements()
 
@@ -49,6 +50,18 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
     override suspend fun resize(uuid: String, heightDp: Int) = dao.updateHeight(uuid, heightDp)
 
     override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = dao.updateFullWidth(uuid, fullWidth)
+
+    override suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) {
+        database.withWriteTransaction {
+            if (dao.get(uuid) == null) return@withWriteTransaction
+            if (fillsScreen) {
+                dao.list().filter { it.uuid != uuid && it.fillsScreen }.forEach { other ->
+                    dao.updateFillsScreen(other.uuid, false)
+                }
+            }
+            dao.updateFillsScreen(uuid, fillsScreen)
+        }
+    }
 
     override suspend fun moveOrder(uuid: String, delta: Int) {
         if (delta == 0) return

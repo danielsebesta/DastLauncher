@@ -70,13 +70,14 @@ class WidgetOptionsStateTest {
 
     @Test
     fun `fullWidth and resize capabilities reflect placement and provider`() {
-        val widget = placement(uuid = "w1").copy(fullWidth = true, savedLabel = "Agenda")
+        val widget = placement(uuid = "w1").copy(fullWidth = true, fillsScreen = true, savedLabel = "Agenda")
         val resizable = providerInfo(resizeMode = AppWidgetProviderInfo.RESIZE_VERTICAL)
 
         val options = WidgetOptionsState.from(widget, listOf(widget), resizable)
 
         assertEquals("Agenda", options.label)
         assertTrue(options.fullWidth)
+        assertTrue(options.fillsScreen)
         assertTrue(options.canResize)
     }
 }

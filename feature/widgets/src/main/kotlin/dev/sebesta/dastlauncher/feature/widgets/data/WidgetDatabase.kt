@@ -9,7 +9,7 @@ import androidx.sqlite.execSQL
 /** Widget placements. Widget content, previews and notification text are not stored. */
 @Database(
     entities = [WidgetPlacementEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 internal abstract class WidgetDatabase : RoomDatabase() {
@@ -23,6 +23,14 @@ internal abstract class WidgetDatabase : RoomDatabase() {
                 )
                 connection.execSQL(
                     "ALTER TABLE widget_placements ADD COLUMN sortOrder INTEGER NOT NULL DEFAULT 0",
+                )
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "ALTER TABLE widget_placements ADD COLUMN fillsScreen INTEGER NOT NULL DEFAULT 0",
                 )
             }
         }

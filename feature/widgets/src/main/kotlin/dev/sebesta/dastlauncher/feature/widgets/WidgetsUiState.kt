@@ -12,6 +12,8 @@ internal data class WidgetsUiState(
     val resizeBounds: WidgetHeightBounds? = null,
     val message: WidgetsMessage? = null,
     val windowHeightDp: Int = WidgetsViewModel.DEFAULT_HEIGHT_DP,
+    /** Set when the user asks a widget to replace the clock, until the host has taken the request. */
+    val replaceClockUuid: String? = null,
 ) {
     val homeInline: WidgetPlacement? get() = homeWidgets.firstOrNull()
     val optionsOpen: Boolean get() = options != null

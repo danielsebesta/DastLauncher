@@ -47,11 +47,13 @@ internal fun HostedWidgetView(
     onBoundsChange: (Rect?) -> Unit,
     modifier: Modifier = Modifier,
     moveActions: HostedWidgetMoveActions = HostedWidgetMoveActions(),
+    optionActions: HostedWidgetOptionActions = HostedWidgetOptionActions(),
 ) {
     val currentOnOptions by rememberUpdatedState(onOptions)
     val currentOnTouchDown by rememberUpdatedState(onTouchDown)
     val currentOnBoundsChange by rememberUpdatedState(onBoundsChange)
     val currentMoveActions by rememberUpdatedState(moveActions)
+    val currentOptionActions by rememberUpdatedState(optionActions)
     val minHeightPx = with(LocalDensity.current) { minHeightDp.dp.roundToPx() }
 
     DisposableEffect(view) {
@@ -85,6 +87,7 @@ internal fun HostedWidgetView(
                         optionsActionLabel = optionsActionLabel,
                         onOptions = { currentOnOptions() },
                         moveActions = currentMoveActions,
+                        optionActions = currentOptionActions,
                     )
                 },
         )
@@ -95,29 +98,26 @@ private fun buildCustomActions(
     optionsActionLabel: String,
     onOptions: () -> Unit,
     moveActions: HostedWidgetMoveActions,
+    optionActions: HostedWidgetOptionActions,
 ): List<CustomAccessibilityAction> = buildList {
+    addAction(optionsActionLabel, onOptions)
+    addAction(moveActions.moveUpLabel, moveActions.onMoveUp)
+    addAction(moveActions.moveDownLabel, moveActions.onMoveDown)
+    addAction(optionActions.replaceClockLabel, optionActions.onReplaceClock)
+    addAction(optionActions.fillScreenLabel, optionActions.onFillScreen)
+    addAction(optionActions.addAnotherLabel, optionActions.onAddAnother)
+    addAction(optionActions.removeLabel, optionActions.onRemove)
+}
+
+private fun MutableList<CustomAccessibilityAction>.addAction(label: String, onAction: (() -> Unit)?) {
+    val action = onAction ?: return
+    if (label.isEmpty()) return
     add(
-        CustomAccessibilityAction(optionsActionLabel) {
-            onOptions()
+        CustomAccessibilityAction(label) {
+            action()
             true
         },
     )
-    moveActions.onMoveUp?.let { moveUp ->
-        add(
-            CustomAccessibilityAction(moveActions.moveUpLabel) {
-                moveUp()
-                true
-            },
-        )
-    }
-    moveActions.onMoveDown?.let { moveDown ->
-        add(
-            CustomAccessibilityAction(moveActions.moveDownLabel) {
-                moveDown()
-                true
-            },
-        )
-    }
 }
 
 /** A provider's generated preview, drawn by the platform from its [RemoteViews]. */

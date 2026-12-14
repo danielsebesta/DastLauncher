@@ -29,6 +29,7 @@ class WidgetDatabaseMigrationTest {
     }
 
     @Test
+    @Suppress("LongMethod")
     fun `migrates v1 to v2`() = runTest {
         val dbFile = context.getDatabasePath(dbName)
         dbFile.parentFile?.mkdirs()
@@ -65,7 +66,7 @@ class WidgetDatabaseMigrationTest {
         }
 
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, dbName)
-            .addMigrations(WidgetDatabase.MIGRATION_1_2)
+            .addMigrations(WidgetDatabase.MIGRATION_1_2, WidgetDatabase.MIGRATION_2_3)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
@@ -83,11 +84,58 @@ class WidgetDatabaseMigrationTest {
             assertFalse(loaded.isPendingConfig)
             assertFalse(loaded.fullWidth)
             assertEquals(0, loaded.sortOrder)
+            assertFalse(loaded.fillsScreen)
 
             store.setFullWidth("legacy-1", true)
             assertEquals(true, store.get("legacy-1")?.fullWidth)
+            store.setFillsScreen("legacy-1", true)
+            assertEquals(true, store.get("legacy-1")?.fillsScreen)
         } finally {
             migrated.close()
+        }
+    }
+
+    @Test
+    fun `migrates v2 to v3 with fill screen off`() = runTest {
+        val name = "w-mig-2.db"
+        val dbFile = context.getDatabasePath(name)
+        dbFile.parentFile?.mkdirs()
+        SQLiteDatabase.openOrCreateDatabase(dbFile, null).use { sqlite ->
+            sqlite.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `widget_placements` (
+                    `uuid` TEXT NOT NULL, `appWidgetId` INTEGER, `providerPackage` TEXT NOT NULL,
+                    `providerClass` TEXT NOT NULL, `profileKind` TEXT NOT NULL, `profileSerial` INTEGER,
+                    `surface` TEXT NOT NULL, `heightDp` INTEGER NOT NULL, `savedLabel` TEXT NOT NULL,
+                    `isPendingConfig` INTEGER NOT NULL, `fullWidth` INTEGER NOT NULL DEFAULT 0,
+                    `sortOrder` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`uuid`)
+                )
+                """.trimIndent(),
+            )
+            sqlite.execSQL(
+                """
+                INSERT INTO widget_placements (
+                    uuid, appWidgetId, providerPackage, providerClass, profileKind,
+                    profileSerial, surface, heightDp, savedLabel, isPendingConfig, fullWidth, sortOrder
+                ) VALUES (
+                    'v2', 3, 'dev.example', 'dev.example.Widget', 'personal',
+                    0, 'home_inline', 80, 'Clock', 0, 1, 0
+                )
+                """.trimIndent(),
+            )
+            sqlite.version = 2
+        }
+        val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
+            .addMigrations(WidgetDatabase.MIGRATION_2_3)
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        try {
+            val loaded = checkNotNull(RoomWidgetPlacementStore(migrated).get("v2"))
+            assertEquals(true, loaded.fullWidth)
+            assertFalse(loaded.fillsScreen)
+        } finally {
+            migrated.close()
+            context.deleteDatabase(name)
         }
     }
 }

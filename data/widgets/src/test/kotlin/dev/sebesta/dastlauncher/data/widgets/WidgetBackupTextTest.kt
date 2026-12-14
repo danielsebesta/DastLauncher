@@ -78,6 +78,20 @@ class WidgetBackupTextTest {
     }
 
     @Test
+    fun fillsScreenRoundTripsAndAFileWithoutTheFieldStaysInline() {
+        val filling = sample().copy(fillsScreen = true)
+        val encoded = WidgetBackupText.encode(listOf(filling))
+
+        assertTrue(encoded.lines().any { it == "fillsScreen=true" })
+        assertEquals(listOf(filling), WidgetBackupText.decode(encoded))
+        assertEquals(false, sample().fillsScreen)
+        assertEquals(
+            listOf(sample()),
+            WidgetBackupText.decode(expectedWeatherText().replace("fillsScreen=false\n", "")),
+        )
+    }
+
+    @Test
     fun escapesLabelsSoTheRecordStaysOneFieldPerLine() {
         val label = "Weather\nToday = now \\ ok"
         val record = sample().copy(savedLabel = label)
@@ -101,5 +115,6 @@ class WidgetBackupTextTest {
         stackOrder=$STACK_ORDER
         heightDp=$WEATHER_HEIGHT_DP
         savedLabel=Weather
+        fillsScreen=false
     """.trimIndent() + "\n"
 }

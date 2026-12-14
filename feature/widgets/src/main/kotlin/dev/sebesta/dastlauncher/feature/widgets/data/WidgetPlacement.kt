@@ -20,4 +20,6 @@ data class WidgetPlacement(
     val isPendingConfig: Boolean,
     val fullWidth: Boolean = false,
     val sortOrder: Int = 0,
+    /** When true this widget covers the screen and the inline slot does not also attach its host view. */
+    val fillsScreen: Boolean = false,
 )

@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 /** Saves placements: provider, profile, size and the device-local widget id. Never widget content. */
+@Suppress("TooManyFunctions")
 interface WidgetPlacementStore {
     /** The committed widget under the header, or null. A pending placement is never emitted. */
     fun observeHomeInline(): Flow<WidgetPlacement?>
@@ -35,6 +36,12 @@ interface WidgetPlacementStore {
 
     /** Persists whether an existing placement spans full screen width without side padding. */
     suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = Unit
+
+    /**
+     * Persists whether [uuid] covers the screen. Turning it on clears the flag on every other placement, so only one
+     * widget fills the screen.
+     */
+    suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit
 
     /** Moves an existing committed placement by [delta] positions (-1 for up, +1 for down) within its surface. */
     suspend fun moveOrder(uuid: String, delta: Int) = Unit

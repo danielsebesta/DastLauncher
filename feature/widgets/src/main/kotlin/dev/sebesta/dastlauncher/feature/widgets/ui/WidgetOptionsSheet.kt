@@ -16,6 +16,8 @@ import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.AspectRatio
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Height
+import androidx.compose.material.icons.outlined.OpenInFull
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.SwapVert
@@ -111,6 +113,20 @@ private fun SegmentedCardGroupScope.layoutAndSettingsRows(
             titleRes = R.string.widgets_action_settings,
             icon = Icons.Outlined.Settings,
             onClick = { onEvent(WidgetsEvent.SettingsRequested) },
+        )
+    }
+    actionRow(
+        titleRes = R.string.widgets_action_replace_clock,
+        icon = Icons.Outlined.Schedule,
+        onClick = { onEvent(WidgetsEvent.ReplaceClockRequested) },
+    )
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.widgets_action_fill_screen),
+            summary = stringResource(R.string.widgets_action_fill_screen_summary),
+            checked = state.fillsScreen,
+            onCheckedChange = { onEvent(WidgetsEvent.FillsScreenChanged(it)) },
+            icon = rememberVectorPainter(Icons.Outlined.OpenInFull),
         )
     }
     item {
@@ -294,6 +310,7 @@ private fun WidgetOptionsFixedHeightPreview() {
                 canReconfigure = false,
                 canOpenSettings = false,
                 fullWidth = true,
+                fillsScreen = true,
                 canMoveUp = false,
                 canMoveDown = false,
             ),

@@ -103,6 +103,7 @@ internal class WidgetOptionsScreenshotTest(
                     canReconfigure = false,
                     canOpenSettings = false,
                     fullWidth = true,
+                    fillsScreen = true,
                     canMoveUp = false,
                     canMoveDown = false,
                 ),

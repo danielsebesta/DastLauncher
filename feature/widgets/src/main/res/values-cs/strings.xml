@@ -27,6 +27,10 @@
   <string name="widgets_not_added">Widget se nepřidal</string>
   <string name="widgets_options">Možnosti widgetu</string>
   <string name="widgets_action_settings">Nastavení widgetu</string>
+  <string name="widgets_action_replace_clock">Nahradit hodiny</string>
+  <string name="widgets_action_fill_screen">Vyplnit obrazovku</string>
+  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, dokud neodejdete</string>
+  <string name="widgets_fill_screen_close">Zavřít</string>
   <string name="widgets_action_full_width">Plná šířka</string>
   <string name="widgets_action_full_width_summary">Přes celou šířku obrazovky bez okrajů</string>
   <string name="widgets_action_move">Přesunout</string>

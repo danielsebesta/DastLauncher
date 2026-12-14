@@ -16,6 +16,7 @@ internal interface WidgetsEventTarget {
     fun updateQuery(query: String)
     fun togglePickerGroup(groupKey: String)
     fun addWidget(selection: ProviderSelection)
+    fun noteAddAnother()
     fun clearMessage()
 }
 
@@ -53,8 +54,12 @@ private fun dispatchPickerEvent(
     target: WidgetsEventTarget,
 ) {
     when (event) {
-        WidgetsEvent.PickerOpened, WidgetsEvent.AddAnotherRequested ->
+        WidgetsEvent.PickerOpened -> target.openPicker(WidgetPlacementMode.Append)
+
+        WidgetsEvent.AddAnotherRequested -> {
+            target.noteAddAnother()
             target.openPicker(WidgetPlacementMode.Append)
+        }
 
         WidgetsEvent.ReplaceRequested -> {
             val replaceId = state.options?.uuid ?: state.homeInline?.uuid
@@ -91,6 +96,7 @@ private fun dispatchPlacedEvent(
         WidgetsEvent.ResizeFinished -> target.finishResize()
         WidgetsEvent.SettingsRequested -> target.openWidgetConfigure(isSettings = true)
         WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure(isSettings = false)
+        WidgetsEvent.ReplaceClockHandled -> target.requestReplaceClock(null)
         else -> dispatchLayoutOrRemoveEvent(event, activeUuid, target)
     }
 }
@@ -101,6 +107,10 @@ private fun dispatchLayoutOrRemoveEvent(
     target: WidgetsPlacementTarget,
 ) {
     when (event) {
+        WidgetsEvent.ReplaceClockRequested -> target.requestReplaceClock(activeUuid)
+        is WidgetsEvent.WidgetReplaceClockRequested -> target.requestReplaceClock(event.uuid)
+        is WidgetsEvent.FillsScreenChanged -> target.setFillsScreen(activeUuid, event.fillsScreen)
+        is WidgetsEvent.WidgetFillsScreenRequested -> target.setFillsScreen(event.uuid, event.fillsScreen)
         is WidgetsEvent.FullWidthChanged -> target.setFullWidth(event.fullWidth)
         WidgetsEvent.MoveUpRequested -> target.moveWidget(activeUuid, MOVE_UP_DELTA)
         WidgetsEvent.MoveDownRequested -> target.moveWidget(activeUuid, MOVE_DOWN_DELTA)

@@ -54,6 +54,7 @@ internal fun widgetNode(widget: WidgetPlacement): JsonValue.Obj {
     fields["savedLabel"] = JsonValue.Str(widget.layout.savedLabel)
     fields["fullWidth"] = JsonValue.Bool(widget.layout.fullWidth)
     fields["sortOrder"] = JsonValue.Num(widget.layout.sortOrder.toString())
+    fields["fillsScreen"] = JsonValue.Bool(widget.layout.fillsScreen)
     return JsonValue.Obj(fields)
 }
 

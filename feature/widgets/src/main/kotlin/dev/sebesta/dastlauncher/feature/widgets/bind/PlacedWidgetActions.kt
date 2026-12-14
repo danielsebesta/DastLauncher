@@ -63,6 +63,13 @@ internal class PlacedWidgetActions @Inject constructor(
         return heightDp
     }
 
+    /** Covers the screen with [uuid], or returns it to the inline slot. Only one placement fills the screen. */
+    suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean): Boolean {
+        committedRow(uuid) ?: return false
+        store.setFillsScreen(uuid, fillsScreen)
+        return true
+    }
+
     /** Toggles whether [uuid] spans full screen width without side padding. */
     suspend fun setFullWidth(uuid: String, fullWidth: Boolean): Boolean {
         committedRow(uuid) ?: return false

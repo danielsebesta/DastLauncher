@@ -141,7 +141,7 @@ class RoomWidgetPlacementStoreTest {
     @Test
     fun `full width persists across closing and reopening the database`() = runTest {
         fun open() = Room.databaseBuilder<WidgetDatabase>(context, "widgets-full-width-test.db")
-            .addMigrations(WidgetDatabase.MIGRATION_1_2)
+            .addMigrations(WidgetDatabase.MIGRATION_1_2, WidgetDatabase.MIGRATION_2_3)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         val first = open()
@@ -161,7 +161,7 @@ class RoomWidgetPlacementStoreTest {
     @Test
     fun `appends and reorders across restarts`() = runTest {
         fun open() = Room.databaseBuilder<WidgetDatabase>(context, "w-order.db")
-            .addMigrations(WidgetDatabase.MIGRATION_1_2)
+            .addMigrations(WidgetDatabase.MIGRATION_1_2, WidgetDatabase.MIGRATION_2_3)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         val first = open()
@@ -210,6 +210,26 @@ class RoomWidgetPlacementStoreTest {
 
         assertEquals(listOf("b"), commit.replaced.map { it.uuid })
         assertEquals(listOf("a", "b2", "c"), store.observeHomeInlineList().first().map { it.uuid })
+        database.close()
+    }
+
+    @Test
+    fun `only one widget fills the screen`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1))
+        store.save(placement(uuid = "b", appWidgetId = 2))
+
+        store.setFillsScreen("a", true)
+        assertEquals(true, store.get("a")?.fillsScreen)
+        assertEquals(false, store.get("b")?.fillsScreen)
+
+        store.setFillsScreen("b", true)
+        assertEquals(false, store.get("a")?.fillsScreen)
+        assertEquals(true, store.get("b")?.fillsScreen)
+
+        store.setFillsScreen("missing", true)
+        assertEquals(true, store.get("b")?.fillsScreen)
         database.close()
     }
 }

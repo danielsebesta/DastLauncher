@@ -74,7 +74,8 @@ internal fun HomeInlineWidgetSlot(
 /**
  * The widgets under the header, or nothing at all: with no widgets the slot has no height, so the favourites start
  * where they would without it. A widget whose provider is gone and one that fails to build become cards, never a
- * crash (widgets spec rules 24 and 26). Each widget may span full width or use the default horizontal inset (W4).
+ * crash (widgets spec rules 24 and 26). Each widget may span full width or use the default horizontal inset.
+ * A widget that fills the screen is drawn by [WidgetFillHost] instead, so this slot does not attach a second view.
  */
 @Composable
 internal fun HomeInlineWidgetsSlot(
@@ -118,6 +119,8 @@ internal fun HomeInlineWidgetsSlot(
 
     Column(modifier = modifier.fillMaxWidth()) {
         placements.forEachIndexed { index, placement ->
+            // The fill-screen dialog owns this id's single host view.
+            if (placement.fillsScreen) return@forEachIndexed
             key(placement.uuid) {
                 SingleInlineWidgetItem(
                     placement = placement,
@@ -173,22 +176,53 @@ private fun SingleInlineWidgetItem(
         currentOnViewReady(view)
         onDispose { currentOnViewReady(null) }
     }
+    InlineItemBody(
+        placement = placement,
+        info = info,
+        view = view,
+        onReload = { reloads++ },
+        index = index,
+        totalCount = totalCount,
+        actions = actions,
+        windowHeightDp = windowHeightDp,
+        density = density,
+        onTouchDown = onTouchDown,
+        onBoundsChange = onBoundsChange,
+        modifier = slotModifier,
+    )
+}
 
+@Composable
+private fun InlineItemBody(
+    placement: WidgetPlacement,
+    info: AppWidgetProviderInfo?,
+    view: AppWidgetHostView?,
+    onReload: () -> Unit,
+    index: Int,
+    totalCount: Int,
+    actions: HomeInlineSlotActions,
+    windowHeightDp: Int,
+    density: Float,
+    onTouchDown: () -> Unit,
+    onBoundsChange: (Rect?) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val appWidgetId = placement.appWidgetId
     when {
         info == null || appWidgetId == null -> WidgetStatusCard(
             message = stringResource(R.string.widgets_unavailable),
             actionLabel = stringResource(R.string.widgets_unavailable_replace),
             onAction = { actions.onReplace(placement.uuid) },
             onRemove = { actions.onRemove(placement.uuid) },
-            modifier = slotModifier,
+            modifier = modifier,
         )
 
         view == null -> WidgetStatusCard(
             message = stringResource(R.string.widgets_could_not_load),
             actionLabel = stringResource(R.string.widgets_reload),
-            onAction = { reloads++ },
+            onAction = onReload,
             onRemove = { actions.onRemove(placement.uuid) },
-            modifier = slotModifier,
+            modifier = modifier,
         )
 
         else -> PlacedWidgetContent(
@@ -197,23 +231,32 @@ private fun SingleInlineWidgetItem(
             view = view,
             windowHeightDp = windowHeightDp,
             density = density,
-            moveActions = HostedWidgetMoveActions(
-                moveUpLabel = stringResource(R.string.widgets_action_move_up),
-                onMoveUp = if (index > 0) ({ actions.onMoveUp(placement.uuid) }) else null,
-                moveDownLabel = stringResource(R.string.widgets_action_move_down),
-                onMoveDown = if (index < totalCount - 1) ({ actions.onMoveDown(placement.uuid) }) else null,
-            ),
+            moveActions = inlineMoveActions(index, totalCount, placement.uuid, actions),
             onOptions = { actions.onOptions(placement.uuid) },
+            optionActions = hostedWidgetOptionActions(placement, actions),
             onTouchDown = onTouchDown,
             onBoundsChange = onBoundsChange,
             resizing = actions.resizingUuid == placement.uuid,
             resizeBounds = actions.resizeBounds,
             onResizeHeight = actions.onResizeHeight,
             onResizeEnd = actions.onResizeEnd,
-            modifier = slotModifier,
+            modifier = modifier,
         )
     }
 }
+
+@Composable
+private fun inlineMoveActions(
+    index: Int,
+    totalCount: Int,
+    uuid: String,
+    actions: HomeInlineSlotActions,
+) = HostedWidgetMoveActions(
+    moveUpLabel = stringResource(R.string.widgets_action_move_up),
+    onMoveUp = if (index > 0) ({ actions.onMoveUp(uuid) }) else null,
+    moveDownLabel = stringResource(R.string.widgets_action_move_down),
+    onMoveDown = if (index < totalCount - 1) ({ actions.onMoveDown(uuid) }) else null,
+)
 
 /** The hosted widget itself, inside the resize frame while resizing and plain otherwise. */
 @Composable
@@ -225,6 +268,7 @@ private fun PlacedWidgetContent(
     density: Float,
     moveActions: HostedWidgetMoveActions,
     onOptions: () -> Unit,
+    optionActions: HostedWidgetOptionActions,
     onTouchDown: () -> Unit,
     onBoundsChange: (Rect?) -> Unit,
     resizing: Boolean,
@@ -263,6 +307,7 @@ private fun PlacedWidgetContent(
             onBoundsChange = onBoundsChange,
             modifier = hostedModifier,
             moveActions = moveActions,
+            optionActions = optionActions,
         )
     }
     if (resizing && resizeBounds != null) {

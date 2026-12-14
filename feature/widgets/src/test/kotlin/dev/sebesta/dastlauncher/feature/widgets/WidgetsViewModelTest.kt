@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
@@ -420,5 +421,51 @@ class WidgetsViewModelTest {
         advanceUntilIdle()
 
         assertEquals(listOf("Third", "Second"), viewModel.uiState.value.homeWidgets.map { it.savedLabel })
+    }
+
+    @Test
+    fun `fill screen is exclusive and replace clock add and remove notify the host`() = runTest(dispatcher) {
+        val firstInfo = providerInfo(ComponentName("dev.example", "dev.example.First"))
+        val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Second"))
+        val viewModel = viewModel()
+        val signals = mutableListOf<WidgetHostSignal>()
+        backgroundScope.launch { viewModel.hostSignals.collect { signals += it } }
+        advanceUntilIdle()
+        manager.offer(firstInfo)
+        manager.offer(secondInfo)
+
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(firstInfo).copy(label = "First")))
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.AddAnotherRequested)
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(secondInfo).copy(label = "Second")))
+        advanceUntilIdle()
+
+        val firstUuid = viewModel.uiState.value.homeWidgets[0].uuid
+        val secondUuid = viewModel.uiState.value.homeWidgets[1].uuid
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(firstUuid))
+        viewModel.onEvent(WidgetsEvent.FillsScreenChanged(true))
+        advanceUntilIdle()
+
+        assertEquals(true, store.get(firstUuid)?.fillsScreen)
+        assertEquals(false, store.get(secondUuid)?.fillsScreen)
+        assertNull(viewModel.uiState.value.options)
+
+        viewModel.onEvent(WidgetsEvent.WidgetFillsScreenRequested(secondUuid, true))
+        advanceUntilIdle()
+        assertEquals(false, store.get(firstUuid)?.fillsScreen)
+        assertEquals(true, store.get(secondUuid)?.fillsScreen)
+
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(secondUuid))
+        viewModel.onEvent(WidgetsEvent.ReplaceClockRequested)
+        assertEquals(secondUuid, viewModel.uiState.value.replaceClockUuid)
+        viewModel.onEvent(WidgetsEvent.RemoveWidgetRequested(secondUuid))
+        advanceUntilIdle()
+        viewModel.onEvent(WidgetsEvent.ReplaceClockHandled)
+        assertNull(viewModel.uiState.value.replaceClockUuid)
+
+        assertTrue(signals.any { it is WidgetHostSignal.AddAnother })
+        assertTrue(signals.any { it is WidgetHostSignal.FillScreen && it.fillsScreen && it.uuid == secondUuid })
+        assertTrue(signals.any { it is WidgetHostSignal.ReplaceClock && it.uuid == secondUuid })
+        assertTrue(signals.any { it is WidgetHostSignal.Remove && it.uuid == secondUuid })
     }
 }

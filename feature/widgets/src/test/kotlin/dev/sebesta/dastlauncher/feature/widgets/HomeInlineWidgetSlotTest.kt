@@ -20,7 +20,9 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -32,7 +34,9 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostLifecycle
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetOrphanSweeper
+import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetSlot
+import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -178,6 +182,47 @@ class HomeInlineWidgetSlotTest {
             "Expected Compose slot ($nodeHeightPx) to fit hostView (${hostView.height})",
             nodeHeightPx >= hostView.height,
         )
+    }
+
+    @Test
+    fun `talkback can replace the clock fill the screen add and remove without a gesture`() {
+        val manager = FakeWidgetManagerGateway()
+        manager.infos[7] = providerInfo()
+        val hostView = DastAppWidgetHostView(context)
+        val calls = mutableListOf<String>()
+        compose.setContent {
+            DastLauncherTheme {
+                Box(Modifier.fillMaxWidth()) {
+                    HomeInlineWidgetsSlot(
+                        placements = listOf(placement(appWidgetId = 7)),
+                        session = sessionFor(hostView, manager),
+                        slot = WidgetSlotState(),
+                        actions = HomeInlineSlotActions(
+                            onOptions = { calls += "options" },
+                            onReplace = {},
+                            onRemove = { calls += "remove" },
+                            onReplaceClock = { calls += "clock" },
+                            onFillScreen = { _, enabled -> calls += "fill:$enabled" },
+                            onAddAnother = { calls += "add" },
+                        ),
+                        windowHeightDp = 720,
+                    )
+                }
+            }
+        }
+        compose.waitForIdle()
+
+        val actions = compose.onNodeWithContentDescription("Example").fetchSemanticsNode()
+            .config[SemanticsActions.CustomActions]
+        listOf("Replace clock", "Fill screen", "Add another widget", "Remove", "Widget options").forEach { label ->
+            assertTrue(actions.any { it.label == label })
+        }
+        actions.first { it.label == "Replace clock" }.action()
+        actions.first { it.label == "Fill screen" }.action()
+        actions.first { it.label == "Add another widget" }.action()
+        actions.first { it.label == "Remove" }.action()
+
+        assertEquals(listOf("clock", "fill:true", "add", "remove"), calls)
     }
 
     private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession {

@@ -21,6 +21,7 @@ internal data class WidgetPlacementEntity(
     val isPendingConfig: Boolean,
     @ColumnInfo(defaultValue = "0") val fullWidth: Boolean = false,
     @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
+    @ColumnInfo(defaultValue = "0") val fillsScreen: Boolean = false,
 )
 
 internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
@@ -35,6 +36,7 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     isPendingConfig = isPendingConfig,
     fullWidth = fullWidth,
     sortOrder = sortOrder,
+    fillsScreen = fillsScreen,
 )
 
 /** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
@@ -53,6 +55,7 @@ internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
         isPendingConfig = isPendingConfig,
         fullWidth = fullWidth,
         sortOrder = sortOrder,
+        fillsScreen = fillsScreen,
     )
 }
 

@@ -34,6 +34,9 @@ internal interface WidgetPlacementDao {
     @Query("UPDATE widget_placements SET fullWidth = :fullWidth WHERE uuid = :uuid")
     suspend fun updateFullWidth(uuid: String, fullWidth: Boolean)
 
+    @Query("UPDATE widget_placements SET fillsScreen = :fillsScreen WHERE uuid = :uuid")
+    suspend fun updateFillsScreen(uuid: String, fillsScreen: Boolean)
+
     @Query("UPDATE widget_placements SET sortOrder = :sortOrder WHERE uuid = :uuid")
     suspend fun updateSortOrder(uuid: String, sortOrder: Int)
 

@@ -25,7 +25,29 @@ class BackupWidgetLayoutTest {
         assertEquals(listOf("a", "b", "c", "page"), read.map { it.layout.savedLabel })
         assertEquals(listOf(0, 1, 2, 0), read.map { it.layout.sortOrder })
         assertEquals(listOf(false, true, false, true), read.map { it.layout.fullWidth })
+        assertTrue(read.none { it.layout.fillsScreen })
         assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
+    fun fillsScreenRoundTripsAndAnOlderFileReadsAsNotFilling() {
+        val json = exportJson(
+            BackupSettings(),
+            listOf(
+                storedWidget(
+                    "cover",
+                    WidgetSurface.HOME_INLINE,
+                    sortOrder = 0,
+                    fullWidth = false,
+                    fillsScreen = true,
+                ),
+            ),
+        )
+        val ready = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
+        assertTrue(ready.document.layout.widgets.single().layout.fillsScreen)
+
+        val older = parseText(backupWithWidgets(widgetJson("plain"))) as BackupReady
+        assertFalse(older.document.layout.widgets.single().layout.fillsScreen)
     }
 
     @Test
@@ -89,7 +111,13 @@ class BackupWidgetLayoutTest {
         assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
     }
 
-    private fun storedWidget(label: String, surface: WidgetSurface, sortOrder: Int, fullWidth: Boolean) = StoredWidget(
+    private fun storedWidget(
+        label: String,
+        surface: WidgetSurface,
+        sortOrder: Int,
+        fullWidth: Boolean,
+        fillsScreen: Boolean = false,
+    ) = StoredWidget(
         providerPackage = "com.example.$label",
         providerClass = ".Widget",
         profile = StoredProfile.PERSONAL,
@@ -101,6 +129,7 @@ class BackupWidgetLayoutTest {
             savedLabel = label,
             fullWidth = fullWidth,
             sortOrder = sortOrder,
+            fillsScreen = fillsScreen,
         ),
     )
 

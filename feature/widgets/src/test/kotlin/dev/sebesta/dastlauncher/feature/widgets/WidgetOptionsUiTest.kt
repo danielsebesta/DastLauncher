@@ -58,6 +58,8 @@ class WidgetOptionsUiTest {
         }
 
         compose.onNodeWithText("Widget settings").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Replace clock").assertIsDisplayed().performClick()
+        compose.onNodeWithText("Fill screen").assertIsDisplayed().assertIsOff().performClick()
         compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOff().performClick()
         compose.onNodeWithText("Move").assertIsDisplayed()
         compose.onNodeWithContentDescription("Move up").assertIsEnabled().performClick()
@@ -67,11 +69,12 @@ class WidgetOptionsUiTest {
         compose.onNodeWithText("Add another widget").assertIsDisplayed().performClick()
         compose.onNodeWithText("Replace widget").assertIsDisplayed().performClick()
         compose.onNodeWithText("Remove").assertIsDisplayed().performClick()
-        compose.onNodeWithText("Replace clock").assertDoesNotExist()
 
         assertEquals(
             listOf(
                 WidgetsEvent.SettingsRequested,
+                WidgetsEvent.ReplaceClockRequested,
+                WidgetsEvent.FillsScreenChanged(true),
                 WidgetsEvent.FullWidthChanged(true),
                 WidgetsEvent.MoveUpRequested,
                 WidgetsEvent.MoveDownRequested,
@@ -97,6 +100,7 @@ class WidgetOptionsUiTest {
                         canReconfigure = false,
                         canOpenSettings = false,
                         fullWidth = true,
+                        fillsScreen = true,
                         canMoveUp = false,
                         canMoveDown = false,
                     ),
@@ -106,6 +110,8 @@ class WidgetOptionsUiTest {
         }
 
         compose.onNodeWithText("Fixed height").assertIsDisplayed()
+        compose.onNodeWithText("Replace clock").assertIsDisplayed()
+        compose.onNodeWithText("Fill screen").assertIsDisplayed().assertIsOn()
         compose.onNodeWithText("Full width").assertIsDisplayed().assertIsOn()
         compose.onNodeWithText("Widget settings").assertDoesNotExist()
         compose.onNodeWithText("Move").assertDoesNotExist()

@@ -34,6 +34,16 @@ internal sealed interface WidgetsEvent {
 
     data object SettingsRequested : WidgetsEvent
 
+    data object ReplaceClockRequested : WidgetsEvent
+
+    data class WidgetReplaceClockRequested(val uuid: String) : WidgetsEvent
+
+    data object ReplaceClockHandled : WidgetsEvent
+
+    data class FillsScreenChanged(val fillsScreen: Boolean) : WidgetsEvent
+
+    data class WidgetFillsScreenRequested(val uuid: String, val fillsScreen: Boolean) : WidgetsEvent
+
     data class FullWidthChanged(val fullWidth: Boolean) : WidgetsEvent
 
     data object MoveUpRequested : WidgetsEvent

@@ -25,6 +25,10 @@
   <string name="widgets_not_added">Widget wasn\'t added</string>
   <string name="widgets_options">Widget options</string>
   <string name="widgets_action_settings">Widget settings</string>
+  <string name="widgets_action_replace_clock">Replace clock</string>
+  <string name="widgets_action_fill_screen">Fill screen</string>
+  <string name="widgets_action_fill_screen_summary">Cover the screen until you leave</string>
+  <string name="widgets_fill_screen_close">Close</string>
   <string name="widgets_action_full_width">Full width</string>
   <string name="widgets_action_full_width_summary">Span edge to edge without side padding</string>
   <string name="widgets_action_move">Move</string>

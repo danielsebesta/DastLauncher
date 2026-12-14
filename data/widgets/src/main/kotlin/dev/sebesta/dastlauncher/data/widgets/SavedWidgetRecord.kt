@@ -13,6 +13,8 @@ data class SavedWidgetRecord(
     val stackOrder: Int?,
     val heightDp: Int,
     val savedLabel: String,
+    /** When true the widget covers the screen until the user leaves. A file without the field reads as false. */
+    val fillsScreen: Boolean = false,
 ) {
     init {
         require(heightDp > 0)

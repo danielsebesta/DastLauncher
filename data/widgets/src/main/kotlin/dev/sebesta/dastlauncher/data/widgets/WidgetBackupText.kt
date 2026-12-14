@@ -55,6 +55,7 @@ private fun appendRecord(builder: StringBuilder, record: SavedWidgetRecord) {
     builder.appendField("stackOrder", record.stackOrder?.toString().orEmpty())
     builder.appendField("heightDp", record.heightDp.toString())
     builder.appendField("savedLabel", record.savedLabel)
+    builder.appendField("fillsScreen", if (record.fillsScreen) "true" else "false")
 }
 
 private fun StringBuilder.appendField(key: String, value: String) {
@@ -117,6 +118,7 @@ private fun parseRecord(fields: Map<String, String>): SavedWidgetRecord? {
             stackOrder = placed.stackOrder,
             heightDp = heightDp,
             savedLabel = savedLabel,
+            fillsScreen = fields["fillsScreen"] == "true",
         )
     }
 }

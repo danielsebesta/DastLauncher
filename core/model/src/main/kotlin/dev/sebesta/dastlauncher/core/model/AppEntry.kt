@@ -12,7 +12,8 @@ package dev.sebesta.dastlauncher.core.model
  * @property loadingPercent the progress of an incremental install, or null once the app is fully loaded.
  * @property isProfilePaused the entry's profile is paused (work apps turned off).
  * @property isNew the "New" tag: installed recently and not launched from DastLauncher since.
- * @property isSystemApp part of the system image, so it cannot be uninstalled.
+ * @property isSystemApp preinstalled: the package came with the system image, updated since or not.
+ * @property isUpdatedSystemApp a preinstalled package with an update installed over it, which can be uninstalled.
  * @property isSelf DastLauncher's own entry: it opens settings instead of launching an app, and it can never be
  *   hidden, renamed or uninstalled, so settings always stays reachable (app index spec rule 2).
  * @property firstInstallTimeMillis when the package was first installed, in epoch milliseconds, or 0 when unknown
@@ -31,14 +32,20 @@ data class AppEntry(
     val isProfilePaused: Boolean = false,
     val isNew: Boolean = false,
     val isSystemApp: Boolean = false,
+    val isUpdatedSystemApp: Boolean = false,
     val isSelf: Boolean = false,
     val firstInstallTimeMillis: Long = 0,
 ) {
+    /** The system can uninstall something: the whole app, or a preinstalled app's updates. */
+    val canBeUninstalled: Boolean
+        get() = !isSystemApp || isUpdatedSystemApp
+
     /**
      * Never the label, the package or the section: a Private Space entry's name may not reach a log line, an exception
      * message or a test-failure message (app index spec rule 65, AGENTS.md hard rule 3). Only the flags are printed.
      */
     override fun toString(): String =
         "AppEntry(profileKind=$profileKind, isSuspended=$isSuspended, isArchived=$isArchived, " +
-            "isProfilePaused=$isProfilePaused, isNew=$isNew, isSystemApp=$isSystemApp, isSelf=$isSelf)"
+            "isProfilePaused=$isProfilePaused, isNew=$isNew, isSystemApp=$isSystemApp, " +
+            "isUpdatedSystemApp=$isUpdatedSystemApp, isSelf=$isSelf)"
 }

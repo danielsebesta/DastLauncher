@@ -377,6 +377,22 @@ class AppSheetViewModelTest {
     }
 
     @Test
+    fun anUpdatedSystemAppCanHaveItsUpdatesUninstalled() = runTest {
+        val updated = maps.copy(isSystemApp = true, isUpdatedSystemApp = true)
+        index.current.value = PreviewData.index.copy(
+            sections = PreviewData.sections.map { section ->
+                section.copy(entries = section.entries.map { if (it == maps) updated else it })
+            },
+        )
+        val viewModel = started()
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(updated))
+
+        viewModel.onEvent(HomeEvent.UninstallRequested(updated))
+
+        assertEquals(listOf(updated.id), launcher.uninstalled)
+    }
+
+    @Test
     fun aSystemAppIsNeverUninstalled() = runTest {
         val systemMaps = maps.copy(isSystemApp = true)
         index.current.value = PreviewData.index.copy(

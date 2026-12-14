@@ -11,12 +11,14 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The stored settings in memory, for the home tests that only follow the gesture bindings. */
+/** The stored settings in memory, for the home tests that follow the gesture bindings and the block offset. */
 internal class FakeSettingsRepository : SettingsRepository {
     val gesturesState = MutableStateFlow(GestureBindings.Defaults)
 
     override val appearance: StateFlow<AppearanceSettings> = MutableStateFlow(AppearanceSettings())
-    override val home: StateFlow<HomeSettings> = MutableStateFlow(HomeSettings())
+    val homeState = MutableStateFlow(HomeSettings())
+
+    override val home: StateFlow<HomeSettings> = homeState
     override val gestures: StateFlow<GestureBindings> = gesturesState
 
     override suspend fun setTheme(theme: ThemeMode) = Unit
@@ -34,6 +36,10 @@ internal class FakeSettingsRepository : SettingsRepository {
     override suspend fun setThemedIcons(on: Boolean) = Unit
 
     override suspend fun setThumbSide(side: ThumbSide) = Unit
+
+    override suspend fun setHomeBlockOffset(offsetDp: Int) {
+        homeState.value = homeState.value.copy(blockOffsetDp = offsetDp)
+    }
 
     override suspend fun setShowFavouriteLabels(on: Boolean) = Unit
 

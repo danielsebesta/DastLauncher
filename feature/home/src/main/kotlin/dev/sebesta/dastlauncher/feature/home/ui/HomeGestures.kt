@@ -105,7 +105,7 @@ internal class HomeGestures(
     var actionButtonBounds: Rect = Rect.Zero
 
     /** The glance header's bounds; a long-press there opens the glance sheet, not the home menu. */
-    var headerBounds: Rect = Rect.Zero
+    var headerBounds: () -> Rect = { Rect.Zero }
 
     /** Where the column starts; a touch above it is in the header zone. */
     var topLine = 0f
@@ -127,7 +127,7 @@ internal class HomeGestures(
         val target = touchTargetAt(
             position = position,
             actionButtonBounds = actionButtonBounds,
-            headerBounds = headerBounds,
+            headerBounds = headerBounds(),
             inRail = inRail,
             inWidget = inWidget,
             touchedRow = touchedRow,

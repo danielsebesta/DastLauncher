@@ -115,8 +115,8 @@ class HomeScreenTest {
 
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    /** A third of the 2160 px window, the column's top line. */
-    private val topLine = 720f
+    /** The column's top line with no header: 32 dp at 3 px per dp, where the header would start. */
+    private val topLine = 96f
 
     private fun windowSize() = compose.onRoot().fetchSemanticsNode().boundsInRoot
 
@@ -254,12 +254,12 @@ class HomeScreenTest {
     }
 
     @Test
-    fun theHeaderStartsThirtyTwoDpUnderTheStatusBarAlignedWithTheRows() {
+    fun aShortHeaderIsFollowedByTheFirstFavouriteAlignedWithTheRows() {
         show(ready(), header = { Text("Header", Modifier.testTag("header")) })
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
         assertEquals(32f * 3f, header.top, 1f)
-        assertTrue(header.bottom + 28f * 3f <= topLine)
+        assertEquals(header.bottom + 32f * 3f, rowTop("Phone"), 2f)
         // The glance header pads its lines by 8 dp itself, which brings its text to the rows' edge.
         assertEquals((24f - 8f) * 3f, header.left, 1f)
     }
@@ -275,12 +275,13 @@ class HomeScreenTest {
     @Test
     fun theHeaderAndTheFavouritesGoAwayWhileTheScrubbedSectionShows() {
         show(ready(), header = { Text("Header", Modifier.testTag("header")) })
+        val line = rowTop("Phone")
 
         setRailProgress(3f)
 
         assertTrue(compose.onAllNodesWithText("Phone").fetchSemanticsNodes().isEmpty() || rowTop("Phone") < 0f)
         assertTrue(compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot.bottom <= 0f)
-        assertEquals(topLine, headingTop("C"), 1f)
+        assertEquals(line, headingTop("C"), 1f)
     }
 
     @Test
@@ -485,7 +486,7 @@ class HomeScreenTest {
 
     private fun swipeEmptySpace(dyPx: Float) {
         compose.onRoot().performTouchInput {
-            down(Offset(300f, 300f))
+            down(Offset(300f, BARE_WALLPAPER_Y))
             moveBy(Offset(0f, dyPx / 2))
             moveBy(Offset(0f, dyPx / 2))
             up()

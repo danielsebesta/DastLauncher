@@ -64,7 +64,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Hide | Opens the visibility menu (rule 24) | Personal and work entries except DastLauncher's own entry, which is never hidden |
 | Add widget | Opens the widget picker filtered to this app ([widgets.md](widgets.md) rule 9) | Apps that publish widgets, from M6 |
 | App info | Opens the system's app details page for the entry's profile | Every entry |
-| Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image, except DastLauncher's own entry |
+| Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image, and every system app with an update installed over it (the system then removes the updates), except DastLauncher's own entry |
 
 21. The grid shows up to four buttons per row on compact windows and up to six on wider ones, each at least 64 dp wide with a one-line label under its icon. At large font scales the grid becomes a vertical list of list items with the same order, so no label is cut. Uninstall uses the `error` colour role for icon and label, and is always last.
 22. **Rename.** The edit sheet's name field holds the shown name, selected, with the system label as placeholder. Up to 50 characters; white space is trimmed; saving an empty field or choosing "Reset name" returns the entry to the system label. Done applies, Back cancels. Sorting, search and the rail follow [app-index-and-profiles.md](app-index-and-profiles.md) rules 28–30.
@@ -225,7 +225,7 @@ Checked against developer.android.com on 2026-12-12.
 7. "Create shortcut" on a contacts app with a direct-dial creation screen starts that screen, and the created shortcut appears at the end of favourites.
 8. Rename to "Pošta", search "posta" finds it, "Reset name" restores the system label; a 60-character input is cut to 50.
 9. "Hide from app list" removes the entry from the list and rail, search still finds it with the hidden badge; "Hide everywhere" removes it from search too; Undo restores the previous level each time; a hidden favourite stays on home.
-10. A system app's sheet has no Uninstall button; a downloaded app's Uninstall opens the system confirmation, Cancel changes nothing, and confirming removes every row of it within 1 s.
+10. A system app's sheet has no Uninstall button unless an update is installed over it; a downloaded app's Uninstall opens the system confirmation, Cancel changes nothing, and confirming removes every row of it within 1 s.
 11. A paused work app's sheet and popup show "Work apps are paused" with "Turn on"; the sheet hides shortcuts, the popup hides shortcuts, widget and notifications; both fill in after the profile resumes without closing.
 12. A Private Space app's sheet (Android 15+ emulator) offers only header, shortcuts, App info and Uninstall, and its popup only notifications and shortcuts; locking the space while either is open closes it within 1 s; a grep of storage afterwards finds nothing about the app.
 13. Folder: create from the App sheet with "New folder", add a second app and a pinned shortcut, reorder with "Move up", remove members down to zero and see the folder deleted with Undo; a folder never offers a folder as a member.

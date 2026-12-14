@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -28,6 +29,10 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceHeader
+import dev.sebesta.dastlauncher.feature.glance.GlanceSlot
+import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Rule
@@ -41,6 +46,8 @@ import org.robolectric.annotation.GraphicsMode
  * Records the home column in light, dark, 200 % font scale and right to left, in dark at 200 % font scale and in a
  * seeded colour scheme, and the open A to Z list in pure black: at rest with only the header, the favourites
  * (folders included) and the action button, and with the A–Z list open behind its scrim.
+ *
+ * The column stacks from the header down: `AtRest` shows it under a short header, `TallHeader` under a tall one.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -74,7 +81,7 @@ internal class HomeScreenshotTest(
                 ) {
                     // Stands in for the wallpaper, which the text is drawn on.
                     Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
-                        HomeScreen(state = screen.state, onEvent = {})
+                        HomeScreen(state = screen.state, onEvent = {}, header = screen.header)
                     }
                 }
             }
@@ -90,8 +97,12 @@ internal class HomeScreenshotTest(
     internal enum class ScreenState(
         val state: HomeUiState.Ready,
         val interact: (ComposeContentTestRule) -> Unit = {},
+        val header: @Composable () -> Unit = { SampleGlanceHeader() },
     ) {
         AtRest(ready()),
+
+        /** A two-line clock and a calendar line: the first favourite follows as closely as under a short header. */
+        TallHeader(ready(), header = { TallGlanceHeader() }),
         LeftThumb(ready(ThumbSide.Left)),
         NoFavourites(ready().copy(favouriteItems = emptyList())),
 
@@ -136,6 +147,9 @@ internal class HomeScreenshotTest(
                 suggestedApps = PreviewData.suggestedApps.drop(FIRST_SUGGESTION),
             ),
         ),
+
+        /** "Move clock & favourites", with the block already moved down: the divider, reset and the drag handle. */
+        MovingBlock(ready().copy(movingBlock = true, preferences = HomePreferences(blockOffsetDp = MOVED_DP))),
     }
 
     companion object {
@@ -144,6 +158,17 @@ internal class HomeScreenshotTest(
 
         /** Favourites kept in the suggestion states so the suggestion rows stay on the first screen. */
         private const val VISIBLE_FAVOURITES = 3
+
+        private const val MOVED_DP = 48
+
+        private val CORE_VARIANTS = setOf(
+            ScreenshotVariant.Light,
+            ScreenshotVariant.Dark,
+            ScreenshotVariant.FontScale200,
+            ScreenshotVariant.Rtl,
+        )
+
+        private val CORE_VARIANT_SCREENS = setOf(ScreenState.MovingBlock, ScreenState.TallHeader)
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")
@@ -158,6 +183,7 @@ internal class HomeScreenshotTest(
                 ScreenshotVariant.PureBlack,
             )
                 .filter { variant -> variant != ScreenshotVariant.PureBlack || screen == ScreenState.ScrolledToC }
+                .filter { variant -> screen !in CORE_VARIANT_SCREENS || variant in CORE_VARIANTS }
                 .map { variant -> arrayOf(screen, variant) }
         }
     }
@@ -169,6 +195,19 @@ private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(thumbSide = thumbSide),
 )
+
+@Composable
+private fun TallGlanceHeader() {
+    GlanceHeader(
+        GlanceUiState(
+            clock = "14:30",
+            date = "Sat 12 Dec",
+            slot = GlanceSlot.CalendarEvent("Design review", "15:00", beginMillis = 0, endMillis = 0, eventId = 1),
+            clockStyle = GlanceClockStyle.BoldTwoLine,
+        ),
+        onEvent = {},
+    )
+}
 
 private const val FINGER_HEIGHT_SHARE = 1f / 3f
 

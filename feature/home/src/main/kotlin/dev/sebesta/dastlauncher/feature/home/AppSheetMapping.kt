@@ -37,7 +37,7 @@ internal fun AppEntry.toSheetContent(
     hidden = hiddenLevel != HiddenLevel.Shown,
     isNew = isNew,
     isFavourite = isFavourite,
-    isSystemApp = isSystemApp,
+    canUninstall = canBeUninstalled,
     isHome = isHomeApp,
     hasCustomIcon = iconPicker.selection !is IconSelection.System,
     visibility = hiddenLevel.toVisibility(),

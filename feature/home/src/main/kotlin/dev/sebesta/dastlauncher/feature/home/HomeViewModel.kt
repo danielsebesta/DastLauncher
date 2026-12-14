@@ -269,6 +269,8 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeFolderEvent -> folders.onEvent(event)
 
+            is HomeBlockEvent -> onBlockEvent(event)
+
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
 
             is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
@@ -512,6 +514,25 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    private fun onBlockEvent(event: HomeBlockEvent) {
+        when (event) {
+            HomeBlockEvent.MoveRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update { it.copy(movingBlock = true, homeMenuOpen = false, folderSheet = null) }
+            }
+
+            HomeBlockEvent.Done -> {
+                homePress.onUnsettled()
+                local.update { it.copy(movingBlock = false) }
+            }
+
+            is HomeBlockEvent.Moved -> viewModelScope.launch { settings.setHomeBlockOffset(event.offsetDp) }
+
+            HomeBlockEvent.Reset -> viewModelScope.launch { settings.setHomeBlockOffset(0) }
+        }
+    }
+
     private fun onAppSheetNotificationEvent(event: AppPopupEvent) {
         when (event) {
             is AppPopupEvent.OpenNotification -> {
@@ -594,6 +615,7 @@ class HomeViewModel @Inject internal constructor(
                 }
             },
             homeMenuOpen = local.homeMenuOpen,
+            movingBlock = local.movingBlock,
             folderSheet = local.folderSheet?.let { id ->
                 rows.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
@@ -696,6 +718,7 @@ class HomeViewModel @Inject internal constructor(
                         homeMenuOpen = false,
                         folderSheet = null,
                         pausedPrompt = null,
+                        movingBlock = false,
                         restRequests = it.restRequests + 1,
                     )
                 }
@@ -718,6 +741,8 @@ class HomeViewModel @Inject internal constructor(
         val sheet: SheetState = SheetState(),
         /** Empty-space long-press home menu (gestures r17–20). */
         val homeMenuOpen: Boolean = false,
+        /** The clock and favourites are being moved. */
+        val movingBlock: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
         val folderSheet: Long? = null,
         val rowPopup: RowPopupSession? = null,
@@ -741,6 +766,7 @@ class HomeViewModel @Inject internal constructor(
         val coversHome: Boolean
             get() = sheet.entry != null ||
                 homeMenuOpen ||
+                movingBlock ||
                 folderSheet != null ||
                 rowPopup != null ||
                 pausedPrompt != null ||

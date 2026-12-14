@@ -75,6 +75,17 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun theHomeBlockOffsetIsKeptByTheLauncherSettingsStore() = runTest {
+        val launcherSettings = FakeLauncherSettingsStore()
+        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+
+        repository.setHomeBlockOffset(96)
+
+        assertEquals(96, repository.home.first().blockOffsetDp)
+        assertEquals(96, launcherSettings.homeBlockOffsetDp.first())
+    }
+
+    @Test
     fun legacyOpenAnAppReadsAsNothing() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("gesture_swipe_up")] = "OpenAnApp" }
@@ -333,7 +344,9 @@ class PreferencesSettingsRepositoryTest {
         private val shape = MutableStateFlow<String?>(null)
         private val systemFont = MutableStateFlow(false)
         private val unknownFallback = MutableStateFlow("app_icon")
+        private val blockOffset = MutableStateFlow(0)
 
+        override val homeBlockOffsetDp: Flow<Int> = blockOffset
         override val unknownAppIconFallbackKey: Flow<String> = unknownFallback
         override val iconPacks: Flow<List<String>> = packs
         override val respectDoNotDisturb: Flow<Boolean> = respectDnd
@@ -363,6 +376,10 @@ class PreferencesSettingsRepositoryTest {
 
         override suspend fun setUnknownAppIconFallbackKey(key: String) {
             unknownFallback.value = key
+        }
+
+        override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
+            blockOffset.value = offsetDp
         }
     }
 

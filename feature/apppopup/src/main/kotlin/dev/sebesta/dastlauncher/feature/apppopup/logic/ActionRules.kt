@@ -28,7 +28,7 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
         }
         if (publishesWidgets && !workPaused) add(SheetAction.AddWidget)
         add(SheetAction.AppInfo)
-        if (!isSystemApp && !isOwn) add(SheetAction.Uninstall)
+        if (canUninstall && !isOwn) add(SheetAction.Uninstall)
     }
 }
 
@@ -49,7 +49,7 @@ private fun SheetAction.isManagement(): Boolean = when (this) {
 
 private fun AppSheetContent.privateActions(): List<SheetAction> = buildList {
     add(SheetAction.AppInfo)
-    if (!isSystemApp) add(SheetAction.Uninstall)
+    if (canUninstall) add(SheetAction.Uninstall)
 }
 
 internal fun shortcutActions(): List<SheetAction> = listOf(

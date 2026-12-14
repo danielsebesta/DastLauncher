@@ -61,4 +61,18 @@ interface LauncherSettingsStore {
 
     /** Sets whether the system font replaces the bundled Allo font. */
     suspend fun setUseSystemFont(value: Boolean)
+
+    /**
+     * How far the user moved home's clock and favourites from their default place, in dp: positive is down. Home
+     * narrows it further to what the current window can show.
+     */
+    val homeBlockOffsetDp: Flow<Int> get() = flowOf(0)
+
+    /** Sets [homeBlockOffsetDp], clamped to [HOME_BLOCK_OFFSET_RANGE_DP]; 0 restores the default place. */
+    suspend fun setHomeBlockOffsetDp(offsetDp: Int) = Unit
+
+    companion object {
+        /** From the header margin under the status bar to more than any window can use. */
+        val HOME_BLOCK_OFFSET_RANGE_DP = -32..600
+    }
 }

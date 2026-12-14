@@ -276,7 +276,7 @@ class AppSheetPageTest {
         shownName = "Maps",
         systemLabel = "Maps",
         profile = profile,
-        isSystemApp = isSystemApp,
+        canUninstall = !isSystemApp,
         isFavourite = isFavourite,
         isHome = isHome,
         workPaused = workPaused,

@@ -78,7 +78,7 @@ class HomeGesturesUiTest {
 
     private fun swipeEmptySpace(dyPx: Float) {
         compose.onRoot().performTouchInput {
-            down(Offset(300f, 300f))
+            down(Offset(300f, BARE_WALLPAPER_Y))
             moveBy(Offset(0f, dyPx / 2))
             moveBy(Offset(0f, dyPx / 2))
             up()
@@ -193,6 +193,6 @@ class HomeGesturesUiTest {
     }
 
     private companion object {
-        const val TOP_LINE = 720f
+        const val TOP_LINE = 96f
     }
 }

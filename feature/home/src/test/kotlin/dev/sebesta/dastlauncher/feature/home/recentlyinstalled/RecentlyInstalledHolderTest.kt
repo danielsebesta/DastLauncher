@@ -23,10 +23,12 @@ class RecentlyInstalledHolderTest {
         kind: ProfileKind = ProfileKind.Personal,
         isSelf: Boolean = false,
         isSystemApp: Boolean = false,
+        isUpdatedSystemApp: Boolean = false,
     ) = PreviewData.entry(label, label.first().toString(), kind).copy(
         firstInstallTimeMillis = installedAt,
         isSelf = isSelf,
         isSystemApp = isSystemApp,
+        isUpdatedSystemApp = isUpdatedSystemApp,
     )
 
     private fun visible(vararg entries: AppEntry, firstRunAt: Long = FIRST_RUN) =
@@ -74,6 +76,14 @@ class RecentlyInstalledHolderTest {
         )
 
         assertTrue(shown.isEmpty())
+    }
+
+    @Test
+    fun aSystemAppUpdatedSinceTheImageIsNotShownEvenThoughItCanBeUninstalled() {
+        val updated = app("Chrome", NOW - 1_000, isSystemApp = true, isUpdatedSystemApp = true)
+
+        assertTrue(updated.canBeUninstalled)
+        assertTrue(visible(updated).isEmpty())
     }
 
     @Test

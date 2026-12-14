@@ -30,7 +30,7 @@ Use these words the same way in every spec.
 | Home | The launcher's single main surface, drawn over the wallpaper |
 | Favourites | The user's chosen apps and folders, shown as rows on home |
 | Column | The one scrolling surface under the glance header: favourites first, then the app list |
-| Header zone | The top third of home above the column, where the glance header sits and does not scroll |
+| Header zone | The part of home above the column's top line, where the glance header sits and does not scroll |
 | App list | All launchable apps, sectioned by first letter; the part of the column after the favourites |
 | Rail | The alphabet control on the screen edge that opens and scrubs the app list |
 | Glance header | The area at the top of home: clock, date and one changing slot |

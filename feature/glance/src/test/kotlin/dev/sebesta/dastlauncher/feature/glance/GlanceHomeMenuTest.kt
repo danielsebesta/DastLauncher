@@ -27,6 +27,7 @@ internal class GlanceHomeMenuTest {
     private var openSettings = 0
     private var goFavourites = 0
     private var moveResize = 0
+    private var moveBlock = 0
     private var dismissed = 0
 
     private fun show(
@@ -49,6 +50,7 @@ internal class GlanceHomeMenuTest {
                         onGoToFavourites = { goFavourites++ },
                         onMoveResizeWidget = { moveResize++ },
                         widgetPlaced = widgetPlaced,
+                        onMoveClockAndFavourites = { moveBlock++ },
                     ),
                     onDismiss = { dismissed++ },
                 )
@@ -126,6 +128,16 @@ internal class GlanceHomeMenuTest {
         assertEquals(1, goFavourites)
         assertEquals(1, openSettings)
         assertEquals(4, dismissed)
+    }
+
+    @Test
+    fun theMoveRowOpensHomesEditModeAndDismisses() {
+        show()
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_move_block)).performClick()
+
+        assertEquals(1, moveBlock)
+        assertEquals(1, dismissed)
     }
 
     @Test

@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
@@ -95,7 +96,19 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[USE_SYSTEM_FONT] = value }
     }
 
+    override val homeBlockOffsetDp: Flow<Int> = store.data.map { preferences ->
+        (preferences[HOME_BLOCK_OFFSET] ?: 0).coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
+    }
+
+    override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
+        val clamped = offsetDp.coerceIn(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP)
+        store.edit { preferences ->
+            if (clamped == 0) preferences.remove(HOME_BLOCK_OFFSET) else preferences[HOME_BLOCK_OFFSET] = clamped
+        }
+    }
+
     private companion object {
+        val HOME_BLOCK_OFFSET = intPreferencesKey("home_block_offset_dp")
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
         val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")

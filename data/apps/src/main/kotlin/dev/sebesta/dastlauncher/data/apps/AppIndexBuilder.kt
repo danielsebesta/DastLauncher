@@ -88,6 +88,7 @@ internal class AppIndexBuilder(
                 !isSelfEntry(activity) &&
                 isNew(activity.firstInstallTime, marks, marks.launchedInstallTimes[id], now),
             isSystemApp = activity.isSystemApp,
+            isUpdatedSystemApp = activity.isUpdatedSystemApp,
             isSelf = isSelfEntry(activity),
             firstInstallTimeMillis = if (isPrivate) 0 else activity.firstInstallTime,
         )

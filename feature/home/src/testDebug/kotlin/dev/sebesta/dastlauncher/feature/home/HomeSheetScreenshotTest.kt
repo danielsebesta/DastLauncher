@@ -97,7 +97,7 @@ internal class HomeSheetScreenshotTest(
                         if (variant.layoutDirection == LayoutDirection.Rtl) {
                             RtlSheetOnly(scene.state)
                         } else {
-                            HomeScreen(state = scene.state, onEvent = {})
+                            HomeScreen(state = scene.state, onEvent = {}, header = { SampleGlanceHeader() })
                         }
                     }
                 }

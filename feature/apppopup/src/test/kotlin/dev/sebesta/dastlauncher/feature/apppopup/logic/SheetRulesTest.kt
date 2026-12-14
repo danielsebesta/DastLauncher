@@ -325,7 +325,7 @@ class SheetRulesTest {
         systemLabel = "Maps",
         profile = profile,
         isFavourite = favourite,
-        isSystemApp = isSystemApp,
+        canUninstall = !isSystemApp,
         publishesWidgets = publishesWidgets,
         hasWidget = hasWidget,
         workPaused = workPaused,

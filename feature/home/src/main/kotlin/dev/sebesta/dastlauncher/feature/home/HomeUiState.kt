@@ -44,6 +44,8 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         /** Empty-space long-press home menu (gestures r17–20); distinct from the glance header menu. */
         val homeMenuOpen: Boolean = false,
+        /** The clock and favourites are being moved: a handle shows and the rest of home takes no touches. */
+        val movingBlock: Boolean = false,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
         val folderSheet: FolderSheetContent? = null,
         val rowPopup: HomeRowPopup? = null,

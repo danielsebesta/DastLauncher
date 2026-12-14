@@ -43,7 +43,8 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 
 - Header (glance): starts at status-bar inset + 32 dp, on the 24 dp axis. Clock → date gap at most 4 dp, date →
   context line (battery, alarm, calendar) at most 8 dp. 28–40 dp of free space under the header.
-- Favourites sit in the lower two thirds, in thumb reach, directly under the header.
+- Favourites sit directly under the header, however short it is; "Move clock & favourites" moves both down into
+  thumb reach.
 - Nothing else on home at rest: header, optional media card / widget, favourites, the action button. No section letters,
   no list rows, no lone search icon in a top corner.
 

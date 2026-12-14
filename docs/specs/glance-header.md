@@ -29,7 +29,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 8. **Timer tap** (when a running timer replaces the date, rule 12): fires the timer notification's `contentIntent` (fallback: `AlarmClock.ACTION_SHOW_TIMERS`).
 9. **Search button:** opens Search (`search.md`). It cannot be disabled if no home gesture is bound to `"Open search"` (`settings-backup-onboarding.md` rule 36).
 10. **Unavailable target:** if a rebound app or fallback screen cannot be resolved (`ActivityNotFoundException` or `CanceledException`), Home stays open and a snackbar says `"Can't open app"` with a `"Choose"` action that opens Settings > Home > Glance header.
-11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet with switches for Next event, Alarm, Battery, Weather, and a `"More options"` row jumping to Settings > Home > Glance header.
+11. **Long-press:** long-pressing empty header text (clock, date, or adaptive slot) opens a compact Glance quick-settings modal bottom sheet with switches for Next event, Alarm, Battery, Weather, and a `"More options"` row jumping to Settings > Home > Glance header. The sheet also has `"Move clock & favourites"` ([home-and-rail.md](home-and-rail.md) rule 3).
 
 ### 2.3 How the header adapts
 

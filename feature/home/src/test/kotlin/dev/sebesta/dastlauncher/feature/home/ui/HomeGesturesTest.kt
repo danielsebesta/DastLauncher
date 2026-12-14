@@ -126,7 +126,7 @@ class HomeGesturesTest {
 
     @Test
     fun aTouchOnTheGlanceHeaderIsTheHeaderNotEmptySpace() {
-        gestures.headerBounds = Rect(24f, 100f, 400f, 280f)
+        gestures.headerBounds = { Rect(24f, 100f, 400f, 280f) }
 
         assertEquals(TouchTarget.Header, gestures.classify(Offset(120f, 180f)))
         assertEquals(TouchTarget.Other, gestures.classify(Offset(500f, 180f)))

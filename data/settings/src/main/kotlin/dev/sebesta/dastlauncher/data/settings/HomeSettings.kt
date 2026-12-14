@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  * @param showSuggestions the most-used apps fill the end of the favourites block (parity H5). On by default.
  * @param sortWithinSectionByUsage apps inside each letter order by launch usage instead of alphabetically
  *   (parity L6). Off by default, so alphabetical order is unchanged.
+ * @param blockOffsetDp how far the clock and favourites were moved from their default place, positive down.
  */
 data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
@@ -20,4 +21,5 @@ data class HomeSettings(
     val tickPerLetter: Boolean = true,
     val showSuggestions: Boolean = true,
     val sortWithinSectionByUsage: Boolean = false,
+    val blockOffsetDp: Int = 0,
 )

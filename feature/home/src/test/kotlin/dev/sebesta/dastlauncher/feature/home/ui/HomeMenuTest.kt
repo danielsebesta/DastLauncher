@@ -81,7 +81,7 @@ class HomeMenuTest {
     fun anEmptySpaceLongPressAtRestRequestsTheHomeMenu() {
         show()
 
-        longPressAt(Offset(300f, 300f))
+        longPressAt(Offset(300f, BARE_WALLPAPER_Y))
 
         assertEquals(listOf(HomeEvent.HomeMenuRequested), events)
     }

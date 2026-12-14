@@ -29,7 +29,7 @@ data class AppSheetContent(
     val hidden: Boolean = false,
     val isNew: Boolean = false,
     val isFavourite: Boolean = false,
-    val isSystemApp: Boolean = false,
+    val canUninstall: Boolean = true,
     val publishesWidgets: Boolean = false,
     val hasCustomIcon: Boolean = false,
     val hasWidget: Boolean = false,

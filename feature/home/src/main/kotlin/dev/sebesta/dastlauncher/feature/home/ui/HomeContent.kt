@@ -7,9 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -23,6 +25,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
+import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
@@ -51,7 +54,8 @@ internal fun HomeContent(
     val itemIndexes = rememberHomeItemIndexes(state, widget != null, setupCards != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
     val scrim = rememberListScrim(column.listOpen, reducedMotion)
-    var headerHeight by remember { mutableIntStateOf(0) }
+    // Saved, so that coming back to home does not draw the column over the header for a frame.
+    var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
     // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
     LaunchedEffect(column.atRest) { currentOnEvent(HomeEvent.ColumnAtRestChanged(column.atRest)) }
@@ -99,34 +103,21 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
 ) {
+    // The offset on screen runs ahead of the stored one while the block is dragged.
+    var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
+        mutableFloatStateOf(state.preferences.blockOffsetDp.toFloat())
+    }
     val metrics = rememberHomeMetrics(
         width = constraints.maxWidth.toFloat(),
         height = constraints.maxHeight.toFloat(),
         entryCount = entries.size,
         preferences = state.preferences,
         headerHeight = headerHeight,
+        blockOffsetDp = blockOffsetDp,
     )
-    val forwardEvent: (HomeEvent) -> Unit = { event ->
-        when (event) {
-            // Same jump as the TalkBack "Open app list" action on the column.
-            HomeEvent.OpenAppListRequested ->
-                column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
-
-            // Same as the glance menu's go-to-favourites: favourites at the top line (H4 drag is the edit path).
-            HomeEvent.EditFavouritesRequested -> column.returnToRest()
-
-            else -> Unit
-        }
-        currentOnEvent(event)
-    }
+    val forwardEvent = forwardingEvents(column, entries, currentOnEvent)
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
-    val menuHost = GlanceHomeMenuHost(
-        onAddWidget = { forwardEvent(HomeEvent.AddWidgetRequested) },
-        onOpenSettings = { forwardEvent(HomeEvent.OpenSettingsRequested) },
-        onGoToFavourites = { column.returnToRest() },
-        onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
-        widgetPlaced = gestures.widgetSlot.bounds != null,
-    )
+    val menuHost = glanceMenuHost(gestures, column, forwardEvent)
     val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
     // Opaque list scrim or any sheet over the top: status bar follows the theme; otherwise the wallpaper hint.
     ApplyHomeSystemBars(opaqueTop = scrim.coversWallpaper || state.sheetOpen)
@@ -148,6 +139,16 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 onHeaderHeight = onHeaderHeight,
                 onEvent = forwardEvent,
             )
+            if (state.movingBlock) {
+                // A sibling over the whole surface, so neither the touch arbiter nor a row sees a touch meanwhile.
+                BlockMoveOverlay(
+                    metrics = metrics,
+                    preferences = state.preferences,
+                    offsetDp = { blockOffsetDp },
+                    onOffsetChange = { blockOffsetDp = it },
+                    onEvent = forwardEvent,
+                )
+            }
             if (state.homeMenuOpen) {
                 CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
                     // Widgets page preference is not yet on HomePreferences; show the row so the picker
@@ -163,6 +164,34 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         }
     }
 }
+
+/** Carries out on the column what an event asks of it, and passes every event on. */
+private fun forwardingEvents(
+    column: HomeColumnState,
+    entries: List<RailEntry>,
+    onEvent: (HomeEvent) -> Unit,
+): (HomeEvent) -> Unit = { event ->
+    when (event) {
+        // Same jump as the TalkBack "Open app list" action on the column.
+        HomeEvent.OpenAppListRequested -> column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
+
+        // Same as the glance menu's go-to-favourites: favourites at the top line (H4 drag is the edit path).
+        HomeEvent.EditFavouritesRequested, HomeBlockEvent.MoveRequested -> column.returnToRest()
+
+        else -> Unit
+    }
+    onEvent(event)
+}
+
+private fun glanceMenuHost(gestures: HomeGestures, column: HomeColumnState, onEvent: (HomeEvent) -> Unit) =
+    GlanceHomeMenuHost(
+        onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
+        onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
+        onGoToFavourites = { column.returnToRest() },
+        onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
+        widgetPlaced = gestures.widgetSlot.bounds != null,
+        onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
+    )
 
 @Composable
 private fun rememberHomeItemIndexes(

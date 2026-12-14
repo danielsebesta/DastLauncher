@@ -23,6 +23,7 @@
   <string name="glance_menu_show_media">Zobrazit přehrávač médií</string>
   <string name="glance_menu_battery_percentage">Zobrazit procenta baterie</string>
   <string name="glance_menu_battery_percentage_summary">Vždy zobrazit baterii v záhlaví</string>
+  <string name="glance_menu_move_block">Přesunout hodiny a oblíbené</string>
   <string name="glance_menu_go_to_favourites">Přejít na oblíbené</string>
   <string name="glance_menu_go_to_favourites_summary">Dlouhým stiskem oblíbené je přeskládáte</string>
   <string name="glance_menu_settings">Nastavení DastLauncher</string>

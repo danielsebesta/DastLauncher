@@ -80,6 +80,7 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
                         HomeScreen(
                             state = state,
                             onEvent = {},
+                            header = { SampleGlanceHeader() },
                             widget = { slot -> FullWidthSampleWidget(slot) },
                         )
                     }

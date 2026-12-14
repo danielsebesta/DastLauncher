@@ -72,8 +72,20 @@ internal object HomeTokens {
     /** The header starts this far under the status bar (design brief section 1). */
     val HeaderTopMargin = 32.dp
 
-    /** Free space between the header and the first favourite: 28 to 40 dp (design brief section 1). */
+    /** Free space between the header and the column's first item: 28 to 40 dp (design brief section 1). */
     val HeaderGap = 32.dp
+
+    /** Moved clock and favourites: the header stays this far under the status bar at least. */
+    val BlockMinTopGap = 4.dp
+
+    /** One step of the move handle's "Move up" and "Move down". */
+    val BlockMoveStep = 24.dp
+
+    /** Room kept for favourites above the bottom zone however far down the block is moved. */
+    val BlockMinRoom = 112.dp
+
+    /** The lowest the moved header's top may be, as a share of the window height. */
+    const val BLOCK_MAX_TOP_SHARE = 0.38f
 
     /** The action button: its size, its margins and its corners at rest and pressed (design brief section 3). */
     val ActionButtonSize = 56.dp
@@ -84,12 +96,6 @@ internal object HomeTokens {
 
     /** What the action button keeps free above the navigation bar: 56 + 16 + 16 dp. Lists end above it. */
     val ActionButtonZone = 88.dp
-
-    /**
-     * The lowest the column's top line may be: favourites sit in the lower two thirds, in thumb reach, directly
-     * under the header (design brief section 1).
-     */
-    const val TOP_LINE_SHARE = 1f / 3f
 
     /** The solid Material You scrim under the open list (design brief section 5, 92 to 100 %). */
     const val LIST_SCRIM_ALPHA = 0.96f

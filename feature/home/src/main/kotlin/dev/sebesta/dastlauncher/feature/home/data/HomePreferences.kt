@@ -26,6 +26,8 @@ data class HomePreferences(
     val showSuggestions: Boolean = true,
     /** Apps inside each letter ordered by launch usage instead of alphabetically (parity L6). */
     val sortWithinSectionByUsage: Boolean = false,
+    /** How far the clock and favourites were moved from their default place, positive down. */
+    val blockOffsetDp: Int = 0,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

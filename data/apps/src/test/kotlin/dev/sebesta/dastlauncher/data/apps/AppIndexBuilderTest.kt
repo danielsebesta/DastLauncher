@@ -106,6 +106,25 @@ class AppIndexBuilderTest {
     }
 
     @Test
+    fun `only a preinstalled app without an update cannot be uninstalled`() {
+        val index = build(
+            listOf(personal),
+            mapOf(
+                0L to listOf(
+                    activity("d", "Downloaded"),
+                    activity("p", "Preinstalled").copy(isSystemApp = true),
+                    activity("u", "Updated").copy(isSystemApp = true, isUpdatedSystemApp = true),
+                ),
+            ),
+        )
+        val byLabel = index.entries.associateBy { it.label }
+
+        assertTrue(byLabel.getValue("Downloaded").canBeUninstalled)
+        assertFalse(byLabel.getValue("Preinstalled").canBeUninstalled)
+        assertTrue(byLabel.getValue("Updated").canBeUninstalled)
+    }
+
+    @Test
     fun `labels are cleaned and fall back to the package name`() {
         val index = build(
             listOf(personal),

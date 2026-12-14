@@ -78,7 +78,7 @@ class HomeWidgetSlotTest {
     fun aLongPressOnEmptySpaceAsksForTheHomeMenu() {
         show(ready())
 
-        longPressAt(Offset(300f, 300f))
+        longPressAt(Offset(300f, BARE_WALLPAPER_Y))
 
         assertEquals(listOf<HomeEvent>(HomeEvent.HomeMenuRequested), events)
     }

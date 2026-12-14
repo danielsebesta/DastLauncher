@@ -23,6 +23,7 @@
   <string name="glance_menu_show_media">Show media player</string>
   <string name="glance_menu_battery_percentage">Show battery percentage</string>
   <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
+  <string name="glance_menu_move_block">Move clock &amp; favourites</string>
   <string name="glance_menu_go_to_favourites">Go to favourites</string>
   <string name="glance_menu_go_to_favourites_summary">Long-press a favourite to reorder</string>
   <string name="glance_menu_settings">DastLauncher settings</string>

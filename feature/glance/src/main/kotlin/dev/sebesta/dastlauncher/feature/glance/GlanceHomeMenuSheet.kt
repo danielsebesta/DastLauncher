@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryStd
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -15,6 +17,7 @@ import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
@@ -91,6 +94,7 @@ internal fun GlanceHomeMenuContent(
     Column(
         modifier
             .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
             .navigationBarsPadding()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
@@ -212,6 +216,17 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
 @Composable
 private fun QuickActionsGroup(host: GlanceHomeMenuHost, onDismiss: () -> Unit) {
     SegmentedCardGroup {
+        item {
+            SettingsNavigationRow(
+                title = stringResource(R.string.glance_menu_move_block),
+                onClick = {
+                    onDismiss()
+                    host.onMoveClockAndFavourites()
+                },
+                icon = menuIcon(Icons.Outlined.SwapVert),
+                showChevron = false,
+            )
+        }
         item {
             SettingsNavigationRow(
                 title = stringResource(R.string.glance_menu_go_to_favourites),

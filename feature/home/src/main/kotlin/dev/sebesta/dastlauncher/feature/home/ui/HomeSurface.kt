@@ -21,7 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -118,9 +120,13 @@ internal fun HomeSurface(
             ),
     ) {
         ListScrimLayer(scene.scrim)
-        HeaderZone(scene, header, onHeaderHeight)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
             ColumnPane(scene, environment, onEvent, widget, setupCards)
+        }
+        // After the column: the list fills the window, and only the sibling composed last gets a touch and stays in
+        // the accessibility tree where two overlap.
+        HeaderZone(scene, header, onHeaderHeight)
+        ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
             ActionButtonPane(scene, onEvent)
             if (!scene.state.sheetOpen && scene.state.preferences.showRail) RailPane(scene)
         }
@@ -300,28 +306,36 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val preferences = scene.state.preferences
     val metrics = scene.metrics
     val fadeDistance = with(density) { Sizes.HomeRowMinHeight.toPx() }
+    val alpha = {
+        (1f - scene.column.scrolledFromRest / fadeDistance).coerceIn(0f, 1f) * (1f - scene.scrim.visible)
+    }
+    val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
+    scene.gestures.headerBounds = {
+        coordinates.value?.takeIf { it.isAttached && alpha() > 0f }?.boundsInWindow() ?: Rect.Zero
+    }
     Box(
         Modifier
             .align(Alignment.TopStart)
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
             .padding(
-                top = HomeTokens.HeaderTopMargin,
+                top = HomeTokens.HeaderTopMargin + with(density) { metrics.blockOffset.toDp() },
                 // The header pads its own lines by this much, so its text lands on the rows' left edge.
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp) - Spacing.Small,
                 end = if (preferences.thumbSide == ThumbSide.Right) preferences.stripWidthDp.dp else 0.dp,
             )
+            // Once faded out the header must not take the touches or TalkBack focus of the rows scrolled under it.
+            .placedWhile { alpha() > 0f }
             .graphicsLayer {
-                val scrolled = scene.column.scrolledFromRest
-                translationY = -scrolled.coerceAtMost(metrics.topLine)
-                alpha = (1f - scrolled / fadeDistance).coerceIn(0f, 1f) * (1f - scene.scrim.visible)
+                translationY = -scene.column.scrolledFromRest.coerceAtMost(metrics.topLine)
+                this.alpha = alpha()
             },
         contentAlignment = Alignment.TopStart,
     ) {
         Box(
             Modifier
                 .onSizeChanged { onHeight(it.height) }
-                .onGloballyPositioned { scene.gestures.headerBounds = it.boundsInWindow() },
+                .onGloballyPositioned { coordinates.value = it },
         ) { header() }
     }
 }

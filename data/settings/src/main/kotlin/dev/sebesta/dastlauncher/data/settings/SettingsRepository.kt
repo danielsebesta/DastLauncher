@@ -59,6 +59,9 @@ interface SettingsRepository {
 
     suspend fun setThumbSide(side: ThumbSide)
 
+    /** Where the user moved home's clock and favourites, kept by `:core:datastore`; 0 is the default place. */
+    suspend fun setHomeBlockOffset(offsetDp: Int) = Unit
+
     suspend fun setShowFavouriteLabels(on: Boolean)
 
     suspend fun setShowRail(on: Boolean)

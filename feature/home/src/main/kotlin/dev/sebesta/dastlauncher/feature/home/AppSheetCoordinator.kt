@@ -71,7 +71,7 @@ internal class AppSheetCoordinator(
 
     fun uninstall(app: AppEntry) {
         val entry = appIndex.index.value.entryOf(app.id) ?: return
-        if (entry.isSelf || entry.isSystemApp) return
+        if (entry.isSelf || !entry.canBeUninstalled) return
         if (launcher.uninstall(entry.id)) close() else fail()
     }
 

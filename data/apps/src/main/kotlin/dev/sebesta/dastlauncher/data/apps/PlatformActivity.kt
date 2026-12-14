@@ -10,6 +10,7 @@ internal data class PlatformActivity(
     val isArchived: Boolean = false,
     val loadingProgress: Float = 1f,
     val isSystemApp: Boolean = false,
+    val isUpdatedSystemApp: Boolean = false,
 ) {
     /**
      * Flags only: the label and component name of a private app are private content and never print
@@ -17,5 +18,5 @@ internal data class PlatformActivity(
      */
     override fun toString(): String =
         "PlatformActivity(isSuspended=$isSuspended, isArchived=$isArchived, loadingProgress=$loadingProgress, " +
-            "isSystemApp=$isSystemApp)"
+            "isSystemApp=$isSystemApp, isUpdatedSystemApp=$isUpdatedSystemApp)"
 }

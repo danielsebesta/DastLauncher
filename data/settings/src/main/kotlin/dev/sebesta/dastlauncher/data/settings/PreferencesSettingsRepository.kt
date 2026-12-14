@@ -70,7 +70,11 @@ internal class PreferencesSettingsRepository @Inject constructor(
         )
     }
 
-    override val home: Flow<HomeSettings> = values.map { preferences ->
+    private val blockOffset: Flow<Int> = launcherSettings.homeBlockOffsetDp.catch { cause ->
+        if (cause is IOException || cause is CorruptionException) emit(0) else throw cause
+    }
+
+    override val home: Flow<HomeSettings> = combine(values, blockOffset) { preferences, offsetDp ->
         HomeSettings(
             thumbSide = preferences[StoredKeys.ThumbSide].toThumbSide(),
             showFavouriteLabels = preferences[StoredKeys.ShowLabels] ?: true,
@@ -78,6 +82,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             tickPerLetter = preferences[StoredKeys.TickPerLetter] ?: true,
             showSuggestions = preferences[StoredKeys.ShowSuggestions] ?: true,
             sortWithinSectionByUsage = preferences[StoredKeys.SortWithinSectionByUsage] ?: false,
+            blockOffsetDp = offsetDp,
         )
     }
 
@@ -146,6 +151,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
         launcherSettings.setUnknownAppIconFallbackKey(fallback.storageKey)
+    }
+
+    override suspend fun setHomeBlockOffset(offsetDp: Int) {
+        launcherSettings.setHomeBlockOffsetDp(offsetDp)
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

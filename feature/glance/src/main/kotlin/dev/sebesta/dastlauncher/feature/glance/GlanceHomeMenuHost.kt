@@ -14,6 +14,8 @@ data class GlanceHomeMenuHost(
     val onGoToFavourites: () -> Unit = {},
     val onMoveResizeWidget: () -> Unit = {},
     val widgetPlaced: Boolean = false,
+    /** Opens home's edit mode that moves the clock and favourites up or down together. */
+    val onMoveClockAndFavourites: () -> Unit = {},
 )
 
 @Suppress("CompositionLocalAllowlist")

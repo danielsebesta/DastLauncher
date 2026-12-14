@@ -64,6 +64,23 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `the home block offset is clamped, kept and reset to the default`() = runBlocking {
+        assertEquals(0, store.homeBlockOffsetDp.first())
+
+        store.setHomeBlockOffsetDp(120)
+        assertEquals(120, store.homeBlockOffsetDp.first())
+
+        store.setHomeBlockOffsetDp(5_000)
+        assertEquals(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP.last, store.homeBlockOffsetDp.first())
+
+        store.setHomeBlockOffsetDp(-5_000)
+        assertEquals(LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP.first, store.homeBlockOffsetDp.first())
+
+        store.setHomeBlockOffsetDp(0)
+        assertEquals(0, store.homeBlockOffsetDp.first())
+    }
+
+    @Test
     fun `respecting do not disturb is on by default`() = runBlocking {
         assertEquals(true, store.respectDoNotDisturb.first())
     }

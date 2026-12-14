@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -174,24 +173,4 @@ private fun AppPickerRow(option: GestureAppOption, onSelect: () -> Unit) {
             overflow = TextOverflow.Ellipsis,
         )
     }
-}
-
-/** The section 2.7 disclosure: what the service is, the one thing it does, and that it may be turned off. */
-@Composable
-internal fun LockDisclosureDialog(onContinue: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_gesture_lock_disclosure_title)) },
-        text = { Text(stringResource(R.string.settings_gesture_lock_disclosure_body)) },
-        confirmButton = {
-            Button(onClick = onContinue) {
-                Text(stringResource(R.string.settings_gesture_lock_disclosure_continue))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.settings_gesture_lock_disclosure_not_now))
-            }
-        },
-    )
 }

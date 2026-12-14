@@ -372,6 +372,7 @@ private fun BackupWidgetPlacement.toPlaceholder(order: Int, profileSerial: Long?
     isPendingConfig = false,
     fullWidth = layout.fullWidth,
     sortOrder = order,
+    fillsScreen = layout.fillsScreen,
 )
 
 private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {

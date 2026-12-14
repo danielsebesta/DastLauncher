@@ -60,6 +60,7 @@ internal class SettingsIndexTest {
         ),
         settingsScene(SettingsPreviewData.home),
         settingsScene(SettingsPreviewData.search),
+        settingsScene(SettingsPreviewData.notifications),
         settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
         settingsScene(SettingsPreviewData.about),
         Scene(SettingsPage.Backup, emptySet()) { BackupScreen(state = BackupPreviewData.idle, onEvent = {}) },

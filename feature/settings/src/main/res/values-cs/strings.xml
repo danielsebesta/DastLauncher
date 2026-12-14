@@ -92,6 +92,12 @@
   <string name="settings_web_engine_none">Žádný</string>
   <string name="settings_web_engine_none_summary">Vypnout hledání na webu</string>
   <string name="settings_web_engine_system">Systémové hledání na webu</string>
+  <string name="settings_notifications_access_title">Přístup k oznámením</string>
+  <string name="settings_notifications_access_on">Zapnuto</string>
+  <string name="settings_notifications_access_off">Vypnuto</string>
+  <string name="settings_notifications_access_details">Náhledy pod řádky, odznaky na ikonách, posluchač oznámení</string>
+  <string name="settings_notifications_dnd_title">Respektovat Nerušit</string>
+  <string name="settings_notifications_dnd_summary">Skrýt odznaky a náhledy, když systém oznámení tlumí</string>
   <string name="settings_about_version">Verze</string>
   <string name="settings_about_app_info">Informace o aplikaci</string>
   <string name="settings_about_default_launcher">Změnit výchozí launcher</string>
@@ -312,6 +318,8 @@
   <string name="settings_search_synonyms_suggestions">dok, doporučené, predikce, nejpoužívanější</string>
   <string name="settings_search_synonyms_sort">šuplík, seznam aplikací, pořadí, řazení, četnost</string>
   <string name="settings_search_synonyms_web_engine">prohlížeč, internet, google, duckduckgo, seznam</string>
+  <string name="settings_search_synonyms_notification_access">oznámení, notifikace, upozornění, posluchač, náhledy, odznaky</string>
+  <string name="settings_search_synonyms_do_not_disturb">nerušit, ticho, přerušení, klid</string>
   <string name="settings_search_synonyms_swipe_down">oznámení, notifikace, rychlá nastavení</string>
   <string name="settings_search_synonyms_double_tap">dvojklik, dvojité poklepání, zamknout</string>
   <string name="settings_search_synonyms_long_press">podržení, dlouhý stisk</string>

@@ -28,6 +28,12 @@ data class SettingsUiState(
     val gestureAppOptions: List<GestureAppOption> = emptyList(),
     /** Whether the lock service is allowed in the system accessibility settings, read on every resume. */
     val lockServiceEnabled: Boolean = false,
+    /** Whether the system lets DastLauncher read notifications; the Notifications page's access row. */
+    val notificationAccessGranted: Boolean = false,
+    /** Android 13+ may block notification access behind "Allow restricted settings" for this install. */
+    val notificationAccessOutsideStore: Boolean = false,
+    /** Whether home hides the badges and previews the system suppressed under Do Not Disturb. */
+    val respectDoNotDisturb: Boolean = true,
     val webEngineId: String = WebEngine.Default.id,
     val isHomeApp: Boolean = false,
     val appVersion: String = "",

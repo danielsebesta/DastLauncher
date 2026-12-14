@@ -51,6 +51,13 @@ internal object SettingsPreviewData {
         isLoading = false,
     )
 
+    val notifications = SettingsUiState(
+        page = SettingsPage.Notifications,
+        notificationAccessGranted = false,
+        respectDoNotDisturb = true,
+        isLoading = false,
+    )
+
     val gestures = SettingsUiState(
         page = SettingsPage.Gestures,
         gestures = GestureBindings.Defaults,

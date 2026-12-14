@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -15,10 +16,14 @@ internal class PackageManagerInstallSource @Inject constructor(
      * A store install names the store that installed it. A file the user installed names nothing at all, which is the
      * case Android 13+ puts behind "Allow restricted settings".
      */
-    override fun isOutsideStore(): Boolean = when {
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> hasNoPackageSource()
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> hasNoInstaller()
-        else -> installerPackageName() == null
+    override fun isOutsideStore(): Boolean = try {
+        when {
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> hasNoPackageSource()
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> hasNoInstaller()
+            else -> installerPackageName() == null
+        }
+    } catch (_: PackageManager.NameNotFoundException) {
+        false
     }
 
     // A store install names the store that installed it; a file install names no installer at all.

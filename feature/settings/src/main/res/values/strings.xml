@@ -92,6 +92,12 @@
   <string name="settings_web_engine_none">None</string>
   <string name="settings_web_engine_none_summary">Turn off web search</string>
   <string name="settings_web_engine_system">System web search</string>
+  <string name="settings_notifications_access_title">Notification access</string>
+  <string name="settings_notifications_access_on">On</string>
+  <string name="settings_notifications_access_off">Off</string>
+  <string name="settings_notifications_access_details">Previews under rows, badges on icons, the notification listener</string>
+  <string name="settings_notifications_dnd_title">Respect Do Not Disturb</string>
+  <string name="settings_notifications_dnd_summary">Hide badges and previews while the system silences notifications</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">App info</string>
   <string name="settings_about_default_launcher">Change default launcher</string>
@@ -300,6 +306,8 @@
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency</string>
   <string name="settings_search_synonyms_web_engine">browser, internet, google, duckduckgo, seznam</string>
+  <string name="settings_search_synonyms_notification_access">notifications, alerts, listener, previews, badges</string>
+  <string name="settings_search_synonyms_do_not_disturb">dnd, silent, quiet, interruptions</string>
   <string name="settings_search_synonyms_swipe_down">notifications, shade, quick settings</string>
   <string name="settings_search_synonyms_double_tap">double tap, tap twice, lock</string>
   <string name="settings_search_synonyms_long_press">long press, press and hold</string>

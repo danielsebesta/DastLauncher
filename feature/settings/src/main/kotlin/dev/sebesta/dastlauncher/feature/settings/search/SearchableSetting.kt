@@ -185,6 +185,18 @@ enum class SearchableSetting(
         R.string.settings_web_engine_title,
         synonyms = R.string.settings_search_synonyms_web_engine,
     ),
+    NotificationAccess(
+        SettingsPage.Notifications,
+        R.string.settings_notifications_access_title,
+        listOf(R.string.settings_notifications_access_details),
+        R.string.settings_search_synonyms_notification_access,
+    ),
+    RespectDoNotDisturb(
+        SettingsPage.Notifications,
+        R.string.settings_notifications_dnd_title,
+        listOf(R.string.settings_notifications_dnd_summary),
+        R.string.settings_search_synonyms_do_not_disturb,
+    ),
     SwipeUp(SettingsPage.Gestures, R.string.settings_gesture_swipe_up),
     SwipeDown(
         SettingsPage.Gestures,

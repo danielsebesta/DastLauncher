@@ -3,10 +3,13 @@ package dev.sebesta.dastlauncher.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.data.notifications.InstallSource
+import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -37,6 +40,9 @@ class SettingsViewModel @Inject internal constructor(
     private val homeRole: HomeRoleRepository,
     private val appIndex: AppIndexRepository,
     private val lockStatus: LockServiceStatus,
+    private val notificationAccess: NotificationAccess,
+    private val installSource: InstallSource,
+    private val launcherSettings: LauncherSettingsStore,
     appVersion: AppVersionSource,
     private val iconPackSettings: GlobalIconPackSettings,
     private val strings: SettingsStrings,
@@ -56,6 +62,12 @@ class SettingsViewModel @Inject internal constructor(
         iconPackSettings.selectedPackages,
         iconPackSettings.installedPacks,
     ) { selected, installed -> IconPackPickerState(selected, installed) }
+
+    private val notificationsState = combine(
+        notificationAccess.granted,
+        launcherSettings.respectDoNotDisturb,
+    ) { granted, respectDnd -> NotificationsState(granted, respectDnd) }
+    private val accessOutsideStore = installSource.isOutsideStore()
 
     val uiState: StateFlow<SettingsUiState> = combine(
         combine(
@@ -87,6 +99,12 @@ class SettingsViewModel @Inject internal constructor(
             selectedIconPacks = packState.selected,
             installedIconPacks = packState.installed,
         )
+    }.combine(notificationsState) { base, notifications ->
+        base.copy(
+            notificationAccessGranted = notifications.granted,
+            notificationAccessOutsideStore = accessOutsideStore,
+            respectDoNotDisturb = notifications.respectDoNotDisturb,
+        )
     }.combine(search) { base, found ->
         base.copy(searchQuery = found.query, searchResults = found.results, highlight = found.highlight)
     }.stateIn(
@@ -107,6 +125,7 @@ class SettingsViewModel @Inject internal constructor(
             SettingsEvent.Resumed -> {
                 homeRole.refresh()
                 lockServiceEnabled.value = lockStatus.isEnabled()
+                notificationAccess.refresh()
             }
 
             // The host opens a system page or the browser; nothing is stored.
@@ -154,6 +173,7 @@ class SettingsViewModel @Inject internal constructor(
     private fun saveChoice(event: SettingsEvent) {
         if (saveHomeChoice(event)) return
         if (saveAppearanceChoice(event)) return
+        if (saveNotificationsChoice(event)) return
         when (event) {
             is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
 
@@ -276,6 +296,16 @@ class SettingsViewModel @Inject internal constructor(
         else -> false
     }
 
+    /** The Notifications page choices; the access row itself only opens system pages. */
+    private fun saveNotificationsChoice(event: SettingsEvent): Boolean = when (event) {
+        is SettingsEvent.RespectDoNotDisturbChanged -> {
+            viewModelScope.launch { launcherSettings.setRespectDoNotDisturb(event.on) }
+            true
+        }
+
+        else -> false
+    }
+
     private fun saveGestureChoice(event: SettingsEvent) {
         viewModelScope.launch {
             val bindings = when (event) {
@@ -327,3 +357,5 @@ private data class IconPackPickerState(
     val selected: List<String>,
     val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
 )
+
+private data class NotificationsState(val granted: Boolean, val respectDoNotDisturb: Boolean)

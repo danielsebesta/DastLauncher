@@ -13,7 +13,7 @@ internal enum class SettingsSection(@StringRes val title: Int, val page: Setting
     Appearance(R.string.settings_section_appearance, SettingsPage.Appearance, "image"),
     Home(R.string.settings_section_home, SettingsPage.Home, "home"),
     Search(R.string.settings_section_search, SettingsPage.Search, "search"),
-    Notifications(R.string.settings_section_notifications, null, "music_note"),
+    Notifications(R.string.settings_section_notifications, SettingsPage.Notifications, "music_note"),
     Gestures(R.string.settings_section_gestures, SettingsPage.Gestures, "settings"),
     Privacy(R.string.settings_section_privacy, null, "lock"),
     Backup(R.string.settings_section_backup, SettingsPage.Backup, "upload"),

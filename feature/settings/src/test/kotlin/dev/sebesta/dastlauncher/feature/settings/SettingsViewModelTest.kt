@@ -9,9 +9,12 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
@@ -33,6 +36,8 @@ class SettingsViewModelTest {
     private val webEngines = FakeWebEngineRepository()
     private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true)
     private val lockStatus = FakeLockServiceStatus()
+    private val notificationAccess = FakeNotificationAccess()
+    private val launcherSettings = FakeLauncherSettingsStore()
     private val iconPackSettings = FakeGlobalIconPackSettings()
 
     private fun viewModel() = SettingsViewModel(
@@ -41,6 +46,9 @@ class SettingsViewModelTest {
         homeRole = homeRole,
         appIndex = FakeAppIndexRepository(),
         lockStatus = lockStatus,
+        notificationAccess = notificationAccess,
+        installSource = FakeInstallSource(),
+        launcherSettings = launcherSettings,
         appVersion = { VERSION },
         iconPackSettings = iconPackSettings,
         strings = FakeSettingsStrings(),
@@ -236,6 +244,34 @@ class SettingsViewModelTest {
             viewModel.onEvent(SettingsEvent.Resumed)
 
             assertEquals(true, awaitItem().lockServiceEnabled)
+        }
+    }
+
+    @Test
+    fun theNotificationAccessStateIsReadAgainOnResume() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(false, awaitItem().notificationAccessGranted)
+
+            notificationAccess.grantedState.value = true
+            viewModel.onEvent(SettingsEvent.Resumed)
+
+            assertEquals(true, awaitItem().notificationAccessGranted)
+            assertEquals(1, notificationAccess.refreshes)
+        }
+    }
+
+    @Test
+    fun theDoNotDisturbSwitchIsStoredAndShown() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            assertEquals(true, awaitItem().respectDoNotDisturb)
+
+            viewModel.onEvent(SettingsEvent.RespectDoNotDisturbChanged(false))
+            advanceUntilIdle()
+
+            assertEquals(false, awaitItem().respectDoNotDisturb)
+            assertEquals(false, launcherSettings.respectState.value)
         }
     }
 }

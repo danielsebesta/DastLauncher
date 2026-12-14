@@ -18,6 +18,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
+import dev.sebesta.dastlauncher.feature.settings.ui.NotificationsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 
@@ -81,6 +82,8 @@ private fun SettingsSubPageBody(
         SettingsPage.Home -> HomeSettingsPage(state, onEvent, modifier, clockStyle)
 
         SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Notifications -> NotificationsSettingsPage(state, onEvent, modifier)
 
         SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, modifier)
 

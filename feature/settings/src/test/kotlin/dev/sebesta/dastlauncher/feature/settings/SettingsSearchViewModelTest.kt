@@ -3,9 +3,12 @@ package dev.sebesta.dastlauncher.feature.settings
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
@@ -37,6 +40,9 @@ class SettingsSearchViewModelTest {
         homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true),
         appIndex = FakeAppIndexRepository(),
         lockStatus = FakeLockServiceStatus(),
+        notificationAccess = FakeNotificationAccess(),
+        installSource = FakeInstallSource(),
+        launcherSettings = FakeLauncherSettingsStore(),
         appVersion = { "0.1.0" },
         iconPackSettings = FakeGlobalIconPackSettings(),
         strings = strings,

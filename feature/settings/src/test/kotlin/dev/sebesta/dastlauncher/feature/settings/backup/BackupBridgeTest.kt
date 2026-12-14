@@ -295,6 +295,52 @@ class BackupBridgeTest {
     }
 
     @Test
+    fun theFillScreenFlagSurvivesExportAndImport() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.widgets.save(
+            WidgetPlacement(
+                uuid = "full",
+                appWidgetId = null,
+                provider = WidgetProviderIdentity("com.example.full", ".Full"),
+                profileKind = WidgetProfileKind.Personal,
+                profileSerial = null,
+                surface = WidgetSurface.HomeInline,
+                heightDp = 64,
+                savedLabel = "Full",
+                isPendingConfig = false,
+                fillsScreen = true,
+            ),
+        )
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        val stored = request.stored.widgets.associateBy { it.providerPackage }
+        assertTrue(stored.getValue("com.example.full").layout.fillsScreen)
+        assertFalse(stored.getValue("com.example.weather").layout.fillsScreen)
+        val document = BackupCodec.export(request)
+        val written = document.layout.widgets.associateBy { it.providerPackage }
+        assertTrue(written.getValue("com.example.full").layout.fillsScreen)
+        assertFalse(written.getValue("com.example.weather").layout.fillsScreen)
+
+        val base = plannedRestore()
+        fixture.applier().apply(
+            base.copy(
+                extras = base.extras.copy(
+                    widgets = listOf(
+                        backupWidget("plain", BackupWidgetSurface.HOME_INLINE, sortOrder = 0),
+                        backupWidget("wide", BackupWidgetSurface.HOME_INLINE, sortOrder = 1, fillsScreen = true),
+                    ),
+                ),
+            ),
+        )
+
+        val saved = fixture.widgets.placementsState.value.associateBy { it.savedLabel }
+        assertFalse(saved.getValue("plain").fillsScreen)
+        assertTrue(saved.getValue("wide").fillsScreen)
+    }
+
+    @Test
     fun aPendingPlacementIsNotExported() = runTest {
         val fixture = BridgeFixture()
         fixture.arrangeLiveState()
@@ -496,11 +542,19 @@ class BackupBridgeTest {
         surface: BackupWidgetSurface,
         sortOrder: Int,
         fullWidth: Boolean = false,
+        fillsScreen: Boolean = false,
     ) = BackupWidgetPlacement(
         providerPackage = "com.example.$label",
         providerClass = ".Widget",
         profileKind = BackupProfileKind.PERSONAL,
-        layout = WidgetLayout(surface, heightDp = 64, savedLabel = label, fullWidth = fullWidth, sortOrder = sortOrder),
+        layout = WidgetLayout(
+            surface,
+            heightDp = 64,
+            savedLabel = label,
+            fullWidth = fullWidth,
+            sortOrder = sortOrder,
+            fillsScreen = fillsScreen,
+        ),
     )
 
     private inner class BridgeFixture {

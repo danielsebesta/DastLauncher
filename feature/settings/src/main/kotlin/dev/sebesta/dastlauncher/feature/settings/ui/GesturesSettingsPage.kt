@@ -6,12 +6,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -224,13 +221,19 @@ private fun GestureDialogHost(
         )
     }
     if (showDisclosure) {
-        LockDisclosureDialog(
-            onContinue = {
-                onShowDisclosure(false)
-                onEvent(dev.sebesta.dastlauncher.feature.settings.SettingsEvent.OpenAccessibilitySettingsRequested)
-            },
-            onDismiss = { onShowDisclosure(false) },
-        )
+        ExplanationSheet(onDismiss = { onShowDisclosure(false) }) {
+            ExplanationContent(
+                title = stringResource(R.string.settings_gesture_lock_disclosure_title),
+                body = stringResource(R.string.settings_gesture_lock_disclosure_body),
+                continueLabel = stringResource(R.string.settings_gesture_lock_disclosure_continue),
+                notNowLabel = stringResource(R.string.settings_gesture_lock_disclosure_not_now),
+                onContinue = {
+                    onShowDisclosure(false)
+                    onEvent(dev.sebesta.dastlauncher.feature.settings.SettingsEvent.OpenAccessibilitySettingsRequested)
+                },
+                onNotNow = { onShowDisclosure(false) },
+            )
+        }
     }
 }
 

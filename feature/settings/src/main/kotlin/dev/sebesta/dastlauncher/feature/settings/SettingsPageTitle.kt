@@ -10,6 +10,7 @@ internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.IconPacks -> R.string.settings_icon_packs_title
     SettingsPage.Home -> R.string.settings_section_home
     SettingsPage.Search -> R.string.settings_section_search
+    SettingsPage.Notifications -> R.string.settings_section_notifications
     SettingsPage.Gestures -> R.string.settings_section_gestures
     SettingsPage.Backup -> R.string.settings_section_backup
     SettingsPage.About -> R.string.settings_section_about

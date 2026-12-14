@@ -80,6 +80,9 @@ sealed interface SettingsEvent {
     /** Whether home may rotate with the device or stays portrait (parity T6). */
     data class HomeRotationSelected(val rotation: HomeRotation) : SettingsEvent
 
+    /** Home hides the badges and previews the system suppressed under Do Not Disturb. */
+    data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent
+
     data class WebEngineSelected(val id: String) : SettingsEvent
 
     /** One binding row picked an action; an app choice is already resolved to its package and profile. */

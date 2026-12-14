@@ -5,11 +5,19 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
@@ -35,31 +43,35 @@ class HomeTouchArbiterTest {
 
     private val effects = mutableListOf<ArbiterEffect>()
     private var clicks = 0
+    private var thumbSide by mutableStateOf(ThumbSide.Right)
+    private var layoutDirection by mutableStateOf(LayoutDirection.Ltr)
 
     private fun setContent(favourite: Boolean) {
         compose.setContent {
-            Box(
-                Modifier.homeTouchArbiter(
-                    config = ArbiterConfig(
-                        slop = 20f,
-                        swipeArmDistance = 100f,
-                        thumbSide = ThumbSide.Right,
-                        atRest = true,
-                        searchFromColumn = false,
-                    ),
-                    longPressMillis = 300L,
-                    classify = { TouchTarget.Row("row", favourite) },
-                    onEffect = { effects += it },
-                ).size(200.dp),
-            ) {
-                // Mirrors the designsystem AppRow: combinedClickable with no long-click handler, so a tap
-                // would fire on lift after any hold unless the arbiter consumes the Up.
+            CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 Box(
-                    Modifier
-                        .fillMaxSize()
-                        .combinedClickable(onClick = { clicks++ }, onLongClick = null)
-                        .testTag("zone"),
-                )
+                    Modifier.homeTouchArbiter(
+                        config = ArbiterConfig(
+                            slop = 20f,
+                            swipeArmDistance = 100f,
+                            thumbSide = thumbSide,
+                            atRest = true,
+                            searchFromColumn = false,
+                        ),
+                        longPressMillis = 300L,
+                        classify = { TouchTarget.Row("row", favourite) },
+                        onEffect = { effects += it },
+                    ).size(200.dp),
+                ) {
+                    // Mirrors the designsystem AppRow: combinedClickable with no long-click handler, so a tap
+                    // would fire on lift after any hold unless the arbiter consumes the Up.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .combinedClickable(onClick = { clicks++ }, onLongClick = null)
+                            .testTag("zone"),
+                    )
+                }
             }
         }
     }
@@ -91,6 +103,33 @@ class HomeTouchArbiterTest {
 
         assertEquals(0, clicks)
         assertTrue(effects.contains(ArbiterEffect.LongPressed("row")))
+    }
+
+    @Test
+    fun aRightToLeftLayoutDoesNotFlipTheRowSwipeDirections() {
+        setContent(favourite = false)
+        for (side in ThumbSide.entries) {
+            for (direction in LayoutDirection.entries) {
+                thumbSide = side
+                layoutDirection = direction
+                compose.waitForIdle()
+                effects.clear()
+
+                compose.onNodeWithTag("zone").performTouchInput { swipeRight(left + 10f, right - 10f) }
+                compose.onNodeWithTag("zone").performTouchInput { swipeLeft(right - 10f, left + 10f) }
+                compose.waitForIdle()
+
+                val towardThumbRightward = side == ThumbSide.Right
+                assertEquals(
+                    "$side $direction",
+                    listOf(
+                        ArbiterEffect.SwipeCommitted("row", towardThumb = towardThumbRightward),
+                        ArbiterEffect.SwipeCommitted("row", towardThumb = !towardThumbRightward),
+                    ),
+                    effects.filterIsInstance<ArbiterEffect.SwipeCommitted>(),
+                )
+            }
+        }
     }
 
     @Test

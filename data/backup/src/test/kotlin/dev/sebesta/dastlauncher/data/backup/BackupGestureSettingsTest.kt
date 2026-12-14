@@ -17,7 +17,10 @@ class BackupGestureSettingsTest {
             SettingKey.OPEN_APP_SHEET,
             resolved.choices.getValue(SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB),
         )
-        assertEquals(SettingKey.NOTHING, resolved.choices.getValue(SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER))
+        assertEquals(
+            SettingKey.OPEN_APP_SHEET,
+            resolved.choices.getValue(SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER),
+        )
         assertEquals(SettingKey.OPEN_SEARCH, resolved.choices.getValue(SettingKey.GESTURE_HOME_WHILE_HOME))
     }
 

@@ -4,8 +4,10 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 /**
  * Distances are in pixels. The defaults are the numbers of home and rail spec rules 41 and 42: a move is horizontal
- * when its horizontal part exceeds [horizontalBias] times its vertical part, and a row swipe toward the thumb edge is
- * armed once it is pulled [swipeArmDistance] (72 dp, [DEFAULT_ARM_DISTANCE_DP]).
+ * when its horizontal part exceeds [horizontalBias] times its vertical part, and a row swipe is armed once it is pulled
+ * [swipeArmDistance] (72 dp, [DEFAULT_ARM_DISTANCE_DP]). A row claims a sideways swipe toward the thumb edge only while
+ * [rowSwipeTowardThumb] is true and one toward the other edge only while [rowSwipeTowardOther] is true: each is false
+ * when that direction's binding is Nothing, and the touch then falls to the home surface (gestures spec rule 8).
  *
  * [atRest] says home is at rest: the list is closed and the column is at its start. Only then does an upward swipe
  * belong to home and end in a request to open search (gestures spec rules 5 and 6, design brief section 4): it is
@@ -24,6 +26,8 @@ internal data class ArbiterConfig(
     val verticalBias: Float = DEFAULT_VERTICAL_BIAS,
     val searchFromColumn: Boolean = true,
     val emptySpaceDoubleTapEnabled: Boolean = false,
+    val rowSwipeTowardThumb: Boolean = true,
+    val rowSwipeTowardOther: Boolean = true,
 ) {
     companion object {
         const val DEFAULT_HORIZONTAL_BIAS = 1.5f

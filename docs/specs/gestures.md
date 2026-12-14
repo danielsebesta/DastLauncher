@@ -19,7 +19,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 | Double-tap | Empty space on home at rest | Nothing | Yes | Per action (section 2.8) |
 | Long-press | Empty space on home at rest | Open home menu | Yes | "Home menu" accessibility action; context-menu key; the "Home menu" row at the end of the app list |
 | Row swipe toward the thumb side | An app or pinned-shortcut row on home, a folder member row, an app list row | Open row popup (a pinned shortcut row opens its Shortcut sheet, a folder row its Folder sheet) | Yes | "Notifications and shortcuts" accessibility action; long-press on the row for the App sheet ([app-popup.md](app-popup.md) rule 53) |
-| Row swipe toward the other side | The same rows | Nothing | Yes | As above |
+| Row swipe toward the other side | The same rows | Open row popup, as above | Yes | As above |
 | Home pressed while already home | The Home button or gesture, when home is settled (rule 13) | Open search | Yes | Per action |
 | Back | The Back button or gesture | Close the top layer | No | Not needed |
 | Swipe toward the non-thumb side on empty space | Home at rest, when the widget page is on | Show the widget page | No, set by the Widget page switch ([widgets.md](widgets.md)) | Home menu "Widgets"; "Widgets" accessibility action |
@@ -37,7 +37,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 5. **Vertical swipe.** After the touch passes the touch slop, the gesture is vertical when the vertical travel is more than twice the horizontal travel. It counts when, on release, the finger has travelled at least 72 dp in the swipe's direction, or at least 24 dp at a release speed of 1000 dp/s or more. A light haptic fires the moment the 72 dp mark is crossed. Moving back under the mark before release cancels the swipe with no action. The action runs on release, never mid-gesture.
 6. **A swipe never starts as a scroll.** A vertical swipe is recognised only when, at touch-down, the content under the finger cannot scroll in that direction. The home column ends in the whole app list, so it can always scroll up, and a swipe up on a row or in the column scrolls it; the swipe up binding starts on empty space in the header zone. At rest the column cannot scroll down, so a swipe down on a row, in the column or in the header zone is recognised. If the content can scroll, the touch scrolls and no binding runs, even if the list hits its end during the touch. The user lifts and swipes again.
 7. **A swipe does not count** when it starts in the rail's strip, in a widget that can use the drag ([widgets.md](widgets.md) rule 7), or in a region the system keeps for its own gestures (section 2.11).
-8. **Row swipe.** The numbers and the direction are [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46: horizontal when the horizontal travel exceeds 1.5 times the vertical, the row follows 1:1 toward the thumb edge, and it counts when armed at 72 dp with one tick at the arm and a spring back below it. This spec binds an action to each direction. Toward the thumb edge the binding is the one this spec's settings screen names ("Open row popup" by default, [app-popup.md](app-popup.md) rule 53); toward the middle of the screen the widget-page binding applies when it is on ([home-and-rail.md](home-and-rail.md) decides how the page drag starts from a row) and nothing happens when it is off. A row swipe toward a side whose binding is Nothing is not claimed by the row: it falls to the home surface.
+8. **Row swipe.** The numbers and the direction are [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46: horizontal when the horizontal travel exceeds 1.5 times the vertical, the row follows the finger 1:1 toward the edge the swipe started for, and it counts when armed at 72 dp with one tick at the arm and a spring back below it. The numbers and the feedback are the same in both directions, mirrored. This spec binds an action to each direction, and each runs the binding this spec's settings screen names for it: "Swipe toward the thumb side" toward the thumb edge, "Swipe toward the other side" toward the middle of the screen. Both are "Open row popup" by default ([app-popup.md](app-popup.md) rule 53, decided by the maintainer, 2026-12-14), so the popup opens whichever way the row is swiped. A row swipe toward a side whose binding is Nothing is not claimed by the row: it falls to the home surface, so toward the middle of the screen the widget-page swipe applies when the page is on ([home-and-rail.md](home-and-rail.md) decides how the page drag starts from a row) and nothing happens when it is off. Both directions are physical, so a right-to-left language flips neither.
 9. **Double-tap.** Two taps on empty space count when each moves less than the touch slop and ends before the long-press time, the second starts within the system double-tap time of the first ending, and lands within the system double-tap slop of the first. A single tap on empty space has no action, so nothing waits for a second tap and no tap is delayed.
 10. **Long-press.** A press on empty space that stays within the touch slop for the system long-press time fires with one long-press haptic while the finger is still down. Lifting afterwards does nothing more.
 11. **Cancel.** If the system cancels the touch (it took over for a system gesture), no binding runs.
@@ -181,7 +181,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 
 | State | What shows | Way out |
 |---|---|---|
-| Binding is Nothing | The gesture is not claimed; a row swipe falls through to the widget page | Choose an action |
+| Binding is Nothing | The gesture is not claimed; a row swipe toward that side falls to the home surface (the widget page, toward the middle when it is on) | Choose an action |
 | Lock service Off | Row reads Off; Lock screen binding stays; using it opens the failure sheet | Turn on, or choose another action |
 | Lock service Needs attention | Row reads Needs attention with "Open accessibility settings" | Restart the service in system settings |
 | Lock service Blocked | Row reads Blocked with "Show me how" | The restricted-settings guide |
@@ -204,7 +204,7 @@ All rows are in Settings > Gestures. Defaults here win over [settings-backup-onb
 | Long-press on empty space | List picker | Open home menu |
 | Home pressed while home (new) | List picker | Open search |
 | Row swipe toward the thumb side | List picker: Nothing, Open row popup, Open app sheet, Open app info | Open row popup |
-| Row swipe toward the other side | List picker: same | Nothing |
+| Row swipe toward the other side | List picker: same | Open row popup |
 | Lock screen service | Status row with a button | Off |
 
 Settings search finds these by their titles and these hidden synonyms: swipe, flick, gesture, double tap, tap twice, press and hold, long press, home button, lock, screen off, notifications, shade, quick settings, accessibility service.
@@ -254,12 +254,12 @@ Checked against developer.android.com on 2026-12-12 unless a row says otherwise.
 
 ## 8. Acceptance criteria
 
-1. On a fresh install, swipe up on empty space in the header zone opens search, Home pressed on a settled home opens search, swipe down asks the system for the notification shade, double-tap does nothing, long-press opens the home menu, a row swipe toward the thumb side opens the Row popup and the other direction pages the widget page (when on) or does nothing.
+1. On a fresh install, swipe up on empty space in the header zone opens search, Home pressed on a settled home opens search, swipe down asks the system for the notification shade, double-tap does nothing, long-press opens the home menu, a row swipe toward either side opens the Row popup.
 2. A gesture test with Left selected makes "toward the thumb side" mean leftward; with a right-to-left locale and Right selected it still means rightward.
 3. A swipe of 71 dp does nothing; 73 dp runs the binding on release; a 30 dp swipe released at 1100 dp/s runs it; a swipe that crosses the mark and returns before release does nothing.
 4. A favourites list longer than the screen: a touch that begins scrolling and reaches the end does not run swipe up; a fresh touch at the end runs it.
 5. A swipe that starts in the bottom system region, in the status-bar region or in the rail's strip runs no binding (fake insets).
-6. A row swipe of 70 dp springs back; 74 dp runs the binding; a row swipe toward a side bound to Nothing pages the widget page when on and does nothing when off.
+6. A row swipe of 70 dp springs back; 74 dp runs the binding; the same holds toward the other side, mirrored; a row swipe toward a side bound to Nothing is not claimed by the row, so toward the middle it pages the widget page when on and does nothing when off.
 7. Double-tap on empty space runs its binding; a double-tap whose second tap is late, far away or on a row does not; a single tap on empty space has no effect and no delay (the touch is not held for a second tap).
 8. Long-press on empty space fires once while the finger is down; movement past the touch slop cancels it.
 9. Home pressed with settings open returns to home at rest; with a sheet, popup, search or the widget page open, or the column scrolled away from its start, it closes them or scrolls back and runs no binding; with home at rest, DastLauncher in front and no event of rule 13 in the last 1500 ms it runs the binding (opens search by default); from another app it shows home and runs nothing; a second press within 1500 ms of any earlier press, of resuming, of closing a sheet or of lifting a finger on home runs nothing.

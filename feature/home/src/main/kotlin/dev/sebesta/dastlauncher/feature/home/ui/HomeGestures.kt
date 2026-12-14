@@ -58,6 +58,8 @@ internal class HomeGestures(
     var appsById: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
     var swipeUpAction: GestureAction = GestureAction.OpenSearch
+    var rowSwipeTowardThumbAction: GestureAction = GestureAction.OpenAppSheet
+    var rowSwipeTowardOtherAction: GestureAction = GestureAction.OpenAppSheet
     var eventTimeMs: Long? = null
 
     private val emptySpaceDoubleTap = EmptySpaceDoubleTapTracker()
@@ -195,8 +197,10 @@ internal class HomeGestures(
 
     private fun handleRow(effect: ArbiterEffect) {
         when (effect) {
-            is ArbiterEffect.SwipeMoved ->
-                if (!reducedMotion) swipe.pull(effect.key, effect.pull * thumbSide.edgeSign)
+            is ArbiterEffect.SwipeMoved -> if (!reducedMotion) {
+                val edgeSign = if (effect.towardThumb) thumbSide.edgeSign else -thumbSide.edgeSign
+                swipe.pull(effect.key, effect.pull * edgeSign)
+            }
 
             is ArbiterEffect.SwipeArmed -> haptics.tick(TickStrength.Boundary)
 
@@ -204,7 +208,8 @@ internal class HomeGestures(
 
             is ArbiterEffect.SwipeCommitted -> {
                 swipe.release(animated = !reducedMotion, spec = spatialSpec)
-                requestRowPopup(effect.key)
+                val action = if (effect.towardThumb) rowSwipeTowardThumbAction else rowSwipeTowardOtherAction
+                runRowSwipe(effect.key, action)
             }
 
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
@@ -270,12 +275,27 @@ internal class HomeGestures(
         }
     }
 
-    private fun requestRowPopup(key: String) {
-        if (key.isFolderKey()) return requestFolder(key)
-        val app = appsById[key] ?: return
-        val row = touchedRow?.takeIf { it.id == key } ?: return
-        val source = bounds.boundsOf(row.layer, row.id)?.toSourceBounds() ?: return
-        onEvent(HomeEvent.RowPopupRequested(app, source))
+    /**
+     * Runs a row-swipe binding (gestures spec rule 22). A folder row has no popup and no app details, so any action
+     * opens its Folder sheet. The Row popup grows from the row the touch started on.
+     */
+    private fun runRowSwipe(key: String, action: GestureAction) {
+        val app = appsById[key]
+        when {
+            action == GestureAction.Nothing -> Unit
+
+            key.isFolderKey() -> requestFolder(key)
+
+            app == null -> Unit
+
+            action == GestureAction.OpenAppSheet ->
+                touchedRow
+                    ?.takeIf { it.id == key }
+                    ?.let { bounds.boundsOf(it.layer, it.id) }
+                    ?.let { onEvent(HomeEvent.RowPopupRequested(app, it.toSourceBounds())) }
+
+            else -> rowSwipeEvent(action, app)?.let(onEvent)
+        }
     }
 
     private fun requestOptions(key: String) {
@@ -354,6 +374,8 @@ internal fun rememberHomeGestures(
     gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp
+    gestures.rowSwipeTowardThumbAction = state.gestures.rowSwipeTowardThumb
+    gestures.rowSwipeTowardOtherAction = state.gestures.rowSwipeTowardOther
     gestures.doubleTapAction = state.gestures.doubleTap
     gestures.doubleTapSlop = doubleTapSlop
     gestures.doubleTapTimeoutMs = viewConfiguration.doubleTapTimeoutMillis
@@ -409,5 +431,9 @@ private fun touchTargetAt(
         TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
     } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 }
+
+/** A row-swipe action other than the popup; one meant for home goes through the same mapping as the home gestures. */
+private fun rowSwipeEvent(action: GestureAction, app: AppEntry): HomeEvent? =
+    if (action == GestureAction.OpenAppInfo) HomeEvent.AppInfoRequested(app) else action.toHomeEvent()
 
 private const val NANOS_PER_MS = 1_000_000L

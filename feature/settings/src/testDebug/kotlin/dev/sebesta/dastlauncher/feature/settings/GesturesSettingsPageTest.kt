@@ -67,7 +67,8 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Swipe a row toward your thumb").performScrollTo()
         composeRule.onNodeWithText("Swipe a row toward your thumb").performClick()
 
-        composeRule.onAllNodesWithText("Open row popup").assertCountEquals(2)
+        // Both rows' values (both default to the popup) and the picker's option.
+        composeRule.onAllNodesWithText("Open row popup").assertCountEquals(3)
         composeRule.onNodeWithText("Open app info").assertIsDisplayed()
         composeRule.onAllNodesWithText("Open an app").assertCountEquals(0)
     }

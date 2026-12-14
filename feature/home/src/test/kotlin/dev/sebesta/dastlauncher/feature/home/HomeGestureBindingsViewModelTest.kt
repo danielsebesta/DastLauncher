@@ -57,4 +57,23 @@ class HomeGestureBindingsViewModelTest {
             assertEquals(listOf(maps.id), launcher.launched.map { it.first })
         }
     }
+
+    @Test
+    fun bothRowSwipeBindingsReachHomeAndDefaultToTheRowPopup() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            val defaults = awaitReady().gestures
+            assertEquals(GestureAction.OpenAppSheet, defaults.rowSwipeTowardThumb)
+            assertEquals(GestureAction.OpenAppSheet, defaults.rowSwipeTowardOther)
+
+            settings.setGestures(
+                GestureBindings.Defaults
+                    .with(ConfigurableGesture.RowSwipeTowardThumb, GestureAction.OpenAppInfo)
+                    .with(ConfigurableGesture.RowSwipeTowardOther, GestureAction.Nothing),
+            )
+            val updated = awaitReady().gestures
+            assertEquals(GestureAction.OpenAppInfo, updated.rowSwipeTowardThumb)
+            assertEquals(GestureAction.Nothing, updated.rowSwipeTowardOther)
+        }
+    }
 }

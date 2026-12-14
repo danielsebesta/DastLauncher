@@ -75,6 +75,26 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun anUntouchedInstallOpensTheRowPopupOnBothRowSwipes() = runTest {
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        val gestures = repository.gestures.first()
+
+        assertEquals(GestureAction.OpenAppSheet, gestures.rowSwipeTowardThumb)
+        assertEquals(GestureAction.OpenAppSheet, gestures.rowSwipeTowardOther)
+    }
+
+    @Test
+    fun aStoredNothingOnTheOtherRowSwipeIsKeptOverTheNewDefault() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("gesture_row_swipe_toward_other")] = "nothing" }
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(GestureAction.Nothing, repository.gestures.first().rowSwipeTowardOther)
+        assertEquals(GestureAction.OpenAppSheet, repository.gestures.first().rowSwipeTowardThumb)
+    }
+
+    @Test
     fun theHomeBlockOffsetIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
         val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())

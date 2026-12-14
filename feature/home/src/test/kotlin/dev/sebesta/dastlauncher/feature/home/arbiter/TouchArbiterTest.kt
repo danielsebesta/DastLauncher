@@ -166,8 +166,8 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun movingTowardsTheMiddleOnARowHasNoOwner() {
-        val run = run().down(row).move(460f, 500f)
+    fun movingTowardsTheMiddleOnARowHasNoOwnerWhenThatSideIsBoundToNothing() {
+        val run = Run(config.copy(rowSwipeTowardOther = false)).down(row).move(460f, 500f)
 
         assertEquals(ArbiterState.Unowned(1), run.state)
         assertTrue(run.effects.isEmpty())
@@ -183,14 +183,15 @@ class TouchArbiterTest {
 
     @Test
     fun withTheThumbOnTheLeftTheThumbEdgeIsToTheLeft() {
-        val left = Run(config.copy(thumbSide = ThumbSide.Left))
+        val thumbOnly = config.copy(rowSwipeTowardOther = false)
+        val left = Run(thumbOnly.copy(thumbSide = ThumbSide.Left))
 
         left.down(row).move(460f, 500f)
 
-        assertTrue(left.state is ArbiterState.RowSwipe)
-        assertTrue(run().down(row).move(460f, 500f).state is ArbiterState.Unowned)
+        assertEquals(true, (left.state as ArbiterState.RowSwipe).towardThumb)
+        assertTrue(Run(thumbOnly).down(row).move(460f, 500f).state is ArbiterState.Unowned)
         assertTrue(
-            Run(config.copy(thumbSide = ThumbSide.Left)).down(row).move(540f, 500f).state is ArbiterState.Unowned,
+            Run(thumbOnly.copy(thumbSide = ThumbSide.Left)).down(row).move(540f, 500f).state is ArbiterState.Unowned,
         )
     }
 

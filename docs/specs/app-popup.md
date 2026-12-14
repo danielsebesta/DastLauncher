@@ -14,7 +14,7 @@ Words used in this spec: the **App sheet** is the bottom sheet for one app entry
 
 1. The App sheet opens from:
    - a long-press on an app row on home (favourites, the app list), in a search result, or in a Folder sheet;
-   - the row swipe toward the thumb side, when the user has bound it to "Open app sheet" in [gestures.md](gestures.md) (its default is the Row popup, rule 53);
+   - a row swipe toward either side, when the user has bound that side to "Open app sheet" in [gestures.md](gestures.md) (the default for both is the Row popup, rule 53);
    - the "App options" accessibility action on any app row;
    - the context-menu key or Shift+F10 on a focused app row.
 2. Every route in rule 1 opens the same sheet with the same content in the same order. **Choice:** two surfaces, as in Niagara (decided by the maintainer, 2026-12-12): the long-press opens the App sheet, for managing the app, and the row swipe opens the Row popup (section 2.10), a quick look at what the app has to say, attached to its row. Shortcuts are in both, so neither route is a dead end, and the popup's "More options" button leads to the sheet.
@@ -138,7 +138,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 
 ### 2.10 The Row popup
 
-53. **Opening.** The Row popup opens when the row swipe toward the thumb side is armed (1.5:1 horizontal bias, 72 dp, the arming tick; [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46) and released, on an app row on home, in the app list and in a Folder sheet. It also opens from the "Notifications and shortcuts" accessibility action and from Shift+Enter on a focused app row. The row swipe's default binding is "Open row popup"; if the user binds it to the App sheet or App info, that happens instead ([gestures.md](gestures.md)). Search results have no row swipe and so no popup. A pinned shortcut row and a folder row do not open a popup: their swipe opens the Shortcut sheet and the Folder sheet (rules 27 and 35).
+53. **Opening.** The Row popup opens when a row swipe toward either side is armed (1.5:1 horizontal bias, 72 dp, the arming tick; [home-and-rail.md](home-and-rail.md) rules 41, 42 and 46) and released, on an app row on home, in the app list and in a Folder sheet. It also opens from the "Notifications and shortcuts" accessibility action and from Shift+Enter on a focused app row. Both row swipes' default binding is "Open row popup"; if the user binds a side to the App sheet or App info, that happens instead, and a side bound to Nothing is not a row swipe at all ([gestures.md](gestures.md) rule 8). The popup's content and its fallback are the same whichever side opened it. Search results have no row swipe and so no popup. A pinned shortcut row and a folder row do not open a popup: their swipe opens the Shortcut sheet and the Folder sheet (rules 27 and 35).
 54. **It grows out of the row.** On release the row springs back to its place and the popup grows out of the row's own bounds: it starts with the row's size and position and expands into a card with the expressive fast spatial spring. The card's top edge is the row's top edge and it extends downward; when it would not fit below the row, its bottom edge is the row's bottom edge and it extends upward; either way it is moved only as far as needed to stay inside the window insets. It is the window's width minus the insets, at most 360 dp, and on the thumb side; it never crosses a hinge. It is as tall as its content, at most 60 % of the window height; longer content scrolls inside it. Its surface is `surfaceContainerHigh`. Home behind it is dimmed by the standard scrim and is inert, except that the row itself is drawn at the top of the card, as its header.
 55. **Content,** from the top, each block present only when it has something to show:
     1. Header: the row (icon, shown name, badges). Tapping it launches the app and closes the popup.
@@ -179,7 +179,7 @@ The App sheet itself has no settings. Related options live elsewhere:
 | Setting | Where | Default | Owner |
 |---|---|---|---|
 | Row swipe toward the thumb side | Settings > Gestures | Open row popup | [gestures.md](gestures.md) |
-| Row swipe toward the other side | Settings > Gestures | Nothing | [gestures.md](gestures.md) |
+| Row swipe toward the other side | Settings > Gestures | Open row popup | [gestures.md](gestures.md) |
 | Hidden apps | Settings > App list and rail | None hidden | [app-index-and-profiles.md](app-index-and-profiles.md) |
 | Notification access and filters | Settings > Notifications and media | See owner | [notifications-and-media.md](notifications-and-media.md) |
 
@@ -216,7 +216,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 8. Acceptance criteria
 
-1. Long-press, the "App options" accessibility action and Shift+F10 each open the same App sheet for the same entry, and a screenshot comparison of the three shows identical content. The row swipe toward the thumb side (default binding), the "Notifications and shortcuts" action and Shift+Enter each open the same Row popup for the same entry.
+1. Long-press, the "App options" accessibility action and Shift+F10 each open the same App sheet for the same entry, and a screenshot comparison of the three shows identical content. The row swipe toward either side (default bindings), the "Notifications and shortcuts" action and Shift+Enter each open the same Row popup for the same entry.
 2. The App sheet of an app with three shortcuts shows header, shortcuts and actions in that order, with the action grid at the bottom, and no widget or notifications. The Row popup of an app with a widget, two notifications and three shortcuts shows header, widget, notifications, shortcuts and "More options" in that order.
 3. With 500 apps and a warm shortcut cache, the sheet's first frame appears within 100 ms of the long-press being recognised, and the popup's first frame within 100 ms of the release of an armed row swipe, on the reference emulator, with no block added afterwards.
 4. A test app with 3 manifest and 4 dynamic shortcuts shows its 3 manifest shortcuts first, then 2 dynamic ones, each group in rank order; a disabled shortcut is not listed.
@@ -247,6 +247,6 @@ Editing which shortcuts or blocks a sheet or popup shows, or adding other apps t
 
 ## 10. Open questions
 
-1. **Row swipe direction.** The default opens the Row popup on a swipe toward the thumb side, as Niagara does toward its rail. A swipe away from the thumb side is the more natural flick for some thumbs. *Recommended:* keep toward the thumb side as the default, since the other direction falls through to the widget page ([gestures.md](gestures.md)), and revisit after the maintainer has used it for a week on the test phone.
+1. **Row swipe direction (settled).** A swipe away from the thumb side is the more natural flick for some thumbs, so both directions open the Row popup by default (decided by the maintainer, 2026-12-14). A user who wants the widget page from a row sets "Swipe toward the other side" to Nothing ([gestures.md](gestures.md) rule 8).
 2. **Shortcut count.** *Recommended:* 5, as written; raise to 6 only if testing shows common apps with 6 useful shortcuts.
 3. **Pinned shortcuts after losing the home role.** The platform text suggests they keep working. *Recommended:* keep them on home and rely on the snackbar of rule 50 if a start fails; confirm on the emulator in M3.

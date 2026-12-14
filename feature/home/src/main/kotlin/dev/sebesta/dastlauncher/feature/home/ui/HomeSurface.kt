@@ -88,6 +88,8 @@ internal fun HomeSurface(
         scene.state.pausedPrompt == null
     val searchFromColumn = !column.listState.canScrollForward
     val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
+    val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
+    val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
     val arbiterConfig = remember(
         viewConfiguration,
         swipeArm,
@@ -95,6 +97,8 @@ internal fun HomeSurface(
         atRest,
         searchFromColumn,
         emptySpaceDoubleTapEnabled,
+        rowSwipeTowardThumb,
+        rowSwipeTowardOther,
     ) {
         ArbiterConfig(
             viewConfiguration.touchSlop,
@@ -103,6 +107,8 @@ internal fun HomeSurface(
             atRest = atRest,
             searchFromColumn = searchFromColumn,
             emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
+            rowSwipeTowardThumb = rowSwipeTowardThumb,
+            rowSwipeTowardOther = rowSwipeTowardOther,
         )
     }
     val environment = rowEnvironment(scene, onEvent)

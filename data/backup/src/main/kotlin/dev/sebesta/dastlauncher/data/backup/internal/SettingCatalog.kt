@@ -244,7 +244,7 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     ChoiceDef(SettingKey.GESTURE_DOUBLE_TAP, SettingKey.NOTHING, gestures),
     ChoiceDef(SettingKey.GESTURE_LONG_PRESS, SettingKey.HOME_MENU, gestures),
     ChoiceDef(SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB, SettingKey.OPEN_APP_SHEET, gestures),
-    ChoiceDef(SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER, SettingKey.NOTHING, gestures),
+    ChoiceDef(SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER, SettingKey.OPEN_APP_SHEET, gestures),
     ChoiceDef(SettingKey.GESTURE_HOME_WHILE_HOME, SettingKey.OPEN_SEARCH, gestures),
     ChoiceDef(
         SettingKey.WORK_APPS_PLACEMENT,

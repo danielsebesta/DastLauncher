@@ -465,23 +465,23 @@ class HomeScreenTest {
     }
 
     @Test
-    fun swipingARowTowardTheMiddleAsksForNothing() {
+    fun swipingARowTowardTheMiddleOpensItsRowPopupByDefault() {
         show(ready(thumbSide = ThumbSide.Right))
 
         swipeRow("Phone", dxPx = -300f)
 
-        assertEquals(emptyList<HomeEvent>(), events)
+        assertTrue(rowPopupRequested("Phone"))
     }
 
     @Test
-    fun withTheThumbOnTheLeftTheRowPopupOpensOnALeftwardSwipe() {
+    fun withTheThumbOnTheLeftTheRowPopupOpensOnASwipeEitherWay() {
         show(ready(thumbSide = ThumbSide.Left))
 
-        swipeRow("Phone", dxPx = 300f)
-        assertTrue(events.isEmpty())
-
         swipeRow("Phone", dxPx = -300f)
-        assertTrue(rowPopupRequested("Phone"))
+        assertEquals(1, events.count { it is HomeEvent.RowPopupRequested })
+
+        swipeRow("Phone", dxPx = 300f)
+        assertEquals(2, events.count { it is HomeEvent.RowPopupRequested })
     }
 
     private fun swipeEmptySpace(dyPx: Float) {

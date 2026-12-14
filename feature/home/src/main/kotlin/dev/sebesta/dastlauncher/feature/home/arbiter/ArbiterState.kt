@@ -26,12 +26,14 @@ internal sealed interface ArbiterState {
     /** The column scrolls. The arbiter only watches. */
     data class ListOwned(val pointer: Long) : ArbiterState
 
+    /** A row follows the finger sideways; [towardThumb] says which edge it is pulled toward, fixed when it starts. */
     data class RowSwipe(
         val pointer: Long,
         val key: String,
         val downX: Float,
         val pull: Float,
         val armed: Boolean,
+        val towardThumb: Boolean = true,
     ) : ArbiterState {
         override val consumesTouches: Boolean get() = true
     }

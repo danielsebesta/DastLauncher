@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
+import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailGeometry
@@ -345,5 +346,76 @@ class HomeGesturesTest {
 
         assertTrue(events.isEmpty())
         assertTrue(column.listOpen)
+    }
+
+    private val maps = PreviewData.entry("Maps", "M")
+
+    /** Puts Maps on a favourite row and runs an armed row swipe on it toward the given side. */
+    private fun commitRowSwipe(towardThumb: Boolean) {
+        gestures.appsById = mapOf(rowId(maps.id) to maps)
+        bounds.update(RowLayer.Favourites, rowId(maps.id), Rect(0f, 600f, 900f, 700f))
+        gestures.classify(Offset(400f, 650f))
+        gestures.handle(ArbiterEffect.SwipeMoved(rowId(maps.id), 110f, towardThumb))
+        gestures.handle(ArbiterEffect.SwipeArmed(rowId(maps.id)))
+        gestures.handle(ArbiterEffect.SwipeCommitted(rowId(maps.id), towardThumb))
+    }
+
+    @Test
+    fun eachRowSwipeDirectionRunsItsOwnBinding() {
+        val popup = HomeEvent.RowPopupRequested(maps, Rect(0f, 600f, 900f, 700f).toSourceBounds())
+        val sheet = GestureAction.OpenAppSheet
+        val info = GestureAction.OpenAppInfo
+        val nothing = GestureAction.Nothing
+        val cases = listOf(
+            Triple(sheet, nothing, true) to popup,
+            Triple(nothing, sheet, false) to popup,
+            Triple(info, sheet, true) to HomeEvent.AppInfoRequested(maps),
+            Triple(sheet, info, false) to HomeEvent.AppInfoRequested(maps),
+            Triple(nothing, GestureAction.OpenSearch, false) to HomeEvent.OpenSearchRequested,
+        )
+
+        for ((binding, expected) in cases) {
+            val (towardThumbAction, towardOtherAction, towardThumb) = binding
+            events.clear()
+            gestures.rowSwipeTowardThumbAction = towardThumbAction
+            gestures.rowSwipeTowardOtherAction = towardOtherAction
+
+            commitRowSwipe(towardThumb)
+
+            assertEquals(binding.toString(), listOf(expected), events)
+        }
+    }
+
+    @Test
+    fun bothRowSwipesOpenTheRowPopupByDefaultAndNothingRunsNothing() {
+        commitRowSwipe(towardThumb = true)
+        commitRowSwipe(towardThumb = false)
+        assertEquals(2, events.count { it is HomeEvent.RowPopupRequested })
+
+        events.clear()
+        gestures.rowSwipeTowardThumbAction = GestureAction.Nothing
+        gestures.rowSwipeTowardOtherAction = GestureAction.Nothing
+        commitRowSwipe(towardThumb = true)
+        commitRowSwipe(towardThumb = false)
+        assertTrue(events.isEmpty())
+    }
+
+    @Test
+    fun theRowFollowsTheFingerTowardTheEdgeItWasSwipedToWithEitherThumbSide() {
+        val key = "row"
+        val expected = mapOf(
+            (ThumbSide.Right to true) to 50f,
+            (ThumbSide.Right to false) to -50f,
+            (ThumbSide.Left to true) to -50f,
+            (ThumbSide.Left to false) to 50f,
+        )
+
+        for ((case, offset) in expected) {
+            gestures.thumbSide = case.first
+            gestures.handle(ArbiterEffect.SwipeMoved(key, 50f, towardThumb = case.second))
+            scope.testScheduler.advanceUntilIdle()
+
+            assertEquals(case.toString(), offset, gestures.swipe.offsetOf(key), 0f)
+        }
     }
 }

@@ -10,7 +10,7 @@ data class GestureBindings(
     val doubleTap: GestureAction = GestureAction.Nothing,
     val longPress: GestureAction = GestureAction.OpenHomeMenu,
     val rowSwipeTowardThumb: GestureAction = GestureAction.OpenAppSheet,
-    val rowSwipeTowardOther: GestureAction = GestureAction.Nothing,
+    val rowSwipeTowardOther: GestureAction = GestureAction.OpenAppSheet,
     val homeWhileHome: GestureAction = GestureAction.OpenSearch,
 ) {
     operator fun get(gesture: ConfigurableGesture): GestureAction = when (gesture) {

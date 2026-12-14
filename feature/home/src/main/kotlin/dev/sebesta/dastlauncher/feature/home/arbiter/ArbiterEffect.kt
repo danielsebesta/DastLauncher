@@ -9,14 +9,15 @@ internal sealed interface ArbiterEffect {
 
     data object RailCancel : ArbiterEffect
 
-    /** [pull] is how far the row has been pulled toward the thumb edge, never negative. */
-    data class SwipeMoved(val key: String, val pull: Float) : ArbiterEffect
+    /** [pull] is how far the row has been pulled toward the edge [towardThumb] names, never negative. */
+    data class SwipeMoved(val key: String, val pull: Float, val towardThumb: Boolean = true) : ArbiterEffect
 
     data class SwipeArmed(val key: String) : ArbiterEffect
 
     data class SwipeDisarmed(val key: String) : ArbiterEffect
 
-    data class SwipeCommitted(val key: String) : ArbiterEffect
+    /** An armed row swipe lifted; [towardThumb] picks which of the two row-swipe bindings runs. */
+    data class SwipeCommitted(val key: String, val towardThumb: Boolean = true) : ArbiterEffect
 
     data class SwipeCancelled(val key: String) : ArbiterEffect
 

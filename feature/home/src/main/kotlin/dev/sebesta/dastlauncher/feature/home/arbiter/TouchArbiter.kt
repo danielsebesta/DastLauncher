@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.arbiter
 
 import kotlin.math.abs
-import kotlin.math.max
 
 /**
  * Decides which part of home owns a touch (home and rail spec, section 2.5). It is a pure function of the
@@ -39,10 +38,7 @@ internal object TouchArbiter {
 
             is ArbiterState.RailOwned -> ArbiterTransition(state, listOf(ArbiterEffect.RailMove(input.x, input.y)))
 
-            // The pull is how far toward the thumb edge the finger is, after the slop, so the row does not
-            // jump when the swipe begins.
-            is ArbiterState.RowSwipe ->
-                swipe(state, max(0f, (input.x - state.downX) * config.thumbSide.edgeSign - config.slop), config)
+            is ArbiterState.RowSwipe -> swipe(state, state.pullAt(input.x, config), config)
 
             is ArbiterState.RowLongPress -> drag(state, input, config)
 
@@ -81,9 +77,16 @@ internal object TouchArbiter {
 
             !horizontal -> vertical(state, dy, config)
 
-            target is TouchTarget.Row && dx * config.thumbSide.edgeSign > 0f -> {
-                val started = ArbiterState.RowSwipe(state.pointer, target.key, state.downX, pull = 0f, armed = false)
-                swipe(started, max(0f, (input.x - state.downX) * config.thumbSide.edgeSign - config.slop), config)
+            target is TouchTarget.Row && rowSwipeClaimed(dx, config) -> {
+                val started = ArbiterState.RowSwipe(
+                    state.pointer,
+                    target.key,
+                    state.downX,
+                    pull = 0f,
+                    armed = false,
+                    towardThumb = dx * config.thumbSide.edgeSign > 0f,
+                )
+                swipe(started, started.pullAt(input.x, config), config)
             }
 
             else -> ArbiterTransition(ArbiterState.Unowned(state.pointer))
@@ -124,7 +127,7 @@ internal object TouchArbiter {
     private fun swipe(state: ArbiterState.RowSwipe, pull: Float, config: ArbiterConfig): ArbiterTransition {
         val armed = pull >= config.swipeArmDistance
         val effects = buildList {
-            if (pull != state.pull) add(ArbiterEffect.SwipeMoved(state.key, pull))
+            if (pull != state.pull) add(ArbiterEffect.SwipeMoved(state.key, pull, state.towardThumb))
             if (armed && !state.armed) add(ArbiterEffect.SwipeArmed(state.key))
             if (!armed && state.armed) add(ArbiterEffect.SwipeDisarmed(state.key))
         }
@@ -140,7 +143,7 @@ internal object TouchArbiter {
 
         is ArbiterState.RowSwipe -> {
             val effect = if (state.armed) {
-                ArbiterEffect.SwipeCommitted(state.key)
+                ArbiterEffect.SwipeCommitted(state.key, state.towardThumb)
             } else {
                 ArbiterEffect.SwipeCancelled(state.key)
             }

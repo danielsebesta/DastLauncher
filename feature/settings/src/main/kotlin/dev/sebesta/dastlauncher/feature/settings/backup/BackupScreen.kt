@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -39,31 +40,34 @@ internal fun BackupScreen(
 ) {
     // Back waits while a file is written or read: the system may end the page under an unfinished write (rule 58).
     BackHandler(enabled = state.isBusy) {}
-    Column(modifier = modifier.fillMaxSize()) {
-        LazyColumn(modifier = Modifier.weight(1f)) {
-            item(key = "note") { BackupFileNote() }
-            item(key = "export") {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.backup_export_title),
-                    onClick = { onEvent(BackupEvent.ExportRequested) },
-                    summary = stringResource(R.string.backup_export_summary),
-                    enabled = !state.isBusy,
-                )
+    // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
+    Surface(modifier = modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            LazyColumn(modifier = Modifier.weight(1f)) {
+                item(key = "note") { BackupFileNote() }
+                item(key = "export") {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.backup_export_title),
+                        onClick = { onEvent(BackupEvent.ExportRequested) },
+                        summary = stringResource(R.string.backup_export_summary),
+                        enabled = !state.isBusy,
+                    )
+                }
+                item(key = "import") {
+                    SettingsNavigationRow(
+                        title = stringResource(R.string.backup_import_title),
+                        onClick = { onEvent(BackupEvent.ImportRequested) },
+                        summary = stringResource(R.string.backup_import_summary),
+                        enabled = !state.isBusy,
+                    )
+                }
+                state.notice?.let { notice ->
+                    item(key = "notice") { BackupNoticeLine(notice = notice) }
+                }
             }
-            item(key = "import") {
-                SettingsNavigationRow(
-                    title = stringResource(R.string.backup_import_title),
-                    onClick = { onEvent(BackupEvent.ImportRequested) },
-                    summary = stringResource(R.string.backup_import_summary),
-                    enabled = !state.isBusy,
-                )
+            state.step.progressLabel()?.let { label ->
+                BackupProgressRow(label = stringResource(label))
             }
-            state.notice?.let { notice ->
-                item(key = "notice") { BackupNoticeLine(notice = notice) }
-            }
-        }
-        state.step.progressLabel()?.let { label ->
-            BackupProgressRow(label = stringResource(label))
         }
     }
     when (val step = state.step) {

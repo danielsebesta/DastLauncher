@@ -14,6 +14,7 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    api(project(":data:media"))
 
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 

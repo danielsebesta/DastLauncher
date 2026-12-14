@@ -1,10 +1,15 @@
 package dev.sebesta.dastlauncher.data.media
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.ResettableStore
+import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,6 +28,12 @@ internal interface MediaModule {
     @Binds
     fun mediaSessionGateway(gateway: MediaSessionManagerGateway): MediaSessionGateway
 
+    @Binds
+    fun musicAppRepository(repository: DataStoreMusicAppRepository): MusicAppRepository
+
+    @Binds
+    fun headphoneConnectionSource(source: AndroidHeadphoneConnectionSource): HeadphoneConnectionSource
+
     companion object {
         @Provides
         @Singleton
@@ -32,5 +43,10 @@ internal interface MediaModule {
         @Provides
         @Singleton
         fun mediaClock(): () -> Instant = Instant::now
+
+        @Provides
+        @IntoSet
+        fun musicAppsResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(MUSIC_APPS_STORE, context.musicAppsStore)
     }
 }

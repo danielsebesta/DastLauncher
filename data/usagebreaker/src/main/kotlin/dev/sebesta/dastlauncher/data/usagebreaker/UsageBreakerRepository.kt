@@ -17,4 +17,14 @@ interface UsageBreakerRepository {
 
     /** Flags or unflags [entry]. A Private Space entry is ignored: nothing about it is persisted. */
     suspend fun setFlagged(entry: AppEntry, flagged: Boolean)
+
+    /** Flags or unflags [entry] and returns the new state, for a one-tap toggle in a list. */
+    suspend fun toggleFlagged(entry: AppEntry): Boolean {
+        val nowFlagged = entry.id !in flaggedApps.value
+        setFlagged(entry, nowFlagged)
+        return nowFlagged
+    }
+
+    /** Synchronous read for list rows that render the current flag. */
+    fun isFlagged(id: AppEntryId): Boolean = id in flaggedApps.value
 }

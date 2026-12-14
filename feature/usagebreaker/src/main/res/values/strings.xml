@@ -7,5 +7,7 @@
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Pausing before %1$s</string>
   <string name="usagebreaker_open_anyway">Open anyway</string>
+  <string name="usagebreaker_open_anyway_waiting">Available in %1$d s</string>
+  <string name="usagebreaker_skip_pause">Skip the pause</string>
   <string name="usagebreaker_not_now">Not now</string>
 </resources>

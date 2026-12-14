@@ -25,8 +25,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
@@ -36,9 +42,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 
 /**
- * The full-screen pause before a flagged app opens: a breathing circle, the seconds left, and the two ways out.
- * "Open anyway" stays disabled until the countdown finishes; "Not now" always works. With reduced motion the
- * circle does not move, but the seconds and the progress bar still count the pause down.
+ * The full-screen pause before a flagged app opens: a breathing circle, the seconds left, and the ways out.
+ * "Open anyway" stays disabled until the countdown finishes, while "Skip the pause" opens the app at once (a
+ * full-screen gate is never inescapable) and "Not now" cancels the launch; all three are visible 48 dp buttons.
+ * The countdown is a polite live region and the progress bar carries its range, so TalkBack follows the pause
+ * without a gesture. With reduced motion the circle does not move, but the seconds and the progress bar still
+ * count the pause down.
  */
 @Composable
 fun UsageBreakerScreen(
@@ -70,11 +79,18 @@ fun UsageBreakerScreen(
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                val progressDescription = stringResource(R.string.usagebreaker_progress, state.appLabel)
+                val secondsDescription = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds)
                 LinearProgressIndicator(
                     progress = { state.progress },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = Spacing.Large),
+                        .padding(top = Spacing.Large)
+                        .semantics {
+                            contentDescription = progressDescription
+                            stateDescription = secondsDescription
+                            progressBarRangeInfo = ProgressBarRangeInfo(state.progress, 0f..1f)
+                        },
                 )
                 Text(
                     text = stringResource(R.string.usagebreaker_progress, state.appLabel),
@@ -110,15 +126,34 @@ private fun PauseHeading(state: UsageBreakerUiState) {
 
 @Composable
 private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent) -> Unit) {
+    val waitingDescription = stringResource(R.string.usagebreaker_open_anyway_waiting, state.remainingSeconds)
     Column {
         Button(
             onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
             enabled = state.canOpenAnyway,
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = Sizes.MinTouchTarget),
+                .heightIn(min = Sizes.MinTouchTarget)
+                .semantics {
+                    if (!state.canOpenAnyway) {
+                        stateDescription = waitingDescription
+                    }
+                },
         ) {
             Text(text = stringResource(R.string.usagebreaker_open_anyway))
+        }
+        // The skip: a full-screen gate is never inescapable, so "Skip the pause" opens the app at once while the
+        // countdown still runs; once it has finished, "Open anyway" takes over and the skip disappears.
+        if (!state.canOpenAnyway) {
+            TextButton(
+                onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = Sizes.MinTouchTarget)
+                    .padding(top = Spacing.Small),
+            ) {
+                Text(text = stringResource(R.string.usagebreaker_skip_pause))
+            }
         }
         TextButton(
             onClick = { onEvent(UsageBreakerEvent.NotNow) },
@@ -155,6 +190,7 @@ private fun BreathCircle(state: UsageBreakerUiState) {
                 text = stringResource(R.string.usagebreaker_seconds_remaining, state.remainingSeconds),
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
     }

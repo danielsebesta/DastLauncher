@@ -224,6 +224,8 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     FlagDef(SettingKey.MEDIA_CONTROLS, true),
     FlagDef(SettingKey.MEDIA_KEEP_PAUSED_PLAYER, true),
     FlagDef(SettingKey.MEDIA_SHOW_ARTWORK, true),
+    // Marked music apps (parity M3), suggested when headphones connect.
+    ListDef(SettingKey.MUSIC_APP_PACKAGES),
     FlagDef(SettingKey.WIDGET_PAGE, true),
     FlagDef(SettingKey.WIDGET_SHOW_ON_HOME, true),
     ChoiceDef(SettingKey.GESTURE_SWIPE_UP, SettingKey.OPEN_SEARCH, gestures),
@@ -239,6 +241,13 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
         setOf(SettingKey.WORK_APPS_OWN_SECTION),
     ),
     FlagDef(SettingKey.INCLUDE_USAGE_HISTORY, false),
+    // The usage breaker's pause length in whole seconds (parity T5); the values match
+    // UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH and PAUSE_LENGTH_RANGE_SECONDS in data/usagebreaker.
+    NumberDef(
+        SettingKey.USAGE_BREAKER_PAUSE_SECONDS,
+        USAGE_BREAKER_PAUSE_DEFAULT_SECONDS,
+        USAGE_BREAKER_PAUSE_MIN_SECONDS..USAGE_BREAKER_PAUSE_MAX_SECONDS,
+    ),
 ) + gesturePayloadDefinitions()
 
 private const val HOME_DIM_MAX: Int = 80
@@ -246,3 +255,6 @@ private const val HOME_BLOCK_OFFSET_MIN: Int = -32
 private const val HOME_BLOCK_OFFSET_MAX: Int = 600
 private const val TOUCH_STRIP_DEFAULT: Int = 48
 private const val TOUCH_STRIP_MAX: Int = 240
+private const val USAGE_BREAKER_PAUSE_DEFAULT_SECONDS: Int = 5
+private const val USAGE_BREAKER_PAUSE_MIN_SECONDS: Int = 1
+private const val USAGE_BREAKER_PAUSE_MAX_SECONDS: Int = 60

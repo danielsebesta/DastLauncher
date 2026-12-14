@@ -123,4 +123,6 @@ object SettingKey {
     const val WORK_APPS_PLACEMENT: String = "work_apps_placement"
     const val WORK_APPS_OWN_SECTION: String = "own_section"
     const val INCLUDE_USAGE_HISTORY: String = "include_usage_history"
+    const val MUSIC_APP_PACKAGES: String = "music_app_packages"
+    const val USAGE_BREAKER_PAUSE_SECONDS: String = "usage_breaker_pause_seconds"
 }

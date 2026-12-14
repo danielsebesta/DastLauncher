@@ -12,4 +12,11 @@
   <string name="media_card_stop">Stop</string>
   <string name="media_card_progress">Playback progress</string>
   <string name="media_card_progress_position">%1$s of %2$s</string>
+  <string name="music_suggestion_title_wired">Headphones connected</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth headphones connected</string>
+  <string name="music_suggestion_message">Start listening in %1$s?</string>
+  <string name="music_suggestion_open">Open %1$s</string>
+  <string name="music_suggestion_not_now">Not now</string>
+  <string name="music_suggestion_dismiss_icon">Dismiss suggestion</string>
+  <string name="music_suggestion_headphones_icon">Headphones</string>
 </resources>

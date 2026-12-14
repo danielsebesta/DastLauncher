@@ -3,6 +3,10 @@ package dev.sebesta.dastlauncher.feature.usagebreaker
 import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -126,6 +130,60 @@ class UsageBreakerScreenTest {
         compose.onNodeWithText(context.getString(R.string.usagebreaker_not_now)).performClick()
 
         assertEquals(listOf(UsageBreakerEvent.NotNow), events)
+    }
+
+    @Test
+    fun skipThePauseIsShownWhilePausingAndOpensTheAppAtOnce() {
+        show(canOpenAnyway = false)
+
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_skip_pause)).assertIsDisplayed().performClick()
+
+        assertEquals(listOf(UsageBreakerEvent.OpenAnyway), events)
+    }
+
+    @Test
+    fun skipThePauseIsHiddenOnceTheCountdownFinishes() {
+        show(canOpenAnyway = true)
+
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_skip_pause)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway)).assertIsEnabled()
+    }
+
+    @Test
+    fun disabledOpenAnywaySaysHowLongIsLeft() {
+        show(canOpenAnyway = false)
+
+        val openAnyway = compose.onNodeWithText(context.getString(R.string.usagebreaker_open_anyway))
+            .assertIsNotEnabled()
+            .fetchSemanticsNode()
+        val waiting = context.getString(R.string.usagebreaker_open_anyway_waiting, 3)
+        assertEquals(waiting, openAnyway.config[SemanticsProperties.StateDescription])
+    }
+
+    @Test
+    fun progressBarCarriesItsRangeAndRemainingSeconds() {
+        show(canOpenAnyway = false)
+
+        val withRange = SemanticsMatcher("has progress range") {
+            it.config.contains(SemanticsProperties.ProgressBarRangeInfo)
+        }
+        val progress = compose.onAllNodes(withRange).assertCountEquals(1).fetchSemanticsNodes().single()
+        val range = progress.config[SemanticsProperties.ProgressBarRangeInfo]
+        assertEquals(0.4, range.current.toDouble(), 0.001)
+        assertTrue(range.range.start == 0f && range.range.endInclusive == 1f)
+        assertEquals(
+            context.getString(R.string.usagebreaker_seconds_remaining, 3),
+            progress.config[SemanticsProperties.StateDescription],
+        )
+    }
+
+    @Test
+    fun remainingSecondsAreAPoliteLiveRegion() {
+        show(canOpenAnyway = false)
+
+        val seconds = compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3))
+            .fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, seconds.config[SemanticsProperties.LiveRegion])
     }
 
     private companion object {

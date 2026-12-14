@@ -45,7 +45,7 @@ class DataStoreUsageBreakerRepositoryTest {
 
     @Test
     fun flaggedEntryIsPersistedAndReadBack() = runBlocking {
-        val file = temporaryFolder.newFile("usage_breaker.preferences_pb")
+        val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
         val scope = scope()
         try {
             val store = PreferenceDataStoreFactory.create(scope = scope, produceFile = { file })
@@ -68,7 +68,7 @@ class DataStoreUsageBreakerRepositoryTest {
 
     @Test
     fun unflaggingRemovesTheEntry() = runBlocking {
-        val file = temporaryFolder.newFile("usage_breaker.preferences_pb")
+        val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
         val scope = scope()
         try {
             val repository = repository(scope, file)
@@ -89,7 +89,7 @@ class DataStoreUsageBreakerRepositoryTest {
 
     @Test
     fun privateEntryIsNeverStored() = runBlocking {
-        val file = temporaryFolder.newFile("usage_breaker.preferences_pb")
+        val file = File(temporaryFolder.root, "usage_breaker.preferences_pb")
         val scope = scope()
         try {
             val repository = repository(scope, file)

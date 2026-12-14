@@ -23,6 +23,10 @@ internal interface UsageBreakerModule {
     @Singleton
     fun usageBreakerRepository(repository: DataStoreUsageBreakerRepository): UsageBreakerRepository
 
+    @Binds
+    @Singleton
+    fun usageBreakerPauseSettings(repository: DataStoreUsageBreakerRepository): UsageBreakerPauseSettings
+
     companion object {
         @Provides
         @Singleton

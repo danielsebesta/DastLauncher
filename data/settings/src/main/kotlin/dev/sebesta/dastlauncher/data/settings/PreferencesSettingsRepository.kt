@@ -42,19 +42,28 @@ internal class PreferencesSettingsRepository @Inject constructor(
         if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
     }
 
-    override val appearance: Flow<AppearanceSettings> = combine(
-        values,
+    private val launcherAppearance: Flow<AppearanceSettings> = combine(
         launcherSettings.themeMode,
         launcherSettings.iconShape,
         launcherSettings.useSystemFont,
-        homeSettings.settings,
-    ) { preferences, theme, iconShapeKey, useSystemFont, stored ->
+        launcherSettings.materialSymbolsDefault,
+    ) { theme, iconShapeKey, useSystemFont, symbolsDefault ->
         AppearanceSettings(
             theme = theme,
-            accent = preferences.accent(),
-            homeDimPercent = stored.homeDimPercent,
             iconShape = AppIconShape.fromKey(iconShapeKey),
             useSystemFont = useSystemFont,
+            materialSymbolsDefault = symbolsDefault,
+        )
+    }
+
+    override val appearance: Flow<AppearanceSettings> = combine(
+        values,
+        launcherAppearance,
+        homeSettings.settings,
+    ) { preferences, launcher, stored ->
+        launcher.copy(
+            accent = preferences.accent(),
+            homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
         )
     }
@@ -130,6 +139,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
     override suspend fun setThemedIcons(on: Boolean) {
         dataStore.edit { it[StoredKeys.ThemedIcons] = on }
     }
+
+    override suspend fun setMaterialSymbolsDefault(on: Boolean) = launcherSettings.setMaterialSymbolsDefault(on)
 
     override suspend fun setThumbSide(side: ThumbSide) {
         dataStore.edit { it[StoredKeys.ThumbSide] = side.name.lowercase() }

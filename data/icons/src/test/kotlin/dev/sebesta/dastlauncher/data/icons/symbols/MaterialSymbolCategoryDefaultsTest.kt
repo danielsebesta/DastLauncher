@@ -7,6 +7,19 @@ import org.junit.Test
 
 class MaterialSymbolCategoryDefaultsTest {
     @Test
+    fun `category precedes standard intent family and package mapping`() {
+        assertEquals(
+            "sports_esports",
+            MaterialSymbolCategoryDefaults.symbolFor(
+                ApplicationInfo.CATEGORY_GAME,
+                "phone",
+                "com.google.android.dialer",
+            ),
+        )
+        assertEquals("phone", MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.example.unknown"))
+    }
+
+    @Test
     fun `well-known dialer packages suggest phone`() {
         assertEquals("phone", MaterialSymbolCategoryDefaults.symbolFor(null, "com.google.android.dialer"))
     }

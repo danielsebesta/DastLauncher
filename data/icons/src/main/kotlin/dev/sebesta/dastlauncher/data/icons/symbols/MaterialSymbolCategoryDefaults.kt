@@ -3,12 +3,19 @@ package dev.sebesta.dastlauncher.data.icons.symbols
 import android.content.pm.ApplicationInfo
 
 /**
- * Suggested default bundled symbols by Play category and well-known intent packages.
+ * Category→glyph table: Game→sports_esports, Audio→music_note, Video→movie, Image→photo_library,
+ * Social→chat, News→newspaper, Maps→map, Productivity→checklist. The intent classifier maps
+ * dial→phone, SMS→chat, web→public, camera→photo_camera, image content→photo_library,
+ * audio content→music_note and video content→movie. Category wins over intent, which wins over
+ * the known-package table below; every returned name is checked against the bundled catalog.
  * Returns null when there is no confident match (picker may still offer the full catalog).
  */
 object MaterialSymbolCategoryDefaults {
-    fun symbolFor(category: Int?, packageName: String): String? =
-        packageName.knownPackageSymbol() ?: category.categorySymbol()
+    fun symbolFor(category: Int?, intentSymbol: String?, packageName: String): String? =
+        category.categorySymbol() ?: intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
+            ?: packageName.knownPackageSymbol()
+
+    fun symbolFor(category: Int?, packageName: String): String? = symbolFor(category, null, packageName)
 
     private fun String.knownPackageSymbol(): String? = when (this) {
         "com.android.dialer",

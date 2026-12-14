@@ -6,7 +6,8 @@ import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
  * Chooses the icon for one launcher activity.
  *
  * [IconResolveRequest.packs] is highest priority first. A per-app drawable or picked image comes
- * first. Packs come next, and an ordinary pack beats the platform monochrome layer. "App icon"
+ * first. Packs come next, then the optional global bundled-symbol default, then the platform icon
+ * or its monochrome layer. "App icon"
  * skips packs and still uses that layer when the switch is on. A themed pack is skipped while the
  * switch is off. No monochrome glyph is invented, and pack background, mask and overlay layers
  * are not a source.
@@ -19,7 +20,31 @@ internal object IconResolver {
         chosenDrawable(request)
             ?: forcedPlatform(request)
             ?: SpecificIconLookup.find(request)
+            ?: globalSymbol(request)
             ?: platformIcon(request)
+
+    /** A curated catalog mapping after packs; unknown apps get a stable package-derived monogram. */
+    private fun globalSymbol(request: IconResolveRequest): ResolvedIcon? {
+        if (!request.materialSymbolsDefault || request.choice !is PerAppIconChoice.Automatic) return null
+        val symbol = dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCategoryDefaults.symbolFor(
+            request.applicationCategory,
+            request.intentSymbol,
+            request.packageName,
+        )
+        val glyph = symbol?.let { name ->
+            MaterialSymbolCatalog.codepointOf(name)?.let { codepoint ->
+                ResolvedIcon.BundledSymbol(
+                    name,
+                    codepoint,
+                    dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary,
+                )
+            }
+        }
+        return glyph ?: ResolvedIcon.BundledMonogram(
+            request.packageName.substringAfterLast('.').take(2).uppercase().ifBlank { "?" },
+            dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole.Primary,
+        )
+    }
 
     private fun chosenDrawable(request: IconResolveRequest): ResolvedIcon? {
         val choice = request.choice

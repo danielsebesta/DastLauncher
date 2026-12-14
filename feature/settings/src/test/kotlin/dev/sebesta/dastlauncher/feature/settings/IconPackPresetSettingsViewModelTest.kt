@@ -86,7 +86,7 @@ class IconPackPresetSettingsViewModelTest {
     }
 
     @Test
-    fun selectingMaterialSymbolsMapsToSystemWritesOnly() = runTest {
+    fun selectingMaterialSymbolsEnablesDistinctGlobalDefaultAndKeepsThemedSetting() = runTest {
         iconPackSettings.select("org.example.basic")
         settings.setThemedIcons(true)
         val viewModel = viewModel()
@@ -99,11 +99,16 @@ class IconPackPresetSettingsViewModelTest {
         }
 
         assertEquals(emptyList<String>(), iconPackSettings.selectedValue)
-        assertFalse(settings.appearance.value.themedIcons)
+        assertTrue(settings.appearance.value.themedIcons)
+        assertTrue(settings.appearance.value.materialSymbolsDefault)
         val state = viewModel.uiState.value
         assertEquals(
-            IconSourcePreset.System,
-            selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons),
+            IconSourcePreset.MaterialSymbols,
+            selectedIconSourcePreset(
+                state.selectedIconPacks,
+                state.appearance.themedIcons,
+                state.appearance.materialSymbolsDefault,
+            ),
         )
     }
 
@@ -122,6 +127,7 @@ class IconPackPresetSettingsViewModelTest {
         val state = viewModel.uiState.value
         assertEquals(listOf("org.example.basic"), state.selectedIconPacks)
         assertTrue(state.appearance.themedIcons)
+        assertFalse(state.appearance.materialSymbolsDefault)
         assertNull(selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons))
     }
 }

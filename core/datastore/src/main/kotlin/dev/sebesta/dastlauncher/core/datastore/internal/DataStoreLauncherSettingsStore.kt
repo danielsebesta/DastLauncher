@@ -38,6 +38,16 @@ internal class DataStoreLauncherSettingsStore(
         }
     }
 
+    override val materialSymbolsDefault: Flow<Boolean> = store.data.map { preferences ->
+        preferences[MATERIAL_SYMBOLS_DEFAULT] ?: false
+    }
+
+    override suspend fun setMaterialSymbolsDefault(enabled: Boolean) {
+        store.edit { preferences ->
+            if (enabled) preferences[MATERIAL_SYMBOLS_DEFAULT] = true else preferences.remove(MATERIAL_SYMBOLS_DEFAULT)
+        }
+    }
+
     override val respectDoNotDisturb: Flow<Boolean> = store.data.map { preferences ->
         preferences[RESPECT_DO_NOT_DISTURB] ?: DEFAULT_RESPECT_DO_NOT_DISTURB
     }
@@ -74,6 +84,7 @@ internal class DataStoreLauncherSettingsStore(
     private companion object {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val ICON_PACKS = stringPreferencesKey("icon_packs_ordered")
+        val MATERIAL_SYMBOLS_DEFAULT = booleanPreferencesKey("material_symbols_default")
         val RESPECT_DO_NOT_DISTURB = booleanPreferencesKey("respect_do_not_disturb")
         const val DEFAULT_RESPECT_DO_NOT_DISTURB = true
         val ICON_SHAPE = stringPreferencesKey("icon_shape")

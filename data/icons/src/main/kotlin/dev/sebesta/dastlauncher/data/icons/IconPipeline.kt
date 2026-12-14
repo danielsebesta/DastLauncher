@@ -29,12 +29,15 @@ private const val FALLBACK_DENSITY_DPI = 320
  * the platform's own icon. A pack drawable that cannot be loaded falls through to the next pack, then the platform.
  */
 @Singleton
+@Suppress("TooManyFunctions")
 internal class IconPipeline @Inject constructor(
     private val platform: IconPlatform,
     private val packSource: IconPackSource? = null,
     private val choiceSource: PerAppIconChoiceSource = AutomaticPerAppIconChoiceSource,
     private val glyphTypefaces: BundledGlyphTypefaces? = null,
 ) {
+    @Volatile
+    private var materialSymbolsDefault = false
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
@@ -86,7 +89,14 @@ internal class IconPipeline @Inject constructor(
     fun profileBadge(profileSerial: Long): Bitmap? = badges.getOrPut(profileSerial) { drawBadge(profileSerial) }
 
     fun forgetPackage(packageName: String) {
+        platform.forgetPackage(packageName)
         kinds.snapshot().keys.filter { it.isKeyOfPackage(packageName) }.forEach(kinds::remove)
+    }
+
+    fun setMaterialSymbolsDefault(enabled: Boolean) {
+        if (materialSymbolsDefault == enabled) return
+        materialSymbolsDefault = enabled
+        forgetAllKinds()
     }
 
     fun forgetProfile(profileSerial: Long) {
@@ -271,6 +281,15 @@ internal class IconPipeline @Inject constructor(
                 platformHasMonochrome = platformHasMonochrome,
                 packs = packs,
                 dayOfMonth = Calendar.getInstance().get(Calendar.DAY_OF_MONTH),
+                applicationCategory = if (materialSymbolsDefault) {
+                    platform.applicationCategory(id).takeIf {
+                        it >= 0
+                    }
+                } else {
+                    null
+                },
+                materialSymbolsDefault = materialSymbolsDefault,
+                intentSymbol = if (materialSymbolsDefault) platform.symbolForIntents(id) else null,
             ),
         )
     }

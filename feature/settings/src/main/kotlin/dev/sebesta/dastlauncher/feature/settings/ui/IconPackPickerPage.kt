@@ -51,7 +51,11 @@ internal fun IconPackPickerPage(
     onLoadPreview: (suspend (String) -> Drawable?)? = null,
 ) {
     val selectedPack = state.selectedIconPacks.firstOrNull()
-    val selectedPreset = selectedIconSourcePreset(state.selectedIconPacks, state.appearance.themedIcons)
+    val selectedPreset = selectedIconSourcePreset(
+        state.selectedIconPacks,
+        state.appearance.themedIcons,
+        state.appearance.materialSymbolsDefault,
+    )
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         item(key = "icon-pack-description") {
             SectionHeader(
@@ -61,10 +65,7 @@ internal fun IconPackPickerPage(
         }
         item(key = "icon-pack-options") {
             SegmentedCardGroup {
-                // Material Symbols has no global-default loader support yet (per-app choices only), so it is not
-                // offered as a global preset until that exists; offering it would write System defaults under a
-                // Symbols label and could never show as selected.
-                items(IconSourcePreset.catalog.filter { it != IconSourcePreset.MaterialSymbols }) { preset ->
+                items(IconSourcePreset.catalog) { preset ->
                     IconPackOptionRow(
                         label = stringResource(preset.labelRes),
                         summary = stringResource(preset.pickerSummaryRes()),

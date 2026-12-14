@@ -21,4 +21,6 @@ internal data class IconResolveRequest(
     val appCalendar: AppCalendarSeries? = null,
     val dayOfMonth: Int,
     val applicationCategory: Int? = null,
+    val materialSymbolsDefault: Boolean = false,
+    val intentSymbol: String? = null,
 )

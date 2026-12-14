@@ -51,6 +51,9 @@ interface SettingsRepository {
     /** True draws monochrome layers as themed glyphs where an app offers one; false (the default) is colour. */
     suspend fun setThemedIcons(on: Boolean)
 
+    /** Whether automatic entries use the bundled Material Symbols defaults after pack lookup. */
+    suspend fun setMaterialSymbolsDefault(on: Boolean) = Unit
+
     suspend fun setThumbSide(side: ThumbSide)
 
     suspend fun setShowFavouriteLabels(on: Boolean)

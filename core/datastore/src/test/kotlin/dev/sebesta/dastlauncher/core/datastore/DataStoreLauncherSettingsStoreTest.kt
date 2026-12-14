@@ -44,6 +44,15 @@ class DataStoreLauncherSettingsStoreTest {
     }
 
     @Test
+    fun `material symbols default is off for existing installs and persists when enabled`() = runBlocking {
+        assertEquals(false, store.materialSymbolsDefault.first())
+        store.setMaterialSymbolsDefault(true)
+        assertEquals(true, store.materialSymbolsDefault.first())
+        store.setMaterialSymbolsDefault(false)
+        assertEquals(false, store.materialSymbolsDefault.first())
+    }
+
+    @Test
     fun `respecting do not disturb is on by default`() = runBlocking {
         assertEquals(true, store.respectDoNotDisturb.first())
     }

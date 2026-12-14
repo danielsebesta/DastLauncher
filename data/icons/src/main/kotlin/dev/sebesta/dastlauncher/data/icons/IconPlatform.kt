@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.content.pm.ApplicationInfo
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -20,6 +21,14 @@ internal interface IconPlatform {
 
     /** The icon the app ships for [id], without a profile badge, or null when the activity or profile is not there. */
     fun loadIcon(id: AppEntryId): Drawable?
+
+    /** Category of the personal-profile package, or -1 when unavailable. */
+    fun applicationCategory(id: AppEntryId): Int = ApplicationInfo.CATEGORY_UNDEFINED
+
+    /** First confident standard-intent family recognized for this package, if any. */
+    fun symbolForIntents(id: AppEntryId): String? = null
+
+    fun forgetPackage(packageName: String) = Unit
 
     /**
      * A transparent square of [sizePx] with the system's badge for the profile drawn on it, and the badge's place in

@@ -18,8 +18,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
 
         composeRule.onNodeWithText("System icons").assertIsDisplayed()
         composeRule.onNodeWithText("Material You").assertIsDisplayed()
-        // No Material Symbols row yet: there is no global symbols-default loader support to apply it with.
-        assertEquals(0, composeRule.onAllNodesWithText("Material Symbols").fetchSemanticsNodes().size)
+        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
         composeRule.onNodeWithText("Basic icons").assertIsDisplayed()
         composeRule.onNodeWithText("Themed icons").assertIsDisplayed()
 
@@ -35,6 +34,7 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         val labels = listOf(
             "System icons",
             "Material You",
+            "Material Symbols",
             "Basic icons",
             "Themed icons",
         )
@@ -75,6 +75,21 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         assertEquals(
             IconSourcePreset.MaterialYou,
             selectedIconSourcePreset(emptyList(), themedIcons = true),
+        )
+    }
+
+    @Test
+    fun materialSymbolsPresetIsShownWhenGlobalDefaultIsActive() {
+        show(
+            SettingsPreviewData.iconPacks.copy(
+                appearance = AppearanceSettings(materialSymbolsDefault = true),
+                selectedIconPacks = emptyList(),
+            ),
+        )
+        composeRule.onNodeWithText("Material Symbols").assertIsDisplayed()
+        assertEquals(
+            IconSourcePreset.MaterialSymbols,
+            selectedIconSourcePreset(emptyList(), themedIcons = false, materialSymbolsDefault = true),
         )
     }
 }

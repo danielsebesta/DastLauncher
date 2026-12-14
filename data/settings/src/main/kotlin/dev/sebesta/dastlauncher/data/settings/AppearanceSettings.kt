@@ -30,6 +30,7 @@ data class AppearanceSettings(
     val iconShape: AppIconShape = AppIconShape.System,
     val useSystemFont: Boolean = false,
     val themedIcons: Boolean = false,
+    val materialSymbolsDefault: Boolean = false,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack

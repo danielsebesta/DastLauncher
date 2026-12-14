@@ -129,7 +129,10 @@ class SettingsViewModel @Inject internal constructor(
 
             is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
 
-            is SettingsEvent.IconPackSelected -> viewModelScope.launch { iconPackSettings.select(event.packageName) }
+            is SettingsEvent.IconPackSelected -> viewModelScope.launch {
+                iconPackSettings.select(event.packageName)
+                settings.setMaterialSymbolsDefault(false)
+            }
 
             is SettingsEvent.WebEngineSelected -> viewModelScope.launch { webEngines.select(event.id) }
 
@@ -204,22 +207,24 @@ class SettingsViewModel @Inject internal constructor(
         viewModelScope.launch { settings.change() }
     }
 
-    /**
-     * Preset writes go through the existing pack-order and themed-icons setters (no combined store API).
-     * Material Symbols has no global-default loader path yet, so it maps to the System writes only.
-     */
+    /** Symbols are an independent source; its glyphs are monochrome and leave the themed switch unchanged. */
     private suspend fun applyIconSourcePreset(preset: IconSourcePreset) {
         when (preset) {
-            IconSourcePreset.System,
-            IconSourcePreset.MaterialSymbols,
-            -> {
+            IconSourcePreset.System -> {
                 iconPackSettings.select(null)
+                settings.setMaterialSymbolsDefault(false)
                 settings.setThemedIcons(false)
             }
 
             IconSourcePreset.MaterialYou -> {
                 iconPackSettings.select(null)
+                settings.setMaterialSymbolsDefault(false)
                 settings.setThemedIcons(true)
+            }
+
+            IconSourcePreset.MaterialSymbols -> {
+                iconPackSettings.select(null)
+                settings.setMaterialSymbolsDefault(true)
             }
         }
     }

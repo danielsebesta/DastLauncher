@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.datastore
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * The launcher's settings, for the settings screens and the parts of the app that follow a setting. New values arrive
@@ -19,6 +20,11 @@ interface LauncherSettingsStore {
      * is otherwise kept as given.
      */
     suspend fun setIconPacks(ordered: List<String>)
+
+    /** Whether automatic app icons use the bundled Material Symbols defaults after pack lookup. */
+    val materialSymbolsDefault: Flow<Boolean> get() = flowOf(false)
+
+    suspend fun setMaterialSymbolsDefault(enabled: Boolean) = Unit
 
     /**
      * Whether home hides notifications the system suppressed under the current interruption filter

@@ -53,7 +53,12 @@ internal class PlatformAppIconLoader @Inject constructor(
         scope.launch { settingsStore.iconPacks.collect { packs -> packSource.setActivePacks(packs) } }
         // The themed switch likewise: shown icons follow it, and the style is part of their cache keys, so a
         // switch needs no forgetting - the other style is simply another entry.
-        scope.launch { settingsRepository.appearance.collect { appearance -> themed.value = appearance.themedIcons } }
+        scope.launch {
+            settingsRepository.appearance.collect { appearance ->
+                themed.value = appearance.themedIcons
+                pipeline.setMaterialSymbolsDefault(appearance.materialSymbolsDefault)
+            }
+        }
         scope.launch {
             packSource.revision.collect { finished ->
                 if (finished == 0) return@collect

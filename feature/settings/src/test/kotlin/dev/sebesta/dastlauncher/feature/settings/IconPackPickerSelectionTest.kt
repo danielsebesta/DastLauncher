@@ -29,17 +29,10 @@ class IconPackPickerSelectionTest {
     }
 
     @Test
-    fun materialSymbolsHasNoDistinctStoredMappingYet() {
-        // Selecting Material Symbols writes System defaults; derivation therefore never returns MaterialSymbols.
+    fun materialSymbolsHasDistinctSelection() {
         assertEquals(
-            IconSourcePreset.System,
-            selectedIconSourcePreset(selectedPackages = emptyList(), themedIcons = false),
-        )
-        assertNull(
-            IconSourcePreset.entries.firstOrNull {
-                it == selectedIconSourcePreset(emptyList(), false) &&
-                    it == IconSourcePreset.MaterialSymbols
-            },
+            IconSourcePreset.MaterialSymbols,
+            selectedIconSourcePreset(emptyList(), themedIcons = false, materialSymbolsDefault = true),
         )
     }
 }

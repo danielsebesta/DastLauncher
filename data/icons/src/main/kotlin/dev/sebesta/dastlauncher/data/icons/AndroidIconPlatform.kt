@@ -2,15 +2,21 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.os.UserHandle
 import android.os.UserManager
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.drawable.toDrawable
+import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolIntentClassifier
+import dev.sebesta.dastlauncher.data.icons.symbols.SymbolIntentResolver
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -21,6 +27,15 @@ internal class AndroidIconPlatform @Inject constructor(
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
     private val activityManager = context.getSystemService(ActivityManager::class.java)
+    private val intentClassifier = MaterialSymbolIntentClassifier(
+        SymbolIntentResolver { packageName, query ->
+            val intent = Intent(query.action).setPackage(packageName)
+            if (query.data != null) intent.data = query.data.toUri()
+            if (query.mimeType != null) intent.type = query.mimeType
+            runCatching { context.packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY) }
+                .getOrNull()?.isNotEmpty() == true
+        },
+    )
 
     override val defaultSizePx: Int get() = activityManager.launcherLargeIconSize
     override val densityDpi: Int get() = activityManager.launcherLargeIconDensity
@@ -35,6 +50,18 @@ internal class AndroidIconPlatform @Inject constructor(
             return null
         }
         return activities.firstOrNull { it.componentName.className == id.activityName }?.getIcon(densityDpi)
+    }
+
+    override fun applicationCategory(id: AppEntryId): Int = runCatching {
+        context.packageManager.getApplicationInfo(id.packageName, 0).category
+    }.getOrDefault(ApplicationInfo.CATEGORY_UNDEFINED)
+
+    @Synchronized
+    override fun symbolForIntents(id: AppEntryId): String? = intentClassifier.symbolFor(id.packageName)
+
+    @Synchronized
+    override fun forgetPackage(packageName: String) {
+        intentClassifier.forget(packageName)
     }
 
     override fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable? {

@@ -25,6 +25,8 @@ internal object IconThemeConfiguration {
             is AccentSource.Custom -> accent.argb
             is AccentSource.Preset -> accent.name.hashCode()
         }
-        return APPEARANCE_HASH_SEED * accentPart + appearance.themedIcons.hashCode()
+        val iconSourcePart =
+            APPEARANCE_HASH_SEED * appearance.themedIcons.hashCode() + appearance.materialSymbolsDefault.hashCode()
+        return APPEARANCE_HASH_SEED * APPEARANCE_HASH_SEED * accentPart + iconSourcePart
     }
 }

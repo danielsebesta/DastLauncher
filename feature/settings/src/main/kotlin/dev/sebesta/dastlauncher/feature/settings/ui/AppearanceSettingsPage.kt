@@ -158,7 +158,11 @@ private fun AppearanceTextIconsGroup(
         }
         item {
             val selected = selectedIconPacks.firstOrNull()
-            val preset = selectedIconSourcePreset(selectedIconPacks, appearance.themedIcons)
+            val preset = selectedIconSourcePreset(
+                selectedIconPacks,
+                appearance.themedIcons,
+                appearance.materialSymbolsDefault,
+            )
             val value = installedIconPacks.firstOrNull { it.packageName == selected }?.label
                 ?: selected
                 ?: preset?.let { stringResource(it.labelRes) }

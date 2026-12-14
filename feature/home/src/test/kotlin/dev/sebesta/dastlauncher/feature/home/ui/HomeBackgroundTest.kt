@@ -3,12 +3,14 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.graphics.drawable.ColorDrawable
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -52,9 +54,19 @@ class HomeBackgroundTest {
             preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent, showRail = showRail),
         )
 
+    /** Waits for home's first drawn frame, asking the window for a redraw while the copy is still uniform. */
+    private fun awaitHomeFirstFrame(redraw: () -> Unit) =
+        awaitFirstFrame(
+            waitForIdle = compose::waitForIdle,
+            capture = { compose.onRoot().captureToImage().asAndroidBitmap() },
+            redraw = redraw,
+        )
+
+    private fun invalidateWindow() = compose.runOnUiThread { compose.activity.window.decorView.invalidate() }
+
     private fun assertWallpaperShowsAlongTheEmptyEdge(thumbSide: ThumbSide) {
         compose.setContent { DastLauncherTheme { HomeScreen(readyState(thumbSide), onEvent = {}) } }
-        compose.waitForIdle()
+        awaitHomeFirstFrame(::invalidateWindow)
 
         val pixels = compose.onRoot().captureToImage().toPixelMap()
         val x = if (thumbSide ==
@@ -96,6 +108,15 @@ class HomeBackgroundTest {
      * rail composed.
      */
     private fun captureTheDimEdge(): Color {
+        // One redraw at most, and only while no frame has been copied yet: polling alone never draws a frame
+        // that was not requested, but each further redraw would stack another dim (see the KDoc below).
+        var redrawRequested = false
+        awaitHomeFirstFrame {
+            if (!redrawRequested) {
+                redrawRequested = true
+                invalidateWindow()
+            }
+        }
         var lastEdge = Color.Transparent
         for (attempt in 1..DIM_CAPTURE_ATTEMPTS) {
             compose.waitForIdle()
@@ -132,7 +153,7 @@ class HomeBackgroundTest {
     @Test
     fun `an unavailable home is transparent too`() {
         compose.setContent { DastLauncherTheme { HomeScreen(HomeUiState.Unavailable, onEvent = {}) } }
-        compose.waitForIdle()
+        awaitHomeFirstFrame(::invalidateWindow)
 
         val pixels = compose.onRoot().captureToImage().toPixelMap()
 

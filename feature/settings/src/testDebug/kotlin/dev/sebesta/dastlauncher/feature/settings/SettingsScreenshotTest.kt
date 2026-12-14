@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData

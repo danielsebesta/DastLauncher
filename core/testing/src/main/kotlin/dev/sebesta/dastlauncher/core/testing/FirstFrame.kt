@@ -1,10 +1,9 @@
-package dev.sebesta.dastlauncher.feature.settings
+package dev.sebesta.dastlauncher.core.testing
 
 import android.graphics.Bitmap
 
 private const val FIRST_FRAME_MAX_ATTEMPTS = 100
 private const val FIRST_FRAME_RETRY_DELAY_MS = 100L
-private const val SAMPLE_STEP_PX = 16
 
 /**
  * Waits until the window has drawn a first frame of the scene [capture] copies, calling [redraw] while it has not.
@@ -15,10 +14,15 @@ private const val SAMPLE_STEP_PX = 16
  * 2 s, and waiting alone never draws a frame that was not requested, so the golden comparison fails against a blank
  * picture. Invalidating the root view requests the missed draw; one retry was enough in every observed case.
  *
- * The function asserts nothing: a scene that never draws still reaches the Roborazzi comparison, which stays the
- * only verdict, with the same file and zero tolerance.
+ * [redraw] belongs to the caller because only the test that owns the window knows how to ask it for a frame (for a
+ * Compose test, invalidating its root view on the UI thread). A caller whose scene stacks translucent layers on
+ * redraw (the home dim under Robolectric, whose emulated surface is not cleared between draws) requests at most
+ * one frame that way and then only polls, so the layers cannot pile up.
+ *
+ * The function asserts nothing: a scene that never draws still reaches the assertion or Roborazzi comparison that
+ * follows, which stays the only verdict, with the same file and zero tolerance.
  */
-internal fun awaitFirstFrame(waitForIdle: () -> Unit, capture: () -> Bitmap, redraw: () -> Unit) {
+fun awaitFirstFrame(waitForIdle: () -> Unit, capture: () -> Bitmap, redraw: () -> Unit) {
     repeat(FIRST_FRAME_MAX_ATTEMPTS) {
         waitForIdle()
         if (!capture().isUniform()) return
@@ -28,12 +32,4 @@ internal fun awaitFirstFrame(waitForIdle: () -> Unit, capture: () -> Bitmap, red
 }
 
 /** True when every sampled pixel is the colour of the first one: a window background with nothing drawn on it. */
-private fun Bitmap.isUniform(): Boolean {
-    val first = getPixel(0, 0)
-    for (y in 0 until height step SAMPLE_STEP_PX) {
-        for (x in 0 until width step SAMPLE_STEP_PX) {
-            if (getPixel(x, y) != first) return false
-        }
-    }
-    return true
-}
+private fun Bitmap.isUniform(): Boolean = captureSamples(this).distinct().size <= 1

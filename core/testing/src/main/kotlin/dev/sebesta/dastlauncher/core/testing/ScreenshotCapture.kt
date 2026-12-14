@@ -62,7 +62,7 @@ fun SemanticsNodeInteraction.captureRoboImageWhenSettled(
  * Stride sampling is enough for both blank checks: a stale surface is uniform, so any sample shows it,
  * and stability compares the same fixed positions from probe to probe.
  */
-private fun captureSamples(bitmap: Bitmap): List<Int> {
+internal fun captureSamples(bitmap: Bitmap): List<Int> {
     val samples = mutableListOf<Int>()
     var y = 0
     while (y < bitmap.height) {

@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: early development, not ready for daily use.** The app has a one-column home with favourites (persisted), an alphabet rail, connected search (apps, contacts, shortcuts, calculator, unit converter), onboarding with a favourites picker, a glance clock/date header and notification indicators on app rows. Settings screens, widget hosting and the wired media card are still missing. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: early development, not ready for daily use.** The app has a one-column home with favourites (persisted), an alphabet rail, connected search (apps, contacts, shortcuts, calculator, unit converter), onboarding with a favourites picker, a glance clock/date header and notification indicators on app rows. Settings (grouped screens, backup to a local file), widget hosting with a list-style picker, the wired media card, the expressive app sheet with notifications and a change-icon picker, and home/glance menus are in. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -19,21 +19,21 @@ How far we are from a real product, counting only work merged into `main`:
 
 | Goal | Progress |
 |---|---|
-| **Daily-usable launcher** (M0–M3) | `████████░░` 77 % |
+| **Daily-usable launcher** (M0–M3) | `████████░░` 81 % |
 | **Release 1.0** (M0–M9) | `██████░░░░` 57 % |
-| **Niagara parity (1.0)** | `█████░░░░░` 49 % |
+| **Niagara parity (1.0)** | `███████░░░` 69 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
 | M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit: written up in [the M2 audit](docs/research/m2-material3-audit.md), its fixes are open |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `██████░░░░` 64 % | complete app actions and the row popup, favourite reordering, settings activity, recorded performance budgets (the macrobenchmarks and Baseline Profile are merged, #50) |
-| M4 Search | Search engine and providers, calculator, unit converter | `████████░░` 81 % | own-settings result, web-engine picker, persistent usage store; search options menu, hardware-keyboard entry |
-| M5 Live content | Notifications, media controls, glance header | `██████░░░░` 63 % | notification cards in the row popup, wired media session and card, next calendar event and weather in the glance header |
-| M6 Widgets | Widget hosting, placement, stacks | `███░░░░░░░` 25 % | widget host, picker and placement UI, widget in the app popup |
-| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `███░░░░░░░` 33 % | settings and customisation screens (theme editor, fonts, gesture bindings, backup file pickers) |
-| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `█░░░░░░░░░` 13 % | finish Private Space, predictive back, accessibility pass, performance pass against the budgets |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `████████░░` 80 % | folder creation from the app list (parity P11); performance pass against the budgets (the macrobenchmarks and Baseline Profile are merged, #50) |
+| M4 Search | Search engine and providers, calculator, unit converter | `████████░░` 85 % | own-settings result, persistent usage store; search options menu, hardware-keyboard entry |
+| M5 Live content | Notifications, media controls, glance header | `████████░░` 75 % | weather in the glance header (post-1.0 data contract) |
+| M6 Widgets | Widget hosting, placement, stacks | `██████░░░░` 60 % | stacks and widget-in-popup are post-1.0 (#158); the 1.0 scope (one widget, resize, remove/reconfigure) is in |
+| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `█████░░░░░` 50 % | theme editor, fonts and gesture-binding screens; backup file pickers are in (#165) |
+| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `████░░░░░░` 38 % | accessibility pass, performance pass against the budgets; predictive back is in (#168/#174) |
 | M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
 
 **Post-1.0** (deferred in [the plan](docs/PLAN.md#3-scope-of-10), so excluded from the percentages above): the device-settings, calendar and files search providers; the widget page; the settings search box with synonyms; and every layout beyond one column — the expanded-width supporting pane, list-detail settings and hinge avoidance.

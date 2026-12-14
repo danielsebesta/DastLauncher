@@ -48,6 +48,7 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -119,6 +120,7 @@ class RowPopupViewModelTest {
             assertEquals(400, popup.ui.anchor.top)
             assertEquals(listOf("navigate"), popup.ui.content.shortcuts.map { it.id })
             assertEquals(maps.label, popup.ui.content.shownName)
+            assertFalse(popup.ui.content.capabilities.changeIcon)
         }
     }
 

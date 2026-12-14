@@ -75,6 +75,15 @@
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
   <string name="apppopup_tile_favourite">Oblíbené</string>
+  <string name="apppopup_tile_icon">Ikona</string>
+  <string name="apppopup_icon_system">Výchozí systémová</string>
+  <string name="apppopup_icon_system_summary">Podle balíčků ikon a systémové ikony</string>
+  <string name="apppopup_heading_icon_packs">Balíčky ikon</string>
+  <string name="apppopup_icon_themed">Tematický balíček</string>
+  <string name="apppopup_heading_symbols">Symboly</string>
+  <string name="apppopup_heading_monogram">Monogram</string>
+  <string name="apppopup_monogram_hint">Jedno nebo dvě písmena</string>
+  <string name="apppopup_monogram_apply">Použít monogram</string>
   <string name="apppopup_notification_access">Zapněte přístup k oznámením, ať se tu oznámení ukazují</string>
   <string name="apppopup_notification_access_allow">Povolit</string>
   <string name="apppopup_notification_access_not_now">Teď ne</string>

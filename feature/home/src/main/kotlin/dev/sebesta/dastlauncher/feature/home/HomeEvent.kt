@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 
@@ -91,6 +92,12 @@ sealed interface HomeEvent {
 
     /** The app sheet's rename action: blank [label] returns the app to its system name. */
     data class Rename(val app: AppEntry, val label: String) : HomeEvent
+
+    /**
+     * The app sheet's icon picker. [PerAppIconChoice.Automatic] clears the stored choice so the
+     * resolver follows icon packs and the platform icon again.
+     */
+    data class ChangeAppIcon(val app: AppEntry, val choice: PerAppIconChoice) : HomeEvent
 
     /** A moved favourite row, counted over the whole favourites block: the two positions the user moved between. */
     data class Reorder(val fromIndex: Int, val toIndex: Int) : HomeEvent

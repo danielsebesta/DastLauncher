@@ -29,6 +29,7 @@ import javax.inject.Singleton
  * next refresh. [revision] counts finished refreshes, so the icon loader can forget finished icons then.
  */
 @Singleton
+@Suppress("TooManyFunctions")
 internal class IconPackSource @Inject constructor(
     private val platform: IconPackPlatform,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
@@ -55,11 +56,19 @@ internal class IconPackSource @Inject constructor(
 
     override suspend fun refreshCatalog() = withContext(dispatcher) { doRefresh() }
 
+    override suspend fun previewDrawableName(packageName: String): String? = withContext(dispatcher) {
+        representativeDrawable(packageName)
+    }
+
     override suspend fun previewIcon(packageName: String): Drawable? = withContext(dispatcher) {
-        val pack = discovered.value.firstOrNull { it.packageName == packageName } ?: return@withContext null
-        val drawableName = pack.items.firstOrNull { it.drawable in pack.drawableNames }?.drawable
-            ?: return@withContext null
+        val drawableName = representativeDrawable(packageName) ?: return@withContext null
         drawable(packageName, drawableName, Resources.getSystem().displayMetrics.densityDpi)
+    }
+
+    /** The first mapped drawable that actually exists in the pack, which is what the preview draws. */
+    private fun representativeDrawable(packageName: String): String? {
+        val pack = discovered.value.firstOrNull { it.packageName == packageName } ?: return null
+        return pack.items.firstOrNull { it.drawable in pack.drawableNames }?.drawable
     }
 
     /** Counts every finished refresh; the first value is the state before any refresh ran. */

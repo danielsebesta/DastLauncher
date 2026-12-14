@@ -7,20 +7,25 @@ import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSummary
+import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
+import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
+import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 
 /**
- * The sheet's content for one entry. Home keeps no pinned shortcuts or icon picker yet, so the sheet does not offer
- * them; it offers the folder picker for everything but a Private Space app (app-popup rule 33). The sheet leaves out
- * rename, hide and uninstall for the launcher's own entry by [packageName].
+ * The sheet's content for one entry. Home does not pin shortcuts. It offers the icon picker for personal and work
+ * entries, including system apps, and not for the launcher's own entry or a Private Space entry (customisation
+ * rules 22–25). It offers the folder picker for everything but a Private Space app (app-popup rule 33). The sheet
+ * leaves out rename, hide and uninstall for the launcher's own entry by [packageName].
  */
 internal fun AppEntry.toSheetContent(
     isFavourite: Boolean,
     isHomeApp: Boolean,
     shortcuts: List<AppShortcut>,
     folders: List<FolderSummary> = emptyList(),
+    iconPicker: IconPickerModel = IconPickerModel(),
 ) = AppSheetContent(
     entryId = "${id.profileSerial}/${id.packageName}/${id.activityName}",
     shownName = label,
@@ -34,6 +39,7 @@ internal fun AppEntry.toSheetContent(
     isFavourite = isFavourite,
     isSystemApp = isSystemApp,
     isHome = isHomeApp,
+    hasCustomIcon = iconPicker.selection !is IconSelection.System,
     visibility = hiddenLevel.toVisibility(),
     shortcuts = shortcuts.map { it.toPopupShortcut() },
     folders = folders,
@@ -41,8 +47,9 @@ internal fun AppEntry.toSheetContent(
     capabilities = SheetCapabilities(
         folders = profileKind != ProfileKind.Private,
         pinShortcuts = false,
-        changeIcon = false,
+        changeIcon = allowsIconChange(),
     ),
+    iconPicker = iconPicker,
 )
 
 private fun AppShortcut.toPopupShortcut() = PopupShortcut(
@@ -67,8 +74,8 @@ private fun Visibility.toHiddenLevel(): HiddenLevel = when (this) {
 }
 
 /**
- * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (pinning,
- * widgets, icons), because [toSheetContent] leaves those out.
+ * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (pinning
+ * and widgets). An icon choice for the launcher's own entry or a private entry is ignored.
  */
 internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) {
     AppPopupEvent.Close -> HomeEvent.AppOptionsDismissed
@@ -109,5 +116,15 @@ private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this
 
     is AppPopupEvent.Hide -> HomeEvent.Hide(app, visibility.toHiddenLevel())
 
+    is AppPopupEvent.ChooseIcon -> app.iconChange(choice)
+
+    AppPopupEvent.ResetIcon -> app.iconChange(IconChoice.System)
+
     else -> null
+}
+
+private fun AppEntry.iconChange(choice: IconChoice): HomeEvent? {
+    if (!allowsIconChange()) return null
+    val stored = choice.toStoredChoice() ?: return null
+    return HomeEvent.ChangeAppIcon(this, stored)
 }

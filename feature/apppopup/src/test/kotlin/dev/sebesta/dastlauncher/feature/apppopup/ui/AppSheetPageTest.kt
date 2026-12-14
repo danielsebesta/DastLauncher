@@ -237,6 +237,19 @@ class AppSheetPageTest {
         assertEquals(listOf(AppOverlay.CreateShortcut), overlays)
     }
 
+    @Test
+    fun changeIconOpensThePicker() {
+        show(app())
+        compose.onNodeWithText(context.getString(R.string.apppopup_change_icon)).performClick()
+        assertEquals(listOf(AppOverlay.ChangeIcon), overlays)
+    }
+
+    @Test
+    fun aPrivateEntryOmitsChangeIcon() {
+        show(app(profile = ProfileKind.Private))
+        compose.onNodeWithText(context.getString(R.string.apppopup_change_icon)).assertDoesNotExist()
+    }
+
     private fun show(
         content: AppSheetContent,
     ) {

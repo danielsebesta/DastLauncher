@@ -75,6 +75,15 @@
   <string name="apppopup_send_reply">Send reply</string>
   <string name="apppopup_reply_failed">Couldn\'t send reply</string>
   <string name="apppopup_tile_favourite">Favourite</string>
+  <string name="apppopup_tile_icon">Icon</string>
+  <string name="apppopup_icon_system">System default</string>
+  <string name="apppopup_icon_system_summary">Follow icon packs and the platform icon</string>
+  <string name="apppopup_heading_icon_packs">Icon packs</string>
+  <string name="apppopup_icon_themed">Themed pack</string>
+  <string name="apppopup_heading_symbols">Symbols</string>
+  <string name="apppopup_heading_monogram">Monogram</string>
+  <string name="apppopup_monogram_hint">One or two letters</string>
+  <string name="apppopup_monogram_apply">Use monogram</string>
   <string name="apppopup_notification_access">Turn on notification access to see notifications here</string>
   <string name="apppopup_notification_access_allow">Allow</string>
   <string name="apppopup_notification_access_not_now">Not now</string>

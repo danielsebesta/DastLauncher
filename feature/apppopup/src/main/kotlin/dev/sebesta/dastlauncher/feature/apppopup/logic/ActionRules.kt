@@ -22,6 +22,8 @@ internal fun AppSheetContent.actions(ownPackageName: String): List<SheetAction> 
         // stay reachable from the app list.
         if (!isOwn) {
             add(SheetAction.Edit)
+            // Own and private entries never reach this: private returned above, and the own entry is not renamed.
+            if (capabilities.changeIcon) add(SheetAction.ChangeIcon)
             add(SheetAction.Hide)
         }
         if (publishesWidgets && !workPaused) add(SheetAction.AddWidget)

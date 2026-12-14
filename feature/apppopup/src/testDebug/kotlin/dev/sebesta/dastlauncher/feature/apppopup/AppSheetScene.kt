@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.apppopup
 import androidx.compose.runtime.Composable
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
+import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.CreateShortcutPage
@@ -11,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.EditRequest
 import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderMemberBlock
 import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.HidePage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.IconPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.NewFolderPage
 
 /**
@@ -112,6 +115,20 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
             onCancel = {},
         )
     }),
+    IconPicker({
+        IconPickerPage(
+            model = IconPickerModel(
+                selection = IconSelection.Symbol("home"),
+                packs = listOf(
+                    IconPickerModel.Pack("example.pack", "Sample icons", themed = false, drawableName = "inbox"),
+                    IconPickerModel.Pack("example.themed", "Themed icons", themed = true, drawableName = "glyph"),
+                ),
+                monogram = "M",
+            ),
+            onChoose = {},
+            onCancel = {},
+        )
+    }),
     CreateShortcut({
         CreateShortcutPage(
             creations = listOf(
@@ -146,6 +163,7 @@ private fun appContent(
     ),
     creations = listOf(ShortcutCreation(id = "place", label = "Place")),
     folders = listOf(FolderSummary(id = "travel", name = "Travel", containsTarget = false)),
+    capabilities = SheetCapabilities(changeIcon = false),
 )
 
 private fun folderMembers() = listOf(

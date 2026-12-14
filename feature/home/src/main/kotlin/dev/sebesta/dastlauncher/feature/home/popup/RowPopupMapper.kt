@@ -40,6 +40,7 @@ private fun AppEntry.toSheetContent(shortcuts: List<AppShortcut>, isHomeApp: Boo
     isNew = isNew,
     isSystemApp = isSystemApp,
     isHome = isHomeApp,
+    // App-popup rule 23 puts the icon picker on the app sheet. The row popup does not offer it.
     capabilities = SheetCapabilities(folders = false, pinShortcuts = false, changeIcon = false),
     shortcuts = shortcuts.filter { it.isManifest || it.isDynamic }.map(AppShortcut::toPopupShortcut),
 )

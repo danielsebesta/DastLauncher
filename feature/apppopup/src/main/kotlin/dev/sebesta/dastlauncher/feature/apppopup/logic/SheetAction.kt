@@ -6,6 +6,7 @@ internal enum class SheetAction {
     RemoveFavourite,
     Folder,
     Edit,
+    ChangeIcon,
     Hide,
     AddWidget,
     AppInfo,

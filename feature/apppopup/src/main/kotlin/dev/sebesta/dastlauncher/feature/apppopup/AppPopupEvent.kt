@@ -27,6 +27,9 @@ sealed interface AppPopupEvent {
 
     data object ChangeIcon : AppPopupEvent
 
+    /** A choice from the icon picker. [IconChoice.System] clears the stored icon. */
+    data class ChooseIcon(val choice: IconChoice) : AppPopupEvent
+
     data object ResetIcon : AppPopupEvent
 
     data class Hide(val visibility: Visibility) : AppPopupEvent

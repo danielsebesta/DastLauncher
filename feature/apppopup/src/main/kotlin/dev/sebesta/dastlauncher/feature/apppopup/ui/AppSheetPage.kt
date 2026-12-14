@@ -3,6 +3,9 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -73,6 +76,13 @@ internal fun AppSheetPage(
                 modifier = Modifier.padding(horizontal = Spacing.Large),
             )
         }
+        if (SheetAction.ChangeIcon in offered) {
+            PopupRow(
+                label = stringResource(R.string.apppopup_change_icon),
+                click = RowClick(onClick = { onOverlay(AppOverlay.ChangeIcon) }),
+                leading = { Icon(Icons.Filled.Palette, contentDescription = null) },
+            )
+        }
     }
 }
 
@@ -130,6 +140,8 @@ private fun onAppAction(
         SheetAction.Folder -> onOverlay(AppOverlay.Folders)
 
         SheetAction.Edit -> onOverlay(AppOverlay.Edit)
+
+        SheetAction.ChangeIcon -> onOverlay(AppOverlay.ChangeIcon)
 
         SheetAction.Hide -> onOverlay(AppOverlay.Hide)
 

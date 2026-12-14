@@ -110,6 +110,7 @@ fun HomeRoute(
         header = header,
         widget = widget,
         setupCards = setupCards,
+        loadIconPackPreview = viewModel::loadIconPackPreview,
     )
 }
 

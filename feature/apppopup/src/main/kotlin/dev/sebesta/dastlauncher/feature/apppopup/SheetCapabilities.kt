@@ -8,7 +8,8 @@ import androidx.compose.runtime.Immutable
  *
  * @property folders the host keeps folders, so the Folder action and its picker are offered.
  * @property pinShortcuts the host can pin a shortcut to favourites, so each shortcut row has its pin button.
- * @property changeIcon the host has an icon picker, so the icon in the edit page can be tapped.
+ * @property changeIcon the host has an icon picker, so the sheet offers Change icon and the edit
+ * page icon can be tapped.
  */
 @Immutable
 data class SheetCapabilities(

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +41,7 @@ internal fun HomeAppSheet(
     thumbSide: ThumbSide,
     onEvent: (HomeEvent) -> Unit,
     notificationAccessGranted: Boolean = true,
+    loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
 ) {
     val app = options.app
     var explanationShown by rememberSaveable(app.id) { mutableStateOf(false) }
@@ -63,6 +65,7 @@ internal fun HomeAppSheet(
                 else -> event.toHomeEvent(app)?.let(onEvent)
             }
         },
+        loadIconPackPreview = loadIconPackPreview,
         notifications = if (explanationShown) {
             {
                 NotificationAccessExplanation(

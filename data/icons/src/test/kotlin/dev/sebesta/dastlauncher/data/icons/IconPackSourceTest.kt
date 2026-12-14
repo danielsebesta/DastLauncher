@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -43,6 +44,8 @@ class IconPackSourceTest {
         assertEquals(setOf("high_icon", "extra"), active[1].drawableNames)
         assertFalse(active[2].installed)
         assertEquals(listOf("pack.high", "pack.themed"), source.discoveredCatalogs.value.map { it.packageName })
+        assertEquals("high_icon", runBlocking { source.previewDrawableName("pack.high") })
+        assertEquals(null, runBlocking { source.previewDrawableName("pack.gone") })
     }
 
     @Test

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,7 @@ fun HomeScreen(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     Box(modifier.fillMaxSize()) {
@@ -56,6 +58,7 @@ fun HomeScreen(
                         thumbSide = state.preferences.thumbSide,
                         notificationAccessGranted = state.notificationAccessGranted,
                         onEvent = onEvent,
+                        loadIconPackPreview = loadIconPackPreview,
                     )
                 }
                 state.pausedPrompt?.let { app ->

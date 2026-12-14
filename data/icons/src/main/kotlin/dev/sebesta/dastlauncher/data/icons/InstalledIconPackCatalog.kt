@@ -12,6 +12,12 @@ interface InstalledIconPackCatalog {
 
     /** Loads one representative mapped icon for the settings preview, or null when the pack has none. */
     suspend fun previewIcon(packageName: String): Drawable?
+
+    /**
+     * The drawable name [previewIcon] loads for [packageName], or null when that pack has no mapped drawable.
+     * A per-app choice has to store this name; the bitmap alone is not a [dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice].
+     */
+    suspend fun previewDrawableName(packageName: String): String? = null
 }
 
 /** Display information for an installed icon pack. */

@@ -120,6 +120,7 @@ private fun onFolderAction(action: SheetAction, controls: FolderControls) {
         SheetAction.RemoveFavourite,
         SheetAction.Folder,
         SheetAction.Edit,
+        SheetAction.ChangeIcon,
         SheetAction.Hide,
         SheetAction.AddWidget,
         SheetAction.AppInfo,

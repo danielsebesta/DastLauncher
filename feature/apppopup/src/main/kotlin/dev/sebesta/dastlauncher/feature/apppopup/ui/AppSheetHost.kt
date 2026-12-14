@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,40 +19,38 @@ internal fun AppSheetHost(
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
+    loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
 ) {
     var overlay by remember(content.entryId) { mutableStateOf<AppOverlay?>(null) }
     var namingFolder by remember(content.entryId) { mutableStateOf(false) }
+    var iconOpenedFromEdit by remember(content.entryId) { mutableStateOf(false) }
     val events = forwardClose(onDismiss, onEvent)
     val pageNotice = environment.notice.takeIf { overlay == null && !namingFolder }
     PopupSheet(environment = environment.copy(notice = pageNotice), onDismiss = onDismiss, onEvent = onEvent) {
         AppSheetPage(
             content = content,
             onEvent = events,
-            onOverlay = { overlay = it },
+            onOverlay = { next ->
+                iconOpenedFromEdit = false
+                overlay = next
+            },
             icon = icon,
             widget = widget,
             notifications = notifications,
         )
     }
-    if (overlay != null) {
-        val overlayNotice = environment.notice.takeIf { !namingFolder }
-        PopupSheet(
-            environment = environment.copy(notice = overlayNotice),
-            onDismiss = {
-                overlay = null
-                namingFolder = false
-            },
-            onEvent = onEvent,
-        ) {
-            OverlayPage(
-                overlay = overlay,
-                content = content,
-                onEvent = onEvent,
-                onCancel = { overlay = null },
-                onNewFolder = { namingFolder = true },
-            )
-        }
-    }
+    AppSheetOverlay(
+        overlay = overlay,
+        content = content,
+        environment = environment,
+        namingFolder = namingFolder,
+        iconOpenedFromEdit = iconOpenedFromEdit,
+        onEvent = onEvent,
+        onOverlay = { overlay = it },
+        onNamingFolder = { namingFolder = it },
+        onIconFromEdit = { iconOpenedFromEdit = it },
+        loadIconPackPreview = loadIconPackPreview,
+    )
     if (namingFolder) {
         PopupSheet(environment = environment, onDismiss = { namingFolder = false }, onEvent = onEvent) {
             NewFolderPage(
@@ -66,15 +65,72 @@ internal fun AppSheetHost(
 }
 
 @Composable
+private fun AppSheetOverlay(
+    overlay: AppOverlay?,
+    content: AppSheetContent,
+    environment: SheetEnvironment,
+    namingFolder: Boolean,
+    iconOpenedFromEdit: Boolean,
+    onEvent: (AppPopupEvent) -> Unit,
+    onOverlay: (AppOverlay?) -> Unit,
+    onNamingFolder: (Boolean) -> Unit,
+    onIconFromEdit: (Boolean) -> Unit,
+    loadIconPackPreview: (suspend (String) -> Drawable?)?,
+) {
+    if (overlay == null) return
+    val overlayNotice = environment.notice.takeIf { !namingFolder }
+    PopupSheet(
+        environment = environment.copy(notice = overlayNotice),
+        onDismiss = {
+            if (overlay == AppOverlay.ChangeIcon && iconOpenedFromEdit) {
+                onOverlay(AppOverlay.Edit)
+            } else {
+                onOverlay(null)
+                onNamingFolder(false)
+                onIconFromEdit(false)
+            }
+        },
+        onEvent = onEvent,
+    ) {
+        OverlayPage(
+            overlay = overlay,
+            content = content,
+            onEvent = onEvent,
+            onCancel = { onOverlay(null) },
+            onNewFolder = { onNamingFolder(true) },
+            onOpenIconPicker = {
+                onIconFromEdit(true)
+                onOverlay(AppOverlay.ChangeIcon)
+            },
+            onCloseIconPicker = {
+                val backToEdit = iconOpenedFromEdit
+                onIconFromEdit(backToEdit)
+                onOverlay(if (backToEdit) AppOverlay.Edit else null)
+            },
+            loadIconPackPreview = loadIconPackPreview,
+        )
+    }
+}
+
+@Composable
 private fun OverlayPage(
     overlay: AppOverlay?,
     content: AppSheetContent,
     onEvent: (AppPopupEvent) -> Unit,
     onCancel: () -> Unit,
     onNewFolder: () -> Unit,
+    onOpenIconPicker: () -> Unit,
+    onCloseIconPicker: () -> Unit,
+    loadIconPackPreview: (suspend (String) -> Drawable?)?,
 ) {
     when (overlay) {
-        AppOverlay.Edit -> EditPage(request = content.editRequest(), onEvent = onEvent, onCancel = onCancel)
+        AppOverlay.Edit -> EditPage(
+            request = content.editRequest(),
+            onEvent = { event ->
+                if (event == AppPopupEvent.ChangeIcon) onOpenIconPicker() else onEvent(event)
+            },
+            onCancel = onCancel,
+        )
 
         AppOverlay.Hide -> HidePage(
             current = content.visibility,
@@ -90,6 +146,16 @@ private fun OverlayPage(
             onMembership = { folderId, member -> onEvent(AppPopupEvent.FolderMembership(folderId, member)) },
             onNewFolder = onNewFolder,
             onCancel = onCancel,
+        )
+
+        AppOverlay.ChangeIcon -> IconPickerPage(
+            model = content.iconPicker,
+            onChoose = { choice ->
+                onEvent(AppPopupEvent.ChooseIcon(choice))
+                onCloseIconPicker()
+            },
+            onCancel = onCloseIconPicker,
+            loadPreview = loadIconPackPreview,
         )
 
         AppOverlay.CreateShortcut -> CreateShortcutPage(

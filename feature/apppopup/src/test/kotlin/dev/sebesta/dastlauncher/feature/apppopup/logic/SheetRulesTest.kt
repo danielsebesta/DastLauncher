@@ -112,6 +112,7 @@ class SheetRulesTest {
                 SheetAction.RemoveFavourite,
                 SheetAction.Folder,
                 SheetAction.Edit,
+                SheetAction.ChangeIcon,
                 SheetAction.Hide,
                 SheetAction.AppInfo,
                 SheetAction.Uninstall,
@@ -187,6 +188,16 @@ class SheetRulesTest {
         assertEquals(listOf("go"), listed.shortcuts.map { it.id })
         assertTrue(listed.creations.isEmpty())
         assertFalse(listed.canPin)
+    }
+
+    @Test
+    fun changeIconFollowsTheCapabilityAndSkipsOwnPrivateAndNothingElse() {
+        assertTrue(SheetAction.ChangeIcon in app(isSystemApp = true).actions(OWN_PACKAGE))
+        assertFalse(SheetAction.ChangeIcon in app(packageName = OWN_PACKAGE).actions(OWN_PACKAGE))
+        assertFalse(SheetAction.ChangeIcon in app(profile = ProfileKind.Private).actions(OWN_PACKAGE))
+        assertFalse(
+            SheetAction.ChangeIcon in app(capabilities = SheetCapabilities(changeIcon = false)).actions(OWN_PACKAGE),
+        )
     }
 
     @Test

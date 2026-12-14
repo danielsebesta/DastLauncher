@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VisibilityOff
@@ -54,38 +55,45 @@ internal fun SheetAction.asItem(appName: String = ""): ActionItem = ActionItem(
 @Composable
 internal fun SheetAction.tileLabel(): String = when (this) {
     SheetAction.Favourite, SheetAction.RemoveFavourite -> stringResource(R.string.apppopup_tile_favourite)
+    SheetAction.ChangeIcon -> stringResource(R.string.apppopup_tile_icon)
     else -> stringResource(labelId())
 }
 
 @StringRes
-private fun SheetAction.labelId(): Int = when (this) {
-    SheetAction.Favourite -> R.string.apppopup_add_favourite
-    SheetAction.RemoveFavourite -> R.string.apppopup_remove_favourite
-    SheetAction.Folder -> R.string.apppopup_folder
-    SheetAction.Edit -> R.string.apppopup_edit
-    SheetAction.Hide -> R.string.apppopup_hide
-    SheetAction.AddWidget -> R.string.apppopup_add_widget
-    SheetAction.AppInfo -> R.string.apppopup_app_info
-    SheetAction.Uninstall -> R.string.apppopup_uninstall
-    SheetAction.Rename -> R.string.apppopup_rename
-    SheetAction.OpenApp -> R.string.apppopup_open_app_sheet
-    SheetAction.RemoveFromFavourites -> R.string.apppopup_remove_favourite
-    SheetAction.EditMembers -> R.string.apppopup_edit_members
-    SheetAction.DeleteFolder -> R.string.apppopup_delete_folder
-}
+private fun SheetAction.labelId(): Int = actionLabels.getValue(this)
 
-private fun SheetAction.icon(): ImageVector = when (this) {
-    SheetAction.Favourite -> Icons.Outlined.StarBorder
-    SheetAction.RemoveFavourite -> Icons.Filled.Star
-    SheetAction.Folder -> Icons.Filled.Folder
-    SheetAction.Edit -> Icons.Filled.Edit
-    SheetAction.Hide -> Icons.Filled.VisibilityOff
-    SheetAction.AddWidget -> Icons.Filled.Widgets
-    SheetAction.AppInfo -> Icons.Filled.Info
-    SheetAction.Uninstall -> Icons.Filled.Delete
-    SheetAction.Rename -> Icons.Filled.Edit
-    SheetAction.OpenApp -> Icons.AutoMirrored.Filled.OpenInNew
-    SheetAction.RemoveFromFavourites -> Icons.Filled.Star
-    SheetAction.EditMembers -> Icons.Filled.Reorder
-    SheetAction.DeleteFolder -> Icons.Filled.Delete
-}
+private val actionLabels = mapOf(
+    SheetAction.Favourite to R.string.apppopup_add_favourite,
+    SheetAction.RemoveFavourite to R.string.apppopup_remove_favourite,
+    SheetAction.Folder to R.string.apppopup_folder,
+    SheetAction.Edit to R.string.apppopup_edit,
+    SheetAction.ChangeIcon to R.string.apppopup_change_icon,
+    SheetAction.Hide to R.string.apppopup_hide,
+    SheetAction.AddWidget to R.string.apppopup_add_widget,
+    SheetAction.AppInfo to R.string.apppopup_app_info,
+    SheetAction.Uninstall to R.string.apppopup_uninstall,
+    SheetAction.Rename to R.string.apppopup_rename,
+    SheetAction.OpenApp to R.string.apppopup_open_app_sheet,
+    SheetAction.RemoveFromFavourites to R.string.apppopup_remove_favourite,
+    SheetAction.EditMembers to R.string.apppopup_edit_members,
+    SheetAction.DeleteFolder to R.string.apppopup_delete_folder,
+)
+
+private fun SheetAction.icon(): ImageVector = actionIcons.getValue(this)
+
+private val actionIcons = mapOf(
+    SheetAction.Favourite to Icons.Outlined.StarBorder,
+    SheetAction.RemoveFavourite to Icons.Filled.Star,
+    SheetAction.Folder to Icons.Filled.Folder,
+    SheetAction.Edit to Icons.Filled.Edit,
+    SheetAction.ChangeIcon to Icons.Filled.Palette,
+    SheetAction.Hide to Icons.Filled.VisibilityOff,
+    SheetAction.AddWidget to Icons.Filled.Widgets,
+    SheetAction.AppInfo to Icons.Filled.Info,
+    SheetAction.Uninstall to Icons.Filled.Delete,
+    SheetAction.Rename to Icons.Filled.Edit,
+    SheetAction.OpenApp to Icons.AutoMirrored.Filled.OpenInNew,
+    SheetAction.RemoveFromFavourites to Icons.Filled.Star,
+    SheetAction.EditMembers to Icons.Filled.Reorder,
+    SheetAction.DeleteFolder to Icons.Filled.Delete,
+)

@@ -16,6 +16,7 @@ android {
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
+    implementation(project(":data:icons"))
     implementation(libs.androidx.activity.compose)
     api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.compose.material.icons.extended)

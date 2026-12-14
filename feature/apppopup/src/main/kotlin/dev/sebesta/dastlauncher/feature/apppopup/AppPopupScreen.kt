@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
 import android.content.res.Configuration
+import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -32,6 +33,7 @@ fun AppPopupScreen(
     appIcon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
+    loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
 ) {
     val environment = SheetEnvironment(
         thumbSide = state.thumbSide,
@@ -46,6 +48,7 @@ fun AppPopupScreen(
             appIcon = appIcon,
             widget = widget,
             notifications = notifications,
+            loadIconPackPreview = loadIconPackPreview,
         )
     }
 }
@@ -58,6 +61,7 @@ private fun SheetPage(
     appIcon: (@Composable () -> Unit)?,
     widget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
+    loadIconPackPreview: (suspend (String) -> Drawable?)?,
 ) {
     when (val page = state.page) {
         is PopupPage.App -> AppSheetHost(
@@ -68,6 +72,7 @@ private fun SheetPage(
             icon = appIcon,
             widget = widget,
             notifications = notifications,
+            loadIconPackPreview = loadIconPackPreview,
         )
 
         is PopupPage.Shortcut -> ShortcutSheetHost(
@@ -83,6 +88,7 @@ private fun SheetPage(
             onEvent = onEvent,
             widget = widget,
             notifications = notifications,
+            loadIconPackPreview = loadIconPackPreview,
         )
     }
 }
@@ -94,6 +100,7 @@ private fun FolderStack(
     onEvent: (AppPopupEvent) -> Unit,
     widget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
+    loadIconPackPreview: (suspend (String) -> Drawable?)?,
 ) {
     val child = page.content.child
     FolderSheetHost(
@@ -110,6 +117,7 @@ private fun FolderStack(
             onEvent = onEvent,
             widget = widget,
             notifications = notifications,
+            loadIconPackPreview = loadIconPackPreview,
         )
 
         is MemberSheet.Shortcut -> ShortcutSheetHost(

@@ -19,6 +19,9 @@ import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
@@ -65,6 +68,7 @@ import kotlin.time.Duration.Companion.seconds
 private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
+@Suppress("TooManyFunctions")
 class HomeViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val library: HomeLibrarySource,
@@ -81,8 +85,12 @@ class HomeViewModel @Inject internal constructor(
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
     private val settings: SettingsRepository,
+    private val iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
+    private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
+    private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
+    private val listedPacks = MutableStateFlow(ListedPacks())
     private val mediaPresenter = MediaCardPresenter()
 
     private val rowPopups = RowPopupModel(
@@ -92,8 +100,14 @@ class HomeViewModel @Inject internal constructor(
     )
 
     /** Local pending state, row notifications and listener access travel together to the screen. */
-    private val notices = combine(local, rowNotifications.rows, notificationAccess.granted) { local, rows, granted ->
-        NoticeState(local, rows, granted)
+    private val notices = combine(
+        local,
+        rowNotifications.rows,
+        notificationAccess.granted,
+        storedIconChoices,
+        listedPacks,
+    ) { localState, rows, granted, choices, packs ->
+        NoticeState(localState, rows, granted, choices, packs)
     }
 
     // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
@@ -129,7 +143,23 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(dismissedSuggestions = dismissed) }
             }
         }
+        viewModelScope.launch { iconChoices.choices.collect { storedIconChoices.value = it } }
+        viewModelScope.launch {
+            iconPacks.installedIconPacks.collect { packs ->
+                val names = buildMap {
+                    for (pack in packs) {
+                        val drawable = iconPacks.previewDrawableName(pack.packageName)
+                        if (!drawable.isNullOrBlank()) put(pack.packageName, drawable)
+                    }
+                }
+                listedPacks.value = ListedPacks(packs, names)
+            }
+        }
+        viewModelScope.launch { iconPacks.refreshCatalog() }
     }
+
+    /** The representative icon of an installed pack, for the icon picker's rows. */
+    suspend fun loadIconPackPreview(packageName: String) = iconPacks.previewIcon(packageName)
 
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
@@ -377,6 +407,7 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.RemoveFavourite -> libraryWrites.removeFavourite(event.app)
             is HomeEvent.Hide -> sheet.hide(event.app, event.level)
             is HomeEvent.Rename -> sheet.rename(event.app, event.label)
+            is HomeEvent.ChangeAppIcon -> changeIcon(event)
             is HomeEvent.Reorder -> libraryWrites.move(event.fromIndex, event.toIndex)
             HomeEvent.OptionsUndone -> sheet.undoHide()
             else -> return false
@@ -462,10 +493,11 @@ class HomeViewModel @Inject internal constructor(
             ),
             optionsFor = local.sheet.entry?.let { id ->
                 index.entryOf(id)?.let { entry ->
-                    val isFavourite = favourites.any { it.id == id }
-                    val summaries = rows.folders.toSummaries(entry)
-                    val content = entry.toSheetContent(isFavourite, isHomeApp, local.sheet.shortcuts, summaries)
-                    AppOptions(entry, content, local.sheet.notice)
+                    AppOptions(
+                        entry,
+                        entry.toOpenSheet(favourites, isHomeApp, local, rows, notice),
+                        local.sheet.notice,
+                    )
                 }
             },
             folderSheet = local.folderSheet?.let { id ->
@@ -505,7 +537,39 @@ class HomeViewModel @Inject internal constructor(
         val local: LocalState,
         val notifications: Map<NotificationAppKey, AppNotifications>,
         val accessGranted: Boolean,
+        val iconChoices: Map<AppEntryId, PerAppIconChoice> = emptyMap(),
+        val iconPacks: ListedPacks = ListedPacks(),
     )
+
+    private fun AppEntry.toOpenSheet(
+        favourites: List<AppEntry>,
+        isHomeApp: Boolean,
+        local: LocalState,
+        rows: LibraryRows,
+        notice: NoticeState,
+    ) = toSheetContent(
+        isFavourite = favourites.any { it.id == id },
+        isHomeApp = isHomeApp,
+        shortcuts = local.sheet.shortcuts,
+        folders = rows.folders.toSummaries(this),
+        iconPicker = iconPickerModel(
+            this,
+            notice.iconChoices,
+            notice.iconPacks.packs,
+            notice.iconPacks.drawableNames,
+        ),
+    )
+
+    private fun changeIcon(event: HomeEvent.ChangeAppIcon) {
+        val app = event.app
+        if (!app.allowsIconChange()) return
+        viewModelScope.launch {
+            when (val choice = event.choice) {
+                PerAppIconChoice.Automatic -> iconChoices.clearChoice(app.id)
+                else -> iconChoices.setChoice(app.id, choice)
+            }
+        }
+    }
 
     /** A flagged launch waiting for its pause; [entry] is resolved again when it opens. */
     private data class PendingBreakerPause(

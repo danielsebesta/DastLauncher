@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppSection
@@ -9,11 +10,18 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
+import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
+import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
+import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -68,7 +76,10 @@ class AppSheetViewModelTest {
         isSelf = true,
     )
 
-    private fun viewModel() = HomeViewModel(
+    private fun viewModel(
+        iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
+        iconPacks: InstalledIconPackCatalog = IdleIconPacks,
+    ) = HomeViewModel(
         appIndex = index,
         library = library,
         homeFolders = FakeHomeFolderSource(library),
@@ -100,9 +111,14 @@ class AppSheetViewModelTest {
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
+        iconChoices = iconChoices,
+        iconPacks = iconPacks,
     )
 
-    private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->
+    private fun TestScope.started(
+        iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
+        iconPacks: InstalledIconPackCatalog = IdleIconPacks,
+    ): HomeViewModel = viewModel(iconChoices, iconPacks).also { viewModel ->
         backgroundScope.launch { viewModel.uiState.collect {} }
         runCurrent()
     }
@@ -151,7 +167,33 @@ class AppSheetViewModelTest {
         val capabilities = viewModel.options()!!.content.capabilities
         assertTrue(capabilities.folders)
         assertFalse(capabilities.pinShortcuts)
-        assertFalse(capabilities.changeIcon)
+        assertTrue(capabilities.changeIcon)
+    }
+
+    @Test
+    fun iconChangesAreOffForTheOwnEntryAndPrivateSpaceAndOnForASystemApp() = runTest {
+        val systemMaps = maps.copy(isSystemApp = true)
+        index.current.value = PreviewData.index.copy(
+            sections = PreviewData.sections.map { section ->
+                section.copy(entries = section.entries.map { if (it == maps) systemMaps else it })
+            } + AppSection("D", listOf(ownEntry)),
+            privateSpace = PrivateSpace(
+                serial = PreviewData.PRIVATE_SERIAL,
+                isLocked = false,
+                isHiddenWhenLocked = null,
+                entries = listOf(vault),
+            ),
+        )
+        val viewModel = started()
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(systemMaps))
+        assertTrue(viewModel.options()!!.content.capabilities.changeIcon)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(ownEntry))
+        assertFalse(viewModel.options()!!.content.capabilities.changeIcon)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(vault))
+        assertFalse(viewModel.options()!!.content.capabilities.changeIcon)
     }
 
     @Test
@@ -391,6 +433,42 @@ class AppSheetViewModelTest {
     }
 
     @Test
+    fun thePickerListsPacksFromTheCatalogAndAChoiceIsStored() = runTest {
+        val choices = RecordingIconChoices()
+        val packs = FakeIconPacks()
+        val viewModel = started(iconChoices = choices, iconPacks = packs)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+
+        assertEquals(
+            listOf(IconPickerModel.Pack("example.pack", "Sample icons", themed = false, drawableName = "inbox")),
+            viewModel.options()!!.content.iconPicker.packs,
+        )
+
+        val symbol = AppPopupEvent.ChooseIcon(IconChoice.Symbol("home")).toHomeEvent(maps)
+        viewModel.onEvent(symbol!!)
+        runCurrent()
+        assertEquals(listOf(maps.id to PerAppIconChoice.BundledSymbol("home")), choices.set)
+
+        val pack = AppPopupEvent.ChooseIcon(IconChoice.Pack("example.pack", "inbox", themed = true)).toHomeEvent(maps)
+        viewModel.onEvent(pack!!)
+        runCurrent()
+        assertEquals(
+            PerAppIconChoice.PackDrawable("example.pack", "inbox", loads = true, themed = true),
+            choices.set.last().second,
+        )
+
+        val monogram = AppPopupEvent.ChooseIcon(IconChoice.Monogram("ab")).toHomeEvent(maps)
+        viewModel.onEvent(monogram!!)
+        runCurrent()
+        assertEquals(PerAppIconChoice.Monogram("AB"), choices.set.last().second)
+
+        viewModel.onEvent(AppPopupEvent.ChooseIcon(IconChoice.System).toHomeEvent(maps)!!)
+        runCurrent()
+        assertEquals(listOf(maps.id), choices.cleared)
+    }
+
+    @Test
     fun launchingFromTheSheetClosesItAndOpensTheApp() = runTest {
         val viewModel = started()
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
@@ -411,6 +489,35 @@ class AppSheetViewModelTest {
         )
 
         assertNull(viewModel.options())
+    }
+
+    private class RecordingIconChoices : PerAppIconChoiceRepository {
+        val set = mutableListOf<Pair<AppEntryId, PerAppIconChoice>>()
+        val cleared = mutableListOf<AppEntryId>()
+        override val choices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
+
+        override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice) {
+            set += id to choice
+            choices.value = choices.value + (id to choice)
+        }
+
+        override suspend fun clearChoice(id: AppEntryId) {
+            cleared += id
+            choices.value = choices.value - id
+        }
+    }
+
+    private class FakeIconPacks : InstalledIconPackCatalog {
+        override val installedIconPacks = MutableStateFlow(
+            listOf(InstalledIconPackOption("example.pack", "Sample icons", themed = false)),
+        )
+
+        override suspend fun refreshCatalog() = Unit
+
+        override suspend fun previewIcon(packageName: String): Drawable? = null
+
+        override suspend fun previewDrawableName(packageName: String): String? =
+            if (packageName == "example.pack") "inbox" else null
     }
 
     private companion object {

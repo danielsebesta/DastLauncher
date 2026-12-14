@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,6 +30,8 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.SearchEvent
 import dev.sebesta.dastlauncher.feature.search.SearchMenuState
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
+
+internal const val SEARCH_OPTIONS_MENU_TAG = "searchOptionsMenu"
 
 /**
  * The search-field menu (parity S10): engine, contacts, empty-field suggestions, calculator and swipe-up.
@@ -55,6 +58,7 @@ internal fun SearchOptionsMenu(
         DropdownMenu(
             expanded = optionsOpen && !enginesOpen,
             onDismissRequest = { optionsOpen = false },
+            modifier = Modifier.testTag(SEARCH_OPTIONS_MENU_TAG),
         ) {
             SearchOptionRows(
                 menu = menu,

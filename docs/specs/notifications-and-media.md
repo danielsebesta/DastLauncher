@@ -100,6 +100,19 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 35. **No disk cache for any image from a notification.** Large icons, sender avatars (`Person` icons), message images and album art are decoded from the platform's `Icon` or `Bitmap` straight into memory. They are never given to an image loader that has a disk cache. Any loader used for them is built by the one shared factory that sets the disk cache to none and the disk cache policy to disabled (the app-icon loader in `data:icons` already does), and the notification and media code has no other way to make a loader. A test lists the app's cache and files directories after a scripted session with avatars and album art and finds them empty of image files.
 36. **Models do not print their content.** Every type that holds notification content (the notification record, its actions, a message, a person, a media session's metadata and a reply draft) overrides `toString()` to print only its type name and a short non-reversible tag, such as the count of fields or a hash of the key, never a title, text, sender, URI or key. Kotlin's `data class` generates `toString()` from every property unless the class body declares one ([Kotlin data classes](https://kotlinlang.org/docs/data-classes.html)), so the override is required, not optional. The reason is that an object's text form lands in log lines, exception messages, crash reports and test-failure output, all of which leave memory. A unit test for each type asserts that its `toString()` contains none of its sentinel strings.
 
+### 2.9 Notification summary
+
+The summary answers "what is waiting for me?" in one calm list, on request. It is not a scheduled digest: nothing is batched, delayed or held back, and it lists only what the listener holds in memory at that moment (parity item N5, narrowed for 1.0).
+
+37. **Entry:** the glance / home menu (the header's long-press sheet, [glance-header.md](glance-header.md) and parity G2) has a `"Notification summary"` row at the top of its quick actions. A tap closes the menu and opens the summary as a modal bottom sheet. The menu is reached without a gesture through the header's labelled long-press accessibility action, so the summary never depends on a gesture. Home itself gains no new control: the summary is on demand, never shown by itself.
+38. **Access:** while notification access is off, the sheet lists nothing and shows an inline banner, `"Turn on notification access to see a summary of your notifications here"`, with `"Allow"` and `"Not now"`. `"Allow"` replaces the banner with the explanation of rule 3 (and the restricted-settings guide of rule 4); `"Not now"` closes the sheet. Returning to Home re-reads the grant, so the list appears at once.
+39. **Grouping:** one row per app, keyed by `(package, profile)`, built from the Row popup's normal (non-silent) notifications after rules 8–10 — silent notifications stay in the Row popup, as they stay off Home. Private Space notifications never appear (rule 32); a work app is its own row with the work badge and is announced as `"Work"`. An app with no launcher entry (for example the Android system) and DastLauncher itself are left out, because the summary has no name, icon or app to open for them.
+40. **Row:** app icon, app name, the count of that app's notifications (`"99+"` cap as in rule 18), and one line: the newest notification's title and its relative time (`"5 min. ago"`). Rows are ordered by their newest notification, newest first; equal times by name.
+41. **Lock-screen redaction:** the title line shows only what a lock screen would show for that notification. `VISIBILITY_PUBLIC`: its title. `VISIBILITY_PRIVATE` (the platform default): the title of its `publicVersion`, or nothing when it has none. `VISIBILITY_SECRET`: nothing. With nothing to show, the line reads `"Contents hidden"` beside the time, so the row carries the app and the count only. The body, sender and message text never appear in the summary; the full content stays in the Row popup.
+42. **Actions:** tapping a row fires the newest notification's `contentIntent` as rule 17 does (auto-cancel removed at once), falls back to launching the app, and closes the sheet; if neither works, the sheet stays and says `"Can't open notification"`. When the app has clearable notifications, a 48 dp `"Dismiss <app> notifications"` icon button at the row's end, also offered as an accessibility action, cancels every clearable one through `cancelNotification` (rule 24); non-clearable ones stay, and an app with none shows no button.
+43. **Empty:** with access on and nothing waiting, the sheet shows `"No notifications"` and `"You're all caught up."`.
+44. **Privacy:** the summary is computed from the in-memory snapshot each time it changes and held only in the view model's state; nothing about it is stored, exported or logged. Its group model overrides `toString()` per rule 36, printing counts and flags only.
+
 ## 3. States
 
 | State | What shows | Way out |
@@ -114,6 +127,8 @@ The Row popup is the popup that grows out of an app row on a row swipe ([app-pop
 | Media paused | Card stays for 15 minutes (when `"Keep paused player briefly"` is On) | Tap Play, dismiss locally, or wait 15 minutes |
 | Media session ended | Card collapses and space is freed | Normal state |
 | Work paused / Private Space locked | Work and private notifications and sessions purged from memory within 1 second | Turn work profile on / unlock Private Space |
+| Summary without access | Summary sheet shows the access banner, no rows | `"Allow"` -> explanation -> system page, or `"Not now"` |
+| Summary with nothing waiting | Summary sheet shows `"No notifications"` | Normal state |
 
 ## 4. Settings
 
@@ -138,6 +153,7 @@ All rows live in **Settings > Notifications and media**. Every switch takes effe
 - **Large text (200 %):** Previews wrap cleanly to 2 lines without horizontal clipping; badge shapes scale cleanly without covering row labels; media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
 - **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
 - **RTL:** Previews, badges, relative timestamps, and Row popup actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.
+- **Summary:** each row reads as one stop (`"Chat, 3 notifications, Alice, 2 min. ago"`) with `"Open"` as its click label; the dismiss button is a separate 48 dp stop and a custom action on the row. At 200 % the title line ellipsises and the time stays readable; the sheet scrolls.
 - **Keyboard:** Tab and arrow keys move focus between Favourite rows, Previews, Row popup notification actions, and media buttons; Enter activates.
 
 ## 6. Platform notes
@@ -176,10 +192,14 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 14. Locking Private Space or pausing the work profile clears all notifications and media sessions for that `UserHandle` from memory within 1 second.
 15. After a scripted session receiving notifications with distinctive sentinel strings and playing media with album art, inspecting the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
 16. `toString()` of every type in rule 36 contains none of its sentinel strings (one unit test each), and no image file exists in the cache or files directory after a session with avatars and album art (rule 35).
+17. The home menu's `"Notification summary"` row opens the summary; with access off it shows the access banner and no rows; with access on and nothing waiting it shows the empty state.
+18. Three notifications from one app and one from another give two rows, counts `3` and `1`, ordered by their newest notification; a silent or Private Space notification adds no row and no count.
+19. A newest notification marked `VISIBILITY_SECRET`, or `VISIBILITY_PRIVATE` without a public version, shows `"Contents hidden"` instead of its title; a private one with a public version shows only the public title.
+20. Tapping a row fires the newest notification's intent (or launches the app) and closes the sheet; its dismiss button cancels exactly the app's clearable notifications.
 
 ## 9. Out of scope for 1.0
 
-Notification history persisted on disk; scheduled notification batching/digest; per-app notification mute rules inside DastLauncher; notification snoozing; inline reply directly on Home rows without opening the Row popup; fetching remote album art over the network; displaying a persistent `"last played"` media card after a session ends.
+Notification history persisted on disk; scheduled notification batching/digest (the on-demand summary of §2.9 is in scope; holding notifications back for a timed digest is not); per-app notification mute rules inside DastLauncher; notification snoozing; inline reply directly on Home rows without opening the Row popup; fetching remote album art over the network; displaying a persistent `"last played"` media card after a session ends.
 
 ## 10. Open questions
 

@@ -6,6 +6,8 @@ internal data class NotificationFlags(
     val ongoingEvent: Boolean = false,
     val clearable: Boolean = true,
     val secret: Boolean = false,
+    /** `VISIBILITY_PRIVATE`, the platform default: a lock screen shows only the public version, if any. */
+    val privateVisibility: Boolean = false,
     val mediaSession: Boolean = false,
     val autoCancel: Boolean = false,
 )

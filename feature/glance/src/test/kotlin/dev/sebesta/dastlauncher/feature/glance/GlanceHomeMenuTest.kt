@@ -16,7 +16,7 @@ import org.robolectric.annotation.Config
 
 /** The glance / home menu sheet: rows by state, and switches that leave as glance events. */
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w360dp-h640dp-xhdpi")
+@Config(qualifiers = "w360dp-h800dp-xhdpi")
 internal class GlanceHomeMenuTest {
     @get:Rule
     val compose = createComposeRule()
@@ -29,6 +29,7 @@ internal class GlanceHomeMenuTest {
     private var moveResize = 0
     private var moveBlock = 0
     private var dismissed = 0
+    private var summaries = 0
 
     private fun show(
         state: GlanceHomeMenuState = GlanceHomeMenuState(
@@ -53,6 +54,7 @@ internal class GlanceHomeMenuTest {
                         onMoveClockAndFavourites = { moveBlock++ },
                     ),
                     onDismiss = { dismissed++ },
+                    onOpenNotificationSummary = { summaries++ },
                 )
             }
         }
@@ -137,6 +139,16 @@ internal class GlanceHomeMenuTest {
         compose.onNodeWithText(context.getString(R.string.glance_menu_move_block)).performClick()
 
         assertEquals(1, moveBlock)
+        assertEquals(1, dismissed)
+    }
+
+    @Test
+    fun theSummaryRowClosesTheMenuAndOpensTheSummary() {
+        show()
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_notification_summary)).performClick()
+
+        assertEquals(1, summaries)
         assertEquals(1, dismissed)
     }
 

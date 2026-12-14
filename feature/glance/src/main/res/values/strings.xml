@@ -43,4 +43,28 @@
     <item quantity="one">in %1$d minute</item>
     <item quantity="other">in %1$d minutes</item>
   </plurals>
+
+  <string name="glance_menu_notification_summary">Notification summary</string>
+  <string name="glance_menu_notification_summary_summary">What is waiting, app by app</string>
+
+  <string name="glance_summary_title">Notification summary</string>
+  <string name="glance_summary_open">Open</string>
+  <string name="glance_summary_work">Work</string>
+  <string name="glance_summary_dismiss_app">Dismiss %1$s notifications</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Contents hidden</string>
+  <string name="glance_summary_open_failed">Can\'t open notification</string>
+  <string name="glance_summary_empty_title">No notifications</string>
+  <string name="glance_summary_empty_message">You\'re all caught up.</string>
+  <string name="glance_summary_access_message">Turn on notification access to see a summary of your notifications here</string>
+  <string name="glance_summary_access_allow">Allow</string>
+  <string name="glance_summary_access_not_now">Not now</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d notification</item>
+    <item quantity="other">%1$d notifications</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s from %2$d app</item>
+    <item quantity="other">%1$s from %2$d apps</item>
+  </plurals>
 </resources>

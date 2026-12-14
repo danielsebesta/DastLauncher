@@ -34,6 +34,7 @@ class NotificationPrivacyTest {
             clearable = true,
             progress = null,
             actions = listOf(SheetAction(id = "0", label = SENTINEL_BODY)),
+            lockScreenTitle = SENTINEL_TITLE,
         )
 
         assertNothingLeaks(card.toString())

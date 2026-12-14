@@ -45,4 +45,32 @@
     <item quantity="many">za %1$d minut</item>
     <item quantity="other">za %1$d minut</item>
   </plurals>
+
+  <string name="glance_menu_notification_summary">Souhrn oznámení</string>
+  <string name="glance_menu_notification_summary_summary">Co na vás čeká, aplikace po aplikaci</string>
+
+  <string name="glance_summary_title">Souhrn oznámení</string>
+  <string name="glance_summary_open">Otevřít</string>
+  <string name="glance_summary_work">Pracovní</string>
+  <string name="glance_summary_dismiss_app">Zahodit oznámení aplikace %1$s</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Obsah skryt</string>
+  <string name="glance_summary_open_failed">Oznámení nejde otevřít</string>
+  <string name="glance_summary_empty_title">Žádná oznámení</string>
+  <string name="glance_summary_empty_message">Máte vše vyřízeno.</string>
+  <string name="glance_summary_access_message">Zapněte přístup k oznámením, ať tu vidíte jejich souhrn</string>
+  <string name="glance_summary_access_allow">Povolit</string>
+  <string name="glance_summary_access_not_now">Teď ne</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d oznámení</item>
+    <item quantity="few">%1$d oznámení</item>
+    <item quantity="many">%1$d oznámení</item>
+    <item quantity="other">%1$d oznámení</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s z %2$d aplikace</item>
+    <item quantity="few">%1$s ze %2$d aplikací</item>
+    <item quantity="many">%1$s z %2$d aplikace</item>
+    <item quantity="other">%1$s z %2$d aplikací</item>
+  </plurals>
 </resources>

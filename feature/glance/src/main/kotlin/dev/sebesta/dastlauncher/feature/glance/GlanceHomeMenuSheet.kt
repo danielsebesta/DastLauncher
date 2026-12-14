@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.BatteryStd
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.OpenWith
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
@@ -60,6 +61,7 @@ internal fun GlanceHomeMenuSheet(
     onEvent: (GlanceEvent) -> Unit,
     host: GlanceHomeMenuHost,
     onDismiss: () -> Unit,
+    onOpenNotificationSummary: () -> Unit = {},
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -77,6 +79,7 @@ internal fun GlanceHomeMenuSheet(
             onEvent = onEvent,
             host = host,
             onDismiss = onDismiss,
+            onOpenNotificationSummary = onOpenNotificationSummary,
         )
     }
 }
@@ -89,6 +92,7 @@ internal fun GlanceHomeMenuContent(
     host: GlanceHomeMenuHost,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenNotificationSummary: () -> Unit = {},
 ) {
     var choosingClockStyle by remember { mutableStateOf(false) }
     Column(
@@ -102,6 +106,7 @@ internal fun GlanceHomeMenuContent(
         Text(
             text = stringResource(R.string.glance_menu_title),
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
         )
         GlanceAndWidgetsGroup(
             state = state,
@@ -110,7 +115,11 @@ internal fun GlanceHomeMenuContent(
             onDismiss = onDismiss,
             onChooseClockStyle = { choosingClockStyle = true },
         )
-        QuickActionsGroup(host = host, onDismiss = onDismiss)
+        QuickActionsGroup(
+            host = host,
+            onDismiss = onDismiss,
+            onOpenNotificationSummary = onOpenNotificationSummary,
+        )
     }
     if (choosingClockStyle) {
         ClockStylePicker(
@@ -214,8 +223,26 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
 }
 
 @Composable
-private fun QuickActionsGroup(host: GlanceHomeMenuHost, onDismiss: () -> Unit) {
+private fun QuickActionsGroup(
+    host: GlanceHomeMenuHost,
+    onDismiss: () -> Unit,
+    onOpenNotificationSummary: () -> Unit,
+) {
     SegmentedCardGroup {
+        // The summary is reached by a tap here, and the menu itself by the header's labelled long-press action,
+        // so it never depends on a gesture (notifications spec §2.9 rule 37).
+        item {
+            SettingsNavigationRow(
+                title = stringResource(R.string.glance_menu_notification_summary),
+                summary = stringResource(R.string.glance_menu_notification_summary_summary),
+                onClick = {
+                    onDismiss()
+                    onOpenNotificationSummary()
+                },
+                icon = menuIcon(Icons.Outlined.Notifications),
+                showChevron = false,
+            )
+        }
         item {
             SettingsNavigationRow(
                 title = stringResource(R.string.glance_menu_move_block),

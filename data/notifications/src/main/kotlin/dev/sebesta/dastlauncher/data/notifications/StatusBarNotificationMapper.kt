@@ -109,6 +109,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
             bigText = extras.text(Notification.EXTRA_BIG_TEXT),
             messages = messagesOf(extras),
             progress = progressOf(extras),
+            publicTitle = notification.publicVersion?.extras?.text(Notification.EXTRA_TITLE).orEmpty(),
         )
     }
 
@@ -161,6 +162,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
             ongoingEvent = flags and Notification.FLAG_ONGOING_EVENT != 0,
             clearable = notification.isClearable,
             secret = posted.visibility == Notification.VISIBILITY_SECRET,
+            privateVisibility = posted.visibility == Notification.VISIBILITY_PRIVATE,
             mediaSession = posted.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true,
             autoCancel = flags and Notification.FLAG_AUTO_CANCEL != 0,
         )

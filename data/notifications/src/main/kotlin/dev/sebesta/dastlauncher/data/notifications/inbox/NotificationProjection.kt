@@ -117,7 +117,18 @@ private fun SequencedNotification.toSheetEntry(): SheetEntry = SheetEntry(
     reply = notification.replyAction?.let {
         SheetReply(id = it.id, label = it.remoteInput.label?.toString().orEmpty())
     },
+    lockScreenTitle = notification.lockScreenTitle(),
 )
+
+/**
+ * What a lock screen would show as the title: nothing for a secret notification, the public version's title for a
+ * private one, and the title itself for a public one.
+ */
+internal fun IncomingNotification.lockScreenTitle(): String? = when {
+    flags.secret -> null
+    flags.privateVisibility -> content.publicTitle.trim()
+    else -> content.title.trim()
+}?.takeIf { it.isNotEmpty() }
 
 private fun SequencedNotification.toProgress(): AppProgress {
     val report = notification.content.progress

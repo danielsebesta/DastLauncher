@@ -10,17 +10,26 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
+import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummarySheet
+import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewModel
 
 /**
  * The header with its view model: what home places at the top of its home layer.
  *
  * The calendar permission is asked for from here, and only when the prompt was tapped: only a screen can show the
  * system dialog. Returning to the screen re-reads the permission, which the user can grant or take away in the
- * device settings meanwhile. A long-press opens the glance / home menu sheet.
+ * device settings meanwhile. A long-press opens the glance / home menu sheet, whose "Notification summary" row opens
+ * the summary sheet.
  */
 @Composable
-fun GlanceRoute(modifier: Modifier = Modifier, viewModel: GlanceViewModel = hiltViewModel()) {
+fun GlanceRoute(
+    modifier: Modifier = Modifier,
+    viewModel: GlanceViewModel = hiltViewModel(),
+    summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val summary by summaryViewModel.uiState.collectAsStateWithLifecycle()
     val host = LocalGlanceHomeMenuHost.current
     val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         viewModel.onEvent(GlanceEvent.CalendarPermissionAnswered(granted))
@@ -28,7 +37,11 @@ fun GlanceRoute(modifier: Modifier = Modifier, viewModel: GlanceViewModel = hilt
     LaunchedEffect(state.calendarPermissionToAsk) {
         if (state.calendarPermissionToAsk) permissionRequest.launch(CalendarAccess.PERMISSION)
     }
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(GlanceEvent.Resumed) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        viewModel.onEvent(GlanceEvent.Resumed)
+        // Coming back from the system's access page shows the summary's list at once.
+        summaryViewModel.onEvent(NotificationSummaryEvent.Resumed)
+    }
     GlanceHeader(state = state, onEvent = { viewModel.onEvent(it) }, modifier = modifier)
     if (state.menuOpen) {
         GlanceHomeMenuSheet(
@@ -36,6 +49,10 @@ fun GlanceRoute(modifier: Modifier = Modifier, viewModel: GlanceViewModel = hilt
             onEvent = { viewModel.onEvent(it) },
             host = host,
             onDismiss = { viewModel.onEvent(GlanceEvent.MenuDismissed) },
+            onOpenNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
         )
+    }
+    if (summary.open) {
+        NotificationSummarySheet(state = summary, onEvent = summaryViewModel::onEvent)
     }
 }

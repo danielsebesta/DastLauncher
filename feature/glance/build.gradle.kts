@@ -23,7 +23,12 @@ spotless {
 dependencies {
     implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:model"))
+    implementation(project(":core:ui"))
+    implementation(project(":data:apps"))
+    implementation(project(":data:icons"))
     implementation(project(":data:media"))
+    implementation(project(":data:notifications"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.extended)

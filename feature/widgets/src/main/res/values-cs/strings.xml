@@ -7,6 +7,13 @@
   <string name="widgets_picker_size_cells">Buňky: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Náhled: %1$s</string>
+  <string name="widgets_picker_rail_name">Písmenkový pruh widgetů</string>
+  <string name="widgets_picker_rail_state">%1$s, sekce %2$d z %3$d</string>
+  <string name="widgets_picker_rail_symbols">Čísla a symboly</string>
+  <string name="widgets_picker_rail_action_previous">Předchozí sekce</string>
+  <string name="widgets_picker_rail_action_next">Další sekce</string>
+  <string name="widgets_picker_rail_action_first">První sekce</string>
+  <string name="widgets_picker_rail_action_last">Poslední sekce</string>
   <string name="widgets_not_added">Widget se nepřidal</string>
   <string name="widgets_options">Možnosti widgetu</string>
   <string name="widgets_action_resize">Změnit velikost</string>

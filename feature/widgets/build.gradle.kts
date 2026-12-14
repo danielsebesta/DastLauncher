@@ -18,6 +18,7 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:datastore"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:model"))
     implementation(project(":core:ui"))
     implementation(project(":data:widgets"))
 

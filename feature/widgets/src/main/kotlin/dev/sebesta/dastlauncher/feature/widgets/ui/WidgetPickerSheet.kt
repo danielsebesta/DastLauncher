@@ -5,14 +5,18 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -22,32 +26,44 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
+import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetPickerState
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListEntry
+import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPickerListModel
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderItem
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
+import dev.sebesta.dastlauncher.feature.widgets.picker.widgetPickerListModel
+import kotlinx.coroutines.launch
 
 /**
- * The installed widgets, one group per app, with a search field and a preview for each. The modal sheet is still
- * experimental in Material 3, so the opt-in lives here, as in the home app sheet.
+ * Installed widgets grouped by app under letter section headers, with a search field, live previews, and a
+ * letter rail. The modal sheet is still experimental in Material 3, so the opt-in lives here.
  *
  * @param loadPreview blocking work done off the main thread by the caller; called once per visible row.
  */
@@ -65,31 +81,91 @@ internal fun WidgetPickerSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(Modifier.navigationBarsPadding().padding(horizontal = Spacing.Large)) {
-            Text(
-                text = stringResource(R.string.widgets_picker_title),
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(bottom = Spacing.Small).semantics { heading() },
+        WidgetPickerContent(
+            state = state,
+            onQueryChange = onQueryChange,
+            loadPreview = loadPreview,
+            onSelect = onSelect,
+            modifier = Modifier.navigationBarsPadding(),
+        )
+    }
+}
+
+/**
+ * Sheet body without the modal chrome: used by the live sheet and by screenshot / UI tests.
+ */
+@Composable
+internal fun WidgetPickerContent(
+    state: WidgetPickerState,
+    onQueryChange: (String) -> Unit,
+    loadPreview: suspend (ProviderSelection) -> WidgetPreview,
+    onSelect: (ProviderSelection) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val model = remember(state.groups) { widgetPickerListModel(state.groups) }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    var selectedLetter by remember(model.letters) { mutableIntStateOf(0) }
+    val searching = state.query.isNotBlank()
+
+    Column(modifier.padding(horizontal = Spacing.Large)) {
+        Text(
+            text = stringResource(R.string.widgets_picker_title),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.padding(bottom = Spacing.Small).semantics { heading() },
+        )
+        OutlinedTextField(
+            value = state.query,
+            onValueChange = onQueryChange,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            label = { Text(stringResource(R.string.widgets_picker_search)) },
+        )
+        val showRail = !searching && model.letters.isNotEmpty()
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(max = WidgetTokens.PreviewHeight * 5)
+                .padding(top = Spacing.Small),
+        ) {
+            PickerList(
+                model = model,
+                listState = listState,
+                loadPreview = loadPreview,
+                onSelect = onSelect,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight()
+                    .then(if (showRail) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier),
             )
-            OutlinedTextField(
-                value = state.query,
-                onValueChange = onQueryChange,
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                label = { Text(stringResource(R.string.widgets_picker_search)) },
-            )
-            PickerList(state.groups, loadPreview, onSelect)
+            if (showRail) {
+                WidgetPickerRail(
+                    letters = model.letters,
+                    selectedIndex = selectedLetter.coerceIn(0, model.letters.lastIndex),
+                    onJump = { index ->
+                        selectedLetter = index
+                        val letter = model.letters[index]
+                        val target = model.firstIndexFor(letter) ?: return@WidgetPickerRail
+                        scope.launch { listState.scrollToItem(target) }
+                    },
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .fillMaxHeight(),
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun PickerList(
-    groups: List<WidgetProviderGroup>,
+    model: WidgetPickerListModel,
+    listState: LazyListState,
     loadPreview: suspend (ProviderSelection) -> WidgetPreview,
     onSelect: (ProviderSelection) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    if (groups.isEmpty()) {
+    if (model.entries.isEmpty()) {
         Text(
             text = stringResource(R.string.widgets_picker_empty),
             style = MaterialTheme.typography.bodyMedium,
@@ -97,14 +173,39 @@ private fun PickerList(
         )
         return
     }
-    LazyColumn(Modifier.heightIn(max = WidgetTokens.PreviewHeight * 5)) {
-        groups.forEach { group ->
-            item(key = "app:${group.packageName}:${group.profile}") { GroupHeader(group) }
-            items(group.providers, key = { "${group.profile}:${it.selection.info.provider.flattenToString()}" }) {
-                ProviderRow(it, loadPreview, onSelect)
+    val symbolsDescription = stringResource(R.string.widgets_picker_rail_symbols)
+    LazyColumn(
+        state = listState,
+        modifier = modifier.testTag(WidgetPickerTestTags.LIST),
+    ) {
+        itemsIndexed(
+            items = model.entries,
+            key = { index, entry -> entryKey(index, entry) },
+        ) { _, entry ->
+            when (entry) {
+                is WidgetPickerListEntry.LetterHeader -> SectionHeader(
+                    text = entry.letter,
+                    backdrop = Backdrop.Surface,
+                    contentDescription = if (entry.letter == AppSection.OTHER) symbolsDescription else null,
+                    contentPadding = PaddingValues(),
+                )
+
+                is WidgetPickerListEntry.AppHeader -> GroupHeader(entry.group)
+
+                is WidgetPickerListEntry.Provider -> ProviderRow(entry.item, loadPreview, onSelect)
             }
         }
     }
+}
+
+private fun entryKey(index: Int, entry: WidgetPickerListEntry): String = when (entry) {
+    is WidgetPickerListEntry.LetterHeader -> "letter:${entry.letter}"
+
+    is WidgetPickerListEntry.AppHeader ->
+        "app:${entry.group.packageName}:${entry.group.profile}:$index"
+
+    is WidgetPickerListEntry.Provider ->
+        "provider:${entry.group.profile}:${entry.item.selection.info.provider.flattenToString()}"
 }
 
 @Composable
@@ -116,7 +217,7 @@ private fun GroupHeader(group: WidgetProviderGroup) {
             group.appLabel
         },
         style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(top = Spacing.Large, bottom = Spacing.Small).semantics { heading() },
+        modifier = Modifier.padding(top = Spacing.Medium, bottom = Spacing.Small).semantics { heading() },
     )
 }
 
@@ -179,7 +280,11 @@ private fun sizeText(hint: WidgetSizeHint): String = when (hint) {
 @Composable
 private fun WidgetPickerSheetPreview() {
     DastLauncherTheme {
-        WidgetPickerSheet(WidgetPickerState(), onQueryChange = {
-        }, loadPreview = { WidgetPreview.None }, onSelect = {}, onDismiss = {})
+        WidgetPickerContent(
+            state = WidgetPickerState(),
+            onQueryChange = {},
+            loadPreview = { WidgetPreview.None },
+            onSelect = {},
+        )
     }
 }

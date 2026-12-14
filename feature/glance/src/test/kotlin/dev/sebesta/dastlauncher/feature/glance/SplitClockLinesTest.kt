@@ -15,8 +15,23 @@ internal class SplitClockLinesTest {
     }
 
     @Test
-    fun twelveHourMarkerStaysOnTheSecondLine() {
-        assertEquals(listOf("3", "34 PM"), splitClockLines("3:34 PM"))
+    fun trailingMarkerIsDropped() {
+        assertEquals(listOf("8", "50"), splitClockLines("8:50 PM"))
+    }
+
+    @Test
+    fun narrowNoBreakSpaceBeforeTheMarkerIsDropped() {
+        assertEquals(listOf("8", "50"), splitClockLines("8:50\u202FPM"))
+    }
+
+    @Test
+    fun leadingMarkerIsDropped() {
+        assertEquals(listOf("8", "50"), splitClockLines("오후 8:50"))
+    }
+
+    @Test
+    fun nonLatinDigitsAreKept() {
+        assertEquals(listOf("٨", "٥٠"), splitClockLines("٨:٥٠ م"))
     }
 
     @Test
@@ -25,7 +40,7 @@ internal class SplitClockLinesTest {
     }
 
     @Test
-    fun leadingMarkerKeepsTheClockWhole() {
-        assertEquals(listOf("PM 3:34"), splitClockLines("PM 3:34"))
+    fun clockWithoutDigitsStaysWhole() {
+        assertEquals(listOf("noon"), splitClockLines("noon"))
     }
 }

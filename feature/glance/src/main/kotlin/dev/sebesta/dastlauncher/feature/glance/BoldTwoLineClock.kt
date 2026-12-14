@@ -50,16 +50,19 @@ internal fun BoldTwoLineClock(clock: String, onClick: () -> Unit, onLongClick: (
 }
 
 /**
- * Hours on the first line and the rest on the second. Locales separate hours and minutes with ':' or '.' (Finnish
- * "15.34"), so this splits at the first non-digit after the leading digits; a clock with no such break stays whole.
+ * Hours on the first line and minutes on the second, never an AM/PM marker: a marker on the second line would make it
+ * wider than the first. The clock is the device's own text, so the hours and the minutes are its first two runs of
+ * digits whatever sits around them: a marker before the time (Korean "오후 8:50"), after it ("8:50 PM"), and a ':' or
+ * '.' (Finnish "15.34") between them. A clock without two such runs stays whole. The accessibility description keeps
+ * the full clock, marker included.
  */
 internal fun splitClockLines(clock: String): List<String> {
     val trimmed = clock.trim()
-    val hoursEnd = trimmed.indexOfFirst { !it.isDigit() }
-    if (hoursEnd <= 0) return listOf(trimmed)
-    val rest = trimmed.substring(hoursEnd + 1).trim()
-    return if (rest.isEmpty()) listOf(trimmed) else listOf(trimmed.substring(0, hoursEnd), rest)
+    val runs = DIGIT_RUN.findAll(trimmed).map { it.value }.toList()
+    return if (runs.size >= 2) runs.take(2) else listOf(trimmed)
 }
+
+private val DIGIT_RUN = Regex("\\p{Nd}+")
 
 @Preview
 @Composable

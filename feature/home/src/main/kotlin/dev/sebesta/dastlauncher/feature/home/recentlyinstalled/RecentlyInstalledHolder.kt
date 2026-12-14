@@ -39,6 +39,7 @@ internal class RecentlyInstalledHolder internal constructor(
         dismissedKeys: Set<RecentlyInstalledKey>,
         firstRunAtMillis: Long = 0L,
         windowMillis: Long = RECENTLY_INSTALLED_WINDOW_MILLIS,
+        maxShown: Int = RECENTLY_INSTALLED_MAX_SHOWN,
     ): List<AppEntry> {
         val now = nowMillis()
         return entries
@@ -52,7 +53,7 @@ internal class RecentlyInstalledHolder internal constructor(
                     RecentlyInstalledKey.of(entry) !in dismissedKeys
             }
             .sortedByDescending { it.firstInstallTimeMillis }
-            .take(RECENTLY_INSTALLED_MAX_SHOWN)
+            .take(maxShown)
     }
 
     suspend fun dismiss(entry: AppEntry) {

@@ -178,6 +178,7 @@ private fun ColumnPane(
             showList = column.listOpen,
             widget = widget?.let { slot -> { slot(widgetSlot) } },
             suggestions = state.suggestedApps,
+            dastLauncherSection = state.dastLauncherSection,
         ),
         mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
         listState = column.listState,

@@ -76,6 +76,20 @@ class OnWallpaperColorResolverTest {
     }
 
     @Test
+    fun `the top scrim is the scrim tone at a fixed subtle alpha on either wallpaper`() {
+        val onDark = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
+        val onLight = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)
+        val noColours = resolveOnWallpaperColors(WallpaperHint.NoColors, dim = 0f)
+
+        assertEquals(Color.Black, onDark.topScrim.copy(alpha = 1f))
+        assertEquals(Color.White, onLight.topScrim.copy(alpha = 1f))
+        assertEquals(Color.Black, noColours.topScrim.copy(alpha = 1f))
+        listOf(onDark, onLight, noColours).forEach { colors ->
+            assertTrue(colors.topScrim.alpha in 0.2f..0.5f)
+        }
+    }
+
+    @Test
     fun `shadowed text keeps its style and gains the shadow`() {
         val colors = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
 

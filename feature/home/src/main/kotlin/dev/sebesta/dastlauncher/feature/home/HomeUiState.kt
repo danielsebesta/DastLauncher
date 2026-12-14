@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
+import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 
 sealed interface HomeUiState {
@@ -36,6 +37,11 @@ sealed interface HomeUiState {
         val showNotHomeCard: Boolean = false,
         /** The apps installed inside the recently installed window, newest first; empty hides the card. */
         val recentlyInstalled: List<AppEntry> = emptyList(),
+        /**
+         * The synthetic "DastLauncher" section at the very end of the app list: a compact second entry point to
+         * the recently installed apps plus a "DastLauncher settings" row. Always present while the list is open.
+         */
+        val dastLauncherSection: DastLauncherSection = DastLauncherSection(emptyList()),
         /**
          * The suggested most-used apps filling the end of the favourites block (parity H5), most-used first and
          * excluding the favourites themselves; empty when suggestions are off or nothing qualifies.

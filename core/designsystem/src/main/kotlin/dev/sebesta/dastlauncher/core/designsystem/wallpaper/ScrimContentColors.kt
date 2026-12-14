@@ -22,6 +22,7 @@ fun ProvideScrimContentColors(onScrim: Boolean, content: @Composable () -> Unit)
         onWallpaper = scheme.onSurface,
         onWallpaperVariant = scheme.onSurfaceVariant,
         scrim = Color.Transparent,
+        topScrim = Color.Transparent,
         shadow = Shadow.None,
     )
     CompositionLocalProvider(LocalOnWallpaperColors provides colors, content = content)

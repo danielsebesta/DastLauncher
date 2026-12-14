@@ -115,6 +115,12 @@ internal class HomeScreenshotTest(
             ready(),
             interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
         ),
+
+        /** The synthetic "DastLauncher" section after the "#" section: recent apps plus its settings row. */
+        DastLauncherSection(
+            ready().copy(dastLauncherSection = PreviewData.dastLauncherSection),
+            interact = { rule -> rule.jumpTo(entry = PreviewData.sections.size.toFloat()) },
+        ),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
         /** Home as it looks after "Look around first", or on any start while another app is the home app. */

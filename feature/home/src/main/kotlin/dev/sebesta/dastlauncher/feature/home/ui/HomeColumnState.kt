@@ -239,8 +239,9 @@ internal fun rememberHomeColumnState(
 /**
  * The first item of each rail entry, for a column that starts with [leadingItems] cards, then [favouriteCount]
  * favourites and [suggestionCount] suggestions at their end, under a caption item when any suggestion shows
- * (spec rules 4 and 13, parity H5). The home entry is the start of the column; Settings is always last after
- * [trailingItemsBeforeSettings] profile rows (rule 18).
+ * (spec rules 4 and 13, parity H5). The home entry is the start of the column; after the sections come
+ * [trailingItemsBeforeSettings] items that have no rail entry — the "DastLauncher" section and the profile rows —
+ * and Settings is always last (rule 18).
  */
 internal fun entryItemIndexes(
     leadingItems: Int,

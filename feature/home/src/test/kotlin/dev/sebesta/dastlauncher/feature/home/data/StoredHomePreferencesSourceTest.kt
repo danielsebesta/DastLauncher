@@ -61,6 +61,19 @@ class StoredHomePreferencesSourceTest {
     }
 
     @Test
+    fun theHiddenStatusBarSwitchReachesThePreferencesAsAnInvisibleBar() = runTest {
+        val source = StoredHomePreferencesSource(
+            FixedHomeSettingsStore(StoredHomeSettings()),
+            FixedSettings(
+                appearance = AppearanceSettings(),
+                home = HomeSettings(hideStatusBar = true),
+            ),
+        )
+
+        assertEquals(false, source.preferences.first().statusBarVisible)
+    }
+
+    @Test
     fun aHiddenRailTakesNoWidthFromTheColumn() {
         assertEquals(0, HomePreferences(showRail = false).railWidthDp)
         assertEquals(HomePreferences.DEFAULT_STRIP_WIDTH_DP, HomePreferences().railWidthDp)

@@ -38,6 +38,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
+import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
 /**
@@ -50,6 +51,8 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
  *   host has no widgets.
  * @property onOpenSettings the "Settings" row at the end of the column was tapped.
  * @property suggestions the most-used apps filling the end of the favourites block (parity H5), most-used first.
+ * @property dastLauncherSection the synthetic "DastLauncher" section after the last letter section: the recently
+ *   installed apps as rows plus a "DastLauncher settings" row.
  */
 internal class ColumnContent(
     val favourites: List<HomeFavourite>,
@@ -60,6 +63,7 @@ internal class ColumnContent(
     val showList: Boolean = true,
     val widget: (@Composable () -> Unit)? = null,
     val suggestions: List<AppEntry> = emptyList(),
+    val dastLauncherSection: DastLauncherSection = DastLauncherSection(emptyList()),
 )
 
 /**
@@ -78,8 +82,9 @@ internal class ColumnMask(val entry: Int?, val othersAlpha: () -> Float) {
 }
 
 /**
- * The one scrolling column: the favourites first, then, while the list is open, the app list with the "Work apps" row
- * and the private space after the last section (home and rail spec rules 1 and 4, design brief section 1).
+ * The one scrolling column: the favourites first, then, while the list is open, the app list, the synthetic
+ * "DastLauncher" section at its end, the "Work apps" row and the private space, and the Settings section last
+ * (home and rail spec rules 1, 4 and 18, design brief section 1).
  *
  * @param contentPadding vertical padding for the column's top line and bottom clearance.
  * @param horizontalPadding keeps non-widget items out from under the rail strip while allowing full-width widgets to
@@ -115,7 +120,17 @@ internal fun HomeColumn(
         if (content.showList) {
             item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask, horizontalPadding)
-            // Profile rows sit after "#" and before Settings; not rail entries yet, so they fade with any scrub.
+            // The "DastLauncher" section ends the app list, after the last letter section and before the profile
+            // rows; it has no rail entry, so it fades with any scrub.
+            dastLauncherSectionItems(
+                section = content.dastLauncherSection,
+                environment = environment,
+                onOpenSettings = content.onOpenSettings,
+                mask = mask,
+                horizontalPadding = horizontalPadding,
+            )
+            // Profile rows sit after the "DastLauncher" section and before Settings; not rail entries, so they fade
+            // with any scrub.
             val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
             profileItems(content.profileRows, environment, profileAlpha, horizontalPadding)
             settingsSection(content.sections.size, content.onOpenSettings, mask, horizontalPadding)

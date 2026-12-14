@@ -34,11 +34,14 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.home.data.DASTLAUNCHER_SECTION_RECENT_MAX
+import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
+import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
 import dev.sebesta.dastlauncher.feature.home.data.homeSections
@@ -51,6 +54,7 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
 import dev.sebesta.dastlauncher.feature.home.popup.toHomeRowPopup
+import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RECENTLY_INSTALLED_MAX_SHOWN
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
@@ -589,6 +593,14 @@ class HomeViewModel @Inject internal constructor(
         val favouriteItems = index.favouriteItems(rows.favourites, rows.folders)
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
+        // One read feeds both the card (its own cap) and the wider "DastLauncher" section rows.
+        val recentApps = recentlyInstalledHolder.visibleApps(
+            entries = index.entries,
+            favouriteIds = favourites.map { it.id }.toSet(),
+            dismissedKeys = local.dismissedRecentlyInstalled,
+            firstRunAtMillis = appIndex.firstRunAtMillis,
+            maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
+        )
         return HomeUiState.Ready(
             favouriteItems = favouriteItems,
             sections = index.homeSections(
@@ -608,12 +620,8 @@ class HomeViewModel @Inject internal constructor(
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
-            recentlyInstalled = recentlyInstalledHolder.visibleApps(
-                entries = index.entries,
-                favouriteIds = favourites.map { it.id }.toSet(),
-                dismissedKeys = local.dismissedRecentlyInstalled,
-                firstRunAtMillis = appIndex.firstRunAtMillis,
-            ),
+            recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
+            dastLauncherSection = dastLauncherSection(recentApps),
             optionsFor = local.sheet.entry?.let { id ->
                 index.entryOf(id)?.let { entry ->
                     AppOptions(

@@ -131,6 +131,8 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     ) {
         // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
+            // Above the wallpaper and its dim, below the whole surface: the status-bar icons' shade (parity C10).
+            StatusBarScrim(visible = state.preferences.statusBarVisible)
             HomeSurface(
                 scene = scene,
                 header = header,
@@ -201,8 +203,10 @@ private fun rememberHomeItemIndexes(
 ): List<Int> {
     val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
         state.mediaCard != null || hasSetupCards
+    // After the last letter section come the "DastLauncher" section's items, then the profile rows, then Settings.
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
-        (state.privateSpace?.let { 1 + it.entries.size } ?: 0)
+        (state.privateSpace?.let { 1 + it.entries.size } ?: 0) +
+        state.dastLauncherSection.itemCount
     return remember(
         hasLeadingCard,
         hasWidget,

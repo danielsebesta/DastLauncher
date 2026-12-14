@@ -13,6 +13,8 @@ import androidx.compose.ui.text.TextStyle
  * @property onWallpaper labels and icons.
  * @property onWallpaperVariant secondary text such as a notification preview.
  * @property scrim drawn behind each text region; transparent when both roles already reach 4.5:1.
+ * @property topScrim the soft top-edge gradient behind the status bar: the scrim tone at a fixed subtle alpha,
+ *   dark over dark wallpapers and light over light ones, so it always sits opposite the status-bar icon tone.
  * @property shadow a soft halo in the opposite tone that lifts text and glyphs off a busy wallpaper. It is not
  *   counted towards the 4.5:1 floor (customisation spec rule 51); the scrim does that work.
  */
@@ -21,6 +23,7 @@ data class OnWallpaperColors(
     val onWallpaper: Color,
     val onWallpaperVariant: Color,
     val scrim: Color,
+    val topScrim: Color,
     val shadow: Shadow = Shadow.None,
 ) {
     /** [style] with the on-wallpaper shadow, for text drawn straight on the wallpaper. */

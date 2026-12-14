@@ -63,6 +63,21 @@ class RecentlyInstalledHolderTest {
     }
 
     @Test
+    fun maxShownWidensTheListForTheDastLauncherSectionWhileTheCardKeepsThree() {
+        val apps = (1..6).map { app("App$it", NOW - it * 1_000L) }
+
+        val forSection = holder.visibleApps(
+            entries = apps,
+            favouriteIds = emptySet(),
+            dismissedKeys = emptySet(),
+            firstRunAtMillis = FIRST_RUN,
+            maxShown = 5,
+        )
+        assertEquals(apps.sortedByDescending { it.firstInstallTimeMillis }.take(5), forSection)
+        assertEquals(RECENTLY_INSTALLED_MAX_SHOWN, visible(*apps.toTypedArray()).size)
+    }
+
+    @Test
     fun aFavouriteOrTheOwnEntryOrAPrivateAppIsNotShown() {
         val favourite = app("Favourite", NOW - 1_000)
         val own = app("DastLauncher", NOW - 1_000, isSelf = true)

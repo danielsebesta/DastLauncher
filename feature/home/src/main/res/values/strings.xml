@@ -27,6 +27,8 @@
   <string name="home_menu_edit_favourites_summary">Long-press a favourite to reorder</string>
   <string name="home_menu_wallpaper">Wallpaper</string>
   <string name="home_settings_row">Settings</string>
+  <string name="home_dastlauncher_section">DastLauncher</string>
+  <string name="home_dastlauncher_settings_row">DastLauncher settings</string>
   <string name="home_app_action_open">Open</string>
   <string name="home_app_action_options">App options</string>
   <string name="home_app_action_row_popup">Notifications and shortcuts</string>

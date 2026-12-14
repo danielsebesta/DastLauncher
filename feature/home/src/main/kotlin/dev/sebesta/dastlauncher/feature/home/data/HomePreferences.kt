@@ -28,6 +28,8 @@ data class HomePreferences(
     val sortWithinSectionByUsage: Boolean = false,
     /** How far the clock and favourites were moved from their default place, positive down. */
     val blockOffsetDp: Int = 0,
+    /** The system status bar is shown; home draws its top scrim only then (parity C10). */
+    val statusBarVisible: Boolean = true,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

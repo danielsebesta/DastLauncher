@@ -24,14 +24,20 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 
 /**
- * The end of the app list: one synthetic Settings row that looks like a normal app row (icon tile + label). It is
- * assembled only in home, never in the app index, and stays reachable whatever the settings say (settings spec rule
- * 13). The short "Settings" / "Nastavení" label matches this row and the rail; search keeps the longer
- * "DastLauncher settings" name so hits stay distinct among other results.
+ * A synthetic settings row that looks like a normal app row (icon tile + label). It is assembled only in home,
+ * never in the app index, and stays reachable whatever the settings say (settings spec rule 13). The terminal
+ * Settings section uses the short "Settings" / "Nastavení" label, which also matches the rail; the "DastLauncher"
+ * section at the end of the list uses the longer [R.string.home_dastlauncher_settings_row] label so the two rows
+ * stay distinct, while search keeps the same longer name so hits stay distinct among other results.
  */
 @Composable
-internal fun SettingsEntryRow(alpha: () -> Float, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.home_settings_row)
+internal fun SettingsEntryRow(
+    alpha: () -> Float,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    labelRes: Int = R.string.home_settings_row,
+) {
+    val label = stringResource(labelRes)
     val iconColor = MaterialTheme.colorScheme.onSurface
     AppRow(
         label = label,

@@ -53,6 +53,9 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSyst
  * shortcut to the row popup. The surface is laid out left to right (see HomeContent), so the design system's
  * start edge is the physical left edge here, whichever the thumb side is (home and rail spec rule 6). The preview
  * under a favourite opens that notification instead of the app (notifications spec rule 17).
+ *
+ * @param idPrefix prefixes the row's bounds and swipe id, so a section that can list the same app as another row
+ *   (the "DastLauncher" section at the end of the list) keeps its own row identity in the arbiter.
  */
 @Composable
 internal fun AppRow(
@@ -64,8 +67,9 @@ internal fun AppRow(
     favouriteIndex: Int = -1,
     favouriteCount: Int = 0,
     isSuggestion: Boolean = false,
+    idPrefix: String = "",
 ) {
-    val id = rowId(app.id)
+    val id = idPrefix + rowId(app.id)
     val bounds = environment.bounds
     val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
     val dismissPreviewLabel = stringResource(R.string.home_app_action_dismiss_preview)

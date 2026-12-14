@@ -16,6 +16,9 @@ private val DarkTextVariant = DarkText.copy(alpha = 0.80f)
 private const val FIXED_SCRIM_ALPHA = 0.6f
 private const val SCRIM_ALPHA_STEPS = 20
 
+// Subtle enough to read as shading, strong enough to carry the status-bar icons over a bright sky.
+private const val TOP_SCRIM_ALPHA = 0.32f
+
 private data class TextPair(val text: Color, val variant: Color, val scrimBase: Color)
 
 private val LightPair = TextPair(LightText, LightTextVariant, scrimBase = Color.Black)
@@ -36,6 +39,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpa
             onWallpaper = LightPair.text,
             onWallpaperVariant = LightPair.variant,
             scrim = LightPair.scrimBase.copy(alpha = FIXED_SCRIM_ALPHA),
+            topScrim = LightPair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
             shadow = onWallpaperShadow(LightPair.scrimBase),
         )
     }
@@ -46,6 +50,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpa
         onWallpaper = pair.text,
         onWallpaperVariant = pair.variant,
         scrim = pair.scrimBase.copy(alpha = pair.scrimAlphaFor(backgrounds)),
+        topScrim = pair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
         shadow = onWallpaperShadow(pair.scrimBase),
     )
 }

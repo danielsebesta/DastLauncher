@@ -68,6 +68,32 @@ class IconSilhouetteTest {
         assertEquals(AppIconKind.Monochrome, IconPipeline(platform).kindOf(entry, IconStyle.Monochrome))
     }
 
+    /** A transparent square with an opaque red block in the middle: a glyph that fills a ninth of the layer. */
+    private fun centredBlock() = BitmapDrawable(
+        null,
+        Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply {
+            for (x in SIZE / 3 until SIZE * 2 / 3) {
+                for (y in SIZE / 3 until SIZE * 2 / 3) {
+                    setPixel(x, y, Color.RED)
+                }
+            }
+        },
+    )
+
+    @Test
+    fun `a foreground that is a solid plate keeps the colour icon instead of an inked blob`() {
+        platform.icons[entry] = {
+            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ColorDrawable(Color.RED))
+        }
+        val pipeline = IconPipeline(platform)
+
+        val rendered = checkNotNull(pipeline.render(request(IconStyle.Monochrome)))
+
+        assertEquals(AppIconKind.Adaptive, rendered.kind)
+        assertEquals(Color.RED, rendered.bitmap.getPixel(SIZE / 2, SIZE / 2))
+        assertEquals(AppIconKind.Adaptive, pipeline.kindOf(entry, IconStyle.Monochrome))
+    }
+
     @Test
     fun `a colour request for the same icon is unchanged`() {
         platform.icons[entry] = { legacy() }
@@ -85,7 +111,7 @@ class IconSilhouetteTest {
     @Test
     fun `a themed adaptive icon without a monochrome layer silhouettes its foreground and keeps the device mask`() {
         platform.icons[entry] = {
-            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), ColorDrawable(Color.RED))
+            AdaptiveIconDrawable(ColorDrawable(Color.BLUE), centredBlock())
         }
         val pipeline = IconPipeline(platform)
 

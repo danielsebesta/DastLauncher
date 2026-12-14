@@ -94,17 +94,9 @@ private fun AppSheetNotifications(
     nowMillis: Long,
 ) {
     val cards = content.activeNotifications
-    val prompt = content.notificationAccessOff
-    if (!prompt && cards.isEmpty() && notifications == null) return
+    if (cards.isEmpty() && notifications == null) return
     Column(Modifier.fillMaxWidth()) {
         BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
-        if (prompt) {
-            NotificationAccessPrompt(
-                onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
-                onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
-                modifier = Modifier.padding(horizontal = Spacing.Large),
-            )
-        }
         if (cards.isNotEmpty()) {
             RowNotificationsBlock(
                 notifications = cards,

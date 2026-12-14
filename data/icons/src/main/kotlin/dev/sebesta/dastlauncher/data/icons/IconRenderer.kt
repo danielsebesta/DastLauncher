@@ -22,7 +22,15 @@ import kotlin.math.roundToInt
  */
 private const val SILHOUETTE_ALPHA_THRESHOLD = 128
 
+/**
+ * Largest share of the icon square a silhouette may ink. A foreground that fills more than this is a plate or a
+ * full-bleed picture, and inking it gives a solid blob with no glyph in it, so the app keeps its own icon.
+ */
+private const val SILHOUETTE_MAX_INK_FRACTION = 0.55f
+private const val SILHOUETTE_PROBE_PX = 64
+
 /** Draws a platform drawable into a square bitmap. */
+@Suppress("TooManyFunctions")
 internal object IconRenderer {
     /** The kind of picture [drawable] gives in [style], or null when [style] is monochrome and it has no glyph. */
     fun kindOf(drawable: Drawable, style: IconStyle): AppIconKind? = when {
@@ -89,6 +97,20 @@ internal object IconRenderer {
         val source = createBitmap(sizePx, sizePx)
         drawSilhouetteSource(Canvas(source), drawable, mask, sizePx)
         return RenderedIcon(silhouetteOf(source), AppIconKind.Monochrome)
+    }
+
+    /**
+     * Whether [renderSilhouette] of [drawable] would show a glyph rather than a solid blob. It looks at the
+     * unmasked foreground at a small fixed size, so the answer depends on the drawable alone and the kind and the
+     * picture of one icon always agree.
+     */
+    fun hasReadableSilhouette(drawable: Drawable): Boolean {
+        val probe = createBitmap(SILHOUETTE_PROBE_PX, SILHOUETTE_PROBE_PX)
+        drawSilhouetteSource(Canvas(probe), drawable, IconMask.None, SILHOUETTE_PROBE_PX)
+        val pixels = IntArray(SILHOUETTE_PROBE_PX * SILHOUETTE_PROBE_PX)
+        probe.getPixels(pixels, 0, SILHOUETTE_PROBE_PX, 0, 0, SILHOUETTE_PROBE_PX, SILHOUETTE_PROBE_PX)
+        val inked = pixels.count { Color.alpha(it) >= SILHOUETTE_ALPHA_THRESHOLD }
+        return inked in 1..(pixels.size * SILHOUETTE_MAX_INK_FRACTION).toInt()
     }
 
     private fun drawSilhouetteSource(canvas: Canvas, drawable: Drawable, mask: IconMask, sizePx: Int) {

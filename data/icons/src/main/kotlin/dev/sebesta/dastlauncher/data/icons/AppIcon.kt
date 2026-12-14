@@ -59,6 +59,10 @@ fun AppIcon(
     }
 }
 
+/** A glyph the screen tints and puts on the tonal plate: a monochrome layer, a bundled symbol or a monogram. */
+private fun AppIconKind?.isGlyph(): Boolean =
+    this == AppIconKind.Monochrome || this == AppIconKind.Symbol || this == AppIconKind.Monogram
+
 /** What the system said about an icon: null for an icon that cannot be loaded, and the style it was asked in. */
 private class KindAnswer(val kind: AppIconKind?, val style: IconStyle)
 
@@ -111,7 +115,7 @@ private fun LoadedAppIcon(
             badge = badge,
             desaturated = desaturated,
             legacy = kind == AppIconKind.Legacy,
-            themed = kind == AppIconKind.Monochrome,
+            themed = kind.isGlyph(),
             style = answer?.style ?: requestedStyle,
         )
     }

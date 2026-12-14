@@ -142,27 +142,11 @@ class AppSheetPageTest {
     }
 
     @Test
-    fun theAccessPromptOffersAllowAndNotNow() {
+    fun theAppSheetNeverShowsTheNotificationAccessPrompt() {
         show(app(notificationAccessOff = true))
-
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_allow)).performClick()
-        assertEquals(listOf(AppPopupEvent.AllowNotificationAccess), events)
-    }
-
-    @Test
-    fun dismissingTheAccessPromptReportsIt() {
-        show(app(notificationAccessOff = true))
-
-        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_not_now)).performClick()
-        assertEquals(listOf(AppPopupEvent.DismissNotificationAccess), events)
-    }
-
-    @Test
-    fun theAccessPromptIsHiddenWhenAccessIsOn() {
-        show(app())
 
         compose.onNodeWithText(context.getString(R.string.apppopup_notification_access)).assertDoesNotExist()
+        compose.onNodeWithText(context.getString(R.string.apppopup_notification_access_allow)).assertDoesNotExist()
     }
 
     @Test

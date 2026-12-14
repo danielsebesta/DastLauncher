@@ -52,6 +52,17 @@ class RowPopupBlocksTest {
     }
 
     @Test
+    fun theAccessPromptCountsAsContentExceptWhileWorkAppsArePaused() {
+        val off = state(hasWidget = false, shortcuts = emptyList(), notifications = emptyList())
+        val prompting = off.copy(content = off.content.copy(notificationAccessOff = true))
+
+        assertTrue(prompting.blocks(true).accessPrompt)
+        assertFalse(prompting.blocks(true).isEmpty)
+        val paused = prompting.copy(content = prompting.content.copy(workPaused = true))
+        assertFalse(paused.blocks(true).accessPrompt)
+    }
+
+    @Test
     fun noWidgetSlotMeansNoWidgetBlock() {
         assertFalse(state().blocks(hasWidgetSlot = false).widget)
     }

@@ -50,6 +50,7 @@ internal fun AppSheetHost(
         onNamingFolder = { namingFolder = it },
         onIconFromEdit = { iconOpenedFromEdit = it },
         loadIconPackPreview = loadIconPackPreview,
+        icon = icon,
     )
     if (namingFolder) {
         PopupSheet(environment = environment, onDismiss = { namingFolder = false }, onEvent = onEvent) {
@@ -76,6 +77,7 @@ private fun AppSheetOverlay(
     onNamingFolder: (Boolean) -> Unit,
     onIconFromEdit: (Boolean) -> Unit,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
+    icon: (@Composable () -> Unit)?,
 ) {
     if (overlay == null) return
     val overlayNotice = environment.notice.takeIf { !namingFolder }
@@ -108,6 +110,7 @@ private fun AppSheetOverlay(
                 onOverlay(if (backToEdit) AppOverlay.Edit else null)
             },
             loadIconPackPreview = loadIconPackPreview,
+            icon = icon,
         )
     }
 }
@@ -122,6 +125,7 @@ private fun OverlayPage(
     onOpenIconPicker: () -> Unit,
     onCloseIconPicker: () -> Unit,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
+    icon: (@Composable () -> Unit)?,
 ) {
     when (overlay) {
         AppOverlay.Edit -> EditPage(
@@ -156,6 +160,7 @@ private fun OverlayPage(
             },
             onCancel = onCloseIconPicker,
             loadPreview = loadIconPackPreview,
+            icon = icon,
         )
 
         AppOverlay.CreateShortcut -> CreateShortcutPage(

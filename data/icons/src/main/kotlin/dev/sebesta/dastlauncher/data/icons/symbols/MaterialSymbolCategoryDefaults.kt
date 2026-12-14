@@ -6,16 +6,28 @@ import android.content.pm.ApplicationInfo
  * Category→glyph table: Game→sports_esports, Audio→music_note, Video→movie, Image→photo_library,
  * Social→chat, News→newspaper, Maps→map, Productivity→checklist. The intent classifier maps
  * dial→phone, SMS→chat, web→public, camera→photo_camera, image content→photo_library,
- * audio content→music_note and video content→movie. Category wins over intent, which wins over
- * the known-package table below; every returned name is checked against the bundled catalog.
- * Returns null when there is no confident match (picker may still offer the full catalog).
+ * audio content→music_note and video content→movie. A package in the curated table below wins over
+ * the category, which wins over the intent: a store category is often wrong for a famous app (Chrome files itself
+ * under Productivity), and a contacts app also answers the dial intent. Every returned name is checked against the
+ * bundled catalog. Returns null when there is no confident match, and the app then keeps its own icon.
  */
 object MaterialSymbolCategoryDefaults {
     fun symbolFor(category: Int?, intentSymbol: String?, packageName: String): String? =
-        category.categorySymbol() ?: intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
-            ?: packageName.knownPackageSymbol()
+        if (packageName in KEEP_OWN_ICON) {
+            null
+        } else {
+            packageName.knownPackageSymbol() ?: category.categorySymbol()
+                ?: intentSymbol?.takeIf(MaterialSymbolCatalog::contains)
+        }
 
     fun symbolFor(category: Int?, packageName: String): String? = symbolFor(category, null, packageName)
+
+    // The catalog has no person glyph, and the intent classifier would call these apps phones.
+    private val KEEP_OWN_ICON = setOf(
+        "com.android.contacts",
+        "com.google.android.contacts",
+        "com.samsung.android.app.contacts",
+    )
 
     private fun String.knownPackageSymbol(): String? = when (this) {
         "com.android.dialer",

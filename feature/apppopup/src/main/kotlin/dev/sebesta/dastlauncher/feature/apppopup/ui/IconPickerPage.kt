@@ -25,6 +25,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -40,6 +42,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
+import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
@@ -60,6 +63,7 @@ internal fun IconPickerPage(
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
     loadPreview: (suspend (String) -> Drawable?)? = null,
+    icon: (@Composable () -> Unit)? = null,
 ) {
     val storedMonogram = (model.selection as? IconSelection.Monogram)?.text
     var draft by remember(model.monogram, storedMonogram) {
@@ -69,6 +73,9 @@ internal fun IconPickerPage(
         SheetHeader(
             header = HeaderModel(title = stringResource(R.string.apppopup_change_icon)),
             onClose = onCancel,
+            icon = icon?.let { appIcon ->
+                { Box(Modifier.size(AppSheetTokens.HeaderIcon), contentAlignment = Alignment.Center) { appIcon() } }
+            },
         )
         ChoiceRow(
             label = stringResource(R.string.apppopup_icon_system),
@@ -177,7 +184,14 @@ private fun SymbolGrid(
 ) {
     val font = remember { FontFamily(Font(IconsR.font.material_symbols_rounded_subset)) }
     val rows = MaterialSymbolCatalog.all().chunked(SYMBOL_COLUMNS)
-    Column(Modifier.fillMaxWidth().padding(horizontal = Spacing.Small)) {
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
+            .clip(MaterialTheme.shapes.large)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .padding(Spacing.Small),
+    ) {
         for (row in rows) {
             Row(Modifier.fillMaxWidth()) {
                 for (entry in row) {
@@ -209,11 +223,10 @@ private fun SymbolCell(
     Box(
         modifier = modifier
             .heightIn(min = Sizes.MinTouchTarget)
+            .clip(MaterialTheme.shapes.medium)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .semantics { contentDescription = label }
-            .background(
-                if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-            ),
+            .background(if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent),
         contentAlignment = Alignment.Center,
     ) {
         Text(

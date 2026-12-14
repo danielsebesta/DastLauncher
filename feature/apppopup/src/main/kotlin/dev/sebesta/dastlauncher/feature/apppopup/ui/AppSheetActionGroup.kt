@@ -2,10 +2,14 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
@@ -45,14 +49,22 @@ internal fun AppSheetActionGroup(
             }
         },
         icon = { action, selected ->
-            if (action == SheetAction.Favourite || action == SheetAction.RemoveFavourite) {
-                Icon(
-                    imageVector = if (selected) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                    contentDescription = null,
-                )
-            }
+            action.tileIcon(selected)?.let { Icon(imageVector = it, contentDescription = null) }
         },
     )
+}
+
+private fun SheetAction.tileIcon(selected: Boolean): ImageVector? = when (this) {
+    SheetAction.Favourite, SheetAction.RemoveFavourite ->
+        if (selected) Icons.Filled.Star else Icons.Outlined.StarBorder
+
+    SheetAction.Folder -> Icons.Outlined.Folder
+
+    SheetAction.Edit -> Icons.Outlined.Edit
+
+    SheetAction.Hide -> Icons.Outlined.VisibilityOff
+
+    else -> null
 }
 
 @Preview(widthDp = 360)

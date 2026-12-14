@@ -137,9 +137,10 @@ class IconPipelinePackTest {
 
         assertEquals(Color.RED, checkNotNull(plain.render(request())).bitmap.getPixel(0, 0))
 
-        // Themed with neither a pack nor a monochrome layer: a silhouette keeps the icon themed, in ink, not red.
-        val silhouette = checkNotNull(plain.render(request(IconStyle.Monochrome)))
-        assertEquals(AppIconKind.Monochrome, silhouette.kind)
-        assertEquals(Color.BLACK, silhouette.bitmap.getPixel(0, 0))
+        // Themed with neither a pack nor a monochrome layer, and a picture that is one solid fill: inking it would
+        // give a blob, so the icon stays as the app made it.
+        val solid = checkNotNull(plain.render(request(IconStyle.Monochrome)))
+        assertEquals(AppIconKind.Legacy, solid.kind)
+        assertEquals(Color.RED, solid.bitmap.getPixel(0, 0))
     }
 }

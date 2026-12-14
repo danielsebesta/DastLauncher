@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -60,7 +61,7 @@ internal fun PopupSheet(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
         dragHandle = { BottomSheetDefaults.DragHandle() },
         content = {
-            Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.fillMaxWidth().navigationBarsPadding()) {
                 Column(
                     Modifier
                         .heightIn(max = window.height * PopupMetrics.MAX_HEIGHT_FRACTION)

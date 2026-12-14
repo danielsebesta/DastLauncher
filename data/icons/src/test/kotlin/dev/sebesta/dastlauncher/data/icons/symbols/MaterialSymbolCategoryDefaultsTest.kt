@@ -7,16 +7,26 @@ import org.junit.Test
 
 class MaterialSymbolCategoryDefaultsTest {
     @Test
-    fun `category precedes standard intent family and package mapping`() {
+    fun `category precedes standard intent family`() {
         assertEquals(
             "sports_esports",
-            MaterialSymbolCategoryDefaults.symbolFor(
-                ApplicationInfo.CATEGORY_GAME,
-                "phone",
-                "com.google.android.dialer",
-            ),
+            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_GAME, "phone", "com.example.game"),
         )
         assertEquals("phone", MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.example.unknown"))
+    }
+
+    @Test
+    fun `a well-known package beats a wrong store category`() {
+        assertEquals(
+            "public",
+            MaterialSymbolCategoryDefaults.symbolFor(ApplicationInfo.CATEGORY_PRODUCTIVITY, null, "com.android.chrome"),
+        )
+    }
+
+    @Test
+    fun `contacts apps keep their own icon instead of a phone glyph`() {
+        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.google.android.contacts"))
+        assertNull(MaterialSymbolCategoryDefaults.symbolFor(null, "phone", "com.android.contacts"))
     }
 
     @Test

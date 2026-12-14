@@ -75,6 +75,13 @@ internal fun RowPopupCard(
                     widget()
                 }
             }
+            if (blocks.accessPrompt) {
+                NotificationAccessPrompt(
+                    onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
+                    onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
+                    modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+                )
+            }
             if (blocks.notifications.isNotEmpty()) {
                 RowNotificationsBlock(notifications = blocks.notifications, nowMillis = nowMillis, onEvent = onEvent)
             }

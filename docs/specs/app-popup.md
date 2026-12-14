@@ -162,7 +162,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Row popup, nothing to show | One line "Nothing to show for this app" and "More options" | "More options", or close |
 | App has no shortcuts | No shortcut block | Normal |
 | Not the home app | Shortcut block line with "Set as home"; pin requests never arrive | "Set as home" |
-| Notification access missing | The notifications card of [notifications-and-media.md](notifications-and-media.md) rule 5 | "Allow" or "Not now" |
+| Notification access missing | The notifications card of [notifications-and-media.md](notifications-and-media.md) rule 5, in the Row popup only; the App sheet never shows it | "Allow" or "Not now" |
 | Work apps paused | State line, reduced blocks in the sheet and the popup (rules 30 and 58) | "Turn on" |
 | App suspended or archived | State line (rule 30) | "Open" or "Restore" |
 | Private Space entry | Sheet: header, shortcuts, App info, Uninstall. Popup: notifications and shortcuts | Normal |

@@ -11,6 +11,11 @@ import androidx.core.graphics.createBitmap
  * role. Extracted from [IconRenderer] when both the silhouette fallback and the bundled glyphs landed there.
  */
 internal object BundledGlyphRenderer {
+    // The screen insets a glyph on its plate again, so these fill the bitmap enough to read at list size.
+    private const val SYMBOL_SCALE = 0.9f
+    private const val MONOGRAM_SCALE = 0.62f
+    private const val MONOGRAM_PAIR_SCALE = 0.5f
+    private const val RING_INSET_FRACTION = 0.22f
     private const val MATERIAL_SYMBOL_VARIATION = "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24"
 
     /** Draws one codepoint from the bundled Material Symbols font, tinted for its plate role. */
@@ -21,7 +26,14 @@ internal object BundledGlyphRenderer {
         sizePx: Int,
     ): RenderedIcon {
         val bitmap = createBitmap(sizePx, sizePx)
-        drawGlyph(Canvas(bitmap), typeface, String(Character.toChars(codepoint)), tintArgb, sizePx, scale = 0.62f)
+        drawGlyph(
+            Canvas(bitmap),
+            typeface,
+            String(Character.toChars(codepoint)),
+            tintArgb,
+            sizePx,
+            scale = SYMBOL_SCALE,
+        )
         return RenderedIcon(bitmap, AppIconKind.Symbol)
     }
 
@@ -37,14 +49,14 @@ internal object BundledGlyphRenderer {
         if (ring) {
             drawRing(Canvas(bitmap), tintArgb, sizePx)
         } else {
-            val scale = if (text.length == 1) 0.42f else 0.34f
+            val scale = if (text.length == 1) MONOGRAM_SCALE else MONOGRAM_PAIR_SCALE
             drawGlyph(Canvas(bitmap), typeface, text, tintArgb, sizePx, scale = scale)
         }
         return RenderedIcon(bitmap, AppIconKind.Monogram)
     }
 
     private fun drawRing(canvas: Canvas, tintArgb: Int, sizePx: Int) {
-        val inset = sizePx * 0.22f
+        val inset = sizePx * RING_INSET_FRACTION
         val stroke = sizePx * 0.045f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = tintArgb

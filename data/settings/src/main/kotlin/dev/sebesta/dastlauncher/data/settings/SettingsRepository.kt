@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -47,6 +48,12 @@ interface SettingsRepository {
 
     /** True uses the platform font instead of the bundled Allo font, kept by `:core:datastore`. */
     suspend fun setUseSystemFont(on: Boolean)
+
+    /**
+     * The launcher's own text size (parity C7): a step that multiplies the type scale, kept in this module's store
+     * under the backup name. Stores without the row ignore it, like the other optional writers below.
+     */
+    suspend fun setFontSize(size: FontSize) = Unit
 
     /** True draws monochrome layers as themed glyphs where an app offers one; false (the default) is colour. */
     suspend fun setThemedIcons(on: Boolean)

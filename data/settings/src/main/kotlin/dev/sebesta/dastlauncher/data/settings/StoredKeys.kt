@@ -21,6 +21,7 @@ internal object StoredKeys {
     val HideStatusBar = booleanPreferencesKey("hide_status_bar")
     val HomeRotation = stringPreferencesKey("home_rotation")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
+    val FontSize = stringPreferencesKey("font_size")
 
     // The seven gesture bindings (gestures spec section 7), under the backup wire names.
     val GestureSwipeUp = stringPreferencesKey("gesture_swipe_up")

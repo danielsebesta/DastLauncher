@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -42,6 +43,9 @@ sealed interface SettingsEvent {
     data class IconShapeSelected(val shape: AppIconShape) : SettingsEvent
 
     data class SystemFontChanged(val on: Boolean) : SettingsEvent
+
+    /** The launcher's own text size, a step of the type scale (parity C7). */
+    data class FontSizeSelected(val size: FontSize) : SettingsEvent
 
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 

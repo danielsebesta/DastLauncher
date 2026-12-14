@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
@@ -183,6 +184,26 @@ class PreferencesSettingsRepositoryTest {
 
         assertEquals(true, repository.appearance.first().useSystemFont)
         assertEquals(true, launcherSettings.useSystemFont.first())
+    }
+
+    @Test
+    fun theFontSizeIsStoredUnderItsBackupName() = runTest {
+        val store = store()
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        repository.setFontSize(FontSize.Large)
+
+        assertEquals(FontSize.Large, repository.appearance.first().fontSize)
+        assertEquals("large", store.data.first()[stringPreferencesKey("font_size")])
+    }
+
+    @Test
+    fun anUnknownFontSizeReadsAsTheDefault() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("font_size")] = "huge" }
+        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(FontSize.Default, repository.appearance.first().fontSize)
     }
 
     @Test

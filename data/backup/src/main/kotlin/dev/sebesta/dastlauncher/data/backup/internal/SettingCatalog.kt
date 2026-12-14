@@ -156,6 +156,17 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
         setOf(SettingKey.ROTATION_FOLLOW_SYSTEM, SettingKey.ROTATION_PORTRAIT_ONLY),
     ),
     TextDef(SettingKey.FONT, "bundled"),
+    // The launcher's own text size (parity C7); the values match FontSize.key in core/designsystem.
+    ChoiceDef(
+        SettingKey.FONT_SIZE,
+        SettingKey.FONT_SIZE_DEFAULT,
+        setOf(
+            SettingKey.FONT_SIZE_SMALL,
+            SettingKey.FONT_SIZE_DEFAULT,
+            SettingKey.FONT_SIZE_LARGE,
+            SettingKey.FONT_SIZE_LARGER,
+        ),
+    ),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
     FlagDef(SettingKey.MATERIAL_SYMBOLS_DEFAULT, false),

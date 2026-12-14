@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
 import androidx.datastore.preferences.core.Preferences
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 internal const val WALLPAPER = "wallpaper"
@@ -26,6 +27,9 @@ internal fun String?.toHomeRotation(): HomeRotation = when (this) {
     "portrait_only" -> HomeRotation.PortraitOnly
     else -> HomeRotation.FollowSystem
 }
+
+/** A stored font size this version does not know reads as the default, like an unreadable rotation. */
+internal fun String?.toFontSize(): FontSize = FontSize.fromKey(this?.lowercase())
 
 /** The slider's steps: a written dim lands on the nearest step inside the range, wherever it is stored. */
 internal fun Int.toDimPercent(): Int {

@@ -9,6 +9,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -92,6 +93,41 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("System font").performClick()
 
         assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
+    }
+
+    @Test
+    fun theFontSizeRowOffersTheFourSteps() {
+        show(SettingsPreviewData.appearance)
+        composeRule.onNodeWithText("Font size").performScrollTo()
+        composeRule.onNodeWithText("Font size").performClick()
+
+        composeRule.onNodeWithText("Larger").performClick()
+
+        assertEquals(SettingsEvent.FontSizeSelected(FontSize.Larger), events.single())
+    }
+
+    @Test
+    fun theFontSizeRowShowsTheCurrentStepAndALivePreview() {
+        show(
+            SettingsPreviewData.appearance.copy(
+                appearance = AppearanceSettings(fontSize = FontSize.Small),
+            ),
+        )
+        composeRule.onNodeWithText("Font size").performScrollTo()
+
+        composeRule.onNodeWithText("Small").assertIsDisplayed()
+        composeRule.onNodeWithText("The quick brown fox jumps over the lazy dog").assertIsDisplayed()
+    }
+
+    @Test
+    fun theCustomAccentPickerOffersTheHctSliders() {
+        show(SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(RED))))
+        composeRule.onNodeWithText("Custom accent").performClick()
+
+        composeRule.onNodeWithText("Presets").assertIsDisplayed()
+        composeRule.onNodeWithText("Hue").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Chroma").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Tone").performScrollTo().assertIsDisplayed()
     }
 
     @Test

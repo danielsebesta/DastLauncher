@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
@@ -20,6 +21,8 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  * @param useSystemFont true uses the platform font instead of the bundled Allo font; false (the default) is Allo.
  *   Kept by `:core:datastore` beside the theme and read into this one appearance model; the theme reads it from
  *   here, never from the store directly.
+ * @param fontSize the launcher's own text size (parity C7): a step that multiplies the type scale, on top of the
+ *   system font scale. Stored here under the backup name, like the themed-icons switch.
  * @param themedIcons true draws an app's monochrome layer as a tinted glyph where the app offers one (customisation
  *   spec rule 20, off by default); apps without one keep their colour icon. Stored here under the backup name.
  */
@@ -29,6 +32,7 @@ data class AppearanceSettings(
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
     val iconShape: AppIconShape = AppIconShape.System,
     val useSystemFont: Boolean = false,
+    val fontSize: FontSize = FontSize.Default,
     val themedIcons: Boolean = false,
     val materialSymbolsDefault: Boolean = false,
     val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,

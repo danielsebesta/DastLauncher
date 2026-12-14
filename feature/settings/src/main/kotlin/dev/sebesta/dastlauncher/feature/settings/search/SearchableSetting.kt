@@ -63,6 +63,17 @@ enum class SearchableSetting(
         listOf(R.string.settings_system_font_summary),
         R.string.settings_search_synonyms_font,
     ),
+    FontSize(
+        SettingsPage.Appearance,
+        R.string.settings_font_size_title,
+        listOf(
+            R.string.settings_font_size_small,
+            R.string.settings_font_size_default,
+            R.string.settings_font_size_large,
+            R.string.settings_font_size_larger,
+        ),
+        R.string.settings_search_synonyms_font_size,
+    ),
     ThemedIcons(
         SettingsPage.Appearance,
         R.string.settings_themed_icons_title,

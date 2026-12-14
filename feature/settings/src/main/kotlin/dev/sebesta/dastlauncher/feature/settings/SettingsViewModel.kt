@@ -203,6 +203,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.FontSizeSelected -> {
+            save { setFontSize(event.size) }
+            true
+        }
+
         is SettingsEvent.ThemedIconsChanged -> {
             save { setThemedIcons(event.on) }
             true

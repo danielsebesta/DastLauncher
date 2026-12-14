@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -47,9 +48,9 @@ internal object BackupSettingsMapping {
         }
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
         texts[SettingKey.FONT] = if (appearance.useSystemFont) FONT_SYSTEM else FONT_BUNDLED
+        choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
-        accentTexts(appearance.accent, choices, texts)
-        gestureChoices(gestures, choices, texts)
+        accentAndGestureEntries(appearance.accent, gestures, choices, texts)
         val base = BackupSettings(
             flags = mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
@@ -115,6 +116,12 @@ internal object BackupSettingsMapping {
     /** Whether [settings] asks for the platform font rather than the bundled one. */
     fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
 
+    /**
+     * The launcher's own text size [settings] holds; a file without it, or with a value this version does not
+     * know, reads as the default.
+     */
+    fun fontSizeOf(settings: BackupSettings): FontSize = FontSize.fromKey(settings.choices[SettingKey.FONT_SIZE])
+
     /** The unknown-app icon [settings] holds; a missing or unrecognised value reads as the default. */
     fun unknownAppIconFallbackOf(settings: BackupSettings): UnknownAppIconFallback =
         UnknownAppIconFallback.fromStorageKey(settings.choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK])
@@ -122,8 +129,9 @@ internal object BackupSettingsMapping {
     /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */
     fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false
 
-    private fun accentTexts(
+    private fun accentAndGestureEntries(
         accent: AccentSource,
+        gestures: GestureBindings,
         choices: MutableMap<String, String>,
         texts: MutableMap<String, String>,
     ) {
@@ -140,13 +148,6 @@ internal object BackupSettingsMapping {
                 texts[SettingKey.CUSTOM_ACCENT] = AccentHex.format(accent.argb)
             }
         }
-    }
-
-    private fun gestureChoices(
-        gestures: GestureBindings,
-        choices: MutableMap<String, String>,
-        texts: MutableMap<String, String>,
-    ) {
         val wired = listOf(
             SettingKey.GESTURE_SWIPE_UP to gestures.swipeUp,
             SettingKey.GESTURE_SWIPE_DOWN to gestures.swipeDown,

@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
@@ -18,6 +19,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.LocalWallpaperHint
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -30,7 +32,7 @@ import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 
 /**
  * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
- * wallpaper-colour and slider parts of the colour picker, clock and density rows wait for their own milestones.
+ * font family picker and the clock and density rows wait for their own milestones.
  */
 @Composable
 internal fun AppearanceSettingsPage(
@@ -130,6 +132,13 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
+        setting(SearchableSetting.FontSize) {
+            FontSizeSettingsRow(
+                fontSize = appearance.fontSize,
+                onClick = { openDialog(AppearanceDialog.FontSize) },
+                enabled = enabled,
+            )
+        }
         setting(SearchableSetting.ThemedIcons) {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_themed_icons_title),
@@ -168,7 +177,7 @@ private fun AppearanceTextIconsGroup(
     }
 }
 
-private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, IconShape }
+private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, FontSize, IconShape }
 
 @Composable
 private fun AccentDetailRow(
@@ -214,6 +223,7 @@ private fun AppearanceDialogs(
     onEvent: (SettingsEvent) -> Unit,
     onClose: () -> Unit,
 ) {
+    val wallpaperPrimary = LocalWallpaperHint.current.colors.firstOrNull()
     when (dialog) {
         null -> Unit
 
@@ -228,13 +238,50 @@ private fun AppearanceDialogs(
             onDismiss = onClose,
         )
 
+        AppearanceDialog.AccentSource, AppearanceDialog.PresetAccent, AppearanceDialog.CustomAccent ->
+            AccentAppearanceDialogs(dialog, appearance, wallpaperPrimary, onEvent, onClose)
+
+        AppearanceDialog.IconShape -> SettingsChoiceDialog(
+            title = stringResource(R.string.settings_icon_shape_title),
+            choices = AppIconShape.entries.map { SettingsChoice(it, stringResource(it.label())) },
+            selected = appearance.iconShape,
+            onSelect = {
+                onClose()
+                onEvent(SettingsEvent.IconShapeSelected(it))
+            },
+            onDismiss = onClose,
+        )
+
+        AppearanceDialog.FontSize -> FontSizeChoiceDialog(
+            selected = appearance.fontSize,
+            onSelect = {
+                onClose()
+                onEvent(SettingsEvent.FontSizeSelected(it))
+            },
+            onDismiss = onClose,
+        )
+    }
+}
+
+/** The accent source, preset and custom-colour dialogs, which all read the wallpaper's primary colour. */
+@Composable
+private fun AccentAppearanceDialogs(
+    dialog: AppearanceDialog?,
+    appearance: AppearanceSettings,
+    wallpaperPrimary: Color?,
+    onEvent: (SettingsEvent) -> Unit,
+    onClose: () -> Unit,
+) {
+    when (dialog) {
         AppearanceDialog.AccentSource -> SettingsChoiceDialog(
             title = stringResource(R.string.settings_accent_source_title),
             choices = AccentKind.entries.map { SettingsChoice(it, stringResource(it.label)) },
             selected = appearance.accent.kind(),
             onSelect = { kind ->
                 onClose()
-                if (kind != appearance.accent.kind()) onEvent(SettingsEvent.AccentChanged(kind.firstAccent()))
+                if (kind != appearance.accent.kind()) {
+                    onEvent(SettingsEvent.AccentChanged(kind.firstAccent(wallpaperPrimary)))
+                }
             },
             onDismiss = onClose,
         )
@@ -251,25 +298,17 @@ private fun AppearanceDialogs(
             onDismiss = onClose,
         )
 
-        AppearanceDialog.IconShape -> SettingsChoiceDialog(
-            title = stringResource(R.string.settings_icon_shape_title),
-            choices = AppIconShape.entries.map { SettingsChoice(it, stringResource(it.label())) },
-            selected = appearance.iconShape,
-            onSelect = {
-                onClose()
-                onEvent(SettingsEvent.IconShapeSelected(it))
-            },
-            onDismiss = onClose,
-        )
-
-        AppearanceDialog.CustomAccent -> CustomAccentDialog(
-            currentArgb = (appearance.accent as? AccentSource.Custom)?.argb ?: firstAccentArgb(),
+        AppearanceDialog.CustomAccent -> CustomAccentPicker(
+            accent = appearance.accent,
+            wallpaperPrimary = wallpaperPrimary,
             onSave = {
                 onClose()
                 onEvent(SettingsEvent.AccentChanged(AccentSource.Custom(it)))
             },
             onDismiss = onClose,
         )
+
+        else -> Unit
     }
 }
 

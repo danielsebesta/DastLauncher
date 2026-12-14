@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -67,6 +68,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             accent = preferences.accent(),
             homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
+            fontSize = preferences[StoredKeys.FontSize].toFontSize(),
         )
     }
 
@@ -143,6 +145,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setUseSystemFont(on: Boolean) {
         launcherSettings.setUseSystemFont(on)
+    }
+
+    override suspend fun setFontSize(size: FontSize) {
+        dataStore.edit { it[StoredKeys.FontSize] = size.key }
     }
 
     override suspend fun setThemedIcons(on: Boolean) {

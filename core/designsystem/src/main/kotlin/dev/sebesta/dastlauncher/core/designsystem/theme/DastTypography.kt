@@ -27,13 +27,14 @@ import dev.sebesta.dastlauncher.core.designsystem.R
  * the letter bubble need so digits do not change width while the time ticks or the rail moves.
  *
  * @param useSystemFont true keeps the platform font and its default weights instead of Allo.
+ * @param fontSize the launcher's own text size; every style's size is multiplied by its scale (parity C7).
  */
-internal fun dastTypography(useSystemFont: Boolean): Typography {
+internal fun dastTypography(useSystemFont: Boolean, fontSize: FontSize = FontSize.Default): Typography {
+    val base = Typography().scaled(fontSize.scale)
     if (useSystemFont) {
-        return Typography()
+        return base
     }
-    val base = Typography()
-    return Typography(
+    val allo = Typography(
         displayLarge = base.displayLarge.allo(AlloDisplayFamily, FontWeight.SemiBold, tabular = true),
         displayMedium = base.displayMedium.allo(AlloDisplayFamily, FontWeight.SemiBold, tabular = true),
         displaySmall = base.displaySmall.allo(AlloDisplayFamily, FontWeight.SemiBold, tabular = true),
@@ -65,6 +66,7 @@ internal fun dastTypography(useSystemFont: Boolean): Typography {
         bodyMediumEmphasized = base.bodyMediumEmphasized.allo(AlloBodyFamily, FontWeight.Normal),
         bodySmallEmphasized = base.bodySmallEmphasized.allo(AlloBodyFamily, FontWeight.Normal),
     )
+    return allo
 }
 
 private val AlloDisplayFamily = alloFamily(weight = 600f, opticalSize = 32f, roundness = 90f)

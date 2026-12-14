@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
  * @param reducedMotion true while the system's animations are off.
  * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
  * @param useSystemFont true uses the platform font instead of the bundled Allo variable font.
+ * @param fontSize the launcher's own text size, multiplied into the type scale (parity C7).
  */
 @Composable
 fun DastLauncherTheme(
@@ -32,6 +33,7 @@ fun DastLauncherTheme(
     colorSource: ColorSource = ColorSource.Wallpaper,
     pitchBlack: Boolean = false,
     useSystemFont: Boolean = false,
+    fontSize: FontSize = FontSize.Default,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
     reducedMotion: Boolean = rememberReducedMotion(),
@@ -44,7 +46,7 @@ fun DastLauncherTheme(
         pitchBlack = pitchBlack,
         wallpaperSeed = wallpaper.colors.firstOrNull(),
     )
-    val typography = remember(useSystemFont) { dastTypography(useSystemFont) }
+    val typography = remember(useSystemFont, fontSize) { dastTypography(useSystemFont, fontSize) }
     val onWallpaperColors = remember(wallpaper, wallpaperDim) { resolveOnWallpaperColors(wallpaper, wallpaperDim) }
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,
@@ -70,6 +72,7 @@ fun DastLauncherTheme(
 fun DastLauncherTheme(
     themeMode: ThemeMode,
     useSystemFont: Boolean = false,
+    fontSize: FontSize = FontSize.Default,
     colorSource: ColorSource = ColorSource.Wallpaper,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
@@ -82,6 +85,7 @@ fun DastLauncherTheme(
         colorSource = colorSource,
         pitchBlack = resolved.pitchBlack,
         useSystemFont = useSystemFont,
+        fontSize = fontSize,
         wallpaper = wallpaper,
         wallpaperDim = wallpaperDim,
         reducedEffects = resolved.reducedEffects,

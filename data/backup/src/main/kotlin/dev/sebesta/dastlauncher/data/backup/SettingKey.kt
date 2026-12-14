@@ -24,6 +24,11 @@ object SettingKey {
     /** Read-only legacy name for the dim: migrated to [HOME_DIM_PERCENT] on import, never written. */
     const val LEGACY_WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"
     const val FONT: String = "font"
+    const val FONT_SIZE: String = "font_size"
+    const val FONT_SIZE_SMALL: String = "small"
+    const val FONT_SIZE_DEFAULT: String = "default"
+    const val FONT_SIZE_LARGE: String = "large"
+    const val FONT_SIZE_LARGER: String = "larger"
     const val ICON_PACK_PACKAGES: String = "icon_pack_packages"
     const val THEMED_ICONS: String = "themed_icons"
     const val MATERIAL_SYMBOLS_DEFAULT: String = "material_symbols_default"

@@ -1,0 +1,128 @@
+package dev.sebesta.dastlauncher.data.backup
+
+import dev.sebesta.dastlauncher.data.backup.internal.standardWebSearch
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.time.LocalDate
+
+/** The widget order and full-width flag, and the Material Symbols switch, in the backup file. */
+class BackupWidgetLayoutTest {
+    @Test
+    fun severalWidgetsKeepTheirOrderAndFullWidthFlagThroughExportAndParse() {
+        val stored = listOf(
+            storedWidget("a", WidgetSurface.HOME_INLINE, sortOrder = 0, fullWidth = false),
+            storedWidget("b", WidgetSurface.HOME_INLINE, sortOrder = 1, fullWidth = true),
+            storedWidget("c", WidgetSurface.HOME_INLINE, sortOrder = 2, fullWidth = false),
+            storedWidget("page", WidgetSurface.WIDGET_PAGE, sortOrder = 0, fullWidth = true),
+        )
+
+        val json = exportJson(BackupSettings(), stored)
+        val ready = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
+
+        val read = ready.document.layout.widgets
+        assertEquals(listOf("a", "b", "c", "page"), read.map { it.layout.savedLabel })
+        assertEquals(listOf(0, 1, 2, 0), read.map { it.layout.sortOrder })
+        assertEquals(listOf(false, true, false, true), read.map { it.layout.fullWidth })
+        assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
+    fun anOlderFileWithoutTheFlagAndOrderStillImportsInFileOrder() {
+        val ready = parseText(
+            backupWithWidgets(
+                widgetJson("first") + "," + widgetJson("second") + "," + widgetJson("third"),
+            ),
+        ) as BackupReady
+
+        val read = ready.document.layout.widgets
+        assertEquals(listOf("first", "second", "third"), read.map { it.layout.savedLabel })
+        assertTrue(read.none { it.layout.fullWidth })
+        assertEquals(setOf(0), read.map { it.layout.sortOrder }.toSet())
+        assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
+    fun unreadableFlagAndOrderFallBackToTheirDefaultsWithoutLosingTheWidget() {
+        val ready = parseText(
+            backupWithWidgets(
+                widgetJson("odd", extra = ""","fullWidth":"yes","sortOrder":"x"""") + "," +
+                    widgetJson("negative", extra = ""","fullWidth":true,"sortOrder":-4"""),
+            ),
+        ) as BackupReady
+
+        val read = ready.document.layout.widgets
+        assertEquals(listOf("odd", "negative"), read.map { it.layout.savedLabel })
+        assertFalse(read[0].layout.fullWidth)
+        assertEquals(0, read[0].layout.sortOrder)
+        assertTrue(read[1].layout.fullWidth)
+        assertEquals(0, read[1].layout.sortOrder)
+        assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
+    fun theSymbolsSwitchRoundTripsBothWays() {
+        listOf(true, false).forEach { enabled ->
+            val json = exportJson(BackupSettings(flags = mapOf(SettingKey.MATERIAL_SYMBOLS_DEFAULT to enabled)))
+            val parsed = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
+
+            assertTrue(json.contains(""""material_symbols_default": $enabled"""))
+            assertEquals(enabled, parsed.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+        }
+    }
+
+    @Test
+    fun aFileWithoutTheSymbolsSwitchReadsAsOff() {
+        val ready = parseText(MINIMAL_BACKUP) as BackupReady
+
+        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+    }
+
+    @Test
+    fun aSymbolsSwitchOfTheWrongTypeReadsAsOff() {
+        val ready = parseText(
+            """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
+                """"settings":{"material_symbols_default":"sparkles"}}""",
+        ) as BackupReady
+
+        assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
+    }
+
+    private fun storedWidget(label: String, surface: WidgetSurface, sortOrder: Int, fullWidth: Boolean) = StoredWidget(
+        providerPackage = "com.example.$label",
+        providerClass = ".Widget",
+        profile = StoredProfile.PERSONAL,
+        profileSerial = 0L,
+        appWidgetId = null,
+        layout = WidgetLayout(
+            surface = surface,
+            heightDp = 64,
+            savedLabel = label,
+            fullWidth = fullWidth,
+            sortOrder = sortOrder,
+        ),
+    )
+
+    private fun exportJson(settings: BackupSettings, widgets: List<StoredWidget> = emptyList()): String {
+        val document = BackupCodec.export(
+            ExportRequest(
+                appVersion = "1",
+                writtenOn = LocalDate.of(2026, 12, 12),
+                includeUsageHistory = false,
+                settings = settings,
+                webSearch = standardWebSearch(),
+                stored = StoredLauncherData(widgets = widgets),
+            ),
+        )
+        return BackupCodec.serialise(document)
+    }
+
+    private fun backupWithWidgets(widgets: String): String =
+        """{"formatName":"dastlauncher-backup","formatVersion":1,"appVersion":"1","writtenOn":"2026-12-12",""" +
+            """"widgets":[$widgets]}"""
+
+    private fun widgetJson(label: String, extra: String = ""): String =
+        """{"providerPackage":"com.example.$label","providerClass":".Widget","profileKind":"personal",""" +
+            """"surface":"home_inline","stackOrder":0,"heightDp":64,"savedLabel":"$label"$extra}"""
+}

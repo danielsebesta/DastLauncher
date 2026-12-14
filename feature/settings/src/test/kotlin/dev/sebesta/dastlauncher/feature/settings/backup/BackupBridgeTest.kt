@@ -128,6 +128,8 @@ class BackupBridgeTest {
         assertEquals("com.example.weather", widget.providerPackage)
         assertEquals(96, widget.layout.heightDp)
         assertEquals(BackupWidgetSurface.HOME_INLINE, widget.layout.surface)
+        assertEquals(false, widget.layout.fullWidth)
+        assertEquals(0, widget.layout.sortOrder)
         val usage = request.stored.usage.single()
         assertEquals("com.example.mail/.Inbox", usage.key)
         assertEquals(3L, usage.score)
@@ -249,7 +251,7 @@ class BackupBridgeTest {
 
         val placement = fixture.widgets.placementsState.value.single()
         assertEquals("com.example.clock", placement.provider.packageName)
-        assertTrue(placement.isPendingConfig)
+        assertFalse(placement.isPendingConfig)
         assertNull(placement.appWidgetId)
         assertEquals(WORK_SERIAL, placement.profileSerial)
         assertEquals(WidgetSurface.WidgetPage, placement.surface)
@@ -257,6 +259,71 @@ class BackupBridgeTest {
         val undo = BackupCodec.parse(requireNotNull(fixture.undo.savedBytes))
         assertTrue(undo is BackupReady)
         assertEquals(SettingKey.THEME_DARK, (undo as BackupReady).document.settings.choices[SettingKey.THEME])
+    }
+
+    @Test
+    fun severalRestoredWidgetsKeepTheirOrderPerSurfaceAndTheirFullWidthFlag() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        val widgets = listOf(
+            backupWidget("c", BackupWidgetSurface.HOME_INLINE, sortOrder = 7, fullWidth = true),
+            backupWidget("a", BackupWidgetSurface.HOME_INLINE, sortOrder = 2),
+            backupWidget("page", BackupWidgetSurface.WIDGET_PAGE, sortOrder = 5, fullWidth = true),
+            backupWidget("b", BackupWidgetSurface.HOME_INLINE, sortOrder = 2),
+        )
+        val base = plannedRestore()
+
+        fixture.applier().apply(base.copy(extras = base.extras.copy(widgets = widgets)))
+
+        val saved = fixture.widgets.placementsState.value
+        assertEquals(4, saved.size)
+        assertTrue(saved.none { it.isPendingConfig || it.appWidgetId != null })
+        val home = saved.filter { it.surface == WidgetSurface.HomeInline }.sortedBy { it.sortOrder }
+        assertEquals(listOf("a", "b", "c"), home.map { it.savedLabel })
+        assertEquals(listOf(0, 1, 2), home.map { it.sortOrder })
+        assertEquals(listOf(false, false, true), home.map { it.fullWidth })
+        val page = saved.single { it.surface == WidgetSurface.WidgetPage }
+        assertEquals(0, page.sortOrder)
+        assertTrue(page.fullWidth)
+    }
+
+    @Test
+    fun aPendingPlacementIsNotExported() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.widgets.save(
+            WidgetPlacement(
+                uuid = "pending",
+                appWidgetId = 7,
+                provider = WidgetProviderIdentity("com.example.half", ".Added"),
+                profileKind = WidgetProfileKind.Personal,
+                profileSerial = null,
+                surface = WidgetSurface.HomeInline,
+                heightDp = 80,
+                savedLabel = "Half added",
+                isPendingConfig = true,
+            ),
+        )
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        assertEquals(listOf("com.example.weather"), request.stored.widgets.map { it.providerPackage })
+    }
+
+    @Test
+    fun theSymbolsSwitchIsRestoredAndOtherwiseDefaultsOff() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        val base = plannedRestore()
+        val withSymbols = base.applied.settings!!.copy(
+            flags = base.applied.settings!!.flags + (SettingKey.MATERIAL_SYMBOLS_DEFAULT to true),
+        )
+
+        fixture.applier().apply(base.copy(applied = base.applied.copy(settings = withSymbols)))
+        assertTrue(fixture.settingsRepo.appearance.first().materialSymbolsDefault)
+
+        fixture.applier().apply(base)
+        assertFalse(fixture.settingsRepo.appearance.first().materialSymbolsDefault)
     }
 
     @Test
@@ -410,6 +477,18 @@ class BackupBridgeTest {
             repairs = emptyList(),
             changedCounts = emptyMap(),
         ),
+    )
+
+    private fun backupWidget(
+        label: String,
+        surface: BackupWidgetSurface,
+        sortOrder: Int,
+        fullWidth: Boolean = false,
+    ) = BackupWidgetPlacement(
+        providerPackage = "com.example.$label",
+        providerClass = ".Widget",
+        profileKind = BackupProfileKind.PERSONAL,
+        layout = WidgetLayout(surface, heightDp = 64, savedLabel = label, fullWidth = fullWidth, sortOrder = sortOrder),
     )
 
     private inner class BridgeFixture {

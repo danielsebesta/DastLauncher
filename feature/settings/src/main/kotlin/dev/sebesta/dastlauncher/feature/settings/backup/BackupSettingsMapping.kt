@@ -50,6 +50,7 @@ internal object BackupSettingsMapping {
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
                 SettingKey.THEMED_ICONS to appearance.themedIcons,
+                SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
             ),

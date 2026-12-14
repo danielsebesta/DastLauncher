@@ -150,7 +150,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 - **Room (`widget_placements`):** `uuid`, nullable `appWidgetId` (`Int?`), `providerPackage`, `providerClass`, `profileKind` (`personal` / `work`), `profileSerial`, `surface` (`home_inline` / `widget_page` / `row_popup`), optional `hostAppKey` (for Row popup widgets), `stackId`, `stackOrder`, `heightDp`, `savedLabel`, and `isPendingConfig` (`Boolean`).
 - **Memory only:** `AppWidgetHostView` instances, picker preview bitmaps, and transient crash/update status per slot.
 - **Settings (DataStore):** `"Widget page"` and `"Show widgets on Home"` switches.
-- **Backup:** exports `widget_placements` with `providerPackage`, `providerClass`, `profileKind`, `surface`, `hostAppKey`, `stackId`, `stackOrder`, `heightDp`, and `savedLabel`. Never exports `appWidgetId`, `profileSerial`, `isPendingConfig`, or Private Space data. On restore, work widgets map to the current work profile or are skipped if none exists (`settings-backup-onboarding.md` rule 57).
+- **Backup:** exports `widget_placements` with `providerPackage`, `providerClass`, `profileKind`, `surface`, `hostAppKey`, `stackId`, `stackOrder`, `heightDp`, `savedLabel`, `fullWidth`, and `sortOrder` (position within the surface; a file without the last two reads as not full width, in file order). Never exports `appWidgetId`, `profileSerial`, `isPendingConfig`, or Private Space data. On restore, work widgets map to the current work profile or are skipped if none exists (`settings-backup-onboarding.md` rule 57).
 
 ## 8. Acceptance criteria
 

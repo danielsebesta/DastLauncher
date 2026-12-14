@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room3.Room
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +22,22 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class RoomWidgetPlacementStoreTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
+
+    @Test
+    fun `list is ordered by surface then sort order whatever the insertion order`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2, fullWidth = true))
+        store.save(placement(uuid = "page", appWidgetId = 4, surface = WidgetSurface.WidgetPage).copy(sortOrder = 0))
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
+
+        val listed = store.list()
+
+        assertEquals(listOf("a", "b", "c", "page"), listed.map { it.uuid })
+        assertEquals(listOf(false, false, true, false), listed.map { it.fullWidth })
+        database.close()
+    }
 
     @Test
     fun `a pending placement is saved but not shown until it is committed`() = runTest {

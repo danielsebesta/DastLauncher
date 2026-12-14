@@ -40,6 +40,8 @@ private fun WidgetPlacement.toBackupLayout(): WidgetLayout = WidgetLayout(
     stackOrder = 0,
     heightDp = heightDp,
     savedLabel = savedLabel,
+    fullWidth = fullWidth,
+    sortOrder = sortOrder,
 )
 
 private fun WidgetProfileKind.toBackupKind(): BackupProfileKind? = when (this) {

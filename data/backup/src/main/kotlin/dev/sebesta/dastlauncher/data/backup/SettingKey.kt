@@ -21,6 +21,7 @@ object SettingKey {
     const val FONT: String = "font"
     const val ICON_PACK_PACKAGES: String = "icon_pack_packages"
     const val THEMED_ICONS: String = "themed_icons"
+    const val MATERIAL_SYMBOLS_DEFAULT: String = "material_symbols_default"
     const val ICON_SHAPE: String = "icon_shape"
     const val UNKNOWN_APP_ICON_FALLBACK: String = "unknown_app_icon_fallback"
     const val UNKNOWN_APP_ICON_OWN: String = "app_icon"

@@ -16,7 +16,7 @@ internal interface WidgetPlacementDao {
     @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
     fun observeCommittedList(surface: String): Flow<List<WidgetPlacementEntity>>
 
-    @Query("SELECT * FROM widget_placements")
+    @Query("SELECT * FROM widget_placements ORDER BY surface ASC, sortOrder ASC, uuid ASC")
     suspend fun list(): List<WidgetPlacementEntity>
 
     @Query("SELECT * FROM widget_placements WHERE uuid = :uuid")

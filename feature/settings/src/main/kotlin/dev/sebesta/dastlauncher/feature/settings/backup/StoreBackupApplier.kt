@@ -64,8 +64,9 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  *   resolved them, and they are ignored here.
  * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
  *   selected.
- * - Widget host and stack fields: the widget placement store holds provider, profile, surface, height and label
- *   only, so a restored placement starts pending (a "Set up" placeholder, rule 60) with no device widget id.
+ * - Widget host and stack fields: the widget placement store has no host app key or stack, so those are not
+ *   restored. A restored placement keeps its provider, profile, surface, height, label, full-width flag and order,
+ *   and starts as a placeholder (rule 60) with no device widget id.
  * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
  *   created.
  *
@@ -131,6 +132,7 @@ internal class StoreBackupApplier @Inject constructor(
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
         settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))
+        settings.setMaterialSymbolsDefault(backupSettings.materialSymbolsDefault())
         settings.setUnknownAppIconFallback(BackupSettingsMapping.unknownAppIconFallbackOf(backupSettings))
         settings.setThumbSide(
             when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
@@ -192,26 +194,21 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /** Replaces the placements with pending placeholders for the planned providers (rule 60). */
+    /**
+     * Replaces the placements with committed placeholders without a device widget id (rule 60, widgets spec rule 27).
+     * They are saved directly, never through `commit`, which keeps one placement per surface. A pending row would be
+     * hidden and swept on the next cold start, so these are not pending. Each surface is renumbered 0, 1, 2... in
+     * the order of the file's `sortOrder` (ties keep file order), so the stored order is dense and stable.
+     */
     private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
         for (placement in widgetPlacements.list()) {
             widgetPlacements.delete(placement.uuid)
         }
         val profiles = appIndex.index.value.profiles
-        for (widget in widgets) {
-            widgetPlacements.save(
-                WidgetPlacement(
-                    uuid = UUID.randomUUID().toString(),
-                    appWidgetId = null,
-                    provider = WidgetProviderIdentity(widget.providerPackage, widget.providerClass),
-                    profileKind = widget.profileKind.toWidgetProfileKind(),
-                    profileSerial = profileSerialOf(widget.profileKind, profiles),
-                    surface = widget.layout.surface.toWidgetSurface(),
-                    heightDp = widget.layout.heightDp,
-                    savedLabel = widget.layout.savedLabel,
-                    isPendingConfig = true,
-                ),
-            )
+        widgets.groupBy { it.layout.surface }.values.forEach { onSurface ->
+            onSurface.sortedBy { it.layout.sortOrder }.forEachIndexed { order, widget ->
+                widgetPlacements.save(widget.toPlaceholder(order, profileSerialOf(widget.profileKind, profiles)))
+            }
         }
     }
 
@@ -345,6 +342,20 @@ private fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (t
     BackupProfileKind.PERSONAL -> WidgetProfileKind.Personal
     BackupProfileKind.WORK -> WidgetProfileKind.Work
 }
+
+private fun BackupWidgetPlacement.toPlaceholder(order: Int, profileSerial: Long?): WidgetPlacement = WidgetPlacement(
+    uuid = UUID.randomUUID().toString(),
+    appWidgetId = null,
+    provider = WidgetProviderIdentity(providerPackage, providerClass),
+    profileKind = profileKind.toWidgetProfileKind(),
+    profileSerial = profileSerial,
+    surface = layout.surface.toWidgetSurface(),
+    heightDp = layout.heightDp,
+    savedLabel = layout.savedLabel,
+    isPendingConfig = false,
+    fullWidth = layout.fullWidth,
+    sortOrder = order,
+)
 
 private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {
     BackupWidgetSurface.HOME_INLINE -> WidgetSurface.HomeInline

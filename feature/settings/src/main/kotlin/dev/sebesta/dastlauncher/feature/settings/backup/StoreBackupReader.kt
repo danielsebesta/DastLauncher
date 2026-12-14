@@ -111,7 +111,7 @@ internal class StoreBackupReader @Inject constructor(
                 BackupHiddenApp(app, level)
             },
             iconChoices = emptyList(),
-            widgets = widgetPlacements.list().mapNotNull { placement -> placement.toBackupPlacement() },
+            widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.mapNotNull { it.toBackupPlacement() },
         )
     }
 
@@ -148,7 +148,7 @@ internal class StoreBackupReader @Inject constructor(
         }
         return StoredLauncherData(
             entries = entries.map { (identity, builder) -> builder.toStoredEntry(identity) },
-            widgets = widgetPlacements.list().map { placement -> placement.toStoredWidget() },
+            widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.map { it.toStoredWidget() },
             usage = usage().map { record ->
                 StoredUsage(
                     kind = record.kind,

@@ -149,6 +149,7 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     TextDef(SettingKey.FONT, "bundled"),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
+    FlagDef(SettingKey.MATERIAL_SYMBOLS_DEFAULT, false),
     TextDef(SettingKey.ICON_SHAPE, "system"),
     ChoiceDef(
         SettingKey.UNKNOWN_APP_ICON_FALLBACK,

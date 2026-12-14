@@ -2,10 +2,8 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.EmojiSymbols
@@ -21,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
@@ -33,11 +32,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.graphics.drawable.toBitmap
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -45,6 +41,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
+import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 
 internal const val ICON_PACK_PICKER_LIST_TEST_TAG = "icon-pack-picker-list"
@@ -64,19 +61,14 @@ internal fun IconPackPickerPage(
     )
     // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     Surface(modifier = modifier) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().testTag(ICON_PACK_PICKER_LIST_TEST_TAG),
-            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
-        ) {
-            item(key = "icon-pack-description") {
-                SectionHeader(
-                    text = stringResource(R.string.settings_icon_pack_picker_heading),
-                    backdrop = Backdrop.Surface,
-                )
-            }
-            item(key = "icon-pack-options") {
-                SegmentedCardGroup {
-                    items(IconSourcePreset.catalog) { preset ->
+        SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICON_PACK_PICKER_LIST_TEST_TAG)) {
+            SectionHeader(
+                text = stringResource(R.string.settings_icon_pack_picker_heading),
+                backdrop = Backdrop.Surface,
+            )
+            SettingsCardGroup {
+                IconSourcePreset.catalog.forEach { preset ->
+                    setting(preset.searchEntry()) {
                         IconPackOptionRow(
                             label = stringResource(preset.labelRes),
                             summary = stringResource(preset.pickerSummaryRes()),
@@ -86,20 +78,20 @@ internal fun IconPackPickerPage(
                             onClick = { onEvent(SettingsEvent.IconSourcePresetSelected(preset)) },
                         )
                     }
-                    items(state.installedIconPacks) { pack ->
-                        IconPackOptionRow(
-                            label = pack.label,
-                            summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
-                            leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
-                            selected = selectedPack == pack.packageName,
-                            enabled = !state.isLoading,
-                            onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
-                        )
-                    }
+                }
+                unindexed(state.installedIconPacks) { pack ->
+                    IconPackOptionRow(
+                        label = pack.label,
+                        summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
+                        leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
+                        selected = selectedPack == pack.packageName,
+                        enabled = !state.isLoading,
+                        onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
+                    )
                 }
             }
             if (selectedPreset == IconSourcePreset.MaterialSymbols) {
-                unknownAppIconFallbackSection(
+                UnknownAppIconFallbackSection(
                     selected = state.appearance.unknownAppIconFallback,
                     enabled = !state.isLoading,
                     onEvent = onEvent,
@@ -130,6 +122,7 @@ private fun IconPackOptionRow(
         leadingContent = leading,
         trailingContent = { RadioButton(selected = selected, onClick = null) },
         supportingContent = summary?.let { { Text(it) } },
+        verticalAlignment = Alignment.CenterVertically,
         colors = ListItemDefaults.colors(
             containerColor = Color.Transparent,
             disabledContainerColor = Color.Transparent,

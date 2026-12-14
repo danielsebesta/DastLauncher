@@ -2,16 +2,15 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/** The Home section's switch and value rows inside one [SegmentedCardGroup]. */
+/** The Home section's switch and value rows inside one [SettingsCardGroup]. */
 @Composable
 internal fun HomeSettingsGroup(
     state: SettingsUiState,
@@ -19,19 +18,19 @@ internal fun HomeSettingsGroup(
     enabled: Boolean,
     onChooseThumbSide: () -> Unit,
 ) {
-    SegmentedCardGroup {
+    SettingsCardGroup {
         homePrimaryRows(state, onEvent, enabled, onChooseThumbSide)
         homeSwitchRows(state, onEvent, enabled)
     }
 }
 
-private fun SegmentedCardGroupScope.homePrimaryRows(
+private fun SettingsCardGroupScope.homePrimaryRows(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     enabled: Boolean,
     onChooseThumbSide: () -> Unit,
 ) {
-    item {
+    setting(SearchableSetting.HomeScreenApp) {
         SettingsNavigationRow(
             title = stringResource(R.string.settings_home_app_title),
             summary = stringResource(
@@ -41,7 +40,7 @@ private fun SegmentedCardGroupScope.homePrimaryRows(
             enabled = enabled,
         )
     }
-    item {
+    setting(SearchableSetting.ThumbSide) {
         SettingsValueRow(
             title = stringResource(R.string.settings_thumb_side_title),
             value = stringResource(state.home.thumbSide.label()),
@@ -51,12 +50,12 @@ private fun SegmentedCardGroupScope.homePrimaryRows(
     }
 }
 
-private fun SegmentedCardGroupScope.homeSwitchRows(
+private fun SettingsCardGroupScope.homeSwitchRows(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     enabled: Boolean,
 ) {
-    item {
+    setting(SearchableSetting.FavouriteNames) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_favourite_labels_title),
             summary = stringResource(R.string.settings_favourite_labels_summary),
@@ -65,7 +64,7 @@ private fun SegmentedCardGroupScope.homeSwitchRows(
             enabled = enabled,
         )
     }
-    item {
+    setting(SearchableSetting.ShowRail) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_rail_title),
             summary = stringResource(R.string.settings_rail_summary),
@@ -74,7 +73,7 @@ private fun SegmentedCardGroupScope.homeSwitchRows(
             enabled = enabled,
         )
     }
-    item {
+    setting(SearchableSetting.TickPerLetter) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_tick_title),
             summary = stringResource(R.string.settings_tick_summary),
@@ -83,7 +82,7 @@ private fun SegmentedCardGroupScope.homeSwitchRows(
             enabled = enabled && state.home.showRail,
         )
     }
-    item {
+    setting(SearchableSetting.Suggestions) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_suggestions_title),
             summary = stringResource(R.string.settings_suggestions_summary),
@@ -92,7 +91,7 @@ private fun SegmentedCardGroupScope.homeSwitchRows(
             enabled = enabled,
         )
     }
-    item {
+    setting(SearchableSetting.SortByUsage) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_sort_by_usage_title),
             summary = stringResource(R.string.settings_sort_by_usage_summary),

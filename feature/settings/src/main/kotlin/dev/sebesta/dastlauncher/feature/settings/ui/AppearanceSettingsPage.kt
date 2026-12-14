@@ -1,8 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import android.os.Build
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,7 +11,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -21,7 +18,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -29,6 +25,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 
 /**
@@ -44,28 +41,17 @@ internal fun AppearanceSettingsPage(
     var dialog by remember { mutableStateOf<AppearanceDialog?>(null) }
     val appearance = state.appearance
     val enabled = !state.isLoading
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        item(key = "theme-heading") {
-            SectionHeader(
-                stringResource(R.string.appearance_group_theme),
-                backdrop = Backdrop.Surface,
-            )
-        }
-        item(key = "theme-group") {
-            AppearanceThemeGroup(appearance, enabled, onEvent) { dialog = it }
-        }
-        item(key = "text-icons-heading") {
-            SectionHeader(stringResource(R.string.appearance_group_text_icons), backdrop = Backdrop.Surface)
-        }
-        item(key = "text-icons-group") {
-            AppearanceTextIconsGroup(
-                appearance = appearance,
-                selectedIconPacks = state.selectedIconPacks,
-                installedIconPacks = state.installedIconPacks,
-                enabled = enabled,
-                onEvent = onEvent,
-            ) { dialog = it }
-        }
+    SettingsPageColumn(modifier = modifier) {
+        SectionHeader(stringResource(R.string.appearance_group_theme), backdrop = Backdrop.Surface)
+        AppearanceThemeGroup(appearance, enabled, onEvent) { dialog = it }
+        SectionHeader(stringResource(R.string.appearance_group_text_icons), backdrop = Backdrop.Surface)
+        AppearanceTextIconsGroup(
+            appearance = appearance,
+            selectedIconPacks = state.selectedIconPacks,
+            installedIconPacks = state.installedIconPacks,
+            enabled = enabled,
+            onEvent = onEvent,
+        ) { dialog = it }
     }
     AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
 }
@@ -77,8 +63,8 @@ private fun AppearanceThemeGroup(
     onEvent: (SettingsEvent) -> Unit,
     openDialog: (AppearanceDialog) -> Unit,
 ) {
-    SegmentedCardGroup {
-        item {
+    SettingsCardGroup {
+        setting(SearchableSetting.Theme) {
             SettingsValueRow(
                 title = stringResource(R.string.settings_theme_title),
                 value = stringResource(appearance.theme.label()),
@@ -86,7 +72,7 @@ private fun AppearanceThemeGroup(
                 enabled = enabled,
             )
         }
-        item {
+        setting(SearchableSetting.PitchBlack) {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_pitch_black_title),
                 summary = stringResource(R.string.settings_pitch_black_summary),
@@ -95,7 +81,7 @@ private fun AppearanceThemeGroup(
                 enabled = enabled,
             )
         }
-        item {
+        setting(SearchableSetting.AccentSource) {
             SettingsValueRow(
                 title = stringResource(R.string.settings_accent_source_title),
                 value = stringResource(appearance.accent.kind().label),
@@ -104,9 +90,14 @@ private fun AppearanceThemeGroup(
             )
         }
         if (appearance.accent != AccentSource.Wallpaper) {
-            item { AccentDetailRow(appearance.accent, enabled, openDialog) }
+            val detail = if (appearance.accent is AccentSource.Preset) {
+                SearchableSetting.PresetAccent
+            } else {
+                SearchableSetting.CustomAccent
+            }
+            setting(detail) { AccentDetailRow(appearance.accent, enabled, openDialog) }
         }
-        item {
+        setting(SearchableSetting.WallpaperDim) {
             SettingsSliderRow(
                 title = stringResource(R.string.settings_wallpaper_dim_title),
                 value = appearance.homeDimPercent,
@@ -129,8 +120,8 @@ private fun AppearanceTextIconsGroup(
     onEvent: (SettingsEvent) -> Unit,
     openDialog: (AppearanceDialog) -> Unit,
 ) {
-    SegmentedCardGroup {
-        item {
+    SettingsCardGroup {
+        setting(SearchableSetting.SystemFont) {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_system_font_title),
                 summary = stringResource(R.string.settings_system_font_summary),
@@ -139,7 +130,7 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
-        item {
+        setting(SearchableSetting.ThemedIcons) {
             SettingsSwitchRow(
                 title = stringResource(R.string.settings_themed_icons_title),
                 summary = stringResource(themedIconsSummary()),
@@ -148,7 +139,7 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
-        item {
+        setting(SearchableSetting.IconShape) {
             SettingsValueRow(
                 title = stringResource(R.string.settings_icon_shape_title),
                 value = stringResource(appearance.iconShape.label()),
@@ -156,7 +147,7 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
-        item {
+        setting(SearchableSetting.IconPack) {
             val selected = selectedIconPacks.firstOrNull()
             val preset = selectedIconSourcePreset(
                 selectedIconPacks,

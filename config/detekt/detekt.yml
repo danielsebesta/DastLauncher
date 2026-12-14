@@ -117,6 +117,10 @@ Compose:
       - LocalAppIconLoader
       - LocalAppIconShape
       - LocalInsideWallpaperCard
+      # Settings search: the row to point at and the page that scrolls to it reach any row without threading
+      # both through every page composable.
+      - LocalSettingHighlight
+      - LocalSettingsPageScroll
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

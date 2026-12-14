@@ -1,12 +1,10 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -25,6 +23,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingsPageColumn
 
 /**
  * The body of the "Backup and reset" page: export, import and reset rows in the same grouped card style as the
@@ -47,25 +46,18 @@ internal fun BackupScreen(
     // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(Spacing.Small),
-            ) {
-                item(key = "note") { BackupFileNote() }
-                item(key = "actions") {
-                    BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
-                }
+            SettingsPageColumn(modifier = Modifier.weight(1f)) {
+                BackupFileNote()
+                BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
                 state.notice?.let { notice ->
-                    item(key = "notice") {
-                        BackupNoticeLine(
-                            notice = notice,
-                            onUndoReset = if (notice == BackupNotice.SettingsReset) {
-                                { onEvent(BackupEvent.UndoResetRequested) }
-                            } else {
-                                null
-                            },
-                        )
-                    }
+                    BackupNoticeLine(
+                        notice = notice,
+                        onUndoReset = if (notice == BackupNotice.SettingsReset) {
+                            { onEvent(BackupEvent.UndoResetRequested) }
+                        } else {
+                            null
+                        },
+                    )
                 }
             }
             state.step.progressLabel()?.let { label ->

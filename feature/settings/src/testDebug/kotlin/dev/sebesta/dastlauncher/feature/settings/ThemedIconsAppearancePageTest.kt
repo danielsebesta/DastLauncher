@@ -1,11 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasScrollAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -33,6 +31,6 @@ internal class ThemedIconsAppearancePageTest : SettingsScreenTestBase() {
 
     /** The row sits below the first screenful, so only scrolling the list to it composes it. */
     private fun scrollToThemedIcons() {
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Themed icons"))
+        composeRule.onNodeWithText("Themed icons").performScrollTo()
     }
 }

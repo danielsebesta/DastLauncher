@@ -9,6 +9,10 @@ import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import dev.sebesta.dastlauncher.feature.settings.search.SettingsSearch
+import dev.sebesta.dastlauncher.feature.settings.search.SettingsStrings
+import dev.sebesta.dastlauncher.feature.settings.search.rowShownIn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,12 +39,18 @@ class SettingsViewModel @Inject internal constructor(
     private val lockStatus: LockServiceStatus,
     appVersion: AppVersionSource,
     private val iconPackSettings: GlobalIconPackSettings,
+    private val strings: SettingsStrings,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
     private val page = MutableStateFlow(SettingsPage.Root)
     private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
+    private val query = MutableStateFlow("")
+    private val highlight = MutableStateFlow<SearchableSetting?>(null)
+    private val search = combine(query, highlight) { text, target ->
+        SearchState(text, SettingsSearch.search(text, strings), target)
+    }
 
     private val iconPackPickerState = combine(
         iconPackSettings.selectedPackages,
@@ -77,6 +87,8 @@ class SettingsViewModel @Inject internal constructor(
             selectedIconPacks = packState.selected,
             installedIconPacks = packState.installed,
         )
+    }.combine(search) { base, found ->
+        base.copy(searchQuery = found.query, searchResults = found.results, highlight = found.highlight)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -85,14 +97,12 @@ class SettingsViewModel @Inject internal constructor(
 
     fun onEvent(event: SettingsEvent) {
         when (event) {
-            is SettingsEvent.PageOpened -> {
-                page.value = event.page
-                if (event.page == SettingsPage.IconPacks) {
-                    viewModelScope.launch { iconPackSettings.refreshCatalog() }
-                }
-            }
-
-            SettingsEvent.PageClosed -> page.value = SettingsPage.Root
+            is SettingsEvent.PageOpened,
+            SettingsEvent.PageClosed,
+            is SettingsEvent.SearchQueryChanged,
+            is SettingsEvent.SearchResultOpened,
+            SettingsEvent.HighlightShown,
+            -> navigate(event)
 
             SettingsEvent.Resumed -> {
                 homeRole.refresh()
@@ -107,6 +117,37 @@ class SettingsViewModel @Inject internal constructor(
             -> Unit
 
             else -> saveChoice(event)
+        }
+    }
+
+    /** Where settings are and what they point at; nothing here is stored. */
+    private fun navigate(event: SettingsEvent) {
+        when (event) {
+            is SettingsEvent.PageOpened -> openPage(event.page)
+
+            is SettingsEvent.SearchResultOpened -> {
+                openPage(event.entry.page)
+                highlight.value = event.entry.rowShownIn(uiState.value)
+            }
+
+            is SettingsEvent.SearchQueryChanged -> query.value = event.query
+
+            SettingsEvent.HighlightShown -> highlight.value = null
+
+            SettingsEvent.PageClosed -> {
+                highlight.value = null
+                page.value = SettingsPage.Root
+            }
+
+            else -> Unit
+        }
+    }
+
+    private fun openPage(opened: SettingsPage) {
+        highlight.value = null
+        page.value = opened
+        if (opened == SettingsPage.IconPacks) {
+            viewModelScope.launch { iconPackSettings.refreshCatalog() }
         }
     }
 
@@ -260,6 +301,12 @@ class SettingsViewModel @Inject internal constructor(
         }
     }
 }
+
+private data class SearchState(
+    val query: String,
+    val results: List<SearchableSetting>,
+    val highlight: SearchableSetting?,
+)
 
 private data class IconPackPickerState(
     val selected: List<String>,

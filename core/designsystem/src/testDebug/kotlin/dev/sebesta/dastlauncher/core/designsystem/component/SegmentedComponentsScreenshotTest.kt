@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
@@ -143,6 +144,16 @@ private fun SegmentedCardGroupSpecimen() {
                     )
                 }
                 item { SettingsNavigationRow(title = "Icon shape", summary = "Circle", onClick = {}) }
+                item {
+                    SettingsSwitchRow(
+                        title = "Themed icons",
+                        summary = "A summary long enough to wrap onto three lines, so the icon and the switch " +
+                            "show where they sit beside a tall row",
+                        checked = false,
+                        onCheckedChange = {},
+                        icon = rememberVectorPainter(OutlinedStarVector),
+                    )
+                }
             }
             SegmentedCardGroup {
                 item { SettingsNavigationRow(title = "Single item card", onClick = {}) }

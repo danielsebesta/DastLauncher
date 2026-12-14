@@ -1,0 +1,98 @@
+package dev.sebesta.dastlauncher.feature.settings.search
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** The search over the real strings, in English and in Czech. */
+@RunWith(RobolectricTestRunner::class)
+internal class SettingsSearchTest {
+    private val strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext<Context>())
+
+    private fun search(query: String) = SettingsSearch.search(query, strings)
+
+    @Test
+    fun anEmptyQueryFindsNothing() {
+        listOf("", "   ", "–").forEach { query -> assertEquals(query, emptyList<SearchableSetting>(), search(query)) }
+    }
+
+    @Test
+    fun aQueryNothingMatchesFindsNothing() {
+        assertEquals(emptyList<SearchableSetting>(), search("bluetooth"))
+        assertEquals(emptyList<SearchableSetting>(), search("thumb bluetooth"))
+    }
+
+    @Test
+    fun caseAndWordOrderDoNotMatter() {
+        assertEquals(search("thumb side"), search("SIDE Thumb"))
+        assertEquals(SearchableSetting.ThumbSide, search("THUMB").first())
+    }
+
+    @Test
+    fun wordsFromOtherLaunchersFindTheirRows() {
+        assertEquals(SearchableSetting.ThumbSide, search("left-handed").first())
+        assertTrue(SearchableSetting.ShowRail in search("drawer"))
+        assertTrue(SearchableSetting.FavouriteNames in search("dock"))
+        assertTrue(SearchableSetting.PitchBlack in search("night mode"))
+        assertTrue(SearchableSetting.LockService in search("lock"))
+        assertTrue(SearchableSetting.Import in search("restore"))
+        assertEquals(SearchableSetting.DoubleTap, search("double tap").first())
+    }
+
+    @Test
+    fun aTitleMatchComesBeforeAMatchElsewhere() {
+        assertEquals(SearchableSetting.PitchBlack, search("dark").first())
+        assertTrue(SearchableSetting.Theme in search("dark"))
+    }
+
+    @Test
+    fun thePagePathFindsItsRows() {
+        assertEquals(listOf(SearchableSetting.Version), search("about version"))
+        assertTrue(
+            search("icon pack").containsAll(
+                SearchableSetting.entries.filter {
+                    it.page == SettingsPage.IconPacks
+                },
+            ),
+        )
+    }
+
+    @Test
+    fun everySettingIsFoundByItsOwnTitle() {
+        SearchableSetting.entries.forEach { entry ->
+            strings.texts(entry.title).forEach { title -> assertTrue("$entry by $title", entry in search(title)) }
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "cs")
+    fun czechIsFoundWithAndWithoutAccents() {
+        assertTrue(SearchableSetting.PitchBlack in search("nocni rezim"))
+        assertEquals(search("nocni rezim"), search("NOČNÍ REŽIM"))
+        assertEquals(SearchableSetting.ThumbSide, search("levak").first())
+        assertTrue(SearchableSetting.SystemFont in search("pismo"))
+        assertTrue(SearchableSetting.Import in search("obnovit"))
+        assertTrue(SearchableSetting.ShowRail in search("šuplík"))
+    }
+
+    @Test
+    @Config(qualifiers = "cs")
+    fun englishStillWorksInCzech() {
+        assertTrue(SearchableSetting.PitchBlack in search("dark"))
+        assertEquals(SearchableSetting.ThumbSide, search("thumb").first())
+    }
+
+    @Test
+    @Config(qualifiers = "cs")
+    fun everySettingIsFoundByItsCzechAndEnglishTitle() {
+        SearchableSetting.entries.forEach { entry ->
+            strings.texts(entry.title).forEach { title -> assertTrue("$entry by $title", entry in search(title)) }
+        }
+    }
+}

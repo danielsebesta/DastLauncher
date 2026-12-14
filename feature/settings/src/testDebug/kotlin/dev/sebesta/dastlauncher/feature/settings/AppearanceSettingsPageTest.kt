@@ -2,13 +2,11 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -80,7 +78,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theIconShapeRowAppliesTheChoiceItOffers() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Icon shape"))
+        composeRule.onNodeWithText("Icon shape").performScrollTo()
         composeRule.onNodeWithText("Icon shape").performClick()
         composeRule.onNodeWithText("Squircle").performClick()
 
@@ -90,7 +88,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theSystemFontRowTogglesAtOnce() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("System font"))
+        composeRule.onNodeWithText("System font").performScrollTo()
         composeRule.onNodeWithText("System font").performClick()
 
         assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
@@ -101,9 +99,9 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.appearance)
 
         composeRule.onNode(hasText("Theme") and hasClickAction()).assertIsDisplayed()
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Text and icons"))
+        composeRule.onNodeWithText("Text and icons").performScrollTo()
         composeRule.onNodeWithText("Text and icons").assertIsDisplayed()
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Icon pack"))
+        composeRule.onNodeWithText("Icon pack").performScrollTo()
         composeRule.onNodeWithText("Icon pack").performClick()
 
         assertEquals(SettingsEvent.PageOpened(SettingsPage.IconPacks), events.single())

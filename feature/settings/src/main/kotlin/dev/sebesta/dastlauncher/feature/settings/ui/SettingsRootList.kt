@@ -1,22 +1,31 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -30,8 +39,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -66,13 +73,47 @@ internal fun SettingsRootList(
         MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer,
     )
     val fontFamily = remember { FontFamily(Font(IconsR.font.material_symbols_rounded_subset)) }
+    val query = rememberTextFieldState(state.searchQuery)
+    SearchQuerySync(query, state.searchQuery, onEvent)
+    val focus = LocalFocusManager.current
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        groups.forEach { (heading, sections) ->
-            item(key = "group-$heading") {
-                SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, colorPairs, fontFamily)
+        item(key = "search") { SettingsSearchField(query) }
+        if (state.searchQuery.isBlank()) {
+            groups.forEach { (heading, sections) ->
+                item(key = "group-$heading") {
+                    SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, colorPairs, fontFamily)
+                }
+            }
+        } else {
+            item(key = "search-results") {
+                SettingsSearchResults(
+                    query = state.searchQuery,
+                    results = state.searchResults,
+                    onOpen = { entry ->
+                        focus.clearFocus()
+                        onEvent(SettingsEvent.SearchResultOpened(entry))
+                    },
+                )
             }
         }
     }
+}
+
+/** Sends what is typed to the view model, and lets Back empty the field before it leaves settings. */
+@Composable
+private fun SearchQuerySync(field: TextFieldState, query: String, onEvent: (SettingsEvent) -> Unit) {
+    val currentOnEvent by rememberUpdatedState(onEvent)
+    val initial by rememberUpdatedState(query)
+    LaunchedEffect(field) {
+        var sent = initial
+        snapshotFlow { field.text.toString() }.collect { text ->
+            if (text != sent) {
+                sent = text
+                currentOnEvent(SettingsEvent.SearchQueryChanged(text))
+            }
+        }
+    }
+    BackHandler(enabled = field.text.isNotEmpty()) { field.clearText() }
 }
 
 @Composable
@@ -87,8 +128,8 @@ private fun SettingsSectionGroup(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         SectionHeader(stringResource(heading), backdrop = Backdrop.Surface)
-        SegmentedCardGroup {
-            items(sections) { section ->
+        SettingsCardGroup {
+            unindexed(sections) { section ->
                 val page = section.page
                 val tint = colorPairs[SettingsSection.entries.indexOf(section) % colorPairs.size]
                 ListItem(
@@ -111,6 +152,7 @@ private fun SettingsSectionGroup(
                     } else {
                         null
                     },
+                    verticalAlignment = Alignment.CenterVertically,
                     colors = ListItemDefaults.colors(
                         containerColor = Color.Transparent,
                         disabledContainerColor = Color.Transparent,

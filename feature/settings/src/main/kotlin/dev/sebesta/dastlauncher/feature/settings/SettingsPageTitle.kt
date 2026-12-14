@@ -14,3 +14,9 @@ internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.Backup -> R.string.settings_section_backup
     SettingsPage.About -> R.string.settings_section_about
 }
+
+/** The titles that lead to a page from the root, outermost first: what a search result shows. */
+internal fun SettingsPage.path(): List<Int> = when (this) {
+    SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
+    else -> listOf(title())
+}

@@ -1,12 +1,10 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -27,10 +25,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
-import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -43,6 +39,8 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 
 /**
  * The gestures section (gestures spec section 2.6): one row per binding, each opening a picker over the
@@ -88,44 +86,36 @@ private fun GesturesSettingsList(
     modifier: Modifier = Modifier,
 ) {
     val enabled = !state.isLoading
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        item(key = "group-home") {
-            GestureBindingGroup(
-                heading = stringResource(R.string.settings_gesture_group_home),
-                gestures = HomeGestures,
-                state = state,
-                enabled = enabled,
-                onChoose = onChoose,
-            )
-        }
-        item(key = "group-rows") {
-            GestureBindingGroup(
-                heading = stringResource(R.string.settings_gesture_group_rows),
-                gestures = RowGestures,
-                state = state,
-                enabled = enabled,
-                onChoose = onChoose,
-            )
-        }
-        item(key = "group-lock") {
-            GestureLockGroup(
-                state = state,
-                enabled = enabled,
-                onEvent = onEvent,
-                onShowDisclosure = onShowDisclosure,
-            )
-        }
-        item(key = "reset") {
-            SegmentedCardGroup {
-                item {
-                    SettingsNavigationRow(
-                        title = stringResource(R.string.settings_gestures_reset),
-                        summary = stringResource(R.string.settings_gestures_reset_summary),
-                        onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
-                        enabled = enabled,
-                        showChevron = false,
-                    )
-                }
+    SettingsPageColumn(modifier = modifier) {
+        GestureBindingGroup(
+            heading = stringResource(R.string.settings_gesture_group_home),
+            gestures = HomeGestures,
+            state = state,
+            enabled = enabled,
+            onChoose = onChoose,
+        )
+        GestureBindingGroup(
+            heading = stringResource(R.string.settings_gesture_group_rows),
+            gestures = RowGestures,
+            state = state,
+            enabled = enabled,
+            onChoose = onChoose,
+        )
+        GestureLockGroup(
+            state = state,
+            enabled = enabled,
+            onEvent = onEvent,
+            onShowDisclosure = onShowDisclosure,
+        )
+        SettingsCardGroup {
+            setting(SearchableSetting.ResetGestures) {
+                SettingsNavigationRow(
+                    title = stringResource(R.string.settings_gestures_reset),
+                    summary = stringResource(R.string.settings_gestures_reset_summary),
+                    onClick = { onEvent(SettingsEvent.GesturesResetRequested) },
+                    enabled = enabled,
+                    showChevron = false,
+                )
             }
         }
     }
@@ -141,9 +131,11 @@ private fun GestureBindingGroup(
 ) {
     Column {
         GroupHeader(heading)
-        SegmentedCardGroup {
-            items(gestures) { gesture ->
-                BindingRow(state, gesture, enabled) { onChoose(gesture) }
+        SettingsCardGroup {
+            gestures.forEach { gesture ->
+                setting(gesture.searchEntry()) {
+                    BindingRow(state, gesture, enabled) { onChoose(gesture) }
+                }
             }
         }
     }
@@ -158,8 +150,8 @@ private fun GestureLockGroup(
 ) {
     Column {
         GroupHeader(stringResource(R.string.settings_gesture_lock_service_title))
-        SegmentedCardGroup {
-            item {
+        SettingsCardGroup {
+            setting(SearchableSetting.LockService) {
                 LockStatusRow(state, enabled) {
                     if (state.lockServiceEnabled) {
                         onEvent(SettingsEvent.OpenAccessibilitySettingsRequested)
@@ -168,7 +160,7 @@ private fun GestureLockGroup(
                     }
                 }
             }
-            item {
+            unindexed {
                 LockActionRow(
                     state = state,
                     enabled = enabled,

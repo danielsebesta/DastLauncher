@@ -4,6 +4,8 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dev.sebesta.dastlauncher.feature.settings.search.ResourceSettingsStrings
+import dev.sebesta.dastlauncher.feature.settings.search.SettingsStrings
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -16,4 +18,7 @@ internal interface SettingsModule {
 
     @Binds
     fun lockServiceStatus(source: AndroidLockServiceStatus): LockServiceStatus
+
+    @Binds
+    fun settingsStrings(source: ResourceSettingsStrings): SettingsStrings
 }

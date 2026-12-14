@@ -22,6 +22,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         show()
 
         composeRule.onNodeWithText("Appearance").assertIsDisplayed()
+        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Coming soon"))
         composeRule.onAllNodesWithText("Coming soon").onFirst().assertIsDisplayed()
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("About"))
         composeRule.onNodeWithText("About").assertIsDisplayed()

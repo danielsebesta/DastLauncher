@@ -2,15 +2,12 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToNode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -56,9 +53,9 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theLockServiceRowTurnsOnThroughTheDisclosure() {
         show(SettingsPreviewData.gestures)
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Off"))
+        composeRule.onNodeWithText("Off").performScrollTo()
         composeRule.onNodeWithText("Off").assertIsDisplayed()
-        composeRule.onNodeWithText("Turn on").performClick()
+        composeRule.onNodeWithText("Turn on").performScrollTo().performClick()
 
         composeRule.onNodeWithText("Allow DastLauncher to lock the screen?").assertIsDisplayed()
         assertTrue(events.isEmpty())
@@ -67,8 +64,7 @@ internal class GesturesSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun rowSwipesOfferOnlyRowActions() {
         show(SettingsPreviewData.gestures)
-        composeRule.onNode(hasScrollToNodeAction())
-            .performScrollToNode(hasText("Swipe a row toward your thumb"))
+        composeRule.onNodeWithText("Swipe a row toward your thumb").performScrollTo()
         composeRule.onNodeWithText("Swipe a row toward your thumb").performClick()
 
         composeRule.onAllNodesWithText("Open row popup").assertCountEquals(2)

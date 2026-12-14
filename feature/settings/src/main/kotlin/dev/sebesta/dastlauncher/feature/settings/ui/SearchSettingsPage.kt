@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -10,14 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /**
  * The Search rows this version can apply: the web search engine (search spec rules 58 and 59). DastLauncher only
@@ -31,17 +28,15 @@ internal fun SearchSettingsPage(
 ) {
     var choosingEngine by remember { mutableStateOf(false) }
     val engine = WebEngine.byId(state.webEngineId) ?: WebEngine.Default
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        item(key = "search-group") {
-            SegmentedCardGroup {
-                item {
-                    SettingsValueRow(
-                        title = stringResource(R.string.settings_web_engine_title),
-                        value = engine.displayName(),
-                        onClick = { choosingEngine = true },
-                        enabled = !state.isLoading,
-                    )
-                }
+    SettingsPageColumn(modifier = modifier) {
+        SettingsCardGroup {
+            setting(SearchableSetting.WebSearchEngine) {
+                SettingsValueRow(
+                    title = stringResource(R.string.settings_web_engine_title),
+                    value = engine.displayName(),
+                    onClick = { choosingEngine = true },
+                    enabled = !state.isLoading,
+                )
             }
         }
     }

@@ -1,7 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,7 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -30,15 +27,13 @@ internal fun HomeSettingsPage(
     modifier: Modifier = Modifier,
 ) {
     var choosingThumbSide by remember { mutableStateOf(false) }
-    LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
-        item(key = "home-group") {
-            HomeSettingsGroup(
-                state = state,
-                onEvent = onEvent,
-                enabled = !state.isLoading,
-                onChooseThumbSide = { choosingThumbSide = true },
-            )
-        }
+    SettingsPageColumn(modifier = modifier) {
+        HomeSettingsGroup(
+            state = state,
+            onEvent = onEvent,
+            enabled = !state.isLoading,
+            onChooseThumbSide = { choosingThumbSide = true },
+        )
     }
     if (choosingThumbSide) {
         SettingsChoiceDialog(

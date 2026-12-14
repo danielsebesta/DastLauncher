@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSetting
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -36,6 +37,7 @@ class IconPackPresetSettingsViewModelTest {
         lockStatus = FakeLockServiceStatus(),
         appVersion = { "0.1.0" },
         iconPackSettings = iconPackSettings,
+        strings = FakeSettingsStrings(),
     )
 
     @Test

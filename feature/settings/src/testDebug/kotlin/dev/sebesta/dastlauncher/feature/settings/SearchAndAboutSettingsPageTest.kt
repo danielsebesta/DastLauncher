@@ -1,11 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasScrollToNodeAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -43,7 +41,7 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Change default launcher").performClick()
         composeRule.onNodeWithText("Changelog").performClick()
         composeRule.onNodeWithText("Licence").performClick()
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Source code"))
+        composeRule.onNodeWithText("Source code").performScrollTo()
         composeRule.onNodeWithText("Source code").performClick()
 
         assertEquals(

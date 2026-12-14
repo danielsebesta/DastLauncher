@@ -5,6 +5,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.Role
@@ -34,6 +35,7 @@ fun SettingsSwitchRow(
         leadingContent = icon?.let { { Icon(painter = it, contentDescription = null) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         supportingContent = summary?.let { { Text(text = it) } },
+        verticalAlignment = Alignment.CenterVertically,
         colors = calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {

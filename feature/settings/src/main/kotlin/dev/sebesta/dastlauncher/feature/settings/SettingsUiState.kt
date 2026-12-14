@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /**
  * What settings shows: the open page, every stored value and whether the first read has arrived.
@@ -13,6 +14,9 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
  * @param isLoading true until the first read; rows are drawn but do not act, so nothing flashes a default and then
  *   changes (settings spec section 3).
  * @param appVersion the version name the About page shows.
+ * @param searchQuery what is typed in the root's search field.
+ * @param searchResults the settings [searchQuery] finds, best first.
+ * @param highlight the row a search result asked the open page to point at, until it has been shown.
  */
 @Immutable
 data class SettingsUiState(
@@ -30,4 +34,7 @@ data class SettingsUiState(
     val selectedIconPacks: List<String> = emptyList(),
     val installedIconPacks: List<InstalledIconPackOption> = emptyList(),
     val isLoading: Boolean = true,
+    val searchQuery: String = "",
+    val searchResults: List<SearchableSetting> = emptyList(),
+    val highlight: SearchableSetting? = null,
 )

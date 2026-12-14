@@ -12,6 +12,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +25,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
+import dev.sebesta.dastlauncher.feature.settings.ui.LocalSettingHighlight
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
 import kotlinx.coroutines.CancellationException
 
@@ -57,17 +60,20 @@ fun SettingsScreen(
             backProgress = 0f
         }
     }
-    Surface(modifier = modifier.fillMaxSize()) {
-        if (state.page == SettingsPage.Root) {
-            SettingsRootScaffold(state = state, onEvent = onEvent)
-        } else {
-            SettingsSubPage(
-                state = state,
-                onEvent = onEvent,
-                backProgress = backProgress,
-                reducedMotion = reducedMotion,
-                onLoadIconPackPreview = onLoadIconPackPreview,
-            )
+    val highlight = SettingHighlight(state.highlight) { onEvent(SettingsEvent.HighlightShown) }
+    CompositionLocalProvider(LocalSettingHighlight provides highlight) {
+        Surface(modifier = modifier.fillMaxSize()) {
+            if (state.page == SettingsPage.Root) {
+                SettingsRootScaffold(state = state, onEvent = onEvent)
+            } else {
+                SettingsSubPage(
+                    state = state,
+                    onEvent = onEvent,
+                    backProgress = backProgress,
+                    reducedMotion = reducedMotion,
+                    onLoadIconPackPreview = onLoadIconPackPreview,
+                )
+            }
         }
     }
 }
@@ -94,6 +100,12 @@ private fun SettingsRootScaffold(state: SettingsUiState, onEvent: (SettingsEvent
 @Composable
 private fun SettingsScreenRootPreview() {
     SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.root, onEvent = {}) }
+}
+
+@PreviewSettingsConditions
+@Composable
+private fun SettingsScreenSearchResultsPreview() {
+    SettingsPreviewTheme { SettingsScreen(state = SettingsPreviewData.searchResults, onEvent = {}) }
 }
 
 @PreviewSettingsConditions

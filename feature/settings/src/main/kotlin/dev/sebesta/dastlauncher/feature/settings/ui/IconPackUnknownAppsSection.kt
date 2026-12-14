@@ -1,14 +1,15 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -19,30 +20,28 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 private const val OWN_ICON_CORNER_FRACTION = 0.3f
 
-internal fun LazyListScope.unknownAppIconFallbackSection(
+@Composable
+internal fun ColumnScope.UnknownAppIconFallbackSection(
     selected: UnknownAppIconFallback,
     enabled: Boolean,
     onEvent: (SettingsEvent) -> Unit,
 ) {
-    item(key = "unknown-apps-heading") {
-        SectionHeader(
-            text = stringResource(R.string.settings_unknown_app_icons_heading),
-            backdrop = Backdrop.Surface,
-        )
-    }
-    item(key = "unknown-app-options") {
-        SegmentedCardGroup {
-            items(UnknownAppIconFallback.entries) { fallback ->
+    SectionHeader(
+        text = stringResource(R.string.settings_unknown_app_icons_heading),
+        backdrop = Backdrop.Surface,
+    )
+    SettingsCardGroup {
+        UnknownAppIconFallback.entries.forEach { fallback ->
+            setting(fallback.searchEntry()) {
                 UnknownAppFallbackRow(
                     fallback = fallback,
                     selected = selected == fallback,
@@ -52,6 +51,12 @@ internal fun LazyListScope.unknownAppIconFallbackSection(
             }
         }
     }
+}
+
+private fun UnknownAppIconFallback.searchEntry(): SearchableSetting = when (this) {
+    UnknownAppIconFallback.AppIcon -> SearchableSetting.UnknownAppOwnIcon
+    UnknownAppIconFallback.Monogram -> SearchableSetting.UnknownAppMonogram
+    UnknownAppIconFallback.Ring -> SearchableSetting.UnknownAppRing
 }
 
 @Composable
@@ -83,6 +88,7 @@ private fun UnknownAppFallbackRow(
         },
         trailingContent = { RadioButton(selected = selected, onClick = null) },
         supportingContent = { Text(summary) },
+        verticalAlignment = Alignment.CenterVertically,
         colors = ListItemDefaults.colors(
             containerColor = Color.Transparent,
             disabledContainerColor = Color.Transparent,

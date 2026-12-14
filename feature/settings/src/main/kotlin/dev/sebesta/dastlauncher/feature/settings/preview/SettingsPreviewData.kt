@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /** The states previews and screenshot tests draw. */
 internal object SettingsPreviewData {
@@ -74,4 +75,18 @@ internal object SettingsPreviewData {
     )
 
     val about = SettingsUiState(page = SettingsPage.About, appVersion = "0.1.0", isLoading = false)
+
+    val searchResults = SettingsUiState(
+        searchQuery = "icon",
+        searchResults = listOf(
+            SearchableSetting.ThemedIcons,
+            SearchableSetting.IconShape,
+            SearchableSetting.IconPack,
+            SearchableSetting.IconsMaterialYou,
+            SearchableSetting.UnknownAppOwnIcon,
+        ),
+        isLoading = false,
+    )
+
+    val searchNoResults = SettingsUiState(searchQuery = "bluetooth", isLoading = false)
 }

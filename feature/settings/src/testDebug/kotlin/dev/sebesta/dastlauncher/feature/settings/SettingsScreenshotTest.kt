@@ -81,6 +81,8 @@ internal class SettingsScreenshotTest(
         Search(SettingsPreviewData.search),
         Gestures(SettingsPreviewData.gestures),
         About(SettingsPreviewData.about),
+        SearchResults(SettingsPreviewData.searchResults),
+        SearchNoResults(SettingsPreviewData.searchNoResults),
     }
 
     companion object {

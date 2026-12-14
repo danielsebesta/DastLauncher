@@ -8,10 +8,20 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /** What the user does in settings. */
 sealed interface SettingsEvent {
     data class PageOpened(val page: SettingsPage) : SettingsEvent
+
+    /** The root's search field changed. */
+    data class SearchQueryChanged(val query: String) : SettingsEvent
+
+    /** A search result was chosen: its page opens and points at the row. */
+    data class SearchResultOpened(val entry: SearchableSetting) : SettingsEvent
+
+    /** The row a search result asked for has been shown. */
+    data object HighlightShown : SettingsEvent
 
     /** Back on a page: settings return to the root. */
     data object PageClosed : SettingsEvent

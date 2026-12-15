@@ -25,8 +25,12 @@ internal fun hostedWidgetOptionActions(
     placement: WidgetPlacement,
     actions: HomeInlineSlotActions,
 ): HostedWidgetOptionActions = HostedWidgetOptionActions(
-    replaceClockLabel = stringResource(R.string.widgets_action_replace_clock),
-    onReplaceClock = actions.onReplaceClock?.let { callback -> { callback(placement.uuid) } },
+    replaceClockLabel = stringResource(
+        if (placement.replacesClock) R.string.widgets_action_show_clock else R.string.widgets_action_replace_clock,
+    ),
+    onReplaceClock = actions.onReplaceClock?.let { callback ->
+        { callback(placement.uuid, !placement.replacesClock) }
+    },
     fillScreenLabel = stringResource(
         if (placement.fillsScreen) R.string.widgets_fill_screen_close else R.string.widgets_action_fill_screen,
     ),

@@ -49,6 +49,9 @@ internal class HomeGestures(
     /** Shared with the widget host: where the widget is, and who to tell about its long-press. */
     val widgetSlot = WidgetSlotState()
 
+    /** The glance header's widget slot: where a clock-replacing widget reports its bounds and long-press. */
+    val clockWidgetSlot = WidgetSlotState()
+
     var highlighted by mutableStateOf<RowRef?>(null)
         private set
 
@@ -101,6 +104,7 @@ internal class HomeGestures(
     var dragThreshold = 0f
 
     private var touchedRow: RowRef? = null
+    private var touchedWidgetSlot: WidgetSlotState? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
     /** The action button's bounds in the window; a touch there is the button's own. */
@@ -124,13 +128,20 @@ internal class HomeGestures(
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
+        val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
-        touchedRow = if (inRail || inWidget) null else bounds.rowAt(position.x, position.y)
+        touchedRow = if (inRail || inWidget || inClockWidget) null else bounds.rowAt(position.x, position.y)
+        touchedWidgetSlot = when {
+            inClockWidget -> clockWidgetSlot
+            inWidget -> widgetSlot
+            else -> null
+        }
         val target = touchTargetAt(
             position = position,
             actionButtonBounds = actionButtonBounds,
             headerBounds = headerBounds(),
             inRail = inRail,
+            inClockWidget = inClockWidget,
             inWidget = inWidget,
             touchedRow = touchedRow,
             topLine = topLine,
@@ -160,7 +171,7 @@ internal class HomeGestures(
 
             ArbiterEffect.WidgetLongPressed -> {
                 haptics.tick(TickStrength.Boundary)
-                widgetSlot.onLongPress?.invoke()
+                touchedWidgetSlot?.onLongPress?.invoke()
             }
 
             else -> return handleEmptySpaceSwipe(effect)
@@ -415,11 +426,15 @@ private fun touchTargetAt(
     actionButtonBounds: Rect,
     headerBounds: Rect,
     inRail: Boolean,
+    inClockWidget: Boolean,
     inWidget: Boolean,
     touchedRow: RowRef?,
     topLine: Float,
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
+
+    // The clock widget sits inside the header's bounds, so it is checked before the header zone.
+    inClockWidget -> TouchTarget.Widget
 
     headerBounds.contains(position) -> TouchTarget.Header
 

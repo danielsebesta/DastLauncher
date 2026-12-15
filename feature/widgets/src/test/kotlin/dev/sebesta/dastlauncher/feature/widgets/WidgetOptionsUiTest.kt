@@ -73,7 +73,7 @@ class WidgetOptionsUiTest {
         assertEquals(
             listOf(
                 WidgetsEvent.SettingsRequested,
-                WidgetsEvent.ReplaceClockRequested,
+                WidgetsEvent.ReplacesClockChanged(true),
                 WidgetsEvent.FillsScreenChanged(true),
                 WidgetsEvent.FullWidthChanged(true),
                 WidgetsEvent.MoveUpRequested,

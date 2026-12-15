@@ -26,6 +26,8 @@
   <string name="widgets_options">Widget options</string>
   <string name="widgets_action_settings">Widget settings</string>
   <string name="widgets_action_replace_clock">Replace clock</string>
+  <string name="widgets_action_replace_clock_summary">Show this widget instead of the clock</string>
+  <string name="widgets_action_show_clock">Show clock</string>
   <string name="widgets_action_fill_screen">Fill screen</string>
   <string name="widgets_action_fill_screen_summary">Cover the screen until you leave</string>
   <string name="widgets_fill_screen_close">Close</string>

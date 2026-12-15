@@ -70,6 +70,13 @@ internal class PlacedWidgetActions @Inject constructor(
         return true
     }
 
+    /** Puts [uuid] in place of the glance clock, or brings the clock back. Only one placement replaces it. */
+    suspend fun setReplacesClock(uuid: String, replacesClock: Boolean): Boolean {
+        committedRow(uuid) ?: return false
+        store.setReplacesClock(uuid, replacesClock)
+        return true
+    }
+
     /** Toggles whether [uuid] spans full screen width without side padding. */
     suspend fun setFullWidth(uuid: String, fullWidth: Boolean): Boolean {
         committedRow(uuid) ?: return false

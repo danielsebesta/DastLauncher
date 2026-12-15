@@ -23,6 +23,7 @@ internal data class WidgetOptionsState(
     val canOpenSettings: Boolean = false,
     val fullWidth: Boolean = false,
     val fillsScreen: Boolean = false,
+    val replacesClock: Boolean = false,
     val canMoveUp: Boolean = false,
     val canMoveDown: Boolean = false,
 ) {
@@ -44,6 +45,7 @@ internal data class WidgetOptionsState(
                 canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
                 fullWidth = placement.fullWidth,
                 fillsScreen = placement.fillsScreen,
+                replacesClock = placement.replacesClock,
                 canMoveUp = hasMultiple && index > 0,
                 canMoveDown = hasMultiple && index < allWidgets.lastIndex,
             )

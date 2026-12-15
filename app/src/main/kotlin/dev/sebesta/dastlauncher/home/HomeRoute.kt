@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
+import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
@@ -25,7 +26,16 @@ import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 fun HomeRoute(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     ProvideLauncherIcons {
-        val widgets = rememberHomeWidgets()
+        // The host signals are advisory mirrors: the placement flags drive the header swap and the fill overlay.
+        val widgets = rememberHomeWidgets(
+            onReplaceClock = { _, _ -> },
+            onFillScreen = { _, _ -> },
+            onAddAnother = {},
+            onRemove = {},
+        )
+        val fillingWidget = widgets.fillingWidget()
+        // A Home press while a widget covers the screen leaves it, like it closes search (gestures rule 13).
+        CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
                 home = { onOpenSearch, covered, homeModifier ->
@@ -33,8 +43,17 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                         onOpenSearch = { onOpenSearch("") },
                         onOpenSettings = { context.startActivity(settingsIntent(context)) },
                         modifier = homeModifier,
-                        covered = covered,
-                        header = { GlanceRoute() },
+                        covered = covered || fillingWidget != null,
+                        header = {
+                            val clockSlot = LocalGlanceHomeMenuHost.current.clockWidgetSlot
+                            GlanceRoute(
+                                clockReplacement = if (widgets.hasClockReplacement() && clockSlot != null) {
+                                    { widgets.ClockReplacement(clockSlot) }
+                                } else {
+                                    null
+                                },
+                            )
+                        },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
                         setupCards = {

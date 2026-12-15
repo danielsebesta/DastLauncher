@@ -9,7 +9,7 @@ internal class HomeInlineSlotActions(
     val onOptions: (String) -> Unit,
     val onReplace: (String) -> Unit,
     val onRemove: (String) -> Unit,
-    val onReplaceClock: ((String) -> Unit)? = null,
+    val onReplaceClock: ((String, Boolean) -> Unit)? = null,
     val onFillScreen: ((String, Boolean) -> Unit)? = null,
     val onAddAnother: (() -> Unit)? = null,
     val onMoveUp: (String) -> Unit = {},

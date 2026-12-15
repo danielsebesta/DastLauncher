@@ -75,9 +75,9 @@ private fun OpenOnSearchKey(onKey: (String) -> Unit) {
     }
 }
 
-/** Pressing Home while search is open closes it and runs no binding (gestures spec rule 13). */
+/** Pressing Home while [enabled] runs [onClose] instead of home's binding (gestures spec rule 13). */
 @Composable
-private fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
+internal fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
     val activity = LocalActivity.current as? ComponentActivity
     val currentOnClose by rememberUpdatedState(onClose)
     DisposableEffect(activity, enabled) {

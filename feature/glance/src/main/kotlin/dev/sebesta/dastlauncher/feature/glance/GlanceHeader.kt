@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
  * same header can be previewed, recorded and driven by a fake.
  *
  * @param onEvent called for a tap on the clock, on the date and on the slot.
+ * @param clockReplacement drawn in the clock's place while a widget replaces it (parity W3); the date stays below.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -51,26 +52,19 @@ fun GlanceHeader(
     state: GlanceUiState,
     onEvent: (GlanceEvent) -> Unit,
     modifier: Modifier = Modifier,
+    clockReplacement: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = modifier.padding(vertical = Spacing.ExtraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
         val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
-        if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
-            BoldTwoLineClock(
-                clock = state.clock,
-                action = state.clockTapAction,
-                onClick = { onEvent(GlanceEvent.ClockTapped) },
-                onLongClick = onLongPress,
-            )
+        if (clockReplacement != null) {
+            ClockReplacementBox(onLongPress = onLongPress) { clockReplacement() }
+        } else if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
+            BoldTwoLineClock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
         } else {
-            Clock(
-                clock = state.clock,
-                action = state.clockTapAction,
-                onClick = { onEvent(GlanceEvent.ClockTapped) },
-                onLongClick = onLongPress,
-            )
+            Clock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
         }
         val inlineBattery = state.clockStyle == GlanceClockStyle.BoldTwoLine && state.slot is GlanceSlot.Battery
         if (inlineBattery) {

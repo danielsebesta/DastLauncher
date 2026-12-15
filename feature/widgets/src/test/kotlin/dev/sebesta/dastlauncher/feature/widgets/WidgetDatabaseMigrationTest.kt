@@ -66,7 +66,11 @@ class WidgetDatabaseMigrationTest {
         }
 
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, dbName)
-            .addMigrations(WidgetDatabase.MIGRATION_1_2, WidgetDatabase.MIGRATION_2_3)
+            .addMigrations(
+                WidgetDatabase.MIGRATION_1_2,
+                WidgetDatabase.MIGRATION_2_3,
+                WidgetDatabase.MIGRATION_3_4,
+            )
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
@@ -85,11 +89,14 @@ class WidgetDatabaseMigrationTest {
             assertFalse(loaded.fullWidth)
             assertEquals(0, loaded.sortOrder)
             assertFalse(loaded.fillsScreen)
+            assertFalse(loaded.replacesClock)
 
             store.setFullWidth("legacy-1", true)
             assertEquals(true, store.get("legacy-1")?.fullWidth)
             store.setFillsScreen("legacy-1", true)
             assertEquals(true, store.get("legacy-1")?.fillsScreen)
+            store.setReplacesClock("legacy-1", true)
+            assertEquals(true, store.get("legacy-1")?.replacesClock)
         } finally {
             migrated.close()
         }
@@ -126,13 +133,14 @@ class WidgetDatabaseMigrationTest {
             sqlite.version = 2
         }
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
-            .addMigrations(WidgetDatabase.MIGRATION_2_3)
+            .addMigrations(WidgetDatabase.MIGRATION_2_3, WidgetDatabase.MIGRATION_3_4)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
             val loaded = checkNotNull(RoomWidgetPlacementStore(migrated).get("v2"))
             assertEquals(true, loaded.fullWidth)
             assertFalse(loaded.fillsScreen)
+            assertFalse(loaded.replacesClock)
         } finally {
             migrated.close()
             context.deleteDatabase(name)

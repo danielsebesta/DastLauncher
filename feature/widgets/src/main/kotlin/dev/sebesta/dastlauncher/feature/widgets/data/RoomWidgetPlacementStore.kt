@@ -63,6 +63,18 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         }
     }
 
+    override suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) {
+        database.withWriteTransaction {
+            if (dao.get(uuid) == null) return@withWriteTransaction
+            if (replacesClock) {
+                dao.list().filter { it.uuid != uuid && it.replacesClock }.forEach { other ->
+                    dao.updateReplacesClock(other.uuid, false)
+                }
+            }
+            dao.updateReplacesClock(uuid, replacesClock)
+        }
+    }
+
     override suspend fun moveOrder(uuid: String, delta: Int) {
         if (delta == 0) return
         database.withWriteTransaction {

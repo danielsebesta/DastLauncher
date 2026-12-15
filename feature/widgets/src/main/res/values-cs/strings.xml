@@ -28,6 +28,8 @@
   <string name="widgets_options">Možnosti widgetu</string>
   <string name="widgets_action_settings">Nastavení widgetu</string>
   <string name="widgets_action_replace_clock">Nahradit hodiny</string>
+  <string name="widgets_action_replace_clock_summary">Zobrazí tento widget místo hodin</string>
+  <string name="widgets_action_show_clock">Zobrazit hodiny</string>
   <string name="widgets_action_fill_screen">Vyplnit obrazovku</string>
   <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, dokud neodejdete</string>
   <string name="widgets_fill_screen_close">Zavřít</string>

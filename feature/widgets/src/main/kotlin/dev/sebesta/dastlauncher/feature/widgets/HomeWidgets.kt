@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
+import dev.sebesta.dastlauncher.feature.widgets.ui.ClockReplacementContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.FillScreenWidget
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
@@ -43,6 +44,7 @@ class HomeWidgets internal constructor(
     val exitFillScreen: () -> Unit,
     private val state: StateFlow<WidgetsUiState>,
     private val slotContent: @Composable (WidgetSlotState) -> Unit,
+    private val clockContent: @Composable (WidgetSlotState, Modifier) -> Unit,
     private val messagesContent: @Composable (Modifier) -> Unit,
 ) {
     @Composable
@@ -59,19 +61,32 @@ class HomeWidgets internal constructor(
         val placement = current.homeWidgets.firstOrNull { it.fillsScreen } ?: return null
         return FillingWidget(uuid = placement.uuid, label = placement.savedLabel)
     }
+
+    /** True while a placed widget stands in for the glance clock; the date stays below it. */
+    @Composable
+    fun hasClockReplacement(): Boolean {
+        val current by state.collectAsStateWithLifecycle()
+        return current.homeWidgets.any { it.replacesClock && !it.fillsScreen }
+    }
+
+    /** Draws the clock-replacing widget into home's header slot; call only while [hasClockReplacement] is true. */
+    @Composable
+    fun ClockReplacement(slot: WidgetSlotState, modifier: Modifier = Modifier) {
+        clockContent(slot, modifier)
+    }
 }
 
 /**
  * Hosts the widgets for home: keeps the host listening while home is started, answers the system screens a widget
  * add opens, and shows the picker, the options sheet and the fill-screen window. Call it once, where home is.
  *
- * [onReplaceClock] is for home: this module cannot replace the glance clock. [onFillScreen], [onAddAnother] and
- * [onRemove] fire as well; fill screen, the picker and removal still happen here.
+ * [onReplaceClock], [onFillScreen], [onAddAnother] and [onRemove] are advisory: the placement flags and this
+ * module's own sheets already do the work, so a host only needs them to mirror state it keeps elsewhere.
  */
 @Composable
 fun rememberHomeWidgets(
     viewModel: WidgetsViewModel = hiltViewModel(),
-    onReplaceClock: (uuid: String) -> Unit = {},
+    onReplaceClock: (uuid: String, replacesClock: Boolean) -> Unit = { _, _ -> },
     onFillScreen: (uuid: String, fillsScreen: Boolean) -> Unit = { _, _ -> },
     onAddAnother: () -> Unit = {},
     onRemove: (uuid: String) -> Unit = {},
@@ -95,7 +110,7 @@ fun rememberHomeWidgets(
         viewModel.effects.collect { activity?.let { host -> open(host, viewModel, it) } }
     }
     LaunchedEffect(viewModel, hooks) {
-        viewModel.hostSignals.collect { deliverHostSignal(it, viewModel::onEvent, hooks) }
+        viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
     }
 
     WidgetSheets(state, viewModel::onEvent, viewModel::preview)
@@ -119,13 +134,22 @@ fun rememberHomeWidgets(
             slotContent = { slot ->
                 HomeInlineSlotContent(viewModel.uiState, viewModel.session, viewModel::onEvent, slot)
             },
+            clockContent = { slot, modifier ->
+                ClockReplacementContent(
+                    uiState = viewModel.uiState,
+                    session = viewModel.session,
+                    actions = placedActions(viewModel::onEvent),
+                    slot = slot,
+                    modifier = modifier,
+                )
+            },
             messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
         )
     }
 }
 
 private class HostHooks(
-    val onReplaceClock: (String) -> Unit,
+    val onReplaceClock: (String, Boolean) -> Unit,
     val onFillScreen: (String, Boolean) -> Unit,
     val onAddAnother: () -> Unit,
     val onRemove: (String) -> Unit,
@@ -133,13 +157,11 @@ private class HostHooks(
 
 private fun deliverHostSignal(
     signal: WidgetHostSignal,
-    onEvent: (WidgetsEvent) -> Unit,
     hooks: HostHooks,
 ) {
     when (signal) {
         is WidgetHostSignal.ReplaceClock -> {
-            hooks.onReplaceClock(signal.uuid)
-            onEvent(WidgetsEvent.ReplaceClockHandled)
+            hooks.onReplaceClock(signal.uuid, signal.replacesClock)
         }
 
         is WidgetHostSignal.FillScreen -> hooks.onFillScreen(signal.uuid, signal.fillsScreen)
@@ -228,7 +250,7 @@ private fun placedActions(
     onOptions = { uuid -> onEvent(WidgetsEvent.WidgetOptionsOpened(uuid)) },
     onReplace = { uuid -> onEvent(WidgetsEvent.ReplaceWidgetRequested(uuid)) },
     onRemove = { uuid -> onEvent(WidgetsEvent.RemoveWidgetRequested(uuid)) },
-    onReplaceClock = { uuid -> onEvent(WidgetsEvent.WidgetReplaceClockRequested(uuid)) },
+    onReplaceClock = { uuid, replacesClock -> onEvent(WidgetsEvent.WidgetReplacesClockRequested(uuid, replacesClock)) },
     onFillScreen = { uuid, fills -> onEvent(WidgetsEvent.WidgetFillsScreenRequested(uuid, fills)) },
     onAddAnother = { onEvent(WidgetsEvent.AddAnotherRequested) },
     onMoveUp = { uuid -> onEvent(WidgetsEvent.WidgetMoveUpRequested(uuid)) },

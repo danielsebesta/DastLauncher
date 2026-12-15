@@ -22,4 +22,6 @@ data class WidgetPlacement(
     val sortOrder: Int = 0,
     /** When true this widget covers the screen and the inline slot does not also attach its host view. */
     val fillsScreen: Boolean = false,
+    /** When true this widget stands in for the glance clock; the date stays below it (parity W3). */
+    val replacesClock: Boolean = false,
 )

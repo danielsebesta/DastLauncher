@@ -189,10 +189,17 @@ private fun glanceMenuHost(gestures: HomeGestures, column: HomeColumnState, onEv
     GlanceHomeMenuHost(
         onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
         onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
+        onOpenSearch = { onEvent(HomeEvent.OpenSearchRequested) },
+        onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
         onGoToFavourites = { column.returnToRest() },
-        onMoveResizeWidget = { gestures.widgetSlot.onLongPress?.invoke() },
-        widgetPlaced = gestures.widgetSlot.bounds != null,
+        onMoveResizeWidget = {
+            // The clock-replacing widget counts as the placed widget when no inline one is showing.
+            val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
+            slot.onLongPress?.invoke()
+        },
+        widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null,
         onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
+        clockWidgetSlot = gestures.clockWidgetSlot,
     )
 
 @Composable

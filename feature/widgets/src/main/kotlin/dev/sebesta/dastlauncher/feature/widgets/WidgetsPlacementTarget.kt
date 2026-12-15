@@ -9,8 +9,8 @@ internal interface WidgetsPlacementTarget {
     fun finishResize()
     fun openWidgetConfigure(isSettings: Boolean)
 
-    /** Non-null asks home to replace the clock. Null means home has taken that request. */
-    fun requestReplaceClock(uuid: String?)
+    /** Persists whether [uuid] stands in for the glance clock; home redraws its header from the flag. */
+    fun setReplacesClock(uuid: String?, replacesClock: Boolean)
     fun setFillsScreen(uuid: String?, fillsScreen: Boolean)
     fun setFullWidth(fullWidth: Boolean)
     fun moveWidget(uuid: String?, delta: Int)

@@ -43,6 +43,12 @@ interface WidgetPlacementStore {
      */
     suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) = Unit
 
+    /**
+     * Persists whether [uuid] stands in for the glance clock. Turning it on clears the flag on every other
+     * placement, so only one widget replaces the clock.
+     */
+    suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) = Unit
+
     /** Moves an existing committed placement by [delta] positions (-1 for up, +1 for down) within its surface. */
     suspend fun moveOrder(uuid: String, delta: Int) = Unit
 

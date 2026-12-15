@@ -6,6 +6,7 @@ import androidx.room3.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
+@Suppress("TooManyFunctions")
 internal interface WidgetPlacementDao {
     @Query(
         "SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 " +
@@ -36,6 +37,9 @@ internal interface WidgetPlacementDao {
 
     @Query("UPDATE widget_placements SET fillsScreen = :fillsScreen WHERE uuid = :uuid")
     suspend fun updateFillsScreen(uuid: String, fillsScreen: Boolean)
+
+    @Query("UPDATE widget_placements SET replacesClock = :replacesClock WHERE uuid = :uuid")
+    suspend fun updateReplacesClock(uuid: String, replacesClock: Boolean)
 
     @Query("UPDATE widget_placements SET sortOrder = :sortOrder WHERE uuid = :uuid")
     suspend fun updateSortOrder(uuid: String, sortOrder: Int)

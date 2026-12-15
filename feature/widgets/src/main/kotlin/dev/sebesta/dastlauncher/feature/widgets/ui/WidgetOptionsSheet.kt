@@ -115,29 +115,7 @@ private fun SegmentedCardGroupScope.layoutAndSettingsRows(
             onClick = { onEvent(WidgetsEvent.SettingsRequested) },
         )
     }
-    actionRow(
-        titleRes = R.string.widgets_action_replace_clock,
-        icon = Icons.Outlined.Schedule,
-        onClick = { onEvent(WidgetsEvent.ReplaceClockRequested) },
-    )
-    item {
-        SettingsSwitchRow(
-            title = stringResource(R.string.widgets_action_fill_screen),
-            summary = stringResource(R.string.widgets_action_fill_screen_summary),
-            checked = state.fillsScreen,
-            onCheckedChange = { onEvent(WidgetsEvent.FillsScreenChanged(it)) },
-            icon = rememberVectorPainter(Icons.Outlined.OpenInFull),
-        )
-    }
-    item {
-        SettingsSwitchRow(
-            title = stringResource(R.string.widgets_action_full_width),
-            summary = stringResource(R.string.widgets_action_full_width_summary),
-            checked = state.fullWidth,
-            onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
-            icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
-        )
-    }
+    toggleRows(state = state, onEvent = onEvent)
     if (state.canMove) {
         item {
             MoveWidgetRow(
@@ -162,6 +140,39 @@ private fun SegmentedCardGroupScope.layoutAndSettingsRows(
             titleRes = R.string.widgets_action_reconfigure,
             icon = Icons.Outlined.Tune,
             onClick = { onEvent(WidgetsEvent.ReconfigureRequested) },
+        )
+    }
+}
+
+private fun SegmentedCardGroupScope.toggleRows(
+    state: WidgetOptionsState,
+    onEvent: (WidgetsEvent) -> Unit,
+) {
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.widgets_action_replace_clock),
+            summary = stringResource(R.string.widgets_action_replace_clock_summary),
+            checked = state.replacesClock,
+            onCheckedChange = { onEvent(WidgetsEvent.ReplacesClockChanged(it)) },
+            icon = rememberVectorPainter(Icons.Outlined.Schedule),
+        )
+    }
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.widgets_action_fill_screen),
+            summary = stringResource(R.string.widgets_action_fill_screen_summary),
+            checked = state.fillsScreen,
+            onCheckedChange = { onEvent(WidgetsEvent.FillsScreenChanged(it)) },
+            icon = rememberVectorPainter(Icons.Outlined.OpenInFull),
+        )
+    }
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.widgets_action_full_width),
+            summary = stringResource(R.string.widgets_action_full_width_summary),
+            checked = state.fullWidth,
+            onCheckedChange = { onEvent(WidgetsEvent.FullWidthChanged(it)) },
+            icon = rememberVectorPainter(Icons.Outlined.AspectRatio),
         )
     }
 }

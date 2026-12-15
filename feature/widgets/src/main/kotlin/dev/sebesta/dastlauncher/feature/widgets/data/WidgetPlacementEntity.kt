@@ -22,6 +22,7 @@ internal data class WidgetPlacementEntity(
     @ColumnInfo(defaultValue = "0") val fullWidth: Boolean = false,
     @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
     @ColumnInfo(defaultValue = "0") val fillsScreen: Boolean = false,
+    @ColumnInfo(defaultValue = "0") val replacesClock: Boolean = false,
 )
 
 internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
@@ -37,6 +38,7 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     fullWidth = fullWidth,
     sortOrder = sortOrder,
     fillsScreen = fillsScreen,
+    replacesClock = replacesClock,
 )
 
 /** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
@@ -56,6 +58,7 @@ internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
         fullWidth = fullWidth,
         sortOrder = sortOrder,
         fillsScreen = fillsScreen,
+        replacesClock = replacesClock,
     )
 }
 

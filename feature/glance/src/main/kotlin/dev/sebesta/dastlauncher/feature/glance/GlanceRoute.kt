@@ -21,12 +21,15 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewMo
  * system dialog. Returning to the screen re-reads the permission, which the user can grant or take away in the
  * device settings meanwhile. A long-press opens the glance / home menu sheet, whose "Notification summary" row opens
  * the summary sheet.
+ *
+ * @param clockReplacement drawn in the clock's place while a widget replaces it (parity W3); null keeps the clock.
  */
 @Composable
 fun GlanceRoute(
     modifier: Modifier = Modifier,
     viewModel: GlanceViewModel = hiltViewModel(),
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
+    clockReplacement: (@Composable () -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val summary by summaryViewModel.uiState.collectAsStateWithLifecycle()
@@ -59,6 +62,7 @@ fun GlanceRoute(
             }
         },
         modifier = modifier,
+        clockReplacement = clockReplacement,
     )
     if (state.menuOpen) {
         GlanceHomeMenuSheet(

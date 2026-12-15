@@ -201,7 +201,7 @@ class HomeInlineWidgetSlotTest {
                             onOptions = { calls += "options" },
                             onReplace = {},
                             onRemove = { calls += "remove" },
-                            onReplaceClock = { calls += "clock" },
+                            onReplaceClock = { _, on -> calls += "clock:$on" },
                             onFillScreen = { _, enabled -> calls += "fill:$enabled" },
                             onAddAnother = { calls += "add" },
                         ),
@@ -222,7 +222,7 @@ class HomeInlineWidgetSlotTest {
         actions.first { it.label == "Add another widget" }.action()
         actions.first { it.label == "Remove" }.action()
 
-        assertEquals(listOf("clock", "fill:true", "add", "remove"), calls)
+        assertEquals(listOf("clock:true", "fill:true", "add", "remove"), calls)
     }
 
     private fun sessionFor(view: AppWidgetHostView, manager: FakeWidgetManagerGateway): WidgetHostSession {

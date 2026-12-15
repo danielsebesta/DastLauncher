@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 
 /**
  * Home-owned actions the glance header and its menu sheet need. Home provides this around the header slot so
@@ -20,6 +21,11 @@ data class GlanceHomeMenuHost(
     val widgetPlaced: Boolean = false,
     /** Opens home's edit mode that moves the clock and favourites up or down together. */
     val onMoveClockAndFavourites: () -> Unit = {},
+    /**
+     * Where a widget standing in for the clock reports its bounds and long-press, so home's arbiter treats a
+     * touch on it as the widget's. Null while the clock itself is shown.
+     */
+    val clockWidgetSlot: WidgetSlotState? = null,
 )
 
 @Suppress("CompositionLocalAllowlist")

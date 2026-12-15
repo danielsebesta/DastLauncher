@@ -1,11 +1,11 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
 /**
- * Something the home shell has to finish. The widgets module persists fill screen, opens the picker and removes the
- * placement itself; replace clock has nowhere to land until home replaces the glance clock.
+ * Something the home shell has to finish. The widgets module persists fill screen and replace clock, opens the
+ * picker and removes the placement itself; the signals let the host mirror what changed.
  */
 internal sealed interface WidgetHostSignal {
-    data class ReplaceClock(val uuid: String) : WidgetHostSignal
+    data class ReplaceClock(val uuid: String, val replacesClock: Boolean) : WidgetHostSignal
 
     data class FillScreen(val uuid: String, val fillsScreen: Boolean) : WidgetHostSignal
 

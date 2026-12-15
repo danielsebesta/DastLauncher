@@ -456,16 +456,37 @@ class WidgetsViewModelTest {
         assertEquals(true, store.get(secondUuid)?.fillsScreen)
 
         viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(secondUuid))
-        viewModel.onEvent(WidgetsEvent.ReplaceClockRequested)
-        assertEquals(secondUuid, viewModel.uiState.value.replaceClockUuid)
+        viewModel.onEvent(WidgetsEvent.ReplacesClockChanged(true))
+        advanceUntilIdle()
+
+        assertEquals(true, store.get(secondUuid)?.replacesClock)
+        assertEquals(false, store.get(firstUuid)?.replacesClock)
+        assertNull(viewModel.uiState.value.options)
+
+        viewModel.onEvent(WidgetsEvent.WidgetReplacesClockRequested(firstUuid, true))
+        advanceUntilIdle()
+        assertEquals(false, store.get(secondUuid)?.replacesClock)
+        assertEquals(true, store.get(firstUuid)?.replacesClock)
+
+        viewModel.onEvent(WidgetsEvent.WidgetReplacesClockRequested(firstUuid, false))
+        advanceUntilIdle()
+        assertEquals(false, store.get(firstUuid)?.replacesClock)
+
         viewModel.onEvent(WidgetsEvent.RemoveWidgetRequested(secondUuid))
         advanceUntilIdle()
-        viewModel.onEvent(WidgetsEvent.ReplaceClockHandled)
-        assertNull(viewModel.uiState.value.replaceClockUuid)
 
         assertTrue(signals.any { it is WidgetHostSignal.AddAnother })
         assertTrue(signals.any { it is WidgetHostSignal.FillScreen && it.fillsScreen && it.uuid == secondUuid })
-        assertTrue(signals.any { it is WidgetHostSignal.ReplaceClock && it.uuid == secondUuid })
+        assertTrue(
+            signals.any {
+                it is WidgetHostSignal.ReplaceClock && it.uuid == secondUuid && it.replacesClock
+            },
+        )
+        assertTrue(
+            signals.any {
+                it is WidgetHostSignal.ReplaceClock && it.uuid == firstUuid && !it.replacesClock
+            },
+        )
         assertTrue(signals.any { it is WidgetHostSignal.Remove && it.uuid == secondUuid })
     }
 }

@@ -46,8 +46,8 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
  *
  * @property showList whether the A–Z list follows the favourites. Home at rest shows no list (design brief section
  *   1); it is there only while the list is open behind its scrim.
- * @property card drawn directly above the favourites, such as the not-home card (onboarding spec rule 5).
- * @property widget the inline widget, drawn between the card and the favourites (widgets spec rule 2); null when the
+ * @property card drawn below the widget and above the favourites, such as the not-home card (onboarding spec rule 5).
+ * @property widget the inline widget, the column's first item under the header (widgets spec rule 2); null when the
  *   host has no widgets.
  * @property onOpenSettings the "Settings" row at the end of the column was tapped.
  * @property suggestions the most-used apps filling the end of the favourites block (parity H5), most-used first.
@@ -107,13 +107,14 @@ internal fun HomeColumn(
         contentPadding = contentPadding,
         userScrollEnabled = userScrollEnabled,
     ) {
+        // The widget is the column's first item, under the header and above the card and favourites (spec rule 2).
+        content.widget?.let { widget ->
+            item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
+        }
         content.card?.let { card ->
             item(key = "card") {
                 Box(Modifier.padding(horizontalPadding).graphicsLayer { alpha = mask.alphaOf(0) }) { card() }
             }
-        }
-        content.widget?.let { widget ->
-            item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
         }
         favouriteItems(content.favourites, environment, mask, horizontalPadding)
         suggestionItems(content.suggestions, environment, mask, horizontalPadding)

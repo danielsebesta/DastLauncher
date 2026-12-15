@@ -91,13 +91,14 @@ class WidgetsViewModel @Inject internal constructor(
             }
         }
 
-        override fun requestReplaceClock(uuid: String?) {
-            if (uuid == null) {
-                state.update { it.copy(replaceClockUuid = null) }
-                return
+        override fun setReplacesClock(uuid: String?, replacesClock: Boolean) {
+            if (uuid == null) return
+            if (replacesClock) state.update { it.copy(options = null) }
+            viewModelScope.launch {
+                if (actions.setReplacesClock(uuid, replacesClock)) {
+                    signal(WidgetHostSignal.ReplaceClock(uuid, replacesClock))
+                }
             }
-            state.update { it.copy(options = null, replaceClockUuid = uuid) }
-            signal(WidgetHostSignal.ReplaceClock(uuid))
         }
 
         override fun setFillsScreen(uuid: String?, fillsScreen: Boolean) {

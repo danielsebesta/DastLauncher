@@ -75,7 +75,8 @@ internal fun HomeInlineWidgetSlot(
  * The widgets under the header, or nothing at all: with no widgets the slot has no height, so the favourites start
  * where they would without it. A widget whose provider is gone and one that fails to build become cards, never a
  * crash (widgets spec rules 24 and 26). Each widget may span full width or use the default horizontal inset.
- * A widget that fills the screen is drawn by [WidgetFillHost] instead, so this slot does not attach a second view.
+ * A widget that fills the screen is drawn by [WidgetFillHost] and one that replaces the clock by the header slot
+ * instead, so this slot does not attach a second view.
  */
 @Composable
 internal fun HomeInlineWidgetsSlot(
@@ -119,8 +120,8 @@ internal fun HomeInlineWidgetsSlot(
 
     Column(modifier = modifier.fillMaxWidth()) {
         placements.forEachIndexed { index, placement ->
-            // The fill-screen dialog owns this id's single host view.
-            if (placement.fillsScreen) return@forEachIndexed
+            // The fill-screen dialog and the header slot own these ids' single host view.
+            if (placement.fillsScreen || placement.replacesClock) return@forEachIndexed
             key(placement.uuid) {
                 SingleInlineWidgetItem(
                     placement = placement,

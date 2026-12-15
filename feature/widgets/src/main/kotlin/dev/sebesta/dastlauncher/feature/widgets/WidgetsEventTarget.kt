@@ -96,7 +96,6 @@ private fun dispatchPlacedEvent(
         WidgetsEvent.ResizeFinished -> target.finishResize()
         WidgetsEvent.SettingsRequested -> target.openWidgetConfigure(isSettings = true)
         WidgetsEvent.ReconfigureRequested -> target.openWidgetConfigure(isSettings = false)
-        WidgetsEvent.ReplaceClockHandled -> target.requestReplaceClock(null)
         else -> dispatchLayoutOrRemoveEvent(event, activeUuid, target)
     }
 }
@@ -107,8 +106,8 @@ private fun dispatchLayoutOrRemoveEvent(
     target: WidgetsPlacementTarget,
 ) {
     when (event) {
-        WidgetsEvent.ReplaceClockRequested -> target.requestReplaceClock(activeUuid)
-        is WidgetsEvent.WidgetReplaceClockRequested -> target.requestReplaceClock(event.uuid)
+        is WidgetsEvent.ReplacesClockChanged -> target.setReplacesClock(activeUuid, event.replacesClock)
+        is WidgetsEvent.WidgetReplacesClockRequested -> target.setReplacesClock(event.uuid, event.replacesClock)
         is WidgetsEvent.FillsScreenChanged -> target.setFillsScreen(activeUuid, event.fillsScreen)
         is WidgetsEvent.WidgetFillsScreenRequested -> target.setFillsScreen(event.uuid, event.fillsScreen)
         is WidgetsEvent.FullWidthChanged -> target.setFullWidth(event.fullWidth)

@@ -11,13 +11,15 @@ import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 
 /**
- * The sheet's content for one entry. Home does not pin shortcuts. It offers the icon picker for personal and work
- * entries, including system apps, and not for the launcher's own entry or a Private Space entry (customisation
- * rules 22–25). It offers the folder picker for everything but a Private Space app (app-popup rule 33). The sheet
+ * The sheet's content for one entry. Home pins shortcuts to favourites for non-private entries. It offers the
+ * icon picker for personal and work entries, including system apps, and not for the launcher's own entry or a
+ * Private Space entry (customisation rules 22–25). It offers the folder picker for everything but a Private
+ * Space app (app-popup rule 33). The sheet
  * leaves out rename, hide and uninstall for the launcher's own entry by [packageName].
  */
 internal fun AppEntry.toSheetContent(
@@ -26,6 +28,11 @@ internal fun AppEntry.toSheetContent(
     shortcuts: List<AppShortcut>,
     folders: List<FolderSummary> = emptyList(),
     iconPicker: IconPickerModel = IconPickerModel(),
+    pinnedShortcutIds: Set<String> = emptySet(),
+    screenTime: ScreenTimeInfo? = null,
+    sendingReplyKeys: Set<String> = emptySet(),
+    isMusicApp: Boolean = false,
+    pauseBeforeOpening: Boolean = false,
 ) = AppSheetContent(
     entryId = "${id.profileSerial}/${id.packageName}/${id.activityName}",
     shownName = label,
@@ -41,24 +48,29 @@ internal fun AppEntry.toSheetContent(
     isHome = isHomeApp,
     hasCustomIcon = iconPicker.selection !is IconSelection.System,
     visibility = hiddenLevel.toVisibility(),
-    shortcuts = shortcuts.map { it.toPopupShortcut() },
+    shortcuts = shortcuts.map { it.toPopupShortcut(pinnedShortcutIds) },
     folders = folders,
     packageName = id.packageName,
+    screenTime = screenTime,
+    sendingReplyKeys = sendingReplyKeys,
+    isMusicApp = isMusicApp,
+    pauseBeforeOpening = pauseBeforeOpening,
     capabilities = SheetCapabilities(
         folders = profileKind != ProfileKind.Private,
-        pinShortcuts = false,
+        pinShortcuts = profileKind != ProfileKind.Private,
         changeIcon = allowsIconChange(),
     ),
     iconPicker = iconPicker,
 )
 
-private fun AppShortcut.toPopupShortcut() = PopupShortcut(
+private fun AppShortcut.toPopupShortcut(pinnedIds: Set<String>) = PopupShortcut(
     id = id,
     shortLabel = shortLabel,
     longLabel = longLabel,
     rank = rank,
     manifest = isManifest,
     enabled = isEnabled,
+    pinned = id in pinnedIds,
 )
 
 internal fun HiddenLevel.toVisibility(): Visibility = when (this) {
@@ -74,8 +86,8 @@ private fun Visibility.toHiddenLevel(): HiddenLevel = when (this) {
 }
 
 /**
- * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (pinning
- * and widgets). An icon choice for the launcher's own entry or a private entry is ignored.
+ * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (widgets).
+ * An icon choice for the launcher's own entry or a private entry is ignored.
  */
 internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) {
     AppPopupEvent.Close -> HomeEvent.AppOptionsDismissed
@@ -86,6 +98,13 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
     -> HomeEvent.AppLaunchRequested(app, bounds = null)
 
     is AppPopupEvent.LaunchShortcut -> HomeEvent.ShortcutLaunchRequested(app, shortcutId)
+
+    is AppPopupEvent.PinShortcut,
+    AppPopupEvent.OpenScreenTime,
+    AppPopupEvent.GrantUsageAccess,
+    is AppPopupEvent.SetMusicApp,
+    is AppPopupEvent.SetPauseBeforeOpening,
+    -> toAppSwitchEvent(app)
 
     AppPopupEvent.AppInfo -> HomeEvent.AppInfoRequested(app)
 
@@ -107,6 +126,16 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
     -> HomeEvent.AppSheetNotificationEvent(this)
 
     else -> toLibraryEvent(app)
+}
+
+/** The per-app switches and rows of the sheet: pinning, music app, pause gate and screen time. */
+private fun AppPopupEvent.toAppSwitchEvent(app: AppEntry): HomeEvent? = when (this) {
+    is AppPopupEvent.PinShortcut -> HomeEvent.SetShortcutPinned(app, shortcutId, pinned)
+    AppPopupEvent.OpenScreenTime -> HomeEvent.OpenScreenTimeRequested(app)
+    AppPopupEvent.GrantUsageAccess -> HomeEvent.GrantUsageAccessRequested
+    is AppPopupEvent.SetMusicApp -> HomeEvent.SetMusicApp(app, marked)
+    is AppPopupEvent.SetPauseBeforeOpening -> HomeEvent.SetPauseBeforeOpening(app, enabled)
+    else -> null
 }
 
 private fun AppPopupEvent.toLibraryEvent(app: AppEntry): HomeEvent? = when (this) {

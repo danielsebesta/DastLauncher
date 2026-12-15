@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.content.Intent
 import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -9,20 +10,32 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
+import dev.sebesta.dastlauncher.data.media.HeadphoneKind
+import dev.sebesta.dastlauncher.data.media.MusicAppRepository
+import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
+import dev.sebesta.dastlauncher.data.usage.ScreenTime
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -37,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
+import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -48,15 +62,21 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.yield
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import kotlin.time.Duration.Companion.minutes
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 /** The app sheet: what a long-press opens, and what each of its actions does. */
+@RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppSheetViewModelTest {
     @get:Rule
@@ -83,6 +103,11 @@ class AppSheetViewModelTest {
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
         sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
+        pins: ShortcutPins? = null,
+        screenTime: ScreenTime = IdleScreenTime,
+        musicApps: MusicAppRepository = IdleMusicApps,
+        pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
+        breaker: UsageBreakerRepository = FakeUsageBreakerRepository(),
     ) = HomeViewModel(
         appIndex = index,
         library = library,
@@ -108,9 +133,13 @@ class AppSheetViewModelTest {
 
             override fun rebind() = Unit
         },
-        usageBreakerRepository = FakeUsageBreakerRepository(),
+        usageBreakerRepository = breaker,
+        pauseSettings = pauseSettings,
+        musicApps = musicApps,
+        screenTime = screenTime,
         appShortcuts = shortcuts,
         rowPopupData = RowPopupData(FakeShortcutRepository(), sheetNotifications),
+        shortcutPins = pins,
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
@@ -123,7 +152,21 @@ class AppSheetViewModelTest {
         iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
         iconPacks: InstalledIconPackCatalog = IdleIconPacks,
         sheetNotifications: PopupNotificationsSource = PopupNotificationsSource.None,
-    ): HomeViewModel = viewModel(iconChoices, iconPacks, sheetNotifications).also { viewModel ->
+        pins: ShortcutPins? = null,
+        screenTime: ScreenTime = IdleScreenTime,
+        musicApps: MusicAppRepository = IdleMusicApps,
+        pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
+        breaker: UsageBreakerRepository = FakeUsageBreakerRepository(),
+    ): HomeViewModel = viewModel(
+        iconChoices,
+        iconPacks,
+        sheetNotifications,
+        pins,
+        screenTime,
+        musicApps,
+        pauseSettings,
+        breaker,
+    ).also { viewModel ->
         backgroundScope.launch { viewModel.uiState.collect {} }
         runCurrent()
     }
@@ -137,6 +180,7 @@ class AppSheetViewModelTest {
         val cards = MutableStateFlow<Map<Pair<String, Long>, List<RowNotification>>>(emptyMap())
         val requested = mutableListOf<Pair<String, Long>>()
         val calls = mutableListOf<String>()
+        var replyResult = true
 
         override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> {
             requested += packageName to profileSerial
@@ -161,7 +205,7 @@ class AppSheetViewModelTest {
 
         override fun reply(key: String, actionId: String, text: String): Boolean {
             calls += "reply:$key:$actionId:${text.length}"
-            return true
+            return replyResult
         }
     }
 
@@ -247,15 +291,204 @@ class AppSheetViewModelTest {
     }
 
     @Test
-    fun theSheetOffersFoldersButNotPinningOrAnIconPickerYet() = runTest {
+    fun theSheetOffersFoldersPinningAndTheIconPicker() = runTest {
         val viewModel = started()
 
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
 
         val capabilities = viewModel.options()!!.content.capabilities
         assertTrue(capabilities.folders)
-        assertFalse(capabilities.pinShortcuts)
+        assertTrue(capabilities.pinShortcuts)
         assertTrue(capabilities.changeIcon)
+    }
+
+    @Test
+    fun pinningAShortcutWritesTheFavouriteAndReportsTheCompleteSet() = runTest {
+        shortcuts.shortcuts = listOf(shortcut("navigate"))
+        val repository = FakeShortcutRepository()
+        val viewModel = started(pins = ShortcutPins(library, repository))
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        viewModel.onEvent(HomeEvent.SetShortcutPinned(maps, "navigate", pinned = true))
+        runCurrent()
+
+        assertEquals(listOf(Triple(maps, "navigate", true)), library.shortcutPins)
+        assertEquals(listOf(maps.id to "navigate"), repository.pinRequests)
+        assertEquals(listOf(maps.id to listOf("navigate")), repository.reportedSets)
+        assertTrue(viewModel.options()!!.content.shortcuts.single().pinned)
+    }
+
+    @Test
+    fun unpinningAShortcutOffersUndoWhichPinsItAgain() = runTest {
+        shortcuts.shortcuts = listOf(shortcut("navigate"))
+        library.rows.value = listOf(pinnedRow(maps, "navigate"))
+        val repository = FakeShortcutRepository()
+        val viewModel = started(pins = ShortcutPins(library, repository))
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        viewModel.onEvent(HomeEvent.SetShortcutPinned(maps, "navigate", pinned = false))
+        runCurrent()
+
+        assertEquals(OptionsNotice.ShortcutUnpinned, viewModel.options()!!.notice)
+        assertEquals(listOf(maps.id to emptyList<String>()), repository.reportedSets)
+        assertFalse(viewModel.options()!!.content.shortcuts.single().pinned)
+
+        viewModel.onEvent(HomeEvent.OptionsUndone)
+        runCurrent()
+
+        assertEquals(null, viewModel.options()!!.notice)
+        assertEquals(maps.id to listOf("navigate"), repository.reportedSets.last())
+        assertTrue(viewModel.options()!!.content.shortcuts.single().pinned)
+    }
+
+    @Test
+    fun aRefusedPinKeepsTheSheetWithAFailureNotice() = runTest {
+        shortcuts.shortcuts = listOf(shortcut("navigate"))
+        val repository = FakeShortcutRepository().apply { pinResult = PinRequestResult.Gone }
+        val viewModel = started(pins = ShortcutPins(library, repository))
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        viewModel.onEvent(HomeEvent.SetShortcutPinned(maps, "navigate", pinned = true))
+        runCurrent()
+
+        assertEquals(OptionsNotice.PinFailed, viewModel.options()!!.notice)
+        assertTrue(library.shortcutPins.isEmpty())
+        assertTrue(repository.reportedSets.isEmpty())
+    }
+
+    @Test
+    fun theSwitchesWriteThroughToTheMusicAndBreakerRepositories() = runTest {
+        val music = FakeMusicAppRepository()
+        val breaker = FakeUsageBreakerRepository()
+        val viewModel = started(musicApps = music, breaker = breaker)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        assertFalse(viewModel.options()!!.content.isMusicApp)
+        assertFalse(viewModel.options()!!.content.pauseBeforeOpening)
+
+        viewModel.onEvent(HomeEvent.SetMusicApp(maps, marked = true))
+        viewModel.onEvent(HomeEvent.SetPauseBeforeOpening(maps, enabled = true))
+        runCurrent()
+
+        assertEquals(listOf(maps to true), music.markedWrites)
+        assertEquals(setOf(maps.id), breaker.flagged.value)
+        assertTrue(viewModel.options()!!.content.isMusicApp)
+        assertTrue(viewModel.options()!!.content.pauseBeforeOpening)
+    }
+
+    @Test
+    fun theScreenTimeRowCarriesTheReadValuesAndTheIntentsResolve() = runTest {
+        val screenTime = FakeScreenTime().apply {
+            accessGranted = true
+            minutes = 42
+            screen = Intent(Intent.ACTION_MAIN)
+            settings = Intent("android.settings.SETTINGS")
+        }
+        val viewModel = started(screenTime = screenTime)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        awaitSheetScreenTime(viewModel)
+
+        assertEquals(
+            ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true),
+            viewModel.options()!!.content.screenTime,
+        )
+        assertSame(screenTime.screen, viewModel.screenTimeIntent(maps))
+        assertSame(screenTime.settings, viewModel.usageAccessIntent())
+        assertTrue(screenTime.screenTimeRequests.isNotEmpty())
+        assertTrue(screenTime.screenTimeRequests.all { it == maps.id.packageName })
+    }
+
+    @Test
+    fun withoutAScreenTimeScreenTheRowStaysOut() = runTest {
+        val screenTime = FakeScreenTime()
+        val viewModel = started(screenTime = screenTime)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        awaitScreenTimeRead(screenTime)
+
+        assertNull(viewModel.options()!!.content.screenTime)
+        assertNull(viewModel.screenTimeIntent(maps))
+    }
+
+    @Test
+    fun theMusicSuggestionReachesTheStateAndItsEventsAct() = runTest {
+        val music = FakeMusicAppRepository()
+        val suggestion = MusicAppSuggestion(
+            packageName = maps.id.packageName,
+            appLabel = maps.label,
+            connection = HeadphoneConnection(id = 7, kind = HeadphoneKind.Bluetooth),
+        )
+        music.suggestionFlow.value = suggestion
+        val viewModel = started(musicApps = music)
+
+        val state = viewModel.uiState.value as HomeUiState.Ready
+        assertEquals(suggestion, state.musicSuggestion)
+
+        viewModel.onEvent(HomeEvent.MusicSuggestionEvent(MusicAppSuggestionEvent.Dismiss))
+        assertEquals(1, music.dismissals)
+
+        viewModel.onEvent(HomeEvent.MusicSuggestionEvent(MusicAppSuggestionEvent.Open(maps.id.packageName)))
+        runCurrent()
+        assertEquals(listOf(maps.id), launcher.launched.map { it.first })
+    }
+
+    @Test
+    fun theConfiguredPauseLengthReachesTheBreakerPause() = runTest {
+        val pauseSettings = FakeUsageBreakerPauseSettings().apply { length.value = 10.minutes }
+        val viewModel = started(pauseSettings = pauseSettings)
+
+        val state = viewModel.uiState.value as HomeUiState.Ready
+        assertEquals(10.minutes, state.breakerPauseLength)
+    }
+
+    @Test
+    fun aFailedReplyKeepsTheSheetWithADraftAndAFailureNotice() = runTest {
+        val source = RecordingSheetNotifications().apply { replyResult = false }
+        source.cards.value = mapOf(
+            (maps.id.packageName to maps.id.profileSerial) to
+                listOf(RowNotification("key", "Title", "Body", 1L)),
+        )
+        val viewModel = started(sheetNotifications = source)
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+        runCurrent()
+        viewModel.onEvent(HomeEvent.AppSheetNotificationEvent(AppPopupEvent.ReplyNotification("key", "0", "On my way")))
+        runCurrent()
+
+        val options = viewModel.options()!!
+        assertEquals(OptionsNotice.ReplyFailed, options.notice)
+        assertTrue(options.content.sendingReplyKeys.isEmpty())
+        assertEquals(listOf("reply:key:0:9"), source.calls)
+    }
+
+    private fun pinnedRow(app: AppEntry, shortcutId: String) = FavouriteItem.Shortcut(
+        ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile()),
+    )
+
+    /** The screen-time read runs on a real dispatcher; wait until its answer reached the sheet. */
+    private suspend fun TestScope.awaitSheetScreenTime(viewModel: HomeViewModel) {
+        repeat(10_000) {
+            if ((viewModel.uiState.value as? HomeUiState.Ready)?.optionsFor?.content?.screenTime != null) return
+            yield()
+        }
+        error("the sheet never got its screen-time row")
+    }
+
+    /** Waits until the screen-time read actually ran, so the "no row" assertion is not a race. */
+    private suspend fun TestScope.awaitScreenTimeRead(screenTime: FakeScreenTime) {
+        repeat(10_000) {
+            if (screenTime.screenTimeRequests.isNotEmpty()) {
+                runCurrent()
+                return
+            }
+            yield()
+        }
+        error("the screen-time read never ran")
     }
 
     @Test

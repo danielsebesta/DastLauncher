@@ -202,7 +202,7 @@ private fun rememberHomeItemIndexes(
     hasSetupCards: Boolean,
 ): List<Int> {
     val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
-        state.mediaCard != null || hasSetupCards
+        state.mediaCard != null || state.musicSuggestion != null || hasSetupCards
     // After the last letter section come the "DastLauncher" section's items, then the profile rows, then Settings.
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
         (state.privateSpace?.let { 1 + it.entries.size } ?: 0) +

@@ -27,4 +27,16 @@ interface HomeLibrarySource {
 
     /** Sets the custom label. Blank text returns the app to its system label. */
     suspend fun rename(app: AppEntry, label: String): Boolean
+
+    /** Pins [shortcutId] of [app] as a favourite row (app-popup rule 14). False for private entries. */
+    suspend fun addShortcutFavourite(app: AppEntry, shortcutId: String): Boolean
+
+    /** Unpins [shortcutId] of [app] from favourites and every folder (app-popup rule 14). */
+    suspend fun removeShortcutFavourite(app: AppEntry, shortcutId: String): Boolean
+
+    /**
+     * The shortcut ids of [app]'s package and profile pinned in favourites or a folder — the complete set the
+     * platform's pinned report replaces, never a delta (app-popup rule 51).
+     */
+    suspend fun pinnedShortcutIds(app: AppEntry): Set<String>
 }

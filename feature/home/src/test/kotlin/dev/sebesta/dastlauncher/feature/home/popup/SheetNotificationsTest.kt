@@ -37,7 +37,7 @@ class SheetNotificationsTest {
         assertEquals(listOf("loud", "quiet"), cards.map { it.key })
         assertEquals(listOf(false, true), cards.map { it.silent })
         assertEquals(listOf(RowNotificationAction("0", "Mute")), cards.first().actions)
-        assertEquals(RowNotificationReply("1", "Reply"), cards.first().reply)
+        assertEquals(RowNotificationReply("1", "Reply", listOf("Yes", "No")), cards.first().reply)
         assertEquals(null, cards.last().reply)
         assertEquals(0.4f, cards.first().progress)
     }
@@ -82,7 +82,7 @@ class SheetNotificationsTest {
                 clearable = true,
                 progress = ProgressReport(current = 40, max = 100, progressStyle = true),
                 actions = listOf(SheetAction(id = "0", label = "Mute")),
-                reply = SheetReply(id = "1", label = "Reply"),
+                reply = SheetReply(id = "1", label = "Reply", choices = listOf("Yes", "No")),
             ),
         ),
         silent = listOf(

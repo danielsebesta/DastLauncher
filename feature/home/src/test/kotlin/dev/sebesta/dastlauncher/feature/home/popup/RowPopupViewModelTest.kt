@@ -9,11 +9,15 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
@@ -26,6 +30,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.RecordingAppLauncher
+import dev.sebesta.dastlauncher.feature.home.ShortcutPins
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -71,7 +76,7 @@ class RowPopupViewModelTest {
     private val maps = PreviewData.apps.first { it.label == "Maps" }
     private val teams = PreviewData.apps.first { it.label == "Teams" }
 
-    private fun viewModel() = HomeViewModel(
+    private fun viewModel(pins: ShortcutPins? = null) = HomeViewModel(
         appIndex = index,
         library = library,
         homeFolders = FakeHomeFolderSource(library),
@@ -98,7 +103,7 @@ class RowPopupViewModelTest {
         },
         usageBreakerRepository = FakeUsageBreakerRepository(),
         appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(shortcuts, notifications),
+        rowPopupData = RowPopupData(shortcuts, notifications, pins),
         recentlyInstalledHolder = RecentlyInstalledHolder(FakeRecentlyInstalledDismissalSource()),
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
@@ -246,6 +251,98 @@ class RowPopupViewModelTest {
             assertEquals(listOf(maps.id to "navigate", maps.id to "navigate"), shortcuts.started)
         }
     }
+
+    @Test
+    fun pinningFromThePopupWritesTheFavouriteAndFlipsTheStar() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val repository = FakeShortcutRepository()
+        val viewModel = viewModel(pins = ShortcutPins(library, repository))
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem().popup()
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.PinShortcut("navigate", pinned = true)))
+            runCurrent()
+
+            val popup = expectMostRecentItem().popup()!!
+            assertTrue(popup.ui.content.shortcuts.single().pinned)
+            assertNull(popup.ui.notice)
+            assertEquals(listOf(Triple(maps, "navigate", true)), library.shortcutPins)
+            assertEquals(listOf(maps.id to "navigate"), repository.pinRequests)
+            assertEquals(listOf(maps.id to listOf("navigate")), repository.reportedSets)
+        }
+    }
+
+    @Test
+    fun unpinningFromThePopupOffersUndoWhichPinsItAgain() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        library.rows.value = listOf(pinnedRow(maps, "navigate"))
+        val repository = FakeShortcutRepository()
+        val viewModel = viewModel(pins = ShortcutPins(library, repository))
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            runCurrent()
+            assertTrue(expectMostRecentItem().popup()!!.ui.content.shortcuts.single().pinned)
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.PinShortcut("navigate", pinned = false)))
+            runCurrent()
+
+            val unpinned = expectMostRecentItem().popup()!!
+            assertFalse(unpinned.ui.content.shortcuts.single().pinned)
+            assertEquals(PopupNotice.RemovedFromFavourites, unpinned.ui.notice)
+            assertEquals(maps.id to emptyList<String>(), repository.reportedSets.single())
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.Undo))
+            runCurrent()
+
+            val repinned = expectMostRecentItem().popup()!!
+            assertTrue(repinned.ui.content.shortcuts.single().pinned)
+            assertNull(repinned.ui.notice)
+            assertEquals(maps.id to listOf("navigate"), repository.reportedSets.last())
+        }
+    }
+
+    @Test
+    fun aPinTheSystemRefusesKeepsThePopupWithAFailureNotice() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val repository = FakeShortcutRepository().apply { pinResult = PinRequestResult.Gone }
+        val viewModel = viewModel(pins = ShortcutPins(library, repository))
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem().popup()
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.PinShortcut("navigate", pinned = true)))
+            runCurrent()
+
+            val popup = expectMostRecentItem().popup()!!
+            assertEquals(PopupNotice.PinFailed, popup.ui.notice)
+            assertFalse(popup.ui.content.shortcuts.single().pinned)
+            assertTrue(library.shortcutPins.isEmpty())
+        }
+    }
+
+    @Test
+    fun aPinWithoutAPinWriterShowsTheFailureNotice() = runTest {
+        shortcuts.cache = listOf(shortcut("navigate"))
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+            viewModel.onEvent(HomeEvent.RowPopupRequested(maps, bounds))
+            expectMostRecentItem().popup()
+
+            viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.PinShortcut("navigate", pinned = true)))
+            runCurrent()
+
+            assertEquals(PopupNotice.PinFailed, expectMostRecentItem().popup()!!.ui.notice)
+        }
+    }
+
+    private fun pinnedRow(app: AppEntry, shortcutId: String) = FavouriteItem.Shortcut(
+        ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile()),
+    )
 
     @Test
     fun notificationsAppearWhenTheSourceHasThemAndGoToTheSourceWhenUsed() = runTest {

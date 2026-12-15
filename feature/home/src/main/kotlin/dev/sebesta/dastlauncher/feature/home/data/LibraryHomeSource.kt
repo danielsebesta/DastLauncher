@@ -5,12 +5,17 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedLevel
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 /** Home's rows and writes, kept by `:data:library`. */
 internal class LibraryHomeSource @Inject constructor(private val store: LibraryStore) : HomeLibrarySource {
@@ -30,7 +35,40 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
 
     override suspend fun rename(app: AppEntry, label: String): Boolean =
         app.libraryTarget()?.let { store.rename(it, label) } ?: false
+
+    override suspend fun addShortcutFavourite(app: AppEntry, shortcutId: String): Boolean =
+        app.shortcutTarget(shortcutId)?.let { store.addFavourite(it) } ?: false
+
+    override suspend fun removeShortcutFavourite(app: AppEntry, shortcutId: String): Boolean =
+        app.shortcutTarget(shortcutId)?.let { store.removeFavourite(it) } ?: false
+
+    override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> {
+        if (app.profileKind == ProfileKind.Private) return emptySet()
+        val packageName = app.id.packageName
+        val profile = app.profileKind.storedProfile()
+        val keys = store.favourites.first().filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
+            store.folders.first().flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key }
+        return pinnedIdsIn(keys, packageName, profile)
+    }
 }
+
+/** Null for a private app or a blank shortcut id, so no write for it ever reaches the store. */
+internal fun AppEntry.shortcutTarget(shortcutId: String): LibraryTarget.Shortcut? {
+    if (profileKind == ProfileKind.Private || shortcutId.isBlank()) return null
+    return LibraryTarget.Shortcut(
+        ShortcutKey(packageName = id.packageName, shortcutId = shortcutId, profile = profileKind.storedProfile()),
+    )
+}
+
+/** The ids of [keys] that belong to [packageName] in [profile]; the pinned set is keyed by package, not activity. */
+internal fun pinnedIdsIn(
+    keys: List<ShortcutKey>,
+    packageName: String,
+    profile: StoredProfileKind,
+): Set<String> = keys
+    .filter { it.packageName == packageName && it.profile == profile }
+    .map { it.shortcutId }
+    .toSet()
 
 /** Null for a private app, so no write for it ever reaches the store. */
 internal fun AppEntry.libraryTarget(): LibraryTarget? = libraryAppKey()?.let(LibraryTarget::App)

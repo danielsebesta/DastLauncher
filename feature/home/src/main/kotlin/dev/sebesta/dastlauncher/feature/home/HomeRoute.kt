@@ -16,6 +16,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
@@ -70,14 +71,7 @@ fun HomeRoute(
     val buttonTargets = remember(context) { ActionButtonTargets(context) }
 
     val activity = LocalActivity.current as? ComponentActivity
-    DisposableEffect(activity) {
-        // Pressing Home while home is open delivers a new intent to the single-task activity.
-        val listener = Consumer<Intent> { intent ->
-            if (intent.hasCategory(Intent.CATEGORY_HOME)) viewModel.onEvent(HomeEvent.HomePressed)
-        }
-        activity?.addOnNewIntentListener(listener)
-        onDispose { activity?.removeOnNewIntentListener(listener) }
-    }
+    HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
 
     val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
     val currentOnAddWidget by rememberUpdatedState(onAddWidget)
@@ -97,6 +91,12 @@ fun HomeRoute(
             if (chooser.resolveActivity(context.packageManager) != null) {
                 context.startActivity(chooser)
             }
+        },
+        openScreenTime = { app ->
+            viewModel.screenTimeIntent(app)?.let { context.startActivity(it) }
+        },
+        openUsageAccess = {
+            context.startActivity(viewModel.usageAccessIntent())
         },
         forward = viewModel::onEvent,
     )
@@ -123,23 +123,22 @@ private class HomeHostActions(
     private val openQuickSettings: () -> Boolean,
     private val requestHomeRole: () -> Unit,
     private val openWallpaper: () -> Unit,
+    private val openScreenTime: (AppEntry) -> Unit,
+    private val openUsageAccess: () -> Unit,
     private val forward: (HomeEvent) -> Unit,
 ) {
     fun onEvent(event: HomeEvent) {
         when (event) {
             HomeEvent.OpenSearchRequested -> openSearch()
 
-            HomeEvent.NotificationShadeRequested ->
-                if (!openShade()) forward(HomeEvent.NotificationShadeUnavailable)
-
-            HomeEvent.QuickSettingsRequested ->
-                if (!openQuickSettings()) forward(HomeEvent.QuickSettingsUnavailable)
+            HomeEvent.NotificationShadeRequested,
+            HomeEvent.QuickSettingsRequested,
+            HomeEvent.CameraRequested,
+            -> onSystemPaneRequest(event)
 
             HomeEvent.OpenSettingsRequested -> openSettings()
 
             HomeEvent.SetAsHomeRequested -> requestHomeRole()
-
-            HomeEvent.CameraRequested -> if (!openCamera()) forward(HomeEvent.CameraUnavailable)
 
             HomeEvent.ActionButtonSettingsRequested -> openButtonSettings()
 
@@ -147,8 +146,35 @@ private class HomeHostActions(
 
             HomeEvent.WallpaperRequested -> openWallpaper()
 
+            is HomeEvent.OpenScreenTimeRequested -> openScreenTime(event.app)
+
+            HomeEvent.GrantUsageAccessRequested -> openUsageAccess()
+
             else -> forward(event)
         }
+    }
+
+    /** The system panes the host opens directly; a refusal goes back to the view model as a notice. */
+    private fun onSystemPaneRequest(event: HomeEvent) {
+        val (opened, unavailable) = when (event) {
+            HomeEvent.NotificationShadeRequested -> openShade() to HomeEvent.NotificationShadeUnavailable
+            HomeEvent.QuickSettingsRequested -> openQuickSettings() to HomeEvent.QuickSettingsUnavailable
+            else -> openCamera() to HomeEvent.CameraUnavailable
+        }
+        if (!opened) forward(unavailable)
+    }
+}
+
+/** Pressing Home while home is open delivers a new intent to the single-task activity. */
+@Composable
+private fun HomePressEffect(activity: ComponentActivity?, onHomePress: () -> Unit) {
+    val currentOnHomePress by rememberUpdatedState(onHomePress)
+    DisposableEffect(activity) {
+        val listener = Consumer<Intent> { intent ->
+            if (intent.hasCategory(Intent.CATEGORY_HOME)) currentOnHomePress()
+        }
+        activity?.addOnNewIntentListener(listener)
+        onDispose { activity?.removeOnNewIntentListener(listener) }
     }
 }
 

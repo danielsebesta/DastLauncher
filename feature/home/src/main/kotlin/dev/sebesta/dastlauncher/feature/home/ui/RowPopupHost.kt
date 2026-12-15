@@ -47,6 +47,8 @@ private fun AppPopupEvent.toHomeEvent(popup: HomeRowPopup): HomeEvent? = when (t
     AppPopupEvent.TurnOnWork -> HomeEvent.WorkAppsPausedChanged(paused = false)
 
     is AppPopupEvent.LaunchShortcut,
+    is AppPopupEvent.PinShortcut,
+    AppPopupEvent.Undo,
     is AppPopupEvent.OpenNotification,
     is AppPopupEvent.DismissNotification,
     is AppPopupEvent.ClearNotifications,

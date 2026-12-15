@@ -58,6 +58,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
+import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -271,7 +272,9 @@ private fun leadingCard(
     setupCards: (@Composable () -> Unit)?,
 ): (@Composable () -> Unit)? {
     val media = state.mediaCard
-    val hasLeadingState = media != null || state.showNotHomeCard || state.recentlyInstalled.isNotEmpty()
+    val suggestion = state.musicSuggestion
+    val hasLeadingState = media != null || suggestion != null ||
+        state.showNotHomeCard || state.recentlyInstalled.isNotEmpty()
     if (!hasLeadingState && setupCards == null) return null
     return {
         Column {
@@ -279,6 +282,12 @@ private fun leadingCard(
                 MediaCard(
                     state = card.toCardState(),
                     onEvent = { action -> onEvent(HomeEvent.MediaCardAction(action)) },
+                )
+            }
+            suggestion?.let {
+                MusicAppSuggestionCard(
+                    suggestion = it,
+                    onEvent = { event -> onEvent(HomeEvent.MusicSuggestionEvent(event)) },
                 )
             }
             if (state.showNotHomeCard) {

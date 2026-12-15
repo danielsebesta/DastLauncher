@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
+import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 
 sealed interface HomeEvent {
     /** The Home button or gesture while home is open. */
@@ -145,6 +146,24 @@ sealed interface HomeEvent {
 
     /** A row of the app sheet's shortcut block: [shortcutId] is the app's own id for it. */
     data class ShortcutLaunchRequested(val app: AppEntry, val shortcutId: String) : HomeEvent
+
+    /** A shortcut row's pin button in the app sheet: [pinned] is the state the user asks for (app-popup rule 14). */
+    data class SetShortcutPinned(val app: AppEntry, val shortcutId: String, val pinned: Boolean) : HomeEvent
+
+    /** The Screen time row: the host opens the system's per-app usage screen for [app]'s package (parity P8). */
+    data class OpenScreenTimeRequested(val app: AppEntry) : HomeEvent
+
+    /** The grant affordance on the Screen time row: the host opens the system's usage-access settings. */
+    data object GrantUsageAccessRequested : HomeEvent
+
+    /** The "Music app" switch: [marked] is the state the user asks for (parity M3). */
+    data class SetMusicApp(val app: AppEntry, val marked: Boolean) : HomeEvent
+
+    /** The "Pause before opening" switch: [enabled] is the state the user asks for (parity T5). */
+    data class SetPauseBeforeOpening(val app: AppEntry, val enabled: Boolean) : HomeEvent
+
+    /** An open, dismiss or other action on the headphone music-app suggestion card (parity M3). */
+    data class MusicSuggestionEvent(val event: MusicAppSuggestionEvent) : HomeEvent
 
     /** The app sheet's uninstall action: the system asks the user to confirm. */
     data class UninstallRequested(val app: AppEntry) : HomeEvent

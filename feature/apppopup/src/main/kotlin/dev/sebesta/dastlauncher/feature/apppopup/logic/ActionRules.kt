@@ -54,18 +54,12 @@ private fun AppSheetContent.privateActions(): List<SheetAction> = buildList {
     if (canUninstall) add(SheetAction.Uninstall)
 }
 
-internal fun shortcutActions(): List<SheetAction> = listOf(
-    SheetAction.Rename,
-    SheetAction.Folder,
-    SheetAction.OpenApp,
-    SheetAction.RemoveFromFavourites,
-)
-
-internal fun folderActions(): List<SheetAction> = listOf(
-    SheetAction.Rename,
-    SheetAction.EditMembers,
-    SheetAction.DeleteFolder,
-)
+/**
+ * The per-app switches (parity M3 and T5): never for the launcher's own entry, which the host recognises by
+ * comparing packages with its own, and never for a Private Space entry, which stores nothing.
+ */
+internal fun AppSheetContent.showsAppSwitches(ownPackageName: String): Boolean =
+    profile != ProfileKind.Private && !isOwnEntry(ownPackageName)
 
 /** The two visibility levels the entry is not already at, in the spec's order. */
 internal fun hideChoices(current: Visibility): List<Visibility> = listOf(

@@ -106,6 +106,8 @@ private fun OptionsNotice.toPopupNotice(): PopupNotice = when (this) {
     is OptionsNotice.VisibilityChanged -> PopupNotice.VisibilityChanged(level.toVisibility())
     OptionsNotice.ActionFailed -> PopupNotice.Failed(stringResource(R.string.home_options_action_failed))
     OptionsNotice.ReplyFailed -> PopupNotice.ReplyFailed
+    OptionsNotice.PinFailed -> PopupNotice.PinFailed
+    OptionsNotice.ShortcutUnpinned -> PopupNotice.RemovedFromFavourites
 }
 
 @Preview

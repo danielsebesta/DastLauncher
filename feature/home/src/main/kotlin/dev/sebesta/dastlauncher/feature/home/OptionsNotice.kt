@@ -11,4 +11,10 @@ sealed interface OptionsNotice {
     data object ActionFailed : OptionsNotice
 
     data object ReplyFailed : OptionsNotice
+
+    /** A shortcut pin or unpin could not be written or reported to the system. */
+    data object PinFailed : OptionsNotice
+
+    /** A shortcut was unpinned. Offers Undo, which pins it again. */
+    data object ShortcutUnpinned : OptionsNotice
 }

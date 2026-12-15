@@ -71,6 +71,34 @@ class LibraryHomeSourceTest {
         assertEquals(emptyList<HiddenApp>(), store.hiddenApps.first())
     }
 
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `a pinned shortcut is a favourite row and the pinned set is per package`() = runTest {
+        val store = inMemoryLibraryStore(context)
+        val source = LibraryHomeSource(store)
+
+        assertTrue(source.addShortcutFavourite(maps, "navigate"))
+        assertTrue(source.addShortcutFavourite(maps, "share"))
+        assertTrue(source.addShortcutFavourite(mail, "compose"))
+        assertFalse(source.addShortcutFavourite(app("vault", ProfileKind.Private), "pay"))
+
+        assertEquals(
+            setOf("navigate", "share"),
+            source.pinnedShortcutIds(maps),
+        )
+        assertEquals(setOf("compose"), source.pinnedShortcutIds(mail))
+        assertEquals(
+            emptySet<String>(),
+            source.pinnedShortcutIds(app("vault", ProfileKind.Private)),
+        )
+
+        assertTrue(source.removeShortcutFavourite(maps, "navigate"))
+        assertEquals(setOf("share"), source.pinnedShortcutIds(maps))
+        assertEquals(
+            setOf("share", "compose"),
+            store.favourites.first().filterIsInstance<FavouriteItem.Shortcut>().map { it.key.shortcutId }.toSet(),
+        )
+    }
+
     private companion object {
         const val TEST_TIMEOUT_MILLIS = 20_000L
 

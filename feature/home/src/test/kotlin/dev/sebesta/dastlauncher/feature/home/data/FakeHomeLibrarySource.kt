@@ -4,7 +4,9 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.libraryKey
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -17,6 +19,7 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
     val hidden = mutableListOf<Pair<AppEntry, HiddenLevel>>()
     val renamed = mutableListOf<Pair<AppEntry, String>>()
     val moves = mutableListOf<Pair<Int, Int>>()
+    val shortcutPins = mutableListOf<Triple<AppEntry, String, Boolean>>()
 
     override val favourites: Flow<List<FavouriteItem>> = rows
 
@@ -55,4 +58,32 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         renamed += app to label
         return true
     }
+
+    override suspend fun addShortcutFavourite(app: AppEntry, shortcutId: String): Boolean {
+        if (app.profileKind == ProfileKind.Private || shortcutId.isBlank()) return false
+        shortcutPins += Triple(app, shortcutId, true)
+        val row = FavouriteItem.Shortcut(shortcutKey(app, shortcutId))
+        rows.update { if (row in it) it else it + row }
+        return true
+    }
+
+    override suspend fun removeShortcutFavourite(app: AppEntry, shortcutId: String): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        shortcutPins += Triple(app, shortcutId, false)
+        rows.update { it - FavouriteItem.Shortcut(shortcutKey(app, shortcutId)) }
+        return true
+    }
+
+    override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> {
+        if (app.profileKind == ProfileKind.Private) return emptySet()
+        val profile = app.profileKind.storedProfile()
+        return rows.value.filterIsInstance<FavouriteItem.Shortcut>()
+            .map { it.key }
+            .filter { it.packageName == app.id.packageName && it.profile == profile }
+            .map { it.shortcutId }
+            .toSet()
+    }
+
+    private fun shortcutKey(app: AppEntry, shortcutId: String) =
+        ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile())
 }

@@ -78,6 +78,11 @@
   <string name="apppopup_no_notifications">Žádná oznámení</string>
   <string name="apppopup_screen_time">Čas na obrazovce</string>
   <string name="apppopup_grant_usage_access">Udělit přístup k používání</string>
+  <string name="apppopup_music_app">Hudební aplikace</string>
+  <string name="apppopup_music_app_summary">Navrhovat ji po připojení sluchátek</string>
+  <string name="apppopup_pause_before_opening">Pauza před otevřením</string>
+  <string name="apppopup_pause_before_opening_summary">Před otevřením této aplikace krátce počkat</string>
+  <string name="apppopup_pin_failed">Připnutí se nepodařilo</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minuta dnes</item>
     <item quantity="few">%1$d minuty dnes</item>

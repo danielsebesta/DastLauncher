@@ -5,11 +5,14 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import kotlin.time.Duration
 
 sealed interface HomeUiState {
     /** The app index has not finished its first snapshot. */
@@ -70,6 +73,10 @@ sealed interface HomeUiState {
         val lockRequests: Int = 0,
         /** The media card at the head of the home column; null when no session qualifies (spec 2.6). */
         val mediaCard: HomeMediaCard? = null,
+        /** The headphone music-app suggestion under the header; null while nothing qualifies (parity M3). */
+        val musicSuggestion: MusicAppSuggestion? = null,
+        /** The pause length the usage-breaker screen counts down for a flagged app (parity T5). */
+        val breakerPauseLength: Duration = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH,
     ) : HomeUiState {
         /** The plain favourite apps, in order. A folder's apps are not plain favourites. */
         val favourites: List<AppEntry>

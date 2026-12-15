@@ -54,6 +54,10 @@ data class AppSheetContent(
     val sendingReplyKeys: Set<String> = emptySet(),
     /** The Screen time row's data; null when the system has no per-app screen-time screen for this package. */
     val screenTime: ScreenTimeInfo? = null,
+    /** The "Music app" switch state: the host marked this entry's package as a music app (parity M3). */
+    val isMusicApp: Boolean = false,
+    /** The "Pause before opening" switch state: launches of this entry show the usage-breaker pause (parity T5). */
+    val pauseBeforeOpening: Boolean = false,
 ) {
     /** Notification keys and content never reach a log, so only counts are printed (spec §2.8 rule 36). */
     override fun toString(): String =

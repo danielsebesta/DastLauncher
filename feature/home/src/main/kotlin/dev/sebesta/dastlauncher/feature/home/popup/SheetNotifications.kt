@@ -53,7 +53,7 @@ private fun SheetEntry.toCard(silent: Boolean): RowNotification {
         progress = bar?.fraction(),
         indeterminate = bar?.indeterminate == true,
         actions = actions.map { RowNotificationAction(id = it.id, label = it.label) },
-        reply = reply?.let { RowNotificationReply(id = it.id, label = it.label) },
+        reply = reply?.let { RowNotificationReply(id = it.id, label = it.label, choices = it.choices) },
     )
 }
 

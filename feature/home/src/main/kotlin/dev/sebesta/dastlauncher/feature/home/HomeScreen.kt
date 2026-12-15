@@ -83,6 +83,7 @@ fun HomeScreen(
                     state.breakerPause?.let { pause ->
                         UsageBreakerPause(
                             appLabel = pause.appLabel,
+                            pauseLength = state.breakerPauseLength,
                             onEvent = { event ->
                                 onEvent(
                                     when (event) {

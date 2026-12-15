@@ -25,4 +25,7 @@ sealed interface PopupNotice {
 
     /** A typed reply could not be sent; the draft stays in the card's field for a retry. */
     data object ReplyFailed : PopupNotice
+
+    /** A shortcut pin or unpin could not be written or reported to the system. */
+    data object PinFailed : PopupNotice
 }

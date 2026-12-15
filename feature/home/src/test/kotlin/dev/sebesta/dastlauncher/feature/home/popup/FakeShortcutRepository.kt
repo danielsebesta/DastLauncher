@@ -15,8 +15,11 @@ internal class FakeShortcutRepository : ShortcutRepository {
     var read: List<AppShortcut> = emptyList()
     var readTime = 0L
     var startResult = true
+    var pinResult = PinRequestResult.Requested
     val reads = mutableListOf<AppEntryId>()
     val started = mutableListOf<Pair<AppEntryId, String>>()
+    val pinRequests = mutableListOf<Pair<AppEntryId, String>>()
+    val reportedSets = mutableListOf<Pair<AppEntryId, List<String>>>()
 
     override fun isHost(): Boolean = host
 
@@ -36,9 +39,14 @@ internal class FakeShortcutRepository : ShortcutRepository {
         return startResult
     }
 
-    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult = PinRequestResult.Requested
+    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult {
+        pinRequests += app to shortcutId
+        return pinResult
+    }
 
-    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) = Unit
+    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
+        reportedSets += app to shortcutIds
+    }
 
     companion object {
         fun shortcut(id: String, manifest: Boolean = true, enabled: Boolean = true) = AppShortcut(

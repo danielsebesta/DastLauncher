@@ -27,6 +27,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.actions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.headerTags
 import dev.sebesta.dastlauncher.feature.apppopup.logic.managementActions
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutSection
+import dev.sebesta.dastlauncher.feature.apppopup.logic.showsAppSwitches
 import dev.sebesta.dastlauncher.feature.apppopup.logic.showsNotifications
 import dev.sebesta.dastlauncher.feature.apppopup.logic.stateLine
 
@@ -95,6 +96,9 @@ internal fun AppSheetPage(
         }
         if (SheetAction.ScreenTime in offered) {
             ScreenTimeRow(content = content, onEvent = onEvent)
+        }
+        if (content.showsAppSwitches(ownPackageName)) {
+            AppSheetSwitches(content = content, onEvent = onEvent)
         }
     }
 }

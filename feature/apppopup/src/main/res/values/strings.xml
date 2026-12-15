@@ -78,6 +78,11 @@
   <string name="apppopup_no_notifications">No notifications</string>
   <string name="apppopup_screen_time">Screen time</string>
   <string name="apppopup_grant_usage_access">Grant usage access</string>
+  <string name="apppopup_music_app">Music app</string>
+  <string name="apppopup_music_app_summary">Suggest it when headphones connect</string>
+  <string name="apppopup_pause_before_opening">Pause before opening</string>
+  <string name="apppopup_pause_before_opening_summary">Show a short pause before this app opens</string>
+  <string name="apppopup_pin_failed">Couldn\'t change the pin</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min today</item>
     <item quantity="other">%1$d min today</item>

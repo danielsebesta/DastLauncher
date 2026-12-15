@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.data
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.hasLibraryKey
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
@@ -32,6 +33,17 @@ internal fun AppIndex.favouriteItems(rows: List<FavouriteItem>, folders: List<Fo
 /** The folder's apps the index still has, in the folder's order. Pinned shortcuts are not home rows yet. */
 internal fun AppIndex.folderApps(folder: Folder): List<AppEntry> =
     folder.members.mapNotNull { member -> (member as? FolderMember.App)?.let { entryFor(it.key) } }
+
+/**
+ * The shortcut ids of [app]'s package and profile that favourites or a folder pin — what the sheet's pin
+ * buttons and the platform's pinned report are built from (app-popup rules 14 and 51).
+ */
+internal fun pinnedShortcutIds(app: AppEntry, rows: List<FavouriteItem>, folders: List<Folder>): Set<String> {
+    if (app.profileKind == ProfileKind.Private) return emptySet()
+    val keys = rows.filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
+        folders.flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key }
+    return pinnedIdsIn(keys, app.id.packageName, app.profileKind.storedProfile())
+}
 
 private fun AppIndex.folderRow(folder: Folder): HomeFavourite.Folder? =
     folderApps(folder).takeIf { it.isNotEmpty() }?.let { HomeFavourite.Folder(folder.id, folder.name, it) }

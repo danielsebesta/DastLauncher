@@ -13,6 +13,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.coroutines.yield
 import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
@@ -33,10 +34,16 @@ internal class RowPopupModel(
 ) {
     private var job: Job? = null
     private var openFor: AppEntryId? = null
+    private var openEntry: AppEntry? = null
+    private var undoPinShortcut: String? = null
+    private var pinnedWrites = 0
 
     fun open(app: AppEntry, bounds: SourceBounds) {
         job?.cancel()
         openFor = app.id
+        openEntry = app
+        undoPinShortcut = null
+        val pinsAtOpen = pinnedWrites
         job = scope.launch {
             val read = async { data.shortcuts.cached(app) ?: data.shortcuts.load(app) }
             val cards = async { data.notifications.notifications(app.id.packageName, app.id.profileSerial).first() }
@@ -48,11 +55,17 @@ internal class RowPopupModel(
                 rowPopupHasNothingToShow(app, data.shortcuts.isHost(), first, firstCards)
             ) {
                 openFor = null
+                openEntry = null
                 onEmpty(app)
                 return@launch
             }
             publish {
-                RowPopupSession(app.id, bounds, shortcuts = first.orEmpty(), notifications = firstCards.orEmpty())
+                RowPopupSession(
+                    app.id,
+                    bounds,
+                    shortcuts = first.orEmpty(),
+                    notifications = firstCards.orEmpty(),
+                )
             }
             launch { collectNotifications(app) }
             if (first == null) {
@@ -60,12 +73,26 @@ internal class RowPopupModel(
                 publish { it?.copy(shortcuts = late) }
             }
         }
+        // The stored pinned set arrives after the popup is up; a pin write that lands meanwhile wins instead.
+        scope.launch {
+            val ids = pinsAwait(app, pinsAtOpen)
+            if (ids != null) publish { it?.copy(pinnedIds = ids) }
+        }
+    }
+
+    /** The stored pinned ids, or null when a pin write already updated the session itself. */
+    private suspend fun pinsAwait(app: AppEntry, pinsAtOpen: Int): Set<String>? {
+        val deferred = data.pins ?: return null
+        val ids = deferred.pinnedIds(app)
+        return ids.takeIf { pinnedWrites == pinsAtOpen }
     }
 
     fun close() {
         job?.cancel()
         job = null
         openFor = null
+        openEntry = null
+        undoPinShortcut = null
         publish { null }
     }
 
@@ -80,22 +107,24 @@ internal class RowPopupModel(
         when (event) {
             is AppPopupEvent.LaunchShortcut -> startShortcut(id, event.shortcutId)
 
+            is AppPopupEvent.PinShortcut -> pinShortcut(event.shortcutId, event.pinned)
+
+            AppPopupEvent.Undo -> undoPin()
+
             is AppPopupEvent.OpenNotification -> leave { data.notifications.open(event.key) }
 
             is AppPopupEvent.NotificationAction -> leave { data.notifications.perform(event.key, event.actionId) }
 
-            is AppPopupEvent.ReplyNotification -> if (data.notifications.reply(event.key, event.actionId, event.text)) {
-                close()
-            } else {
-                // The reply did not fire: the popup stays open with the draft, and the host reports the failure.
-                publish { it?.copy(notice = PopupNotice.ReplyFailed) }
-            }
+            is AppPopupEvent.ReplyNotification -> reply(event.key, event.actionId, event.text)
 
             is AppPopupEvent.DismissNotification -> data.notifications.dismiss(event.key)
 
             is AppPopupEvent.ClearNotifications -> data.notifications.dismissAll(event.keys)
 
-            AppPopupEvent.DismissNotice -> publish { it?.copy(notice = null) }
+            AppPopupEvent.DismissNotice -> {
+                undoPinShortcut = null
+                publish { it?.copy(notice = null, undoPinShortcut = null) }
+            }
 
             else -> Unit
         }
@@ -112,6 +141,64 @@ internal class RowPopupModel(
             close()
         } else {
             publish { it?.copy(notice = PopupNotice.ShortcutDisabled(message = null)) }
+        }
+    }
+
+    /**
+     * The pin write runs off the UI path; the session's pinned set follows the reported one, so the star flips
+     * without waiting for the next shortcut read. An unpin offers Undo through [RowPopupSession.undoPinShortcut].
+     */
+    private fun pinShortcut(shortcutId: String, pinned: Boolean) {
+        val entry = openEntry ?: return
+        val pins = data.pins ?: return publish { it?.copy(notice = PopupNotice.PinFailed) }
+        pinnedWrites++
+        scope.launch {
+            val reported = pins.setPinned(entry, shortcutId, pinned)
+            if (reported == null) {
+                publish { it?.copy(notice = PopupNotice.PinFailed) }
+            } else {
+                undoPinShortcut = if (pinned) null else shortcutId
+                publish {
+                    it?.copy(
+                        pinnedIds = reported,
+                        undoPinShortcut = undoPinShortcut,
+                        notice = if (pinned) null else PopupNotice.RemovedFromFavourites,
+                    )
+                }
+            }
+        }
+    }
+
+    private fun undoPin() {
+        val shortcutId = undoPinShortcut ?: return
+        val entry = openEntry ?: return
+        val pins = data.pins ?: return
+        pinnedWrites++
+        scope.launch {
+            pins.setPinned(entry, shortcutId, pinned = true)?.let { reported ->
+                undoPinShortcut = null
+                publish { it?.copy(pinnedIds = reported, undoPinShortcut = null, notice = null) }
+            }
+        }
+    }
+
+    /**
+     * The sending key is set while the reply intent fires and cleared when it resolves; a refused reply keeps the
+     * popup and its draft and raises the failure notice instead (app-popup rule for typed replies). The yield lets
+     * the sending state reach the card before the intent fires.
+     */
+    private fun reply(key: String, actionId: String, text: String) {
+        publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys + key) }
+        scope.launch {
+            yield()
+            val sent = data.notifications.reply(key, actionId, text)
+            publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys - key) }
+            if (sent) {
+                close()
+            } else {
+                // The reply did not fire: the popup stays open with the draft, and the host reports the failure.
+                publish { it?.copy(notice = PopupNotice.ReplyFailed) }
+            }
         }
     }
 

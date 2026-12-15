@@ -27,15 +27,24 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean {
         writes += true to target
-        val app = target as? LibraryTarget.App ?: return false
-        items.update { current -> current + FavouriteItem.App(app.key) }
+        when (target) {
+            is LibraryTarget.App -> items.update { current -> current + FavouriteItem.App(target.key) }
+            is LibraryTarget.Shortcut -> items.update { current -> current + FavouriteItem.Shortcut(target.key) }
+        }
         return true
     }
 
     override suspend fun removeFavourite(target: LibraryTarget): Boolean {
         writes += false to target
-        val app = target as? LibraryTarget.App ?: return false
-        items.update { current -> current.filterNot { it == FavouriteItem.App(app.key) } }
+        when (target) {
+            is LibraryTarget.App -> items.update { current ->
+                current.filterNot { it == FavouriteItem.App(target.key) }
+            }
+
+            is LibraryTarget.Shortcut -> items.update { current ->
+                current.filterNot { it == FavouriteItem.Shortcut(target.key) }
+            }
+        }
         return true
     }
 

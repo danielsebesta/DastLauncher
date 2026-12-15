@@ -101,4 +101,10 @@ sealed interface AppPopupEvent {
 
     /** The grant affordance on the Screen time row: open the system's usage-access settings. */
     data object GrantUsageAccess : AppPopupEvent
+
+    /** The "Music app" switch: [marked] is the state the user asks for (parity M3). */
+    data class SetMusicApp(val marked: Boolean) : AppPopupEvent
+
+    /** The "Pause before opening" switch: [enabled] is the state the user asks for (parity T5). */
+    data class SetPauseBeforeOpening(val enabled: Boolean) : AppPopupEvent
 }

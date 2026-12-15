@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -12,6 +13,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -26,11 +28,14 @@ import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
+import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usage.ScreenTime
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -45,6 +50,7 @@ import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
 import dev.sebesta.dastlauncher.feature.home.data.homeSections
+import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
@@ -60,6 +66,7 @@ import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalled
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
+import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -72,13 +79,14 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
 private val StopSharingAfterLastSubscriber = 5.seconds
 
 @HiltViewModel
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LargeClass")
 class HomeViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val library: HomeLibrarySource,
@@ -88,9 +96,13 @@ class HomeViewModel @Inject internal constructor(
     private val appLauncher: AppLauncher,
     private val rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
-    usageBreakerRepository: UsageBreakerRepository,
+    private val usageBreakerRepository: UsageBreakerRepository,
+    pauseSettings: UsageBreakerPauseSettings = IdlePauseSettings,
+    private val musicApps: MusicAppRepository = IdleMusicApps,
+    private val screenTime: ScreenTime = IdleScreenTime,
     appShortcuts: AppShortcuts,
     private val rowPopupData: RowPopupData,
+    private val shortcutPins: ShortcutPins? = null,
     private val recentlyInstalledHolder: RecentlyInstalledHolder,
     private val mediaPlayback: MediaPlaybackRepository,
     private val suggestedAppsHolder: SuggestedAppsHolder,
@@ -212,6 +224,8 @@ class HomeViewModel @Inject internal constructor(
         appIndex = appIndex,
         writes = libraryWrites,
         shortcuts = appShortcuts,
+        pins = shortcutPins,
+        screenTime = screenTime,
         launcher = appLauncher,
         isHomeApp = homeRoleRepository.isHomeApp,
         scope = viewModelScope,
@@ -234,9 +248,17 @@ class HomeViewModel @Inject internal constructor(
 
     private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
 
+    /** The app sheet's two switches, read live so a toggle flips its row without a sheet reopen. */
+    private val sheetSwitches = combine(
+        musicApps.markedPackages,
+        usageBreakerRepository.flaggedApps,
+    ) { marked, flagged -> SheetSwitches(marked, flagged) }
+
+    private val contentRows = combine(libraryRows, sheetSwitches, ::ContentRows)
+
     private val content = combine(
         appIndex.index,
-        libraryRows,
+        contentRows,
         preferencesSource.preferences,
         homeRoleRepository.isHomeApp,
         notices,
@@ -254,8 +276,19 @@ class HomeViewModel @Inject internal constructor(
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val uiState: StateFlow<HomeUiState> =
-        combine(content, mediaCard, currentGestures) { state, card, gestures ->
-            (state as? HomeUiState.Ready)?.copy(mediaCard = card, gestures = gestures) ?: state
+        combine(content, mediaCard, currentGestures, musicApps.suggestion, pauseSettings.pauseLength) {
+                state,
+                card,
+                gestures,
+                suggestion,
+                pauseLength,
+            ->
+            (state as? HomeUiState.Ready)?.copy(
+                mediaCard = card,
+                gestures = gestures,
+                musicSuggestion = suggestion,
+                breakerPauseLength = pauseLength,
+            ) ?: state
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -342,13 +375,34 @@ class HomeViewModel @Inject internal constructor(
             true
         }
 
+        is HomeEvent.MusicSuggestionEvent,
+        is HomeEvent.MediaCardAction,
+        -> onMediaCardEvent(event)
+
+        // The notification's own intent fires first; only without one, or when it refuses, does the app itself
+        // open, exactly as a tap on the row would (notifications spec rule 17).
+        is HomeEvent.NotificationPreviewTapped,
+        is HomeEvent.NotificationPreviewDismissed,
+        -> onNotificationPreview(event)
+
+        else -> false
+    }
+
+    private fun onMediaCardEvent(event: HomeEvent): Boolean = when (event) {
+        is HomeEvent.MusicSuggestionEvent -> {
+            onMusicSuggestionEvent(event.event)
+            true
+        }
+
         is HomeEvent.MediaCardAction -> {
             mediaPlayback.onCardEvent(event.action)
             true
         }
 
-        // The notification's own intent fires first; only without one, or when it refuses, does the app itself
-        // open, exactly as a tap on the row would (notifications spec rule 17).
+        else -> false
+    }
+
+    private fun onNotificationPreview(event: HomeEvent): Boolean = when (event) {
         is HomeEvent.NotificationPreviewTapped -> {
             if (!rowNotifications.open(event.key)) {
                 launches.launch(event.app, event.bounds)
@@ -458,7 +512,7 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.Rename -> sheet.rename(event.app, event.label)
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
             is HomeEvent.Reorder -> libraryWrites.move(event.fromIndex, event.toIndex)
-            HomeEvent.OptionsUndone -> sheet.undoHide()
+            HomeEvent.OptionsUndone -> sheet.undo()
             else -> return false
         }
         return true
@@ -495,11 +549,33 @@ class HomeViewModel @Inject internal constructor(
                 launches.openAppInfo(event.app)
             }
 
-            is HomeEvent.ShortcutLaunchRequested -> sheet.startShortcut(event.app, event.shortcutId)
-
-            is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
+            is HomeEvent.ShortcutLaunchRequested,
+            is HomeEvent.SetShortcutPinned,
+            is HomeEvent.SetMusicApp,
+            is HomeEvent.SetPauseBeforeOpening,
+            is HomeEvent.UninstallRequested,
+            -> onSheetAppAction(event)
 
             HomeEvent.OptionsNoticeDismissed -> sheet.setNotice(null)
+
+            else -> Unit
+        }
+    }
+
+    /** The sheet's per-app actions: launch a shortcut, pin one, mark the music app or the pause gate, uninstall. */
+    private fun onSheetAppAction(event: HomeEvent) {
+        when (event) {
+            is HomeEvent.ShortcutLaunchRequested -> sheet.startShortcut(event.app, event.shortcutId)
+
+            is HomeEvent.SetShortcutPinned ->
+                sheet.setShortcutPinned(event.app, event.shortcutId, event.pinned)
+
+            is HomeEvent.SetMusicApp -> viewModelScope.launch { musicApps.setMarked(event.app, event.marked) }
+
+            is HomeEvent.SetPauseBeforeOpening ->
+                viewModelScope.launch { usageBreakerRepository.setFlagged(event.app, event.enabled) }
+
+            is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
 
             else -> Unit
         }
@@ -559,10 +635,16 @@ class HomeViewModel @Inject internal constructor(
             }
 
             is AppPopupEvent.ReplyNotification -> {
-                if (rowPopupData.notifications.reply(event.key, event.actionId, event.text)) {
-                    sheet.close()
-                } else {
-                    sheet.setNotice(OptionsNotice.ReplyFailed)
+                sheet.setSendingReply(event.key, sending = true)
+                viewModelScope.launch {
+                    yield()
+                    val sent = rowPopupData.notifications.reply(event.key, event.actionId, event.text)
+                    sheet.setSendingReply(event.key, sending = false)
+                    if (sent) {
+                        sheet.close()
+                    } else {
+                        sheet.setNotice(OptionsNotice.ReplyFailed)
+                    }
                 }
             }
 
@@ -574,6 +656,30 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    /** Open launches the suggested app through the usual path; dismiss hides it for this connection (parity M3). */
+    private fun onMusicSuggestionEvent(event: MusicAppSuggestionEvent) {
+        when (event) {
+            is MusicAppSuggestionEvent.Open -> openMusicSuggestion(event.packageName)
+            MusicAppSuggestionEvent.Dismiss -> musicApps.dismissSuggestion()
+        }
+    }
+
+    private fun openMusicSuggestion(packageName: String) {
+        val entries = appIndex.index.value.entries
+        val entry = entries.firstOrNull {
+            it.id.packageName == packageName && it.profileKind == ProfileKind.Personal
+        } ?: entries.firstOrNull {
+            it.id.packageName == packageName && it.profileKind != ProfileKind.Private
+        } ?: return
+        launches.launch(entry, bounds = null)
+    }
+
+    /** The system's per-app usage screen for [app]'s package, or null when the device has none (parity P8). */
+    fun screenTimeIntent(app: AppEntry): Intent? = screenTime.screenTimeScreen(app.id.packageName)
+
+    /** The system's usage-access settings page, where the Screen time row's grant affordance lands. */
+    fun usageAccessIntent(): Intent = screenTime.usageAccessSettings()
+
     /** Re-reads notification access and asks the system to rebind the listener (notifications spec rule 7). */
     private fun start() {
         appIndex.refresh()
@@ -584,13 +690,13 @@ class HomeViewModel @Inject internal constructor(
 
     private fun ready(
         index: AppIndex,
-        rows: LibraryRows,
+        rows: ContentRows,
         preferences: HomePreferences,
         isHomeApp: Boolean,
         notice: NoticeState,
     ): HomeUiState.Ready {
         val local = notice.local
-        val favouriteItems = index.favouriteItems(rows.favourites, rows.folders)
+        val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         // One read feeds both the card (its own cap) and the wider "DastLauncher" section rows.
@@ -634,7 +740,7 @@ class HomeViewModel @Inject internal constructor(
             homeMenuOpen = local.homeMenuOpen,
             movingBlock = local.movingBlock,
             folderSheet = local.folderSheet?.let { id ->
-                rows.folders.firstOrNull { it.id == id }
+                rows.library.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
             },
             rowPopup = local.rowPopup?.let { index.rowPopupOf(it, isHomeApp, preferences.thumbSide) },
@@ -663,6 +769,11 @@ class HomeViewModel @Inject internal constructor(
     /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
     private data class LibraryRows(val favourites: List<FavouriteItem>, val folders: List<Folder>)
 
+    /** The marked music packages and the flagged entries the app sheet's switches draw from. */
+    private data class SheetSwitches(val musicPackages: Set<String>, val flagged: Set<AppEntryId>)
+
+    private data class ContentRows(val library: LibraryRows, val switches: SheetSwitches)
+
     private data class NoticeState(
         val local: LocalState,
         val notifications: Map<NotificationAppKey, AppNotifications>,
@@ -676,19 +787,24 @@ class HomeViewModel @Inject internal constructor(
         favourites: List<AppEntry>,
         isHomeApp: Boolean,
         local: LocalState,
-        rows: LibraryRows,
+        rows: ContentRows,
         notice: NoticeState,
     ) = toSheetContent(
         isFavourite = favourites.any { it.id == id },
         isHomeApp = isHomeApp,
         shortcuts = local.sheet.shortcuts,
-        folders = rows.folders.toSummaries(this),
+        folders = rows.library.folders.toSummaries(this),
         iconPicker = iconPickerModel(
             this,
             notice.iconChoices,
             notice.iconPacks.packs,
             notice.iconPacks.drawableNames,
         ),
+        pinnedShortcutIds = pinnedShortcutIds(this, rows.library.favourites, rows.library.folders),
+        screenTime = local.sheet.screenTime,
+        sendingReplyKeys = local.sheet.sendingReplyKeys,
+        isMusicApp = id.packageName in rows.switches.musicPackages,
+        pauseBeforeOpening = id in rows.switches.flagged,
     ).copy(activeNotifications = notice.sheetNotifications)
 
     private fun changeIcon(event: HomeEvent.ChangeAppIcon) {

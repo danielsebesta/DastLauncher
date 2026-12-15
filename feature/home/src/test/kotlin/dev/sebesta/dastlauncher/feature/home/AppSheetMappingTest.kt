@@ -2,9 +2,11 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
+import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
@@ -24,6 +26,15 @@ class AppSheetMappingTest {
             AppPopupEvent.OpenSuspended to HomeEvent.AppLaunchRequested(app, bounds = null),
             AppPopupEvent.RestoreArchived to HomeEvent.AppLaunchRequested(app, bounds = null),
             AppPopupEvent.LaunchShortcut("compose") to HomeEvent.ShortcutLaunchRequested(app, "compose"),
+            AppPopupEvent.PinShortcut("compose", pinned = true) to
+                HomeEvent.SetShortcutPinned(app, "compose", pinned = true),
+            AppPopupEvent.PinShortcut("compose", pinned = false) to
+                HomeEvent.SetShortcutPinned(app, "compose", pinned = false),
+            AppPopupEvent.OpenScreenTime to HomeEvent.OpenScreenTimeRequested(app),
+            AppPopupEvent.GrantUsageAccess to HomeEvent.GrantUsageAccessRequested,
+            AppPopupEvent.SetMusicApp(marked = true) to HomeEvent.SetMusicApp(app, marked = true),
+            AppPopupEvent.SetPauseBeforeOpening(enabled = false) to
+                HomeEvent.SetPauseBeforeOpening(app, enabled = false),
             AppPopupEvent.Favourite("maps", add = true) to HomeEvent.AddFavourite(app),
             AppPopupEvent.Favourite("maps", add = false) to HomeEvent.RemoveFavourite(app),
             AppPopupEvent.Rename("Karty") to HomeEvent.Rename(app, "Karty"),
@@ -106,9 +117,53 @@ class AppSheetMappingTest {
     @Test
     fun whatHomeDoesNotOfferIsIgnored() {
         assertNull(AppPopupEvent.ChangeIcon.toHomeEvent(app))
-        assertNull(AppPopupEvent.PinShortcut("compose", pinned = true).toHomeEvent(app))
         assertNull(AppPopupEvent.AddWidget.toHomeEvent(app))
     }
+
+    @Test
+    fun theSheetContentMarksPinnedShortcutsAndCarriesTheNewRows() {
+        val content = app.toSheetContent(
+            isFavourite = false,
+            isHomeApp = true,
+            shortcuts = listOf(
+                shortcut("navigate"),
+                shortcut("share"),
+            ),
+            pinnedShortcutIds = setOf("share"),
+            screenTime = ScreenTimeInfo(minutesToday = 42, usageAccessGranted = true),
+            sendingReplyKeys = setOf("key"),
+            isMusicApp = true,
+            pauseBeforeOpening = true,
+        )
+
+        assertEquals(listOf(false, true), content.shortcuts.map { it.pinned })
+        assertEquals(ScreenTimeInfo(42, true), content.screenTime)
+        assertEquals(setOf("key"), content.sendingReplyKeys)
+        assertTrue(content.isMusicApp)
+        assertTrue(content.pauseBeforeOpening)
+    }
+
+    @Test
+    fun pinningIsOffForAPrivateEntryOnly() {
+        assertTrue(
+            app.toSheetContent(isFavourite = false, isHomeApp = true, shortcuts = emptyList())
+                .capabilities.pinShortcuts,
+        )
+        assertFalse(
+            app.copy(profileKind = ProfileKind.Private)
+                .toSheetContent(isFavourite = false, isHomeApp = true, shortcuts = emptyList())
+                .capabilities.pinShortcuts,
+        )
+    }
+
+    private fun shortcut(id: String) = AppShortcut(
+        id = id,
+        shortLabel = id,
+        longLabel = "",
+        rank = 0,
+        isManifest = true,
+        isEnabled = true,
+    )
 
     @Test
     fun hiddenLevelsAndVisibilitiesMatchOneToOne() {

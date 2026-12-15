@@ -30,6 +30,7 @@ internal object UsageModule {
 
     @Provides
     @Singleton
+    @JvmSuppressWildcards
     fun screenTime(reader: UsageStatsReader, resolveActivity: (Intent) -> Boolean): ScreenTime =
         AndroidScreenTime(reader, resolveActivity)
 

@@ -13,6 +13,9 @@ object Sizes {
     val AppIconLarge = 48.dp
     val AppRowMinHeight = 56.dp
 
+    /** A group heading in settings: tall enough for one line of label text with a little air, no more. */
+    val SectionHeaderCompact = 32.dp
+
     /** Minimum height of each tile in a connected button group (vertical icon + label stack). */
     val ConnectedButtonMinHeight = 64.dp
 

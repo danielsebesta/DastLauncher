@@ -164,7 +164,7 @@ private fun PreviewRail(letters: String) {
     }
 }
 
-private fun AccentSource.previewSeed(): Color = when (this) {
+internal fun AccentSource.previewSeed(): Color = when (this) {
     AccentSource.Wallpaper -> DefaultSeedColor
     is AccentSource.Preset -> AccentPreset.named(name)?.seed ?: DefaultSeedColor
     is AccentSource.Custom -> colorFromArgb(argb)

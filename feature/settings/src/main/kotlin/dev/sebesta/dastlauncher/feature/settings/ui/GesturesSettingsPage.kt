@@ -1,37 +1,18 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.model.AppEntryId
-import dev.sebesta.dastlauncher.data.icons.AppIcon
-import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -126,8 +107,7 @@ private fun GestureBindingGroup(
     enabled: Boolean,
     onChoose: (ConfigurableGesture) -> Unit,
 ) {
-    Column {
-        GroupHeader(heading)
+    SettingsGroup(heading) {
         SettingsCardGroup {
             gestures.forEach { gesture ->
                 setting(gesture.searchEntry()) {
@@ -145,8 +125,7 @@ private fun GestureLockGroup(
     onEvent: (SettingsEvent) -> Unit,
     onShowDisclosure: () -> Unit,
 ) {
-    Column {
-        GroupHeader(stringResource(R.string.settings_gesture_lock_service_title))
+    SettingsGroup(stringResource(R.string.settings_gesture_lock_service_title)) {
         SettingsCardGroup {
             setting(SearchableSetting.LockService) {
                 LockStatusRow(state, enabled) {
@@ -311,19 +290,6 @@ private fun LockActionRow(
             enabled = enabled,
         )
     }
-}
-
-@Composable
-private fun GroupHeader(title: String) {
-    Text(
-        text = title,
-        modifier = Modifier.semantics { heading() }.padding(
-            horizontal = Spacing.Large,
-            vertical = Spacing.Medium,
-        ),
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
 }
 
 @Preview(widthDp = 360, heightDp = 640)

@@ -13,7 +13,12 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.R
 
-/** A row that opens another settings page. The chevron belongs only to rows that actually navigate. */
+/**
+ * A row that opens another settings page. The chevron belongs only to rows that actually navigate.
+ *
+ * @param leadingContent a leading element of the caller's own, such as a settings group badge; it replaces [icon].
+ * @param trailingContent a trailing element of the caller's own, such as a check mark; it replaces the chevron.
+ */
 @Composable
 fun SettingsNavigationRow(
     title: String,
@@ -23,13 +28,15 @@ fun SettingsNavigationRow(
     icon: Painter? = null,
     enabled: Boolean = true,
     showChevron: Boolean = true,
+    leadingContent: (@Composable () -> Unit)? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     ListItem(
         onClick = onClick,
         modifier = modifier.semantics { role = Role.Button },
         enabled = enabled,
-        leadingContent = icon?.let { { Icon(painter = it, contentDescription = null) } },
-        trailingContent = if (showChevron) {
+        leadingContent = leadingContent ?: icon?.let { { Icon(painter = it, contentDescription = null) } },
+        trailingContent = trailingContent ?: if (showChevron) {
             { Icon(painter = painterResource(R.drawable.designsystem_ic_chevron_end), contentDescription = null) }
         } else {
             null

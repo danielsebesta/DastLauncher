@@ -42,8 +42,6 @@
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_title">Motivy</string>
   <string name="settings_themes_summary">Náhled a použití hotového vzhledu</string>
-  <string name="settings_themes_previous">Předchozí motiv</string>
-  <string name="settings_themes_next">Další motiv</string>
   <string name="settings_themes_apply">Použít</string>
   <string name="settings_themes_apply_theme">Použít %1$s</string>
   <string name="settings_themes_applied">Motiv použit: %1$s</string>

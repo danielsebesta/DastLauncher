@@ -10,8 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSliderRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
@@ -44,16 +42,18 @@ internal fun AppearanceSettingsPage(
     val appearance = state.appearance
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
-        SectionHeader(stringResource(R.string.appearance_group_theme), backdrop = Backdrop.Surface)
-        AppearanceThemeGroup(appearance, enabled, onEvent) { dialog = it }
-        SectionHeader(stringResource(R.string.appearance_group_text_icons), backdrop = Backdrop.Surface)
-        AppearanceTextIconsGroup(
-            appearance = appearance,
-            selectedIconPacks = state.selectedIconPacks,
-            installedIconPacks = state.installedIconPacks,
-            enabled = enabled,
-            onEvent = onEvent,
-        ) { dialog = it }
+        SettingsGroup(stringResource(R.string.appearance_group_theme)) {
+            AppearanceThemeGroup(appearance, enabled, onEvent) { dialog = it }
+        }
+        SettingsGroup(stringResource(R.string.appearance_group_text_icons)) {
+            AppearanceTextIconsGroup(
+                appearance = appearance,
+                selectedIconPacks = state.selectedIconPacks,
+                installedIconPacks = state.installedIconPacks,
+                enabled = enabled,
+                onEvent = onEvent,
+            ) { dialog = it }
+        }
     }
     AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
     state.fontImportError?.let { reason ->

@@ -62,7 +62,7 @@ internal class SettingsIndexTest {
         ),
         settingsScene(
             SettingsPreviewData.themes,
-            others = setOf("Previous theme", "Next theme", "Apply"),
+            others = setOf("Apply", "Calm", "Midnight", "Paper", "Sunset", "Forest", "Mono"),
             straysAreExact = false,
         ),
         settingsScene(

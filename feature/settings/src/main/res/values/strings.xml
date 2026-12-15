@@ -42,8 +42,6 @@
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_title">Themes</string>
   <string name="settings_themes_summary">Preview and apply a ready-made look</string>
-  <string name="settings_themes_previous">Previous theme</string>
-  <string name="settings_themes_next">Next theme</string>
   <string name="settings_themes_apply">Apply</string>
   <string name="settings_themes_apply_theme">Apply %1$s</string>
   <string name="settings_themes_applied">Theme applied: %1$s</string>

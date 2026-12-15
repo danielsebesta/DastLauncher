@@ -240,6 +240,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.ThemePresetSelected -> {
+            save { setAppearance(event.preset.appearance) }
+            true
+        }
+
         is SettingsEvent.ThemedIconsChanged -> {
             save { setThemedIcons(event.on) }
             true

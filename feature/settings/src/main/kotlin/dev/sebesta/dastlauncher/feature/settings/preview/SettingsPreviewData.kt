@@ -29,6 +29,8 @@ internal object SettingsPreviewData {
         isLoading = false,
     )
 
+    val themes = SettingsUiState(page = SettingsPage.Themes, isLoading = false)
+
     val iconPacks = SettingsUiState(
         page = SettingsPage.IconPacks,
         installedIconPacks = listOf(

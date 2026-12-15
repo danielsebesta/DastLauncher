@@ -110,6 +110,14 @@ private fun AppearanceThemeGroup(
                 enabled = enabled,
             )
         }
+        setting(SearchableSetting.ThemePresets) {
+            SettingsNavigationRow(
+                title = stringResource(R.string.settings_themes_title),
+                summary = stringResource(R.string.settings_themes_summary),
+                onClick = { onEvent(SettingsEvent.PageOpened(SettingsPage.Themes)) },
+                enabled = enabled,
+            )
+        }
     }
 }
 

@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
 import dev.sebesta.dastlauncher.feature.settings.ui.NotificationsSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
+import dev.sebesta.dastlauncher.feature.settings.ui.ThemePresetsPage
 
 /**
  * One settings section under the page header, with the calm predictive-back shrink applied to the whole column.
@@ -78,6 +79,8 @@ private fun SettingsSubPageBody(
         SettingsPage.Root -> Unit
 
         SettingsPage.Appearance -> AppearanceSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Themes -> ThemePresetsPage(state, onEvent, modifier)
 
         SettingsPage.IconPacks -> IconPackPickerPage(
             state = state,

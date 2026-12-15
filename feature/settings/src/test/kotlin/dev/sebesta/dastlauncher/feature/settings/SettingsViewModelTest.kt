@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
@@ -137,6 +138,18 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.SystemFontChanged(on = true))
             assertEquals(true, awaitItem().appearance.useSystemFont)
+        }
+    }
+
+    @Test
+    fun aThemePresetWritesTheWholeAppearance() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.ThemePresetSelected(ThemePreset.Sunset))
+
+            assertEquals(ThemePreset.Sunset.appearance, awaitItem().appearance)
         }
     }
 

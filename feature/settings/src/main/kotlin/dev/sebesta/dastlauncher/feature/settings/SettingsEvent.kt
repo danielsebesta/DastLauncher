@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -47,6 +48,9 @@ sealed interface SettingsEvent {
 
     /** The launcher's own text size, a step of the type scale (parity C7). */
     data class FontSizeSelected(val size: FontSize) : SettingsEvent
+
+    /** A ready-made theme from the Themes carousel; writes the whole appearance at once (parity C13). */
+    data class ThemePresetSelected(val preset: ThemePreset) : SettingsEvent
 
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 

@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.Root -> R.string.settings_title
     SettingsPage.Appearance -> R.string.settings_section_appearance
+    SettingsPage.Themes -> R.string.settings_themes_title
     SettingsPage.IconPacks -> R.string.settings_icon_packs_title
     SettingsPage.Home -> R.string.settings_section_home
     SettingsPage.Search -> R.string.settings_section_search
@@ -18,6 +19,6 @@ internal fun SettingsPage.title(): Int = when (this) {
 
 /** The titles that lead to a page from the root, outermost first: what a search result shows. */
 internal fun SettingsPage.path(): List<Int> = when (this) {
-    SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
+    SettingsPage.Themes, SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
     else -> listOf(title())
 }

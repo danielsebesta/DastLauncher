@@ -29,6 +29,22 @@ interface SettingsRepository {
 
     suspend fun setTheme(theme: ThemeMode)
 
+    /**
+     * Writes a whole [AppearanceSettings] at once, for a ready-made theme (parity C13). It is the same fields the
+     * single writers cover, in one call so a preset cannot half-apply.
+     */
+    suspend fun setAppearance(next: AppearanceSettings) {
+        setTheme(next.theme)
+        setAccent(next.accent)
+        setWallpaperDim(next.homeDimPercent)
+        setIconShape(next.iconShape)
+        setUseSystemFont(next.useSystemFont)
+        setFontSize(next.fontSize)
+        setThemedIcons(next.themedIcons)
+        setMaterialSymbolsDefault(next.materialSymbolsDefault)
+        setUnknownAppIconFallback(next.unknownAppIconFallback)
+    }
+
     suspend fun setAccent(accent: AccentSource)
 
     /**

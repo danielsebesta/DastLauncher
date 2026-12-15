@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,15 +45,25 @@ internal class SettingsIndexTest {
         /** What can be pressed on the page without being a setting of its own. */
         val others: Set<String>,
         val content: @Composable () -> Unit,
+        /** The pager only composes the cards near the current page, so the Themes scene allows a subset. */
+        val straysAreExact: Boolean = true,
     )
 
-    private fun settingsScene(state: SettingsUiState, others: Set<String> = emptySet()) =
-        Scene(state.page, others + "Back") { SettingsScreen(state = state, onEvent = {}) }
+    private fun settingsScene(
+        state: SettingsUiState,
+        others: Set<String> = emptySet(),
+        straysAreExact: Boolean = true,
+    ) = Scene(state.page, others + "Back", { SettingsScreen(state = state, onEvent = {}) }, straysAreExact)
 
     private val scenes = listOf(
         settingsScene(SettingsPreviewData.appearance),
         settingsScene(
             SettingsPreviewData.appearance.copy(appearance = AppearanceSettings(accent = AccentSource.Custom(0))),
+        ),
+        settingsScene(
+            SettingsPreviewData.themes,
+            others = setOf("Previous theme", "Next theme", "Apply"),
+            straysAreExact = false,
         ),
         settingsScene(
             SettingsPreviewData.iconPacks.copy(appearance = AppearanceSettings(materialSymbolsDefault = true)),
@@ -63,7 +74,11 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.notifications),
         settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
         settingsScene(SettingsPreviewData.about),
-        Scene(SettingsPage.Backup, emptySet()) { BackupScreen(state = BackupPreviewData.idle, onEvent = {}) },
+        Scene(
+            SettingsPage.Backup,
+            emptySet(),
+            content = { BackupScreen(state = BackupPreviewData.idle, onEvent = {}) },
+        ),
     )
 
     private val isAnchor = SemanticsMatcher("is a setting row") { node -> node.anchorName() != null }
@@ -104,7 +119,14 @@ internal class SettingsIndexTest {
             val strays = composeRule.onAllNodes(hasClickAction() and !hasAnyAncestor(isAnchor))
                 .fetchSemanticsNodes()
                 .map { node -> node.spokenName() }
-            assertEquals("rows missing from the index on ${next.page}", next.others, strays.toSet())
+            if (next.straysAreExact) {
+                assertEquals("rows missing from the index on ${next.page}", next.others, strays.toSet())
+            } else {
+                assertTrue(
+                    "rows missing from the index on ${next.page}: ${strays.toSet() - next.others}",
+                    strays.all { it in next.others },
+                )
+            }
         }
 
         assertEquals("entries no page shows", emptySet<SearchableSetting>(), SearchableSetting.entries.toSet() - found)

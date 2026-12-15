@@ -16,7 +16,7 @@ import javax.inject.Inject
 internal class AndroidUsageStatsReader @Inject constructor(
     @ApplicationContext context: Context,
     private val clock: () -> Long = System::currentTimeMillis,
-    private val zone: ZoneId = ZoneId.systemDefault(),
+    private val zone: () -> ZoneId = ZoneId::systemDefault,
 ) : UsageStatsReader {
     private val appOps = context.getSystemService(AppOpsManager::class.java)
     private val usageStats = context.getSystemService(UsageStatsManager::class.java)
@@ -28,10 +28,11 @@ internal class AndroidUsageStatsReader @Inject constructor(
 
     override fun foregroundMillisToday(packageName: String): Long? {
         if (!hasAccess()) return null
+        val stats = usageStats ?: return null
         val now = clock()
         return try {
-            usageStats
-                .queryUsageStats(UsageStatsManager.INTERVAL_DAILY, dayStartMillis(now, zone), now)
+            stats
+                .queryUsageStats(UsageStatsManager.INTERVAL_DAILY, dayStartMillis(now, zone()), now)
                 .orEmpty()
                 .filter { it.packageName == packageName }
                 .sumOf { it.totalTimeInForeground }

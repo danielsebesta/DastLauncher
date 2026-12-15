@@ -39,8 +39,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
  * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused
  *   (home design brief, section 11); the letter shown without an icon is treated the same way.
  * @param legacy whether the drawn icon is a single-layer picture, which sits on a plate in a chosen shape.
- * @param themed whether [icon] is a monochrome glyph: it is tinted in `onPrimaryContainer` on a
- *   `primaryContainer` plate (customisation spec rule 21), in every shape.
+ * @param themed whether [icon] is a monochrome glyph: it is tinted in `onSecondaryContainer` on a
+ *   `secondaryContainer` plate (customisation spec rule 21), in every shape: the calmest accent container, so a
+ *   column of themed icons reads as a quiet tint of the wallpaper rather than a row of filled buttons.
  * @param showLetter draws the first letter of [label] over [icon], for an app with no icon to give.
  * @param icon the already-resolved icon picture, or null while it is not (yet) there.
  */
@@ -83,8 +84,8 @@ private const val GLYPH_INSET_FRACTION = 0.14f
 /** A monochrome glyph on its plate: the plate fills [shape], the glyph is shrunk inside it and tinted to sit on it. */
 @Composable
 private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> Unit) {
-    val plateColour = MaterialTheme.colorScheme.primaryContainer
-    val glyphTint = MaterialTheme.colorScheme.onPrimaryContainer
+    val plateColour = MaterialTheme.colorScheme.secondaryContainer
+    val glyphTint = MaterialTheme.colorScheme.onSecondaryContainer
     Box(
         modifier = Modifier
             .fillMaxSize()

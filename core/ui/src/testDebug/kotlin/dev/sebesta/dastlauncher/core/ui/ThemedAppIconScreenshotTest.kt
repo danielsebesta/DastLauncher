@@ -37,7 +37,7 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 
 /**
  * The same adaptive preview icon with themed icons on and off: on, its monochrome oval is tinted in
- * `onPrimaryContainer` on a `primaryContainer` plate; off, the colour icon is drawn as it is.
+ * `onSecondaryContainer` on a `secondaryContainer` plate; off, the colour icon is drawn as it is.
  *
  * Record with `./gradlew :core:ui:recordRoborazziDebug`; any other test run compares against the golden in
  * `src/test/screenshots`.
@@ -61,8 +61,8 @@ internal class ThemedAppIconScreenshotTest {
                 wallpaper = WallpaperHint.NoColors,
                 reducedMotion = false,
             ) {
-                plateColour = MaterialTheme.colorScheme.primaryContainer
-                glyphColour = MaterialTheme.colorScheme.onPrimaryContainer
+                plateColour = MaterialTheme.colorScheme.secondaryContainer
+                glyphColour = MaterialTheme.colorScheme.onSecondaryContainer
                 Box(modifier = Modifier.fillMaxSize().testTag(SCENE_TAG)) {
                     Row(
                         modifier = Modifier.padding(Spacing.Large),

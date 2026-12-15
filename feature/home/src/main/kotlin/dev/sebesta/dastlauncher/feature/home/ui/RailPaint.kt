@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
@@ -51,7 +52,8 @@ private const val SHADOW_STEPS = 32
 internal fun rememberRailPaint(): RailPaint {
     val density = LocalDensity.current
     val color = DastTheme.onWallpaperColors.onWallpaper
-    val accent = MaterialTheme.colorScheme.primary
+    // The wallpaper's accent, not the theme's: a light theme's navy star vanished on a dark wallpaper.
+    val accent = DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary }
     val reducedEffects = DastTheme.reducedEffects
     return remember(density, color, accent, reducedEffects) {
         with(density) {

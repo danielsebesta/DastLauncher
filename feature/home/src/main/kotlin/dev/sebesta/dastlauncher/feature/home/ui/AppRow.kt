@@ -184,7 +184,7 @@ private fun RowIcon(app: AppEntry, states: AppRowStates) {
         id = app.id,
         label = app.label,
         modifier = if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier,
-        size = Sizes.AppIconLarge,
+        size = Sizes.HomeRowIcon,
         desaturated = states.suspended,
         badge = when {
             states.showsWorkBadge -> {

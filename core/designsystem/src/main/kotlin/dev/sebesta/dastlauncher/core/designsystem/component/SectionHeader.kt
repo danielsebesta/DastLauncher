@@ -54,7 +54,7 @@ fun SectionHeader(
                 val colors = DastTheme.onWallpaperColors
                 Text(
                     text = text,
-                    modifier = Modifier.padding(horizontal = Spacing.ExtraSmall),
+                    // No inset of its own: the letter starts on the rows' icon axis (polish audit, 2026-12-15).
                     // Full-strength semibold on the wallpaper (maintainer polish): the variant tone read too faint
                     // while scanning the list fast. Surface headers below already take the primary role.
                     style = colors.shadowed(

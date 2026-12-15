@@ -2,8 +2,10 @@ package dev.sebesta.dastlauncher.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DastTypographyTest {
@@ -43,6 +45,27 @@ class DastTypographyTest {
             assertEquals(FontWeight.Normal, typography.bodyMedium.fontWeight)
             assertEquals("tnum", typography.displayLarge.fontFeatureSettings)
             assertEquals("tnum", typography.headlineMedium.fontFeatureSettings)
+        }
+    }
+
+    @Test
+    fun theBundledFacesReadAtMaterialsIntendedSizeWhileThePlatformFontKeepsTheStockScale() {
+        val base = Typography()
+        val system = dastTypography(LauncherFont.System)
+        assertEquals(base.bodyLarge.fontSize, system.bodyLarge.fontSize)
+        assertEquals(base.bodyLarge.letterSpacing, system.bodyLarge.letterSpacing)
+
+        listOf(LauncherFont.Allo, LauncherFont.PlusJakartaSans).forEach { font ->
+            val bundled = dastTypography(font)
+
+            assertEquals(15.sp, bundled.bodyLarge.fontSize)
+            assertEquals(15.sp, bundled.titleMedium.fontSize)
+            assertEquals(20.sp, bundled.titleLarge.fontSize)
+            assertEquals(0.sp, bundled.bodyLarge.letterSpacing)
+            assertTrue(bundled.bodyLarge.lineHeight >= bundled.bodyLarge.fontSize)
+            // The clock's and the titles' roles are left as Material sets them.
+            assertEquals(base.displayMedium.fontSize, bundled.displayMedium.fontSize)
+            assertEquals(base.headlineSmall.fontSize, bundled.headlineSmall.fontSize)
         }
     }
 

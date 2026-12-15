@@ -212,7 +212,7 @@ private fun LazyListScope.suggestionItems(
                     text = stringResource(R.string.home_suggestions_heading),
                     modifier = Modifier
                         .graphicsLayer { this.alpha = alpha() }
-                        .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
+                        .padding(vertical = Spacing.ExtraSmall),
                     style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
                     color = DastTheme.onWallpaperColors.onWallpaperVariant,
                 )
@@ -258,6 +258,7 @@ private fun LazyListScope.sectionItems(
                     modifier = Modifier.graphicsLayer { this.alpha = alpha() },
                     contentDescription = description,
                     contentPadding = PaddingValues(),
+                    minHeight = HomeTokens.SectionHeaderHeight,
                 )
             }
         }

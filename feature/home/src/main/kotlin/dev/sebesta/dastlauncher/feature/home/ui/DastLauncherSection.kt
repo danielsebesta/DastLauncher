@@ -53,6 +53,7 @@ internal fun LazyListScope.dastLauncherSectionItems(
                 modifier = Modifier.graphicsLayer { this.alpha = alpha() },
                 contentDescription = label,
                 contentPadding = PaddingValues(),
+                minHeight = HomeTokens.SectionHeaderHeight,
             )
         }
     }

@@ -261,17 +261,19 @@ class HomeScreenTest {
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
         assertEquals(32f * 3f, header.top, 1f)
-        assertEquals(header.bottom + 32f * 3f, rowTop("Phone"), 2f)
+        assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
         // The glance header pads its lines by 8 dp itself, which brings its text to the rows' edge.
         assertEquals((24f - 8f) * 3f, header.left, 1f)
     }
 
     @Test
-    fun aTallHeaderKeepsThirtyTwoDpOfFreeSpaceAboveTheFavourites() {
+    fun aTallHeaderKeepsTheHeaderGapAboveTheFavourites() {
         show(ready(), header = { Text("Header", Modifier.testTag("header").height(300.dp)) })
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
-        assertEquals(header.bottom + 32f * 3f, rowTop("Phone"), 2f)
+        // 16 dp under the header, then the row's own 8 dp of air above its 40 dp icon: 24 dp of free space here, and
+        // 32 dp under the glance header, which pads its last line by 8 dp (design brief section 1).
+        assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
     }
 
     @Test

@@ -24,6 +24,9 @@ fun ProvideScrimContentColors(onScrim: Boolean, content: @Composable () -> Unit)
         scrim = Color.Transparent,
         topScrim = Color.Transparent,
         shadow = Shadow.None,
+        // On the scrim a control sits on a surface of the theme, so both choices are the theme's own.
+        lightWallpaperAccents = scheme.wallpaperAccents(),
+        darkWallpaperAccents = scheme.wallpaperAccents(),
     )
     CompositionLocalProvider(LocalOnWallpaperColors provides colors, content = content)
 }

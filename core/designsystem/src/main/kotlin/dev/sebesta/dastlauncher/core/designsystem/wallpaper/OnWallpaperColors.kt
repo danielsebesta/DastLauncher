@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 
 /**
@@ -20,6 +21,8 @@ import androidx.compose.ui.text.TextStyle
  *   to carry a row on its own now that rows draw no container at rest.
  * @property container the tone of the rounded plate a row shows only while it is in use: pressed, hovered, focused
  *   or dragged (see [wallpaperRowContainer]). At rest it is not drawn at all.
+ * @property lightWallpaperAccents the accent roles for a light wallpaper (dark text): the light scheme's.
+ * @property darkWallpaperAccents the accent roles for a dark wallpaper (light text): the dark scheme's.
  */
 @Immutable
 data class OnWallpaperColors(
@@ -29,16 +32,29 @@ data class OnWallpaperColors(
     val topScrim: Color,
     val shadow: Shadow = Shadow.None,
     val container: Color = Color.Transparent,
+    val lightWallpaperAccents: WallpaperAccents = WallpaperAccents.Unspecified,
+    val darkWallpaperAccents: WallpaperAccents = WallpaperAccents.Unspecified,
 ) {
+    /**
+     * The accent roles for a control on this wallpaper, from the scheme that matches it: dark under light text, light
+     * under dark text (see [WallpaperAccents]).
+     */
+    val accents: WallpaperAccents
+        get() = if (onWallpaper.luminance() > LIGHT_TEXT_LUMINANCE) darkWallpaperAccents else lightWallpaperAccents
+
     /** [style] with the on-wallpaper shadow, for text drawn straight on the wallpaper. */
     fun shadowed(style: TextStyle): TextStyle = style.copy(shadow = shadow)
 }
 
-private val ShadowOffset = Offset(0f, 2f)
+/**
+ * The halo is sized in dp, so a label is lifted off the wallpaper the same on every screen density: a pixel-sized blur
+ * all but vanished on a dense phone (polish audit, 2026-12-15).
+ */
+private const val SHADOW_OFFSET_DP = 1f
+private const val SHADOW_BLUR_DP = 4f
+private const val SHADOW_ALPHA = 0.48f
 
-/** Wide enough that a thumbnail or a tight letter stays readable over a photograph. */
-private const val SHADOW_BLUR = 8f
-private const val SHADOW_ALPHA = 0.45f
+private const val LIGHT_TEXT_LUMINANCE = 0.5f
 
 /**
  * The plate under a row that is being used. It is the scrim tone at a fixed share rather than the adaptive scrim
@@ -46,6 +62,11 @@ private const val SHADOW_ALPHA = 0.45f
  */
 private const val CONTAINER_ALPHA = 0.24f
 
-internal fun onWallpaperShadow(opposite: Color) = Shadow(opposite.copy(alpha = SHADOW_ALPHA), ShadowOffset, SHADOW_BLUR)
+/** The halo in [opposite]'s tone, at [density] pixels per dp. */
+internal fun onWallpaperShadow(opposite: Color, density: Float) = Shadow(
+    color = opposite.copy(alpha = SHADOW_ALPHA),
+    offset = Offset(0f, SHADOW_OFFSET_DP * density),
+    blurRadius = SHADOW_BLUR_DP * density,
+)
 
 internal fun onWallpaperContainer(opposite: Color) = opposite.copy(alpha = CONTAINER_ALPHA)

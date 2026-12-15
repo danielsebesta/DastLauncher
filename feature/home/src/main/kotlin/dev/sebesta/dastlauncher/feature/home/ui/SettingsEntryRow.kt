@@ -48,7 +48,7 @@ internal fun SettingsEntryRow(
         icon = {
             AppIconContainer(
                 shape = AppIconShape.Circle,
-                size = Sizes.AppIconLarge,
+                size = Sizes.HomeRowIcon,
                 plate = true,
             ) {
                 Canvas(Modifier.fillMaxSize()) {
@@ -93,6 +93,7 @@ internal fun LazyListScope.settingsSection(
                 modifier = Modifier.graphicsLayer { this.alpha = alpha() },
                 contentDescription = label,
                 contentPadding = PaddingValues(),
+                minHeight = HomeTokens.SectionHeaderHeight,
             )
         }
     }

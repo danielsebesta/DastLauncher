@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -86,23 +87,21 @@ private fun FolderCount(count: String) {
     )
 }
 
-/** The first four apps' icons in two rows of two, filling the icon's place. */
+/** The first four apps' icons in two rows of two, the grid centred in the icon's place and filled from the start. */
 @Composable
 private fun FolderIcons(members: List<AppEntry>) {
-    Column(
-        Modifier.size(Sizes.AppIconLarge),
-        verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.Start,
-    ) {
-        members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW).forEach { rowMembers ->
-            Row(horizontalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
-                rowMembers.forEach { member ->
-                    AppIcon(
-                        id = member.id,
-                        label = member.label,
-                        shape = AppIconShape.System,
-                        size = HomeTokens.FolderIconSize,
-                    )
+    Box(Modifier.size(Sizes.HomeRowIcon), contentAlignment = Alignment.Center) {
+        Column(verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
+            members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW).forEach { rowMembers ->
+                Row(horizontalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
+                    rowMembers.forEach { member ->
+                        AppIcon(
+                            id = member.id,
+                            label = member.label,
+                            shape = AppIconShape.System,
+                            size = HomeTokens.FolderIconSize,
+                        )
+                    }
                 }
             }
         }

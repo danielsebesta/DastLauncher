@@ -32,15 +32,16 @@ private val DarkPair = TextPair(DarkText, DarkTextVariant, scrimBase = Color.Whi
  * returned. A wallpaper that reports no colours gets light text on a fixed scrim.
  *
  * @param dim the black overlay the user puts over the wallpaper, from 0 (none) to 1 (black).
+ * @param density pixels per dp, for the text halo.
  */
-internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpaperColors {
+internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float, density: Float = 1f): OnWallpaperColors {
     if (hint.colors.isEmpty()) {
         return OnWallpaperColors(
             onWallpaper = LightPair.text,
             onWallpaperVariant = LightPair.variant,
             scrim = LightPair.scrimBase.copy(alpha = FIXED_SCRIM_ALPHA),
             topScrim = LightPair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
-            shadow = onWallpaperShadow(LightPair.scrimBase),
+            shadow = onWallpaperShadow(LightPair.scrimBase, density),
             container = onWallpaperContainer(LightPair.scrimBase),
         )
     }
@@ -52,7 +53,7 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float): OnWallpa
         onWallpaperVariant = pair.variant,
         scrim = pair.scrimBase.copy(alpha = pair.scrimAlphaFor(backgrounds)),
         topScrim = pair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
-        shadow = onWallpaperShadow(pair.scrimBase),
+        shadow = onWallpaperShadow(pair.scrimBase, density),
         container = onWallpaperContainer(pair.scrimBase),
     )
 }

@@ -36,6 +36,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockAutoSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
+import dev.sebesta.dastlauncher.feature.glance.clock.quietMarker
 
 /**
  * The glance header: the clock, the date and at most one contextual item, drawn straight on the wallpaper
@@ -147,7 +148,7 @@ private fun Clock(
     val label = tapActionLabel(action)
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Text(
-        text = clock,
+        text = quietMarker(clock),
         modifier = modifier
             .combinedClickable(
                 onClickLabel = label,

@@ -11,8 +11,9 @@ import dev.sebesta.dastlauncher.core.designsystem.R
 import java.io.File
 
 /**
- * The Material 3 type scale in one of the two bundled variable fonts (see the Allo and Plus Jakarta Sans entries in
- * the root `NOTICE`, and `core/designsystem/licenses/`). One variable file per font serves every role; the
+ * The Material 3 type scale, retuned for the bundled faces by [forBundledFont], in one of the two bundled variable
+ * fonts (see the Allo and Plus Jakarta Sans entries in the root `NOTICE`, and `core/designsystem/licenses/`). One
+ * variable file per font serves every role; the
  * `FontVariation` axes pin each role. Allo's axes: `wght` 100-900, `opsz` 9-32, `ROND` 0-100 (roundness; 90 is the
  * roundest setting used). Plus Jakarta Sans has one axis, `wght` 200-800.
  *
@@ -38,10 +39,10 @@ internal fun dastTypography(
     fontSize: FontSize = FontSize.Default,
     customFontFile: File? = null,
 ): Typography {
-    val base = Typography().scaled(fontSize.scale)
     if (font == LauncherFont.System && customFontFile == null) {
-        return base
+        return Typography().scaled(fontSize.scale)
     }
+    val base = Typography().forBundledFont().scaled(fontSize.scale)
     val roles = when (font) {
         LauncherFont.PlusJakartaSans -> PlusJakartaFamilies
 

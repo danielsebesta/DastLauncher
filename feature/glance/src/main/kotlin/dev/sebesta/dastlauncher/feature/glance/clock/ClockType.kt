@@ -50,9 +50,12 @@ internal fun clockAutoSize(style: TextStyle): TextAutoSize {
 @ReadOnlyComposable
 private fun sizeReference(size: ClockSize, step: ClockStep): TextStyle = with(MaterialTheme.typography) {
     when (size) {
+        // The display steps sit one role below the scale's largest: a two-line clock at the large display size was a
+        // 126 dp block, and the spelled-out words filled half the width (polish audit, 2026-12-15). Compact keeps its
+        // own step, clearly below the 36 sp Default and still a clock rather than a caption.
         ClockSize.Header -> when (step) {
-            ClockStep.Large -> displayLargeEmphasized
-            ClockStep.Medium -> displayMediumEmphasized
+            ClockStep.Large -> displayMediumEmphasized
+            ClockStep.Medium -> displaySmallEmphasized
             ClockStep.Small -> headlineLargeEmphasized
             ClockStep.Compact -> headlineMediumEmphasized
         }

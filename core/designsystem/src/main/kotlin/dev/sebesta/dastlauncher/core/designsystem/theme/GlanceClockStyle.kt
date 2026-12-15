@@ -13,13 +13,14 @@ import androidx.compose.ui.unit.em
 
 /**
  * The glance clock's type: Material 3's emphasised display style, which nothing else in the app uses
- * (`docs/design/type-shape-motion.md`).
+ * (`docs/design/type-shape-motion.md`). The small display step: the clock is the one editorial moment on home, but a
+ * calm one, and it shares the screen with the favourites rather than towering over them (polish audit, 2026-12-15).
  *
- * Pair it with [glanceClockAutoSize] and `maxLines = 1`, so the clock is the one editorial moment on home.
+ * Pair it with [glanceClockAutoSize] and `maxLines = 1`.
  */
 @Composable
 @ReadOnlyComposable
-fun glanceClockTextStyle(): TextStyle = MaterialTheme.typography.displayMediumEmphasized
+fun glanceClockTextStyle(): TextStyle = MaterialTheme.typography.displaySmallEmphasized
 
 /**
  * Large, heavy bundled type with tabular digits for the two-line glance clock. The line height is relative to the font
@@ -37,14 +38,6 @@ fun glanceBoldClockTextStyle(): TextStyle = MaterialTheme.typography.displayLarg
         alignment = LineHeightStyle.Alignment.Center,
         trim = LineHeightStyle.Trim.Both,
     ),
-)
-
-/** Auto-size for the two-line clock: it may grow to the large display step, since each line holds only two digits. */
-@Composable
-@ReadOnlyComposable
-fun glanceBoldClockAutoSize(): TextAutoSize = TextAutoSize.StepBased(
-    minFontSize = MaterialTheme.typography.headlineSmallEmphasized.fontSize,
-    maxFontSize = MaterialTheme.typography.displayLargeEmphasized.fontSize,
 )
 
 // Tight enough to read as one block, loose enough that the lines of Black digits do not touch.
@@ -65,5 +58,5 @@ const val GLANCE_CLOCK_MUTED_ALPHA: Float = 0.7f
 @ReadOnlyComposable
 fun glanceClockAutoSize(): TextAutoSize = TextAutoSize.StepBased(
     minFontSize = MaterialTheme.typography.headlineSmallEmphasized.fontSize,
-    maxFontSize = MaterialTheme.typography.displayMediumEmphasized.fontSize,
+    maxFontSize = MaterialTheme.typography.displaySmallEmphasized.fontSize,
 )

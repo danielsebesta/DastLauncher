@@ -9,8 +9,11 @@ object Sizes {
     val AppIcon = 40.dp
     val AppIconSmall = 32.dp
 
-    /** The icon on a home row, larger than the design system's generic row icon. */
+    /** A large app icon, such as the one the pin-request screen shows. */
     val AppIconLarge = 48.dp
+
+    /** The icon on a home row: one shared size for favourites, the list, folders and the settings entry (brief §1). */
+    val HomeRowIcon = 40.dp
     val AppRowMinHeight = 56.dp
 
     /** A group heading in settings: tall enough for one line of label text with a little air, no more. */
@@ -19,8 +22,8 @@ object Sizes {
     /** Minimum height of each tile in a connected button group (vertical icon + label stack). */
     val ConnectedButtonMinHeight = 64.dp
 
-    /** The home row pitch: 64 dp from one row's top to the next, taller only when the label wraps. */
-    val HomeRowMinHeight = 64.dp
+    /** The home row pitch: 56 dp from one row's top to the next, taller only when the label wraps (brief §1). */
+    val HomeRowMinHeight = 56.dp
 
     /**
      * How far the plate a home row wears while in use reaches past the icon and the label on each side, so the

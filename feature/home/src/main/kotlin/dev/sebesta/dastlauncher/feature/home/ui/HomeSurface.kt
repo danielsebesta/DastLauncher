@@ -324,7 +324,7 @@ private fun leadingCard(
                 )
             }
             setupCards?.let { cards ->
-                Box(Modifier.padding(vertical = Spacing.Small)) { cards() }
+                Box(Modifier.verticalPaddingWhenShown(Spacing.Small)) { cards() }
             }
         }
     }

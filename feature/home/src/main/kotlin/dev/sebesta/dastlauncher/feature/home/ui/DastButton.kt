@@ -21,7 +21,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
@@ -36,6 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
@@ -79,7 +82,7 @@ internal fun DastButton(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
                 .clip(roundedCornerShape(corner))
-                .background(MaterialTheme.colorScheme.primaryContainer)
+                .background(dastButtonContainer())
                 .combinedClickable(
                     interactionSource = interactions,
                     indication = ripple(),
@@ -116,6 +119,14 @@ internal fun DastButton(
     }
 }
 
+/**
+ * The button sits on the wallpaper, so it takes the container of the scheme that matches the wallpaper: a deep tone
+ * over a dark wallpaper, where the theme's pale one outweighed the rail (polish audit, 2026-12-15).
+ */
+@Composable
+private fun dastButtonContainer(): Color =
+    DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
+
 /** What the button draws: the app's own icon for an app action, else the action's glyph. */
 @Composable
 private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifier) {
@@ -126,7 +137,9 @@ private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifie
         Icon(
             imageVector = state.tap.icon(state.torchOn),
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            tint = DastTheme.onWallpaperColors.accents.onContainer.takeOrElse {
+                MaterialTheme.colorScheme.onPrimaryContainer
+            },
             modifier = modifier.size(Sizes.RowIcon),
         )
     }

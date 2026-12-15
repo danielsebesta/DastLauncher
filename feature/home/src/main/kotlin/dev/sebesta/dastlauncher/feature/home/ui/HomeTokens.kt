@@ -7,14 +7,12 @@ import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 /** The sizes of home and rail that are home's own, in one place (home and rail spec 2.1 to 2.3). */
 internal object HomeTokens {
     val RowVerticalPadding = 4.dp
-    val RowLabelSize = 20.sp
-    val RowLabelLineHeight = 28.sp
 
     /** From the left edge to the icon, for both thumb sides (spec rule 6). */
     val RowStartMargin = 24.dp
 
-    /** A folder row's icon place holds its first four apps' icons, two by two. */
-    val FolderIconSize = 20.dp
+    /** A folder row's icon place holds its first four apps' icons, two by two: 16 + 4 + 16 dp inside the 40 dp slot. */
+    val FolderIconSize = 16.dp
     val FolderIconGap = 4.dp
 
     /** Between the icon and the label. */
@@ -29,6 +27,12 @@ internal object HomeTokens {
 
     /** Between the last favourite and the app list (spec rule 4). */
     val ListGap = 24.dp
+
+    /**
+     * A letter heading in the list. Not a touch target, so it needs no 48 dp; at 40 dp the letter sits with the apps it
+     * heads rather than floating between two groups (polish audit, 2026-12-15).
+     */
+    val SectionHeaderHeight = 40.dp
 
     /** Rows that scroll under the column's top line fade out over this height (spec rule 7). */
     val TopFade = 16.dp
@@ -78,8 +82,12 @@ internal object HomeTokens {
     /** The header starts this far under the status bar (design brief section 1). */
     val HeaderTopMargin = 32.dp
 
-    /** Free space between the header and the column's first item: 28 to 40 dp (design brief section 1). */
-    val HeaderGap = 32.dp
+    /**
+     * Space between the header's measured bottom and the column's first item. The free space the eye sees is this plus
+     * the date's and the header's own 4 dp paddings and a row's 8 dp of air above its icon: 32 dp, inside the brief's
+     * 28 to 40 dp (design brief section 1). At 32 dp here the visible gap was 52 dp (polish audit, 2026-12-15).
+     */
+    val HeaderGap = 16.dp
 
     /**
      * A window shorter than this, such as a phone in landscape, is compact: Material's compact height class. The
@@ -87,7 +95,7 @@ internal object HomeTokens {
      */
     val CompactHeight = 480.dp
     val HeaderTopMarginCompact = 8.dp
-    val HeaderGapCompact = 16.dp
+    val HeaderGapCompact = 8.dp
 
     /** Moved clock and favourites: the header stays this far under the status bar at least. */
     val BlockMinTopGap = 4.dp

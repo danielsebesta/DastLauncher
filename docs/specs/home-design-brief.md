@@ -42,7 +42,9 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 ### Vertical layout of home
 
 - Header (glance): starts at status-bar inset + 32 dp, on the 24 dp axis. Clock → date gap at most 4 dp, date →
-  context line (battery, alarm, calendar) at most 8 dp. 28–40 dp of free space under the header.
+  context line (battery, alarm, calendar) at most 8 dp. 28–40 dp of free space under the header, measured as the eye
+  sees it: from the last header line's text to the first icon, paddings included (32 dp since the polish audit,
+  2026-12-15; the token is `HomeTokens.HeaderGap`, 16 dp, because the header and the row bring 16 dp of their own).
 - Favourites sit directly under the header, however short it is; "Move clock & favourites" moves both down into
   thumb reach.
 - Nothing else on home at rest: header, optional media card / widget, favourites, the action button. No section letters,

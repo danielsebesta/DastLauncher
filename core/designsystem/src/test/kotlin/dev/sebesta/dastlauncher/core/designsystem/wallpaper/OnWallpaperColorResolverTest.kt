@@ -76,6 +76,17 @@ class OnWallpaperColorResolverTest {
     }
 
     @Test
+    fun `the halo is sized in dp so it lifts text the same on every density`() {
+        val hint = WallpaperHint(listOf(black), supportsDarkText = false)
+        val mdpi = resolveOnWallpaperColors(hint, dim = 0f, density = 1f)
+        val dense = resolveOnWallpaperColors(hint, dim = 0f, density = 2.625f)
+
+        assertEquals(mdpi.shadow.blurRadius * 2.625f, dense.shadow.blurRadius, 0.001f)
+        assertEquals(mdpi.shadow.offset.y * 2.625f, dense.shadow.offset.y, 0.001f)
+        assertTrue(mdpi.shadow.blurRadius >= 2f)
+    }
+
+    @Test
     fun `the pressed container is the opposite tone of the text at a fixed share`() {
         val onDark = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
         val onLight = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)

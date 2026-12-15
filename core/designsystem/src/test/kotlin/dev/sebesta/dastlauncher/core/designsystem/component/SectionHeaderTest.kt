@@ -23,7 +23,7 @@ class SectionHeaderTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun aHeadingWithNoInsetStartsAtTheScrimInset() {
+    fun aHeadingWithNoInsetStartsAtTheEdge() {
         composeRule.setContent {
             DastLauncherTheme {
                 SectionHeader(
@@ -37,9 +37,9 @@ class SectionHeaderTest {
         composeRule.onNodeWithContentDescription("Numbers and symbols").assertExists()
         composeRule.onNodeWithContentDescription("Numbers and symbols", useUnmergedTree = false)
             .assertIsHeading()
-        // Only the wallpaper text's own 4 dp scrim inset remains: 8 px at xhdpi.
+        // The wallpaper text has no inset of its own, so the letter sits on the rows' icon axis.
         val left = composeRule.onNodeWithText("#", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.left
-        assertEquals(8f, left, 2f)
+        assertEquals(0f, left, 2f)
     }
 
     @Test
@@ -50,8 +50,8 @@ class SectionHeaderTest {
             }
         }
 
-        // Default 16 dp inset plus the 4 dp scrim inset: 40 px at xhdpi.
+        // The default 16 dp inset, where a design-system row starts its icon: 32 px at xhdpi.
         val left = composeRule.onNodeWithText("C", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.left
-        assertEquals(40f, left, 2f)
+        assertEquals(32f, left, 2f)
     }
 }

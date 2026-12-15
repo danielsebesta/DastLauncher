@@ -59,6 +59,10 @@
   <string name="home_private_title">Private space</string>
   <string name="home_private_lock">Lock</string>
   <string name="home_private_unlock">Unlock</string>
+  <string name="home_private_install">Install apps</string>
+  <string name="home_private_settings">Settings</string>
+  <string name="home_private_expand">Show private apps</string>
+  <string name="home_private_collapse">Hide private apps</string>
   <string name="home_paused_title">Work apps are paused</string>
   <string name="home_paused_message">Turn on work apps to open %1$s.</string>
   <string name="home_paused_turn_on">Turn on</string>

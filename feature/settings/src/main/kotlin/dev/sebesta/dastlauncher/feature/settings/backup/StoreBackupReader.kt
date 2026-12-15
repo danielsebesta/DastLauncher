@@ -69,7 +69,6 @@ internal class StoreBackupReader @Inject constructor(
         launchSingleMatch = searchPreferences.autoLaunch.first(),
         clockTapAction = glancePreferences.clockTapAction,
         dateTapAction = glancePreferences.dateTapAction,
-        clockStyle = glancePreferences.clockStyle,
     )
 
     suspend fun webSearch(): WebSearchChoice {

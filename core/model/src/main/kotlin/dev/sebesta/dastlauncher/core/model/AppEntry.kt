@@ -44,8 +44,12 @@ data class AppEntry(
      * Never the label, the package or the section: a Private Space entry's name may not reach a log line, an exception
      * message or a test-failure message (app index spec rule 65, AGENTS.md hard rule 3). Only the flags are printed.
      */
-    override fun toString(): String =
+    override fun toString(): String = if (profileKind == ProfileKind.Private) {
+        // Rule 65: a private entry prints a type name and a count, never its label, package or section.
+        "AppEntry(profileKind=$profileKind, count=1)"
+    } else {
         "AppEntry(profileKind=$profileKind, isSuspended=$isSuspended, isArchived=$isArchived, " +
             "isProfilePaused=$isProfilePaused, isNew=$isNew, isSystemApp=$isSystemApp, " +
             "isUpdatedSystemApp=$isUpdatedSystemApp, isSelf=$isSelf)"
+    }
 }

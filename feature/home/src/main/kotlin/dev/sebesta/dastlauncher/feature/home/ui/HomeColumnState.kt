@@ -183,7 +183,7 @@ internal class HomeColumnState(
      * Moves the column to [item] in the next frame. The list may have opened in this same touch, so its rows only
      * join the column at the next measure; until then the move waits, and a newer move replaces a waiting one.
      */
-    private fun showItem(item: Int) {
+    fun showItem(item: Int) {
         val ticket = ++showTicket
         if (item < listState.layoutInfo.totalItemsCount) {
             listState.requestScrollToItem(item)
@@ -257,6 +257,24 @@ internal fun entryItemIndexes(
     next += trailingItemsBeforeSettings
     val settingsIndex = next
     return listOf(0) + sectionIndexes + settingsIndex
+}
+
+/**
+ * The lazy-column index of the private-space header: after the letter sections, the "DastLauncher" section and
+ * the work row. The apps under the header follow it, so collapsing them does not move this index.
+ */
+internal fun privateSpaceHeaderIndex(
+    leadingItems: Int,
+    favouriteCount: Int,
+    sections: List<AppSection>,
+    suggestionCount: Int = 0,
+    dastLauncherItems: Int = 0,
+    hasWorkRow: Boolean = false,
+): Int {
+    val suggestionsHeading = if (suggestionCount > 0) 1 else 0
+    val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionsHeading + suggestionCount + 1
+    val sectionItems = sections.sumOf { 1 + it.entries.size }
+    return firstSection + sectionItems + dastLauncherItems + if (hasWorkRow) 1 else 0
 }
 
 /** With no favourites the column starts with one line of text instead. */

@@ -61,6 +61,10 @@
   <string name="home_private_title">Soukromý prostor</string>
   <string name="home_private_lock">Zamknout</string>
   <string name="home_private_unlock">Odemknout</string>
+  <string name="home_private_install">Nainstalovat aplikace</string>
+  <string name="home_private_settings">Nastavení</string>
+  <string name="home_private_expand">Zobrazit soukromé aplikace</string>
+  <string name="home_private_collapse">Skrýt soukromé aplikace</string>
   <string name="home_paused_title">Pracovní aplikace jsou pozastavené</string>
   <string name="home_paused_message">Zapněte pracovní aplikace, aby se %1$s otevřela.</string>
   <string name="home_paused_turn_on">Zapnout</string>

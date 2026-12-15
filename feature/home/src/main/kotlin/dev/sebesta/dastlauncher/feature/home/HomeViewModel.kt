@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.content.Context
 import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -18,6 +19,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
+import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
@@ -109,6 +111,7 @@ class HomeViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
     private val iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
     private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
+    private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -232,6 +235,20 @@ class HomeViewModel @Inject internal constructor(
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
     )
 
+    init {
+        // A lock drops the open sheet's shortcuts at once (rule 64). An unlock opens the section expanded (rule 52).
+        viewModelScope.launch {
+            var unlocked = false
+            appIndex.index.collect { index ->
+                val nowUnlocked = index.privateSpace?.isLocked == false
+                if (nowUnlocked && !unlocked) local.update { it.copy(privateExpanded = true) }
+                unlocked = nowUnlocked
+                val open = local.value.sheet.entry ?: return@collect
+                if (index.status == AppIndexStatus.Ready && index.entryOf(open) == null) sheet.close()
+            }
+        }
+    }
+
     private val folders: FolderCoordinator = FolderCoordinator(
         appIndex = appIndex,
         writes = FolderController(
@@ -319,7 +336,8 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.WorkAppsPausedChanged -> setWorkPaused(event.paused)
 
-            is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
+            is HomeEvent.PrivateSpaceLockChanged, is HomeEvent.PrivateSpaceExpandedChanged ->
+                onPrivateSpaceEvent(event)
 
             HomeEvent.RetryRequested -> appIndex.refresh()
 
@@ -698,7 +716,6 @@ class HomeViewModel @Inject internal constructor(
         val local = notice.local
         val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
-        val privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true }
         // One read feeds both the card (its own cap) and the wider "DastLauncher" section rows.
         val recentApps = recentlyInstalledHolder.visibleApps(
             entries = index.entries,
@@ -721,7 +738,8 @@ class HomeViewModel @Inject internal constructor(
                 enabled = preferences.showSuggestions,
             ),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
-            privateSpace = privateSpace,
+            privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true },
+            privateSection = PrivateSectionState(local.privateExpanded, privateSpaceActions.offersSettings),
             preferences = preferences,
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
@@ -761,9 +779,31 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch { appIndex.setProfilePaused(profile.serial, paused) }
     }
 
+    private fun onPrivateSpaceEvent(event: HomeEvent) {
+        when (event) {
+            is HomeEvent.PrivateSpaceLockChanged -> setPrivateSpaceLocked(event.locked)
+            is HomeEvent.PrivateSpaceExpandedChanged -> local.update { it.copy(privateExpanded = event.expanded) }
+            else -> Unit
+        }
+    }
+
     private fun setPrivateSpaceLocked(locked: Boolean) {
         val space = appIndex.index.value.privateSpace ?: return
+        if (!locked) local.update { it.copy(privateExpanded = true) }
         viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
+    }
+
+    /** "Install apps" on the unlocked header. [host] is the activity showing home: an IntentSender starts from one. */
+    fun installPrivateApps(host: Context) {
+        val space = appIndex.index.value.privateSpace?.takeUnless { it.isLocked } ?: return
+        privateSpaceActions.installApps(host, space.serial)
+    }
+
+    /** "Settings" on the unlocked header, Android 16+. */
+    fun openPrivateSpaceSettings(host: Context) {
+        if (!privateSpaceActions.offersSettings) return
+        if (appIndex.index.value.privateSpace?.isLocked != false) return
+        privateSpaceActions.openSettings(host)
     }
 
     /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
@@ -896,6 +936,8 @@ class HomeViewModel @Inject internal constructor(
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
         /** Suggestions dismissed by the user, as stored; kept across a stop like the history above. */
         val dismissedSuggestions: Set<AppKey> = emptySet(),
+        /** The private section's apps. Memory only; a stop or an unlock opens it again. */
+        val privateExpanded: Boolean = true,
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean

@@ -88,7 +88,6 @@ private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlaceme
     val stackOrder = obj.int("stackOrder")
     val height = obj.int("heightDp")
     val label = if ("savedLabel" in obj.fields) obj.string("savedLabel") else null
-    val fillsScreen = obj.fillsScreenFlag()
     val complete = providerPackage != null && providerClass != null && surface != null && stackOrder != null &&
         height != null && label != null && host !is OptionalText.Bad && stack !is OptionalText.Bad
     return if (complete) {
@@ -105,9 +104,7 @@ private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlaceme
                 savedLabel = label,
                 fullWidth = obj.bool("fullWidth") ?: false,
                 sortOrder = obj.int("sortOrder")?.coerceAtLeast(0) ?: 0,
-                fillsScreen = fillsScreen,
-                // The flags are mutually exclusive; a file setting both keeps the stronger one.
-                replacesClock = obj.replacesClockFlag() && !fillsScreen,
+                fillsScreen = obj.bool("fillsScreen") ?: false,
             ),
         )
     } else {

@@ -52,11 +52,5 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     TextDef(SettingKey.DATE_TAP_PACKAGE, ""),
     TextDef(SettingKey.DATE_TAP_ACTIVITY, ""),
     FlagDef(SettingKey.GLANCE_SEARCH_BUTTON, true),
-    // The glance clock's typographic style (parity C6); a file without it reads as the default face.
-    ChoiceDef(
-        SettingKey.GLANCE_CLOCK_STYLE,
-        SettingKey.CLOCK_STYLE_DEFAULT,
-        setOf(SettingKey.CLOCK_STYLE_DEFAULT, SettingKey.CLOCK_STYLE_BOLD_TWO_LINE),
-    ),
     FlagDef(SettingKey.ONBOARDING_FINISHED, false),
 )

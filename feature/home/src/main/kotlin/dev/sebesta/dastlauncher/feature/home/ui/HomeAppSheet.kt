@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -91,10 +94,16 @@ internal fun HomeAppSheet(
                 id = app.id,
                 label = app.label,
                 size = AppSheetTokens.HeaderIcon,
-                badge = if (app.profileKind == ProfileKind.Work) {
-                    { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
-                } else {
-                    null
+                badge = when (app.profileKind) {
+                    ProfileKind.Work, ProfileKind.Clone -> {
+                        { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
+                    }
+
+                    ProfileKind.Private -> {
+                        { ProfileBadge(painter = rememberVectorPainter(Icons.Outlined.Lock)) }
+                    }
+
+                    ProfileKind.Personal -> null
                 },
             )
         },

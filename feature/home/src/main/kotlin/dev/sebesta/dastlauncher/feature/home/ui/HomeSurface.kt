@@ -142,12 +142,22 @@ internal fun HomeSurface(
 
 @Composable
 private fun rememberProfileRows(state: HomeUiState.Ready, onEvent: (HomeEvent) -> Unit): ProfileRows =
-    remember(state.workApps, state.privateSpace, onEvent) {
+    remember(
+        state.workApps,
+        state.privateSpace,
+        state.privateSection,
+        onEvent,
+    ) {
         ProfileRows(
             workApps = state.workApps,
             privateSpace = state.privateSpace,
+            privateExpanded = state.privateSection.expanded,
+            privateOffersSettings = state.privateSection.offersSettings,
             onWorkPausedChange = { onEvent(HomeEvent.WorkAppsPausedChanged(it)) },
             onPrivateLockChange = { onEvent(HomeEvent.PrivateSpaceLockChanged(it)) },
+            onPrivateExpandedChange = { onEvent(HomeEvent.PrivateSpaceExpandedChanged(it)) },
+            onPrivateInstallApps = { onEvent(HomeEvent.PrivateSpaceInstallApps) },
+            onPrivateSettings = { onEvent(HomeEvent.PrivateSpaceSettings) },
         )
     }
 

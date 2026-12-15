@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.core.model
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -21,7 +22,17 @@ class PrivateSpaceTextTest {
         val text = secret.toString()
 
         assertFalse(text.contains(SENTINEL))
+        assertFalse(text.contains("com.$SENTINEL"))
         assertTrue(text.contains(ProfileKind.Private.name))
+        assertTrue(text.contains("count=1"))
+    }
+
+    @Test
+    fun `the private badge prints a type name and a count`() {
+        val text = PrivateEntryBadge.toString()
+
+        assertEquals("PrivateEntryBadge(count=1)", text)
+        assertFalse(text.contains(SENTINEL))
     }
 
     @Test

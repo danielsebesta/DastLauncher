@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicBoolean
@@ -48,6 +49,7 @@ internal class PlatformAppIndexRepository(
     private val scope: CoroutineScope,
     private val io: CoroutineDispatcher,
     private val launchHistory: LaunchHistory,
+    private val hideWhenLocked: Flow<Boolean> = flowOf(false),
 ) : AppIndexRepository {
     @Inject
     constructor(
@@ -60,7 +62,19 @@ internal class PlatformAppIndexRepository(
         @AppsScope scope: CoroutineScope,
         @IoDispatcher io: CoroutineDispatcher,
         launchHistory: LaunchHistory,
-    ) : this(platform, homeRole.isHomeApp, launchMarks, clock, iconLoader, customisation, scope, io, launchHistory)
+        hidePreference: PrivateSpaceHidePreference,
+    ) : this(
+        platform,
+        homeRole.isHomeApp,
+        launchMarks,
+        clock,
+        iconLoader,
+        customisation,
+        scope,
+        io,
+        launchHistory,
+        hidePreference.hideWhenLocked,
+    )
 
     private sealed interface Command {
         data object Snapshot : Command
@@ -93,6 +107,10 @@ internal class PlatformAppIndexRepository(
     private var isHomeApp = false
     private var isLoaded = false
     private var privateUnlockedSerial: Long? = null
+
+    /** Android 15's own hide-when-locked setting. Ignored when the system reports its own flag. */
+    @Volatile
+    private var hidePrivateWhenLocked: Boolean = false
     private var coldStartTimedOut = false
     private var collation: LabelCollation? = null
     private var failedSnapshots = 0
@@ -112,6 +130,12 @@ internal class PlatformAppIndexRepository(
         scope.launch { homeApp.distinctUntilChanged().collect { commands.send(Command.HomeApp(it)) } }
         scope.launch { launchMarks.marks.collect { commands.send(Command.Publish) } }
         scope.launch { customisations.collect { commands.send(Command.Customisation(it)) } }
+        scope.launch {
+            hideWhenLocked.collect {
+                hidePrivateWhenLocked = it
+                commands.send(Command.Publish)
+            }
+        }
         scope.launch {
             delay(COLD_START_TIMEOUT_MS)
             commands.send(Command.ColdStartTimedOut)
@@ -283,6 +307,10 @@ internal class PlatformAppIndexRepository(
     }
 
     private fun publish() {
+        // Pre-API-35 and a lost home role keep no private activities in memory (rule 48).
+        if (!isHomeApp || !platform.supportsPrivateSpace) {
+            known = known.withoutPrivateProfile()
+        }
         val collation = collation
         val index = if (!isLoaded || collation == null) {
             AppIndex.Loading.copy(
@@ -295,7 +323,7 @@ internal class PlatformAppIndexRepository(
                 clock.now(),
                 platform.ownPackageName,
                 platform.supportsPrivateSpace,
-            ).build(known.profiles, known.activities, isHomeApp, customisation)
+            ).build(known.profiles, known.activities, isHomeApp, customisation, hidePrivateWhenLocked)
         }
         state.value = index
         // Every path that locks, hides or removes the private space (the unavailable broadcast, a snapshot that

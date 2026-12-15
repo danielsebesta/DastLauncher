@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -12,6 +14,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isShiftPressed
@@ -92,7 +95,7 @@ internal fun AppRow(
         onClick = {
             environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
         },
-        icon = { RowIcon(app, states.showsWorkBadge, states.suspended, states.dimmed) },
+        icon = { RowIcon(app, states) },
         modifier = modifier.rowChrome(environment, layer, id, alpha, openRowPopup),
         preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
         trailing = if (isSuggestion) {
@@ -185,17 +188,23 @@ private fun Modifier.rowChrome(
         }
 
 @Composable
-private fun RowIcon(app: AppEntry, showsWorkBadge: Boolean, suspended: Boolean, dimmed: Boolean) {
+private fun RowIcon(app: AppEntry, states: AppRowStates) {
     AppIcon(
         id = app.id,
         label = app.label,
-        modifier = if (dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier,
+        modifier = if (states.dimmed) Modifier.graphicsLayer { alpha = DIMMED_ICON_ALPHA } else Modifier,
         size = Sizes.AppIconLarge,
-        desaturated = suspended,
-        badge = if (showsWorkBadge) {
-            { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
-        } else {
-            null
+        desaturated = states.suspended,
+        badge = when {
+            states.showsWorkBadge -> {
+                { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
+            }
+
+            states.privateBadge != null -> {
+                { ProfileBadge(painter = rememberVectorPainter(Icons.Outlined.Lock)) }
+            }
+
+            else -> null
         },
     )
 }

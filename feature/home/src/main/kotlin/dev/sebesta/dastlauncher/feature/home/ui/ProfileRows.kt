@@ -9,6 +9,11 @@ import dev.sebesta.dastlauncher.feature.home.WorkApps
 internal data class ProfileRows(
     val workApps: WorkApps? = null,
     val privateSpace: PrivateSpace? = null,
+    val privateExpanded: Boolean = true,
+    val privateOffersSettings: Boolean = false,
     val onWorkPausedChange: (Boolean) -> Unit = {},
     val onPrivateLockChange: (Boolean) -> Unit = {},
+    val onPrivateExpandedChange: (Boolean) -> Unit = {},
+    val onPrivateInstallApps: () -> Unit = {},
+    val onPrivateSettings: () -> Unit = {},
 )

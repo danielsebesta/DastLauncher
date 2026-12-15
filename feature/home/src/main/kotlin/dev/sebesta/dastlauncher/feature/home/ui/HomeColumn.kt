@@ -277,12 +277,23 @@ private fun LazyListScope.profileItems(
     rows.privateSpace?.let { space ->
         item(key = "private-space") {
             Box(Modifier.padding(horizontalPadding)) {
-                PrivateSpaceHeader(space.isLocked, alpha, rows.onPrivateLockChange)
+                PrivateSpaceHeader(
+                    isLocked = space.isLocked,
+                    alpha = alpha,
+                    onLockChange = rows.onPrivateLockChange,
+                    expanded = rows.privateExpanded,
+                    offersSettings = rows.privateOffersSettings,
+                    onExpandedChange = rows.onPrivateExpandedChange,
+                    onInstallApps = rows.onPrivateInstallApps,
+                    onOpenSettings = rows.onPrivateSettings,
+                )
             }
         }
-        items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
-            Box(Modifier.padding(horizontalPadding)) {
-                AppRow(app, RowLayer.AppList, environment, alpha)
+        if (!space.isLocked && rows.privateExpanded) {
+            items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
+                Box(Modifier.padding(horizontalPadding)) {
+                    AppRow(app, RowLayer.AppList, environment, alpha)
+                }
             }
         }
     }

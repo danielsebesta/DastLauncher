@@ -179,6 +179,15 @@ sealed interface HomeEvent {
     /** The private space's Lock or Unlock button: [locked] is the state the user asks for. */
     data class PrivateSpaceLockChanged(val locked: Boolean) : HomeEvent
 
+    /** Show or hide the apps under the private header. The section opens expanded after each unlock. */
+    data class PrivateSpaceExpandedChanged(val expanded: Boolean) : HomeEvent
+
+    /** "Install apps" on an unlocked private space: the system's app-store chooser for that profile. */
+    data object PrivateSpaceInstallApps : HomeEvent
+
+    /** "Settings" on an unlocked private space, Android 16+: the system's private space settings. */
+    data object PrivateSpaceSettings : HomeEvent
+
     /** "Turn on" in the "Work apps are paused" dialog: resume the profile, then open the tapped app. */
     data object PausedPromptConfirmed : HomeEvent
 

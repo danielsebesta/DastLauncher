@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
@@ -31,10 +32,12 @@ import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as Popup
 internal fun testHomeViewModel(
     settings: SettingsRepository,
     launcher: RecordingAppLauncher = RecordingAppLauncher(),
+    appIndex: FakeAppIndexRepository = FakeAppIndexRepository(),
+    privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
 ): HomeViewModel {
     val library = FakeHomeLibrarySource()
     return HomeViewModel(
-        appIndex = FakeAppIndexRepository(),
+        appIndex = appIndex,
         library = library,
         homeFolders = FakeHomeFolderSource(library),
         preferencesSource = object : HomePreferencesSource {
@@ -58,6 +61,7 @@ internal fun testHomeViewModel(
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = settings,
+        privateSpaceActions = privateSpaceActions,
     )
 }
 

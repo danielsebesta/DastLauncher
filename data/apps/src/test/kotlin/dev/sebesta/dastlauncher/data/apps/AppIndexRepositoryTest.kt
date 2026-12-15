@@ -19,6 +19,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -43,7 +44,7 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class AppIndexRepositoryTest {
-    private val platform = FakeAppPlatform()
+    private val platform = FakeAppPlatform().apply { supportsPrivateSpace = true }
     private val homeApp = MutableStateFlow(false)
 
     private fun TestScope.clock() = WallClock { FIRST_RUN + testScheduler.currentTime }
@@ -68,12 +69,22 @@ class AppIndexRepositoryTest {
             clock(),
         ),
         history: FakeLaunchHistory = FakeLaunchHistory(),
+        hideWhenLocked: Flow<Boolean> = MutableStateFlow(false),
     ): PlatformAppIndexRepository {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
         scopes += scope
         return PlatformAppIndexRepository(
-            platform, homeApp, marks, clock(), icons, customisation, scope, dispatcher, history,
+            platform,
+            homeApp,
+            marks,
+            clock(),
+            icons,
+            customisation,
+            scope,
+            dispatcher,
+            history,
+            hideWhenLocked,
         )
     }
 
@@ -457,6 +468,22 @@ class AppIndexRepositoryTest {
         advanceTimeBy(1_000)
 
         assertEquals(listOf("C"), repository.index.value.sections.map { it.label })
+    }
+
+    @Test
+    fun `before android 15 a private profile is shown nowhere`() = test {
+        platform.supportsPrivateSpace = false
+        platform.profiles = listOf(personal, private)
+        platform.set(0, activity("p", "Alpha"))
+        platform.set(11, activity("secret", "Secret"))
+        homeApp.value = true
+        val repository = repository()
+        advanceUntilIdle()
+
+        assertNull(repository.index.value.privateSpace)
+        assertFalse(repository.index.value.isPrivateSpaceEntryAvailable)
+        assertEquals(listOf("Alpha"), repository.index.value.labels)
+        assertFalse(repository.index.value.toString().contains("Secret"))
     }
 
     @Test

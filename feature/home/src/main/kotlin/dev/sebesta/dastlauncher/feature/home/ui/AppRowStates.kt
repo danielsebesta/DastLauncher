@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.PrivateEntryBadge
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.R
 
@@ -18,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.home.R
  * @property suspended the system has paused the app: the icon is greyscale and faint and the label takes the
  *   secondary colour, but the row is not dimmed as a whole and a tap still launches it (the system explains).
  * @property showsWorkBadge the icon carries the work badge.
+ * @property privateBadge the lock badge on a private entry, or null. Its text form is a type name and a count.
  */
 @Immutable
 internal data class AppRowStates(
@@ -26,6 +28,7 @@ internal data class AppRowStates(
     val dimmed: Boolean,
     val suspended: Boolean,
     val showsWorkBadge: Boolean,
+    val privateBadge: PrivateEntryBadge? = null,
 ) {
     /** The states in speaking order, or null when the row is a plain personal app. */
     val spoken: String? = (listOfNotNull(profileLabel) + tags).takeIf { it.isNotEmpty() }?.joinToString(", ")
@@ -54,5 +57,6 @@ internal fun rememberAppRowStates(app: AppEntry): AppRowStates {
         dimmed = app.isProfilePaused || app.isArchived,
         suspended = app.isSuspended,
         showsWorkBadge = app.profileKind == ProfileKind.Work || app.profileKind == ProfileKind.Clone,
+        privateBadge = PrivateEntryBadge.takeIf { app.profileKind == ProfileKind.Private },
     )
 }

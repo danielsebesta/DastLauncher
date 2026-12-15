@@ -43,7 +43,7 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class PrivateSpacePrivacyTest {
-    private val platform = FakeAppPlatform()
+    private val platform = FakeAppPlatform().apply { supportsPrivateSpace = true }
     private val homeApp = MutableStateFlow(false)
     private val customisation = MutableStateFlow(AppCustomisation())
     private val scopes = mutableListOf<CoroutineScope>()
@@ -203,6 +203,7 @@ class PrivateSpacePrivacyTest {
             LaunchMarks(firstRunAt = 0),
             now = 0,
             ownPackageName = OWN_PACKAGE,
+            supportsPrivateSpace = true,
         ).build(
             profiles = listOf(personal, private),
             activities = mapOf(
@@ -282,6 +283,19 @@ class PrivateSpacePrivacyTest {
             EntryKey("secretpkg", "secretpkg.Main", LibraryProfileKind.Personal).toString().contains("secretpkg"),
         )
         assertFalse(PackageChange(11, "secretpkg").toString().contains("secretpkg"))
+
+        val shortcut = AppShortcut(
+            id = "secretpkg.pay",
+            shortLabel = SENTINEL,
+            longLabel = "secretpkg",
+            rank = 0,
+            isManifest = true,
+            isEnabled = true,
+        )
+        val shortcutText = shortcut.toString()
+        assertEquals("AppShortcut(count=1)", shortcutText)
+        assertFalse(shortcutText.contains(SENTINEL))
+        assertFalse(shortcutText.contains("secretpkg"))
     }
 
     private companion object {

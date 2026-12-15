@@ -668,9 +668,10 @@ class HomeViewModelTest {
 
             index.current.value = privateSpace(locked = true)
 
-            val ready = awaitReady()
+            // The sheet may close one emission before the index does; the end state is what rule 53 asks for.
+            var ready = awaitReady()
+            while (ready.privateSpace!!.entries.isNotEmpty()) ready = awaitReady()
             assertNull(ready.optionsFor)
-            assertTrue(ready.privateSpace!!.entries.isEmpty())
         }
     }
 

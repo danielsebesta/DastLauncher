@@ -38,6 +38,12 @@ internal interface AppsModule {
     @Binds
     fun launchMarkStore(store: InMemoryLaunchMarkStore): LaunchMarkStore
 
+    @Binds
+    fun privateSpaceActions(actions: AndroidPrivateSpaceActions): PrivateSpaceActions
+
+    @Binds
+    fun privateSpaceHidePreference(preference: DefaultPrivateSpaceHidePreference): PrivateSpaceHidePreference
+
     companion object {
         @Provides
         fun wallClock(): WallClock = WallClock(System::currentTimeMillis)

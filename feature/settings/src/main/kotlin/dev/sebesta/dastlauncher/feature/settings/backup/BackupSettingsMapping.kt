@@ -14,7 +14,6 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
-import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
@@ -39,7 +38,6 @@ internal object BackupSettingsMapping {
         launchSingleMatch: Boolean,
         clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
         dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
-        clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     ): BackupSettings {
         val choices = mutableMapOf<String, String>()
         val texts = mutableMapOf<String, String>()
@@ -57,7 +55,6 @@ internal object BackupSettingsMapping {
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
         accentAndGestureEntries(appearance.accent, gestures, choices, texts)
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
-        choices[SettingKey.GLANCE_CLOCK_STYLE] = GlanceClockStyleBackupMapping.toWire(clockStyle)
         val base = BackupSettings(
             flags = mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,

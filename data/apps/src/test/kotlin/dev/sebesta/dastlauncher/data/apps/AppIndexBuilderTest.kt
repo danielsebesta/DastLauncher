@@ -30,13 +30,14 @@ class AppIndexBuilderTest {
         now: Long = 0,
         ownPackageName: String = OWN_PACKAGE,
         supportsPrivateSpace: Boolean = false,
+        hideWhenLocked: Boolean = false,
     ) = AppIndexBuilder(
         LabelCollation(listOf(Locale.ENGLISH)),
         marks,
         now,
         ownPackageName,
         supportsPrivateSpace,
-    ).build(profiles, activities, isHomeApp)
+    ).build(profiles, activities, isHomeApp, hideWhenLocked = hideWhenLocked)
 
     @Test
     fun `the private entry is available on a supporting device with the home role, even with no space`() {
@@ -160,13 +161,59 @@ class AppIndexBuilderTest {
     }
 
     @Test
+    fun `a device that cannot host a private space shows nothing of one`() {
+        val index = build(
+            listOf(personal, private),
+            mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
+            supportsPrivateSpace = false,
+        )
+
+        assertNull(index.privateSpace)
+        assertFalse(index.isPrivateSpaceEntryAvailable)
+        assertEquals(listOf("Alpha"), index.entries.map { it.label })
+        assertFalse(index.toString().contains("Secret"))
+    }
+
+    @Test
+    fun `android 15 uses the launcher hide setting when the system reports none`() {
+        val shown = build(
+            listOf(personal, private.copy(isQuietModeEnabled = true)),
+            mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
+            supportsPrivateSpace = true,
+        )
+        assertEquals(false, shown.privateSpace?.isHiddenWhenLocked)
+        assertTrue(shown.privateSpace?.entries?.isEmpty() == true)
+
+        val hidden = build(
+            listOf(personal, private.copy(isQuietModeEnabled = true)),
+            mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
+            supportsPrivateSpace = true,
+            hideWhenLocked = true,
+        )
+        assertEquals(true, hidden.privateSpace?.isHiddenWhenLocked)
+        assertFalse(hidden.toString().contains("Secret"))
+    }
+
+    @Test
+    fun `the system hide flag wins over the launcher setting`() {
+        val index = build(
+            listOf(personal, private.copy(isQuietModeEnabled = true, isHiddenWhenLocked = false)),
+            mapOf(0L to listOf(activity("p", "Alpha"))),
+            supportsPrivateSpace = true,
+            hideWhenLocked = true,
+        )
+
+        assertEquals(false, index.privateSpace?.isHiddenWhenLocked)
+    }
+
+    @Test
     fun `private apps have their own sorted section and never reach the shared list`() {
         val activities = mapOf(
             0L to listOf(activity("p", "Alpha")),
             11L to listOf(activity("s2", "Zebra"), activity("s1", "Bank")),
         )
 
-        val index = build(listOf(personal, private), activities)
+        val index = build(listOf(personal, private), activities, supportsPrivateSpace = true)
 
         assertEquals(listOf("Alpha"), index.entries.map { it.label })
         val space = index.privateSpace!!
@@ -181,6 +228,7 @@ class AppIndexBuilderTest {
         val index = build(
             listOf(personal, private.copy(isQuietModeEnabled = true, isHiddenWhenLocked = true)),
             mapOf(0L to listOf(activity("p", "Alpha")), 11L to listOf(activity("s", "Secret"))),
+            supportsPrivateSpace = true,
         )
 
         val space = index.privateSpace!!
@@ -234,6 +282,7 @@ class AppIndexBuilderTest {
             mapOf(0L to listOf(fresh), 11L to listOf(activity("s", "Secret", firstInstallTime = 20))),
             marks = marks,
             now = 30,
+            supportsPrivateSpace = true,
         )
 
         assertTrue(index.entries.single().isNew)

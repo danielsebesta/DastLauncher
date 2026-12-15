@@ -23,9 +23,13 @@ internal class AppIndexBuilder(
         activities: Map<Long, List<PlatformActivity>>,
         isHomeApp: Boolean,
         customisation: AppCustomisation = AppCustomisation(),
+        hideWhenLocked: Boolean = false,
     ): AppIndex {
         val shared = profiles.filter { it.kind != ProfileKind.Private }.sortedWith(profileOrder)
-        val private = profiles.firstOrNull { it.kind == ProfileKind.Private }?.takeIf { isHomeApp }
+        // Rule 48: nothing of the private space without Android 15+ and the home role. The platform only
+        // reports ProfileKind.Private from API 35; the flag is the same fact, so a fake cannot leak it either.
+        val private = profiles.firstOrNull { it.kind == ProfileKind.Private }
+            ?.takeIf { isHomeApp && supportsPrivateSpace }
         return AppIndex(
             status = AppIndexStatus.Ready,
             sections = sectionsOf(sorted(shared.flatMap { entriesOf(it, activities, customisation) })),
@@ -37,7 +41,9 @@ internal class AppIndexBuilder(
                 PrivateSpace(
                     serial = profile.serial,
                     isLocked = profile.isQuietModeEnabled,
-                    isHiddenWhenLocked = profile.isHiddenWhenLocked,
+                    // Android 16+ reports the system's own flag. Android 15 leaves it null, and DastLauncher's
+                    // own setting (off until settings wires it) fills that gap. Rule 54.
+                    isHiddenWhenLocked = profile.isHiddenWhenLocked ?: hideWhenLocked,
                     entries = if (profile.isQuietModeEnabled) {
                         emptyList()
                     } else {

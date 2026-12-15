@@ -35,6 +35,30 @@ class EntryItemIndexesTest {
     }
 
     @Test
+    fun thePrivateHeaderSitsAfterTheWorkRow() {
+        val sections = listOf(section("A", 2))
+        // favourites(1) + gap + A header+2 + dast(0) + work = header index 6
+        assertEquals(
+            6,
+            privateSpaceHeaderIndex(
+                leadingItems = 0,
+                favouriteCount = 1,
+                sections = sections,
+                dastLauncherItems = 0,
+                hasWorkRow = true,
+            ),
+        )
+        assertEquals(
+            5,
+            privateSpaceHeaderIndex(
+                leadingItems = 0,
+                favouriteCount = 1,
+                sections = sections,
+            ),
+        )
+    }
+
+    @Test
     fun withNoSectionsOnlyFavouritesAndSettingsRemain() {
         assertEquals(
             listOf(0, 2),

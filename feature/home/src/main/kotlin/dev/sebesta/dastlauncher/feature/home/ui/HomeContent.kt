@@ -9,6 +9,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -53,6 +54,22 @@ internal fun HomeContent(
     val entries = remember(state.sections) { railEntries(state.sections) }
     val itemIndexes = rememberHomeItemIndexes(state, widget != null, setupCards != null)
     val column = rememberHomeColumnState(state, itemIndexes, reducedMotion)
+    val privateHeader = privateSpaceHeaderIndex(
+        leadingItems = (if (state.hasLeadingCard(setupCards != null)) 1 else 0) +
+            (if (widget != null) 1 else 0),
+        favouriteCount = state.favouriteItems.size,
+        sections = state.sections,
+        suggestionCount = state.suggestedApps.size,
+        dastLauncherItems = state.dastLauncherSection.itemCount,
+        hasWorkRow = state.workApps != null,
+    )
+    var privateWasLocked by remember { mutableStateOf(state.privateSpace?.isLocked != false) }
+    LaunchedEffect(state.privateSpace?.isLocked, state.privateSpace == null) {
+        val locked = state.privateSpace?.isLocked != false
+        // Rule 51: once the profile is available, the open list moves to the section.
+        if (privateWasLocked && !locked && column.listOpen) column.showItem(privateHeader)
+        privateWasLocked = locked
+    }
     val scrim = rememberListScrim(column.listOpen, reducedMotion)
     // Saved, so that coming back to home does not draw the column over the header for a frame.
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
@@ -208,11 +225,13 @@ private fun rememberHomeItemIndexes(
     hasWidget: Boolean,
     hasSetupCards: Boolean,
 ): List<Int> {
-    val hasLeadingCard = state.showNotHomeCard || state.recentlyInstalled.isNotEmpty() ||
-        state.mediaCard != null || state.musicSuggestion != null || hasSetupCards
+    val hasLeadingCard = state.hasLeadingCard(hasSetupCards)
     // After the last letter section come the "DastLauncher" section's items, then the profile rows, then Settings.
+    val privateItems = state.privateSpace?.let { space ->
+        1 + if (state.privateSection.expanded) space.entries.size else 0
+    } ?: 0
     val trailingBeforeSettings = (if (state.workApps != null) 1 else 0) +
-        (state.privateSpace?.let { 1 + it.entries.size } ?: 0) +
+        privateItems +
         state.dastLauncherSection.itemCount
     return remember(
         hasLeadingCard,
@@ -231,5 +250,9 @@ private fun rememberHomeItemIndexes(
         )
     }
 }
+
+private fun HomeUiState.Ready.hasLeadingCard(hasSetupCards: Boolean): Boolean =
+    showNotHomeCard || recentlyInstalled.isNotEmpty() || mediaCard != null ||
+        musicSuggestion != null || hasSetupCards
 
 private const val PERCENT = 100f

@@ -29,6 +29,7 @@ sealed interface HomeUiState {
         val workApps: WorkApps? = null,
         /** Null when there is no private space, or while it is locked and the system hides it. */
         val privateSpace: PrivateSpace? = null,
+        val privateSection: PrivateSectionState = PrivateSectionState(),
         val preferences: HomePreferences = HomePreferences(),
         /** The user's configured gesture bindings (gestures spec section 2.1, parity X4, S1). */
         val gestures: GestureBindings = GestureBindings.Defaults,

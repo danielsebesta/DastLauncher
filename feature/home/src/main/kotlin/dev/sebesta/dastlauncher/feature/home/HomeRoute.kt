@@ -98,6 +98,8 @@ fun HomeRoute(
         openUsageAccess = {
             context.startActivity(viewModel.usageAccessIntent())
         },
+        installPrivateApps = { viewModel.installPrivateApps(context) },
+        openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
         forward = viewModel::onEvent,
     )
     HomeScreen(
@@ -125,6 +127,8 @@ private class HomeHostActions(
     private val openWallpaper: () -> Unit,
     private val openScreenTime: (AppEntry) -> Unit,
     private val openUsageAccess: () -> Unit,
+    private val installPrivateApps: () -> Unit,
+    private val openPrivateSettings: () -> Unit,
     private val forward: (HomeEvent) -> Unit,
 ) {
     fun onEvent(event: HomeEvent) {
@@ -149,6 +153,10 @@ private class HomeHostActions(
             is HomeEvent.OpenScreenTimeRequested -> openScreenTime(event.app)
 
             HomeEvent.GrantUsageAccessRequested -> openUsageAccess()
+
+            HomeEvent.PrivateSpaceInstallApps -> installPrivateApps()
+
+            HomeEvent.PrivateSpaceSettings -> openPrivateSettings()
 
             else -> forward(event)
         }

@@ -15,6 +15,9 @@ class AppShortcut(
     val isManifest: Boolean,
     val isEnabled: Boolean,
 ) {
-    /** Never the labels: a Private Space app's shortcut may not reach a log line (app index spec rule 65). */
-    override fun toString(): String = "AppShortcut(rank=$rank, isManifest=$isManifest, isEnabled=$isEnabled)"
+    /**
+     * A type name and a count only. A Private Space shortcut's id and labels must not reach a log line,
+     * an exception or a failed assertion (app index spec rule 65).
+     */
+    override fun toString(): String = "AppShortcut(count=1)"
 }

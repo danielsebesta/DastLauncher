@@ -21,7 +21,7 @@ How far we are from a real product, counting only work merged into `main`:
 |---|---|
 | **Daily-usable launcher** (M0–M3) | `████████░░` 81 % |
 | **Release 1.0** (M0–M9) | `██████░░░░` 57 % |
-| **Niagara parity (1.0)** | `███████░░░` 69 % |
+| **Niagara parity (1.0)** | `█████████░` 95 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|

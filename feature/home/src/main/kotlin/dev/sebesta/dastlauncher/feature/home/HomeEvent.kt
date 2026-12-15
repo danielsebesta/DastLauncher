@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
@@ -36,13 +37,13 @@ sealed interface HomeEvent {
     /** No app took the system intent of a Dast Button action; home shows why. */
     data object SystemAppUnavailable : HomeEvent
 
-    /** A long-press on the Dast Button: home shows its chooser, the list of what a tap does. */
+    /** A long-press on the Dast Button: home shows its quick pick, the list of what a tap or a swipe up does. */
     data object DastButtonChooserRequested : HomeEvent
 
     data object DastButtonChooserDismissed : HomeEvent
 
-    /** A row of the chooser: [action] becomes the tap action at once. */
-    data class DastButtonTapChosen(val action: DastButtonAction) : HomeEvent
+    /** A row of the quick pick: [action] becomes the action of [slot] at once. */
+    data class DastButtonPicked(val slot: DastButtonSlot, val action: DastButtonAction) : HomeEvent
 
     /** The Dast Button's app shortcut action: home starts it, or opens its app when the shortcut is gone. */
     data class DastShortcutRequested(val action: DastButtonAction.Shortcut) : HomeEvent

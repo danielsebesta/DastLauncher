@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
-import dev.sebesta.dastlauncher.data.settings.with
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeMessage
@@ -14,7 +13,7 @@ import kotlinx.coroutines.launch
 
 /**
  * The Dast Button's own events (parity L7, X5): the torch, a refused system app, a shortcut and the chooser, whose
- * pick is written as the tap action at once. Every other action of the button is an existing home event. Its state
+ * pick is written to its slot at once. Every other action of the button is an existing home event. Its state
  * lives in home's local state through [change].
  */
 internal class DastButtonCoordinator(
@@ -67,7 +66,7 @@ internal class DastButtonCoordinator(
                 change { it.copy(chooserOpen = false) }
             }
 
-            is HomeEvent.DastButtonTapChosen -> chooseTap(event.action)
+            is HomeEvent.DastButtonPicked -> choose(event.slot, event.action)
 
             else -> return false
         }
@@ -80,12 +79,12 @@ internal class DastButtonCoordinator(
         if (!shortcuts.start(app.id, event.action.shortcutId)) host.launch(app)
     }
 
-    private fun chooseTap(action: DastButtonAction) {
+    private fun choose(slot: DastButtonSlot, action: DastButtonAction) {
         host.unsettle()
         change { it.copy(chooserOpen = false) }
         scope.launch {
             val button = settings.home.first().dastButton
-            settings.setDastButton(button.with(DastButtonSlot.Tap, action))
+            button.picked(slot, action)?.let { settings.setDastButton(it) }
         }
     }
 }

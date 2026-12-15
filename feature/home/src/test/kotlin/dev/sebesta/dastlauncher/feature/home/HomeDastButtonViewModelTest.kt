@@ -5,6 +5,7 @@ import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
+import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.feature.home.dastbutton.FakeDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -101,7 +102,7 @@ class HomeDastButtonViewModelTest {
     }
 
     @Test
-    fun theChooserOpensCoversHomeAndWritesThePickAsTheTap() = runTest {
+    fun theChooserOpensCoversHomeAndWritesThePickToItsSlot() = runTest {
         settings.homeState.value = settings.homeState.value.copy(
             dastButton = DastButtonSettings(swipeUp = DastButtonAction.Calendar),
         )
@@ -114,7 +115,7 @@ class HomeDastButtonViewModelTest {
             assertTrue(open.dastChooserOpen)
             assertTrue(open.sheetOpen)
 
-            viewModel.onEvent(HomeEvent.DastButtonTapChosen(DastButtonAction.Alarms))
+            viewModel.onEvent(HomeEvent.DastButtonPicked(DastButtonSlot.Tap, DastButtonAction.Alarms))
             advanceUntilIdle()
 
             assertFalse(ready(viewModel).dastChooserOpen)
@@ -122,6 +123,29 @@ class HomeDastButtonViewModelTest {
                 DastButtonSettings(tap = DastButtonAction.Alarms, swipeUp = DastButtonAction.Calendar),
                 settings.homeState.value.dastButton,
             )
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun aSwipeUpPickWritesOnlyTheSwipeUpAndATapThatDoesNothingIsRefused() = runTest {
+        settings.homeState.value = settings.homeState.value.copy(
+            dastButton = DastButtonSettings(tap = DastButtonAction.Camera),
+        )
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitReady()
+
+            viewModel.onEvent(HomeEvent.DastButtonPicked(DastButtonSlot.SwipeUp, DastButtonAction.Nothing))
+            advanceUntilIdle()
+            assertEquals(
+                DastButtonSettings(tap = DastButtonAction.Camera, swipeUp = DastButtonAction.Nothing),
+                settings.homeState.value.dastButton,
+            )
+
+            viewModel.onEvent(HomeEvent.DastButtonPicked(DastButtonSlot.Tap, DastButtonAction.Nothing))
+            advanceUntilIdle()
+            assertEquals(DastButtonAction.Camera, settings.homeState.value.dastButton.tap)
             cancelAndIgnoreRemainingEvents()
         }
     }

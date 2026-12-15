@@ -9,6 +9,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
@@ -30,23 +31,23 @@ internal fun swipeProgress(travelUpPx: Float, thresholdPx: Float): Float =
  * finger has gone the whole way. Only the vertical drag is consumed, so a tap still reaches the button's click.
  */
 internal fun Modifier.dastSwipeUp(
-    thresholdPx: () -> Float,
+    threshold: Dp,
     onProgress: (Float) -> Unit,
     onThreshold: () -> Unit,
     onSwipe: () -> Unit,
-): Modifier = pointerInput(Unit) {
+): Modifier = pointerInput(threshold) {
+    val thresholdPx = threshold.toPx()
     val flickPxPerSecond = FLICK_DP_PER_SECOND.dp.toPx()
     awaitEachGesture {
         val down = awaitFirstDown(requireUnconsumed = false)
-        val threshold = thresholdPx()
         val tracker = VelocityTracker()
         var travelUp = 0f
         var reached = false
         fun moved(deltaUp: Float, uptimeMillis: Long, positionY: Float) {
             travelUp = (travelUp + deltaUp).coerceAtLeast(0f)
             tracker.addPosition(uptimeMillis, Offset(0f, positionY))
-            onProgress(swipeProgress(travelUp, threshold))
-            if (!reached && travelUp >= threshold) {
+            onProgress(swipeProgress(travelUp, thresholdPx))
+            if (!reached && travelUp >= thresholdPx) {
                 reached = true
                 onThreshold()
             }
@@ -62,9 +63,12 @@ internal fun Modifier.dastSwipeUp(
         }
         val velocityUp = -tracker.calculateVelocity().y
         onProgress(0f)
-        if (completed && isSwipeUp(travelUp, velocityUp, threshold, flickPxPerSecond)) onSwipe()
+        if (completed && isSwipeUp(travelUp, velocityUp, thresholdPx, flickPxPerSecond)) onSwipe()
     }
 }
 
 private const val FLICK_TRAVEL_SHARE = 0.5f
 private const val FLICK_DP_PER_SECOND = 600
+
+/** How far the glyph follows the finger at full progress, so the button answers the drag before it commits. */
+internal val SwipeLiftDistance = 10.dp

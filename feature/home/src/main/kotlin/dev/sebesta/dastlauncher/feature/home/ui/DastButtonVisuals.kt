@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.Calculate
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FlashlightOff
+import androidx.compose.material.icons.outlined.FlashlightOn
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Mic
@@ -24,21 +25,29 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.R
 
-/** The glyph a Dast Button action shows; an app or shortcut action draws the app's own icon instead, where it can. */
-internal fun DastButtonAction.icon(torchOn: Boolean = false): ImageVector = when (this) {
-    DastButtonAction.Flashlight -> if (torchOn) Icons.Filled.FlashlightOn else Icons.Outlined.FlashlightOff
+/**
+ * The glyph a Dast Button action shows; an app or shortcut action draws the app's own icon instead, where it can.
+ * The flashlight follows the torch on the button; a null [torchOn] is the plain flashlight a picker lists, which is a
+ * choice and no state.
+ */
+internal fun DastButtonAction.icon(torchOn: Boolean? = false): ImageVector = when (this) {
+    DastButtonAction.Flashlight -> when (torchOn) {
+        true -> Icons.Filled.FlashlightOn
+        false -> Icons.Outlined.FlashlightOff
+        null -> Icons.Outlined.FlashlightOn
+    }
+
     else -> GLYPHS[this] ?: Icons.Outlined.Apps
 }
 
 /**
- * The action's name, which is also the button's accessible name: the flashlight says whether it is on, an app
- * action names the app and a shortcut its app ([app] is null while the app is not installed).
+ * The action's name, which is also the button's accessible name: an app action names the app and a shortcut its
+ * app ([app] is null while the app is not installed). Whether the flashlight is on is its state, not its name; see
+ * [flashlightState].
  */
 @Composable
-internal fun DastButtonAction.label(torchOn: Boolean = false, app: AppEntry? = null): String = when (this) {
-    DastButtonAction.Flashlight -> stringResource(
-        if (torchOn) R.string.home_dast_flashlight_on else R.string.home_dast_flashlight_off,
-    )
+internal fun DastButtonAction.label(app: AppEntry? = null): String = when (this) {
+    DastButtonAction.Flashlight -> stringResource(R.string.home_quickpick_flashlight)
 
     is DastButtonAction.OpenApp -> app?.let { stringResource(R.string.home_dast_open_app, it.label) }
         ?: stringResource(R.string.home_dast_open_an_app)

@@ -36,7 +36,7 @@ internal fun DastActionIcon(
     app: AppEntry?,
     modifier: Modifier = Modifier,
     size: Dp = Sizes.RowIcon,
-    torchOn: Boolean = false,
+    torchOn: Boolean? = false,
     tint: Color = LocalContentColor.current,
     loadShortcutIcon: ShortcutIconLoader? = null,
 ) {

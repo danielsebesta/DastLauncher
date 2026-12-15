@@ -46,9 +46,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastQuickPick
 import dev.sebesta.dastlauncher.feature.home.dastbutton.appNamedBy
 import dev.sebesta.dastlauncher.feature.home.dastbutton.quickPick
 
-/** Test tag of the quick pick's content. */
-internal const val DAST_QUICK_PICK_TAG = "home_dast_quick_pick"
-
 /**
  * The Dast Button's quick pick, opened by a long-press on the button or by its TalkBack action: a switch between the
  * tap and the swipe up, then every action that slot can take with the one in use marked. A pick is reported at once
@@ -99,7 +96,7 @@ internal fun DastQuickPickContent(
             .navigationBarsPadding()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium)
             .verticalScroll(rememberScrollState())
-            .testTag(DAST_QUICK_PICK_TAG),
+            .testTag(HomeTestTags.DAST_CHOOSER),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
         Text(
@@ -137,13 +134,13 @@ private fun SegmentedCardGroupScope.quickPickRows(
             val inUse = action == pick.current
             val inUseText = stringResource(R.string.home_dast_chooser_current)
             SettingsNavigationRow(
-                title = action.quickPickLabel(app = state.appNamedBy(action)),
+                title = action.label(app = state.appNamedBy(action)),
                 onClick = { onPick(action) },
                 modifier = Modifier.semantics { if (inUse) stateDescription = inUseText },
                 summary = inUseText.takeIf { inUse },
                 showChevron = false,
                 leadingContent = {
-                    DastActionIcon(action = action, app = state.appNamedBy(action), torchOn = state.torchOn)
+                    DastActionIcon(action = action, app = state.appNamedBy(action), torchOn = null)
                 },
                 trailingContent = if (inUse) {
                     {

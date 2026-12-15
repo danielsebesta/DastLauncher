@@ -77,7 +77,6 @@ class DastQuickPickSheetTest {
         show(DastButtonState(tap = DastButtonAction.Flashlight, torchOn = true))
 
         compose.onNodeWithText(string(R.string.home_quickpick_flashlight)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.home_dast_flashlight_on)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
     }
 

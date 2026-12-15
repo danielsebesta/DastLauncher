@@ -36,7 +36,7 @@ class DastButtonSwipeTest {
                     .size(BUTTON)
                     .testTag(TAG)
                     .dastSwipeUp(
-                        thresholdPx = { THRESHOLD_PX },
+                        threshold = THRESHOLD,
                         onProgress = { progress += it },
                         onThreshold = { thresholds++ },
                         onSwipe = { swipes++ },
@@ -97,7 +97,7 @@ class DastButtonSwipeTest {
 
     private companion object {
         const val TAG = "swipe"
-        const val THRESHOLD_PX = 120f
+        val THRESHOLD = 40.dp
         val BUTTON = 56.dp
     }
 }

@@ -43,6 +43,13 @@ internal class RowEnvironment(
     val onDismissSuggestion: (AppEntry) -> Unit = {},
 )
 
+/**
+ * Whether row [id] is in use in a way its own click does not see: chosen by the rail, held or dragged as a
+ * favourite, or swiped. The row then wears the same plate a press gives it.
+ */
+internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
+    highlighted == RowRef(layer, id) || drag.isHeld(id) || swipe.isSwiped(id)
+
 /** Everything a row needs from the screen around it, wired to home events. */
 @Composable
 internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): RowEnvironment {

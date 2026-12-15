@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 
@@ -36,7 +37,9 @@ internal fun SettingsEntryRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     labelRes: Int = R.string.home_settings_row,
+    thumbSide: ThumbSide = ThumbSide.Right,
 ) {
+    val bleed = RowPlateBleed.of(thumbSide)
     val label = stringResource(labelRes)
     val iconColor = MaterialTheme.colorScheme.onSurface
     AppRow(
@@ -59,11 +62,11 @@ internal fun SettingsEntryRow(
                 }
             }
         },
-        modifier = modifier.graphicsLayer { this.alpha = alpha() },
+        modifier = modifier.rowPlateBleed(bleed).graphicsLayer { this.alpha = alpha() },
         backdrop = Backdrop.Wallpaper,
         onClickLabel = label,
         minHeight = Sizes.HomeRowMinHeight,
-        contentPadding = PaddingValues(vertical = HomeTokens.RowVerticalPadding),
+        contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
     )
 }
 
@@ -78,6 +81,7 @@ internal fun LazyListScope.settingsSection(
     onOpenSettings: () -> Unit,
     mask: ColumnMask,
     horizontalPadding: PaddingValues = PaddingValues(),
+    thumbSide: ThumbSide = ThumbSide.Right,
 ) {
     val settingsEntry = sectionCount + 1
     val alpha = { mask.alphaOf(rowEntry = settingsEntry) }
@@ -94,7 +98,7 @@ internal fun LazyListScope.settingsSection(
     }
     item(key = SETTINGS_RAIL_KEY) {
         Box(Modifier.padding(horizontalPadding)) {
-            SettingsEntryRow(alpha, onOpenSettings)
+            SettingsEntryRow(alpha, onOpenSettings, thumbSide = thumbSide)
         }
     }
 }

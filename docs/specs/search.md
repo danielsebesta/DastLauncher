@@ -29,7 +29,7 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 | App shortcuts | Short label; long label | Shortcut icon, label, owning app's name | Starts the shortcut | Home role | Card: "Set as home app" or "Turn off" |
 | Contacts | Display name in both orders (given-first and family-first); phone number when the text is 3 or more digits | Photo or monogram, name, main number; Call and Message buttons | Opens the contact in the contacts app. Call opens the dialler with the number filled in and never dials. Message opens the messaging app | `READ_CONTACTS` | Card: "Allow" or "Turn off" |
 | Calendar | Title; location | Calendar colour dot, title, day and time, location | Opens that occurrence in the calendar app | `READ_CALENDAR` | Card: "Allow" or "Turn off" |
-| Device settings | Screen title in the UI language; English and Czech synonyms | Icon, title, "Settings" | Opens that system settings screen | Nothing | n/a |
+| Device settings | Screen title in the UI language; English and Czech synonyms | Icon, title, "Settings" | Opens that system settings screen | Nothing | n/a (a page this device does not answer is not listed) |
 | Files | File name or media title of images, videos and audio | Thumbnail or type icon, name, folder, date | Opens the file in its default app. A last row, "Browse files", opens the system picker and then opens the chosen document | Media read permission (section 6) | Card: "Allow" or "Turn off"; "Browse files" still works |
 | Calculator | The whole text, when it is a valid expression (2.10) | Expression, "=", result | Copies the result | Nothing | n/a |
 | Unit converter | The whole text, when it is a quantity (2.10) | One line per target unit | Copies that line's number; long-press copies number and unit | Nothing | n/a |
@@ -46,7 +46,7 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 Names are normalised when they are indexed; the text is normalised the same way on every keystroke.
 
 13. Case is ignored, using locale-independent rules.
-14. Accents are ignored in both directions: "sachy", "šachy" and "SACHY" all match "Šachy", and "č" in the text also matches a plain "c" in a name. Letters that do not decompose are mapped: ß to ss, ø to o, ł to l, đ to d, æ to ae, œ to oe, ı to i.
+14. Accents are ignored in both directions: "sachy", "šachy" and "SACHY" all match "Šachy", and "č" in the text also matches a plain "c" in a name. Letters that do not decompose are mapped: ß to ss, ø to o, ł to l, đ to d, æ to ae, œ to oe, ı to i. Only Latin letters fold: in Devanagari, Thai, Arabic and the kana a mark is part of the letter (the dakuten in "が", the vowel signs in "हिन्दी"), so there it is kept, and a name is still found by its own script as it is written.
 15. Separators (spaces, punctuation, symbols) are ignored for matching: "google maps", "google-maps" and "googlemaps" are the same text. The result of rules 13–15 is the **compact form**. Digits are kept. Text whose compact form is empty matches no name.
 16. Word boundaries are remembered before separators are dropped. A new word starts after a separator, at a lower-to-upper case change ("WhatsApp" is Whats + App), at a letter-to-digit or digit-to-letter change, and at the last capital of a run of capitals that is followed by a lower-case letter ("PDFReader" is PDF + Reader; "ČSOB" is one word).
 17. Names in non-Latin scripts are indexed twice: as written, and transliterated to Latin letters and then folded by rules 13–15. Text is treated the same way, so "telegram" and "теле" both find "Телеграм". Chinese, Japanese and Korean names are matched as written; their transliteration is best effort.
@@ -66,17 +66,20 @@ An item takes the best tier that any of its fields reaches. T1 to T4 are **stron
 | T5 | Substring | The text is 3 or more characters and occurs somewhere else in the name | "book" and Facebook |
 | T6 | Letters in order | Apps only. The text is 3 or more characters, its first character is the name's first character, and all its characters occur in the name in that order within a stretch, counted from the first character, of at most twice the text's length | "cmr" and Camera |
 | T7 | Package name | Apps only. The text is 3 or more characters and is a prefix of the last dot-separated part of the package name | "camera" and an app labelled Fotoaparát |
+| T8 | Typo | The text is 4 or more characters and the name, or one of its words, is within the typo distance of rules 21a and 21b | "whtasapp" and WhatsApp |
 
 20. A one-character text uses T1 to T3 only.
-21. There is no typo tolerance in 1.0. T6 forgives skipped letters and nothing else: a wrong or swapped letter does not match.
-22. Shortcuts, settings, contacts, calendar and files use T1 to T5. Files are first filtered by the media index, so for files accent folding is best effort (section 6).
+21. T8 is the last resort, for a name the user half-remembers. Its distance is the Damerau-Levenshtein distance of the optimal string alignment variant: one insertion, deletion, substitution or swap of two neighbouring characters. A typo match never outranks any other match: exact, prefix, word start and initials always come first, then every other weak tier, then T8, whatever the usage. Among typo matches the fewest edits come first (rule 21b).
+21a. Tolerance grows with the text: fewer than 4 characters tolerate nothing, 4 to 7 characters one edit, 8 or more two. The name as a whole and each of its words are compared, so "blutooth" still finds Bluetooth and "nvak" finds Novák.
+21b. The typo tier is bounded so that a keystroke stays cheap: names whose length is more than the tolerance away from the text are skipped without a comparison, and only the names no other tier matched are compared at all. Scanning and ranking run off the main thread. T6 still forgives skipped letters before this tier is tried.
+22. Shortcuts, settings, contacts, calendar and files use T1 to T5 and then T8. Files are first filtered by the media index, so for files accent folding is best effort (section 6).
 
 ### 2.5 Ranking inside a block
 
 23. **Usage score.** Every time an item is opened through the launcher its score rises by 1. Scores halve every 14 days (setting "Ranking adapts": Slowly 30 days, Normal 14, Quickly 4; Off records nothing and treats every item as level 0).
 24. **Usage level.** Level 0 is a score below 1; level 1 is 1 to below 3; level 2 is 3 to below 7; level 3 is 7 to below 15; level 4 is 15 to below 31; level 5 is 31 and above. Each level is roughly a doubling of use. At Normal speed, daily use settles near level 4 and weekly use near level 1 or 2. A favourite app and a starred contact are never below level 1. Private Space items are always level 0.
 25. **Rank value** is the usage level minus the tier step. The tier step is 0, 1, 2 for T2, T3, T4 and again 0, 1, 2 for T5, T6, T7. So one tier is worth one level: a word-start match passes a prefix match only when it is used about twice as much, and an initials match only when it is used about four times as much.
-26. Rows in the apps block are ordered by these keys, in order: (a) T1 first; (b) strong before weak; (c) higher rank value; (d) better tier; (e) a match on the shown name before a match on the original name or package name; (f) available before suspended or paused; (g) earlier match position, by word and then by character; (h) shorter compact name; (i) locale collation of the shown name; (j) personal, then work, then private; then the component name.
+26. Rows in the apps block are ordered by these keys, in order: (a) T1 first; (b) strong before weak; (c) a T8 match after every other weak match, whatever the usage, and between two of them the one with fewer edits first; (d) higher rank value; (e) better tier; (f) a match on the shown name before a match on the original name or package name; (g) available before suspended or paused; (h) earlier match position, by word and then by character; (i) shorter compact name; (j) locale collation of the shown name; (k) personal, then work, then private; then the component name.
 27. Shortcuts, settings and contacts use the same keys with their own usage records. Calendar rows are ordered T1, strong, weak and then soonest first. File rows are ordered T1, strong, weak and then most recently modified first.
 28. Invariants, whatever the usage data:
     - I1. Usage changes order only. It never adds or removes a result.
@@ -109,16 +112,16 @@ L0 to L5 are usage levels; where none is given, every item is L0. "No match" mea
 | 5 | `wa` | WhatsApp, Wallet, Waze | Waze, Wallet, WhatsApp | Two prefixes (shorter first), then initials W-A |
 | 6 | `wa` | WhatsApp L4, Waze L1, Wallet L0 | WhatsApp, Waze, Wallet | Rank values 4−2, 1−0, 0−0 |
 | 7 | `wa` | WhatsApp L2, Waze L0, Wallet L0 | Waze, Wallet, WhatsApp | Rank values all 0; the better tier wins a tie |
-| 8 | `maps` | Organic Maps L5, Maps L0, Mapy.cz | Maps, Organic Maps | I2: exact is first whatever the usage. Mapy.cz has no "s" |
-| 9 | `mapy` | Mapy.cz, Maps | Mapy.cz | T2. Maps has no "y": a wrong letter is not forgiven |
+| 8 | `maps` | Organic Maps L5, Maps L0, Mapy.cz | Maps, Organic Maps, Mapy.cz | I2: exact is first whatever the usage. Mapy.cz is one edit away, so it is found last (T8) |
+| 9 | `mapy` | Mapy.cz, Maps | Mapy.cz, Maps | T2, then T8: a wrong letter is forgiven only as the last tier |
 | 10 | `yt` | YouTube L4, YouTube Music L2, YT Kids L0 | YouTube, YT Kids, YouTube Music | Rank values 4−2, 0−0, 2−2; the tie goes to the prefix |
 | 11 | `gm` | Google Meet, Google Maps, Gmail | Gmail, Google Maps, Google Meet | T2, then two T4 equal down to the alphabet |
 | 12 | `cd` | Chytrá domácnost, CD přehrávač | CD přehrávač, Chytrá domácnost | T2; then T4 with "Ch" giving the initial "c" |
 | 13 | `chd` | Chytrá domácnost, CD přehrávač | Chytrá domácnost | T4 with "Ch" as one initial. CD přehrávač has no "d" after its "h" |
 | 14 | `book` | Facebook L5, Play Books, Booking | Booking, Play Books, Facebook | T2, T3, then T5. I3: heavy use does not lift a weak match over a strong one |
 | 15 | `gogle` | Google | Google | T6: a skipped letter; 5 letters found within 6 |
-| 16 | `googel` | Google | No match | Swapped letters: no "l" follows the "e" |
-| 17 | `whtasapp` | WhatsApp | No match | Swapped letters: no "s" follows the second "a" |
+| 16 | `googel` | Google | Google | T8: two swapped letters are one edit |
+| 17 | `whtasapp` | WhatsApp | WhatsApp | T8: eight letters tolerate one edit, a swap here |
 | 18 | `cmr` | Camera, Chrome | Camera | T6 within 5 letters. Chrome has no "r" after its "m" |
 | 19 | `tgm` | Telegram | No match | The letters are in order but need 8 letters, more than twice 3 |
 | 20 | `sig` | Chat (renamed from Signal), Sigma Calc | Sigma Calc, Chat | Both T2; key (e) puts the shown-name match first. The Chat row shows "Signal" beneath |
@@ -217,7 +220,7 @@ The parser is our own. The text is a calculation only if all of it parses and it
 | Swipe up opens search by default | Kvaesitso's swipe down | The keyboard comes from the bottom, and swipe down stays free for the notification shade |
 | Restore the text for 30 s after closing | Kvaesitso's hold-to-close; openLauncher's two-step Back | Nothing to learn, and it also covers the Home button |
 | No stored query history | openLauncher's frequent searches | Typed text can be a person's name; suggested apps cover the empty view |
-| Five text tiers plus exact and package name | Kvaesitso's fuzzy tiers with typo tolerance | Every result can be explained and tested; typo matching makes Enter unpredictable |
+| Tiers, with one typo tier that always ranks last | Kvaesitso's blended fuzzy score | Every result can still be explained and tested, and a name the user spells right is never pushed aside by one they do not |
 | Usage in doubling levels, one tier per level | A continuous blended score | Small differences in use cannot reshuffle results, and the limits are provable (I1–I9) |
 | Best match by an explicit candidate list | Kvaesitso's category priority alone | A weak app match must not beat an exact contact (example 26) |
 | "Never" hidden apps cannot be revealed from search | Kvaesitso's hidden chip; openLauncher's exact-name rule | A reveal control shows anyone holding the phone that something is hidden |
@@ -317,7 +320,7 @@ Checked against developer.android.com and source.android.com on 2026-12-12.
 
 ## 9. Out of scope for 1.0
 
-Online sources and in-app web suggestions (Wikipedia, places, website previews, currency rates, suggestions from a search engine) because the app has no network; typo tolerance; learning which result was chosen for a given text; stored search history; tags; custom intents and in-app search; matching words in a different order ("maps google"); pinyin initials and Japanese readings; work-profile contacts and events; Private Space shortcuts; direct calling; searching documents by name or any file by content; alarms, timers and events from a typed time or date; number bases; compound quantities ("5 ft 10 in"); expressions inside a conversion; UK imperial volumes; voice search; search as an overlay above other apps.
+Online sources and in-app web suggestions (Wikipedia, places, website previews, currency rates, suggestions from a search engine) because the app has no network; learning which result was chosen for a given text; stored search history; tags; custom intents and in-app search; matching words in a different order ("maps google"); pinyin initials and Japanese readings; work-profile contacts and events; Private Space shortcuts; direct calling; searching documents by name or any file by content; alarms, timers and events from a typed time or date; number bases; compound quantities ("5 ft 10 in"); expressions inside a conversion; UK imperial volumes; voice search; search as an overlay above other apps.
 
 ## 10. Open questions
 

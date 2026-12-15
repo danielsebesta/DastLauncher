@@ -33,10 +33,12 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Durations
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /** Down the rail and back, then down once more: enough to read as "slide along this" without lingering. */
@@ -67,7 +69,7 @@ internal fun RailTeachHint(
             },
     ) {
         if (DastTheme.reducedMotion) {
-            RailTeachStaticText(layout)
+            RailTeachStaticText(layout, onFinish)
         } else {
             RailTeachHand(layout, onFinish)
         }
@@ -166,9 +168,18 @@ private fun DrawScope.drawTeachHand(
     drawFinger(paint.color, alpha, 0f)
 }
 
-/** The reduced-motion form: one line of text just inward of the strip, centred on the rail's height. */
+/**
+ * The reduced-motion form: one line of text just inward of the strip, centred on the rail's height. Nothing moves,
+ * but it still goes by itself after [Durations.StaticHint], as the animated hand does after its sweeps, so the hint
+ * is never left on home for good.
+ */
 @Composable
-private fun BoxScope.RailTeachStaticText(layout: RailLayout) {
+private fun BoxScope.RailTeachStaticText(layout: RailLayout, onFinish: () -> Unit) {
+    val currentOnFinish by rememberUpdatedState(onFinish)
+    LaunchedEffect(Unit) {
+        delay(Durations.StaticHint)
+        currentOnFinish()
+    }
     val density = LocalDensity.current
     val stripWidth = with(density) { layout.strip.width.toDp() }
     val gap = Spacing.Small
@@ -181,7 +192,7 @@ private fun BoxScope.RailTeachStaticText(layout: RailLayout) {
                 start = if (right) 0.dp else stripWidth + gap,
                 end = if (right) stripWidth + gap else 0.dp,
             ),
-        style = MaterialTheme.typography.labelLarge,
+        style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelLarge),
         color = DastTheme.onWallpaperColors.onWallpaper,
     )
 }

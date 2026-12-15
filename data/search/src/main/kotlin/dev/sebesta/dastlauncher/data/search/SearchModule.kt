@@ -29,6 +29,8 @@ import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
 import dev.sebesta.dastlauncher.data.search.settings.launcherSettingsEntry
+import dev.sebesta.dastlauncher.data.search.settings.settingPageShortcuts
+import dev.sebesta.dastlauncher.data.search.settings.systemSettingsEntries
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
@@ -120,11 +122,17 @@ internal interface SearchModule {
         @Provides
         @IntoSet
         fun shortcutsProvider(
+            @ApplicationContext context: Context,
             index: AppIndexRepository,
             shortcuts: ShortcutSource,
             factory: EntryProviderFactory,
+            normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
-        ): SearchProvider = ShortcutsProvider(index.index, shortcuts, factory, scope)
+        ): SearchProvider {
+            // Read on the first search, off the main thread, and once: the pages a device answers do not change.
+            val settingPages by lazy { context.settingPageShortcuts(normalizer) }
+            return ShortcutsProvider(index.index, shortcuts, factory, scope) { settingPages }
+        }
 
         @Provides
         @IntoSet
@@ -142,14 +150,19 @@ internal interface SearchModule {
         @IntoSet
         fun commandProvider(): SearchProvider = CommandProvider()
 
-        // DastLauncher's own settings: the settings result no setting can turn off (settings spec rule 13).
+        /**
+         * The device settings screens this device answers, and DastLauncher's own settings: the one settings result no
+         * setting can turn off (search spec rule 11, settings spec rule 13).
+         */
         @Provides
         @IntoSet
-        fun launcherSettingsProvider(
+        fun settingsProvider(
             @ApplicationContext context: Context,
             factory: EntryProviderFactory,
-        ): SearchProvider =
-            factory.create(SearchSource.Settings, flowOf(listOf(context.launcherSettingsEntry())))
+        ): SearchProvider = factory.create(
+            SearchSource.Settings,
+            flowOf(context.systemSettingsEntries() + listOf(context.launcherSettingsEntry())),
+        )
 
         // Only the chosen engine is enabled until engines can be enabled one by one (rule 59). Its last value is kept
         // so the chip is ready in the frame of the keystroke (rule 69).

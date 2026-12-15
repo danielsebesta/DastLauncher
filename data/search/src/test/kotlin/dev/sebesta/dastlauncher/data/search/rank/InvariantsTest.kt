@@ -130,6 +130,7 @@ class InvariantsTest {
             (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact),
             b.isStrong.compareTo(a.isStrong),
             a.match.tier.compareTo(b.match.tier),
+            if (a.match.tier == MatchTier.Typo) a.match.distance.compareTo(b.match.distance) else 0,
             (a.match.role != FieldRole.Shown).compareTo(b.match.role != FieldRole.Shown),
             a.entry.availability.compareTo(b.entry.availability),
             a.match.word.compareTo(b.match.word),

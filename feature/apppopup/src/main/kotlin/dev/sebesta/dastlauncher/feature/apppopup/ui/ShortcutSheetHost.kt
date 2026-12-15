@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,8 +24,8 @@ internal fun ShortcutSheetHost(
     onDismiss: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
 ) {
-    var overlay by remember(content.shortcutId) { mutableStateOf<ShortcutOverlay?>(null) }
-    var namingFolder by remember(content.shortcutId) { mutableStateOf(false) }
+    var overlay by rememberSaveable(content.shortcutId) { mutableStateOf<ShortcutOverlay?>(null) }
+    var namingFolder by rememberSaveable(content.shortcutId) { mutableStateOf(false) }
     PopupSheet(
         environment = environment.copy(notice = environment.notice.takeIf { overlay == null && !namingFolder }),
         onDismiss = onDismiss,

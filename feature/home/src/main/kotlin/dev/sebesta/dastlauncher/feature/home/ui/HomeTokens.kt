@@ -81,6 +81,14 @@ internal object HomeTokens {
     /** Free space between the header and the column's first item: 28 to 40 dp (design brief section 1). */
     val HeaderGap = 32.dp
 
+    /**
+     * A window shorter than this, such as a phone in landscape, is compact: Material's compact height class. The
+     * header's margins shrink and the bottom zone gives way to [ActionButtonSideZone] so the favourites keep room.
+     */
+    val CompactHeight = 480.dp
+    val HeaderTopMarginCompact = 8.dp
+    val HeaderGapCompact = 16.dp
+
     /** Moved clock and favourites: the header stays this far under the status bar at least. */
     val BlockMinTopGap = 4.dp
 
@@ -102,6 +110,9 @@ internal object HomeTokens {
 
     /** What the Dast Button keeps free above the navigation bar: 56 + 16 + 16 dp. Lists end above it. */
     val ActionButtonZone = 88.dp
+
+    /** What the Dast Button keeps free beside it in a compact window: 20 + 56 + 20 dp. Rows end before it. */
+    val ActionButtonSideZone = 96.dp
 
     /** The solid Material You scrim under the open list (design brief section 5, 92 to 100 %). */
     const val LIST_SCRIM_ALPHA = 0.96f

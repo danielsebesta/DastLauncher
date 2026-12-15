@@ -34,18 +34,28 @@ internal class EntryRanker(private val collation: Comparator<String>) {
     }
 
     private fun compare(a: Candidate, b: Candidate): Int {
-        val exact = (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact)
-        if (exact != 0) return exact
-        val strong = b.match.tier.isStrong.compareTo(a.match.tier.isStrong)
-        if (strong != 0) return strong
-        if (a.entry.entry.source.ranksByUsage) {
-            val byUsage = compareByUsage(a, b)
-            if (byUsage != 0) return byUsage
-        } else {
-            val byTime = a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
-            if (byTime != 0) return byTime
-        }
-        return compareByName(a, b)
+        val keys = listOf(
+            (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact),
+            b.match.tier.isStrong.compareTo(a.match.tier.isStrong),
+            compareByTypo(a, b),
+            if (a.entry.entry.source.ranksByUsage) {
+                compareByUsage(a, b)
+            } else {
+                a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
+            },
+            compareByName(a, b),
+        )
+        return keys.firstOrNull { it != 0 } ?: 0
+    }
+
+    /**
+     * A typo match is the last resort: no amount of use lifts a half-remembered name over a clean weak one, and
+     * between two typo matches the one with fewer edits comes first.
+     */
+    private fun compareByTypo(a: Candidate, b: Candidate): Int {
+        val typo = (a.match.tier == MatchTier.Typo).compareTo(b.match.tier == MatchTier.Typo)
+        if (typo != 0) return typo
+        return if (a.match.tier == MatchTier.Typo) a.match.distance.compareTo(b.match.distance) else 0
     }
 
     private fun compareByUsage(a: Candidate, b: Candidate): Int {

@@ -5,6 +5,13 @@ plugins {
 
 android {
     namespace = "dev.sebesta.dastlauncher.data.search"
+
+    testOptions {
+        unitTests {
+            // The settings rows are built from string resources, so the tests read the merged resources.
+            isIncludeAndroidResources = true
+        }
+    }
 }
 
 dependencies {

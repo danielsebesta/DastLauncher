@@ -8,8 +8,12 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
 @Module
@@ -39,7 +43,7 @@ internal interface GlanceModule {
     fun calendarAccess(access: AndroidCalendarAccess): CalendarAccess
 
     @Binds
-    fun nextCalendar(source: PlatformNextCalendarSource): NextCalendarSource
+    fun nextCalendar(source: AsyncNextCalendarSource): NextCalendarSource
 
     @Binds
     @Singleton
@@ -54,6 +58,12 @@ internal interface GlanceModule {
     fun mutablePreferences(preferences: DataStoreGlancePreferences): MutableGlancePreferences
 
     companion object {
+        @Provides
+        @Singleton
+        @GlanceScope
+        fun glanceScope(@IoDispatcher dispatcher: CoroutineDispatcher): CoroutineScope =
+            CoroutineScope(SupervisorJob() + dispatcher)
+
         @Provides
         @IntoSet
         @Singleton

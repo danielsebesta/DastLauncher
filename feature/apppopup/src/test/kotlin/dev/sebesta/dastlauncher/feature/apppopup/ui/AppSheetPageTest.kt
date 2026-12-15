@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.assertMinTouchTarget
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
@@ -63,6 +64,14 @@ class AppSheetPageTest {
         val favourite = top(context.getString(R.string.apppopup_tile_favourite))
         assertTrue(uninstall < favourite)
         compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertExists()
+    }
+
+    @Test
+    fun headerButtonsMeetTheMinimumTouchTarget() {
+        show(app())
+
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_app_info)).assertMinTouchTarget()
+        compose.onNodeWithContentDescription(context.getString(R.string.apppopup_uninstall)).assertMinTouchTarget()
     }
 
     @Test

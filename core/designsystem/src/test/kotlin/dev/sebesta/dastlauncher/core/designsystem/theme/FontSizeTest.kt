@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FontSizeTest {
@@ -36,6 +37,23 @@ class FontSizeTest {
         assertEquals(base.titleLargeEmphasized.fontSize * FontSize.Larger.scale, scaled.titleLargeEmphasized.fontSize)
         assertEquals(base.bodyLarge.fontWeight, scaled.bodyLarge.fontWeight)
         assertEquals(base.bodyLarge.fontFamily, scaled.bodyLarge.fontFamily)
-        assertEquals(base.bodyLarge.lineHeight, scaled.bodyLarge.lineHeight)
+    }
+
+    @Test
+    fun aStepScalesTheLineHeightWithTheFontSoALargeStepNeverOverlapsLines() {
+        val base = Typography()
+
+        FontSize.entries.forEach { size ->
+            val scaled = base.scaled(size.scale)
+            listOf(
+                base.displayLarge to scaled.displayLarge,
+                base.bodyMedium to scaled.bodyMedium,
+                base.labelSmall to scaled.labelSmall,
+                base.titleLargeEmphasized to scaled.titleLargeEmphasized,
+            ).forEach { (before, after) ->
+                assertEquals(before.lineHeight * size.scale, after.lineHeight)
+                assertTrue(after.lineHeight >= after.fontSize)
+            }
+        }
     }
 }

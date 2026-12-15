@@ -18,6 +18,8 @@ internal fun AppRowSpecimen() {
     val (green, red, blue, purple) = SampleIconColors
     OnSampleWallpaper {
         AppRow(label = "Calendar", onClick = {}, icon = { SpecimenIcon(green, "C") })
+        // In use: the plate a pressed, dragged or chosen row wears over the icon and the label together.
+        AppRow(label = "Maps", onClick = {}, icon = { SpecimenIcon(green, "M") }, active = true)
         AppRow(
             label = "Messages",
             onClick = {},

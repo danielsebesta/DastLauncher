@@ -23,10 +23,16 @@ enum class FontSize(val key: String, internal val scale: Float) {
     }
 }
 
-/** Every style at [scale] times its size; weights, families and the rest of each style are untouched. */
+/**
+ * Every style at [scale] times its size and line height, so a larger step never makes the glyphs taller than their
+ * line; weights, families and the rest of each style are untouched.
+ */
 internal fun Typography.scaled(scale: Float): Typography {
     if (scale == 1f) return this
-    fun TextStyle.at(scale: Float) = copy(fontSize = fontSize * scale)
+    fun TextStyle.at(scale: Float) = copy(
+        fontSize = fontSize * scale,
+        lineHeight = if (lineHeight.isSp) lineHeight * scale else lineHeight,
+    )
     return copy(
         displayLarge = displayLarge.at(scale),
         displayMedium = displayMedium.at(scale),

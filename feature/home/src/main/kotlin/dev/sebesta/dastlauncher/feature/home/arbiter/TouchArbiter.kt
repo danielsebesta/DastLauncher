@@ -61,8 +61,7 @@ internal object TouchArbiter {
         return when {
             target == TouchTarget.Widget -> ArbiterTransition(ArbiterState.WidgetOwned(state.pointer))
 
-            config.atRest && isUpwardSwipe(dx, dy, config) &&
-                (target == TouchTarget.Other || config.searchFromColumn) -> {
+            isUpwardSwipe(dx, dy, config) && config.swipeUpOpensSearch(target) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false)
                 started.rise(-dy, config)
             }

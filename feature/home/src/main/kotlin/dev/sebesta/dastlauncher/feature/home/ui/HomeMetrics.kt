@@ -40,7 +40,15 @@ internal data class HomeWindow(
  * @property topLine where the column's content starts, in window coordinates: right under the measured header (spec
  *   rule 3, design brief section 1).
  * @property bottomInset the navigation bar or gesture area at the bottom.
- * @property bottomClearance [bottomInset] plus the Dast Button's zone: no list content ends below it.
+ * @property bottomClearance where list content stops above the bottom edge: [bottomInset] plus the Dast Button's
+ *   zone. In a window of [compactHeight] the zone would take a quarter of the height from every row, so the rows
+ *   stop at [bottomInset] and keep [thumbSideClearance] free beside the button instead.
+ * @property thumbSideClearance how much room the rows leave on the thumb side so they never pass under the Dast
+ *   Button; zero unless [compactHeight] and the button is shown.
+ * @property headerMargin how far the header starts under the status bar.
+ * @property headerGap the free space between the header and the column's first item.
+ * @property compactHeight a short window, such as a phone in landscape: the margins around the header shrink and the
+ *   bottom zone gives way, so the favourites keep room to show and scroll.
  * @property blockOffset how far the header and [topLine] were moved down from their default place.
  * @property blockRange how far [blockOffset] may go in this window.
  */
@@ -54,6 +62,10 @@ internal class HomeMetrics(
     val bottomInset: Float,
     val topLine: Float,
     val bottomClearance: Float,
+    val thumbSideClearance: Float,
+    val headerMargin: Float,
+    val headerGap: Float,
+    val compactHeight: Boolean,
     val blockOffset: Float,
     val blockRange: BlockOffsetRange,
 ) {
@@ -71,6 +83,7 @@ internal fun rememberHomeMetrics(
     preferences: HomePreferences,
     headerHeight: Int,
     blockOffsetDp: Float,
+    hasActionButton: Boolean = true,
 ): HomeMetrics {
     val density = LocalDensity.current
     // The side insets matter in landscape: a three-button navigation bar or a side display cutout sits there, and the
@@ -99,6 +112,7 @@ internal fun rememberHomeMetrics(
         headerHeight,
         requestedOffset,
         density,
+        hasActionButton,
     ) {
         homeMetrics(
             window = HomeWindow(
@@ -115,6 +129,7 @@ internal fun rememberHomeMetrics(
             headerHeight = headerHeight,
             requestedOffset = requestedOffset,
             density = density,
+            hasActionButton = hasActionButton,
         )
     }
 }
@@ -124,6 +139,7 @@ internal fun rememberHomeMetrics(
  * lines can be tested on their own.
  *
  * @param requestedOffset the block offset home is drawing, in pixels, which [HomeMetrics.blockRange] clamps.
+ * @param hasActionButton whether the Dast Button is shown in the thumb corner.
  */
 internal fun homeMetrics(
     window: HomeWindow,
@@ -133,31 +149,35 @@ internal fun homeMetrics(
     headerHeight: Int,
     requestedOffset: Float,
     density: Density,
-): HomeMetrics {
+    hasActionButton: Boolean = true,
+): HomeMetrics = with(density) {
+    val compact = window.height < HomeTokens.CompactHeight.toPx()
     val usableHeight = (window.height - window.topInset - window.bottomInset).coerceAtLeast(0f)
-    val topLine = with(density) {
-        ColumnLines.topLine(
-            topInset = window.topInset,
-            headerMargin = HomeTokens.HeaderTopMargin.toPx(),
-            headerHeight = headerHeight.toFloat(),
-            headerGap = HomeTokens.HeaderGap.toPx(),
-        )
-    }
-    val bottomClearance = window.bottomInset + with(density) { HomeTokens.ActionButtonZone.toPx() }
-    val blockRange = density.blockRange(window.height, window.topInset, topLine, bottomClearance)
+    val headerMargin = (if (compact) HomeTokens.HeaderTopMarginCompact else HomeTokens.HeaderTopMargin).toPx()
+    val headerGap = (if (compact) HomeTokens.HeaderGapCompact else HomeTokens.HeaderGap).toPx()
+    val topLine = ColumnLines.topLine(
+        topInset = window.topInset,
+        headerMargin = headerMargin,
+        headerHeight = headerHeight.toFloat(),
+        headerGap = headerGap,
+    )
+    // The rail shares the thumb corner with the button, so it always ends above it (design brief section 1).
+    val railBottom = window.height - window.bottomInset - HomeTokens.ActionButtonZone.toPx()
+    val bottomClearance = window.bottomInset + if (compact) 0f else HomeTokens.ActionButtonZone.toPx()
+    val thumbSideClearance = if (compact && hasActionButton) HomeTokens.ActionButtonSideZone.toPx() else 0f
+    val blockRange = blockRange(window.height, window.topInset, headerMargin, topLine, bottomClearance)
     val blockOffset = blockRange.clamp(requestedOffset)
     // The header, the column's top line and the rail that starts on it move as one (spec rule 3).
     val movedTopLine = topLine + blockOffset
-    val layout = density.railLayout(
+    val layout = railLayout(
         window = window,
         top = movedTopLine,
-        // The rail ends above the Dast Button (design brief section 1).
-        bottom = window.height - bottomClearance,
+        bottom = railBottom,
         entryCount = entryCount,
         stripWidth = stripWidth,
         thumbSide = preferences.thumbSide,
     )
-    return HomeMetrics(
+    HomeMetrics(
         layout = layout,
         windowHeight = window.height,
         usableHeight = usableHeight,
@@ -167,22 +187,31 @@ internal fun homeMetrics(
         bottomInset = window.bottomInset,
         topLine = movedTopLine,
         bottomClearance = bottomClearance,
+        thumbSideClearance = thumbSideClearance,
+        headerMargin = headerMargin,
+        headerGap = headerGap,
+        compactHeight = compact,
         blockOffset = blockOffset,
         blockRange = blockRange,
     )
 }
 
-private fun Density.blockRange(windowHeight: Float, topInset: Float, topLine: Float, bottomClearance: Float) =
-    BlockOffsetRange.of(
-        windowHeight = windowHeight,
-        topInset = topInset,
-        headerMargin = HomeTokens.HeaderTopMargin.toPx(),
-        topGap = HomeTokens.BlockMinTopGap.toPx(),
-        topLine = topLine,
-        bottomClearance = bottomClearance,
-        minRoom = HomeTokens.BlockMinRoom.toPx(),
-        maxTopShare = HomeTokens.BLOCK_MAX_TOP_SHARE,
-    )
+private fun Density.blockRange(
+    windowHeight: Float,
+    topInset: Float,
+    headerMargin: Float,
+    topLine: Float,
+    bottomClearance: Float,
+) = BlockOffsetRange.of(
+    windowHeight = windowHeight,
+    topInset = topInset,
+    headerMargin = headerMargin,
+    topGap = HomeTokens.BlockMinTopGap.toPx(),
+    topLine = topLine,
+    bottomClearance = bottomClearance,
+    minRoom = HomeTokens.BlockMinRoom.toPx(),
+    maxTopShare = HomeTokens.BLOCK_MAX_TOP_SHARE,
+)
 
 private fun Density.railLayout(
     window: HomeWindow,

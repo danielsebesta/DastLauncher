@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
@@ -22,9 +22,9 @@ internal fun AppSheetHost(
     notifications: (@Composable () -> Unit)? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
 ) {
-    var overlay by remember(content.entryId) { mutableStateOf<AppOverlay?>(null) }
-    var namingFolder by remember(content.entryId) { mutableStateOf(false) }
-    var iconOpenedFromEdit by remember(content.entryId) { mutableStateOf(false) }
+    var overlay by rememberSaveable(content.entryId) { mutableStateOf<AppOverlay?>(null) }
+    var namingFolder by rememberSaveable(content.entryId) { mutableStateOf(false) }
+    var iconOpenedFromEdit by rememberSaveable(content.entryId) { mutableStateOf(false) }
     val events = forwardClose(onDismiss, onEvent)
     val pageNotice = environment.notice.takeIf { overlay == null && !namingFolder }
     PopupSheet(environment = environment.copy(notice = pageNotice), onDismiss = onDismiss, onEvent = onEvent) {

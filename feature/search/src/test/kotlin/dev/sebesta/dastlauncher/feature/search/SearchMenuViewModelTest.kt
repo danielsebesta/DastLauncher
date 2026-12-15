@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.usageKey
@@ -8,6 +9,7 @@ import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
@@ -21,6 +23,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.app
@@ -69,6 +72,7 @@ class SearchMenuViewModelTest {
             FakeStoreSearch(),
             FakeLauncherSettingsOpener(),
             privateSpaceOpener,
+            FakeSystemSettingsOpener(),
         )
         val menu = SearchMenuHost(FakeSearchPreferences(), options, engines, privacy, swipeUp)
         val viewModel = SearchViewModel(
@@ -81,6 +85,8 @@ class SearchMenuViewModelTest {
             SearchTextMemory { 0L },
             menu,
             privateSpaceOpener,
+            FakeAppSettingsOpener(),
+            SavedStateHandle(),
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel

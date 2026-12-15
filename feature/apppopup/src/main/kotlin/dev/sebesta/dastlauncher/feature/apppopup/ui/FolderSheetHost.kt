@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -32,10 +33,10 @@ internal fun FolderSheetHost(
     onEvent: (AppPopupEvent) -> Unit,
     widget: (@Composable () -> Unit)? = null,
 ) {
-    var editing by remember(content.folderId) { mutableStateOf(false) }
-    var renaming by remember(content.folderId) { mutableStateOf(false) }
-    var adding by remember(content.folderId) { mutableStateOf(false) }
-    var confirmingDelete by remember(content.folderId) { mutableStateOf(false) }
+    var editing by rememberSaveable(content.folderId) { mutableStateOf(false) }
+    var renaming by rememberSaveable(content.folderId) { mutableStateOf(false) }
+    var adding by rememberSaveable(content.folderId) { mutableStateOf(false) }
+    var confirmingDelete by rememberSaveable(content.folderId) { mutableStateOf(false) }
     val topNotice = environment.notice.takeIf { !renaming && !adding && !confirmingDelete }
     PopupSheet(environment = environment.copy(notice = topNotice), onDismiss = onDismiss, onEvent = onEvent) {
         FolderPage(

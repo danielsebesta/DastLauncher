@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -38,10 +39,10 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  * shaped by [connectedButtonShape] (20 dp outer corners, 6 dp inner seams) and at least
  * [Sizes.ConnectedButtonMinHeight] (64 dp) tall.
  *
- * Each tile stacks its optional [icon] (capped at [Sizes.RowIcon], 24 dp) above a centered 1-line [label] so
- * narrow multi-tile groups keep labels readable without early ellipsis. Active tiles use `primaryContainer` /
+ * Each tile stacks its optional [icon] (capped at [Sizes.RowIcon], 24 dp) above a centered [label] of up to two
+ * lines so narrow multi-tile groups keep labels readable at a large font scale. Active tiles use `primaryContainer` /
  * `onPrimaryContainer`; inactive tiles use `surfaceContainerHigh` / `onSurfaceVariant`. Each tile requires a
- * 1-line label from [label] and exposes `selected` semantics inside a `selectableGroup` for TalkBack. The
+ * short label from [label] and exposes `selected` semantics inside a `selectableGroup` for TalkBack. The
  * optional [icon] slot receives both the option and whether it is currently selected so callers can switch
  * glyphs alongside the active content tint provided via `LocalContentColor`.
  */
@@ -124,14 +125,17 @@ private fun RowScope.ConnectedButtonTile(
             }
             Text(
                 text = optionLabel,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelLarge.copy(hyphens = Hyphens.Auto),
                 textAlign = TextAlign.Center,
-                maxLines = 1,
+                maxLines = OPTION_MAX_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
         }
     }
 }
+
+/** A label wraps to a second line, hyphenated where the system can, before it is cut at a large font scale. */
+private const val OPTION_MAX_LINES = 2
 
 @Preview(widthDp = 360)
 @Composable

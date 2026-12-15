@@ -63,6 +63,8 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     private var intentHandler: NotificationIntentHandler? = null
 
+    private val rebuilds = RebuildCoalescer()
+
     /** A locked Private Space or paused profile must lose its rows at once, not on the next removal callback. */
     private val profileUnavailable = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
@@ -125,30 +127,45 @@ class DastNotificationListenerService : NotificationListenerService() {
         intent.getParcelableExtra(Intent.EXTRA_USER) as? UserHandle
     }
 
-    /** Queues a rebuild; the worker only refuses it while the service is tearing down. */
+    /** Queues a rebuild; callbacks during a pass fold into at most one more, and the worker only refuses a drained
+     * queue while the service is tearing down. */
     private fun resync() {
+        if (!rebuilds.offer()) return
         try {
-            worker.execute(::readActive)
+            worker.execute {
+                try {
+                    do {
+                        readActive()
+                    } while (rebuilds.passDone())
+                } finally {
+                    rebuilds.reset()
+                }
+            }
         } catch (_: RejectedExecutionException) {
             // The service is going away, and the next start reads a fresh snapshot anyway.
+            rebuilds.reset()
         }
     }
 
     private fun readActive() {
-        val active = runCatching { activeNotifications }.getOrNull() ?: return
-        val ranking = runCatching { currentRanking }.getOrNull()
-        val filter = runCatching { currentInterruptionFilter }.getOrNull()?.let(::interruptionFilterOf)
-            ?: InterruptionFilter.ALL
-        val scratch = Ranking()
-        val records = active.asList().mapActiveOrSkippingFailures { posted ->
-            val ranked = ranking != null && ranking.getRanking(posted.key, scratch)
-            mapper.map(
-                notification = posted,
-                importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
-                matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
-            )
+        try {
+            val active = runCatching { activeNotifications }.getOrNull() ?: return
+            val ranking = runCatching { currentRanking }.getOrNull()
+            val filter = runCatching { currentInterruptionFilter }.getOrNull()?.let(::interruptionFilterOf)
+                ?: InterruptionFilter.ALL
+            val scratch = Ranking()
+            val records = active.asList().mapActiveOrSkippingFailures { posted ->
+                val ranked = ranking != null && ranking.getRanking(posted.key, scratch)
+                mapper.map(
+                    notification = posted,
+                    importance = notificationImportanceOf(scratch.importance.takeIf { ranked }),
+                    matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
+                )
+            }
+            notifications.replaceAll(records, filter)
+        } catch (_: Exception) {
+            // The last good snapshot stays; the next callback tries the read again.
         }
-        notifications.replaceAll(records, filter)
     }
 }
 

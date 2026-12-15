@@ -37,6 +37,12 @@ internal interface SearchDataModule {
     fun privateSpaceSettingsOpener(opener: AndroidPrivateSpaceSettingsOpener): PrivateSpaceSettingsOpener
 
     @Binds
+    fun systemSettingsOpener(opener: IntentSystemSettingsOpener): SystemSettingsOpener
+
+    @Binds
+    fun appSettingsOpener(opener: IntentAppSettingsOpener): AppSettingsOpener
+
+    @Binds
     fun swipeUpSearch(search: SettingsSwipeUpSearch): SwipeUpSearch
 
     companion object {

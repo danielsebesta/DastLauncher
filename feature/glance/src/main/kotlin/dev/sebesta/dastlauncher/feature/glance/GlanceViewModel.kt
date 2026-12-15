@@ -28,6 +28,7 @@ class GlanceViewModel @Inject internal constructor(
     private val doNotDisturb: DoNotDisturbSource,
     private val mediaVisibility: GlanceMediaVisibility,
     private val preferences: MutableGlancePreferences,
+    private val nextCalendar: NextCalendarSource,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
@@ -61,6 +62,10 @@ class GlanceViewModel @Inject internal constructor(
         }
         viewModelScope.launch {
             preferences.changes.collect { mutableState.value = read() }
+        }
+        viewModelScope.launch {
+            // Calendar answers are fetched off the main thread; each landed list can change the slot.
+            nextCalendar.changes.collect { mutableState.value = read() }
         }
     }
 

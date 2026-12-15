@@ -78,8 +78,6 @@
   <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže fotit</string>
   <string name="home_flashlight_unavailable">Svítilna teď není k dispozici. Fotoaparát možná používá jiná aplikace.</string>
   <string name="home_system_app_unavailable">Žádná aplikace v telefonu to nedokáže otevřít</string>
-  <string name="home_dast_flashlight_off">Svítilna, vypnuto</string>
-  <string name="home_dast_flashlight_on">Svítilna, zapnuto</string>
   <string name="home_dast_notification_summary">Souhrn oznámení</string>
   <string name="home_dast_notification_shade">Panel oznámení</string>
   <string name="home_dast_settings">Nastavení DastLauncheru</string>

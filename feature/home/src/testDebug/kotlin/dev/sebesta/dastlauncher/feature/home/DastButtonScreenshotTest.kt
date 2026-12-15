@@ -27,10 +27,11 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.ui.DastButton
-import dev.sebesta.dastlauncher.feature.home.ui.DastButtonChooserContent
+import dev.sebesta.dastlauncher.feature.home.ui.DastQuickPickContent
 import dev.sebesta.dastlauncher.feature.home.ui.HomeTokens
 import org.junit.Rule
 import org.junit.Test
@@ -83,14 +84,19 @@ internal class DastButtonScreenshotTest(
                 wallpaper = variant.wallpaper,
                 reducedMotion = false,
             ) {
-                if (scene == Scene.Chooser) {
+                if (scene == Scene.Chooser || scene == Scene.ChooserSwipeUp) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
                             .background(MaterialTheme.colorScheme.surfaceContainerLow)
                             .testTag(SCREEN_TAG),
                     ) {
-                        DastButtonChooserContent(state = scene.state, onEvent = {})
+                        DastQuickPickContent(
+                            state = scene.state,
+                            onPick = { _, _ -> },
+                            onMoreInSettings = {},
+                            initialSlot = scene.slot,
+                        )
                     }
                 } else {
                     // The thumb side is a physical edge: home lays its surface out left to right in every
@@ -131,7 +137,9 @@ internal class DastButtonScreenshotTest(
         val state: DastButtonState,
         val variants: List<ScreenshotVariant>,
         val thumbSide: ThumbSide = ThumbSide.Right,
+        val slot: DastButtonSlot = DastButtonSlot.Tap,
     ) {
+
         Search(DastButtonState(), ALL),
         SearchThumbLeft(DastButtonState(), listOf(ScreenshotVariant.Light, ScreenshotVariant.Rtl), ThumbSide.Left),
         FlashlightOff(DastButtonState(tap = DastButtonAction.Flashlight), THEMES),
@@ -154,6 +162,11 @@ internal class DastButtonScreenshotTest(
             THEMES,
         ),
         Chooser(DastButtonState(tap = DastButtonAction.Flashlight), ALL),
+        ChooserSwipeUp(
+            DastButtonState(swipeUp = DastButtonAction.Nothing),
+            listOf(ScreenshotVariant.Light),
+            slot = DastButtonSlot.SwipeUp,
+        ),
     }
 
     companion object {

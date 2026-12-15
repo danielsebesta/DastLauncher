@@ -3,14 +3,29 @@ package dev.sebesta.dastlauncher.data.search.match
 import dev.sebesta.dastlauncher.data.search.normalize.IndexedName
 import dev.sebesta.dastlauncher.data.search.normalize.NameForm
 
-/** Assigns the best tier that text reaches in a name. There is no typo tolerance: only skipped letters are forgiven. */
+/**
+ * Assigns the best tier that text reaches in a name. Tiers T1 to T7 are exact in their letters; [MatchTier.Typo] is
+ * the last resort for a name the user half-remembers, and it never ranks above a cleaner match.
+ */
 internal object NameMatcher {
     private const val MIN_INITIALS_LENGTH = 2
     private const val MIN_WEAK_LENGTH = 3
     private const val LETTERS_IN_ORDER_SPAN_FACTOR = 2
 
+    /** Below this length a typo tolerance finds more wrong names than right ones. */
+    private const val MIN_TYPO_LENGTH = 4
+
+    /** From this length one more edit is allowed: a long word carries more letters that can go wrong. */
+    private const val TYPO_LENGTH_FOR_TWO_EDITS = 8
+
     /** A match inside one reading of a name; [spans] are compact indices. */
-    private class Hit(val tier: MatchTier, val word: Int, val character: Int, val spans: List<IntRange>)
+    private class Hit(
+        val tier: MatchTier,
+        val word: Int,
+        val character: Int,
+        val spans: List<IntRange>,
+        val distance: Int = 0,
+    )
 
     /** @param isApp whether the item is an app, the only kind that can reach the letters-in-order tier. */
     fun match(query: IndexedName, name: IndexedName, role: FieldRole, fieldIndex: Int, isApp: Boolean): FieldMatch? {
@@ -22,7 +37,7 @@ internal object NameMatcher {
                 val hit = if (role == FieldRole.Package) packageName(text, form) else bestTier(text, form, isApp)
                 if (hit == null) continue
                 val ranges = if (formIndex == 0) rangesOf(form, hit.spans) else emptyList()
-                val found = FieldMatch(hit.tier, role, fieldIndex, hit.word, hit.character, ranges)
+                val found = FieldMatch(hit.tier, role, fieldIndex, hit.word, hit.character, ranges, hit.distance)
                 if (best == null || found.isBetterThan(best)) best = found
             }
         }
@@ -43,9 +58,44 @@ internal object NameMatcher {
 
             name.startsWith(text) -> Hit(MatchTier.Prefix, 0, 0, listOf(text.indices))
 
-            else -> wordStart(text, form) ?: initials(text, form) ?: substring(text, form)
-                ?: if (isApp) lettersInOrder(text, form) else null
+            else ->
+                wordStart(text, form)
+                    ?: initials(text, form)
+                    ?: substring(text, form)
+                    ?: (if (isApp) lettersInOrder(text, form) else null)
+                    ?: typo(text, form)
         }
+    }
+
+    /**
+     * A name that the text nearly spells: within one edit from four letters, two from eight. The whole name and each
+     * word are compared, so "blutooth" finds Bluetooth and "nvak" finds Novák.
+     */
+    private fun typo(text: String, form: NameForm): Hit? {
+        val tolerance = when {
+            text.length < MIN_TYPO_LENGTH -> return null
+            text.length >= TYPO_LENGTH_FOR_TWO_EDITS -> 2
+            else -> 1
+        }
+        val name = form.compact
+        val editDistance = { from: Int, length: Int ->
+            OptimalStringAlignment.distance(text, name, from, length, tolerance)
+        }
+        var best: Hit? = null
+        if (name.length - text.length in -tolerance..tolerance) {
+            val distance = editDistance(0, name.length)
+            if (distance <= tolerance) best = Hit(MatchTier.Typo, 0, 0, listOf(name.indices), distance)
+        }
+        for (word in 0 until form.wordCount) {
+            val start = form.wordStartAt(word)
+            val end = if (word + 1 < form.wordCount) form.wordStartAt(word + 1) else name.length
+            val length = minOf(end - start, text.length + tolerance)
+            val distance = if (length <= 0) tolerance + 1 else editDistance(start, length)
+            if (distance <= tolerance && (best == null || distance < best.distance)) {
+                best = Hit(MatchTier.Typo, word, start, listOf(start until start + length), distance)
+            }
+        }
+        return best
     }
 
     private fun wordStart(text: String, form: NameForm): Hit? {
@@ -128,6 +178,7 @@ internal object NameMatcher {
 
     private fun FieldMatch.isBetterThan(other: FieldMatch): Boolean = when {
         tier != other.tier -> tier < other.tier
+        distance != other.distance -> distance < other.distance
         word != other.word -> word < other.word
         else -> character < other.character
     }

@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 
 /** In-memory glance preferences for view-model and slot-rule tests. */
 internal class FakeMutableGlancePreferences(
@@ -158,6 +159,8 @@ internal class FakeBatterySource(var snapshot: BatterySnapshot? = null) : Batter
 /** The calendar events the rule reads, set by the test; [queries] records each window it was asked for. */
 internal class FakeNextCalendarSource(var events: List<CalendarEventSnapshot> = emptyList()) : NextCalendarSource {
     val queries = mutableListOf<Pair<Long, Long>>()
+
+    override val changes: Flow<Unit> = emptyFlow()
 
     override fun upcoming(fromMillis: Long, untilMillis: Long): List<CalendarEventSnapshot> {
         queries += fromMillis to untilMillis

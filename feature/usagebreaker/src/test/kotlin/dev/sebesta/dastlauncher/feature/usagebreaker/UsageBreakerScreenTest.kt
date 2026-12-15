@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.usagebreaker
 
 import android.content.Context
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -12,7 +13,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
@@ -32,7 +34,7 @@ import org.robolectric.annotation.Config
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class UsageBreakerScreenTest {
     @get:Rule
-    val compose = createComposeRule()
+    val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val events = mutableListOf<UsageBreakerEvent>()
@@ -121,6 +123,27 @@ class UsageBreakerScreenTest {
         showAtDoubleFontScale(canOpenAnyway = true)
 
         assertNotNowReachableByScrolling()
+    }
+
+    @Test
+    fun systemBackIsNotNowWhilePausingAndWhenFinished() {
+        show(canOpenAnyway = false)
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+
+        assertEquals(listOf(UsageBreakerEvent.NotNow), events)
+    }
+
+    @Test
+    fun theCountdownStaysInsideTheCircleAtDoubleFontScale() {
+        showAtDoubleFontScale(canOpenAnyway = false)
+
+        val circle = compose.onNodeWithTag(UsageBreakerTestTags.BREATH_CIRCLE).fetchSemanticsNode().boundsInRoot
+        val seconds = compose.onNodeWithText(context.getString(R.string.usagebreaker_seconds_remaining, 3))
+            .fetchSemanticsNode().boundsInRoot
+        assertEquals(circle.width, circle.height, 1f)
+        assertTrue(circle.left <= seconds.left && seconds.right <= circle.right)
+        assertTrue(circle.top <= seconds.top && seconds.bottom <= circle.bottom)
     }
 
     @Test

@@ -56,8 +56,10 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContaine
  * @param notificationCountExceedsCap true when [notificationCount] was capped, so the badge reads and shows as
  *   over the cap ("99+").
  * @param minHeight the row's minimum height; home rows use the taller home pitch.
- * @param contentPadding inset inside the row's click and highlight area; home zeroes the horizontal inset
- *   because the column already pads the rows to their start margin.
+ * @param contentPadding inset inside the row's click and highlight area: the plate a wallpaper row wears while in
+ *   use reaches this far past the icon and the label.
+ * @param active shows that plate for a use the row's own click does not see, such as a drag, a swipe or a rail
+ *   choose; a press, hover or focus shows it anyway.
  */
 @Composable
 fun AppRow(
@@ -81,6 +83,7 @@ fun AppRow(
     notificationCountExceedsCap: Boolean = false,
     minHeight: Dp = Sizes.AppRowMinHeight,
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
+    active: Boolean = false,
 ) {
     val states = listOfNotNull(profileLabel) + statusTags
     val interactionSource = remember { MutableInteractionSource() }
@@ -99,7 +102,7 @@ fun AppRow(
             )
             .then(
                 if (backdrop == Backdrop.Wallpaper) {
-                    Modifier.wallpaperRowContainer(interactionSource)
+                    Modifier.wallpaperRowContainer(interactionSource, active)
                 } else {
                     Modifier
                 },

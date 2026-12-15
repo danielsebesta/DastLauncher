@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -10,19 +9,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.scale
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 /**
  * The rounded plate a row drawn straight on the wallpaper wears only while it is in use: pressed, hovered or
- * focused, and through a swipe, which keeps the pointer down. At rest it draws nothing at all, so home reads as
- * text on the wallpaper lifted by [OnWallpaperColors.shadow] rather than a column of dark cards
- * (maintainer, 2026-12-15).
+ * focused, or [active] for a use the row's own click does not see, such as a drag, a swipe or a rail choose. At
+ * rest it draws nothing at all, so home reads as text on the wallpaper lifted by [OnWallpaperColors.shadow] rather
+ * than a column of dark cards (maintainer, 2026-12-15).
  *
- * The plate fades in over the theme's default effects spec, which the theme swaps for a snap while reduced motion
- * is on, so it appears at once then and never eases: no motion is added by the highlight itself.
+ * The plate spans the whole row, icon and label together, and grows in from slightly smaller while it fades in, over
+ * the theme's default effects spec. The theme swaps that spec for a snap while reduced motion is on, so the plate
+ * then appears at once at full size and nothing moves.
+ *
+ * The progress is read only while drawing, so the fade does not recompose the row on every frame.
  *
  * [interactionSource] must be the one the row's click modifier collects into, so the two never disagree about
  * whether the row is down.
@@ -30,13 +35,15 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 @Composable
 fun Modifier.wallpaperRowContainer(
     interactionSource: InteractionSource,
-    shape: Shape = roundedCornerShape(CornerRadius.SegmentedOuter),
+    active: Boolean = false,
+    shape: Shape = roundedCornerShape(CornerRadius.RowPlate),
 ): Modifier {
     val pressed by interactionSource.collectIsPressedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
-    val alpha by animateFloatAsState(
-        targetValue = if (pressed || hovered || focused) 1f else 0f,
+    val touched = pressed || hovered || focused
+    val progress = animateFloatAsState(
+        targetValue = if (active || touched) 1f else 0f,
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "wallpaperRowContainer",
     )
@@ -44,6 +51,17 @@ fun Modifier.wallpaperRowContainer(
     // the tonal highlight the scrubbed row already uses, so a list row still answers a press.
     val onWallpaper = DastTheme.onWallpaperColors.container
     val container = if (onWallpaper.alpha > 0f) onWallpaper else MaterialTheme.colorScheme.secondaryContainer
-    if (alpha <= 0f) return this
-    return background(container.copy(alpha = container.alpha * alpha), shape)
+    return drawWithCache {
+        val outline = shape.createOutline(size, layoutDirection, this)
+        onDrawBehind {
+            val shown = progress.value
+            if (shown > 0f) {
+                val grow = PLATE_START_SCALE + (1f - PLATE_START_SCALE) * shown
+                scale(grow) { drawOutline(outline, container, alpha = shown) }
+            }
+        }
+    }
 }
+
+/** The plate starts this much smaller than the row and grows to it as it fades in. */
+private const val PLATE_START_SCALE = 0.94f

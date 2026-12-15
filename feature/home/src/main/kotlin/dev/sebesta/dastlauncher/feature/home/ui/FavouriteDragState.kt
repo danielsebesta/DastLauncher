@@ -58,6 +58,9 @@ internal class FavouriteDragState {
 
     fun isDragged(key: String): Boolean = key == draggedKey && dragging
 
+    /** Whether row [key] is held for a drag or being dragged. */
+    fun isHeld(key: String): Boolean = key == draggedKey
+
     /** The one write-through move for this drag, or null; the drag is over either way. */
     fun commit(): Pair<Int, Int>? {
         val move = machine?.commit()

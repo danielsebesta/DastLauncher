@@ -110,6 +110,7 @@ class HomeViewModelTest {
         mediaPlayback = media,
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = gestureSettings,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

@@ -8,13 +8,19 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.EntryResult
+import dev.sebesta.dastlauncher.data.search.SearchEntry
+import dev.sebesta.dastlauncher.data.search.SearchField
 import dev.sebesta.dastlauncher.data.search.SearchQuery
+import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.match.FieldRole
+import dev.sebesta.dastlauncher.data.search.settings.SettingPageShortcuts
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutId
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutRecord
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -28,6 +34,7 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShortcutsProviderTest {
     private val calendar = app("Calendar", "com.example.calendar")
+    private val settingsApp = app("Settings", SETTINGS_PACKAGE)
     private val mail = app("Mail", "com.example.mail")
     private val vault = app("Vault", "com.example.vault", ProfileKind.Private)
     private val index = MutableStateFlow(
@@ -54,12 +61,76 @@ class ShortcutsProviderTest {
         shortcuts.put(vault, ShortcutRecord("note", "Secret note", null))
     }
 
-    private fun TestScope.provider() = ShortcutsProvider(
+    private fun TestScope.provider(settingPages: SettingPageShortcuts = SettingPageShortcuts.None) = ShortcutsProvider(
         index,
         shortcuts,
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration),
+        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
         backgroundScope,
+    ) { settingPages }
+
+    /** The device-settings rows this device offers: Wi-Fi, Bluetooth and Display, with their Czech names. */
+    private fun offeredPages() = SettingPageShortcuts(
+        settingsPackage = SETTINGS_PACKAGE,
+        pages = listOf(
+            page("wifi", "Wi-Fi", "Wi-Fi"),
+            page("bluetooth", "Bluetooth", "Bluetooth"),
+            page("display", "Display", "Displej"),
+        ),
+        normalizer = withTransliteration,
     )
+
+    private fun page(id: String, title: String, otherLanguage: String) = SearchEntry(
+        source = SearchSource.Settings,
+        id = "system-setting:$id",
+        title = title,
+        subtitle = "Settings",
+        fields = listOf(SearchField("wireless", FieldRole.Other), SearchField(otherLanguage, FieldRole.Shown)),
+    )
+
+    private fun withSettingsApp() {
+        index.value = indexOf(listOf(calendar, mail, settingsApp))
+        shortcuts.put(
+            settingsApp,
+            // The Settings app writes its label with a non-breaking hyphen.
+            ShortcutRecord("wifi", "Wi\u2011Fi", null),
+            ShortcutRecord("bluetooth", "bluetooth", "Bluetooth"),
+            ShortcutRecord("battery", "Battery", null),
+            ShortcutRecord("wireless", "Wireless debugging", null),
+        )
+    }
+
+    @Test
+    fun `a settings app shortcut to a page the settings block offers is left out`() = runTest {
+        withSettingsApp()
+        val provider = provider(offeredPages())
+
+        assertTrue(provider.rows("wifi").isEmpty())
+        assertTrue(provider.rows("bluetooth").isEmpty())
+    }
+
+    @Test
+    fun `a settings app shortcut to a page the settings block does not offer stays`() = runTest {
+        withSettingsApp()
+        val provider = provider(offeredPages())
+
+        assertEquals(listOf("Battery"), provider.titles("battery"))
+        // A synonym of a page is not its name, so a shortcut called by it is a different screen.
+        assertEquals(listOf("Wireless debugging"), provider.titles("wireless"))
+    }
+
+    @Test
+    fun `another app's shortcut that shares a settings page's name stays`() = runTest {
+        shortcuts.put(mail, ShortcutRecord("wifi", "Wi-Fi", "Wi-Fi calling"))
+
+        assertEquals(listOf("Wi-Fi"), provider(offeredPages()).titles("wifi"))
+    }
+
+    @Test
+    fun `without a settings app nothing is left out`() = runTest {
+        withSettingsApp()
+
+        assertEquals(listOf("Wi\u2011Fi"), provider(SettingPageShortcuts.None).titles("wifi"))
+    }
 
     @Test
     fun `shortcuts of other apps need the home role, so without it nothing is read and nothing is found`() = runTest {
@@ -117,6 +188,10 @@ class ShortcutsProviderTest {
         profileKind = profile,
         section = label.take(1),
     )
+
+    private companion object {
+        const val SETTINGS_PACKAGE = "com.android.settings"
+    }
 
     private fun indexOf(apps: List<AppEntry>, privateSpace: PrivateSpace? = null) = AppIndex(
         status = AppIndexStatus.Ready,

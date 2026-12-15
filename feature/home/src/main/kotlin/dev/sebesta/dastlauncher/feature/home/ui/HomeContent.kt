@@ -75,7 +75,10 @@ internal fun HomeContent(
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
     // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
-    LaunchedEffect(column.atRest) { currentOnEvent(HomeEvent.ColumnAtRestChanged(column.atRest)) }
+    // Collected rather than read here, so the column leaving its start does not recompose all of home.
+    LaunchedEffect(column) {
+        snapshotFlow { column.atRest }.collect { currentOnEvent(HomeEvent.ColumnAtRestChanged(it)) }
+    }
     // Only changes are reported: home starts with the list closed, which the view model already assumes.
     LaunchedEffect(column) {
         snapshotFlow { column.listOpen }.drop(1).collect { currentOnEvent(HomeEvent.AppListOpenChanged(it)) }
@@ -131,15 +134,14 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         preferences = state.preferences,
         headerHeight = headerHeight,
         blockOffsetDp = blockOffsetDp,
+        hasActionButton = state.dastButton != null,
     )
     val forwardEvent = forwardingEvents(column, entries, currentOnEvent)
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
-    val menuHost = glanceMenuHost(gestures, column, forwardEvent)
-    val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
-    // Opaque list scrim or any sheet over the top: status bar follows the theme; otherwise the wallpaper hint.
-    ApplyHomeSystemBars(opaqueTop = scrim.coversWallpaper || state.sheetOpen)
     // Locale / screenshot Rtl direction for sheets; the column stays LTR for the physical thumb edge.
     val contentDirection = LocalLayoutDirection.current
+    val menuHost = glanceMenuHost(gestures, column, forwardEvent, contentDirection)
+    val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
     // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
     // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
     CompositionLocalProvider(
@@ -148,13 +150,20 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     ) {
         // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
+            // Opaque list scrim or any sheet over the top: the bars follow the theme; otherwise the tone of the text
+            // on the dimmed wallpaper.
+            ApplyHomeSystemBars(opaqueTop = scrim.coversWallpaper || state.sheetOpen)
             // Above the wallpaper and its dim, below the whole surface: the status-bar icons' shade (parity C10).
             StatusBarScrim(visible = state.preferences.statusBarVisible)
             HomeSurface(
                 scene = scene,
+                // The surface is pinned left to right for the physical thumb edge, the header with it so its lines
+                // stay on the rows' axis; the cards home hosts read in the language's own direction, and so do the
+                // header's sheets (through the menu host).
                 header = header,
                 widget = widget,
-                setupCards = setupCards,
+                setupCards = setupCards?.let { cards -> { InDirection(contentDirection, cards) } },
+                contentDirection = contentDirection,
                 onHeaderHeight = onHeaderHeight,
                 onEvent = forwardEvent,
             )
@@ -175,6 +184,12 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
             )
         }
     }
+}
+
+/** Lays [content] out in [direction], inside the surface that home pins left to right. */
+@Composable
+internal fun InDirection(direction: LayoutDirection, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLayoutDirection provides direction, content = content)
 }
 
 /** The sheets over home: the empty-space long-press menu, the quick actions (X5) and the Dast Button's chooser. */
@@ -230,22 +245,27 @@ private fun forwardingEvents(
     onEvent(event)
 }
 
-private fun glanceMenuHost(gestures: HomeGestures, column: HomeColumnState, onEvent: (HomeEvent) -> Unit) =
-    GlanceHomeMenuHost(
-        onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
-        onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
-        onOpenSearch = { onEvent(HomeEvent.OpenSearchRequested) },
-        onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
-        onGoToFavourites = { column.returnToRest() },
-        onMoveResizeWidget = {
-            // The clock-replacing widget counts as the placed widget when no inline one is showing.
-            val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
-            slot.onLongPress?.invoke()
-        },
-        widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null,
-        onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
-        clockWidgetSlot = gestures.clockWidgetSlot,
-    )
+private fun glanceMenuHost(
+    gestures: HomeGestures,
+    column: HomeColumnState,
+    onEvent: (HomeEvent) -> Unit,
+    sheetDirection: LayoutDirection,
+) = GlanceHomeMenuHost(
+    onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
+    onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
+    onOpenSearch = { onEvent(HomeEvent.OpenSearchRequested) },
+    onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
+    onGoToFavourites = { column.returnToRest() },
+    onMoveResizeWidget = {
+        // The clock-replacing widget counts as the placed widget when no inline one is showing.
+        val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
+        slot.onLongPress?.invoke()
+    },
+    widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null,
+    onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
+    clockWidgetSlot = gestures.clockWidgetSlot,
+    sheetLayoutDirection = sheetDirection,
+)
 
 @Composable
 private fun rememberHomeItemIndexes(

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
@@ -48,6 +49,7 @@ class IconPackPresetSettingsViewModelTest {
         strings = FakeSettingsStrings(),
         glancePreferences = FakeGlancePreferences(),
         customFonts = FakeCustomFontStore(),
+        savedState = SavedStateHandle(),
     )
 
     @Test

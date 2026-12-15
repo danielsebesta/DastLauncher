@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import android.content.Context
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
@@ -112,7 +113,11 @@ class DastButtonTest {
     fun theFlashlightSaysWhetherItIsOn() {
         show(DastButtonState(tap = DastButtonAction.Flashlight, torchOn = true))
 
-        button().assertHasContentDescription(string(R.string.home_dast_flashlight_on))
+        button().assertHasContentDescription(string(R.string.home_quickpick_flashlight))
+        assertEquals(
+            string(R.string.home_quickpick_state_on),
+            button().fetchSemanticsNode().config[SemanticsProperties.StateDescription],
+        )
     }
 
     @Test

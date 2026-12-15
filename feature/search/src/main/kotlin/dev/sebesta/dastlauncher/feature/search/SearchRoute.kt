@@ -1,12 +1,15 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -45,6 +48,7 @@ fun SearchRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
+    LeaveWithoutClose { viewModel.onEvent(SearchEvent.Left) }
     val reducedMotion = DastTheme.reducedMotion
     var backProgress by remember { mutableFloatStateOf(0f) }
     PredictiveBackHandler { progress ->
@@ -73,11 +77,19 @@ fun SearchRoute(
         viewModel.confirmedCommands.collect { latestOnCommand(it) }
     }
 
-    val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        viewModel.onEvent(SearchEvent.PermissionAnswered)
+    val activity = LocalActivity.current
+    var askedPermission by remember { mutableStateOf("") }
+    val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        // A denied permission whose rationale the system no longer offers is only grantable in the app's settings.
+        val blocked = !granted && activity != null && askedPermission.isNotEmpty() &&
+            !activity.shouldShowRequestPermissionRationale(askedPermission)
+        viewModel.onEvent(if (blocked) SearchEvent.PermissionBlocked else SearchEvent.PermissionAnswered)
     }
     LaunchedEffect(uiState.permissionToAsk) {
-        uiState.permissionToAsk?.let(permissionRequest::launch)
+        uiState.permissionToAsk?.let { permission ->
+            askedPermission = permission
+            permissionRequest.launch(permission)
+        }
     }
     // The user can grant or take away a permission in the device settings while search stays open.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(SearchEvent.Resumed) }
@@ -97,4 +109,20 @@ fun SearchRoute(
         },
         focusRequester = focusRequester,
     )
+}
+
+/**
+ * The Home button takes search off the screen without Back or a close request, and the view model outlives it in the
+ * activity, so [onLeave] tells it: otherwise the next open would treat the old text as just typed and keep it past
+ * the thirty seconds of rule 5. A configuration change also disposes the route, and the text typed must survive it.
+ */
+@Composable
+private fun LeaveWithoutClose(onLeave: () -> Unit) {
+    val activity = LocalActivity.current
+    val latestOnLeave by rememberUpdatedState(onLeave)
+    DisposableEffect(activity) {
+        onDispose {
+            if (activity?.isChangingConfigurations != true) latestOnLeave()
+        }
+    }
 }

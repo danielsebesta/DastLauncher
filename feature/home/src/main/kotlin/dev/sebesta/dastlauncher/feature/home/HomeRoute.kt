@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -60,8 +62,13 @@ fun HomeRoute(
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current as? ComponentActivity
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.onEvent(HomeEvent.Stopped) }
+    // A rotation, a dark-mode switch or a window resize stops the activity only to recreate it: the user has not
+    // left home, so the open sheets, popups and the list must survive it rather than close as on a real stop.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
+    }
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
 
     val ready = uiState as? HomeUiState.Ready
@@ -79,7 +86,6 @@ fun HomeRoute(
     // The glance header's own summary view model, shared through the activity's store: opening it here shows the
     // sheet the header draws (parity N5), so home needs no second summary.
 
-    val activity = LocalActivity.current as? ComponentActivity
     HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
 
     val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
@@ -103,11 +109,9 @@ fun HomeRoute(
             }
         },
         openScreenTime = { app ->
-            viewModel.screenTimeIntent(app)?.let { context.startActivity(it) }
+            viewModel.screenTimeIntent(app)?.let { context.startActivityOrFalse(it) } ?: true
         },
-        openUsageAccess = {
-            context.startActivity(viewModel.usageAccessIntent())
-        },
+        openUsageAccess = { context.startActivityOrFalse(viewModel.usageAccessIntent()) },
         installPrivateApps = { viewModel.installPrivateApps(context) },
         openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
         forward = viewModel::onEvent,
@@ -137,8 +141,8 @@ private class HomeHostActions(
     private val openQuickSettings: () -> Boolean,
     private val requestHomeRole: () -> Unit,
     private val openWallpaper: () -> Unit,
-    private val openScreenTime: (AppEntry) -> Unit,
-    private val openUsageAccess: () -> Unit,
+    private val openScreenTime: (AppEntry) -> Boolean,
+    private val openUsageAccess: () -> Boolean,
     private val installPrivateApps: () -> Unit,
     private val openPrivateSettings: () -> Unit,
     private val forward: (HomeEvent) -> Unit,
@@ -162,9 +166,7 @@ private class HomeHostActions(
 
             HomeEvent.WallpaperRequested -> openWallpaper()
 
-            is HomeEvent.OpenScreenTimeRequested -> openScreenTime(event.app)
-
-            HomeEvent.GrantUsageAccessRequested -> openUsageAccess()
+            is HomeEvent.OpenScreenTimeRequested, HomeEvent.GrantUsageAccessRequested -> onUsageScreenRequest(event)
 
             HomeEvent.PrivateSpaceInstallApps -> installPrivateApps()
 
@@ -183,6 +185,12 @@ private class HomeHostActions(
         }
     }
 
+    /** A settings screen some builds or work profiles leave out: say so instead of crashing home. */
+    private fun onUsageScreenRequest(event: HomeEvent) {
+        val opened = if (event is HomeEvent.OpenScreenTimeRequested) openScreenTime(event.app) else openUsageAccess()
+        if (!opened) forward(HomeEvent.SystemAppUnavailable)
+    }
+
     /** The system panes the host opens directly; a refusal goes back to the view model as a notice. */
     private fun onSystemPaneRequest(event: HomeEvent) {
         val (opened, unavailable) = when (event) {
@@ -192,6 +200,14 @@ private class HomeHostActions(
         }
         if (!opened) forward(unavailable)
     }
+}
+
+/** Starts [intent], or returns false when no activity on this device handles it. */
+private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
+    startActivity(intent)
+    true
+} catch (_: ActivityNotFoundException) {
+    false
 }
 
 /** Pressing Home while home is open delivers a new intent to the single-task activity. */

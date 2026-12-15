@@ -10,9 +10,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -39,6 +41,7 @@ import kotlinx.coroutines.launch
 internal class HomeColumnState(
     val listState: LazyListState,
     private val scope: CoroutineScope,
+    initialList: AppListState = AppListState.Closed,
 ) {
     /** The index of the first item of each rail entry, entry 0 being the favourites at the start of the column. */
     var entryItemIndexes: List<Int> = listOf(0)
@@ -58,7 +61,7 @@ internal class HomeColumnState(
     private var remembered = ScrollPosition(0, 0)
 
     /** Whether the A–Z list is open; at rest home shows only the favourites (design brief section 1). */
-    var list by mutableStateOf(AppListState.Closed)
+    var list by mutableStateOf(initialList)
         private set
 
     val listOpen: Boolean get() = list.open
@@ -196,6 +199,17 @@ internal class HomeColumnState(
     }
 
     private data class ScrollPosition(val item: Int, val offset: Int)
+
+    companion object {
+        /**
+         * Keeps whether the list is open across a rotation or process death, next to the list's own saved scroll
+         * position, so the two never disagree when home comes back.
+         */
+        fun saver(listState: LazyListState, scope: CoroutineScope): Saver<HomeColumnState, List<Boolean>> = Saver(
+            save = { listOf(it.list.open, it.list.hasLeftTop) },
+            restore = { (open, hasLeftTop) -> HomeColumnState(listState, scope, AppListState(open, hasLeftTop)) },
+        )
+    }
 }
 
 internal data class ColumnSnapshot(
@@ -213,7 +227,9 @@ internal fun rememberHomeColumnState(
 ): HomeColumnState {
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
-    val column = remember { HomeColumnState(listState, scope) }
+    val column = rememberSaveable(listState, saver = HomeColumnState.saver(listState, scope)) {
+        HomeColumnState(listState, scope)
+    }
     column.entryItemIndexes = entryItemIndexes
     column.reducedMotion = reducedMotion
     column.maskWhileScrubbing = state.preferences.maskWhileScrubbing
@@ -230,7 +246,11 @@ internal fun rememberHomeColumnState(
     LaunchedEffect(column) { snapshotFlow { column.atRest }.collect(column::onAtTopChanged) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    // Only a new request returns to rest: the count home is recreated with, after a rotation, is one already served.
+    var servedRestRequests by rememberSaveable { mutableIntStateOf(state.restRequests) }
     LaunchedEffect(state.restRequests) {
+        if (state.restRequests == servedRestRequests) return@LaunchedEffect
+        servedRestRequests = state.restRequests
         column.returnToRest(animated = lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED))
     }
     return column

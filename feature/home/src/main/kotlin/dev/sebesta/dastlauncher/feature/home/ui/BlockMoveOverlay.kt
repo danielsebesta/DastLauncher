@@ -61,7 +61,7 @@ internal fun BlockMoveOverlay(
                 onDone = { currentOnEvent(HomeBlockEvent.Done) },
             ),
             modifier = Modifier.offset {
-                val line = metrics.topLine - HomeTokens.HeaderGap.toPx() / 2f
+                val line = metrics.topLine - metrics.headerGap / 2f
                 IntOffset(0, (line - Sizes.MinTouchTarget.toPx() / 2f).roundToInt())
             },
         )

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,6 +15,7 @@ import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
@@ -49,8 +51,16 @@ class SearchViewModel @Inject internal constructor(
     private val memory: SearchTextMemory,
     private val menu: SearchMenuHost,
     private val privateSpaceOpener: PrivateSpaceSearchOpener,
+    private val appSettingsOpener: AppSettingsOpener,
+    private val savedState: SavedStateHandle,
 ) : ViewModel() {
-    private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
+    private val local = MutableStateFlow(
+        LocalState(
+            text = savedState[KEY_TEXT] ?: "",
+            editedSinceOpened = savedState[KEY_EDITED] ?: false,
+            store = storeSearch.find(),
+        ),
+    )
     private val response = MutableStateFlow<SearchResponse?>(null)
 
     /** Slash commands the user confirmed; the host runs each one (parity S12). */
@@ -112,7 +122,7 @@ class SearchViewModel @Inject internal constructor(
             is SearchEvent.Opened -> open(event.initialText)
             is SearchEvent.TextChanged -> changeText(event.text, event.composing)
             SearchEvent.EnterPressed -> pressEnter()
-            SearchEvent.CloseRequested -> close()
+            SearchEvent.CloseRequested, SearchEvent.Left -> close(requestClose = event == SearchEvent.CloseRequested)
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
             is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
@@ -162,6 +172,12 @@ class SearchViewModel @Inject internal constructor(
             true
         }
 
+        SearchEvent.PermissionBlocked -> {
+            local.update { it.copy(permissionToAsk = null, permissionBlocked = true) }
+            bannerSource.refresh()
+            true
+        }
+
         SearchEvent.Resumed -> {
             bannerSource.refresh()
             local.update { it.copy(store = storeSearch.find()) }
@@ -186,6 +202,7 @@ class SearchViewModel @Inject internal constructor(
                 message = local.message,
                 fieldText = local.fieldText,
                 permissionToAsk = local.permissionToAsk,
+                permissionBlocked = local.permissionBlocked,
                 opening = local.opening,
                 closeRequested = local.closeRequested,
                 menu = options,
@@ -205,6 +222,7 @@ class SearchViewModel @Inject internal constructor(
             message = local.message,
             fieldText = local.fieldText,
             permissionToAsk = local.permissionToAsk,
+            permissionBlocked = local.permissionBlocked,
             opening = local.opening,
             closeRequested = local.closeRequested,
             menu = options,
@@ -216,18 +234,35 @@ class SearchViewModel @Inject internal constructor(
     /**
      * Rules 1 and 5: a key's character wins over the text of the last search, which only comes back for thirty
      * seconds.
+     *
+     * A text the user typed is never replaced by the text this event carries: the screen re-sends the text it opened
+     * with after a rotation, a window resize or any recomposition of the route, and the edits have to survive that.
+     * [LocalState.editedSinceOpened] remembers that, and closing search clears it so rule 5 applies again.
      */
     private fun open(initialText: String) {
-        val restored = if (initialText.isEmpty()) memory.restore() else ""
-        val text = initialText.ifEmpty { restored }
         previousText = ""
         typed = false
         composing = false
         autoLaunchedFor = null
-        if (text.isEmpty()) return
+        if (local.value.editedSinceOpened) return
+        val restored = if (initialText.isEmpty()) memory.restore() else ""
+        val text = initialText.ifEmpty { restored }
+        if (text.isEmpty()) {
+            // The text of the last search is older than thirty seconds or was discarded: the field opens empty.
+            if (local.value.text.isNotEmpty() || local.value.fieldText != null) {
+                savedState[KEY_TEXT] = ""
+                local.update { it.copy(text = "", fieldText = FieldTextRequest(""), selectedFilter = null) }
+            }
+            return
+        }
+        // Kept across process death, so a relaunch shows what the user was looking at. Only the saved state holds it;
+        // nothing is written to disk by us (rule 66).
+        savedState[KEY_TEXT] = text
+        savedState[KEY_EDITED] = true
         local.update {
             it.copy(
                 text = text,
+                editedSinceOpened = true,
                 fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()),
                 pendingCommand = null,
             )
@@ -240,8 +275,17 @@ class SearchViewModel @Inject internal constructor(
         if (text != local.value.text) {
             previousText = local.value.text
             typed = true
+            savedState[KEY_TEXT] = text
+            savedState[KEY_EDITED] = true
         }
-        local.update { it.copy(text = text, selectedFilter = if (text.isBlank()) null else it.selectedFilter) }
+        local.update {
+            it.copy(
+                text = text,
+                // The text typed here outranks the text the screen opened with, however often it re-sends it.
+                editedSinceOpened = it.editedSinceOpened || text != it.text,
+                selectedFilter = if (text.isBlank()) null else it.selectedFilter,
+            )
+        }
     }
 
     private fun pressEnter() {
@@ -283,27 +327,61 @@ class SearchViewModel @Inject internal constructor(
         actor.openBest(app, current.text)
     }
 
-    /** A card's Allow needs a runtime permission, which only the screen can ask for (section 3). */
+    /**
+     * A card's Allow needs a runtime permission, which only the screen can ask for (section 3). Once Android stops
+     * showing its dialog, the card opens this app's settings page instead, where the permission can still be granted.
+     */
     private fun confirm(banner: SearchBanner) {
+        val permission = banner.permission
+        if (permission != null && local.value.permissionBlocked) {
+            if (!appSettingsOpener.open()) local.update { it.copy(message = SearchMessage.NothingCanOpen) }
+            return
+        }
         bannerSource.confirm(banner)
-        banner.permission?.let { permission -> local.update { it.copy(permissionToAsk = permission) } }
+        permission?.let { value -> local.update { state -> state.copy(permissionToAsk = value) } }
     }
 
-    /** Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. */
-    private fun close(discardText: Boolean = false) {
+    /**
+     * Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. The kept text
+     * lives in [memory] only; the field's request to show it is dropped, so a later open shows it only through
+     * [open], while the thirty seconds last.
+     *
+     * @param requestClose false when search has already left the screen, as on the Home button, so there is nothing
+     *   left to close and the next open must not close at once. A search left after a close has nothing to keep: its
+     *   thirty seconds already run from that close.
+     */
+    private fun close(discardText: Boolean = false, requestClose: Boolean = true) {
+        if (!requestClose && !local.value.editedSinceOpened) return
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
+        // Rule 5 takes over again: the next open brings the text back selected, so edits no longer outrank it.
+        savedState[KEY_TEXT] = text
+        savedState[KEY_EDITED] = false
         local.update {
-            it.copy(text = text, closeRequested = true, privacyNote = null, pendingCommand = null)
+            it.copy(
+                text = text,
+                editedSinceOpened = false,
+                closeRequested = requestClose,
+                fieldText = null,
+                privacyNote = null,
+                pendingCommand = null,
+            )
         }
+    }
+
+    private companion object {
+        const val KEY_TEXT = "searchText"
+        const val KEY_EDITED = "searchTextEdited"
     }
 
     private data class LocalState(
         val text: String = "",
+        val editedSinceOpened: Boolean = false,
         val selectedFilter: SearchSource? = null,
         val message: SearchMessage? = null,
         val permissionToAsk: String? = null,
+        val permissionBlocked: Boolean = false,
         val store: StoreApp? = null,
         val closeRequested: Boolean = false,
         val fieldText: FieldTextRequest? = null,

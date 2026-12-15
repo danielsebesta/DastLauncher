@@ -164,12 +164,30 @@ class WidgetOptionsUiTest {
             }
         }
 
-        compose.onNodeWithText("+").performClick()
-        compose.onNodeWithText("-").performClick()
+        compose.onNodeWithContentDescription("Increase height").performClick()
+        compose.onNodeWithContentDescription("Decrease height").performClick()
         assertEquals(listOf(CURRENT_DP + STEP_DP, CURRENT_DP), heights)
 
         compose.onNodeWithText("Done").performClick()
         assertEquals(true, done)
+    }
+
+    @Test
+    fun `a stepper is named by its action and its bare glyph is not read`() {
+        compose.setContent {
+            DastLauncherTheme {
+                WidgetResizeFrame(
+                    currentHeightDp = CURRENT_DP,
+                    bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
+                    onHeightChange = {},
+                    onDone = {},
+                ) { heightDp -> Box(Modifier.height(heightDp.dp)) }
+            }
+        }
+
+        compose.onNodeWithContentDescription("Increase height").assertIsDisplayed()
+        compose.onNodeWithText("+").assertDoesNotExist()
+        compose.onNodeWithText("-").assertDoesNotExist()
     }
 
     @Test
@@ -193,7 +211,7 @@ class WidgetOptionsUiTest {
             }
         }
 
-        compose.onNodeWithText("-").assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Decrease height").assertIsNotEnabled()
 
         assertEquals(emptyList<Int>(), heights)
     }

@@ -355,6 +355,32 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun favouritesScrolledToTheirEndOpenSearchOnAFurtherUpwardSwipe() {
+        val atEnd = config.copy(atRest = false, listClosed = true, searchFromColumn = true)
+        val onRow = Run(atEnd).down(row).move(500f, 380f).up()
+        val inGap = Run(atEnd).down(TouchTarget.Gap).move(500f, 380f).up()
+
+        assertTrue(ArbiterEffect.EmptySpaceSwipeUpCommitted in onRow.effects)
+        assertTrue(ArbiterEffect.EmptySpaceSwipeUpCommitted in inGap.effects)
+    }
+
+    @Test
+    fun favouritesScrolledAwayFromRestStillScrollDownOnADownwardSwipe() {
+        val atEnd = config.copy(atRest = false, listClosed = true, searchFromColumn = true)
+        val run = Run(atEnd).down(row).move(500f, 620f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
+    fun favouritesNotYetAtTheirEndKeepScrollingOnAnUpwardSwipe() {
+        val midway = config.copy(atRest = false, listClosed = true, searchFromColumn = false)
+        val run = Run(midway).down(row).move(500f, 400f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
     fun withTheListOpenAnUpwardSwipeOnARowScrollsTheList() {
         val run = run().down(row).move(500f, 400f)
 

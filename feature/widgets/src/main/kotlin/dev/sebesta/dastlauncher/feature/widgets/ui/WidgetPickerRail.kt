@@ -17,7 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -28,12 +30,12 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppSection
@@ -53,10 +55,9 @@ internal fun WidgetPickerRail(
     modifier: Modifier = Modifier,
 ) {
     if (letters.isEmpty()) return
-    val measurer = rememberTextMeasurer()
+    val glyphs = rememberRailGlyphs(letters)
     val onSurface = MaterialTheme.colorScheme.onSurface
     val onVariant = MaterialTheme.colorScheme.onSurfaceVariant
-    val labelStyle = MaterialTheme.typography.labelLarge
     val currentOnJump by rememberUpdatedState(onJump)
     var committed by remember(letters, selectedIndex) {
         mutableIntStateOf(selectedIndex.coerceIn(0, letters.lastIndex))
@@ -74,7 +75,7 @@ internal fun WidgetPickerRail(
             .focusable()
             .railPointers(letters, jump)
             .drawBehind {
-                drawRailGlyphs(letters, committed, measurer, labelStyle, onSurface, onVariant)
+                drawRailGlyphs(glyphs, committed, onSurface, onVariant)
             },
     )
 }
@@ -128,23 +129,38 @@ private fun Modifier.railPointers(letters: List<String>, onJump: (Int) -> Unit):
         )
     }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRailGlyphs(
-    letters: List<String>,
-    committed: Int,
-    measurer: TextMeasurer,
-    labelStyle: TextStyle,
-    onSurface: Color,
-    onVariant: Color,
-) {
-    val pitch = size.height / letters.size.coerceAtLeast(1)
-    val restStyle = labelStyle.copy(color = onVariant, fontWeight = FontWeight.Medium)
-    val selectedStyle = labelStyle.copy(color = onSurface, fontWeight = FontWeight.Bold)
-    letters.forEachIndexed { index, letter ->
-        val glyphStyle = if (index == committed) selectedStyle else restStyle
-        val layout = measurer.measure(letter, glyphStyle)
+/** The letters laid out once, at rest and selected weight, so scrubbing never measures text while it draws. */
+private class RailGlyphs(val rest: List<TextLayoutResult>, val selected: List<TextLayoutResult>)
+
+/**
+ * Measures every letter when the letters, the style or the density change. The font scale is capped so a glyph
+ * stays inside the narrow strip at the system's largest setting.
+ */
+@Composable
+private fun rememberRailGlyphs(letters: List<String>): RailGlyphs {
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    return remember(letters, labelStyle, density, measurer) {
+        val capped = Density(density.density, fontScale = density.fontScale.coerceAtMost(RAIL_MAX_FONT_SCALE))
+        val restStyle = labelStyle.copy(fontWeight = FontWeight.Medium)
+        val selectedStyle = labelStyle.copy(fontWeight = FontWeight.Bold)
+        RailGlyphs(
+            rest = letters.map { measurer.measure(it, restStyle, density = capped) },
+            selected = letters.map { measurer.measure(it, selectedStyle, density = capped) },
+        )
+    }
+}
+
+private fun DrawScope.drawRailGlyphs(glyphs: RailGlyphs, committed: Int, onSurface: Color, onVariant: Color) {
+    val pitch = size.height / glyphs.rest.size.coerceAtLeast(1)
+    glyphs.rest.indices.forEach { index ->
+        val isSelected = index == committed
+        val layout = if (isSelected) glyphs.selected[index] else glyphs.rest[index]
         val centerY = pitch * (index + 0.5f)
         drawText(
             textLayoutResult = layout,
+            color = if (isSelected) onSurface else onVariant,
             topLeft = Offset(
                 x = (size.width - layout.size.width) / 2f,
                 y = centerY - layout.size.height / 2f,
@@ -152,6 +168,8 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawRailGlyphs(
         )
     }
 }
+
+private const val RAIL_MAX_FONT_SCALE = 1.3f
 
 private fun indexAt(y: Float, height: Float, count: Int): Int {
     if (count <= 1) return 0

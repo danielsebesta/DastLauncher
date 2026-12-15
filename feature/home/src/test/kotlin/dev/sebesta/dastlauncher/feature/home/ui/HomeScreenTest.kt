@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -36,6 +37,7 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
@@ -243,14 +245,14 @@ class HomeScreenTest {
     @Test
     fun rowsAreLeftAlignedWithTheSameStartMarginForBothThumbSides() {
         show(ready(ThumbSide.Right))
-        assertEquals(24f * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
+        assertEquals((24f - PLATE) * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
     }
 
     @Test
     fun withTheRailOnTheLeftRowsStartAfterTheStripAndStayLeftAligned() {
         show(ready(ThumbSide.Left))
 
-        assertEquals((48f + 8f) * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
+        assertEquals((48f + 8f - 8f) * 3f, compose.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot.left, 1f)
     }
 
     @Test
@@ -280,7 +282,7 @@ class HomeScreenTest {
         setRailProgress(3f)
 
         assertTrue(compose.onAllNodesWithText("Phone").fetchSemanticsNodes().isEmpty() || rowTop("Phone") < 0f)
-        assertTrue(compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot.bottom <= 0f)
+        compose.onNodeWithTag("header").assertIsNotDisplayed()
         assertEquals(line, headingTop("C"), 1f)
     }
 
@@ -853,3 +855,9 @@ class HomeScreenTest {
         assertTrue(events.contains(HomeEvent.MediaCardAction(MediaCardEvent.Next)))
     }
 }
+
+/**
+ * How far a row's in-use plate reaches past its icon, in dp: row bounds start that far before the icon, which stays on
+ * the 24 dp axis. Toward a strip on the left the plate reaches only across the 8 dp gap, never into the strip.
+ */
+private val PLATE = Sizes.RowPlateInset.value

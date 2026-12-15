@@ -3,10 +3,19 @@ package dev.sebesta.dastlauncher.feature.search
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Rule 5: the text of a closed search comes back for thirty seconds and no longer, and never reaches the disk. */
+/**
+ * Rule 5: the text of a closed search comes back for thirty seconds and no longer, and never reaches the disk. The
+ * clock is monotonic, so a change of the device clock cannot stretch or shrink the window.
+ */
 class SearchTextMemoryTest {
     private var now = 0L
     private val memory = SearchTextMemory { now }
+
+    private companion object {
+        const val NANOS_PER_MILLI = 1_000_000L
+        const val SECONDS = 1_000_000_000L
+        const val THIRTY_SECONDS = 30 * SECONDS
+    }
 
     @Test
     fun `a text that was just closed comes back`() {
@@ -18,7 +27,7 @@ class SearchTextMemoryTest {
     @Test
     fun `a text closed less than thirty seconds ago still comes back`() {
         memory.remember("maps")
-        now = 29_999
+        now = SECONDS * 29 + NANOS_PER_MILLI * 999
 
         assertEquals("maps", memory.restore())
     }
@@ -26,7 +35,7 @@ class SearchTextMemoryTest {
     @Test
     fun `a text closed thirty seconds ago is gone`() {
         memory.remember("maps")
-        now = 30_000
+        now = THIRTY_SECONDS
 
         assertEquals("", memory.restore())
     }
@@ -47,9 +56,9 @@ class SearchTextMemoryTest {
     @Test
     fun `the thirty seconds start again at the last close`() {
         memory.remember("maps")
-        now = 20_000
+        now = SECONDS * 20
         memory.remember("maps")
-        now = 40_000
+        now = SECONDS * 40
 
         assertEquals("maps", memory.restore())
     }

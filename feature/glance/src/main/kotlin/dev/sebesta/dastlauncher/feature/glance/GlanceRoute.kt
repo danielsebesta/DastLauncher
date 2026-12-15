@@ -3,9 +3,11 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -64,16 +66,19 @@ fun GlanceRoute(
         modifier = modifier,
         clockReplacement = clockReplacement,
     )
-    if (state.menuOpen) {
-        GlanceHomeMenuSheet(
-            state = state.menu,
-            onEvent = { viewModel.onEvent(it) },
-            host = host,
-            onDismiss = { viewModel.onEvent(GlanceEvent.MenuDismissed) },
-            onOpenNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
-        )
-    }
-    if (summary.open) {
-        NotificationSummarySheet(state = summary, onEvent = summaryViewModel::onEvent)
+    val sheetDirection = host.sheetLayoutDirection ?: LocalLayoutDirection.current
+    CompositionLocalProvider(LocalLayoutDirection provides sheetDirection) {
+        if (state.menuOpen) {
+            GlanceHomeMenuSheet(
+                state = state.menu,
+                onEvent = { viewModel.onEvent(it) },
+                host = host,
+                onDismiss = { viewModel.onEvent(GlanceEvent.MenuDismissed) },
+                onOpenNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
+            )
+        }
+        if (summary.open) {
+            NotificationSummarySheet(state = summary, onEvent = summaryViewModel::onEvent)
+        }
     }
 }

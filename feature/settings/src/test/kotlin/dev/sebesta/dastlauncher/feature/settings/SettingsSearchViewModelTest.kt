@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -55,6 +56,7 @@ class SettingsSearchViewModelTest {
         glancePreferences = FakeGlancePreferences(),
         customFonts = FakeCustomFontStore(),
         deviceSdk = DeviceSdk { sdk },
+        savedState = SavedStateHandle(),
     )
 
     @Test

@@ -3,10 +3,13 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.platform.LocalDensity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
+import kotlin.math.roundToInt
 
 /**
  * What the rail draws with, in pixels: its colours, the wave and the sizes of the glyphs. The glyphs sit on the
@@ -24,7 +27,25 @@ internal class RailPaint(
     val thinPitch: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
-)
+) {
+    /**
+     * The glyph shadows for every opacity a glyph can take, made once: the rail is redrawn on every frame of a scrub,
+     * and a new [Shadow] per glyph per frame is garbage the frame cannot afford at 120 Hz.
+     */
+    private val glyphShadows = Array(SHADOW_STEPS + 1) { step ->
+        Shadow(
+            color = Color.Black.copy(alpha = step.toFloat() / SHADOW_STEPS * HomeTokens.GLYPH_SHADOW_ALPHA),
+            offset = Offset(0f, glyphShadowDy),
+            blurRadius = glyphShadowRadius,
+        )
+    }
+
+    /** The shadow under a glyph drawn at [alpha], to the nearest of [SHADOW_STEPS] steps. */
+    fun glyphShadow(alpha: Float): Shadow = glyphShadows[(alpha.coerceIn(0f, 1f) * SHADOW_STEPS).roundToInt()]
+}
+
+/** Finer than an eye can tell apart in a shadow this faint. */
+private const val SHADOW_STEPS = 32
 
 @Composable
 internal fun rememberRailPaint(): RailPaint {

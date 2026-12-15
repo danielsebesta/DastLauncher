@@ -1,9 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -13,12 +14,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -26,6 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
@@ -38,10 +44,11 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 
 /**
  * The Dast Button in the bottom corner on the thumb side (design brief section 3, parity L7 and X5): a tap runs the
- * tap action, a swipe up from the button runs the swipe-up action, and a long-press opens the quick chooser for the
- * tap. Its icon and accessible name follow the tap action. It springs to tighter corners while pressed, the
- * expressive moment the brief gives it; the motion scheme already honours reduced motion. TalkBack offers the
- * swipe-up action and the chooser as custom actions, so no gesture is needed.
+ * tap action, a swipe up from the button runs the swipe-up action, and a long-press opens the quick pick of both.
+ * Its icon and accessible name follow the tap action, and the flashlight adds its on or off state. It springs to
+ * tighter corners while pressed, the expressive moment the brief gives it, and its glyph follows the finger on a
+ * swipe up with a tick at the threshold; the motion scheme already honours reduced motion. TalkBack offers the
+ * swipe-up action and the quick pick as custom actions, so no gesture is needed.
  */
 @Composable
 internal fun DastButton(
@@ -55,16 +62,19 @@ internal fun DastButton(
     val currentOnAction by rememberUpdatedState(onAction)
     val currentOnChoose by rememberUpdatedState(onChoose)
     val currentSwipeUp by rememberUpdatedState(state.swipeUp)
-    val name = state.tap.label(state.torchOn, state.tapApp)
-    val swipeLabel = stringResource(R.string.home_dast_swipe_up, state.swipeUp.label(state.torchOn, state.swipeApp))
+    val name = state.tap.label(state.tapApp)
+    val tapState = state.tap.flashlightState(state.torchOn)
+    val swipeLabel = stringResource(R.string.home_dast_swipe_up, state.swipeUp.label(state.swipeApp))
     val chooseLabel = stringResource(R.string.home_action_button_choose)
     val swipes = state.swipeUp != DastButtonAction.Nothing
+    var swipeProgress by remember { mutableFloatStateOf(0f) }
     ExpressiveMotion {
         val corner by animateDpAsState(
             targetValue = if (pressed) HomeTokens.ActionButtonPressedCorner else HomeTokens.ActionButtonCorner,
             animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
             label = "dast button corner",
         )
+        val lift = easedLift(swipeProgress)
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
@@ -79,9 +89,14 @@ internal fun DastButton(
                     onLongClick = onChoose,
                     onClick = { onAction(state.tap) },
                 )
-                .then(if (swipes) Modifier.swipeUpToRun { currentOnAction(currentSwipeUp) } else Modifier)
+                .swipeUpToRun(
+                    enabled = swipes,
+                    onProgress = { swipeProgress = it },
+                    onSwipe = { currentOnAction(currentSwipeUp) },
+                )
                 .semantics {
                     contentDescription = name
+                    tapState?.let { stateDescription = it }
                     customActions = listOfNotNull(
                         CustomAccessibilityAction(swipeLabel) {
                             currentOnAction(currentSwipeUp)
@@ -96,40 +111,50 @@ internal fun DastButton(
                 .testTag(HomeTestTags.ACTION_BUTTON),
             contentAlignment = Alignment.Center,
         ) {
-            DastButtonGlyph(state)
+            DastButtonGlyph(state, Modifier.graphicsLayer { translationY = -lift * SwipeLiftDistance.toPx() })
         }
     }
 }
 
 /** What the button draws: the app's own icon for an app action, else the action's glyph. */
 @Composable
-private fun DastButtonGlyph(state: DastButtonState) {
+private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifier) {
     val app = state.tapApp
     if (app != null) {
-        AppIcon(id = app.id, label = app.label, size = Sizes.RowIcon)
+        AppIcon(id = app.id, label = app.label, modifier = modifier, size = Sizes.RowIcon)
     } else {
         Icon(
             imageVector = state.tap.icon(state.torchOn),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.size(Sizes.RowIcon),
+            modifier = modifier.size(Sizes.RowIcon),
         )
     }
 }
 
-/** Runs [onSwipe] when the finger lifts after travelling up most of the button's width from where it came down. */
-private fun Modifier.swipeUpToRun(onSwipe: () -> Unit): Modifier = pointerInput(Unit) {
-    val threshold = HomeTokens.ActionButtonSize.toPx() * HomeTokens.ACTION_SWIPE_SHARE
-    var travel = 0f
-    detectVerticalDragGestures(
-        onDragStart = { travel = 0f },
-        onDragEnd = { if (-travel >= threshold) onSwipe() },
-        onVerticalDrag = { change, dragAmount ->
-            change.consume()
-            travel += dragAmount
-        },
-    )
+/** The swipe up from the button: the finger drags the glyph, and the threshold gives a tick. */
+@Composable
+private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit, onSwipe: () -> Unit): Modifier {
+    val haptics = LocalHapticFeedback.current
+    return if (enabled) {
+        dastSwipeUp(
+            threshold = HomeTokens.ActionButtonSize * HomeTokens.ACTION_SWIPE_SHARE,
+            onProgress = onProgress,
+            onThreshold = { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) },
+            onSwipe = onSwipe,
+        )
+    } else {
+        this
+    }
 }
+
+/** The glyph follows the finger exactly while it drags, then springs back with the motion scheme. */
+@Composable
+private fun easedLift(progress: Float): Float = animateFloatAsState(
+    targetValue = progress,
+    animationSpec = if (progress == 0f) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
+    label = "dast button lift",
+).value
 
 @Preview
 @Composable

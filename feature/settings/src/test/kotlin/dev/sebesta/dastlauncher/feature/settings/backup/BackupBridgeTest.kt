@@ -5,39 +5,24 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.datastore.InstallState
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
-import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
-import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppIndex
-import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.backup.AppReference
-import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
-import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
-import dev.sebesta.dastlauncher.data.backup.Favourite
-import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.SettingKey
-import dev.sebesta.dastlauncher.data.backup.UsageKind
-import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
-import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.backup.WebSearchId
-import dev.sebesta.dastlauncher.data.backup.WidgetLayout
-import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
-import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -50,21 +35,7 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLaunchHistory
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeMusicAppStore
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
-import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
-import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
-import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
-import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
-import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.PERSONAL_SERIAL
-import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.entry
-import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.readyIndex
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -79,15 +50,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.IOException
-import java.time.LocalDate
 import kotlin.time.Duration.Companion.seconds
-import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
-import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
-import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlacement
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
-import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
 /**
  * The production bridges over in-memory stores: what an export carries, what an import meets, what a confirmed
@@ -99,7 +65,7 @@ class BackupBridgeTest {
 
     @Test
     fun theExportCarriesTheLiveSettingsLayoutAndWidgets() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
 
         val request = fixture.exportSource().exportRequest(writtenOn)
@@ -163,7 +129,7 @@ class BackupBridgeTest {
 
     @Test
     fun theImportRequestMeetsTheLiveDeviceAndStores() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         val ready = BackupReady(
             document = BackupDocument(
@@ -205,7 +171,7 @@ class BackupBridgeTest {
 
     @Test
     fun anUnloadedAppIndexReadsAsNotLoaded() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         val source = StoreImportRequestSource(
             reader = fixture.reader(),
             appIndex = FakeAppIndexRepository(AppIndex.Loading),
@@ -235,7 +201,7 @@ class BackupBridgeTest {
 
     @Test
     fun theApplierWritesOnlyThePlannedSections() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         val applier = fixture.applier()
 
@@ -288,7 +254,7 @@ class BackupBridgeTest {
 
     @Test
     fun severalRestoredWidgetsKeepTheirOrderPerSurfaceAndTheirFullWidthFlag() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         val widgets = listOf(
             backupWidget("c", BackupWidgetSurface.HOME_INLINE, sortOrder = 7, fullWidth = true),
@@ -303,6 +269,7 @@ class BackupBridgeTest {
         val saved = fixture.widgets.placementsState.value
         assertEquals(4, saved.size)
         assertTrue(saved.none { it.isPendingConfig || it.appWidgetId != null })
+        assertTrue(saved.all { it.stackId == null && it.stackOrder == 0 })
         val home = saved.filter { it.surface == WidgetSurface.HomeInline }.sortedBy { it.sortOrder }
         assertEquals(listOf("a", "b", "c"), home.map { it.savedLabel })
         assertEquals(listOf(0, 1, 2), home.map { it.sortOrder })
@@ -314,7 +281,7 @@ class BackupBridgeTest {
 
     @Test
     fun theFillScreenFlagSurvivesExportAndImport() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.widgets.save(
             WidgetPlacement(
@@ -360,7 +327,7 @@ class BackupBridgeTest {
 
     @Test
     fun theReplaceClockFlagSurvivesExportAndImport() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.widgets.save(
             WidgetPlacement(
@@ -406,7 +373,7 @@ class BackupBridgeTest {
 
     @Test
     fun theClockStyleSurvivesExportAndImport() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.glancePreferences.setClockStyle(GlanceClockStyle.BoldTwoLine)
 
@@ -439,7 +406,7 @@ class BackupBridgeTest {
 
     @Test
     fun theGlanceSwitchesSurviveExportAndImport() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.glancePreferences.setNextEvent(true)
         fixture.glancePreferences.setNextAlarm(false)
@@ -484,7 +451,7 @@ class BackupBridgeTest {
 
     @Test
     fun theMusicAppsAndPauseSecondsSurviveExportAndImport() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.musicApps.marked.value = setOf("com.example.player", "com.example.music")
         fixture.usageBreakerPause.setPauseLength(12.seconds)
@@ -523,7 +490,7 @@ class BackupBridgeTest {
 
     @Test
     fun aPendingPlacementIsNotExported() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.widgets.save(
             WidgetPlacement(
@@ -546,7 +513,7 @@ class BackupBridgeTest {
 
     @Test
     fun theSymbolsSwitchIsRestoredAndOtherwiseDefaultsOff() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         val base = plannedRestore()
         val withSymbols = base.applied.settings!!.copy(
@@ -562,7 +529,7 @@ class BackupBridgeTest {
 
     @Test
     fun aSettingsOnlyPlanLeavesTheLibraryAndWidgetsAlone() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
 
         fixture.applier().apply(
@@ -597,7 +564,7 @@ class BackupBridgeTest {
 
     @Test
     fun aFailedSettingsWriteRollsBackAndThrows() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         val failing = FailingSettingsRepository(fixture.settingsRepo)
 
@@ -614,7 +581,7 @@ class BackupBridgeTest {
 
     @Test
     fun aFailedLibraryWriteRollsBackTheSettingsAndTheLayout() = runTest {
-        val fixture = BridgeFixture()
+        val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()
         fixture.library.failNextAddFavourite = true
 
@@ -648,226 +615,5 @@ class BackupBridgeTest {
         assertEquals(dev.sebesta.dastlauncher.data.backup.InstallOrigin.TRANSFERRED, transferred)
         assertTrue(transferred.discardsStoredData)
         assertEquals(4, guard.checks)
-    }
-
-    private fun plannedSettings(): BackupSettings = BackupSettings(
-        flags = mapOf(
-            SettingKey.BLACK_BACKGROUND to false,
-            SettingKey.SHOW_LABELS to true,
-            SettingKey.RAIL_HAPTIC_TICK to true,
-            SettingKey.NOTIFICATION_RESPECT_DND to true,
-            SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to false,
-            SettingKey.HIDE_STATUS_BAR to false,
-            SettingKey.CORNER_ACTION_ENABLED to true,
-        ),
-        numbers = mapOf(
-            SettingKey.HOME_DIM_PERCENT to 10,
-            SettingKey.HOME_BLOCK_OFFSET_DP to 24,
-        ),
-        texts = mapOf(
-            SettingKey.PRESET_ACCENT to "Teal",
-            SettingKey.ICON_SHAPE to "circle",
-            SettingKey.FONT to "system",
-            SettingKey.CLOCK_TAP_PACKAGE to "com.example.cal",
-            SettingKey.CLOCK_TAP_ACTIVITY to ".Main",
-        ),
-        choices = mapOf(
-            SettingKey.THEME to SettingKey.THEME_LIGHT,
-            SettingKey.ACCENT_SOURCE to SettingKey.ACCENT_PRESET,
-            SettingKey.THUMB_SIDE to SettingKey.THUMB_RIGHT,
-            SettingKey.HOME_ROTATION to SettingKey.ROTATION_FOLLOW_SYSTEM,
-            SettingKey.GESTURE_SWIPE_UP to SettingKey.OPEN_SEARCH,
-            SettingKey.GESTURE_SWIPE_DOWN to SettingKey.NOTIFICATION_SHADE,
-            SettingKey.GESTURE_DOUBLE_TAP to SettingKey.NOTHING,
-            SettingKey.GESTURE_LONG_PRESS to SettingKey.HOME_MENU,
-            SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB to SettingKey.OPEN_APP_SHEET,
-            SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER to SettingKey.NOTHING,
-            SettingKey.GESTURE_HOME_WHILE_HOME to SettingKey.OPEN_SEARCH,
-            SettingKey.CLOCK_TAP_ACTION to SettingKey.OPEN_APP,
-            SettingKey.DATE_TAP_ACTION to SettingKey.TAP_SEARCH,
-        ),
-        lists = mapOf(SettingKey.ICON_PACK_PACKAGES to listOf("com.example.newicons")),
-    )
-
-    private fun plannedRestore(): ImportPlan = ImportPlan(
-        warnings = emptyList(),
-        counts = dev.sebesta.dastlauncher.data.backup.ImportCounts(0, 0, 0),
-        skipped = emptyList(),
-        invalidSections = emptySet(),
-        applied = dev.sebesta.dastlauncher.data.backup.AppliedBackup(
-            settings = plannedSettings(),
-            webSearch = WebSearchChoice(
-                defaultEngineId = "google",
-                engines = listOf(WebSearchEngine("google", enabled = true, name = null, address = null)),
-            ),
-            favourites = listOf(Favourite(cameraReference, order = 0)),
-            folders = listOf(BackupFolder("Trips", order = 1, items = listOf(mailReference))),
-            renames = listOf(AppRename(mailReference, "Inbox zero")),
-            hiddenApps = listOf(BackupHiddenApp(cameraReference, BackupHiddenLevel.NEVER)),
-            iconChoices = listOf(IconChoice(mailReference, "com.example.icons", "inbox")),
-        ),
-        extras = dev.sebesta.dastlauncher.data.backup.AppliedExtras(
-            widgets = listOf(
-                BackupWidgetPlacement(
-                    providerPackage = "com.example.clock",
-                    providerClass = ".ClockWidget",
-                    profileKind = BackupProfileKind.WORK,
-                    layout = WidgetLayout(BackupWidgetSurface.WIDGET_PAGE, heightDp = 48, savedLabel = "Clock"),
-                ),
-            ),
-            usageHistory = listOf(
-                UsageRecord(UsageKind.APP, "com.example.mail/.Inbox", BackupProfileKind.PERSONAL, 9, 999),
-            ),
-            repairs = emptyList(),
-            changedCounts = emptyMap(),
-        ),
-    )
-
-    private fun backupWidget(
-        label: String,
-        surface: BackupWidgetSurface,
-        sortOrder: Int,
-        fullWidth: Boolean = false,
-        fillsScreen: Boolean = false,
-        replacesClock: Boolean = false,
-    ) = BackupWidgetPlacement(
-        providerPackage = "com.example.$label",
-        providerClass = ".Widget",
-        profileKind = BackupProfileKind.PERSONAL,
-        layout = WidgetLayout(
-            surface,
-            heightDp = 64,
-            savedLabel = label,
-            fullWidth = fullWidth,
-            sortOrder = sortOrder,
-            fillsScreen = fillsScreen,
-            replacesClock = replacesClock,
-        ),
-    )
-
-    private inner class BridgeFixture {
-        val settingsRepo = FakeSettingsRepository()
-        val launcher = FakeLauncherSettingsStore(iconPacks = listOf("com.example.icons"), respectDoNotDisturb = false)
-        val searchPrefs = FakeSearchPreferences(autoLaunch = true)
-        val webEngines = FakeWebEngineRepository()
-        val library = InMemoryBackupLibraryStore(
-            favourites = listOf(
-                FavouriteItem.App(mailKey),
-                FavouriteItem.Folder(ORIGINAL_FOLDER_ID),
-                FavouriteItem.App(cameraKey),
-            ),
-            folders = listOf(Folder(ORIGINAL_FOLDER_ID, STORED_FOLDER_NAME, listOf(FolderMember.App(workKey)))),
-            labels = listOf(CustomLabel(LibraryTarget.App(mailKey), "Mail renamed")),
-            hidden = listOf(HiddenApp(mapsKey, HiddenLevel.SearchOnly)),
-        )
-        val widgets = InMemoryWidgetPlacementStore(
-            placements = listOf(
-                WidgetPlacement(
-                    uuid = "w1",
-                    appWidgetId = 42,
-                    provider = WidgetProviderIdentity("com.example.weather", ".WeatherWidget"),
-                    profileKind = WidgetProfileKind.Personal,
-                    profileSerial = 99L,
-                    surface = WidgetSurface.HomeInline,
-                    heightDp = 96,
-                    savedLabel = "Weather",
-                    isPendingConfig = false,
-                ),
-            ),
-        )
-        val history = FakeLaunchHistory(
-            entries = listOf(LaunchHistoryEntry(mailKey, score = 3.4, lastLaunchedMillis = 1234L)),
-        )
-        val appIndex = FakeAppIndexRepository(
-            initial = readyIndex(
-                entry("com.example.mail", "Mail"),
-                entry("com.example.work", "Work", serial = WORK_SERIAL, kind = ModelProfileKind.Work),
-                entry("com.example.camera", "Camera"),
-                profiles = listOf(
-                    AppProfile(serial = PERSONAL_SERIAL, kind = ModelProfileKind.Personal, isPaused = false),
-                    AppProfile(serial = WORK_SERIAL, kind = ModelProfileKind.Work, isPaused = false),
-                ),
-            ),
-        )
-        val undo = FakeUndoCopyStore()
-        val glancePreferences = FakeGlancePreferences()
-        val musicApps = FakeMusicAppStore()
-        val usageBreakerPause = FakeUsageBreakerPauseSettings()
-
-        suspend fun arrangeLiveState() {
-            settingsRepo.setTheme(ThemeMode.Dark)
-            settingsRepo.setWallpaperDim(40)
-            settingsRepo.setThumbSide(ThumbSide.Left)
-            settingsRepo.setHomeBlockOffset(48)
-            settingsRepo.setHideStatusBar(true)
-            settingsRepo.setCornerActionEnabled(true)
-            settingsRepo.setHomeRotation(HomeRotation.PortraitOnly)
-            settingsRepo.setShowFavouriteLabels(false)
-            settingsRepo.setTickPerLetter(false)
-            settingsRepo.setGestures(
-                GestureBindings.Defaults.copy(
-                    doubleTap = GestureAction.OpenApp("com.example.maps", ".Main", BoundAppProfile.Personal),
-                ),
-            )
-            webEngines.select("google")
-            glancePreferences.setClockTapAction(GlanceTapAction.OpenApp("com.example.maps", ".Main"))
-            glancePreferences.setDateTapAction(GlanceTapAction.OpenSearch)
-        }
-
-        fun reader(using: SettingsRepository = settingsRepo): StoreBackupReader = StoreBackupReader(
-            settings = using,
-            launcherSettings = launcher,
-            searchPreferences = searchPrefs,
-            webEngines = webEngines,
-            library = library,
-            launchHistory = history,
-            widgetPlacements = widgets,
-            glancePreferences = glancePreferences,
-            musicApps = musicApps,
-            usageBreakerPause = usageBreakerPause,
-        )
-
-        fun exportSource(): StoreExportRequestSource =
-            StoreExportRequestSource(reader(), AppVersionSource { "0.9.0" })
-
-        fun importSource(): StoreImportRequestSource = StoreImportRequestSource(
-            reader = reader(),
-            appIndex = appIndex,
-            launcherSettings = launcher,
-            context = context,
-        )
-
-        fun applier(using: SettingsRepository = settingsRepo): StoreBackupApplier = StoreBackupApplier(
-            settings = using,
-            launcherSettings = launcher,
-            searchPreferences = searchPrefs,
-            webEngines = webEngines,
-            library = library,
-            widgetPlacements = widgets,
-            appIndex = appIndex,
-            reader = reader(using),
-            undoCopy = undo,
-            appVersion = AppVersionSource { "0.9.0" },
-            glancePreferences = glancePreferences,
-            musicAppPackages = musicApps,
-            usageBreakerPause = usageBreakerPause,
-        )
-    }
-
-    private companion object {
-        val writtenOn: LocalDate = LocalDate.of(2026, 12, 13)
-        const val STORED_FOLDER_NAME: String = "Everyday"
-        const val ORIGINAL_FOLDER_ID: Long = 7L
-        const val WORK_SERIAL: Long = 5L
-
-        val mailReference = AppReference("com.example.mail", ".Inbox", BackupProfileKind.PERSONAL)
-        val cameraReference = AppReference("com.example.camera", ".Main", BackupProfileKind.PERSONAL)
-        val workReference = AppReference("com.example.work", ".Main", BackupProfileKind.WORK)
-        val mapsReference = AppReference("com.example.maps", ".Main", BackupProfileKind.PERSONAL)
-
-        val mailKey = AppKey(mailReference.packageName, mailReference.activityName, LibraryProfileKind.Personal)
-        val cameraKey = AppKey(cameraReference.packageName, cameraReference.activityName, LibraryProfileKind.Personal)
-        val workKey = AppKey(workReference.packageName, workReference.activityName, LibraryProfileKind.Work)
-        val mapsKey = AppKey(mapsReference.packageName, mapsReference.activityName, LibraryProfileKind.Personal)
     }
 }

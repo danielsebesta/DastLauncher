@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.backup.AppReference
@@ -69,8 +70,8 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  *   codec has already resolved them, and they are ignored here.
  * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
  *   selected.
- * - Widget host and stack fields: the widget placement store has no host app key or stack, so those are not
- *   restored. A restored placement keeps its provider, profile, surface, height, label, the full-width,
+ * - Widget host fields: the widget placement store has no host app key, so it is not restored. A restored
+ *   placement keeps its provider, profile, surface, height, label, stack membership, the full-width,
  *   fill-screen and replace-clock flags and order, and starts as a placeholder (rule 60) with no device widget id.
  * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
  *   created.
@@ -234,7 +235,8 @@ internal class StoreBackupApplier @Inject constructor(
      * Replaces the placements with committed placeholders without a device widget id (rule 60, widgets spec rule 27).
      * They are saved directly, never through `commit`, which keeps one placement per surface. A pending row would be
      * hidden and swept on the next cold start, so these are not pending. Each surface is renumbered 0, 1, 2... in
-     * the order of the file's `sortOrder` (ties keep file order), so the stored order is dense and stable.
+     * the order of the file's `sortOrder` (ties keep file order), so the stored order is dense and stable. A stack
+     * keeps one outer position shared by its members and is dissolved when fewer than two widgets claim it.
      */
     private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
         for (placement in widgetPlacements.list()) {
@@ -242,10 +244,64 @@ internal class StoreBackupApplier @Inject constructor(
         }
         val profiles = appIndex.index.value.profiles
         widgets.groupBy { it.layout.surface }.values.forEach { onSurface ->
-            onSurface.sortedBy { it.layout.sortOrder }.forEachIndexed { order, widget ->
-                widgetPlacements.save(widget.toPlaceholder(order, profileSerialOf(widget.profileKind, profiles)))
-            }
+            restoreSurfaceWidgets(onSurface, profiles)
         }
+    }
+
+    private suspend fun restoreSurfaceWidgets(
+        widgets: List<BackupWidgetPlacement>,
+        profiles: List<AppProfile>,
+    ) {
+        val sorted = widgets.withIndex()
+            .sortedWith(
+                compareBy<IndexedValue<BackupWidgetPlacement>> { it.value.layout.sortOrder }
+                    .thenBy { it.index },
+            )
+        val stackSizes = sorted.mapNotNull { it.value.restoredStackId() }
+            .groupingBy { it }
+            .eachCount()
+        val liveStackIds = stackSizes.filterValues { it >= MIN_STACK_MEMBERS }.keys
+        val resolved = sorted.map { indexed ->
+            indexed to indexed.value.restoredStackId()?.takeIf { it in liveStackIds }
+        }
+        val stacks = resolved.mapNotNull { (indexed, stackId) -> stackId?.let { indexed to it } }
+            .groupBy({ it.second }, { it.first })
+            .map { (stackId, members) ->
+                val orderedMembers = members.sortedWith(
+                    compareBy<IndexedValue<BackupWidgetPlacement>> { it.value.layout.stackOrder }
+                        .thenBy { it.index },
+                )
+                WidgetRestoreGroup(
+                    sortKey = members.minOf { it.value.layout.sortOrder },
+                    firstIndex = members.minOf { it.index },
+                    stackId = stackId,
+                    members = orderedMembers,
+                )
+            }
+        val singles = resolved.filter { it.second == null }.map { (indexed, _) ->
+            WidgetRestoreGroup(
+                sortKey = indexed.value.layout.sortOrder,
+                firstIndex = indexed.index,
+                stackId = null,
+                members = listOf(indexed),
+            )
+        }
+        (singles + stacks)
+            .sortedWith(compareBy({ it.sortKey }, { it.firstIndex }))
+            .forEachIndexed { order, group ->
+                group.members.forEach { member ->
+                    val widget = member.value
+                    val stackId = group.stackId
+                    widgetPlacements.save(
+                        widget.toPlaceholder(
+                            sortOrder = order,
+                            profileSerial = profileSerialOf(widget.profileKind, profiles),
+                            stackId = stackId,
+                            stackOrder = if (stackId == null) 0 else widget.layout.stackOrder,
+                        ),
+                    )
+                }
+            }
     }
 
     private suspend fun currentFavouriteTargets(): List<LibraryTarget> =
@@ -355,6 +411,14 @@ internal class StoreBackupApplier @Inject constructor(
 }
 
 private const val WRITE_REFUSED: String = "A library write was refused while restoring a backup"
+private const val MIN_STACK_MEMBERS = 2
+
+private data class WidgetRestoreGroup(
+    val sortKey: Int,
+    val firstIndex: Int,
+    val stackId: String?,
+    val members: List<IndexedValue<BackupWidgetPlacement>>,
+)
 
 private fun requireWritten(written: Boolean) {
     if (!written) throw IllegalStateException(WRITE_REFUSED)
@@ -379,7 +443,17 @@ private fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (t
     BackupProfileKind.WORK -> WidgetProfileKind.Work
 }
 
-private fun BackupWidgetPlacement.toPlaceholder(order: Int, profileSerial: Long?): WidgetPlacement = WidgetPlacement(
+private fun BackupWidgetPlacement.restoredStackId(): String? {
+    if (layout.surface == BackupWidgetSurface.APP_SHEET || layout.fillsScreen || layout.replacesClock) return null
+    return layout.stackId?.takeIf { it.isNotBlank() }
+}
+
+private fun BackupWidgetPlacement.toPlaceholder(
+    sortOrder: Int,
+    profileSerial: Long?,
+    stackId: String?,
+    stackOrder: Int,
+): WidgetPlacement = WidgetPlacement(
     uuid = UUID.randomUUID().toString(),
     appWidgetId = null,
     provider = WidgetProviderIdentity(providerPackage, providerClass),
@@ -390,9 +464,11 @@ private fun BackupWidgetPlacement.toPlaceholder(order: Int, profileSerial: Long?
     savedLabel = layout.savedLabel,
     isPendingConfig = false,
     fullWidth = layout.fullWidth,
-    sortOrder = order,
+    sortOrder = sortOrder,
     fillsScreen = layout.fillsScreen,
     replacesClock = layout.replacesClock,
+    stackId = stackId,
+    stackOrder = stackOrder,
 )
 
 private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {
@@ -403,7 +479,7 @@ private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {
 
 private fun profileSerialOf(
     kind: BackupProfileKind,
-    profiles: List<dev.sebesta.dastlauncher.core.model.AppProfile>,
+    profiles: List<AppProfile>,
 ): Long? {
     val wanted = when (kind) {
         BackupProfileKind.PERSONAL -> listOf(ModelProfileKind.Personal)

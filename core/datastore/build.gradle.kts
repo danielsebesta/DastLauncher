@@ -10,7 +10,7 @@ android {
 dependencies {
     api(project(":core:designsystem"))
     implementation(libs.androidx.datastore.preferences)
-    api(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.runtime)
     implementation(libs.kotlinx.coroutines.core)
 
     testImplementation(libs.androidx.test.core)

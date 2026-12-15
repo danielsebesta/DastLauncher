@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
@@ -63,6 +64,7 @@ internal class SettingsNavigationTest {
             strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext()),
             glancePreferences = FakeGlancePreferences(),
             customFonts = FakeCustomFontStore(),
+            savedState = SavedStateHandle(),
         )
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()

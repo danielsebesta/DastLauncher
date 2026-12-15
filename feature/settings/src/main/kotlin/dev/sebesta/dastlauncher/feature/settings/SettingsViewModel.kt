@@ -56,7 +56,7 @@ class SettingsViewModel @Inject internal constructor(
     private val glancePreferences: MutableGlancePreferences,
     private val customFonts: CustomFontStore,
     deviceSdk: DeviceSdk = DeviceSdk { 0 },
-    private val savedState: SavedStateHandle = SavedStateHandle(),
+    private val savedState: SavedStateHandle,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 

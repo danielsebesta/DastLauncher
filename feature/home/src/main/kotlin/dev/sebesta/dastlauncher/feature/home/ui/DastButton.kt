@@ -20,63 +20,75 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.data.icons.AppIcon
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 
 /**
- * The action button in the bottom corner on the thumb side (design brief section 3): a tap runs [tap], a swipe up
- * from the button runs [swipeUp], and a long-press asks to choose the two. It springs to tighter corners while
- * pressed, the expressive moment the brief gives it. TalkBack reads the tap action as its name and offers the swipe
- * action and the choice as custom actions, so no gesture is needed.
+ * The Dast Button in the bottom corner on the thumb side (design brief section 3, parity L7 and X5): a tap runs the
+ * tap action, a swipe up from the button runs the swipe-up action, and a long-press opens the quick chooser for the
+ * tap. Its icon and accessible name follow the tap action. It springs to tighter corners while pressed, the
+ * expressive moment the brief gives it; the motion scheme already honours reduced motion. TalkBack offers the
+ * swipe-up action and the chooser as custom actions, so no gesture is needed.
  */
 @Composable
-internal fun HomeActionButton(
-    tap: ActionButtonAction,
-    swipeUp: ActionButtonAction,
-    onAction: (ActionButtonAction) -> Unit,
-    onChooseActions: () -> Unit,
+internal fun DastButton(
+    state: DastButtonState,
+    onAction: (DastButtonAction) -> Unit,
+    onChoose: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val interactions = remember { MutableInteractionSource() }
     val pressed by interactions.collectIsPressedAsState()
     val currentOnAction by rememberUpdatedState(onAction)
-    val swipeLabel = actionLabel(swipeUp)
+    val currentOnChoose by rememberUpdatedState(onChoose)
+    val currentSwipeUp by rememberUpdatedState(state.swipeUp)
+    val name = state.tap.label(state.torchOn, state.tapApp)
+    val swipeLabel = stringResource(R.string.home_dast_swipe_up, state.swipeUp.label(state.torchOn, state.swipeApp))
+    val chooseLabel = stringResource(R.string.home_action_button_choose)
+    val swipes = state.swipeUp != DastButtonAction.Nothing
     ExpressiveMotion {
         val corner by animateDpAsState(
             targetValue = if (pressed) HomeTokens.ActionButtonPressedCorner else HomeTokens.ActionButtonCorner,
             animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-            label = "action button corner",
+            label = "dast button corner",
         )
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
                 .clip(roundedCornerShape(corner))
-                .background(MaterialTheme.colorScheme.primary)
+                .background(MaterialTheme.colorScheme.primaryContainer)
                 .combinedClickable(
                     interactionSource = interactions,
                     indication = ripple(),
                     role = Role.Button,
-                    onClickLabel = actionLabel(tap),
-                    onLongClickLabel = stringResource(R.string.home_action_button_choose),
-                    onLongClick = onChooseActions,
-                    onClick = { onAction(tap) },
+                    onClickLabel = name,
+                    onLongClickLabel = chooseLabel,
+                    onLongClick = onChoose,
+                    onClick = { onAction(state.tap) },
                 )
-                .swipeUpToRun { currentOnAction(swipeUp) }
+                .then(if (swipes) Modifier.swipeUpToRun { currentOnAction(currentSwipeUp) } else Modifier)
                 .semantics {
-                    customActions = listOf(
+                    contentDescription = name
+                    customActions = listOfNotNull(
                         CustomAccessibilityAction(swipeLabel) {
-                            currentOnAction(swipeUp)
+                            currentOnAction(currentSwipeUp)
+                            true
+                        }.takeIf { swipes },
+                        CustomAccessibilityAction(chooseLabel) {
+                            currentOnChoose()
                             true
                         },
                     )
@@ -84,13 +96,24 @@ internal fun HomeActionButton(
                 .testTag(HomeTestTags.ACTION_BUTTON),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                painter = painterResource(actionIcon(tap)),
-                contentDescription = actionLabel(tap),
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(Sizes.RowIcon),
-            )
+            DastButtonGlyph(state)
         }
+    }
+}
+
+/** What the button draws: the app's own icon for an app action, else the action's glyph. */
+@Composable
+private fun DastButtonGlyph(state: DastButtonState) {
+    val app = state.tapApp
+    if (app != null) {
+        AppIcon(id = app.id, label = app.label, size = Sizes.RowIcon)
+    } else {
+        Icon(
+            imageVector = state.tap.icon(state.torchOn),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.size(Sizes.RowIcon),
+        )
     }
 }
 
@@ -108,39 +131,22 @@ private fun Modifier.swipeUpToRun(onSwipe: () -> Unit): Modifier = pointerInput(
     )
 }
 
-@Composable
-private fun actionLabel(action: ActionButtonAction): String = when (action) {
-    ActionButtonAction.Search -> stringResource(R.string.home_action_search)
-    ActionButtonAction.Camera -> stringResource(R.string.home_action_camera)
-}
-
-private fun actionIcon(action: ActionButtonAction): Int = when (action) {
-    ActionButtonAction.Search -> R.drawable.home_ic_search
-    ActionButtonAction.Camera -> R.drawable.home_ic_camera
-}
-
 @Preview
 @Composable
-private fun HomeActionButtonPreview() {
+private fun DastButtonPreview() {
     DastLauncherTheme {
-        HomeActionButton(
-            tap = ActionButtonAction.Search,
-            swipeUp = ActionButtonAction.Camera,
-            onAction = {},
-            onChooseActions = {},
-        )
+        DastButton(state = DastButtonState(), onAction = {}, onChoose = {})
     }
 }
 
 @Preview
 @Composable
-private fun HomeActionButtonCameraPreview() {
+private fun DastButtonFlashlightOnPreview() {
     DastLauncherTheme {
-        HomeActionButton(
-            tap = ActionButtonAction.Camera,
-            swipeUp = ActionButtonAction.Search,
+        DastButton(
+            state = DastButtonState(tap = DastButtonAction.Flashlight, torchOn = true),
             onAction = {},
-            onChooseActions = {},
+            onChoose = {},
         )
     }
 }

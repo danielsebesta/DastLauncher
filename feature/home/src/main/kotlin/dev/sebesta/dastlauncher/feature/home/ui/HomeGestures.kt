@@ -110,12 +110,8 @@ internal class HomeGestures(
     private var touchedWidgetSlot: WidgetSlotState? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
-    /** The action button's bounds in the window; a touch there is the button's own. */
+    /** The Dast Button's bounds in the window; a touch there is the button's own. Zero while it is turned off. */
     var actionButtonBounds: Rect = Rect.Zero
-
-    /** The corner quick-action button's bounds; reported only while the setting shows it (parity X5). */
-    var cornerActionBounds: Rect = Rect.Zero
-    var cornerActionEnabled = false
 
     /** The glance header's bounds; a long-press there opens the glance sheet, not the home menu. */
     var headerBounds: () -> Rect = { Rect.Zero }
@@ -146,7 +142,6 @@ internal class HomeGestures(
         val target = touchTargetAt(
             position = position,
             actionButtonBounds = actionButtonBounds,
-            cornerActionBounds = cornerActionBounds.takeIf { cornerActionEnabled } ?: Rect.Zero,
             headerBounds = headerBounds(),
             inRail = inRail,
             inClockWidget = inClockWidget,
@@ -411,7 +406,7 @@ internal fun rememberHomeGestures(
     )
     gestures.onEvent = onEvent
     gestures.railTeachActive = state.railTeach
-    gestures.cornerActionEnabled = state.preferences.cornerActionEnabled
+    if (state.dastButton == null) gestures.actionButtonBounds = Rect.Zero
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset
     gestures.usableBottom = metrics.topInset + metrics.usableHeight
@@ -438,7 +433,6 @@ private fun rememberRailConfig(layout: RailLayout, entries: List<RailEntry>, pre
 private fun touchTargetAt(
     position: Offset,
     actionButtonBounds: Rect,
-    cornerActionBounds: Rect,
     headerBounds: Rect,
     inRail: Boolean,
     inClockWidget: Boolean,
@@ -447,8 +441,6 @@ private fun touchTargetAt(
     topLine: Float,
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
-
-    cornerActionBounds.contains(position) -> TouchTarget.CornerActionButton
 
     // The clock widget sits inside the header's bounds, so it is checked before the header zone.
     inClockWidget -> TouchTarget.Widget

@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,6 +51,10 @@ internal class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {
         homeState.value = homeState.value.copy(privateSpaceHideWhenLocked = on)
+    }
+
+    override suspend fun setDastButton(button: DastButtonSettings) {
+        homeState.value = homeState.value.copy(dastButton = button)
     }
 
     override suspend fun setGestures(bindings: GestureBindings) {

@@ -164,7 +164,7 @@ private fun SettingsCardGroupScope.homeSwitchRows(
     }
 }
 
-/** The switches that shape the home screen itself rather than the app list: the status bar and the corner row. */
+/** The switch that shapes the home screen itself rather than the app list: the status bar. */
 private fun SettingsCardGroupScope.homeScreenSwitchRows(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
@@ -176,15 +176,6 @@ private fun SettingsCardGroupScope.homeScreenSwitchRows(
             summary = stringResource(R.string.settings_hide_status_bar_summary),
             checked = state.home.hideStatusBar,
             onCheckedChange = { onEvent(SettingsEvent.HideStatusBarChanged(it)) },
-            enabled = enabled,
-        )
-    }
-    setting(SearchableSetting.CornerActions) {
-        SettingsSwitchRow(
-            title = stringResource(R.string.settings_corner_actions_title),
-            summary = stringResource(R.string.settings_corner_actions_summary),
-            checked = state.home.cornerActionEnabled,
-            onCheckedChange = { onEvent(SettingsEvent.CornerActionEnabledChanged(it)) },
             enabled = enabled,
         )
     }

@@ -121,14 +121,18 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
-    fun theCornerQuickActionsSwitchIsOffByDefaultAndKept() = runTest {
+    fun theDastButtonIsStoredWholeAndReadBack() = runTest {
         val repository = repository()
+        val app = GestureAction.OpenApp("com.example.notes", "com.example.notes.Main", BoundAppProfile.Work)
+        val button = DastButtonSettings(
+            enabled = false,
+            tap = DastButtonAction.OpenApp(app),
+            swipeUp = DastButtonAction.Nothing,
+        )
 
-        assertEquals(false, repository.home.first().cornerActionEnabled)
+        repository.setDastButton(button)
 
-        repository.setCornerActionEnabled(true)
-
-        assertEquals(true, repository.home.first().cornerActionEnabled)
+        assertEquals(button, repository.home.first().dastButton)
     }
 
     @Test

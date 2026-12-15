@@ -184,7 +184,7 @@ internal class StoreBackupApplier @Inject constructor(
         settings.setCustomFont(if (keep) settings.appearance.first().customFont else null)
     }
 
-    /** The home-page choices: thumb side, the rail tick, favourite labels, status bar and rotation. */
+    /** The home-page choices: thumb side, the rail tick, favourite labels, status bar, the Dast Button, rotation. */
     private suspend fun applyHomeChoices(backupSettings: BackupSettings) {
         settings.setThumbSide(
             when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
@@ -195,7 +195,7 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.flags[SettingKey.SHOW_LABELS]?.let { settings.setShowFavouriteLabels(it) }
         backupSettings.flags[SettingKey.RAIL_HAPTIC_TICK]?.let { settings.setTickPerLetter(it) }
         backupSettings.flags[SettingKey.HIDE_STATUS_BAR]?.let { settings.setHideStatusBar(it) }
-        backupSettings.flags[SettingKey.CORNER_ACTION_ENABLED]?.let { settings.setCornerActionEnabled(it) }
+        settings.setDastButton(DastButtonBackupMapping.fromBackup(backupSettings))
         backupSettings.choices[SettingKey.HOME_ROTATION]?.let { wire ->
             settings.setHomeRotation(
                 when (wire) {

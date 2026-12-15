@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import kotlin.time.Duration
@@ -54,8 +55,12 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         /** Empty-space long-press home menu (gestures r17–20); distinct from the glance header menu. */
         val homeMenuOpen: Boolean = false,
-        /** The corner quick-action sheet (parity X5); off unless the setting and the button asked for it. */
+        /** The quick-action sheet (parity X5), opened by the Dast Button's Quick actions action. */
         val cornerActionsOpen: Boolean = false,
+        /** The Dast Button in the bottom corner (parity L7, X5); null while the user turned it off. */
+        val dastButton: DastButtonState? = DastButtonState(),
+        /** The Dast Button's long-press chooser of what a tap does, open over home. */
+        val dastChooserOpen: Boolean = false,
         /** The clock and favourites are being moved: a handle shows and the rest of home takes no touches. */
         val movingBlock: Boolean = false,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
@@ -92,7 +97,12 @@ sealed interface HomeUiState {
 
         /** True while a sheet or popup is open over the column; the rail then stays away and touches stay on it. */
         val sheetOpen: Boolean
-            get() = optionsFor != null || folderSheet != null || rowPopup != null || homeMenuOpen || cornerActionsOpen
+            get() = optionsFor != null ||
+                folderSheet != null ||
+                rowPopup != null ||
+                homeMenuOpen ||
+                cornerActionsOpen ||
+                dastChooserOpen
     }
 }
 
@@ -108,6 +118,12 @@ sealed interface HomeMessage {
     /** The lock service is off, so a Lock screen binding cannot run (gestures spec rules 41-42). */
     data object ScreenLockUnavailable : HomeMessage
 
-    /** No app took the still-image camera intent of the action button. */
+    /** No app took the still-image camera intent of the Dast Button. */
     data object CameraUnavailable : HomeMessage
+
+    /** The system refused the torch, usually because another app holds the camera. */
+    data object FlashlightUnavailable : HomeMessage
+
+    /** No app took the calculator, alarms or calendar intent of the Dast Button. */
+    data object SystemAppUnavailable : HomeMessage
 }

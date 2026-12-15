@@ -10,6 +10,8 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import dev.sebesta.dastlauncher.feature.home.dastbutton.AndroidDastButtonDevice
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
 import javax.inject.Singleton
 
 /**
@@ -41,6 +43,9 @@ internal interface HomeDataModule {
 
     @Binds
     fun railTeachStore(source: SharedPreferencesRailTeachStore): RailTeachStore
+
+    @Binds
+    fun dastButtonDevice(device: AndroidDastButtonDevice): DastButtonDevice
 
     companion object {
         @Provides

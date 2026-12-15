@@ -102,8 +102,8 @@ interface SettingsRepository {
     /** Whether home may rotate with the device or stays portrait (parity T6). */
     suspend fun setHomeRotation(rotation: HomeRotation) = Unit
 
-    /** The corner quick-action button and its sheet on home (parity X5); off by default. */
-    suspend fun setCornerActionEnabled(on: Boolean) = Unit
+    /** The Dast Button in home's bottom corner, written whole so its three values never half-apply (L7, X5). */
+    suspend fun setDastButton(button: DastButtonSettings) = Unit
 
     /**
      * Android 15's own "hide private space when locked" (app index spec rule 54), off by default and ignored on

@@ -21,7 +21,16 @@ internal object StoredKeys {
     val SortWithinSectionByUsage = booleanPreferencesKey("sort_within_section_by_usage")
     val HideStatusBar = booleanPreferencesKey("hide_status_bar")
     val HomeRotation = stringPreferencesKey("home_rotation")
-    val CornerActionEnabled = booleanPreferencesKey("corner_action_enabled")
+    val DastButtonEnabled = booleanPreferencesKey("dast_button_enabled")
+    val DastButtonTap = stringPreferencesKey("dast_button_tap")
+    val DastButtonSwipeUp = stringPreferencesKey("dast_button_swipe_up")
+
+    /** The corner quick-action switch (parity X5) before the Dast Button replaced it; read once, never written. */
+    val LegacyCornerActionEnabled = booleanPreferencesKey("corner_action_enabled")
+
+    /** The search button's actions as `:core:datastore` kept them before the Dast Button; read, never written. */
+    val LegacyActionButtonTap = stringPreferencesKey("home_action_button_tap")
+    val LegacyActionButtonSwipeUp = stringPreferencesKey("home_action_button_swipe_up")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
     val FontSize = stringPreferencesKey("font_size")
     val FontFamily = stringPreferencesKey("font_family")

@@ -378,8 +378,8 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
-        is SettingsEvent.CornerActionEnabledChanged -> {
-            save { setCornerActionEnabled(event.on) }
+        is SettingsEvent.DastButtonChanged -> {
+            save { setDastButton(event.button) }
             true
         }
 

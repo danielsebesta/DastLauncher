@@ -4,11 +4,8 @@ package dev.sebesta.dastlauncher.feature.home.arbiter
 internal sealed interface TouchTarget {
     data object Rail : TouchTarget
 
-    /** The action button; it runs its own tap, long-press and swipe up (design brief section 3). */
+    /** The Dast Button; it runs its own tap, long-press and swipe up (design brief section 3, parity L7). */
     data object ActionButton : TouchTarget
-
-    /** The optional corner quick-action button (parity X5); it opens its sheet itself. */
-    data object CornerActionButton : TouchTarget
 
     /**
      * A row of the column. [favourite] says it sits in the favourites block, where a long-press can be

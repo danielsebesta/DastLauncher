@@ -372,16 +372,6 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun theCornerActionButtonKeepsItsTouchesWhateverTheyDo() {
-        val run = searchRun().down(TouchTarget.CornerActionButton).move(500f, 300f)
-
-        assertEquals(ArbiterState.ButtonOwned(1), run.state)
-        assertFalse(run.state.consumesTouches)
-        assertTrue(run.effects.isEmpty())
-        assertEquals(ArbiterState.Idle, run.up().state)
-    }
-
-    @Test
     fun withTheColumnScrolledAwayAnUpwardSwipeOnEmptySpaceIsNotTheSearchSwipe() {
         val run = run().down(TouchTarget.Other).move(500f, 400f)
 

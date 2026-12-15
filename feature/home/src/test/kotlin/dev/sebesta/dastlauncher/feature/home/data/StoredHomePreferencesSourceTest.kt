@@ -9,6 +9,8 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.Flow
@@ -27,8 +29,6 @@ class StoredHomePreferencesSourceTest {
                 StoredHomeSettings(
                     showAlphabetOnHome = true,
                     homeDimPercent = 40,
-                    actionButtonTap = ActionButtonAction.Camera,
-                    actionButtonSwipeUp = ActionButtonAction.Search,
                 ),
             ),
             FixedSettings(
@@ -40,6 +40,7 @@ class StoredHomePreferencesSourceTest {
                     tickPerLetter = false,
                     showSuggestions = false,
                     sortWithinSectionByUsage = true,
+                    dastButton = DastButtonSettings(tap = DastButtonAction.Camera, swipeUp = DastButtonAction.Search),
                 ),
             ),
         )
@@ -50,8 +51,7 @@ class StoredHomePreferencesSourceTest {
                 tickPerLetter = false,
                 showAlphabetOnHome = true,
                 homeDimPercent = 40,
-                actionButtonTap = ActionButtonAction.Camera,
-                actionButtonSwipeUp = ActionButtonAction.Search,
+                dastButton = DastButtonSettings(tap = DastButtonAction.Camera, swipeUp = DastButtonAction.Search),
                 showRail = false,
                 showFavouriteLabels = false,
                 showSuggestions = false,
@@ -75,16 +75,17 @@ class StoredHomePreferencesSourceTest {
     }
 
     @Test
-    fun theCornerActionSwitchReachesThePreferences() = runTest {
+    fun theDastButtonReachesThePreferences() = runTest {
+        val button = DastButtonSettings(enabled = false, tap = DastButtonAction.QuickActions)
         val source = StoredHomePreferencesSource(
             FixedHomeSettingsStore(StoredHomeSettings()),
             FixedSettings(
                 appearance = AppearanceSettings(),
-                home = HomeSettings(cornerActionEnabled = true),
+                home = HomeSettings(dastButton = button),
             ),
         )
 
-        assertEquals(true, source.preferences.first().cornerActionEnabled)
+        assertEquals(button, source.preferences.first().dastButton)
     }
 
     @Test

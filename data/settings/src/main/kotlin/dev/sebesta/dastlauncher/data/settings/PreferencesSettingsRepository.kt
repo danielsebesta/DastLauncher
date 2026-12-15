@@ -106,7 +106,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             blockOffsetDp = offsetDp,
             hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
             rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
-            cornerActionEnabled = preferences[StoredKeys.CornerActionEnabled] ?: false,
+            dastButton = preferences.dastButton(),
             privateSpaceHideWhenLocked = preferences[StoredKeys.PrivateSpaceHideWhenLocked] ?: false,
         )
     }
@@ -213,8 +213,12 @@ internal class PreferencesSettingsRepository @Inject constructor(
         dataStore.edit { it[StoredKeys.HomeRotation] = rotation.toStoredValue() }
     }
 
-    override suspend fun setCornerActionEnabled(on: Boolean) {
-        dataStore.edit { it[StoredKeys.CornerActionEnabled] = on }
+    override suspend fun setDastButton(button: DastButtonSettings) {
+        dataStore.edit { preferences ->
+            preferences[StoredKeys.DastButtonEnabled] = button.enabled
+            preferences[StoredKeys.DastButtonTap] = DastButtonActionCodec.encode(button.tap)
+            preferences[StoredKeys.DastButtonSwipeUp] = DastButtonActionCodec.encode(button.swipeUp)
+        }
     }
 
     override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {
@@ -251,6 +255,28 @@ internal class PreferencesSettingsRepository @Inject constructor(
             }
         }
     }
+}
+
+/**
+ * The Dast Button as stored. Before it was first written, an install that had the corner quick actions (parity X5)
+ * on reads Quick actions as its tap, so that button keeps doing what it did; otherwise the search button's own
+ * stored actions carry over, and the defaults rule when there are none. The tap never reads as
+ * [DastButtonAction.Nothing]: the switch turns the button off instead.
+ */
+internal fun Preferences.dastButton(): DastButtonSettings {
+    val defaults = DastButtonSettings()
+    val legacyTap = if (this[StoredKeys.LegacyCornerActionEnabled] == true) {
+        DastButtonAction.QuickActions
+    } else {
+        legacyActionButtonAction(this[StoredKeys.LegacyActionButtonTap]) ?: defaults.tap
+    }
+    val legacySwipe = legacyActionButtonAction(this[StoredKeys.LegacyActionButtonSwipeUp]) ?: defaults.swipeUp
+    val tap = DastButtonActionCodec.decode(this[StoredKeys.DastButtonTap], legacyTap)
+    return DastButtonSettings(
+        enabled = this[StoredKeys.DastButtonEnabled] ?: defaults.enabled,
+        tap = if (tap == DastButtonAction.Nothing) defaults.tap else tap,
+        swipeUp = DastButtonActionCodec.decode(this[StoredKeys.DastButtonSwipeUp], legacySwipe),
+    )
 }
 
 private fun ConfigurableGesture.storedKey(): Preferences.Key<String> = when (this) {

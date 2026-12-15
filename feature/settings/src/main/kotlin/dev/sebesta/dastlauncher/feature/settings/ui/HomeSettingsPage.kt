@@ -9,9 +9,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.get
+import dev.sebesta.dastlauncher.data.settings.with
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
@@ -23,8 +28,8 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
  * The Home rows this version can apply: the home role, which is also the way out to another launcher (settings spec
  * rule 12), the thumb side (rule 39), the glance clock style (the same choice the glance menu offers), the
  * favourite labels (rule 37), the rail with its tick (home and rail spec rules 19 and 30), the suggested most-used
- * apps (parity H5), sorting inside a letter by usage (parity L6), the rotation choice (parity T6) and hiding
- * the status bar (parity C10).
+ * apps (parity H5), sorting inside a letter by usage (parity L6), the rotation choice (parity T6), hiding
+ * the status bar (parity C10) and the Dast Button (parity L7, X5).
  */
 @Composable
 internal fun HomeSettingsPage(
@@ -40,6 +45,7 @@ internal fun HomeSettingsPage(
     var choosingTap by remember { mutableStateOf<TapTarget?>(null) }
     var pickingAppFor by remember { mutableStateOf<TapTarget?>(null) }
     var choosingRotation by remember { mutableStateOf(false) }
+    var choosingButton by remember { mutableStateOf<DastButtonSlot?>(null) }
     SettingsPageColumn(modifier = modifier) {
         HomeSettingsGroup(
             state = state,
@@ -54,7 +60,19 @@ internal fun HomeSettingsPage(
             onChooseDateTap = { choosingTap = TapTarget.Date },
             onChooseRotation = { choosingRotation = true },
         )
+        DastButtonSettingsGroup(
+            state = state,
+            onEvent = onEvent,
+            enabled = !state.isLoading,
+            onChoose = { choosingButton = it },
+        )
     }
+    DastButtonDialogs(
+        state = state,
+        choosing = choosingButton,
+        onChoosing = { choosingButton = it },
+        onEvent = onEvent,
+    )
     TapActionDialogs(
         state = state,
         choosing = choosingTap,
@@ -124,6 +142,54 @@ private fun HomeChoiceDialogs(
                 onEvent(SettingsEvent.HomeRotationSelected(rotation))
             },
             onDismiss = { onRotationChoosing(false) },
+        )
+    }
+}
+
+/**
+ * The Dast Button's pickers: the action sheet for [choosing], then the app picker when "An app" was picked. Private
+ * Space apps never reach the picker ([dev.sebesta.dastlauncher.feature.settings.toGestureAppOptions]).
+ */
+@Composable
+private fun DastButtonDialogs(
+    state: SettingsUiState,
+    choosing: DastButtonSlot?,
+    onChoosing: (DastButtonSlot?) -> Unit,
+    onEvent: (SettingsEvent) -> Unit,
+) {
+    var pickingAppFor by remember { mutableStateOf<DastButtonSlot?>(null) }
+    val button = state.home.dastButton
+    fun choose(target: DastButtonSlot, action: DastButtonAction) {
+        onEvent(SettingsEvent.DastButtonChanged(button.with(target, action)))
+    }
+    choosing?.let { target ->
+        DastButtonActionSheet(
+            target = target,
+            selected = button[target],
+            lockServiceEnabled = state.lockServiceEnabled,
+            onSelect = { choice ->
+                onChoosing(null)
+                when (choice) {
+                    DastButtonChoice.App -> pickingAppFor = target
+                    is DastButtonChoice.Fixed -> choose(target, choice.action)
+                }
+            },
+            onDismiss = { onChoosing(null) },
+        )
+    }
+    pickingAppFor?.let { target ->
+        AppPickerDialog(
+            options = state.gestureAppOptions,
+            onSelect = { option ->
+                pickingAppFor = null
+                choose(
+                    target,
+                    DastButtonAction.OpenApp(
+                        GestureAction.OpenApp(option.packageName, option.activityName, option.profile),
+                    ),
+                )
+            },
+            onDismiss = { pickingAppFor = null },
         )
     }
 }

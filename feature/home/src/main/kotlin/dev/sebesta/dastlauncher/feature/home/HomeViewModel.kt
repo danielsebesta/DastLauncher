@@ -44,6 +44,12 @@ import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonCoordinator
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastLocal
+import dev.sebesta.dastlauncher.feature.home.dastbutton.IdleDastButtonDevice
+import dev.sebesta.dastlauncher.feature.home.dastbutton.resolveDastButton
 import dev.sebesta.dastlauncher.feature.home.data.DASTLAUNCHER_SECTION_RECENT_MAX
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
@@ -119,6 +125,7 @@ class HomeViewModel @Inject internal constructor(
     private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     private val railTeachStore: RailTeachStore = IdleRailTeachStore,
+    private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -248,6 +255,35 @@ class HomeViewModel @Inject internal constructor(
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
     )
 
+    private val dast = DastButtonCoordinator(
+        device = dastButtonDevice,
+        settings = settings,
+        shortcuts = rowPopupData.shortcuts,
+        entries = { appIndex.index.value.entries },
+        scope = viewModelScope,
+        current = { local.value.dast },
+        change = { transform -> local.update { it.copy(dast = transform(it.dast)) } },
+        host = object : DastButtonCoordinator.Host {
+            override fun showMessage(message: HomeMessage) {
+                local.update { it.copy(message = message) }
+            }
+
+            override fun launch(app: AppEntry) {
+                launches.launch(app, bounds = null)
+            }
+
+            override fun closeOtherSheets() {
+                rowPopups.close()
+                sheet.close()
+                local.update { it.copy(homeMenuOpen = false, cornerActionsOpen = false, folderSheet = null) }
+            }
+
+            override fun unsettle() {
+                homePress.onUnsettled()
+            }
+        },
+    ).also { it.start() }
+
     init {
         // A lock drops the open sheet's shortcuts at once (rule 64). An unlock opens the section expanded (rule 52).
         viewModelScope.launch {
@@ -360,8 +396,14 @@ class HomeViewModel @Inject internal constructor(
 
             HomeEvent.HomePressed -> onHomePressed()
 
-            else -> if (!onPromptEvent(event) && !onNoticeAndCardEvent(event)) onSheetEvent(event)
+            else -> onRoutedEvent(event)
         }
+    }
+
+    /** The prompts, the Dast Button, the notices and cards, and last the sheets each get their own events. */
+    private fun onRoutedEvent(event: HomeEvent) {
+        if (onPromptEvent(event) || dast.onEvent(event) || onNoticeAndCardEvent(event)) return
+        onSheetEvent(event)
     }
 
     /**
@@ -774,6 +816,7 @@ class HomeViewModel @Inject internal constructor(
         notificationAccess.refresh()
         notificationAccess.rebind()
         mediaPlayback.refresh()
+        dast.refresh()
     }
 
     private fun ready(
@@ -786,14 +829,7 @@ class HomeViewModel @Inject internal constructor(
         val local = notice.local
         val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
-        // One read feeds both the card (its own cap) and the wider "DastLauncher" section rows.
-        val recentApps = recentlyInstalledHolder.visibleApps(
-            entries = index.entries,
-            favouriteIds = favourites.map { it.id }.toSet(),
-            dismissedKeys = local.dismissedRecentlyInstalled,
-            firstRunAtMillis = appIndex.firstRunAtMillis,
-            maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
-        )
+        val recentApps = recentApps(index, favourites, local)
         return HomeUiState.Ready(
             favouriteItems = favouriteItems,
             sections = index.homeSections(
@@ -820,7 +856,9 @@ class HomeViewModel @Inject internal constructor(
             dastLauncherSection = dastLauncherSection(recentApps),
             optionsFor = openOptions(index, favourites, isHomeApp, local, rows, notice),
             homeMenuOpen = local.homeMenuOpen,
-            cornerActionsOpen = local.cornerActionsOpen && preferences.cornerActionEnabled,
+            cornerActionsOpen = local.cornerActionsOpen,
+            dastButton = dastButtonOf(index.entries, preferences, local),
+            dastChooserOpen = local.dast.chooserOpen && preferences.dastButton.enabled,
             movingBlock = local.movingBlock,
             folderSheet = local.folderSheet?.let { id ->
                 rows.library.folders.firstOrNull { it.id == id }
@@ -854,6 +892,28 @@ class HomeViewModel @Inject internal constructor(
             AppOptions(entry, entry.toOpenSheet(favourites, isHomeApp, local, rows, notice), local.sheet.notice)
         }
     }
+
+    /** One read feeds both the card (its own cap) and the wider "DastLauncher" section rows. */
+    private fun recentApps(index: AppIndex, favourites: List<AppEntry>, local: LocalState) =
+        recentlyInstalledHolder.visibleApps(
+            entries = index.entries,
+            favouriteIds = favourites.map { it.id }.toSet(),
+            dismissedKeys = local.dismissedRecentlyInstalled,
+            firstRunAtMillis = appIndex.firstRunAtMillis,
+            maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
+        )
+
+    /** The Dast Button as this device can run it now (parity L7, X5); null while the user turned it off. */
+    private fun dastButtonOf(
+        entries: List<AppEntry>,
+        preferences: HomePreferences,
+        local: LocalState,
+    ): DastButtonState? = resolveDastButton(
+        preferences.dastButton,
+        local.dast.capabilities,
+        local.dast.torch,
+        entries,
+    )
 
     private fun setWorkPaused(paused: Boolean) {
         val profile = appIndex.index.value.workProfile() ?: return
@@ -973,6 +1033,7 @@ class HomeViewModel @Inject internal constructor(
                         sheet = SheetState(),
                         homeMenuOpen = false,
                         cornerActionsOpen = false,
+                        dast = it.dast.closed(),
                         folderSheet = null,
                         pausedPrompt = null,
                         movingBlock = false,
@@ -1007,8 +1068,10 @@ class HomeViewModel @Inject internal constructor(
         val sheet: SheetState = SheetState(),
         /** Empty-space long-press home menu (gestures r17–20). */
         val homeMenuOpen: Boolean = false,
-        /** The corner quick-action sheet (parity X5). */
+        /** The quick-action sheet (parity X5). */
         val cornerActionsOpen: Boolean = false,
+        /** The Dast Button's torch, menu and picker (parity L7, X5). */
+        val dast: DastLocal = DastLocal(),
         /** The clock and favourites are being moved. */
         val movingBlock: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
@@ -1046,6 +1109,7 @@ class HomeViewModel @Inject internal constructor(
             get() = sheet.entry != null ||
                 homeMenuOpen ||
                 cornerActionsOpen ||
+                dast.coversHome ||
                 movingBlock ||
                 folderSheet != null ||
                 rowPopup != null ||
@@ -1062,6 +1126,7 @@ class HomeViewModel @Inject internal constructor(
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
             railTeachTimesShown = railTeachTimesShown,
+            dast = dast.afterStop(),
         )
     }
 }

@@ -148,17 +148,6 @@ class HomeGesturesTest {
     }
 
     @Test
-    fun aTouchOnTheCornerActionButtonIsItsOwnOnlyWhileTheSettingShowsIt() {
-        gestures.cornerActionBounds = Rect(850f, 1800f, 1020f, 1900f)
-
-        gestures.cornerActionEnabled = false
-        assertEquals(TouchTarget.Gap, gestures.classify(Offset(900f, 1850f)))
-
-        gestures.cornerActionEnabled = true
-        assertEquals(TouchTarget.CornerActionButton, gestures.classify(Offset(900f, 1850f)))
-    }
-
-    @Test
     fun touchingTheRailOpensTheListBeforeTheColumnMoves() {
         assertFalse(column.listOpen)
 

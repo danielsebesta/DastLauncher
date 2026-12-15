@@ -7,16 +7,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
-import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -26,25 +29,24 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Home shows the corner button only when the setting is on, and the button opens the sheet (parity X5). */
+/** Home draws one button in the corner, the Dast Button, and its Quick actions tap opens the X5 sheet. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
-class CornerActionsHomeTest {
+class DastButtonHomeTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val events = mutableListOf<HomeEvent>()
 
-    private var state by mutableStateOf(ready(enabled = false))
+    private var state by mutableStateOf(ready(DastButtonState()))
 
     private fun string(id: Int) = context.getString(id)
 
-    private fun ready(enabled: Boolean, open: Boolean = false) = HomeUiState.Ready(
+    private fun ready(button: DastButtonState?) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
         sections = PreviewData.sections,
-        preferences = HomePreferences(cornerActionEnabled = enabled),
-        cornerActionsOpen = open,
+        dastButton = button,
     )
 
     private fun record(event: HomeEvent) {
@@ -55,34 +57,35 @@ class CornerActionsHomeTest {
         when (event) {
             HomeEvent.CornerActionsRequested -> state = state.copy(cornerActionsOpen = true)
 
-            HomeEvent.CornerActionsDismissed,
-            HomeEvent.OpenAppListRequested,
-            -> state = state.copy(cornerActionsOpen = false)
+            HomeEvent.DastButtonChooserRequested -> state = state.copy(dastChooserOpen = true)
+
+            HomeEvent.CornerActionsDismissed, HomeEvent.OpenAppListRequested ->
+                state = state.copy(cornerActionsOpen = false)
 
             else -> Unit
         }
     }
 
-    private fun show(enabled: Boolean, open: Boolean = false) {
-        state = ready(enabled = enabled, open = open)
+    private fun show(button: DastButtonState?) {
+        state = ready(button)
         events.clear()
         compose.setContent {
             DastLauncherTheme { HomeScreen(state, onEvent = ::record) }
         }
     }
 
-    private fun button() = compose.onNodeWithTag(HomeTestTags.CORNER_ACTION_BUTTON)
+    private fun button() = compose.onNodeWithTag(HomeTestTags.ACTION_BUTTON)
 
     @Test
-    fun theButtonIsAbsentWhileTheSettingIsOff() {
-        show(enabled = false)
+    fun theButtonTurnedOffIsAbsent() {
+        show(button = null)
 
         button().assertDoesNotExist()
     }
 
     @Test
-    fun theButtonAsksForTheSheetAndTheSheetShowsItsActions() {
-        show(enabled = true)
+    fun aQuickActionsTapOpensTheSheetAndTheSheetShowsItsActions() {
+        show(DastButtonState(tap = DastButtonAction.QuickActions))
 
         button().assertIsDisplayed().performClick()
 
@@ -93,10 +96,13 @@ class CornerActionsHomeTest {
     }
 
     @Test
-    fun anOpenSheetCountsAsCoveringHome() {
-        show(enabled = true, open = true)
+    fun aLongPressOpensTheChooserWithTheActionInUse() {
+        show(DastButtonState(tap = DastButtonAction.Camera))
 
-        assertTrue(state.sheetOpen)
-        compose.onNodeWithText(string(R.string.home_corner_actions)).assertIsDisplayed()
+        button().performTouchInput { longClick() }
+
+        assertEquals(listOf(HomeEvent.DastButtonChooserRequested), events)
+        compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
     }
 }

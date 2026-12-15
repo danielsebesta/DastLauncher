@@ -177,7 +177,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     }
 }
 
-/** The sheets over home: the empty-space long-press menu and the corner quick actions (parity X5). */
+/** The sheets over home: the empty-space long-press menu, the quick actions (X5) and the Dast Button's chooser. */
 @Composable
 private fun HomeOverlaySheets(
     state: HomeUiState.Ready,
@@ -202,6 +202,12 @@ private fun HomeOverlaySheets(
                 onEvent = onEvent,
                 onDismiss = { onEvent(HomeEvent.CornerActionsDismissed) },
             )
+        }
+    }
+    val button = state.dastButton
+    if (state.dastChooserOpen && button != null) {
+        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            DastButtonChooserSheet(state = button, onEvent = onEvent)
         }
     }
 }

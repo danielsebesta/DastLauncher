@@ -571,13 +571,13 @@ class HomeScreenTest {
     }
 
     @Test
-    fun longPressingTheActionButtonAsksForItsSettings() {
+    fun longPressingTheActionButtonOpensItsChooser() {
         show(ready())
 
         actionButton().performTouchInput { longClick() }
         compose.waitForIdle()
 
-        assertEquals(listOf<HomeEvent>(HomeEvent.ActionButtonSettingsRequested), events)
+        assertEquals(listOf<HomeEvent>(HomeEvent.DastButtonChooserRequested), events)
     }
 
     @Test

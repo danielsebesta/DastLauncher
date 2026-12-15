@@ -3,9 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
@@ -20,9 +18,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
-import dev.sebesta.dastlauncher.feature.home.ui.CornerActionsButton
 import dev.sebesta.dastlauncher.feature.home.ui.CornerActionsContent
-import dev.sebesta.dastlauncher.feature.home.ui.HomeTokens
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,7 +27,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Records the corner quick-action button over the wallpaper stand-in and its sheet body (parity X5).
+ * Records the quick-action sheet body (parity X5); the Dast Button that opens it has its own goldens.
  *
  * Record with `./gradlew :feature:home:recordRoborazziDebug --tests "*HomeCornerActionsScreenshotTest*"`.
  */
@@ -63,19 +59,7 @@ internal class HomeCornerActionsScreenshotTest(
                     reducedMotion = false,
                 ) {
                     Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
-                        when (scene) {
-                            Scene.Button -> CornerActionsButton(
-                                onClick = {},
-                                modifier = Modifier
-                                    .align(Alignment.BottomEnd)
-                                    .padding(
-                                        horizontal = HomeTokens.ActionButtonSideMargin,
-                                        vertical = HomeTokens.CornerActionBottomMargin,
-                                    ),
-                            )
-
-                            Scene.Sheet -> CornerActionsContent(onEvent = {}, onDismiss = {})
-                        }
+                        CornerActionsContent(onEvent = {}, onDismiss = {})
                     }
                 }
             }
@@ -89,7 +73,6 @@ internal class HomeCornerActionsScreenshotTest(
     }
 
     internal enum class Scene(val variants: List<ScreenshotVariant>) {
-        Button(variants = listOf(ScreenshotVariant.Light, ScreenshotVariant.Dark)),
         Sheet(
             variants = listOf(
                 ScreenshotVariant.Light,

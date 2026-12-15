@@ -50,6 +50,7 @@ internal fun BackupSettings.resolved(): BackupSettings {
         }
     }
     migrateLegacyDim(numbers)
+    migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
     // One canonical theme pair on the way through: export, encode and decode all resolve, so a legacy backup and a
     // pure-black one land on the same fields whatever wrote them.
@@ -81,10 +82,11 @@ private fun BackupSettings.choiceOrDefault(definition: ChoiceDef): String {
         if (raw == SettingKey.OPEN_AN_APP || raw == "OpenAnApp") return SettingKey.NOTHING
         if (raw == SettingKey.OPEN_APP && !gestureAppPayloadPresent(definition.key)) return SettingKey.NOTHING
     }
-    return if (raw != null && raw in definition.allowed) raw else definition.default
+    return dastButtonChoice(definition, raw)
+        ?: if (raw != null && raw in definition.allowed) raw else definition.default
 }
 
-private fun BackupSettings.gestureAppPayloadPresent(wireKey: String): Boolean =
+internal fun BackupSettings.gestureAppPayloadPresent(wireKey: String): Boolean =
     gesturePayloadKeys(wireKey).any { !texts[it].isNullOrBlank() }
 
 /** The seven gesture wire keys, in binding order; an app target adds its three texts under each key. */
@@ -98,7 +100,7 @@ internal val GESTURE_WIRE_KEYS: List<String> = listOf(
     SettingKey.GESTURE_HOME_WHILE_HOME,
 )
 
-private fun gesturePayloadKeys(wireKey: String): List<String> = listOf(
+internal fun gesturePayloadKeys(wireKey: String): List<String> = listOf(
     "${wireKey}_app_package",
     "${wireKey}_app_activity",
     "${wireKey}_app_profile",
@@ -123,7 +125,8 @@ private fun buildDefinitions(): List<SettingDef> {
         SettingKey.NOTHING,
         SettingKey.HOME_MENU,
     )
-    return homeDefinitions() + glanceSettingDefinitions() + searchDefinitions() + systemDefinitions(gestures)
+    return homeDefinitions() + dastButtonDefinitions() + glanceSettingDefinitions() + searchDefinitions() +
+        systemDefinitions(gestures)
 }
 
 private fun homeDefinitions(): List<SettingDef> = listOf(
@@ -150,7 +153,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     // which this JVM module cannot see.
     NumberDef(SettingKey.HOME_BLOCK_OFFSET_DP, 0, HOME_BLOCK_OFFSET_MIN..HOME_BLOCK_OFFSET_MAX),
     FlagDef(SettingKey.HIDE_STATUS_BAR, false),
-    FlagDef(SettingKey.CORNER_ACTION_ENABLED, false),
     ChoiceDef(
         SettingKey.HOME_ROTATION,
         SettingKey.ROTATION_FOLLOW_SYSTEM,

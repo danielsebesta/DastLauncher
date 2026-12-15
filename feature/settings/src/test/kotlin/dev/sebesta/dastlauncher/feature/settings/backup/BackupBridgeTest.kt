@@ -25,6 +25,8 @@ import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -81,7 +83,9 @@ class BackupBridgeTest {
         assertEquals(40, settings.numbers[SettingKey.HOME_DIM_PERCENT])
         assertEquals(48, settings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP])
         assertEquals(true, settings.flags[SettingKey.HIDE_STATUS_BAR])
-        assertEquals(true, settings.flags[SettingKey.CORNER_ACTION_ENABLED])
+        assertEquals(true, settings.flags[SettingKey.DAST_BUTTON_ENABLED])
+        assertEquals(SettingKey.DAST_ACTION_FLASHLIGHT, settings.choices[SettingKey.DAST_BUTTON_TAP])
+        assertEquals(SettingKey.DAST_ACTION_CALCULATOR, settings.choices[SettingKey.DAST_BUTTON_SWIPE_UP])
         assertEquals(SettingKey.ROTATION_PORTRAIT_ONLY, settings.choices[SettingKey.HOME_ROTATION])
         assertEquals(false, settings.flags[SettingKey.SHOW_LABELS])
         assertEquals(false, settings.flags[SettingKey.RAIL_HAPTIC_TICK])
@@ -219,7 +223,10 @@ class BackupBridgeTest {
         assertTrue(home.tickPerLetter)
         assertEquals(24, home.blockOffsetDp)
         assertFalse(home.hideStatusBar)
-        assertTrue(home.cornerActionEnabled)
+        assertEquals(
+            DastButtonSettings(tap = DastButtonAction.QuickActions, swipeUp = DastButtonAction.Nothing),
+            home.dastButton,
+        )
         assertEquals(HomeRotation.FollowSystem, home.rotation)
         assertEquals(listOf("com.example.newicons"), fixture.launcher.iconPacksState.value)
         assertTrue(fixture.launcher.respectState.value)

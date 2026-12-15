@@ -26,15 +26,13 @@ internal class StoredHomePreferencesSource @Inject constructor(
             tickPerLetter = home.tickPerLetter,
             showAlphabetOnHome = stored.showAlphabetOnHome,
             homeDimPercent = stored.homeDimPercent,
-            actionButtonTap = stored.actionButtonTap,
-            actionButtonSwipeUp = stored.actionButtonSwipeUp,
+            dastButton = home.dastButton,
             showRail = home.showRail,
             showFavouriteLabels = home.showFavouriteLabels,
             showSuggestions = home.showSuggestions,
             sortWithinSectionByUsage = home.sortWithinSectionByUsage,
             blockOffsetDp = home.blockOffsetDp,
             statusBarVisible = !home.hideStatusBar,
-            cornerActionEnabled = home.cornerActionEnabled,
             privateSpaceHideWhenLocked = home.privateSpaceHideWhenLocked,
         )
     }

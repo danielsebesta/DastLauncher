@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -112,8 +113,8 @@ sealed interface SettingsEvent {
     /** Whether home may rotate with the device or stays portrait (parity T6). */
     data class HomeRotationSelected(val rotation: HomeRotation) : SettingsEvent
 
-    /** The corner quick-action button and its sheet on home (parity X5). */
-    data class CornerActionEnabledChanged(val on: Boolean) : SettingsEvent
+    /** The Dast Button, written whole: shown or not, its tap and its swipe up (parity L7, X5). */
+    data class DastButtonChanged(val button: DastButtonSettings) : SettingsEvent
 
     /** Home hides the badges and previews the system suppressed under Do Not Disturb. */
     data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent

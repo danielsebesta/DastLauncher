@@ -63,6 +63,14 @@ internal fun findBoundApp(entries: List<AppEntry>, action: GestureAction.OpenApp
             candidate.profileKind.toBoundProfile() == action.profile
     }
 
+/** What an "open app" binding stores for [this]; null for a Private Space app, which is never stored. */
+internal fun AppEntry.boundTarget(): GestureAction.OpenApp? =
+    if (profileKind == ProfileKind.Private) {
+        null
+    } else {
+        GestureAction.OpenApp(id.packageName, id.activityName, profileKind.toBoundProfile())
+    }
+
 private fun ProfileKind.toBoundProfile(): BoundAppProfile = when (this) {
     ProfileKind.Personal -> BoundAppProfile.Personal
     ProfileKind.Work, ProfileKind.Clone -> BoundAppProfile.Work

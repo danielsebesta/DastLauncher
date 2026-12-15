@@ -118,6 +118,8 @@ private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismis
         HomeMessage.QuickSettingsUnavailable -> stringResource(R.string.home_quick_settings_unavailable)
         HomeMessage.ScreenLockUnavailable -> stringResource(R.string.home_screen_lock_unavailable)
         HomeMessage.CameraUnavailable -> stringResource(R.string.home_camera_unavailable)
+        HomeMessage.FlashlightUnavailable -> stringResource(R.string.home_flashlight_unavailable)
+        HomeMessage.SystemAppUnavailable -> stringResource(R.string.home_system_app_unavailable)
         null -> null
     }
     LaunchedEffect(message) {

@@ -18,7 +18,36 @@ object SettingKey {
     const val HOME_BLOCK_OFFSET_DP: String = "home_block_offset_dp"
     const val HIDE_STATUS_BAR: String = "hide_status_bar"
     const val HOME_ROTATION: String = "home_rotation"
+
+    /**
+     * Read-only legacy name of the corner quick-action switch (parity X5), replaced by the Dast Button: a backup
+     * that has it on and no [DAST_BUTTON_TAP] restores the button with the Quick actions tap. Never written.
+     */
     const val CORNER_ACTION_ENABLED: String = "corner_action_enabled"
+
+    // The Dast Button (parity L7, X5): whether it shows, and its tap and swipe-up actions. An app action adds
+    // `<key>_app_package`, `<key>_app_activity` and `<key>_app_profile` texts, as a gesture's does.
+    const val DAST_BUTTON_ENABLED: String = "dast_button_enabled"
+    const val DAST_BUTTON_TAP: String = "dast_button_tap"
+    const val DAST_BUTTON_SWIPE_UP: String = "dast_button_swipe_up"
+    const val DAST_ACTION_SEARCH: String = "search"
+    const val DAST_ACTION_FLASHLIGHT: String = "flashlight"
+    const val DAST_ACTION_CAMERA: String = "camera"
+    const val DAST_ACTION_NOTIFICATION_SUMMARY: String = "notification_summary"
+    const val DAST_ACTION_QUICK_ACTIONS: String = "quick_actions"
+    const val DAST_ACTION_LOCK_SCREEN: String = "lock_screen"
+    const val DAST_ACTION_NOTIFICATION_SHADE: String = "notification_shade"
+    const val DAST_ACTION_ADD_WIDGET: String = "add_widget"
+    const val DAST_ACTION_OPEN_SETTINGS: String = "open_settings"
+    const val DAST_ACTION_CALCULATOR: String = "calculator"
+    const val DAST_ACTION_ALARMS: String = "alarms"
+    const val DAST_ACTION_CALENDAR: String = "calendar"
+    const val DAST_ACTION_VOICE_ASSISTANT: String = "voice_assistant"
+
+    /** An app shortcut: the app payload plus `<key>_shortcut_id`. */
+    const val DAST_ACTION_SHORTCUT: String = "shortcut"
+    const val DAST_ACTION_OPEN_APP: String = "open_app"
+    const val DAST_ACTION_NOTHING: String = "nothing"
     const val ROTATION_FOLLOW_SYSTEM: String = "follow_system"
     const val ROTATION_PORTRAIT_ONLY: String = "portrait_only"
 

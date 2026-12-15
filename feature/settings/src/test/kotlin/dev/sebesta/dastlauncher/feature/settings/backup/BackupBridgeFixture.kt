@@ -32,6 +32,8 @@ import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -90,7 +92,7 @@ internal fun plannedSettings(): BackupSettings = BackupSettings(
         SettingKey.NOTIFICATION_RESPECT_DND to true,
         SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to false,
         SettingKey.HIDE_STATUS_BAR to false,
-        SettingKey.CORNER_ACTION_ENABLED to true,
+        SettingKey.DAST_BUTTON_ENABLED to true,
     ),
     numbers = mapOf(
         SettingKey.HOME_DIM_PERCENT to 10,
@@ -117,6 +119,8 @@ internal fun plannedSettings(): BackupSettings = BackupSettings(
         SettingKey.GESTURE_HOME_WHILE_HOME to SettingKey.OPEN_SEARCH,
         SettingKey.CLOCK_TAP_ACTION to SettingKey.OPEN_APP,
         SettingKey.DATE_TAP_ACTION to SettingKey.TAP_SEARCH,
+        SettingKey.DAST_BUTTON_TAP to SettingKey.DAST_ACTION_QUICK_ACTIONS,
+        SettingKey.DAST_BUTTON_SWIPE_UP to SettingKey.DAST_ACTION_NOTHING,
     ),
     lists = mapOf(SettingKey.ICON_PACK_PACKAGES to listOf("com.example.newicons")),
 )
@@ -245,7 +249,9 @@ internal class BridgeFixture(
         settingsRepo.setThumbSide(ThumbSide.Left)
         settingsRepo.setHomeBlockOffset(48)
         settingsRepo.setHideStatusBar(true)
-        settingsRepo.setCornerActionEnabled(true)
+        settingsRepo.setDastButton(
+            DastButtonSettings(tap = DastButtonAction.Flashlight, swipeUp = DastButtonAction.Calculator),
+        )
         settingsRepo.setHomeRotation(HomeRotation.PortraitOnly)
         settingsRepo.setShowFavouriteLabels(false)
         settingsRepo.setTickPerLetter(false)

@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -86,8 +87,8 @@ class FakeSettingsRepository : SettingsRepository {
         homeState.value = homeState.value.copy(rotation = rotation)
     }
 
-    override suspend fun setCornerActionEnabled(on: Boolean) {
-        homeState.value = homeState.value.copy(cornerActionEnabled = on)
+    override suspend fun setDastButton(button: DastButtonSettings) {
+        homeState.value = homeState.value.copy(dastButton = button)
     }
 
     override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {

@@ -33,7 +33,8 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.R
 
 /**
- * The corner quick-action sheet (parity X5): the few routes the button is for, each an existing home event.
+ * The quick-action sheet (parity X5), the Dast Button's Quick actions action: a few routes, each an existing home
+ * event.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

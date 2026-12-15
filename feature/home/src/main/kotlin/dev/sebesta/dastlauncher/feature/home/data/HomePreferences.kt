@@ -1,9 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
 import androidx.compose.runtime.Immutable
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 
 /** The settings this feature reads (home and rail spec, section 4; design brief sections 1, 3 and 5). */
 @Immutable
@@ -18,8 +18,8 @@ data class HomePreferences(
     val showAlphabetOnHome: Boolean = true,
     /** The black dim over the wallpaper behind home, in percent. */
     val homeDimPercent: Int = HomeSettings.DEFAULT_DIM_PERCENT,
-    val actionButtonTap: ActionButtonAction = ActionButtonAction.Search,
-    val actionButtonSwipeUp: ActionButtonAction = ActionButtonAction.Camera,
+    /** The Dast Button as stored: shown or not, and its tap and swipe-up actions (parity L7, X5). */
+    val dastButton: DastButtonSettings = DastButtonSettings(),
     val showRail: Boolean = true,
     val showFavouriteLabels: Boolean = true,
     /** The suggested most-used apps at the end of the favourites block (parity H5). */
@@ -30,8 +30,6 @@ data class HomePreferences(
     val blockOffsetDp: Int = 0,
     /** The system status bar is shown; home draws its top scrim only then (parity C10). */
     val statusBarVisible: Boolean = true,
-    /** The optional corner quick-action button and its sheet on home (parity X5). Off by default. */
-    val cornerActionEnabled: Boolean = false,
     /**
      * Android 15's own "hide private space when locked" (app index spec rule 54), off by default and ignored on
      * Android 16+, where the system's flag wins.

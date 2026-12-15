@@ -77,8 +77,10 @@ internal object BackupSettingsMapping {
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
         choices[SettingKey.GLANCE_CLOCK_STYLE] = GlanceClockStyleBackupMapping.toWire(clockStyle)
         choices[SettingKey.GLANCE_BATTERY] = GlanceBatteryBackupMapping.toWire(batteryMode)
+        val flags = mutableMapOf<String, Boolean>()
+        DastButtonBackupMapping.entries(home.dastButton, flags, choices, texts)
         val base = BackupSettings(
-            flags = mapOf(
+            flags = flags + mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
                 SettingKey.THEMED_ICONS to appearance.themedIcons,
@@ -86,7 +88,6 @@ internal object BackupSettingsMapping {
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
                 SettingKey.HIDE_STATUS_BAR to home.hideStatusBar,
-                SettingKey.CORNER_ACTION_ENABLED to home.cornerActionEnabled,
                 SettingKey.GLANCE_NEXT_EVENT to nextEvent,
                 SettingKey.GLANCE_NEXT_ALARM to nextAlarm,
                 SettingKey.GLANCE_SHOW_TIMER to showRunningTimer,

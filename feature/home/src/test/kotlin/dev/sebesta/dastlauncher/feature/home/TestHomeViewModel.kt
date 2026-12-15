@@ -8,6 +8,8 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
+import dev.sebesta.dastlauncher.feature.home.dastbutton.IdleDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -38,6 +40,7 @@ internal fun testHomeViewModel(
     privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     homePreferences: HomePreferences = HomePreferences(),
     railTeachStore: RailTeachStore = IdleRailTeachStore,
+    dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
 ): HomeViewModel {
     val library = FakeHomeLibrarySource()
     return HomeViewModel(
@@ -67,6 +70,7 @@ internal fun testHomeViewModel(
         settings = settings,
         privateSpaceActions = privateSpaceActions,
         railTeachStore = railTeachStore,
+        dastButtonDevice = dastButtonDevice,
     )
 }
 

@@ -19,6 +19,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
+import dev.sebesta.dastlauncher.data.settings.DastButtonAction
+import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryEvent
+import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewModel
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
@@ -54,6 +57,7 @@ fun HomeRoute(
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
     popupWidgets: PopupWidgets? = null,
+    summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
@@ -72,6 +76,8 @@ fun HomeRoute(
     val context = LocalContext.current
     val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
     val buttonTargets = remember(context) { ActionButtonTargets(context) }
+    // The glance header's own summary view model, shared through the activity's store: opening it here shows the
+    // sheet the header draws (parity N5), so home needs no second summary.
 
     val activity = LocalActivity.current as? ComponentActivity
     HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
@@ -85,7 +91,8 @@ fun HomeRoute(
         openSettings = { currentOnOpenSettings() },
         openAddWidget = { currentOnAddWidget?.invoke() },
         openCamera = { buttonTargets.openCamera() },
-        openButtonSettings = { buttonTargets.openButtonSettings() },
+        openSystemApp = buttonTargets::openSystemApp,
+        openNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
         openShade = { shadeOpener.open() },
         openQuickSettings = { shadeOpener.openQuickSettings() },
         requestHomeRole = { requestHomeRole() },
@@ -124,7 +131,8 @@ private class HomeHostActions(
     private val openSettings: () -> Unit,
     private val openAddWidget: () -> Unit,
     private val openCamera: () -> Boolean,
-    private val openButtonSettings: () -> Unit,
+    private val openSystemApp: (DastButtonAction) -> Boolean,
+    private val openNotificationSummary: () -> Unit,
     private val openShade: () -> Boolean,
     private val openQuickSettings: () -> Boolean,
     private val requestHomeRole: () -> Unit,
@@ -148,7 +156,7 @@ private class HomeHostActions(
 
             HomeEvent.SetAsHomeRequested -> requestHomeRole()
 
-            HomeEvent.ActionButtonSettingsRequested -> openButtonSettings()
+            HomeEvent.NotificationSummaryRequested, is HomeEvent.SystemAppRequested -> onDastButtonRequest(event)
 
             HomeEvent.AddWidgetRequested -> openAddWidget()
 
@@ -163,6 +171,15 @@ private class HomeHostActions(
             HomeEvent.PrivateSpaceSettings -> openPrivateSettings()
 
             else -> forward(event)
+        }
+    }
+
+    /** The Dast Button's host-side actions: the glance header's summary sheet, or a default system app. */
+    private fun onDastButtonRequest(event: HomeEvent) {
+        if (event is HomeEvent.SystemAppRequested) {
+            if (!openSystemApp(event.action)) forward(HomeEvent.SystemAppUnavailable)
+        } else {
+            openNotificationSummary()
         }
     }
 

@@ -8,6 +8,24 @@
 
       <category android:name="android.intent.category.LAUNCHER" />
     </intent>
+
+    <!-- The Dast Button's system-app actions: an action shows only while an app answers its intent. -->
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+
+      <category android:name="android.intent.category.APP_CALCULATOR" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+
+      <category android:name="android.intent.category.APP_CALENDAR" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.SHOW_ALARMS" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VOICE_COMMAND" />
+    </intent>
   </queries>
 
 </manifest>

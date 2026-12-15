@@ -9,6 +9,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
@@ -70,7 +71,9 @@ fun GlanceHeader(
         }
         val inlineBattery = state.clockStyle.stacked && state.slot is GlanceSlot.Battery
         if (inlineBattery) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            // Flows rather than sits in a row: at a 200 % font the date alone can fill the line, and the battery then
+            // moves under it instead of being pushed off the screen.
+            FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
                 Date(
                     date = state.date,
                     action = state.dateTapAction,

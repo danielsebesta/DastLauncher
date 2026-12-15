@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
 import dev.sebesta.dastlauncher.data.search.settings.launcherSettingsEntry
+import dev.sebesta.dastlauncher.data.search.settings.settingPageShortcuts
 import dev.sebesta.dastlauncher.data.search.settings.systemSettingsEntries
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
@@ -121,11 +122,17 @@ internal interface SearchModule {
         @Provides
         @IntoSet
         fun shortcutsProvider(
+            @ApplicationContext context: Context,
             index: AppIndexRepository,
             shortcuts: ShortcutSource,
             factory: EntryProviderFactory,
+            normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
-        ): SearchProvider = ShortcutsProvider(index.index, shortcuts, factory, scope)
+        ): SearchProvider {
+            // Read on the first search, off the main thread, and once: the pages a device answers do not change.
+            val settingPages by lazy { context.settingPageShortcuts(normalizer) }
+            return ShortcutsProvider(index.index, shortcuts, factory, scope) { settingPages }
+        }
 
         @Provides
         @IntoSet

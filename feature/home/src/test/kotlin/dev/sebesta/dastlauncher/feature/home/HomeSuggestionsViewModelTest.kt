@@ -91,6 +91,7 @@ class HomeSuggestionsViewModelTest {
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = suggestedAppsHolder,
         settings = FakeSettingsRepository(),
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun favourite(entries: List<AppEntry>) = runBlocking {

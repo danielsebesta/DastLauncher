@@ -26,6 +26,8 @@ import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledKey
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -41,6 +43,8 @@ internal fun testHomeViewModel(
     homePreferences: HomePreferences = HomePreferences(),
     railTeachStore: RailTeachStore = IdleRailTeachStore,
     dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
+    // Under MainDispatcherRule, Main is the rule's test dispatcher, so the derivation stays deterministic.
+    derivationDispatcher: CoroutineDispatcher = Dispatchers.Main,
 ): HomeViewModel {
     val library = FakeHomeLibrarySource()
     return HomeViewModel(
@@ -71,6 +75,7 @@ internal fun testHomeViewModel(
         privateSpaceActions = privateSpaceActions,
         railTeachStore = railTeachStore,
         dastButtonDevice = dastButtonDevice,
+        derivationDispatcher = derivationDispatcher,
     )
 }
 

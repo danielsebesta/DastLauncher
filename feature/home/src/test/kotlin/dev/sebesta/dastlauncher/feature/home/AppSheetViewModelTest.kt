@@ -146,6 +146,7 @@ class AppSheetViewModelTest {
         settings = FakeSettingsRepository(),
         iconChoices = iconChoices,
         iconPacks = iconPacks,
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun TestScope.started(

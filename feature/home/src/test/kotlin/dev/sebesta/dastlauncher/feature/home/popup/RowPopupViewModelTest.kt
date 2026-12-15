@@ -108,6 +108,7 @@ class RowPopupViewModelTest {
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun HomeUiState.popup() = (this as HomeUiState.Ready).rowPopup

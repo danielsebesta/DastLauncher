@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: early development, not ready for daily use.** The app has a one-column home with favourites (persisted), an alphabet rail, connected search (apps, contacts, shortcuts, calculator, unit converter), onboarding with a favourites picker, a glance clock/date header and notification indicators on app rows. Settings (grouped screens, backup to a local file), widget hosting with a list-style picker, the wired media card, the expressive app sheet with notifications and a change-icon picker, and home/glance menus are in. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: active development, nearing daily use.** The app has a one-column home with favourites (persisted) and folders, an alphabet rail, connected typo-tolerant search (apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands), onboarding with a favourites picker and backup restore, a glance header with 12 clock styles, notification previews and a scheduled notification digest, wired media controls, the expressive app sheet and row popup, widget stacks and popup widgets, themes and presets, Private Space, and optional password-encrypted local backup. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -13,32 +13,49 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 - **Expressive, not noisy.** Material 3 Expressive shape and motion where they help, calm everywhere else.
 - **For everyone.** Every gesture has a tap alternative; TalkBack, large text and RTL are part of the definition of done.
 
+## Key features
+
+- **Home & alphabet rail.** One continuous column of favourites, folders, suggested apps and A–Z sections (with Czech sorting and transliteration), mirrored for left- or right-handed use.
+- **Dast Button.** Corner thumb-side button with configurable tap and swipe-up actions and a long-press quick pick to switch both on the fly.
+- **Glance header.** 12 typographic clock styles, configurable clock/date tap targets, next calendar event, alarm/timer and battery slots, plus a header menu.
+- **Connected search.** Typo-tolerant ranking across apps, device settings screens, contacts, shortcuts, calculator, unit converter, offline time zones and `/`-prefixed slash commands.
+- **Notifications & media.** In-memory notification badges and row previews, app/row popups with inline replies and actions, an on-demand notification summary and scheduled digest, and a wired media playback card with headphone music-app suggestions.
+- **Widgets.** List-style widget picker with letter rail and search, inline home widgets, swipeable widget stacks, clock replacement, full-screen widgets, and widgets inside app and folder popups.
+- **Themes & customisation.** Light, dark and pitch-black modes, wallpaper/preset/custom HCT accents, 6 ready-made theme presets with a sweep reveal animation, wallpaper dim, 12 icon shapes, icon packs with Material Symbols monochrome fallback, and bundled (Allo, Plus Jakarta Sans) or custom font files.
+- **Profiles & privacy.** Work profile pause/badge, Private Space section and search/settings integration (hidden when locked, never exported), and optional AES-256-GCM password-encrypted local backup/restore (also available on the welcome screen).
+
+## Screenshots
+
+| Home (portrait) | App list | Search | Dast Button |
+|---|---|---|---|
+| ![Home screen with glance header, favourites and alphabet rail](docs/screenshots/home-portrait.png) | ![Full alphabetical app list on home](docs/screenshots/home-list.png) | ![Connected search over apps, device settings and tools](docs/screenshots/search.png) | ![Dast Button with long-press quick pick](docs/screenshots/dast-button.png) |
+
 ## Roadmap
 
-How far we are from a real product, counting only work merged into `main`:
+How far we are from a real product, counted on **2026-12-15** at `rb262` HEAD (`18d3fc1d`):
 
 | Goal | Progress |
 |---|---|
-| **Daily-usable launcher** (M0–M3) | `████████░░` 81 % |
-| **Release 1.0** (M0–M9) | `██████░░░░` 57 % |
+| **Daily-usable launcher** (M0–M3) | `█████████░` 89 % |
+| **Release 1.0** (M0–M9) | `████████░░` 78 % |
 | **Niagara parity (1.0)** | `█████████░` 95 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
-| M2 Design system | Theme, tokens, components, screenshot tests | `████████░░` 75 % | Material 3 audit: written up in [the M2 audit](docs/research/m2-material3-audit.md), its fixes are open |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `████████░░` 80 % | folder creation from the app list (parity P11); performance pass against the budgets (the macrobenchmarks and Baseline Profile are merged, #50) |
-| M4 Search | Search engine and providers, calculator, unit converter | `████████░░` 85 % | own-settings result, persistent usage store; search options menu, hardware-keyboard entry |
-| M5 Live content | Notifications, media controls, glance header | `████████░░` 75 % | weather in the glance header (post-1.0 data contract) |
-| M6 Widgets | Widget hosting, placement, stacks | `██████░░░░` 60 % | stacks and widget-in-popup are post-1.0 (#158); the 1.0 scope (one widget, resize, remove/reconfigure) is in |
-| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `█████░░░░░` 50 % | theme editor, fonts and gesture-binding screens; backup file pickers are in (#165) |
-| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `████░░░░░░` 38 % | accessibility pass, performance pass against the budgets; predictive back is in (#168/#174) |
+| M2 Design system | Theme, tokens, components, screenshot tests | `█████████░` 88 % | refresh and close [the M2 audit](docs/research/m2-material3-audit.md) after its implemented fixes |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████████░` 91 % | folder creation from the app list (parity P11); device-recorded budgets (macrobenchmarks and Baseline Profile are merged, #50) |
+| M4 Search | Search engine and providers, calculator, unit converter | `██████████` 100 % | (search benchmark for M4 exit not yet recorded) |
+| M5 Live content | Notifications, media controls, glance header | `█████████░` 88 % | weather from an installed provider app (no data contract yet); scheduled digest alarm not yet device-tested |
+| M6 Widgets | Widget hosting, placement, stacks | `████████░░` 75 % | pin-widget requests (`CONFIRM_PIN_APPWIDGET`); live widget host not yet device-tested |
+| M7 Customisation | Icon packs, themes, fonts, gestures, backup | `████████░░` 83 % | live-preview theme editor (parity C3); live lock-out warning UI in Settings (`LockOut` logic and backup repair exist) |
+| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `██████░░░░` 63 % | live TalkBack/Switch Access pass and Gemini review; device performance and battery pass against budgets (off-main `HomeViewModel` and frame fixes landed; Private Space not yet tested on Android 15+ hardware) |
 | M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
 
-**Post-1.0** (deferred in [the plan](docs/PLAN.md#3-scope-of-10), so excluded from the percentages above): the device-settings, calendar and files search providers; the widget page; the settings search box with synonyms; and every layout beyond one column — the expanded-width supporting pane, list-detail settings and hinge avoidance.
+**Post-1.0** (deferred in [the plan](docs/PLAN.md#3-scope-of-10), so excluded from the percentages above): the calendar and files search providers; the widget page; and every layout beyond one column — the expanded-width supporting pane, list-detail settings and hinge avoidance.
 
-Milestone percentages count the tasks in [the plan](docs/PLAN.md#9-milestones) that are inside the 1.0 scope — the post-1.0 items above are not in any denominator — at full credit when the behaviour is reachable in the app and half credit when only logic or unwired screens are merged (open pull requests never count); the two goals weight milestones by their 1.0 task count, and Niagara parity is (done + ½ × partial) / all 105 rows in [the parity checklist](docs/parity.md), re-checked against code on `main` (the [parity gaps](docs/research/parity-gaps.md) classifications, updated for the glance header #51, the onboarding favourites picker #62 and notification listening #64). Update the bars in the pull request that changes them.
+Milestone percentages count the tasks in [the plan](docs/PLAN.md#9-milestones) that are inside the 1.0 scope — the post-1.0 items above are not in any denominator — at full credit when the behaviour is reachable in the app and half credit when only logic or unwired screens are merged (open pull requests never count); the two goals weight milestones by their 1.0 task count (28 tasks for M0–M3, 60 tasks for M0–M9), and Niagara parity is 96 / 101 non-network rows in [the parity checklist](docs/parity.md) (recounted in #261; 4 network rows are marked won't do). Keep this table aligned with [the progress summary](docs/PLAN.md#progress) when updating milestones.
 
 ## Tech stack
 
@@ -60,28 +77,28 @@ core/
   testing/         shared test rules
   ui/              shared UI: app icon, home-role request, notification-access explainer
 data/
-  backup/          versioned backup document codec
-  apps/            the in-memory app index across profiles, launching, shortcuts
+  backup/          versioned backup document codec with optional password encryption
+  apps/            the in-memory app index across profiles (including Private Space), launching, shortcuts
   homerole/        whether DastLauncher is the home app, and the request to become it
   icons/           Coil app-icon loading: fetcher, adaptive and monochrome icons, icon-pack priority and per-app icon choice
-  library/         Room store for favourites, folders, hidden apps and custom labels
-  media/           media playback sessions, transport controls and the playback-card content (which session the card shows)
+  library/         Room store for favourites, folders, hidden apps, custom labels and popup content choices
+  media/           media playback sessions, transport controls, headphone music-app suggestions and playback-card content
   notifications/   the notification listener service, per-app notification models and visibility rules, and the in-memory row state
-  search/          ranking engine and providers: apps, contacts, shortcuts, calculator, unit converter
-  settings/        the stored settings as flows: appearance (theme, accent, wallpaper dim), home choices (thumb side, labels, rail), setting ids and lock-out detection
+  search/          typo-tolerant ranking engine and providers: apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands
+  settings/        the stored settings as flows: appearance (theme, presets, accent, fonts, wallpaper dim), home choices (thumb side, labels, rail, Dast Button), setting ids and lock-out detection
   shortcuts/       installed apps' shortcuts (manifest, dynamic and pinned), read in memory through the platform launcher API
-  usage/           how often and how recently items were opened (in-memory store)
+  usage/           DataStore-backed usage history (how often and how recently items were opened) and screen-time intents
   usagebreaker/    the apps flagged to pause before opening (flagged set and its gate, stored in DataStore)
-  widgets/         saved widget records (provider and size), recovery planning, widget stack and height limits
+  widgets/         saved widget records (provider and size), recovery planning, widget stack, popup widgets and height limits
 feature/
-  apppopup/        app and folder sheet screens (built, not yet wired into home)
-  glance/          clock and date header shown on home, plus its pure slot-choice logic (calendar, alarm, battery, weather)
-  home/            the one-column home: favourites, alphabet rail, app list
-  mediacard/       playback card UI (built, not yet wired into home)
+  apppopup/        app sheet, folder sheet and row popup screens wired into home
+  glance/          12-style clock and date header, glance/home menu, notification summary with scheduled digest, and pure slot-choice logic (calendar, alarm, battery, weather)
+  home/            the one-column home: favourites, alphabet rail, app list, Dast Button with quick pick, Private Space section and home menu
+  mediacard/       playback card and music-app suggestion UI wired into home
   search/          the search screen over home
-  settings/        the settings screens and first-run onboarding: root list and appearance, home, search and about pages, plus settings search and the welcome/Ready/favourites picker
+  settings/        the 8-section settings screens and first-run onboarding: appearance, theme presets with reveal, home, search, notifications, gestures, privacy, backup (with password encryption), settings search and welcome/Ready/favourites picker
   usagebreaker/    the pause screen before a flagged app opens: countdown, open anyway and not now
-  widgets/         widget hosting on home: picker, bind flow, placement store and the home widget slot
+  widgets/         widget hosting on home and popups: picker with rail and search, bind flow, placement store, swipeable stacks, clock replacement and fill screen
 docs/
   PLAN.md          decisions, architecture, milestones
   CLEAN_ROOM.md    what we may take from other launchers

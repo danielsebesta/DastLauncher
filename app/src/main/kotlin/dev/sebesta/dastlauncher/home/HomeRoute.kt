@@ -10,7 +10,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.sebesta.dastlauncher.SettingsActivity
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
@@ -25,8 +27,12 @@ import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
  * DastLauncher holds the home role; the role only changes what home offers (onboarding spec rules 5, 9 and 10).
  */
 @Composable
-fun HomeRoute(modifier: Modifier = Modifier) {
+fun HomeRoute(
+    modifier: Modifier = Modifier,
+    searchCommands: SearchCommandsViewModel = hiltViewModel(),
+) {
     val context = LocalContext.current
+    val openSettings = { context.startActivity(settingsIntent(context)) }
     ProvideLauncherIcons {
         // The host signals are advisory mirrors: the placement flags drive the header swap and the fill overlay.
         val widgets = rememberHomeWidgets(
@@ -52,7 +58,7 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                 home = { onOpenSearch, covered, homeModifier ->
                     FeatureHomeRoute(
                         onOpenSearch = { onOpenSearch("") },
-                        onOpenSettings = { context.startActivity(settingsIntent(context)) },
+                        onOpenSettings = openSettings,
                         modifier = homeModifier,
                         covered = covered || fillingWidget != null,
                         header = {
@@ -69,15 +75,31 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                         widget = { slot -> widgets.Slot(slot) },
                         popupWidgets = popupWidgets,
                         setupCards = {
-                            SetupCardsRoute(onOpenSettings = { _ -> context.startActivity(settingsIntent(context)) })
+                            SetupCardsRoute(onOpenSettings = { _ -> openSettings() })
                         },
                     )
                 },
-                search = { initialText, onClose -> SearchRoute(onClose = onClose, initialText = initialText) },
+                search = { initialText, onClose ->
+                    HomeSearchEntry(
+                        initialText = initialText,
+                        onClose = onClose,
+                        onCommand = { command -> searchCommands.onCommand(command, openSettings) },
+                    )
+                },
             )
             widgets.Messages(Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
         }
     }
+}
+
+/** Search above home; a confirmed slash command runs through [onCommand] (parity S12). */
+@Composable
+private fun HomeSearchEntry(
+    initialText: String,
+    onClose: () -> Unit,
+    onCommand: (SearchCommand) -> Unit,
+) {
+    SearchRoute(onClose = onClose, initialText = initialText, onCommand = onCommand)
 }
 
 /** Settings run in a task of their own, so they stay in Recents and reopen where they were left (spec rule 14). */

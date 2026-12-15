@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons
 
-import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -14,7 +13,8 @@ internal class WallpaperAccentStamp @Inject constructor(
 ) {
     fun current(): Int {
         val manager = context.getSystemService(WallpaperManager::class.java) ?: return 0
-        val colors: WallpaperColors? = manager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
+        // OEM builds guard the wallpaper service; a refused read only costs the cache its accent key part.
+        val colors = runCatching { manager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) }.getOrNull()
         return colors?.hashCode() ?: 0
     }
 }

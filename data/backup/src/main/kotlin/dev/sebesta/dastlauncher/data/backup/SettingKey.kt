@@ -30,6 +30,7 @@ object SettingKey {
     const val DAST_BUTTON_ENABLED: String = "dast_button_enabled"
     const val DAST_BUTTON_TAP: String = "dast_button_tap"
     const val DAST_BUTTON_SWIPE_UP: String = "dast_button_swipe_up"
+    const val DAST_BUTTON_USE_LOGO: String = "dast_button_use_logo"
     const val DAST_ACTION_SEARCH: String = "search"
     const val DAST_ACTION_FLASHLIGHT: String = "flashlight"
     const val DAST_ACTION_CAMERA: String = "camera"

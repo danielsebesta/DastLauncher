@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- List rows beside an alphabet rail; the dot is the thumb picking a letter. Everything stays inside the 66 dp safe zone. -->
+<!-- Dast mark: thumb and bowl form the letter d, the three pills are the list rows. Every point lies within
+     30.5 dp of the centre, inside the 33 dp adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="108dp"
   android:height="108dp"
   android:viewportWidth="108"
   android:viewportHeight="108">
   <path
-    android:fillColor="#FFF4EFE6"
-    android:pathData="M33,32H53A4,4 0,0 1,53,40H33A4,4 0,0 1,33,32ZM33,46H59A4,4 0,0 1,59,54H33A4,4 0,0 1,33,46ZM33,60H47A4,4 0,0 1,47,68H33A4,4 0,0 1,33,60Z" />
+    android:fillColor="#FFE6E9EF"
+    android:pathData="M59.91 32.13C59.91 28.97 62.47 26.4 65.64 26.4C68.8 26.4 71.37 28.97 71.37 32.13V42.72C71.37 45.88 68.8 48.45 65.64 48.45H59.91H53.17C46.91 48.45 41.84 53.52 41.84 59.77C41.84 65.87 46.52 71.1 53.71 71.1C55.94 71.1 57.75 72.91 57.75 75.14C57.75 77.37 55.94 79.19 53.71 79.19C51.52 79.19 45.01 79.07 39.44 73.5C35.8 69.86 33.75 64.92 33.75 59.77C33.75 54.62 35.8 49.69 39.44 46.04C43.08 42.4 48.02 40.36 53.17 40.36H56.67C58.46 40.36 59.91 38.91 59.91 37.12V32.13Z" />
   <path
-    android:fillColor="#80F4EFE6"
-    android:pathData="M73,34A2,2 0,0 1,77,34V74A2,2 0,0 1,73,74Z" />
+    android:fillColor="#FF8D9CC4"
+    android:pathData="M63.95 50.6H67.32C69.56 50.6 71.37 52.42 71.37 54.65C71.37 56.88 69.56 58.69 67.32 58.69H63.95C61.72 58.69 59.91 56.88 59.91 54.65C59.91 52.42 61.72 50.6 63.95 50.6Z" />
   <path
-    android:fillColor="#FFFFB347"
-    android:pathData="M68,50A7,7 0,1 0,82,50A7,7 0,1 0,68,50Z" />
+    android:fillColor="#FF6E7EA6"
+    android:pathData="M63.95 60.85H67.32C69.56 60.85 71.37 62.66 71.37 64.89C71.37 67.13 69.56 68.94 67.32 68.94H63.95C61.72 68.94 59.91 67.13 59.91 64.89C59.91 62.66 61.72 60.85 63.95 60.85Z" />
+  <path
+    android:fillColor="#FF5A6581"
+    android:pathData="M63.95 71.1H67.32C69.56 71.1 71.37 72.91 71.37 75.14C71.37 77.37 69.56 79.19 67.32 79.19H63.95C61.72 79.19 59.91 77.37 59.91 75.14C59.91 72.91 61.72 71.1 63.95 71.1Z" />
 </vector>

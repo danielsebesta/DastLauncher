@@ -36,6 +36,15 @@ internal fun DastButtonSettingsGroup(
                     enabled = enabled,
                 )
             }
+            setting(SearchableSetting.DastButtonLogo) {
+                SettingsSwitchRow(
+                    title = stringResource(R.string.settings_dast_button_logo_title),
+                    summary = stringResource(R.string.settings_dast_button_logo_summary),
+                    checked = button.useLogo,
+                    onCheckedChange = { onEvent(SettingsEvent.DastButtonChanged(button.copy(useLogo = it))) },
+                    enabled = enabled && button.enabled,
+                )
+            }
             setting(SearchableSetting.DastButtonTap) {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_dast_button_tap_title),

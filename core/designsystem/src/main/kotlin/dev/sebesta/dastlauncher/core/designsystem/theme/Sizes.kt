@@ -38,6 +38,9 @@ object Sizes {
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp
     val EmptyStateIcon = 48.dp
+
+    /** The app icon tile where the app introduces itself: the welcome screen and the About page. */
+    val BrandLogo = 96.dp
     val RowIcon = 24.dp
     val Stroke = 1.dp
     val StrokeThick = 1.5.dp

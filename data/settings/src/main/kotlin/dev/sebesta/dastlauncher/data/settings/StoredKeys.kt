@@ -24,6 +24,7 @@ internal object StoredKeys {
     val DastButtonEnabled = booleanPreferencesKey("dast_button_enabled")
     val DastButtonTap = stringPreferencesKey("dast_button_tap")
     val DastButtonSwipeUp = stringPreferencesKey("dast_button_swipe_up")
+    val DastButtonUseLogo = booleanPreferencesKey("dast_button_use_logo")
 
     /** The corner quick-action switch (parity X5) before the Dast Button replaced it; read once, never written. */
     val LegacyCornerActionEnabled = booleanPreferencesKey("corner_action_enabled")

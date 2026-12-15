@@ -7,7 +7,7 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 
 /**
- * The translation between the live Dast Button (parity L7, X5) and its three backup values. An app action adds its
+ * The translation between the live Dast Button (parity L7, X5) and its four backup values. An app action adds its
  * package, activity and profile under the action's own key, exactly as a gesture binding does; a shortcut adds its
  * id as well.
  */
@@ -20,6 +20,7 @@ internal object DastButtonBackupMapping {
         texts: MutableMap<String, String>,
     ) {
         flags[SettingKey.DAST_BUTTON_ENABLED] = button.enabled
+        flags[SettingKey.DAST_BUTTON_USE_LOGO] = button.useLogo
         for ((wireKey, action) in listOf(
             SettingKey.DAST_BUTTON_TAP to button.tap,
             SettingKey.DAST_BUTTON_SWIPE_UP to button.swipeUp,
@@ -46,6 +47,7 @@ internal object DastButtonBackupMapping {
             enabled = settings.flags[SettingKey.DAST_BUTTON_ENABLED] ?: defaults.enabled,
             tap = if (tap == DastButtonAction.Nothing) defaults.tap else tap,
             swipeUp = action(settings, SettingKey.DAST_BUTTON_SWIPE_UP, defaults.swipeUp),
+            useLogo = settings.flags[SettingKey.DAST_BUTTON_USE_LOGO] ?: defaults.useLogo,
         )
     }
 

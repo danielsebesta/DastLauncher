@@ -33,6 +33,16 @@ class ResolveDastButtonTest {
     }
 
     @Test
+    fun theDastLogoFollowsTheSettingAndKeepsTheTapAction() {
+        assertFalse(resolve(DastButtonSettings())!!.showLogo)
+
+        val state = resolve(DastButtonSettings(tap = DastButtonAction.Calendar, useLogo = true))!!
+
+        assertTrue(state.showLogo)
+        assertEquals(DastButtonAction.Calendar, state.tap)
+    }
+
+    @Test
     fun theDefaultsAreSearchAndCamera() {
         val state = resolve(DastButtonSettings())!!
 

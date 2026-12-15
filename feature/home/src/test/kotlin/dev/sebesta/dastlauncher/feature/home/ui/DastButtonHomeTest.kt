@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -81,6 +82,16 @@ class DastButtonHomeTest {
         show(button = null)
 
         button().assertDoesNotExist()
+    }
+
+    @Test
+    fun theDastLogoStillNamesAndRunsTheTapAction() {
+        show(DastButtonState(tap = DastButtonAction.Calendar, showLogo = true))
+
+        compose.onNodeWithContentDescription(string(R.string.home_dast_calendar)).assertIsDisplayed()
+        button().performClick()
+
+        assertTrue(events.isNotEmpty())
     }
 
     @Test

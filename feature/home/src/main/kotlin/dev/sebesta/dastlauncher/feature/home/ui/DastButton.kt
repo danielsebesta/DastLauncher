@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -127,19 +128,24 @@ internal fun DastButton(
 private fun dastButtonContainer(): Color =
     DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
 
-/** What the button draws: the app's own icon for an app action, else the action's glyph. */
+@Composable
+private fun dastButtonContent(): Color = DastTheme.onWallpaperColors.accents.onContainer.takeOrElse {
+    MaterialTheme.colorScheme.onPrimaryContainer
+}
+
+/** What the button draws: the Dast mark when chosen, else the app's own icon for an app action, else the glyph. */
 @Composable
 private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifier) {
     val app = state.tapApp
-    if (app != null) {
+    if (state.showLogo) {
+        DastMark(modifier = modifier, tint = dastButtonContent())
+    } else if (app != null) {
         AppIcon(id = app.id, label = app.label, modifier = modifier, size = Sizes.RowIcon)
     } else {
         Icon(
             imageVector = state.tap.icon(state.torchOn),
             contentDescription = null,
-            tint = DastTheme.onWallpaperColors.accents.onContainer.takeOrElse {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            },
+            tint = dastButtonContent(),
             modifier = modifier.size(Sizes.RowIcon),
         )
     }
@@ -174,6 +180,14 @@ private fun easedLift(progress: Float): Float = animateFloatAsState(
 private fun DastButtonPreview() {
     DastLauncherTheme {
         DastButton(state = DastButtonState(), onAction = {}, onChoose = {})
+    }
+}
+
+@Preview
+@Composable
+private fun DastButtonLogoPreview() {
+    DastLauncherTheme {
+        DastButton(state = DastButtonState(showLogo = true), onAction = {}, onChoose = {})
     }
 }
 

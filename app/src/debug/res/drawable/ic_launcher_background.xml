@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Debug build: graphite with diagonal stripes, so it never passes for the release icon. -->
+<!-- Debug build: dark green instead of the release blue-grey, so it never passes for the release icon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="108dp"
   android:height="108dp"
   android:viewportWidth="108"
   android:viewportHeight="108">
   <path
-    android:fillColor="#FF33373D"
+    android:fillColor="#FF15201B"
     android:pathData="M0,0H108V108H0Z" />
-  <path
-    android:fillColor="#FF454A52"
-    android:pathData="M-108,0L-100,0L8,108L0,108ZM-84,0L-76,0L32,108L24,108ZM-60,0L-52,0L56,108L48,108ZM-36,0L-28,0L80,108L72,108ZM-12,0L-4,0L104,108L96,108ZM12,0L20,0L128,108L120,108ZM36,0L44,0L152,108L144,108ZM60,0L68,0L176,108L168,108ZM84,0L92,0L200,108L192,108ZM108,0L116,0L224,108L216,108ZM132,0L140,0L248,108L240,108ZM156,0L164,0L272,108L264,108ZM180,0L188,0L296,108L288,108ZM204,0L212,0L320,108L312,108Z" />
 </vector>

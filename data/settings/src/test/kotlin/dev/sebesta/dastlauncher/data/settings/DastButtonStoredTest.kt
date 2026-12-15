@@ -16,6 +16,15 @@ class DastButtonStoredTest {
     }
 
     @Test
+    fun theDastLogoStaysOffUntilItIsTurnedOn() {
+        assertEquals(false, mutablePreferencesOf().dastButton().useLogo)
+        assertEquals(
+            true,
+            mutablePreferencesOf(booleanPreferencesKey("dast_button_use_logo") to true).dastButton().useLogo,
+        )
+    }
+
+    @Test
     fun theCornerQuickActionsSwitchOnBecomesTheQuickActionsTap() {
         val preferences = mutablePreferencesOf(booleanPreferencesKey("corner_action_enabled") to true)
 

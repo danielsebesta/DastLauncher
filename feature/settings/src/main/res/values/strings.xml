@@ -392,6 +392,8 @@
   <string name="settings_search_synonyms_source">github, open source, code</string>
   <string name="settings_dast_button_group">Dast Button</string>
   <string name="settings_dast_button_title">Show the Dast Button</string>
+  <string name="settings_dast_button_logo_title">Use the Dast logo</string>
+  <string name="settings_dast_button_logo_summary">Draw the Dast mark on the button instead of the icon of its tap action. The button still announces what a tap does.</string>
   <string name="settings_dast_button_summary">One button in the bottom corner on your thumb side. Tap it, swipe up from it, or hold it for its menu, where an app shortcut can be picked too.</string>
   <string name="settings_dast_button_tap_title">Tap</string>
   <string name="settings_dast_button_swipe_title">Swipe up</string>
@@ -426,6 +428,7 @@
   <string name="settings_dast_action_app_summary">Opens an app you pick</string>
   <string name="settings_dast_action_nothing">Nothing</string>
   <string name="settings_dast_action_nothing_summary">A swipe up does nothing</string>
+  <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button</string>
   <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary</string>
   <string name="settings_search_synonyms_dast_button_swipe">dast, button swipe, swipe up, camera, secondary action</string>

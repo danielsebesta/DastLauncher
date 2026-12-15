@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.DastLogo
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -70,6 +71,7 @@ internal fun WelcomeScreen(
 @Composable
 private fun WelcomeIntroduction() {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.Large)) {
+        DastLogo()
         Text(
             text = stringResource(R.string.onboarding_welcome_name),
             modifier = Modifier.semantics { heading() },

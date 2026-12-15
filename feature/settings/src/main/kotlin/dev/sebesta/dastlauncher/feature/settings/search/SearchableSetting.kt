@@ -220,6 +220,12 @@ enum class SearchableSetting(
         listOf(R.string.settings_dast_button_group, R.string.settings_dast_button_summary),
         R.string.settings_search_synonyms_dast_button,
     ),
+    DastButtonLogo(
+        SettingsPage.Home,
+        R.string.settings_dast_button_logo_title,
+        listOf(R.string.settings_dast_button_group, R.string.settings_dast_button_logo_summary),
+        R.string.settings_search_synonyms_dast_button_logo,
+    ),
     DastButtonTap(
         SettingsPage.Home,
         R.string.settings_dast_button_tap_title,

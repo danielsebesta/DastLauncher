@@ -34,6 +34,7 @@ internal fun resolveDastButton(
         tapApp = tapApp.takeIf { tap == settings.tap },
         swipeApp = swipeApp.takeIf { swipeUp == settings.swipeUp },
         choices = DastButtonAction.Fixed.filter(capabilities::supports) + chosenApps,
+        showLogo = settings.useLogo,
     )
 }
 

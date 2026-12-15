@@ -1,12 +1,23 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.DastLogo
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsInfoRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsLink
@@ -21,6 +32,7 @@ internal fun AboutSettingsPage(
     modifier: Modifier = Modifier,
 ) {
     SettingsPageColumn(modifier = modifier) {
+        AboutBrandHeader()
         SettingsCardGroup {
             setting(SearchableSetting.Version) {
                 SettingsInfoRow(title = stringResource(R.string.settings_about_version), value = state.appVersion)
@@ -58,6 +70,22 @@ internal fun AboutSettingsPage(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun AboutBrandHeader(modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.fillMaxWidth().padding(vertical = Spacing.Large),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
+    ) {
+        DastLogo()
+        Text(
+            text = stringResource(R.string.onboarding_welcome_name),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
     }
 }
 

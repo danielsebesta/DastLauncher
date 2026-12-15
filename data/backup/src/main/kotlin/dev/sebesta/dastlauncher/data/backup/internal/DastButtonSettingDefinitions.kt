@@ -28,9 +28,10 @@ private val DAST_TAP_ACTIONS: Set<String> = setOf(
 /** The shortcut id a shortcut target adds to the app payload under [wireKey]. */
 internal fun dastShortcutIdKey(wireKey: String): String = "${wireKey}_shortcut_id"
 
-/** The Dast Button (parity L7, X5): shown or not, its two actions and their app or shortcut payloads. */
+/** The Dast Button (parity L7, X5): shown, mark or icon, its two actions and their app or shortcut payloads. */
 internal fun dastButtonDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.DAST_BUTTON_ENABLED, true),
+    FlagDef(SettingKey.DAST_BUTTON_USE_LOGO, false),
     ChoiceDef(SettingKey.DAST_BUTTON_TAP, SettingKey.DAST_ACTION_SEARCH, DAST_TAP_ACTIONS),
     ChoiceDef(
         SettingKey.DAST_BUTTON_SWIPE_UP,

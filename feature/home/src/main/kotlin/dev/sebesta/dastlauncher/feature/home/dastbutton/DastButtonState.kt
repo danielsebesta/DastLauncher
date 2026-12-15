@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
  * @param tap the tap action; a stored action this device cannot run has already become Search.
  * @param swipeUp the swipe-up action; one this device cannot run has become [DastButtonAction.Nothing].
  * @param tapApp the installed app [tap] opens or runs a shortcut of, for its icon and name; null for other actions.
+ * @param showLogo the button draws the Dast mark in place of the tap action's own icon.
  * @param choices the actions the long-press chooser lists: the fixed ones this device can run, then the apps a tap or
  *   a swipe up names.
  */
@@ -22,4 +23,5 @@ data class DastButtonState(
     val tapApp: AppEntry? = null,
     val swipeApp: AppEntry? = null,
     val choices: List<DastButtonAction> = DastButtonAction.Fixed,
+    val showLogo: Boolean = false,
 )

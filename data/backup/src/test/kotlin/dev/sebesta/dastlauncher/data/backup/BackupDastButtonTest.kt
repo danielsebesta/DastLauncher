@@ -16,6 +16,7 @@ class BackupDastButtonTest {
         assertEquals(true, settings.flags.getValue(SettingKey.DAST_BUTTON_ENABLED))
         assertEquals(SettingKey.DAST_ACTION_SEARCH, settings.choices.getValue(SettingKey.DAST_BUTTON_TAP))
         assertEquals(SettingKey.DAST_ACTION_CAMERA, settings.choices.getValue(SettingKey.DAST_BUTTON_SWIPE_UP))
+        assertEquals(false, settings.flags.getValue(SettingKey.DAST_BUTTON_USE_LOGO))
     }
 
     @Test
@@ -94,7 +95,7 @@ class BackupDastButtonTest {
     @Test
     fun theButtonAndItsAppPayloadTravelThroughTheFile() {
         val settings = BackupSettings(
-            flags = mapOf(SettingKey.DAST_BUTTON_ENABLED to false),
+            flags = mapOf(SettingKey.DAST_BUTTON_ENABLED to false, SettingKey.DAST_BUTTON_USE_LOGO to true),
             choices = mapOf(
                 SettingKey.DAST_BUTTON_TAP to SettingKey.DAST_ACTION_OPEN_APP,
                 SettingKey.DAST_BUTTON_SWIPE_UP to SettingKey.DAST_ACTION_NOTHING,
@@ -120,6 +121,7 @@ class BackupDastButtonTest {
         val read = parsed.document.settings
 
         assertEquals(false, read.flags.getValue(SettingKey.DAST_BUTTON_ENABLED))
+        assertEquals(true, read.flags.getValue(SettingKey.DAST_BUTTON_USE_LOGO))
         assertEquals(SettingKey.DAST_ACTION_OPEN_APP, read.choices.getValue(SettingKey.DAST_BUTTON_TAP))
         assertEquals(SettingKey.DAST_ACTION_NOTHING, read.choices.getValue(SettingKey.DAST_BUTTON_SWIPE_UP))
         assertEquals("com.example.notes", read.texts.getValue("dast_button_tap_app_package"))

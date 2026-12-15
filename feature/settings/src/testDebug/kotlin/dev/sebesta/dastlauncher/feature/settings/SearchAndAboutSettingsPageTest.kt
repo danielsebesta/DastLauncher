@@ -40,6 +40,7 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("App info").performClick()
         composeRule.onNodeWithText("Change default launcher").performClick()
         composeRule.onNodeWithText("Changelog").performClick()
+        composeRule.onNodeWithText("Licence").performScrollTo()
         composeRule.onNodeWithText("Licence").performClick()
         composeRule.onNodeWithText("Source code").performScrollTo()
         composeRule.onNodeWithText("Source code").performClick()

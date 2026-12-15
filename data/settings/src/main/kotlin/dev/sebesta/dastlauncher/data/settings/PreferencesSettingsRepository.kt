@@ -233,6 +233,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             preferences[StoredKeys.DastButtonEnabled] = button.enabled
             preferences[StoredKeys.DastButtonTap] = DastButtonActionCodec.encode(button.tap)
             preferences[StoredKeys.DastButtonSwipeUp] = DastButtonActionCodec.encode(button.swipeUp)
+            preferences[StoredKeys.DastButtonUseLogo] = button.useLogo
         }
     }
 
@@ -291,6 +292,7 @@ internal fun Preferences.dastButton(): DastButtonSettings {
         enabled = this[StoredKeys.DastButtonEnabled] ?: defaults.enabled,
         tap = if (tap == DastButtonAction.Nothing) defaults.tap else tap,
         swipeUp = DastButtonActionCodec.decode(this[StoredKeys.DastButtonSwipeUp], legacySwipe),
+        useLogo = this[StoredKeys.DastButtonUseLogo] ?: defaults.useLogo,
     )
 }
 

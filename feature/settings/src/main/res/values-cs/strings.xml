@@ -404,6 +404,8 @@
   <string name="settings_search_synonyms_source">github, open source, kód</string>
   <string name="settings_dast_button_group">Tlačítko Dast</string>
   <string name="settings_dast_button_title">Zobrazit tlačítko Dast</string>
+  <string name="settings_dast_button_logo_title">Použít logo Dast</string>
+  <string name="settings_dast_button_logo_summary">Na tlačítku se místo ikony jeho klepnutí vykreslí znak Dast. Tlačítko dál oznamuje, co klepnutí udělá.</string>
   <string name="settings_dast_button_summary">Jedno tlačítko v dolním rohu na straně palce. Klepněte na něj, přejeďte z něj nahoru, nebo ho podržte a otevřete jeho nabídku, kde lze vybrat i zkratku aplikace.</string>
   <string name="settings_dast_button_tap_title">Klepnutí</string>
   <string name="settings_dast_button_swipe_title">Přejetí nahoru</string>
@@ -438,6 +440,7 @@
   <string name="settings_dast_action_app_summary">Otevře aplikaci, kterou vyberete</string>
   <string name="settings_dast_action_nothing">Nic</string>
   <string name="settings_dast_action_nothing_summary">Přejetí nahoru nic nedělá</string>
+  <string name="settings_search_synonyms_dast_button_logo">dast, logo, znak, ikona, značka, tlačítko v rohu</string>
   <string name="settings_search_synonyms_dast_button">dast, tlačítko v rohu, akční tlačítko, rychlé akce, tlačítko hledání, jednou rukou</string>
   <string name="settings_search_synonyms_dast_button_tap">dast, klepnutí na tlačítko, svítilna, baterka, fotoaparát, zámek, kalkulačka, budík, hodiny, kalendář, souhrn oznámení</string>
   <string name="settings_search_synonyms_dast_button_swipe">dast, přejetí z tlačítka, přejetí nahoru, fotoaparát, druhá akce</string>

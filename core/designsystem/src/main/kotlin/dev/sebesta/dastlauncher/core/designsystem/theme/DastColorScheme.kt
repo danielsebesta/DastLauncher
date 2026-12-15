@@ -5,6 +5,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.RequiresApi
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -23,6 +24,7 @@ import java.util.concurrent.Executor
 private const val MIN_CONTRAST_LEVEL = -1.0
 private const val MAX_CONTRAST_LEVEL = 1.0
 private const val DEFAULT_CONTRAST_LEVEL = 0.0
+private const val MEDIUM_CONTRAST_LEVEL = 0.5
 
 @Composable
 internal fun rememberDastColorScheme(
@@ -86,12 +88,26 @@ private fun baseColorScheme(
 ): ColorScheme = when (colorSource) {
     // The platform applies its own contrast to dynamic colour, so only the seeded paths need the level.
     ColorSource.Wallpaper -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        wallpaperColorScheme(context, darkTheme, contrastLevel)
     } else {
         seededColorScheme(wallpaperSeed ?: DefaultSeedColor, darkTheme, contrastLevel)
     }
 
     is ColorSource.Seed -> seededColorScheme(colorSource.color, darkTheme, contrastLevel)
+}
+
+/**
+ * The platform's dynamic scheme with calm tonal containers ([withTonalContainers]). At medium contrast and above the
+ * platform's own containers stay: there a bolder container with darker or lighter content is what the user asked for.
+ */
+@RequiresApi(Build.VERSION_CODES.S)
+private fun wallpaperColorScheme(context: Context, darkTheme: Boolean, contrastLevel: Double): ColorScheme {
+    val platform = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    return if (contrastLevel < MEDIUM_CONTRAST_LEVEL) {
+        platform.withTonalContainers(platformContainerTones(context), darkTheme)
+    } else {
+        platform
+    }
 }
 
 internal fun seededColorScheme(

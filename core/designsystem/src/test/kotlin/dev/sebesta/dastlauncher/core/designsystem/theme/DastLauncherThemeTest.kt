@@ -49,6 +49,7 @@ class DastLauncherThemeTest {
 
     private lateinit var scheme: ColorScheme
     private lateinit var dynamic: ColorScheme
+    private lateinit var tones: ContainerTones
     private var reducedEffects: Boolean? = null
 
     private fun show(darkTheme: Boolean?) {
@@ -58,6 +59,7 @@ class DastLauncherThemeTest {
             DastLauncherTheme(darkTheme = dark) {
                 scheme = MaterialTheme.colorScheme
                 dynamic = if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+                tones = platformContainerTones(context)
                 Box(Modifier.fillMaxSize().testTag(ROOT))
             }
         }
@@ -86,23 +88,27 @@ class DastLauncherThemeTest {
 
     @Test
     @Config(qualifiers = "night")
-    fun `in the dark system theme the whole app uses the dynamic dark scheme`() {
+    fun `in the dark system theme the whole app uses the dynamic dark scheme with tonal containers`() {
         show(darkTheme = null)
         compose.waitForIdle()
 
         assertEquals(dynamic.primary, scheme.primary)
-        assertEquals(dynamic.primaryContainer, scheme.primaryContainer)
         assertEquals(dynamic.surfaceContainer, scheme.surfaceContainer)
+        assertEquals(tones.primary30, scheme.primaryContainer)
+        assertEquals(tones.primary90, scheme.onPrimaryContainer)
+        assertEquals(tones.secondary30, scheme.secondaryContainer)
+        assertEquals(tones.secondary90, scheme.onSecondaryContainer)
     }
 
     @Test
     @Config(qualifiers = "notnight")
-    fun `in the light system theme the whole app uses the dynamic light scheme`() {
+    fun `in the light system theme the whole app uses the dynamic light scheme with tonal containers`() {
         show(darkTheme = null)
         compose.waitForIdle()
 
         assertEquals(dynamic.primary, scheme.primary)
-        assertEquals(dynamic.secondaryContainer, scheme.secondaryContainer)
+        assertEquals(tones.secondary90, scheme.secondaryContainer)
+        assertEquals(tones.secondary30, scheme.onSecondaryContainer)
     }
 
     private fun showMode(mode: ThemeMode) {

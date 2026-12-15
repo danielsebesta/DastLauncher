@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.backup
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -9,16 +10,12 @@ import java.time.LocalDate
 class BackupClockStyleTest {
     private val allStyles = listOf(
         SettingKey.CLOCK_STYLE_DEFAULT,
+        SettingKey.CLOCK_STYLE_COMPACT,
         SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
-        SettingKey.CLOCK_STYLE_OUTLINE_TWO_LINE,
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_DIGIT_GRID,
-        SettingKey.CLOCK_STYLE_VERTICAL_COLUMN,
         SettingKey.CLOCK_STYLE_SPELLED_OUT,
-        SettingKey.CLOCK_STYLE_PILL,
-        SettingKey.CLOCK_STYLE_SIDE_MINUTES,
         SettingKey.CLOCK_STYLE_DIVIDER,
     )
 
@@ -30,10 +27,50 @@ class BackupClockStyleTest {
     }
 
     @Test
-    fun theNewIdsAreTheStylesOwnStableIds() {
-        assertEquals("digit_grid", roundTrip("digit_grid"))
+    fun theIdsAreTheStylesOwnStableIds() {
+        assertEquals("compact", roundTrip("compact"))
         assertEquals("spelled_out", roundTrip("spelled_out"))
-        assertEquals("side_minutes", roundTrip("side_minutes"))
+        assertEquals("divider", roundTrip("divider"))
+    }
+
+    @Test
+    fun aRetiredStyleIdReadsAsTheDefaultWhenExported() {
+        retiredIds.forEach { id -> assertEquals(id, SettingKey.CLOCK_STYLE_DEFAULT, roundTrip(id)) }
+    }
+
+    @Test
+    fun anOldFileNamingARetiredStyleStillRestoresEveryOtherSetting() {
+        retiredIds.forEach { retired ->
+            val written = BackupCodec.serialise(
+                BackupCodec.export(request(otherSettings(SettingKey.CLOCK_STYLE_COMPACT))),
+            )
+            val oldFile = written.replace(CLOCK_STYLE_VALUE, "$1\"$retired\"")
+            assertNotEquals(written, oldFile)
+
+            val parsed = BackupCodec.parse(oldFile.encodeToByteArray())
+
+            assertTrue(retired, parsed is BackupReady)
+            val settings = (parsed as BackupReady).document.settings
+            assertEquals(
+                retired,
+                SettingKey.CLOCK_STYLE_DEFAULT,
+                settings.choices.getValue(SettingKey.GLANCE_CLOCK_STYLE),
+            )
+            assertEquals(retired, true, settings.flags.getValue(SettingKey.GLANCE_WEATHER))
+            assertEquals(retired, SettingKey.BATTERY_OFF, settings.choices.getValue(SettingKey.GLANCE_BATTERY))
+        }
+    }
+
+    @Test
+    fun aKeptStyleInAnOldFileSurvivesUntouched() {
+        val written = BackupCodec.serialise(BackupCodec.export(request(otherSettings(SettingKey.CLOCK_STYLE_DIVIDER))))
+
+        val parsed = BackupCodec.parse(written.encodeToByteArray())
+
+        assertTrue(parsed is BackupReady)
+        val settings = (parsed as BackupReady).document.settings
+        assertEquals(SettingKey.CLOCK_STYLE_DIVIDER, settings.choices.getValue(SettingKey.GLANCE_CLOCK_STYLE))
+        assertEquals(true, settings.flags.getValue(SettingKey.GLANCE_WEATHER))
     }
 
     @Test
@@ -47,6 +84,14 @@ class BackupClockStyleTest {
 
         assertEquals(SettingKey.CLOCK_STYLE_DEFAULT, exported.settings.choices.getValue(SettingKey.GLANCE_CLOCK_STYLE))
     }
+
+    private fun otherSettings(clockStyle: String) = BackupSettings(
+        flags = mapOf(SettingKey.GLANCE_WEATHER to true),
+        choices = mapOf(
+            SettingKey.GLANCE_CLOCK_STYLE to clockStyle,
+            SettingKey.GLANCE_BATTERY to SettingKey.BATTERY_OFF,
+        ),
+    )
 
     private fun roundTrip(id: String): String {
         val exported = BackupCodec.export(
@@ -66,4 +111,9 @@ class BackupClockStyleTest {
         webSearch = WebSearchChoice(defaultEngineId = WebSearchId.DUCKDUCKGO, engines = emptyList()),
         stored = StoredLauncherData(),
     )
+
+    private companion object {
+        val retiredIds = listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes")
+        val CLOCK_STYLE_VALUE = Regex("""("glance_clock_style"\s*:\s*)"compact"""")
+    }
 }

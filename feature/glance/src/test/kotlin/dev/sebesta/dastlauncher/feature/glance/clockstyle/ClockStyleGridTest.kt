@@ -57,9 +57,9 @@ internal class ClockStyleGridTest {
 
     @Test
     fun theSelectedStyleIsMarkedSelected() {
-        show(selected = GlanceClockStyle.DigitGrid)
-        compose.onNodeWithText(name(GlanceClockStyle.DigitGrid)).assertIsSelected()
-        compose.onNodeWithText(name(GlanceClockStyle.Pill)).assertIsNotSelected()
+        show(selected = GlanceClockStyle.TonalTwoLine)
+        compose.onNodeWithText(name(GlanceClockStyle.TonalTwoLine)).assertIsSelected()
+        compose.onNodeWithText(name(GlanceClockStyle.Divider)).assertIsNotSelected()
     }
 
     @Test

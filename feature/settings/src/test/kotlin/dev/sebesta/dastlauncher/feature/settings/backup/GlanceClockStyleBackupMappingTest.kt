@@ -9,16 +9,12 @@ import org.junit.Test
 class GlanceClockStyleBackupMappingTest {
     private val backupIds = setOf(
         SettingKey.CLOCK_STYLE_DEFAULT,
+        SettingKey.CLOCK_STYLE_COMPACT,
         SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
-        SettingKey.CLOCK_STYLE_OUTLINE_TWO_LINE,
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_DIGIT_GRID,
-        SettingKey.CLOCK_STYLE_VERTICAL_COLUMN,
         SettingKey.CLOCK_STYLE_SPELLED_OUT,
-        SettingKey.CLOCK_STYLE_PILL,
-        SettingKey.CLOCK_STYLE_SIDE_MINUTES,
         SettingKey.CLOCK_STYLE_DIVIDER,
     )
 
@@ -49,6 +45,13 @@ class GlanceClockStyleBackupMappingTest {
     @Test
     fun anIdFromANewerBackupReadsAsTheDefault() {
         assertEquals(GlanceClockStyle.Default, GlanceClockStyleBackupMapping.fromWire(wire("neon_wobble")))
+    }
+
+    @Test
+    fun aRetiredStyleFromAnOlderBackupReadsAsTheDefault() {
+        listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes").forEach { id ->
+            assertEquals(id, GlanceClockStyle.Default, GlanceClockStyleBackupMapping.fromWire(wire(id)))
+        }
     }
 
     @Test

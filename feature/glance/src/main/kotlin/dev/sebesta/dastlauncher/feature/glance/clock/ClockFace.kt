@@ -43,16 +43,12 @@ internal fun ClockFace(
 private fun StyledFace(style: GlanceClockStyle, parts: ClockParts, ink: ClockInk, size: ClockSize) {
     when (style) {
         GlanceClockStyle.Default -> DefaultFace(parts, ink, size)
+        GlanceClockStyle.Compact -> CompactFace(parts, ink, size)
         GlanceClockStyle.BoldTwoLine -> BoldTwoLineFace(parts, ink, size)
-        GlanceClockStyle.OutlineTwoLine -> OutlineTwoLineFace(parts, ink, size)
         GlanceClockStyle.TonalTwoLine -> TonalTwoLineFace(parts, ink, size)
         GlanceClockStyle.WeightContrast -> WeightContrastFace(parts, ink, size)
         GlanceClockStyle.SpacedThin -> SpacedThinFace(parts, ink, size)
-        GlanceClockStyle.DigitGrid -> DigitGridFace(parts, ink, size)
-        GlanceClockStyle.VerticalColumn -> VerticalColumnFace(parts, ink, size)
         GlanceClockStyle.SpelledOut -> SpelledOutFace(parts, ink, size)
-        GlanceClockStyle.Pill -> PillFace(parts, ink, size)
-        GlanceClockStyle.SideMinutes -> SideMinutesFace(parts, ink, size)
         GlanceClockStyle.Divider -> DividerFace(parts, ink, size)
     }
 }

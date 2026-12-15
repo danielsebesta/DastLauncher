@@ -13,6 +13,12 @@ internal fun DefaultFace(parts: ClockParts, ink: ClockInk, size: ClockSize, modi
     ClockText(parts.whole, clockTextStyle(size, ClockStep.Medium, ClockWeight.Semibold), ink, modifier)
 }
 
+/** The time on one line at a smaller step than [DefaultFace]: a quiet clock for a minimal Home. */
+@Composable
+internal fun CompactFace(parts: ClockParts, ink: ClockInk, size: ClockSize, modifier: Modifier = Modifier) {
+    ClockText(parts.whole, clockTextStyle(size, ClockStep.Compact, ClockWeight.Semibold), ink, modifier)
+}
+
 /** Hours heavy and minutes regular, on one line: the weight does the work of the colon. */
 @Composable
 internal fun WeightContrastFace(parts: ClockParts, ink: ClockInk, size: ClockSize, modifier: Modifier = Modifier) {
@@ -25,11 +31,11 @@ internal fun WeightContrastFace(parts: ClockParts, ink: ClockInk, size: ClockSiz
     ClockText(text, clockTextStyle(size, ClockStep.Large, ClockWeight.Heavy), ink, modifier)
 }
 
-/** Regular-weight digits, the lightest the theme sets, with wide gaps between them. */
+/** Regular-weight digits, the lightest the theme sets, with open but even gaps between them. */
 @Composable
 internal fun SpacedThinFace(parts: ClockParts, ink: ClockInk, size: ClockSize, modifier: Modifier = Modifier) {
     val style = clockTextStyle(size, ClockStep.Large, ClockWeight.Regular).copy(letterSpacing = SPACED_TRACKING)
     ClockText(parts.hours + ":" + parts.minutes.orEmpty(), style, ink, modifier)
 }
 
-private val SPACED_TRACKING = 0.25.em
+private val SPACED_TRACKING = 0.12.em

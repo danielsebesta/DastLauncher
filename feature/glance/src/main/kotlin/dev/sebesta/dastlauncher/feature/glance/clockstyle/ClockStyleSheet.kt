@@ -72,10 +72,10 @@ internal fun ClockStyleSheetContent(
     }
 }
 
-@Preview(widthDp = 360, heightDp = 1200)
+@Preview(widthDp = 360, heightDp = 900)
 @Composable
 private fun ClockStyleSheetContentPreview() {
     DastLauncherTheme {
-        ClockStyleSheetContent(selected = GlanceClockStyle.SideMinutes, clock = "08:45", onSelect = {})
+        ClockStyleSheetContent(selected = GlanceClockStyle.TonalTwoLine, clock = "08:45", onSelect = {})
     }
 }

@@ -32,7 +32,7 @@ internal fun SpelledOutFace(parts: ClockParts, ink: ClockInk, size: ClockSize, m
     val style = clockTextStyle(size, ClockStep.Medium, ClockWeight.Semibold)
     Column(modifier) {
         ClockText(numbers[hour].capitalised(locale), style, ink)
-        ClockText(minutes.capitalised(locale), style, ink, color = ink.secondary)
+        ClockText(minutes.capitalised(locale), style, ink, color = ink.muted)
     }
 }
 

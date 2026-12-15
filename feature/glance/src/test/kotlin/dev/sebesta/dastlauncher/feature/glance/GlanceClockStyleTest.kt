@@ -10,16 +10,12 @@ internal class GlanceClockStyleTest {
         assertEquals(
             listOf(
                 "default",
+                "compact",
                 "bold_two_line",
-                "outline_two_line",
                 "tonal_two_line",
                 "weight_contrast",
                 "spaced_thin",
-                "digit_grid",
-                "vertical_column",
                 "spelled_out",
-                "pill",
-                "side_minutes",
                 "divider",
             ),
             GlanceClockStyle.entries.map { it.id },
@@ -27,8 +23,35 @@ internal class GlanceClockStyleTest {
     }
 
     @Test
-    fun aboutADozenStylesExist() {
-        assertEquals(12, GlanceClockStyle.entries.size)
+    fun eightStylesExistSoTheGridHasNoOrphanTile() {
+        assertEquals(8, GlanceClockStyle.entries.size)
+    }
+
+    @Test
+    fun everyRetiredIdReadsAsTheDefault() {
+        retiredIds.forEach { id -> assertEquals(id, GlanceClockStyle.Default, GlanceClockStyle.fromId(id)) }
+    }
+
+    @Test
+    fun everyRetiredIdStoredByAnOlderBuildReadsAsTheDefault() {
+        retiredIds.forEach { id -> assertEquals(id, GlanceClockStyle.Default, GlanceClockStyle.fromStored(id)) }
+    }
+
+    @Test
+    fun everyRetiredNameStoredBeforeIdsExistedReadsAsTheDefault() {
+        retiredNames.forEach { name -> assertEquals(name, GlanceClockStyle.Default, GlanceClockStyle.fromStored(name)) }
+    }
+
+    @Test
+    fun noLiveStyleReusesARetiredId() {
+        assertTrue(GlanceClockStyle.entries.none { it.id in retiredIds })
+    }
+
+    @Test
+    fun everyLiveStyleSurvivesBeingStoredAndRead() {
+        GlanceClockStyle.entries.forEach { style ->
+            assertEquals(style, GlanceClockStyle.fromStored(style.id))
+        }
     }
 
     @Test
@@ -65,7 +88,7 @@ internal class GlanceClockStyleTest {
 
     @Test
     fun aStoredIdReadsAsItsStyle() {
-        assertEquals(GlanceClockStyle.DigitGrid, GlanceClockStyle.fromStored("digit_grid"))
+        assertEquals(GlanceClockStyle.Divider, GlanceClockStyle.fromStored("divider"))
     }
 
     @Test
@@ -79,4 +102,7 @@ internal class GlanceClockStyleTest {
         assertEquals(GlanceClockStyle.Default, GlanceClockStyle.fromStored("neon_wobble"))
         assertEquals(GlanceClockStyle.Default, GlanceClockStyle.fromStored(null))
     }
+
+    private val retiredIds = listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes")
+    private val retiredNames = listOf("OutlineTwoLine", "DigitGrid", "VerticalColumn", "Pill", "SideMinutes")
 }

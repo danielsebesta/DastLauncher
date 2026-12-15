@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: active development (pre-1.0) — feature-complete for 1.0 scope, undergoing physical-device verification and release hardening.** The app has a one-column home with favourites (persisted) and folders, an alphabet rail, connected typo-tolerant search (apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands), onboarding with a favourites picker and backup restore, a glance header with 12 clock styles, notification previews and a scheduled notification digest, wired media controls, the expressive app sheet and row popup, widget stacks and popup widgets, themes and presets, Private Space, and optional password-encrypted local backup. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: active development (pre-1.0) — feature-complete for 1.0 scope, undergoing physical-device verification and release hardening.** The app has a one-column home with favourites (persisted) and folders, an alphabet rail, connected typo-tolerant search (apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands), onboarding with a favourites picker and backup restore, a glance header with 8 clock styles, notification previews and a scheduled notification digest, wired media controls, the expressive app sheet and row popup, widget stacks and popup widgets, themes and presets, Private Space, and optional password-encrypted local backup. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -17,7 +17,7 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 
 - **Home & alphabet rail.** One continuous column of favourites, folders, suggested apps and A–Z sections (with Czech sorting and transliteration), mirrored for left- or right-handed use.
 - **Dast Button.** Corner thumb-side button with configurable tap and swipe-up actions and a long-press quick pick to switch both on the fly.
-- **Glance header.** 12 typographic clock styles, configurable clock/date tap targets, next calendar event, alarm/timer and battery slots, plus a header menu.
+- **Glance header.** 8 typographic clock styles, configurable clock/date tap targets, next calendar event, alarm/timer and battery slots, plus a header menu.
 - **Connected search.** Typo-tolerant ranking across apps, device settings screens, contacts, shortcuts, calculator, unit converter, offline time zones and `/`-prefixed slash commands.
 - **Notifications & media.** In-memory notification badges and row previews, app/row popups with inline replies and actions, an on-demand notification summary and scheduled digest, and a wired media playback card with headphone music-app suggestions.
 - **Widgets.** List-style widget picker with letter rail and search, inline home widgets, swipeable widget stacks, clock replacement, full-screen widgets, and widgets inside app and folder popups.

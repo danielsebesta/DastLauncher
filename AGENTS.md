@@ -6,9 +6,7 @@ Instructions for coding agents (and humans) working in this repository. `CLAUDE.
 
 DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. Licence: Apache-2.0.
 
-**Status: milestone M0, foundation.** The Gradle project, the static checks and an app shell exist. The shell asks
-to become the home app but works without it, and its launcher icon opens the welcome screen until the first run is
-over. No launcher feature exists yet; the milestones are in [docs/PLAN.md](docs/PLAN.md).
+**Status: pre-1.0 active development (about 95 % Niagara parity, M0–M8 largely implemented in code).** The full launcher is live on `main`: favourites, folders, alphabet rail, Dast Button, 8 clock styles, notification previews, summary and digest, a wired media card, connected typo-tolerant search, widget stacks and popup widgets, themes, Work Profile, Private Space and optional AES-256-GCM encrypted backup. Always search the existing modules before you add a type or a feature. Remaining work is physical-device verification, UI polish, performance and R8 hardening and M9 release preparation; see [docs/PLAN.md](docs/PLAN.md) and [docs/parity.md](docs/parity.md).
 
 Read before you start:
 
@@ -61,6 +59,12 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"   # instead of local.propert
 ```
 
 The first run in a fresh home downloads the dependencies again (measured locally: `spotlessCheck` took 183 s isolated against 28 s with the warm shared home); later runs are normal. Do not junction the caches — sharing them is what caused the races. Set `CI=true` in the same shell so Lint matches CI.
+
+- **Quote paths in Git Bash.** Set the home with forward slashes and quotes, `export GRADLE_USER_HOME='E:/dast-ci/s1'`. An unquoted `C:\g\s2` collapses to `C:gs2`, creates a stray folder in the worktree and breaks KSP.
+- **KSP and downloads.** If KSP reports "snapshot differs", run `./gradlew clean` in that home and add `-Pksp.incremental=false`. If Maven Central answers 429 to a fresh home, set `GRADLE_RO_DEP_CACHE` to the warm shared cache (`%USERPROFILE%\.gradle\caches`), which Gradle only reads.
+- **No `docs/parity.md` in feature pull requests.** Parallel branches that edit it conflict and drift; only a dedicated recount pull request changes it.
+- **Check the diff after every rebase.** Run `git diff --stat origin/main` and confirm the branch touches only its own modules and did not silently revert files from pull requests merged meanwhile (this happened between #233 and #235).
+- **Emulator.** Keep `dast_ref_35` stopped while Gradle builds run in parallel. Start it only with `-memory 3072 -gpu host -port 5554`, and when you are done stop it with `adb -s emulator-5554 emu kill` and check that `adb devices` is empty.
 
 `StoreRegistrationTest` (`:core:datastore`) scans the whole source tree at test time, so the build cache can consider it up to date after a store is added in another module. After adding or renaming a persistent store elsewhere, rerun it with `--no-build-cache` or `cleanTestDebugUnitTest` (for example `./gradlew :core:datastore:cleanTestDebugUnitTest :core:datastore:testDebugUnitTest`).
 
@@ -132,3 +136,6 @@ One logical change per commit. Branches are `type/short-topic` (`feat/rail-wave`
 ## Definition of done
 
 A change is done when the build, unit tests, screenshot tests, detekt, Spotless and Android Lint pass; the spec's acceptance criteria are met; user-visible changes were tried on an emulator; and the pull-request checklist is ticked honestly. If something was not checked, say so in the pull request.
+
+- Screenshot tests use the shared first-frame helper in `:core:testing` (`awaitFirstFrame`), which prevents blank Robolectric frames. Open every golden PNG you add or re-record and look at it; never commit a blank, single-colour or visibly broken render.
+- For any UI change a green screenshot test is not enough. Look at the rendered images for oversized elements, glued cards, empty gaps and inconsistent styles, and compare against the neighbouring screens.

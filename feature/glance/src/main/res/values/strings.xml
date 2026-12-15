@@ -17,15 +17,11 @@
   <string name="glance_menu_clock_style">Clock style</string>
   <string name="glance_menu_clock_style_default">Default</string>
   <string name="glance_menu_clock_style_bold">Bold two-line</string>
-  <string name="glance_clock_style_outline_two_line">Outlined two-line</string>
+  <string name="glance_clock_style_compact">Compact</string>
   <string name="glance_clock_style_tonal_two_line">Tonal two-line</string>
   <string name="glance_clock_style_weight_contrast">Bold and light</string>
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
-  <string name="glance_clock_style_digit_grid">Digit grid</string>
-  <string name="glance_clock_style_vertical_column">Digit column</string>
   <string name="glance_clock_style_spelled_out">Spelled out</string>
-  <string name="glance_clock_style_pill">Pill</string>
-  <string name="glance_clock_style_side_minutes">Raised minutes</string>
   <string name="glance_clock_style_divider">Divided</string>
   <string name="glance_clock_minutes_zero">o\'clock</string>
   <string name="glance_clock_minutes_single">oh %1$s</string>

@@ -14,7 +14,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.glanceBoldClockTextStyle
 internal enum class ClockSize { Header, Tile }
 
 /** How big a part of a clock is drawn, inside a [ClockSize]. */
-internal enum class ClockStep { Large, Medium, Small }
+internal enum class ClockStep { Large, Medium, Small, Compact }
 
 /**
  * How heavy a part of a clock is drawn. The weights are the ones the theme's own type roles carry, so the user's
@@ -54,12 +54,14 @@ private fun sizeReference(size: ClockSize, step: ClockStep): TextStyle = with(Ma
             ClockStep.Large -> displayLargeEmphasized
             ClockStep.Medium -> displayMediumEmphasized
             ClockStep.Small -> headlineLargeEmphasized
+            ClockStep.Compact -> headlineMediumEmphasized
         }
 
         ClockSize.Tile -> when (step) {
             ClockStep.Large -> headlineMediumEmphasized
             ClockStep.Medium -> headlineSmallEmphasized
             ClockStep.Small -> titleLargeEmphasized
+            ClockStep.Compact -> titleMediumEmphasized
         }
     }
 }

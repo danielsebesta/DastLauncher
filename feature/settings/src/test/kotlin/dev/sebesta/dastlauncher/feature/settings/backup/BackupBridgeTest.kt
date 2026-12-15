@@ -415,6 +415,32 @@ class BackupBridgeTest {
     }
 
     @Test
+    fun aRetiredClockStyleRestoresAsTheDefaultAndKeepsTheOtherGlanceSettings() = runTest {
+        listOf("outline_two_line", "digit_grid", "vertical_column", "pill", "side_minutes").forEach { retired ->
+            val fixture = BridgeFixture(context)
+            fixture.arrangeLiveState()
+            fixture.glancePreferences.setClockStyle(GlanceClockStyle.BoldTwoLine)
+            fixture.glancePreferences.setWeather(false)
+
+            val base = plannedRestore()
+            fixture.applier().apply(
+                base.copy(
+                    applied = base.applied.copy(
+                        settings = base.applied.settings!!.copy(
+                            flags = base.applied.settings!!.flags + (SettingKey.GLANCE_WEATHER to true),
+                            choices = base.applied.settings!!.choices +
+                                (SettingKey.GLANCE_CLOCK_STYLE to retired),
+                        ),
+                    ),
+                ),
+            )
+
+            assertEquals(retired, GlanceClockStyle.Default, fixture.glancePreferences.clockStyle)
+            assertTrue(retired, fixture.glancePreferences.weather)
+        }
+    }
+
+    @Test
     fun theGlanceSwitchesSurviveExportAndImport() = runTest {
         val fixture = BridgeFixture(context)
         fixture.arrangeLiveState()

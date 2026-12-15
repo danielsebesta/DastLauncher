@@ -17,15 +17,11 @@
   <string name="glance_menu_clock_style">Styl hodin</string>
   <string name="glance_menu_clock_style_default">Výchozí</string>
   <string name="glance_menu_clock_style_bold">Tučné dvouřádkové</string>
-  <string name="glance_clock_style_outline_two_line">Obrysové dvouřádkové</string>
+  <string name="glance_clock_style_compact">Kompaktní</string>
   <string name="glance_clock_style_tonal_two_line">Tónované dvouřádkové</string>
   <string name="glance_clock_style_weight_contrast">Tučné a lehké</string>
   <string name="glance_clock_style_spaced_thin">Řídké a tenké</string>
-  <string name="glance_clock_style_digit_grid">Mřížka číslic</string>
-  <string name="glance_clock_style_vertical_column">Sloupec číslic</string>
   <string name="glance_clock_style_spelled_out">Slovy</string>
-  <string name="glance_clock_style_pill">Pilulka</string>
-  <string name="glance_clock_style_side_minutes">Vyvýšené minuty</string>
   <string name="glance_clock_style_divider">S dělicí čarou</string>
   <string name="glance_clock_minutes_zero">hodin</string>
   <string name="glance_clock_minutes_single">nula %1$s</string>

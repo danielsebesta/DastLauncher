@@ -47,7 +47,14 @@ fun glanceBoldClockAutoSize(): TextAutoSize = TextAutoSize.StepBased(
     maxFontSize = MaterialTheme.typography.displayLargeEmphasized.fontSize,
 )
 
-private val BoldClockLineHeight = 0.86.em
+// Tight enough to read as one block, loose enough that the lines of Black digits do not touch.
+private val BoldClockLineHeight = 0.9.em
+
+/**
+ * How much of the main ink the muted part of a clock keeps: the minutes of the tonal styles and the divider rule. Low
+ * enough to read as a second tone beside the main digits, high enough that large digits keep 3:1 over the scrim.
+ */
+const val GLANCE_CLOCK_MUTED_ALPHA: Float = 0.7f
 
 /**
  * The clock's step-down: the largest emphasised size between the headline and the display steps that keeps the time

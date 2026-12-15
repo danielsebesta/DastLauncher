@@ -57,22 +57,19 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
 )
 
 // The glance clock's typographic style (parity C6); a file without it reads as the default face. The ids are the
-// styles' own stable ids, so a style added in a newer build is refused here and reads as the default.
+// styles' own stable ids, so a style added in a newer build, or one retired since the file was written, is refused
+// here and reads as the default without costing the file its other settings.
 private fun clockStyleDefinition(): ChoiceDef = ChoiceDef(
     SettingKey.GLANCE_CLOCK_STYLE,
     SettingKey.CLOCK_STYLE_DEFAULT,
     setOf(
         SettingKey.CLOCK_STYLE_DEFAULT,
+        SettingKey.CLOCK_STYLE_COMPACT,
         SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
-        SettingKey.CLOCK_STYLE_OUTLINE_TWO_LINE,
         SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
         SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
         SettingKey.CLOCK_STYLE_SPACED_THIN,
-        SettingKey.CLOCK_STYLE_DIGIT_GRID,
-        SettingKey.CLOCK_STYLE_VERTICAL_COLUMN,
         SettingKey.CLOCK_STYLE_SPELLED_OUT,
-        SettingKey.CLOCK_STYLE_PILL,
-        SettingKey.CLOCK_STYLE_SIDE_MINUTES,
         SettingKey.CLOCK_STYLE_DIVIDER,
     ),
 )

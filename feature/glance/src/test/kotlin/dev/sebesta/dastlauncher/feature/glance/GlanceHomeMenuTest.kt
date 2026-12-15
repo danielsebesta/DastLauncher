@@ -176,12 +176,12 @@ internal class GlanceHomeMenuTest {
                 batteryPercentage = false,
                 mediaControlsAvailable = false,
                 mediaControlsHidden = false,
-                clockStyle = GlanceClockStyle.DigitGrid,
+                clockStyle = GlanceClockStyle.TonalTwoLine,
                 clock = "14:30",
             ),
         )
 
-        compose.onNodeWithText(context.getString(R.string.glance_clock_style_digit_grid)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_tonal_two_line)).assertIsDisplayed()
     }
 
     @Test
@@ -197,9 +197,9 @@ internal class GlanceHomeMenuTest {
         )
 
         compose.onNodeWithText(context.getString(R.string.glance_menu_clock_style)).performClick()
-        compose.onNodeWithText(context.getString(R.string.glance_clock_style_pill)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_divider)).performClick()
 
-        assertEquals(listOf<GlanceEvent>(GlanceEvent.ClockStyleChanged(GlanceClockStyle.Pill)), events)
-        compose.onNodeWithText(context.getString(R.string.glance_clock_style_pill)).assertDoesNotExist()
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.ClockStyleChanged(GlanceClockStyle.Divider)), events)
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_divider)).assertDoesNotExist()
     }
 }

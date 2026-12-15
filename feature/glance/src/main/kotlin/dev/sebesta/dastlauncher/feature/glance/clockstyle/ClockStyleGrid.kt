@@ -47,7 +47,7 @@ internal fun ClockStyleGrid(
 
 private const val COLUMNS = 2
 
-@Preview(widthDp = 360, heightDp = 1100)
+@Preview(widthDp = 360, heightDp = 760)
 @Composable
 private fun ClockStyleGridPreview() {
     DastLauncherTheme {

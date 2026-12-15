@@ -102,34 +102,41 @@ internal class StatusBarNotificationMapper @Inject constructor(
         profileKindForUserType(runCatching { launcherApps.getLauncherUserInfo(user) }.getOrNull()?.userType)
 
     private fun contentOf(notification: Notification): NotificationContent {
-        val extras = notification.extras
+        val extras = runCatching { notification.extras }.getOrNull()
         return NotificationContent(
             title = extras.text(Notification.EXTRA_TITLE),
             body = extras.text(Notification.EXTRA_TEXT),
             bigText = extras.text(Notification.EXTRA_BIG_TEXT),
             messages = messagesOf(extras),
             progress = progressOf(extras),
-            publicTitle = notification.publicVersion?.extras?.text(Notification.EXTRA_TITLE).orEmpty(),
-            publicBody = notification.publicVersion?.extras?.text(Notification.EXTRA_TEXT).orEmpty(),
+            publicTitle = runCatching { notification.publicVersion?.extras }.getOrNull()
+                .text(Notification.EXTRA_TITLE),
+            publicBody = runCatching { notification.publicVersion?.extras }.getOrNull()
+                .text(Notification.EXTRA_TEXT),
         )
     }
 
     /**
      * Each messaging line is a bundle with `text` and `sender` entries (and, from the platform, a `sender_person`).
      * The AndroidX reader for these bundles is package-private, so the two entries the preview needs are read here.
+     * A line whose bundle cannot be read is dropped on its own, not with the rest of the conversation.
      */
-    private fun messagesOf(extras: Bundle): List<ConversationLine> {
-        val bundles = extras.getParcelableArray(Notification.EXTRA_MESSAGES) ?: return emptyList()
+    private fun messagesOf(extras: Bundle?): List<ConversationLine> {
+        val bundles = runCatching { extras?.getParcelableArray(Notification.EXTRA_MESSAGES) }.getOrNull()
+            ?: return emptyList()
         return bundles.filterIsInstance<Bundle>().mapNotNull { message ->
-            val text = message.getCharSequence("text")?.toString().orEmpty()
-            if (text.isBlank()) {
-                null
-            } else {
-                val sender = message.getCharSequence("sender")?.toString().orEmpty().ifEmpty {
-                    message.getParcelableCompat<android.app.Person>("sender_person")?.name?.toString().orEmpty()
+            runCatching {
+                val text = message.getCharSequence("text")?.toString().orEmpty()
+                if (text.isBlank()) {
+                    null
+                } else {
+                    val sender = message.getCharSequence("sender")?.toString().orEmpty().ifEmpty {
+                        message.getParcelableCompat<android.app.Person>("sender_person")?.name?.toString()
+                            .orEmpty()
+                    }
+                    ConversationLine(sender, text)
                 }
-                ConversationLine(sender, text)
-            }
+            }.getOrNull()
         }
     }
 
@@ -145,13 +152,16 @@ internal class StatusBarNotificationMapper @Inject constructor(
      * Live updates on Android 16 arrive as `Notification.ProgressStyle`, which has no public reader on a delivered
      * notification, so only the extras' progress is read here.
      */
-    private fun progressOf(extras: Bundle): ProgressReport? {
-        val current = extras.getInt(Notification.EXTRA_PROGRESS, ABSENT_PROGRESS)
-        val max = extras.getInt(Notification.EXTRA_PROGRESS_MAX, 0)
-        val indeterminate = extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false)
-        if (current == ABSENT_PROGRESS && max == 0 && !indeterminate) return null
-        return ProgressReport(current = current.coerceAtLeast(0), max = max, indeterminate = indeterminate)
-    }
+    private fun progressOf(extras: Bundle?): ProgressReport? = runCatching {
+        val current = extras?.getInt(Notification.EXTRA_PROGRESS, ABSENT_PROGRESS) ?: ABSENT_PROGRESS
+        val max = extras?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
+        val indeterminate = extras?.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE, false) ?: false
+        if (current == ABSENT_PROGRESS && max == 0 && !indeterminate) {
+            null
+        } else {
+            ProgressReport(current = current.coerceAtLeast(0), max = max, indeterminate = indeterminate)
+        }
+    }.getOrNull()
 
     private fun flagsOf(notification: StatusBarNotification): NotificationFlags {
         val posted = notification.notification
@@ -169,7 +179,9 @@ internal class StatusBarNotificationMapper @Inject constructor(
         )
     }
 
-    private fun Bundle.text(key: String): String = getCharSequence(key)?.toString().orEmpty()
+    /** An extra stored under the wrong type throws on read; the field reads as empty instead of dropping the row. */
+    private fun Bundle?.text(key: String): String =
+        this?.let { runCatching { it.getCharSequence(key)?.toString() }.getOrNull() }.orEmpty()
 
     private companion object {
         const val ABSENT_PROGRESS = -1

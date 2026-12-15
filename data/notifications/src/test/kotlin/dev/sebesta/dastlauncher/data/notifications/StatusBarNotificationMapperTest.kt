@@ -323,6 +323,23 @@ class StatusBarNotificationMapperTest {
         assertFalse(mapped.actions.single().toString().contains(SENTINEL_ACTION))
     }
 
+    @Test
+    fun `an extra stored under the wrong type reads as empty instead of dropping the row`() {
+        val mapped = mapped(
+            notificationWith { builder ->
+                builder.addExtras(
+                    Bundle().apply {
+                        putInt(Notification.EXTRA_TITLE, 42)
+                        putString(Notification.EXTRA_PROGRESS, "not a number")
+                    },
+                )
+            },
+        )
+
+        assertEquals("", mapped.content.title)
+        assertNull(mapped.content.progress)
+    }
+
     private fun pendingIntent(requestCode: Int): PendingIntent = PendingIntent.getActivity(
         context,
         requestCode,

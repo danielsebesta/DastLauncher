@@ -187,22 +187,10 @@ internal fun backupWidget(
 )
 
 /** The production bridges over the in-memory fakes, shared by the backup bridge tests. */
-internal class BridgeFixture(private val context: Context) {
-    val settingsRepo = FakeSettingsRepository()
-    val launcher = FakeLauncherSettingsStore(iconPacks = listOf("com.example.icons"), respectDoNotDisturb = false)
-    val searchPrefs = FakeSearchPreferences(autoLaunch = true)
-    val webEngines = FakeWebEngineRepository()
-    val library = InMemoryBackupLibraryStore(
-        favourites = listOf(
-            FavouriteItem.App(mailKey),
-            FavouriteItem.Folder(ORIGINAL_FOLDER_ID),
-            FavouriteItem.App(cameraKey),
-        ),
-        folders = listOf(Folder(ORIGINAL_FOLDER_ID, STORED_FOLDER_NAME, listOf(FolderMember.App(workKey)))),
-        labels = listOf(CustomLabel(LibraryTarget.App(mailKey), "Mail renamed")),
-        hidden = listOf(HiddenApp(mapsKey, HiddenLevel.SearchOnly)),
-    )
-    val widgets = InMemoryWidgetPlacementStore(
+internal class BridgeFixture(
+    private val context: Context,
+    /** The widget store the bridges read and write; a round-trip test imports into a second, empty one. */
+    val widgets: InMemoryWidgetPlacementStore = InMemoryWidgetPlacementStore(
         placements = listOf(
             WidgetPlacement(
                 uuid = "w1",
@@ -216,6 +204,21 @@ internal class BridgeFixture(private val context: Context) {
                 isPendingConfig = false,
             ),
         ),
+    ),
+) {
+    val settingsRepo = FakeSettingsRepository()
+    val launcher = FakeLauncherSettingsStore(iconPacks = listOf("com.example.icons"), respectDoNotDisturb = false)
+    val searchPrefs = FakeSearchPreferences(autoLaunch = true)
+    val webEngines = FakeWebEngineRepository()
+    val library = InMemoryBackupLibraryStore(
+        favourites = listOf(
+            FavouriteItem.App(mailKey),
+            FavouriteItem.Folder(ORIGINAL_FOLDER_ID),
+            FavouriteItem.App(cameraKey),
+        ),
+        folders = listOf(Folder(ORIGINAL_FOLDER_ID, STORED_FOLDER_NAME, listOf(FolderMember.App(workKey)))),
+        labels = listOf(CustomLabel(LibraryTarget.App(mailKey), "Mail renamed")),
+        hidden = listOf(HiddenApp(mapsKey, HiddenLevel.SearchOnly)),
     )
     val history = FakeLaunchHistory(
         entries = listOf(LaunchHistoryEntry(mailKey, score = 3.4, lastLaunchedMillis = 1234L)),

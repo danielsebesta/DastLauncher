@@ -375,4 +375,92 @@ class RoomWidgetPlacementStoreTest {
         assertEquals(false, store.get("home")?.fillsScreen)
         database.close()
     }
+
+    @Test
+    fun `createStack keeps the given page order and opens on the active index`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
+        store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2))
+        store.save(placement(uuid = "page", appWidgetId = 4, surface = WidgetSurface.WidgetPage).copy(sortOrder = 0))
+
+        val stackId = store.createStack(listOf("c", "a", "b"), activeIndex = 2)
+
+        val stack = store.stacks().single()
+        assertEquals(stackId, stack.id)
+        assertEquals(WidgetSurface.HomeInline, stack.surface)
+        assertEquals(listOf("c", "a", "b"), stack.memberUuids)
+        assertEquals(2, stack.selectedPage)
+        assertEquals(listOf(0, 1, 2), stack.memberUuids.map { store.get(it)?.stackOrder })
+        assertEquals(stackId, store.get("a")?.stackId)
+        // the stack is one item in the surface's own dense order, so its members share one position
+        assertEquals(listOf(0, 0, 0), stack.memberUuids.map { store.get(it)?.sortOrder })
+        assertNull(store.get("page")?.stackId)
+        database.close()
+    }
+
+    @Test
+    fun `createStack ignores unknown, pending, popup and clock placements`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "pending", appWidgetId = 2, pending = true).copy(sortOrder = 1))
+        store.save(placement(uuid = "full", appWidgetId = 3).copy(sortOrder = 1, fillsScreen = true))
+        store.save(placement(uuid = "clock", appWidgetId = 4).copy(sortOrder = 1, replacesClock = true))
+        store.save(
+            placement(uuid = "pop", appWidgetId = 5, surface = WidgetSurface.AppSheet, hostAppKey = "folder:7")
+                .copy(sortOrder = 0),
+        )
+        store.save(placement(uuid = "b", appWidgetId = 6).copy(sortOrder = 2))
+
+        val stackId = checkNotNull(
+            store.createStack(listOf("missing", "pending", "full", "clock", "pop", "a", "b")),
+        )
+
+        val stack = store.stacks().single()
+        assertEquals(stackId, stack.id)
+        assertEquals(listOf("a", "b"), stack.memberUuids)
+        assertEquals(listOf(0, 1), stack.memberUuids.map { store.get(it)?.stackOrder })
+        assertNull(store.get("pending")?.stackId)
+        assertNull(store.get("full")?.stackId)
+        assertNull(store.get("clock")?.stackId)
+        assertNull(store.get("pop")?.stackId)
+        database.close()
+    }
+
+    @Test
+    fun `createStack needs two placements on the surface of the first one`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "page", appWidgetId = 2, surface = WidgetSurface.WidgetPage).copy(sortOrder = 0))
+
+        assertNull(store.createStack(listOf("a")))
+        assertNull(store.createStack(listOf("missing", "a")))
+        assertNull(store.createStack(listOf("a", "page")))
+        assertNull(store.createStack(emptyList()))
+
+        assertTrue(store.stacks().isEmpty())
+        assertNull(store.get("a")?.stackId)
+        assertNull(store.get("page")?.stackId)
+        database.close()
+    }
+
+    @Test
+    fun `createStack stacks at most four pages and leaves the rest alone`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        val uuids = listOf("a", "b", "c", "d", "e")
+        uuids.forEachIndexed { index, uuid ->
+            store.save(placement(uuid = uuid, appWidgetId = index + 1).copy(sortOrder = index))
+        }
+
+        store.createStack(uuids)
+
+        val stack = store.stacks().single()
+        assertEquals(listOf("a", "b", "c", "d"), stack.memberUuids)
+        assertNull(store.get("e")?.stackId)
+        database.close()
+    }
 }

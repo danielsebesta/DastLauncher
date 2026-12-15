@@ -119,7 +119,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                     .thenBy { it.sortOrder }
                     .thenBy { it.uuid },
             ) ?: return@withWriteTransaction false
-        createStack(placement, partner, surface)
+        createPartnerStack(placement, partner, surface)
         normalizeSurface(surface, placement.hostAppKey)
         true
     }
@@ -141,7 +141,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         )
     }
 
-    private suspend fun createStack(
+    private suspend fun createPartnerStack(
         placement: WidgetPlacementEntity,
         partner: WidgetPlacementEntity,
         surface: String,
@@ -188,6 +188,37 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             if (clamped != stack.selectedPage) stackDao.updateSelectedPage(stackId, clamped)
         }
     }
+
+    override suspend fun createStack(memberUuids: List<String>, activeIndex: Int): String? =
+        database.withWriteTransaction {
+            val requested = memberUuids.distinct().mapNotNull { uuid -> dao.get(uuid)?.takeIf(::canJoinStack) }
+            val surface = requested.firstOrNull()?.surface ?: return@withWriteTransaction null
+            val members = requested
+                .filter { it.surface == surface }
+                .take(WidgetStackLimits.MAX_WIDGETS)
+            if (members.size < MIN_STACK_SIZE) return@withWriteTransaction null
+            val stackId = UUID.randomUUID().toString()
+            val sortOrder = members.minOf { it.sortOrder }
+            stackDao.upsert(
+                WidgetStackEntity(
+                    stackId = stackId,
+                    surface = surface,
+                    sortOrder = sortOrder,
+                    selectedPage = activeIndex.coerceIn(0, members.lastIndex),
+                ),
+            )
+            members.forEachIndexed { page, member ->
+                dao.upsert(member.copy(stackId = stackId, stackOrder = page, sortOrder = sortOrder))
+            }
+            normalizeSurface(surface, null)
+            stackId
+        }
+
+    /** Only a committed home or widget-page widget stacks; a popup, a full-screen one and a clock stand-in do not. */
+    private fun canJoinStack(placement: WidgetPlacementEntity): Boolean = !placement.isPendingConfig &&
+        placement.hostAppKey == null &&
+        !placement.fillsScreen &&
+        !placement.replacesClock
 
     override suspend fun resize(uuid: String, heightDp: Int) = dao.updateHeight(uuid, heightDp)
 

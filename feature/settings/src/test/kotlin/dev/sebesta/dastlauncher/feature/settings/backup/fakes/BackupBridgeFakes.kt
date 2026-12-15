@@ -28,11 +28,13 @@ import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
+import dev.sebesta.dastlauncher.data.widgets.WidgetStackLimits
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetCommit
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -220,11 +222,14 @@ private fun LibraryTarget.toFolderMember(): FolderMember? = when (this) {
     is LibraryTarget.Shortcut -> FolderMember.Shortcut(key).takeIf { key.profile != ProfileKind.Private }
 }
 
-/** Holds the widget placements in memory, the pending flag included. */
+/** Holds the widget placements in memory, the pending flag and the stack rows included. */
 internal class InMemoryWidgetPlacementStore(
     placements: List<WidgetPlacement> = emptyList(),
+    stacks: List<WidgetStackRecord> = emptyList(),
 ) : WidgetPlacementStore {
     val placementsState = MutableStateFlow(placements)
+    val stacksState = MutableStateFlow(stacks)
+    private var createdStacks: Int = stacks.size
 
     override fun observeHomeInline(): Flow<WidgetPlacement?> =
         placementsState.map { list -> list.firstOrNull { !it.isPendingConfig } }
@@ -253,14 +258,67 @@ internal class InMemoryWidgetPlacementStore(
         return WidgetCommit(placed.copy(isPendingConfig = false), replaced)
     }
 
+    override fun observeStacks(): Flow<List<WidgetStackRecord>> = stacksState
+
+    override suspend fun stacks(): List<WidgetStackRecord> = stacksState.value
+
+    override suspend fun createStack(memberUuids: List<String>, activeIndex: Int): String? {
+        val requested = memberUuids.distinct()
+            .mapNotNull { uuid -> get(uuid)?.takeIf { !it.isPendingConfig && it.hostAppKey == null } }
+        val surface = requested.firstOrNull()?.surface ?: return null
+        val members = requested.filter { it.surface == surface }.take(WidgetStackLimits.MAX_WIDGETS)
+        if (members.size < MIN_STACK_SIZE) return null
+        createdStacks += 1
+        val stackId = "stack-$createdStacks"
+        val sortOrder = members.minOf { it.sortOrder }
+        placementsState.update { list ->
+            list.map { placement ->
+                val page = members.indexOfFirst { it.uuid == placement.uuid }
+                if (page < 0) placement else placement.copy(stackId = stackId, stackOrder = page, sortOrder = sortOrder)
+            }
+        }
+        stacksState.update { list ->
+            list + WidgetStackRecord(
+                id = stackId,
+                surface = surface,
+                sortOrder = sortOrder,
+                selectedPage = activeIndex.coerceIn(0, members.lastIndex),
+                memberUuids = members.map { it.uuid },
+            )
+        }
+        return stackId
+    }
+
     override suspend fun resize(uuid: String, heightDp: Int) {
         placementsState.update { list -> list.map { if (it.uuid == uuid) it.copy(heightDp = heightDp) else it } }
     }
 
+    /** Drops the placement and keeps its stack consistent: renumbered pages, or dissolved below two members. */
     override suspend fun delete(uuid: String) {
+        val stack = stacksState.value.firstOrNull { uuid in it.memberUuids }
         placementsState.update { list -> list.filterNot { it.uuid == uuid } }
+        if (stack == null) return
+        val remaining = stack.memberUuids.filterNot { it == uuid }
+        if (remaining.size >= MIN_STACK_SIZE) {
+            stacksState.update { list ->
+                list.map { if (it.id == stack.id) it.copy(memberUuids = remaining) else it }
+            }
+            placementsState.update { list ->
+                list.map { placement ->
+                    val page = remaining.indexOf(placement.uuid)
+                    if (page < 0) placement else placement.copy(stackOrder = page)
+                }
+            }
+        } else {
+            stacksState.update { list -> list.filterNot { it.id == stack.id } }
+            placementsState.update { list ->
+                list.map { if (it.uuid in remaining) it.copy(stackId = null, stackOrder = 0) else it }
+            }
+        }
     }
 }
+
+private const val MIN_STACK_SIZE: Int = 2
 
 /** Holds the launcher settings store's values in memory. */
 internal class FakeLauncherSettingsStore(

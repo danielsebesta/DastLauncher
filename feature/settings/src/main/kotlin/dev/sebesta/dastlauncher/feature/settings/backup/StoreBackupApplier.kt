@@ -76,7 +76,8 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  * - Widget host fields: only an app-sheet placement can sit inside a popup, so a host app key on any other
  *   surface reads as none. A restored placement keeps its provider, profile, surface, height, label, stack
  *   membership, the full-width, fill-screen and replace-clock flags, the popup owner and order, and starts as a
- *   placeholder (rule 60) with no device widget id.
+ *   placeholder (rule 60) with no device widget id. Stack membership becomes a real stack row again, with the same
+ *   members in the same page order.
  * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
  *   created.
  *
@@ -266,7 +267,8 @@ internal class StoreBackupApplier @Inject constructor(
      * They are saved directly, never through `commit`, which keeps one placement per surface. A pending row would be
      * hidden and swept on the next cold start, so these are not pending. Each surface is renumbered 0, 1, 2... in
      * the order of the file's `sortOrder` (ties keep file order), so the stored order is dense and stable. A stack
-     * keeps one outer position shared by its members and is dissolved when fewer than two widgets claim it.
+     * keeps one outer position shared by its members, is dissolved when fewer than two widgets claim it, and is
+     * rebuilt as a stack row by the store, which alone can write one.
      */
     private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
         for (placement in widgetPlacements.list()) {
@@ -319,18 +321,18 @@ internal class StoreBackupApplier @Inject constructor(
         (singles + stacks)
             .sortedWith(compareBy({ it.sortKey }, { it.firstIndex }))
             .forEachIndexed { order, group ->
-                group.members.forEach { member ->
+                val restored = group.members.map { member ->
                     val widget = member.value
-                    val stackId = group.stackId
-                    widgetPlacements.save(
-                        widget.toPlaceholder(
-                            sortOrder = order,
-                            profileSerial = profileSerialOf(widget.profileKind, profiles),
-                            stackId = stackId,
-                            stackOrder = if (stackId == null) 0 else widget.layout.stackOrder,
-                        ),
+                    val placeholder = widget.toPlaceholder(
+                        sortOrder = order,
+                        profileSerial = profileSerialOf(widget.profileKind, profiles),
                     )
+                    widgetPlacements.save(placeholder)
+                    placeholder.uuid
                 }
+                // The file names a stack but no stack row travels with it, so the store builds the row from the
+                // members it just restored, in their page order.
+                if (group.stackId != null) widgetPlacements.createStack(restored)
             }
     }
 
@@ -491,11 +493,10 @@ private fun BackupWidgetPlacement.restoredStackId(): String? {
     return layout.stackId?.takeIf { it.isNotBlank() }
 }
 
+/** The placeholder a restored placement starts as: committed, unstacked, at [sortOrder] on its surface. */
 private fun BackupWidgetPlacement.toPlaceholder(
     sortOrder: Int,
     profileSerial: Long?,
-    stackId: String?,
-    stackOrder: Int,
 ): WidgetPlacement = WidgetPlacement(
     uuid = UUID.randomUUID().toString(),
     appWidgetId = null,
@@ -510,8 +511,8 @@ private fun BackupWidgetPlacement.toPlaceholder(
     sortOrder = sortOrder,
     fillsScreen = layout.fillsScreen,
     replacesClock = layout.replacesClock,
-    stackId = stackId,
-    stackOrder = stackOrder,
+    stackId = null,
+    stackOrder = 0,
     hostAppKey = restoredHostAppKey(),
 )
 

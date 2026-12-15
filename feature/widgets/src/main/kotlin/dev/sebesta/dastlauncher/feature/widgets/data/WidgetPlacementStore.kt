@@ -74,5 +74,14 @@ interface WidgetPlacementStore {
     /** Remembers the page a stack is showing so a recreated host opens on it. */
     suspend fun selectStackPage(stackId: String, page: Int) = Unit
 
+    /**
+     * Forms a stack over [memberUuids] in page order, opening on [activeIndex], with the members sharing one outer
+     * position. A restore meets placements that came from a file and no stack rows at all, so it builds the stack
+     * here instead of pairing widgets the way [addToStack] does. Ids that are unknown, pending, full screen, replace
+     * the clock, sit in a popup or lie on another surface than the first accepted one are ignored, and at most four
+     * survivors are stacked. The id of the new stack, or null when fewer than two placements qualify.
+     */
+    suspend fun createStack(memberUuids: List<String>, activeIndex: Int = 0): String? = null
+
     suspend fun delete(uuid: String)
 }

@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpe
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.indexOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -42,6 +43,7 @@ class SearchOpenerPrivateSpaceTest {
         FakeStoreSearch(),
         FakeLauncherSettingsOpener(),
         PrivateSpaceSearchOpener(index, privateSpaceOpener, scope),
+        FakeSystemSettingsOpener(),
     )
 
     private fun synthetic(id: String) = EntryResult(

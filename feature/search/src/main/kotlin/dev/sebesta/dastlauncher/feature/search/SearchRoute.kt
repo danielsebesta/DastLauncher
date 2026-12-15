@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -7,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -73,11 +75,19 @@ fun SearchRoute(
         viewModel.confirmedCommands.collect { latestOnCommand(it) }
     }
 
-    val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-        viewModel.onEvent(SearchEvent.PermissionAnswered)
+    val activity = LocalActivity.current
+    var askedPermission by remember { mutableStateOf("") }
+    val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        // A denied permission whose rationale the system no longer offers is only grantable in the app's settings.
+        val blocked = !granted && activity != null && askedPermission.isNotEmpty() &&
+            !activity.shouldShowRequestPermissionRationale(askedPermission)
+        viewModel.onEvent(if (blocked) SearchEvent.PermissionBlocked else SearchEvent.PermissionAnswered)
     }
     LaunchedEffect(uiState.permissionToAsk) {
-        uiState.permissionToAsk?.let(permissionRequest::launch)
+        uiState.permissionToAsk?.let { permission ->
+            askedPermission = permission
+            permissionRequest.launch(permission)
+        }
     }
     // The user can grant or take away a permission in the device settings while search stays open.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(SearchEvent.Resumed) }

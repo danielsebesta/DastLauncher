@@ -48,11 +48,11 @@ private fun SearchUiState.groups(): List<List<ResultItem>> = when (val body = bo
 
     is SearchBody.Results ->
         listOfNotNull(ResultItem.LoadingApps.takeIf { body.appsLoading }?.let(::listOf)) +
-            body.blocks.map { block -> block.items(bestMatchKey) } + storeGroup()
+            body.blocks.map { block -> block.items(bestMatchKey, permissionBlocked) } + storeGroup()
 }
 
-private fun SearchBlock.items(bestMatchKey: String?): List<ResultItem> = when (this) {
-    is SearchBlock.Banner -> listOf(ResultItem.Banner(banner))
+private fun SearchBlock.items(bestMatchKey: String?, permissionBlocked: Boolean): List<ResultItem> = when (this) {
+    is SearchBlock.Banner -> listOf(ResultItem.Banner(banner, permissionBlocked && banner.permission != null))
 
     is SearchBlock.Rows ->
         listOf(ResultItem.SourceHeading(source)) +

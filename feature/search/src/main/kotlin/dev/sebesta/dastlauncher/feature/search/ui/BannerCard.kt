@@ -11,20 +11,26 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** The card that stands in for a block whose source needs the user's say: grant it, or turn the source off. */
+/**
+ * The card that stands in for a block whose source needs the user's say: grant it, or turn the source off. Once the
+ * system stops showing its own permission dialog, [blocked] turns the card into a pointer to this app's settings page,
+ * which is the only place the permission can still be granted (spec section 3).
+ */
 @Composable
 internal fun BannerCard(
     banner: SearchBanner,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    blocked: Boolean = false,
 ) {
     InlineBanner(
-        message = stringResource(banner.messageRes()),
+        message = stringResource(if (blocked) banner.blockedMessageRes() else banner.messageRes()),
         confirmLabel = stringResource(
-            when (banner.action) {
-                SearchBanner.Action.Allow -> R.string.search_banner_allow
-                SearchBanner.Action.SetAsHomeApp -> R.string.search_banner_set_home
+            when {
+                blocked -> R.string.search_banner_open_settings
+                banner.action == SearchBanner.Action.Allow -> R.string.search_banner_allow
+                else -> R.string.search_banner_set_home
             },
         ),
         onConfirm = onConfirm,
@@ -33,6 +39,11 @@ internal fun BannerCard(
         modifier = modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
         title = stringResource(banner.source.labelRes()),
     )
+}
+
+private fun SearchBanner.blockedMessageRes(): Int = when (this) {
+    SearchBanner.Contacts -> R.string.search_banner_contacts_blocked
+    SearchBanner.Shortcuts, SearchBanner.Calendar, SearchBanner.Files -> messageRes()
 }
 
 private fun SearchBanner.messageRes(): Int = when (this) {

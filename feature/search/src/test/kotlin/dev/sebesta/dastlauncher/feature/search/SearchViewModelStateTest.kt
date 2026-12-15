@@ -1,0 +1,182 @@
+package dev.sebesta.dastlauncher.feature.search
+
+import androidx.lifecycle.SavedStateHandle
+import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
+import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeLauncherSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeMenuEngines
+import dev.sebesta.dastlauncher.feature.search.fakes.FakePrivateSpaceSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeResultCopier
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchEngine
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchOptionPreferences
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
+import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
+import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
+import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+
+/**
+ * What the view model keeps of a search that is still open: the typed text survives a rotation and a process death, a
+ * permission Android no longer asks for routes to the app's settings page, and a device settings row opens its page.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class SearchViewModelStateTest {
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
+
+    private val engine = FakeSearchEngine()
+    private val index = FakeAppIndexRepository()
+    private val usage = RecordingUsageStore(InMemoryUsageStore(clock = { 0L }))
+    private val launcher = FakeAppLauncher()
+    private val appSettingsOpener = FakeAppSettingsOpener()
+    private val systemSettingsOpener = FakeSystemSettingsOpener()
+    private val banners = FakeBannerSource()
+    private val store = FakeStoreSearch()
+    private val memory = SearchTextMemory { 0L }
+
+    private fun TestScope.viewModel(savedState: SavedStateHandle = SavedStateHandle()): SearchViewModel {
+        val privateSpaceOpener = PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope)
+        val opener = SearchOpener(
+            index,
+            launcher,
+            FakeContactOpener(),
+            FakeShortcutLauncher(),
+            FakeResultCopier(),
+            FakeChipRunner(),
+            store,
+            FakeLauncherSettingsOpener(),
+            privateSpaceOpener,
+            systemSettingsOpener,
+        )
+        val menu = SearchMenuHost(
+            FakeSearchPreferences(),
+            FakeSearchOptionPreferences(),
+            FakeMenuEngines(),
+            FakeWebPrivacy(),
+            FakeSwipeUpSearch(),
+        )
+        val viewModel = SearchViewModel(
+            engine,
+            index,
+            usage,
+            opener,
+            banners,
+            store,
+            memory,
+            menu,
+            privateSpaceOpener,
+            appSettingsOpener,
+            savedState,
+        )
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
+        return viewModel
+    }
+
+    private val SearchViewModel.state get() = uiState.value
+
+    private fun SearchViewModel.type(text: String) = onEvent(SearchEvent.TextChanged(text))
+
+    @Test
+    fun `the text search opened with does not replace what was typed`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened("k"))
+        viewModel.type("maps")
+
+        // A rotation, a resize or any recomposition of the route re-sends the text search opened with (rule 2).
+        viewModel.onEvent(SearchEvent.Opened("k"))
+
+        assertEquals("maps", viewModel.state.text)
+    }
+
+    @Test
+    fun `a new view model restores the typed text from the saved state`() = runTest {
+        val savedState = SavedStateHandle()
+        val viewModel = viewModel(savedState)
+        viewModel.type("maps")
+
+        val recreated = viewModel(savedState)
+        recreated.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("maps", recreated.state.text)
+    }
+
+    @Test
+    fun `closing search lets rule 5 take over from the saved text`() = runTest {
+        val savedState = SavedStateHandle()
+        val viewModel = viewModel(savedState)
+        viewModel.type("maps")
+        viewModel.onEvent(SearchEvent.CloseRequested)
+
+        val reopened = viewModel(savedState)
+        reopened.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("maps", reopened.state.text)
+    }
+
+    @Test
+    fun `a permanently denied permission opens the app settings page instead of asking`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.PermissionBlocked)
+
+        viewModel.onEvent(SearchEvent.BannerConfirmed(SearchBanner.Contacts))
+
+        assertTrue(viewModel.state.permissionBlocked)
+        assertNull(viewModel.state.permissionToAsk)
+        assertEquals(1, appSettingsOpener.opened)
+    }
+
+    @Test
+    fun `a granted permission asks the screen as before`() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.BannerConfirmed(SearchBanner.Contacts))
+
+        assertEquals(SearchBanner.Contacts.permission, viewModel.state.permissionToAsk)
+        assertEquals(0, appSettingsOpener.opened)
+    }
+
+    @Test
+    fun `a device settings row opens its page and closes search`() = runTest {
+        val row = SearchRow.SystemSetting("system-setting:wifi", "Wi-Fi", "Settings", null)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.SystemSettingClicked(row))
+
+        assertEquals(listOf("system-setting:wifi"), systemSettingsOpener.opened)
+        assertTrue(viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `a page that no longer answers keeps search open and says so`() = runTest {
+        systemSettingsOpener.succeeds = false
+        val row = SearchRow.SystemSetting("system-setting:nfc", "NFC", "Settings", null)
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SearchEvent.SystemSettingClicked(row))
+
+        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
+        assertTrue(!viewModel.state.closeRequested)
+    }
+}

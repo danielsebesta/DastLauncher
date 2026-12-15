@@ -34,6 +34,12 @@ internal sealed interface SearchRow {
         val usageKey: UsageKey?,
     ) : SearchRow {
         override val key: String get() = "contact:$lookupUri"
+
+        /**
+         * A name, a number and the lookup URI stay out of every log line, crash report and test message the way the
+         * notifications spec asks (rule 36, search spec rule 72).
+         */
+        override fun toString(): String = "Contact(redacted, usageKey=$usageKey)"
     }
 
     /** A shortcut of another app. [shortcutId] is the id the search provider gave, which starts the shortcut. */

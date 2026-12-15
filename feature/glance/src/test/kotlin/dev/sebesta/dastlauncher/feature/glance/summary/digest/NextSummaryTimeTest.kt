@@ -46,6 +46,28 @@ class NextSummaryTimeTest {
     }
 
     @Test
+    fun `a time just after midnight is still found on the other side of it`() {
+        val next = NextSummaryTime.after(
+            Instant.parse("2026-12-12T23:45:00Z"),
+            utc,
+            listOf(SummaryTime(0, 15), SummaryTime(23, 30)),
+        )
+
+        assertEquals(Instant.parse("2026-12-13T00:15:00Z"), next)
+    }
+
+    @Test
+    fun `a time later on the same evening wins over one after midnight`() {
+        val next = NextSummaryTime.after(
+            Instant.parse("2026-12-12T23:00:00Z"),
+            utc,
+            listOf(SummaryTime(0, 15), SummaryTime(23, 30)),
+        )
+
+        assertEquals(Instant.parse("2026-12-12T23:30:00Z"), next)
+    }
+
+    @Test
     fun `a schedule without times never fires`() {
         assertNull(NextSummaryTime.after(Instant.parse("2026-12-12T07:00:00Z"), utc, emptyList()))
     }
@@ -81,5 +103,27 @@ class NextSummaryTimeTest {
             next,
         )
         assertEquals(Instant.parse("2026-10-25T00:30:00Z"), next)
+    }
+
+    @Test
+    fun `the day after the clocks go forward keeps the local time`() {
+        val prague = ZoneId.of("Europe/Prague")
+        // 2026-03-29 the clock jumps 02:00 -> 03:00; 08:00 local is then 06:00 UTC, not 07:00.
+        val next = NextSummaryTime.after(Instant.parse("2026-03-28T20:00:00Z"), prague, listOf(SummaryTime(8, 0)))
+
+        assertEquals(Instant.parse("2026-03-29T06:00:00Z"), next)
+    }
+
+    @Test
+    fun `the same instant in another zone can fire at another moment`() {
+        val now = Instant.parse("2026-12-12T05:00:00Z")
+        val times = listOf(SummaryTime(8, 0))
+
+        val utc = NextSummaryTime.after(now, ZoneOffset.UTC, times)
+        val auckland = NextSummaryTime.after(now, ZoneId.of("Pacific/Auckland"), times)
+
+        assertEquals(Instant.parse("2026-12-12T08:00:00Z"), utc)
+        // 05:00 UTC is 18:00 in Auckland (UTC+13), so 08:00 local is tomorrow there.
+        assertEquals(Instant.parse("2026-12-12T19:00:00Z"), auckland)
     }
 }

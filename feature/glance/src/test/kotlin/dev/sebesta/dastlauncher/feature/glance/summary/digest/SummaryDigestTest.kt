@@ -8,6 +8,8 @@ import dev.sebesta.dastlauncher.feature.glance.summary.FakeRowNotificationsSourc
 import dev.sebesta.dastlauncher.feature.glance.summary.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.summary.FakeSummaryAlarms
 import dev.sebesta.dastlauncher.feature.glance.summary.FakeSummaryNotifier
+import dev.sebesta.dastlauncher.feature.glance.summary.SENTINEL_KEY
+import dev.sebesta.dastlauncher.feature.glance.summary.SENTINEL_TITLE
 import dev.sebesta.dastlauncher.feature.glance.summary.appEntry
 import dev.sebesta.dastlauncher.feature.glance.summary.entry
 import dev.sebesta.dastlauncher.feature.glance.summary.indexOf
@@ -80,5 +82,24 @@ class SummaryDigestTest {
         digest.fire()
 
         assertEquals(listOf(DigestCounts(notifications = 1, apps = 1)), notifier.posted)
+    }
+
+    @Test
+    fun `what the digest emits is counts only, so a printed form cannot leak content`() = runTest {
+        settings.store(SummarySchedule(enabled = true, times = listOf(SummaryTime(8, 0))))
+        notifications.show(
+            sheet(
+                chat.id.packageName,
+                listOf(entry(SENTINEL_KEY, 3, title = SENTINEL_TITLE, lockScreenTitle = SENTINEL_TITLE)),
+            ),
+        )
+
+        digest.fire()
+
+        val printed = notifier.posted.joinToString(" ") { it.toString() }
+        // The sheet held a title and a body built on the sentinel key; none of it may reach what is printed.
+        listOf(SENTINEL_TITLE, SENTINEL_KEY, "Body $SENTINEL_KEY", chat.label).forEach { leak ->
+            assertTrue("the digest printed $leak", !printed.contains(leak))
+        }
     }
 }

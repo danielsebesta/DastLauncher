@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
+import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.ChipRunner
 import dev.sebesta.dastlauncher.feature.search.data.ContactOpener
 import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
@@ -11,6 +12,7 @@ import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
+import dev.sebesta.dastlauncher.feature.search.data.SystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
@@ -56,6 +58,25 @@ internal class FakeLauncherSettingsOpener(var succeeds: Boolean = true) : Launch
 
     override fun open(): Boolean {
         opened++
+        return succeeds
+    }
+}
+
+internal class FakeAppSettingsOpener(var succeeds: Boolean = true) : AppSettingsOpener {
+    var opened = 0
+        private set
+
+    override fun open(): Boolean {
+        opened++
+        return succeeds
+    }
+}
+
+internal class FakeSystemSettingsOpener(var succeeds: Boolean = true) : SystemSettingsOpener {
+    val opened = mutableListOf<String>()
+
+    override fun open(id: String): Boolean {
+        opened += id
         return succeeds
     }
 }

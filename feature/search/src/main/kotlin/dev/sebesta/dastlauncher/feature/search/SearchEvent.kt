@@ -30,6 +30,12 @@ internal sealed interface SearchEvent {
     /** The system dialog that a card's Allow opened has closed, so search reads the permission again (section 3). */
     data object PermissionAnswered : SearchEvent
 
+    /**
+     * The system no longer shows its own permission dialog, so the card's Allow has to open this app's settings page
+     * instead (spec section 3).
+     */
+    data object PermissionBlocked : SearchEvent
+
     /** The screen is in front again, after the device settings may have changed a permission (rule 68). */
     data object Resumed : SearchEvent
 
@@ -49,6 +55,8 @@ internal sealed interface SearchEvent {
     data class ShortcutClicked(val shortcut: SearchRow.Shortcut) : Acted
 
     data class SettingsClicked(val settings: SearchRow.Settings) : Acted
+
+    data class SystemSettingClicked(val setting: SearchRow.SystemSetting) : Acted
 
     data class PrivateSpaceClicked(val row: SearchRow.PrivateSpace) : Acted
 

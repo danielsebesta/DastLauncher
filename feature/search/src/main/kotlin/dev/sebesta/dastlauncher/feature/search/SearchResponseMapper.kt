@@ -99,12 +99,17 @@ internal class SearchResponseMapper(private val index: AppIndex) {
             usageKey = result.entry.usageKey,
         )
 
-        // Only DastLauncher's own settings has a provider so far; device settings, calendar and files have none yet.
+        // The settings provider answers with this device's settings screens and DastLauncher's own settings.
         SearchSource.Settings ->
             if (result.id == LauncherSettingsEntry.ID) {
                 SearchRow.Settings(result.id, result.entry.title, result.entry.usageKey)
             } else {
-                null
+                SearchRow.SystemSetting(
+                    id = result.id,
+                    label = result.entry.title,
+                    subtitle = result.entry.subtitle,
+                    usageKey = result.entry.usageKey,
+                )
             }
 
         SearchSource.Commands, SearchSource.Calendar, SearchSource.Files,

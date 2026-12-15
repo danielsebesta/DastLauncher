@@ -32,7 +32,11 @@ internal class SearchActor(
                 opener.openShortcut(event.shortcut.shortcutId, event.shortcut.usageKey),
             )
 
-            is SearchEvent.SettingsClicked -> act(opener.openSettings(event.settings.usageKey))
+            is SearchEvent.SettingsClicked ->
+                act(opener.openSettings(event.settings.id, event.settings.usageKey))
+
+            is SearchEvent.SystemSettingClicked ->
+                act(opener.openSettings(event.setting.id, event.setting.usageKey))
 
             is SearchEvent.PrivateSpaceClicked ->
                 act(privateSpaceOpener.open(event.row.id) ?: SearchOutcome.Kept(SearchMessage.NothingCanOpen))

@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.search.data.LauncherSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.ResultCopier
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
+import dev.sebesta.dastlauncher.feature.search.data.SystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import javax.inject.Inject
@@ -41,6 +42,7 @@ internal class SearchOpener @Inject constructor(
     private val storeSearch: StoreSearch,
     private val launcherSettingsOpener: LauncherSettingsOpener,
     private val privateSpaceSearchOpener: PrivateSpaceSearchOpener,
+    private val systemSettingsOpener: SystemSettingsOpener,
 ) {
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
@@ -80,9 +82,14 @@ internal class SearchOpener @Inject constructor(
     fun openShortcut(shortcutId: String, usageKey: UsageKey?): SearchOutcome =
         if (shortcutLauncher.start(shortcutId)) SearchOutcome.Opened(usageKey) else nothingCanOpen()
 
-    /** DastLauncher's own settings, in their own activity and task (settings spec rules 13, 14 and 69). */
-    fun openSettings(usageKey: UsageKey?): SearchOutcome =
-        if (launcherSettingsOpener.open()) SearchOutcome.Opened(usageKey) else nothingCanOpen()
+    /**
+     * A settings row: DastLauncher's own settings in their own activity and task (settings spec rules 13, 14 and 69),
+     * or the device screen the row stands for, through its public `Settings.ACTION_*` intent (search spec rule 11).
+     */
+    fun openSettings(id: String, usageKey: UsageKey?): SearchOutcome = when {
+        id == LauncherSettingsEntry.ID -> launcherSettingsOpener.open()
+        else -> systemSettingsOpener.open(id)
+    }.let { opened -> if (opened) SearchOutcome.Opened(usageKey) else nothingCanOpen() }
 
     fun run(chip: ActionChip): SearchOutcome =
         if (chipRunner.run(chip)) SearchOutcome.Opened() else nothingCanOpen()
@@ -110,13 +117,7 @@ internal class SearchOpener @Inject constructor(
 
             SearchSource.Shortcuts -> openShortcut(result.id, result.entry.usageKey)
 
-            // Only DastLauncher's own settings has a provider so far; other settings rows open nothing yet.
-            SearchSource.Settings ->
-                if (result.id == LauncherSettingsEntry.ID) {
-                    openSettings(result.entry.usageKey)
-                } else {
-                    SearchOutcome.Kept(null)
-                }
+            SearchSource.Settings -> openSettings(result.id, result.entry.usageKey)
 
             SearchSource.Commands, SearchSource.Tools, SearchSource.Calendar, SearchSource.Files,
             SearchSource.TypedValues, SearchSource.Web,

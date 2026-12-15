@@ -56,6 +56,19 @@ internal sealed interface SearchRow {
     }
 
     /**
+     * A device settings screen (search spec rule 11): [id] is what the system settings opener routes on and [subtitle]
+     * says "Settings", the way the device's own Settings app labels a page.
+     */
+    data class SystemSetting(
+        val id: String,
+        val label: String,
+        val subtitle: String?,
+        val usageKey: UsageKey?,
+    ) : SearchRow {
+        override val key: String get() = "system-setting:$id"
+    }
+
+    /**
      * The synthetic Private Space row (app index rule 55): [id] is `private-space-unlock` or
      * `private-space-setup`, which is what opening it routes on. It stands for no app, so it carries no icon,
      * badge or usage key.

@@ -74,6 +74,7 @@ private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) 
 
         is ResultItem.Banner -> BannerCard(
             banner = item.banner,
+            blocked = item.blocked,
             onConfirm = { onEvent(SearchEvent.BannerConfirmed(item.banner)) },
             onDismiss = { onEvent(SearchEvent.BannerDismissed(item.banner)) },
         )
@@ -115,6 +116,9 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
 
         is SearchRow.Settings ->
             SettingsResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.SettingsClicked(row)) })
+
+        is SearchRow.SystemSetting ->
+            SystemSettingResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.SystemSettingClicked(row)) })
 
         is SearchRow.PrivateSpace ->
             PrivateSpaceResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.PrivateSpaceClicked(row)) })

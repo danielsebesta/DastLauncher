@@ -75,6 +75,8 @@
   <string name="search_banner_contacts">Povolte DastLauncheru číst kontakty, aby šly najít podle jména.</string>
   <string name="search_banner_calendar">Povolte DastLauncheru číst kalendář, aby šly najít události.</string>
   <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvuky, aby šly najít podle názvu.</string>
+  <string name="search_banner_contacts_blocked">Android se už na oprávnění ke kontaktům nezeptá. Povolte ho DastLauncheru v nastavení aplikace.</string>
+  <string name="search_banner_open_settings">Otevřít nastavení</string>
   <string name="search_banner_allow">Povolit</string>
   <string name="search_banner_set_home">Nastavit jako domovskou aplikaci</string>
   <string name="search_banner_turn_off">Vypnout</string>

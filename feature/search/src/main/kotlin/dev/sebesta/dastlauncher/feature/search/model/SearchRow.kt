@@ -34,6 +34,12 @@ internal sealed interface SearchRow {
         val usageKey: UsageKey?,
     ) : SearchRow {
         override val key: String get() = "contact:$lookupUri"
+
+        /**
+         * A name, a number and the lookup URI stay out of every log line, crash report and test message the way the
+         * notifications spec asks (rule 36, search spec rule 72).
+         */
+        override fun toString(): String = "Contact(redacted, usageKey=$usageKey)"
     }
 
     /** A shortcut of another app. [shortcutId] is the id the search provider gave, which starts the shortcut. */
@@ -53,6 +59,19 @@ internal sealed interface SearchRow {
         val usageKey: UsageKey?,
     ) : SearchRow {
         override val key: String get() = "setting:$id"
+    }
+
+    /**
+     * A device settings screen (search spec rule 11): [id] is what the system settings opener routes on and [subtitle]
+     * says "Settings", the way the device's own Settings app labels a page.
+     */
+    data class SystemSetting(
+        val id: String,
+        val label: String,
+        val subtitle: String?,
+        val usageKey: UsageKey?,
+    ) : SearchRow {
+        override val key: String get() = "system-setting:$id"
     }
 
     /**

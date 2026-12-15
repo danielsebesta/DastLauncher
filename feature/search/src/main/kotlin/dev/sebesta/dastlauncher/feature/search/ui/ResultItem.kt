@@ -25,7 +25,8 @@ internal sealed interface ResultItem {
         override val key: String get() = "showall:${source.name}"
     }
 
-    data class Banner(val banner: SearchBanner) : ResultItem {
+    /** [blocked] says the system will not show its own permission dialog any more (spec section 3). */
+    data class Banner(val banner: SearchBanner, val blocked: Boolean = false) : ResultItem {
         override val key: String get() = "banner:${banner.name}"
     }
 

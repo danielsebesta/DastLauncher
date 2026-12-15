@@ -53,7 +53,8 @@ class SearchPerformanceTest {
         val random = Random(1)
         val apps = entries(random, 500, SearchSource.Apps).map { IndexedEntry(it, withTransliteration) }
         val contacts = entries(random, 2_000, SearchSource.Contacts).map { IndexedEntry(it, withTransliteration) }
-        val texts = listOf("g", "ch", "map", "novak", "gm", "tgm", "zprav", "camer", "jan d", "777")
+        // The last two are long enough to reach the typo tier, which scans every name.
+        val texts = listOf("g", "ch", "map", "novak", "gm", "tgm", "zprav", "camer", "jan d", "777", "gogle", "nvoak")
         repeat(WARM_UP) {
             texts.forEach {
                 search(it, apps)

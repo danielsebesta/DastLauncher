@@ -23,6 +23,8 @@ import dev.sebesta.dastlauncher.feature.search.model.StoreApp
  * @property store the app store that the last row searches, or null when none is installed and the row is hidden.
  * @property selectedFilter the one block shown in full, or null for all of them.
  * @property permissionToAsk a permission the screen must request for a card's source, or null.
+ * @property permissionBlocked Android no longer shows its own dialog for the card's permission, so the card offers the
+ *   app's settings page instead (spec section 3).
  * @property opening the app that auto-launch opens, for the screen reader's announcement (rule 40).
  * @property closeRequested the screen should close; it tells the view model when it has.
  * @property menu the search options the field menu shows and writes.
@@ -42,6 +44,7 @@ internal data class SearchUiState(
     val fieldPosition: FieldPosition = FieldPosition.Bottom,
     val fieldText: FieldTextRequest? = null,
     val permissionToAsk: String? = null,
+    val permissionBlocked: Boolean = false,
     val opening: String? = null,
     val closeRequested: Boolean = false,
     val menu: SearchMenuState = SearchMenuState(),

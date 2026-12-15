@@ -11,16 +11,22 @@ import dev.sebesta.dastlauncher.data.search.rank.EntryMatcher
 import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
 import dev.sebesta.dastlauncher.data.search.rank.IndexedEntry
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 /**
  * Matches and ranks a list of [SearchEntry] that a source supplies as a flow. Names are normalised when the list
  * changes, not per keystroke. Entries hidden as [HiddenLevel.Never] and entries of inaccessible profiles are never
  * found.
+ *
+ * Scanning and ranking run on [dispatcher], off the main thread: a keystroke over hundreds of names, with the typo
+ * tolerance of the last tier, must not hold up the frame that shows the rows.
  */
 internal class EntrySearchProvider(
     override val source: SearchSource,
@@ -29,6 +35,7 @@ internal class EntrySearchProvider(
     private val normalizer: TextNormalizer,
     private val ranker: EntryRanker,
     private val profileAccess: ProfileAccess = ProfileAccess.Unrestricted,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) : SearchProvider {
     private var indexedFrom: List<SearchEntry>? = null
     private var indexed: List<IndexedEntry> = emptyList()
@@ -56,7 +63,7 @@ internal class EntrySearchProvider(
                     EntryMatcher.match(query.name, entry)?.let { entry to it }
                 }
                 ranker.rank(matches, snapshot)
-            },
+            }.flowOn(dispatcher),
         )
     }
 }

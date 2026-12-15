@@ -70,11 +70,13 @@ class RankingExamplesTest {
     fun `8 an exact match is first whatever the usage`() = check(
         "maps",
         listOf(TestApp("Organic Maps", 5), TestApp("Maps"), TestApp("Mapy.cz")),
-        listOf("Maps", "Organic Maps"),
+        // "mapy" is one edit from "maps", so Mapy.cz is still found, as the last row of the block.
+        listOf("Maps", "Organic Maps", "Mapy.cz"),
     )
 
     @Test
-    fun `9 a wrong letter is not forgiven`() = check("mapy", names("Mapy.cz", "Maps"), listOf("Mapy.cz"))
+    fun `9 a typo match ranks after the prefix`() =
+        check("mapy", names("Mapy.cz", "Maps"), listOf("Mapy.cz", "Maps"))
 
     @Test
     fun `10 the tie in rank value goes to the prefix`() = check(
@@ -112,10 +114,11 @@ class RankingExamplesTest {
     fun `15 a skipped letter is forgiven`() = check("gogle", names("Google"), listOf("Google"))
 
     @Test
-    fun `16 swapped letters are not`() = check("googel", names("Google"), emptyList())
+    fun `16 swapped letters are one edit`() = check("googel", names("Google"), listOf("Google"))
 
     @Test
-    fun `17 swapped letters in a long name are not`() = check("whtasapp", names("WhatsApp"), emptyList())
+    fun `17 swapped letters in a long name are one edit`() =
+        check("whtasapp", names("WhatsApp"), listOf("WhatsApp"))
 
     @Test
     fun `18 letters in order within twice the text length`() =

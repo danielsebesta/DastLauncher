@@ -71,6 +71,8 @@
   <string name="search_banner_contacts">Let DastLauncher read your contacts to find people by name.</string>
   <string name="search_banner_calendar">Let DastLauncher read your calendar to find events.</string>
   <string name="search_banner_files">Let DastLauncher read your photos, videos and audio to find them by name.</string>
+  <string name="search_banner_contacts_blocked">Android no longer asks for the contacts permission. Turn it on for DastLauncher in settings.</string>
+  <string name="search_banner_open_settings">Open settings</string>
   <string name="search_banner_allow">Allow</string>
   <string name="search_banner_set_home">Set as home app</string>
   <string name="search_banner_turn_off">Turn off</string>

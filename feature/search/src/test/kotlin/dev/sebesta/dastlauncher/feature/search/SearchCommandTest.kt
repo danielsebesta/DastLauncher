@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.search.SearchResult
@@ -9,6 +10,7 @@ import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppLauncher
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeAppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeBannerSource
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeChipRunner
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeContactOpener
@@ -22,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeShortcutLauncher
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeStoreSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
+import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
 import dev.sebesta.dastlauncher.feature.search.fakes.app
@@ -58,6 +61,7 @@ class SearchCommandTest {
     private val contactOpener = FakeContactOpener()
     private val shortcutLauncher = FakeShortcutLauncher()
     private val launcherSettingsOpener = FakeLauncherSettingsOpener()
+    private val appSettingsOpener = FakeAppSettingsOpener()
     private val copier = FakeResultCopier()
     private val chips = FakeChipRunner()
     private val banners = FakeBannerSource()
@@ -81,9 +85,22 @@ class SearchCommandTest {
             store,
             launcherSettingsOpener,
             privateSpaceOpener,
+            FakeSystemSettingsOpener(),
         )
         val menu = SearchMenuHost(preferences, options, engines, privacy, swipeUp)
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, menu, privateSpaceOpener)
+        val viewModel = SearchViewModel(
+            engine,
+            index,
+            usage,
+            opener,
+            banners,
+            store,
+            memory,
+            menu,
+            privateSpaceOpener,
+            appSettingsOpener,
+            SavedStateHandle(),
+        )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }

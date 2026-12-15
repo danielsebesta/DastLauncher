@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">Zámok obrazovky DastLauncher</string>
+  <string name="lock_service_description">Zamkne obrazovku, keď o to požiada gesto, ktoré ste nastavili. Nikdy nečíta obrazovku, vaše písanie ani vaše aplikácie.</string>
+  <string name="pin_request_title">Pridať k obľúbeným?</string>
+  <string name="pin_request_from_app">Od aplikácie %1$s</string>
+  <string name="pin_request_add">Pridať</string>
+  <string name="pin_request_cancel">Zrušiť</string>
+  <string name="pin_request_close">Zavrieť</string>
+  <string name="pin_request_already_pinned">Už je v obľúbených</string>
+  <string name="pin_request_cannot_add">Túto skratku už nemožno pridať</string>
+  <string name="pin_request_private_space">Skratky zo Súkromného priestoru nemožno pridať</string>
+  <string name="pin_request_work_profile">Pracovné</string>
+</resources>

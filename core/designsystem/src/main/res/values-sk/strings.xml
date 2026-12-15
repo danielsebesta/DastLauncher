@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Neprečítané oznámenie: %1$s</string>
+  <string name="designsystem_notification">Oznámenie: %1$s</string>
+  <string name="designsystem_action_back">Späť</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d oznámenie</item>
+    <item quantity="few">%1$d oznámenia</item>
+    <item quantity="many">%1$d oznámenia</item>
+    <item quantity="other">%1$d oznámení</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Viac ako %1$s oznámenie</item>
+    <item quantity="few">Viac ako %1$s oznámenia</item>
+    <item quantity="many">Viac ako %1$s oznámenia</item>
+    <item quantity="other">Viac ako %1$s oznámení</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

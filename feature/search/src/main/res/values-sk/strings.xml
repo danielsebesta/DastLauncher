@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Hľadať</string>
+  <string name="search_action_close">Zavrieť vyhľadávanie</string>
+  <string name="search_action_clear">Vymazať text</string>
+  <string name="search_best_match">Najlepšia zhoda. Otvoríte ju stlačením Enter.</string>
+  <string name="search_hint_empty">Píšte a nájdete aplikáciu, spočítate príklad alebo prevediete jednotky.</string>
+  <string name="search_suggestions_heading">Navrhované aplikácie</string>
+  <string name="search_loading_apps">Načítavajú sa aplikácie</string>
+  <string name="search_no_results">Nič sa nenašlo pre „%1$s“</string>
+  <string name="search_no_results_hint">Enter vyhľadá na webe. Text odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
+  <string name="search_store_row">Hľadať „%1$s“ v %2$s</string>
+  <string name="search_store_generic">obchode s aplikáciami</string>
+  <string name="search_show_all">Zobraziť všetko (%1$d)</string>
+
+  <string name="search_source_commands">Príkazy</string>
+  <string name="search_source_apps">Aplikácie</string>
+  <string name="search_source_tools">Kalkulačka, jednotky a čas</string>
+  <string name="search_source_shortcuts">Skratky</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Kontakty</string>
+  <string name="search_source_calendar">Kalendár</string>
+  <string name="search_source_files">Súbory</string>
+  <string name="search_filter_all">Všetko</string>
+  <string name="search_filters_name">Filtrovať výsledky</string>
+
+  <string name="search_chip_call">Zavolať</string>
+  <string name="search_chip_message">Napísať správu</string>
+  <string name="search_chip_add_contact">Pridať kontakt</string>
+  <string name="search_chip_email">E-mail</string>
+  <string name="search_chip_open">Otvoriť</string>
+  <string name="search_chip_web_description">Hľadať na webe cez %1$s</string>
+
+  <string name="search_profile_work">Pracovné</string>
+  <string name="search_profile_private">Súkromné</string>
+  <string name="search_tag_paused">Pauza</string>
+  <string name="search_tag_hidden">Skryté</string>
+  <string name="search_action_keyboard">Zobraziť klávesnicu</string>
+
+  <string name="search_action_copy">Kopírovať</string>
+  <string name="search_action_copy_number">Kopírovať %1$s</string>
+  <string name="search_calculation_description">%1$s sa rovná %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s sa rovná %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s je %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d deň</item>
+    <item quantity="few">+%d dni</item>
+    <item quantity="many">+%d dňa</item>
+    <item quantity="other">+%d dní</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d deň</item>
+    <item quantity="few">\u2212%d dni</item>
+    <item quantity="many">\u2212%d dňa</item>
+    <item quantity="other">\u2212%d dní</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Nedá sa deliť nulou</string>
+  <string name="search_error_too_large">Výsledok je príliš veľký</string>
+  <string name="search_error_outside_domain">Pre túto hodnotu nie je definované</string>
+  <string name="search_error_invalid_arguments">Neplatné argumenty tejto operácie</string>
+  <string name="search_boolean_true">pravda</string>
+  <string name="search_boolean_false">nepravda</string>
+
+  <string name="search_auto_launch">Otvára sa %1$s</string>
+
+  <string name="search_message_app_unavailable">Aplikácia %1$s už nie je dostupná</string>
+  <string name="search_message_nothing_can_open">Toto žiadna aplikácia neotvorí</string>
+  <string name="search_message_copied">Skopírované</string>
+
+  <string name="search_banner_shortcuts">Skratky aplikácií vyžadujú, aby bol DastLauncher vaša domovská aplikácia.</string>
+  <string name="search_banner_contacts">Povoľte DastLauncheru čítať kontakty, aby sa dali nájsť podľa mena.</string>
+  <string name="search_banner_calendar">Povoľte DastLauncheru čítať kalendár, aby sa dali nájsť udalosti.</string>
+  <string name="search_banner_files">Povoľte DastLauncheru čítať fotky, videá a zvuky, aby sa dali nájsť podľa názvu.</string>
+  <string name="search_banner_contacts_blocked">Android sa už na povolenie ku kontaktom nepýta. Povoľte ho DastLauncheru v nastaveniach aplikácie.</string>
+  <string name="search_banner_open_settings">Otvoriť nastavenia</string>
+  <string name="search_banner_allow">Povoliť</string>
+  <string name="search_banner_set_home">Nastaviť ako domovskú aplikáciu</string>
+  <string name="search_banner_turn_off">Vypnúť</string>
+
+  <string name="search_action_options">Možnosti vyhľadávania</string>
+  <string name="search_menu_engine">Webový vyhľadávač</string>
+  <string name="search_menu_contacts">Kontakty</string>
+  <string name="search_menu_suggestions">Navrhované aplikácie</string>
+  <string name="search_menu_calculator">Kalkulačka</string>
+  <string name="search_menu_swipe_up">Potiahnutie nahor otvorí vyhľadávanie</string>
+  <string name="search_engine_none">Žiadny</string>
+  <string name="search_engine_none_summary">Na web sa nič neodošle</string>
+  <string name="search_engine_system">Systémové vyhľadávanie na webe</string>
+  <string name="search_menu_engine_note">Text odošle tomuto vyhľadávaču váš prehliadač, nie DastLauncher.</string>
+  <string name="search_privacy_title">Hľadať na webe</string>
+  <string name="search_privacy_message">Napísaný text opustí toto zariadenie. Váš prehliadač ho odošle službe %1$s, nie DastLauncher.</string>
+  <string name="search_privacy_confirm">Hľadať</string>
+  <string name="search_privacy_cancel">Zrušiť</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Otvoriť nastavenia DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Zobraziť alebo skryť abecednú lištu</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Prepnúť na ďalší motív</string>
+  <string name="search_command_dialog_title">Spustiť %1$s?</string>
+  <string name="search_command_run">Spustiť</string>
+  <string name="search_command_cancel">Zrušiť</string>
+</resources>

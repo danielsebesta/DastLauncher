@@ -23,14 +23,16 @@ internal class RegistrySettingsDefaultsReset @Inject constructor(
 
     companion object {
         /**
-         * DataStore names that hold settings section 4 values. Favourites, renames, hidden apps, icon choices,
-         * widgets and usage live elsewhere and must not appear here.
+         * DataStore names that hold settings section 4 values, plus the custom-font directory the appearance
+         * settings own. Favourites, renames, hidden apps, icon choices, widgets and usage live elsewhere and
+         * must not appear here.
          */
         val SECTION_4_STORE_NAMES: Set<String> = setOf(
             SETTINGS_STORE,
             "search_settings",
             "web_engine",
             "glance_preferences",
+            "fonts",
         )
     }
 }

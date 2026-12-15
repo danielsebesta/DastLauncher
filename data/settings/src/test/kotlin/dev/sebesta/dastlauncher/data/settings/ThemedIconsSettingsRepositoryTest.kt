@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import android.net.Uri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -44,7 +45,12 @@ class ThemedIconsSettingsRepositoryTest {
 
     @Test
     fun anEmptyFileReadsThemedIconsAsOff() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = PreferencesSettingsRepository(
+            store(),
+            FakeLauncherSettingsStore(),
+            FakeHomeSettingsStore(),
+            NoCustomFonts(),
+        )
 
         assertEquals(false, repository.appearance.first().themedIcons)
         assertEquals(AppearanceSettings(), repository.appearance.first())
@@ -53,7 +59,8 @@ class ThemedIconsSettingsRepositoryTest {
     @Test
     fun theThemedIconsChoiceIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository =
+            PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore(), NoCustomFonts())
 
         repository.setThemedIcons(on = true)
 
@@ -65,7 +72,8 @@ class ThemedIconsSettingsRepositoryTest {
     fun aStoredThemedIconsFlagIsReadIntoTheAppearance() = runTest {
         val store = store()
         store.edit { it[booleanPreferencesKey("themed_icons")] = true }
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository =
+            PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore(), NoCustomFonts())
 
         assertEquals(true, repository.appearance.first().themedIcons)
     }
@@ -128,6 +136,15 @@ class ThemedIconsSettingsRepositoryTest {
         override suspend fun setUseSystemFont(value: Boolean) {
             systemFont.value = value
         }
+    }
+
+    private class NoCustomFonts : CustomFontStore {
+        override suspend fun import(uri: Uri): FontImportResult =
+            FontImportResult.Rejected(FontImportResult.Rejection.Unreadable)
+
+        override fun file(font: CustomFont): File? = null
+
+        override fun delete(font: CustomFont) = Unit
     }
 
     private companion object {

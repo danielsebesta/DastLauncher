@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.settings
 
+import android.net.Uri
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
@@ -11,6 +12,7 @@ import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
@@ -30,6 +32,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -53,11 +56,19 @@ class PreferencesSettingsRepositoryTest {
     @After
     fun stopStores() {
         scopes.forEach { it.cancel() }
+        CustomFontState.file = null
     }
+
+    private fun repository(
+        store: DataStore<Preferences> = store(),
+        launcherSettings: LauncherSettingsStore = FakeLauncherSettingsStore(),
+        homeSettings: HomeSettingsStore = FakeHomeSettingsStore(),
+        fonts: CustomFontStore = FakeCustomFontStore(File(temporaryFolder.root, "fonts")),
+    ) = PreferencesSettingsRepository(store, launcherSettings, homeSettings, fonts)
 
     @Test
     fun emptyFileReadsEveryDefault() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
 
         assertEquals(AppearanceSettings(), repository.appearance.first())
         assertEquals(HomeSettings(), repository.home.first())
@@ -66,7 +77,7 @@ class PreferencesSettingsRepositoryTest {
 
     @Test
     fun aGestureBindingIsStoredAndReadBack() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
         val action = GestureAction.OpenApp("com.example.maps", "com.example.maps.Main", BoundAppProfile.Personal)
 
         repository.setGestures(GestureBindings.Defaults.with(ConfigurableGesture.DoubleTap, action))
@@ -77,7 +88,7 @@ class PreferencesSettingsRepositoryTest {
 
     @Test
     fun anUntouchedInstallOpensTheRowPopupOnBothRowSwipes() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
 
         val gestures = repository.gestures.first()
 
@@ -89,7 +100,7 @@ class PreferencesSettingsRepositoryTest {
     fun aStoredNothingOnTheOtherRowSwipeIsKeptOverTheNewDefault() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("gesture_row_swipe_toward_other")] = "nothing" }
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         assertEquals(GestureAction.Nothing, repository.gestures.first().rowSwipeTowardOther)
         assertEquals(GestureAction.OpenAppSheet, repository.gestures.first().rowSwipeTowardThumb)
@@ -98,7 +109,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theHomeBlockOffsetIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         repository.setHomeBlockOffset(96)
 
@@ -108,7 +119,7 @@ class PreferencesSettingsRepositoryTest {
 
     @Test
     fun theCornerQuickActionsSwitchIsOffByDefaultAndKept() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
 
         assertEquals(false, repository.home.first().cornerActionEnabled)
 
@@ -121,7 +132,7 @@ class PreferencesSettingsRepositoryTest {
     fun legacyOpenAnAppReadsAsNothing() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("gesture_swipe_up")] = "OpenAnApp" }
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         assertEquals(GestureAction.Nothing, repository.gestures.first().swipeUp)
     }
@@ -129,7 +140,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theThemeIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         repository.setTheme(ThemeMode.Dark)
 
@@ -140,7 +151,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theIconShapeIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         repository.setIconShape(AppIconShape.Circle)
 
@@ -152,14 +163,14 @@ class PreferencesSettingsRepositoryTest {
     fun anIconShapeKeyThisVersionDoesNotKnowReadsAsSystem() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
         launcherSettings.setIconShape("shape_from_a_later_version")
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         assertEquals(AppIconShape.System, repository.appearance.first().iconShape)
     }
 
     @Test
     fun theUnknownAppIconDefaultsToTheAppsOwnIcon() = runTest {
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
 
         assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
     }
@@ -167,7 +178,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun everyUnknownAppIconChoiceIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         UnknownAppIconFallback.entries.forEach { fallback ->
             repository.setUnknownAppIconFallback(fallback)
@@ -181,7 +192,7 @@ class PreferencesSettingsRepositoryTest {
     fun anUnknownAppIconKeyThisVersionDoesNotKnowReadsAsTheAppsOwnIcon() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
         launcherSettings.setUnknownAppIconFallbackKey("choice_from_a_later_version")
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         assertEquals(UnknownAppIconFallback.AppIcon, repository.appearance.first().unknownAppIconFallback)
     }
@@ -189,7 +200,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theSystemFontChoiceIsKeptByTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         repository.setUseSystemFont(on = true)
 
@@ -200,7 +211,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theFontSizeIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setFontSize(FontSize.Large)
 
@@ -212,7 +223,7 @@ class PreferencesSettingsRepositoryTest {
     fun anUnknownFontSizeReadsAsTheDefault() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("font_size")] = "huge" }
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         assertEquals(FontSize.Default, repository.appearance.first().fontSize)
     }
@@ -220,7 +231,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theBlackBackgroundSwitchSelectsPureBlack() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
 
         repository.setPitchBlack(on = true)
 
@@ -235,7 +246,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aPresetAccentIsStoredByName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setAccent(AccentSource.Preset("Teal"))
 
@@ -247,7 +258,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aCustomAccentIsStoredAsOneColour() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setAccent(AccentSource.Custom(0xFF1E88E5.toInt()))
 
@@ -258,7 +269,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun anAccentWhoseColourIsMissingReadsAsTheWallpaper() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
         store.edit { it[stringPreferencesKey("accent_source")] = "custom" }
 
         assertEquals(AccentSource.Wallpaper, repository.appearance.first().accent)
@@ -268,7 +279,7 @@ class PreferencesSettingsRepositoryTest {
     fun theWallpaperDimIsKeptInsideItsRangeAndSteps() = runTest {
         val store = store()
         val homeSettings = FakeHomeSettingsStore()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), homeSettings)
+        val repository = repository(store, homeSettings = homeSettings)
 
         repository.setWallpaperDim(percent = 97)
 
@@ -280,7 +291,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aDimOffTheStepIsStoredAtTheNearestStep() = runTest {
         val homeSettings = FakeHomeSettingsStore()
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), homeSettings)
+        val repository = repository(homeSettings = homeSettings)
 
         repository.setWallpaperDim(percent = 33)
 
@@ -291,7 +302,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theDimComesFromTheHomeSettingsStore() = runTest {
         val homeSettings = FakeHomeSettingsStore(StoredHomeSettings(homeDimPercent = 40))
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), homeSettings)
+        val repository = repository(homeSettings = homeSettings)
 
         assertEquals(40, repository.appearance.first().homeDimPercent)
     }
@@ -299,7 +310,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theThumbSideIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setThumbSide(ThumbSide.Left)
 
@@ -310,7 +321,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theHomeSwitchesAreStoredUnderTheirNames() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
         store.edit {
             it[booleanPreferencesKey("show_labels")] = false
             it[booleanPreferencesKey("rail_on_home")] = false
@@ -334,7 +345,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theHiddenStatusBarSwitchIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setHideStatusBar(on = true)
 
@@ -345,7 +356,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun theHomeRotationIsStoredUnderItsBackupName() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         repository.setHomeRotation(HomeRotation.PortraitOnly)
 
@@ -357,7 +368,7 @@ class PreferencesSettingsRepositoryTest {
     fun anUnknownRotationReadsAsFollowSystem() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("home_rotation")] = "sideways" }
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
 
         assertEquals(HomeRotation.FollowSystem, repository.home.first().rotation)
     }
@@ -365,7 +376,7 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aValueFromAnotherVersionFallsBackToItsDefault() = runTest {
         val store = store()
-        val repository = PreferencesSettingsRepository(store, FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository(store)
         store.edit {
             it[stringPreferencesKey("thumb_side")] = "Middle"
             it[stringPreferencesKey("accent_source")] = "gradient"
@@ -378,10 +389,10 @@ class PreferencesSettingsRepositoryTest {
     @Test
     fun aWrittenThemeSurvivesReopeningThroughTheLauncherSettingsStore() = runTest {
         val launcherSettings = FakeLauncherSettingsStore()
-        PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore()).setTheme(ThemeMode.Light)
+        repository(launcherSettings = launcherSettings).setTheme(ThemeMode.Light)
         stopStores()
 
-        val repository = PreferencesSettingsRepository(store(), launcherSettings, FakeHomeSettingsStore())
+        val repository = repository(launcherSettings = launcherSettings)
         assertEquals(ThemeMode.Light, repository.appearance.first().theme)
     }
 
@@ -389,9 +400,55 @@ class PreferencesSettingsRepositoryTest {
     fun aDamagedFileReadsAsDefaults() = runTest {
         val file = File(temporaryFolder.root, FILE_NAME)
         file.writeText("not a preferences file")
-        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+        val repository = repository()
 
         assertEquals(AppearanceSettings(), repository.appearance.first())
+    }
+
+    @Test
+    fun aStoredCustomFontReadsOnlyWhileItsFileExists() = runTest {
+        val fontsDir = File(temporaryFolder.root, "fonts").apply { mkdirs() }
+        val fonts = FakeCustomFontStore(fontsDir)
+        val fontFile = File(fontsDir, "font-1").apply { writeBytes(byteArrayOf(1)) }
+        val store = store()
+        store.edit {
+            it[stringPreferencesKey("custom_font_file")] = "font-1"
+            it[stringPreferencesKey("custom_font_name")] = "Inter"
+        }
+        val repository = repository(store, fonts = fonts)
+
+        assertEquals(CustomFont("font-1", "Inter"), repository.appearance.first().customFont)
+        assertEquals(fontFile, CustomFontState.file)
+
+        fontFile.delete()
+
+        assertNull(repository.appearance.first().customFont)
+        assertNull(CustomFontState.file)
+    }
+
+    @Test
+    fun aStoredCustomFontWithoutItsFileReadsAsTheDefault() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("custom_font_file")] = "font-missing" }
+        val repository = repository(store)
+
+        assertNull(repository.appearance.first().customFont)
+    }
+
+    @Test
+    fun aPickedFontIsStoredUnderItsKeys() = runTest {
+        val fontsDir = File(temporaryFolder.root, "fonts").apply { mkdirs() }
+        val fonts = FakeCustomFontStore(fontsDir)
+        File(fontsDir, "font-1").apply { writeBytes(byteArrayOf(1)) }
+        val store = store()
+        val repository = repository(store, fonts = fonts)
+
+        repository.setCustomFont(CustomFont("font-1", "Inter"))
+
+        assertEquals(CustomFont("font-1", "Inter"), repository.appearance.first().customFont)
+        assertEquals("font-1", store.data.first()[stringPreferencesKey("custom_font_file")])
+        assertEquals("Inter", store.data.first()[stringPreferencesKey("custom_font_name")])
+        assertTrue(File(fontsDir, "font-1").isFile)
     }
 
     private fun store(): DataStore<Preferences> {
@@ -463,6 +520,19 @@ class PreferencesSettingsRepositoryTest {
 
         override suspend fun setHomeBlockOffsetDp(offsetDp: Int) {
             blockOffset.value = offsetDp
+        }
+    }
+
+    private class FakeCustomFontStore(
+        private val directory: File,
+    ) : CustomFontStore {
+        override suspend fun import(uri: Uri): FontImportResult =
+            FontImportResult.Rejected(FontImportResult.Rejection.Unreadable)
+
+        override fun file(font: CustomFont): File? = File(directory, font.fileName).takeIf { it.isFile }
+
+        override fun delete(font: CustomFont) {
+            File(directory, font.fileName).delete()
         }
     }
 

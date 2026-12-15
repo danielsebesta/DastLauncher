@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
@@ -58,6 +59,7 @@ class SettingsViewModelTest {
         iconPackSettings = iconPackSettings,
         strings = FakeSettingsStrings(),
         glancePreferences = glancePreferences,
+        customFonts = FakeCustomFontStore(),
     )
 
     @Test

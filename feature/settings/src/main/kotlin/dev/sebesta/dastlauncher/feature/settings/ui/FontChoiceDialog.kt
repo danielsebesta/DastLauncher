@@ -1,0 +1,149 @@
+package dev.sebesta.dastlauncher.feature.settings.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.CustomFont
+import dev.sebesta.dastlauncher.feature.settings.R
+
+/**
+ * The font choice dialog: the three exclusive options as radio buttons, then the file actions — picking a
+ * document through the system picker, and removing the picked file so the previous choice applies again.
+ */
+@Composable
+internal fun FontChoiceDialog(
+    appearance: AppearanceSettings,
+    onSelect: (FontChoice) -> Unit,
+    onAddFile: () -> Unit,
+    onRemoveFile: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val selected = when {
+        appearance.customFont != null -> FontChoice.Custom
+        appearance.useSystemFont -> FontChoice.System
+        else -> FontChoice.Bundled
+    }
+    val options = buildList {
+        add(FontChoice.Bundled)
+        add(FontChoice.System)
+        if (appearance.customFont != null) add(FontChoice.Custom)
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = stringResource(R.string.settings_font_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                options.forEach { option ->
+                    FontOptionRow(option, appearance, option == selected) { onSelect(option) }
+                }
+                HorizontalDivider()
+                FontActionRow(stringResource(R.string.settings_font_add_file), onAddFile)
+                if (appearance.customFont != null) {
+                    FontActionRow(stringResource(R.string.settings_font_remove_file), onRemoveFile)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.settings_choice_cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun FontOptionRow(
+    option: FontChoice,
+    appearance: AppearanceSettings,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
+            .heightIn(min = Sizes.MinTouchTarget)
+            .padding(vertical = Spacing.Small),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Column {
+            Text(text = fontChoiceLabel(option, appearance), style = MaterialTheme.typography.bodyLarge)
+            fontChoiceSummary(option)?.let { summary ->
+                Text(
+                    text = stringResource(summary),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun fontChoiceLabel(option: FontChoice, appearance: AppearanceSettings): String = when (option) {
+    FontChoice.Bundled -> stringResource(R.string.settings_font_bundled)
+
+    FontChoice.System -> stringResource(R.string.settings_system_font_title)
+
+    FontChoice.Custom ->
+        appearance.customFont?.displayName
+            ?: stringResource(R.string.settings_font_custom_fallback)
+}
+
+@StringRes
+private fun fontChoiceSummary(option: FontChoice): Int? = when (option) {
+    FontChoice.Bundled -> R.string.settings_font_bundled_summary
+    FontChoice.System -> R.string.settings_system_font_summary
+    FontChoice.Custom -> null
+}
+
+@Composable
+private fun FontActionRow(label: String, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = false, role = Role.Button, onClick = onClick)
+            .heightIn(min = Sizes.MinTouchTarget)
+            .padding(vertical = Spacing.Small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = label, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun FontChoiceDialogPreview() {
+    DastLauncherTheme {
+        FontChoiceDialog(
+            appearance = AppearanceSettings(customFont = CustomFont("font-1", "Inter")),
+            onSelect = {},
+            onAddFile = {},
+            onRemoveFile = {},
+            onDismiss = {},
+        )
+    }
+}

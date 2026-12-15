@@ -56,6 +56,9 @@ internal fun AppearanceSettingsPage(
         ) { dialog = it }
     }
     AppearanceDialogs(dialog, appearance, onEvent) { dialog = null }
+    state.fontImportError?.let { reason ->
+        FontImportErrorDialog(reason = reason) { onEvent(SettingsEvent.FontImportErrorDismissed) }
+    }
 }
 
 @Composable
@@ -131,12 +134,10 @@ private fun AppearanceTextIconsGroup(
     openDialog: (AppearanceDialog) -> Unit,
 ) {
     SettingsCardGroup {
-        setting(SearchableSetting.SystemFont) {
-            SettingsSwitchRow(
-                title = stringResource(R.string.settings_system_font_title),
-                summary = stringResource(R.string.settings_system_font_summary),
-                checked = appearance.useSystemFont,
-                onCheckedChange = { onEvent(SettingsEvent.SystemFontChanged(it)) },
+        setting(SearchableSetting.Font) {
+            FontSettingsRow(
+                appearance = appearance,
+                onClick = { openDialog(AppearanceDialog.Font) },
                 enabled = enabled,
             )
         }
@@ -185,7 +186,7 @@ private fun AppearanceTextIconsGroup(
     }
 }
 
-private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, FontSize, IconShape }
+private enum class AppearanceDialog { Theme, AccentSource, PresetAccent, CustomAccent, Font, FontSize, IconShape }
 
 @Composable
 private fun AccentDetailRow(
@@ -256,6 +257,30 @@ private fun AppearanceDialogs(
             onSelect = {
                 onClose()
                 onEvent(SettingsEvent.IconShapeSelected(it))
+            },
+            onDismiss = onClose,
+        )
+
+        AppearanceDialog.Font -> FontChoiceDialog(
+            appearance = appearance,
+            onSelect = { choice ->
+                onClose()
+                when (choice) {
+                    FontChoice.Bundled -> onEvent(SettingsEvent.SystemFontChanged(on = false))
+
+                    FontChoice.System -> onEvent(SettingsEvent.SystemFontChanged(on = true))
+
+                    // The picked file is already the choice; selecting it again changes nothing.
+                    FontChoice.Custom -> Unit
+                }
+            },
+            onAddFile = {
+                onClose()
+                onEvent(SettingsEvent.FontFilePickRequested)
+            },
+            onRemoveFile = {
+                onClose()
+                onEvent(SettingsEvent.CustomFontRemoved)
             },
             onDismiss = onClose,
         )

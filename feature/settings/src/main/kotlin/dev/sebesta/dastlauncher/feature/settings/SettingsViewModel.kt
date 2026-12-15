@@ -11,6 +11,8 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.notifications.InstallSource
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.settings.CustomFontStore
+import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
@@ -34,6 +36,7 @@ private val StopSharingAfterLastSubscriber = 5.seconds
  * Holds the open page and follows the stored values. A control writes at once; there is no Save button (settings
  * spec rule 26).
  */
+@Suppress("TooManyFunctions")
 @HiltViewModel
 class SettingsViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
@@ -48,6 +51,7 @@ class SettingsViewModel @Inject internal constructor(
     private val iconPackSettings: GlobalIconPackSettings,
     private val strings: SettingsStrings,
     private val glancePreferences: MutableGlancePreferences,
+    private val customFonts: CustomFontStore,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
@@ -56,6 +60,7 @@ class SettingsViewModel @Inject internal constructor(
     private val versionName = appVersion.versionName()
     private val query = MutableStateFlow("")
     private val highlight = MutableStateFlow<SearchableSetting?>(null)
+    private val fontImportError = MutableStateFlow<FontImportResult.Rejection?>(null)
     private val search = combine(query, highlight) { text, target ->
         SearchState(text, SettingsSearch.search(text, strings), target)
     }
@@ -109,6 +114,8 @@ class SettingsViewModel @Inject internal constructor(
         )
     }.combine(search) { base, found ->
         base.copy(searchQuery = found.query, searchResults = found.results, highlight = found.highlight)
+    }.combine(fontImportError) { base, error ->
+        base.copy(fontImportError = error)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -130,10 +137,11 @@ class SettingsViewModel @Inject internal constructor(
                 notificationAccess.refresh()
             }
 
-            // The host opens a system page or the browser; nothing is stored.
+            // The host opens a system page, the browser or the document picker; nothing is stored here.
             SettingsEvent.OpenHomeSettingsRequested,
             SettingsEvent.OpenAppInfoRequested,
             SettingsEvent.OpenAccessibilitySettingsRequested,
+            SettingsEvent.FontFilePickRequested,
             is SettingsEvent.OpenLinkRequested,
             -> Unit
 
@@ -175,6 +183,7 @@ class SettingsViewModel @Inject internal constructor(
     private fun saveChoice(event: SettingsEvent) {
         if (saveHomeChoice(event)) return
         if (saveAppearanceChoice(event)) return
+        if (saveFontChoice(event)) return
         if (saveNotificationsChoice(event)) return
         when (event) {
             is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
@@ -231,7 +240,10 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         is SettingsEvent.SystemFontChanged -> {
-            save { setUseSystemFont(event.on) }
+            save {
+                setUseSystemFont(event.on)
+                setCustomFont(null)
+            }
             true
         }
 
@@ -252,6 +264,36 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.UnknownAppIconFallbackSelected -> {
             save { setUnknownAppIconFallback(event.fallback) }
+            true
+        }
+
+        else -> false
+    }
+
+    /** The picked font file's lifecycle: import, remove and the picker/import error surface (parity C8). */
+    private fun saveFontChoice(event: SettingsEvent): Boolean = when (event) {
+        is SettingsEvent.CustomFontRemoved -> {
+            save { setCustomFont(null) }
+            true
+        }
+
+        is SettingsEvent.FontFileChosen -> {
+            viewModelScope.launch {
+                when (val result = customFonts.import(event.uri)) {
+                    is FontImportResult.Installed -> settings.setCustomFont(result.font)
+                    is FontImportResult.Rejected -> fontImportError.value = result.reason
+                }
+            }
+            true
+        }
+
+        SettingsEvent.FontImportErrorDismissed -> {
+            fontImportError.value = null
+            true
+        }
+
+        SettingsEvent.FontPickerUnavailable -> {
+            fontImportError.value = FontImportResult.Rejection.Unreadable
             true
         }
 

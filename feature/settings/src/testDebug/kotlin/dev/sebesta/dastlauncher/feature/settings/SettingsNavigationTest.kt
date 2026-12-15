@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
@@ -61,6 +62,7 @@ internal class SettingsNavigationTest {
             iconPackSettings = FakeGlobalIconPackSettings(),
             strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext()),
             glancePreferences = FakeGlancePreferences(),
+            customFonts = FakeCustomFontStore(),
         )
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()

@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -35,6 +37,10 @@ fun SettingsRoute(
     val glanceState by glanceViewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.onEvent(SettingsEvent.Resumed) }
 
+    val fontPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) viewModel.onEvent(SettingsEvent.FontFileChosen(uri))
+    }
+
     val currentOnOpenHomeSettings by rememberUpdatedState(onOpenHomeSettings)
     val currentOnOpenAppInfo by rememberUpdatedState(onOpenAppInfo)
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
@@ -51,6 +57,12 @@ fun SettingsRoute(
 
                 SettingsEvent.OpenAccessibilitySettingsRequested -> currentOnOpenAccessibilitySettings()
 
+                SettingsEvent.FontFilePickRequested -> runCatching {
+                    fontPicker.launch(FONT_MIME_TYPES)
+                }.onFailure {
+                    viewModel.onEvent(SettingsEvent.FontPickerUnavailable)
+                }
+
                 is SettingsEvent.GlanceClockStyleSelected ->
                     glanceViewModel.onEvent(GlanceEvent.ClockStyleChanged(event.style))
 
@@ -64,3 +76,12 @@ fun SettingsRoute(
         modifier = modifier,
     )
 }
+
+/** The document picker's offered types for a font file; the store still validates whatever comes back. */
+private val FONT_MIME_TYPES = arrayOf(
+    "font/ttf",
+    "font/otf",
+    "application/x-font-ttf",
+    "application/x-font-opentype",
+    "application/octet-stream",
+)

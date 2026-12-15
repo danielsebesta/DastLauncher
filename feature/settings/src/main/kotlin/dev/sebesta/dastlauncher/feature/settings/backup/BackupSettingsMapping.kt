@@ -31,6 +31,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
  * pair [BackupTheme] defines, and the dim under its canonical key [SettingKey.HOME_DIM_PERCENT], the one the live
  * appearance settings expose.
  */
+@Suppress("TooManyFunctions")
 internal object BackupSettingsMapping {
     /** The backup settings holding the live values, before the codec resolves them. */
     fun fromLive(
@@ -62,7 +63,14 @@ internal object BackupSettingsMapping {
             ThumbSide.Right -> SettingKey.THUMB_RIGHT
         }
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
-        texts[SettingKey.FONT] = if (appearance.useSystemFont) FONT_SYSTEM else FONT_BUNDLED
+        texts[SettingKey.FONT] = when {
+            // The file itself never travels; "custom" only marks that this install has one (parity C8).
+            appearance.customFont != null -> FONT_CUSTOM
+
+            appearance.useSystemFont -> FONT_SYSTEM
+
+            else -> FONT_BUNDLED
+        }
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
         accentAndGestureEntries(appearance.accent, gestures, choices, texts)
@@ -144,6 +152,12 @@ internal object BackupSettingsMapping {
     fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
 
     /**
+     * Whether [settings] asks for the picked font file. The file itself is never in a backup, so this only says
+     * the choice should stay custom while this install still has its file.
+     */
+    fun fontIsCustom(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_CUSTOM
+
+    /**
      * The launcher's own text size [settings] holds; a file without it, or with a value this version does not
      * know, reads as the default.
      */
@@ -202,4 +216,5 @@ internal object BackupSettingsMapping {
 
     private const val FONT_SYSTEM: String = "system"
     private const val FONT_BUNDLED: String = "bundled"
+    private const val FONT_CUSTOM: String = "custom"
 }

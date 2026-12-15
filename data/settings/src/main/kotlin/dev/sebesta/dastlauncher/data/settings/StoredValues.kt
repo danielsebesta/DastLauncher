@@ -31,6 +31,13 @@ internal fun String?.toHomeRotation(): HomeRotation = when (this) {
 /** A stored font size this version does not know reads as the default, like an unreadable rotation. */
 internal fun String?.toFontSize(): FontSize = FontSize.fromKey(this?.lowercase())
 
+/** The stored custom-font reference; either key missing or blank means no custom font is chosen. */
+internal fun Preferences.customFont(): CustomFont? {
+    val fileName = get(StoredKeys.CustomFontFile)?.takeIf { it.isNotBlank() } ?: return null
+    val displayName = get(StoredKeys.CustomFontName)?.takeIf { it.isNotBlank() }
+    return CustomFont(fileName = fileName, displayName = displayName)
+}
+
 /** The slider's steps: a written dim lands on the nearest step inside the range, wherever it is stored. */
 internal fun Int.toDimPercent(): Int {
     val step = AppearanceSettings.HOME_DIM_STEP_PERCENT

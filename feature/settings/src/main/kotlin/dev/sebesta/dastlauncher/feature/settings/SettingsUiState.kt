@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
@@ -43,4 +44,6 @@ data class SettingsUiState(
     val searchQuery: String = "",
     val searchResults: List<SearchableSetting> = emptyList(),
     val highlight: SearchableSetting? = null,
+    /** Why the last picked font file was refused, until its dialog is dismissed (parity C8). */
+    val fontImportError: FontImportResult.Rejection? = null,
 )

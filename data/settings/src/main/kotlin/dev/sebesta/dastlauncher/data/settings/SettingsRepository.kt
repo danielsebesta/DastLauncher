@@ -43,6 +43,7 @@ interface SettingsRepository {
         setThemedIcons(next.themedIcons)
         setMaterialSymbolsDefault(next.materialSymbolsDefault)
         setUnknownAppIconFallback(next.unknownAppIconFallback)
+        setCustomFont(next.customFont)
     }
 
     suspend fun setAccent(accent: AccentSource)
@@ -70,6 +71,12 @@ interface SettingsRepository {
      * under the backup name. Stores without the row ignore it, like the other optional writers below.
      */
     suspend fun setFontSize(size: FontSize) = Unit
+
+    /**
+     * The picked font file's reference (parity C8); null removes the choice and deletes the stored file. The file
+     * itself is copied by [CustomFontStore] before this is called; the backup never carries it.
+     */
+    suspend fun setCustomFont(font: CustomFont?) = Unit
 
     /** True draws monochrome layers as themed glyphs where an app offers one; false (the default) is colour. */
     suspend fun setThemedIcons(on: Boolean)

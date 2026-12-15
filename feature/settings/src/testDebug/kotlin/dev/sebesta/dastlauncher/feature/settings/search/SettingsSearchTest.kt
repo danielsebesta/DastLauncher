@@ -76,7 +76,7 @@ internal class SettingsSearchTest {
         assertTrue(SearchableSetting.PitchBlack in search("nocni rezim"))
         assertEquals(search("nocni rezim"), search("NOČNÍ REŽIM"))
         assertEquals(SearchableSetting.ThumbSide, search("levak").first())
-        assertTrue(SearchableSetting.SystemFont in search("pismo"))
+        assertTrue(SearchableSetting.Font in search("pismo"))
         assertTrue(SearchableSetting.Import in search("obnovit"))
         assertTrue(SearchableSetting.ShowRail in search("šuplík"))
     }

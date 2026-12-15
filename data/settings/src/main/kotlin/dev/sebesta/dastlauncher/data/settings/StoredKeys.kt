@@ -23,6 +23,8 @@ internal object StoredKeys {
     val CornerActionEnabled = booleanPreferencesKey("corner_action_enabled")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
     val FontSize = stringPreferencesKey("font_size")
+    val CustomFontFile = stringPreferencesKey("custom_font_file")
+    val CustomFontName = stringPreferencesKey("custom_font_name")
 
     // The seven gesture bindings (gestures spec section 7), under the backup wire names.
     val GestureSwipeUp = stringPreferencesKey("gesture_swipe_up")

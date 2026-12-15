@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -38,6 +40,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
     @SettingsDataStore private val dataStore: DataStore<Preferences>,
     private val launcherSettings: LauncherSettingsStore,
     private val homeSettings: HomeSettingsStore,
+    private val customFonts: CustomFontStore,
 ) : SettingsRepository {
     private val values: Flow<Preferences> = dataStore.data.catch { cause ->
         if (cause is IOException || cause is CorruptionException) emit(emptyPreferences()) else throw cause
@@ -69,7 +72,13 @@ internal class PreferencesSettingsRepository @Inject constructor(
             homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
             fontSize = preferences[StoredKeys.FontSize].toFontSize(),
+            customFont = preferences.customFont()
+                ?.takeIf { reference -> customFonts.file(reference) != null },
         )
+    }.onEach { appearance ->
+        // The theme cannot take AppearanceSettings (the app module wires it), so the resolved file is
+        // published for the design system to pick up; a missing file publishes null and the default returns.
+        CustomFontState.file = appearance.customFont?.let(customFonts::file)
     }
 
     private val blockOffset: Flow<Int> = launcherSettings.homeBlockOffsetDp.catch { cause ->
@@ -150,6 +159,24 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setFontSize(size: FontSize) {
         dataStore.edit { it[StoredKeys.FontSize] = size.key }
+    }
+
+    override suspend fun setCustomFont(font: CustomFont?) {
+        val previous = values.first().customFont()
+        dataStore.edit { preferences ->
+            if (font == null) {
+                preferences.remove(StoredKeys.CustomFontFile)
+                preferences.remove(StoredKeys.CustomFontName)
+            } else {
+                preferences[StoredKeys.CustomFontFile] = font.fileName
+                font.displayName?.takeIf { it.isNotBlank() }?.let {
+                    preferences[StoredKeys.CustomFontName] = it
+                } ?: preferences.remove(StoredKeys.CustomFontName)
+            }
+        }
+        if (previous != null && previous.fileName != font?.fileName) {
+            customFonts.delete(previous)
+        }
     }
 
     override suspend fun setThemedIcons(on: Boolean) {

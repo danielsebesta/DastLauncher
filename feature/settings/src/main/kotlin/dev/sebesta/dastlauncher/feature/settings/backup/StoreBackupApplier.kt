@@ -141,6 +141,7 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP]?.let { settings.setHomeBlockOffset(it) }
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
         settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
+        applyFontChoice(backupSettings)
         settings.setFontSize(BackupSettingsMapping.fontSizeOf(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))
         settings.setMaterialSymbolsDefault(backupSettings.materialSymbolsDefault())
@@ -162,6 +163,16 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.numbers[SettingKey.USAGE_BREAKER_PAUSE_SECONDS]
             ?.let { usageBreakerPause.setPauseLength(it.seconds) }
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
+    }
+
+    /**
+     * The font file itself never travels in a backup (parity C8): a file that says "custom" keeps the reference
+     * this install already stores, and only while its file is still there — a restore without the font reads as
+     * the bundled or system default. Every other font choice drops the reference and its file.
+     */
+    private suspend fun applyFontChoice(backupSettings: BackupSettings) {
+        val keep = BackupSettingsMapping.fontIsCustom(backupSettings)
+        settings.setCustomFont(if (keep) settings.appearance.first().customFont else null)
     }
 
     /** The home-page choices: thumb side, the rail tick, favourite labels, status bar and rotation. */

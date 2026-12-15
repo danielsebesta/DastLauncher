@@ -8,6 +8,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import dev.sebesta.dastlauncher.core.designsystem.R
+import java.io.File
 
 /**
  * The Material 3 type scale in Allo, the bundled variable font (see the Allo entry in the root `NOTICE` and
@@ -28,10 +29,16 @@ import dev.sebesta.dastlauncher.core.designsystem.R
  *
  * @param useSystemFont true keeps the platform font and its default weights instead of Allo.
  * @param fontSize the launcher's own text size; every style's size is multiplied by its scale (parity C7).
+ * @param customFontFile the picked font file (parity C8); while set it wins over both bundled choices and keeps
+ *   the role weights the Allo scale assigns.
  */
-internal fun dastTypography(useSystemFont: Boolean, fontSize: FontSize = FontSize.Default): Typography {
+internal fun dastTypography(
+    useSystemFont: Boolean,
+    fontSize: FontSize = FontSize.Default,
+    customFontFile: File? = null,
+): Typography {
     val base = Typography().scaled(fontSize.scale)
-    if (useSystemFont) {
+    if (useSystemFont && customFontFile == null) {
         return base
     }
     val allo = Typography(
@@ -66,7 +73,11 @@ internal fun dastTypography(useSystemFont: Boolean, fontSize: FontSize = FontSiz
         bodyMediumEmphasized = base.bodyMediumEmphasized.allo(AlloBodyFamily, FontWeight.Normal),
         bodySmallEmphasized = base.bodySmallEmphasized.allo(AlloBodyFamily, FontWeight.Normal),
     )
-    return allo
+    return if (customFontFile == null) {
+        allo
+    } else {
+        allo.withFontFamily(FontFamily(Font(customFontFile)))
+    }
 }
 
 private val AlloDisplayFamily = alloFamily(weight = 600f, opticalSize = 32f, roundness = 90f)
@@ -92,3 +103,40 @@ private fun TextStyle.allo(fontFamily: FontFamily, weight: FontWeight, tabular: 
     fontWeight = weight,
     fontFeatureSettings = if (tabular) "tnum" else fontFeatureSettings,
 )
+
+/** Every style in [fontFamily]; sizes, weights, letter spacing and the rest of each style are untouched. */
+private fun Typography.withFontFamily(fontFamily: FontFamily): Typography {
+    fun TextStyle.inFamily() = copy(fontFamily = fontFamily)
+    return copy(
+        displayLarge = displayLarge.inFamily(),
+        displayMedium = displayMedium.inFamily(),
+        displaySmall = displaySmall.inFamily(),
+        displayLargeEmphasized = displayLargeEmphasized.inFamily(),
+        displayMediumEmphasized = displayMediumEmphasized.inFamily(),
+        displaySmallEmphasized = displaySmallEmphasized.inFamily(),
+        headlineLarge = headlineLarge.inFamily(),
+        headlineMedium = headlineMedium.inFamily(),
+        headlineSmall = headlineSmall.inFamily(),
+        headlineLargeEmphasized = headlineLargeEmphasized.inFamily(),
+        headlineMediumEmphasized = headlineMediumEmphasized.inFamily(),
+        headlineSmallEmphasized = headlineSmallEmphasized.inFamily(),
+        titleLarge = titleLarge.inFamily(),
+        titleMedium = titleMedium.inFamily(),
+        titleSmall = titleSmall.inFamily(),
+        titleLargeEmphasized = titleLargeEmphasized.inFamily(),
+        titleMediumEmphasized = titleMediumEmphasized.inFamily(),
+        titleSmallEmphasized = titleSmallEmphasized.inFamily(),
+        bodyLarge = bodyLarge.inFamily(),
+        bodyMedium = bodyMedium.inFamily(),
+        bodySmall = bodySmall.inFamily(),
+        bodyLargeEmphasized = bodyLargeEmphasized.inFamily(),
+        bodyMediumEmphasized = bodyMediumEmphasized.inFamily(),
+        bodySmallEmphasized = bodySmallEmphasized.inFamily(),
+        labelLarge = labelLarge.inFamily(),
+        labelMedium = labelMedium.inFamily(),
+        labelSmall = labelSmall.inFamily(),
+        labelLargeEmphasized = labelLargeEmphasized.inFamily(),
+        labelMediumEmphasized = labelMediumEmphasized.inFamily(),
+        labelSmallEmphasized = labelSmallEmphasized.inFamily(),
+    )
+}

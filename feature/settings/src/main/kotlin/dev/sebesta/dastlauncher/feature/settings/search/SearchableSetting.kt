@@ -71,10 +71,15 @@ enum class SearchableSetting(
         ),
         R.string.settings_search_synonyms_themes,
     ),
-    SystemFont(
+    Font(
         SettingsPage.Appearance,
-        R.string.settings_system_font_title,
-        listOf(R.string.settings_system_font_summary),
+        R.string.settings_font_title,
+        listOf(
+            R.string.settings_font_bundled,
+            R.string.settings_system_font_title,
+            R.string.settings_font_add_file,
+            R.string.settings_font_remove_file,
+        ),
         R.string.settings_search_synonyms_font,
     ),
     FontSize(

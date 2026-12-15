@@ -26,6 +26,9 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
  * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
  * @param useSystemFont true uses the platform font instead of the bundled Allo variable font.
  * @param fontSize the launcher's own text size, multiplied into the type scale (parity C7).
+ *
+ * A font file the user picked in settings wins over both [useSystemFont] and the bundled font; the settings
+ * store publishes it through [CustomFontState].
  */
 @Composable
 fun DastLauncherTheme(
@@ -46,7 +49,10 @@ fun DastLauncherTheme(
         pitchBlack = pitchBlack,
         wallpaperSeed = wallpaper.colors.firstOrNull(),
     )
-    val typography = remember(useSystemFont, fontSize) { dastTypography(useSystemFont, fontSize) }
+    val customFontFile = CustomFontState.file
+    val typography = remember(useSystemFont, fontSize, customFontFile) {
+        dastTypography(useSystemFont, fontSize, customFontFile)
+    }
     val onWallpaperColors = remember(wallpaper, wallpaperDim) { resolveOnWallpaperColors(wallpaper, wallpaperDim) }
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,

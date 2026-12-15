@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
@@ -46,6 +47,7 @@ class IconPackPresetSettingsViewModelTest {
         iconPackSettings = iconPackSettings,
         strings = FakeSettingsStrings(),
         glancePreferences = FakeGlancePreferences(),
+        customFonts = FakeCustomFontStore(),
     )
 
     @Test

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import android.net.Uri
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
@@ -44,10 +45,26 @@ sealed interface SettingsEvent {
 
     data class IconShapeSelected(val shape: AppIconShape) : SettingsEvent
 
+    /** The bundled Allo or the system font, the two choices that are not a picked file (parity C8). */
     data class SystemFontChanged(val on: Boolean) : SettingsEvent
 
     /** The launcher's own text size, a step of the type scale (parity C7). */
     data class FontSizeSelected(val size: FontSize) : SettingsEvent
+
+    /** The Font dialog's "Add a font file" action; the host opens the document picker for it. */
+    data object FontFilePickRequested : SettingsEvent
+
+    /** The document picker returned a font candidate; the host forwards its uri here. */
+    data class FontFileChosen(val uri: Uri) : SettingsEvent
+
+    /** The Font dialog's "Remove font file" action: the choice falls back to the bundled or system font. */
+    data object CustomFontRemoved : SettingsEvent
+
+    /** The font error dialog's dismiss; also reported when the picker itself could not be opened. */
+    data object FontImportErrorDismissed : SettingsEvent
+
+    /** The host could not open the document picker at all. */
+    data object FontPickerUnavailable : SettingsEvent
 
     /** A ready-made theme from the Themes carousel; writes the whole appearance at once (parity C13). */
     data class ThemePresetSelected(val preset: ThemePreset) : SettingsEvent

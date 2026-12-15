@@ -25,6 +25,8 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  *   system font scale. Stored here under the backup name, like the themed-icons switch.
  * @param themedIcons true draws an app's monochrome layer as a tinted glyph where the app offers one (customisation
  *   spec rule 20, off by default); apps without one keep their colour icon. Stored here under the backup name.
+ * @param customFont the font file the user picked (parity C8); while set it wins over [useSystemFont]. It is
+ *   emitted only while the stored file still exists, so a missing file reads as the bundled or system choice.
  */
 data class AppearanceSettings(
     val theme: ThemeMode = ThemeMode.System,
@@ -36,6 +38,7 @@ data class AppearanceSettings(
     val themedIcons: Boolean = false,
     val materialSymbolsDefault: Boolean = false,
     val unknownAppIconFallback: UnknownAppIconFallback = UnknownAppIconFallback.Default,
+    val customFont: CustomFont? = null,
 ) {
     /** Whether the lowest dark surfaces are black: the [ThemeMode.PureBlack] theme. */
     val pitchBlack: Boolean get() = theme == ThemeMode.PureBlack

@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.em
@@ -27,7 +29,7 @@ fun glanceClockTextStyle(): TextStyle = MaterialTheme.typography.displayMediumEm
 @Composable
 @ReadOnlyComposable
 fun glanceBoldClockTextStyle(): TextStyle = MaterialTheme.typography.displayLargeEmphasized.copy(
-    fontFamily = glanceBoldClockFamily,
+    fontFamily = CustomFontState.file?.let { FontFamily(Font(it)) } ?: glanceBoldClockFamily,
     fontWeight = FontWeight.Black,
     fontFeatureSettings = "tnum",
     lineHeight = BoldClockLineHeight,

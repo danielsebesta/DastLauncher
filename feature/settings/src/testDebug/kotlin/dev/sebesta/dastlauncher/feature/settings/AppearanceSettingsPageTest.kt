@@ -1,9 +1,12 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -13,6 +16,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -87,12 +91,43 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theSystemFontRowTogglesAtOnce() {
+    fun theFontRowOffersTheThreeChoices() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNodeWithText("System font").performScrollTo()
+        composeRule.onNodeWithText("Font").performScrollTo()
+        composeRule.onNodeWithText("Font").performClick()
+
+        composeRule.onAllNodesWithText("Allo").onFirst().assertIsDisplayed()
         composeRule.onNodeWithText("System font").performClick()
 
         assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
+    }
+
+    @Test
+    fun theFontRowAddFileRequestsThePicker() {
+        show(SettingsPreviewData.appearance)
+        composeRule.onNodeWithText("Font").performScrollTo()
+        composeRule.onNodeWithText("Font").performClick()
+
+        composeRule.onNodeWithText("Add a font file").performClick()
+
+        assertEquals(SettingsEvent.FontFilePickRequested, events.single())
+    }
+
+    @Test
+    fun theFontRowWithACustomFontOffersRemovingIt() {
+        show(
+            SettingsPreviewData.appearance.copy(
+                appearance = AppearanceSettings(customFont = CustomFont("font-1", "Inter")),
+            ),
+        )
+        composeRule.onNodeWithText("Font").performScrollTo()
+        composeRule.onNodeWithText("Inter").assertIsDisplayed()
+        composeRule.onNodeWithText("Font").performClick()
+
+        composeRule.onAllNodesWithText("Inter").assertCountEquals(2)
+        composeRule.onNodeWithText("Remove font file").performClick()
+
+        assertEquals(SettingsEvent.CustomFontRemoved, events.single())
     }
 
     @Test
@@ -116,7 +151,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Font size").performScrollTo()
 
         composeRule.onNodeWithText("Small").assertIsDisplayed()
-        composeRule.onNodeWithText("The quick brown fox jumps over the lazy dog").assertIsDisplayed()
+        composeRule.onAllNodesWithText("The quick brown fox jumps over the lazy dog").onFirst().assertIsDisplayed()
     }
 
     @Test

@@ -168,18 +168,40 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                     onEvent = forwardEvent,
                 )
             }
-            if (state.homeMenuOpen) {
-                CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
-                    // Widgets page preference is not yet on HomePreferences; show the row so the picker
-                    // stays reachable (gestures r17). Gate on the page switch once home can read it.
-                    HomeMenuSheet(
-                        showWidgetsRow = true,
-                        onEvent = forwardEvent,
-                        onDismiss = { forwardEvent(HomeEvent.HomeMenuDismissed) },
-                        showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
-                    )
-                }
-            }
+            HomeOverlaySheets(
+                state = state,
+                contentDirection = contentDirection,
+                onEvent = forwardEvent,
+            )
+        }
+    }
+}
+
+/** The sheets over home: the empty-space long-press menu and the corner quick actions (parity X5). */
+@Composable
+private fun HomeOverlaySheets(
+    state: HomeUiState.Ready,
+    contentDirection: LayoutDirection,
+    onEvent: (HomeEvent) -> Unit,
+) {
+    if (state.homeMenuOpen) {
+        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            // Widgets page preference is not yet on HomePreferences; show the row so the picker
+            // stays reachable (gestures r17). Gate on the page switch once home can read it.
+            HomeMenuSheet(
+                showWidgetsRow = true,
+                onEvent = onEvent,
+                onDismiss = { onEvent(HomeEvent.HomeMenuDismissed) },
+                showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
+            )
+        }
+    }
+    if (state.cornerActionsOpen) {
+        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            CornerActionsSheet(
+                onEvent = onEvent,
+                onDismiss = { onEvent(HomeEvent.CornerActionsDismissed) },
+            )
         }
     }
 }

@@ -64,12 +64,18 @@ sealed interface HomeEvent {
     /** The home menu sheet was dismissed. */
     data object HomeMenuDismissed : HomeEvent
 
-    /** "Add widget" / "Widgets" in the home menu or the TalkBack action: the host opens the widget picker. */
+    /** The corner quick-action button was tapped: home shows its sheet of actions (parity X5). */
+    data object CornerActionsRequested : HomeEvent
+
+    /** The corner quick-action sheet was dismissed. */
+    data object CornerActionsDismissed : HomeEvent
+
+    /** "Add widget" / "Widgets" in a home sheet or the TalkBack action: the host opens the widget picker. */
     data object AddWidgetRequested : HomeEvent
 
     /**
-     * "App list" in the home menu: open the A–Z list the same way the TalkBack action does. HomeContent
-     * jumps the column; the view model only tracks overlay settle.
+     * "App list" in the home menu or the corner sheet: open the A–Z list the same way the TalkBack action
+     * does. HomeContent jumps the column; the view model only tracks overlay settle.
      */
     data object OpenAppListRequested : HomeEvent
 

@@ -74,6 +74,19 @@ class StoredHomePreferencesSourceTest {
     }
 
     @Test
+    fun theCornerActionSwitchReachesThePreferences() = runTest {
+        val source = StoredHomePreferencesSource(
+            FixedHomeSettingsStore(StoredHomeSettings()),
+            FixedSettings(
+                appearance = AppearanceSettings(),
+                home = HomeSettings(cornerActionEnabled = true),
+            ),
+        )
+
+        assertEquals(true, source.preferences.first().cornerActionEnabled)
+    }
+
+    @Test
     fun aHiddenRailTakesNoWidthFromTheColumn() {
         assertEquals(0, HomePreferences(showRail = false).railWidthDp)
         assertEquals(HomePreferences.DEFAULT_STRIP_WIDTH_DP, HomePreferences().railWidthDp)

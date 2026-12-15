@@ -18,6 +18,7 @@
   <string name="home_notification_shade_unavailable">Android doesn’t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
   <string name="home_quick_settings_unavailable">Android doesn’t let DastLauncher open quick settings on this phone. Swipe down from the top edge instead.</string>
   <string name="home_action_add_widget">Add widget</string>
+  <string name="home_corner_actions">Quick actions</string>
   <string name="home_block_reset">Reset position</string>
   <string name="home_block_handle">Move clock and favourites</string>
   <string name="home_block_done">Done moving</string>

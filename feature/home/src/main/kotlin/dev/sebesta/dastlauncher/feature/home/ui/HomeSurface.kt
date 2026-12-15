@@ -36,7 +36,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -134,7 +133,7 @@ internal fun HomeSurface(
         // the accessibility tree where two overlap.
         HeaderZone(scene, header, onHeaderHeight)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            ActionButtonPane(scene, onEvent)
+            BottomCornerPanes(scene, onEvent)
             if (!scene.state.sheetOpen && scene.state.preferences.showRail) RailPane(scene)
         }
     }
@@ -364,32 +363,6 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 .onGloballyPositioned { coordinates.value = it },
         ) { header() }
     }
-}
-
-/**
- * The action button in the bottom corner on the thumb side: above the navigation bar by 16 dp and 20 dp in from the
- * side edge (design brief section 3).
- */
-@Composable
-private fun BoxScope.ActionButtonPane(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
-    val preferences = scene.state.preferences
-    val gestures = scene.gestures
-    HomeActionButton(
-        tap = preferences.actionButtonTap,
-        swipeUp = preferences.actionButtonSwipeUp,
-        onAction = { action -> onEvent(action.toEvent()) },
-        onChooseActions = { onEvent(HomeEvent.ActionButtonSettingsRequested) },
-        modifier = Modifier
-            .align(if (preferences.thumbSide == ThumbSide.Right) Alignment.BottomEnd else Alignment.BottomStart)
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
-            .padding(horizontal = HomeTokens.ActionButtonSideMargin, vertical = HomeTokens.ActionButtonBottomMargin)
-            .onGloballyPositioned { gestures.actionButtonBounds = it.boundsInWindow() },
-    )
-}
-
-private fun ActionButtonAction.toEvent(): HomeEvent = when (this) {
-    ActionButtonAction.Search -> HomeEvent.OpenSearchRequested
-    ActionButtonAction.Camera -> HomeEvent.CameraRequested
 }
 
 /** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */

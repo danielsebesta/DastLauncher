@@ -19,7 +19,7 @@ import kotlin.math.max
  * @property topLine where the column's content starts, in window coordinates: right under the measured header (spec
  *   rule 3, design brief section 1).
  * @property bottomInset the navigation bar or gesture area at the bottom.
- * @property bottomClearance [bottomInset] plus the action button's zone: no list content ends below it.
+ * @property bottomClearance [bottomInset] plus the bottom buttons' zones: no list content ends below it.
  * @property blockOffset how far the header and [topLine] were moved down from their default place.
  * @property blockRange how far [blockOffset] may go in this window.
  */
@@ -57,6 +57,7 @@ internal fun rememberHomeMetrics(
     ).toFloat()
     val stripWidth = with(density) { preferences.railWidthDp.dp.toPx() }
     val thumbSide = preferences.thumbSide
+    val cornerActionEnabled = preferences.cornerActionEnabled
     val requestedOffset = with(density) { blockOffsetDp.dp.toPx() }
     return remember(
         width,
@@ -66,6 +67,7 @@ internal fun rememberHomeMetrics(
         entryCount,
         stripWidth,
         thumbSide,
+        cornerActionEnabled,
         headerHeight,
         requestedOffset,
         density,
@@ -79,7 +81,7 @@ internal fun rememberHomeMetrics(
                 headerGap = HomeTokens.HeaderGap.toPx(),
             )
         }
-        val bottomClearance = bottomInset + with(density) { HomeTokens.ActionButtonZone.toPx() }
+        val bottomClearance = bottomInset + density.bottomButtonsZone(cornerActionEnabled)
         val blockRange = density.blockRange(height, topInset, topLine, bottomClearance)
         val blockOffset = blockRange.clamp(requestedOffset)
         // The header, the column's top line and the rail that starts on it move as one (spec rule 3).
@@ -105,6 +107,12 @@ internal fun rememberHomeMetrics(
             blockRange = blockRange,
         )
     }
+}
+
+/** The zones the bottom corner buttons keep free: the action button's, plus the corner button's while it shows. */
+private fun Density.bottomButtonsZone(cornerActionEnabled: Boolean): Float {
+    val corner = if (cornerActionEnabled) HomeTokens.CornerActionZone.toPx() else 0f
+    return HomeTokens.ActionButtonZone.toPx() + corner
 }
 
 private fun Density.blockRange(windowHeight: Float, topInset: Float, topLine: Float, bottomClearance: Float) =

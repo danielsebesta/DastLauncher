@@ -54,6 +54,8 @@ sealed interface HomeUiState {
         val optionsFor: AppOptions? = null,
         /** Empty-space long-press home menu (gestures r17–20); distinct from the glance header menu. */
         val homeMenuOpen: Boolean = false,
+        /** The corner quick-action sheet (parity X5); off unless the setting and the button asked for it. */
+        val cornerActionsOpen: Boolean = false,
         /** The clock and favourites are being moved: a handle shows and the rest of home takes no touches. */
         val movingBlock: Boolean = false,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
@@ -85,7 +87,7 @@ sealed interface HomeUiState {
 
         /** True while a sheet or popup is open over the column; the rail then stays away and touches stay on it. */
         val sheetOpen: Boolean
-            get() = optionsFor != null || folderSheet != null || rowPopup != null || homeMenuOpen
+            get() = optionsFor != null || folderSheet != null || rowPopup != null || homeMenuOpen || cornerActionsOpen
     }
 }
 

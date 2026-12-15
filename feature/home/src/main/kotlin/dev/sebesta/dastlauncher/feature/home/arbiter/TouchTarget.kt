@@ -7,6 +7,9 @@ internal sealed interface TouchTarget {
     /** The action button; it runs its own tap, long-press and swipe up (design brief section 3). */
     data object ActionButton : TouchTarget
 
+    /** The optional corner quick-action button (parity X5); it opens its sheet itself. */
+    data object CornerActionButton : TouchTarget
+
     /**
      * A row of the column. [favourite] says it sits in the favourites block, where a long-press can be
      * held into a drag that reorders the block instead of opening the sheet at once (rule 43a).

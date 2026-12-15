@@ -34,6 +34,7 @@ internal fun testHomeViewModel(
     launcher: RecordingAppLauncher = RecordingAppLauncher(),
     appIndex: FakeAppIndexRepository = FakeAppIndexRepository(),
     privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
+    homePreferences: HomePreferences = HomePreferences(),
 ): HomeViewModel {
     val library = FakeHomeLibrarySource()
     return HomeViewModel(
@@ -41,7 +42,7 @@ internal fun testHomeViewModel(
         library = library,
         homeFolders = FakeHomeFolderSource(library),
         preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(HomePreferences())
+            override val preferences: Flow<HomePreferences> = flowOf(homePreferences)
         },
         homeRoleRepository = object : HomeRoleRepository {
             override val isHomeApp: StateFlow<Boolean> = MutableStateFlow(true)

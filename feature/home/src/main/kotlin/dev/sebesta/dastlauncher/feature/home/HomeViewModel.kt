@@ -562,6 +562,10 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.EditFavouritesRequested,
             -> onHomeMenuEvent(event)
 
+            HomeEvent.CornerActionsRequested,
+            HomeEvent.CornerActionsDismissed,
+            -> onCornerActionsEvent(event)
+
             is HomeEvent.AppInfoRequested -> {
                 sheet.close()
                 launches.openAppInfo(event.app)
@@ -616,6 +620,25 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.OpenAppListRequested,
             HomeEvent.EditFavouritesRequested,
             -> local.update { it.copy(homeMenuOpen = false) }
+
+            else -> Unit
+        }
+    }
+
+    private fun onCornerActionsEvent(event: HomeEvent) {
+        when (event) {
+            HomeEvent.CornerActionsRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update {
+                    it.copy(cornerActionsOpen = true, homeMenuOpen = false, folderSheet = null)
+                }
+            }
+
+            HomeEvent.CornerActionsDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(cornerActionsOpen = false) }
+            }
 
             else -> Unit
         }
@@ -746,16 +769,9 @@ class HomeViewModel @Inject internal constructor(
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
             recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
             dastLauncherSection = dastLauncherSection(recentApps),
-            optionsFor = local.sheet.entry?.let { id ->
-                index.entryOf(id)?.let { entry ->
-                    AppOptions(
-                        entry,
-                        entry.toOpenSheet(favourites, isHomeApp, local, rows, notice),
-                        local.sheet.notice,
-                    )
-                }
-            },
+            optionsFor = openOptions(index, favourites, isHomeApp, local, rows, notice),
             homeMenuOpen = local.homeMenuOpen,
+            cornerActionsOpen = local.cornerActionsOpen && preferences.cornerActionEnabled,
             movingBlock = local.movingBlock,
             folderSheet = local.folderSheet?.let { id ->
                 rows.library.folders.firstOrNull { it.id == id }
@@ -772,6 +788,19 @@ class HomeViewModel @Inject internal constructor(
             searchRequests = local.searchRequests,
             lockRequests = local.lockRequests,
         )
+    }
+
+    private fun openOptions(
+        index: AppIndex,
+        favourites: List<AppEntry>,
+        isHomeApp: Boolean,
+        local: LocalState,
+        rows: ContentRows,
+        notice: NoticeState,
+    ): AppOptions? = local.sheet.entry?.let { id ->
+        index.entryOf(id)?.let { entry ->
+            AppOptions(entry, entry.toOpenSheet(favourites, isHomeApp, local, rows, notice), local.sheet.notice)
+        }
     }
 
     private fun setWorkPaused(paused: Boolean) {
@@ -886,6 +915,7 @@ class HomeViewModel @Inject internal constructor(
                     it.copy(
                         sheet = SheetState(),
                         homeMenuOpen = false,
+                        cornerActionsOpen = false,
                         folderSheet = null,
                         pausedPrompt = null,
                         movingBlock = false,
@@ -914,6 +944,8 @@ class HomeViewModel @Inject internal constructor(
         val sheet: SheetState = SheetState(),
         /** Empty-space long-press home menu (gestures r17–20). */
         val homeMenuOpen: Boolean = false,
+        /** The corner quick-action sheet (parity X5). */
+        val cornerActionsOpen: Boolean = false,
         /** The clock and favourites are being moved. */
         val movingBlock: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
@@ -943,6 +975,7 @@ class HomeViewModel @Inject internal constructor(
         val coversHome: Boolean
             get() = sheet.entry != null ||
                 homeMenuOpen ||
+                cornerActionsOpen ||
                 movingBlock ||
                 folderSheet != null ||
                 rowPopup != null ||

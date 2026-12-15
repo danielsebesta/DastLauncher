@@ -97,6 +97,16 @@ internal object HomeTokens {
     /** What the action button keeps free above the navigation bar: 56 + 16 + 16 dp. Lists end above it. */
     val ActionButtonZone = 88.dp
 
+    /** The optional corner quick-action button (parity X5): a 48 dp target above the action button's zone. */
+    val CornerActionSize = 48.dp
+    val CornerActionBottomMargin = ActionButtonZone
+    val CornerActionGap = 16.dp
+    val CornerActionCorner = 16.dp
+    val CornerActionPressedCorner = 10.dp
+
+    /** The extra bottom clearance the corner button needs on top of the action button's zone. */
+    val CornerActionZone = CornerActionSize + CornerActionGap
+
     /** The solid Material You scrim under the open list (design brief section 5, 92 to 100 %). */
     const val LIST_SCRIM_ALPHA = 0.96f
 

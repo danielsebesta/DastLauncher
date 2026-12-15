@@ -34,6 +34,7 @@ internal class StoredHomePreferencesSource @Inject constructor(
             sortWithinSectionByUsage = home.sortWithinSectionByUsage,
             blockOffsetDp = home.blockOffsetDp,
             statusBarVisible = !home.hideStatusBar,
+            cornerActionEnabled = home.cornerActionEnabled,
         )
     }
 }

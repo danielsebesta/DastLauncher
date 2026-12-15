@@ -73,9 +73,10 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  *   codec has already resolved them, and they are ignored here.
  * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
  *   selected.
- * - Widget host fields: the widget placement store has no host app key, so it is not restored. A restored
- *   placement keeps its provider, profile, surface, height, label, stack membership, the full-width,
- *   fill-screen and replace-clock flags and order, and starts as a placeholder (rule 60) with no device widget id.
+ * - Widget host fields: only an app-sheet placement can sit inside a popup, so a host app key on any other
+ *   surface reads as none. A restored placement keeps its provider, profile, surface, height, label, stack
+ *   membership, the full-width, fill-screen and replace-clock flags, the popup owner and order, and starts as a
+ *   placeholder (rule 60) with no device widget id.
  * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
  *   created.
  *
@@ -272,7 +273,7 @@ internal class StoreBackupApplier @Inject constructor(
             widgetPlacements.delete(placement.uuid)
         }
         val profiles = appIndex.index.value.profiles
-        widgets.groupBy { it.layout.surface }.values.forEach { onSurface ->
+        widgets.groupBy { it.layout.surface to it.restoredHostAppKey() }.values.forEach { onSurface ->
             restoreSurfaceWidgets(onSurface, profiles)
         }
     }
@@ -481,6 +482,10 @@ private fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (t
     BackupProfileKind.WORK -> WidgetProfileKind.Work
 }
 
+/** The popup owner a restored placement keeps; only an app-sheet widget can sit inside a popup. */
+private fun BackupWidgetPlacement.restoredHostAppKey(): String? =
+    layout.hostAppKey?.takeIf { layout.surface == BackupWidgetSurface.APP_SHEET && it.isNotBlank() }
+
 private fun BackupWidgetPlacement.restoredStackId(): String? {
     if (layout.surface == BackupWidgetSurface.APP_SHEET || layout.fillsScreen || layout.replacesClock) return null
     return layout.stackId?.takeIf { it.isNotBlank() }
@@ -507,6 +512,7 @@ private fun BackupWidgetPlacement.toPlaceholder(
     replacesClock = layout.replacesClock,
     stackId = stackId,
     stackOrder = stackOrder,
+    hostAppKey = restoredHostAppKey(),
 )
 
 private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {

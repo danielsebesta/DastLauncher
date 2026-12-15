@@ -13,8 +13,8 @@ import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 /**
  * The translation between a live widget placement and the placement a backup carries. What a backup writes is the
  * provider, the profile kind and the layout; the device widget id travels only inside the stored record (the
- * exporter drops it) and a profile serial never leaves the phone. The live placement holds no host app key, so
- * that field reads as none here.
+ * exporter drops it) and a profile serial never leaves the phone. A popup placement's host app key travels with
+ * the layout so the owner survives a restore (parity W7 and W8).
  */
 internal fun WidgetPlacement.toStoredWidget(): StoredWidget = StoredWidget(
     providerPackage = provider.packageName,
@@ -35,7 +35,7 @@ private const val UNKNOWN_PROFILE_SERIAL: Long = 0L
 
 private fun WidgetPlacement.toBackupLayout(): WidgetLayout = WidgetLayout(
     surface = surface.toBackupSurface(),
-    hostAppKey = null,
+    hostAppKey = hostAppKey,
     stackId = stackId,
     stackOrder = stackOrder,
     heightDp = heightDp,

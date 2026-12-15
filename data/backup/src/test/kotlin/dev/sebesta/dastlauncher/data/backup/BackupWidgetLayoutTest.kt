@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.backup
 import dev.sebesta.dastlauncher.data.backup.internal.standardWebSearch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -151,6 +152,35 @@ class BackupWidgetLayoutTest {
         assertEquals(false, ready.document.settings.flags.getValue(SettingKey.MATERIAL_SYMBOLS_DEFAULT))
     }
 
+    @Test
+    fun popupOwnerRoundTripsAndAnOlderFileReadsAsHomeless() {
+        val json = exportJson(
+            BackupSettings(),
+            listOf(
+                StoredWidget(
+                    providerPackage = "com.example.popup",
+                    providerClass = ".PopupWidget",
+                    profile = StoredProfile.PERSONAL,
+                    profileSerial = 0L,
+                    appWidgetId = null,
+                    layout = WidgetLayout(
+                        surface = WidgetSurface.APP_SHEET,
+                        hostAppKey = "app:com.example.mail:0",
+                        heightDp = 64,
+                        savedLabel = "popup",
+                    ),
+                ),
+            ),
+        )
+        val ready = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
+        val written = ready.document.layout.widgets.single()
+        assertEquals("app:com.example.mail:0", written.layout.hostAppKey)
+        assertEquals(WidgetSurface.APP_SHEET, written.layout.surface)
+
+        val older = parseText(backupWithWidgets(widgetJson("plain"))) as BackupReady
+        assertNull(older.document.layout.widgets.single().layout.hostAppKey)
+    }
+
     private fun storedWidget(
         label: String,
         surface: WidgetSurface,
@@ -158,6 +188,7 @@ class BackupWidgetLayoutTest {
         fullWidth: Boolean,
         fillsScreen: Boolean = false,
         replacesClock: Boolean = false,
+        hostAppKey: String? = null,
     ) = StoredWidget(
         providerPackage = "com.example.$label",
         providerClass = ".Widget",
@@ -166,6 +197,7 @@ class BackupWidgetLayoutTest {
         appWidgetId = null,
         layout = WidgetLayout(
             surface = surface,
+            hostAppKey = hostAppKey,
             heightDp = 64,
             savedLabel = label,
             fullWidth = fullWidth,

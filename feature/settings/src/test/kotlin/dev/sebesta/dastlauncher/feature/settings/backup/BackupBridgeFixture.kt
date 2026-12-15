@@ -167,12 +167,14 @@ internal fun backupWidget(
     replacesClock: Boolean = false,
     stackId: String? = null,
     stackOrder: Int = 0,
+    hostAppKey: String? = null,
 ) = BackupWidgetPlacement(
     providerPackage = "com.example.$label",
     providerClass = ".Widget",
     profileKind = BackupProfileKind.PERSONAL,
     layout = WidgetLayout(
         surface,
+        hostAppKey = hostAppKey,
         stackId = stackId,
         stackOrder = stackOrder,
         heightDp = 64,

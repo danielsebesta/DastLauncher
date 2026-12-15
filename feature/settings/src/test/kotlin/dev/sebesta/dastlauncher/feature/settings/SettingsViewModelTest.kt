@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
@@ -47,7 +48,7 @@ class SettingsViewModelTest {
     private val iconPackSettings = FakeGlobalIconPackSettings()
     private val glancePreferences = FakeGlancePreferences()
 
-    private fun viewModel(sdk: Int = 0) = SettingsViewModel(
+    private fun viewModel(sdk: Int = 0, savedState: SavedStateHandle = SavedStateHandle()) = SettingsViewModel(
         settings = settings,
         webEngines = webEngines,
         homeRole = homeRole,
@@ -62,6 +63,7 @@ class SettingsViewModelTest {
         glancePreferences = glancePreferences,
         customFonts = FakeCustomFontStore(),
         deviceSdk = DeviceSdk { sdk },
+        savedState = savedState,
     )
 
     @Test
@@ -100,6 +102,20 @@ class SettingsViewModelTest {
     @Test
     fun beforeTheFirstReadTheRowsAreStillLoading() {
         assertEquals(true, viewModel().uiState.value.isLoading)
+    }
+
+    @Test
+    fun theOpenPageAndQueryAreRestoredFromTheSavedState() = runTest {
+        val savedState = SavedStateHandle(
+            mapOf("settings.page" to "Gestures", "settings.query" to "wall"),
+        )
+        val viewModel = viewModel(savedState = savedState)
+
+        viewModel.uiState.test {
+            val state = awaitItem()
+            assertEquals(SettingsPage.Gestures, state.page)
+            assertEquals("wall", state.searchQuery)
+        }
     }
 
     @Test

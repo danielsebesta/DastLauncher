@@ -82,6 +82,7 @@
   <string name="apppopup_music_app_summary">Navrhovat ji po připojení sluchátek</string>
   <string name="apppopup_pause_before_opening">Pauza před otevřením</string>
   <string name="apppopup_pause_before_opening_summary">Před otevřením této aplikace krátce počkat</string>
+  <string name="apppopup_dont_suggest">Tuto aplikaci nenavrhovat</string>
   <string name="apppopup_popup_content">Obsah vyskakovacího okna</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget přidaný pro tuto aplikaci</string>

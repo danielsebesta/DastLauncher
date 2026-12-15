@@ -35,6 +35,7 @@ class AppSheetMappingTest {
             AppPopupEvent.SetMusicApp(marked = true) to HomeEvent.SetMusicApp(app, marked = true),
             AppPopupEvent.SetPauseBeforeOpening(enabled = false) to
                 HomeEvent.SetPauseBeforeOpening(app, enabled = false),
+            AppPopupEvent.DismissSuggestion to HomeEvent.SuggestionDismissed(app),
             AppPopupEvent.Favourite("maps", add = true) to HomeEvent.AddFavourite(app),
             AppPopupEvent.Favourite("maps", add = false) to HomeEvent.RemoveFavourite(app),
             AppPopupEvent.Rename("Karty") to HomeEvent.Rename(app, "Karty"),

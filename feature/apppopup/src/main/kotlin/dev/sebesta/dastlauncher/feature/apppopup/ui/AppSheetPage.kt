@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material.icons.outlined.NotInterested
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -101,6 +102,28 @@ internal fun AppSheetPage(
         if (content.showsAppSwitches(ownPackageName)) {
             AppSheetAppSwitches(content = content, onEvent = onEvent, onOverlay = onOverlay)
         }
+        if (content.isSuggestion) DontSuggestRow(onEvent = onEvent)
+    }
+}
+
+/**
+ * A suggested app leaves the Suggested apps rows for good from here, the non-gesture way to the row's swipe and
+ * its TalkBack action (parity H5).
+ */
+@Composable
+private fun DontSuggestRow(onEvent: (AppPopupEvent) -> Unit) {
+    PopupRow(
+        label = stringResource(R.string.apppopup_dont_suggest),
+        click = RowClick(onClick = { onEvent(AppPopupEvent.DismissSuggestion) }),
+        leading = { Icon(Icons.Outlined.NotInterested, contentDescription = null) },
+    )
+}
+
+@Preview
+@Composable
+private fun DontSuggestRowPreview() {
+    DastLauncherTheme {
+        DontSuggestRow(onEvent = {})
     }
 }
 

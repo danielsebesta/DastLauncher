@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -14,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -29,7 +31,7 @@ import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContainer
 
 /**
  * One app on the wallpaper: icon, name and, optionally, its newest notification and a notification count.
@@ -81,16 +83,26 @@ fun AppRow(
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
 ) {
     val states = listOfNotNull(profileLabel) + statusTags
+    val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = minHeight)
             .combinedClickable(
+                interactionSource = interactionSource,
+                indication = null,
                 onClick = onClick,
                 onClickLabel = onClickLabel,
                 onLongClick = onLongClick,
                 onLongClickLabel = onLongClickLabel,
                 role = Role.Button,
+            )
+            .then(
+                if (backdrop == Backdrop.Wallpaper) {
+                    Modifier.wallpaperRowContainer(interactionSource)
+                } else {
+                    Modifier
+                },
             )
             .semantics(mergeDescendants = true) {
                 if (!showLabel) contentDescription = label
@@ -107,7 +119,6 @@ fun AppRow(
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .then(if (backdrop == Backdrop.Wallpaper) Modifier.onWallpaperScrim() else Modifier)
                     .padding(horizontal = Spacing.ExtraSmall),
             ) {
                 AppRowTitle(label = label, statusTags = statusTags, backdrop = backdrop, suspended = suspended)
@@ -129,6 +140,9 @@ private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backd
         Backdrop.Wallpaper -> if (suspended) colors.onWallpaperVariant else colors.onWallpaper
         Backdrop.Surface -> if (suspended) scheme.onSurfaceVariant else scheme.onSurface
     }
+    val title = MaterialTheme.typography.titleMedium
+    // The row draws no container at rest, so the shadow is what lifts the name off a busy wallpaper.
+    val style = if (backdrop == Backdrop.Wallpaper) colors.shadowed(title) else title
     CompositionLocalProvider(LocalContentColor provides color) {
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
@@ -136,7 +150,7 @@ private fun AppRowTitle(label: String, statusTags: List<String>, backdrop: Backd
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.titleMedium,
+                style = style,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

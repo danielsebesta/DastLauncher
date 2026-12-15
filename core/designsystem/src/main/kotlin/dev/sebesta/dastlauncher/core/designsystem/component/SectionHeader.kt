@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 
 /**
  * A heading that starts a section: a letter in the app list, or a group in settings. TalkBack's heading
@@ -51,14 +50,19 @@ fun SectionHeader(
         contentAlignment = Alignment.CenterStart,
     ) {
         when (backdrop) {
-            Backdrop.Wallpaper -> Text(
-                text = text,
-                modifier = Modifier.onWallpaperScrim().padding(horizontal = Spacing.ExtraSmall),
-                // Full-strength semibold on the wallpaper (maintainer polish): the variant tone read too faint
-                // while scanning the list fast. Surface headers below already take the primary role.
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-                color = DastTheme.onWallpaperColors.onWallpaper,
-            )
+            Backdrop.Wallpaper -> {
+                val colors = DastTheme.onWallpaperColors
+                Text(
+                    text = text,
+                    modifier = Modifier.padding(horizontal = Spacing.ExtraSmall),
+                    // Full-strength semibold on the wallpaper (maintainer polish): the variant tone read too faint
+                    // while scanning the list fast. Surface headers below already take the primary role.
+                    style = colors.shadowed(
+                        MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                    ),
+                    color = colors.onWallpaper,
+                )
+            }
 
             Backdrop.Surface -> Text(
                 text = text,

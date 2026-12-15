@@ -76,6 +76,16 @@ class OnWallpaperColorResolverTest {
     }
 
     @Test
+    fun `the pressed container is the opposite tone of the text at a fixed share`() {
+        val onDark = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
+        val onLight = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)
+
+        assertEquals(Color.Black, onDark.container.copy(alpha = 1f))
+        assertEquals(Color.White, onLight.container.copy(alpha = 1f))
+        assertTrue(onDark.container.alpha in 0.1f..0.5f)
+    }
+
+    @Test
     fun `the top scrim is the scrim tone at a fixed subtle alpha on either wallpaper`() {
         val onDark = resolveOnWallpaperColors(WallpaperHint(listOf(black), supportsDarkText = false), dim = 0f)
         val onLight = resolveOnWallpaperColors(WallpaperHint(listOf(white), supportsDarkText = true), dim = 0f)

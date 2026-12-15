@@ -12,11 +12,14 @@ import androidx.compose.ui.text.TextStyle
  *
  * @property onWallpaper labels and icons.
  * @property onWallpaperVariant secondary text such as a notification preview.
- * @property scrim drawn behind each text region; transparent when both roles already reach 4.5:1.
+ * @property scrim drawn behind a text region that must reach 4.5:1 over a busy wallpaper, such as a heading; a row
+ *   carries no scrim at rest and leans on [shadow] instead (maintainer, 2026-12-15).
  * @property topScrim the soft top-edge gradient behind the status bar: the scrim tone at a fixed subtle alpha,
  *   dark over dark wallpapers and light over light ones, so it always sits opposite the status-bar icon tone.
- * @property shadow a soft halo in the opposite tone that lifts text and glyphs off a busy wallpaper. It is not
- *   counted towards the 4.5:1 floor (customisation spec rule 51); the scrim does that work.
+ * @property shadow a soft halo in the opposite tone that lifts text and glyphs off a busy wallpaper, strong enough
+ *   to carry a row on its own now that rows draw no container at rest.
+ * @property container the tone of the rounded plate a row shows only while it is in use: pressed, hovered, focused
+ *   or dragged (see [wallpaperRowContainer]). At rest it is not drawn at all.
  */
 @Immutable
 data class OnWallpaperColors(
@@ -25,13 +28,24 @@ data class OnWallpaperColors(
     val scrim: Color,
     val topScrim: Color,
     val shadow: Shadow = Shadow.None,
+    val container: Color = Color.Transparent,
 ) {
     /** [style] with the on-wallpaper shadow, for text drawn straight on the wallpaper. */
     fun shadowed(style: TextStyle): TextStyle = style.copy(shadow = shadow)
 }
 
 private val ShadowOffset = Offset(0f, 2f)
-private const val SHADOW_BLUR = 6f
-private const val SHADOW_ALPHA = 0.35f
+
+/** Wide enough that a thumbnail or a tight letter stays readable over a photograph. */
+private const val SHADOW_BLUR = 8f
+private const val SHADOW_ALPHA = 0.45f
+
+/**
+ * The plate under a row that is being used. It is the scrim tone at a fixed share rather than the adaptive scrim
+ * alpha, so a pressed row reads as a control even on a wallpaper whose text needs no scrim.
+ */
+private const val CONTAINER_ALPHA = 0.24f
 
 internal fun onWallpaperShadow(opposite: Color) = Shadow(opposite.copy(alpha = SHADOW_ALPHA), ShadowOffset, SHADOW_BLUR)
+
+internal fun onWallpaperContainer(opposite: Color) = opposite.copy(alpha = CONTAINER_ALPHA)

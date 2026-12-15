@@ -43,7 +43,8 @@ fun NotificationPreviewLine(
         UnreadMarker(unread = unread)
         Text(
             text = text,
-            style = MaterialTheme.typography.bodyMedium,
+            // Straight on the wallpaper: the shadow, not a scrim, carries the line at rest.
+            style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),
             color = DastTheme.onWallpaperColors.onWallpaperVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

@@ -29,7 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
@@ -215,7 +214,10 @@ private fun LazyListScope.suggestionItems(
         }
     }
     items(suggestions, key = { "suggestion:${rowId(it.id)}" }) { app ->
-        Box(Modifier.padding(horizontalPadding)) {
+        // A dismissed suggestion fades out over the theme's default effects spec rather than vanishing; the
+        // theme snaps that spec while reduced motion is on (maintainer, 2026-12-15).
+        val fadeOut = if (environment.reducedMotion) null else MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        Box(Modifier.padding(horizontalPadding).animateItem(fadeOutSpec = fadeOut)) {
             AppRow(app, RowLayer.Favourites, environment, alpha, isSuggestion = true)
         }
     }
@@ -304,13 +306,14 @@ private fun NoFavouritesLine(alpha: () -> Float) {
     val wallpaperColors = DastTheme.onWallpaperColors
     Text(
         text = stringResource(R.string.home_empty_favourites),
+        // No card behind the hint: the on-wallpaper shadow keeps it readable at rest, and an empty home is
+        // wallpaper rather than a dark box (maintainer, 2026-12-15).
         style = wallpaperColors.shadowed(MaterialTheme.typography.bodyLarge),
         color = wallpaperColors.onWallpaperVariant,
         textAlign = TextAlign.Start,
         modifier = Modifier
             .graphicsLayer { this.alpha = alpha() }
-            .padding(vertical = HomeTokens.RowVerticalPadding)
-            .onWallpaperScrim(),
+            .padding(vertical = HomeTokens.RowVerticalPadding),
     )
 }
 

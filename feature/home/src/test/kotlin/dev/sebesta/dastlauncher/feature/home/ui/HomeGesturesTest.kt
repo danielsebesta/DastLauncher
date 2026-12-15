@@ -406,6 +406,21 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun aSuggestedRowsSwipeDismissesTheSuggestionInsteadOfRunningTheBinding() {
+        val suggestion = PreviewData.suggestedApps.first()
+        gestures.appsById = mapOf(rowId(suggestion.id) to suggestion)
+        gestures.suggestionsByKey = mapOf(rowId(suggestion.id) to suggestion)
+        bounds.update(RowLayer.Favourites, rowId(suggestion.id), Rect(0f, 600f, 900f, 700f))
+        gestures.classify(Offset(400f, 650f))
+
+        gestures.handle(ArbiterEffect.SwipeMoved(rowId(suggestion.id), 110f, true))
+        gestures.handle(ArbiterEffect.SwipeArmed(rowId(suggestion.id)))
+        gestures.handle(ArbiterEffect.SwipeCommitted(rowId(suggestion.id), true))
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.SuggestionDismissed(suggestion)), events)
+    }
+
+    @Test
     fun bothRowSwipesOpenTheRowPopupByDefaultAndNothingRunsNothing() {
         commitRowSwipe(towardThumb = true)
         commitRowSwipe(towardThumb = false)

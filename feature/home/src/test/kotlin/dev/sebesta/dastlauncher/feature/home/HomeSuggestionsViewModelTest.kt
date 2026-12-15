@@ -154,6 +154,24 @@ class HomeSuggestionsViewModelTest {
     }
 
     @Test
+    fun theAppSheetOffersDontSuggestOnlyWhileTheAppIsASuggestion() = runTest {
+        seedHistory(app("Spotify") to 9.0)
+        val viewModel = viewModel()
+
+        viewModel.uiState.test {
+            assertEquals("Spotify", awaitReady().suggestedApps.first().label)
+
+            viewModel.onEvent(HomeEvent.AppOptionsRequested(app("Spotify")))
+            runCurrent()
+            assertTrue(awaitReady().optionsFor?.content?.isSuggestion == true)
+
+            viewModel.onEvent(HomeEvent.SuggestionDismissed(app("Spotify")))
+            runCurrent()
+            assertEquals(false, awaitReady().optionsFor?.content?.isSuggestion)
+        }
+    }
+
+    @Test
     fun withSuggestionsOffNoSuggestionIsShown() = runTest {
         seedHistory(app("Spotify") to 9.0)
 

@@ -77,7 +77,9 @@ internal object TouchArbiter {
 
             !horizontal -> vertical(state, dy, config)
 
-            target is TouchTarget.Row && rowSwipeClaimed(dx, config) -> {
+            // A suggested row dismisses its suggestion on a sideways swipe either way, so it claims both
+            // directions even when the bindings there are Nothing (parity H5).
+            target is TouchTarget.Row && (target.suggestion || rowSwipeClaimed(dx, config)) -> {
                 val started = ArbiterState.RowSwipe(
                     state.pointer,
                     target.key,

@@ -9,9 +9,15 @@ internal sealed interface TouchTarget {
 
     /**
      * A row of the column. [favourite] says it sits in the favourites block, where a long-press can be
-     * held into a drag that reorders the block instead of opening the sheet at once (rule 43a).
+     * held into a drag that reorders the block instead of opening the sheet at once (rule 43a). [suggestion] says it
+     * is one of the suggested rows at the end of that block, where a sideways swipe either way dismisses the
+     * suggestion, so the row claims both directions whatever the gesture bindings say (parity H5).
      */
-    data class Row(val key: String, val favourite: Boolean = false) : TouchTarget
+    data class Row(
+        val key: String,
+        val favourite: Boolean = false,
+        val suggestion: Boolean = false,
+    ) : TouchTarget
 
     /** The widget in the column. Its own views handle taps and drags; only a long-press is the arbiter's. */
     data object Widget : TouchTarget

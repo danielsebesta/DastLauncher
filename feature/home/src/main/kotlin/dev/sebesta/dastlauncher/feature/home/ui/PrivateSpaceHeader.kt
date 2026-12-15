@@ -97,13 +97,13 @@ private fun PrivateSpaceTitleRow(
         )
         Text(
             text = stringResource(R.string.home_private_title),
-            style = MaterialTheme.typography.titleLarge,
+            // The title sits bare on the wallpaper; only the glyph plates keep a scrim of their own.
+            style = wallpaper.shadowed(MaterialTheme.typography.titleLarge),
             color = wallpaper.onWallpaper,
             textAlign = TextAlign.Start,
             modifier = Modifier
                 .weight(1f)
                 .padding(start = HomeTokens.IconLabelGap)
-                .onWallpaperScrim()
                 .semantics { heading() },
         )
         if (!isLocked) {

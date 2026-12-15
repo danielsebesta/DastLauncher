@@ -113,4 +113,10 @@ sealed interface AppPopupEvent {
      * (parity P9).
      */
     data class SetPopupContent(val hidden: Set<PopupContentBlock>) : AppPopupEvent
+
+    /**
+     * "Don't suggest this app": the entry leaves Home's suggested rows for good (parity H5). The host stores the
+     * dismissal; the sheet itself keeps nothing.
+     */
+    data object DismissSuggestion : AppPopupEvent
 }

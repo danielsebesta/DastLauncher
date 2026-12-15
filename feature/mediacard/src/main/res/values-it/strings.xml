@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="media_card_open_session">Apri %1$s</string>
+  <string name="media_card_hide">Nascondi</string>
+  <string name="media_card_show">Mostra</string>
+  <string name="media_card_more_actions">Altre azioni</string>
+  <string name="media_card_switch_session">Cambia player, %1$s</string>
+  <string name="media_card_previous">Brano precedente</string>
+  <string name="media_card_next">Brano successivo</string>
+  <string name="media_card_play">Riproduci</string>
+  <string name="media_card_pause">Pausa</string>
+  <string name="media_card_stop">Interrompi</string>
+  <string name="media_card_progress">Avanzamento riproduzione</string>
+  <string name="media_card_progress_position">%1$s di %2$s</string>
+  <string name="music_suggestion_title_wired">Cuffie collegate</string>
+  <string name="music_suggestion_title_bluetooth">Cuffie Bluetooth collegate</string>
+  <string name="music_suggestion_message">Iniziare ad ascoltare con %1$s?</string>
+  <string name="music_suggestion_open">Apri %1$s</string>
+  <string name="music_suggestion_not_now">Non ora</string>
+  <string name="music_suggestion_dismiss_icon">Ignora suggerimento</string>
+  <string name="music_suggestion_headphones_icon">Cuffie</string>
+</resources>

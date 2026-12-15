@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="glance_action_open_clock">Apri Orologio</string>
+  <string name="glance_action_open_calendar">Apri Calendario</string>
+  <string name="glance_action_open_alarm">Apri sveglia</string>
+  <string name="glance_action_open_battery">Apri impostazioni batteria</string>
+  <string name="glance_action_open_event">Apri evento</string>
+  <string name="glance_action_allow_calendar">Consenti accesso al calendario</string>
+  <string name="glance_action_hide_media">Nascondi controlli multimediali</string>
+  <string name="glance_action_show_media">Mostra controlli multimediali</string>
+  <string name="glance_action_open_menu">Apri menu Home</string>
+  <string name="glance_action_open_search">Apri ricerca</string>
+  <string name="glance_action_lock_screen">Blocca schermo</string>
+  <string name="glance_action_open_app">Apri app</string>
+  <string name="glance_menu_title">Menu Home</string>
+  <string name="glance_menu_clock_style">Stile orologio</string>
+  <string name="glance_menu_clock_style_default">Predefinito</string>
+  <string name="glance_menu_clock_style_bold">Grassetto su due righe</string>
+  <string name="glance_clock_style_compact">Compatto</string>
+  <string name="glance_clock_style_tonal_two_line">Tonalità su due righe</string>
+  <string name="glance_clock_style_weight_contrast">Grassetto e leggero</string>
+  <string name="glance_clock_style_spaced_thin">Sottile e distanziato</string>
+  <string name="glance_clock_style_spelled_out">In lettere</string>
+  <string name="glance_clock_style_divider">Diviso</string>
+  <string name="glance_clock_minutes_zero">in punto</string>
+  <string name="glance_clock_minutes_single">e %1$s</string>
+  <string name="glance_menu_calendar">Calendario</string>
+  <string name="glance_menu_calendar_summary">Mostra il prossimo evento nell’intestazione</string>
+  <string name="glance_menu_add_widget">Aggiungi widget personalizzato</string>
+  <string name="glance_menu_move_resize_widget">Sposta o ridimensiona widget</string>
+  <string name="glance_menu_show_media">Mostra player multimediale</string>
+  <string name="glance_menu_battery_percentage">Mostra percentuale batteria</string>
+  <string name="glance_menu_battery_percentage_summary">Mostra sempre la batteria nell’intestazione</string>
+  <string name="glance_menu_move_block">Sposta orologio e preferiti</string>
+  <string name="glance_menu_go_to_favourites">Vai ai preferiti</string>
+  <string name="glance_menu_go_to_favourites_summary">Tieni premuto un preferito per riordinarlo</string>
+  <string name="glance_menu_settings">Impostazioni di DastLauncher</string>
+  <string name="glance_slot_alarm">Sveglia %1$s</string>
+  <string name="glance_slot_charging">In carica · %1$d%%</string>
+  <string name="glance_slot_low_battery">Batteria scarica · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Risparmio energetico · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Batteria · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Mostra il prossimo evento</string>
+  <string name="glance_do_not_disturb_on">Non disturbare attivo</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">inizia ora</string>
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">tra %1$d minuto</item>
+    <item quantity="other">tra %1$d minuti</item>
+    <item quantity="many">tra %1$d minuti</item>
+  </plurals>
+  <string name="glance_menu_notification_summary">Riepilogo notifiche</string>
+  <string name="glance_menu_notification_summary_summary">Notifiche in attesa, per app</string>
+  <string name="glance_summary_title">Riepilogo notifiche</string>
+  <string name="glance_summary_open">Apri</string>
+  <string name="glance_summary_work">Lavoro</string>
+  <string name="glance_summary_age_suffix"> · %1$s</string>
+  <string name="glance_summary_contents_hidden">Contenuti nascosti</string>
+  <string name="glance_summary_open_failed">Impossibile aprire la notifica</string>
+  <string name="glance_summary_empty_title">Nessuna notifica</string>
+  <string name="glance_summary_empty_message">Non hai altre novità.</string>
+  <string name="glance_summary_access_message">Attiva l’accesso alle notifiche per vedere qui il riepilogo</string>
+  <string name="glance_summary_access_allow">Consenti</string>
+  <string name="glance_summary_access_not_now">Non ora</string>
+  <string name="glance_summary_open_app">Apri app</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Ignora notifica di %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Mostra altri %1$d</item>
+    <item quantity="other">Mostra altri %1$d</item>
+    <item quantity="many">Mostra altri %1$d</item>
+  </plurals>
+  <string name="glance_summary_show_less">Mostra meno</string>
+  <string name="glance_summary_close">Chiudi riepilogo</string>
+  <string name="glance_summary_close_and_schedule">Chiudi e programma il prossimo</string>
+  <string name="glance_summary_next_at">Prossimo riepilogo alle %1$s</string>
+  <string name="glance_summary_schedule_hint">Ricevi una notifica discreta con il solo conteggio, agli orari scelti.</string>
+  <string name="glance_summary_channel_name">Riepilogo notifiche</string>
+  <string name="glance_summary_channel_description">Una notifica discreta indica quante notifiche sono in attesa.</string>
+  <string name="glance_schedule_title">Riepilogo giornaliero</string>
+  <string name="glance_schedule_explanation">Agli orari indicati, DastLauncher invia una notifica discreta che riporta solo quante notifiche sono in attesa, senza mostrarne il contenuto. Toccala per aprire il riepilogo.</string>
+  <string name="glance_schedule_turn_on">Attiva</string>
+  <string name="glance_schedule_cancel">Annulla</string>
+  <string name="glance_schedule_permission_denied">Le notifiche per DastLauncher sono bloccate e non è possibile inviare il riepilogo. Consentile nelle impostazioni di sistema e riprova.</string>
+  <string name="glance_schedule_add_time">Aggiungi un orario</string>
+  <string name="glance_schedule_remove_time">Rimuovi %1$s</string>
+  <string name="glance_schedule_time_title">Orario del riepilogo</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d notifica</item>
+    <item quantity="other">%1$d notifiche</item>
+    <item quantity="many">%1$d notifiche</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s da %2$d app</item>
+    <item quantity="other">%1$s da %2$d app</item>
+    <item quantity="many">%1$s da %2$d app</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>zero</item>
+    <item>uno</item>
+    <item>due</item>
+    <item>tre</item>
+    <item>quattro</item>
+    <item>cinque</item>
+    <item>sei</item>
+    <item>sette</item>
+    <item>otto</item>
+    <item>nove</item>
+    <item>dieci</item>
+    <item>undici</item>
+    <item>dodici</item>
+    <item>tredici</item>
+    <item>quattordici</item>
+    <item>quindici</item>
+    <item>sedici</item>
+    <item>diciassette</item>
+    <item>diciotto</item>
+    <item>diciannove</item>
+    <item>venti</item>
+    <item>ventuno</item>
+    <item>ventidue</item>
+    <item>ventitré</item>
+    <item>ventiquattro</item>
+    <item>venticinque</item>
+    <item>ventisei</item>
+    <item>ventisette</item>
+    <item>ventotto</item>
+    <item>ventinove</item>
+    <item>trenta</item>
+    <item>trentuno</item>
+    <item>trentadue</item>
+    <item>trentatré</item>
+    <item>trentaquattro</item>
+    <item>trentacinque</item>
+    <item>trentasei</item>
+    <item>trentasette</item>
+    <item>trentotto</item>
+    <item>trentanove</item>
+    <item>quaranta</item>
+    <item>quarantuno</item>
+    <item>quarantadue</item>
+    <item>quarantatré</item>
+    <item>quarantaquattro</item>
+    <item>quarantacinque</item>
+    <item>quarantasei</item>
+    <item>quarantasette</item>
+    <item>quarantotto</item>
+    <item>quarantanove</item>
+    <item>cinquanta</item>
+    <item>cinquantuno</item>
+    <item>cinquantadue</item>
+    <item>cinquantatré</item>
+    <item>cinquantaquattro</item>
+    <item>cinquantacinque</item>
+    <item>cinquantasei</item>
+    <item>cinquantasette</item>
+    <item>cinquantotto</item>
+    <item>cinquantanove</item>
+  </string-array>
+</resources>

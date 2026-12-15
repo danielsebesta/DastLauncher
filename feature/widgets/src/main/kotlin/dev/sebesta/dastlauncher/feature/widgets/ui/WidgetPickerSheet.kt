@@ -18,6 +18,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -135,6 +137,7 @@ internal fun WidgetPickerContent(
         Box(
             Modifier
                 .fillMaxWidth()
+                .weight(1f, fill = false)
                 .heightIn(max = WidgetTokens.PreviewHeight * 5)
                 .padding(top = Spacing.Small),
         ) {
@@ -171,7 +174,8 @@ internal fun WidgetPickerContent(
 
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
-    Column {
+    // At 200 % font scale the heading alone can fill a short screen, so it scrolls and leaves the list its share.
+    Column(Modifier.heightIn(max = WidgetTokens.PreviewHeight * 2).verticalScroll(rememberScrollState())) {
         Text(
             text = stringResource(R.string.widgets_picker_title),
             style = MaterialTheme.typography.titleLarge,

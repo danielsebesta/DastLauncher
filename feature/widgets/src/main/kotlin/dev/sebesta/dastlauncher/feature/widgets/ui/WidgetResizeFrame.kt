@@ -26,6 +26,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -166,6 +169,7 @@ private fun ResizeHandle(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
+            .clearAndSetSemantics {}
             .pointerInput(sign) {
                 detectVerticalDragGestures(
                     onDragStart = { onDragStart() },
@@ -193,12 +197,15 @@ private fun StepperButton(label: String, glyph: String, enabled: Boolean, onClic
         modifier = Modifier
             .heightIn(min = Sizes.MinTouchTarget)
             .widthIn(min = Sizes.MinTouchTarget)
-            .clickable(role = Role.Button, enabled = enabled, onClickLabel = label, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
+            .semantics { contentDescription = label }
             .padding(horizontal = Spacing.Small),
         contentAlignment = Alignment.Center,
     ) {
+        // The glyph is a bare minus or plus; the button's name is what TalkBack reads.
         Text(
             text = glyph,
+            modifier = Modifier.clearAndSetSemantics {},
             style = MaterialTheme.typography.bodyLarge,
             color = if (enabled) {
                 MaterialTheme.colorScheme.onSurface

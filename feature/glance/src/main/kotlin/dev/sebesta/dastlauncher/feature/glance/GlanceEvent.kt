@@ -2,10 +2,10 @@ package dev.sebesta.dastlauncher.feature.glance
 
 /** What a tap or long-press on the header asks for, one per line it can land on (glance spec 2.2). */
 sealed interface GlanceEvent {
-    /** Opens the clock app at its alarms, or the app the user bound to the clock. */
+    /** Runs the configured "Clock tap opens" action. */
     data object ClockTapped : GlanceEvent
 
-    /** Opens the calendar app at today, or the app the user bound to the date. */
+    /** Runs the configured "Date tap opens" action. */
     data object DateTapped : GlanceEvent
 
     /** Opens whatever the adaptive slot shows: the next event, the alarm, or Settings > Battery. */

@@ -12,6 +12,7 @@ import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewData
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -82,6 +83,52 @@ internal class GlanceHeaderTest {
         assertEquals(
             context.getString(R.string.glance_action_open_alarm),
             label(context.getString(R.string.glance_slot_alarm, "07:00")),
+        )
+    }
+
+    @Test
+    fun theClickLabelNamesTheConfiguredTapAction() {
+        show(
+            GlancePreviewData.alarm.copy(
+                clockTapAction = GlanceTapAction.OpenSearch,
+                dateTapAction = GlanceTapAction.LockScreen,
+            ),
+        )
+
+        assertEquals(context.getString(R.string.glance_action_open_search), label("14:30"))
+        assertEquals(context.getString(R.string.glance_action_lock_screen), label("Sat 12 Dec"))
+    }
+
+    @Test
+    fun anAppBoundTapReadsOpenTheApp() {
+        show(GlancePreviewData.idle.copy(clockTapAction = GlanceTapAction.OpenApp("dev.example.app")))
+
+        assertEquals(context.getString(R.string.glance_action_open_app), label("14:30"))
+    }
+
+    @Test
+    fun aNothingTapHasNoClickLabel() {
+        show(GlancePreviewData.idle.copy(clockTapAction = GlanceTapAction.Nothing))
+
+        assertNull(
+            compose.onNodeWithText("14:30").fetchSemanticsNode().config[SemanticsActions.OnClick].label,
+        )
+    }
+
+    @Test
+    fun everyHeaderLineOffersTheMenuAsATalkBackAction() {
+        show()
+
+        val menuLabel = context.getString(R.string.glance_action_open_menu)
+        listOf("14:30", "Sat 12 Dec", context.getString(R.string.glance_slot_alarm, "07:00")).forEach { text ->
+            val node = compose.onNodeWithText(text).fetchSemanticsNode()
+            val action = node.config[SemanticsActions.CustomActions].first { it.label == menuLabel }
+            compose.runOnUiThread { action.action() }
+        }
+
+        assertEquals(
+            listOf(GlanceEvent.HeaderLongPressed, GlanceEvent.HeaderLongPressed, GlanceEvent.HeaderLongPressed),
+            events,
         )
     }
 

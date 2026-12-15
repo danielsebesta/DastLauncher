@@ -48,9 +48,9 @@ internal class DataStoreGlancePreferences internal constructor(
         }
     }
 
-    override val clockTapTarget: GlanceTapTarget get() = snapshot.value.clockTapTarget
+    override val clockTapAction: GlanceTapAction get() = snapshot.value.clockTapAction
 
-    override val dateTapTarget: GlanceTapTarget get() = snapshot.value.dateTapTarget
+    override val dateTapAction: GlanceTapAction get() = snapshot.value.dateTapAction
 
     override val nextEvent: Boolean get() = snapshot.value.nextEvent
 
@@ -82,12 +82,30 @@ internal class DataStoreGlancePreferences internal constructor(
         store.edit { preferences -> preferences[CLOCK_STYLE] = style.name }
     }
 
+    override suspend fun setClockTapAction(action: GlanceTapAction) {
+        store.edit { preferences -> preferences[CLOCK_TAP_ACTION] = GlanceTapActionCodec.encode(action) }
+    }
+
+    override suspend fun setDateTapAction(action: GlanceTapAction) {
+        store.edit { preferences -> preferences[DATE_TAP_ACTION] = GlanceTapActionCodec.encode(action) }
+    }
+
     private companion object {
         val NEXT_EVENT = booleanPreferencesKey("next_event")
         val BATTERY_MODE = stringPreferencesKey("battery_mode")
         val CLOCK_STYLE = stringPreferencesKey("clock_style")
+        val CLOCK_TAP_ACTION = stringPreferencesKey("clock_tap_action")
+        val DATE_TAP_ACTION = stringPreferencesKey("date_tap_action")
 
         fun decode(preferences: Preferences): DefaultGlancePreferences = DefaultGlancePreferences(
+            clockTapAction = GlanceTapActionCodec.decode(
+                preferences[CLOCK_TAP_ACTION],
+                GlanceTapAction.ClockDefault,
+            ),
+            dateTapAction = GlanceTapActionCodec.decode(
+                preferences[DATE_TAP_ACTION],
+                GlanceTapAction.DateDefault,
+            ),
             nextEvent = preferences[NEXT_EVENT] ?: false,
             batteryMode = preferences[BATTERY_MODE]?.let { name ->
                 BatteryMode.entries.firstOrNull { it.name == name }

@@ -225,7 +225,27 @@ internal class GlanceViewModelTest {
     fun tappingTheClockAsksForTheClockApp() {
         viewModel().onEvent(GlanceEvent.ClockTapped)
 
-        assertEquals(listOf(FakeGlanceLauncher.CLOCK), launcher.opened)
+        assertEquals(listOf(FakeGlanceLauncher.TAP), launcher.opened)
+        assertEquals(listOf(GlanceTapAction.OpenClockApp), launcher.taps)
+    }
+
+    @Test
+    fun tappingTheClockRunsTheConfiguredAction() {
+        val preferences = FakeMutableGlancePreferences(clockTapAction = GlanceTapAction.OpenApp("dev.example"))
+        val viewModel = GlanceViewModel(
+            clock,
+            slots,
+            launcher,
+            calendarAccess,
+            doNotDisturb,
+            mediaVisibility,
+            preferences,
+        )
+
+        viewModel.onEvent(GlanceEvent.ClockTapped)
+
+        assertEquals(listOf(GlanceTapAction.OpenApp("dev.example")), launcher.taps)
+        assertEquals(GlanceTapAction.OpenApp("dev.example"), viewModel.uiState.value.clockTapAction)
     }
 
     @Test
@@ -257,8 +277,9 @@ internal class GlanceViewModelTest {
 
         viewModel().onEvent(GlanceEvent.DateTapped)
 
-        assertEquals(listOf(FakeGlanceLauncher.CALENDAR), launcher.opened)
-        assertEquals(clock.moment, launcher.calendarAt)
+        assertEquals(listOf(FakeGlanceLauncher.TAP), launcher.opened)
+        assertEquals(listOf(GlanceTapAction.OpenCalendar), launcher.taps)
+        assertEquals(clock.moment, launcher.tapAt)
     }
 
     @Test

@@ -7,20 +7,30 @@ import android.provider.CalendarContract
 import javax.inject.Inject
 
 /**
- * The intents a header tap starts, each list in the order it is tried: the app the user bound, then the system app,
- * then the loosest screen that app still answers (glance spec 2.2).
+ * The intents a header tap starts, each list in the order it is tried: the bound app, then the system app,
+ * then the loosest screen that app still answers (glance spec 2.2). The system targets are intents the
+ * package manager resolves — alarms and timers for the clock, the calendar provider's day view and the
+ * calendar category for the date — so no package is hard-coded and no package visibility beyond the manifest's
+ * targeted `<queries>` is needed.
  */
-internal class GlanceIntents @Inject constructor(
-    private val preferences: GlancePreferences,
-) {
-    /** The clock, at its alarms or in the clock app the device has. A clock app that does not answer the alarms
-     * screen usually still answers the timers one. */
-    fun clock(): List<Intent> =
-        candidates(bound(preferences.clockTapTarget), alarms(), Intent(AlarmClock.ACTION_SHOW_TIMERS))
+internal class GlanceIntents @Inject constructor() {
+    /**
+     * The intents for one configured tap action. Actions the home surface owns ([GlanceTapAction.OpenSearch],
+     * [GlanceTapAction.LockScreen], [GlanceTapAction.Nothing]) start nothing here.
+     */
+    fun tap(action: GlanceTapAction, nowMillis: Long): List<Intent> = when (action) {
+        GlanceTapAction.OpenClockApp ->
+            candidates(alarms(), Intent(AlarmClock.ACTION_SHOW_TIMERS))
 
-    /** The calendar, on today's day when the provider accepts it. */
-    fun calendar(nowMillis: Long): List<Intent> =
-        candidates(bound(preferences.dateTapTarget), atToday(nowMillis), calendarApp())
+        GlanceTapAction.OpenCalendar -> candidates(atToday(nowMillis), calendarApp())
+
+        is GlanceTapAction.OpenApp -> candidates(boundActivity(action), boundLauncher(action))
+
+        GlanceTapAction.Nothing,
+        GlanceTapAction.OpenSearch,
+        GlanceTapAction.LockScreen,
+        -> emptyList()
+    }
 
     fun alarm(): List<Intent> = listOf(alarms())
 
@@ -32,14 +42,15 @@ internal class GlanceIntents @Inject constructor(
 
     private fun candidates(vararg intents: Intent?): List<Intent> = intents.filterNotNull()
 
-    private fun bound(target: GlanceTapTarget): Intent? {
-        val packageName = target.packageName ?: return null
-        val className = target.className
-            ?: return Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(packageName)
-        return Intent(Intent.ACTION_MAIN).setComponent(ComponentName(packageName, className))
+    /** The chosen entry point; a clock app that does not answer the alarms screen usually still answers timers. */
+    private fun alarms() = Intent(AlarmClock.ACTION_SHOW_ALARMS)
+
+    private fun boundActivity(app: GlanceTapAction.OpenApp): Intent? = app.activityName?.let { activity ->
+        Intent(Intent.ACTION_MAIN).setComponent(ComponentName(app.packageName, activity))
     }
 
-    private fun alarms() = Intent(AlarmClock.ACTION_SHOW_ALARMS)
+    private fun boundLauncher(app: GlanceTapAction.OpenApp): Intent =
+        Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setPackage(app.packageName)
 
     /** The event's own URI with its occurrence's times, which is how the calendar app opens that occurrence. */
     private fun eventIntent(event: GlanceSlot.CalendarEvent): Intent {

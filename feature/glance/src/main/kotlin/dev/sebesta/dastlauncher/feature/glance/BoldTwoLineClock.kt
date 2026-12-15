@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -22,9 +23,14 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.glanceBoldClockTextStyle
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun BoldTwoLineClock(clock: String, onClick: () -> Unit, onLongClick: () -> Unit) {
+internal fun BoldTwoLineClock(
+    clock: String,
+    action: GlanceTapAction,
+    onClick: () -> Unit,
+    onLongClick: () -> Unit,
+) {
     val parts = splitClockLines(clock)
-    val actionLabel = stringResource(R.string.glance_action_open_clock)
+    val actionLabel = tapActionLabel(action)
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Column(
         modifier = Modifier
@@ -32,10 +38,12 @@ internal fun BoldTwoLineClock(clock: String, onClick: () -> Unit, onLongClick: (
                 onClickLabel = actionLabel,
                 role = Role.Button,
                 onClick = onClick,
-                onLongClickLabel = menuLabel,
                 onLongClick = onLongClick,
             )
-            .semantics(mergeDescendants = true) { contentDescription = clock }
+            .semantics(mergeDescendants = true) {
+                contentDescription = clock
+                customActions = menuActions(menuLabel, onLongClick)
+            }
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
     ) {
@@ -68,6 +76,6 @@ private val DIGIT_RUN = Regex("\\p{Nd}+")
 @Composable
 private fun BoldTwoLineClockPreview() {
     DastLauncherTheme {
-        BoldTwoLineClock(clock = "15:34", onClick = {}, onLongClick = {})
+        BoldTwoLineClock(clock = "15:34", action = GlanceTapAction.ClockDefault, onClick = {}, onLongClick = {})
     }
 }

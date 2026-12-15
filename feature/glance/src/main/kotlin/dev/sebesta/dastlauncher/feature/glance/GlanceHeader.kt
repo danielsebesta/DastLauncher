@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -58,12 +60,14 @@ fun GlanceHeader(
         if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
             BoldTwoLineClock(
                 clock = state.clock,
+                action = state.clockTapAction,
                 onClick = { onEvent(GlanceEvent.ClockTapped) },
                 onLongClick = onLongPress,
             )
         } else {
             Clock(
                 clock = state.clock,
+                action = state.clockTapAction,
                 onClick = { onEvent(GlanceEvent.ClockTapped) },
                 onLongClick = onLongPress,
             )
@@ -73,6 +77,7 @@ fun GlanceHeader(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Date(
                     date = state.date,
+                    action = state.dateTapAction,
                     onClick = { onEvent(GlanceEvent.DateTapped) },
                     onLongClick = onLongPress,
                 )
@@ -86,6 +91,7 @@ fun GlanceHeader(
         } else {
             Date(
                 date = state.date,
+                action = state.dateTapAction,
                 onClick = { onEvent(GlanceEvent.DateTapped) },
                 onLongClick = onLongPress,
             )
@@ -134,11 +140,12 @@ private fun MediaVisibilityToggle(hidden: Boolean, onClick: () -> Unit, modifier
 @Composable
 private fun Clock(
     clock: String,
+    action: GlanceTapAction,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val label = stringResource(R.string.glance_action_open_clock)
+    val label = tapActionLabel(action)
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Text(
         text = clock,
@@ -147,9 +154,9 @@ private fun Clock(
                 onClickLabel = label,
                 role = Role.Button,
                 onClick = onClick,
-                onLongClickLabel = menuLabel,
                 onLongClick = onLongClick,
             )
+            .semantics { customActions = menuActions(menuLabel, onLongClick) }
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
         style = DastTheme.onWallpaperColors.shadowed(glanceClockTextStyle()),
@@ -163,11 +170,12 @@ private fun Clock(
 @Composable
 private fun Date(
     date: String,
+    action: GlanceTapAction,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val label = stringResource(R.string.glance_action_open_calendar)
+    val label = tapActionLabel(action)
     val menuLabel = stringResource(R.string.glance_action_open_menu)
     Text(
         text = date,
@@ -176,9 +184,9 @@ private fun Date(
                 onClickLabel = label,
                 role = Role.Button,
                 onClick = onClick,
-                onLongClickLabel = menuLabel,
                 onLongClick = onLongClick,
             )
+            .semantics { customActions = menuActions(menuLabel, onLongClick) }
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
         style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.titleMedium),
         color = DastTheme.onWallpaperColors.onWallpaperVariant,
@@ -238,9 +246,9 @@ private fun SlotItem(
                 onClickLabel = slotActionLabel(slot),
                 role = Role.Button,
                 onClick = onClick,
-                onLongClickLabel = menuLabel,
                 onLongClick = onLongClick,
             )
+            .semantics { customActions = menuActions(menuLabel, onLongClick) }
             .padding(horizontal = Spacing.Small, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {

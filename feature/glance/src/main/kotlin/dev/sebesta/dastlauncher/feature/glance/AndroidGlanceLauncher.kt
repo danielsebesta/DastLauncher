@@ -20,9 +20,7 @@ internal class AndroidGlanceLauncher @Inject constructor(
 ) : GlanceLauncher {
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-    override fun openClock() = start(intents.clock())
-
-    override fun openCalendar(nowMillis: Long) = start(intents.calendar(nowMillis))
+    override fun openTap(action: GlanceTapAction, nowMillis: Long) = start(intents.tap(action, nowMillis))
 
     override fun openSlot(slot: GlanceSlot) {
         when (slot) {

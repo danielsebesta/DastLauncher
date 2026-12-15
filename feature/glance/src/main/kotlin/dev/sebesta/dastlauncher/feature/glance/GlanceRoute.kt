@@ -42,7 +42,24 @@ fun GlanceRoute(
         // Coming back from the system's access page shows the summary's list at once.
         summaryViewModel.onEvent(NotificationSummaryEvent.Resumed)
     }
-    GlanceHeader(state = state, onEvent = { viewModel.onEvent(it) }, modifier = modifier)
+    GlanceHeader(
+        state = state,
+        onEvent = { event ->
+            // Search and Lock screen belong to the home surface around the header; app intents stay here.
+            val tapAction = when (event) {
+                GlanceEvent.ClockTapped -> state.clockTapAction
+                GlanceEvent.DateTapped -> state.dateTapAction
+                else -> null
+            }
+            when (tapAction) {
+                GlanceTapAction.Nothing -> Unit
+                GlanceTapAction.OpenSearch -> host.onOpenSearch()
+                GlanceTapAction.LockScreen -> host.onLockScreen()
+                else -> viewModel.onEvent(event)
+            }
+        },
+        modifier = modifier,
+    )
     if (state.menuOpen) {
         GlanceHomeMenuSheet(
             state = state.menu,

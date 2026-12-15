@@ -10,16 +10,23 @@ import kotlinx.coroutines.flow.asStateFlow
 internal class FakeMutableGlancePreferences(
     nextEvent: Boolean = false,
     batteryMode: BatteryMode = BatteryMode.Smart,
+    clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
+    dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) : MutableGlancePreferences {
     private val state = MutableStateFlow(
-        DefaultGlancePreferences(nextEvent = nextEvent, batteryMode = batteryMode),
+        DefaultGlancePreferences(
+            clockTapAction = clockTapAction,
+            dateTapAction = dateTapAction,
+            nextEvent = nextEvent,
+            batteryMode = batteryMode,
+        ),
     )
 
     override val changes: StateFlow<GlancePreferences> = state.asStateFlow()
 
-    override val clockTapTarget: GlanceTapTarget get() = state.value.clockTapTarget
+    override val clockTapAction: GlanceTapAction get() = state.value.clockTapAction
 
-    override val dateTapTarget: GlanceTapTarget get() = state.value.dateTapTarget
+    override val dateTapAction: GlanceTapAction get() = state.value.dateTapAction
 
     override val nextEvent: Boolean get() = state.value.nextEvent
 
@@ -43,6 +50,14 @@ internal class FakeMutableGlancePreferences(
 
     override suspend fun setClockStyle(style: GlanceClockStyle) {
         state.value = state.value.copy(clockStyle = style)
+    }
+
+    override suspend fun setClockTapAction(action: GlanceTapAction) {
+        state.value = state.value.copy(clockTapAction = action)
+    }
+
+    override suspend fun setDateTapAction(action: GlanceTapAction) {
+        state.value = state.value.copy(dateTapAction = action)
     }
 }
 
@@ -92,16 +107,15 @@ internal class FakeGlanceSlots(var slot: GlanceSlot? = null) : GlanceSlots {
 internal class FakeGlanceLauncher : GlanceLauncher {
     val opened = mutableListOf<String>()
 
-    var calendarAt: Long? = null
+    val taps = mutableListOf<GlanceTapAction>()
+
+    var tapAt: Long? = null
     var slotOpened: GlanceSlot? = null
 
-    override fun openClock() {
-        opened += CLOCK
-    }
-
-    override fun openCalendar(nowMillis: Long) {
-        opened += CALENDAR
-        calendarAt = nowMillis
+    override fun openTap(action: GlanceTapAction, nowMillis: Long) {
+        opened += TAP
+        taps += action
+        tapAt = nowMillis
     }
 
     override fun openSlot(slot: GlanceSlot) {
@@ -110,8 +124,7 @@ internal class FakeGlanceLauncher : GlanceLauncher {
     }
 
     companion object {
-        const val CLOCK = "clock"
-        const val CALENDAR = "calendar"
+        const val TAP = "tap"
         const val SLOT = "slot"
     }
 }

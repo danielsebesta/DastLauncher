@@ -66,9 +66,9 @@ class GlanceViewModel @Inject internal constructor(
 
     fun onEvent(event: GlanceEvent) {
         when (event) {
-            GlanceEvent.ClockTapped -> launcher.openClock()
+            GlanceEvent.ClockTapped -> launcher.openTap(preferences.clockTapAction, clock.nowMillis())
 
-            GlanceEvent.DateTapped -> launcher.openCalendar(clock.nowMillis())
+            GlanceEvent.DateTapped -> launcher.openTap(preferences.dateTapAction, clock.nowMillis())
 
             GlanceEvent.SlotTapped -> openSlot()
 
@@ -147,6 +147,8 @@ class GlanceViewModel @Inject internal constructor(
             nextEvent = preferences.nextEvent,
             batteryPercentage = preferences.batteryMode == BatteryMode.Always,
             clockStyle = preferences.clockStyle,
+            clockTapAction = preferences.clockTapAction,
+            dateTapAction = preferences.dateTapAction,
         )
     }
 }

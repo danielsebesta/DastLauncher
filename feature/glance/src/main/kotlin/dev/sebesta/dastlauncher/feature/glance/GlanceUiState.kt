@@ -30,6 +30,10 @@ data class GlanceUiState(
     val nextEvent: Boolean = false,
     val batteryPercentage: Boolean = false,
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    /** What the clock tap runs; the header names it for TalkBack and the route decides who carries it out. */
+    val clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
+    /** What the date tap runs; see [clockTapAction]. */
+    val dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) {
     val menu: GlanceHomeMenuState
         get() = GlanceHomeMenuState(

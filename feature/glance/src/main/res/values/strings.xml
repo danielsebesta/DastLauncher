@@ -9,6 +9,9 @@
   <string name="glance_action_hide_media">Hide media controls</string>
   <string name="glance_action_show_media">Show media controls</string>
   <string name="glance_action_open_menu">Open home menu</string>
+  <string name="glance_action_open_search">Open search</string>
+  <string name="glance_action_lock_screen">Lock the screen</string>
+  <string name="glance_action_open_app">Open the app</string>
 
   <string name="glance_menu_title">Home menu</string>
   <string name="glance_menu_clock_style">Clock style</string>

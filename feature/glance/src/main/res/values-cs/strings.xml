@@ -9,6 +9,9 @@
   <string name="glance_action_hide_media">Skrýt ovládání médií</string>
   <string name="glance_action_show_media">Zobrazit ovládání médií</string>
   <string name="glance_action_open_menu">Otevřít nabídku plochy</string>
+  <string name="glance_action_open_search">Otevřít hledání</string>
+  <string name="glance_action_lock_screen">Zamknout obrazovku</string>
+  <string name="glance_action_open_app">Otevřít aplikaci</string>
 
   <string name="glance_menu_title">Nabídka plochy</string>
   <string name="glance_menu_clock_style">Styl hodin</string>

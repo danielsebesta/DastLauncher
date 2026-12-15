@@ -11,4 +11,8 @@ internal interface MutableGlancePreferences : GlancePreferences {
     suspend fun setBatteryPercentage(on: Boolean)
 
     suspend fun setClockStyle(style: GlanceClockStyle)
+
+    suspend fun setClockTapAction(action: GlanceTapAction)
+
+    suspend fun setDateTapAction(action: GlanceTapAction)
 }

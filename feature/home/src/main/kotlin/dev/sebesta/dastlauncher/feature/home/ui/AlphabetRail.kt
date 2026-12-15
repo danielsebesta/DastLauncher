@@ -16,7 +16,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -244,11 +243,7 @@ private fun DrawScope.drawRail(
                     color = glyphColor,
                     topLeft = topLeft,
                     alpha = alpha,
-                    shadow = Shadow(
-                        color = Color.Black.copy(alpha = alpha * HomeTokens.GLYPH_SHADOW_ALPHA),
-                        offset = Offset(0f, paint.glyphShadowDy),
-                        blurRadius = paint.glyphShadowRadius,
-                    ),
+                    shadow = paint.glyphShadow(alpha),
                 )
             }
         }

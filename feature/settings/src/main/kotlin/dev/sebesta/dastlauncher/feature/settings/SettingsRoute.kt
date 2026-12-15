@@ -59,6 +59,8 @@ fun SettingsRoute(
         },
         onLoadIconPackPreview = viewModel::loadIconPackPreview,
         clockStyle = glanceState.clockStyle,
+        clockTapAction = glanceState.clockTapAction,
+        dateTapAction = glanceState.dateTapAction,
         modifier = modifier,
     )
 }

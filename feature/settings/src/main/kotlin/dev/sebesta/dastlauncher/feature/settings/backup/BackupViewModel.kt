@@ -9,9 +9,14 @@ import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupRefused
 import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.DecryptedBackup
+import dev.sebesta.dastlauncher.data.backup.EncryptedBackupCodec
+import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRefusal
+import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRefused
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
+import dev.sebesta.dastlauncher.data.backup.UnencryptedBackup
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -63,6 +68,8 @@ internal class BackupViewModel @Inject constructor(
     private var plan: ImportPlan? = null
     private var selected: Set<BackupSection> = BackupSection.entries.toSet()
     private var resetUndoBytes: ByteArray? = null
+    private var pendingExportUri: Uri? = null
+    private var pendingImportBytes: ByteArray? = null
 
     /** The name the save picker offers; the file the export then writes carries the same date (rule 43). */
     fun suggestedFileName(): String {
@@ -73,6 +80,45 @@ internal class BackupViewModel @Inject constructor(
 
     fun onEvent(event: BackupEvent) {
         when (event) {
+            is BackupEvent.ExportPasswordConfirmed,
+            BackupEvent.ExportPasswordCancelled,
+            is BackupEvent.ImportPasswordConfirmed,
+            BackupEvent.ImportPasswordCancelled,
+            -> onPasswordEvent(event)
+
+            BackupEvent.ResetRequested,
+            BackupEvent.ResetCancelled,
+            BackupEvent.ResetConfirmed,
+            BackupEvent.UndoResetRequested,
+            -> onResetEvent(event)
+
+            else -> onFileEvent(event)
+        }
+    }
+
+    private fun onPasswordEvent(event: BackupEvent) {
+        when (event) {
+            is BackupEvent.ExportPasswordConfirmed -> {
+                val uri = pendingExportUri
+                pendingExportUri = null
+                if (uri != null) export(uri, event.password)
+            }
+
+            BackupEvent.ExportPasswordCancelled -> {
+                pendingExportUri = null
+                machine.update { it.copy(step = BackupStep.Idle) }
+            }
+
+            is BackupEvent.ImportPasswordConfirmed -> unlock(event.password)
+
+            BackupEvent.ImportPasswordCancelled -> forget()
+
+            else -> Unit
+        }
+    }
+
+    private fun onFileEvent(event: BackupEvent) {
+        when (event) {
             // The host opens a system picker; the page changes nothing until it answers.
             BackupEvent.ExportRequested, BackupEvent.ImportRequested -> Unit
 
@@ -80,11 +126,17 @@ internal class BackupViewModel @Inject constructor(
             BackupEvent.ChooseAnotherFileRequested -> machine.update { it.copy(step = BackupStep.Idle) }
 
             // A cancelled picker writes nothing and says nothing (rule 43, section 3).
-            BackupEvent.ExportCancelled -> machine.update { it.copy(step = BackupStep.Idle) }
+            BackupEvent.ExportCancelled -> {
+                pendingExportUri = null
+                machine.update { it.copy(step = BackupStep.Idle) }
+            }
 
             BackupEvent.ImportCancelled -> forget()
 
-            is BackupEvent.ExportTargetChosen -> export(event.uri)
+            is BackupEvent.ExportTargetChosen -> {
+                pendingExportUri = event.uri
+                machine.update { it.copy(step = BackupStep.ExportPassword) }
+            }
 
             is BackupEvent.ImportSourceChosen -> read(event.uri)
 
@@ -100,11 +152,7 @@ internal class BackupViewModel @Inject constructor(
                 it.copy(step = BackupStep.Idle, notice = BackupNotice.PickerMissing)
             }
 
-            BackupEvent.ResetRequested,
-            BackupEvent.ResetCancelled,
-            BackupEvent.ResetConfirmed,
-            BackupEvent.UndoResetRequested,
-            -> onResetEvent(event)
+            else -> Unit
         }
     }
 
@@ -126,21 +174,32 @@ internal class BackupViewModel @Inject constructor(
         }
     }
 
-    private fun export(uri: Uri) {
+    private fun export(uri: Uri, password: CharArray?) {
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Exporting, notice = null) }
             val writtenOn = exportDate ?: today()
-            val written = guarded {
-                val document = BackupCodec.export(exportRequests.exportRequest(writtenOn))
-                documents.write(uri, BackupCodec.serialise(document).encodeToByteArray())
+            try {
+                val written = guarded {
+                    val plaintext = BackupCodec
+                        .serialise(BackupCodec.export(exportRequests.exportRequest(writtenOn)))
+                        .encodeToByteArray()
+                    val bytes = if (password == null || password.isEmpty()) {
+                        plaintext
+                    } else {
+                        EncryptedBackupCodec.encrypt(plaintext, password)
+                    }
+                    documents.write(uri, bytes)
+                }
+                val notice = if (written.isSuccess) {
+                    // A provider's own path segment is an opaque document id, so the notice names the offered file.
+                    BackupNotice.Exported("${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION")
+                } else {
+                    BackupNotice.ExportFailed
+                }
+                machine.update { it.copy(step = BackupStep.Idle, notice = notice) }
+            } finally {
+                password?.fill(NULL_CHAR)
             }
-            val notice = if (written.isSuccess) {
-                // A provider's own path segment is an opaque document id, so the notice names the offered file.
-                BackupNotice.Exported("${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION")
-            } else {
-                BackupNotice.ExportFailed
-            }
-            machine.update { it.copy(step = BackupStep.Idle, notice = notice) }
         }
     }
 
@@ -158,10 +217,51 @@ internal class BackupViewModel @Inject constructor(
         if (origin.discardsStoredData) return BackupStep.Refused(BackupRefusal.OTHER_INSTALL)
         val bytes = guarded { documents.read(uri) }
             .getOrElse { return BackupStep.Refused(BackupRefusal.READ_FAILED) }
-        return when (val read = BackupCodec.parse(bytes)) {
-            is BackupRefused -> BackupStep.Refused(BackupRefusal.of(read.reason))
-            is BackupReady -> plan(read, selected)
+        if (EncryptedBackupCodec.isEncrypted(bytes)) {
+            pendingImportBytes = bytes
+            return BackupStep.ImportPassword(failed = false)
         }
+        return parseStep(bytes)
+    }
+
+    /**
+     * The password dialog's answer for the file [stepFor] parked: the codec opens it or refuses, a wrong password
+     * keeps the dialog with its error, and the plaintext then takes the same path a plain file does. The password
+     * array is wiped whether the decrypt worked or not.
+     */
+    private fun unlock(password: CharArray) {
+        val bytes = pendingImportBytes
+        if (bytes == null) {
+            password.fill(NULL_CHAR)
+            return
+        }
+        viewModelScope.launch {
+            machine.update { it.copy(step = BackupStep.Reading, notice = null) }
+            val read = guarded { EncryptedBackupCodec.decrypt(bytes, password) }
+            password.fill(NULL_CHAR)
+            when (val opened = read.getOrNull()) {
+                is DecryptedBackup -> machine.update { it.copy(step = parseStep(opened.bytes)) }
+
+                is UnencryptedBackup -> machine.update { it.copy(step = parseStep(opened.bytes)) }
+
+                is EncryptedBackupRefused -> machine.update {
+                    it.copy(step = encryptedRefusalStep(opened))
+                }
+
+                else -> machine.update { it.copy(step = BackupStep.Refused(BackupRefusal.READ_FAILED)) }
+            }
+        }
+    }
+
+    private fun encryptedRefusalStep(refused: EncryptedBackupRefused): BackupStep = when (refused.reason) {
+        EncryptedBackupRefusal.DECRYPTION_FAILED -> BackupStep.ImportPassword(failed = true)
+        EncryptedBackupRefusal.UNSUPPORTED_VERSION -> BackupStep.Refused(BackupRefusal.ENCRYPTION_UNSUPPORTED)
+        EncryptedBackupRefusal.MALFORMED -> BackupStep.Refused(BackupRefusal.INVALID_FILE)
+    }
+
+    private suspend fun parseStep(bytes: ByteArray): BackupStep = when (val read = BackupCodec.parse(bytes)) {
+        is BackupRefused -> BackupStep.Refused(BackupRefusal.of(read.reason))
+        is BackupReady -> plan(read, selected)
     }
 
     private suspend fun plan(ready: BackupReady, sections: Set<BackupSection>): BackupStep {
@@ -251,6 +351,8 @@ internal class BackupViewModel @Inject constructor(
         ready = null
         plan = null
         selected = BackupSection.entries.toSet()
+        pendingExportUri = null
+        pendingImportBytes = null
         machine.update { it.copy(step = BackupStep.Idle) }
     }
 
@@ -267,3 +369,4 @@ internal class BackupViewModel @Inject constructor(
 }
 
 private const val FILE_EXTENSION: String = ".json"
+private const val NULL_CHAR: Char = Char.MIN_VALUE

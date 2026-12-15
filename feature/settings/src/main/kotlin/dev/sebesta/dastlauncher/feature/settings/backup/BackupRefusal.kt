@@ -31,6 +31,9 @@ internal enum class BackupRefusal(@StringRes val message: Int) {
     /** The provider refused the stream the save picker returned. */
     WRITE_FAILED(R.string.backup_error_write_failed),
 
+    /** The file's encryption header is one this build cannot open. */
+    ENCRYPTION_UNSUPPORTED(R.string.backup_error_encryption_unsupported),
+
     /** The write of a confirmed plan stopped: storage is as it was before it (rule 58). */
     RESTORE_FAILED(R.string.backup_error_restore_failed),
     ;
@@ -41,7 +44,8 @@ internal enum class BackupRefusal(@StringRes val message: Int) {
             this == WRONG_FORMAT ||
             this == TOO_LARGE ||
             this == APP_LIST_NOT_LOADED ||
-            this == READ_FAILED
+            this == READ_FAILED ||
+            this == ENCRYPTION_UNSUPPORTED
 
     companion object {
         fun of(reason: ReadRefusal): BackupRefusal = when (reason) {

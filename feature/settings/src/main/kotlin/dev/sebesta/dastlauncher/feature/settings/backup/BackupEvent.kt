@@ -14,6 +14,21 @@ internal sealed interface BackupEvent {
     /** The save picker was closed without a document: nothing is written and nothing is said. */
     data object ExportCancelled : BackupEvent
 
+    /**
+     * The export password dialog confirmed; [password] is null or empty for a plain file. The view model owns the
+     * array and wipes it once the write is done.
+     */
+    data class ExportPasswordConfirmed(val password: CharArray?) : BackupEvent
+
+    /** The export password dialog was dismissed: the picked document is dropped and nothing is written. */
+    data object ExportPasswordCancelled : BackupEvent
+
+    /** The import password dialog confirmed; the view model owns the array and wipes it once it is used. */
+    data class ImportPasswordConfirmed(val password: CharArray) : BackupEvent
+
+    /** The import password dialog was dismissed: the file is dropped and nothing changes. */
+    data object ImportPasswordCancelled : BackupEvent
+
     /** "Import from a file": the host opens the system's open picker. */
     data object ImportRequested : BackupEvent
 

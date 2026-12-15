@@ -89,6 +89,17 @@ private fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Un
             onClose = { onEvent(BackupEvent.Dismissed) },
         )
 
+        BackupStep.ExportPassword -> ExportPasswordDialog(
+            onConfirm = { onEvent(BackupEvent.ExportPasswordConfirmed(it)) },
+            onDismiss = { onEvent(BackupEvent.ExportPasswordCancelled) },
+        )
+
+        is BackupStep.ImportPassword -> ImportPasswordDialog(
+            failed = step.failed,
+            onConfirm = { onEvent(BackupEvent.ImportPasswordConfirmed(it)) },
+            onDismiss = { onEvent(BackupEvent.ImportPasswordCancelled) },
+        )
+
         BackupStep.ConfirmReset -> BackupResetDialog(
             onConfirm = { onEvent(BackupEvent.ResetConfirmed) },
             onDismiss = { onEvent(BackupEvent.ResetCancelled) },
@@ -98,7 +109,7 @@ private fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Un
     }
 }
 
-/** One line saying the file is not encrypted and can be read by anyone who has it (rule 47). */
+/** One line saying backups are plain text unless an export is protected with a password (rule 47). */
 @Composable
 internal fun BackupFileNote(modifier: Modifier = Modifier) {
     Text(

@@ -87,6 +87,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             blockOffsetDp = offsetDp,
             hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
             rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
+            cornerActionEnabled = preferences[StoredKeys.CornerActionEnabled] ?: false,
         )
     }
 
@@ -171,6 +172,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setHomeRotation(rotation: HomeRotation) {
         dataStore.edit { it[StoredKeys.HomeRotation] = rotation.toStoredValue() }
+    }
+
+    override suspend fun setCornerActionEnabled(on: Boolean) {
+        dataStore.edit { it[StoredKeys.CornerActionEnabled] = on }
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

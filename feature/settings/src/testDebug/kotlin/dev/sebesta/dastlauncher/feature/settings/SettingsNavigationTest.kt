@@ -16,6 +16,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
@@ -59,6 +60,7 @@ internal class SettingsNavigationTest {
             appVersion = AppVersionSource { "0.1.0" },
             iconPackSettings = FakeGlobalIconPackSettings(),
             strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext()),
+            glancePreferences = FakeGlancePreferences(),
         )
         composeRule.setContent {
             val state by viewModel.uiState.collectAsState()
@@ -113,6 +115,7 @@ internal class SettingsNavigationTest {
         show()
 
         composeRule.onNodeWithText("Home").performClick()
+        composeRule.onNodeWithText("Show the rail").performScrollTo()
         composeRule.onNodeWithText("Show the rail").performClick()
 
         composeRule.waitForIdle()

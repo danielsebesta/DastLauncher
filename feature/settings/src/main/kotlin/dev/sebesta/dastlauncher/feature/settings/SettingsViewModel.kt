@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.notifications.InstallSource
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.SettingsSearch
 import dev.sebesta.dastlauncher.feature.settings.search.SettingsStrings
@@ -46,6 +47,7 @@ class SettingsViewModel @Inject internal constructor(
     appVersion: AppVersionSource,
     private val iconPackSettings: GlobalIconPackSettings,
     private val strings: SettingsStrings,
+    private val glancePreferences: MutableGlancePreferences,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
@@ -188,6 +190,16 @@ class SettingsViewModel @Inject internal constructor(
             SettingsEvent.GesturesResetRequested,
             -> saveGestureChoice(event)
 
+            // The glance tap targets live in the glance preferences store the header reads, not in
+            // SettingsRepository, so they write through it directly.
+            is SettingsEvent.ClockTapActionSelected -> viewModelScope.launch {
+                glancePreferences.setClockTapAction(event.action)
+            }
+
+            is SettingsEvent.DateTapActionSelected -> viewModelScope.launch {
+                glancePreferences.setDateTapAction(event.action)
+            }
+
             else -> Unit
         }
     }
@@ -290,6 +302,11 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.HomeRotationSelected -> {
             save { setHomeRotation(event.rotation) }
+            true
+        }
+
+        is SettingsEvent.CornerActionEnabledChanged -> {
+            save { setCornerActionEnabled(event.on) }
             true
         }
 

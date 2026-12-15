@@ -8,7 +8,7 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
  * persists the actions and the menu-sheet switches; [DefaultGlancePreferences] holds the fresh-install
  * defaults matching the spec.
  */
-internal interface GlancePreferences {
+interface GlancePreferences {
     /** "Clock tap opens": the system Clock app at its alarms by default. */
     val clockTapAction: GlanceTapAction
 

@@ -30,6 +30,7 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
@@ -86,6 +87,7 @@ internal class StoreBackupApplier @Inject constructor(
     private val reader: StoreBackupReader,
     private val undoCopy: BackupUndoCopyStore,
     private val appVersion: AppVersionSource,
+    private val glancePreferences: MutableGlancePreferences,
 ) : BackupApplier {
     @Suppress("TooGenericExceptionCaught")
     override suspend fun apply(plan: ImportPlan) {
@@ -142,6 +144,8 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }
         backupSettings.flags[SettingKey.SEARCH_LAUNCH_SINGLE_MATCH]?.let { searchPreferences.setAutoLaunch(it) }
         settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
+        glancePreferences.setClockTapAction(GlanceTapBackupMapping.clockTapActionOf(backupSettings))
+        glancePreferences.setDateTapAction(GlanceTapBackupMapping.dateTapActionOf(backupSettings))
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
     }
 
@@ -156,6 +160,7 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.flags[SettingKey.SHOW_LABELS]?.let { settings.setShowFavouriteLabels(it) }
         backupSettings.flags[SettingKey.RAIL_HAPTIC_TICK]?.let { settings.setTickPerLetter(it) }
         backupSettings.flags[SettingKey.HIDE_STATUS_BAR]?.let { settings.setHideStatusBar(it) }
+        backupSettings.flags[SettingKey.CORNER_ACTION_ENABLED]?.let { settings.setCornerActionEnabled(it) }
         backupSettings.choices[SettingKey.HOME_ROTATION]?.let { wire ->
             settings.setHomeRotation(
                 when (wire) {

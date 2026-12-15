@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  *   transiently (parity C10). Off by default.
  * @param rotation whether home may rotate with the device or stays portrait (parity T6). Follows the system
  *   by default, which is what an unset orientation already did.
+ * @param cornerActionEnabled the corner quick-action button and its sheet on home (parity X5). Off by default.
  */
 data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
@@ -28,4 +29,5 @@ data class HomeSettings(
     val blockOffsetDp: Int = 0,
     val hideStatusBar: Boolean = false,
     val rotation: HomeRotation = HomeRotation.FollowSystem,
+    val cornerActionEnabled: Boolean = false,
 )

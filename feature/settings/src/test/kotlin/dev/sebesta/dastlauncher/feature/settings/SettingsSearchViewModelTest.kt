@@ -4,6 +4,7 @@ import app.cash.turbine.ReceiveTurbine
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
@@ -46,6 +47,7 @@ class SettingsSearchViewModelTest {
         appVersion = { "0.1.0" },
         iconPackSettings = FakeGlobalIconPackSettings(),
         strings = strings,
+        glancePreferences = FakeGlancePreferences(),
     )
 
     @Test

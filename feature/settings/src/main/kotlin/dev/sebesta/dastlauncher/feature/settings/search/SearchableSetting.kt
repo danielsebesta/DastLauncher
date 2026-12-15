@@ -138,6 +138,16 @@ enum class SearchableSetting(
         listOf(R.string.settings_clock_style_default, R.string.settings_clock_style_bold),
         R.string.settings_search_synonyms_clock_style,
     ),
+    ClockTap(
+        SettingsPage.Home,
+        R.string.settings_clock_tap_title,
+        synonyms = R.string.settings_search_synonyms_clock_tap,
+    ),
+    DateTap(
+        SettingsPage.Home,
+        R.string.settings_date_tap_title,
+        synonyms = R.string.settings_search_synonyms_date_tap,
+    ),
     HomeRotation(
         SettingsPage.Home,
         R.string.settings_rotation_title,
@@ -179,6 +189,12 @@ enum class SearchableSetting(
         R.string.settings_hide_status_bar_title,
         listOf(R.string.settings_hide_status_bar_summary),
         R.string.settings_search_synonyms_hide_status_bar,
+    ),
+    CornerActions(
+        SettingsPage.Home,
+        R.string.settings_corner_actions_title,
+        listOf(R.string.settings_corner_actions_summary),
+        R.string.settings_search_synonyms_corner_actions,
     ),
     WebSearchEngine(
         SettingsPage.Search,

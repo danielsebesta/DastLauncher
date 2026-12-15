@@ -11,6 +11,15 @@ internal sealed interface BackupStep {
     /** The open picker returned a file: it is read and checked, and nothing has changed yet (rules 52-55). */
     data object Reading : BackupStep
 
+    /** The save picker returned a document; the optional password dialog asks before anything is written. */
+    data object ExportPassword : BackupStep
+
+    /**
+     * An encrypted file waits for its password; [failed] says the last one tried did not open it, so the dialog
+     * can say so and ask again. Nothing has changed yet.
+     */
+    data class ImportPassword(val failed: Boolean) : BackupStep
+
     /** Nothing changed, and [refusal] says why (rules 52 and 53). */
     data class Refused(val refusal: BackupRefusal) : BackupStep
 

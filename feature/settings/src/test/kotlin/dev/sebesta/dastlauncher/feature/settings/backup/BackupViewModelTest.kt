@@ -7,6 +7,8 @@ import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
+import dev.sebesta.dastlauncher.data.backup.DecryptedBackup
+import dev.sebesta.dastlauncher.data.backup.EncryptedBackupCodec
 import dev.sebesta.dastlauncher.data.backup.InstallOrigin
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.BackupFixtures
@@ -69,6 +71,8 @@ class BackupViewModelTest {
 
         assertEquals("DastLauncher backup 2026-12-13.json", viewModel.suggestedFileName())
         viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        assertEquals(BackupStep.ExportPassword, viewModel.uiState.value.step)
+        viewModel.onEvent(BackupEvent.ExportPasswordConfirmed(null))
         advanceUntilIdle()
 
         val read = BackupCodec.parse(documents.written.getValue(documentUri))
@@ -105,6 +109,7 @@ class BackupViewModelTest {
 
         viewModel.suggestedFileName()
         viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        viewModel.onEvent(BackupEvent.ExportPasswordConfirmed(null))
         advanceUntilIdle()
 
         viewModel.uiState.test {
@@ -339,6 +344,101 @@ class BackupViewModelTest {
 
         assertEquals(0, settingsDefaultsReset.resetCount)
         assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun aPasswordedExportWritesCiphertextOnlyThePasswordOpens() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.suggestedFileName()
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        viewModel.onEvent(BackupEvent.ExportPasswordConfirmed("correct horse".toCharArray()))
+        advanceUntilIdle()
+
+        val written = documents.written.getValue(documentUri)
+        assertTrue(EncryptedBackupCodec.isEncrypted(written))
+        val opened = EncryptedBackupCodec.decrypt(written, "correct horse".toCharArray())
+        assertTrue(opened is DecryptedBackup)
+        val read = BackupCodec.parse((opened as DecryptedBackup).bytes)
+        assertTrue(read is BackupReady)
+        assertEquals(
+            BackupNotice.Exported("DastLauncher backup 2026-12-13.json"),
+            viewModel.uiState.value.notice,
+        )
+    }
+
+    @Test
+    fun aCancelledPasswordStepWritesNothing() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.suggestedFileName()
+        viewModel.onEvent(BackupEvent.ExportTargetChosen(documentUri))
+        viewModel.onEvent(BackupEvent.ExportPasswordCancelled)
+
+        assertTrue(documents.written.isEmpty())
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+    }
+
+    @Test
+    fun anEncryptedImportAsksForItsPasswordBeforeParsing() = runTest {
+        documents.toRead = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray())
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.ImportPassword(failed = false), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun aWrongPasswordKeepsTheDialogAndTheRightOneConfirms() = runTest {
+        documents.toRead = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray())
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.ImportPasswordConfirmed("wrong".toCharArray()))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.ImportPassword(failed = true), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+
+        viewModel.onEvent(BackupEvent.ImportPasswordConfirmed("pw".toCharArray()))
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.step is BackupStep.Confirm)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun anUnsupportedEncryptionVersionIsRefused() = runTest {
+        // Byte 8 of the encryption header is the format version; bumping it makes the file unreadable here.
+        val encrypted = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray()).copyOf()
+        encrypted[8] = 2
+        documents.toRead = encrypted
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.ImportPasswordConfirmed("pw".toCharArray()))
+        advanceUntilIdle()
+
+        assertEquals(BackupStep.Refused(BackupRefusal.ENCRYPTION_UNSUPPORTED), viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
+    }
+
+    @Test
+    fun aCancelledPasswordImportDropsTheFile() = runTest {
+        documents.toRead = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray())
+        val viewModel = viewModel()
+
+        viewModel.onEvent(BackupEvent.ImportSourceChosen(documentUri))
+        advanceUntilIdle()
+        viewModel.onEvent(BackupEvent.ImportPasswordCancelled)
+
+        assertEquals(BackupStep.Idle, viewModel.uiState.value.step)
+        assertTrue(applier.applied.isEmpty())
     }
 }
 

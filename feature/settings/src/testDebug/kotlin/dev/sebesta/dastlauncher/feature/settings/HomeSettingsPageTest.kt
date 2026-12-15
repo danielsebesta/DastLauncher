@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
@@ -9,6 +10,7 @@ import androidx.compose.ui.test.performScrollTo
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -17,7 +19,9 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theHomeSwitchesToggleAtOnce() {
         show(SettingsPreviewData.home)
+        composeRule.onNodeWithText("Show favourite names").performScrollTo()
         composeRule.onNodeWithText("Show favourite names").performClick()
+        composeRule.onNodeWithText("Show the rail").performScrollTo()
         composeRule.onNodeWithText("Show the rail").performClick()
         composeRule.onNodeWithText("Tick on every letter").performScrollTo()
         composeRule.onNodeWithText("Tick on every letter").performClick()
@@ -99,5 +103,37 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Home screen app").performClick()
 
         assertEquals(SettingsEvent.OpenHomeSettingsRequested, events.single())
+    }
+
+    @Test
+    fun theClockTapRowOffersTheGlanceActionsWithoutLockScreen() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNodeWithText("Clock tap opens").performScrollTo()
+        composeRule.onNodeWithText("Clock tap opens").performClick()
+        composeRule.onAllNodesWithText("Open search").onFirst().performClick()
+
+        assertEquals(SettingsEvent.ClockTapActionSelected(GlanceTapAction.OpenSearch), events.single())
+    }
+
+    @Test
+    fun theDateTapRowOffersLockScreenOnlyWhileTheServiceIsOn() {
+        show(SettingsPreviewData.home.copy(lockServiceEnabled = true))
+
+        composeRule.onNodeWithText("Date tap opens").performScrollTo()
+        composeRule.onNodeWithText("Date tap opens").performClick()
+        composeRule.onAllNodesWithText("Lock screen").onFirst().performClick()
+
+        assertEquals(SettingsEvent.DateTapActionSelected(GlanceTapAction.LockScreen), events.single())
+    }
+
+    @Test
+    fun theTapPickerHidesLockScreenWhileTheServiceIsOff() {
+        show(SettingsPreviewData.home)
+
+        composeRule.onNodeWithText("Clock tap opens").performScrollTo()
+        composeRule.onNodeWithText("Clock tap opens").performClick()
+
+        composeRule.onAllNodesWithText("Lock screen").assertCountEquals(0)
     }
 }

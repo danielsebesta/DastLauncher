@@ -5,7 +5,7 @@ package dev.sebesta.dastlauncher.feature.glance
  * `open_app|<package>|<activity>` (package and activity names never contain `|`; an empty activity opens the
  * launcher activity). An unknown or damaged value falls back to the target's default.
  */
-internal object GlanceTapActionCodec {
+object GlanceTapActionCodec {
     fun encode(action: GlanceTapAction): String = when (action) {
         GlanceTapAction.Nothing -> "nothing"
 

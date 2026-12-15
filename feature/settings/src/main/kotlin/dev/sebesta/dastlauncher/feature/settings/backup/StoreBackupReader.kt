@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -57,6 +58,7 @@ internal class StoreBackupReader @Inject constructor(
     private val library: LibraryStore,
     private val launchHistory: LaunchHistory,
     private val widgetPlacements: WidgetPlacementStore,
+    private val glancePreferences: MutableGlancePreferences,
 ) {
     suspend fun backupSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
@@ -65,6 +67,8 @@ internal class StoreBackupReader @Inject constructor(
         iconPacks = launcherSettings.iconPacks.first(),
         respectDoNotDisturb = launcherSettings.respectDoNotDisturb.first(),
         launchSingleMatch = searchPreferences.autoLaunch.first(),
+        clockTapAction = glancePreferences.clockTapAction,
+        dateTapAction = glancePreferences.dateTapAction,
     )
 
     suspend fun webSearch(): WebSearchChoice {

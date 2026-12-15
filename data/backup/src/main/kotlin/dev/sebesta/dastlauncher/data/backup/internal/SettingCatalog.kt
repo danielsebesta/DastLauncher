@@ -150,6 +150,7 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     // which this JVM module cannot see.
     NumberDef(SettingKey.HOME_BLOCK_OFFSET_DP, 0, HOME_BLOCK_OFFSET_MIN..HOME_BLOCK_OFFSET_MAX),
     FlagDef(SettingKey.HIDE_STATUS_BAR, false),
+    FlagDef(SettingKey.CORNER_ACTION_ENABLED, false),
     ChoiceDef(
         SettingKey.HOME_ROTATION,
         SettingKey.ROTATION_FOLLOW_SYSTEM,

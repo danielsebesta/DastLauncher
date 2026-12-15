@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
 /**
@@ -35,6 +36,8 @@ internal object BackupSettingsMapping {
         iconPacks: List<String>,
         respectDoNotDisturb: Boolean,
         launchSingleMatch: Boolean,
+        clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
+        dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
     ): BackupSettings {
         val choices = mutableMapOf<String, String>()
         val texts = mutableMapOf<String, String>()
@@ -51,6 +54,7 @@ internal object BackupSettingsMapping {
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
         accentAndGestureEntries(appearance.accent, gestures, choices, texts)
+        GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
         val base = BackupSettings(
             flags = mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
@@ -60,6 +64,7 @@ internal object BackupSettingsMapping {
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
                 SettingKey.HIDE_STATUS_BAR to home.hideStatusBar,
+                SettingKey.CORNER_ACTION_ENABLED to home.cornerActionEnabled,
             ),
             numbers = mapOf(
                 SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent,

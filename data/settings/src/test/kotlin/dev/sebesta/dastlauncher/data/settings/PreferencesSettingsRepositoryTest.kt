@@ -107,6 +107,17 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun theCornerQuickActionsSwitchIsOffByDefaultAndKept() = runTest {
+        val repository = PreferencesSettingsRepository(store(), FakeLauncherSettingsStore(), FakeHomeSettingsStore())
+
+        assertEquals(false, repository.home.first().cornerActionEnabled)
+
+        repository.setCornerActionEnabled(true)
+
+        assertEquals(true, repository.home.first().cornerActionEnabled)
+    }
+
+    @Test
     fun legacyOpenAnAppReadsAsNothing() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("gesture_swipe_up")] = "OpenAnApp" }

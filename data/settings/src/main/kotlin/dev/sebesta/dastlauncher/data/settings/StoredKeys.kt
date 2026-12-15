@@ -20,6 +20,7 @@ internal object StoredKeys {
     val SortWithinSectionByUsage = booleanPreferencesKey("sort_within_section_by_usage")
     val HideStatusBar = booleanPreferencesKey("hide_status_bar")
     val HomeRotation = stringPreferencesKey("home_rotation")
+    val CornerActionEnabled = booleanPreferencesKey("corner_action_enabled")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
     val FontSize = stringPreferencesKey("font_size")
 

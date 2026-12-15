@@ -9,7 +9,9 @@ import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlobalIconPackSettings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
@@ -21,6 +23,7 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -39,6 +42,7 @@ class SettingsViewModelTest {
     private val notificationAccess = FakeNotificationAccess()
     private val launcherSettings = FakeLauncherSettingsStore()
     private val iconPackSettings = FakeGlobalIconPackSettings()
+    private val glancePreferences = FakeGlancePreferences()
 
     private fun viewModel() = SettingsViewModel(
         settings = settings,
@@ -52,6 +56,7 @@ class SettingsViewModelTest {
         appVersion = { VERSION },
         iconPackSettings = iconPackSettings,
         strings = FakeSettingsStrings(),
+        glancePreferences = glancePreferences,
     )
 
     @Test
@@ -158,6 +163,21 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.SortWithinSectionByUsageChanged(on = true))
             assertEquals(true, awaitItem().home.sortWithinSectionByUsage)
+        }
+    }
+
+    @Test
+    fun theTapActionRowsWriteToTheGlancePreferences() = runTest {
+        val viewModel = viewModel()
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.ClockTapActionSelected(GlanceTapAction.OpenSearch))
+            viewModel.onEvent(SettingsEvent.DateTapActionSelected(GlanceTapAction.Nothing))
+            runCurrent()
+
+            assertEquals(GlanceTapAction.OpenSearch, glancePreferences.clockTapAction)
+            assertEquals(GlanceTapAction.Nothing, glancePreferences.dateTapAction)
         }
     }
 

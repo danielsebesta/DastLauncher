@@ -75,6 +75,9 @@ interface SettingsRepository {
     /** Whether home may rotate with the device or stays portrait (parity T6). */
     suspend fun setHomeRotation(rotation: HomeRotation) = Unit
 
+    /** The corner quick-action button and its sheet on home (parity X5); off by default. */
+    suspend fun setCornerActionEnabled(on: Boolean) = Unit
+
     suspend fun setShowFavouriteLabels(on: Boolean)
 
     suspend fun setShowRail(on: Boolean)

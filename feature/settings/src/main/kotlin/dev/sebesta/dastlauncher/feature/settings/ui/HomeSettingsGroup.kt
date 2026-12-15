@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRo
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -20,6 +21,10 @@ internal fun HomeSettingsGroup(
     onChooseThumbSide: () -> Unit,
     clockStyle: GlanceClockStyle,
     onChooseClockStyle: () -> Unit,
+    clockTapAction: GlanceTapAction,
+    onChooseClockTap: () -> Unit,
+    dateTapAction: GlanceTapAction,
+    onChooseDateTap: () -> Unit,
     onChooseRotation: () -> Unit,
 ) {
     SettingsCardGroup {
@@ -30,9 +35,14 @@ internal fun HomeSettingsGroup(
             onChooseThumbSide,
             clockStyle,
             onChooseClockStyle,
+            clockTapAction,
+            onChooseClockTap,
+            dateTapAction,
+            onChooseDateTap,
             onChooseRotation,
         )
         homeSwitchRows(state, onEvent, enabled)
+        homeScreenSwitchRows(state, onEvent, enabled)
     }
 }
 
@@ -43,6 +53,10 @@ private fun SettingsCardGroupScope.homePrimaryRows(
     onChooseThumbSide: () -> Unit,
     clockStyle: GlanceClockStyle,
     onChooseClockStyle: () -> Unit,
+    clockTapAction: GlanceTapAction,
+    onChooseClockTap: () -> Unit,
+    dateTapAction: GlanceTapAction,
+    onChooseDateTap: () -> Unit,
     onChooseRotation: () -> Unit,
 ) {
     setting(SearchableSetting.HomeScreenApp) {
@@ -68,6 +82,22 @@ private fun SettingsCardGroupScope.homePrimaryRows(
             title = stringResource(R.string.settings_clock_style_title),
             value = stringResource(clockStyle.label()),
             onClick = onChooseClockStyle,
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.ClockTap) {
+        SettingsValueRow(
+            title = stringResource(R.string.settings_clock_tap_title),
+            value = clockTapAction.label(state.gestureAppOptions),
+            onClick = onChooseClockTap,
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.DateTap) {
+        SettingsValueRow(
+            title = stringResource(R.string.settings_date_tap_title),
+            value = dateTapAction.label(state.gestureAppOptions),
+            onClick = onChooseDateTap,
             enabled = enabled,
         )
     }
@@ -131,12 +161,29 @@ private fun SettingsCardGroupScope.homeSwitchRows(
             enabled = enabled,
         )
     }
+}
+
+/** The switches that shape the home screen itself rather than the app list: the status bar and the corner row. */
+private fun SettingsCardGroupScope.homeScreenSwitchRows(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    enabled: Boolean,
+) {
     setting(SearchableSetting.HideStatusBar) {
         SettingsSwitchRow(
             title = stringResource(R.string.settings_hide_status_bar_title),
             summary = stringResource(R.string.settings_hide_status_bar_summary),
             checked = state.home.hideStatusBar,
             onCheckedChange = { onEvent(SettingsEvent.HideStatusBarChanged(it)) },
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.CornerActions) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_corner_actions_title),
+            summary = stringResource(R.string.settings_corner_actions_summary),
+            checked = state.home.cornerActionEnabled,
+            onCheckedChange = { onEvent(SettingsEvent.CornerActionEnabledChanged(it)) },
             enabled = enabled,
         )
     }

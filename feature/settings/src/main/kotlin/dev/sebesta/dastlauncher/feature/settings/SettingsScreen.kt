@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
@@ -46,6 +47,8 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     onLoadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
+    dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     var backProgress by remember { mutableFloatStateOf(0f) }
@@ -75,6 +78,8 @@ fun SettingsScreen(
                     reducedMotion = reducedMotion,
                     onLoadIconPackPreview = onLoadIconPackPreview,
                     clockStyle = clockStyle,
+                    clockTapAction = clockTapAction,
+                    dateTapAction = dateTapAction,
                 )
             }
         }

@@ -20,6 +20,33 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.GLANCE_SHOW_TIMER, true),
     FlagDef(SettingKey.GLANCE_WEATHER, false),
     TextDef(SettingKey.GLANCE_WEATHER_PACKAGE, ""),
+    // The glance tap targets (glance spec section 4): the named actions travel as one choice each, an app
+    // binding as the "open_app" choice plus its package/activity payload texts. A file without them reads as
+    // the spec defaults, the clock's alarms and the calendar's today.
+    ChoiceDef(
+        SettingKey.CLOCK_TAP_ACTION,
+        SettingKey.TAP_CLOCK_APP,
+        setOf(
+            SettingKey.NOTHING,
+            SettingKey.TAP_CLOCK_APP,
+            SettingKey.TAP_CALENDAR_APP,
+            SettingKey.TAP_SEARCH,
+            SettingKey.LOCK_SCREEN,
+            SettingKey.OPEN_APP,
+        ),
+    ),
+    ChoiceDef(
+        SettingKey.DATE_TAP_ACTION,
+        SettingKey.TAP_CALENDAR_APP,
+        setOf(
+            SettingKey.NOTHING,
+            SettingKey.TAP_CLOCK_APP,
+            SettingKey.TAP_CALENDAR_APP,
+            SettingKey.TAP_SEARCH,
+            SettingKey.LOCK_SCREEN,
+            SettingKey.OPEN_APP,
+        ),
+    ),
     TextDef(SettingKey.CLOCK_TAP_PACKAGE, ""),
     TextDef(SettingKey.CLOCK_TAP_ACTIVITY, ""),
     TextDef(SettingKey.DATE_TAP_PACKAGE, ""),

@@ -36,7 +36,8 @@ internal class BackupScreenTest {
     fun theRowsAnswerWithTheirEvents() {
         show(BackupPreviewData.idle)
 
-        composeRule.onNodeWithText("The file is not encrypted. Anyone who has it can read it.").assertIsDisplayed()
+        composeRule.onNodeWithText("Backups are plain text unless you protect an export with a password.")
+            .assertIsDisplayed()
         composeRule.onNodeWithText("Export to a file").performClick()
         composeRule.onNodeWithText("Import from a file").performClick()
         composeRule.onNodeWithText("Reset all settings").performClick()

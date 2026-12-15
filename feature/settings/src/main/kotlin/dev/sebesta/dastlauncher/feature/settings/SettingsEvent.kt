@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /** What the user does in settings. */
@@ -62,6 +63,12 @@ sealed interface SettingsEvent {
     /** The glance header's clock style, kept by the glance preferences the header itself reads. */
     data class GlanceClockStyleSelected(val style: GlanceClockStyle) : SettingsEvent
 
+    /** What a tap on the glance clock runs, kept by the same glance preferences (glance spec section 4). */
+    data class ClockTapActionSelected(val action: GlanceTapAction) : SettingsEvent
+
+    /** What a tap on the glance date runs, kept by the same glance preferences (glance spec section 4). */
+    data class DateTapActionSelected(val action: GlanceTapAction) : SettingsEvent
+
     data class ShowFavouriteLabelsChanged(val on: Boolean) : SettingsEvent
 
     data class ShowRailChanged(val on: Boolean) : SettingsEvent
@@ -79,6 +86,9 @@ sealed interface SettingsEvent {
 
     /** Whether home may rotate with the device or stays portrait (parity T6). */
     data class HomeRotationSelected(val rotation: HomeRotation) : SettingsEvent
+
+    /** The corner quick-action button and its sheet on home (parity X5). */
+    data class CornerActionEnabledChanged(val on: Boolean) : SettingsEvent
 
     /** Home hides the badges and previews the system suppressed under Do Not Disturb. */
     data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent

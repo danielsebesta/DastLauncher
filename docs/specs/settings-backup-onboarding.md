@@ -99,7 +99,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 44. Included: settings, favourites and their order, folders, renames, hidden apps with their level, icon choices (pack and icon name), widget placements by provider, size and position, and the web search choice.
 45. Never included: notification content, anything about Private Space apps, permission grants, the home role, widget IDs, profile IDs, caches, crash data. Exported records are filtered by Profile even though Private Space data is never stored, so a bug cannot leak it.
 46. Usage history is excluded unless "Include usage history in exports" is on (default off), because it shows habits and ranking relearns within days.
-47. The export screen says in one line that the file is not encrypted and can be read by anyone who has it.
+47. The backup page says in one line that backups are plain text unless an export is protected with a password. After the save picker returns a document, an optional password step asks twice for a password; both fields empty writes the plain file, a mismatch is refused in place, and the confirmed password travels as a char array the page wipes after the write. The encrypted file is the versioned header plus AES-256-GCM ciphertext (PBKDF2-HMAC-SHA256, 210k iterations); it is still one file the same pickers handle.
 
 ### Format guarantees
 
@@ -110,7 +110,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 ### Import
 
 51. Entry points: Backup and reset > "Import from a file", and "Restore from a backup file" on the "Ready" screen. The system open-document picker is used.
-52. An unreadable file, a file of another format, or an oversized one is refused with a reason before anything changes.
+52. An unreadable file, a file of another format, or an oversized one is refused with a reason before anything changes. A file whose header marks it encrypted (rule 47) asks for its password before anything is parsed: a wrong password keeps the dialog with an error and changes nothing, and an encryption version this build cannot open is refused like any other unreadable file.
 53. If the app index is empty or not yet loaded, import is refused with "Your app list hasn't loaded yet" and Retry. A transient empty list would otherwise wipe the layout.
 54. Otherwise an import summary lists, per section, what will change: settings values changed, favourites and folders, renames, hidden apps, icon choices, widgets, usage history. It also counts references to apps not installed, icon packs not installed and work-Profile items with no work Profile on this phone. A file from a newer version adds "Some settings from a newer version will be skipped".
 55. If fewer than half the apps the file mentions are installed, the summary warns that apps may still be installing and that importing again later is safe.
@@ -278,11 +278,11 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ## 9. Out of scope
 
-Encrypted exports, scheduled or automatic exports, merging imports, importing other launchers' backups, an in-app language picker on Android 10–12, settings deep links, a guided gesture tutorial, multiple home layouts, sharing theme files, downloadable theme or font catalogues, and anything else that needs a network (the app declares no `INTERNET` permission).
+Scheduled or automatic exports, merging imports, importing other launchers' backups, an in-app language picker on Android 10–12, settings deep links, a guided gesture tutorial, multiple home layouts, sharing theme files, downloadable theme or font catalogues, and anything else that needs a network (the app declares no `INTERNET` permission). Password-protected export is in scope (rules 47 and 52); what stays out is anything beyond the optional per-file password.
 
 ## 10. Open questions
 
 1. **Files search scope.** Without all-files access, search reaches only photos, video and audio; documents in Downloads are unreachable. *Recommended:* change the plan's wording to "media files", and add a "search in Files" hand-off row.
-2. **Encrypted exports.** *Recommended:* not in 1.0; revisit if users store backups in cloud folders.
+2. **Encrypted exports.** *Resolved:* optional password protection shipped (rules 47 and 52); key-chain or biometric wrapping stays out of scope.
 3. **Missing apps on import.** Skipping and re-importing (rule 57) is simpler than keeping pending entries for apps not yet installed. *Recommended:* keep skipping for 1.0.
 4. **Play build and the lock service.** The prominent disclosure is specified here; dropping the service in the Play build is an M9 decision. *Recommended:* keep the service, with the disclosure.

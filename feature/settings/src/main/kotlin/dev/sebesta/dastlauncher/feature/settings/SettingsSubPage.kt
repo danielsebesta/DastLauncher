@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
@@ -33,6 +34,8 @@ internal fun SettingsSubPage(
     reducedMotion: Boolean,
     onLoadIconPackPreview: (suspend (String) -> Drawable?)?,
     clockStyle: GlanceClockStyle,
+    clockTapAction: GlanceTapAction,
+    dateTapAction: GlanceTapAction,
 ) {
     Column(
         Modifier
@@ -54,6 +57,8 @@ internal fun SettingsSubPage(
             onEvent = onEvent,
             onLoadIconPackPreview = onLoadIconPackPreview,
             clockStyle = clockStyle,
+            clockTapAction = clockTapAction,
+            dateTapAction = dateTapAction,
             modifier = Modifier.weight(1f),
         )
     }
@@ -65,6 +70,8 @@ private fun SettingsSubPageBody(
     onEvent: (SettingsEvent) -> Unit,
     onLoadIconPackPreview: (suspend (String) -> Drawable?)?,
     clockStyle: GlanceClockStyle,
+    clockTapAction: GlanceTapAction,
+    dateTapAction: GlanceTapAction,
     modifier: Modifier = Modifier,
 ) {
     when (state.page) {
@@ -79,7 +86,14 @@ private fun SettingsSubPageBody(
             onLoadPreview = onLoadIconPackPreview,
         )
 
-        SettingsPage.Home -> HomeSettingsPage(state, onEvent, modifier, clockStyle)
+        SettingsPage.Home -> HomeSettingsPage(
+            state,
+            onEvent,
+            modifier,
+            clockStyle,
+            clockTapAction,
+            dateTapAction,
+        )
 
         SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
 

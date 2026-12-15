@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
@@ -53,6 +54,7 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferen
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
@@ -107,6 +109,7 @@ class BackupBridgeTest {
         assertEquals(40, settings.numbers[SettingKey.HOME_DIM_PERCENT])
         assertEquals(48, settings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP])
         assertEquals(true, settings.flags[SettingKey.HIDE_STATUS_BAR])
+        assertEquals(true, settings.flags[SettingKey.CORNER_ACTION_ENABLED])
         assertEquals(SettingKey.ROTATION_PORTRAIT_ONLY, settings.choices[SettingKey.HOME_ROTATION])
         assertEquals(false, settings.flags[SettingKey.SHOW_LABELS])
         assertEquals(false, settings.flags[SettingKey.RAIL_HAPTIC_TICK])
@@ -116,6 +119,10 @@ class BackupBridgeTest {
         assertEquals(SettingKey.OPEN_APP, settings.choices[SettingKey.GESTURE_DOUBLE_TAP])
         assertEquals("com.example.maps", settings.texts["gesture_double_tap_app_package"])
         assertEquals("personal", settings.texts["gesture_double_tap_app_profile"])
+        assertEquals(SettingKey.OPEN_APP, settings.choices[SettingKey.CLOCK_TAP_ACTION])
+        assertEquals("com.example.maps", settings.texts[SettingKey.CLOCK_TAP_PACKAGE])
+        assertEquals(".Main", settings.texts[SettingKey.CLOCK_TAP_ACTIVITY])
+        assertEquals(SettingKey.TAP_SEARCH, settings.choices[SettingKey.DATE_TAP_ACTION])
         assertEquals("google", request.webSearch.defaultEngineId)
         assertTrue(request.webSearch.engines.single { it.id == "google" }.enabled)
         assertFalse(request.webSearch.engines.single { it.id == WebSearchId.DUCKDUCKGO }.enabled)
@@ -240,11 +247,17 @@ class BackupBridgeTest {
         assertTrue(home.tickPerLetter)
         assertEquals(24, home.blockOffsetDp)
         assertFalse(home.hideStatusBar)
+        assertTrue(home.cornerActionEnabled)
         assertEquals(HomeRotation.FollowSystem, home.rotation)
         assertEquals(listOf("com.example.newicons"), fixture.launcher.iconPacksState.value)
         assertTrue(fixture.launcher.respectState.value)
         assertFalse(fixture.searchPrefs.autoLaunchState.value)
         assertEquals("google", fixture.webEngines.engine.first().id)
+        assertEquals(
+            GlanceTapAction.OpenApp("com.example.cal", ".Main"),
+            fixture.glancePreferences.clockTapAction,
+        )
+        assertEquals(GlanceTapAction.OpenSearch, fixture.glancePreferences.dateTapAction)
 
         val favourites = fixture.library.favouritesState.value
         assertEquals(FavouriteItem.App(cameraKey), favourites.first())
@@ -477,6 +490,7 @@ class BackupBridgeTest {
             SettingKey.NOTIFICATION_RESPECT_DND to true,
             SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to false,
             SettingKey.HIDE_STATUS_BAR to false,
+            SettingKey.CORNER_ACTION_ENABLED to true,
         ),
         numbers = mapOf(
             SettingKey.HOME_DIM_PERCENT to 10,
@@ -486,6 +500,8 @@ class BackupBridgeTest {
             SettingKey.PRESET_ACCENT to "Teal",
             SettingKey.ICON_SHAPE to "circle",
             SettingKey.FONT to "system",
+            SettingKey.CLOCK_TAP_PACKAGE to "com.example.cal",
+            SettingKey.CLOCK_TAP_ACTIVITY to ".Main",
         ),
         choices = mapOf(
             SettingKey.THEME to SettingKey.THEME_LIGHT,
@@ -499,6 +515,8 @@ class BackupBridgeTest {
             SettingKey.GESTURE_ROW_SWIPE_TOWARD_THUMB to SettingKey.OPEN_APP_SHEET,
             SettingKey.GESTURE_ROW_SWIPE_TOWARD_OTHER to SettingKey.NOTHING,
             SettingKey.GESTURE_HOME_WHILE_HOME to SettingKey.OPEN_SEARCH,
+            SettingKey.CLOCK_TAP_ACTION to SettingKey.OPEN_APP,
+            SettingKey.DATE_TAP_ACTION to SettingKey.TAP_SEARCH,
         ),
         lists = mapOf(SettingKey.ICON_PACK_PACKAGES to listOf("com.example.newicons")),
     )
@@ -602,6 +620,7 @@ class BackupBridgeTest {
             ),
         )
         val undo = FakeUndoCopyStore()
+        val glancePreferences = FakeGlancePreferences()
 
         suspend fun arrangeLiveState() {
             settingsRepo.setTheme(ThemeMode.Dark)
@@ -609,6 +628,7 @@ class BackupBridgeTest {
             settingsRepo.setThumbSide(ThumbSide.Left)
             settingsRepo.setHomeBlockOffset(48)
             settingsRepo.setHideStatusBar(true)
+            settingsRepo.setCornerActionEnabled(true)
             settingsRepo.setHomeRotation(HomeRotation.PortraitOnly)
             settingsRepo.setShowFavouriteLabels(false)
             settingsRepo.setTickPerLetter(false)
@@ -618,6 +638,8 @@ class BackupBridgeTest {
                 ),
             )
             webEngines.select("google")
+            glancePreferences.setClockTapAction(GlanceTapAction.OpenApp("com.example.maps", ".Main"))
+            glancePreferences.setDateTapAction(GlanceTapAction.OpenSearch)
         }
 
         fun reader(using: SettingsRepository = settingsRepo): StoreBackupReader = StoreBackupReader(
@@ -628,6 +650,7 @@ class BackupBridgeTest {
             library = library,
             launchHistory = history,
             widgetPlacements = widgets,
+            glancePreferences = glancePreferences,
         )
 
         fun exportSource(): StoreExportRequestSource =
@@ -651,6 +674,7 @@ class BackupBridgeTest {
             reader = reader(using),
             undoCopy = undo,
             appVersion = AppVersionSource { "0.9.0" },
+            glancePreferences = glancePreferences,
         )
     }
 

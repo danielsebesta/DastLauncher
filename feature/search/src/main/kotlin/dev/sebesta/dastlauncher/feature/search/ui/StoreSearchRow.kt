@@ -28,6 +28,7 @@ internal fun StoreSearchRow(text: String, store: StoreApp, onClick: () -> Unit, 
         icon = { StoreIcon() },
         modifier = modifier,
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
     )
 }
 

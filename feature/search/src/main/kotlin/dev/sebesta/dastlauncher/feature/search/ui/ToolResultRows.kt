@@ -1,20 +1,24 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.search.tools.CalculationError
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
@@ -93,13 +97,27 @@ internal fun ConversionResultRow(
 internal fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
     // Numbers and expressions read left to right in a right-to-left layout too (section 5).
     val numbers = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
-    ListItem(
-        modifier = modifier.fillMaxWidth().highlightedIf(highlighted),
-        overlineContent = overline?.let { { Text(text = it, style = numbers) } },
-        trailingContent = if (highlighted) ({ BestMatchMark() }) else null,
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+    // A plain row rather than a ListItem, so the numbers sit on the same content axis as the icons of the other rows.
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = Sizes.AppRowMinHeight)
+            .highlightedIf(highlighted)
+            .padding(SearchLayout.RowContentPadding),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = headline, style = numbers)
+        Column(modifier = Modifier.weight(1f)) {
+            if (overline != null) {
+                Text(
+                    text = overline,
+                    style = numbers,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Text(text = headline, style = numbers, color = MaterialTheme.colorScheme.onSurface)
+        }
+        if (highlighted) BestMatchMark()
     }
 }
 

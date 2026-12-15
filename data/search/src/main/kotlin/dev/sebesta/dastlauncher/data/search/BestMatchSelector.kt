@@ -9,7 +9,7 @@ internal object BestMatchSelector {
     }
 
     private fun instantChoice(rows: Map<SearchSource, List<SearchResult>>): SearchResult? =
-        rows.first(SearchSource.Commands)
+        rows.first(SearchSource.Commands)?.takeIf { it is CommandResult && it.exact }
             ?: rows.strong(SearchSource.Apps)
             ?: rows.first(SearchSource.Tools)
             ?: rows.strong(SearchSource.Shortcuts)

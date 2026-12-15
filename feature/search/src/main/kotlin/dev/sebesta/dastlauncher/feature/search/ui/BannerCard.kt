@@ -1,11 +1,25 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
@@ -15,6 +29,10 @@ import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
  * The card that stands in for a block whose source needs the user's say: grant it, or turn the source off. Once the
  * system stops showing its own permission dialog, [blocked] turns the card into a pointer to this app's settings page,
  * which is the only place the permission can still be granted (spec section 3).
+ *
+ * It is a quiet outlined card, one block high, so a missing permission never outweighs the results around it (polish
+ * audit S5): the source and the reason on the start side, both actions on the end side. At large font scales the
+ * actions move under the text instead of squeezing it. TalkBack reads the card as one group with its two buttons.
  */
 @Composable
 internal fun BannerCard(
@@ -24,21 +42,65 @@ internal fun BannerCard(
     modifier: Modifier = Modifier,
     blocked: Boolean = false,
 ) {
-    InlineBanner(
-        message = stringResource(if (blocked) banner.blockedMessageRes() else banner.messageRes()),
-        confirmLabel = stringResource(
-            when {
-                blocked -> R.string.search_banner_open_settings
-                banner.action == SearchBanner.Action.Allow -> R.string.search_banner_allow
-                else -> R.string.search_banner_set_home
-            },
-        ),
-        onConfirm = onConfirm,
-        dismissLabel = stringResource(R.string.search_banner_turn_off),
-        onDismiss = onDismiss,
-        modifier = modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
-        title = stringResource(banner.source.labelRes()),
+    val message = stringResource(if (blocked) banner.blockedMessageRes() else banner.messageRes())
+    val confirmLabel = stringResource(
+        when {
+            blocked -> R.string.search_banner_open_settings
+            banner.action == SearchBanner.Action.Allow -> R.string.search_banner_allow
+            else -> R.string.search_banner_set_home
+        },
     )
+    val stacked = LocalDensity.current.fontScale >= SearchLayout.LARGE_FONT_SCALE
+    Surface(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = Spacing.ExtraSmall)
+            .semantics { isTraversalGroup = true },
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(Sizes.Stroke, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        val text = @Composable { textModifier: Modifier ->
+            BannerText(title = stringResource(banner.source.labelRes()), message = message, modifier = textModifier)
+        }
+        val actions = @Composable {
+            TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.search_banner_turn_off)) }
+            TextButton(onClick = onConfirm) { Text(text = confirmLabel) }
+        }
+        if (stacked) {
+            Column(modifier = Modifier.padding(start = Spacing.Medium, end = Spacing.ExtraSmall)) {
+                text(Modifier.padding(top = Spacing.Small))
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall, Alignment.End),
+                ) { actions() }
+            }
+        } else {
+            Row(
+                modifier = Modifier.padding(start = Spacing.Medium, end = Spacing.ExtraSmall),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                text(Modifier.weight(1f).padding(vertical = Spacing.Small))
+                actions()
+            }
+        }
+    }
+}
+
+@Composable
+private fun BannerText(title: String, message: String, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.SegmentedGap)) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 private fun SearchBanner.blockedMessageRes(): Int = when (this) {

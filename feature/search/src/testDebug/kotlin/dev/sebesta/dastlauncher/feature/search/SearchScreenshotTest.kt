@@ -102,6 +102,7 @@ internal class SearchScreenshotTest(
         PermissionBanner(SearchPreviewData.permissionBanner),
         SuspendedApp(SearchPreviewData.suspendedApp),
         Command(SearchPreviewData.command),
+        CommandList(SearchPreviewData.commandList),
         CommandDialog(SearchPreviewData.commandDialog),
     }
 

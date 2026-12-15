@@ -44,6 +44,7 @@ internal fun SystemSettingResultRow(
         modifier = modifier.highlightedIf(highlighted),
         preview = preview,
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }

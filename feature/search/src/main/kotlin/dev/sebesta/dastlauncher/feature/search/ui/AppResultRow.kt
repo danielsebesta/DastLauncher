@@ -57,6 +57,7 @@ internal fun AppResultRow(
         dimmed = row.availability == Availability.Paused,
         suspended = suspended,
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }
@@ -80,10 +81,13 @@ private fun ProfileKind.badge(): (@Composable () -> Unit)? = when (this) {
     }
 }
 
-/** The tonal container of the best match, as home draws its highlighted row (rule 31). */
+/**
+ * The tonal container of the best match (rule 31): a pill inside the list's 16 dp margins, never edge to edge. The
+ * extra-large corner rounds a one-line row to a stadium and keeps a taller, wrapped row a rounded rectangle.
+ */
 @Composable
 internal fun Modifier.highlightedIf(highlighted: Boolean): Modifier =
-    if (highlighted) background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large) else this
+    if (highlighted) background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.extraLarge) else this
 
 @Preview(widthDp = 360)
 @Composable

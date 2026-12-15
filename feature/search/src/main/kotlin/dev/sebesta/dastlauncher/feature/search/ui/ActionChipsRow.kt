@@ -2,14 +2,16 @@ package dev.sebesta.dastlauncher.feature.search.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -52,12 +54,26 @@ private fun ActionChip(chip: ActionChip, highlighted: Boolean, onClick: () -> Un
         onClick = onClick,
         label = { Text(text = chip.label()) },
         modifier = if (description == null) Modifier else Modifier.semantics { contentDescription = description },
-        leadingIcon = if (highlighted) ({ BestMatchMark() }) else null,
-        colors = if (highlighted) {
-            AssistChipDefaults.assistChipColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
-        } else {
-            AssistChipDefaults.assistChipColors()
+        leadingIcon = when {
+            highlighted -> ({ BestMatchMark(modifier = Modifier.size(AssistChipDefaults.IconSize)) })
+
+            // A web chip hands the text to an engine: the magnifier sets it apart from the filter chips.
+            chip is ActionChip.Web -> ({ WebSearchMark() })
+
+            else -> null
         },
+        shape = SearchChipDefaults.shape,
+        colors = SearchChipDefaults.actionColors(highlighted),
+        border = null,
+    )
+}
+
+@Composable
+private fun WebSearchMark() {
+    Icon(
+        painter = painterResource(R.drawable.search_ic_web),
+        contentDescription = null,
+        modifier = Modifier.size(AssistChipDefaults.IconSize),
     )
 }
 

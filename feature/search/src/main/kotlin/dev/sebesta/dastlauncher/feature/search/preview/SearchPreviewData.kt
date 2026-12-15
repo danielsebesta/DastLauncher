@@ -252,6 +252,17 @@ internal object SearchPreviewData {
 
     val commandDialog = command.copy(pendingCommand = SearchCommand.OpenSettings)
 
+    /** A lone "/": every command is listed and none is the best match, so Enter searches the web. */
+    val commandList = SearchUiState(
+        text = "/",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Commands, SearchCommand.entries.map { SearchRow.Command(it) })),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = duckDuckGo.key,
+        filters = listOf(SearchSource.Commands),
+    )
+
     val loadingApps = SearchUiState(
         text = "ma",
         body = SearchBody.Results(emptyList(), appsLoading = true),

@@ -2,12 +2,16 @@ package dev.sebesta.dastlauncher.feature.search.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -32,20 +36,43 @@ internal fun FilterChipsRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
         item(key = "all") {
-            FilterChip(
+            SearchFilterChip(
+                label = stringResource(R.string.search_filter_all),
                 selected = selected == null,
                 onClick = { onSelect(null) },
-                label = { Text(text = stringResource(R.string.search_filter_all)) },
             )
         }
         items(sources, key = { it.name }) { source ->
-            FilterChip(
+            SearchFilterChip(
+                label = stringResource(source.labelRes()),
                 selected = selected == source,
                 onClick = { onSelect(source) },
-                label = { Text(text = stringResource(source.labelRes())) },
             )
         }
     }
+}
+
+@Composable
+private fun SearchFilterChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = { Text(text = label) },
+        leadingIcon = if (selected) {
+            {
+                Icon(
+                    painter = painterResource(R.drawable.search_ic_check),
+                    contentDescription = null,
+                    modifier = Modifier.size(FilterChipDefaults.IconSize),
+                )
+            }
+        } else {
+            null
+        },
+        shape = SearchChipDefaults.shape,
+        colors = SearchChipDefaults.filterColors(),
+        border = null,
+    )
 }
 
 @Preview(widthDp = 360)

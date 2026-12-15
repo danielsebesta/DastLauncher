@@ -29,6 +29,7 @@ internal fun ContactResultRow(
         modifier = modifier.highlightedIf(highlighted),
         preview = row.number?.let { number -> { ContactNumber(number) } },
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }

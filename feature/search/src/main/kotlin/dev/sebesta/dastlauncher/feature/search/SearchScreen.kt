@@ -86,6 +86,7 @@ internal fun SearchScreen(
         if (request.selectAll) fieldState.edit { selection = TextRange(0, request.text.length) }
     }
     AnnounceOpening(state.opening)
+    ApplySearchSystemBars()
     val listState = rememberLazyListState()
     // Each change of the text goes back to the best match (rule 7).
     LaunchedEffect(state.text) { listState.scrollToItem(0) }

@@ -29,6 +29,7 @@ internal fun ShortcutResultRow(
         modifier = modifier.highlightedIf(highlighted),
         preview = { OwningApp(row.appLabel) },
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }

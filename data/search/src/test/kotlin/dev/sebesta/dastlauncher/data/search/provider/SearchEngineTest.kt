@@ -141,7 +141,6 @@ class SearchEngineTest {
         engine(*all.toTypedArray()).search("a").first { it.isComplete }
         assertEquals(
             listOf(
-                SearchSource.Commands,
                 SearchSource.Apps,
                 SearchSource.Tools,
                 SearchSource.TypedValues,
@@ -151,7 +150,15 @@ class SearchEngineTest {
         )
         asked.clear()
         engine(*all.toTypedArray()).search("abc").first { it.isComplete }
-        assertEquals(SearchSource.entries, asked)
+        assertEquals(SearchSource.entries - SearchSource.Commands, asked)
+    }
+
+    @Test
+    fun `the commands are asked about slash text only, a lone slash included`() = runTest {
+        val asked = mutableListOf<SearchSource>()
+        val commands = ScriptedProvider(SearchSource.Commands) { asked += SearchSource.Commands }
+        engine(commands).search("/").first { it.isComplete }
+        assertEquals(listOf(SearchSource.Commands), asked)
     }
 
     @Test
@@ -333,6 +340,14 @@ class SearchEngineTest {
     fun `a slash query that names no command gets no command row`() = runTest {
         val response = engine(CommandProvider(), apps).search("/unknown").first { it.isComplete }
         assertTrue(response.blocks.none { it.source == SearchSource.Commands })
+        assertTrue(response.bestMatch?.source != SearchSource.Commands)
+    }
+
+    @Test
+    fun `a lone slash lists every command and none of them is the best match`() = runTest {
+        val response = engine(CommandProvider(), apps).search("/").first { it.isComplete }
+        val commands = response.blocks.single { it.source == SearchSource.Commands }
+        assertEquals(SearchCommand.entries.map { CommandResult(it, exact = false) }, commands.shown)
         assertTrue(response.bestMatch?.source != SearchSource.Commands)
     }
 

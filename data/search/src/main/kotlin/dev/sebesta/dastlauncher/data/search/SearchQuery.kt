@@ -15,6 +15,7 @@ class SearchQuery(val text: String, normalizer: TextNormalizer) {
     /** Rule 9. The tools, typed values and web search read the whole text; the others read its compact form. */
     fun isLongEnoughFor(source: SearchSource): Boolean = when (source) {
         SearchSource.Tools, SearchSource.TypedValues, SearchSource.Web -> text.isNotBlank()
+        SearchSource.Commands -> text.trimStart().startsWith("/")
         else -> compactLength >= source.minTextLength
     }
 }

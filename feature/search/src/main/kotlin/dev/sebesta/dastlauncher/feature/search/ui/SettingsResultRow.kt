@@ -35,6 +35,7 @@ internal fun SettingsResultRow(
         icon = { SettingsIcon() },
         modifier = modifier.highlightedIf(highlighted),
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }

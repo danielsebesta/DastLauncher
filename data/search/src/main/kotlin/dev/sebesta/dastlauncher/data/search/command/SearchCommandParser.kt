@@ -20,6 +20,22 @@ object SearchCommandParser {
         return BY_NAME[normalize(trimmed.substring(1))]
     }
 
+    /**
+     * The commands a slash text that names none yet could still become, in declaration order: a lone "/" lists all
+     * of them, "/se" lists those with a name or alias that starts with "se". Text without a leading "/" completes to
+     * nothing, and so does a name with a space after a word ("/settings now").
+     */
+    fun complete(text: String): List<SearchCommand> {
+        val trimmed = text.trim()
+        if (!trimmed.startsWith("/")) return emptyList()
+        val typed = trimmed.substring(1).trim()
+        if (typed.any(Char::isWhitespace)) return emptyList()
+        val prefix = normalize(typed)
+        return SearchCommand.entries.filter { command ->
+            (listOf(command.id) + command.aliases).any { normalize(it).startsWith(prefix) }
+        }
+    }
+
     private fun normalize(name: String): String =
         name.filter(Char::isLetterOrDigit).lowercase(Locale.ROOT)
 }

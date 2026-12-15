@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -22,7 +24,6 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -52,7 +53,11 @@ internal fun ResultsList(
         reverseLayout = reverse,
     ) {
         items(entries, key = { it.item.key }) { entry ->
-            Box(modifier = Modifier.semantics { traversalIndex = entry.order.toFloat() }) {
+            Box(
+                modifier = Modifier
+                    .semantics { traversalIndex = entry.order.toFloat() }
+                    .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
+            ) {
                 ResultItemContent(item = entry.item, onEvent = onEvent)
             }
         }
@@ -62,11 +67,9 @@ internal fun ResultsList(
 @Composable
 private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) {
     when (item) {
-        is ResultItem.SourceHeading ->
-            SectionHeader(text = stringResource(item.source.labelRes()), backdrop = Backdrop.Surface)
+        is ResultItem.SourceHeading -> BlockHeading(stringResource(item.source.labelRes()))
 
-        ResultItem.SuggestionsHeading ->
-            SectionHeader(text = stringResource(R.string.search_suggestions_heading), backdrop = Backdrop.Surface)
+        ResultItem.SuggestionsHeading -> BlockHeading(stringResource(R.string.search_suggestions_heading))
 
         is ResultItem.Row -> RowContent(item, onEvent)
 
@@ -83,11 +86,7 @@ private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) 
 
         ResultItem.LoadingApps -> MessageLine(stringResource(R.string.search_loading_apps))
 
-        is ResultItem.NoResults -> EmptyState(
-            title = stringResource(R.string.search_no_results, item.text),
-            message = stringResource(R.string.search_no_results_hint),
-            backdrop = Backdrop.Surface,
-        )
+        is ResultItem.NoResults -> NoResultsMessage(item.text)
 
         is ResultItem.StoreSearch -> StoreSearchRow(
             text = item.text,
@@ -137,13 +136,32 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
     }
 }
 
+/** Rows, the store row and cards keep the field's 16 dp margin; headings and messages pad themselves to 24 dp. */
+private val ResultItem.isInset: Boolean
+    get() = this is ResultItem.Row || this is ResultItem.StoreSearch || this is ResultItem.Banner
+
+/** A block's name: compact, on the rows' content axis, with a little air before the block it names. */
+@Composable
+private fun BlockHeading(text: String) {
+    SectionHeader(
+        text = text,
+        backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.HeadingPadding,
+        minHeight = Sizes.SectionHeaderCompact,
+    )
+}
+
 @Composable
 private fun ShowAllRow(item: ResultItem.ShowAll, onEvent: (SearchEvent) -> Unit) {
     Box(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Small),
+        modifier = Modifier.fillMaxWidth().padding(start = SearchLayout.Margin, end = SearchLayout.Margin),
         contentAlignment = Alignment.CenterStart,
     ) {
-        TextButton(onClick = { onEvent(SearchEvent.FilterSelected(item.source)) }) {
+        // The button's own inset puts its label on the content axis, under the icons of the rows.
+        TextButton(
+            onClick = { onEvent(SearchEvent.FilterSelected(item.source)) },
+            contentPadding = PaddingValues(horizontal = SearchLayout.RowInset),
+        ) {
             Text(text = stringResource(R.string.search_show_all, item.count))
         }
     }
@@ -155,7 +173,7 @@ private fun MessageLine(text: String) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+            .padding(horizontal = SearchLayout.ContentStart, vertical = Spacing.Small),
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
@@ -163,6 +181,31 @@ private fun MessageLine(text: String) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Start,
+        )
+    }
+}
+
+/**
+ * Nothing matched: start-aligned on the content axis like every other line of the results, not a centred empty
+ * state (polish audit S4). Enter still searches the web through the highlighted engine chip.
+ */
+@Composable
+private fun NoResultsMessage(text: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = SearchLayout.ContentStart, vertical = Spacing.Large),
+        verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
+    ) {
+        Text(
+            text = stringResource(R.string.search_no_results, text),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        Text(
+            text = stringResource(R.string.search_no_results_hint),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

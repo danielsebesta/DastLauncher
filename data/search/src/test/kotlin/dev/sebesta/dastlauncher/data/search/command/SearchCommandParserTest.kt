@@ -44,4 +44,27 @@ class SearchCommandParserTest {
         assertNull(SearchCommandParser.parse(""))
         assertNull(SearchCommandParser.parse("   "))
     }
+
+    @Test
+    fun `a lone slash completes to every command`() {
+        assertEquals(SearchCommand.entries.toList(), SearchCommandParser.complete("/"))
+        assertEquals(SearchCommand.entries.toList(), SearchCommandParser.complete(" / "))
+    }
+
+    @Test
+    fun `a partial name completes to the commands it could still become`() {
+        assertEquals(
+            listOf(SearchCommand.OpenSettings, SearchCommand.NextThemeStyle),
+            SearchCommandParser.complete("/s"),
+        )
+        assertEquals(listOf(SearchCommand.ToggleRail), SearchCommandParser.complete("/RA"))
+    }
+
+    @Test
+    fun `text that cannot become a command completes to nothing`() {
+        assertEquals(emptyList<SearchCommand>(), SearchCommandParser.complete("settings"))
+        assertEquals(emptyList<SearchCommand>(), SearchCommandParser.complete("/settings now"))
+        assertEquals(emptyList<SearchCommand>(), SearchCommandParser.complete("/5+3"))
+        assertEquals(emptyList<SearchCommand>(), SearchCommandParser.complete(""))
+    }
 }

@@ -40,6 +40,7 @@ internal fun CommandResultRow(
         modifier = modifier.highlightedIf(highlighted),
         preview = { CommandDescription(row.command) },
         backdrop = Backdrop.Surface,
+        contentPadding = SearchLayout.RowContentPadding,
         trailing = if (highlighted) ({ BestMatchMark() }) else null,
     )
 }

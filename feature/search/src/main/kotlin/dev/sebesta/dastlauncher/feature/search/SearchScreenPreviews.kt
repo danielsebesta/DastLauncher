@@ -47,3 +47,9 @@ private fun SearchScreenPermissionBannerPreview() {
 private fun SearchScreenFieldAtTopPreview() {
     SearchPreviewTheme { SearchScreen(state = SearchPreviewData.resultsFieldAtTop, onEvent = {}) }
 }
+
+@Preview(widthDp = 360, heightDp = 640)
+@Composable
+private fun SearchScreenCommandListPreview() {
+    SearchPreviewTheme { SearchScreen(state = SearchPreviewData.commandList, onEvent = {}) }
+}

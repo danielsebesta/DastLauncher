@@ -28,7 +28,10 @@ fun rememberWallpaperHint(): WallpaperHint {
     }
     DisposableEffect(wallpaperManager) {
         val listener = WallpaperManager.OnColorsChangedListener { colors, which ->
-            if (which and WallpaperManager.FLAG_SYSTEM != 0) hint = colors.toHint()
+            if (which and WallpaperManager.FLAG_SYSTEM != 0) {
+                // A malformed report keeps the colours already read rather than failing the composition.
+                hint = runCatching { colors.toHint() }.getOrElse { hint }
+            }
         }
         // A wallpaper service that is dead or refuses the caller throws here too, and nothing below the theme catches
         // it: a failed registration only means the colours stay as they were read.

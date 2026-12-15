@@ -51,6 +51,46 @@ class BackupWidgetLayoutTest {
     }
 
     @Test
+    fun replacesClockRoundTripsAndAnOlderFileReadsAsKeepingTheClock() {
+        val json = exportJson(
+            BackupSettings(),
+            listOf(
+                storedWidget(
+                    "cover",
+                    WidgetSurface.HOME_INLINE,
+                    sortOrder = 0,
+                    fullWidth = false,
+                    replacesClock = true,
+                ),
+            ),
+        )
+        val ready = BackupCodec.parse(json.encodeToByteArray()) as BackupReady
+        val layout = ready.document.layout.widgets.single().layout
+        assertTrue(layout.replacesClock)
+        assertFalse(layout.fillsScreen)
+
+        val older = parseText(backupWithWidgets(widgetJson("plain"))) as BackupReady
+        assertFalse(older.document.layout.widgets.single().layout.replacesClock)
+    }
+
+    @Test
+    fun aFileSettingBothFlagsKeepsOnlyFillScreen() {
+        val ready = parseText(
+            backupWithWidgets(
+                widgetJson("both", extra = ""","fillsScreen":true,"replacesClock":true""") + "," +
+                    widgetJson("clock", extra = ""","replacesClock":true"""),
+            ),
+        ) as BackupReady
+
+        val read = ready.document.layout.widgets
+        assertTrue(read[0].layout.fillsScreen)
+        assertFalse(read[0].layout.replacesClock)
+        assertFalse(read[1].layout.fillsScreen)
+        assertTrue(read[1].layout.replacesClock)
+        assertTrue(ready.invalidSections.isEmpty())
+    }
+
+    @Test
     fun anOlderFileWithoutTheFlagAndOrderStillImportsInFileOrder() {
         val ready = parseText(
             backupWithWidgets(
@@ -117,6 +157,7 @@ class BackupWidgetLayoutTest {
         sortOrder: Int,
         fullWidth: Boolean,
         fillsScreen: Boolean = false,
+        replacesClock: Boolean = false,
     ) = StoredWidget(
         providerPackage = "com.example.$label",
         providerClass = ".Widget",
@@ -130,6 +171,7 @@ class BackupWidgetLayoutTest {
             fullWidth = fullWidth,
             sortOrder = sortOrder,
             fillsScreen = fillsScreen,
+            replacesClock = replacesClock,
         ),
     )
 

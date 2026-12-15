@@ -133,7 +133,13 @@ internal fun HomeColumn(
             // with any scrub.
             val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
             profileItems(content.profileRows, environment, profileAlpha, horizontalPadding)
-            settingsSection(content.sections.size, content.onOpenSettings, mask, horizontalPadding)
+            settingsSection(
+                content.sections.size,
+                content.onOpenSettings,
+                mask,
+                horizontalPadding,
+                environment.thumbSide,
+            )
         }
     }
 }

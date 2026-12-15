@@ -87,6 +87,7 @@ internal fun LazyListScope.dastLauncherSectionItems(
                 alpha = alpha,
                 onClick = onOpenSettings,
                 labelRes = R.string.home_dastlauncher_settings_row,
+                thumbSide = environment.thumbSide,
             )
         }
     }

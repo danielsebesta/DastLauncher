@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,7 +7,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -88,6 +86,7 @@ internal fun AppRow(
     // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
     val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
+    val bleed = RowPlateBleed.of(environment.thumbSide)
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     DesignSystemAppRow(
@@ -96,7 +95,7 @@ internal fun AppRow(
             environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
         },
         icon = { RowIcon(app, states) },
-        modifier = modifier.rowChrome(environment, layer, id, alpha, openRowPopup),
+        modifier = modifier.rowPlateBleed(bleed).rowChrome(environment, layer, id, alpha, openRowPopup),
         preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
         // A suggestion carries no visible dismiss button: the row's own swipe and the App sheet's
         // "Don't suggest this app" row do that, and TalkBack gets the custom action below (maintainer, 2026-12-15).
@@ -127,7 +126,8 @@ internal fun AppRow(
         showLabel = showsLabel,
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
         minHeight = Sizes.HomeRowMinHeight,
-        contentPadding = PaddingValues(vertical = HomeTokens.RowVerticalPadding),
+        contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
+        active = environment.rowInUse(layer, id),
     )
 }
 
@@ -155,7 +155,7 @@ private fun TappablePreviewLine(
 
 /**
  * What the column adds around a row's own layout: the scrub alpha and swipe offset, the row's window bounds for
- * the touch arbiter, the scrubbed row's highlight behind the row, and Shift+Enter for the row popup.
+ * the touch arbiter, and Shift+Enter for the row popup.
  */
 @Composable
 private fun Modifier.rowChrome(
@@ -172,13 +172,6 @@ private fun Modifier.rowChrome(
     }
         .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
         .onGloballyPositioned { environment.bounds.update(layer, id, it.boundsInWindow()) }
-        .then(
-            if (environment.highlighted == RowRef(layer, id)) {
-                Modifier.background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large)
-            } else {
-                Modifier
-            },
-        )
         .onPreviewKeyEvent { event ->
             val shiftEnter = event.isShiftPressed && event.key == Key.Enter && event.type == KeyEventType.KeyUp
             if (shiftEnter) openRowPopup()

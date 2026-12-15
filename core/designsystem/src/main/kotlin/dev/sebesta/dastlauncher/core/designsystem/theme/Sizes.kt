@@ -21,6 +21,12 @@ object Sizes {
 
     /** The home row pitch: 64 dp from one row's top to the next, taller only when the label wraps. */
     val HomeRowMinHeight = 64.dp
+
+    /**
+     * How far the plate a home row wears while in use reaches past the icon and the label on each side, so the
+     * pressed row reads as one button around both rather than a strip behind the name.
+     */
+    val RowPlateInset = 12.dp
     val MediaArtwork = 56.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp

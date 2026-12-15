@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
@@ -163,7 +164,8 @@ class HomeWidgetSlotTest {
 
         assertEquals(0f, widgetBounds.left, 1f)
         assertEquals(windowWidth, widgetBounds.right, 1f)
-        assertEquals(24f * 3f, firstRowBounds.left, 1f)
+        // The row's in-use plate reaches past its icon, which stays on the 24 dp axis.
+        assertEquals((24f - Sizes.RowPlateInset.value) * 3f, firstRowBounds.left, 1f)
     }
 }
 

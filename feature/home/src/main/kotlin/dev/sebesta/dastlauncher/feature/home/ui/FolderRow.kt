@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,6 +50,7 @@ internal fun FolderRow(
     val key = folderRowId(folder.id)
     val bounds = environment.bounds
     val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
+    val bleed = RowPlateBleed.of(environment.thumbSide)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
     DesignSystemAppRow(
@@ -58,26 +58,21 @@ internal fun FolderRow(
         onClick = { environment.onFolder(folder.id) },
         icon = { FolderIcons(folder.members) },
         modifier = modifier
+            .rowPlateBleed(bleed)
             .graphicsLayer {
                 this.alpha = alpha()
                 translationX = environment.swipe.offsetOf(key)
                 translationY = environment.drag.translationOf(key)
             }
             .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
-            .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it.boundsInWindow()) }
-            .then(
-                if (environment.highlighted == RowRef(RowLayer.Favourites, key)) {
-                    Modifier.background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.large)
-                } else {
-                    Modifier
-                },
-            ),
+            .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it.boundsInWindow()) },
         preview = { FolderCount(count) },
         customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount),
         profileLabel = count,
         onClickLabel = stringResource(R.string.home_folder_action_open),
         minHeight = Sizes.HomeRowMinHeight,
-        contentPadding = PaddingValues(vertical = HomeTokens.RowVerticalPadding),
+        contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
+        active = environment.rowInUse(RowLayer.Favourites, key),
     )
 }
 

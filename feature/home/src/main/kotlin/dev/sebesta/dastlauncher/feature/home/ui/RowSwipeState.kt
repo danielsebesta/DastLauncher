@@ -17,6 +17,9 @@ internal class RowSwipeState(private val scope: CoroutineScope) {
 
     fun offsetOf(id: String): Float = if (key == id) offset.value else 0f
 
+    /** Whether row [id] is pulled or settling back; reads no offset, so it changes only as a swipe starts or ends. */
+    fun isSwiped(id: String): Boolean = key == id
+
     fun pull(id: String, signedOffset: Float) {
         key = id
         scope.launch { offset.snapTo(signedOffset) }

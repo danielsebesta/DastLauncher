@@ -12,4 +12,7 @@ internal data class PinRequest(
     val profileSerial: Long,
     val label: String,
     val requestingAppLabel: String,
-)
+) {
+    /** The labels can name a Private Space app, so only the kind and the profile are printed. */
+    override fun toString(): String = "PinRequest(kind=$kind, profileKind=$profileKind)"
+}

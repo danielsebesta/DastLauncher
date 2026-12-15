@@ -13,4 +13,13 @@ internal interface ShortcutsModule {
 
     @Binds
     fun shortcutPlatform(platform: AndroidShortcutPlatform): ShortcutPlatform
+
+    @Binds
+    fun pinRequestReader(reader: AndroidPinRequestReader): PinRequestReader
+
+    @Binds
+    fun pinFavourites(favourites: LibraryPinFavourites): PinFavourites
+
+    @Binds
+    fun pinRequestSession(session: DefaultPinRequestSession): PinRequestSession
 }

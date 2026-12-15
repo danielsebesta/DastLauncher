@@ -10,6 +10,7 @@ internal fun applyPinRequestEvent(
     is PinRequestEvent.Received -> onReceived(state, event)
     is PinRequestEvent.WidgetDestinationChanged -> onWidgetDestinationChanged(state, event)
     is PinRequestEvent.ConfirmedAdd -> onConfirmedAdd(state, event)
+    is PinRequestEvent.AcceptRefused -> onAcceptRefused(state, event)
     PinRequestEvent.Cancelled -> PinRequestTransition(clearSheet(state))
     PinRequestEvent.Closed -> PinRequestTransition(clearSheet(state))
 }
@@ -81,6 +82,15 @@ private fun onConfirmedAdd(
             listOf(PinRequestEffect.Accept(current.request, destination)),
         )
     }
+}
+
+private fun onAcceptRefused(
+    state: PinRequestsState,
+    event: PinRequestEvent.AcceptRefused,
+): PinRequestTransition = if (state.holdsHomeRole) {
+    PinRequestTransition(state.copy(sheet = PinConfirmationSheet.CannotAddAnymore(event.request)))
+} else {
+    PinRequestTransition(state)
 }
 
 private fun clearSheet(state: PinRequestsState): PinRequestsState = state.copy(sheet = null)

@@ -3,4 +3,13 @@
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Zámek obrazovky DastLauncher</string>
   <string name="lock_service_description">Zamkne obrazovku, když o to požádá gesto, které jste nastavili. Nikdy nečte obrazovku, vaše psaní ani vaše aplikace.</string>
+  <string name="pin_request_title">Přidat do oblíbených?</string>
+  <string name="pin_request_from_app">Od aplikace %1$s</string>
+  <string name="pin_request_add">Přidat</string>
+  <string name="pin_request_cancel">Zrušit</string>
+  <string name="pin_request_close">Zavřít</string>
+  <string name="pin_request_already_pinned">Už je v oblíbených</string>
+  <string name="pin_request_cannot_add">Tuhle zkratku už nejde přidat</string>
+  <string name="pin_request_private_space">Zkratky ze Soukromého prostoru přidat nelze</string>
+  <string name="pin_request_work_profile">Pracovní</string>
 </resources>

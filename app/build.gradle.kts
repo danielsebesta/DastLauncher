@@ -46,6 +46,7 @@ dependencies {
     implementation(project(":data:notifications"))
     implementation(project(":data:search"))
     implementation(project(":data:settings"))
+    implementation(project(":data:shortcuts"))
     implementation(project(":data:widgets"))
     implementation(project(":feature:glance"))
     implementation(project(":feature:home"))

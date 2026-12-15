@@ -100,4 +100,24 @@ class ApplyPinRequestEventTest {
         assertEquals(PinConfirmationSheet.ConfirmAdd(workShortcut, null), replaced.state.sheet)
         assertEquals(listOf(PinRequestEffect.SupersededPendingRequest), replaced.effects)
     }
+
+    @Test
+    fun aRefusedAcceptTurnsIntoTheCannotAddSheet() {
+        var state = PinRequestsState.initial(holdsHomeRole = true)
+        state = applyPinRequestEvent(state, receive()).state
+
+        val result = applyPinRequestEvent(state, PinRequestEvent.AcceptRefused(shortcut))
+
+        assertEquals(PinConfirmationSheet.CannotAddAnymore(shortcut), result.state.sheet)
+        assertTrue(result.effects.isEmpty())
+    }
+
+    @Test
+    fun aRefusedAcceptWithoutTheHomeRoleChangesNothing() {
+        val start = PinRequestsState.initial(holdsHomeRole = false)
+
+        val result = applyPinRequestEvent(start, PinRequestEvent.AcceptRefused(shortcut))
+
+        assertEquals(start, result.state)
+    }
 }

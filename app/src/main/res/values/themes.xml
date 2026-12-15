@@ -1,4 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- A transparent window over the system wallpaper; Compose draws everything else. -->
   <style name="Theme.DastLauncher" parent="android:Theme.Material.Wallpaper.NoTitleBar" />
@@ -8,6 +7,20 @@
     Compose applies SystemBarStyle already expects light status icons on a dark scaffold.
   -->
   <style name="Theme.DastLauncher.Settings" parent="android:Theme.Material.NoActionBar">
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLightStatusBar">false</item>
+  </style>
+
+  <!--
+    The pin confirmation is drawn over the app that asked for it (app-popup rule 41), so its window is translucent
+    and paints no background of its own: the scrim and the sheet are Compose's.
+  -->
+  <style name="Theme.DastLauncher.Pin" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowIsTranslucent">true</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:backgroundDimEnabled">false</item>
+    <item name="android:windowNoTitle">true</item>
     <item name="android:statusBarColor">@android:color/transparent</item>
     <item name="android:navigationBarColor">@android:color/transparent</item>
     <item name="android:windowLightStatusBar">false</item>

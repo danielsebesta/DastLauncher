@@ -3,4 +3,13 @@
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">DastLauncher lock screen</string>
   <string name="lock_service_description">Locks the screen when a gesture you set asks it to. It never reads the screen, your typing or your apps.</string>
+  <string name="pin_request_title">Add to your favourites?</string>
+  <string name="pin_request_from_app">From %1$s</string>
+  <string name="pin_request_add">Add</string>
+  <string name="pin_request_cancel">Cancel</string>
+  <string name="pin_request_close">Close</string>
+  <string name="pin_request_already_pinned">Already in your favourites</string>
+  <string name="pin_request_cannot_add">This shortcut can\'t be added anymore</string>
+  <string name="pin_request_private_space">Shortcuts from Private Space can\'t be added</string>
+  <string name="pin_request_work_profile">Work</string>
 </resources>

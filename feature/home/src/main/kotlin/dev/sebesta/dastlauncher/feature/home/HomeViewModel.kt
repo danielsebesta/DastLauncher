@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -81,6 +82,7 @@ import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -89,6 +91,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -126,6 +129,8 @@ class HomeViewModel @Inject internal constructor(
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     private val railTeachStore: RailTeachStore = IdleRailTeachStore,
     private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
+    /** Runs the content derivation below, so ~500 entries are not re-sorted and re-sectioned on the main thread. */
+    @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -338,7 +343,7 @@ class HomeViewModel @Inject internal constructor(
             AppIndexStatus.Unavailable -> HomeUiState.Unavailable
             AppIndexStatus.Ready -> ready(index, rows, preferences, isHomeApp, notice)
         }
-    }
+    }.flowOn(derivationDispatcher)
 
     private val mediaCard =
         mediaPlayback.card

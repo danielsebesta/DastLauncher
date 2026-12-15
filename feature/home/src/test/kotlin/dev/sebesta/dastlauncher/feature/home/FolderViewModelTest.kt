@@ -94,6 +94,7 @@ class FolderViewModelTest {
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     private fun TestScope.started(): HomeViewModel = viewModel().also { viewModel ->

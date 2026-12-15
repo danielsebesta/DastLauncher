@@ -76,6 +76,7 @@ class NotificationPreviewTest {
         mediaPlayback = FakeMediaPlaybackRepository(),
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = FakeSettingsRepository(),
+        derivationDispatcher = mainDispatcherRule.testDispatcher,
     )
 
     @Test

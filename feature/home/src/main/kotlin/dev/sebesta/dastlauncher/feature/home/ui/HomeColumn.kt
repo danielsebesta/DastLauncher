@@ -16,14 +16,17 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -70,13 +73,16 @@ internal class ColumnContent(
  * [othersAlpha], which is 0 while scrubbing and rises back to 1 after the finger lifts (spec rule 31). Hidden rows keep
  * their height.
  *
+ * [entry] is read through a provider, not a value: the mask is shared by every row and resolved inside the rows'
+ * draw scopes, so a scrub step invalidates draw only — never the column's item provider.
+ *
  * @property entry the rail entry that was scrubbed last: 0 is the favourites, 1 and up the sections.
  */
-internal class ColumnMask(val entry: Int?, val othersAlpha: () -> Float) {
-    fun alphaOf(rowEntry: Int): Float = if (rowEntry == entry) 1f else othersAlpha()
+internal class ColumnMask(val entry: () -> Int?, val othersAlpha: () -> Float) {
+    fun alphaOf(rowEntry: Int): Float = if (rowEntry == entry()) 1f else othersAlpha()
 
     companion object {
-        val None = ColumnMask(entry = null, othersAlpha = { 1f })
+        val None = ColumnMask(entry = { null }, othersAlpha = { 1f })
     }
 }
 
@@ -108,17 +114,19 @@ internal fun HomeColumn(
     ) {
         // The widget is the column's first item, under the header and above the card and favourites (spec rule 2).
         content.widget?.let { widget ->
-            item(key = "widget") { Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() } }
+            item(key = "widget", contentType = "widget") {
+                Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
+            }
         }
         content.card?.let { card ->
-            item(key = "card") {
+            item(key = "card", contentType = "card") {
                 Box(Modifier.padding(horizontalPadding).graphicsLayer { alpha = mask.alphaOf(0) }) { card() }
             }
         }
         favouriteItems(content.favourites, environment, mask, horizontalPadding)
         suggestionItems(content.suggestions, environment, mask, horizontalPadding)
         if (content.showList) {
-            item(key = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
+            item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask, horizontalPadding)
             // The "DastLauncher" section ends the app list, after the last letter section and before the profile
             // rows; it has no rail entry, so it fades with any scrub.
@@ -155,7 +163,9 @@ private fun LazyListScope.favouriteItems(
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
-        item(key = "no-favourites") { Box(Modifier.padding(horizontalPadding)) { NoFavouritesLine(alpha) } }
+        item(key = "no-favourites", contentType = "favourites-empty") {
+            Box(Modifier.padding(horizontalPadding)) { NoFavouritesLine(alpha) }
+        }
         return
     }
     // While a favourite is dragged the column shows the drag's preview order, and siblings take their new
@@ -168,7 +178,9 @@ private fun LazyListScope.favouriteItems(
         }
     } ?: favourites
     val placement = if (environment.reducedMotion) null else spring<IntOffset>()
-    itemsIndexed(shown, key = { _, favourite -> favouriteKey(favourite) }) { _, favourite ->
+    itemsIndexed(shown, key = { _, favourite ->
+        favouriteKey(favourite)
+    }, contentType = { _, _ -> "favourite" }) { _, favourite ->
         val index = favourites.indexOf(favourite)
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placement) else Modifier
         Box(Modifier.padding(horizontalPadding)) {
@@ -206,7 +218,7 @@ private fun LazyListScope.suggestionItems(
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (suggestions.isNotEmpty()) {
         // A quiet caption sets the suggested rows apart from the favourites above them (maintainer polish).
-        item(key = "suggestions-heading") {
+        item(key = "suggestions-heading", contentType = "suggestions-heading") {
             Box(Modifier.padding(horizontalPadding)) {
                 Text(
                     text = stringResource(R.string.home_suggestions_heading),
@@ -219,7 +231,7 @@ private fun LazyListScope.suggestionItems(
             }
         }
     }
-    items(suggestions, key = { "suggestion:${rowId(it.id)}" }) { app ->
+    items(suggestions, key = { "suggestion:${rowId(it.id)}" }, contentType = { "suggestion" }) { app ->
         // A dismissed suggestion fades out over the theme's default effects spec rather than vanishing; the
         // theme snaps that spec while reduced motion is on (maintainer, 2026-12-15).
         val fadeOut = if (environment.reducedMotion) null else MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -245,24 +257,28 @@ private fun LazyListScope.sectionItems(
 ) {
     sections.forEachIndexed { index, section ->
         val alpha = { mask.alphaOf(rowEntry = index + 1) }
-        item(key = "section:${section.label}") {
-            val description = if (section.label == AppSection.OTHER) {
-                stringResource(R.string.home_rail_symbols)
-            } else {
-                stringResource(R.string.home_section_heading, section.label)
-            }
-            // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
-            Box(Modifier.padding(horizontalPadding)) {
-                SectionHeader(
-                    text = section.label,
-                    modifier = Modifier.graphicsLayer { this.alpha = alpha() },
-                    contentDescription = description,
-                    contentPadding = PaddingValues(),
-                    minHeight = HomeTokens.SectionHeaderHeight,
-                )
+        item(key = "section:${section.label}", contentType = "section-header") {
+            // The rail's scrub wave slides this heading horizontally, so it is pinned to LTR: in RTL a
+            // translateX would push the letter into the column instead of toward the rail.
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                val description = if (section.label == AppSection.OTHER) {
+                    stringResource(R.string.home_rail_symbols)
+                } else {
+                    stringResource(R.string.home_section_heading, section.label)
+                }
+                // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
+                Box(Modifier.padding(horizontalPadding)) {
+                    SectionHeader(
+                        text = section.label,
+                        modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                        contentDescription = description,
+                        contentPadding = PaddingValues(),
+                        minHeight = HomeTokens.SectionHeaderHeight,
+                    )
+                }
             }
         }
-        items(section.entries, key = { "row:${rowId(it.id)}" }) { app ->
+        items(section.entries, key = { "row:${rowId(it.id)}" }, contentType = { "app-row" }) { app ->
             Box(Modifier.padding(horizontalPadding)) {
                 AppRow(app, RowLayer.AppList, environment, alpha)
             }
@@ -277,14 +293,14 @@ private fun LazyListScope.profileItems(
     horizontalPadding: PaddingValues,
 ) {
     rows.workApps?.let { workApps ->
-        item(key = "work-apps") {
+        item(key = "work-apps", contentType = "work-apps") {
             Box(Modifier.padding(horizontalPadding)) {
                 WorkAppsRow(workApps, alpha, rows.onWorkPausedChange)
             }
         }
     }
     rows.privateSpace?.let { space ->
-        item(key = "private-space") {
+        item(key = "private-space", contentType = "private-space") {
             Box(Modifier.padding(horizontalPadding)) {
                 PrivateSpaceHeader(
                     isLocked = space.isLocked,
@@ -299,7 +315,7 @@ private fun LazyListScope.profileItems(
             }
         }
         if (!space.isLocked && rows.privateExpanded) {
-            items(space.entries, key = { "row:${rowId(it.id)}" }) { app ->
+            items(space.entries, key = { "row:${rowId(it.id)}" }, contentType = { "app-row" }) { app ->
                 Box(Modifier.padding(horizontalPadding)) {
                     AppRow(app, RowLayer.AppList, environment, alpha)
                 }
@@ -371,7 +387,7 @@ private fun HomeColumnScrubbingPreview() {
                     privateSpace = PrivateSpace(PreviewData.PRIVATE_SERIAL, false, null, listOf(vault)),
                 ),
             ),
-            mask = ColumnMask(entry = 1, othersAlpha = { 0f }),
+            mask = ColumnMask(entry = { 1 }, othersAlpha = { 0f }),
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
             contentPadding = PaddingValues(),

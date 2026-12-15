@@ -232,21 +232,14 @@ private fun DrawScope.drawRail(
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
         val thinned = geometry.pitch < paint.thinPitch && index % 2 == 1
         val glyphColor = if (isHighlighted) paint.accent else paint.color
-        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint) {
-            if (thinned && !isHighlighted) {
-                drawCircle(paint.color, paint.dotRadius, center, alpha)
-            } else {
-                val text = if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
-                val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
-                drawText(
-                    text,
-                    color = glyphColor,
-                    topLeft = topLeft,
-                    alpha = alpha,
-                    shadow = paint.glyphShadow(alpha),
-                )
-            }
+        // Only sections draw a letter (or a dot when thinned); the other entries are glyph shapes, so the
+        // letter's text layout is fetched lazily and no closure is allocated per entry per frame.
+        val text = if (entry.kind == RailEntryKind.Section) {
+            if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
+        } else {
+            null
         }
+        drawEntry(entry, center, alpha, isHighlighted, glyphColor, paint, text, thinned)
     }
 }
 
@@ -257,10 +250,25 @@ private fun DrawScope.drawEntry(
     highlighted: Boolean,
     glyphColor: Color,
     paint: RailPaint,
-    drawLetter: DrawScope.() -> Unit,
+    text: androidx.compose.ui.text.TextLayoutResult?,
+    thinned: Boolean,
 ) {
     when (entry.kind) {
-        RailEntryKind.Section -> drawLetter()
+        RailEntryKind.Section -> {
+            checkNotNull(text)
+            if (thinned && !highlighted) {
+                drawCircle(paint.color, paint.dotRadius, center, alpha)
+            } else {
+                val topLeft = Offset(center.x - text.size.width / 2f, center.y - text.size.height / 2f)
+                drawText(
+                    text,
+                    color = glyphColor,
+                    topLeft = topLeft,
+                    alpha = alpha,
+                    shadow = paint.glyphShadow(alpha),
+                )
+            }
+        }
 
         else -> {
             // The same soft shadow the letters get from drawText, drawn as an offset dark copy.

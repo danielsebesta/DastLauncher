@@ -85,7 +85,7 @@ internal fun LazyListScope.settingsSection(
 ) {
     val settingsEntry = sectionCount + 1
     val alpha = { mask.alphaOf(rowEntry = settingsEntry) }
-    item(key = "section:$SETTINGS_RAIL_KEY") {
+    item(key = "section:$SETTINGS_RAIL_KEY", contentType = "section-header") {
         val label = stringResource(R.string.home_settings_row)
         Box(Modifier.padding(horizontalPadding)) {
             SectionHeader(
@@ -97,7 +97,7 @@ internal fun LazyListScope.settingsSection(
             )
         }
     }
-    item(key = SETTINGS_RAIL_KEY) {
+    item(key = SETTINGS_RAIL_KEY, contentType = "settings-row") {
         Box(Modifier.padding(horizontalPadding)) {
             SettingsEntryRow(alpha, onOpenSettings, thumbSide = thumbSide)
         }

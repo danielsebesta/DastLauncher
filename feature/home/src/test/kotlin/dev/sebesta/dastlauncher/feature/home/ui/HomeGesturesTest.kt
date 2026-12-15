@@ -112,8 +112,8 @@ class HomeGesturesTest {
 
     @Test
     fun aTouchOnARowIsTheRowWhetherItIsAFavouriteOrInTheList() {
-        bounds.update(RowLayer.Favourites, "maps", Rect(0f, 600f, 900f, 700f))
-        bounds.update(RowLayer.AppList, "phone", Rect(0f, 900f, 900f, 1000f))
+        bounds.update(RowLayer.Favourites, "maps") { Rect(0f, 600f, 900f, 700f) }
+        bounds.update(RowLayer.AppList, "phone") { Rect(0f, 900f, 900f, 1000f) }
 
         assertEquals(TouchTarget.Row("maps", favourite = true), gestures.classify(Offset(400f, 650f)))
         assertEquals(TouchTarget.Row("phone"), gestures.classify(Offset(400f, 950f)))
@@ -135,7 +135,7 @@ class HomeGesturesTest {
 
     @Test
     fun aTouchInTheStripIsTheRailEvenOverARow() {
-        bounds.update(RowLayer.Favourites, "maps", Rect(0f, 1500f, 1080f, 1600f))
+        bounds.update(RowLayer.Favourites, "maps") { Rect(0f, 1500f, 1080f, 1600f) }
 
         assertEquals(TouchTarget.Rail, gestures.classify(Offset(1000f, 1540f)))
     }
@@ -198,9 +198,9 @@ class HomeGesturesTest {
     }
 
     private fun favouriteDrag() {
-        bounds.update(RowLayer.Favourites, "a", Rect(0f, 600f, 900f, 700f))
-        bounds.update(RowLayer.Favourites, "b", Rect(0f, 700f, 900f, 800f))
-        bounds.update(RowLayer.Favourites, "c", Rect(0f, 800f, 900f, 900f))
+        bounds.update(RowLayer.Favourites, "a") { Rect(0f, 600f, 900f, 700f) }
+        bounds.update(RowLayer.Favourites, "b") { Rect(0f, 700f, 900f, 800f) }
+        bounds.update(RowLayer.Favourites, "c") { Rect(0f, 800f, 900f, 900f) }
         gestures.favouriteKeys = listOf("a", "b", "c")
         gestures.dragThreshold = 10f
     }
@@ -237,7 +237,7 @@ class HomeGesturesTest {
         favouriteDrag()
         val app = dev.sebesta.dastlauncher.feature.home.data.PreviewData.entry("Maps", "M")
         gestures.appsById = mapOf(rowId(app.id) to app)
-        bounds.update(RowLayer.Favourites, rowId(app.id), Rect(0f, 600f, 900f, 700f))
+        bounds.update(RowLayer.Favourites, rowId(app.id)) { Rect(0f, 600f, 900f, 700f) }
         gestures.favouriteKeys = listOf(rowId(app.id))
 
         gestures.handle(ArbiterEffect.DragArmed(rowId(app.id)))
@@ -372,7 +372,7 @@ class HomeGesturesTest {
     /** Puts Maps on a favourite row and runs an armed row swipe on it toward the given side. */
     private fun commitRowSwipe(towardThumb: Boolean) {
         gestures.appsById = mapOf(rowId(maps.id) to maps)
-        bounds.update(RowLayer.Favourites, rowId(maps.id), Rect(0f, 600f, 900f, 700f))
+        bounds.update(RowLayer.Favourites, rowId(maps.id)) { Rect(0f, 600f, 900f, 700f) }
         gestures.classify(Offset(400f, 650f))
         gestures.handle(ArbiterEffect.SwipeMoved(rowId(maps.id), 110f, towardThumb))
         gestures.handle(ArbiterEffect.SwipeArmed(rowId(maps.id)))
@@ -410,7 +410,7 @@ class HomeGesturesTest {
         val suggestion = PreviewData.suggestedApps.first()
         gestures.appsById = mapOf(rowId(suggestion.id) to suggestion)
         gestures.suggestionsByKey = mapOf(rowId(suggestion.id) to suggestion)
-        bounds.update(RowLayer.Favourites, rowId(suggestion.id), Rect(0f, 600f, 900f, 700f))
+        bounds.update(RowLayer.Favourites, rowId(suggestion.id)) { Rect(0f, 600f, 900f, 700f) }
         gestures.classify(Offset(400f, 650f))
 
         gestures.handle(ArbiterEffect.SwipeMoved(rowId(suggestion.id), 110f, true))

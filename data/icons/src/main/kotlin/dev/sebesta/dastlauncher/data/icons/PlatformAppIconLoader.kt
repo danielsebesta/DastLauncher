@@ -70,11 +70,14 @@ internal class PlatformAppIconLoader @Inject constructor(
             combine(
                 settingsStore.themeMode,
                 settingsRepository.appearance,
-            ) { mode, appearance ->
+                // The stamp also emits on wallpaper-colour changes, so themed icons drawn under the old
+                // wallpaper's accent are forgotten as soon as the wallpaper does.
+                wallpaperAccentStamp.changes(),
+            ) { mode, appearance, accentStamp ->
                 val host = context.resources.configuration
                 val effective = IconThemeConfiguration.effective(host, mode)
                 hostConfiguration.update(effective)
-                IconThemeConfiguration.appearanceKey(appearance, wallpaperAccentStamp.current())
+                IconThemeConfiguration.appearanceKey(appearance, accentStamp)
             }.distinctUntilChanged().drop(1).collect { _ ->
                 packPlatform.forgetAll()
                 forgetFinishedIcons()

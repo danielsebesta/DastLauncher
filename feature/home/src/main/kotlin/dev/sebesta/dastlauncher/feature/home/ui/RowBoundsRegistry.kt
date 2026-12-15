@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
 
 /** Which part of the column a row belongs to. An app can be in both, so a row is known by layer and id. */
 internal enum class RowLayer {
@@ -14,25 +16,43 @@ internal data class RowRef(val layer: RowLayer, val id: String)
 /**
  * Where each visible row is, in window coordinates. The touch arbiter needs it to know what lies under a finger,
  * and a launch needs it for its source bounds. Rows add and remove themselves as they scroll in and out.
+ *
+ * Rows hand over their [LayoutCoordinates] rather than a resolved [Rect]: `boundsInWindow()` walks the layout
+ * tree, and the placement pass runs on every scroll frame, while the bounds are only ever read on touch-down,
+ * drag or launch. Resolving lazily keeps the per-frame write a plain reference store.
  */
 internal class RowBoundsRegistry {
-    private val bounds = RowLayer.entries.associateWith { HashMap<String, Rect>() }
+    private val providers = RowLayer.entries.associateWith { HashMap<String, () -> Rect?>() }
 
-    fun update(layer: RowLayer, id: String, rect: Rect) {
-        bounds.getValue(layer)[id] = rect
+    fun update(layer: RowLayer, id: String, coordinates: LayoutCoordinates) {
+        providers.getValue(layer)[id] = { coordinates.windowBounds() }
+    }
+
+    /** Fixed bounds for tests, where there is no layout to ask. */
+    fun update(layer: RowLayer, id: String, bounds: () -> Rect?) {
+        providers.getValue(layer)[id] = bounds
     }
 
     fun remove(layer: RowLayer, id: String) {
-        bounds.getValue(layer).remove(id)
+        providers.getValue(layer).remove(id)
     }
 
-    fun boundsOf(layer: RowLayer, id: String): Rect? = bounds.getValue(layer)[id]
+    fun boundsOf(layer: RowLayer, id: String): Rect? = providers.getValue(layer)[id]?.invoke()
 
     fun rowAt(x: Float, y: Float): RowRef? = find { it.contains(Offset(x, y)) }
 
     fun rowAtHeight(y: Float): RowRef? = find { y >= it.top && y < it.bottom }
 
     private fun find(matches: (Rect) -> Boolean): RowRef? = RowLayer.entries.firstNotNullOfOrNull { layer ->
-        bounds.getValue(layer).entries.firstOrNull { matches(it.value) }?.let { RowRef(layer, it.key) }
+        providers.getValue(layer).entries
+            .firstNotNullOfOrNull { (id, provider) ->
+                provider()?.let { bounds ->
+                    if (matches(bounds)) RowRef(layer, id) else null
+                }
+            }
     }
+
+    /** A row can be disposed between the touch and this read; its coordinates are then detached and refuse. */
+    private fun LayoutCoordinates.windowBounds(): Rect? =
+        runCatching { boundsInWindow() }.getOrNull()
 }

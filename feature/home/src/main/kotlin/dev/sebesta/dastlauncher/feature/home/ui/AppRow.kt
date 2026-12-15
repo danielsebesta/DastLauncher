@@ -19,7 +19,6 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -171,7 +170,7 @@ private fun Modifier.rowChrome(
         translationY = environment.drag.translationOf(id)
     }
         .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
-        .onGloballyPositioned { environment.bounds.update(layer, id, it.boundsInWindow()) }
+        .onGloballyPositioned { environment.bounds.update(layer, id, it) }
         .onPreviewKeyEvent { event ->
             val shiftEnter = event.isShiftPressed && event.key == Key.Enter && event.type == KeyEventType.KeyUp
             if (shiftEnter) openRowPopup()

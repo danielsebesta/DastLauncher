@@ -14,7 +14,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -66,7 +65,7 @@ internal fun FolderRow(
                 translationY = environment.drag.translationOf(key)
             }
             .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
-            .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it.boundsInWindow()) },
+            .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it) },
         preview = { FolderCount(count) },
         customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount),
         profileLabel = count,

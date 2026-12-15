@@ -14,8 +14,19 @@ class IconCacheBudgetTest {
     }
 
     @Test
-    fun `a device with little memory still holds a screenful of icons`() {
-        assertEquals(64 * iconBytes, iconMemoryCacheBytes(memoryClassMb = 16, iconSizePx = 144))
+    fun `a device with little memory gets its share, not a fixed floor`() {
+        // 6 % of 16 MB is under a screenful of 144 px icons; the share still wins over the floor.
+        val share = 16L * 1024 * 1024 * 6 / 100
+        assertTrue(share < 64 * iconBytes)
+        assertEquals(share, iconMemoryCacheBytes(memoryClassMb = 16, iconSizePx = 144))
+    }
+
+    @Test
+    fun `a bigger icon does not lift the budget past the share`() {
+        assertEquals(
+            iconMemoryCacheBytes(memoryClassMb = 16, iconSizePx = 96),
+            iconMemoryCacheBytes(memoryClassMb = 16, iconSizePx = 192),
+        )
     }
 
     @Test
@@ -24,7 +35,7 @@ class IconCacheBudgetTest {
     }
 
     @Test
-    fun `the budget grows with the icon size`() {
-        assertTrue(iconMemoryCacheBytes(16, 192) > iconMemoryCacheBytes(16, 96))
+    fun `the budget grows with the icon size on a generous device`() {
+        assertTrue(iconMemoryCacheBytes(1024, 192) > iconMemoryCacheBytes(1024, 96))
     }
 }

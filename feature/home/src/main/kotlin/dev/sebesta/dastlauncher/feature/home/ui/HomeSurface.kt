@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -86,9 +87,12 @@ internal fun HomeSurface(
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
     val column = scene.column
     // At rest means no list behind the scrim and no sheet or popup over the column (a folder row's sheet included).
-    val listClosed = !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null
-    val atRest = listClosed && column.atRest
-    val searchFromColumn = !column.listState.canScrollForward
+    // Read through derived state: scroll-offset reads change on every frame, and only a flip may recompose.
+    val listClosed by remember(scene.state, column) {
+        derivedStateOf { !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null }
+    }
+    val atRest by remember(listClosed, column) { derivedStateOf { listClosed && column.atRest } }
+    val searchFromColumn by remember(column.listState) { derivedStateOf { !column.listState.canScrollForward } }
     val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
     val rowSwipeTowardOther = scene.state.gestures.rowSwipeTowardOther != GestureAction.Nothing
@@ -180,6 +184,11 @@ private fun ColumnPane(
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15). At rest
     // the list is not in the column at all, so there is nothing to spare room for.
     val spare = if (column.listOpen) with(density) { metrics.columnHeight.toDp() } else 0.dp
+    // One mask for the column's whole life: the scrubbed entry and the fade are read inside the rows' draw
+    // scopes, so crossing a letter while scrubbing never rebuilds the item provider.
+    val mask = remember(column) {
+        ColumnMask(entry = { column.lastScrubbedEntry }) { 1f - column.mask.value }
+    }
     HomeColumn(
         content = ColumnContent(
             favourites = state.favouriteItems,
@@ -192,7 +201,7 @@ private fun ColumnPane(
             suggestions = state.suggestedApps,
             dastLauncherSection = state.dastLauncherSection,
         ),
-        mask = ColumnMask(column.lastScrubbedEntry) { 1f - column.mask.value },
+        mask = mask,
         listState = column.listState,
         environment = environment,
         contentPadding = PaddingValues(

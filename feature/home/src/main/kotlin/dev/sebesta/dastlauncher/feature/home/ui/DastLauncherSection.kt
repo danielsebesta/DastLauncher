@@ -45,7 +45,7 @@ internal fun LazyListScope.dastLauncherSectionItems(
 ) {
     // No rail entry can ever select this section, so it always takes the "others" alpha while scrubbing.
     val alpha = { mask.alphaOf(rowEntry = DASTLAUNCHER_MASK_ENTRY) }
-    item(key = "section:$DASTLAUNCHER_SECTION_KEY") {
+    item(key = "section:$DASTLAUNCHER_SECTION_KEY", contentType = "section-header") {
         val label = stringResource(R.string.home_dastlauncher_section)
         Box(Modifier.padding(horizontalPadding)) {
             SectionHeader(
@@ -58,7 +58,7 @@ internal fun LazyListScope.dastLauncherSectionItems(
         }
     }
     if (section.recentApps.isNotEmpty()) {
-        item(key = "$DASTLAUNCHER_SECTION_KEY:recent-heading") {
+        item(key = "$DASTLAUNCHER_SECTION_KEY:recent-heading", contentType = "recent-heading") {
             Box(Modifier.padding(horizontalPadding)) {
                 Text(
                     text = stringResource(R.string.home_recently_installed_title),
@@ -70,7 +70,9 @@ internal fun LazyListScope.dastLauncherSectionItems(
                 )
             }
         }
-        items(section.recentApps, key = { "$DASTLAUNCHER_SECTION_KEY:${rowId(it.id)}" }) { app ->
+        items(section.recentApps, key = {
+            "$DASTLAUNCHER_SECTION_KEY:${rowId(it.id)}"
+        }, contentType = { "app-row" }) { app ->
             Box(Modifier.padding(horizontalPadding)) {
                 AppRow(
                     app = app,
@@ -82,7 +84,7 @@ internal fun LazyListScope.dastLauncherSectionItems(
             }
         }
     }
-    item(key = "$DASTLAUNCHER_SECTION_KEY:settings") {
+    item(key = "$DASTLAUNCHER_SECTION_KEY:settings", contentType = "settings-row") {
         Box(Modifier.padding(horizontalPadding)) {
             SettingsEntryRow(
                 alpha = alpha,

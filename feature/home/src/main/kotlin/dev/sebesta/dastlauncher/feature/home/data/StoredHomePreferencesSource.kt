@@ -35,6 +35,7 @@ internal class StoredHomePreferencesSource @Inject constructor(
             blockOffsetDp = home.blockOffsetDp,
             statusBarVisible = !home.hideStatusBar,
             cornerActionEnabled = home.cornerActionEnabled,
+            privateSpaceHideWhenLocked = home.privateSpaceHideWhenLocked,
         )
     }
 }

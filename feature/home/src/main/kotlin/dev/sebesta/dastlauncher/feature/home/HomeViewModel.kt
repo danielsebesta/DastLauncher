@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,6 +15,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
@@ -761,7 +763,9 @@ class HomeViewModel @Inject internal constructor(
                 enabled = preferences.showSuggestions,
             ),
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
-            privateSpace = index.privateSpace?.takeUnless { it.isLocked && it.isHiddenWhenLocked == true },
+            privateSpace = index.privateSpace?.takeUnless { space ->
+                space.isLocked && space.hiddenWhenLocked(preferences.privateSpaceHideWhenLocked)
+            },
             privateSection = PrivateSectionState(local.privateExpanded, privateSpaceActions.offersSettings),
             preferences = preferences,
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
@@ -994,6 +998,18 @@ class HomeViewModel @Inject internal constructor(
         )
     }
 }
+
+/**
+ * App index spec rule 54: on Android 16+ the system's own flag decides and DastLauncher's switch is ignored; on
+ * Android 15 the index's flag is only the placeholder the settings store was meant to fill, so the stored switch
+ * decides here instead.
+ */
+private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
+        isHiddenWhenLocked == true
+    } else {
+        ownSetting || isHiddenWhenLocked == true
+    }
 
 /**
  * Runs the binding a settled Home press resolved to, as far as home itself can: search and lock raise

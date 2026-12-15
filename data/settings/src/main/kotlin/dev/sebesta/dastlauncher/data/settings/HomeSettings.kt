@@ -18,6 +18,10 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  * @param rotation whether home may rotate with the device or stays portrait (parity T6). Follows the system
  *   by default, which is what an unset orientation already did.
  * @param cornerActionEnabled the corner quick-action button and its sheet on home (parity X5). Off by default.
+ * @param privateSpaceHideWhenLocked Android 15's own "hide private space when locked" (app index spec rule 54),
+ *   off by default and ignored on Android 16+, where the system's flag wins. A plain launcher-behaviour
+ *   boolean: it says how home draws the locked space, never anything about the space itself, and a backup
+ *   never carries it because exporting it would reveal that a space exists.
  */
 data class HomeSettings(
     val thumbSide: ThumbSide = ThumbSide.Right,
@@ -30,4 +34,5 @@ data class HomeSettings(
     val hideStatusBar: Boolean = false,
     val rotation: HomeRotation = HomeRotation.FollowSystem,
     val cornerActionEnabled: Boolean = false,
+    val privateSpaceHideWhenLocked: Boolean = false,
 )

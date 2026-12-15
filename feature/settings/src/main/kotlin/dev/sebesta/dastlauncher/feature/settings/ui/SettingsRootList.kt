@@ -45,6 +45,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
@@ -130,7 +131,7 @@ private fun SettingsSectionGroup(
         SectionHeader(stringResource(heading), backdrop = Backdrop.Surface)
         SettingsCardGroup {
             unindexed(sections) { section ->
-                val page = section.page
+                val page = section.pageFor(state)
                 val tint = colorPairs[SettingsSection.entries.indexOf(section) % colorPairs.size]
                 ListItem(
                     onClick = { page?.let { onEvent(SettingsEvent.PageOpened(it)) } },
@@ -162,6 +163,13 @@ private fun SettingsSectionGroup(
         }
     }
 }
+
+/**
+ * The page a section opens today; "Profiles and privacy" has content only on Android 15+, where its Private
+ * space rows exist (app index spec rule 48), so below that it keeps saying "Coming soon".
+ */
+private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
+    page.takeIf { this != SettingsSection.Privacy || state.privateSpaceSupported }
 
 @Composable
 private fun SettingsSectionBadge(

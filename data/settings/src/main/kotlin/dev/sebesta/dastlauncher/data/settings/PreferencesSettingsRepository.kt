@@ -97,6 +97,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             hideStatusBar = preferences[StoredKeys.HideStatusBar] ?: false,
             rotation = preferences[StoredKeys.HomeRotation].toHomeRotation(),
             cornerActionEnabled = preferences[StoredKeys.CornerActionEnabled] ?: false,
+            privateSpaceHideWhenLocked = preferences[StoredKeys.PrivateSpaceHideWhenLocked] ?: false,
         )
     }
 
@@ -203,6 +204,10 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setCornerActionEnabled(on: Boolean) {
         dataStore.edit { it[StoredKeys.CornerActionEnabled] = on }
+    }
+
+    override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {
+        dataStore.edit { it[StoredKeys.PrivateSpaceHideWhenLocked] = on }
     }
 
     override suspend fun setThumbSide(side: ThumbSide) {

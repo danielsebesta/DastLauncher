@@ -21,6 +21,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -33,10 +34,13 @@ class SettingsSearchViewModelTest {
         mapOf(
             R.string.settings_thumb_side_title to "Thumb side",
             R.string.settings_accent_preset_title to "Preset accent",
+            R.string.settings_private_space_title to "Private space",
+            R.string.settings_private_space_hide_title to "Hide when locked",
+            R.string.settings_search_synonyms_private_space to "soukromý prostor",
         ),
     )
 
-    private fun viewModel() = SettingsViewModel(
+    private fun viewModel(sdk: Int = 0) = SettingsViewModel(
         settings = FakeSettingsRepository(),
         webEngines = FakeWebEngineRepository(),
         homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true),
@@ -50,6 +54,7 @@ class SettingsSearchViewModelTest {
         strings = strings,
         glancePreferences = FakeGlancePreferences(),
         customFonts = FakeCustomFontStore(),
+        deviceSdk = DeviceSdk { sdk },
     )
 
     @Test
@@ -104,8 +109,27 @@ class SettingsSearchViewModelTest {
         assertEquals("thumb", root.searchQuery)
     }
 
-    private fun withViewModel(test: suspend Subscription.(SettingsViewModel) -> Unit) = runTest {
-        val viewModel = viewModel()
+    @Test
+    fun privateSpaceResultsNeedAndroid15() {
+        withViewModel(sdk = 35) { viewModel ->
+            viewModel.onEvent(SettingsEvent.SearchQueryChanged("private space"))
+
+            val state = settled()
+            assertTrue(SearchableSetting.PrivateSpace in state.searchResults)
+            assertTrue(SearchableSetting.PrivateSpaceHideWhenLocked in state.searchResults)
+        }
+        withViewModel(sdk = 34) { viewModel ->
+            viewModel.onEvent(SettingsEvent.SearchQueryChanged("private space"))
+
+            assertEquals(emptyList<SearchableSetting>(), settled().searchResults)
+        }
+    }
+
+    private fun withViewModel(
+        sdk: Int = 0,
+        test: suspend Subscription.(SettingsViewModel) -> Unit,
+    ) = runTest {
+        val viewModel = viewModel(sdk)
         viewModel.uiState.test {
             awaitItem()
             Subscription(this@runTest, this).test(viewModel)

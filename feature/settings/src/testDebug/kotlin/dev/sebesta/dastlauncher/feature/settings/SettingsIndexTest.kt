@@ -73,6 +73,7 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.search),
         settingsScene(SettingsPreviewData.notifications),
         settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
+        settingsScene(SettingsPreviewData.privacy),
         settingsScene(SettingsPreviewData.about),
         Scene(
             SettingsPage.Backup,

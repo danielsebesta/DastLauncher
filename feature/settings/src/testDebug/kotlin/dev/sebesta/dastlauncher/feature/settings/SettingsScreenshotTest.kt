@@ -97,6 +97,7 @@ internal class SettingsScreenshotTest(
         Search(SettingsPreviewData.search),
         Notifications(SettingsPreviewData.notifications),
         Gestures(SettingsPreviewData.gestures),
+        Privacy(SettingsPreviewData.privacy),
         About(SettingsPreviewData.about),
         SearchResults(SettingsPreviewData.searchResults),
         SearchNoResults(SettingsPreviewData.searchNoResults),

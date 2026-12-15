@@ -46,7 +46,7 @@ class SettingsViewModelTest {
     private val iconPackSettings = FakeGlobalIconPackSettings()
     private val glancePreferences = FakeGlancePreferences()
 
-    private fun viewModel() = SettingsViewModel(
+    private fun viewModel(sdk: Int = 0) = SettingsViewModel(
         settings = settings,
         webEngines = webEngines,
         homeRole = homeRole,
@@ -60,6 +60,7 @@ class SettingsViewModelTest {
         strings = FakeSettingsStrings(),
         glancePreferences = glancePreferences,
         customFonts = FakeCustomFontStore(),
+        deviceSdk = DeviceSdk { sdk },
     )
 
     @Test
@@ -293,6 +294,37 @@ class SettingsViewModelTest {
 
             assertEquals(true, awaitItem().notificationAccessGranted)
             assertEquals(1, notificationAccess.refreshes)
+        }
+    }
+
+    @Test
+    fun thePrivateSpaceRowsAppearOnlyOnAndroid15AndUp() = runTest {
+        viewModel(sdk = 34).uiState.test {
+            val state = awaitItem()
+            assertEquals(false, state.privateSpaceSupported)
+            assertEquals(false, state.privateSpaceHideSwitchShown)
+        }
+        viewModel(sdk = 35).uiState.test {
+            val state = awaitItem()
+            assertEquals(true, state.privateSpaceSupported)
+            assertEquals(true, state.privateSpaceHideSwitchShown)
+        }
+        viewModel(sdk = 36).uiState.test {
+            val state = awaitItem()
+            assertEquals(true, state.privateSpaceSupported)
+            assertEquals(false, state.privateSpaceHideSwitchShown)
+        }
+    }
+
+    @Test
+    fun thePrivateSpaceHideSwitchIsStored() = runTest {
+        val viewModel = viewModel(sdk = 35)
+        viewModel.uiState.test {
+            awaitItem()
+
+            viewModel.onEvent(SettingsEvent.PrivateSpaceHideWhenLockedChanged(true))
+
+            assertEquals(true, awaitItem().home.privateSpaceHideWhenLocked)
         }
     }
 

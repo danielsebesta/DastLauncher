@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -52,12 +53,17 @@ class SettingsViewModel @Inject internal constructor(
     private val strings: SettingsStrings,
     private val glancePreferences: MutableGlancePreferences,
     private val customFonts: CustomFontStore,
+    deviceSdk: DeviceSdk = DeviceSdk { 0 },
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
     private val page = MutableStateFlow(SettingsPage.Root)
     private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
+
+    // App index spec rules 48 and 54: the Private space rows exist on Android 15+; the hide switch is Android 15's
+    // own setting, while Android 16+ follows the system's.
+    private val sdkInt = deviceSdk.sdkInt()
     private val query = MutableStateFlow("")
     private val highlight = MutableStateFlow<SearchableSetting?>(null)
     private val fontImportError = MutableStateFlow<FontImportResult.Rejection?>(null)
@@ -90,6 +96,8 @@ class SettingsViewModel @Inject internal constructor(
                 home = home,
                 webEngineId = engine.id,
                 isHomeApp = isHomeApp,
+                privateSpaceSupported = sdkInt >= Build.VERSION_CODES.VANILLA_ICE_CREAM,
+                privateSpaceHideSwitchShown = sdkInt == Build.VERSION_CODES.VANILLA_ICE_CREAM,
                 appVersion = versionName,
                 isLoading = false,
             )
@@ -113,7 +121,11 @@ class SettingsViewModel @Inject internal constructor(
             respectDoNotDisturb = notifications.respectDoNotDisturb,
         )
     }.combine(search) { base, found ->
-        base.copy(searchQuery = found.query, searchResults = found.results, highlight = found.highlight)
+        base.copy(
+            searchQuery = found.query,
+            searchResults = found.results.filter { !it.requiresAndroid15 || base.privateSpaceSupported },
+            highlight = found.highlight,
+        )
     }.combine(fontImportError) { base, error ->
         base.copy(fontImportError = error)
     }.stateIn(
@@ -354,6 +366,11 @@ class SettingsViewModel @Inject internal constructor(
 
         is SettingsEvent.CornerActionEnabledChanged -> {
             save { setCornerActionEnabled(event.on) }
+            true
+        }
+
+        is SettingsEvent.PrivateSpaceHideWhenLockedChanged -> {
+            save { setPrivateSpaceHideWhenLocked(event.on) }
             true
         }
 

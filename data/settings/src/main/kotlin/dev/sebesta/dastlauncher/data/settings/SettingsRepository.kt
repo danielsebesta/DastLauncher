@@ -101,6 +101,13 @@ interface SettingsRepository {
     /** The corner quick-action button and its sheet on home (parity X5); off by default. */
     suspend fun setCornerActionEnabled(on: Boolean) = Unit
 
+    /**
+     * Android 15's own "hide private space when locked" (app index spec rule 54), off by default and ignored on
+     * Android 16+, where the system's flag wins. A launcher-behaviour boolean only; a backup never carries it.
+     * Stores without the row ignore it.
+     */
+    suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) = Unit
+
     suspend fun setShowFavouriteLabels(on: Boolean)
 
     suspend fun setShowRail(on: Boolean)

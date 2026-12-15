@@ -10,6 +10,7 @@ enum class SettingsPage {
     Search,
     Notifications,
     Gestures,
+    Privacy,
     Backup,
     About,
 }

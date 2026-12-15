@@ -213,6 +213,15 @@
   <string name="settings_gesture_lock_disclosure_not_now">Not now</string>
   <string name="settings_gestures_reset">Reset gestures to defaults</string>
   <string name="settings_gestures_reset_summary">Every binding back to what it was first set to. The lock service is left alone</string>
+  <string name="settings_private_space_title">Private space</string>
+  <string name="settings_private_space_summary">Android\'s separate space for apps, at the end of the app list</string>
+  <string name="settings_private_space_needs_home">Needs DastLauncher as the home screen app</string>
+  <string name="settings_private_space_hide_title">Hide when locked</string>
+  <string name="settings_private_space_hide_summary">While the space is locked, not even its header shows</string>
+  <string name="settings_private_space_sheet_body">Private Space is Android\'s separate space for apps. While it is unlocked, its apps appear in their own section at the end of the app list; while it is locked, none of them show.</string>
+  <string name="settings_private_space_sheet_needs_home_body">Private Space is Android\'s separate space for apps. DastLauncher shows it only while DastLauncher is your home screen app.</string>
+  <string name="settings_private_space_sheet_not_now">Not now</string>
+  <string name="settings_private_space_sheet_got_it">Got it</string>
   <string name="backup_note">Backups are plain text unless you protect an export with a password.</string>
   <string name="backup_export_title">Export to a file</string>
   <string name="backup_export_summary">Settings, favourites, folders, hidden apps, icon choices and widgets</string>
@@ -362,6 +371,7 @@
   <string name="settings_search_synonyms_long_press">long press, press and hold</string>
   <string name="settings_search_synonyms_home_button">home button</string>
   <string name="settings_search_synonyms_lock">lock, screen off, accessibility</string>
+  <string name="settings_search_synonyms_private_space">soukromý prostor, private profile, secret apps, hidden apps</string>
   <string name="settings_search_synonyms_export">export, backup, save</string>
   <string name="settings_search_synonyms_import">import, restore, backup</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset</string>

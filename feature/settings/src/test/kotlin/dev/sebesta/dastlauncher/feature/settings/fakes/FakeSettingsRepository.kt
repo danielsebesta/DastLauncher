@@ -89,6 +89,10 @@ class FakeSettingsRepository : SettingsRepository {
         homeState.value = homeState.value.copy(cornerActionEnabled = on)
     }
 
+    override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {
+        homeState.value = homeState.value.copy(privateSpaceHideWhenLocked = on)
+    }
+
     override suspend fun setShowFavouriteLabels(on: Boolean) {
         homeState.value = homeState.value.copy(showFavouriteLabels = on)
     }

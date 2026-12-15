@@ -47,6 +47,10 @@ internal class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setTickPerLetter(on: Boolean) = Unit
 
+    override suspend fun setPrivateSpaceHideWhenLocked(on: Boolean) {
+        homeState.value = homeState.value.copy(privateSpaceHideWhenLocked = on)
+    }
+
     override suspend fun setGestures(bindings: GestureBindings) {
         gesturesState.value = bindings
     }

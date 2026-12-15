@@ -71,6 +71,13 @@ internal class SettingsSearchTest {
     }
 
     @Test
+    fun privateSpaceIsFoundInEnglishAndCzech() {
+        assertTrue(SearchableSetting.PrivateSpace in search("private space"))
+        assertTrue(SearchableSetting.PrivateSpace in search("soukromý prostor"))
+        assertTrue(SearchableSetting.PrivateSpaceHideWhenLocked in search("hide when locked"))
+    }
+
+    @Test
     @Config(qualifiers = "cs")
     fun czechIsFoundWithAndWithoutAccents() {
         assertTrue(SearchableSetting.PitchBlack in search("nocni rezim"))

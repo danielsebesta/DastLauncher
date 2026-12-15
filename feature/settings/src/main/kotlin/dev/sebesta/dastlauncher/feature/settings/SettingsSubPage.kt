@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.HomeSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.IconPackPickerPage
 import dev.sebesta.dastlauncher.feature.settings.ui.NotificationsSettingsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.PrivacySettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.ThemePresetsPage
@@ -103,6 +104,8 @@ private fun SettingsSubPageBody(
         SettingsPage.Notifications -> NotificationsSettingsPage(state, onEvent, modifier)
 
         SettingsPage.Gestures -> GesturesSettingsPage(state, onEvent, modifier)
+
+        SettingsPage.Privacy -> PrivacySettingsPage(state, onEvent, modifier)
 
         SettingsPage.Backup -> BackupRoute(viewModel = hiltViewModel(), modifier = modifier)
 

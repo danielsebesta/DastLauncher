@@ -129,6 +129,19 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
+    fun thePrivateSpaceHideSwitchIsOffByDefaultAndKeptUnderItsOwnName() = runTest {
+        val store = store()
+        val repository = repository(store)
+
+        assertEquals(false, repository.home.first().privateSpaceHideWhenLocked)
+
+        repository.setPrivateSpaceHideWhenLocked(true)
+
+        assertEquals(true, repository.home.first().privateSpaceHideWhenLocked)
+        assertEquals(true, store.data.first()[booleanPreferencesKey("private_space_hide_when_locked")])
+    }
+
+    @Test
     fun legacyOpenAnAppReadsAsNothing() = runTest {
         val store = store()
         store.edit { it[stringPreferencesKey("gesture_swipe_up")] = "OpenAnApp" }

@@ -21,4 +21,7 @@ internal interface SettingsModule {
 
     @Binds
     fun settingsStrings(source: ResourceSettingsStrings): SettingsStrings
+
+    @Binds
+    fun deviceSdk(source: SystemDeviceSdk): DeviceSdk
 }

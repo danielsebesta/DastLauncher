@@ -21,6 +21,10 @@ internal fun SearchableSetting.rowShownIn(state: SettingsUiState): SearchableSet
     SearchableSetting.UnknownAppRing,
     -> if (state.usesMaterialSymbols()) this else SearchableSetting.IconsMaterialSymbols
 
+    // The hide switch is Android 15's own setting; on Android 16+ the Private space row is what remains.
+    SearchableSetting.PrivateSpaceHideWhenLocked ->
+        if (state.privateSpaceHideSwitchShown) this else SearchableSetting.PrivateSpace
+
     else -> this
 }
 

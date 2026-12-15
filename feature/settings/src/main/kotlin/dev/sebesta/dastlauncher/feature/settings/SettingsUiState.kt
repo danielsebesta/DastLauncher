@@ -37,6 +37,10 @@ data class SettingsUiState(
     val respectDoNotDisturb: Boolean = true,
     val webEngineId: String = WebEngine.Default.id,
     val isHomeApp: Boolean = false,
+    /** Android 15+ shows the Private space rows on every device, so they reveal nothing (app index spec rule 48). */
+    val privateSpaceSupported: Boolean = false,
+    /** The hide-when-locked switch is Android 15's own setting; Android 16+ follows the system's (rule 54). */
+    val privateSpaceHideSwitchShown: Boolean = false,
     val appVersion: String = "",
     val selectedIconPacks: List<String> = emptyList(),
     val installedIconPacks: List<InstalledIconPackOption> = emptyList(),

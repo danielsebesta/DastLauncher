@@ -215,6 +215,15 @@
   <string name="settings_gesture_lock_disclosure_not_now">Teď ne</string>
   <string name="settings_gestures_reset">Obnovit výchozí gesta</string>
   <string name="settings_gestures_reset_summary">Každé gesto zpět na původní akci. Služba zámku zůstane beze změny</string>
+  <string name="settings_private_space_title">Soukromý prostor</string>
+  <string name="settings_private_space_summary">Samostatný prostor Androidu pro aplikace, na konci seznamu aplikací</string>
+  <string name="settings_private_space_needs_home">Vyžaduje DastLauncher jako aplikaci domovské obrazovky</string>
+  <string name="settings_private_space_hide_title">Skrýt po uzamčení</string>
+  <string name="settings_private_space_hide_summary">Když je prostor uzamčen, nezobrazí se ani jeho záhlaví</string>
+  <string name="settings_private_space_sheet_body">Soukromý prostor je samostatný prostor Androidu pro aplikace. Když je odemčen, jeho aplikace se zobrazí ve vlastní sekci na konci seznamu aplikací; když je uzamčen, žádná se nezobrazuje.</string>
+  <string name="settings_private_space_sheet_needs_home_body">Soukromý prostor je samostatný prostor Androidu pro aplikace. DastLauncher ho zobrazuje, jen když je DastLauncher vaší aplikací domovské obrazovky.</string>
+  <string name="settings_private_space_sheet_not_now">Teď ne</string>
+  <string name="settings_private_space_sheet_got_it">Rozumím</string>
   <string name="backup_note">Zálohy jsou prostý text, pokud export neochráníte heslem.</string>
   <string name="backup_export_title">Exportovat do souboru</string>
   <string name="backup_export_summary">Nastavení, oblíbené, složky, skryté aplikace, volby ikon a widgety</string>
@@ -374,6 +383,7 @@
   <string name="settings_search_synonyms_long_press">podržení, dlouhý stisk</string>
   <string name="settings_search_synonyms_home_button">tlačítko domů</string>
   <string name="settings_search_synonyms_lock">zámek, zamknout, vypnout obrazovku, přístupnost, usnadnění</string>
+  <string name="settings_search_synonyms_private_space">private space, soukromý profil, tajné aplikace, skryté aplikace</string>
   <string name="settings_search_synonyms_export">export, vývoz, zálohovat, uložit</string>
   <string name="settings_search_synonyms_import">import, obnovit, obnova, zálohy, nahrát</string>
   <string name="settings_search_synonyms_reset">výchozí hodnoty, tovární nastavení, resetovat</string>

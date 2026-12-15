@@ -32,6 +32,11 @@ data class HomePreferences(
     val statusBarVisible: Boolean = true,
     /** The optional corner quick-action button and its sheet on home (parity X5). Off by default. */
     val cornerActionEnabled: Boolean = false,
+    /**
+     * Android 15's own "hide private space when locked" (app index spec rule 54), off by default and ignored on
+     * Android 16+, where the system's flag wins.
+     */
+    val privateSpaceHideWhenLocked: Boolean = false,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

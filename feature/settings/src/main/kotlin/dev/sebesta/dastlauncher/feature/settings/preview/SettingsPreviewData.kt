@@ -83,6 +83,15 @@ internal object SettingsPreviewData {
         isLoading = false,
     )
 
+    val privacy = SettingsUiState(
+        page = SettingsPage.Privacy,
+        home = HomeSettings(privateSpaceHideWhenLocked = true),
+        isHomeApp = false,
+        privateSpaceSupported = true,
+        privateSpaceHideSwitchShown = true,
+        isLoading = false,
+    )
+
     val about = SettingsUiState(page = SettingsPage.About, appVersion = "0.1.0", isLoading = false)
 
     val searchResults = SettingsUiState(

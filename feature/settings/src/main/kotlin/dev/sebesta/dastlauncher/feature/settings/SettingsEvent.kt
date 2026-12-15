@@ -114,6 +114,9 @@ sealed interface SettingsEvent {
     /** Home hides the badges and previews the system suppressed under Do Not Disturb. */
     data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent
 
+    /** The Private space "hide when locked" switch, Android 15's own setting (app index spec rule 54). */
+    data class PrivateSpaceHideWhenLockedChanged(val on: Boolean) : SettingsEvent
+
     data class WebEngineSelected(val id: String) : SettingsEvent
 
     /** One binding row picked an action; an app choice is already resolved to its package and profile. */

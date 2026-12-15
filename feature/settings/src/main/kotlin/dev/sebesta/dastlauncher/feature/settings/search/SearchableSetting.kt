@@ -13,12 +13,15 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsPage
  * @param title the row's title.
  * @param details what else the row says: its summary and the values it offers.
  * @param synonyms comma separated words people may type instead.
+ * @param requiresAndroid15 the row exists only on Android 15+, where the Private space rows live (app index
+ *   spec rules 48 and 54); below that the device must not find them.
  */
 enum class SearchableSetting(
     val page: SettingsPage,
     @param:StringRes val title: Int,
     val details: List<Int> = emptyList(),
     @param:StringRes val synonyms: Int? = null,
+    val requiresAndroid15: Boolean = false,
 ) {
     Theme(
         SettingsPage.Appearance,
@@ -265,6 +268,26 @@ enum class SearchableSetting(
         SettingsPage.Gestures,
         R.string.settings_gestures_reset,
         listOf(R.string.settings_gestures_reset_summary),
+    ),
+    PrivateSpace(
+        SettingsPage.Privacy,
+        R.string.settings_private_space_title,
+        listOf(
+            R.string.settings_private_space_summary,
+            R.string.settings_private_space_needs_home,
+        ),
+        R.string.settings_search_synonyms_private_space,
+        requiresAndroid15 = true,
+    ),
+    PrivateSpaceHideWhenLocked(
+        SettingsPage.Privacy,
+        R.string.settings_private_space_hide_title,
+        listOf(
+            R.string.settings_private_space_hide_summary,
+            R.string.settings_private_space_title,
+        ),
+        R.string.settings_search_synonyms_private_space,
+        requiresAndroid15 = true,
     ),
     Export(
         SettingsPage.Backup,

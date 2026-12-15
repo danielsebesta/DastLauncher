@@ -5,8 +5,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 /**
- * The stable names the settings are stored under: the ones of the backup format. The theme choice is not here
- * because `:core:datastore` keeps it.
+ * The stable names the settings are stored under: the ones of the backup format, plus the Private Space switch,
+ * which a backup must never carry (app index spec rules 54 and 56). The theme choice is not here because
+ * `:core:datastore` keeps it.
  */
 internal object StoredKeys {
     val AccentSource = stringPreferencesKey("accent_source")
@@ -25,6 +26,9 @@ internal object StoredKeys {
     val FontSize = stringPreferencesKey("font_size")
     val CustomFontFile = stringPreferencesKey("custom_font_file")
     val CustomFontName = stringPreferencesKey("custom_font_name")
+
+    /** Android 15's hide-when-locked switch; deliberately absent from the backup catalog. */
+    val PrivateSpaceHideWhenLocked = booleanPreferencesKey("private_space_hide_when_locked")
 
     // The seven gesture bindings (gestures spec section 7), under the backup wire names.
     val GestureSwipeUp = stringPreferencesKey("gesture_swipe_up")

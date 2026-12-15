@@ -2,13 +2,19 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import app.cash.turbine.ReceiveTurbine
+import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -25,13 +31,13 @@ class HomePrivateSpaceViewModelTest {
     private val index = FakeAppIndexRepository()
     private val actions = RecordingPrivateSpaceActions()
 
-    private fun withSpace(locked: Boolean) {
+    private fun withSpace(locked: Boolean, hiddenWhenLocked: Boolean? = null) {
         val vault = PreviewData.entry("Vault", "V", ProfileKind.Private, PreviewData.PRIVATE_SERIAL)
         index.current.value = PreviewData.index.copy(
             privateSpace = PrivateSpace(
                 serial = PreviewData.PRIVATE_SERIAL,
                 isLocked = locked,
-                isHiddenWhenLocked = null,
+                isHiddenWhenLocked = hiddenWhenLocked,
                 entries = if (locked) emptyList() else listOf(vault),
             ),
         )
@@ -55,6 +61,64 @@ class HomePrivateSpaceViewModelTest {
 
         assertEquals(listOf(PreviewData.PRIVATE_SERIAL), actions.installs)
         assertEquals(1, actions.settingsOpens)
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun onAndroid15TheOwnSwitchHidesTheLockedSpace() = runTest {
+        withSpace(locked = true)
+        val viewModel = testHomeViewModel(
+            FakeSettingsRepository(),
+            appIndex = index,
+            privateSpaceActions = actions,
+            homePreferences = HomePreferences(privateSpaceHideWhenLocked = true),
+        )
+
+        viewModel.uiState.test {
+            assertNull(awaitReady().privateSpace)
+        }
+    }
+
+    @Test
+    @Config(sdk = [35])
+    fun onAndroid15TheLockedSpaceKeepsItsHeaderWhileTheSwitchIsOff() = runTest {
+        withSpace(locked = true)
+        val viewModel = testHomeViewModel(FakeSettingsRepository(), appIndex = index, privateSpaceActions = actions)
+
+        viewModel.uiState.test {
+            assertNotNull(awaitReady().privateSpace)
+        }
+    }
+
+    @Test
+    fun onAndroid16TheSystemFlagHidesTheLockedSpace() = runTest {
+        withSpace(locked = true, hiddenWhenLocked = true)
+        val viewModel = testHomeViewModel(FakeSettingsRepository(), appIndex = index, privateSpaceActions = actions)
+
+        viewModel.uiState.test {
+            assertNull(awaitReady().privateSpace)
+        }
+    }
+
+    @Test
+    fun onAndroid16TheSystemFlagWinsOverTheOwnSwitch() = runTest {
+        withSpace(locked = true, hiddenWhenLocked = false)
+        val viewModel = testHomeViewModel(
+            FakeSettingsRepository(),
+            appIndex = index,
+            privateSpaceActions = actions,
+            homePreferences = HomePreferences(privateSpaceHideWhenLocked = true),
+        )
+
+        viewModel.uiState.test {
+            assertNotNull(awaitReady().privateSpace)
+        }
+    }
+
+    private suspend fun ReceiveTurbine<HomeUiState>.awaitReady(): HomeUiState.Ready {
+        var state = awaitItem()
+        while (state !is HomeUiState.Ready) state = awaitItem()
+        return state
     }
 
     private class RecordingPrivateSpaceActions : PrivateSpaceActions {

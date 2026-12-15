@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -18,6 +19,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 internal fun BlockHeading(
     text: String,
     modifier: Modifier = Modifier,
+    /** The sheets' `titleSmall` unless a container wants a quieter one, as the popups do. */
+    style: TextStyle? = null,
 ) {
     Text(
         text = text,
@@ -25,7 +28,7 @@ internal fun BlockHeading(
             .fillMaxWidth()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Small)
             .semantics { heading() },
-        style = MaterialTheme.typography.titleSmall,
+        style = style ?: MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }

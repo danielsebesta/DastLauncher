@@ -18,10 +18,10 @@ import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 
 /**
- * The Folder sheet of `:feature:apppopup`, opened by a folder row: the folder's apps, with Rename, Edit members and
- * Delete folder. It is the sheet the app-popup spec describes (rules 35 to 40), at 28 dp corners on
- * `surfaceContainer` like every sheet (home design brief 6). With [popupWidgets] it also holds the folder's one
- * widget and an "Add widget" row (parity W8).
+ * The Folder popup of `:feature:apppopup`, opened by a folder row: the folder's apps, with Rename, Edit members and
+ * Delete folder. It is the centred card the Row popup is too (app-popup rules 35 to 40 and 54): 28 dp corners, equal
+ * margins, over the same scrim. With [popupWidgets] it also holds the folder's one widget and an "Add widget" row
+ * (parity W8).
  */
 @Composable
 internal fun HomeFolderSheet(

@@ -15,13 +15,14 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
+import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonKind
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 
 /**
- * Favourite, Folder, Edit and Hide as one connected button group. A favourited entry selects the Favourite tile
- * (`secondaryContainer`, a filled star and rounder corners). The other tiles are actions, not a second choice:
- * [selected] is a sentinel outside the list when the entry is not a favourite, so none of them draw as selected.
+ * Favourite, Folder, Edit and Hide as one connected button group. Favourite is a toggle (checkbox
+ * role; `secondaryContainer`, a filled star and rounder corners while the entry is a favourite). Folder, Edit and
+ * Hide are plain buttons: they never read as selected, so TalkBack announces them as buttons.
  *
  * TalkBack custom actions keep the full verb ("Add to favourites", "Remove from favourites") while the tile
  * itself stays the short label.
@@ -39,6 +40,7 @@ internal fun AppSheetActionGroup(
         options = actions,
         selected = if (favouriteSelected) SheetAction.RemoveFavourite else SheetAction.AppInfo,
         onSelect = onAction,
+        kind = { action -> if (action.isFavouriteToggle()) ConnectedButtonKind.Toggle else ConnectedButtonKind.Action },
         label = { it.tileLabel() },
         modifier = modifier.semantics {
             customActions = spoken.map { (action, label) ->
@@ -53,6 +55,9 @@ internal fun AppSheetActionGroup(
         },
     )
 }
+
+private fun SheetAction.isFavouriteToggle(): Boolean =
+    this == SheetAction.Favourite || this == SheetAction.RemoveFavourite
 
 private fun SheetAction.tileIcon(selected: Boolean): ImageVector? = when (this) {
     SheetAction.Favourite, SheetAction.RemoveFavourite ->

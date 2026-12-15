@@ -120,7 +120,7 @@ The summary answers "what is waiting for me?" in one calm list, on request. It i
 | Notification access missing | Previews, badges, progress rings and Media card absent; the Row popup shows inline outlined card `"Turn on notification access"` | Tap `"Allow"` -> explanation sheet -> system listener settings |
 | Restricted settings blocked (Android 13+ sideload) | Three-step guide in the explanation sheet (`settings-backup-onboarding.md` rules 21–23) | Complete `"Allow restricted settings"` in App info, then enable listener |
 | Listener granted but disconnected | Stale notifications cleared; Settings > Needs attention shows `"Notification access disconnected"` | Automatic `requestRebind()` on resume, or user opens troubleshooting / toggles access |
-| Zero eligible notifications | No Previews or badges on Home; Row popup shows `"No notifications"` | Normal state |
+| Zero eligible notifications | No Previews or badges on Home; the Row popup leaves out its Notifications block | Normal state |
 | Silent notifications only | Hidden on Home by default; Row popup shows them under `"Silent"` | Open Row popup, or turn on `"Show silent notifications on home"` |
 | System-redacted sensitive notification (Android 15+) | Row popup shows system placeholder text; Home Preview omits body | Grant `ROLE_HOME`, or open the notification directly |
 | Non-clearable notification | Dismiss button absent in Row popup; swipe snaps back with `"Can't be dismissed"` | Handle in owning app |

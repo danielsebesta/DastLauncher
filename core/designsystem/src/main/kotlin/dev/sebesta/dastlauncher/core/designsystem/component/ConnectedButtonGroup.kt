@@ -22,15 +22,16 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 /**
  * Full-width horizontal group of equal-weight single-choice tiles separated by [Spacing.SegmentedGap] (2 dp),
- * shaped by [connectedButtonShape] (24 dp outer corners, 8 dp inner seams) and at least
- * [Sizes.ConnectedButtonMinHeight] (64 dp) tall.
+ * shaped by [connectedButtonShape] (the same 20 dp outer corners and 4 dp inner seams as [SegmentedCardGroup])
+ * and at least [Sizes.ConnectedButtonMinHeight] (64 dp) tall.
  *
  * Each tile stacks its optional [icon] (capped at [Sizes.RowIcon], 24 dp) above a centred [label] in `labelMedium`
  * that wraps by word, with [Spacing.Small] of air on each side. The selected tile fills with `secondaryContainer`
  * and rounds to a stadium; a pressed tile morphs the same way (see [ConnectedButtonTile]). Inactive tiles use
- * `surfaceContainerHigh` / `onSurfaceVariant`. Each tile exposes `selected` semantics inside a `selectableGroup`
- * for TalkBack. The optional [icon] slot receives both the option and whether it is currently selected so callers
- * can switch glyphs alongside the active content tint provided via `LocalContentColor`.
+ * `surfaceContainerHigh` / `onSurfaceVariant`. Each tile's semantics follow its [ConnectedButtonKind] (default
+ * [ConnectedButtonKind.Choice]: `selected` inside a `selectableGroup`; a [ConnectedButtonKind.Action] tile is a
+ * plain button and never selected). The optional [icon] slot receives both the option and whether it is currently
+ * selected so callers can switch glyphs alongside the active content tint provided via `LocalContentColor`.
  *
  * From a font scale of [TWO_COLUMN_FONT_SCALE] the tiles wrap to rows of two, each row its own connected pair,
  * because a word such as "Favourite" no longer fits one of four columns.
@@ -44,6 +45,7 @@ fun <T> ConnectedButtonGroup(
     modifier: Modifier = Modifier,
     icon: (@Composable (option: T, selected: Boolean) -> Unit)? = null,
     enabled: Boolean = true,
+    kind: (T) -> ConnectedButtonKind = { ConnectedButtonKind.Choice },
 ) {
     val columns = if (LocalDensity.current.fontScale >= TWO_COLUMN_FONT_SCALE) {
         options.size.coerceIn(1, 2)
@@ -53,7 +55,7 @@ fun <T> ConnectedButtonGroup(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .selectableGroup(),
+            .then(if (options.all { kind(it) == ConnectedButtonKind.Choice }) Modifier.selectableGroup() else Modifier),
         verticalArrangement = Arrangement.spacedBy(Spacing.SegmentedGap),
     ) {
         options.chunked(columns).forEach { line ->
@@ -64,11 +66,13 @@ fun <T> ConnectedButtonGroup(
                 horizontalArrangement = Arrangement.spacedBy(Spacing.SegmentedGap),
             ) {
                 line.forEachIndexed { index, option ->
-                    val isSelected = option == selected
+                    val tileKind = kind(option)
+                    val isSelected = tileKind != ConnectedButtonKind.Action && option == selected
                     ConnectedButtonTile(
                         optionLabel = label(option),
                         isSelected = isSelected,
                         enabled = enabled,
+                        kind = tileKind,
                         corners = connectedButtonCorners(segmentedPositionFor(index = index, count = line.size)),
                         onClick = { onSelect(option) },
                         icon = icon?.let { slot -> { slot(option, isSelected) } },

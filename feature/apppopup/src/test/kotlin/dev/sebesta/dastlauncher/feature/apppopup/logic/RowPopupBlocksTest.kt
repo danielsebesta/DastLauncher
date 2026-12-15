@@ -76,25 +76,15 @@ class RowPopupBlocksTest {
         val blocks = state(hasWidget = false, shortcuts = emptyList(), notifications = emptyList()).blocks(true)
 
         assertTrue(blocks.isEmpty)
-        assertFalse(blocks.notificationsEmpty)
     }
 
     @Test
-    fun noNotificationsWithAccessOnShowsTheEmptyLineWhenAnotherBlockRemains() {
+    fun noNotificationsLeavesTheNotificationBlockOutWhileTheOtherBlocksRemain() {
         val blocks = state(notifications = emptyList()).blocks(true)
 
-        assertTrue(blocks.notificationsEmpty)
+        assertTrue(blocks.notifications.isEmpty())
+        assertFalse(blocks.accessPrompt)
         assertFalse(blocks.isEmpty)
-    }
-
-    @Test
-    fun theEmptyLineIsNotShownWhileAccessIsOffOrWorkIsPausedOrNothingElseShows() {
-        val base = state(notifications = emptyList())
-        val accessOff = base.copy(content = base.content.copy(notificationAccessOff = true))
-        assertTrue(accessOff.blocks(true).accessPrompt)
-        assertFalse(accessOff.blocks(true).notificationsEmpty)
-
-        assertFalse(state(workPaused = true, notifications = emptyList()).blocks(true).notificationsEmpty)
     }
 
     @Test
@@ -151,7 +141,6 @@ class RowPopupBlocksTest {
         assertTrue(blocks.widget)
         assertTrue(blocks.notifications.isEmpty())
         assertEquals(ShortcutSection.Hidden, blocks.shortcuts)
-        assertFalse(blocks.notificationsEmpty)
         assertFalse(blocks.isEmpty)
     }
 
@@ -167,7 +156,6 @@ class RowPopupBlocksTest {
 
         val blocks = off.blocks(hasWidgetSlot = true)
         assertFalse(blocks.accessPrompt)
-        assertFalse(blocks.notificationsEmpty)
     }
 
     @Test

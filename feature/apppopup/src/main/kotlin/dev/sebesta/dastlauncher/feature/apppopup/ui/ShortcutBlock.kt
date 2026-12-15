@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
@@ -40,12 +41,18 @@ internal fun ShortcutBlock(
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
+    headingStyle: TextStyle? = null,
     loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     when (section) {
         ShortcutSection.Hidden -> Unit
 
-        ShortcutSection.NeedsHome -> HomeRoleLine(onEvent = onEvent, modifier = modifier, grouped = grouped)
+        ShortcutSection.NeedsHome -> HomeRoleLine(
+            onEvent = onEvent,
+            modifier = modifier,
+            grouped = grouped,
+            headingStyle = headingStyle,
+        )
 
         is ShortcutSection.Listed -> ListedShortcuts(
             section = section,
@@ -53,6 +60,7 @@ internal fun ShortcutBlock(
             onCreateChoices = onCreateChoices,
             modifier = modifier,
             grouped = grouped,
+            headingStyle = headingStyle,
             loadIcon = loadIcon,
         )
     }
@@ -63,9 +71,10 @@ private fun HomeRoleLine(
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
+    headingStyle: TextStyle? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
-        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
+        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts), style = headingStyle)
         if (grouped) {
             SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
                 item { HomeRoleCopy(onEvent) }
@@ -98,10 +107,11 @@ private fun ListedShortcuts(
     onCreateChoices: () -> Unit,
     modifier: Modifier = Modifier,
     grouped: Boolean = false,
+    headingStyle: TextStyle? = null,
     loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
     Column(modifier.fillMaxWidth()) {
-        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts))
+        BlockHeading(text = stringResource(R.string.apppopup_heading_shortcuts), style = headingStyle)
         if (grouped) {
             SegmentedCardGroup(Modifier.padding(horizontal = Spacing.Large)) {
                 section.shortcuts.forEach { shortcut ->

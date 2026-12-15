@@ -61,6 +61,7 @@ internal fun SheetHeader(
     modifier: Modifier = Modifier,
     onActivate: (() -> Unit)? = null,
     takeFocus: Boolean = true,
+    closeTint: Color = MaterialTheme.colorScheme.onSurface,
     icon: (@Composable () -> Unit)? = null,
 ) {
     val focus = remember { FocusRequester() }
@@ -105,7 +106,7 @@ internal fun SheetHeader(
             Icon(
                 imageVector = Icons.Filled.Close,
                 contentDescription = stringResource(R.string.apppopup_close),
-                tint = MaterialTheme.colorScheme.onSurface,
+                tint = closeTint,
             )
         }
     }

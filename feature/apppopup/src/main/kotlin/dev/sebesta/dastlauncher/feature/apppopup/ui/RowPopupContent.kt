@@ -1,0 +1,146 @@
+package dev.sebesta.dastlauncher.feature.apppopup.ui
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
+import dev.sebesta.dastlauncher.feature.apppopup.R
+import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
+import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationAction
+import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.logic.RowPopupBlocks
+import dev.sebesta.dastlauncher.feature.apppopup.logic.blocks
+
+/**
+ * The card's content, top to bottom as rule 55 orders it. Each block is present only when it has something to show;
+ * an app with no notifications has no Notifications heading and no empty line. The card around it and the "More
+ * options" footer under it are [RowPopup]'s.
+ */
+@Composable
+internal fun RowPopupContent(
+    state: RowPopupUiState,
+    nowMillis: Long,
+    onEvent: (AppPopupEvent) -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: (@Composable () -> Unit)? = null,
+    widget: (@Composable () -> Unit)? = null,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
+) {
+    val content = state.content
+    val blocks = state.blocks(hasWidgetSlot = widget != null)
+    Column(modifier) {
+        val header = content.toHeader(LocalContext.current.packageName)
+        val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
+        val closeTint = MaterialTheme.colorScheme.onSurfaceVariant
+        val headingStyle = MaterialTheme.typography.labelMedium
+        if (icon != null) {
+            SheetHeader(header = header, onClose = onClose, onActivate = onActivate, closeTint = closeTint, icon = icon)
+        } else {
+            SheetHeader(header = header, onClose = onClose, onActivate = onActivate, closeTint = closeTint)
+        }
+        blocks.stateLine?.let { StateLineRow(line = it, onEvent = onEvent) }
+        if (blocks.widget && widget != null) {
+            Column(
+                Modifier.fillMaxWidth().heightIn(
+                    max =
+                    windowSize().height * PopupMetrics.ROW_POPUP_WIDGET_FRACTION,
+                ),
+            ) {
+                widget()
+            }
+        }
+        if (blocks.accessPrompt) {
+            NotificationAccessPrompt(
+                onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
+                onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
+                modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+            )
+        }
+        if (blocks.notifications.isNotEmpty()) {
+            RowNotificationsBlock(
+                notifications = blocks.notifications,
+                nowMillis = nowMillis,
+                onEvent = onEvent,
+                sendingKeys = state.content.sendingReplyKeys,
+                replyFailed = state.notice is PopupNotice.ReplyFailed,
+                headingStyle = headingStyle,
+            )
+        }
+        ShortcutsOrNothing(
+            blocks = blocks,
+            onEvent = onEvent,
+            headingStyle = headingStyle,
+            loadShortcutIcon = loadShortcutIcon,
+        )
+    }
+}
+
+/** The shortcut block, or the "Nothing to show" line when no block above it had anything either. */
+@Composable
+private fun ShortcutsOrNothing(
+    blocks: RowPopupBlocks,
+    onEvent: (AppPopupEvent) -> Unit,
+    headingStyle: TextStyle,
+    loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        ShortcutBlock(
+            section = blocks.shortcuts,
+            onEvent = onEvent,
+            onCreateChoices = {},
+            headingStyle = headingStyle,
+            loadIcon = loadShortcutIcon,
+        )
+        if (blocks.isEmpty) {
+            Text(
+                text = stringResource(R.string.apppopup_nothing_to_show),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun RowPopupContentPreview() {
+    DastLauncherTheme {
+        RowPopupContent(
+            state = samplePopupState(),
+            nowMillis = 0,
+            onEvent = {},
+            onClose = {},
+        )
+    }
+}
+
+internal fun samplePopupState() = RowPopupUiState(
+    content = sampleApp(),
+    anchor = RowAnchor(0, 0, 1, 1),
+    notifications = listOf(
+        RowNotification(
+            key = "a",
+            title = "Alice",
+            body = "On my way",
+            postedAtMillis = 0,
+            actions = listOf(RowNotificationAction("mute", "Mute")),
+        ),
+    ),
+)

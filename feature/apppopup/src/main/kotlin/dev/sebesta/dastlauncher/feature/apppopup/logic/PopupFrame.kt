@@ -6,7 +6,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /** Where the popup card sits, and whether it opened upward because it did not fit below its row. */
-internal data class RowPopupFrame(
+internal data class PopupFrame(
     val bounds: Rect,
     val growsUp: Boolean,
 )
@@ -29,22 +29,31 @@ internal fun thumbSpan(
     return if (pane.endInclusive > pane.start) pane else safe
 }
 
+/** The card's width: at most [max], and never closer than [margin] to either edge of [span]. */
+internal fun popupWidth(span: ClosedFloatingPointRange<Float>, max: Float, margin: Float): Float =
+    min(max, span.endInclusive - span.start - 2 * margin).coerceAtLeast(0f)
+
 /**
- * The card's top edge is the row's top edge and it extends downward. When it would not fit below, its bottom edge is
- * the row's bottom edge and it extends upward. Either way it moves only as far as needed to stay inside [safe].
+ * The card is centred in [span], so the gap to both edges is the same. Vertically it follows its row when it has one:
+ * its top edge is the row's top edge and it extends downward, or, when it would not fit below, its bottom edge is the
+ * row's bottom edge and it extends upward. Without a row it is centred in [safe]. Either way it moves only as far as
+ * needed to stay inside [safe].
  */
-internal fun rowPopupFrame(
-    anchor: Rect,
+internal fun popupFrame(
+    anchor: Rect?,
     safe: Rect,
     span: ClosedFloatingPointRange<Float>,
-    thumbSide: ThumbSide,
     width: Float,
     height: Float,
-): RowPopupFrame {
-    val left = if (thumbSide == ThumbSide.Right) span.endInclusive - width else span.start
+): PopupFrame {
+    val left = span.start + (span.endInclusive - span.start - width) / 2
     val fitted = min(height, safe.height)
-    val growsUp = anchor.top + fitted > safe.bottom
-    val wanted = if (growsUp) anchor.bottom - fitted else anchor.top
+    val growsUp = anchor != null && anchor.top + fitted > safe.bottom
+    val wanted = when {
+        anchor == null -> safe.top + (safe.height - fitted) / 2
+        growsUp -> anchor.bottom - fitted
+        else -> anchor.top
+    }
     val top = wanted.coerceIn(safe.top, max(safe.top, safe.bottom - fitted))
-    return RowPopupFrame(Rect(left, top, left + width, top + fitted), growsUp)
+    return PopupFrame(Rect(left, top, left + width, top + fitted), growsUp)
 }

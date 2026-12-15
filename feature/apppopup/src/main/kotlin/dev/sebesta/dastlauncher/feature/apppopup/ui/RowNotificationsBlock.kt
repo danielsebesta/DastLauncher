@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -60,6 +61,7 @@ internal fun RowNotificationsBlock(
     modifier: Modifier = Modifier,
     segmented: Boolean = false,
     showHeading: Boolean = true,
+    headingStyle: TextStyle? = null,
     /** Keys whose inline reply is in flight; their cards show "Sending…" (spec §2.5 rule 23). */
     sendingKeys: Set<String> = emptySet(),
     /** True while the host reports the last reply failed, so the draft stays in the field. */
@@ -83,7 +85,9 @@ internal fun RowNotificationsBlock(
         replyFailed = replyFailed,
     )
     Column(modifier.fillMaxWidth()) {
-        if (showHeading) BlockHeading(text = stringResource(R.string.apppopup_heading_notifications))
+        if (showHeading) {
+            BlockHeading(text = stringResource(R.string.apppopup_heading_notifications), style = headingStyle)
+        }
         if (cantDismiss) {
             Text(
                 text = stringResource(R.string.apppopup_cant_dismiss),

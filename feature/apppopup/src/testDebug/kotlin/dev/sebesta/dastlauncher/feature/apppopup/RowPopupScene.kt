@@ -53,13 +53,18 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
         ),
     ),
 
-    /** No widget and no notifications: a tight card of header and shortcuts, one with its own icon, one without. */
+    /**
+     * No widget and no notifications: a tight card of header, shortcuts and "More options", with no Notifications
+     * heading and no empty line. One shortcut has its own icon, one has none.
+     */
     ShortcutsOnly(
         RowPopupUiState(
             content = content(),
             anchor = RowAnchor(left = 0, top = 400, right = 720, bottom = 520),
         ),
     ),
+
+    /** No notifications and no shortcuts: no section headings at all, only the header, one line and "More options". */
     Empty(
         RowPopupUiState(
             content = content(shortcuts = emptyList()),

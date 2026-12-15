@@ -33,7 +33,9 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Records the Row popup over a plain page: the full popup in light, dark, 200 % font scale, right to left, in dark
- * at 200 % font scale, in a seeded colour scheme and with reduced motion, and the other states in light.
+ * at 200 % font scale, in a seeded colour scheme and with reduced motion; the popups without notifications
+ * (shortcuts only, and nothing at all) in light, dark, 200 % font scale and right to left; the other states in
+ * light.
  *
  * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -118,7 +120,16 @@ internal class RowPopupScreenshotTest(private val case: Case) {
                 ScreenshotVariant.SeedColour,
                 ScreenshotVariant.ReducedMotion,
             ).forEach { add(arrayOf(Case(RowPopupScene.Full, it))) }
-            RowPopupScene.entries.filter { it != RowPopupScene.Full }.forEach {
+            val quietScenes = listOf(RowPopupScene.ShortcutsOnly, RowPopupScene.Empty)
+            quietScenes.forEach { scene ->
+                listOf(
+                    ScreenshotVariant.Light,
+                    ScreenshotVariant.Dark,
+                    ScreenshotVariant.FontScale200,
+                    ScreenshotVariant.Rtl,
+                ).forEach { add(arrayOf(Case(scene, it))) }
+            }
+            RowPopupScene.entries.filter { it != RowPopupScene.Full && it !in quietScenes }.forEach {
                 add(arrayOf(Case(it, ScreenshotVariant.Light)))
             }
         }

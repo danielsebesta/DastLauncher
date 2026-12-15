@@ -9,13 +9,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -26,6 +32,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -232,6 +239,22 @@ class RowPopupTest {
     }
 
     @Test
+    fun theDismissBackdropShowsOnlyWhileDragging() {
+        show(state())
+        compose.onNodeWithTag(DISMISS_BACKDROP_TAG, useUnmergedTree = true).assertDoesNotExist()
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithTag("notification-a").performTouchInput {
+            down(center)
+            moveBy(Offset(-40f, 0f))
+        }
+        compose.mainClock.advanceTimeByFrame()
+
+        compose.onAllNodesWithTag(DISMISS_BACKDROP_TAG, useUnmergedTree = true).assertCountEquals(1)
+        compose.onNodeWithTag("notification-a").performTouchInput { up() }
+    }
+
+    @Test
     fun swipingANonClearableCardStaysAndExplains() {
         show(state(notifications = listOf(card("a", clearable = false))))
         compose.mainClock.autoAdvance = false
@@ -403,23 +426,33 @@ class RowPopupTest {
     }
 
     @Test
-    fun noNotificationsShowsTheEmptyLineUnderTheHeading() {
+    fun noNotificationsLeavesOutTheNotificationsSectionAndItsEmptyLine() {
         show(state(notifications = emptyList()))
 
-        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertIsDisplayed()
-        compose.onNodeWithText(string(R.string.apppopup_no_notifications)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertDoesNotExist()
         compose.onNodeWithText("Navigate").assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertDoesNotExist()
+        assertTrue(top(string(R.string.apppopup_heading_shortcuts)) < top("Navigate"))
+    }
+
+    @Test
+    fun noShortcutsLeavesOutTheShortcutsHeading() {
+        show(state(content = content(shortcuts = emptyList())))
+
+        compose.onNodeWithText(string(R.string.apppopup_heading_shortcuts)).assertDoesNotExist()
+        compose.onNodeWithText("Title a").assertIsDisplayed()
         compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertDoesNotExist()
     }
 
     @Test
-    fun anAppWithNothingToShowSaysSoAboveMoreOptions() {
+    fun anAppWithNeitherKeepsOnlyTheHeaderTheNothingLineAndMoreOptions() {
         show(state(content = content(shortcuts = emptyList()).copy(hasWidget = false), notifications = emptyList()))
 
+        compose.onNodeWithText(string(R.string.apppopup_heading_notifications)).assertDoesNotExist()
+        compose.onNodeWithText(string(R.string.apppopup_heading_shortcuts)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.apppopup_nothing_to_show)).assertIsDisplayed()
-        assertTrue(
-            top(string(R.string.apppopup_nothing_to_show)) < top(string(R.string.apppopup_more_options)),
-        )
+        assertTrue(top(string(R.string.apppopup_nothing_to_show)) < top(string(R.string.apppopup_more_options)))
+        assertTrue(pane().height < POPUP_COMPACT_HEIGHT_PX)
     }
 
     @Test
@@ -515,20 +548,58 @@ class RowPopupTest {
     }
 
     @Test
-    fun theCardGrowsDownFromTheRowOnTheThumbSideAtMost360dpWide() {
+    fun theCardGrowsDownFromTheRowCentredAndAtMost360dpWide() {
         show(state(anchor = RowAnchor(0, 300, 700, 380)))
 
         val bounds = pane()
         assertEquals(300f, bounds.top, 0.5f)
-        assertEquals(700f, bounds.right, 0.5f)
         assertEquals(360f, bounds.width, 0.5f)
+        assertEquals(170f, bounds.left, 0.5f)
+        assertEquals(170f, 700f - bounds.right, 0.5f)
     }
 
     @Test
-    fun withTheThumbOnTheLeftTheCardSitsOnTheLeftEdge() {
+    fun theThumbSideDoesNotPushTheCardToAnEdge() {
         show(state(thumbSide = ThumbSide.Left))
 
-        assertEquals(0f, pane().left, 0.5f)
+        assertEquals(170f, pane().left, 0.5f)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-mdpi")
+    fun onAPhoneTheCardKeeps24dpOnBothSidesAndNothingPeeksOut() {
+        show(state(anchor = RowAnchor(0, 200, 360, 264)))
+
+        val bounds = pane()
+        assertEquals(24f, bounds.left, 0.5f)
+        assertEquals(24f, 360f - bounds.right, 0.5f)
+        assertEquals(312f, bounds.width, 0.5f)
+    }
+
+    @Test
+    fun aRowAtTheVeryBottomKeepsTheCardClearOfTheWindowEdge() {
+        show(state(anchor = RowAnchor(0, 840, 700, 900)))
+
+        assertTrue(pane().bottom <= 900f - 16f + 0.5f)
+    }
+
+    @Test
+    fun moreOptionsIsAFooterButtonAtLeast48dpTallBelowTheShortcuts() {
+        show(state())
+
+        compose.onNode(hasText(string(R.string.apppopup_more_options)) and hasClickAction())
+            .assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp)
+        assertTrue(top("Navigate") < top(string(R.string.apppopup_more_options)))
+    }
+
+    @Test
+    fun theCloseButtonIsA48dpTarget() {
+        show(state())
+
+        compose.onNodeWithContentDescription(string(R.string.apppopup_close))
+            .assertWidthIsAtLeast(48.dp)
+            .assertHeightIsAtLeast(48.dp)
     }
 
     @Test
@@ -547,8 +618,27 @@ class RowPopupTest {
         assertTrue(pane().height <= 900f * 0.6f + 0.5f)
     }
 
+    @Test
+    @Config(qualifiers = "w640dp-h360dp-mdpi")
+    fun onALandscapePhoneTheCardStaysCentredAndUsesTheComfortableHeightInsideTheSafeArea() {
+        show(
+            state(
+                notifications = (1..5).map { card("n$it") },
+                anchor = RowAnchor(0, 100, 640, 160),
+            ),
+        )
+
+        val bounds = pane()
+        assertEquals(360f, bounds.width, 0.5f)
+        assertEquals(140f, bounds.left, 0.5f)
+        assertEquals(140f, 640f - bounds.right, 0.5f)
+        assertEquals(280f, bounds.height, 0.5f)
+        assertTrue(bounds.bottom <= 360f - 16f + 0.5f)
+    }
+
     private companion object {
         const val WIDGET = "Widget"
+        const val POPUP_COMPACT_HEIGHT_PX = 300f
         const val SENTINEL_REPLY_TEXT = "sentinel-reply-text-3b9c"
     }
 }

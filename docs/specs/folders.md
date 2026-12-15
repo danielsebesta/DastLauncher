@@ -14,8 +14,9 @@ A folder groups apps into one named favourites row, so a set of related apps tak
    icons of its first four apps in a two-by-two grid in the icon's place, its name, and "N apps" under it. No card and
    no border. It dims and scrubs with the other favourites.
 2. **Opening.** Tapping the row, long-pressing it, or swiping it toward the thumb side opens the Folder sheet of
-   `:feature:apppopup` (app-popup rule 35); a folder has no Row popup and no App sheet of its own. The sheet has 28 dp
-   corners on `surfaceContainer` like every sheet. The rail steps aside while a sheet is open.
+   `:feature:apppopup` (app-popup rule 35); a folder has no Row popup and no App sheet of its own. The sheet is the
+   Row popup's centred card: 28 dp corners on `surfaceContainerHigh`, equal margins, at most 360 dp wide. The rail steps
+   aside while it is open.
 3. **Folder sheet.** Header with the name and member count, the member rows, and **Rename**, **Edit members** and
    **Delete folder** (app-popup rules 36–39). Every change applies at once. The home host handles the sheet's events:
    a tap on a member launches it and closes the sheet; a long-press opens that app's App sheet on top, and closing it

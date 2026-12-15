@@ -12,8 +12,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -71,6 +75,28 @@ class ConnectedButtonGroupTest {
         assertEquals("Right", selected)
         composeRule.onNodeWithText("Right").assertIsSelected()
         composeRule.onNodeWithText("Left").assertIsNotSelected()
+    }
+
+    @Test
+    fun actionAndToggleTilesExposeButtonAndCheckboxSemanticsWithoutSelection() {
+        composeRule.setContent {
+            DastLauncherTheme {
+                ConnectedButtonGroup(
+                    options = labels,
+                    selected = "Favourite",
+                    onSelect = {},
+                    label = { it },
+                    kind = { if (it == "Favourite") ConnectedButtonKind.Toggle else ConnectedButtonKind.Action },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Favourite").assertHasRole(Role.Checkbox).assertIsOn()
+        for (action in labels.drop(1)) {
+            composeRule.onNodeWithText(action)
+                .assertHasRole(Role.Button)
+                .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
+        }
     }
 
     @Test

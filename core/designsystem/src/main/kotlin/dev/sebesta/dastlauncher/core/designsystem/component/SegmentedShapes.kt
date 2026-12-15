@@ -40,26 +40,26 @@ internal data class TileCorners(val topStart: Dp, val topEnd: Dp, val bottomEnd:
 
 /** Resting corners of a connected button tile at [position]: outer at the group's ends, inner at the seams. */
 internal fun connectedButtonCorners(position: SegmentedPosition): TileCorners = when (position) {
-    SegmentedPosition.Single -> TileCorners.all(CornerRadius.ConnectedButtonOuter)
+    SegmentedPosition.Single -> TileCorners.all(CornerRadius.SegmentedOuter)
 
     SegmentedPosition.First -> TileCorners(
-        topStart = CornerRadius.ConnectedButtonOuter,
-        topEnd = CornerRadius.ConnectedButtonInner,
-        bottomEnd = CornerRadius.ConnectedButtonInner,
-        bottomStart = CornerRadius.ConnectedButtonOuter,
+        topStart = CornerRadius.SegmentedOuter,
+        topEnd = CornerRadius.SegmentedInner,
+        bottomEnd = CornerRadius.SegmentedInner,
+        bottomStart = CornerRadius.SegmentedOuter,
     )
 
-    SegmentedPosition.Middle -> TileCorners.all(CornerRadius.ConnectedButtonInner)
+    SegmentedPosition.Middle -> TileCorners.all(CornerRadius.SegmentedInner)
 
     SegmentedPosition.Last -> TileCorners(
-        topStart = CornerRadius.ConnectedButtonInner,
-        topEnd = CornerRadius.ConnectedButtonOuter,
-        bottomEnd = CornerRadius.ConnectedButtonOuter,
-        bottomStart = CornerRadius.ConnectedButtonInner,
+        topStart = CornerRadius.SegmentedInner,
+        topEnd = CornerRadius.SegmentedOuter,
+        bottomEnd = CornerRadius.SegmentedOuter,
+        bottomStart = CornerRadius.SegmentedInner,
     )
 }
 
-/** Horizontal connected button shape for [position] (24 dp outer corners, 8 dp inner seams; RTL-aware). */
+/** Horizontal connected button shape for [position]: the segmented card 20 dp / 4 dp corners; RTL-aware. */
 fun connectedButtonShape(position: SegmentedPosition): RoundedCornerShape =
     connectedButtonCorners(position).toShape()
 

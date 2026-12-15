@@ -1,31 +1,22 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupNoticeHost
-import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupScrim
-import dev.sebesta.dastlauncher.feature.apppopup.ui.RowPopupCard
-import dev.sebesta.dastlauncher.feature.apppopup.ui.RowPopupLayout
-import dev.sebesta.dastlauncher.feature.apppopup.ui.rememberPopupReveal
+import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
+import dev.sebesta.dastlauncher.feature.apppopup.ui.CenteredPopup
+import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupFooterAction
+import dev.sebesta.dastlauncher.feature.apppopup.ui.RowPopupContent
+import dev.sebesta.dastlauncher.feature.apppopup.ui.SheetEnvironment
 import dev.sebesta.dastlauncher.feature.apppopup.ui.samplePopupState
 
 /**
- * The popup that grows out of an app row when the row is swiped toward the thumb edge.
+ * The popup that grows out of an app row when the row is swiped toward the thumb edge. Its card is the Folder
+ * popup's too ([CenteredPopup]): centred between equal margins, never against an edge, and left out are the blocks
+ * that have nothing to show.
  *
  * It fills the window, dims what is behind it and takes every touch; a tap or a drag outside the card, Back,
  * Escape and the header's close button all end with [AppPopupEvent.Close] once the card has shrunk back into its row.
@@ -48,41 +39,30 @@ fun RowPopup(
     nowMillis: () -> Long = System::currentTimeMillis,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
-    ExpressiveMotion {
-        val reveal = rememberPopupReveal(onClose = { onEvent(AppPopupEvent.Close) })
-        Box(
-            modifier
-                .fillMaxSize()
-                .onPreviewKeyEvent { event ->
-                    val escape = event.key == Key.Escape && event.type == KeyEventType.KeyUp
-                    if (escape) reveal.close()
-                    escape
-                },
-        ) {
-            PopupScrim(alpha = { reveal.progress }, onDismiss = reveal::close)
-            RowPopupLayout(
-                anchor = state.anchor,
-                thumbSide = state.thumbSide,
-                fold = state.fold,
-                reveal = { reveal.growth },
-                alpha = { reveal.opacity },
-            ) {
-                RowPopupCard(
-                    state = state,
-                    nowMillis = nowMillis(),
-                    onEvent = onEvent,
-                    onClose = reveal::close,
-                    icon = icon,
-                    widget = widget,
-                    loadShortcutIcon = loadShortcutIcon,
-                )
-            }
-            PopupNoticeHost(
-                notice = state.notice,
-                onEvent = onEvent,
-                modifier = Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(Spacing.Large),
+    CenteredPopup(
+        title = stringResource(R.string.apppopup_row_popup_title, state.content.shownName),
+        environment = SheetEnvironment(thumbSide = state.thumbSide, fold = state.fold, notice = state.notice),
+        onClose = { onEvent(AppPopupEvent.Close) },
+        onEvent = onEvent,
+        modifier = modifier,
+        anchor = state.anchor,
+        maxHeightFraction = PopupMetrics.ROW_POPUP_HEIGHT_FRACTION,
+        footer = {
+            PopupFooterAction(
+                text = stringResource(R.string.apppopup_more_options),
+                onClick = { onEvent(AppPopupEvent.MoreOptions) },
             )
-        }
+        },
+    ) { requestClose ->
+        RowPopupContent(
+            state = state,
+            nowMillis = nowMillis(),
+            onEvent = onEvent,
+            onClose = requestClose,
+            icon = icon,
+            widget = widget,
+            loadShortcutIcon = loadShortcutIcon,
+        )
     }
 }
 

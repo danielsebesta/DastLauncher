@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,13 +39,18 @@ internal fun FolderSheetHost(
     var adding by rememberSaveable(content.folderId) { mutableStateOf(false) }
     var confirmingDelete by rememberSaveable(content.folderId) { mutableStateOf(false) }
     val topNotice = environment.notice.takeIf { !renaming && !adding && !confirmingDelete }
-    PopupSheet(environment = environment.copy(notice = topNotice), onDismiss = onDismiss, onEvent = onEvent) {
+    CenteredPopup(
+        title = content.name,
+        environment = environment.copy(notice = topNotice),
+        onClose = onDismiss,
+        onEvent = onEvent,
+    ) { requestClose ->
         FolderPage(
             content = content,
             editing = editing,
             widget = widget,
             controls = FolderControls(
-                onDismiss = onDismiss,
+                onDismiss = requestClose,
                 onEvent = onEvent,
                 onEditMembers = { editing = true },
                 onDone = { editing = false },
@@ -98,6 +104,7 @@ private fun FolderPage(
         SheetHeader(
             header = HeaderModel(title = content.name, subtitle = memberCountText(count)),
             onClose = controls.onDismiss,
+            closeTint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         // The folder's one widget sits under the header, capped so the members and actions stay reachable
         // (parity W8; the same 30 % rule the row popup's widget follows).
@@ -118,7 +125,10 @@ private fun FolderPage(
             onDone = controls.onDone,
         )
         if (!editing) {
-            BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
+            BlockHeading(
+                text = stringResource(R.string.apppopup_heading_actions),
+                style = MaterialTheme.typography.labelMedium,
+            )
             ActionBlock(
                 items = folderActionItems(canAddWidget = content.canAddWidget),
                 onAction = { onFolderAction(it, controls) },

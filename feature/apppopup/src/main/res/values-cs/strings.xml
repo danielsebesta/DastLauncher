@@ -75,7 +75,6 @@
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
   <string name="apppopup_sending_reply">Odesílání…</string>
-  <string name="apppopup_no_notifications">Žádná oznámení</string>
   <string name="apppopup_screen_time">Čas na obrazovce</string>
   <string name="apppopup_grant_usage_access">Udělit přístup k používání</string>
   <string name="apppopup_music_app">Hudební aplikace</string>

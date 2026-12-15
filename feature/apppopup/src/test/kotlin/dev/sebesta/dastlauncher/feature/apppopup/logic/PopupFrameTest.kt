@@ -7,19 +7,22 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class RowPopupFrameTest {
+class PopupFrameTest {
     private val safe = Rect(0f, 100f, 1000f, 1900f)
     private val span = 0f..1000f
 
-    private fun frame(anchorTop: Float, height: Float, thumbSide: ThumbSide = ThumbSide.Right, width: Float = 400f) =
-        rowPopupFrame(
-            anchor = Rect(0f, anchorTop, 1000f, anchorTop + 150f),
-            safe = safe,
-            span = span,
-            thumbSide = thumbSide,
-            width = width,
-            height = height,
-        )
+    private fun frame(
+        anchorTop: Float?,
+        height: Float,
+        width: Float = 400f,
+        span: ClosedFloatingPointRange<Float> = this.span,
+    ) = popupFrame(
+        anchor = anchorTop?.let { Rect(0f, it, 1000f, it + 150f) },
+        safe = safe,
+        span = span,
+        width = width,
+        height = height,
+    )
 
     @Test
     fun theCardsTopEdgeIsTheRowsTopEdgeAndItExtendsDownward() {
@@ -50,9 +53,43 @@ class RowPopupFrameTest {
     }
 
     @Test
-    fun itSitsOnThePhysicalThumbSide() {
-        assertEquals(1000f, frame(anchorTop = 600f, height = 100f, thumbSide = ThumbSide.Right).bounds.right, 0f)
-        assertEquals(0f, frame(anchorTop = 600f, height = 100f, thumbSide = ThumbSide.Left).bounds.left, 0f)
+    fun theCardIsCentredWithTheSameGapOnBothSides() {
+        val bounds = frame(anchorTop = 600f, height = 100f, width = 400f).bounds
+
+        assertEquals(300f, bounds.left, 0f)
+        assertEquals(300f, 1000f - bounds.right, 0f)
+    }
+
+    @Test
+    fun itIsCentredInTheSpanBesideAFoldNotInTheWholeWindow() {
+        val bounds = frame(anchorTop = 600f, height = 100f, width = 300f, span = 520f..1000f).bounds
+
+        assertEquals(610f, bounds.left, 0f)
+        assertEquals(910f, bounds.right, 0f)
+    }
+
+    @Test
+    fun withoutARowItIsCentredVerticallyInTheSafeArea() {
+        val frame = frame(anchorTop = null, height = 600f)
+
+        assertEquals(700f, frame.bounds.top, 0f)
+        assertEquals(1300f, frame.bounds.bottom, 0f)
+        assertFalse(frame.growsUp)
+    }
+
+    @Test
+    fun withoutARowATallCardFillsTheSafeAreaAndNoMore() {
+        val frame = frame(anchorTop = null, height = 5000f)
+
+        assertEquals(100f, frame.bounds.top, 0f)
+        assertEquals(1900f, frame.bounds.bottom, 0f)
+    }
+
+    @Test
+    fun theWidthIsTheCapOnAWideWindowAndTheWindowLessBothMarginsOnANarrowOne() {
+        assertEquals(360f, popupWidth(0f..1000f, max = 360f, margin = 24f), 0f)
+        assertEquals(312f, popupWidth(0f..360f, max = 360f, margin = 24f), 0f)
+        assertEquals(0f, popupWidth(0f..40f, max = 360f, margin = 24f), 0f)
     }
 
     @Test

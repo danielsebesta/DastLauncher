@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.PopupSizes
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
@@ -59,7 +60,7 @@ class ActionBlockTest {
     @Composable
     private fun Block(
         fontScale: Float = 1f,
-        width: Dp = PopupMetrics.RowPopupMaxWidth,
+        width: Dp = PopupSizes.MaxWidth,
         firstLabel: String = string(R.string.apppopup_remove_favourite),
     ) {
         val items = listOf(

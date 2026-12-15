@@ -7,7 +7,6 @@ internal object PopupMetrics {
     val WideWindow = 600.dp
     val MaxSheetWidth = 640.dp
     const val MAX_HEIGHT_FRACTION = 0.85f
-    val RowPopupMaxWidth = 360.dp
     const val ROW_POPUP_HEIGHT_FRACTION = 0.6f
     const val ROW_POPUP_WIDGET_FRACTION = 0.3f
     const val ROW_POPUP_BACK_SHRINK = 0.6f

@@ -44,7 +44,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
     3. **Battery / charging status** (when Battery is On and mode is Smart): shows when charging or full on power (`"Charging · 68%"`), when battery is `<= 20%` (`"Low battery · 15%"`), or when Battery Saver is active (`"Battery saver · 34%"`). When mode is `"Always"`, it shows whenever no higher-priority item is active.
     4. **Next timed calendar event within 24 hours** (later today or tomorrow morning): shows calendar colour dot, title, and start time (`"Dentist · 16:30"`).
     5. **All-day event today** (only when no timed event, alarm within 12h, or Smart battery alert applies): shows calendar colour dot and event title.
-14. **Motion:** transitions on Line 2 (date <-> running timer) and Line 3 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`), one of the four expressive motion moments reserved in `PLAN.md` §4. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
+14. **Motion:** transitions on Line 2 (date <-> running timer) and Line 3 (empty <-> item, or switching between items) use Compose `AnimatedContent` driven by `MaterialTheme.motionScheme` (`MotionScheme.expressive()`), one of the five expressive motion moments reserved in `PLAN.md` §4. Spatial bounds settle with the expressive spring; text opacity crossfades using the effects spec without overshoot.
 
 ### 2.4 Calendar source
 

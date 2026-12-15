@@ -5,15 +5,16 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 
-/** Which of the popup's blocks have something to show. Header and "More options" are always there. */
+/**
+ * Which of the popup's blocks have something to show. Header and "More options" are always there; a block with nothing
+ * in it, such as Notifications with no cards, is left out whole, heading included.
+ */
 internal data class RowPopupBlocks(
     val stateLine: StateLine?,
     val widget: Boolean,
     val notifications: List<RowNotification>,
     val accessPrompt: Boolean,
     val shortcuts: ShortcutSection,
-    /** Access is on, the app has no cards, and another block still shows: the "No notifications" line. */
-    val notificationsEmpty: Boolean = false,
 ) {
     /** The "Nothing to show" line stands in for blocks 3 to 5, and a state line already explains an empty card. */
     val isEmpty: Boolean
@@ -31,15 +32,12 @@ internal fun RowPopupUiState.blocks(hasWidgetSlot: Boolean): RowPopupBlocks {
     } else {
         ShortcutSection.Hidden
     }
-    val empty = stateLine == null && !widget && cards.notifications.isEmpty() && !cards.accessPrompt &&
-        shortcuts == ShortcutSection.Hidden
     return RowPopupBlocks(
         stateLine = stateLine,
         widget = widget,
         notifications = cards.notifications,
         accessPrompt = cards.accessPrompt,
         shortcuts = shortcuts,
-        notificationsEmpty = cards.emptyLine && !empty,
     )
 }
 
@@ -50,12 +48,10 @@ private fun RowPopupUiState.notificationCards(choice: PopupContentChoice): Notif
     val cards = if (content.workPaused || !allowed) emptyList() else notifications
     // The notification-access card lives here and in Settings only, never in the long-press App sheet.
     val accessPrompt = content.notificationAccessOff && !content.workPaused && allowed
-    val emptyLine = allowed && cards.isEmpty() && !accessPrompt && !content.workPaused
-    return NotificationCards(cards, accessPrompt, emptyLine)
+    return NotificationCards(cards, accessPrompt)
 }
 
 private data class NotificationCards(
     val notifications: List<RowNotification>,
     val accessPrompt: Boolean,
-    val emptyLine: Boolean,
 )

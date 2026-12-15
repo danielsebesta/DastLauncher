@@ -20,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -32,7 +33,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 /**
  * One tile of [ConnectedButtonGroup]: an optional icon over a centred label, `secondaryContainer` when selected
- * and `surfaceContainerHigh` otherwise, with `selected` and radio-button semantics.
+ * and `surfaceContainerHigh` otherwise. Its semantics follow [kind]: radio button with `selected` for a choice,
+ * checkbox with `checked` for a toggle, plain button for an action.
  *
  * While the tile is selected or pressed its corners morph from [corners] to [CornerRadius.ConnectedButtonActive]
  * with the theme's spatial spring, which is a snap under reduced motion.
@@ -42,59 +44,98 @@ internal fun RowScope.ConnectedButtonTile(
     optionLabel: String,
     isSelected: Boolean,
     enabled: Boolean,
+    kind: ConnectedButtonKind,
     corners: TileCorners,
     onClick: () -> Unit,
     icon: (@Composable () -> Unit)?,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val containerColor = if (isSelected) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        MaterialTheme.colorScheme.surfaceContainerHigh
+    val colors = tileColors(isSelected = isSelected, enabled = enabled)
+    val tileModifier = Modifier
+        .weight(1f)
+        .fillMaxHeight()
+        .heightIn(min = Sizes.ConnectedButtonMinHeight)
+        .semantics { role = kind.role() }
+    val shape = morphingShape(corners = corners, active = isSelected || pressed)
+    val content: @Composable () -> Unit = { TileContent(optionLabel = optionLabel, icon = icon) }
+    when (kind) {
+        ConnectedButtonKind.Choice -> Surface(
+            selected = isSelected,
+            onClick = onClick,
+            modifier = tileModifier,
+            enabled = enabled,
+            shape = shape,
+            color = colors.container,
+            contentColor = colors.content,
+            interactionSource = interactionSource,
+            content = content,
+        )
+
+        ConnectedButtonKind.Toggle -> Surface(
+            checked = isSelected,
+            onCheckedChange = { onClick() },
+            modifier = tileModifier,
+            enabled = enabled,
+            shape = shape,
+            color = colors.container,
+            contentColor = colors.content,
+            interactionSource = interactionSource,
+            content = content,
+        )
+
+        ConnectedButtonKind.Action -> Surface(
+            onClick = onClick,
+            modifier = tileModifier,
+            enabled = enabled,
+            shape = shape,
+            color = colors.container,
+            contentColor = colors.content,
+            interactionSource = interactionSource,
+            content = content,
+        )
     }
-    val baseContentColor = if (isSelected) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
-    }
-    val contentColor = if (enabled) baseContentColor else baseContentColor.copy(alpha = DISABLED_CONTENT_ALPHA)
-    Surface(
-        selected = isSelected,
-        onClick = onClick,
-        modifier = Modifier
-            .weight(1f)
-            .fillMaxHeight()
-            .heightIn(min = Sizes.ConnectedButtonMinHeight)
-            .semantics { role = Role.RadioButton },
-        enabled = enabled,
-        shape = morphingShape(corners = corners, active = isSelected || pressed),
-        color = containerColor,
-        contentColor = contentColor,
-        interactionSource = interactionSource,
+}
+
+private class TileColors(val container: Color, val content: Color)
+
+@Composable
+private fun tileColors(isSelected: Boolean, enabled: Boolean): TileColors {
+    val scheme = MaterialTheme.colorScheme
+    val container = if (isSelected) scheme.secondaryContainer else scheme.surfaceContainerHigh
+    val content = if (isSelected) scheme.onSecondaryContainer else scheme.onSurfaceVariant
+    return TileColors(container, if (enabled) content else content.copy(alpha = DISABLED_CONTENT_ALPHA))
+}
+
+@Composable
+private fun TileContent(optionLabel: String, icon: (@Composable () -> Unit)?) {
+    Column(
+        modifier = Modifier.padding(horizontal = Spacing.Small, vertical = Spacing.Small),
+        verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Column(
-            modifier = Modifier.padding(horizontal = Spacing.Small, vertical = Spacing.Small),
-            verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (icon != null) {
-                Box(
-                    modifier = Modifier.sizeIn(maxWidth = Sizes.RowIcon, maxHeight = Sizes.RowIcon),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    icon()
-                }
+        if (icon != null) {
+            Box(
+                modifier = Modifier.sizeIn(maxWidth = Sizes.RowIcon, maxHeight = Sizes.RowIcon),
+                contentAlignment = Alignment.Center,
+            ) {
+                icon()
             }
-            Text(
-                text = optionLabel,
-                style = MaterialTheme.typography.labelMedium,
-                textAlign = TextAlign.Center,
-                maxLines = LABEL_MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
+        Text(
+            text = optionLabel,
+            style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+            maxLines = LABEL_MAX_LINES,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
+}
+
+private fun ConnectedButtonKind.role(): Role = when (this) {
+    ConnectedButtonKind.Choice -> Role.RadioButton
+    ConnectedButtonKind.Toggle -> Role.Checkbox
+    ConnectedButtonKind.Action -> Role.Button
 }
 
 @Composable

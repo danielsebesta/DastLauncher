@@ -40,8 +40,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -108,7 +110,13 @@ internal fun RowNotificationCard(
             modifier = Modifier.fillMaxWidth().testTag("notification-${notification.key}"),
             enableDismissFromStartToEnd = true,
             enableDismissFromEndToStart = true,
-            backgroundContent = { DismissBackdrop() },
+            backgroundContent = {
+                DismissBackdrop(
+                    dragging =
+                    dismissState.dismissDirection != SwipeToDismissBoxValue.Settled,
+                    contained = contained,
+                )
+            },
         ) {
             NotificationBody(
                 notification = notification,
@@ -130,10 +138,17 @@ internal fun RowNotificationCard(
     }
 }
 
+internal const val DISMISS_BACKDROP_TAG = "notification-dismiss-backdrop"
+
+/** Drawn only during a real drag, and clipped to the card's corners, so no tint peeks out of them at rest. */
 @Composable
-private fun DismissBackdrop() {
+private fun DismissBackdrop(dragging: Boolean, contained: Boolean) {
+    if (!dragging) return
+    val shape = if (contained) MaterialTheme.shapes.medium else RectangleShape
     Box(
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer),
+        modifier = Modifier.fillMaxSize().testTag(
+            DISMISS_BACKDROP_TAG,
+        ).clip(shape).background(MaterialTheme.colorScheme.errorContainer),
         contentAlignment = Alignment.CenterEnd,
     ) {
         Icon(

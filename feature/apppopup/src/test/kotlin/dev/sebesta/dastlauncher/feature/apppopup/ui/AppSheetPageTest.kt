@@ -3,9 +3,12 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 import android.content.Context
 import androidx.compose.material3.Text
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotSelected
-import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertIsOff
+import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -110,16 +113,29 @@ class AppSheetPageTest {
     }
 
     @Test
-    fun favouriteTileIsSelectedOnlyWhenTheEntryIsFavourited() {
+    fun favouriteTileIsACheckedToggleOnlyWhenTheEntryIsFavourited() {
         show(app(isFavourite = true))
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsSelected()
-        compose.onNodeWithText(context.getString(R.string.apppopup_folder)).assertIsNotSelected()
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite))
+            .assertIsOn()
+            .assertHasRole(Role.Checkbox)
     }
 
     @Test
-    fun favouriteTileIsNotSelectedWhenTheEntryIsNot() {
+    fun favouriteTileIsAnUncheckedToggleWhenTheEntryIsNot() {
         show(app())
-        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite)).assertIsNotSelected()
+        compose.onNodeWithText(context.getString(R.string.apppopup_tile_favourite))
+            .assertIsOff()
+            .assertHasRole(Role.Checkbox)
+    }
+
+    @Test
+    fun folderEditAndHideTilesAreButtonsWithoutSelectionState() {
+        show(app(isFavourite = true))
+        for (label in listOf(R.string.apppopup_folder, R.string.apppopup_edit, R.string.apppopup_hide)) {
+            compose.onNodeWithText(context.getString(label))
+                .assertHasRole(Role.Button)
+                .assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Selected))
+        }
     }
 
     @Test

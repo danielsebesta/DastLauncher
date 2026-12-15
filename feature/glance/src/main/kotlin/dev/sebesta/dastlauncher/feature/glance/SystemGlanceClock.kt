@@ -27,21 +27,43 @@ internal class SystemGlanceClock @Inject constructor(
     private val text: GlanceTimeText,
 ) : GlanceClock {
     override val changes: Flow<Unit> = callbackFlow {
+        var calendarObserver: ContentObserver? = null
+
+        // READ_CALENDAR can be granted after this flow starts (the header's prompt grants it on return), so the
+        // observer is armed lazily: every broadcast retries the registration until it succeeds once.
+        fun watchCalendar() {
+            if (calendarObserver != null) return
+            if (context.checkSelfPermission(CalendarAccess.PERMISSION) != PackageManager.PERMISSION_GRANTED) return
+            val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    trySend(Unit)
+                }
+            }
+            calendarObserver = try {
+                context.contentResolver.registerContentObserver(
+                    CalendarContract.Events.CONTENT_URI,
+                    true,
+                    observer,
+                )
+                observer
+            } catch (_: SecurityException) {
+                null
+            }
+        }
+
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
+                watchCalendar()
                 trySend(Unit)
             }
         }
         register(receiver)
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) {
-                trySend(Unit)
-            }
-        }
-        val watchesCalendar = watchCalendar(observer)
+        watchCalendar()
         awaitClose {
             context.unregisterReceiver(receiver)
-            if (watchesCalendar) context.contentResolver.unregisterContentObserver(observer)
+            calendarObserver?.let {
+                runCatching { context.contentResolver.unregisterContentObserver(it) }
+            }
         }
     }
 
@@ -52,21 +74,6 @@ internal class SystemGlanceClock @Inject constructor(
     override fun dateText(millis: Long): String = text.dateText(millis)
 
     override fun timeText(millis: Long): String = text.clockText(millis)
-
-    /**
-     * Observing the calendar provider needs `READ_CALENDAR`; without it the provider throws and the launcher would
-     * crash on start, so the observer is only registered once the permission is granted.
-     */
-    private fun watchCalendar(observer: ContentObserver): Boolean {
-        val granted = context.checkSelfPermission(CalendarAccess.PERMISSION) == PackageManager.PERMISSION_GRANTED
-        if (!granted) return false
-        return try {
-            context.contentResolver.registerContentObserver(CalendarContract.Events.CONTENT_URI, true, observer)
-            true
-        } catch (_: SecurityException) {
-            false
-        }
-    }
 
     private fun register(receiver: BroadcastReceiver) {
         val filter = IntentFilter().apply {

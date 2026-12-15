@@ -46,7 +46,16 @@ internal class GlanceViewModelTest {
     }
 
     private fun viewModel() =
-        GlanceViewModel(clock, slots, launcher, calendarAccess, doNotDisturb, mediaVisibility, preferences)
+        GlanceViewModel(
+            clock,
+            slots,
+            launcher,
+            calendarAccess,
+            doNotDisturb,
+            mediaVisibility,
+            preferences,
+            FakeNextCalendarSource(),
+        )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
         Calendar.getInstance().apply {
@@ -240,6 +249,7 @@ internal class GlanceViewModelTest {
             doNotDisturb,
             mediaVisibility,
             preferences,
+            FakeNextCalendarSource(),
         )
 
         viewModel.onEvent(GlanceEvent.ClockTapped)

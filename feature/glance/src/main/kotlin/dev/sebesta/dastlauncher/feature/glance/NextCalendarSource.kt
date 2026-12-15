@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import kotlinx.coroutines.flow.Flow
+
 /**
  * The calendar events the header's slot reads, from the personal profile only (glance spec 2.4).
  *
@@ -9,6 +11,12 @@ package dev.sebesta.dastlauncher.feature.glance
 internal interface NextCalendarSource {
     /** The occurrences overlapping `[fromMillis, untilMillis]`, in no particular order. */
     fun upcoming(fromMillis: Long, untilMillis: Long): List<CalendarEventSnapshot>
+
+    /**
+     * Emits when a later [upcoming] call may answer differently, so a collector can read the slot again. Sources that
+     * answer synchronously emit nothing.
+     */
+    val changes: Flow<Unit>
 }
 
 /**

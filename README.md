@@ -2,7 +2,7 @@
 
 A list-first Android launcher you can drive with one thumb, built with Jetpack Compose and Material 3 Expressive.
 
-> **Status: active development, nearing daily use.** The app has a one-column home with favourites (persisted) and folders, an alphabet rail, connected typo-tolerant search (apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands), onboarding with a favourites picker and backup restore, a glance header with 12 clock styles, notification previews and a scheduled notification digest, wired media controls, the expressive app sheet and row popup, widget stacks and popup widgets, themes and presets, Private Space, and optional password-encrypted local backup. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
+> **Status: active development (pre-1.0) — feature-complete for 1.0 scope, undergoing physical-device verification and release hardening.** The app has a one-column home with favourites (persisted) and folders, an alphabet rail, connected typo-tolerant search (apps, device settings, contacts, shortcuts, calculator, unit converter, time zones, slash commands), onboarding with a favourites picker and backup restore, a glance header with 12 clock styles, notification previews and a scheduled notification digest, wired media controls, the expressive app sheet and row popup, widget stacks and popup widgets, themes and presets, Private Space, and optional password-encrypted local backup. Progress is tracked below; the plan is in [docs/PLAN.md](docs/PLAN.md). "DastLauncher" is a working name.
 
 ## The idea
 
@@ -26,9 +26,13 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 
 ## Screenshots
 
-| Home (portrait) | App list | Search | Dast Button |
-|---|---|---|---|
-| ![Home screen with glance header, favourites and alphabet rail](docs/screenshots/home-portrait.png) | ![Full alphabetical app list on home](docs/screenshots/home-list.png) | ![Connected search over apps, device settings and tools](docs/screenshots/search.png) | ![Dast Button with long-press quick pick](docs/screenshots/dast-button.png) |
+| Home (portrait) | App list | Search |
+|---|---|---|
+| ![Home screen with glance header, favourites and alphabet rail](docs/screenshots/home-portrait.png) | ![Full alphabetical app list on home](docs/screenshots/home-list.png) | ![Connected search over apps, device settings and tools](docs/screenshots/search.png) |
+
+| Dast Button | App sheet | Themes |
+|---|---|---|
+| ![Dast Button with long-press quick pick](docs/screenshots/dast-button.png) | ![Expressive app sheet](docs/screenshots/app-sheet.png) | ![Theme presets in Settings](docs/screenshots/themes.png) |
 
 ## Roadmap
 

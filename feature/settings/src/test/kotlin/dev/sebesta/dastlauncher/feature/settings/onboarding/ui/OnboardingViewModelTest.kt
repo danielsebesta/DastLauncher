@@ -160,6 +160,40 @@ class OnboardingViewModelTest {
         assertTrue(preferences.isFinishedNow)
     }
 
+    @Test
+    fun aWrittenRestoreEndsTheFirstRunFromTheWelcomeScreen() = runTest {
+        val viewModel = viewModel()
+        viewModel.loadedUiState().test {
+            assertEquals(OnboardingUiState.Welcome(), awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.RestoreRequested)
+            assertEquals(OnboardingUiState.Welcome(restoring = true), awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.RestoreFinished)
+            assertEquals(OnboardingUiState.Settings, awaitItem())
+        }
+        assertTrue(preferences.isFinishedNow)
+    }
+
+    @Test
+    fun aStoppedRestoreLeavesTheWelcomeScreenWithItsLine() = runTest {
+        val viewModel = viewModel()
+        viewModel.loadedUiState().test {
+            assertEquals(OnboardingUiState.Welcome(), awaitItem())
+
+            viewModel.onEvent(OnboardingEvent.RestoreRequested)
+            awaitItem()
+            viewModel.onEvent(OnboardingEvent.RestoreStopped)
+
+            assertEquals(OnboardingUiState.Welcome(restoreStopped = true), awaitItem())
+
+            // The next attempt takes the line away and waits for its file.
+            viewModel.onEvent(OnboardingEvent.RestoreRequested)
+            assertEquals(OnboardingUiState.Welcome(restoring = true), awaitItem())
+        }
+        assertFalse(preferences.isFinishedNow)
+    }
+
     // Whether the initial Loading value reaches the collector depends on dispatch timing, so the tests skip it.
     private fun OnboardingViewModel.loadedUiState() =
         uiState.filterNot { it == OnboardingUiState.Loading }

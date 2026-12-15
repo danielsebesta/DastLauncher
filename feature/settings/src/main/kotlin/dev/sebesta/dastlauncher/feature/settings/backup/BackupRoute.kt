@@ -57,4 +57,5 @@ private fun openPickerOrReport(viewModel: BackupViewModel, open: () -> Unit) {
     runCatching(open).onFailure { viewModel.onEvent(BackupEvent.PickerMissing) }
 }
 
-private const val BACKUP_MIME_TYPE: String = "application/json"
+/** The one kind of file a backup is, so the open picker filters to it (rule 51). */
+internal const val BACKUP_MIME_TYPE: String = "application/json"

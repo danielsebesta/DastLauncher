@@ -68,8 +68,9 @@ internal fun BackupScreen(
     BackupStepDialogs(state = state, onEvent = onEvent)
 }
 
+/** The dialog of whichever step the state machine is in, drawn over whatever host shows the page's rows. */
 @Composable
-private fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Unit) {
+internal fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Unit) {
     when (val step = state.step) {
         is BackupStep.Refused -> BackupRefusalDialog(
             refusal = step.refusal,

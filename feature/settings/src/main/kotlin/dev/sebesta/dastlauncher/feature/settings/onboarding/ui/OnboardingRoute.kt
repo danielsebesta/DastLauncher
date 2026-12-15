@@ -24,7 +24,8 @@ import dev.sebesta.dastlauncher.data.homerole.rememberHomeRoleRequest
  * The role is read again on every start and resume, so the screen follows the user into and out of the role without
  * a dialog.
  *
- * @param onOpenHome "Look around first" and "Start empty" lead to home, which lives in its own activity.
+ * @param onOpenHome "Look around first", "Start empty" and a finished restore lead to home, which lives in its own
+ *   activity.
  */
 @Composable
 fun OnboardingRoute(
@@ -67,9 +68,8 @@ fun OnboardingRoute(
             onCancel = { viewModel.onEvent(OnboardingEvent.PickerDismissed) },
         )
 
-        is OnboardingUiState.Welcome -> WelcomeScreen(
+        is OnboardingUiState.Welcome -> OnboardingRestoreRoute(
             state = state,
-            modifier = modifier,
             onEvent = { event ->
                 when (event) {
                     // Rule 4: after two declines in a row the system may stop showing its dialog, so the button
@@ -82,6 +82,8 @@ fun OnboardingRoute(
                     else -> viewModel.onEvent(event)
                 }
             },
+            onOpenHome = onOpenHome,
+            modifier = modifier,
         )
     }
 }

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
+import android.content.Context
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +16,10 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
@@ -24,6 +28,7 @@ import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
+import dev.sebesta.dastlauncher.feature.settings.R
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,7 +38,10 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Records the welcome screen of a first run in light, dark, 200 % font scale and right to left, in dark at 200 %
- * font scale and in a seeded colour scheme.
+ * font scale and in a seeded colour scheme: the screen as it opens, the line a declined role adds, and the line a
+ * restore that wrote nothing leaves.
+ *
+ * At 200 % the screen scrolls, so that golden is taken with the buttons in view rather than the title.
  *
  * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
  * `src/test/screenshots`.
@@ -74,6 +82,9 @@ internal class WelcomeScreenshotTest(
                 }
             }
         }
+        if (variant.fontScale > 1f) {
+            composeRule.onNodeWithText(lookAroundLabel()).performScrollTo()
+        }
         awaitFirstFrame(
             waitForIdle = composeRule::waitForIdle,
             capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
@@ -86,9 +97,14 @@ internal class WelcomeScreenshotTest(
         )
     }
 
+    /** The last button of the screen, so scrolling to it shows the whole button block at 200 % font scale. */
+    private fun lookAroundLabel(): String =
+        ApplicationProvider.getApplicationContext<Context>().getString(R.string.onboarding_welcome_look_around)
+
     internal enum class ScreenState(val state: OnboardingUiState.Welcome, val suffix: String) {
         FirstRun(OnboardingUiState.Welcome(), ""),
         AfterDecline(OnboardingUiState.Welcome(roleWasDeclined = true), "AfterDecline"),
+        RestoreStopped(OnboardingUiState.Welcome(restoreStopped = true), "RestoreStopped"),
     }
 
     companion object {

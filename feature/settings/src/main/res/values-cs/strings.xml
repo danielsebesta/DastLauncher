@@ -149,6 +149,8 @@
   <string name="onboarding_welcome_set_as_home">Nastavit jako domovskou obrazovku</string>
   <string name="onboarding_welcome_look_around">Nejdřív se podívat</string>
   <string name="onboarding_welcome_later">Domovskou obrazovkou ji můžete udělat později v Nastavení, v části Domovská obrazovka.</string>
+  <string name="onboarding_welcome_restore">Obnovit ze zálohy</string>
+  <string name="onboarding_welcome_restore_nothing">Nic se neobnovilo. Zkuste to znovu, nebo zálohu obnovte později v Nastavení, v části Záloha a obnovení.</string>
   <string name="onboarding_ready_title">Hotovo</string>
   <string name="onboarding_ready_message">DastLauncher je teď tvoje domovská obrazovka.</string>
   <string name="onboarding_ready_pressing_home">Tlačítko Domů odteď otevírá DastLauncher. Vrátit se můžete tak, že v systémovém Nastavení vyberete jinou domovskou obrazovku, nebo DastLauncher odinstalujete.</string>

@@ -149,6 +149,8 @@
   <string name="onboarding_welcome_set_as_home">Set as home screen</string>
   <string name="onboarding_welcome_look_around">Look around first</string>
   <string name="onboarding_welcome_later">You can make it your home screen later in Settings, under Home.</string>
+  <string name="onboarding_welcome_restore">Restore from backup</string>
+  <string name="onboarding_welcome_restore_nothing">Nothing was restored. Try again, or restore later in Settings, under Backup and reset.</string>
   <string name="onboarding_ready_title">Ready</string>
   <string name="onboarding_ready_message">DastLauncher is your home screen now.</string>
   <string name="onboarding_ready_pressing_home">Pressing Home opens DastLauncher from now on. To go back, choose another home screen in system Settings, or uninstall DastLauncher.</string>

@@ -19,11 +19,16 @@ sealed interface OnboardingUiState {
      *   the role can be granted later from Settings.
      * @property opensHomeSettings two declined requests in a row: the system may stop showing its dialog, so the
      *   button opens the system's default-home-app screen instead (rule 4).
+     * @property restoring the welcome screen's restore is running over it: the buttons wait, because the import
+     *   flow of the backup page owns the screen until it answers (rules 51 to 62).
+     * @property restoreStopped the last restore ended without writing: the screen adds the line saying so.
      */
     @Immutable
     data class Welcome(
         val roleWasDeclined: Boolean = false,
         val opensHomeSettings: Boolean = false,
+        val restoring: Boolean = false,
+        val restoreStopped: Boolean = false,
     ) : OnboardingUiState
 
     /** The one-time screen once DastLauncher holds the home role, by any path (rules 7 and 8). */

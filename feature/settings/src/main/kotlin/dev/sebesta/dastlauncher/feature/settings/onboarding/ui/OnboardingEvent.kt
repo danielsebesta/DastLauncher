@@ -18,4 +18,16 @@ sealed interface OnboardingEvent {
 
     /** "Start empty" on Ready, the picker's "Done", or the Home button while Ready is open: the first run is over. */
     data object ReadyPassed : OnboardingEvent
+
+    /** "Restore from backup" on the welcome screen: the host opens the system's open-document picker (rule 51). */
+    data object RestoreRequested : OnboardingEvent
+
+    /** The import applied a file: the first run is over and home shows what the file brought back (rules 7 and 59). */
+    data object RestoreFinished : OnboardingEvent
+
+    /**
+     * The import stopped without writing anything: a cancelled picker, a dismissed refusal, a cancelled
+     * confirmation or a write that failed. The welcome screen stays with its line saying nothing was restored.
+     */
+    data object RestoreStopped : OnboardingEvent
 }

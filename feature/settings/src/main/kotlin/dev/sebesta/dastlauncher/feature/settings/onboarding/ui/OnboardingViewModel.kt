@@ -70,6 +70,12 @@ class OnboardingViewModel @Inject internal constructor(
             OnboardingEvent.PickerDismissed -> local.update { it.copy(picking = false) }
 
             OnboardingEvent.ReadyPassed -> markFinished()
+
+            OnboardingEvent.RestoreRequested -> local.update { it.copy(restoring = true, restoreStopped = false) }
+
+            OnboardingEvent.RestoreFinished -> markFinishedAfterRestore()
+
+            OnboardingEvent.RestoreStopped -> local.update { it.copy(restoring = false, restoreStopped = true) }
         }
     }
 
@@ -89,6 +95,17 @@ class OnboardingViewModel @Inject internal constructor(
     private fun markFinished() {
         // The picker's "Done" finishes the first run as well, so Ready is not the only screen that can.
         if (uiState.value != OnboardingUiState.Ready && uiState.value != OnboardingUiState.Picker) return
+        finishFirstRun()
+    }
+
+    /** Rule 7: a restored file ends the first run from either screen that offered the restore. */
+    private fun markFinishedAfterRestore() {
+        val screen = uiState.value
+        if (screen !is OnboardingUiState.Welcome && screen != OnboardingUiState.Ready) return
+        finishFirstRun()
+    }
+
+    private fun finishFirstRun() {
         viewModelScope.launch { preferences.markFinished() }
     }
 
@@ -103,6 +120,8 @@ class OnboardingViewModel @Inject internal constructor(
         else -> OnboardingUiState.Welcome(
             roleWasDeclined = local.declines > 0,
             opensHomeSettings = local.declines >= DECLINES_BEFORE_SETTINGS,
+            restoring = local.restoring,
+            restoreStopped = local.restoreStopped,
         )
     }
 
@@ -110,6 +129,8 @@ class OnboardingViewModel @Inject internal constructor(
     private data class LocalState(
         val declines: Int = 0,
         val picking: Boolean = false,
+        val restoring: Boolean = false,
+        val restoreStopped: Boolean = false,
     )
 }
 

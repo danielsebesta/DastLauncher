@@ -14,16 +14,19 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
 /**
  * The one translation between the live settings stores and the settings of a backup.
  *
  * Only the values a live store holds are written here; the codec resolves the rest of its catalog to defaults on
- * export, so a value this version has no store for (the glance switch, the search sources, the included-usage
- * switch, ...) reads back as its default instead of travelling. Reversing the translation writes only the values
+ * export, so a value this version has no store for (the glance search button and weather package, the search
+ * sources, the included-usage switch, ...) reads back as its default instead of travelling. Reversing the
+ * translation writes only the values
  * with a setter; the rest of a file's settings are ignored on import. The theme travels as the legacy-consistent
  * pair [BackupTheme] defines, and the dim under its canonical key [SettingKey.HOME_DIM_PERCENT], the one the live
  * appearance settings expose.
@@ -40,6 +43,13 @@ internal object BackupSettingsMapping {
         clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
         dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
         clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+        nextEvent: Boolean = false,
+        nextAlarm: Boolean = true,
+        batteryMode: BatteryMode = BatteryMode.Smart,
+        showRunningTimer: Boolean = true,
+        weather: Boolean = false,
+        musicAppPackages: List<String> = emptyList(),
+        usageBreakerPauseSeconds: Int = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH.inWholeSeconds.toInt(),
     ): BackupSettings {
         val choices = mutableMapOf<String, String>()
         val texts = mutableMapOf<String, String>()
@@ -58,6 +68,7 @@ internal object BackupSettingsMapping {
         accentAndGestureEntries(appearance.accent, gestures, choices, texts)
         GlanceTapBackupMapping.entries(clockTapAction, dateTapAction, choices, texts)
         choices[SettingKey.GLANCE_CLOCK_STYLE] = GlanceClockStyleBackupMapping.toWire(clockStyle)
+        choices[SettingKey.GLANCE_BATTERY] = GlanceBatteryBackupMapping.toWire(batteryMode)
         val base = BackupSettings(
             flags = mapOf(
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
@@ -68,14 +79,22 @@ internal object BackupSettingsMapping {
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
                 SettingKey.HIDE_STATUS_BAR to home.hideStatusBar,
                 SettingKey.CORNER_ACTION_ENABLED to home.cornerActionEnabled,
+                SettingKey.GLANCE_NEXT_EVENT to nextEvent,
+                SettingKey.GLANCE_NEXT_ALARM to nextAlarm,
+                SettingKey.GLANCE_SHOW_TIMER to showRunningTimer,
+                SettingKey.GLANCE_WEATHER to weather,
             ),
             numbers = mapOf(
                 SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent,
                 SettingKey.HOME_BLOCK_OFFSET_DP to home.blockOffsetDp,
+                SettingKey.USAGE_BREAKER_PAUSE_SECONDS to usageBreakerPauseSeconds,
             ),
             texts = texts,
             choices = choices,
-            lists = mapOf(SettingKey.ICON_PACK_PACKAGES to iconPacks),
+            lists = mapOf(
+                SettingKey.ICON_PACK_PACKAGES to iconPacks,
+                SettingKey.MUSIC_APP_PACKAGES to musicAppPackages,
+            ),
         )
         return BackupTheme.withChoice(base, themeWire(appearance.theme))
     }

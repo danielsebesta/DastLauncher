@@ -25,10 +25,12 @@ import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.flow.first
@@ -59,6 +61,8 @@ internal class StoreBackupReader @Inject constructor(
     private val launchHistory: LaunchHistory,
     private val widgetPlacements: WidgetPlacementStore,
     private val glancePreferences: MutableGlancePreferences,
+    private val musicApps: MusicAppRepository,
+    private val usageBreakerPause: UsageBreakerPauseSettings,
 ) {
     suspend fun backupSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
@@ -70,6 +74,13 @@ internal class StoreBackupReader @Inject constructor(
         clockTapAction = glancePreferences.clockTapAction,
         dateTapAction = glancePreferences.dateTapAction,
         clockStyle = glancePreferences.clockStyle,
+        nextEvent = glancePreferences.nextEvent,
+        nextAlarm = glancePreferences.nextAlarm,
+        batteryMode = glancePreferences.batteryMode,
+        showRunningTimer = glancePreferences.showRunningTimer,
+        weather = glancePreferences.weather,
+        musicAppPackages = musicApps.markedPackages.first().sorted(),
+        usageBreakerPauseSeconds = usageBreakerPause.pauseLength.first().inWholeSeconds.toInt(),
     )
 
     suspend fun webSearch(): WebSearchChoice {

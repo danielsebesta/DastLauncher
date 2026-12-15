@@ -32,6 +32,9 @@ internal interface MediaModule {
     fun musicAppRepository(repository: DataStoreMusicAppRepository): MusicAppRepository
 
     @Binds
+    fun musicAppPackageWriter(repository: DataStoreMusicAppRepository): MusicAppPackageWriter
+
+    @Binds
     fun headphoneConnectionSource(source: AndroidHeadphoneConnectionSource): HeadphoneConnectionSource
 
     companion object {

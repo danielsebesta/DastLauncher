@@ -44,8 +44,24 @@ internal class FakeMutableGlancePreferences(
         state.value = state.value.copy(nextEvent = on)
     }
 
+    override suspend fun setNextAlarm(on: Boolean) {
+        state.value = state.value.copy(nextAlarm = on)
+    }
+
+    override suspend fun setShowRunningTimer(on: Boolean) {
+        state.value = state.value.copy(showRunningTimer = on)
+    }
+
+    override suspend fun setWeather(on: Boolean) {
+        state.value = state.value.copy(weather = on)
+    }
+
+    override suspend fun setBatteryMode(mode: BatteryMode) {
+        state.value = state.value.copy(batteryMode = mode)
+    }
+
     override suspend fun setBatteryPercentage(on: Boolean) {
-        state.value = state.value.copy(batteryMode = if (on) BatteryMode.Always else BatteryMode.Smart)
+        setBatteryMode(if (on) BatteryMode.Always else BatteryMode.Smart)
     }
 
     override suspend fun setClockStyle(style: GlanceClockStyle) {

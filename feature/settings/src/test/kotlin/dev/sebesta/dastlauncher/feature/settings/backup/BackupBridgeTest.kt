@@ -46,13 +46,16 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeMusicAppStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
@@ -77,6 +80,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.IOException
 import java.time.LocalDate
+import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
@@ -434,6 +438,90 @@ class BackupBridgeTest {
     }
 
     @Test
+    fun theGlanceSwitchesSurviveExportAndImport() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.glancePreferences.setNextEvent(true)
+        fixture.glancePreferences.setNextAlarm(false)
+        fixture.glancePreferences.setBatteryMode(BatteryMode.Off)
+        fixture.glancePreferences.setShowRunningTimer(false)
+        fixture.glancePreferences.setWeather(true)
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        assertEquals(true, request.settings.flags[SettingKey.GLANCE_NEXT_EVENT])
+        assertEquals(false, request.settings.flags[SettingKey.GLANCE_NEXT_ALARM])
+        assertEquals(SettingKey.BATTERY_OFF, request.settings.choices[SettingKey.GLANCE_BATTERY])
+        assertEquals(false, request.settings.flags[SettingKey.GLANCE_SHOW_TIMER])
+        assertEquals(true, request.settings.flags[SettingKey.GLANCE_WEATHER])
+        val document = BackupCodec.export(request)
+        assertEquals(SettingKey.BATTERY_OFF, document.settings.choices[SettingKey.GLANCE_BATTERY])
+
+        val base = plannedRestore()
+        fixture.applier().apply(
+            base.copy(
+                applied = base.applied.copy(
+                    settings = base.applied.settings!!.copy(
+                        flags = base.applied.settings!!.flags + mapOf(
+                            SettingKey.GLANCE_NEXT_EVENT to false,
+                            SettingKey.GLANCE_NEXT_ALARM to true,
+                            SettingKey.GLANCE_SHOW_TIMER to true,
+                            SettingKey.GLANCE_WEATHER to false,
+                        ),
+                        choices = base.applied.settings!!.choices +
+                            (SettingKey.GLANCE_BATTERY to SettingKey.BATTERY_ALWAYS),
+                    ),
+                ),
+            ),
+        )
+
+        assertFalse(fixture.glancePreferences.nextEvent)
+        assertTrue(fixture.glancePreferences.nextAlarm)
+        assertEquals(BatteryMode.Always, fixture.glancePreferences.batteryMode)
+        assertTrue(fixture.glancePreferences.showRunningTimer)
+        assertFalse(fixture.glancePreferences.weather)
+    }
+
+    @Test
+    fun theMusicAppsAndPauseSecondsSurviveExportAndImport() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.musicApps.marked.value = setOf("com.example.player", "com.example.music")
+        fixture.usageBreakerPause.setPauseLength(12.seconds)
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        assertEquals(
+            listOf("com.example.music", "com.example.player"),
+            request.settings.lists[SettingKey.MUSIC_APP_PACKAGES],
+        )
+        assertEquals(12, request.settings.numbers[SettingKey.USAGE_BREAKER_PAUSE_SECONDS])
+        val document = BackupCodec.export(request)
+        assertEquals(
+            listOf("com.example.music", "com.example.player"),
+            document.settings.lists.getValue(SettingKey.MUSIC_APP_PACKAGES),
+        )
+        assertEquals(12, document.settings.numbers.getValue(SettingKey.USAGE_BREAKER_PAUSE_SECONDS))
+
+        val base = plannedRestore()
+        fixture.applier().apply(
+            base.copy(
+                applied = base.applied.copy(
+                    settings = base.applied.settings!!.copy(
+                        lists = base.applied.settings!!.lists +
+                            (SettingKey.MUSIC_APP_PACKAGES to listOf("com.example.music", "com.example.gone")),
+                        numbers = base.applied.settings!!.numbers +
+                            (SettingKey.USAGE_BREAKER_PAUSE_SECONDS to 20),
+                    ),
+                ),
+            ),
+        )
+
+        assertEquals(setOf("com.example.music", "com.example.gone"), fixture.musicApps.marked.value)
+        assertEquals(20.seconds, fixture.usageBreakerPause.pauseLength.first())
+    }
+
+    @Test
     fun aPendingPlacementIsNotExported() = runTest {
         val fixture = BridgeFixture()
         fixture.arrangeLiveState()
@@ -703,6 +791,8 @@ class BackupBridgeTest {
         )
         val undo = FakeUndoCopyStore()
         val glancePreferences = FakeGlancePreferences()
+        val musicApps = FakeMusicAppStore()
+        val usageBreakerPause = FakeUsageBreakerPauseSettings()
 
         suspend fun arrangeLiveState() {
             settingsRepo.setTheme(ThemeMode.Dark)
@@ -733,6 +823,8 @@ class BackupBridgeTest {
             launchHistory = history,
             widgetPlacements = widgets,
             glancePreferences = glancePreferences,
+            musicApps = musicApps,
+            usageBreakerPause = usageBreakerPause,
         )
 
         fun exportSource(): StoreExportRequestSource =
@@ -757,6 +849,8 @@ class BackupBridgeTest {
             undoCopy = undo,
             appVersion = AppVersionSource { "0.9.0" },
             glancePreferences = glancePreferences,
+            musicAppPackages = musicApps,
+            usageBreakerPause = usageBreakerPause,
         )
     }
 

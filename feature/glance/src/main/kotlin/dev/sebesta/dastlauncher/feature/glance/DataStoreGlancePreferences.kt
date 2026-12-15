@@ -68,14 +68,28 @@ internal class DataStoreGlancePreferences internal constructor(
         store.edit { preferences -> preferences[NEXT_EVENT] = on }
     }
 
+    override suspend fun setNextAlarm(on: Boolean) {
+        store.edit { preferences -> preferences[NEXT_ALARM] = on }
+    }
+
+    override suspend fun setShowRunningTimer(on: Boolean) {
+        store.edit { preferences -> preferences[SHOW_RUNNING_TIMER] = on }
+    }
+
+    override suspend fun setWeather(on: Boolean) {
+        store.edit { preferences -> preferences[WEATHER] = on }
+    }
+
+    override suspend fun setBatteryMode(mode: BatteryMode) {
+        store.edit { preferences -> preferences[BATTERY_MODE] = mode.name }
+    }
+
     /**
      * Niagara's "Show battery percentage": on forces [BatteryMode.Always], off restores the adaptive
      * [BatteryMode.Smart] default from the glance spec.
      */
     override suspend fun setBatteryPercentage(on: Boolean) {
-        store.edit { preferences ->
-            preferences[BATTERY_MODE] = if (on) BatteryMode.Always.name else BatteryMode.Smart.name
-        }
+        setBatteryMode(if (on) BatteryMode.Always else BatteryMode.Smart)
     }
 
     override suspend fun setClockStyle(style: GlanceClockStyle) {
@@ -92,6 +106,9 @@ internal class DataStoreGlancePreferences internal constructor(
 
     private companion object {
         val NEXT_EVENT = booleanPreferencesKey("next_event")
+        val NEXT_ALARM = booleanPreferencesKey("next_alarm")
+        val SHOW_RUNNING_TIMER = booleanPreferencesKey("show_running_timer")
+        val WEATHER = booleanPreferencesKey("weather")
         val BATTERY_MODE = stringPreferencesKey("battery_mode")
         val CLOCK_STYLE = stringPreferencesKey("clock_style")
         val CLOCK_TAP_ACTION = stringPreferencesKey("clock_tap_action")
@@ -107,6 +124,9 @@ internal class DataStoreGlancePreferences internal constructor(
                 GlanceTapAction.DateDefault,
             ),
             nextEvent = preferences[NEXT_EVENT] ?: false,
+            nextAlarm = preferences[NEXT_ALARM] ?: true,
+            showRunningTimer = preferences[SHOW_RUNNING_TIMER] ?: true,
+            weather = preferences[WEATHER] ?: false,
             batteryMode = preferences[BATTERY_MODE]?.let { name ->
                 BatteryMode.entries.firstOrNull { it.name == name }
             } ?: BatteryMode.Smart,

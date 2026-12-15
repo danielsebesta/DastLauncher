@@ -4,6 +4,8 @@ import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.InstallState
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -17,8 +19,13 @@ import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
+import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
+import dev.sebesta.dastlauncher.data.media.MusicAppRepository
+import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetCommit
@@ -30,6 +37,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.io.IOException
+import kotlin.time.Duration
 
 /** An in-memory [LibraryStore] with the room store's answers for the writes the bridges make. */
 internal class InMemoryBackupLibraryStore(
@@ -320,6 +328,56 @@ internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()
 
     override suspend fun clear() {
         entriesState.value = emptyList()
+    }
+}
+
+/** The marked music-app packages in memory, on both sides of the backup bridge. */
+internal class FakeMusicAppStore : MusicAppRepository, MusicAppPackageWriter {
+    val marked = MutableStateFlow<Set<String>>(emptySet())
+    val connectionFlow = MutableStateFlow<HeadphoneConnection?>(null)
+    val suggestionFlow = MutableStateFlow<MusicAppSuggestion?>(null)
+    val replacedPackages = mutableListOf<Set<String>>()
+
+    override val markedPackages: StateFlow<Set<String>> = marked
+    override val connection: StateFlow<HeadphoneConnection?> = connectionFlow
+    override val suggestion: StateFlow<MusicAppSuggestion?> = suggestionFlow
+
+    override suspend fun setMarked(entry: AppEntry, marked: Boolean) {
+        this.marked.value = if (marked) {
+            this.marked.value + entry.id.packageName
+        } else {
+            this.marked.value - entry.id.packageName
+        }
+    }
+
+    override suspend fun toggleMarked(entry: AppEntry): Boolean {
+        val nowMarked = entry.id.packageName !in marked.value
+        setMarked(entry, nowMarked)
+        return nowMarked
+    }
+
+    override fun isMarked(id: AppEntryId): Boolean = id.packageName in marked.value
+
+    override fun dismissSuggestion() {
+        suggestionFlow.value = null
+    }
+
+    override suspend fun replaceMarkedPackages(packages: Set<String>) {
+        replacedPackages += packages
+        marked.value = packages
+    }
+}
+
+/** The usage-breaker pause length in memory. */
+internal class FakeUsageBreakerPauseSettings(
+    pause: Duration = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH,
+) : UsageBreakerPauseSettings {
+    val pauseState = MutableStateFlow(pause)
+
+    override val pauseLength: StateFlow<Duration> = pauseState
+
+    override suspend fun setPauseLength(length: Duration) {
+        pauseState.value = length
     }
 }
 

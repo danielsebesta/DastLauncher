@@ -44,7 +44,7 @@ internal class DataStoreMusicAppRepository internal constructor(
     private val appIndex: AppIndexRepository,
     private val source: HeadphoneConnectionSource,
     @MediaScope scope: CoroutineScope,
-) : MusicAppRepository {
+) : MusicAppRepository, MusicAppPackageWriter {
     @Inject
     constructor(
         @ApplicationContext context: Context,
@@ -90,6 +90,17 @@ internal class DataStoreMusicAppRepository internal constructor(
             val stored = preferences[MusicAppPackagesKey] ?: emptySet()
             preferences[MusicAppPackagesKey] =
                 if (marked) stored + entry.id.packageName else stored - entry.id.packageName
+        }
+    }
+
+    /**
+     * The index never holds Private Space entries, so keeping only indexed packages is also what keeps them out
+     * of the store; a backup from another phone may name apps this one does not have, and those are dropped.
+     */
+    override suspend fun replaceMarkedPackages(packages: Set<String>) {
+        val installed = appIndex.index.value.entries.mapTo(HashSet()) { it.id.packageName }
+        dataStore.edit { preferences ->
+            preferences[MusicAppPackagesKey] = packages.filterTo(HashSet()) { it in installed }
         }
     }
 

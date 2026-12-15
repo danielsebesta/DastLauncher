@@ -124,6 +124,30 @@ class MusicAppSuggestionRepositoryTest {
     }
 
     @Test
+    fun replaceMarkedPackagesKeepsOnlyInstalledApps() = runBlocking {
+        val file = File(temporaryFolder.root, "music_apps.preferences_pb")
+        val scope = scope()
+        try {
+            index.indexFlow.update {
+                readyIndex().copy(
+                    sections = listOf(AppSection("M", listOf(entry(), entry(id = newsId)))),
+                )
+            }
+            val repository = repository(scope, file)
+            repository.replaceMarkedPackages(
+                setOf("com.example.music", "com.example.news", "com.example.gone"),
+            )
+
+            assertEquals(
+                setOf("com.example.music", "com.example.news"),
+                withTimeout(STORE_TIMEOUT) { repository.markedPackages.first { it.size == 2 } },
+            )
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
     fun connectingHeadphonesSuggestsTheMarkedAppOncePerConnection() = runBlocking {
         val file = File(temporaryFolder.root, "music_apps.preferences_pb")
         val scope = scope()

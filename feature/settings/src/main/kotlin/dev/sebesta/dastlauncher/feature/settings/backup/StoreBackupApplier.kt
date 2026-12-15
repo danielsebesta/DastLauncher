@@ -23,10 +23,12 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
@@ -39,6 +41,7 @@ import kotlinx.coroutines.flow.first
 import java.time.LocalDate
 import java.util.UUID
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
@@ -61,9 +64,9 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  * - Usage history: the launch history can be cleared and appended to, but cannot restore a score and a last-used
  *   moment, and the search usage store exposes neither enumeration nor a setter. Fabricating records would
  *   corrupt the ranking the history exists for.
- * - Settings keys with no live setter (the glance, search-source, notification, media and rail values, the
- *   included-usage switch, onboarding finished, the clock, date and weather targets): the codec has already
- *   resolved them, and they are ignored here.
+ * - Settings keys with no live setter (the glance search button and weather package, the calendar and weather
+ *   targets, the search-source and notification values, the included-usage switch, onboarding finished): the
+ *   codec has already resolved them, and they are ignored here.
  * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
  *   selected.
  * - Widget host and stack fields: the widget placement store has no host app key or stack, so those are not
@@ -88,6 +91,8 @@ internal class StoreBackupApplier @Inject constructor(
     private val undoCopy: BackupUndoCopyStore,
     private val appVersion: AppVersionSource,
     private val glancePreferences: MutableGlancePreferences,
+    private val musicAppPackages: MusicAppPackageWriter,
+    private val usageBreakerPause: UsageBreakerPauseSettings,
 ) : BackupApplier {
     @Suppress("TooGenericExceptionCaught")
     override suspend fun apply(plan: ImportPlan) {
@@ -147,6 +152,14 @@ internal class StoreBackupApplier @Inject constructor(
         glancePreferences.setClockTapAction(GlanceTapBackupMapping.clockTapActionOf(backupSettings))
         glancePreferences.setDateTapAction(GlanceTapBackupMapping.dateTapActionOf(backupSettings))
         glancePreferences.setClockStyle(GlanceClockStyleBackupMapping.fromWire(backupSettings))
+        glancePreferences.setBatteryMode(GlanceBatteryBackupMapping.fromWire(backupSettings))
+        backupSettings.flags[SettingKey.GLANCE_NEXT_EVENT]?.let { glancePreferences.setNextEvent(it) }
+        backupSettings.flags[SettingKey.GLANCE_NEXT_ALARM]?.let { glancePreferences.setNextAlarm(it) }
+        backupSettings.flags[SettingKey.GLANCE_SHOW_TIMER]?.let { glancePreferences.setShowRunningTimer(it) }
+        backupSettings.flags[SettingKey.GLANCE_WEATHER]?.let { glancePreferences.setWeather(it) }
+        backupSettings.lists[SettingKey.MUSIC_APP_PACKAGES]?.let { musicAppPackages.replaceMarkedPackages(it.toSet()) }
+        backupSettings.numbers[SettingKey.USAGE_BREAKER_PAUSE_SECONDS]
+            ?.let { usageBreakerPause.setPauseLength(it.seconds) }
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
     }
 

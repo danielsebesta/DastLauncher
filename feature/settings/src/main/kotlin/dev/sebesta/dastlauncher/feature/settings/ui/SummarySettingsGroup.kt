@@ -13,7 +13,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -45,8 +45,8 @@ internal fun SummarySettingsGroup(
 ) {
     val context = LocalContext.current
     val schedule = state.summarySchedule
-    var explaining by remember { mutableStateOf(false) }
-    var refused by remember { mutableStateOf(false) }
+    var explaining by rememberSaveable { mutableStateOf(false) }
+    var refused by rememberSaveable { mutableStateOf(false) }
     val permission = rememberSummaryNotificationPermission { result ->
         refused = !result
         if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))

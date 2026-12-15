@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -33,9 +33,9 @@ internal fun GesturesSettingsPage(
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var choosing by remember { mutableStateOf<ConfigurableGesture?>(null) }
-    var pickingAppFor by remember { mutableStateOf<ConfigurableGesture?>(null) }
-    var showDisclosure by remember { mutableStateOf(false) }
+    var choosing by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
+    var pickingAppFor by rememberSaveable { mutableStateOf<ConfigurableGesture?>(null) }
+    var showDisclosure by rememberSaveable { mutableStateOf(false) }
     GesturesSettingsList(
         state = state,
         onEvent = onEvent,

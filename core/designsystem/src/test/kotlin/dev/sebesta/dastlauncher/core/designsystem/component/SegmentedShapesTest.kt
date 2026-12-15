@@ -56,11 +56,11 @@ class SegmentedShapesTest {
     }
 
     @Test
-    fun `connected button shapes apply outer 20dp and inner 6dp corners by position`() {
+    fun `connected button shapes apply outer 24dp and inner 8dp corners by position`() {
         val outer = CornerRadius.ConnectedButtonOuter.value
         val inner = CornerRadius.ConnectedButtonInner.value
-        assertEquals(20.dp, CornerRadius.ConnectedButtonOuter)
-        assertEquals(6.dp, CornerRadius.ConnectedButtonInner)
+        assertEquals(24.dp, CornerRadius.ConnectedButtonOuter)
+        assertEquals(8.dp, CornerRadius.ConnectedButtonInner)
 
         assertCorners(connectedButtonShape(index = 0, count = 1), outer, outer, outer, outer)
         assertCorners(connectedButtonShape(index = 0, count = 3), outer, inner, inner, outer)

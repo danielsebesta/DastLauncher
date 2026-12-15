@@ -5,8 +5,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
@@ -131,13 +131,7 @@ private fun CreateShortcutRow(
     PopupRow(
         label = stringResource(R.string.apppopup_create_shortcut),
         click = RowClick(onClick = { openCreation(section, onEvent, onCreateChoices) }),
-        leading = {
-            Icon(
-                Icons.Filled.Add,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
-        },
+        leading = { PopupRowIcon(imageVector = Icons.Outlined.Add, slot = Sizes.AppIcon) },
     )
 }
 
@@ -227,7 +221,7 @@ private fun PinButton(
             Icon(
                 imageVector = icon,
                 contentDescription = description,
-                tint = MaterialTheme.colorScheme.onSurface,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }

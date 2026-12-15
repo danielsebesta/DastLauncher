@@ -165,42 +165,7 @@ internal fun AppSheetHeader(
                 titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
             )
         }
-        HeaderIconButton(
-            onClick = onAppInfo,
-            icon = Icons.Filled.Info,
-            description = stringResource(R.string.apppopup_app_info),
-            container = MaterialTheme.colorScheme.surfaceContainerHighest,
-            content = MaterialTheme.colorScheme.onSurface,
-        )
-        if (onUninstall != null) {
-            HeaderIconButton(
-                onClick = onUninstall,
-                icon = Icons.Filled.Delete,
-                description = stringResource(R.string.apppopup_uninstall),
-                container = MaterialTheme.colorScheme.errorContainer,
-                content = MaterialTheme.colorScheme.onErrorContainer,
-            )
-        }
-    }
-}
-
-@Composable
-private fun HeaderIconButton(
-    onClick: () -> Unit,
-    icon: ImageVector,
-    description: String,
-    container: Color,
-    content: Color,
-) {
-    FilledTonalIconButton(
-        onClick = onClick,
-        modifier = Modifier.size(AppSheetTokens.HeaderAction),
-        colors = IconButtonDefaults.filledTonalIconButtonColors(
-            containerColor = container,
-            contentColor = content,
-        ),
-    ) {
-        Icon(imageVector = icon, contentDescription = description)
+        HeaderActions(onAppInfo = onAppInfo, onUninstall = onUninstall)
     }
 }
 

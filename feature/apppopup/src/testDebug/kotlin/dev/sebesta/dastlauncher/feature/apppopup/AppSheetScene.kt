@@ -70,6 +70,17 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
             onOverlay = {},
         )
     }),
+    AppAddWidgetAndSuggestion({
+        AppSheetPage(
+            content = appContent().copy(
+                publishesWidgets = true,
+                isSuggestion = true,
+                capabilities = SheetCapabilities(),
+            ),
+            onEvent = {},
+            onOverlay = {},
+        )
+    }),
     AppScreenTimeNoAccess({
         AppSheetPage(
             content = appContent().copy(screenTime = ScreenTimeInfo(minutesToday = null, usageAccessGranted = false)),

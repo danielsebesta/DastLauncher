@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import android.content.Context
 import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.testing.assertHasRole
 import dev.sebesta.dastlauncher.core.testing.assertMinTouchTarget
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
@@ -54,6 +56,31 @@ class AppSheetPageTest {
         assertTrue(note < widget)
         assertTrue(widget < actions)
         assertTrue(actions < favourite)
+    }
+
+    @Test
+    fun addWidgetLivesBelowTheActionsNotInTheShortcuts() {
+        show(app().copy(hasWidget = false, publishesWidgets = true))
+
+        val addWidget = top(context.getString(R.string.apppopup_add_widget))
+        assertTrue(top(context.getString(R.string.apppopup_tile_favourite)) < addWidget)
+        assertTrue(addWidget < top(context.getString(R.string.apppopup_change_icon)))
+        compose.onNodeWithText(context.getString(R.string.apppopup_add_widget)).performClick()
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.AddWidget), events)
+    }
+
+    @Test
+    fun theSwitchesAreMergedSwitchRowsAndToggleAtOnce() {
+        show(app())
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_music_app))
+            .assertHasRole(Role.Switch)
+            .performClick()
+        compose.onNodeWithText(context.getString(R.string.apppopup_pause_before_opening))
+            .assertHasRole(Role.Switch)
+            .performClick()
+
+        assertEquals(listOf(AppPopupEvent.SetMusicApp(true), AppPopupEvent.SetPauseBeforeOpening(true)), events)
     }
 
     @Test

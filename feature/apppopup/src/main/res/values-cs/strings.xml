@@ -79,9 +79,9 @@
   <string name="apppopup_screen_time">Čas na obrazovce</string>
   <string name="apppopup_grant_usage_access">Udělit přístup k používání</string>
   <string name="apppopup_music_app">Hudební aplikace</string>
-  <string name="apppopup_music_app_summary">Navrhovat ji po připojení sluchátek</string>
+  <string name="apppopup_music_app_summary">Návrh po připojení sluchátek</string>
   <string name="apppopup_pause_before_opening">Pauza před otevřením</string>
-  <string name="apppopup_pause_before_opening_summary">Před otevřením této aplikace krátce počkat</string>
+  <string name="apppopup_pause_before_opening_summary">Přidá krátké čekání</string>
   <string name="apppopup_dont_suggest">Tuto aplikaci nenavrhovat</string>
   <string name="apppopup_popup_content">Obsah vyskakovacího okna</string>
   <string name="apppopup_popup_widget">Widget</string>

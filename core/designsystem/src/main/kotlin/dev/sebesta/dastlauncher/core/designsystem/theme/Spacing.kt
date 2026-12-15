@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 object Spacing {
     /** Gap between adjacent items inside a segmented card group or connected button group. */
     val SegmentedGap = 2.dp
+
     val ExtraSmall = 4.dp
     val Small = 8.dp
     val Medium = 12.dp

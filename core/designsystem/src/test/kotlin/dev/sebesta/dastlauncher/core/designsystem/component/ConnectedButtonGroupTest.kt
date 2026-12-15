@@ -44,6 +44,8 @@ class ConnectedButtonGroupTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private val labels = listOf("Favourite", "Folder", "Edit", "Hide")
+
     @Test
     fun exposesSelectedSemanticsRoleAndMinimumHeight() {
         var selected by mutableStateOf("Left")
@@ -137,28 +139,65 @@ class ConnectedButtonGroupTest {
         assertFourTileFavouriteDoesNotEllipsize(fontScale = 1f)
     }
 
-    // Allo labelLarge renders "Favourite" at ~82 dp at 1.3x; on a 360 dp sheet (80.5 dp/tile) that
-    // exceeds the tile width while 411 dp phones (93.25 dp/tile) fit the full label without ellipsis.
     @Test
-    @Config(qualifiers = "w411dp-h640dp-xhdpi")
-    fun fourTileFavouriteFitsWithoutEllipsisAt130FontScale() {
-        assertFourTileFavouriteDoesNotEllipsize(fontScale = 1.3f)
+    fun favouriteKeepsAirOnBothSidesOfItsLabelAtDefaultFontScale() {
+        setFourTileContent(fontScale = 1f)
+
+        val label = composeRule.onNodeWithText("Favourite", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        val tile = composeRule.onNodeWithText("Favourite").getUnclippedBoundsInRoot()
+        assertTrue("Expected air left of the label", label.left - tile.left >= Spacing.Small)
+        assertTrue("Expected air right of the label", tile.right - label.right >= Spacing.Small)
     }
 
     @Test
-    fun fourTileGroupWrapsInsteadOfEllipsizingAt200FontScale() {
+    fun tilesAreSeparatedByTheSegmentedGapInOneRowAtDefaultFontScale() {
+        setFourTileContent(fontScale = 1f)
+
+        val bounds = labels.map { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot() }
+        bounds.zipWithNext().forEach { (left, right) ->
+            assertEquals(Spacing.SegmentedGap, right.left - left.right)
+            assertEquals(left.top, right.top)
+        }
+    }
+
+    @Test
+    fun fourTileGroupBecomesTwoByTwoKeepingEveryWordWholeAt200FontScale() {
         setFourTileContent(fontScale = 2f)
 
-        val tileHeights = listOf("Favourite", "Folder", "Edit", "Hide").map { label ->
-            val node = composeRule.onNodeWithText(label).assertIsDisplayed()
+        val bounds = labels.associateWith { composeRule.onNodeWithText(it).getUnclippedBoundsInRoot() }
+        labels.forEach { label ->
             val layout = textLayoutFor(label)
-            assertTrue("Expected at most 2 lines at 200% for $label", layout.lineCount <= 2)
-            assertFalse("Unexpected ellipsis at 200% for $label", layout.isLineEllipsized(layout.lineCount - 1))
-            val bounds = node.getUnclippedBoundsInRoot()
-            bounds.bottom - bounds.top
+            assertEquals("A single word stays on one line at 200% for $label", 1, layout.lineCount)
+            assertFalse("Unexpected ellipsis at 200% for $label", layout.isLineEllipsized(0))
         }
-        assertTrue(tileHeights.all { it >= Sizes.ConnectedButtonMinHeight })
-        assertTrue(tileHeights.distinct().size == 1)
+        val favourite = bounds.getValue("Favourite")
+        assertEquals(favourite.top, bounds.getValue("Folder").top)
+        assertEquals(Spacing.SegmentedGap, bounds.getValue("Edit").top - favourite.bottom)
+        assertTrue(bounds.values.all { it.bottom - it.top >= Sizes.MinTouchTarget })
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h640dp-xhdpi")
+    fun aLongTranslationWrapsByWordInsteadOfBreakingOneOrCuttingIt() {
+        val long = "Přidat do oblíbených"
+        composeRule.setContent {
+            DastLauncherTheme {
+                ConnectedButtonGroup(
+                    options = listOf(long, "Složka", "Upravit", "Skrýt"),
+                    selected = long,
+                    onSelect = {},
+                    label = { it },
+                    modifier = Modifier.padding(horizontal = Spacing.Large),
+                )
+            }
+        }
+
+        val layout = textLayoutFor(long)
+        assertFalse(layout.isLineEllipsized(layout.lineCount - 1))
+        for (line in 0 until layout.lineCount) {
+            val text = long.substring(layout.getLineStart(line), layout.getLineEnd(line)).trim()
+            assertTrue("Line '$text' keeps whole words", text.split(" ").all { it in long.split(" ") })
+        }
     }
 
     private fun assertFourTileFavouriteDoesNotEllipsize(fontScale: Float) {

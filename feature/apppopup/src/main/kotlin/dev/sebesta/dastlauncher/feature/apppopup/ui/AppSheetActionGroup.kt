@@ -19,12 +19,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 
 /**
- * Favourite, Folder, Edit and Hide as one connected group. A favourited entry selects the Favourite tile
- * (`primaryContainer` and a filled star). The other tiles are actions, not a second choice: [selected] is a
- * sentinel outside the list when the entry is not a favourite, so none of them draw as selected.
+ * Favourite, Folder, Edit and Hide as one connected button group. A favourited entry selects the Favourite tile
+ * (`secondaryContainer`, a filled star and rounder corners). The other tiles are actions, not a second choice:
+ * [selected] is a sentinel outside the list when the entry is not a favourite, so none of them draw as selected.
  *
  * TalkBack custom actions keep the full verb ("Add to favourites", "Remove from favourites") while the tile
- * itself stays the one-line label.
+ * itself stays the short label.
  */
 @Composable
 internal fun AppSheetActionGroup(

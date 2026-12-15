@@ -11,6 +11,8 @@ class RailLayoutTest {
         railTop: Float = 300f,
         columnBottom: Float = 624f,
         side: ThumbSide = ThumbSide.Right,
+        leftInset: Float = 0f,
+        rightInset: Float = 0f,
     ) = RailLayout.compute(
         windowWidth = 360f,
         railTop = railTop,
@@ -20,6 +22,8 @@ class RailLayoutTest {
         minPitch = 14f,
         maxPitch = 40f,
         thumbSide = side,
+        leftInset = leftInset,
+        rightInset = rightInset,
     )
 
     @Test
@@ -91,5 +95,56 @@ class RailLayoutTest {
         assertEquals(10f, left.edgeDistance(10f), 0f)
         assertEquals(0f, right.inwardBeyondStrip(320f), 0f)
         assertEquals(30f, right.inwardBeyondStrip(282f), 0f)
+    }
+
+    @Test
+    fun theStripIsFlushWithTheSafeThumbEdgeOnBothSides() {
+        // Landscape with a three-button navigation bar: the strip starts at the bar's inner edge, not the window's.
+        val right = layout(10, rightInset = 48f)
+        val left = layout(10, side = ThumbSide.Left, leftInset = 48f)
+
+        assertEquals(264f, right.strip.left, 0f)
+        assertEquals(312f, right.strip.right, 0f)
+        assertEquals(48f, left.strip.left, 0f)
+        assertEquals(96f, left.strip.right, 0f)
+    }
+
+    @Test
+    fun anInsetOnTheOtherSideLeavesTheStripOnItsOwnEdge() {
+        assertEquals(312f, layout(10, leftInset = 48f).strip.left, 0f)
+        assertEquals(360f, layout(10, leftInset = 48f).strip.right, 0f)
+        assertEquals(0f, layout(10, side = ThumbSide.Left, rightInset = 48f).strip.left, 0f)
+        assertEquals(48f, layout(10, side = ThumbSide.Left, rightInset = 48f).strip.right, 0f)
+    }
+
+    @Test
+    fun distancesAreMeasuredFromTheSafeThumbEdge() {
+        val right = layout(10, rightInset = 48f)
+        val left = layout(10, side = ThumbSide.Left, leftInset = 48f)
+
+        // 312 is the right safe edge and 48 the left one, so the finger's distance is unchanged by the system bar.
+        assertEquals(10f, right.edgeDistance(302f), 0f)
+        assertEquals(10f, left.edgeDistance(58f), 0f)
+        assertEquals(0f, right.inwardBeyondStrip(264f), 0f)
+        assertEquals(10f, right.inwardBeyondStrip(254f), 0f)
+        assertEquals(0f, left.inwardBeyondStrip(96f), 0f)
+        assertEquals(10f, left.inwardBeyondStrip(106f), 0f)
+    }
+
+    @Test
+    fun theSafeEdgesLeaveOutTheSystemBars() {
+        val left = layout(10, side = ThumbSide.Left, leftInset = 48f, rightInset = 24f)
+
+        assertEquals(48f, left.safeLeft, 0f)
+        assertEquals(336f, left.safeRight, 0f)
+        assertEquals(288f, left.safeWidth, 0f)
+    }
+
+    @Test
+    fun anInsetWiderThanTheStripStillKeepsTheStripInsideTheWindow() {
+        val layout = layout(10, rightInset = 350f)
+
+        assertEquals(0f, layout.strip.left, 0f)
+        assertEquals(48f, layout.strip.right, 0f)
     }
 }

@@ -16,9 +16,14 @@ internal object BubbleLayout {
         layout: RailLayout,
     ): BubblePlacement {
         val radius = diameter / 2f
+        // Kept inside the safe edges, so a landscape navigation bar or cutout does not cover the bubble.
         val edgeDistance = (layout.strip.width + waveReach + gap + radius)
-            .coerceIn(radius, (layout.windowWidth - radius).coerceAtLeast(radius))
-        val centerX = if (layout.thumbSide == ThumbSide.Right) layout.windowWidth - edgeDistance else edgeDistance
+            .coerceIn(radius, (layout.safeWidth - radius).coerceAtLeast(radius))
+        val centerX = if (layout.thumbSide == ThumbSide.Right) {
+            layout.safeRight - edgeDistance
+        } else {
+            layout.safeLeft + edgeDistance
+        }
         val low = layout.geometry.top + radius
         val high = layout.geometry.bottom - radius
         val centerY = if (low > high) {

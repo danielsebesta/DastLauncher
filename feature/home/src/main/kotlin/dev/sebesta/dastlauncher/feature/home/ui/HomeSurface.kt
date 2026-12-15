@@ -201,6 +201,12 @@ private fun ColumnPane(
         userScrollEnabled = !column.masked,
         modifier = Modifier
             .padding(top = with(density) { metrics.columnStart.toDp() })
+            // A landscape navigation bar or a display cutout at a side edge: the rows stay clear of it, as the rail
+            // does, so neither reads over the system bar.
+            .padding(
+                start = with(density) { metrics.leftInset.toDp() },
+                end = with(density) { metrics.rightInset.toDp() },
+            )
             .columnFades(
                 reducedMotion = column.reducedMotion,
                 bottomInset = metrics.bottomClearance,
@@ -339,7 +345,9 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
         Modifier
             .align(Alignment.TopStart)
             .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+            )
             .padding(
                 top = HomeTokens.HeaderTopMargin + with(density) { metrics.blockOffset.toDp() },
                 // The header pads its own lines by this much, so its text lands on the rows' left edge.

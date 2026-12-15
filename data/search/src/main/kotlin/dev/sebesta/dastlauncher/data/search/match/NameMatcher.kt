@@ -69,7 +69,7 @@ internal object NameMatcher {
 
     /**
      * A name that the text nearly spells: within one edit from four letters, two from eight. The whole name and each
-     * word are compared, so "gogle" finds Google and "chrom" finds Google Chrome.
+     * word are compared, so "blutooth" finds Bluetooth and "nvak" finds Novák.
      */
     private fun typo(text: String, form: NameForm): Hit? {
         val tolerance = when {

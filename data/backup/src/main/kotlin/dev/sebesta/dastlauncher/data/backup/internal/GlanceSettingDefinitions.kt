@@ -52,11 +52,27 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     TextDef(SettingKey.DATE_TAP_PACKAGE, ""),
     TextDef(SettingKey.DATE_TAP_ACTIVITY, ""),
     FlagDef(SettingKey.GLANCE_SEARCH_BUTTON, true),
-    // The glance clock's typographic style (parity C6); a file without it reads as the default face.
-    ChoiceDef(
-        SettingKey.GLANCE_CLOCK_STYLE,
-        SettingKey.CLOCK_STYLE_DEFAULT,
-        setOf(SettingKey.CLOCK_STYLE_DEFAULT, SettingKey.CLOCK_STYLE_BOLD_TWO_LINE),
-    ),
+    clockStyleDefinition(),
     FlagDef(SettingKey.ONBOARDING_FINISHED, false),
+)
+
+// The glance clock's typographic style (parity C6); a file without it reads as the default face. The ids are the
+// styles' own stable ids, so a style added in a newer build is refused here and reads as the default.
+private fun clockStyleDefinition(): ChoiceDef = ChoiceDef(
+    SettingKey.GLANCE_CLOCK_STYLE,
+    SettingKey.CLOCK_STYLE_DEFAULT,
+    setOf(
+        SettingKey.CLOCK_STYLE_DEFAULT,
+        SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
+        SettingKey.CLOCK_STYLE_OUTLINE_TWO_LINE,
+        SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
+        SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
+        SettingKey.CLOCK_STYLE_SPACED_THIN,
+        SettingKey.CLOCK_STYLE_DIGIT_GRID,
+        SettingKey.CLOCK_STYLE_VERTICAL_COLUMN,
+        SettingKey.CLOCK_STYLE_SPELLED_OUT,
+        SettingKey.CLOCK_STYLE_PILL,
+        SettingKey.CLOCK_STYLE_SIDE_MINUTES,
+        SettingKey.CLOCK_STYLE_DIVIDER,
+    ),
 )

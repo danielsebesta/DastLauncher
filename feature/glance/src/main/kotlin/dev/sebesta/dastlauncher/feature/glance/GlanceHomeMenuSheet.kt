@@ -2,12 +2,10 @@ package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryStd
@@ -20,27 +18,22 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Widgets
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
@@ -49,6 +42,8 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 
 /**
  * Long-press on the glance header opens this sheet: glance & widget rows, then quick actions (behaviour reference
@@ -122,8 +117,9 @@ internal fun GlanceHomeMenuContent(
         )
     }
     if (choosingClockStyle) {
-        ClockStylePicker(
+        ClockStyleSheet(
             selected = state.clockStyle,
+            clock = state.clock,
             onSelect = {
                 onEvent(GlanceEvent.ClockStyleChanged(it))
                 choosingClockStyle = false
@@ -145,13 +141,7 @@ private fun GlanceAndWidgetsGroup(
         item {
             SettingsValueRow(
                 title = stringResource(R.string.glance_menu_clock_style),
-                value = stringResource(
-                    if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
-                        R.string.glance_menu_clock_style_bold
-                    } else {
-                        R.string.glance_menu_clock_style_default
-                    },
-                ),
+                value = stringResource(state.clockStyle.labelRes()),
                 onClick = onChooseClockStyle,
                 icon = menuIcon(Icons.Outlined.Schedule),
             )
@@ -278,59 +268,6 @@ private fun QuickActionsGroup(
             )
         }
     }
-}
-
-/**
- * Inventory: the header uses one emphasised clock style. Clock faces are out of scope for 1.0 (glance spec §9);
- * this picker exposes that single preset until Appearance grows a real clock-style page.
- */
-@Composable
-private fun ClockStylePicker(
-    selected: GlanceClockStyle,
-    onSelect: (GlanceClockStyle) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(text = stringResource(R.string.glance_menu_clock_style)) },
-        text = {
-            Column {
-                listOf(
-                    GlanceClockStyle.Default to R.string.glance_menu_clock_style_default,
-                    GlanceClockStyle.BoldTwoLine to R.string.glance_menu_clock_style_bold,
-                ).forEach { (style, label) ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .selectable(
-                                selected = selected == style,
-                                onClick = { onSelect(style) },
-                                role = Role.RadioButton,
-                            )
-                            .padding(vertical = Spacing.Small),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = selected == style, onClick = { onSelect(style) })
-                        Text(
-                            text = stringResource(label),
-                            modifier = Modifier.padding(start = Spacing.Small),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.glance_menu_clock_style_done))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.glance_menu_clock_style_cancel))
-            }
-        },
-    )
 }
 
 @Composable

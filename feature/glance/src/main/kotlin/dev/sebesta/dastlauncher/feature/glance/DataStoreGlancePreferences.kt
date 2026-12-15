@@ -93,7 +93,7 @@ internal class DataStoreGlancePreferences internal constructor(
     }
 
     override suspend fun setClockStyle(style: GlanceClockStyle) {
-        store.edit { preferences -> preferences[CLOCK_STYLE] = style.name }
+        store.edit { preferences -> preferences[CLOCK_STYLE] = style.id }
     }
 
     override suspend fun setClockTapAction(action: GlanceTapAction) {
@@ -130,9 +130,7 @@ internal class DataStoreGlancePreferences internal constructor(
             batteryMode = preferences[BATTERY_MODE]?.let { name ->
                 BatteryMode.entries.firstOrNull { it.name == name }
             } ?: BatteryMode.Smart,
-            clockStyle = preferences[CLOCK_STYLE]?.let { name ->
-                GlanceClockStyle.entries.firstOrNull { it.name == name }
-            } ?: GlanceClockStyle.Default,
+            clockStyle = GlanceClockStyle.fromStored(preferences[CLOCK_STYLE]),
         )
     }
 }

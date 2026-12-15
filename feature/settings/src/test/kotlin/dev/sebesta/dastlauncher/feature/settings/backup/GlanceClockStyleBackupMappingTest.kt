@@ -1,0 +1,60 @@
+package dev.sebesta.dastlauncher.feature.settings.backup
+
+import dev.sebesta.dastlauncher.data.backup.BackupSettings
+import dev.sebesta.dastlauncher.data.backup.SettingKey
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class GlanceClockStyleBackupMappingTest {
+    private val backupIds = setOf(
+        SettingKey.CLOCK_STYLE_DEFAULT,
+        SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
+        SettingKey.CLOCK_STYLE_OUTLINE_TWO_LINE,
+        SettingKey.CLOCK_STYLE_TONAL_TWO_LINE,
+        SettingKey.CLOCK_STYLE_WEIGHT_CONTRAST,
+        SettingKey.CLOCK_STYLE_SPACED_THIN,
+        SettingKey.CLOCK_STYLE_DIGIT_GRID,
+        SettingKey.CLOCK_STYLE_VERTICAL_COLUMN,
+        SettingKey.CLOCK_STYLE_SPELLED_OUT,
+        SettingKey.CLOCK_STYLE_PILL,
+        SettingKey.CLOCK_STYLE_SIDE_MINUTES,
+        SettingKey.CLOCK_STYLE_DIVIDER,
+    )
+
+    @Test
+    fun theBackupCatalogKnowsExactlyTheStyleIds() {
+        assertEquals(backupIds, GlanceClockStyle.entries.map { it.id }.toSet())
+    }
+
+    @Test
+    fun everyStyleSurvivesTheWire() {
+        GlanceClockStyle.entries.forEach { style ->
+            assertEquals(
+                style,
+                GlanceClockStyleBackupMapping.fromWire(wire(GlanceClockStyleBackupMapping.toWire(style))),
+            )
+        }
+    }
+
+    @Test
+    fun theOldStylesKeepTheirWireNames() {
+        assertEquals(SettingKey.CLOCK_STYLE_DEFAULT, GlanceClockStyleBackupMapping.toWire(GlanceClockStyle.Default))
+        assertEquals(
+            SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
+            GlanceClockStyleBackupMapping.toWire(GlanceClockStyle.BoldTwoLine),
+        )
+    }
+
+    @Test
+    fun anIdFromANewerBackupReadsAsTheDefault() {
+        assertEquals(GlanceClockStyle.Default, GlanceClockStyleBackupMapping.fromWire(wire("neon_wobble")))
+    }
+
+    @Test
+    fun aFileWithoutTheChoiceReadsAsTheDefault() {
+        assertEquals(GlanceClockStyle.Default, GlanceClockStyleBackupMapping.fromWire(BackupSettings()))
+    }
+
+    private fun wire(id: String) = BackupSettings(choices = mapOf(SettingKey.GLANCE_CLOCK_STYLE to id))
+}

@@ -98,8 +98,6 @@
   <string name="settings_thumb_side_left">Levá</string>
   <string name="settings_thumb_side_right">Pravá</string>
   <string name="settings_clock_style_title">Styl hodin</string>
-  <string name="settings_clock_style_default">Výchozí</string>
-  <string name="settings_clock_style_bold">Tučné dvouřádkové</string>
   <string name="settings_clock_tap_title">Klepnutí na hodiny</string>
   <string name="settings_date_tap_title">Klepnutí na datum</string>
   <string name="settings_tap_clock_app">Aplikace hodin</string>

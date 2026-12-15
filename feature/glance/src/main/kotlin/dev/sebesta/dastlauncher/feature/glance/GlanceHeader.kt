@@ -61,12 +61,14 @@ fun GlanceHeader(
         val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
         if (clockReplacement != null) {
             ClockReplacementBox(onLongPress = onLongPress) { clockReplacement() }
-        } else if (state.clockStyle == GlanceClockStyle.BoldTwoLine) {
-            BoldTwoLineClock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
+        } else if (state.clockStyle != GlanceClockStyle.Default) {
+            StyledClock(state.clock, state.clockStyle, state.clockTapAction, {
+                onEvent(GlanceEvent.ClockTapped)
+            }, onLongPress)
         } else {
             Clock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
         }
-        val inlineBattery = state.clockStyle == GlanceClockStyle.BoldTwoLine && state.slot is GlanceSlot.Battery
+        val inlineBattery = state.clockStyle.stacked && state.slot is GlanceSlot.Battery
         if (inlineBattery) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Date(

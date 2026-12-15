@@ -11,4 +11,6 @@ data class GlanceHomeMenuState(
     val mediaControlsAvailable: Boolean,
     val mediaControlsHidden: Boolean,
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    /** The device's clock text now, which each style in the clock-style picker draws as its live preview. */
+    val clock: String = "",
 )

@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -80,7 +81,7 @@ private fun SettingsCardGroupScope.homePrimaryRows(
     setting(SearchableSetting.GlanceClockStyle) {
         SettingsValueRow(
             title = stringResource(R.string.settings_clock_style_title),
-            value = stringResource(clockStyle.label()),
+            value = stringResource(clockStyle.labelRes()),
             onClick = onChooseClockStyle,
             enabled = enabled,
         )

@@ -2,8 +2,10 @@ package dev.sebesta.dastlauncher.feature.settings.search
 
 import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle as ClockStyle
 
 /**
  * Every setting the search can find, in the order the pages list them. This is the one index: a row on a settings page
@@ -157,7 +159,7 @@ enum class SearchableSetting(
     GlanceClockStyle(
         SettingsPage.Home,
         R.string.settings_clock_style_title,
-        listOf(R.string.settings_clock_style_default, R.string.settings_clock_style_bold),
+        ClockStyle.entries.map { it.labelRes() },
         R.string.settings_search_synonyms_clock_style,
     ),
     ClockTap(

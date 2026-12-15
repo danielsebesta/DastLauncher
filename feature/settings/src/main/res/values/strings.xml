@@ -98,8 +98,6 @@
   <string name="settings_thumb_side_left">Left</string>
   <string name="settings_thumb_side_right">Right</string>
   <string name="settings_clock_style_title">Clock style</string>
-  <string name="settings_clock_style_default">Default</string>
-  <string name="settings_clock_style_bold">Bold two-line</string>
   <string name="settings_clock_tap_title">Clock tap opens</string>
   <string name="settings_date_tap_title">Date tap opens</string>
   <string name="settings_tap_clock_app">Clock app</string>

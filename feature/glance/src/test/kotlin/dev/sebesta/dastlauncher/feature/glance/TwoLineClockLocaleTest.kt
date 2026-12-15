@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.glance
 import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
+import dev.sebesta.dastlauncher.feature.glance.clock.splitClockLines
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith

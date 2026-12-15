@@ -40,6 +40,7 @@ data class GlanceUiState(
             nextEvent = nextEvent,
             batteryPercentage = batteryPercentage,
             clockStyle = clockStyle,
+            clock = clock,
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,
         )

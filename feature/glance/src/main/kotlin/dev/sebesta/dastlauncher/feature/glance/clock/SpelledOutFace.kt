@@ -1,0 +1,41 @@
+package dev.sebesta.dastlauncher.feature.glance.clock
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import dev.sebesta.dastlauncher.feature.glance.R
+import java.util.Locale
+
+/**
+ * The time in words, the hours over the minutes: "Fifteen" over "thirty-four". Worded from the numbers on the device's
+ * clock, so it follows the 12- or 24-hour setting and never carries an AM/PM marker. A clock whose numbers cannot be
+ * worded is drawn as the device wrote it.
+ */
+@Composable
+internal fun SpelledOutFace(parts: ClockParts, ink: ClockInk, size: ClockSize, modifier: Modifier = Modifier) {
+    val hour = parts.hourValue
+    val minute = parts.minuteValue
+    if (hour == null || minute == null) {
+        DefaultFace(parts, ink, size, modifier)
+        return
+    }
+    val numbers = stringArrayResource(R.array.glance_clock_numbers)
+    val minutes = when {
+        minute == 0 -> stringResource(R.string.glance_clock_minutes_zero)
+        minute < SINGLE_DIGIT_LIMIT -> stringResource(R.string.glance_clock_minutes_single, numbers[minute])
+        else -> numbers[minute]
+    }
+    val locale = LocalConfiguration.current.locales[0]
+    val style = clockTextStyle(size, ClockStep.Medium, ClockWeight.Semibold)
+    Column(modifier) {
+        ClockText(numbers[hour].capitalised(locale), style, ink)
+        ClockText(minutes.capitalised(locale), style, ink, color = ink.secondary)
+    }
+}
+
+private const val SINGLE_DIGIT_LIMIT = 10
+
+private fun String.capitalised(locale: Locale): String = replaceFirstChar { it.titlecase(locale) }

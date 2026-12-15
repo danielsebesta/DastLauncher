@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
+import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -104,7 +105,7 @@ private fun HomeChoiceDialogs(
     if (choosingClockStyle) {
         SettingsChoiceDialog(
             title = stringResource(R.string.settings_clock_style_title),
-            choices = GlanceClockStyle.entries.map { SettingsChoice(it, stringResource(it.label())) },
+            choices = GlanceClockStyle.entries.map { SettingsChoice(it, stringResource(it.labelRes())) },
             selected = clockStyle,
             onSelect = { style ->
                 onClockStyleChoosing(false)

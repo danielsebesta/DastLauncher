@@ -167,4 +167,39 @@ internal class GlanceHomeMenuTest {
 
         assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
     }
+
+    @Test
+    fun theClockStyleRowShowsTheNameOfTheCurrentStyle() {
+        show(
+            state = GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = false,
+                mediaControlsHidden = false,
+                clockStyle = GlanceClockStyle.DigitGrid,
+                clock = "14:30",
+            ),
+        )
+
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_digit_grid)).assertIsDisplayed()
+    }
+
+    @Test
+    fun theClockStyleRowOpensTheGridAndAStyleAppliesAndCloses() {
+        show(
+            state = GlanceHomeMenuState(
+                nextEvent = false,
+                batteryPercentage = false,
+                mediaControlsAvailable = false,
+                mediaControlsHidden = false,
+                clock = "14:30",
+            ),
+        )
+
+        compose.onNodeWithText(context.getString(R.string.glance_menu_clock_style)).performClick()
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_pill)).performClick()
+
+        assertEquals(listOf<GlanceEvent>(GlanceEvent.ClockStyleChanged(GlanceClockStyle.Pill)), events)
+        compose.onNodeWithText(context.getString(R.string.glance_clock_style_pill)).assertDoesNotExist()
+    }
 }

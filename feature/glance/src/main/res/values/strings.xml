@@ -17,8 +17,18 @@
   <string name="glance_menu_clock_style">Clock style</string>
   <string name="glance_menu_clock_style_default">Default</string>
   <string name="glance_menu_clock_style_bold">Bold two-line</string>
-  <string name="glance_menu_clock_style_done">Done</string>
-  <string name="glance_menu_clock_style_cancel">Cancel</string>
+  <string name="glance_clock_style_outline_two_line">Outlined two-line</string>
+  <string name="glance_clock_style_tonal_two_line">Tonal two-line</string>
+  <string name="glance_clock_style_weight_contrast">Bold and light</string>
+  <string name="glance_clock_style_spaced_thin">Spaced thin</string>
+  <string name="glance_clock_style_digit_grid">Digit grid</string>
+  <string name="glance_clock_style_vertical_column">Digit column</string>
+  <string name="glance_clock_style_spelled_out">Spelled out</string>
+  <string name="glance_clock_style_pill">Pill</string>
+  <string name="glance_clock_style_side_minutes">Raised minutes</string>
+  <string name="glance_clock_style_divider">Divided</string>
+  <string name="glance_clock_minutes_zero">o\'clock</string>
+  <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show the next event in the header</string>
   <string name="glance_menu_add_widget">Add custom widget</string>
@@ -70,4 +80,66 @@
     <item quantity="one">%1$s from %2$d app</item>
     <item quantity="other">%1$s from %2$d apps</item>
   </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>zero</item>
+    <item>one</item>
+    <item>two</item>
+    <item>three</item>
+    <item>four</item>
+    <item>five</item>
+    <item>six</item>
+    <item>seven</item>
+    <item>eight</item>
+    <item>nine</item>
+    <item>ten</item>
+    <item>eleven</item>
+    <item>twelve</item>
+    <item>thirteen</item>
+    <item>fourteen</item>
+    <item>fifteen</item>
+    <item>sixteen</item>
+    <item>seventeen</item>
+    <item>eighteen</item>
+    <item>nineteen</item>
+    <item>twenty</item>
+    <item>twenty-one</item>
+    <item>twenty-two</item>
+    <item>twenty-three</item>
+    <item>twenty-four</item>
+    <item>twenty-five</item>
+    <item>twenty-six</item>
+    <item>twenty-seven</item>
+    <item>twenty-eight</item>
+    <item>twenty-nine</item>
+    <item>thirty</item>
+    <item>thirty-one</item>
+    <item>thirty-two</item>
+    <item>thirty-three</item>
+    <item>thirty-four</item>
+    <item>thirty-five</item>
+    <item>thirty-six</item>
+    <item>thirty-seven</item>
+    <item>thirty-eight</item>
+    <item>thirty-nine</item>
+    <item>forty</item>
+    <item>forty-one</item>
+    <item>forty-two</item>
+    <item>forty-three</item>
+    <item>forty-four</item>
+    <item>forty-five</item>
+    <item>forty-six</item>
+    <item>forty-seven</item>
+    <item>forty-eight</item>
+    <item>forty-nine</item>
+    <item>fifty</item>
+    <item>fifty-one</item>
+    <item>fifty-two</item>
+    <item>fifty-three</item>
+    <item>fifty-four</item>
+    <item>fifty-five</item>
+    <item>fifty-six</item>
+    <item>fifty-seven</item>
+    <item>fifty-eight</item>
+    <item>fifty-nine</item>
+  </string-array>
 </resources>

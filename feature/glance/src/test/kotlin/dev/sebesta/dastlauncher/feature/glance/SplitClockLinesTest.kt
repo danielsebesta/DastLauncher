@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.clock.splitClockLines
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

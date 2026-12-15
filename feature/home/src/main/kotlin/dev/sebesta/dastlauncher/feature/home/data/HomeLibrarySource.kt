@@ -3,7 +3,9 @@ package dev.sebesta.dastlauncher.feature.home.data
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import kotlinx.coroutines.flow.Flow
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
 /**
  * What home keeps about its rows: the favourites and their order, an entry's name and how much of it shows.
@@ -24,6 +26,12 @@ interface HomeLibrarySource {
 
     /** Sets the level. [HiddenLevel.Shown] clears it; favourites and folders keep the app either way. */
     suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean
+
+    /** The blocks each app's Row popup hides. Apps without a row show every block. */
+    val popupContent: Flow<List<PopupContentOverride>>
+
+    /** Sets the blocks [app]'s Row popup hides. An empty set restores the default. */
+    suspend fun setPopupContent(app: AppEntry, hidden: Set<StoredPopupContentBlock>): Boolean
 
     /** Sets the custom label. Blank text returns the app to its system label. */
     suspend fun rename(app: AppEntry, label: String): Boolean

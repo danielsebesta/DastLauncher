@@ -6,6 +6,8 @@ import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.PopupContentBlock
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
@@ -37,6 +39,15 @@ internal fun iconNode(choice: IconChoice): JsonValue.Obj = appNode(
     linkedMapOf(
         "packPackage" to JsonValue.Str(choice.packPackage),
         "iconName" to JsonValue.Str(choice.iconName),
+    ),
+)
+
+internal fun popupContentNode(choice: PopupContentOverride): JsonValue.Obj = appNode(
+    choice.app,
+    linkedMapOf(
+        "hidden" to jsonArray(
+            PopupContentBlock.entries.filter { it in choice.hidden }.map { JsonValue.Str(it.wire) },
+        ),
     ),
 )
 

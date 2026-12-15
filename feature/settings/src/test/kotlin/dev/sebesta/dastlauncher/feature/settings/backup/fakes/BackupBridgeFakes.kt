@@ -17,6 +17,8 @@ import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
@@ -50,6 +52,7 @@ internal class InMemoryBackupLibraryStore(
     val foldersState = MutableStateFlow(folders)
     val labelsState = MutableStateFlow(labels)
     val hiddenState = MutableStateFlow(hidden)
+    val popupContentState = MutableStateFlow<List<PopupContentOverride>>(emptyList())
 
     /** The next [addFavourite] answers false once, like a store refusing a write mid-restore. */
     var failNextAddFavourite: Boolean = false
@@ -58,6 +61,7 @@ internal class InMemoryBackupLibraryStore(
     override val folders: Flow<List<Folder>> = foldersState
     override val customLabels: Flow<List<CustomLabel>> = labelsState
     override val hiddenApps: Flow<List<HiddenApp>> = hiddenState
+    override val popupContent: Flow<List<PopupContentOverride>> = popupContentState
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean {
         if (failNextAddFavourite) {
@@ -166,6 +170,15 @@ internal class InMemoryBackupLibraryStore(
         hiddenState.update { list ->
             val without = list.filterNot { it.key == key }
             if (level == HiddenLevel.Shown) without else without + HiddenApp(key, level)
+        }
+        return true
+    }
+
+    override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean {
+        if (key.profile == ProfileKind.Private) return false
+        popupContentState.update { list ->
+            list.filterNot { it.key == key } +
+                listOfNotNull(PopupContentOverride(key, hidden).takeIf { hidden.isNotEmpty() })
         }
         return true
     }

@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.FolderPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.HidePage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.IconPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.NewFolderPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupContentPage
 
 /**
  * The sheet pages the Row popup goldens do not reach, rendered as plain pages over a page background.
@@ -150,6 +151,13 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
                 ShortcutCreation(id = "share", label = "Share location"),
             ),
             onCreate = {},
+            onCancel = {},
+        )
+    }),
+    PopupContent({
+        PopupContentPage(
+            choice = PopupContentChoice(hidden = setOf(PopupContentBlock.Notifications)),
+            onChoice = {},
             onCancel = {},
         )
     }),

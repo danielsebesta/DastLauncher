@@ -11,6 +11,7 @@ internal fun BackupSection.title(): Int = when (this) {
     BackupSection.FAVOURITES_AND_FOLDERS -> R.string.backup_section_favourites
     BackupSection.RENAMES -> R.string.backup_section_renames
     BackupSection.HIDDEN_APPS -> R.string.backup_section_hidden
+    BackupSection.POPUP_CONTENT -> R.string.backup_section_popup_content
     BackupSection.ICON_CHOICES -> R.string.backup_section_icons
     BackupSection.WIDGETS -> R.string.backup_section_widgets
     BackupSection.USAGE_HISTORY -> R.string.backup_section_usage

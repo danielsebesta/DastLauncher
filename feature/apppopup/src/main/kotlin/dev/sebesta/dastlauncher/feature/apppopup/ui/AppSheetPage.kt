@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -98,9 +99,24 @@ internal fun AppSheetPage(
             ScreenTimeRow(content = content, onEvent = onEvent)
         }
         if (content.showsAppSwitches(ownPackageName)) {
-            AppSheetSwitches(content = content, onEvent = onEvent)
+            AppSheetAppSwitches(content = content, onEvent = onEvent, onOverlay = onOverlay)
         }
     }
+}
+
+/** The "Popup content" entry and the per-app switches; never for the launcher's own or a Private Space entry. */
+@Composable
+private fun AppSheetAppSwitches(
+    content: AppSheetContent,
+    onEvent: (AppPopupEvent) -> Unit,
+    onOverlay: (AppOverlay) -> Unit,
+) {
+    PopupRow(
+        label = stringResource(R.string.apppopup_popup_content),
+        click = RowClick(onClick = { onOverlay(AppOverlay.PopupContent) }),
+        leading = { Icon(Icons.Filled.ViewList, contentDescription = null) },
+    )
+    AppSheetSwitches(content = content, onEvent = onEvent)
 }
 
 /**

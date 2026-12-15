@@ -19,6 +19,7 @@ internal fun document(
     folders: List<BackupFolder> = emptyList(),
     renames: List<AppRename> = emptyList(),
     hiddenApps: List<HiddenApp> = emptyList(),
+    popupContent: List<PopupContentOverride> = emptyList(),
     iconChoices: List<IconChoice> = emptyList(),
     widgets: List<WidgetPlacement> = emptyList(),
     settings: BackupSettings = BackupSettings(),
@@ -31,7 +32,15 @@ internal fun document(
     writtenOn = LocalDate.of(YEAR, MONTH, DAY),
     settings = settings,
     webSearch = webSearch,
-    layout = BackupLayout(favourites, folders, renames, hiddenApps, iconChoices, widgets),
+    layout = BackupLayout(
+        favourites = favourites,
+        folders = folders,
+        renames = renames,
+        hiddenApps = hiddenApps,
+        popupContent = popupContent,
+        iconChoices = iconChoices,
+        widgets = widgets,
+    ),
     usageHistory = usageHistory,
 )
 

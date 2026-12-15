@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.Flow
  * removing its last member deletes the folder. Blank text clears a custom label. Hiding an app leaves it in
  * favourites and folders.
  */
+@Suppress("TooManyFunctions")
 interface LibraryStore {
     /** Favourite rows from the top of the block to the bottom. */
     val favourites: Flow<List<FavouriteItem>>
@@ -22,6 +23,9 @@ interface LibraryStore {
 
     /** Apps that are not [HiddenLevel.Shown]. */
     val hiddenApps: Flow<List<HiddenApp>>
+
+    /** Row popup overrides. Apps without a row show every block. */
+    val popupContent: Flow<List<PopupContentOverride>>
 
     /** Appends [target]. Returns false when it is already a favourite, or when it is private or blank. */
     suspend fun addFavourite(target: LibraryTarget): Boolean
@@ -64,4 +68,7 @@ interface LibraryStore {
 
     /** Sets the hidden level of an app. [HiddenLevel.Shown] clears the stored level. */
     suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean
+
+    /** Sets the blocks an app's Row popup hides. An empty set restores the default. Private entries are refused. */
+    suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean
 }

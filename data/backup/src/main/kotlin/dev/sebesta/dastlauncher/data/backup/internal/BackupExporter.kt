@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.backup.ExportRequest
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.StoredEntry
 import dev.sebesta.dastlauncher.data.backup.StoredIdentity
@@ -44,6 +45,7 @@ private fun layoutFrom(stored: StoredLauncherData): BackupLayout {
         folders = foldersFrom(visible),
         renames = renamesFrom(visible),
         hiddenApps = hiddenFrom(visible),
+        popupContent = popupContentFrom(visible),
         iconChoices = iconsFrom(visible),
         widgets = widgetsFrom(stored.widgets),
     )
@@ -75,6 +77,11 @@ private fun renamesFrom(entries: List<VisibleEntry>): List<AppRename> = entries.
 private fun hiddenFrom(entries: List<VisibleEntry>): List<HiddenApp> = entries.mapNotNull { visible ->
     val level = visible.entry.hiddenLevel
     if (level == null) null else HiddenApp(visible.entry.identity.toApp(visible.kind), level)
+}
+
+private fun popupContentFrom(entries: List<VisibleEntry>): List<PopupContentOverride> = entries.mapNotNull { visible ->
+    val hidden = visible.entry.popupContent?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+    PopupContentOverride(visible.entry.identity.toApp(visible.kind), hidden)
 }
 
 private fun iconsFrom(entries: List<VisibleEntry>): List<IconChoice> = entries.mapNotNull { visible ->

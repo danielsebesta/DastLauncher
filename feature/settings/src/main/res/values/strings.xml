@@ -308,6 +308,7 @@
   <string name="backup_section_favourites">Favourites and folders</string>
   <string name="backup_section_renames">Renames</string>
   <string name="backup_section_hidden">Hidden apps</string>
+  <string name="backup_section_popup_content">Popup content</string>
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>

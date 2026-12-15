@@ -52,6 +52,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
     val layoutInvalid = !favourites.valid || !folders.valid
     val renames = readSection(obj, "renames", ::readRename)
     val hidden = readSection(obj, "hiddenApps", ::readHidden)
+    val popupContent = readSection(obj, "popupContent", ::readPopupContent)
     val icons = readSection(obj, "iconChoices", ::readIcon)
     val widgets = readSection(obj, "widgets", ::readWidget)
     val usage = readUsageSection(obj)
@@ -67,6 +68,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 folders = if (layoutInvalid) emptyList() else folders.values,
                 renames = if (renames.valid) renames.values else emptyList(),
                 hiddenApps = if (hidden.valid) hidden.values else emptyList(),
+                popupContent = if (popupContent.valid) popupContent.values else emptyList(),
                 iconChoices = if (icons.valid) icons.values else emptyList(),
                 widgets = if (widgets.valid) widgets.values else emptyList(),
             ),
@@ -78,6 +80,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 BackupSection.FAVOURITES_AND_FOLDERS to layoutInvalid,
                 BackupSection.RENAMES to !renames.valid,
                 BackupSection.HIDDEN_APPS to !hidden.valid,
+                BackupSection.POPUP_CONTENT to !popupContent.valid,
                 BackupSection.ICON_CHOICES to !icons.valid,
                 BackupSection.WIDGETS to !widgets.valid,
                 BackupSection.USAGE_HISTORY to !usage.valid,

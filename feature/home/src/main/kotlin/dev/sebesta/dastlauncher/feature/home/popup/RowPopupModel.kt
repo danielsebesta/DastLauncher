@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupNotice
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
@@ -45,15 +46,25 @@ internal class RowPopupModel(
         undoPinShortcut = null
         val pinsAtOpen = pinnedWrites
         job = scope.launch {
-            val read = async { data.shortcuts.cached(app) ?: data.shortcuts.load(app) }
-            val cards = async { data.notifications.notifications(app.id.packageName, app.id.profileSerial).first() }
-            val first = withTimeoutOrNull(ShortcutReadWait) { read.await() }
+            // A block the user switched off is not read at all (parity P9).
+            val hidden = data.popupContent?.hiddenBlocks(app) ?: emptySet()
+            val readShortcuts = PopupContentBlock.Shortcuts !in hidden
+            val readNotifications = PopupContentBlock.Notifications !in hidden
+            val read = if (readShortcuts) {
+                async { data.shortcuts.cached(app) ?: data.shortcuts.load(app) }
+            } else {
+                null
+            }
+            val cards = if (readNotifications) {
+                async { data.notifications.notifications(app.id.packageName, app.id.profileSerial).first() }
+            } else {
+                null
+            }
+            val first = read?.let { withTimeoutOrNull(ShortcutReadWait) { it.await() } }
             // The store is in memory, so its first answer is there by now; if it is not, the popup opens to be safe.
-            val firstCards = if (cards.isCompleted) cards.await() else null
-            cards.cancel()
-            if (first != null && firstCards != null &&
-                rowPopupHasNothingToShow(app, data.shortcuts.isHost(), first, firstCards)
-            ) {
+            val firstCards = popupFirstCards(cards)
+            cards?.cancel()
+            if (popupOpensToSheet(app, data.shortcuts.isHost(), readShortcuts, first, firstCards)) {
                 openFor = null
                 openEntry = null
                 onEmpty(app)
@@ -67,8 +78,8 @@ internal class RowPopupModel(
                     notifications = firstCards.orEmpty(),
                 )
             }
-            launch { collectNotifications(app) }
-            if (first == null) {
+            if (readNotifications) launch { collectNotifications(app) }
+            if (read != null && first == null) {
                 val late = read.await()
                 publish { it?.copy(shortcuts = late) }
             }

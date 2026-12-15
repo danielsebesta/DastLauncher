@@ -107,4 +107,10 @@ sealed interface AppPopupEvent {
 
     /** The "Pause before opening" switch: [enabled] is the state the user asks for (parity T5). */
     data class SetPauseBeforeOpening(val enabled: Boolean) : AppPopupEvent
+
+    /**
+     * The "Popup content" page: [hidden] is the whole override the user asks for; empty restores the default
+     * (parity P9).
+     */
+    data class SetPopupContent(val hidden: Set<PopupContentBlock>) : AppPopupEvent
 }

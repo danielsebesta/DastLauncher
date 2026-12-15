@@ -6,6 +6,8 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,8 +22,12 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
     val renamed = mutableListOf<Pair<AppEntry, String>>()
     val moves = mutableListOf<Pair<Int, Int>>()
     val shortcutPins = mutableListOf<Triple<AppEntry, String, Boolean>>()
+    val popupOverrides = MutableStateFlow<List<PopupContentOverride>>(emptyList())
+    val popupWrites = mutableListOf<Pair<AppEntry, Set<PopupContentBlock>>>()
 
     override val favourites: Flow<List<FavouriteItem>> = rows
+
+    override val popupContent: Flow<List<PopupContentOverride>> = popupOverrides
 
     override suspend fun addFavourite(app: AppEntry): Boolean {
         if (app.profileKind == ProfileKind.Private) return false
@@ -71,6 +77,15 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         if (app.profileKind == ProfileKind.Private) return false
         shortcutPins += Triple(app, shortcutId, false)
         rows.update { it - FavouriteItem.Shortcut(shortcutKey(app, shortcutId)) }
+        return true
+    }
+
+    override suspend fun setPopupContent(app: AppEntry, hidden: Set<PopupContentBlock>): Boolean {
+        if (app.profileKind == ProfileKind.Private) return false
+        popupWrites += app to hidden
+        val key = app.libraryKey()
+        popupOverrides.value = popupOverrides.value.filterNot { it.key == key } +
+            listOfNotNull(PopupContentOverride(key, hidden).takeIf { hidden.isNotEmpty() })
         return true
     }
 

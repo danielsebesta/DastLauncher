@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.apppopup.logic
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
@@ -24,6 +26,7 @@ class RowPopupBlocksTest {
         hasWidget: Boolean = true,
         shortcuts: List<PopupShortcut> = listOf(shortcut),
         notifications: List<RowNotification> = listOf(card),
+        popupContent: PopupContentChoice = PopupContentChoice(),
     ) = RowPopupUiState(
         content = AppSheetContent(
             entryId = "app",
@@ -36,6 +39,7 @@ class RowPopupBlocksTest {
             isHome = isHome,
             hasWidget = hasWidget,
             shortcuts = shortcuts,
+            popupContent = popupContent,
         ),
         anchor = RowAnchor(0, 0, 1, 1),
         notifications = notifications,
@@ -134,5 +138,44 @@ class RowPopupBlocksTest {
         assertFalse(blocks.widget)
         assertEquals(listOf(card), blocks.notifications)
         assertEquals(false, (blocks.shortcuts as ShortcutSection.Listed).canPin)
+    }
+
+    @Test
+    fun aSwitchedOffBlockIsNotShown() {
+        val blocks = state(
+            popupContent = PopupContentChoice(
+                hidden = setOf(PopupContentBlock.Notifications, PopupContentBlock.Shortcuts),
+            ),
+        ).blocks(hasWidgetSlot = true)
+
+        assertTrue(blocks.widget)
+        assertTrue(blocks.notifications.isEmpty())
+        assertEquals(ShortcutSection.Hidden, blocks.shortcuts)
+        assertFalse(blocks.notificationsEmpty)
+        assertFalse(blocks.isEmpty)
+    }
+
+    @Test
+    fun switchingOffNotificationsAlsoHidesTheAccessPrompt() {
+        val base = state(
+            hasWidget = false,
+            shortcuts = emptyList(),
+            notifications = emptyList(),
+            popupContent = PopupContentChoice(hidden = setOf(PopupContentBlock.Notifications)),
+        )
+        val off = base.copy(content = base.content.copy(notificationAccessOff = true))
+
+        val blocks = off.blocks(hasWidgetSlot = true)
+        assertFalse(blocks.accessPrompt)
+        assertFalse(blocks.notificationsEmpty)
+    }
+
+    @Test
+    fun hidingEveryBlockLeavesOnlyTheHeader() {
+        val blocks = state(
+            popupContent = PopupContentChoice(PopupContentBlock.entries.toSet()),
+        ).blocks(hasWidgetSlot = true)
+
+        assertTrue(blocks.isEmpty)
     }
 }

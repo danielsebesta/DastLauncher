@@ -1,10 +1,12 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppReference
+import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.SkipReason
@@ -52,6 +54,20 @@ internal fun keepUsage(
         keepUntargeted(record, device, draft)
     } else {
         keepApp(mention, BackupSection.USAGE_HISTORY, device, index, draft, record.kind == UsageKind.SHORTCUT)
+    }
+}
+
+internal fun appliedPopupContent(
+    document: BackupDocument,
+    invalid: Set<BackupSection>,
+    selected: Set<BackupSection>,
+    device: DeviceSnapshot,
+    index: InstalledIndex,
+    draft: ImportDraft,
+): List<PopupContentOverride>? {
+    if (!sectionOpen(BackupSection.POPUP_CONTENT, selected, invalid)) return null
+    return document.layout.popupContent.filter { choice ->
+        keepApp(choice.app, BackupSection.POPUP_CONTENT, device, index, draft, packageOnly = false)
     }
 }
 

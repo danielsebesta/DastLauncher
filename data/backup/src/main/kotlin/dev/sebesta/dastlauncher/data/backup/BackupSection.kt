@@ -5,6 +5,7 @@ enum class BackupSection(val label: String) {
     FAVOURITES_AND_FOLDERS("Favourites and folders"),
     RENAMES("Renames"),
     HIDDEN_APPS("Hidden apps"),
+    POPUP_CONTENT("Popup content"),
     ICON_CHOICES("Icon choices"),
     WIDGETS("Widgets"),
     USAGE_HISTORY("Usage history"),

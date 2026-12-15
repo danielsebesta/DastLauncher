@@ -545,6 +545,7 @@ class BackupBridgeTest {
                     folders = null,
                     renames = null,
                     hiddenApps = null,
+                    popupContent = null,
                     iconChoices = null,
                 ),
                 extras = dev.sebesta.dastlauncher.data.backup.AppliedExtras(

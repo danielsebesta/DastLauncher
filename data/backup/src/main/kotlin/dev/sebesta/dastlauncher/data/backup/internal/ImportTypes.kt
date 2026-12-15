@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SkipReason
 import dev.sebesta.dastlauncher.data.backup.SkippedItem
@@ -19,6 +20,7 @@ internal data class PlannedLists(
     val folders: List<BackupFolder>?,
     val renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>?,
     val hidden: List<dev.sebesta.dastlauncher.data.backup.HiddenApp>?,
+    val popupContent: List<PopupContentOverride>?,
     val icons: List<IconChoice>?,
     val widgets: List<WidgetPlacement>?,
     val usage: List<UsageRecord>?,
@@ -45,6 +47,9 @@ internal class ImportDraft {
         skipped += SkippedItem(section, reason, packageName)
     }
 }
+
+internal fun sectionOpen(section: BackupSection, selected: Set<BackupSection>, invalid: Set<BackupSection>): Boolean =
+    section in selected && section !in invalid
 
 internal class InstalledIndex(apps: List<InstalledApp>) {
     private val activities = apps.map { Triple(it.packageName, it.activityName, it.profileKind) }.toSet()

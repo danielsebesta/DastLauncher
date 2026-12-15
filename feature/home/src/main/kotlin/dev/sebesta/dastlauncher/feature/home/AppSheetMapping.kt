@@ -4,16 +4,21 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
+import dev.sebesta.dastlauncher.data.apps.libraryKey
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSummary
 import dev.sebesta.dastlauncher.feature.apppopup.IconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
 /**
  * The sheet's content for one entry. Home pins shortcuts to favourites for non-private entries. It offers the
@@ -33,6 +38,7 @@ internal fun AppEntry.toSheetContent(
     sendingReplyKeys: Set<String> = emptySet(),
     isMusicApp: Boolean = false,
     pauseBeforeOpening: Boolean = false,
+    popupContent: PopupContentChoice = PopupContentChoice(),
 ) = AppSheetContent(
     entryId = "${id.profileSerial}/${id.packageName}/${id.activityName}",
     shownName = label,
@@ -55,6 +61,7 @@ internal fun AppEntry.toSheetContent(
     sendingReplyKeys = sendingReplyKeys,
     isMusicApp = isMusicApp,
     pauseBeforeOpening = pauseBeforeOpening,
+    popupContent = popupContent,
     capabilities = SheetCapabilities(
         folders = profileKind != ProfileKind.Private,
         pinShortcuts = profileKind != ProfileKind.Private,
@@ -104,6 +111,7 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
     AppPopupEvent.GrantUsageAccess,
     is AppPopupEvent.SetMusicApp,
     is AppPopupEvent.SetPauseBeforeOpening,
+    is AppPopupEvent.SetPopupContent,
     -> toAppSwitchEvent(app)
 
     AppPopupEvent.AppInfo -> HomeEvent.AppInfoRequested(app)
@@ -135,6 +143,7 @@ private fun AppPopupEvent.toAppSwitchEvent(app: AppEntry): HomeEvent? = when (th
     AppPopupEvent.GrantUsageAccess -> HomeEvent.GrantUsageAccessRequested
     is AppPopupEvent.SetMusicApp -> HomeEvent.SetMusicApp(app, marked)
     is AppPopupEvent.SetPauseBeforeOpening -> HomeEvent.SetPauseBeforeOpening(app, enabled)
+    is AppPopupEvent.SetPopupContent -> HomeEvent.SetPopupContent(app, hidden)
     else -> null
 }
 
@@ -163,4 +172,22 @@ private fun AppEntry.iconChange(choice: IconChoice): HomeEvent? {
     if (!allowsIconChange()) return null
     val stored = choice.toStoredChoice() ?: return null
     return HomeEvent.ChangeAppIcon(this, stored)
+}
+
+/** The stored overrides as the sheet's choice for [app]; an app with no row gets the default. */
+internal fun List<PopupContentOverride>.choiceFor(app: AppEntry): PopupContentChoice {
+    val hidden = firstOrNull { it.key == app.libraryKey() }?.hidden.orEmpty()
+    return PopupContentChoice(hidden.mapTo(mutableSetOf(), ::toUiBlock))
+}
+
+internal fun toUiBlock(block: StoredPopupContentBlock): PopupContentBlock = when (block) {
+    StoredPopupContentBlock.Widget -> PopupContentBlock.Widget
+    StoredPopupContentBlock.Notifications -> PopupContentBlock.Notifications
+    StoredPopupContentBlock.Shortcuts -> PopupContentBlock.Shortcuts
+}
+
+internal fun toStoredBlock(block: PopupContentBlock): StoredPopupContentBlock = when (block) {
+    PopupContentBlock.Widget -> StoredPopupContentBlock.Widget
+    PopupContentBlock.Notifications -> StoredPopupContentBlock.Notifications
+    PopupContentBlock.Shortcuts -> StoredPopupContentBlock.Shortcuts
 }

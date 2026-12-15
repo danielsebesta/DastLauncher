@@ -8,6 +8,8 @@ import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -21,6 +23,7 @@ internal class FakeLibraryStore : LibraryStore {
     override val folders: Flow<List<Folder>> = flowOf(emptyList())
     override val customLabels: Flow<List<CustomLabel>> = flowOf(emptyList())
     override val hiddenApps: Flow<List<HiddenApp>> = flowOf(emptyList())
+    override val popupContent: Flow<List<PopupContentOverride>> = flowOf(emptyList())
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean {
         val app = target as? LibraryTarget.App ?: return false
@@ -51,4 +54,6 @@ internal class FakeLibraryStore : LibraryStore {
     override suspend fun rename(target: LibraryTarget, text: String): Boolean = false
 
     override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false
+
+    override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean = false
 }

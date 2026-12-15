@@ -82,6 +82,14 @@
   <string name="apppopup_music_app_summary">Navrhovat ji po připojení sluchátek</string>
   <string name="apppopup_pause_before_opening">Pauza před otevřením</string>
   <string name="apppopup_pause_before_opening_summary">Před otevřením této aplikace krátce počkat</string>
+  <string name="apppopup_popup_content">Obsah vyskakovacího okna</string>
+  <string name="apppopup_popup_widget">Widget</string>
+  <string name="apppopup_popup_widget_summary">Widget přidaný pro tuto aplikaci</string>
+  <string name="apppopup_popup_notifications">Oznámení</string>
+  <string name="apppopup_popup_notifications_summary">Upozornění, která aplikace posílá</string>
+  <string name="apppopup_popup_shortcuts">Zástupci</string>
+  <string name="apppopup_popup_shortcuts_summary">Zástupci aplikace</string>
+  <string name="apppopup_popup_content_reset">Obnovit výchozí</string>
   <string name="apppopup_pin_failed">Připnutí se nepodařilo</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minuta dnes</item>

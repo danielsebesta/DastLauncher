@@ -27,3 +27,13 @@ internal suspend fun LibraryDatabase.setHiddenLevel(key: AppKey, level: HiddenLe
     }
     return true
 }
+
+internal suspend fun LibraryDatabase.setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean {
+    val identity = key.identity() ?: return false
+    if (hidden.isEmpty()) {
+        customisationDao().deletePopupContent(identity)
+    } else {
+        customisationDao().upsertPopupContent(key.toPopupContentEntity(identity, hidden))
+    }
+    return true
+}

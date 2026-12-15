@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
@@ -42,7 +43,12 @@ internal fun RowPopupHost(
         icon = {
             AppIcon(id = app.id, label = app.label, size = Sizes.AppIcon)
         },
-        widget = popupWidgets?.let { widgets -> { widgets.slot(widgetOwner) } },
+        // A widget block the user switched off is neither drawn nor bound (parity P9).
+        widget = if (state.content.popupContent.shows(PopupContentBlock.Widget)) {
+            popupWidgets?.let { widgets -> { widgets.slot(widgetOwner) } }
+        } else {
+            null
+        },
         loadShortcutIcon = rememberShortcutIcons(app, loadShortcutIcon),
     )
 }

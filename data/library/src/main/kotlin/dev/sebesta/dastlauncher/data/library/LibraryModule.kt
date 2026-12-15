@@ -18,7 +18,9 @@ internal object LibraryModule {
     @Provides
     @Singleton
     fun libraryDatabase(@ApplicationContext context: Context): LibraryDatabase =
-        Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME).build()
+        Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME)
+            .addMigrations(LibraryDatabase.MIGRATION_1_2)
+            .build()
 
     @Provides
     @IntoSet

@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
@@ -38,6 +39,8 @@ import javax.inject.Inject
 import kotlin.math.roundToLong
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
+import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride as BackupPopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
@@ -111,6 +114,7 @@ internal class StoreBackupReader @Inject constructor(
         val folders = library.folders.first()
         val labels = library.customLabels.first()
         val hiddenApps = library.hiddenApps.first()
+        val popupContent = library.popupContent.first()
         return BackupLayout(
             favourites = favourites.mapNotNull { item ->
                 val app = (item as? FavouriteItem.App)?.key?.toAppReference() ?: return@mapNotNull null
@@ -126,6 +130,10 @@ internal class StoreBackupReader @Inject constructor(
                 val level = hidden.level.toBackupLevel() ?: return@mapNotNull null
                 BackupHiddenApp(app, level)
             },
+            popupContent = popupContent.mapNotNull { choice ->
+                val app = choice.key.toAppReference() ?: return@mapNotNull null
+                BackupPopupContentOverride(app, choice.hidden.map { it.toBackupBlock() }.toSet())
+            },
             iconChoices = emptyList(),
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.mapNotNull { it.toBackupPlacement() },
         )
@@ -137,6 +145,7 @@ internal class StoreBackupReader @Inject constructor(
         val folders = library.folders.first()
         val labels = library.customLabels.first()
         val hiddenApps = library.hiddenApps.first()
+        val popupContent = library.popupContent.first()
         val entries = linkedMapOf<StoredIdentity, EntryBuilder>()
         fun builderFor(key: AppKey): EntryBuilder? {
             val profile = key.profile.toStoredProfile() ?: return null
@@ -162,6 +171,10 @@ internal class StoreBackupReader @Inject constructor(
             val level = hidden.level.toBackupLevel() ?: continue
             builderFor(hidden.key)?.hiddenLevel = level
         }
+        for (choice in popupContent) {
+            builderFor(choice.key)?.popupContent =
+                choice.hidden.map { it.toBackupBlock() }.toSet()
+        }
         return StoredLauncherData(
             entries = entries.map { (identity, builder) -> builder.toStoredEntry(identity) },
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.map { it.toStoredWidget() },
@@ -184,6 +197,7 @@ private class EntryBuilder(
     var folder: StoredFolderMembership? = null,
     var customLabel: String? = null,
     var hiddenLevel: BackupHiddenLevel? = null,
+    var popupContent: Set<BackupPopupContentBlock>? = null,
 ) {
     fun toStoredEntry(identity: StoredIdentity): StoredEntry = StoredEntry(
         identity = identity,
@@ -192,6 +206,7 @@ private class EntryBuilder(
         customLabel = customLabel,
         hiddenLevel = hiddenLevel,
         icon = null,
+        popupContent = popupContent,
     )
 }
 
@@ -228,6 +243,12 @@ private fun LibraryProfileKind.toStoredProfile(): StoredProfile? = when (this) {
     LibraryProfileKind.Personal -> StoredProfile.PERSONAL
     LibraryProfileKind.Work -> StoredProfile.WORK
     LibraryProfileKind.Private -> null
+}
+
+private fun PopupContentBlock.toBackupBlock(): BackupPopupContentBlock = when (this) {
+    PopupContentBlock.Widget -> BackupPopupContentBlock.WIDGET
+    PopupContentBlock.Notifications -> BackupPopupContentBlock.NOTIFICATIONS
+    PopupContentBlock.Shortcuts -> BackupPopupContentBlock.SHORTCUTS
 }
 
 private fun HiddenLevel.toBackupLevel(): BackupHiddenLevel? = when (this) {

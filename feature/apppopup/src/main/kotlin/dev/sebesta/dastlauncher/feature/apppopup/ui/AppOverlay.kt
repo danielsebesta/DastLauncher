@@ -6,4 +6,5 @@ internal enum class AppOverlay {
     Folders,
     CreateShortcut,
     ChangeIcon,
+    PopupContent,
 }

@@ -41,6 +41,7 @@ internal fun changedCounts(
     putCount(counts, BackupSection.FAVOURITES_AND_FOLDERS, favouriteCount(request, planned.favourites, planned.folders))
     putCount(counts, BackupSection.RENAMES, listCount(request.currentLayout.renames, planned.renames))
     putCount(counts, BackupSection.HIDDEN_APPS, listCount(request.currentLayout.hiddenApps, planned.hidden))
+    putCount(counts, BackupSection.POPUP_CONTENT, listCount(request.currentLayout.popupContent, planned.popupContent))
     putCount(counts, BackupSection.ICON_CHOICES, listCount(request.currentLayout.iconChoices, planned.icons))
     putCount(counts, BackupSection.WIDGETS, listCount(request.currentLayout.widgets, planned.widgets))
     putCount(counts, BackupSection.USAGE_HISTORY, listCount(request.currentUsage, planned.usage))
@@ -53,6 +54,7 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
     document.layout.folders.forEach { folder -> addApps(mentions, folder.items) }
     addApps(mentions, document.layout.renames.map { it.app })
     addApps(mentions, document.layout.hiddenApps.map { it.app })
+    addApps(mentions, document.layout.popupContent.map { it.app })
     addApps(mentions, document.layout.iconChoices.map { it.app })
     document.layout.widgets.forEach { mentions += it.providerPackage to it.profileKind }
     document.usageHistory.orEmpty().forEach { record ->

@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
@@ -46,6 +47,8 @@ import kotlin.time.Duration.Companion.seconds
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
+import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride as BackupPopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlacement
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
@@ -126,6 +129,10 @@ internal class StoreBackupApplier @Inject constructor(
         if (plan.applied.hiddenApps != null) {
             attempted += BackupSection.HIDDEN_APPS
             applyHidden(plan.applied.hiddenApps.orEmpty())
+        }
+        if (plan.applied.popupContent != null) {
+            attempted += BackupSection.POPUP_CONTENT
+            applyPopupContent(plan.applied.popupContent.orEmpty())
         }
         if (plan.extras.widgets != null) {
             attempted += BackupSection.WIDGETS
@@ -239,6 +246,17 @@ internal class StoreBackupApplier @Inject constructor(
         }
         for (hidden in hiddenApps) {
             requireWritten(library.setHiddenLevel(hidden.app.toLibraryKey(), hidden.level.toLibraryLevel()))
+        }
+    }
+
+    /** Replaces the popup content overrides: clear every current one, then set the planned ones. */
+    private suspend fun applyPopupContent(overrides: List<BackupPopupContentOverride>) {
+        for (current in library.popupContent.first()) {
+            requireWritten(library.setPopupContent(current.key, emptySet()))
+        }
+        for (choice in overrides) {
+            val hidden = choice.hidden.map { it.toLibraryBlock() }.toSet()
+            requireWritten(library.setPopupContent(choice.app.toLibraryKey(), hidden))
         }
     }
 
@@ -370,6 +388,8 @@ internal class StoreBackupApplier @Inject constructor(
 
             BackupSection.HIDDEN_APPS -> applyHidden(plan.applied.hiddenApps.orEmpty())
 
+            BackupSection.POPUP_CONTENT -> applyPopupContent(plan.applied.popupContent.orEmpty())
+
             BackupSection.WIDGETS -> applyWidgets(plan.extras.widgets.orEmpty())
 
             BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
@@ -388,6 +408,7 @@ internal class StoreBackupApplier @Inject constructor(
             folders = before.layout.folders,
             renames = before.layout.renames,
             hiddenApps = before.layout.hiddenApps,
+            popupContent = before.layout.popupContent,
             iconChoices = null,
         ),
         extras = AppliedExtras(
@@ -443,6 +464,12 @@ private fun AppReference.toLibraryKey(): AppKey = AppKey(
         BackupProfileKind.WORK -> LibraryProfileKind.Work
     },
 )
+
+private fun BackupPopupContentBlock.toLibraryBlock(): PopupContentBlock = when (this) {
+    BackupPopupContentBlock.WIDGET -> PopupContentBlock.Widget
+    BackupPopupContentBlock.NOTIFICATIONS -> PopupContentBlock.Notifications
+    BackupPopupContentBlock.SHORTCUTS -> PopupContentBlock.Shortcuts
+}
 
 private fun BackupHiddenLevel.toLibraryLevel(): HiddenLevel = when (this) {
     BackupHiddenLevel.SEARCH_ONLY -> HiddenLevel.SearchOnly

@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
+@Suppress("TooManyFunctions")
 internal class RoomLibraryStore(
     private val database: LibraryDatabase,
     private val ownPackageName: String,
@@ -25,6 +26,11 @@ internal class RoomLibraryStore(
     override val hiddenApps: Flow<List<HiddenApp>> =
         database.customisationDao().observeHidden().map { rows ->
             rows.map(HiddenLevelEntity::toHiddenApp).filterNot { it.key.packageName == ownPackageName }
+        }
+
+    override val popupContent: Flow<List<PopupContentOverride>> =
+        database.customisationDao().observePopupContent().map { rows ->
+            rows.map(PopupContentEntity::toPopupContentOverride).filterNot { it.key.packageName == ownPackageName }
         }
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean = database.addFavourite(target)
@@ -59,4 +65,7 @@ internal class RoomLibraryStore(
 
     override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean =
         if (key.packageName == ownPackageName) false else database.setHiddenLevel(key, level)
+
+    override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean =
+        if (key.packageName == ownPackageName) false else database.setPopupContent(key, hidden)
 }

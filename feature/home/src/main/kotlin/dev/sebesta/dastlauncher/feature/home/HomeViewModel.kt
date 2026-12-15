@@ -31,6 +31,7 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
@@ -277,11 +278,15 @@ class HomeViewModel @Inject internal constructor(
 
     private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
 
-    /** The app sheet's two switches, read live so a toggle flips its row without a sheet reopen. */
+    /**
+     * The app sheet's switches and the popup-content overrides, read live so a toggle flips its row without a
+     * reopen.
+     */
     private val sheetSwitches = combine(
         musicApps.markedPackages,
         usageBreakerRepository.flaggedApps,
-    ) { marked, flagged -> SheetSwitches(marked, flagged) }
+        library.popupContent,
+    ) { marked, flagged, popup -> SheetSwitches(marked, flagged, popup) }
 
     private val contentRows = combine(libraryRows, sheetSwitches, ::ContentRows)
 
@@ -613,6 +618,7 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.SetShortcutPinned,
             is HomeEvent.SetMusicApp,
             is HomeEvent.SetPauseBeforeOpening,
+            is HomeEvent.SetPopupContent,
             is HomeEvent.UninstallRequested,
             -> onSheetAppAction(event)
 
@@ -634,6 +640,9 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.SetPauseBeforeOpening ->
                 viewModelScope.launch { usageBreakerRepository.setFlagged(event.app, event.enabled) }
+
+            is HomeEvent.SetPopupContent ->
+                libraryWrites.setPopupContent(event.app, event.hidden.mapTo(mutableSetOf(), ::toStoredBlock))
 
             is HomeEvent.UninstallRequested -> sheet.uninstall(event.app)
 
@@ -817,7 +826,9 @@ class HomeViewModel @Inject internal constructor(
                 rows.library.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
             },
-            rowPopup = local.rowPopup?.let { index.rowPopupOf(it, isHomeApp, preferences.thumbSide) },
+            rowPopup = local.rowPopup?.let {
+                index.rowPopupOf(it, isHomeApp, preferences.thumbSide, rows.switches.popupContent)
+            },
             pausedPrompt = local.pausedPrompt?.let { id -> index.entryOf(id)?.takeIf { it.isProfilePaused } },
             breakerPause = local.breakerPause?.let { pending ->
                 index.entryOf(pending.entry.id)?.let { BreakerPause(it.label) }
@@ -879,8 +890,12 @@ class HomeViewModel @Inject internal constructor(
     /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
     private data class LibraryRows(val favourites: List<FavouriteItem>, val folders: List<Folder>)
 
-    /** The marked music packages and the flagged entries the app sheet's switches draw from. */
-    private data class SheetSwitches(val musicPackages: Set<String>, val flagged: Set<AppEntryId>)
+    /** The marked music packages, the flagged entries and the popup-content overrides the sheet draws from. */
+    private data class SheetSwitches(
+        val musicPackages: Set<String>,
+        val flagged: Set<AppEntryId>,
+        val popupContent: List<PopupContentOverride>,
+    )
 
     private data class ContentRows(val library: LibraryRows, val switches: SheetSwitches)
 
@@ -915,6 +930,7 @@ class HomeViewModel @Inject internal constructor(
         sendingReplyKeys = local.sheet.sendingReplyKeys,
         isMusicApp = id.packageName in rows.switches.musicPackages,
         pauseBeforeOpening = id in rows.switches.flagged,
+        popupContent = rows.switches.popupContent.choiceFor(this),
     ).copy(activeNotifications = notice.sheetNotifications)
 
     private fun changeIcon(event: HomeEvent.ChangeAppIcon) {
@@ -978,8 +994,14 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    private fun AppIndex.rowPopupOf(session: RowPopupSession, isHomeApp: Boolean, thumbSide: ThumbSide) =
-        entryOf(session.app)?.let { session.toHomeRowPopup(it, isHomeApp, thumbSide) }
+    private fun AppIndex.rowPopupOf(
+        session: RowPopupSession,
+        isHomeApp: Boolean,
+        thumbSide: ThumbSide,
+        popupContent: List<PopupContentOverride>,
+    ) = entryOf(session.app)?.let {
+        session.toHomeRowPopup(it, isHomeApp, thumbSide, popupContent.choiceFor(it))
+    }
 
     private data class LocalState(
         val sheet: SheetState = SheetState(),

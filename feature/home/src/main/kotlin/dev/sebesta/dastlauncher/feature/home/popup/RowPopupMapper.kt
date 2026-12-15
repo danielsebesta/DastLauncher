@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
@@ -16,11 +17,16 @@ import dev.sebesta.dastlauncher.feature.home.ui.rowId
  * Builds the popup from the entry as the index has it now, so a paused work profile that resumes, or an app that
  * becomes suspended, changes the open popup without closing it.
  */
-internal fun RowPopupSession.toHomeRowPopup(app: AppEntry, isHomeApp: Boolean, thumbSide: ThumbSide) = HomeRowPopup(
+internal fun RowPopupSession.toHomeRowPopup(
+    app: AppEntry,
+    isHomeApp: Boolean,
+    thumbSide: ThumbSide,
+    popupContent: PopupContentChoice = PopupContentChoice(),
+) = HomeRowPopup(
     app = app,
     bounds = bounds,
     ui = RowPopupUiState(
-        content = app.toSheetContent(shortcuts, isHomeApp, pinnedIds, sendingReplyKeys),
+        content = app.toSheetContent(shortcuts, isHomeApp, pinnedIds, sendingReplyKeys, popupContent),
         anchor = RowAnchor(bounds.left, bounds.top, bounds.right, bounds.bottom),
         notifications = notifications,
         thumbSide = thumbSide,
@@ -35,6 +41,7 @@ private fun AppEntry.toSheetContent(
     isHomeApp: Boolean,
     pinnedIds: Set<String>,
     sendingReplyKeys: Set<String>,
+    popupContent: PopupContentChoice,
 ) = AppSheetContent(
     entryId = rowId(id),
     shownName = label,
@@ -55,6 +62,7 @@ private fun AppEntry.toSheetContent(
     ),
     shortcuts = shortcuts.filter { it.isManifest || it.isDynamic }.map { it.toPopupShortcut(pinnedIds) },
     sendingReplyKeys = sendingReplyKeys,
+    popupContent = popupContent,
 )
 
 private fun AppShortcut.toPopupShortcut(pinnedIds: Set<String>) = PopupShortcut(

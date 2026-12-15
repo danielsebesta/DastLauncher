@@ -58,6 +58,8 @@ data class AppSheetContent(
     val isMusicApp: Boolean = false,
     /** The "Pause before opening" switch state: launches of this entry show the usage-breaker pause (parity T5). */
     val pauseBeforeOpening: Boolean = false,
+    /** Which blocks this entry's Row popup shows; the App sheet itself is unaffected (parity P9). */
+    val popupContent: PopupContentChoice = PopupContentChoice(),
 ) {
     /** Notification keys and content never reach a log, so only counts are printed (spec §2.8 rule 36). */
     override fun toString(): String =

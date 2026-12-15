@@ -13,6 +13,9 @@ internal interface CustomisationDao {
     @Query("SELECT * FROM hidden_level ORDER BY identity")
     fun observeHidden(): Flow<List<HiddenLevelEntity>>
 
+    @Query("SELECT * FROM popup_content ORDER BY identity")
+    fun observePopupContent(): Flow<List<PopupContentEntity>>
+
     @Upsert
     suspend fun upsertLabel(label: CustomLabelEntity)
 
@@ -24,4 +27,10 @@ internal interface CustomisationDao {
 
     @Query("DELETE FROM hidden_level WHERE identity = :identity")
     suspend fun deleteHidden(identity: String)
+
+    @Upsert
+    suspend fun upsertPopupContent(content: PopupContentEntity)
+
+    @Query("DELETE FROM popup_content WHERE identity = :identity")
+    suspend fun deletePopupContent(identity: String)
 }

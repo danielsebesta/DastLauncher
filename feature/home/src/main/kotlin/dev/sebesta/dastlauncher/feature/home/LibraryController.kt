@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -24,6 +25,11 @@ internal class LibraryController(
 
     fun hide(app: AppEntry, level: HiddenLevel) {
         scope.launch { source.setHiddenLevel(app, level) }
+    }
+
+    /** The "Popup content" page's write: the whole hidden set replaces the stored override (parity P9). */
+    fun setPopupContent(app: AppEntry, hidden: Set<PopupContentBlock>) {
+        scope.launch { source.setPopupContent(app, hidden) }
     }
 
     /** The sheet stays open, so the new name shows at once: the index carries it from the store. */

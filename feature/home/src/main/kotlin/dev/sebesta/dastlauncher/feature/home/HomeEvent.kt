@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 
@@ -167,6 +168,12 @@ sealed interface HomeEvent {
 
     /** The "Pause before opening" switch: [enabled] is the state the user asks for (parity T5). */
     data class SetPauseBeforeOpening(val app: AppEntry, val enabled: Boolean) : HomeEvent
+
+    /**
+     * The "Popup content" page: [hidden] is the whole override the user asks for; empty restores the default
+     * (parity P9).
+     */
+    data class SetPopupContent(val app: AppEntry, val hidden: Set<PopupContentBlock>) : HomeEvent
 
     /** An open, dismiss or other action on the headphone music-app suggestion card (parity M3). */
     data class MusicSuggestionEvent(val event: MusicAppSuggestionEvent) : HomeEvent

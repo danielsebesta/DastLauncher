@@ -320,6 +320,7 @@
   <string name="backup_section_favourites">Oblíbené a složky</string>
   <string name="backup_section_renames">Přejmenování</string>
   <string name="backup_section_hidden">Skryté aplikace</string>
+  <string name="backup_section_popup_content">Obsah vyskakovacího okna</string>
   <string name="backup_section_icons">Volby ikon</string>
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historie používání</string>

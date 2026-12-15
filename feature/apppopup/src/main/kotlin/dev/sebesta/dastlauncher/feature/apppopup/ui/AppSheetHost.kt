@@ -175,6 +175,12 @@ private fun OverlayPage(
             onCancel = onCancel,
         )
 
+        AppOverlay.PopupContent -> PopupContentPage(
+            choice = content.popupContent,
+            onChoice = { hidden -> onEvent(AppPopupEvent.SetPopupContent(hidden)) },
+            onCancel = onCancel,
+        )
+
         null -> Unit
     }
 }

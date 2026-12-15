@@ -82,6 +82,14 @@
   <string name="apppopup_music_app_summary">Suggest it when headphones connect</string>
   <string name="apppopup_pause_before_opening">Pause before opening</string>
   <string name="apppopup_pause_before_opening_summary">Show a short pause before this app opens</string>
+  <string name="apppopup_popup_content">Popup content</string>
+  <string name="apppopup_popup_widget">Widget</string>
+  <string name="apppopup_popup_widget_summary">The widget added for this app</string>
+  <string name="apppopup_popup_notifications">Notifications</string>
+  <string name="apppopup_popup_notifications_summary">Alerts this app posts</string>
+  <string name="apppopup_popup_shortcuts">Shortcuts</string>
+  <string name="apppopup_popup_shortcuts_summary">The app\'s shortcuts</string>
+  <string name="apppopup_popup_content_reset">Reset to default</string>
   <string name="apppopup_pin_failed">Couldn\'t change the pin</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min today</item>

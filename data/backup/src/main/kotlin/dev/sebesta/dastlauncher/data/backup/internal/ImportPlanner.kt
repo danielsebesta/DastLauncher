@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportRequest
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.SkipReason
@@ -44,13 +45,14 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
     val folders = appliedFolders(document, invalid, selected, request.device, index, draft)
     val renames = appliedRenames(document, invalid, selected, request.device, index, draft)
     val hidden = appliedHidden(document, invalid, selected, request.device, index, draft)
+    val popupContent = appliedPopupContent(document, invalid, selected, request.device, index, draft)
     val icons = appliedIcons(document, invalid, selected, request.device, index, draft)
     val widgets = appliedWidgets(document, invalid, selected, request.device, index, draft)
     val usage = appliedUsage(document, invalid, selected, request.device, index, draft)
     val counts = changedCounts(
         request,
         settings,
-        PlannedLists(favourites, folders, renames, hidden, icons, widgets, usage),
+        PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage),
     )
     return ImportPlan(
         warnings = warnings(document, request.device, index),
@@ -64,6 +66,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             folders = folders,
             renames = renames,
             hiddenApps = hidden,
+            popupContent = popupContent,
             iconChoices = icons,
         ),
         extras = AppliedExtras(
@@ -188,6 +191,3 @@ private fun appliedUsage(
     val open = sectionOpen(BackupSection.USAGE_HISTORY, selected, invalid)
     return if (records == null || !open) null else records.filter { keepUsage(it, device, index, draft) }
 }
-
-private fun sectionOpen(section: BackupSection, selected: Set<BackupSection>, invalid: Set<BackupSection>): Boolean =
-    section in selected && section !in invalid

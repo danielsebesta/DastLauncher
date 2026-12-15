@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
@@ -27,6 +28,7 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     fields["folders"] = jsonArray(document.layout.folders.map { folderNode(it) })
     fields["renames"] = jsonArray(document.layout.renames.map { renameNode(it) })
     fields["hiddenApps"] = jsonArray(document.layout.hiddenApps.map { hiddenNode(it) })
+    fields["popupContent"] = jsonArray(document.layout.popupContent.map { popupContentNode(it) })
     fields["iconChoices"] = jsonArray(document.layout.iconChoices.map { iconNode(it) })
     fields["widgets"] = jsonArray(document.layout.widgets.map { widgetNode(it) })
     val usage = document.usageHistory

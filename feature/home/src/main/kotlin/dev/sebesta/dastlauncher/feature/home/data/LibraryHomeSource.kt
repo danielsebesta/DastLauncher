@@ -11,6 +11,8 @@ import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -20,6 +22,8 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 /** Home's rows and writes, kept by `:data:library`. */
 internal class LibraryHomeSource @Inject constructor(private val store: LibraryStore) : HomeLibrarySource {
     override val favourites: Flow<List<FavouriteItem>> = store.favourites
+
+    override val popupContent: Flow<List<PopupContentOverride>> = store.popupContent
 
     override suspend fun addFavourite(app: AppEntry): Boolean =
         app.libraryTarget()?.let { store.addFavourite(it) } ?: false
@@ -32,6 +36,9 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
 
     override suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean =
         app.libraryAppKey()?.let { store.setHiddenLevel(it, level.storedLevel()) } ?: false
+
+    override suspend fun setPopupContent(app: AppEntry, hidden: Set<PopupContentBlock>): Boolean =
+        app.libraryAppKey()?.let { store.setPopupContent(it, hidden) } ?: false
 
     override suspend fun rename(app: AppEntry, label: String): Boolean =
         app.libraryTarget()?.let { store.rename(it, label) } ?: false

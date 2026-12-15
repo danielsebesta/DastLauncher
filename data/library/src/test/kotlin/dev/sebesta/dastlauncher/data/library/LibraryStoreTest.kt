@@ -107,6 +107,7 @@ class LibraryStoreTest {
         assertFalse(rename(secretShortcut, "Alias"))
         assertFalse(setHiddenLevel(secret.key, HiddenLevel.Never))
         assertFalse(setHiddenLevel(secret.key, HiddenLevel.Shown))
+        assertFalse(setPopupContent(secret.key, setOf(PopupContentBlock.Shortcuts)))
 
         assertEquals(listOf(kept.asApp(), FavouriteItem.Folder(folderId)), favourites.first())
         assertEquals(listOf(FolderMember.App(kept.key)), folders.first().single().members)
@@ -176,6 +177,42 @@ class LibraryStoreTest {
         assertTrue(setHiddenLevel(maps.key, HiddenLevel.Shown))
         assertEquals(emptyList<HiddenApp>(), hiddenApps.first())
         assertEquals(listOf(maps.asApp()), favourites.first())
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `popup content overrides persist and an empty set restores the default`() = runStore {
+        val maps = app("Maps")
+        val work = app("Mail", ProfileKind.Work)
+
+        assertTrue(setPopupContent(maps.key, setOf(PopupContentBlock.Notifications)))
+        assertTrue(setPopupContent(work.key, setOf(PopupContentBlock.Widget, PopupContentBlock.Shortcuts)))
+        assertEquals(
+            setOf(
+                PopupContentOverride(maps.key, setOf(PopupContentBlock.Notifications)),
+                PopupContentOverride(work.key, setOf(PopupContentBlock.Widget, PopupContentBlock.Shortcuts)),
+            ),
+            popupContent.first().toSet(),
+        )
+
+        assertTrue(setPopupContent(maps.key, setOf(PopupContentBlock.Notifications, PopupContentBlock.Widget)))
+        assertEquals(
+            PopupContentOverride(maps.key, setOf(PopupContentBlock.Notifications, PopupContentBlock.Widget)),
+            popupContent.first().single { it.key == maps.key },
+        )
+
+        assertTrue(setPopupContent(maps.key, emptySet()))
+        assertEquals(
+            setOf(PopupContentOverride(work.key, setOf(PopupContentBlock.Widget, PopupContentBlock.Shortcuts))),
+            popupContent.first().toSet(),
+        )
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `the own entry can never get a popup content override`() = runStore {
+        val own = app("DastLauncher", packageName = OWN_PACKAGE)
+
+        assertFalse(setPopupContent(own.key, setOf(PopupContentBlock.Shortcuts)))
+        assertEquals(emptyList<PopupContentOverride>(), popupContent.first())
     }
 }
 

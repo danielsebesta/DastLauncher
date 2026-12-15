@@ -59,6 +59,8 @@ import java.time.LocalDate
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
 import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
+import dev.sebesta.dastlauncher.data.backup.PopupContentBlock as BackupPopupContentBlock
+import dev.sebesta.dastlauncher.data.backup.PopupContentOverride as BackupPopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlacement
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
@@ -134,6 +136,9 @@ internal fun plannedRestore(): ImportPlan = ImportPlan(
         folders = listOf(BackupFolder("Trips", order = 1, items = listOf(mailReference))),
         renames = listOf(AppRename(mailReference, "Inbox zero")),
         hiddenApps = listOf(BackupHiddenApp(cameraReference, BackupHiddenLevel.NEVER)),
+        popupContent = listOf(
+            BackupPopupContentOverride(cameraReference, setOf(BackupPopupContentBlock.SHORTCUTS)),
+        ),
         iconChoices = listOf(IconChoice(mailReference, "com.example.icons", "inbox")),
     ),
     extras = AppliedExtras(

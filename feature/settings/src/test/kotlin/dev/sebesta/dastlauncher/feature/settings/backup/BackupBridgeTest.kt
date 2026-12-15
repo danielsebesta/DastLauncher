@@ -44,6 +44,7 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
+import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
@@ -354,6 +355,85 @@ class BackupBridgeTest {
     }
 
     @Test
+    fun theReplaceClockFlagSurvivesExportAndImport() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.widgets.save(
+            WidgetPlacement(
+                uuid = "clock",
+                appWidgetId = null,
+                provider = WidgetProviderIdentity("com.example.deskclock", ".Clock"),
+                profileKind = WidgetProfileKind.Personal,
+                profileSerial = null,
+                surface = WidgetSurface.HomeInline,
+                heightDp = 64,
+                savedLabel = "Desk clock",
+                isPendingConfig = false,
+                replacesClock = true,
+            ),
+        )
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        val stored = request.stored.widgets.associateBy { it.providerPackage }
+        assertTrue(stored.getValue("com.example.deskclock").layout.replacesClock)
+        assertFalse(stored.getValue("com.example.weather").layout.replacesClock)
+        val document = BackupCodec.export(request)
+        val written = document.layout.widgets.associateBy { it.providerPackage }
+        assertTrue(written.getValue("com.example.deskclock").layout.replacesClock)
+        assertFalse(written.getValue("com.example.weather").layout.replacesClock)
+
+        val base = plannedRestore()
+        fixture.applier().apply(
+            base.copy(
+                extras = base.extras.copy(
+                    widgets = listOf(
+                        backupWidget("plain", BackupWidgetSurface.HOME_INLINE, sortOrder = 0),
+                        backupWidget("ticker", BackupWidgetSurface.HOME_INLINE, sortOrder = 1, replacesClock = true),
+                    ),
+                ),
+            ),
+        )
+
+        val saved = fixture.widgets.placementsState.value.associateBy { it.savedLabel }
+        assertFalse(saved.getValue("plain").replacesClock)
+        assertTrue(saved.getValue("ticker").replacesClock)
+    }
+
+    @Test
+    fun theClockStyleSurvivesExportAndImport() = runTest {
+        val fixture = BridgeFixture()
+        fixture.arrangeLiveState()
+        fixture.glancePreferences.setClockStyle(GlanceClockStyle.BoldTwoLine)
+
+        val request = fixture.exportSource().exportRequest(writtenOn)
+
+        assertEquals(
+            SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
+            request.settings.choices[SettingKey.GLANCE_CLOCK_STYLE],
+        )
+        val document = BackupCodec.export(request)
+        assertEquals(
+            SettingKey.CLOCK_STYLE_BOLD_TWO_LINE,
+            document.settings.choices[SettingKey.GLANCE_CLOCK_STYLE],
+        )
+
+        val base = plannedRestore()
+        fixture.applier().apply(
+            base.copy(
+                applied = base.applied.copy(
+                    settings = base.applied.settings!!.copy(
+                        choices = base.applied.settings!!.choices +
+                            (SettingKey.GLANCE_CLOCK_STYLE to SettingKey.CLOCK_STYLE_BOLD_TWO_LINE),
+                    ),
+                ),
+            ),
+        )
+
+        assertEquals(GlanceClockStyle.BoldTwoLine, fixture.glancePreferences.clockStyle)
+    }
+
+    @Test
     fun aPendingPlacementIsNotExported() = runTest {
         val fixture = BridgeFixture()
         fixture.arrangeLiveState()
@@ -561,6 +641,7 @@ class BackupBridgeTest {
         sortOrder: Int,
         fullWidth: Boolean = false,
         fillsScreen: Boolean = false,
+        replacesClock: Boolean = false,
     ) = BackupWidgetPlacement(
         providerPackage = "com.example.$label",
         providerClass = ".Widget",
@@ -572,6 +653,7 @@ class BackupBridgeTest {
             fullWidth = fullWidth,
             sortOrder = sortOrder,
             fillsScreen = fillsScreen,
+            replacesClock = replacesClock,
         ),
     )
 

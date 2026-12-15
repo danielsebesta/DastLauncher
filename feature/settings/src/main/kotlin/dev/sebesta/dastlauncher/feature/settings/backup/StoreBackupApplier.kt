@@ -67,8 +67,8 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
  *   selected.
  * - Widget host and stack fields: the widget placement store has no host app key or stack, so those are not
- *   restored. A restored placement keeps its provider, profile, surface, height, label, full-width flag and order,
- *   and starts as a placeholder (rule 60) with no device widget id.
+ *   restored. A restored placement keeps its provider, profile, surface, height, label, the full-width,
+ *   fill-screen and replace-clock flags and order, and starts as a placeholder (rule 60) with no device widget id.
  * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
  *   created.
  *
@@ -146,6 +146,7 @@ internal class StoreBackupApplier @Inject constructor(
         settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
         glancePreferences.setClockTapAction(GlanceTapBackupMapping.clockTapActionOf(backupSettings))
         glancePreferences.setDateTapAction(GlanceTapBackupMapping.dateTapActionOf(backupSettings))
+        glancePreferences.setClockStyle(GlanceClockStyleBackupMapping.fromWire(backupSettings))
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
     }
 
@@ -378,6 +379,7 @@ private fun BackupWidgetPlacement.toPlaceholder(order: Int, profileSerial: Long?
     fullWidth = layout.fullWidth,
     sortOrder = order,
     fillsScreen = layout.fillsScreen,
+    replacesClock = layout.replacesClock,
 )
 
 private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {

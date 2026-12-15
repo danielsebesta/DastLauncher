@@ -43,6 +43,7 @@ private fun WidgetPlacement.toBackupLayout(): WidgetLayout = WidgetLayout(
     fullWidth = fullWidth,
     sortOrder = sortOrder,
     fillsScreen = fillsScreen,
+    replacesClock = replacesClock,
 )
 
 private fun WidgetProfileKind.toBackupKind(): BackupProfileKind? = when (this) {

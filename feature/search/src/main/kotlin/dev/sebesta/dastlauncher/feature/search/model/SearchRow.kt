@@ -55,6 +55,18 @@ internal sealed interface SearchRow {
         override val key: String get() = "setting:$id"
     }
 
+    /**
+     * The synthetic Private Space row (app index rule 55): [id] is `private-space-unlock` or
+     * `private-space-setup`, which is what opening it routes on. It stands for no app, so it carries no icon,
+     * badge or usage key.
+     */
+    data class PrivateSpace(
+        val id: String,
+        val label: String,
+    ) : SearchRow {
+        override val key: String get() = "private-space:$id"
+    }
+
     /** A launcher command from a query that starts with "/"; it runs only after the user confirms (parity S12). */
     data class Command(val command: SearchCommand) : SearchRow {
         override val key: String get() = "command:${command.id}"

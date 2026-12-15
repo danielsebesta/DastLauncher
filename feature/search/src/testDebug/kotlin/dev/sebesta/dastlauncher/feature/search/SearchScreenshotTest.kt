@@ -97,6 +97,7 @@ internal class SearchScreenshotTest(
         Conversion(SearchPreviewData.conversion),
         ContactsAndShortcuts(SearchPreviewData.contactsAndShortcuts),
         LauncherSettings(SearchPreviewData.launcherSettings),
+        PrivateSpace(SearchPreviewData.privateSpace),
         NoResults(SearchPreviewData.noResults),
         PermissionBanner(SearchPreviewData.permissionBanner),
         SuspendedApp(SearchPreviewData.suspendedApp),

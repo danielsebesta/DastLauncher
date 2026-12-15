@@ -50,6 +50,8 @@ internal sealed interface SearchEvent {
 
     data class SettingsClicked(val settings: SearchRow.Settings) : Acted
 
+    data class PrivateSpaceClicked(val row: SearchRow.PrivateSpace) : Acted
+
     data class ChipClicked(val chip: ActionChip) : Acted
 
     /** The app-store row was tapped; the store searches for [text]. */

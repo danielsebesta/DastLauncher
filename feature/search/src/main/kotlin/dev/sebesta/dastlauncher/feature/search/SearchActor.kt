@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.search
 
 import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -12,6 +13,7 @@ import kotlinx.coroutines.launch
  */
 internal class SearchActor(
     private val opener: SearchOpener,
+    private val privateSpaceOpener: PrivateSpaceSearchOpener,
     private val usage: UsageStore,
     private val scope: CoroutineScope,
     private val onOpened: () -> Unit,
@@ -31,6 +33,9 @@ internal class SearchActor(
             )
 
             is SearchEvent.SettingsClicked -> act(opener.openSettings(event.settings.usageKey))
+
+            is SearchEvent.PrivateSpaceClicked ->
+                act(privateSpaceOpener.open(event.row.id) ?: SearchOutcome.Kept(SearchMessage.NothingCanOpen))
 
             is SearchEvent.ChipClicked -> act(opener.run(event.chip))
 

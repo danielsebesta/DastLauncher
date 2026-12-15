@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.ToolResult
 import dev.sebesta.dastlauncher.data.search.TypedValueResult
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntryId
 import dev.sebesta.dastlauncher.data.search.apps.searchableApps
 import dev.sebesta.dastlauncher.data.search.apps.toSearchId
 import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
@@ -31,6 +32,9 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
  */
 internal class SearchResponseMapper(private val index: AppIndex) {
     private val appsBySearchId: Map<String, AppEntry> = index.searchableApps().associateBy { it.id.toSearchId() }
+
+    /** The synthetic Private Space row's id while the index still offers it; a stale answer maps to nothing. */
+    private val syntheticId: String? = index.privateSpaceSearchEntryId()
 
     fun map(response: SearchResponse?, banners: List<SearchBanner>, selectedFilter: SearchSource?): Mapped {
         val rowBlocks = response?.blocks.orEmpty().mapNotNull { rowsOf(it, selectedFilter) }
@@ -76,7 +80,10 @@ internal class SearchResponseMapper(private val index: AppIndex) {
 
     /** An app row needs its index entry, for the profile it opens in; a contact and a shortcut carry all they need. */
     private fun rowOfEntry(result: EntryResult): SearchRow? = when (result.source) {
-        SearchSource.Apps -> appsBySearchId[result.id]?.toRow()?.copy(hidden = result.entry.hidden)
+        SearchSource.Apps -> when {
+            result.id == syntheticId -> SearchRow.PrivateSpace(result.id, result.entry.title)
+            else -> appsBySearchId[result.id]?.toRow()?.copy(hidden = result.entry.hidden)
+        }
 
         SearchSource.Contacts -> SearchRow.Contact(
             lookupUri = result.id,

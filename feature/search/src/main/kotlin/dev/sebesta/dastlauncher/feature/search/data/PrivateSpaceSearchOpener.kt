@@ -20,21 +20,24 @@ internal class PrivateSpaceSearchOpener @Inject constructor(
     @SearchOpenerScope private val unlockScope: CoroutineScope,
 ) {
     fun openIfSynthetic(result: EntryResult): SearchOutcome? {
-        if (result.source != SearchSource.Apps) return null
-        return when (result.id) {
-            PrivateSpaceSearchEntry.ID_UNLOCK -> unlock()
+        if (result.source != SearchSource.Apps || !PrivateSpaceSearchEntry.isSynthetic(result.id)) return null
+        return open(result.id)
+    }
 
-            PrivateSpaceSearchEntry.ID_SETUP ->
-                if (settingsOpener.open()) {
-                    SearchOutcome.Opened(
-                        null,
-                    )
-                } else {
-                    SearchOutcome.Kept(SearchMessage.NothingCanOpen)
-                }
+    /** Opens the synthetic row by its entry id; null when the id is not one of the two the row can carry. */
+    fun open(id: String): SearchOutcome? = when (id) {
+        PrivateSpaceSearchEntry.ID_UNLOCK -> unlock()
 
-            else -> null
-        }
+        PrivateSpaceSearchEntry.ID_SETUP ->
+            if (settingsOpener.open()) {
+                SearchOutcome.Opened(
+                    null,
+                )
+            } else {
+                SearchOutcome.Kept(SearchMessage.NothingCanOpen)
+            }
+
+        else -> null
     }
 
     private fun unlock(): SearchOutcome {

@@ -109,7 +109,17 @@ class SearchViewModelTest {
             PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
         )
         val menu = SearchMenuHost(preferences, options, engines, privacy, swipeUp)
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, menu)
+        val viewModel = SearchViewModel(
+            engine,
+            index,
+            usage,
+            opener,
+            banners,
+            store,
+            memory,
+            menu,
+            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
+        )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }

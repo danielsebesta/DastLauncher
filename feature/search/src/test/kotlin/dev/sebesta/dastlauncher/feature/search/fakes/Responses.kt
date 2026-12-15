@@ -16,6 +16,7 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.ToolResult
 import dev.sebesta.dastlauncher.data.search.TypedValueResult
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchId
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
@@ -79,6 +80,13 @@ internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com
 )
 
 internal fun commandResult(command: SearchCommand = SearchCommand.OpenSettings) = CommandResult(command)
+
+/** The synthetic Private Space result (app index rule 55); [id] is `private-space-unlock` or `-setup`. */
+internal fun privateSpaceResult(id: String = PrivateSpaceSearchEntry.ID_UNLOCK) = EntryResult(
+    PrivateSpaceSearchEntry.entry(id, "Private space", "Soukromý prostor"),
+    FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
+    usageLevel = 0,
+)
 
 internal fun settingsResult(title: String = "DastLauncher settings") = EntryResult(
     LauncherSettingsEntry.entry(title, "Nastavení DastLauncheru"),

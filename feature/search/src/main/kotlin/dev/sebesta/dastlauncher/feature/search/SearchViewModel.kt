@@ -11,8 +11,10 @@ import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
@@ -46,6 +48,7 @@ class SearchViewModel @Inject internal constructor(
     private val storeSearch: StoreSearch,
     private val memory: SearchTextMemory,
     private val menu: SearchMenuHost,
+    private val privateSpaceOpener: PrivateSpaceSearchOpener,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
     private val response = MutableStateFlow<SearchResponse?>(null)
@@ -67,6 +70,7 @@ class SearchViewModel @Inject internal constructor(
 
     private val actor = SearchActor(
         opener = opener,
+        privateSpaceOpener = privateSpaceOpener,
         usage = usage,
         scope = viewModelScope,
         onOpened = { close(discardText = true) },
@@ -270,7 +274,9 @@ class SearchViewModel @Inject internal constructor(
         if (!autoLaunch || !typed || current.text != local.value.text) return
         if (autoLaunchedFor == current.text) return
         val apps = current.blocks.firstOrNull { it.source == SearchSource.Apps }?.results.orEmpty()
-        val app = AutoLaunch.appToLaunch(previousText, current.text, apps.filterIsInstance<EntryResult>(), composing)
+        // The synthetic Private Space row is no app: it opens only on a deliberate tap or Enter (rule 55).
+        val candidates = apps.filterIsInstance<EntryResult>().filter { !PrivateSpaceSearchEntry.isSynthetic(it.id) }
+        val app = AutoLaunch.appToLaunch(previousText, current.text, candidates, composing)
             ?: return
         autoLaunchedFor = current.text
         local.update { it.copy(opening = app.entry.title) }

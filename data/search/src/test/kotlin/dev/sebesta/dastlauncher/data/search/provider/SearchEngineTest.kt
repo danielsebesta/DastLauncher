@@ -8,12 +8,15 @@ import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
+import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
 import dev.sebesta.dastlauncher.data.search.support.FakeAppProvider
 import dev.sebesta.dastlauncher.data.search.support.ScriptedProvider
 import dev.sebesta.dastlauncher.data.search.support.TestApp
 import dev.sebesta.dastlauncher.data.search.support.answerAfter
+import dev.sebesta.dastlauncher.data.search.support.czech
 import dev.sebesta.dastlauncher.data.search.support.entryResult
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
@@ -27,6 +30,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.test.currentTime
@@ -37,6 +41,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.text.Collator
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchEngineTest {
@@ -334,6 +339,27 @@ class SearchEngineTest {
     fun `a query without a slash gets no command row`() = runTest {
         val response = engine(CommandProvider(), apps).search("settings").first { it.isComplete }
         assertTrue(response.blocks.none { it.source == SearchSource.Commands })
+    }
+
+    @Test
+    fun `the synthetic private space entry matches its name in either language`() = runTest {
+        val entry = PrivateSpaceSearchEntry.entry(
+            PrivateSpaceSearchEntry.ID_SETUP,
+            "Private space",
+            "Soukromý prostor",
+        )
+        val provider = EntrySearchProvider(
+            SearchSource.Apps,
+            flowOf(listOf(entry)),
+            InMemoryUsageStore(),
+            withTransliteration,
+            EntryRanker(Collator.getInstance(czech)::compare),
+        )
+
+        val english = engine(provider).search("private space").first { it.isComplete }
+        assertEquals(listOf("Private space"), english.titles(SearchSource.Apps))
+        val czech = engine(provider).search("soukromý").first { it.isComplete }
+        assertEquals(listOf("Private space"), czech.titles(SearchSource.Apps))
     }
 
     @Test

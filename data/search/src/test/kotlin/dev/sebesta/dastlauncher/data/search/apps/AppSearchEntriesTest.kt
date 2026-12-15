@@ -173,4 +173,16 @@ class AppSearchEntriesTest {
         assertNull(built.privateSpaceSearchEntry("Private space", "Soukromý prostor"))
         assertEquals(listOf("Maps", "Vault"), built.toSearchEntries().map { it.title })
     }
+
+    @Test
+    fun `a private app's search entry never prints its label or package`() {
+        val secret = app("VaultSentinelX", ProfileKind.Private, serial = 20)
+        val entry = index(app("Maps"), privateSpace = PrivateSpace(20, false, null, listOf(secret)))
+            .toSearchEntries()
+            .last()
+
+        val text = entry.toString()
+        assertFalse(text.contains("VaultSentinelX"))
+        assertFalse(text.contains("vaultsentinelx"))
+    }
 }

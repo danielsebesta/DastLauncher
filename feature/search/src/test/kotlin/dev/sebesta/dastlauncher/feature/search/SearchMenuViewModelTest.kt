@@ -58,6 +58,7 @@ class SearchMenuViewModelTest {
     private val swipeUp = FakeSwipeUpSearch()
 
     private fun TestScope.viewModel(): SearchViewModel {
+        val privateSpaceOpener = PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope)
         val opener = SearchOpener(
             index,
             FakeAppLauncher(),
@@ -67,7 +68,7 @@ class SearchMenuViewModelTest {
             chips,
             FakeStoreSearch(),
             FakeLauncherSettingsOpener(),
-            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
+            privateSpaceOpener,
         )
         val menu = SearchMenuHost(FakeSearchPreferences(), options, engines, privacy, swipeUp)
         val viewModel = SearchViewModel(
@@ -79,6 +80,7 @@ class SearchMenuViewModelTest {
             FakeStoreSearch(),
             SearchTextMemory { 0L },
             menu,
+            privateSpaceOpener,
         )
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel

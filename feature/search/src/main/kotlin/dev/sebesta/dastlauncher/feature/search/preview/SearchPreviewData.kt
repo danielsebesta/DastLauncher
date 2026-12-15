@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
@@ -214,6 +215,17 @@ internal object SearchPreviewData {
     )
 
     val launcherSettingsRow = SearchRow.Settings(LauncherSettingsEntry.ID, "DastLauncher settings", null)
+
+    val privateSpaceRow = SearchRow.PrivateSpace(PrivateSpaceSearchEntry.ID_UNLOCK, "Private space")
+
+    val privateSpace = SearchUiState(
+        text = "private space",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Apps, listOf(privateSpaceRow))),
+        ),
+        bestMatchKey = privateSpaceRow.key,
+        filters = listOf(SearchSource.Apps),
+    )
 
     val launcherSettings = SearchUiState(
         text = "settings",

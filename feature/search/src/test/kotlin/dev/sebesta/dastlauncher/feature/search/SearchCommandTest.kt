@@ -70,6 +70,7 @@ class SearchCommandTest {
     private val memory = SearchTextMemory { 0L }
 
     private fun TestScope.viewModel(): SearchViewModel {
+        val privateSpaceOpener = PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope)
         val opener = SearchOpener(
             index,
             launcher,
@@ -79,10 +80,10 @@ class SearchCommandTest {
             chips,
             store,
             launcherSettingsOpener,
-            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
+            privateSpaceOpener,
         )
         val menu = SearchMenuHost(preferences, options, engines, privacy, swipeUp)
-        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, menu)
+        val viewModel = SearchViewModel(engine, index, usage, opener, banners, store, memory, menu, privateSpaceOpener)
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         return viewModel
     }

@@ -24,6 +24,9 @@ object PrivateSpaceSearchEntry {
     const val ID_UNLOCK = "private-space-unlock"
     const val ID_SETUP = "private-space-setup"
 
+    /** Whether [id] names the synthetic row rather than an app: its own two ids can never collide with an app's. */
+    fun isSynthetic(id: String): Boolean = id == ID_UNLOCK || id == ID_SETUP
+
     fun entry(id: String, title: String, alternateTitle: String): SearchEntry = SearchEntry(
         source = SearchSource.Apps,
         id = id,
@@ -40,18 +43,18 @@ object PrivateSpaceSearchEntry {
  * its real entries, and a device without the entry available (see [AppIndex.isPrivateSpaceEntryAvailable]) offers
  * nothing. A locked space that the system hides gives the entry too (rule 55; acceptance 17).
  */
-fun AppIndex.privateSpaceSearchEntry(title: String, alternateTitle: String): SearchEntry? {
-    val space = privateSpace
-    return when {
-        space != null && !space.isLocked -> null
+fun AppIndex.privateSpaceSearchEntry(title: String, alternateTitle: String): SearchEntry? =
+    privateSpaceSearchEntryId()?.let { PrivateSpaceSearchEntry.entry(it, title, alternateTitle) }
 
-        space != null -> PrivateSpaceSearchEntry.entry(PrivateSpaceSearchEntry.ID_UNLOCK, title, alternateTitle)
-
-        isPrivateSpaceEntryAvailable ->
-            PrivateSpaceSearchEntry.entry(PrivateSpaceSearchEntry.ID_SETUP, title, alternateTitle)
-
-        else -> null
-    }
+/**
+ * The id of the synthetic entry this index offers right now, or null when it offers none. A surface that maps a
+ * result back to a row asks this, so a stale answer for a space that has since unlocked shows nothing (rule 63).
+ */
+fun AppIndex.privateSpaceSearchEntryId(): String? = when {
+    privateSpace?.isLocked == false -> null
+    privateSpace != null -> PrivateSpaceSearchEntry.ID_UNLOCK
+    isPrivateSpaceEntryAvailable -> PrivateSpaceSearchEntry.ID_SETUP
+    else -> null
 }
 
 /** The entry in this device's language, with the other supported language as a searchable text. */

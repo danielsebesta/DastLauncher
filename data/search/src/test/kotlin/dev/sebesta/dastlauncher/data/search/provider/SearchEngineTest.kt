@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.data.usage.ProfileKind
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
@@ -354,6 +355,7 @@ class SearchEngineTest {
             InMemoryUsageStore(),
             withTransliteration,
             EntryRanker(Collator.getInstance(czech)::compare),
+            dispatcher = Dispatchers.Unconfined,
         )
 
         val english = engine(provider).search("private space").first { it.isComplete }

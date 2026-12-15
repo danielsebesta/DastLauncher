@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -57,7 +58,7 @@ class ShortcutsProviderTest {
     private fun TestScope.provider() = ShortcutsProvider(
         index,
         shortcuts,
-        EntryProviderFactory(InMemoryUsageStore(), withTransliteration),
+        EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
         backgroundScope,
     )
 

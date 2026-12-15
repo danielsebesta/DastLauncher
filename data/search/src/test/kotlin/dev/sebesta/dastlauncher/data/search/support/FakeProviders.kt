@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.data.search.provider.ProfileAccess
 import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,6 +37,7 @@ class FakeAppProvider(
         withTransliteration,
         EntryRanker(Collator.getInstance(czech)::compare),
         profileAccess,
+        Dispatchers.Unconfined,
     )
 
     override val source: SearchSource get() = delegate.source

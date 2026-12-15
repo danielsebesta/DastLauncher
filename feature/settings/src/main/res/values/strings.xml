@@ -245,6 +245,7 @@
   <string name="backup_reset_done">Settings were reset to defaults</string>
   <string name="backup_reset_undo">Undo</string>
   <string name="backup_exported">Backup written to %1$s</string>
+  <string name="backup_file_name">DastLauncher backup %1$s</string>
   <string name="backup_export_failed">The backup could not be written</string>
   <string name="backup_picker_missing">This phone has no file picker</string>
   <string name="backup_progress_exporting">Writing the file</string>

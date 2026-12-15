@@ -1,0 +1,19 @@
+DastLauncher is a list-first Android launcher you can drive with one thumb.
+
+<b>One thumb.</b> Favourites sit in a list near your thumb, and an alphabet rail on the screen edge takes you to any app in one gesture. Left-handed? It mirrors.
+
+<b>Search everything.</b> One field finds apps, device settings, contacts and shortcuts, does sums and unit conversions, and Enter opens the best match. Typo-tolerant ranking, Czech sorting included.
+
+<b>See without opening.</b> The newest notification shows under its app in the list, media controls and your next event sit on the home screen, and a scheduled digest summarises what you missed.
+
+<b>Widgets.</b> A list-style widget picker with search and a letter rail, inline home widgets, swipeable widget stacks and full-screen widgets.
+
+<b>Private by construction.</b> No INTERNET permission, no account, no analytics. Notification content stays in memory and is never written to disk. Optional AES-256-GCM password-encrypted local backup: you export one file and you keep it.
+
+<b>Yours to shape.</b> Eight clock styles, light, dark and pitch-black themes, wallpaper-based or preset accent colours, icon shapes and icon packs, fonts, and a configurable corner button — with a tap alternative for every gesture.
+
+<b>For everyone.</b> Work profile support, Android's Private Space, TalkBack and large text taken seriously, English and Czech.
+
+<b>Expressive, not noisy.</b> Built with Jetpack Compose and Material 3 Expressive: shape and motion where they help you, calm everywhere else.
+
+DastLauncher is open source (Apache-2.0) and pre-1.0 software under active development. It is verified on a limited set of devices; some rough edges are expected, and reports are welcome.

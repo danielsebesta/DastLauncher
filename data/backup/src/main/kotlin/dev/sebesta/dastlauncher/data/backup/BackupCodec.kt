@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.data.backup.internal.decodeBackup
 import dev.sebesta.dastlauncher.data.backup.internal.encodeBackup
 import dev.sebesta.dastlauncher.data.backup.internal.exportBackup
 import dev.sebesta.dastlauncher.data.backup.internal.planBackupImport
-import java.time.LocalDate
 
 /**
  * Reads and writes the versioned backup document.
@@ -37,6 +36,4 @@ object BackupCodec {
         storedDataPresent -> InstallOrigin.TRANSFERRED
         else -> InstallOrigin.FRESH
     }
-
-    fun suggestedFileName(writtenOn: LocalDate): String = "DastLauncher backup $writtenOn"
 }

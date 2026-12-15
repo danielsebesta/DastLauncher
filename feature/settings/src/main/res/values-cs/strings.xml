@@ -247,6 +247,7 @@
   <string name="backup_reset_done">Nastavení byla obnovena na výchozí</string>
   <string name="backup_reset_undo">Zpět</string>
   <string name="backup_exported">Záloha uložena do %1$s</string>
+  <string name="backup_file_name">Záloha DastLauncheru %1$s</string>
   <string name="backup_export_failed">Zálohu se nepodařilo uložit</string>
   <string name="backup_picker_missing">Tento telefon nemá výběr souborů</string>
   <string name="backup_progress_exporting">Ukládám soubor</string>

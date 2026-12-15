@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -47,6 +48,7 @@ class BackupViewModelTest {
     private val settingsDefaultsReset = FakeSettingsDefaultsReset()
 
     private fun viewModel() = BackupViewModel(
+        context = ApplicationProvider.getApplicationContext(),
         exportRequests = exportRequests,
         importRequests = importRequests,
         applier = applier,
@@ -193,6 +195,7 @@ class BackupViewModelTest {
     fun anUnloadedAppIndexRefusesTheImport() = runTest {
         importableViewModel()
         val viewModel = BackupViewModel(
+            context = ApplicationProvider.getApplicationContext(),
             exportRequests = exportRequests,
             importRequests = FakeImportRequests(device = BackupFixtures.emptyDevice),
             applier = applier,

@@ -1,0 +1,19 @@
+DastLauncher je launcher pro Android, který ovládáte jedním palcem: místo mřížky ikon držíte seznam.
+
+<b>Jeden palec.</b> Oblíbené jsou v seznamu u palce a abeceda na kraji obrazovky vás jedním tahem dostane ke kterékoliv aplikaci. Levák? Zrcadlí se.
+
+<b>Prohledá všechno.</b> Jedno pole najde aplikace, obrazovky nastavení, kontakty i zkratky, spočítá příklady a převody jednotek a Enter otevře nejlepší shodu. Hledá shody i přes překlepy a řadí podle českých pravidel.
+
+<b>Vidíte, aniž byste otevřeli.</b> Nejnovější notifikace se ukazuje pod svou aplikací, ovládání médií a další událost zůstávají na ploše a naplánovaný přehled shrne, co vám uniklo.
+
+<b>Widgety.</b> Výběr widgetů ve formě seznamu s vyhledáváním a abecedou, widgety přímo v seznamu, posouvatelné zásobníky widgetů a widgety na celou obrazovku.
+
+<b>Soukromí konstrukcí.</b> Žádné oprávnění INTERNET, žádný účet, žádná analytika. Obsah notifikací zůstává v paměti a nikdy se nezapisuje na disk. Volitelná heslem šifrovaná (AES-256-GCM) lokální záloha: exportujete jeden soubor a necháte si ho u sebe.
+
+<b>Přizpůsobitelný.</b> Osm stylů hodin, světlé, tmavé a čistě černé téma, akcenty z tapety nebo předvolby, tvary ikon a balíčky ikon, fonty a nastavitelné tlačítko v rohu — u každého gesta existuje i klepnutí.
+
+<b>Pro každého.</b> Pracovní profil, soukromý prostor Androidu, péče o TalkBack a velký text, čeština a angličtina.
+
+<b>Expressivní, ne hlučný.</b> Postaveno na Jetpack Compose a Material 3 Expressive: tvar a pohyb tam, kde pomáhají, klid všude jinde.
+
+DastLauncher je open source (Apache-2.0) a před verzí 1.0 v aktivním vývoji. Ověřuje se na omezené sadě zařízení; prosím, počítejte s drsnými hranami a uvítáme hlášení chyb.

@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
+import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupReady
@@ -17,6 +19,7 @@ import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
 import dev.sebesta.dastlauncher.data.backup.UnencryptedBackup
+import dev.sebesta.dastlauncher.feature.settings.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,6 +42,7 @@ import javax.inject.Inject
 @HiltViewModel
 @Suppress("TooManyFunctions")
 internal class BackupViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val exportRequests: ExportRequestSource,
     private val importRequests: ImportRequestSource,
     private val applier: BackupApplier,
@@ -47,6 +51,7 @@ internal class BackupViewModel @Inject constructor(
     private val settingsDefaultsReset: SettingsDefaultsReset,
 ) : ViewModel() {
     internal constructor(
+        context: Context,
         exportRequests: ExportRequestSource,
         importRequests: ImportRequestSource,
         applier: BackupApplier,
@@ -54,7 +59,7 @@ internal class BackupViewModel @Inject constructor(
         installOrigin: InstallOriginSource,
         settingsDefaultsReset: SettingsDefaultsReset,
         today: () -> LocalDate,
-    ) : this(exportRequests, importRequests, applier, documents, installOrigin, settingsDefaultsReset) {
+    ) : this(context, exportRequests, importRequests, applier, documents, installOrigin, settingsDefaultsReset) {
         this.today = today
     }
 
@@ -75,7 +80,7 @@ internal class BackupViewModel @Inject constructor(
     fun suggestedFileName(): String {
         val writtenOn = today()
         exportDate = writtenOn
-        return "${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION"
+        return "${context.getString(R.string.backup_file_name, writtenOn)}$FILE_EXTENSION"
     }
 
     fun onEvent(event: BackupEvent) {
@@ -192,7 +197,7 @@ internal class BackupViewModel @Inject constructor(
                 }
                 val notice = if (written.isSuccess) {
                     // A provider's own path segment is an opaque document id, so the notice names the offered file.
-                    BackupNotice.Exported("${BackupCodec.suggestedFileName(writtenOn)}$FILE_EXTENSION")
+                    BackupNotice.Exported("${context.getString(R.string.backup_file_name, writtenOn)}$FILE_EXTENSION")
                 } else {
                     BackupNotice.ExportFailed
                 }

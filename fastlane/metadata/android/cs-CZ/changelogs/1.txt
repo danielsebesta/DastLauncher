@@ -1,0 +1,1 @@
+První veřejný vývojový build: domov s seznamem pro jednu ruku (oblíbené, složky, abeceda), vyhledávání shovívavé k překlepům, notifikace s přehledem, karta médií, widgety, témata, pracovní profil a soukromý prostor a šifrovaná lokální záloha.

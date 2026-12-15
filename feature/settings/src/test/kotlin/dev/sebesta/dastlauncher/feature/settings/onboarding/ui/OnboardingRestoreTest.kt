@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
 import android.net.Uri
+import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.datastore.SettingsDefaultsReset
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
@@ -52,6 +53,7 @@ class OnboardingRestoreTest {
 
     private fun restore(): OnboardingRestore {
         backup = BackupViewModel(
+            context = ApplicationProvider.getApplicationContext(),
             exportRequests = FakeExportRequests(),
             importRequests = importRequests,
             applier = applier,

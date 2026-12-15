@@ -53,11 +53,6 @@ class BackupRoundTripTest {
     }
 
     @Test
-    fun suggestedFileNameUsesTheDate() {
-        assertEquals("DastLauncher backup 2026-12-12", BackupCodec.suggestedFileName(LocalDate.of(YEAR, MONTH, DAY)))
-    }
-
-    @Test
     fun installOriginDependsOnlyOnTheMarkerAndStoredData() {
         assertEquals(InstallOrigin.FRESH, BackupCodec.installOrigin(markerPresent = false, storedDataPresent = false))
         assertEquals(InstallOrigin.LOCAL, BackupCodec.installOrigin(markerPresent = true, storedDataPresent = false))

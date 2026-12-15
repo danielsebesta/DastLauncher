@@ -17,10 +17,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.bind.BackgroundActivityOptions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
@@ -28,11 +31,15 @@ import dev.sebesta.dastlauncher.feature.widgets.ui.ClockReplacementContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.FillScreenWidget
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineSlotActions
 import dev.sebesta.dastlauncher.feature.widgets.ui.HomeInlineWidgetsSlot
+import dev.sebesta.dastlauncher.feature.widgets.ui.PopupWidgetSlot
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetFillHost
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetPickerSheet
 import dev.sebesta.dastlauncher.feature.widgets.ui.hostedWidgetOptionActions
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 /**
  * What home needs from the widgets: a way to open the picker, the slot that draws the widget, and the place where
@@ -42,7 +49,15 @@ import kotlinx.coroutines.flow.StateFlow
 class HomeWidgets internal constructor(
     val openPicker: () -> Unit,
     val exitFillScreen: () -> Unit,
+    /** The picker filtered to one popup's providers (parity W7 and W8). */
+    val openPopupPicker: (PopupWidgetOwner) -> Unit,
+    /** The [WidgetPlacement.hostAppKey]s that currently hold a committed popup widget. */
+    val popupWidgetKeys: StateFlow<Set<String>>,
+    /** The [PopupWidgetOwner.key]s of apps that publish at least one widget. */
+    val widgetProviderOwners: StateFlow<Set<String>>,
     private val state: StateFlow<WidgetsUiState>,
+    private val session: WidgetHostSession,
+    private val onEvent: (WidgetsEvent) -> Unit,
     private val slotContent: @Composable (WidgetSlotState) -> Unit,
     private val clockContent: @Composable (WidgetSlotState, Modifier) -> Unit,
     private val messagesContent: @Composable (Modifier) -> Unit,
@@ -53,6 +68,22 @@ class HomeWidgets internal constructor(
     /** Draw it over home, at the bottom. */
     @Composable
     fun Messages(modifier: Modifier = Modifier) = messagesContent(modifier)
+
+    /**
+     * The widget [owner]'s popup holds, or nothing when it has none. Call it inside the popup's widget slot; the
+     * popup caps the height itself and this draws at most 30 % of the window (widgets spec rule 2.1).
+     */
+    @Composable
+    fun PopupWidget(owner: PopupWidgetOwner) {
+        val current by state.collectAsStateWithLifecycle()
+        val placement = current.popupWidgets.firstOrNull { it.hostAppKey == owner.key } ?: return
+        PopupWidgetSlot(
+            placement = placement,
+            session = session,
+            onEvent = onEvent,
+            windowHeightDp = current.windowHeightDp,
+        )
+    }
 
     /** The widget covering the screen, or null while every widget stays in its slot. */
     @Composable
@@ -115,17 +146,16 @@ fun rememberHomeWidgets(
 
     WidgetSheets(state, viewModel::onEvent, viewModel::preview)
     FillScreenOverlay(state, viewModel.session, viewModel::onEvent)
-    val snackbarHost = remember { SnackbarHostState() }
-    val notAdded = stringResource(R.string.widgets_not_added)
-    LaunchedEffect(state.message) {
-        if (state.message == WidgetsMessage.NotAdded) {
-            viewModel.onEvent(WidgetsEvent.MessageShown)
-            snackbarHost.showSnackbar(notAdded)
-        }
-    }
-    return remember(viewModel, snackbarHost) {
+    val snackbarHost = rememberWidgetMessages(state, viewModel)
+    val popupSignals = rememberPopupWidgetSignals(viewModel)
+    return remember(viewModel, snackbarHost, popupSignals) {
         HomeWidgets(
             openPicker = { viewModel.onEvent(WidgetsEvent.PickerOpened) },
+            openPopupPicker = { viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(it)) },
+            popupWidgetKeys = popupSignals.keys,
+            widgetProviderOwners = popupSignals.owners,
+            session = viewModel.session,
+            onEvent = viewModel::onEvent,
             exitFillScreen = {
                 val uuid = viewModel.uiState.value.homeWidgets.firstOrNull { it.fillsScreen }?.uuid
                 if (uuid != null) viewModel.onEvent(WidgetsEvent.WidgetFillsScreenRequested(uuid, false))
@@ -146,6 +176,44 @@ fun rememberHomeWidgets(
             messagesContent = { modifier -> SnackbarHost(snackbarHost, modifier) },
         )
     }
+}
+
+/** The snackbar host plus the one-shot "Widget wasn't added" message it shows. */
+@Composable
+private fun rememberWidgetMessages(
+    state: WidgetsUiState,
+    viewModel: WidgetsViewModel,
+): SnackbarHostState {
+    val snackbarHost = remember { SnackbarHostState() }
+    val notAdded = stringResource(R.string.widgets_not_added)
+    LaunchedEffect(state.message) {
+        if (state.message == WidgetsMessage.NotAdded) {
+            viewModel.onEvent(WidgetsEvent.MessageShown)
+            snackbarHost.showSnackbar(notAdded)
+        }
+    }
+    return snackbarHost
+}
+
+/** The owner keys the popups need: who holds a widget, and who could be offered one. */
+private class PopupWidgetSignals(
+    val keys: StateFlow<Set<String>>,
+    val owners: StateFlow<Set<String>>,
+)
+
+@Composable
+private fun rememberPopupWidgetSignals(viewModel: WidgetsViewModel): PopupWidgetSignals {
+    val keys = remember(viewModel) {
+        viewModel.uiState
+            .map { it.popupWidgets.mapNotNullTo(HashSet<String>()) { placement -> placement.hostAppKey } }
+            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
+    }
+    val owners = remember(viewModel) {
+        viewModel.uiState
+            .map { it.providerOwners }
+            .stateIn(viewModel.viewModelScope, SharingStarted.Eagerly, emptySet<String>())
+    }
+    return remember(keys, owners) { PopupWidgetSignals(keys, owners) }
 }
 
 private class HostHooks(

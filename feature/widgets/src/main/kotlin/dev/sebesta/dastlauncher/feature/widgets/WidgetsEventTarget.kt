@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetPlacementMode
 
@@ -11,7 +12,7 @@ internal interface WidgetsEventTarget {
 
     fun setListening(listening: Boolean)
     fun updateWindowSize(widthDp: Int, heightDp: Int, density: Float)
-    fun openPicker(mode: WidgetPlacementMode)
+    fun openPicker(mode: WidgetPlacementMode, owner: PopupWidgetOwner? = null)
     fun closePicker()
     fun updateQuery(query: String)
     fun togglePickerGroup(groupKey: String)
@@ -37,6 +38,7 @@ internal fun dispatchWidgetsEvent(
         WidgetsEvent.PickerOpened,
         WidgetsEvent.AddAnotherRequested,
         WidgetsEvent.ReplaceRequested,
+        is WidgetsEvent.PopupWidgetPickerOpened,
         is WidgetsEvent.ReplaceWidgetRequested,
         WidgetsEvent.PickerClosed,
         is WidgetsEvent.QueryChanged,
@@ -66,6 +68,9 @@ private fun dispatchPickerEvent(
             val mode = replaceId?.let(WidgetPlacementMode::Replace) ?: WidgetPlacementMode.Append
             target.openPicker(mode)
         }
+
+        is WidgetsEvent.PopupWidgetPickerOpened ->
+            target.openPicker(WidgetPlacementMode.ReplaceAll, event.owner)
 
         is WidgetsEvent.ReplaceWidgetRequested -> target.openPicker(WidgetPlacementMode.Replace(event.uuid))
 

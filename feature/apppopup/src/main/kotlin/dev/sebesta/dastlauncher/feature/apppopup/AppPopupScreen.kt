@@ -23,7 +23,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.sampleAppState
  * nothing, a letter stands in.
  * [state] is the subject: header, shortcuts, limits and which actions apply. The sheet does not read
  * installed apps, shortcuts or notifications. [widget] and [notifications] are drawn, in that order,
- * only when [state] says those blocks are visible.
+ * only when [state] says those blocks are visible. [folderWidget] is the folder sheet's own widget slot;
+ * [widget] stays the app sheet's, including a member app sheet opened on top of a folder.
  *
  * Rename, hide and the folder picker are navigation inside the sheet. [onEvent] is what the user
  * decided: launch, favourite, folder, rename, hide, app info, uninstall, create shortcut and close.
@@ -35,6 +36,7 @@ fun AppPopupScreen(
     modifier: Modifier = Modifier,
     appIcon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
+    folderWidget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
@@ -52,6 +54,7 @@ fun AppPopupScreen(
             onEvent = onEvent,
             appIcon = appIcon,
             widget = widget,
+            folderWidget = folderWidget,
             notifications = notifications,
             loadIconPackPreview = loadIconPackPreview,
         )
@@ -65,6 +68,7 @@ private fun SheetPage(
     onEvent: (AppPopupEvent) -> Unit,
     appIcon: (@Composable () -> Unit)?,
     widget: (@Composable () -> Unit)?,
+    folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
 ) {
@@ -92,6 +96,7 @@ private fun SheetPage(
             environment = environment,
             onEvent = onEvent,
             widget = widget,
+            folderWidget = folderWidget,
             notifications = notifications,
             loadIconPackPreview = loadIconPackPreview,
         )
@@ -104,6 +109,7 @@ private fun FolderStack(
     environment: SheetEnvironment,
     onEvent: (AppPopupEvent) -> Unit,
     widget: (@Composable () -> Unit)?,
+    folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
 ) {
@@ -113,6 +119,7 @@ private fun FolderStack(
         environment = environment.copy(notice = if (child == null) environment.notice else null),
         onDismiss = { onEvent(AppPopupEvent.Close) },
         onEvent = onEvent,
+        widget = folderWidget,
     )
     when (child) {
         is MemberSheet.App -> AppSheetHost(

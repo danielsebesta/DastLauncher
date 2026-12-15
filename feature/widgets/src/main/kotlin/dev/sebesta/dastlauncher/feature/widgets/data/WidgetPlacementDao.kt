@@ -9,13 +9,16 @@ import kotlinx.coroutines.flow.Flow
 @Suppress("TooManyFunctions")
 internal interface WidgetPlacementDao {
     @Query(
-        "SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 " +
-            "ORDER BY sortOrder ASC LIMIT 1",
+        "SELECT * FROM widget_placements WHERE surface = :surface AND hostAppKey IS :hostAppKey " +
+            "AND isPendingConfig = 0 ORDER BY sortOrder ASC LIMIT 1",
     )
-    fun observeCommitted(surface: String): Flow<WidgetPlacementEntity?>
+    fun observeCommitted(surface: String, hostAppKey: String?): Flow<WidgetPlacementEntity?>
 
-    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
-    fun observeCommittedList(surface: String): Flow<List<WidgetPlacementEntity>>
+    @Query(
+        "SELECT * FROM widget_placements WHERE surface = :surface AND hostAppKey IS :hostAppKey " +
+            "AND isPendingConfig = 0 ORDER BY sortOrder ASC",
+    )
+    fun observeCommittedList(surface: String, hostAppKey: String?): Flow<List<WidgetPlacementEntity>>
 
     @Query("SELECT * FROM widget_placements ORDER BY surface ASC, sortOrder ASC, uuid ASC")
     suspend fun list(): List<WidgetPlacementEntity>
@@ -23,14 +26,24 @@ internal interface WidgetPlacementDao {
     @Query("SELECT * FROM widget_placements WHERE uuid = :uuid")
     suspend fun get(uuid: String): WidgetPlacementEntity?
 
-    @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
-    suspend fun committed(surface: String): List<WidgetPlacementEntity>
+    @Query(
+        "SELECT * FROM widget_placements WHERE surface = :surface AND hostAppKey IS :hostAppKey " +
+            "AND isPendingConfig = 0 ORDER BY sortOrder ASC",
+    )
+    suspend fun committed(surface: String, hostAppKey: String?): List<WidgetPlacementEntity>
 
     @Query("SELECT * FROM widget_placements WHERE isPendingConfig = 0 ORDER BY sortOrder ASC, uuid ASC")
     fun observeCommittedAll(): Flow<List<WidgetPlacementEntity>>
 
     @Query("SELECT * FROM widget_placements WHERE isPendingConfig = 0 ORDER BY sortOrder ASC, uuid ASC")
     suspend fun committedAll(): List<WidgetPlacementEntity>
+
+    /** Every committed widget that lives inside a popup, keyed by its owner for the popup slots to pick from. */
+    @Query(
+        "SELECT * FROM widget_placements WHERE hostAppKey IS NOT NULL AND isPendingConfig = 0 " +
+            "ORDER BY hostAppKey ASC, sortOrder ASC",
+    )
+    fun observePopupWidgets(): Flow<List<WidgetPlacementEntity>>
 
     @Upsert
     suspend fun upsert(entity: WidgetPlacementEntity)

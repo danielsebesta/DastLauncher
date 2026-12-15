@@ -10,6 +10,7 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
@@ -36,9 +37,10 @@ internal class WidgetBindCoordinator @Inject constructor(
         selection: ProviderSelection,
         widthDp: Int,
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
+        owner: PopupWidgetOwner? = null,
     ): WidgetBindStep {
         val appWidgetId = host.allocateAppWidgetId()
-        val pending = pendingPlacement(appWidgetId, selection)
+        val pending = pendingPlacement(appWidgetId, selection, owner)
         store.save(pending)
         val provider = selection.info.provider
         val options = WidgetSizeReport.options(widthDp.toFloat(), selection.heightDp.toFloat())
@@ -124,15 +126,20 @@ internal class WidgetBindCoordinator @Inject constructor(
 
     private suspend fun pendingRow(uuid: String): WidgetPlacement? = store.get(uuid)?.takeIf { it.isPendingConfig }
 
-    private fun pendingPlacement(appWidgetId: Int, selection: ProviderSelection) = WidgetPlacement(
+    private fun pendingPlacement(
+        appWidgetId: Int,
+        selection: ProviderSelection,
+        owner: PopupWidgetOwner?,
+    ) = WidgetPlacement(
         uuid = UUID.randomUUID().toString(),
         appWidgetId = appWidgetId,
         provider = WidgetProviderIdentity(selection.info.provider.packageName, selection.info.provider.className),
         profileKind = profiles.kindOf(selection.profile),
         profileSerial = profiles.serialOf(selection.profile),
-        surface = WidgetSurface.HomeInline,
+        surface = if (owner == null) WidgetSurface.HomeInline else WidgetSurface.AppSheet,
         heightDp = selection.heightDp,
         savedLabel = selection.label,
         isPendingConfig = true,
+        hostAppKey = owner?.key,
     )
 }

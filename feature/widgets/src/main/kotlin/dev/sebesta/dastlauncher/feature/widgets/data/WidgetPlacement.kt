@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
@@ -28,4 +29,9 @@ data class WidgetPlacement(
     val stackId: String? = null,
     /** The page order inside [stackId]; meaningless when [stackId] is null. */
     val stackOrder: Int = 0,
+    /**
+     * The popup this widget sits inside ([PopupWidgetOwner.key]), or null for a home placement. At most one
+     * committed widget exists per owner; popup widgets never stack, fill the screen or replace the clock.
+     */
+    val hostAppKey: String? = null,
 )

@@ -15,10 +15,13 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
     private val stackDao get() = database.stacks()
 
     override fun observeHomeInline(): Flow<WidgetPlacement?> =
-        dao.observeCommitted(WidgetSurface.HomeInline.stored()).map { it?.toPlacement() }
+        dao.observeCommitted(WidgetSurface.HomeInline.stored(), null).map { it?.toPlacement() }
 
     override fun observeHomeInlineList(): Flow<List<WidgetPlacement>> =
-        dao.observeCommittedList(WidgetSurface.HomeInline.stored()).map { list -> list.map { it.toPlacement() } }
+        dao.observeCommittedList(WidgetSurface.HomeInline.stored(), null).map { list -> list.map { it.toPlacement() } }
+
+    override fun observePopupWidgets(): Flow<List<WidgetPlacement>> =
+        dao.observePopupWidgets().map { list -> list.map { it.toPlacement() } }
 
     override fun observeStacks(): Flow<List<WidgetStackRecord>> =
         combine(stackDao.observeAll(), dao.observeCommittedAll(), ::assembleStacks)
@@ -36,9 +39,9 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         if (pending == null) {
             null
         } else {
-            val replaced = dao.committed(pending.surface)
+            val replaced = dao.committed(pending.surface, pending.hostAppKey)
             replaced.forEach { dao.delete(it.uuid) }
-            stackDao.deleteSurface(pending.surface)
+            if (pending.hostAppKey == null) stackDao.deleteSurface(pending.surface)
             val committed = pending.copy(isPendingConfig = false, sortOrder = 0, stackId = null, stackOrder = 0)
             dao.upsert(committed)
             WidgetCommit(committed.toPlacement(), replaced.map { it.toPlacement() })
@@ -48,9 +51,13 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
     override suspend fun commitIncremental(uuid: String, replaceTargetUuid: String?): WidgetCommit? =
         database.withWriteTransaction {
             val pending = dao.get(uuid)?.takeIf { it.isPendingConfig } ?: return@withWriteTransaction null
-            val existing = dao.committed(pending.surface)
+            val existing = dao.committed(pending.surface, pending.hostAppKey)
             val target = replaceTargetUuid?.let { id -> existing.firstOrNull { it.uuid == id } }
-            val surfaceStacks = stackDao.list().filter { it.surface == pending.surface }
+            val surfaceStacks = if (pending.hostAppKey == null) {
+                stackDao.list().filter { it.surface == pending.surface }
+            } else {
+                emptyList()
+            }
             val fallbackOrder = existing.count { it.stackId == null } + surfaceStacks.size
             val committed = when {
                 target == null -> pending.copy(
@@ -77,26 +84,31 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                     stackOrder = 0,
                 )
             }
+            // A popup holds at most one widget per owner, whatever mode the bind asked for.
+            if (pending.hostAppKey != null) existing.forEach { dao.delete(it.uuid) }
             if (target != null) dao.delete(target.uuid)
             dao.upsert(committed)
-            normalizeSurface(pending.surface)
+            normalizeSurface(pending.surface, pending.hostAppKey)
             WidgetCommit(committed.toPlacement(), listOfNotNull(target?.toPlacement()))
         }
 
     override suspend fun addToStack(uuid: String): Boolean = database.withWriteTransaction {
         val placement = dao.get(uuid)?.takeIf { !it.isPendingConfig } ?: return@withWriteTransaction false
-        if (placement.stackId != null || placement.fillsScreen || placement.replacesClock) {
+        if (placement.hostAppKey != null || placement.stackId != null) {
+            return@withWriteTransaction false
+        }
+        if (placement.fillsScreen || placement.replacesClock) {
             return@withWriteTransaction false
         }
         val surface = placement.surface
-        val committed = dao.committed(surface)
+        val committed = dao.committed(surface, placement.hostAppKey)
         val stacks = stackDao.list().filter { it.surface == surface }
         val stackWithRoom = stacks.firstOrNull { stack ->
             committed.count { it.stackId == stack.stackId } < WidgetStackLimits.MAX_WIDGETS
         }
         if (stackWithRoom != null) {
             addToExistingStack(placement, stackWithRoom, committed)
-            normalizeSurface(surface)
+            normalizeSurface(surface, placement.hostAppKey)
             return@withWriteTransaction true
         }
 
@@ -108,7 +120,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                     .thenBy { it.uuid },
             ) ?: return@withWriteTransaction false
         createStack(placement, partner, surface)
-        normalizeSurface(surface)
+        normalizeSurface(surface, placement.hostAppKey)
         true
     }
 
@@ -170,7 +182,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
     override suspend fun selectStackPage(stackId: String, page: Int) {
         database.withWriteTransaction {
             val stack = stackDao.get(stackId) ?: return@withWriteTransaction
-            val size = dao.committed(stack.surface).count { it.stackId == stackId }
+            val size = dao.committed(stack.surface, null).count { it.stackId == stackId }
             if (size < MIN_STACK_SIZE) return@withWriteTransaction
             val clamped = page.coerceIn(0, size - 1)
             if (clamped != stack.selectedPage) stackDao.updateSelectedPage(stackId, clamped)
@@ -179,11 +191,17 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
 
     override suspend fun resize(uuid: String, heightDp: Int) = dao.updateHeight(uuid, heightDp)
 
-    override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) = dao.updateFullWidth(uuid, fullWidth)
+    override suspend fun setFullWidth(uuid: String, fullWidth: Boolean) {
+        database.withWriteTransaction {
+            val entity = dao.get(uuid) ?: return@withWriteTransaction
+            if (entity.hostAppKey == null) dao.updateFullWidth(uuid, fullWidth)
+        }
+    }
 
     override suspend fun setFillsScreen(uuid: String, fillsScreen: Boolean) {
         database.withWriteTransaction {
             val entity = dao.get(uuid) ?: return@withWriteTransaction
+            if (entity.hostAppKey != null) return@withWriteTransaction
             if (fillsScreen) entity.stackId?.let { detachFromStack(entity) }
             if (fillsScreen) {
                 dao.list().filter { it.uuid != uuid && it.fillsScreen }.forEach { other ->
@@ -197,6 +215,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
     override suspend fun setReplacesClock(uuid: String, replacesClock: Boolean) {
         database.withWriteTransaction {
             val entity = dao.get(uuid) ?: return@withWriteTransaction
+            if (entity.hostAppKey != null) return@withWriteTransaction
             if (replacesClock) entity.stackId?.let { detachFromStack(entity) }
             if (replacesClock) {
                 dao.list().filter { it.uuid != uuid && it.replacesClock }.forEach { other ->
@@ -211,7 +230,8 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         if (delta == 0) return
         database.withWriteTransaction {
             val target = dao.get(uuid)?.takeIf { !it.isPendingConfig } ?: return@withWriteTransaction
-            val items = outerItems(target.surface)
+            if (target.hostAppKey != null) return@withWriteTransaction
+            val items = outerItems(target.surface, target.hostAppKey)
             val index = items.indexOfFirst { item ->
                 item.placementUuid == uuid || uuid in item.memberUuids
             }
@@ -225,12 +245,12 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                 item.placementUuid?.let { dao.updateSortOrder(it, order) }
                 item.stackId?.let { stackId ->
                     stackDao.updateSortOrder(stackId, order)
-                    dao.committed(target.surface)
+                    dao.committed(target.surface, target.hostAppKey)
                         .filter { it.stackId == stackId }
                         .forEach { member -> dao.updateSortOrder(member.uuid, order) }
                 }
             }
-            normalizeSurface(target.surface)
+            normalizeSurface(target.surface, target.hostAppKey)
         }
     }
 
@@ -247,7 +267,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         val stackId = placement.stackId ?: return false
         val surface = placement.surface
         val stack = stackDao.get(stackId)
-        val members = dao.committed(surface)
+        val members = dao.committed(surface, placement.hostAppKey)
             .filter { it.stackId == stackId }
             .sortedBy { it.stackOrder }
         val removedIndex = members.indexOfFirst { it.uuid == placement.uuid }
@@ -265,7 +285,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             remaining.forEachIndexed { page, member ->
                 dao.upsert(member.copy(stackId = stackId, stackOrder = page, sortOrder = stackSortOrder))
             }
-            val endOrder = dao.committed(surface).size
+            val endOrder = dao.committed(surface, placement.hostAppKey).size
             dao.upsert(
                 placement.copy(stackId = null, stackOrder = 0, sortOrder = endOrder),
             )
@@ -277,13 +297,13 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             }.coerceIn(0, remaining.lastIndex)
             if (nextPage != selected) stackDao.updateSelectedPage(stackId, nextPage)
         }
-        normalizeSurface(surface)
+        normalizeSurface(surface, placement.hostAppKey)
         return true
     }
 
-    /** Compacts outer order: unstacked placements and stacks share one sequence per surface. */
-    private suspend fun normalizeSurface(surface: String) {
-        val placements = dao.committed(surface).toMutableList()
+    /** Compacts outer order: unstacked placements and stacks share one sequence per surface and host. */
+    private suspend fun normalizeSurface(surface: String, hostAppKey: String?) {
+        val placements = dao.committed(surface, hostAppKey).toMutableList()
         val validStacks = pruneInvalidStacks(surface, placements)
         val validStackIds = validStacks.mapTo(HashSet()) { it.stackId }
         placements.forEachIndexed { index, placement ->
@@ -291,7 +311,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                 placements[index] = placement.copy(stackId = null, stackOrder = 0)
             }
         }
-        writeOuterOrder(surface, placements, validStacks)
+        writeOuterOrder(surface, hostAppKey, placements, validStacks)
     }
 
     /** Drops stacks with fewer than [MIN_STACK_SIZE] members and clamps selectedPage on the rest. */
@@ -320,6 +340,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
 
     private suspend fun writeOuterOrder(
         surface: String,
+        hostAppKey: String?,
         placements: List<WidgetPlacementEntity>,
         validStacks: List<WidgetStackEntity>,
     ) {
@@ -345,7 +366,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         items.forEachIndexed { order, item ->
             val placementUuid = item.placementUuid
             if (placementUuid != null) {
-                dao.committed(surface).firstOrNull { it.uuid == placementUuid }?.let { current ->
+                dao.committed(surface, hostAppKey).firstOrNull { it.uuid == placementUuid }?.let { current ->
                     if (current.sortOrder != order || current.stackOrder != 0 || current.stackId != null) {
                         dao.upsert(current.copy(sortOrder = order, stackOrder = 0, stackId = null))
                     }
@@ -354,7 +375,7 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             val stackId = item.stackId
             if (stackId != null) {
                 stackDao.updateSortOrder(stackId, order)
-                dao.committed(surface)
+                dao.committed(surface, hostAppKey)
                     .filter { it.stackId == stackId }
                     .forEach { member ->
                         if (member.sortOrder != order) dao.upsert(member.copy(sortOrder = order))
@@ -363,8 +384,8 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         }
     }
 
-    private suspend fun outerItems(surface: String): List<OuterItem> {
-        val placements = dao.committed(surface)
+    private suspend fun outerItems(surface: String, hostAppKey: String?): List<OuterItem> {
+        val placements = dao.committed(surface, hostAppKey)
         val memberUuidsByStack = placements.filter { it.stackId != null }
             .groupBy({ it.stackId!! }, { it.uuid })
             .mapValues { (_, uuids) -> uuids.toSet() }

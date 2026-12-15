@@ -9,6 +9,7 @@ import android.os.Build
 import android.os.UserHandle
 import androidx.core.graphics.drawable.toBitmap
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetManagerGateway
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProfiles
@@ -59,6 +60,31 @@ internal class AndroidWidgetCatalog @Inject constructor(
             }
             .sortedBy { it.appLabel.lowercase() }
     }
+
+    override fun popupGroups(
+        owner: PopupWidgetOwner,
+        safeWindowHeightDp: Int,
+        query: String,
+    ): List<WidgetProviderGroup> {
+        val all = groups(safeWindowHeightDp, query)
+        return when (owner) {
+            is PopupWidgetOwner.Folder -> all
+
+            is PopupWidgetOwner.App -> all.filter { group ->
+                group.packageName == owner.packageName &&
+                    profiles.serialOf(group.profile) == owner.profileSerial
+            }
+        }
+    }
+
+    override fun publishingOwnerKeys(): Set<String> = profiles.hostable()
+        .flatMap { profile ->
+            manager.getInstalledProvidersForProfile(profile).map { it.provider.packageName to profile }
+        }
+        .mapNotNull { (packageName, profile) ->
+            profiles.serialOf(profile)?.let { PopupWidgetOwner.App(packageName, it).key }
+        }
+        .toSet()
 
     override fun preview(selection: ProviderSelection): WidgetPreview = previews.load(selection)
 

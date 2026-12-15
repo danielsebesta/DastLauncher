@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
@@ -44,6 +45,7 @@ fun HomeScreen(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
@@ -61,14 +63,19 @@ fun HomeScreen(
                 HomeContent(state, onEvent, header = header, widget = widget, setupCards = setupCards)
                 PopupFallbackTick(state.popupFallbacks)
                 CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
-                    state.rowPopup?.let { RowPopupHost(it, onEvent, loadShortcutIcon = loadShortcutIcon) }
-                    state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent) }
+                    state.rowPopup?.let {
+                        RowPopupHost(it, onEvent, popupWidgets = popupWidgets, loadShortcutIcon = loadShortcutIcon)
+                    }
+                    state.folderSheet?.let {
+                        HomeFolderSheet(it, state.preferences.thumbSide, onEvent, popupWidgets = popupWidgets)
+                    }
                     state.optionsFor?.let { options ->
                         HomeAppSheet(
                             options = options,
                             thumbSide = state.preferences.thumbSide,
                             notificationAccessGranted = state.notificationAccessGranted,
                             onEvent = onEvent,
+                            popupWidgets = popupWidgets,
                             loadIconPackPreview = loadIconPackPreview,
                             loadShortcutIcon = loadShortcutIcon,
                         )

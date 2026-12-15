@@ -40,6 +40,7 @@ internal fun placement(
     appWidgetId: Int? = 7,
     pending: Boolean = false,
     surface: WidgetSurface = WidgetSurface.HomeInline,
+    hostAppKey: String? = null,
 ) = WidgetPlacement(
     uuid = uuid,
     appWidgetId = appWidgetId,
@@ -50,6 +51,7 @@ internal fun placement(
     heightDp = 120,
     savedLabel = "Example",
     isPendingConfig = pending,
+    hostAppKey = hostAppKey,
 )
 
 internal fun inMemoryDatabase(): WidgetDatabase = Room.inMemoryDatabaseBuilder<WidgetDatabase>(

@@ -25,6 +25,7 @@ internal data class WidgetPlacementEntity(
     @ColumnInfo(defaultValue = "0") val replacesClock: Boolean = false,
     val stackId: String? = null,
     @ColumnInfo(defaultValue = "0") val stackOrder: Int = 0,
+    val hostAppKey: String? = null,
 )
 
 internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
@@ -43,6 +44,7 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     replacesClock = replacesClock,
     stackId = stackId,
     stackOrder = stackOrder,
+    hostAppKey = hostAppKey,
 )
 
 /** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
@@ -65,6 +67,7 @@ internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
         replacesClock = replacesClock,
         stackId = stackId,
         stackOrder = stackOrder,
+        hostAppKey = hostAppKey,
     )
 }
 

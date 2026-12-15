@@ -117,7 +117,7 @@ private fun SegmentedCardGroupScope.layoutAndSettingsRows(
             onClick = { onEvent(WidgetsEvent.SettingsRequested) },
         )
     }
-    toggleRows(state = state, onEvent = onEvent)
+    if (!state.popup) toggleRows(state = state, onEvent = onEvent)
     if (state.canMove) {
         item {
             MoveWidgetRow(
@@ -197,11 +197,13 @@ private fun SegmentedCardGroupScope.placementRows(
             onClick = { onEvent(WidgetsEvent.RemoveFromStackRequested) },
         )
     }
-    actionRow(
-        titleRes = R.string.widgets_action_add_another,
-        icon = Icons.Outlined.Add,
-        onClick = { onEvent(WidgetsEvent.AddAnotherRequested) },
-    )
+    if (!state.popup) {
+        actionRow(
+            titleRes = R.string.widgets_action_add_another,
+            icon = Icons.Outlined.Add,
+            onClick = { onEvent(WidgetsEvent.AddAnotherRequested) },
+        )
+    }
     actionRow(
         titleRes = R.string.widgets_action_replace,
         icon = Icons.Outlined.SwapHoriz,

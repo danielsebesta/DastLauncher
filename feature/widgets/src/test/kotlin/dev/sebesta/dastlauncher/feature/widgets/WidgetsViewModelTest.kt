@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.widgets
 import android.app.Activity
 import android.content.ComponentName
 import androidx.lifecycle.SavedStateHandle
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
@@ -63,15 +64,26 @@ class WidgetsViewModelTest {
 
     private val store get() = RoomWidgetPlacementStore(database)
 
-    private fun viewModel(saved: SavedStateHandle = SavedStateHandle()) = WidgetsViewModel(
-        store = store,
-        coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
-        actions = PlacedWidgetActions(manager, store),
-        catalog = object : WidgetCatalog {
+    private fun viewModel(
+        saved: SavedStateHandle = SavedStateHandle(),
+        catalog: WidgetCatalog = object : WidgetCatalog {
             override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> = emptyList()
+
+            override fun popupGroups(
+                owner: PopupWidgetOwner,
+                safeWindowHeightDp: Int,
+                query: String,
+            ): List<WidgetProviderGroup> = emptyList()
+
+            override fun publishingOwnerKeys(): Set<String> = emptySet()
 
             override fun preview(selection: ProviderSelection): WidgetPreview = WidgetPreview.None
         },
+    ) = WidgetsViewModel(
+        store = store,
+        coordinator = WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()),
+        actions = PlacedWidgetActions(manager, store),
+        catalog = catalog,
         session = WidgetHostSession(host, manager, WidgetHostLifecycle(host), WidgetOrphanSweeper(host)),
         results = results,
         dispatcher = dispatcher,
@@ -488,5 +500,102 @@ class WidgetsViewModelTest {
             },
         )
         assertTrue(signals.any { it is WidgetHostSignal.Remove && it.uuid == secondUuid })
+    }
+
+    @Test
+    fun `the popup picker asks the catalog for the owner's providers and the widget lands under it`() =
+        runTest(dispatcher) {
+            val asked = mutableListOf<PopupWidgetOwner?>()
+            val catalog = object : WidgetCatalog {
+                override fun groups(safeWindowHeightDp: Int, query: String) = emptyList<WidgetProviderGroup>()
+
+                override fun popupGroups(
+                    owner: PopupWidgetOwner,
+                    safeWindowHeightDp: Int,
+                    query: String,
+                ): List<WidgetProviderGroup> {
+                    asked += owner
+                    return emptyList()
+                }
+
+                override fun publishingOwnerKeys() = emptySet<String>()
+                override fun preview(selection: ProviderSelection) = WidgetPreview.None
+            }
+            val owner = PopupWidgetOwner.App("dev.example", 0L)
+            val viewModel = viewModel(catalog = catalog)
+            advanceUntilIdle()
+            manager.offer(providerInfo())
+
+            viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(owner))
+            advanceUntilIdle()
+            assertTrue(viewModel.uiState.value.picker != null)
+            assertEquals(listOf(owner), asked)
+
+            viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(providerInfo())))
+            advanceUntilIdle()
+
+            val popup = viewModel.uiState.value.popupWidgets.single()
+            assertEquals(owner.key, popup.hostAppKey)
+            assertTrue(viewModel.uiState.value.homeWidgets.isEmpty())
+            assertEquals(owner.key, store.get(popup.uuid)?.hostAppKey)
+        }
+
+    @Test
+    fun `replacing a popup widget keeps the picker scoped to its owner`() = runTest(dispatcher) {
+        val asked = mutableListOf<PopupWidgetOwner?>()
+        val catalog = object : WidgetCatalog {
+            override fun groups(safeWindowHeightDp: Int, query: String) = emptyList<WidgetProviderGroup>()
+
+            override fun popupGroups(
+                owner: PopupWidgetOwner,
+                safeWindowHeightDp: Int,
+                query: String,
+            ): List<WidgetProviderGroup> {
+                asked += owner
+                return emptyList()
+            }
+
+            override fun publishingOwnerKeys() = emptySet<String>()
+            override fun preview(selection: ProviderSelection) = WidgetPreview.None
+        }
+        val owner = PopupWidgetOwner.Folder(3L)
+        val viewModel = viewModel(catalog = catalog)
+        advanceUntilIdle()
+        manager.offer(providerInfo())
+        viewModel.onEvent(WidgetsEvent.PopupWidgetPickerOpened(owner))
+        viewModel.onEvent(WidgetsEvent.ProviderSelected(selection(providerInfo())))
+        advanceUntilIdle()
+        val uuid = viewModel.uiState.value.popupWidgets.single().uuid
+
+        viewModel.onEvent(WidgetsEvent.WidgetOptionsOpened(uuid))
+        viewModel.onEvent(WidgetsEvent.ReplaceRequested)
+        advanceUntilIdle()
+
+        assertEquals(owner, asked.last())
+        assertTrue(viewModel.uiState.value.picker != null)
+    }
+
+    @Test
+    fun `starting home refreshes the owners that publish widgets`() = runTest(dispatcher) {
+        val owners = setOf("app:dev.example:0")
+        val catalog = object : WidgetCatalog {
+            override fun groups(safeWindowHeightDp: Int, query: String) = emptyList<WidgetProviderGroup>()
+
+            override fun popupGroups(
+                owner: PopupWidgetOwner,
+                safeWindowHeightDp: Int,
+                query: String,
+            ) = emptyList<WidgetProviderGroup>()
+
+            override fun publishingOwnerKeys() = owners
+            override fun preview(selection: ProviderSelection) = WidgetPreview.None
+        }
+        val viewModel = viewModel(catalog = catalog)
+        advanceUntilIdle()
+
+        viewModel.onEvent(WidgetsEvent.Started)
+        advanceUntilIdle()
+
+        assertEquals(owners, viewModel.uiState.value.providerOwners)
     }
 }

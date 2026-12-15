@@ -8,9 +8,10 @@ internal fun shortcutActions(): List<SheetAction> = listOf(
     SheetAction.RemoveFromFavourites,
 )
 
-/** The actions a folder row in the sheet offers. */
-internal fun folderActions(): List<SheetAction> = listOf(
-    SheetAction.Rename,
-    SheetAction.EditMembers,
-    SheetAction.DeleteFolder,
-)
+/** The actions a folder row in the sheet offers. [canAddWidget] adds the "Add widget" row (parity W8). */
+internal fun folderActions(canAddWidget: Boolean = false): List<SheetAction> = buildList {
+    add(SheetAction.Rename)
+    add(SheetAction.EditMembers)
+    if (canAddWidget) add(SheetAction.AddWidget)
+    add(SheetAction.DeleteFolder)
+}

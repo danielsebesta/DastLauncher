@@ -13,6 +13,9 @@ interface WidgetPlacementStore {
     /** All committed home inline widgets in display order. Pending placements are never emitted. */
     fun observeHomeInlineList(): Flow<List<WidgetPlacement>> = observeHomeInline().map { listOfNotNull(it) }
 
+    /** Every committed widget placed inside a popup (parity W7 and W8); pending placements are never emitted. */
+    fun observePopupWidgets(): Flow<List<WidgetPlacement>> = flowOf(emptyList())
+
     suspend fun list(): List<WidgetPlacement>
 
     suspend fun get(uuid: String): WidgetPlacement?

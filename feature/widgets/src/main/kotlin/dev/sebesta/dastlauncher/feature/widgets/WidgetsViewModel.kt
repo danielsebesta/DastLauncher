@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.CancelReason
 import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
@@ -62,6 +63,7 @@ class WidgetsViewModel @Inject internal constructor(
     private var windowHeightDp = DEFAULT_HEIGHT_DP
     private var windowDensity = DEFAULT_DENSITY
     private var pickerMode: WidgetPlacementMode = WidgetPlacementMode.Append
+    private var pickerOwner: PopupWidgetOwner? = null
 
     @Suppress("TooManyFunctions")
     private val placementTarget = object : WidgetsPlacementTarget {
@@ -155,7 +157,12 @@ class WidgetsViewModel @Inject internal constructor(
         override val placement: WidgetsPlacementTarget = placementTarget
 
         override fun setListening(listening: Boolean) {
-            if (listening) session.onStart() else session.onStop()
+            if (listening) {
+                session.onStart()
+                refreshProviderOwners()
+            } else {
+                session.onStop()
+            }
         }
 
         override fun updateWindowSize(widthDp: Int, heightDp: Int, density: Float) {
@@ -167,15 +174,19 @@ class WidgetsViewModel @Inject internal constructor(
             if (activeUuid != null) applyCapabilities(activeUuid, enterResize = state.value.resizing)
         }
 
-        override fun openPicker(mode: WidgetPlacementMode) {
+        override fun openPicker(mode: WidgetPlacementMode, owner: PopupWidgetOwner?) {
             pickerMode = mode
+            pickerOwner = owner ?: ownerOf(mode)
             state.update {
                 it.copy(picker = WidgetPickerState(), options = null, resizingUuid = null, resizeBounds = null)
             }
             refreshPicker("")
         }
 
-        override fun closePicker() = state.update { it.copy(picker = null) }
+        override fun closePicker() {
+            pickerOwner = null
+            state.update { it.copy(picker = null) }
+        }
 
         override fun updateQuery(query: String) = refreshPicker(query)
 
@@ -203,6 +214,11 @@ class WidgetsViewModel @Inject internal constructor(
         viewModelScope.launch {
             store.observeStacks().collect { stacks ->
                 state.update { it.copy(homeStacks = stacks) }
+            }
+        }
+        viewModelScope.launch {
+            store.observePopupWidgets().collect { widgets ->
+                state.update { it.copy(popupWidgets = widgets) }
             }
         }
         viewModelScope.launch {
@@ -244,10 +260,12 @@ class WidgetsViewModel @Inject internal constructor(
     }
 
     private fun applyCapabilities(uuid: String, enterResize: Boolean) {
-        val widgets = state.value.homeWidgets
+        val widgets = state.value.homeWidgets + state.value.popupWidgets
         val placement = widgets.firstOrNull { it.uuid == uuid } ?: return
+        val popup = placement.hostAppKey != null
         val info = session.infoFor(placement)
         val bounds = info?.takeIf(WidgetResizePolicy::isVerticallyResizable)
+            ?.takeUnless { popup }
             ?.let { WidgetResizePolicy.bounds(it, windowHeightDp, windowDensity) }
         state.update { current ->
             if (enterResize) {
@@ -257,8 +275,11 @@ class WidgetsViewModel @Inject internal constructor(
                     resizeBounds = bounds,
                 )
             } else {
+                // Options compare against their own scope only: home widgets reorder among themselves, a popup
+                // widget never moves.
+                val scope = if (popup) listOf(placement) else widgets.filter { it.hostAppKey == null }
                 current.copy(
-                    options = WidgetOptionsState.from(placement, widgets, info),
+                    options = WidgetOptionsState.from(placement, scope, info),
                     resizeBounds = bounds,
                 )
             }
@@ -267,20 +288,44 @@ class WidgetsViewModel @Inject internal constructor(
 
     private fun add(selection: ProviderSelection) {
         val mode = pickerMode
+        val owner = pickerOwner
         pendingState.saveMode(mode)
+        pickerOwner = null
         state.update { it.copy(picker = null) }
         val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
-        viewModelScope.launch { handle(coordinator.begin(selection, widthDp, mode)) }
+        viewModelScope.launch { handle(coordinator.begin(selection, widthDp, mode, owner)) }
+    }
+
+    /** The popup a replace targets, so its picker stays filtered to that popup's providers. */
+    private fun ownerOf(mode: WidgetPlacementMode): PopupWidgetOwner? {
+        val target = (mode as? WidgetPlacementMode.Replace)?.targetUuid ?: return null
+        val placement = (state.value.homeWidgets + state.value.popupWidgets)
+            .firstOrNull { it.uuid == target }
+        return placement?.hostAppKey?.let(PopupWidgetOwner::fromKey)
     }
 
     private fun refreshPicker(query: String) {
         state.update { current -> current.picker?.let { current.copy(picker = it.copy(query = query)) } ?: current }
         viewModelScope.launch {
-            val groups = withContext(dispatcher) { catalog.groups(windowHeightDp, query) }
+            val owner = pickerOwner
+            val groups = withContext(dispatcher) {
+                if (owner == null) {
+                    catalog.groups(windowHeightDp, query)
+                } else {
+                    catalog.popupGroups(owner, windowHeightDp, query)
+                }
+            }
             state.update { current ->
                 current.picker?.takeIf { it.query == query }?.let { current.copy(picker = it.copy(groups = groups)) }
                     ?: current
             }
+        }
+    }
+
+    private fun refreshProviderOwners() {
+        viewModelScope.launch {
+            val owners = withContext(dispatcher) { catalog.publishingOwnerKeys() }
+            state.update { it.copy(providerOwners = owners) }
         }
     }
 

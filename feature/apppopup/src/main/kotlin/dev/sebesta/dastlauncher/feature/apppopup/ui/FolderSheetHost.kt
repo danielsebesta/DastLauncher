@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
@@ -29,6 +30,7 @@ internal fun FolderSheetHost(
     environment: SheetEnvironment,
     onDismiss: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
+    widget: (@Composable () -> Unit)? = null,
 ) {
     var editing by remember(content.folderId) { mutableStateOf(false) }
     var renaming by remember(content.folderId) { mutableStateOf(false) }
@@ -39,6 +41,7 @@ internal fun FolderSheetHost(
         FolderPage(
             content = content,
             editing = editing,
+            widget = widget,
             controls = FolderControls(
                 onDismiss = onDismiss,
                 onEvent = onEvent,
@@ -86,6 +89,7 @@ internal fun FolderSheetHost(
 private fun FolderPage(
     content: FolderSheetContent,
     editing: Boolean,
+    widget: (@Composable () -> Unit)?,
     controls: FolderControls,
 ) {
     val count = visibleMembers(content.members).size
@@ -94,6 +98,17 @@ private fun FolderPage(
             header = HeaderModel(title = content.name, subtitle = memberCountText(count)),
             onClose = controls.onDismiss,
         )
+        // The folder's one widget sits under the header, capped so the members and actions stay reachable
+        // (parity W8; the same 30 % rule the row popup's widget follows).
+        if (content.child == null && content.hasWidget && widget != null) {
+            Column(
+                Modifier.fillMaxWidth().heightIn(
+                    max = windowSize().height * PopupMetrics.ROW_POPUP_WIDGET_FRACTION,
+                ),
+            ) {
+                widget()
+            }
+        }
         FolderMemberBlock(
             members = content.members,
             editing = editing,
@@ -103,7 +118,10 @@ private fun FolderPage(
         )
         if (!editing) {
             BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
-            ActionBlock(items = folderActionItems(), onAction = { onFolderAction(it, controls) })
+            ActionBlock(
+                items = folderActionItems(canAddWidget = content.canAddWidget),
+                onAction = { onFolderAction(it, controls) },
+            )
         }
     }
 }
@@ -116,13 +134,14 @@ private fun onFolderAction(action: SheetAction, controls: FolderControls) {
 
         SheetAction.DeleteFolder -> controls.onDelete()
 
+        SheetAction.AddWidget -> controls.onEvent(AppPopupEvent.AddWidget)
+
         SheetAction.Favourite,
         SheetAction.RemoveFavourite,
         SheetAction.Folder,
         SheetAction.Edit,
         SheetAction.ChangeIcon,
         SheetAction.Hide,
-        SheetAction.AddWidget,
         SheetAction.ScreenTime,
         SheetAction.AppInfo,
         SheetAction.Uninstall,

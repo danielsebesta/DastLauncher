@@ -73,6 +73,7 @@ class WidgetDatabaseMigrationTest {
                 WidgetDatabase.MIGRATION_2_3,
                 WidgetDatabase.MIGRATION_3_4,
                 WidgetDatabase.MIGRATION_4_5,
+                WidgetDatabase.MIGRATION_5_6,
             )
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
@@ -136,7 +137,12 @@ class WidgetDatabaseMigrationTest {
             sqlite.version = 2
         }
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
-            .addMigrations(WidgetDatabase.MIGRATION_2_3, WidgetDatabase.MIGRATION_3_4, WidgetDatabase.MIGRATION_4_5)
+            .addMigrations(
+                WidgetDatabase.MIGRATION_2_3,
+                WidgetDatabase.MIGRATION_3_4,
+                WidgetDatabase.MIGRATION_4_5,
+                WidgetDatabase.MIGRATION_5_6,
+            )
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
@@ -184,7 +190,7 @@ class WidgetDatabaseMigrationTest {
             sqlite.version = 4
         }
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
-            .addMigrations(WidgetDatabase.MIGRATION_4_5)
+            .addMigrations(WidgetDatabase.MIGRATION_4_5, WidgetDatabase.MIGRATION_5_6)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
@@ -198,6 +204,62 @@ class WidgetDatabaseMigrationTest {
             val stack = store.stacks().single()
             assertEquals(2, stack.size)
             assertEquals(setOf("a", "b"), stack.memberUuids.toSet())
+        } finally {
+            migrated.close()
+            context.deleteDatabase(name)
+        }
+    }
+
+    @Test
+    fun `migrates v5 to v6 with host app key empty`() = runTest {
+        val name = "w-mig-5.db"
+        val dbFile = context.getDatabasePath(name)
+        dbFile.parentFile?.mkdirs()
+        SQLiteDatabase.openOrCreateDatabase(dbFile, null).use { sqlite ->
+            sqlite.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `widget_placements` (
+                    `uuid` TEXT NOT NULL, `appWidgetId` INTEGER, `providerPackage` TEXT NOT NULL,
+                    `providerClass` TEXT NOT NULL, `profileKind` TEXT NOT NULL, `profileSerial` INTEGER,
+                    `surface` TEXT NOT NULL, `heightDp` INTEGER NOT NULL, `savedLabel` TEXT NOT NULL,
+                    `isPendingConfig` INTEGER NOT NULL, `fullWidth` INTEGER NOT NULL DEFAULT 0,
+                    `sortOrder` INTEGER NOT NULL DEFAULT 0, `fillsScreen` INTEGER NOT NULL DEFAULT 0,
+                    `replacesClock` INTEGER NOT NULL DEFAULT 0, `stackId` TEXT,
+                    `stackOrder` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`uuid`)
+                )
+                """.trimIndent(),
+            )
+            sqlite.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `widget_stacks` (
+                    `stackId` TEXT NOT NULL, `surface` TEXT NOT NULL,
+                    `sortOrder` INTEGER NOT NULL DEFAULT 0, `selectedPage` INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY(`stackId`)
+                )
+                """.trimIndent(),
+            )
+            sqlite.execSQL(
+                """
+                INSERT INTO widget_placements (
+                    uuid, appWidgetId, providerPackage, providerClass, profileKind,
+                    profileSerial, surface, heightDp, savedLabel, isPendingConfig,
+                    fullWidth, sortOrder, fillsScreen, replacesClock, stackId, stackOrder
+                ) VALUES (
+                    'home', 7, 'dev.example', 'dev.example.Widget', 'personal',
+                    0, 'home_inline', 120, 'Home', 0, 0, 0, 0, 0, NULL, 0
+                )
+                """.trimIndent(),
+            )
+            sqlite.version = 5
+        }
+        val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
+            .addMigrations(WidgetDatabase.MIGRATION_5_6)
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        try {
+            val loaded = checkNotNull(RoomWidgetPlacementStore(migrated).get("home"))
+            assertNull(loaded.hostAppKey)
+            assertTrue(RoomWidgetPlacementStore(migrated).observePopupWidgets().first().isEmpty())
         } finally {
             migrated.close()
             context.deleteDatabase(name)

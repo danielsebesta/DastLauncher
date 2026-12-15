@@ -296,4 +296,83 @@ class RoomWidgetPlacementStoreTest {
         assertNull(store.get("b")?.stackId)
         database.close()
     }
+
+    @Test
+    fun `popup widgets are kept per owner and never join the home list`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        val appA = "app:dev.example.a:0"
+        val appB = "app:dev.example.b:0"
+        store.save(placement(uuid = "home", appWidgetId = 1))
+        store.save(
+            placement(uuid = "pa", appWidgetId = 2, surface = WidgetSurface.AppSheet, hostAppKey = appA),
+        )
+        store.save(
+            placement(uuid = "pb", appWidgetId = 3, surface = WidgetSurface.AppSheet, hostAppKey = appB),
+        )
+
+        assertEquals(listOf("home"), store.observeHomeInlineList().first().map { it.uuid })
+        assertEquals(
+            setOf("pa", "pb"),
+            store.observePopupWidgets().first().map { it.uuid }.toSet(),
+        )
+        database.close()
+    }
+
+    @Test
+    fun `committing a popup widget replaces only its own owner's widget`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        val appA = "app:dev.example.a:0"
+        val appB = "app:dev.example.b:0"
+        store.save(
+            placement(uuid = "old-a", appWidgetId = 1, surface = WidgetSurface.AppSheet, hostAppKey = appA),
+        )
+        store.save(
+            placement(uuid = "b", appWidgetId = 2, surface = WidgetSurface.AppSheet, hostAppKey = appB),
+        )
+        store.save(
+            placement(
+                uuid = "new-a",
+                appWidgetId = 3,
+                pending = true,
+                surface = WidgetSurface.AppSheet,
+                hostAppKey = appA,
+            ),
+        )
+
+        val commit = checkNotNull(store.commit("new-a"))
+
+        assertEquals(listOf("old-a"), commit.replaced.map { it.uuid })
+        assertEquals(
+            setOf("new-a", "b"),
+            store.observePopupWidgets().first().map { it.uuid }.toSet(),
+        )
+        database.close()
+    }
+
+    @Test
+    fun `popup widgets ignore the home-only flags`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "home", appWidgetId = 1))
+        store.save(
+            placement(
+                uuid = "pop",
+                appWidgetId = 2,
+                surface = WidgetSurface.AppSheet,
+                hostAppKey = "folder:7",
+            ),
+        )
+
+        store.setFillsScreen("pop", true)
+        store.setReplacesClock("pop", true)
+        store.moveOrder("pop", -1)
+
+        val popup = checkNotNull(store.get("pop"))
+        assertEquals(false, popup.fillsScreen)
+        assertEquals(false, popup.replacesClock)
+        assertEquals(false, store.get("home")?.fillsScreen)
+        database.close()
+    }
 }

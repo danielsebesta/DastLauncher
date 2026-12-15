@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.data.icons.AppIcon
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupUiState
@@ -32,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.AppOptions
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.OptionsNotice
+import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.toHomeEvent
@@ -46,19 +48,27 @@ internal fun HomeAppSheet(
     thumbSide: ThumbSide,
     onEvent: (HomeEvent) -> Unit,
     notificationAccessGranted: Boolean = true,
+    popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val app = options.app
+    // The popup's widget belongs to the app, not the activity: two entries of one package share it (W7).
+    val widgetOwner = remember(app.id) {
+        PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
+    }
+    val hasPopupWidget = popupWidgets?.hasWidget(widgetOwner) == true
+    val offersPopupWidget = popupWidgets?.offersWidgets(widgetOwner) == true
     val shortcutIcons = rememberShortcutIcons(app, loadShortcutIcon)
     var explanationShown by rememberSaveable(app.id) { mutableStateOf(false) }
     var cardDismissed by rememberSaveable(app.id) { mutableStateOf(false) }
-    val context = LocalContext.current
     val notice = options.notice?.toPopupNotice()
     // The compact access prompt lives inside the sheet content now; home only tracks the explanation step and the
     // dismissal, so the prompt never reappears on Home by itself (notifications spec rule 2).
     val content = options.content.copy(
         notificationAccessOff = !notificationAccessGranted && !cardDismissed && !explanationShown,
+        hasWidget = hasPopupWidget,
+        publishesWidgets = offersPopupWidget,
     )
     val state = remember(content, thumbSide, notice) {
         AppPopupUiState(PopupPage.App(content), thumbSide, notice = notice)
@@ -69,26 +79,20 @@ internal fun HomeAppSheet(
             when (event) {
                 AppPopupEvent.AllowNotificationAccess -> explanationShown = true
                 AppPopupEvent.DismissNotificationAccess -> cardDismissed = true
+                AppPopupEvent.AddWidget -> popupWidgets?.openPicker(widgetOwner)
                 else -> event.toHomeEvent(app)?.let(onEvent)
             }
         },
+        widget = popupWidgets?.let { widgets -> { widgets.slot(widgetOwner) } },
         loadIconPackPreview = loadIconPackPreview,
         loadShortcutIcon = shortcutIcons,
-        notifications = if (explanationShown) {
-            {
-                NotificationAccessExplanation(
-                    onContinue = { context.openNotificationAccessSettings() },
-                    onOpenAccess = { context.openNotificationAccessSettings() },
-                    onOpenAppInfo = { context.openAppInfoSettings() },
-                    onNotNow = {
-                        explanationShown = false
-                        cardDismissed = true
-                    },
-                )
-            }
-        } else {
-            null
-        },
+        notifications = notificationAccessContent(
+            shown = explanationShown,
+            onNotNow = {
+                explanationShown = false
+                cardDismissed = true
+            },
+        ),
         appIcon = {
             AppIcon(
                 id = app.id,
@@ -108,6 +112,24 @@ internal fun HomeAppSheet(
             )
         },
     )
+}
+
+/** The notification-access explanation the sheet shows while [shown] holds, or null. */
+@Composable
+private fun notificationAccessContent(
+    shown: Boolean,
+    onNotNow: () -> Unit,
+): (@Composable () -> Unit)? {
+    if (!shown) return null
+    val context = LocalContext.current
+    return {
+        NotificationAccessExplanation(
+            onContinue = { context.openNotificationAccessSettings() },
+            onOpenAccess = { context.openNotificationAccessSettings() },
+            onOpenAppInfo = { context.openAppInfoSettings() },
+            onNotNow = onNotNow,
+        )
+    }
 }
 
 @Composable

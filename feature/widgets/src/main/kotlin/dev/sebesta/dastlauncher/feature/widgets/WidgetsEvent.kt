@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 
 internal sealed interface WidgetsEvent {
@@ -14,6 +15,9 @@ internal sealed interface WidgetsEvent {
     data object AddAnotherRequested : WidgetsEvent
 
     data object ReplaceRequested : WidgetsEvent
+
+    /** The app sheet's or folder sheet's "Add widget": the picker opens filtered to [owner]'s providers. */
+    data class PopupWidgetPickerOpened(val owner: PopupWidgetOwner) : WidgetsEvent
 
     data class ReplaceWidgetRequested(val uuid: String) : WidgetsEvent
 

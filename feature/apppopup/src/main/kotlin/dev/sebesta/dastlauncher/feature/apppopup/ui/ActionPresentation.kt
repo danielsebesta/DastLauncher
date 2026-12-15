@@ -32,7 +32,8 @@ internal fun appActionItems(content: AppSheetContent, ownPackageName: String): L
 internal fun shortcutActionItems(appName: String): List<ActionItem> = actionItems(shortcutActions(), appName)
 
 @Composable
-internal fun folderActionItems(): List<ActionItem> = actionItems(folderActions())
+internal fun folderActionItems(canAddWidget: Boolean): List<ActionItem> =
+    actionItems(folderActions(canAddWidget))
 
 @Composable
 private fun actionItems(actions: List<SheetAction>, appName: String = ""): List<ActionItem> {

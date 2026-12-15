@@ -39,6 +39,8 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
  * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
  * @param setupCards the dismissible setup cards in the leading slot, after the recently installed card; the host
  *   supplies them (they live in `:feature:settings`) and null leaves the slot to the cards home owns.
+ * @param popupWidgets the widgets that live inside the app sheet, the row popup and the folder sheet (W7 and W8);
+ *   null leaves every popup without a widget.
  */
 @Composable
 fun HomeRoute(
@@ -51,6 +53,7 @@ fun HomeRoute(
     onAddWidget: (() -> Unit)? = null,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    popupWidgets: PopupWidgets? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
@@ -109,6 +112,7 @@ fun HomeRoute(
         header = header,
         widget = widget,
         setupCards = setupCards,
+        popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
     )

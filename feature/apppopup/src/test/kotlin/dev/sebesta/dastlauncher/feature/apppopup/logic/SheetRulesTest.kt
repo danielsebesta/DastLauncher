@@ -106,6 +106,23 @@ class SheetRulesTest {
     }
 
     @Test
+    fun `folder actions offer add widget only when the host has providers`() {
+        assertEquals(
+            listOf(SheetAction.Rename, SheetAction.EditMembers, SheetAction.DeleteFolder),
+            folderActions(canAddWidget = false),
+        )
+        assertEquals(
+            listOf(
+                SheetAction.Rename,
+                SheetAction.EditMembers,
+                SheetAction.AddWidget,
+                SheetAction.DeleteFolder,
+            ),
+            folderActions(canAddWidget = true),
+        )
+    }
+
+    @Test
     fun favouriteLabelFollowsMembershipAndOrderIsFixed() {
         assertEquals(SheetAction.Favourite, app(favourite = false).actions(OWN_PACKAGE).first())
         assertEquals(

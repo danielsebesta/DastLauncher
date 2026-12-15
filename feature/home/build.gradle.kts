@@ -31,6 +31,7 @@ dependencies {
     implementation(project(":data:usagebreaker"))
     implementation(project(":feature:usagebreaker"))
     implementation(project(":data:shortcuts"))
+    implementation(project(":data:widgets"))
     implementation(project(":feature:apppopup"))
     implementation(project(":feature:glance"))
     implementation(project(":data:settings"))

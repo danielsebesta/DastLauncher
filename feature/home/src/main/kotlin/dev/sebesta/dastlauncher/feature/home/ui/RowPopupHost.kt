@@ -6,10 +6,12 @@ import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.icons.AppIcon
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopup
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
+import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 
 /** The Row popup over home, with the row's own icon in its header and its choices turned into home events. */
 @Composable
@@ -17,16 +19,30 @@ internal fun RowPopupHost(
     popup: HomeRowPopup,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
+    popupWidgets: PopupWidgets? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val app = popup.app
+    // The popup's widget belongs to the app, not the activity: two rows of one package share it (W7).
+    val widgetOwner = PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
+    val state = if (popupWidgets != null) {
+        popup.ui.copy(
+            content = popup.ui.content.copy(
+                hasWidget = popupWidgets.hasWidget(widgetOwner),
+                publishesWidgets = popupWidgets.offersWidgets(widgetOwner),
+            ),
+        )
+    } else {
+        popup.ui
+    }
     RowPopup(
-        state = popup.ui,
+        state = state,
         onEvent = { event -> event.toHomeEvent(popup)?.let(onEvent) },
         modifier = modifier,
         icon = {
             AppIcon(id = app.id, label = app.label, size = Sizes.AppIcon)
         },
+        widget = popupWidgets?.let { widgets -> { widgets.slot(widgetOwner) } },
         loadShortcutIcon = rememberShortcutIcons(app, loadShortcutIcon),
     )
 }

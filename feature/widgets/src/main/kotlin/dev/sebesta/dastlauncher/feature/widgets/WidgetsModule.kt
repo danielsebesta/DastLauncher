@@ -51,6 +51,7 @@ internal interface WidgetsModule {
                     WidgetDatabase.MIGRATION_2_3,
                     WidgetDatabase.MIGRATION_3_4,
                     WidgetDatabase.MIGRATION_4_5,
+                    WidgetDatabase.MIGRATION_5_6,
                 )
                 .build()
 

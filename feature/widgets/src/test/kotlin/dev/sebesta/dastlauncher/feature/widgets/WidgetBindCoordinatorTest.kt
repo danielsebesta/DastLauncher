@@ -4,6 +4,8 @@ import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
+import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.bind.CancelReason
 import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindCoordinator
@@ -11,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetBindStep
 import dev.sebesta.dastlauncher.feature.widgets.data.RoomWidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetDatabase
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -217,6 +220,33 @@ class WidgetBindCoordinatorTest {
 
         assertEquals(setOf(first.appWidgetId), host.getAppWidgetIds())
         assertEquals(first, store.list().single())
+    }
+
+    @Test
+    fun `a popup add lands on the app sheet surface under its owner`() = runTest {
+        val owner = PopupWidgetOwner.App("dev.example", 0L)
+
+        val step = coordinator.begin(selection(), widthDp = 360, owner = owner)
+
+        val placed = (step as WidgetBindStep.Placed).commit.placed
+        assertEquals(WidgetSurface.AppSheet, placed.surface)
+        assertEquals(owner.key, placed.hostAppKey)
+        assertTrue(store.observePopupWidgets().first().any { it.uuid == placed.uuid })
+        assertTrue(store.observeHomeInlineList().first().isEmpty())
+    }
+
+    @Test
+    fun `a second popup widget for the same owner replaces the first`() = runTest {
+        val owner = PopupWidgetOwner.Folder(7L)
+        coordinator.begin(selection(), widthDp = 360, owner = owner) as WidgetBindStep.Placed
+        val secondInfo = providerInfo(ComponentName("dev.example", "dev.example.Other"))
+        manager.offer(secondInfo)
+
+        val second = (coordinator.begin(selection(secondInfo), widthDp = 360, owner = owner) as WidgetBindStep.Placed)
+            .commit.placed
+
+        assertEquals(listOf(second.uuid), store.observePopupWidgets().first().map { it.uuid })
+        assertEquals(setOf(second.appWidgetId), host.getAppWidgetIds())
     }
 
     @Test

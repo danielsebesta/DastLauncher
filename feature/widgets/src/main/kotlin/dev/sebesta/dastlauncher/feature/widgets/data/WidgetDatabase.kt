@@ -9,7 +9,7 @@ import androidx.sqlite.execSQL
 /** Widget placements. Widget content, previews and notification text are not stored. */
 @Database(
     entities = [WidgetPlacementEntity::class, WidgetStackEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = true,
 )
 internal abstract class WidgetDatabase : RoomDatabase() {
@@ -64,6 +64,12 @@ internal abstract class WidgetDatabase : RoomDatabase() {
                     )
                     """.trimIndent(),
                 )
+            }
+        }
+
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL("ALTER TABLE widget_placements ADD COLUMN hostAppKey TEXT")
             }
         }
     }

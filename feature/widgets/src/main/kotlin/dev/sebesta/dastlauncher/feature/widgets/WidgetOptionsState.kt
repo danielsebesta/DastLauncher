@@ -30,6 +30,8 @@ internal data class WidgetOptionsState(
     val inStack: Boolean = false,
     val canAddToStack: Boolean = false,
     val canRemoveFromStack: Boolean = false,
+    /** The widget lives inside a popup: no clock, fill, width, move, stack or add-another rows apply. */
+    val popup: Boolean = false,
 ) {
     val canMove: Boolean get() = canMoveUp || canMoveDown
 
@@ -42,6 +44,29 @@ internal data class WidgetOptionsState(
             val index = allWidgets.indexOfFirst { it.uuid == placement.uuid }
             val hasMultiple = allWidgets.size > 1 && index >= 0
             val inStack = placement.stackId != null
+            val popup = placement.hostAppKey != null
+            val canAddToStack = !popup && !inStack && canJoinStack(placement, allWidgets)
+            return WidgetOptionsState(
+                uuid = placement.uuid,
+                label = placement.savedLabel,
+                // A popup widget is capped by its popup and never resizes, moves, stacks or fills (W7 and W8).
+                canResize = !popup && WidgetResizePolicy.isVerticallyResizable(info),
+                canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
+                canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
+                fullWidth = !popup && placement.fullWidth,
+                fillsScreen = !popup && placement.fillsScreen,
+                replacesClock = !popup && placement.replacesClock,
+                canMoveUp = !popup && hasMultiple && index > 0,
+                canMoveDown = !popup && hasMultiple && index < allWidgets.lastIndex,
+                inStack = inStack,
+                canAddToStack = canAddToStack,
+                canRemoveFromStack = inStack,
+                popup = popup,
+            )
+        }
+
+        private fun canJoinStack(placement: WidgetPlacement, allWidgets: List<WidgetPlacement>): Boolean {
+            if (placement.fillsScreen || placement.replacesClock) return false
             val stackHasRoom = allWidgets
                 .filter { it.stackId != null }
                 .groupBy { it.stackId }
@@ -50,23 +75,7 @@ internal data class WidgetOptionsState(
             val hasStackPartner = allWidgets.any {
                 it.uuid != placement.uuid && it.stackId == null && !it.fillsScreen && !it.replacesClock
             }
-            val canAddToStack = !inStack && !placement.fillsScreen && !placement.replacesClock &&
-                (stackHasRoom || hasStackPartner)
-            return WidgetOptionsState(
-                uuid = placement.uuid,
-                label = placement.savedLabel,
-                canResize = WidgetResizePolicy.isVerticallyResizable(info),
-                canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
-                canOpenSettings = WidgetSettingsPolicy.hasSettings(info),
-                fullWidth = placement.fullWidth,
-                fillsScreen = placement.fillsScreen,
-                replacesClock = placement.replacesClock,
-                canMoveUp = hasMultiple && index > 0,
-                canMoveDown = hasMultiple && index < allWidgets.lastIndex,
-                inStack = inStack,
-                canAddToStack = canAddToStack,
-                canRemoveFromStack = inStack,
-            )
+            return stackHasRoom || hasStackPartner
         }
     }
 }

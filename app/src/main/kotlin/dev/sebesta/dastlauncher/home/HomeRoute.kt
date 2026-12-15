@@ -6,12 +6,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import dev.sebesta.dastlauncher.SettingsActivity
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
+import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
 import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
@@ -33,6 +35,15 @@ fun HomeRoute(modifier: Modifier = Modifier) {
             onAddAnother = {},
             onRemove = {},
         )
+        // The widgets inside the app sheet, the row popup and the folder sheet (parity W7 and W8).
+        val popupWidgets = remember(widgets) {
+            PopupWidgets(
+                placements = widgets.popupWidgetKeys,
+                providerOwners = widgets.widgetProviderOwners,
+                openPicker = widgets.openPopupPicker,
+                slot = { owner -> widgets.PopupWidget(owner) },
+            )
+        }
         val fillingWidget = widgets.fillingWidget()
         // A Home press while a widget covers the screen leaves it, like it closes search (gestures rule 13).
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
@@ -56,6 +67,7 @@ fun HomeRoute(modifier: Modifier = Modifier) {
                         },
                         onAddWidget = widgets.openPicker,
                         widget = { slot -> widgets.Slot(slot) },
+                        popupWidgets = popupWidgets,
                         setupCards = {
                             SetupCardsRoute(onOpenSettings = { _ -> context.startActivity(settingsIntent(context)) })
                         },

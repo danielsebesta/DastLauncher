@@ -20,6 +20,12 @@ internal class PlatformNextCalendarSource @Inject constructor(
         if (context.checkSelfPermission(CalendarAccess.PERMISSION) != PackageManager.PERMISSION_GRANTED) {
             return emptyList()
         }
+        // The permission check above is a snapshot: revoking it, a provider that refuses the query or a provider that
+        // dropped a column all throw here, and the header reads this on every tick, so nothing may escape.
+        return runCatching { read(fromMillis, untilMillis) }.getOrDefault(emptyList())
+    }
+
+    private fun read(fromMillis: Long, untilMillis: Long): List<CalendarEventSnapshot> {
         val visibleCalendars = visibleCalendarIds()
         val events = ArrayList<CalendarEventSnapshot>()
         val resolver = context.contentResolver

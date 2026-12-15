@@ -24,17 +24,48 @@ fun rememberWallpaperHint(): WallpaperHint {
     val context = LocalContext.current
     val wallpaperManager = remember(context) { WallpaperManager.getInstance(context) }
     var hint by remember(wallpaperManager) {
-        mutableStateOf(wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM).toHint())
+        mutableStateOf(wallpaperHintOrNone { wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM) })
     }
     DisposableEffect(wallpaperManager) {
         val listener = WallpaperManager.OnColorsChangedListener { colors, which ->
             if (which and WallpaperManager.FLAG_SYSTEM != 0) hint = colors.toHint()
         }
-        wallpaperManager.addOnColorsChangedListener(listener, Handler(Looper.getMainLooper()))
-        onDispose { wallpaperManager.removeOnColorsChangedListener(listener) }
+        // A wallpaper service that is dead or refuses the caller throws here too, and nothing below the theme catches
+        // it: a failed registration only means the colours stay as they were read.
+        val registered = try {
+            wallpaperManager.addOnColorsChangedListener(listener, Handler(Looper.getMainLooper()))
+            true
+        } catch (_: Exception) {
+            false
+        }
+        onDispose {
+            if (registered) {
+                try {
+                    wallpaperManager.removeOnColorsChangedListener(listener)
+                } catch (_: Exception) {
+                    // The service is going away; there is nothing left to unregister from.
+                }
+            }
+        }
     }
     return hint
 }
+
+/**
+ * The system's colours for the home-screen wallpaper, or [WallpaperHint.NoColors] when it fails to answer.
+ *
+ * `getWallpaperColors` throws `SecurityException` on OEM builds that guard the wallpaper service and fails on a
+ * wallpaper service that has died; the theme reads this on every screen, so a failure must not crash it.
+ */
+internal fun wallpaperHintOrNone(read: () -> WallpaperColors?): WallpaperHint =
+    runCatching(read).getOrNull().toHint()
+
+/**
+ * Whether dark text is estimated to read well on a wallpaper reporting [colors], below API 31 where the system's own
+ * hint is not public. A wallpaper that reports no colours gets the light text, as [WallpaperHint.NoColors] does.
+ */
+internal fun estimatesDarkText(colors: List<Color>): Boolean =
+    (colors.firstOrNull()?.luminance() ?: 0f) > DARK_TEXT_LUMINANCE_THRESHOLD
 
 private fun WallpaperColors?.toHint(): WallpaperHint {
     if (this == null) return WallpaperHint.NoColors
@@ -42,7 +73,7 @@ private fun WallpaperColors?.toHint(): WallpaperHint {
     val supportsDarkText = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         colorHints and WallpaperColors.HINT_SUPPORTS_DARK_TEXT != 0
     } else {
-        colors.first().luminance() > DARK_TEXT_LUMINANCE_THRESHOLD
+        estimatesDarkText(colors)
     }
     return WallpaperHint(colors = colors, supportsDarkText = supportsDarkText)
 }

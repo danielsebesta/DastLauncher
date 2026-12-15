@@ -52,7 +52,12 @@ internal interface SearchModule {
     @Multibinds
     fun providers(): Set<SearchProvider>
 
+    /**
+     * One instance for the whole graph: the search screen's contacts banner and [ContactsProvider] both watch this,
+     * so a grant read by one has to be seen by the other (rule 68).
+     */
     @Binds
+    @Singleton
     fun contactsPermission(permission: AndroidContactsPermission): ContactsPermission
 
     @Binds

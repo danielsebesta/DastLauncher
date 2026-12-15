@@ -38,6 +38,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import androidx.core.content.ContextCompat
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.data.notifications.inbox.IncomingNotification
 import dev.sebesta.dastlauncher.data.notifications.inbox.InterruptionFilter
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
@@ -139,7 +140,7 @@ class DastNotificationListenerService : NotificationListenerService() {
         val filter = runCatching { currentInterruptionFilter }.getOrNull()?.let(::interruptionFilterOf)
             ?: InterruptionFilter.ALL
         val scratch = Ranking()
-        val records = active.map { posted ->
+        val records = active.asList().mapActiveOrSkippingFailures { posted ->
             val ranked = ranking != null && ranking.getRanking(posted.key, scratch)
             mapper.map(
                 notification = posted,
@@ -150,3 +151,12 @@ class DastNotificationListenerService : NotificationListenerService() {
         notifications.replaceAll(records, filter)
     }
 }
+
+/**
+ * Maps every notification the system reported, dropping the ones whose content cannot be read: a `Parcelable` extra of
+ * a class this build cannot load, or a profile the system refuses to describe, throws while it is read. The rebuild
+ * runs on a worker with no handler, so one such notification would take the process down with every other row.
+ */
+internal fun List<StatusBarNotification>.mapActiveOrSkippingFailures(
+    map: (StatusBarNotification) -> IncomingNotification,
+): List<IncomingNotification> = mapNotNull { posted -> runCatching { map(posted) }.getOrNull() }

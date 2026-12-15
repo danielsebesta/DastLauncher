@@ -82,6 +82,7 @@
   <string name="apppopup_music_app_summary">Suggest it when headphones connect</string>
   <string name="apppopup_pause_before_opening">Pause before opening</string>
   <string name="apppopup_pause_before_opening_summary">Show a short pause before this app opens</string>
+  <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
   <string name="apppopup_popup_content">Popup content</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">The widget added for this app</string>

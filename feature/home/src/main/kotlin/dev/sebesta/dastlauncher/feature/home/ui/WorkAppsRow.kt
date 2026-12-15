@@ -21,7 +21,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
@@ -67,17 +66,18 @@ internal fun WorkAppsRow(
 private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
     val textAlign = TextAlign.Start
     val wallpaperColors = DastTheme.onWallpaperColors
-    Column(modifier.onWallpaperScrim(), horizontalAlignment = Alignment.Start) {
+    Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(
             text = stringResource(R.string.home_work_apps_title),
-            style = MaterialTheme.typography.titleLarge,
+            // Bare on the wallpaper like every other home row: the shadow carries it, not a card.
+            style = wallpaperColors.shadowed(MaterialTheme.typography.titleLarge),
             color = wallpaperColors.onWallpaper,
             textAlign = textAlign,
         )
         if (!canPause) {
             Text(
                 text = stringResource(R.string.home_work_apps_needs_home_app),
-                style = MaterialTheme.typography.bodyMedium,
+                style = wallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),
                 color = wallpaperColors.onWallpaperVariant,
                 textAlign = textAlign,
             )

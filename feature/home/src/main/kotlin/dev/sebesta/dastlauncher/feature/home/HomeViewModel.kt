@@ -830,19 +830,14 @@ class HomeViewModel @Inject internal constructor(
         val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val recentApps = recentApps(index, favourites, local)
+        val suggestions = suggestionsOf(index, favouriteItems, local, preferences)
         return HomeUiState.Ready(
             favouriteItems = favouriteItems,
             sections = index.homeSections(
                 sortByUsage = preferences.sortWithinSectionByUsage,
                 scores = launchScores(local.launchHistory),
             ),
-            suggestedApps = suggestedApps(
-                entries = index.entries,
-                history = local.launchHistory,
-                favouriteItems = favouriteItems,
-                dismissedKeys = local.dismissedSuggestions,
-                enabled = preferences.showSuggestions,
-            ),
+            suggestedApps = suggestions,
             workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
             privateSpace = index.privateSpace?.takeUnless { space ->
                 space.isLocked && space.hiddenWhenLocked(preferences.privateSpaceHideWhenLocked)
@@ -854,7 +849,15 @@ class HomeViewModel @Inject internal constructor(
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
             recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
             dastLauncherSection = dastLauncherSection(recentApps),
-            optionsFor = openOptions(index, favourites, isHomeApp, local, rows, notice),
+            optionsFor = openOptions(
+                index = index,
+                favourites = favourites,
+                isHomeApp = isHomeApp,
+                local = local,
+                rows = rows,
+                notice = notice,
+                suggestedIds = suggestions.mapTo(mutableSetOf()) { it.id },
+            ),
             homeMenuOpen = local.homeMenuOpen,
             cornerActionsOpen = local.cornerActionsOpen,
             dastButton = dastButtonOf(index.entries, preferences, local),
@@ -880,6 +883,23 @@ class HomeViewModel @Inject internal constructor(
         )
     }
 
+    /**
+     * Read once: the suggested rows themselves and the App sheet's "Don't suggest this app" row must agree on what
+     * is a suggestion right now (parity H5).
+     */
+    private fun suggestionsOf(
+        index: AppIndex,
+        favouriteItems: List<HomeFavourite>,
+        local: LocalState,
+        preferences: HomePreferences,
+    ) = suggestedApps(
+        entries = index.entries,
+        history = local.launchHistory,
+        favouriteItems = favouriteItems,
+        dismissedKeys = local.dismissedSuggestions,
+        enabled = preferences.showSuggestions,
+    )
+
     private fun openOptions(
         index: AppIndex,
         favourites: List<AppEntry>,
@@ -887,9 +907,14 @@ class HomeViewModel @Inject internal constructor(
         local: LocalState,
         rows: ContentRows,
         notice: NoticeState,
+        suggestedIds: Set<AppEntryId>,
     ): AppOptions? = local.sheet.entry?.let { id ->
         index.entryOf(id)?.let { entry ->
-            AppOptions(entry, entry.toOpenSheet(favourites, isHomeApp, local, rows, notice), local.sheet.notice)
+            AppOptions(
+                entry,
+                entry.toOpenSheet(favourites, isHomeApp, local, rows, notice, suggestedIds),
+                local.sheet.notice,
+            )
         }
     }
 
@@ -974,6 +999,7 @@ class HomeViewModel @Inject internal constructor(
         local: LocalState,
         rows: ContentRows,
         notice: NoticeState,
+        suggestedIds: Set<AppEntryId>,
     ) = toSheetContent(
         isFavourite = favourites.any { it.id == id },
         isHomeApp = isHomeApp,
@@ -991,6 +1017,7 @@ class HomeViewModel @Inject internal constructor(
         isMusicApp = id.packageName in rows.switches.musicPackages,
         pauseBeforeOpening = id in rows.switches.flagged,
         popupContent = rows.switches.popupContent.choiceFor(this),
+        isSuggestion = id in suggestedIds,
     ).copy(activeNotifications = notice.sheetNotifications)
 
     private fun changeIcon(event: HomeEvent.ChangeAppIcon) {

@@ -1,24 +1,32 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -137,7 +145,37 @@ class AppRowTest {
             .fetchSemanticsNode()
             .boundsInRoot
             .left
-        // Start inset 40 + icon 24 + gap 12 + scrim column inset 4 = 80 dp = 160 px at xhdpi.
+        // Start inset 40 + icon 24 + gap 12 + label column inset 4 = 80 dp = 160 px at xhdpi.
         assertEquals(160f, left, 2f)
+    }
+
+    @Test
+    fun theOnWallpaperContainerIsAbsentAtRestAndUpWhileTheRowIsPressed() {
+        composeRule.setContent {
+            DastLauncherTheme {
+                Box(Modifier.fillMaxSize().background(WALLPAPER)) {
+                    AppRow(label = "Phone", onClick = {}, icon = { Box(Modifier.size(Sizes.RowIcon)) })
+                }
+            }
+        }
+        val row = composeRule.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
+        // Near the row's end, where nothing but the container is ever drawn.
+        val x = (row.right - 8f).toInt()
+        val y = row.center.y.toInt()
+
+        val atRest = composeRule.onRoot().captureToImage().toPixelMap()[x, y]
+        assertEquals(WALLPAPER, atRest)
+
+        composeRule.onNodeWithText("Phone").performTouchInput { down(center) }
+        composeRule.waitForIdle()
+        val pressed = composeRule.onRoot().captureToImage().toPixelMap()[x, y]
+        composeRule.onNodeWithText("Phone").performTouchInput { up() }
+
+        assertNotEquals(atRest, pressed)
+    }
+
+    private companion object {
+        /** A wallpaper flat enough that any plate over it is unmistakable. */
+        val WALLPAPER = Color(0xFF3FA34D)
     }
 }

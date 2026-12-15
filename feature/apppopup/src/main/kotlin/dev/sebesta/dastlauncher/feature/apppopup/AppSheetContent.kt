@@ -58,6 +58,8 @@ data class AppSheetContent(
     val isMusicApp: Boolean = false,
     /** The "Pause before opening" switch state: launches of this entry show the usage-breaker pause (parity T5). */
     val pauseBeforeOpening: Boolean = false,
+    /** True while this entry is one of Home's suggested rows, so the sheet offers "Don't suggest this app" (H5). */
+    val isSuggestion: Boolean = false,
     /** Which blocks this entry's Row popup shows; the App sheet itself is unaffected (parity P9). */
     val popupContent: PopupContentChoice = PopupContentChoice(),
 ) {

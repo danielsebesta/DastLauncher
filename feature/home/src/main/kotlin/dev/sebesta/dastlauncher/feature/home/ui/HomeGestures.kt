@@ -59,6 +59,9 @@ internal class HomeGestures(
     var reducedMotion = false
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
+
+    /** The suggested rows by row key: a sideways swipe on one dismisses the suggestion (parity H5). */
+    var suggestionsByKey: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
     var swipeUpAction: GestureAction = GestureAction.OpenSearch
     var rowSwipeTowardThumbAction: GestureAction = GestureAction.OpenAppSheet
@@ -148,6 +151,7 @@ internal class HomeGestures(
             inWidget = inWidget,
             touchedRow = touchedRow,
             topLine = topLine,
+            suggestions = suggestionsByKey.keys,
         )
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
@@ -226,6 +230,12 @@ internal class HomeGestures(
 
             is ArbiterEffect.SwipeCommitted -> {
                 swipe.release(animated = !reducedMotion, spec = spatialSpec)
+                // A suggested row's swipe dismisses it, whichever edge it was pulled toward.
+                val suggestion = suggestionsByKey[effect.key]
+                if (suggestion != null) {
+                    onEvent(HomeEvent.SuggestionDismissed(suggestion))
+                    return
+                }
                 val action = if (effect.towardThumb) rowSwipeTowardThumbAction else rowSwipeTowardOtherAction
                 runRowSwipe(effect.key, action)
             }
@@ -388,6 +398,7 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
+    gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
     gestures.favouriteKeys = state.favouriteItems.map(::favouriteRowKey)
     gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
@@ -439,6 +450,7 @@ private fun touchTargetAt(
     inWidget: Boolean,
     touchedRow: RowRef?,
     topLine: Float,
+    suggestions: Set<String>,
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
 
@@ -452,7 +464,11 @@ private fun touchTargetAt(
     inWidget -> TouchTarget.Widget
 
     else -> touchedRow?.let { row ->
-        TouchTarget.Row(row.id, favourite = row.layer == RowLayer.Favourites)
+        TouchTarget.Row(
+            row.id,
+            favourite = row.layer == RowLayer.Favourites,
+            suggestion = row.id in suggestions,
+        )
     } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 }
 

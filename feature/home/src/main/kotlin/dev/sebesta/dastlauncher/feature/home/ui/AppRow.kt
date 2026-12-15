@@ -98,11 +98,9 @@ internal fun AppRow(
         icon = { RowIcon(app, states) },
         modifier = modifier.rowChrome(environment, layer, id, alpha, openRowPopup),
         preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
-        trailing = if (isSuggestion) {
-            { SuggestionDismissButton(app, environment, dismissSuggestionLabel) }
-        } else {
-            null
-        },
+        // A suggestion carries no visible dismiss button: the row's own swipe and the App sheet's
+        // "Don't suggest this app" row do that, and TalkBack gets the custom action below (maintainer, 2026-12-15).
+        trailing = null,
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,

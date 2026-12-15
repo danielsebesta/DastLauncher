@@ -279,6 +279,22 @@ class AppSheetPageTest {
         }
     }
 
+    @Test
+    fun theDontSuggestRowIsOfferedForASuggestedAppAndDismissesIt() {
+        show(app().copy(isSuggestion = true))
+
+        compose.onNodeWithText(context.getString(R.string.apppopup_dont_suggest)).performClick()
+
+        assertEquals(listOf<AppPopupEvent>(AppPopupEvent.DismissSuggestion), events)
+    }
+
+    @Test
+    fun anAppThatIsNoSuggestionHasNoDontSuggestRow() {
+        show(app())
+
+        absent(R.string.apppopup_dont_suggest)
+    }
+
     private fun top(text: String) = compose.onNodeWithText(text).fetchSemanticsNode().positionInRoot.y
 
     private fun topDescription(text: String) =

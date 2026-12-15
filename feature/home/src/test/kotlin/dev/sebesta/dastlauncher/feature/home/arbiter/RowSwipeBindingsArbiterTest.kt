@@ -24,12 +24,17 @@ class RowSwipeBindingsArbiterTest {
         )
 
     /** Swipes the row [distance] pixels toward the thumb edge, or toward the other edge, and lifts. */
-    private fun swipe(config: ArbiterConfig, towardThumb: Boolean, distance: Float = 120f): List<ArbiterEffect> {
+    private fun swipe(
+        config: ArbiterConfig,
+        towardThumb: Boolean,
+        distance: Float = 120f,
+        target: TouchTarget = row,
+    ): List<ArbiterEffect> {
         val sign = if (towardThumb) config.thumbSide.edgeSign else -config.thumbSide.edgeSign
         var state: ArbiterState = ArbiterState.Idle
         val effects = mutableListOf<ArbiterEffect>()
         listOf(
-            ArbiterInput.Down(1, 500f, 500f, row),
+            ArbiterInput.Down(1, 500f, 500f, target),
             ArbiterInput.Move(1, 500f + sign * 30f, 500f),
             ArbiterInput.Move(1, 500f + sign * distance, 500f),
             ArbiterInput.Up(1),
@@ -69,6 +74,22 @@ class RowSwipeBindingsArbiterTest {
 
                 assertEquals(ArbiterEffect.SwipeCancelled("row"), effects.last())
                 assertTrue(effects.none { it is ArbiterEffect.SwipeArmed || it is ArbiterEffect.SwipeCommitted })
+            }
+        }
+    }
+
+    @Test
+    fun aSuggestedRowClaimsBothDirectionsEvenWhenTheBindingsThereAreNothing() {
+        val suggestion = TouchTarget.Row("row", suggestion = true)
+        for (thumbSide in ThumbSide.entries) {
+            for (towardThumb in listOf(true, false)) {
+                val effects = swipe(
+                    config(thumbSide, towardThumb = false, towardOther = false),
+                    towardThumb,
+                    target = suggestion,
+                )
+
+                assertEquals(ArbiterEffect.SwipeCommitted("row", towardThumb), effects.last())
             }
         }
     }

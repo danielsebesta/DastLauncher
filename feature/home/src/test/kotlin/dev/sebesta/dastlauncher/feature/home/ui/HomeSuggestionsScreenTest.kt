@@ -5,14 +5,12 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithContentDescription
-import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -21,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -82,18 +81,16 @@ class HomeSuggestionsScreenTest {
     }
 
     @Test
-    fun tappingTheSuggestionsCloseButtonDismissesItWithoutLaunching() {
+    fun swipingASuggestionRowEitherWayDismissesItWithoutLaunching() {
+        val spotify = PreviewData.suggestedApps.first()
         show(withSuggestions())
 
-        val close = compose.onAllNodesWithContentDescription(
-            string(R.string.home_suggestion_dismiss),
-            useUnmergedTree = true,
-        ).onFirst()
-        val center = close.fetchSemanticsNode().boundsInRoot.center
-        compose.onRoot().performTouchInput { click(center) }
+        compose.onNodeWithText("Spotify").performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+        compose.onNodeWithText("Spotify").performTouchInput { swipeRight() }
         compose.waitForIdle()
 
-        assertTrue(events.any { it is HomeEvent.SuggestionDismissed })
+        assertEquals(2, events.count { it is HomeEvent.SuggestionDismissed && it.app == spotify })
         assertTrue(events.none { it is HomeEvent.AppLaunchRequested })
     }
 
@@ -101,7 +98,7 @@ class HomeSuggestionsScreenTest {
     fun noSuggestionRowIsShownWithoutSuggestions() {
         show(ready())
 
-        compose.onAllNodesWithContentDescription(string(R.string.home_suggestion_dismiss))
-            .assertCountEquals(0)
+        compose.onAllNodesWithText(string(R.string.home_suggestions_heading)).assertCountEquals(0)
+        compose.onAllNodesWithText(PreviewData.suggestedApps.first().label).assertCountEquals(0)
     }
 }

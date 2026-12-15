@@ -39,6 +39,7 @@ internal fun AppEntry.toSheetContent(
     isMusicApp: Boolean = false,
     pauseBeforeOpening: Boolean = false,
     popupContent: PopupContentChoice = PopupContentChoice(),
+    isSuggestion: Boolean = false,
 ) = AppSheetContent(
     entryId = "${id.profileSerial}/${id.packageName}/${id.activityName}",
     shownName = label,
@@ -61,6 +62,7 @@ internal fun AppEntry.toSheetContent(
     sendingReplyKeys = sendingReplyKeys,
     isMusicApp = isMusicApp,
     pauseBeforeOpening = pauseBeforeOpening,
+    isSuggestion = isSuggestion,
     popupContent = popupContent,
     capabilities = SheetCapabilities(
         folders = profileKind != ProfileKind.Private,
@@ -121,6 +123,8 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
     AppPopupEvent.SetAsHome -> HomeEvent.SetAsHomeRequested
 
     AppPopupEvent.TurnOnWork -> HomeEvent.WorkAppsPausedChanged(paused = false)
+
+    AppPopupEvent.DismissSuggestion -> HomeEvent.SuggestionDismissed(app)
 
     AppPopupEvent.Undo -> HomeEvent.OptionsUndone
 

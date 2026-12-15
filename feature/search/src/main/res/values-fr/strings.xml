@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Rechercher</string>
+  <string name="search_action_close">Fermer la recherche</string>
+  <string name="search_action_clear">Effacer le texte</string>
+  <string name="search_best_match">Meilleur résultat. Appuyez sur Entrée pour l\'ouvrir.</string>
+  <string name="search_hint_empty">Saisissez pour trouver une appli, calculer ou convertir des unités.</string>
+  <string name="search_suggestions_heading">Applications suggérées</string>
+  <string name="search_loading_apps">Chargement des applis</string>
+  <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
+  <string name="search_no_results_hint">Appuyez sur Entrée pour rechercher sur le Web. Votre navigateur envoie le texte au moteur de recherche, pas DastLauncher.</string>
+  <string name="search_store_row">Rechercher «\u00A0%1$s\u00A0» dans %2$s</string>
+  <string name="search_store_generic">une boutique d\'applis</string>
+  <string name="search_show_all">Tout afficher (%1$d)</string>
+
+  <string name="search_source_commands">Commandes</string>
+  <string name="search_source_apps">Applis</string>
+  <string name="search_source_tools">Calculatrice, unités et heure</string>
+  <string name="search_source_shortcuts">Raccourcis</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Contacts</string>
+  <string name="search_source_calendar">Agenda</string>
+  <string name="search_source_files">Fichiers</string>
+  <string name="search_filter_all">Tout</string>
+  <string name="search_filters_name">Filtrer les résultats</string>
+
+  <string name="search_chip_call">Appeler</string>
+  <string name="search_chip_message">Message</string>
+  <string name="search_chip_add_contact">Ajouter un contact</string>
+  <string name="search_chip_email">E-mail</string>
+  <string name="search_chip_open">Ouvrir</string>
+  <string name="search_chip_web_description">Rechercher sur le Web avec %1$s</string>
+
+  <string name="search_profile_work">Travail</string>
+  <string name="search_profile_private">Privé</string>
+  <string name="search_tag_paused">En pause</string>
+  <string name="search_tag_hidden">Masquée</string>
+  <string name="search_action_keyboard">Afficher le clavier</string>
+
+  <string name="search_action_copy">Copier</string>
+  <string name="search_action_copy_number">Copier %1$s</string>
+  <string name="search_calculation_description">%1$s égale %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s égale %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s correspond à %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d jour</item>
+    <item quantity="many">+%d jours</item>
+    <item quantity="other">+%d jours</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d jour</item>
+    <item quantity="many">\u2212%d jours</item>
+    <item quantity="other">\u2212%d jours</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Division par zéro impossible</string>
+  <string name="search_error_too_large">Le résultat est trop grand</string>
+  <string name="search_error_outside_domain">Non défini pour cette valeur</string>
+  <string name="search_error_invalid_arguments">Arguments non valides pour cette opération</string>
+  <string name="search_boolean_true">vrai</string>
+  <string name="search_boolean_false">faux</string>
+
+  <string name="search_auto_launch">Ouverture de %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s n\'est plus disponible</string>
+  <string name="search_message_nothing_can_open">Aucune appli ne peut ouvrir cela</string>
+  <string name="search_message_copied">Copié</string>
+
+  <string name="search_banner_shortcuts">Les raccourcis d\'applis nécessitent DastLauncher comme appli d\'accueil.</string>
+  <string name="search_banner_contacts">Autorisez DastLauncher à lire vos contacts pour trouver des personnes par leur nom.</string>
+  <string name="search_banner_calendar">Autorisez DastLauncher à lire votre agenda pour trouver des événements.</string>
+  <string name="search_banner_files">Autorisez DastLauncher à lire vos photos, vidéos et fichiers audio pour les trouver par leur nom.</string>
+  <string name="search_banner_contacts_blocked">Android ne demande plus l\'autorisation Contacts. Activez-la pour DastLauncher dans les paramètres.</string>
+  <string name="search_banner_open_settings">Ouvrir les paramètres</string>
+  <string name="search_banner_allow">Autoriser</string>
+  <string name="search_banner_set_home">Définir comme appli d\'accueil</string>
+  <string name="search_banner_turn_off">Désactiver</string>
+
+  <string name="search_action_options">Options de recherche</string>
+  <string name="search_menu_engine">Moteur de recherche Web</string>
+  <string name="search_menu_contacts">Contacts</string>
+  <string name="search_menu_suggestions">Applications suggérées</string>
+  <string name="search_menu_calculator">Calculatrice</string>
+  <string name="search_menu_swipe_up">Balayer vers le haut pour rechercher</string>
+  <string name="search_engine_none">Aucun</string>
+  <string name="search_engine_none_summary">Rien n\'est envoyé sur le Web</string>
+  <string name="search_engine_system">Recherche Web du système</string>
+  <string name="search_menu_engine_note">Votre navigateur envoie le texte à ce moteur, pas DastLauncher.</string>
+  <string name="search_privacy_title">Rechercher sur le Web</string>
+  <string name="search_privacy_message">Le texte saisi quitte cet appareil. Votre navigateur l\'envoie à %1$s, pas DastLauncher.</string>
+  <string name="search_privacy_confirm">Rechercher</string>
+  <string name="search_privacy_cancel">Annuler</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Ouvrir les paramètres DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Afficher ou masquer l\'index alphabétique</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Passer au style de thème suivant</string>
+  <string name="search_command_dialog_title">Exécuter %1$s\u00A0?</string>
+  <string name="search_command_run">Exécuter</string>
+  <string name="search_command_cancel">Annuler</string>
+</resources>

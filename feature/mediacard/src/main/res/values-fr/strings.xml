@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">Ouvrir %1$s</string>
+  <string name="media_card_hide">Masquer</string>
+  <string name="media_card_show">Afficher</string>
+  <string name="media_card_more_actions">Plus d\'actions</string>
+  <string name="media_card_switch_session">Changer de lecteur, %1$s</string>
+  <string name="media_card_previous">Piste précédente</string>
+  <string name="media_card_next">Piste suivante</string>
+  <string name="media_card_play">Lire</string>
+  <string name="media_card_pause">Pause</string>
+  <string name="media_card_stop">Arrêter</string>
+  <string name="media_card_progress">Progression de la lecture</string>
+  <string name="media_card_progress_position">%1$s sur %2$s</string>
+  <string name="music_suggestion_title_wired">Casque branché</string>
+  <string name="music_suggestion_title_bluetooth">Casque Bluetooth connecté</string>
+  <string name="music_suggestion_message">Lancer l\'écoute dans %1$s\u00A0?</string>
+  <string name="music_suggestion_open">Ouvrir %1$s</string>
+  <string name="music_suggestion_not_now">Plus tard</string>
+  <string name="music_suggestion_dismiss_icon">Ignorer la suggestion</string>
+  <string name="music_suggestion_headphones_icon">Casque</string>
+</resources>

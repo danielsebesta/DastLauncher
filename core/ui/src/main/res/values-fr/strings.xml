@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Activez l\'accès aux notifications pour les voir ici</string>
+  <string name="ui_notification_access_allow">Autoriser</string>
+  <string name="ui_notification_access_not_now">Plus tard</string>
+  <string name="ui_notification_access_title">Accès aux notifications</string>
+  <string name="ui_notification_access_why">DastLauncher lit les notifications pour afficher la plus récente de chaque appli sous sa ligne et les compter sur son icône.</string>
+  <string name="ui_notification_access_private">Le texte des notifications reste dans la mémoire de ce téléphone tant que le lanceur tourne. Il n\'est jamais enregistré, ne quitte jamais l\'appareil, et DastLauncher n\'a aucun accès à Internet.</string>
+  <string name="ui_notification_access_continue">Continuer</string>
+  <string name="ui_notification_access_restricted_link">Bloqué par les «\u00A0paramètres restreints\u00A0»\u00A0?</string>
+  <string name="ui_notification_access_restricted_title">Autoriser les paramètres restreints</string>
+  <string name="ui_notification_access_step_open">Ouvrir le paramètre</string>
+  <string name="ui_notification_access_step_open_body">Android y affiche son message «\u00A0Paramètres restreints\u00A0».</string>
+  <string name="ui_notification_access_step_info">Ouvrir Infos sur l\'appli</string>
+  <string name="ui_notification_access_step_info_body">Ouvrez le menu dans Infos sur l\'appli, choisissez «\u00A0Autoriser les paramètres restreints\u00A0», puis confirmez avec votre verrouillage d\'écran.</string>
+  <string name="ui_notification_access_step_try">Réessayer</string>
+  <string name="ui_notification_access_step_try_body">Rouvrez le paramètre et autorisez les notifications.</string>
+  <string name="ui_notification_access_restricted_note">Android fait cela pour les applis installées hors d\'une boutique. DastLauncher ne peut pas l\'éviter.</string>
+  <string name="ui_notification_access_step_done">Terminé</string>
+</resources>

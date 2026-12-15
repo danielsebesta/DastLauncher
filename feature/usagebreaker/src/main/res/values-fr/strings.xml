@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">Un instant avant %1$s</string>
+  <string name="usagebreaker_message">Vous avez demandé une pause avant d\'ouvrir cette appli. Respirez.</string>
+  <string name="usagebreaker_breathe_in">Inspirez</string>
+  <string name="usagebreaker_breathe_out">Expirez</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">Pause avant %1$s</string>
+  <string name="usagebreaker_open_anyway">Ouvrir quand même</string>
+  <string name="usagebreaker_open_anyway_waiting">Disponible dans %1$d\u00A0s</string>
+  <string name="usagebreaker_skip_pause">Ignorer la pause</string>
+  <string name="usagebreaker_not_now">Plus tard</string>
+</resources>

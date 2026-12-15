@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Checks every values-<lang> resource folder against the default values folder.
+
+Usage: python tools/check-translations.py [lang ...]   (default: every values-<lang> folder found)
+Fails (exit 1) on: a missing or extra string / plurals / string-array name, a different set of
+format placeholders (%1$s, %d, ...), a missing plural quantity the language needs, an empty
+translation, or an XML error. Strings with translatable="false" are skipped.
+"""
+import glob
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+# CLDR cardinal plural categories each language needs in <plurals> (other is always required).
+PLURALS = {
+    "cs": {"one", "few", "many", "other"},
+    "sk": {"one", "few", "many", "other"},
+    "pl": {"one", "few", "many", "other"},
+    "uk": {"one", "few", "many", "other"},
+    "ru": {"one", "few", "many", "other"},
+    "de": {"one", "other"},
+    "en": {"one", "other"},
+    "es": {"one", "many", "other"},
+    "fr": {"one", "many", "other"},
+    "it": {"one", "many", "other"},
+    "pt": {"one", "many", "other"},
+    "nl": {"one", "other"},
+    "ar": {"zero", "one", "two", "few", "many", "other"},
+    "he": {"one", "two", "many", "other"},
+    "iw": {"one", "two", "many", "other"},
+    "hu": {"one", "other"},
+    "ro": {"one", "few", "other"},
+    "tr": {"one", "other"},
+    "sv": {"one", "other"},
+    "da": {"one", "other"},
+    "fi": {"one", "other"},
+    "nb": {"one", "other"},
+    "ja": {"other"},
+    "ko": {"other"},
+    "zh": {"other"},
+}
+PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
+
+
+def text_of(element):
+    return "".join(element.itertext())
+
+
+def placeholders(value):
+    return sorted(p for p in PLACEHOLDER.findall(value) if p != "%%")
+
+
+def load(path):
+    entries = {}
+    for el in ET.parse(path).getroot():
+        name = el.get("name")
+        if name is None or el.get("translatable") == "false":
+            continue
+        if el.tag == "string":
+            entries[("string", name)] = [text_of(el)]
+        elif el.tag == "plurals":
+            entries[("plurals", name)] = {i.get("quantity"): text_of(i) for i in el}
+        elif el.tag == "string-array":
+            entries[("array", name)] = [text_of(i) for i in el]
+    return entries
+
+
+def lang_of(folder):
+    code = os.path.basename(folder)[len("values-"):]
+    return code.split("-")[0].lower() if not code.startswith("b+") else code[2:].split("+")[0].lower()
+
+
+def check(default_path, lang_dir, lang):
+    errors = []
+    default = load(default_path)
+    translated_path = os.path.join(lang_dir, "strings.xml")
+    if not os.path.exists(translated_path):
+        return [f"{translated_path}: missing file"]
+    try:
+        translated = load(translated_path)
+    except ET.ParseError as e:
+        return [f"{translated_path}: XML error {e}"]
+    for key in default:
+        if key not in translated:
+            errors.append(f"{translated_path}: missing {key[0]} {key[1]}")
+    for key in translated:
+        if key not in default:
+            errors.append(f"{translated_path}: extra {key[0]} {key[1]}")
+    for key, source in default.items():
+        target = translated.get(key)
+        if target is None:
+            continue
+        if key[0] == "string":
+            pairs = [(source[0], target[0])]
+        elif key[0] == "array":
+            if len(source) != len(target):
+                errors.append(f"{translated_path}: array {key[1]} has {len(target)} items, expected {len(source)}")
+            pairs = list(zip(source, target))
+        else:
+            need = PLURALS.get(lang, {"one", "other"})
+            missing = need - set(target)
+            if missing:
+                errors.append(f"{translated_path}: plurals {key[1]} lacks {sorted(missing)} for '{lang}'")
+            pairs = [(source.get("other", ""), v) for v in target.values()]
+        for src, dst in pairs:
+            if not dst.strip():
+                errors.append(f"{translated_path}: empty translation in {key[1]}")
+            elif key[0] != "plurals" and placeholders(src) != placeholders(dst):
+                errors.append(f"{translated_path}: placeholders differ in {key[1]}: {placeholders(src)} vs {placeholders(dst)}")
+            elif key[0] == "plurals" and set(placeholders(dst)) - set(placeholders(src)):
+                errors.append(f"{translated_path}: unknown placeholder in plurals {key[1]}")
+    return errors
+
+
+def main():
+    wanted = set(sys.argv[1:])
+    errors, checked = [], 0
+    for default_path in sorted(glob.glob("**/src/main/res/values/strings.xml", recursive=True)):
+        if "/build/" in default_path.replace("\\", "/"):
+            continue
+        res = os.path.dirname(os.path.dirname(default_path))
+        for lang_dir in sorted(glob.glob(os.path.join(res, "values-*"))):
+            base = os.path.basename(lang_dir)
+            if base in ("values-night",) or re.match(r"values-(v\d+|sw\d+dp|w\d+dp|h\d+dp|land|port|ldrtl|ldltr|night|notnight|[a-z]*dpi|large|xlarge|small|normal)", base):
+                continue
+            lang = lang_of(lang_dir)
+            if wanted and lang not in wanted and base[len("values-"):] not in wanted:
+                continue
+            checked += 1
+            errors += check(default_path, lang_dir, lang)
+    for line in errors:
+        print(line)
+    print(f"checked {checked} resource folders, {len(errors)} problems")
+    sys.exit(1 if errors else 0)
+
+
+if __name__ == "__main__":
+    main()

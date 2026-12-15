@@ -146,13 +146,14 @@ class ConnectedButtonGroupTest {
     }
 
     @Test
-    fun fourTileGroupStaysSingleLineAt200FontScale() {
+    fun fourTileGroupWrapsInsteadOfEllipsizingAt200FontScale() {
         setFourTileContent(fontScale = 2f)
 
         val tileHeights = listOf("Favourite", "Folder", "Edit", "Hide").map { label ->
             val node = composeRule.onNodeWithText(label).assertIsDisplayed()
             val layout = textLayoutFor(label)
-            assertEquals("Expected 1 line at 200% for $label", 1, layout.lineCount)
+            assertTrue("Expected at most 2 lines at 200% for $label", layout.lineCount <= 2)
+            assertFalse("Unexpected ellipsis at 200% for $label", layout.isLineEllipsized(layout.lineCount - 1))
             val bounds = node.getUnclippedBoundsInRoot()
             bounds.bottom - bounds.top
         }

@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.feature.search.fakes.FakeSwipeUpSearch
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeSystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.fakes.FakeWebPrivacy
 import dev.sebesta.dastlauncher.feature.search.fakes.RecordingUsageStore
+import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
@@ -32,6 +33,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -54,7 +56,8 @@ class SearchViewModelStateTest {
     private val systemSettingsOpener = FakeSystemSettingsOpener()
     private val banners = FakeBannerSource()
     private val store = FakeStoreSearch()
-    private val memory = SearchTextMemory { 0L }
+    private var now = 0L
+    private val memory = SearchTextMemory { now }
 
     private fun TestScope.viewModel(savedState: SavedStateHandle = SavedStateHandle()): SearchViewModel {
         val privateSpaceOpener = PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope)
@@ -178,5 +181,78 @@ class SearchViewModelStateTest {
 
         assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
         assertTrue(!viewModel.state.closeRequested)
+    }
+
+    @Test
+    fun `the same view model, reopened thirty seconds after closing, opens empty and clears the field`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("chr")
+        viewModel.close()
+        now += THIRTY_SECONDS
+
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("", viewModel.state.text)
+        assertEquals(FieldTextRequest(""), viewModel.state.fieldText)
+    }
+
+    @Test
+    fun `the same view model, reopened within thirty seconds, brings the text back selected`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("chr")
+        viewModel.close()
+        now += THIRTY_SECONDS - 1
+
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("chr", viewModel.state.text)
+        assertEquals(FieldTextRequest("chr", selectAll = true), viewModel.state.fieldText)
+    }
+
+    @Test
+    fun `after a result opened, the same view model does not put the restored text back into the field`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("wifi")
+        viewModel.close()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.onEvent(SearchEvent.SystemSettingClicked(WIFI))
+        viewModel.onEvent(SearchEvent.CloseHandled)
+
+        viewModel.onEvent(SearchEvent.Opened(""))
+
+        assertEquals("", viewModel.state.text)
+        assertNull(viewModel.state.fieldText)
+    }
+
+    @Test
+    fun `search left by the Home button keeps the text for thirty seconds only`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(SearchEvent.Opened(""))
+        viewModel.type("chr")
+        viewModel.onEvent(SearchEvent.Left)
+        assertFalse(viewModel.state.closeRequested)
+
+        now += THIRTY_SECONDS - 1
+        viewModel.onEvent(SearchEvent.Opened(""))
+        assertEquals(FieldTextRequest("chr", selectAll = true), viewModel.state.fieldText)
+
+        viewModel.onEvent(SearchEvent.Left)
+        now += THIRTY_SECONDS
+        viewModel.onEvent(SearchEvent.Opened(""))
+        assertEquals("", viewModel.state.text)
+    }
+
+    /** Back or the back arrow, and the screen acting on the request. */
+    private fun SearchViewModel.close() {
+        onEvent(SearchEvent.CloseRequested)
+        onEvent(SearchEvent.CloseHandled)
+    }
+
+    private companion object {
+        const val THIRTY_SECONDS = 30_000_000_000L
+        val WIFI = SearchRow.SystemSetting("system-setting:wifi", "Wi-Fi", "Settings", null)
     }
 }

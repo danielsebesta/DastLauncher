@@ -24,6 +24,12 @@ internal sealed interface SearchEvent {
 
     data object CloseRequested : SearchEvent
 
+    /**
+     * Search left the screen without a close request, as when the Home button closes it, and not for a configuration
+     * change: what was typed is kept as a close keeps it (rule 5).
+     */
+    data object Left : SearchEvent
+
     /** The screen has closed; search forgets the request. */
     data object CloseHandled : SearchEvent
 

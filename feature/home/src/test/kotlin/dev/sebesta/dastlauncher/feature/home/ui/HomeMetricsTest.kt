@@ -4,6 +4,8 @@ import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -78,6 +80,52 @@ class HomeMetricsTest {
         assertEquals(STRIP_WIDTH, metrics(ThumbSide.Left, 0f, 0f).layout.strip.right, 0f)
     }
 
+    private fun inWindow(height: Float, hasActionButton: Boolean = true) = homeMetrics(
+        window = HomeWindow(WIDTH, height, 0f, 0f, topInset = 0f, bottomInset = NAV),
+        entryCount = ENTRIES,
+        stripWidth = STRIP_WIDTH,
+        preferences = HomePreferences(),
+        headerHeight = 0,
+        requestedOffset = 0f,
+        density = Density(DENSITY),
+        hasActionButton = hasActionButton,
+    )
+
+    @Test
+    fun aCompactWindowLetsTheRowsRunDownToTheNavigationBarBesideTheButton() {
+        val compact = inWindow(HEIGHT)
+
+        assertTrue(compact.compactHeight)
+        assertEquals(NAV, compact.bottomClearance, 0f)
+        assertEquals(SIDE_ZONE, compact.thumbSideClearance, 0f)
+        // The rail still ends above the button that shares its corner.
+        assertEquals(HEIGHT - NAV - BUTTON_ZONE, compact.layout.geometry.bottom, 0f)
+    }
+
+    @Test
+    fun aCompactWindowShrinksTheMarginsAroundTheHeader() {
+        val compact = inWindow(HEIGHT)
+        val tall = inWindow(TALL)
+
+        assertTrue(compact.headerMargin < tall.headerMargin)
+        assertTrue(compact.headerGap < tall.headerGap)
+        assertTrue(compact.topLine < tall.topLine)
+    }
+
+    @Test
+    fun aTallWindowKeepsTheButtonZoneUnderTheRows() {
+        val tall = inWindow(TALL)
+
+        assertFalse(tall.compactHeight)
+        assertEquals(NAV + BUTTON_ZONE, tall.bottomClearance, 0f)
+        assertEquals(0f, tall.thumbSideClearance, 0f)
+    }
+
+    @Test
+    fun withoutTheButtonACompactWindowKeepsNoRoomBesideTheRows() {
+        assertEquals(0f, inWindow(HEIGHT, hasActionButton = false).thumbSideClearance, 0f)
+    }
+
     private companion object {
         /** A landscape phone's window in pixels at 2x, with a 48 dp three-button navigation bar on one side. */
         const val WIDTH = 1440f
@@ -87,5 +135,11 @@ class HomeMetricsTest {
         const val STRIP_WIDTH = 96f
         const val EDGE_DISTANCE = 24f
         const val ENTRIES = 12
+        const val TALL = 1600f
+        const val NAV = 48f
+
+        /** 88 dp and 96 dp at 2x: the Dast Button's zone above the bar and beside the rows. */
+        const val BUTTON_ZONE = 176f
+        const val SIDE_ZONE = 192f
     }
 }

@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -35,6 +37,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
@@ -74,6 +77,7 @@ internal fun HomeSurface(
     modifier: Modifier = Modifier,
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    contentDirection: LayoutDirection = LayoutDirection.Ltr,
 ) {
     val density = LocalDensity.current
     val viewConfiguration = LocalViewConfiguration.current
@@ -127,7 +131,7 @@ internal fun HomeSurface(
     ) {
         ListScrimLayer(scene.scrim)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            ColumnPane(scene, environment, onEvent, widget, setupCards)
+            ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection)
         }
         // After the column: the list fills the window, and only the sibling composed last gets a touch and stays in
         // the accessibility tree where two overlap.
@@ -164,6 +168,7 @@ private fun ColumnPane(
     onEvent: (HomeEvent) -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
+    contentDirection: LayoutDirection,
 ) {
     val density = LocalDensity.current
     val state = scene.state
@@ -181,7 +186,7 @@ private fun ColumnPane(
             sections = state.sections,
             onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
             profileRows = profileRows,
-            card = leadingCard(state, onEvent, setupCards),
+            card = leadingCard(state, onEvent, setupCards)?.let { card -> { InDirection(contentDirection, card) } },
             showList = column.listOpen,
             widget = widget?.let { slot -> { slot(widgetSlot) } },
             suggestions = state.suggestedApps,
@@ -197,6 +202,7 @@ private fun ColumnPane(
         horizontalPadding = railPadding(
             thumbSide = state.preferences.thumbSide,
             stripWidth = state.preferences.railWidthDp.dp,
+            thumbSideClear = with(density) { metrics.thumbSideClearance.toDp() },
         ),
         userScrollEnabled = !column.masked,
         modifier = Modifier
@@ -210,8 +216,9 @@ private fun ColumnPane(
             .columnFades(
                 reducedMotion = column.reducedMotion,
                 bottomInset = metrics.bottomClearance,
-                // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only.
-                fadeBottom = column.listState.canScrollForward,
+                // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only. Read
+                // while drawing, so reaching the end of the list does not recompose the column.
+                fadeBottom = { column.listState.canScrollForward },
             )
             .semantics { customActions = actions },
     )
@@ -265,12 +272,12 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
  * With reduced motion, or when the list cannot scroll further down, the bottom edge is a hard clip only.
  */
 @Composable
-private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fadeBottom: Boolean): Modifier {
+private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fadeBottom: () -> Boolean): Modifier {
     val density = LocalDensity.current
     val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
-    val bottom = if (reducedMotion || !fadeBottom) 0f else with(density) { HomeTokens.BottomFade.toPx() }
+    val bottom = if (reducedMotion) 0f else with(density) { HomeTokens.BottomFade.toPx() }
     return then(if (top > 0f) Modifier.fadeUnderTopLine(top) else Modifier)
-        .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom)
+        .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom, fadeWhile = fadeBottom)
 }
 
 /**
@@ -338,6 +345,8 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
         (1f - scene.column.scrolledFromRest / fadeDistance).coerceIn(0f, 1f) * (1f - scene.scrim.visible)
     }
     val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
+    val drag = remember { MutableInteractionSource() }
+    val dragging by drag.collectIsDraggedAsState()
     scene.gestures.headerBounds = {
         coordinates.value?.takeIf { it.isAttached && alpha() > 0f }?.boundsInWindow() ?: Rect.Zero
     }
@@ -349,13 +358,18 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
             )
             .padding(
-                top = HomeTokens.HeaderTopMargin + with(density) { metrics.blockOffset.toDp() },
+                top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },
                 // The header pads its own lines by this much, so its text lands on the rows' left edge.
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp) - Spacing.Small,
                 end = if (preferences.thumbSide == ThumbSide.Right) preferences.stripWidthDp.dp else 0.dp,
             )
-            // Once faded out the header must not take the touches or TalkBack focus of the rows scrolled under it.
-            .placedWhile { alpha() > 0f }
+            // Once faded out the header must not take the touches or TalkBack focus of the rows scrolled under it,
+            // unless the drag that faded it is still going: unplacing it then would cut that drag short.
+            .placedWhile { alpha() > 0f || dragging }
+            // The header sits over the column and takes its touches, so a drag that starts on it scrolls the column
+            // too: in a short landscape window the header is much of the screen. Outside the layer below, so the
+            // header moving up with the column does not shrink the drag. Taps and long-presses stay the header's.
+            .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
             .graphicsLayer {
                 translationY = -scene.column.scrolledFromRest.coerceAtMost(metrics.topLine)
                 this.alpha = alpha()
@@ -379,90 +393,4 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
             RailPane(scene, showTeachHint = scene.state.railTeach && atRest, onEvent = onEvent)
         }
     }
-}
-
-/** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */
-@Composable
-private fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEvent) -> Unit) {
-    val controller = scene.gestures.controller
-    ExpressiveMotion {
-        AlphabetRail(
-            entries = scene.entries,
-            layout = scene.metrics.layout,
-            controller = controller,
-            committedEntry = scene.column.shownEntry,
-            onJump = scene.column::jumpTo,
-            restVisibility = if (scene.state.preferences.showAlphabetOnHome) {
-                { 1f }
-            } else {
-                { scene.scrim.visible }
-            },
-        )
-        RailLetterBubble(
-            entry = scene.entries.getOrNull(controller.selectedEntry.intValue),
-            layout = scene.metrics.layout,
-            controller = controller,
-        )
-        // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
-        if (showTeachHint) {
-            RailTeachHint(
-                layout = scene.metrics.layout,
-                onFinish = { onEvent(HomeEvent.RailTeachDismissed) },
-            )
-        }
-    }
-}
-
-/**
- * The bubble that names the selected entry, kept inward of the wave and above the thumb (spec rule 28). The
- * design system draws it; home only places it, by the measured size of the bubble it actually draws, so the
- * placement clamps hold for the expressive bubble at every font scale.
- */
-@Composable
-private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: RailController) {
-    val density = LocalDensity.current
-    val gap = with(density) { HomeTokens.BubbleGap.toPx() }
-    val lift = with(density) { HomeTokens.BubbleLift.toPx() }
-    val reach = WaveReach(
-        base = with(density) { HomeTokens.WaveBase.toPx() },
-        deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
-        cap = with(density) { HomeTokens.WaveCap.toPx() },
-        share = waveShare(DastTheme.reducedEffects),
-    )
-    var measured by remember { mutableStateOf(IntSize.Zero) }
-    val fallbackDiameter = with(density) { Sizes.LetterBubble.toPx() }
-    val diameter = if (measured == IntSize.Zero) fallbackDiameter else max(measured.width, measured.height).toFloat()
-    val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
-
-    LetterBubble(
-        letter = entry?.label.orEmpty(),
-        modifier = Modifier
-            .offset {
-                val placement = BubbleLayout.place(
-                    fingerY = controller.fingerY.floatValue,
-                    diameter = diameter,
-                    gap = gap,
-                    lift = lift,
-                    waveReach = reach.at(controller.edgeDistance.floatValue),
-                    layout = layout,
-                )
-                IntOffset(
-                    (placement.centerX - diameter / 2f).roundToInt(),
-                    (placement.centerY - diameter / 2f).roundToInt(),
-                )
-            }
-            .onSizeChanged { measured = it }
-            .graphicsLayer { alpha = controller.strength.value.coerceIn(0f, 1f) },
-        glyph = when (entry?.kind) {
-            RailEntryKind.Favourites -> {
-                { StarGlyph(glyphColor) }
-            }
-
-            RailEntryKind.Settings -> {
-                { GearGlyph(glyphColor) }
-            }
-
-            else -> null
-        },
-    )
 }

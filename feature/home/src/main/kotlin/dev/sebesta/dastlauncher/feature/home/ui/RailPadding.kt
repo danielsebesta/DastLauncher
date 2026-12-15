@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.max
 
@@ -15,19 +16,25 @@ internal fun contentStart(thumbSide: ThumbSide, stripWidth: Dp): Dp = when (thum
     ThumbSide.Left -> max(HomeTokens.RowStartMargin.value, (stripWidth + HomeTokens.StripGap).value).dp
 }
 
-/** Keeps rows out from under the rail strip, by physical edge (home and rail spec rule 6). */
+/**
+ * Keeps rows out from under the rail strip, by physical edge (home and rail spec rule 6), and at least [thumbSideClear]
+ * from the thumb-side edge, where a compact window keeps the Dast Button beside the rows rather than under them.
+ */
 internal fun railPadding(
     thumbSide: ThumbSide,
     stripWidth: Dp,
     top: Dp = 0.dp,
     bottom: Dp = 0.dp,
+    thumbSideClear: Dp = 0.dp,
 ): PaddingValues = PaddingValues.Absolute(
-    left = contentStart(thumbSide, stripWidth),
+    left = if (thumbSide == ThumbSide.Left) {
+        max(contentStart(thumbSide, stripWidth), thumbSideClear)
+    } else {
+        contentStart(thumbSide, stripWidth)
+    },
     top = top,
-    right = if (thumbSide ==
-        ThumbSide.Right
-    ) {
-        max(stripWidth.value, HomeTokens.RowEndMargin.value).dp
+    right = if (thumbSide == ThumbSide.Right) {
+        max(max(stripWidth, HomeTokens.RowEndMargin), thumbSideClear)
     } else {
         HomeTokens.RowEndMargin
     },

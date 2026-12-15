@@ -50,4 +50,6 @@ data class SettingsUiState(
     val highlight: SearchableSetting? = null,
     /** Why the last picked font file was refused, until its dialog is dismissed (parity C8). */
     val fontImportError: FontImportResult.Rejection? = null,
+    /** A preset the Themes page just applied; its reveal plays once, then the page reports it done (parity C14). */
+    val themeReveal: ThemeRevealRequest? = null,
 )

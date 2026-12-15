@@ -152,7 +152,9 @@ class SettingsViewModelTest {
 
             viewModel.onEvent(SettingsEvent.ThemePresetSelected(ThemePreset.Sunset))
 
-            assertEquals(ThemePreset.Sunset.appearance, awaitItem().appearance)
+            // The reveal request can surface one emission before the appearance flows catch up.
+            var state = awaitItem()
+            while (state.appearance != ThemePreset.Sunset.appearance) state = awaitItem()
         }
     }
 

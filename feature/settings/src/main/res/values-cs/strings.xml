@@ -46,6 +46,7 @@
   <string name="settings_themes_next">Další motiv</string>
   <string name="settings_themes_apply">Použít</string>
   <string name="settings_themes_apply_theme">Použít %1$s</string>
+  <string name="settings_themes_applied">Motiv použit: %1$s</string>
   <string name="settings_theme_preset_calm">Klidný</string>
   <string name="settings_theme_preset_midnight">Půlnoční</string>
   <string name="settings_theme_preset_paper">Papírový</string>

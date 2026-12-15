@@ -46,6 +46,7 @@
   <string name="settings_themes_next">Next theme</string>
   <string name="settings_themes_apply">Apply</string>
   <string name="settings_themes_apply_theme">Apply %1$s</string>
+  <string name="settings_themes_applied">Theme applied: %1$s</string>
   <string name="settings_theme_preset_calm">Calm</string>
   <string name="settings_theme_preset_midnight">Midnight</string>
   <string name="settings_theme_preset_paper">Paper</string>

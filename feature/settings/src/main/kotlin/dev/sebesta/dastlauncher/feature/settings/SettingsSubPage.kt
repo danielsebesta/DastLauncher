@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.PrivacySettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SearchSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.ThemePresetsPage
+import dev.sebesta.dastlauncher.feature.settings.ui.ThemeRevealHost
 
 /**
  * One settings section under the page header, with the calm predictive-back shrink applied to the whole column.
@@ -39,30 +40,36 @@ internal fun SettingsSubPage(
     clockTapAction: GlanceTapAction,
     dateTapAction: GlanceTapAction,
 ) {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .graphicsLayer {
-                val scale = settingsBackScale(backProgress, reducedMotion)
-                scaleX = scale
-                scaleY = scale
-                alpha = settingsBackAlpha(backProgress, reducedMotion)
-            },
+    ThemeRevealHost(
+        request = if (state.page == SettingsPage.Themes) state.themeReveal else null,
+        onFinish = { onEvent(SettingsEvent.ThemeRevealFinished) },
+        modifier = Modifier.fillMaxSize(),
     ) {
-        SettingsHeader(
-            title = stringResource(state.page.title()),
-            onBack = { onEvent(SettingsEvent.PageClosed) },
-        )
-        SettingsSubPageBody(
-            state = state,
-            onEvent = onEvent,
-            onLoadIconPackPreview = onLoadIconPackPreview,
-            clockStyle = clockStyle,
-            clockTapAction = clockTapAction,
-            dateTapAction = dateTapAction,
-            modifier = Modifier.weight(1f),
-        )
+        Column(
+            Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .graphicsLayer {
+                    val scale = settingsBackScale(backProgress, reducedMotion)
+                    scaleX = scale
+                    scaleY = scale
+                    alpha = settingsBackAlpha(backProgress, reducedMotion)
+                },
+        ) {
+            SettingsHeader(
+                title = stringResource(state.page.title()),
+                onBack = { onEvent(SettingsEvent.PageClosed) },
+            )
+            SettingsSubPageBody(
+                state = state,
+                onEvent = onEvent,
+                onLoadIconPackPreview = onLoadIconPackPreview,
+                clockStyle = clockStyle,
+                clockTapAction = clockTapAction,
+                dateTapAction = dateTapAction,
+                modifier = Modifier.weight(1f),
+            )
+        }
     }
 }
 

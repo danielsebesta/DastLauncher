@@ -67,6 +67,8 @@ class SettingsViewModel @Inject internal constructor(
     private val query = MutableStateFlow("")
     private val highlight = MutableStateFlow<SearchableSetting?>(null)
     private val fontImportError = MutableStateFlow<FontImportResult.Rejection?>(null)
+    private val themeReveal = MutableStateFlow<ThemeRevealRequest?>(null)
+    private var themeRevealSequence = 0
     private val search = combine(query, highlight) { text, target ->
         SearchState(text, SettingsSearch.search(text, strings), target)
     }
@@ -128,6 +130,8 @@ class SettingsViewModel @Inject internal constructor(
         )
     }.combine(fontImportError) { base, error ->
         base.copy(fontImportError = error)
+    }.combine(themeReveal) { base, reveal ->
+        base.copy(themeReveal = reveal)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
@@ -177,6 +181,7 @@ class SettingsViewModel @Inject internal constructor(
 
             SettingsEvent.PageClosed -> {
                 highlight.value = null
+                themeReveal.value = null
                 page.value = SettingsPage.Root
             }
 
@@ -220,6 +225,8 @@ class SettingsViewModel @Inject internal constructor(
             is SettingsEvent.DateTapActionSelected -> viewModelScope.launch {
                 glancePreferences.setDateTapAction(event.action)
             }
+
+            SettingsEvent.ThemeRevealFinished -> themeReveal.value = null
 
             else -> Unit
         }
@@ -265,7 +272,14 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         is SettingsEvent.ThemePresetSelected -> {
-            save { setAppearance(event.preset.appearance) }
+            // The reveal starts once the flow reports the whole preset, so no state shows the request
+            // with the old appearance still in it (parity C14).
+            viewModelScope.launch {
+                settings.setAppearance(event.preset.appearance)
+                settings.appearance.first { it == event.preset.appearance }
+                themeRevealSequence += 1
+                themeReveal.value = ThemeRevealRequest(event.preset, themeRevealSequence)
+            }
             true
         }
 

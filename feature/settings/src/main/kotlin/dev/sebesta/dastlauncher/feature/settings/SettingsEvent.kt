@@ -69,6 +69,9 @@ sealed interface SettingsEvent {
     /** A ready-made theme from the Themes carousel; writes the whole appearance at once (parity C13). */
     data class ThemePresetSelected(val preset: ThemePreset) : SettingsEvent
 
+    /** The theme-apply reveal finished or was skipped; the request is cleared (parity C14). */
+    data object ThemeRevealFinished : SettingsEvent
+
     data class ThemedIconsChanged(val on: Boolean) : SettingsEvent
 
     /** A built-in [IconSourcePreset] row on the icon-pack picker. */

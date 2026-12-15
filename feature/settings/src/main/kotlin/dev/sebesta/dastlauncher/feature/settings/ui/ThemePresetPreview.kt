@@ -60,7 +60,7 @@ internal fun ThemePresetPreview(
     )
     DastLauncherTheme(
         themeMode = appearance.theme,
-        useSystemFont = appearance.useSystemFont,
+        font = appearance.font,
         fontSize = appearance.fontSize,
         colorSource = ColorSource.Seed(seed),
         wallpaper = wallpaper,

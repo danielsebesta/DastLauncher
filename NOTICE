@@ -19,6 +19,24 @@ Allo (variable font, AlloVariable.ttf bundled as allo.ttf in core/designsystem)
   Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter), also under the SIL OFL 1.1.
   Used in: core/designsystem (res/font/allo.ttf), with its variable axes wght, opsz and ROND pinned per type role.
 
+Plus Jakarta Sans (variable font, PlusJakartaSans[wght].ttf subset and bundled as plus_jakarta_sans.ttf
+in core/designsystem)
+  Licence: SIL Open Font License 1.1 (see core/designsystem/licenses/plus-jakarta-sans-OFL.txt)
+  Source:  https://github.com/tokotype/PlusJakartaSans, tag 2.7.1
+           (commit 489ca9f6588fcf460c8c2fe1ec70c3d610363c98), fonts/variable/PlusJakartaSans[wght].ttf
+  Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+  Bundled file: res/font/plus_jakarta_sans.ttf, 89 128 bytes,
+           SHA-256 6135819dac46d1271218752512bd4e255197e41ca49d285490274749db2b40a9
+           Subset with fontTools pyftsubset 4.68.0 to U+0020-007E, U+00A0-024F, U+2000-206F, U+20AC,
+           U+2122 and U+2190-2193 with every layout feature kept, then its wght axis limited to 400-800
+           with fontTools varLib.instancer. The upstream OFL declares no Reserved Font Name, so the
+           subset keeps the family name; the retained glyphs are untouched. Czech letters and capitals
+           were verified present in the subset.
+  Licence file: core/designsystem/licenses/plus-jakarta-sans-OFL.txt, 4 402 bytes,
+           SHA-256 995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99
+  Used in: core/designsystem (res/font/plus_jakarta_sans.ttf), the alternative bundled family; its wght
+           axis is pinned per type role, like Allo's.
+
 ARK-Launcher
   Licence: Apache-2.0
   Source:  https://github.com/jrs8205/ARK-launcher, commit 178a0876f348a15648d8f8188872cd382bcfc84f

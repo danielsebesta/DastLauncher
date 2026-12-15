@@ -56,11 +56,13 @@
   <string name="settings_themes_preview_apps">Messages\nCamera\nMaps</string>
   <string name="settings_themes_preview_rail">ABC</string>
   <string name="settings_system_font_title">System font</string>
-  <string name="settings_system_font_summary">Use the system font instead of the bundled Allo font</string>
+  <string name="settings_system_font_summary">Use the system font instead of a bundled font</string>
   <string name="settings_font_title">Font</string>
   <string name="settings_font_preview">The quick brown fox jumps over the lazy dog</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Bundled with DastLauncher</string>
+  <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
+  <string name="settings_font_plus_jakarta_sans_summary">Bundled with DastLauncher, wider and geometric</string>
   <string name="settings_font_custom_fallback">Custom font</string>
   <string name="settings_font_add_file">Add a font file</string>
   <string name="settings_font_remove_file">Remove font file</string>

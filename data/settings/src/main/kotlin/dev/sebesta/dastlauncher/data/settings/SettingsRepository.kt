@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -38,7 +39,7 @@ interface SettingsRepository {
         setAccent(next.accent)
         setWallpaperDim(next.homeDimPercent)
         setIconShape(next.iconShape)
-        setUseSystemFont(next.useSystemFont)
+        setFont(next.font)
         setFontSize(next.fontSize)
         setThemedIcons(next.themedIcons)
         setMaterialSymbolsDefault(next.materialSymbolsDefault)
@@ -63,8 +64,11 @@ interface SettingsRepository {
     /** The shape every app icon is cut to, kept by `:core:datastore` under its stable key. */
     suspend fun setIconShape(shape: AppIconShape)
 
-    /** True uses the platform font instead of the bundled Allo font, kept by `:core:datastore`. */
-    suspend fun setUseSystemFont(on: Boolean)
+    /**
+     * The family every screen is drawn in (parity C7): a bundled one, or the platform font. The system choice is
+     * kept by `:core:datastore` and the bundled one in this module's store under the backup name.
+     */
+    suspend fun setFont(font: LauncherFont)
 
     /**
      * The launcher's own text size (parity C7): a step that multiplies the type scale, kept in this module's store

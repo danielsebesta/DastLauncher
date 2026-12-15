@@ -24,18 +24,19 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
  * @param wallpaperDim the black overlay the user puts over the wallpaper, from 0 to 1.
  * @param reducedMotion true while the system's animations are off.
  * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
- * @param useSystemFont true uses the platform font instead of the bundled Allo variable font.
+ * @param font the family to draw in (parity C7): the default bundled Allo, the alternative bundled Plus Jakarta
+ *   Sans, or the platform font.
  * @param fontSize the launcher's own text size, multiplied into the type scale (parity C7).
  *
- * A font file the user picked in settings wins over both [useSystemFont] and the bundled font; the settings
- * store publishes it through [CustomFontState].
+ * A font file the user picked in settings wins over [font]; the settings store publishes it through
+ * [CustomFontState].
  */
 @Composable
 fun DastLauncherTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     colorSource: ColorSource = ColorSource.Wallpaper,
     pitchBlack: Boolean = false,
-    useSystemFont: Boolean = false,
+    font: LauncherFont = LauncherFont.Allo,
     fontSize: FontSize = FontSize.Default,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
@@ -50,8 +51,8 @@ fun DastLauncherTheme(
         wallpaperSeed = wallpaper.colors.firstOrNull(),
     )
     val customFontFile = CustomFontState.file
-    val typography = remember(useSystemFont, fontSize, customFontFile) {
-        dastTypography(useSystemFont, fontSize, customFontFile)
+    val typography = remember(font, fontSize, customFontFile) {
+        dastTypography(font, fontSize, customFontFile)
     }
     val onWallpaperColors = remember(wallpaper, wallpaperDim) { resolveOnWallpaperColors(wallpaper, wallpaperDim) }
     CompositionLocalProvider(
@@ -77,7 +78,7 @@ fun DastLauncherTheme(
 @Composable
 fun DastLauncherTheme(
     themeMode: ThemeMode,
-    useSystemFont: Boolean = false,
+    font: LauncherFont = LauncherFont.Allo,
     fontSize: FontSize = FontSize.Default,
     colorSource: ColorSource = ColorSource.Wallpaper,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
@@ -90,7 +91,7 @@ fun DastLauncherTheme(
         darkTheme = resolved.darkTheme,
         colorSource = colorSource,
         pitchBlack = resolved.pitchBlack,
-        useSystemFont = useSystemFont,
+        font = font,
         fontSize = fontSize,
         wallpaper = wallpaper,
         wallpaperDim = wallpaperDim,

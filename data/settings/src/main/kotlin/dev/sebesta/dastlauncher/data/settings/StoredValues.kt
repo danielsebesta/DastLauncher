@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.settings
 
 import androidx.datastore.preferences.core.Preferences
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 
 internal const val WALLPAPER = "wallpaper"
@@ -30,6 +31,13 @@ internal fun String?.toHomeRotation(): HomeRotation = when (this) {
 
 /** A stored font size this version does not know reads as the default, like an unreadable rotation. */
 internal fun String?.toFontSize(): FontSize = FontSize.fromKey(this?.lowercase())
+
+/**
+ * The family the two stores hold together (parity C7): the platform choice kept by `:core:datastore` wins over the
+ * bundled family this module stores, and a family name this version does not know reads as the default Allo.
+ */
+internal fun Preferences.launcherFont(systemFont: Boolean): LauncherFont =
+    if (systemFont) LauncherFont.System else LauncherFont.fromKey(get(StoredKeys.FontFamily))
 
 /** The stored custom-font reference; either key missing or blank means no custom font is chosen. */
 internal fun Preferences.customFont(): CustomFont? {

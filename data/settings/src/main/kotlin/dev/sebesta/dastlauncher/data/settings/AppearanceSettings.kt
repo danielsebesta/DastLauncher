@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
@@ -18,14 +19,14 @@ import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSetting
  *   slider's own 0 %.
  * @param iconShape the shape every app icon is cut to; [AppIconShape.System] (the device's own mask) until the user
  *   chooses one. Kept by `:core:datastore` under its stable key, like the theme.
- * @param useSystemFont true uses the platform font instead of the bundled Allo font; false (the default) is Allo.
- *   Kept by `:core:datastore` beside the theme and read into this one appearance model; the theme reads it from
- *   here, never from the store directly.
+ * @param font the family every screen is drawn in (parity C7): the default bundled Allo, the alternative bundled
+ *   Plus Jakarta Sans, or the platform font. The system choice is kept by `:core:datastore` beside the theme and the
+ *   bundled one in this module's store; the theme reads the result from here, never from the stores directly.
  * @param fontSize the launcher's own text size (parity C7): a step that multiplies the type scale, on top of the
  *   system font scale. Stored here under the backup name, like the themed-icons switch.
  * @param themedIcons true draws an app's monochrome layer as a tinted glyph where the app offers one (customisation
  *   spec rule 20, off by default); apps without one keep their colour icon. Stored here under the backup name.
- * @param customFont the font file the user picked (parity C8); while set it wins over [useSystemFont]. It is
+ * @param customFont the font file the user picked (parity C8); while set it wins over [font]. It is
  *   emitted only while the stored file still exists, so a missing file reads as the bundled or system choice.
  */
 data class AppearanceSettings(
@@ -33,7 +34,7 @@ data class AppearanceSettings(
     val accent: AccentSource = AccentSource.Wallpaper,
     val homeDimPercent: Int = StoredHomeSettings.DEFAULT_DIM_PERCENT,
     val iconShape: AppIconShape = AppIconShape.System,
-    val useSystemFont: Boolean = false,
+    val font: LauncherFont = LauncherFont.Allo,
     val fontSize: FontSize = FontSize.Default,
     val themedIcons: Boolean = false,
     val materialSymbolsDefault: Boolean = false,

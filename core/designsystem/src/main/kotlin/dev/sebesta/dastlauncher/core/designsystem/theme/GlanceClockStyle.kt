@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.em
 fun glanceClockTextStyle(): TextStyle = MaterialTheme.typography.displayMediumEmphasized
 
 /**
- * Large, heavy Allo type with tabular digits for the two-line glance clock. The line height is relative to the font
+ * Large, heavy bundled type with tabular digits for the two-line glance clock. The line height is relative to the font
  * size and trimmed, because auto-size changes the size and a fixed display line height leaves a wide gap between
  * the hours and the minutes.
  */

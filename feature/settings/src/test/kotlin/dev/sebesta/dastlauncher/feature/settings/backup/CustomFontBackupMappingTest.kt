@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.SettingKey
@@ -29,13 +30,13 @@ class CustomFontBackupMappingTest {
 
         assertEquals("custom", exported.texts[SettingKey.FONT])
         assertTrue(BackupSettingsMapping.fontIsCustom(exported))
-        assertFalse(BackupSettingsMapping.fontUsesSystem(exported))
+        assertEquals(LauncherFont.Allo, BackupSettingsMapping.fontOf(exported))
     }
 
     @Test
     fun theBundledAndSystemChoicesKeepTheirMarkers() {
         val bundled = backupWith(AppearanceSettings())
-        val system = backupWith(AppearanceSettings(useSystemFont = true))
+        val system = backupWith(AppearanceSettings(font = LauncherFont.System))
 
         assertEquals("bundled", bundled.texts[SettingKey.FONT])
         assertEquals("system", system.texts[SettingKey.FONT])
@@ -52,10 +53,10 @@ class CustomFontBackupMappingTest {
     }
 
     @Test
-    fun aCustomMarkerIsNotTheSystemFont() {
+    fun aCustomMarkerReadsAsTheBundledDefaultApartFromTheFile() {
         val settings = BackupSettings(texts = mapOf(SettingKey.FONT to "custom"))
 
-        assertFalse(BackupSettingsMapping.fontUsesSystem(settings))
+        assertEquals(LauncherFont.Allo, BackupSettingsMapping.fontOf(settings))
     }
 
     private fun backupWith(appearance: AppearanceSettings): BackupSettings = BackupSettingsMapping.fromLive(

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings
 import android.net.Uri
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -45,8 +46,8 @@ sealed interface SettingsEvent {
 
     data class IconShapeSelected(val shape: AppIconShape) : SettingsEvent
 
-    /** The bundled Allo or the system font, the two choices that are not a picked file (parity C8). */
-    data class SystemFontChanged(val on: Boolean) : SettingsEvent
+    /** A bundled family or the system font, the choices that are not a picked file (parity C7). */
+    data class FontSelected(val font: LauncherFont) : SettingsEvent
 
     /** The launcher's own text size, a step of the type scale (parity C7). */
     data class FontSizeSelected(val size: FontSize) : SettingsEvent

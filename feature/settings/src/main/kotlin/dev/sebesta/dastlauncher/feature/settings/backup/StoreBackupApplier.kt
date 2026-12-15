@@ -149,7 +149,7 @@ internal class StoreBackupApplier @Inject constructor(
         backupSettings.numbers[SettingKey.HOME_DIM_PERCENT]?.let { settings.setWallpaperDim(it) }
         backupSettings.numbers[SettingKey.HOME_BLOCK_OFFSET_DP]?.let { settings.setHomeBlockOffset(it) }
         settings.setIconShape(AppIconShape.fromKey(backupSettings.texts[SettingKey.ICON_SHAPE]))
-        settings.setUseSystemFont(BackupSettingsMapping.fontUsesSystem(backupSettings))
+        settings.setFont(BackupSettingsMapping.fontOf(backupSettings))
         applyFontChoice(backupSettings)
         settings.setFontSize(BackupSettingsMapping.fontSizeOf(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))

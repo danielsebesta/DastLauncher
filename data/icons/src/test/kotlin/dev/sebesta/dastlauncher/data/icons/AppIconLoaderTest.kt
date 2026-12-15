@@ -10,6 +10,7 @@ import coil3.request.SuccessResult
 import coil3.size.Size
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -243,7 +244,7 @@ private class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setIconShape(shape: AppIconShape) = Unit
 
-    override suspend fun setUseSystemFont(on: Boolean) = Unit
+    override suspend fun setFont(font: LauncherFont) = Unit
 
     override suspend fun setThemedIcons(on: Boolean) {
         appearanceState.value = appearanceState.value.copy(themedIcons = on)

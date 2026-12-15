@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.theme
 
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -26,11 +27,11 @@ class AppThemeViewModelTest {
     fun theFontChoiceComesThroughTheAppearanceSettings() = runTest {
         val viewModel = AppThemeViewModel(settings)
 
-        assertEquals(false, viewModel.appearance.value.useSystemFont)
+        assertEquals(LauncherFont.Allo, viewModel.appearance.value.font)
 
-        settings.appearance.value = AppearanceSettings(useSystemFont = true)
+        settings.appearance.value = AppearanceSettings(font = LauncherFont.System)
 
-        assertEquals(true, viewModel.appearance.value.useSystemFont)
+        assertEquals(LauncherFont.System, viewModel.appearance.value.font)
     }
 
     private class FakeSettingsRepository : SettingsRepository {
@@ -50,7 +51,7 @@ class AppThemeViewModelTest {
 
         override suspend fun setIconShape(shape: AppIconShape) = error(NOT_USED)
 
-        override suspend fun setUseSystemFont(on: Boolean) = error(NOT_USED)
+        override suspend fun setFont(font: LauncherFont) = error(NOT_USED)
 
         override suspend fun setThemedIcons(on: Boolean) = error(NOT_USED)
 

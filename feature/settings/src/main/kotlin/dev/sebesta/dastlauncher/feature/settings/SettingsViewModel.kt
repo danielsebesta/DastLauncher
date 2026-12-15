@@ -258,9 +258,9 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
-        is SettingsEvent.SystemFontChanged -> {
+        is SettingsEvent.FontSelected -> {
             save {
-                setUseSystemFont(event.on)
+                setFont(event.font)
                 setCustomFont(null)
             }
             true

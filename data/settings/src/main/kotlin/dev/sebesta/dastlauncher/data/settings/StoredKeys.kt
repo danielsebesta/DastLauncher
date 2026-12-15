@@ -24,6 +24,7 @@ internal object StoredKeys {
     val CornerActionEnabled = booleanPreferencesKey("corner_action_enabled")
     val ThemedIcons = booleanPreferencesKey("themed_icons")
     val FontSize = stringPreferencesKey("font_size")
+    val FontFamily = stringPreferencesKey("font_family")
     val CustomFontFile = stringPreferencesKey("custom_font_file")
     val CustomFontName = stringPreferencesKey("custom_font_name")
 

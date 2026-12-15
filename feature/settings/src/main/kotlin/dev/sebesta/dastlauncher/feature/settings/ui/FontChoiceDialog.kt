@@ -30,8 +30,9 @@ import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.R
 
 /**
- * The font choice dialog: the three exclusive options as radio buttons, then the file actions — picking a
- * document through the system picker, and removing the picked file so the previous choice applies again.
+ * The font choice dialog: the four exclusive options as radio buttons (the two bundled families, the platform font
+ * and the picked file), then the file actions — picking a document through the system picker, and removing the
+ * picked file so the previous choice applies again.
  */
 @Composable
 internal fun FontChoiceDialog(
@@ -43,11 +44,11 @@ internal fun FontChoiceDialog(
 ) {
     val selected = when {
         appearance.customFont != null -> FontChoice.Custom
-        appearance.useSystemFont -> FontChoice.System
-        else -> FontChoice.Bundled
+        else -> FontChoice.entries.first { it.font == appearance.font }
     }
     val options = buildList {
-        add(FontChoice.Bundled)
+        add(FontChoice.Allo)
+        add(FontChoice.PlusJakartaSans)
         add(FontChoice.System)
         if (appearance.customFont != null) add(FontChoice.Custom)
     }
@@ -104,7 +105,9 @@ private fun FontOptionRow(
 
 @Composable
 private fun fontChoiceLabel(option: FontChoice, appearance: AppearanceSettings): String = when (option) {
-    FontChoice.Bundled -> stringResource(R.string.settings_font_bundled)
+    FontChoice.Allo -> stringResource(R.string.settings_font_bundled)
+
+    FontChoice.PlusJakartaSans -> stringResource(R.string.settings_font_plus_jakarta_sans)
 
     FontChoice.System -> stringResource(R.string.settings_system_font_title)
 
@@ -115,7 +118,8 @@ private fun fontChoiceLabel(option: FontChoice, appearance: AppearanceSettings):
 
 @StringRes
 private fun fontChoiceSummary(option: FontChoice): Int? = when (option) {
-    FontChoice.Bundled -> R.string.settings_font_bundled_summary
+    FontChoice.Allo -> R.string.settings_font_bundled_summary
+    FontChoice.PlusJakartaSans -> R.string.settings_font_plus_jakarta_sans_summary
     FontChoice.System -> R.string.settings_system_font_summary
     FontChoice.Custom -> null
 }

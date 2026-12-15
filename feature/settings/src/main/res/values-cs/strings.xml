@@ -56,11 +56,13 @@
   <string name="settings_themes_preview_apps">Zprávy\nFotoaparát\nMapy</string>
   <string name="settings_themes_preview_rail">ABC</string>
   <string name="settings_system_font_title">Systémové písmo</string>
-  <string name="settings_system_font_summary">Použít systémové písmo místo vestavěného písma Allo</string>
+  <string name="settings_system_font_summary">Použít systémové písmo místo vestavěného písma</string>
   <string name="settings_font_title">Písmo</string>
   <string name="settings_font_preview">Příliš žluťoučký kůň úpěl ďábelské ódy</string>
   <string name="settings_font_bundled">Allo</string>
   <string name="settings_font_bundled_summary">Vestavěné písmo DastLauncher</string>
+  <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
+  <string name="settings_font_plus_jakarta_sans_summary">Vestavěné písmo DastLauncher, širší a geometrické</string>
   <string name="settings_font_custom_fallback">Vlastní písmo</string>
   <string name="settings_font_add_file">Přidat soubor písma</string>
   <string name="settings_font_remove_file">Odebrat soubor písma</string>

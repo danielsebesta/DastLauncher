@@ -11,6 +11,8 @@ import dev.sebesta.dastlauncher.core.datastore.SettingsDataStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -49,25 +51,31 @@ internal class PreferencesSettingsRepository @Inject constructor(
     private val launcherAppearance: Flow<AppearanceSettings> = combine(
         launcherSettings.themeMode,
         launcherSettings.iconShape,
-        launcherSettings.useSystemFont,
         launcherSettings.materialSymbolsDefault,
         launcherSettings.unknownAppIconFallbackKey,
-    ) { theme, iconShapeKey, useSystemFont, symbolsDefault, unknownFallbackKey ->
+    ) { theme, iconShapeKey, symbolsDefault, unknownFallbackKey ->
         AppearanceSettings(
             theme = theme,
             iconShape = AppIconShape.fromKey(iconShapeKey),
-            useSystemFont = useSystemFont,
             materialSymbolsDefault = symbolsDefault,
             unknownAppIconFallback = UnknownAppIconFallback.fromStorageKey(unknownFallbackKey),
         )
     }
 
+    /** The font the two stores hold together: the platform choice, or the bundled family this module stores. */
+    private val launcherFont: Flow<LauncherFont> =
+        combine(values, launcherSettings.useSystemFont) { preferences, system ->
+            preferences.launcherFont(systemFont = system)
+        }
+
     override val appearance: Flow<AppearanceSettings> = combine(
         values,
         launcherAppearance,
+        launcherFont,
         homeSettings.settings,
-    ) { preferences, launcher, stored ->
+    ) { preferences, launcher, font, stored ->
         launcher.copy(
+            font = font,
             accent = preferences.accent(),
             homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
@@ -79,6 +87,8 @@ internal class PreferencesSettingsRepository @Inject constructor(
         // The theme cannot take AppearanceSettings (the app module wires it), so the resolved file is
         // published for the design system to pick up; a missing file publishes null and the default returns.
         CustomFontState.file = appearance.customFont?.let(customFonts::file)
+        // The glance clock's heavy face is read outside the type scale, so the family is published too.
+        LauncherFontState.font = appearance.font
     }
 
     private val blockOffset: Flow<Int> = launcherSettings.homeBlockOffsetDp.catch { cause ->
@@ -154,8 +164,9 @@ internal class PreferencesSettingsRepository @Inject constructor(
         launcherSettings.setIconShape(shape.key)
     }
 
-    override suspend fun setUseSystemFont(on: Boolean) {
-        launcherSettings.setUseSystemFont(on)
+    override suspend fun setFont(font: LauncherFont) {
+        launcherSettings.setUseSystemFont(font == LauncherFont.System)
+        dataStore.edit { it[StoredKeys.FontFamily] = font.key }
     }
 
     override suspend fun setFontSize(size: FontSize) {

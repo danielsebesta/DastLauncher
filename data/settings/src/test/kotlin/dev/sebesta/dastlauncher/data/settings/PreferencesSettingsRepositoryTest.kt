@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CustomFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFontState
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
@@ -57,6 +59,7 @@ class PreferencesSettingsRepositoryTest {
     fun stopStores() {
         scopes.forEach { it.cancel() }
         CustomFontState.file = null
+        LauncherFontState.font = LauncherFont.Allo
     }
 
     private fun repository(
@@ -211,14 +214,37 @@ class PreferencesSettingsRepositoryTest {
     }
 
     @Test
-    fun theSystemFontChoiceIsKeptByTheLauncherSettingsStore() = runTest {
+    fun theAlternativeBundledFamilyIsStoredUnderItsBackupName() = runTest {
+        val store = store()
         val launcherSettings = FakeLauncherSettingsStore()
-        val repository = repository(launcherSettings = launcherSettings)
+        val repository = repository(store, launcherSettings)
 
-        repository.setUseSystemFont(on = true)
+        repository.setFont(LauncherFont.PlusJakartaSans)
 
-        assertEquals(true, repository.appearance.first().useSystemFont)
+        assertEquals(LauncherFont.PlusJakartaSans, repository.appearance.first().font)
+        assertEquals("plus_jakarta_sans", store.data.first()[stringPreferencesKey("font_family")])
+        assertEquals(false, launcherSettings.useSystemFont.first())
+    }
+
+    @Test
+    fun theSystemFontChoiceIsKeptByTheLauncherSettingsStore() = runTest {
+        val store = store()
+        val launcherSettings = FakeLauncherSettingsStore()
+        val repository = repository(store, launcherSettings)
+
+        repository.setFont(LauncherFont.System)
+
+        assertEquals(LauncherFont.System, repository.appearance.first().font)
         assertEquals(true, launcherSettings.useSystemFont.first())
+    }
+
+    @Test
+    fun aStoredFamilyThisVersionDoesNotKnowReadsAsAllo() = runTest {
+        val store = store()
+        store.edit { it[stringPreferencesKey("font_family")] = "family_from_a_later_version" }
+        val repository = repository(store)
+
+        assertEquals(LauncherFont.Allo, repository.appearance.first().font)
     }
 
     @Test

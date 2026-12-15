@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
@@ -67,9 +68,8 @@ internal object BackupSettingsMapping {
             // The file itself never travels; "custom" only marks that this install has one (parity C8).
             appearance.customFont != null -> FONT_CUSTOM
 
-            appearance.useSystemFont -> FONT_SYSTEM
-
-            else -> FONT_BUNDLED
+            // The family's stable key is the backup name: "bundled" for Allo, "plus_jakarta_sans", "system".
+            else -> appearance.font.key
         }
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
         choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK] = appearance.unknownAppIconFallback.storageKey
@@ -148,8 +148,11 @@ internal object BackupSettingsMapping {
         )
     }
 
-    /** Whether [settings] asks for the platform font rather than the bundled one. */
-    fun fontUsesSystem(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_SYSTEM
+    /**
+     * The font family [settings] holds; a name this version does not know reads as the bundled default, and "custom"
+     * reads as the default too because the file it marks is applied apart from this.
+     */
+    fun fontOf(settings: BackupSettings): LauncherFont = LauncherFont.fromKey(settings.texts[SettingKey.FONT])
 
     /**
      * Whether [settings] asks for the picked font file. The file itself is never in a backup, so this only says
@@ -214,7 +217,5 @@ internal object BackupSettingsMapping {
         ThemeMode.PureBlack -> SettingKey.THEME_PURE_BLACK
     }
 
-    private const val FONT_SYSTEM: String = "system"
-    private const val FONT_BUNDLED: String = "bundled"
     private const val FONT_CUSTOM: String = "custom"
 }

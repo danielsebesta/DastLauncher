@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import org.junit.Assert.assertEquals
@@ -54,7 +55,7 @@ class IconAppearanceKeyTest {
     fun `an unrelated appearance change keeps the key`() {
         assertEquals(
             IconThemeConfiguration.appearanceKey(base, WALLPAPER_STAMP),
-            IconThemeConfiguration.appearanceKey(base.copy(useSystemFont = true), WALLPAPER_STAMP),
+            IconThemeConfiguration.appearanceKey(base.copy(font = LauncherFont.System), WALLPAPER_STAMP),
         )
     }
 

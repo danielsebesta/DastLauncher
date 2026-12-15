@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.data
 import dev.sebesta.dastlauncher.core.datastore.ActionButtonAction
 import dev.sebesta.dastlauncher.core.datastore.HomeSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -134,7 +135,7 @@ class StoredHomePreferencesSourceTest {
 
         override suspend fun setIconShape(shape: AppIconShape) = error("Not written in this test")
 
-        override suspend fun setUseSystemFont(on: Boolean) = error("Not written in this test")
+        override suspend fun setFont(font: LauncherFont) = error("Not written in this test")
 
         override suspend fun setThemedIcons(on: Boolean) = error("Not written in this test")
 

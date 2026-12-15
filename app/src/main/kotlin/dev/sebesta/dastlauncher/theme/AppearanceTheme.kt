@@ -19,7 +19,7 @@ internal fun AppearanceTheme(
 ) {
     DastLauncherTheme(
         themeMode = appearance.theme,
-        useSystemFont = appearance.useSystemFont,
+        font = appearance.font,
         fontSize = appearance.fontSize,
         colorSource = appearance.accent.toColorSource(),
         content = content,

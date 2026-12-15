@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -139,8 +140,8 @@ class SettingsViewModelTest {
             viewModel.onEvent(SettingsEvent.IconShapeSelected(AppIconShape.Squircle))
             assertEquals(AppIconShape.Squircle, awaitItem().appearance.iconShape)
 
-            viewModel.onEvent(SettingsEvent.SystemFontChanged(on = true))
-            assertEquals(true, awaitItem().appearance.useSystemFont)
+            viewModel.onEvent(SettingsEvent.FontSelected(LauncherFont.PlusJakartaSans))
+            assertEquals(LauncherFont.PlusJakartaSans, awaitItem().appearance.font)
         }
     }
 

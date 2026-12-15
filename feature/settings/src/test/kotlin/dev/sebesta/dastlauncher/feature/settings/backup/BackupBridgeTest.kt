@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.datastore.InstallState
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -211,7 +212,7 @@ class BackupBridgeTest {
         assertEquals(ThemeMode.Light, appearance.theme)
         assertEquals(10, appearance.homeDimPercent)
         assertEquals(AppIconShape.Circle, appearance.iconShape)
-        assertTrue(appearance.useSystemFont)
+        assertEquals(LauncherFont.System, appearance.font)
         val home = fixture.settingsRepo.home.first()
         assertEquals(ThumbSide.Right, home.thumbSide)
         assertTrue(home.showFavouriteLabels)

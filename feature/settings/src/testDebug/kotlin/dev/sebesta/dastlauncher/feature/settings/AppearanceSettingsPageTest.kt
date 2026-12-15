@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
@@ -91,15 +92,28 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     }
 
     @Test
-    fun theFontRowOffersTheThreeChoices() {
+    fun theFontRowOffersBothBundledFamiliesSystemAndThePickedFile() {
         show(SettingsPreviewData.appearance)
         composeRule.onNodeWithText("Font").performScrollTo()
         composeRule.onNodeWithText("Font").performClick()
 
         composeRule.onAllNodesWithText("Allo").onFirst().assertIsDisplayed()
+        composeRule.onNodeWithText("Plus Jakarta Sans").assertIsDisplayed()
+        composeRule.onNodeWithText("System font").assertIsDisplayed()
+        composeRule.onNodeWithText("Plus Jakarta Sans").performClick()
+
+        assertEquals(SettingsEvent.FontSelected(LauncherFont.PlusJakartaSans), events.single())
+    }
+
+    @Test
+    fun theSystemFontChoiceIsSentAsItsFamily() {
+        show(SettingsPreviewData.appearance)
+        composeRule.onNodeWithText("Font").performScrollTo()
+        composeRule.onNodeWithText("Font").performClick()
+
         composeRule.onNodeWithText("System font").performClick()
 
-        assertEquals(SettingsEvent.SystemFontChanged(on = true), events.single())
+        assertEquals(SettingsEvent.FontSelected(LauncherFont.System), events.single())
     }
 
     @Test

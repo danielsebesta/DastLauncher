@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.LocalWallpaperHint
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
@@ -265,14 +266,8 @@ private fun AppearanceDialogs(
             appearance = appearance,
             onSelect = { choice ->
                 onClose()
-                when (choice) {
-                    FontChoice.Bundled -> onEvent(SettingsEvent.SystemFontChanged(on = false))
-
-                    FontChoice.System -> onEvent(SettingsEvent.SystemFontChanged(on = true))
-
-                    // The picked file is already the choice; selecting it again changes nothing.
-                    FontChoice.Custom -> Unit
-                }
+                // The picked file is already the choice; selecting it again changes nothing.
+                choice.font?.let { onEvent(SettingsEvent.FontSelected(it)) }
             },
             onAddFile = {
                 onClose()
@@ -364,7 +359,7 @@ private fun AppearanceSettingsPageDarkPreview() {
                     accent = AccentSource.Preset("Teal"),
                     homeDimPercent = 30,
                     iconShape = AppIconShape.RoundedSquare,
-                    useSystemFont = true,
+                    font = LauncherFont.System,
                     themedIcons = true,
                 ),
                 isLoading = false,

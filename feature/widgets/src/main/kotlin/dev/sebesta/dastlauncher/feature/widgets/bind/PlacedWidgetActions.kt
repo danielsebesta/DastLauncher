@@ -15,6 +15,7 @@ import javax.inject.Singleton
  * never frees the widget id the way cancelling a first configure does.
  */
 @Singleton
+@Suppress("TooManyFunctions")
 internal class PlacedWidgetActions @Inject constructor(
     private val manager: WidgetManagerGateway,
     private val store: WidgetPlacementStore,
@@ -89,6 +90,23 @@ internal class PlacedWidgetActions @Inject constructor(
         committedRow(uuid) ?: return false
         store.moveOrder(uuid, delta)
         return true
+    }
+
+    /** Pages [uuid] into a stack, or into the stack that already has room on its surface. */
+    suspend fun addToStack(uuid: String): Boolean {
+        committedRow(uuid) ?: return false
+        return store.addToStack(uuid)
+    }
+
+    /** Takes [uuid] back out of its stack; the stack dissolves when one page remains. */
+    suspend fun removeFromStack(uuid: String): Boolean {
+        committedRow(uuid) ?: return false
+        return store.removeFromStack(uuid)
+    }
+
+    /** Remembers which page of [stackId] is showing. */
+    suspend fun selectStackPage(stackId: String, page: Int) {
+        store.selectStackPage(stackId, page)
     }
 
     private suspend fun committedRow(uuid: String): WidgetPlacement? =

@@ -63,6 +63,7 @@ class WidgetsViewModel @Inject internal constructor(
     private var windowDensity = DEFAULT_DENSITY
     private var pickerMode: WidgetPlacementMode = WidgetPlacementMode.Append
 
+    @Suppress("TooManyFunctions")
     private val placementTarget = object : WidgetsPlacementTarget {
         override fun openOptions(uuid: String?) {
             if (uuid != null) applyCapabilities(uuid, enterResize = false)
@@ -119,6 +120,20 @@ class WidgetsViewModel @Inject internal constructor(
         override fun moveWidget(uuid: String?, delta: Int) {
             if (uuid == null) return
             viewModelScope.launch { actions.move(uuid, delta) }
+        }
+
+        override fun addToStack(uuid: String?) {
+            if (uuid == null) return
+            viewModelScope.launch { actions.addToStack(uuid) }
+        }
+
+        override fun removeFromStack(uuid: String?) {
+            if (uuid == null) return
+            viewModelScope.launch { actions.removeFromStack(uuid) }
+        }
+
+        override fun selectStackPage(stackId: String, page: Int) {
+            viewModelScope.launch { actions.selectStackPage(stackId, page) }
         }
 
         override fun removeWidget(uuid: String?) {
@@ -184,6 +199,11 @@ class WidgetsViewModel @Inject internal constructor(
     init {
         viewModelScope.launch {
             store.observeHomeInlineList().collect(::onHomeWidgetsChanged)
+        }
+        viewModelScope.launch {
+            store.observeStacks().collect { stacks ->
+                state.update { it.copy(homeStacks = stacks) }
+            }
         }
         viewModelScope.launch {
             // A half-added widget is abandoned unless its result is on the way: [KEY_PENDING] survives process

@@ -8,12 +8,14 @@ import androidx.sqlite.execSQL
 
 /** Widget placements. Widget content, previews and notification text are not stored. */
 @Database(
-    entities = [WidgetPlacementEntity::class],
-    version = 4,
+    entities = [WidgetPlacementEntity::class, WidgetStackEntity::class],
+    version = 5,
     exportSchema = true,
 )
 internal abstract class WidgetDatabase : RoomDatabase() {
     abstract fun placements(): WidgetPlacementDao
+
+    abstract fun stacks(): WidgetStackDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -39,6 +41,28 @@ internal abstract class WidgetDatabase : RoomDatabase() {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL(
                     "ALTER TABLE widget_placements ADD COLUMN replacesClock INTEGER NOT NULL DEFAULT 0",
+                )
+            }
+        }
+
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    "ALTER TABLE widget_placements ADD COLUMN stackId TEXT",
+                )
+                connection.execSQL(
+                    "ALTER TABLE widget_placements ADD COLUMN stackOrder INTEGER NOT NULL DEFAULT 0",
+                )
+                connection.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `widget_stacks` (
+                        `stackId` TEXT NOT NULL,
+                        `surface` TEXT NOT NULL,
+                        `sortOrder` INTEGER NOT NULL DEFAULT 0,
+                        `selectedPage` INTEGER NOT NULL DEFAULT 0,
+                        PRIMARY KEY(`stackId`)
+                    )
+                    """.trimIndent(),
                 )
             }
         }

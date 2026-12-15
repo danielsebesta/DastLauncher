@@ -52,6 +52,16 @@ internal sealed interface WidgetsEvent {
 
     data class WidgetMoveDownRequested(val uuid: String) : WidgetsEvent
 
+    data object AddToStackRequested : WidgetsEvent
+
+    data object RemoveFromStackRequested : WidgetsEvent
+
+    data class WidgetAddToStackRequested(val uuid: String) : WidgetsEvent
+
+    data class WidgetRemoveFromStackRequested(val uuid: String) : WidgetsEvent
+
+    data class StackPageSelected(val stackId: String, val page: Int) : WidgetsEvent
+
     data object ResizeRequested : WidgetsEvent
 
     /** A height the resize frame settled on: a stepper tap, or a handle drag ending. Clamped before it persists. */

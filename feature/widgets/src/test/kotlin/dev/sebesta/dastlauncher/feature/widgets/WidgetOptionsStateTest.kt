@@ -80,4 +80,30 @@ class WidgetOptionsStateTest {
         assertTrue(options.fillsScreen)
         assertTrue(options.canResize)
     }
+
+    @Test
+    fun `add to stack appears only when another eligible widget can page with it`() {
+        val lone = placement(uuid = "lone")
+        val partner = placement(uuid = "partner")
+        val stacked = placement(uuid = "stacked").copy(stackId = "s", stackOrder = 0)
+
+        assertFalse(WidgetOptionsState.from(lone, listOf(lone), providerInfo()).canAddToStack)
+        assertTrue(WidgetOptionsState.from(lone, listOf(lone, partner), providerInfo()).canAddToStack)
+        assertTrue(WidgetOptionsState.from(lone, listOf(lone, stacked), providerInfo()).canAddToStack)
+        assertFalse(WidgetOptionsState.from(stacked, listOf(stacked, partner), providerInfo()).canAddToStack)
+    }
+
+    @Test
+    fun `remove from stack appears only for a stacked widget`() {
+        val stacked = placement(uuid = "stacked").copy(stackId = "s", stackOrder = 1)
+        val plain = placement(uuid = "plain")
+
+        val inStack = WidgetOptionsState.from(stacked, listOf(stacked, plain), providerInfo())
+        val alone = WidgetOptionsState.from(plain, listOf(stacked, plain), providerInfo())
+
+        assertTrue(inStack.inStack)
+        assertTrue(inStack.canRemoveFromStack)
+        assertFalse(alone.inStack)
+        assertFalse(alone.canRemoveFromStack)
+    }
 }

@@ -2,10 +2,12 @@ package dev.sebesta.dastlauncher.feature.widgets
 
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 
 internal data class WidgetsUiState(
     val homeWidgets: List<WidgetPlacement> = emptyList(),
+    val homeStacks: List<WidgetStackRecord> = emptyList(),
     val picker: WidgetPickerState? = null,
     val options: WidgetOptionsState? = null,
     val resizingUuid: String? = null,

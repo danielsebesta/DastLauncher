@@ -48,6 +48,8 @@
   <string name="widgets_resize_increase_symbol">+</string>
   <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">Přidat další widget</string>
+  <string name="widgets_action_add_to_stack">Přidat do zásobníku</string>
+  <string name="widgets_action_remove_from_stack">Odebrat ze zásobníku</string>
   <string name="widgets_action_replace">Nahradit widget</string>
   <string name="widgets_action_remove">Odebrat</string>
   <string name="widgets_label_work">%1$s, práce</string>
@@ -55,4 +57,7 @@
   <string name="widgets_unavailable_replace">Nahradit</string>
   <string name="widgets_could_not_load">Widget se nenačetl</string>
   <string name="widgets_reload">Načíst znovu</string>
+  <string name="widgets_stack_previous">Předchozí widget</string>
+  <string name="widgets_stack_next">Další widget</string>
+  <string name="widgets_stack_page">Stránka %1$d z %2$d</string>
 </resources>

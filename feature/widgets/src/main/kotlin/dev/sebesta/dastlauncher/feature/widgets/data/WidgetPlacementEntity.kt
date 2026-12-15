@@ -23,6 +23,8 @@ internal data class WidgetPlacementEntity(
     @ColumnInfo(defaultValue = "0") val sortOrder: Int = 0,
     @ColumnInfo(defaultValue = "0") val fillsScreen: Boolean = false,
     @ColumnInfo(defaultValue = "0") val replacesClock: Boolean = false,
+    val stackId: String? = null,
+    @ColumnInfo(defaultValue = "0") val stackOrder: Int = 0,
 )
 
 internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacement(
@@ -39,6 +41,8 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     sortOrder = sortOrder,
     fillsScreen = fillsScreen,
     replacesClock = replacesClock,
+    stackId = stackId,
+    stackOrder = stackOrder,
 )
 
 /** Private Space is never saved (spec rule 29); callers never hand such a placement to the store. */
@@ -59,6 +63,8 @@ internal fun WidgetPlacement.toEntity(): WidgetPlacementEntity {
         sortOrder = sortOrder,
         fillsScreen = fillsScreen,
         replacesClock = replacesClock,
+        stackId = stackId,
+        stackOrder = stackOrder,
     )
 }
 
@@ -68,7 +74,7 @@ internal fun WidgetSurface.stored(): String = when (this) {
     WidgetSurface.AppSheet -> SURFACE_ROW_POPUP
 }
 
-private fun String.toSurface(): WidgetSurface = when (this) {
+internal fun String.toSurface(): WidgetSurface = when (this) {
     SURFACE_WIDGET_PAGE -> WidgetSurface.WidgetPage
     SURFACE_ROW_POPUP -> WidgetSurface.AppSheet
     else -> WidgetSurface.HomeInline

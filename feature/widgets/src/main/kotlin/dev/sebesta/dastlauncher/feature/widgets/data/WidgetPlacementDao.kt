@@ -26,6 +26,12 @@ internal interface WidgetPlacementDao {
     @Query("SELECT * FROM widget_placements WHERE surface = :surface AND isPendingConfig = 0 ORDER BY sortOrder ASC")
     suspend fun committed(surface: String): List<WidgetPlacementEntity>
 
+    @Query("SELECT * FROM widget_placements WHERE isPendingConfig = 0 ORDER BY sortOrder ASC, uuid ASC")
+    fun observeCommittedAll(): Flow<List<WidgetPlacementEntity>>
+
+    @Query("SELECT * FROM widget_placements WHERE isPendingConfig = 0 ORDER BY sortOrder ASC, uuid ASC")
+    suspend fun committedAll(): List<WidgetPlacementEntity>
+
     @Upsert
     suspend fun upsert(entity: WidgetPlacementEntity)
 

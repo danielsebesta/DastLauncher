@@ -232,4 +232,68 @@ class RoomWidgetPlacementStoreTest {
         assertEquals(true, store.get("b")?.fillsScreen)
         database.close()
     }
+
+    @Test
+    fun `addToStack pairs the nearest widget and keeps page order`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
+        store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2))
+
+        assertTrue(store.addToStack("b"))
+
+        val stack = store.stacks().single()
+        assertEquals(listOf("a", "b"), stack.memberUuids)
+        assertEquals(0, stack.selectedPage)
+        assertEquals(0, store.get("a")?.stackOrder)
+        assertEquals(1, store.get("b")?.stackOrder)
+        assertEquals(stack.id, store.get("a")?.stackId)
+
+        store.selectStackPage(stack.id, 1)
+        assertEquals(1, store.stacks().single().selectedPage)
+
+        assertTrue(store.addToStack("c"))
+        assertEquals(listOf("a", "b", "c"), store.stacks().single().memberUuids)
+        database.close()
+    }
+
+    @Test
+    fun `removeFromStack keeps the remaining pages and frees the removed widget`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
+        store.save(placement(uuid = "c", appWidgetId = 3).copy(sortOrder = 2))
+        store.addToStack("a")
+        store.addToStack("c")
+        assertEquals(listOf("a", "b", "c"), store.stacks().single().memberUuids)
+
+        assertTrue(store.removeFromStack("b"))
+
+        assertEquals(listOf("a", "c"), store.stacks().single().memberUuids)
+        assertNull(store.get("b")?.stackId)
+        val order = store.observeHomeInlineList().first().map { it.uuid }
+        assertEquals(setOf("a", "c"), order.take(2).toSet())
+        assertEquals("b", order.last())
+        database.close()
+    }
+
+    @Test
+    fun `an exclusive flag detaches a stacked widget before it takes over`() = runTest {
+        val database = inMemoryDatabase()
+        val store = RoomWidgetPlacementStore(database)
+        store.save(placement(uuid = "a", appWidgetId = 1).copy(sortOrder = 0))
+        store.save(placement(uuid = "b", appWidgetId = 2).copy(sortOrder = 1))
+        store.addToStack("a")
+        assertEquals(2, store.stacks().single().size)
+
+        store.setFillsScreen("a", true)
+
+        assertEquals(true, store.get("a")?.fillsScreen)
+        assertNull(store.get("a")?.stackId)
+        assertTrue(store.stacks().isEmpty())
+        assertNull(store.get("b")?.stackId)
+        database.close()
+    }
 }

@@ -24,4 +24,8 @@ data class WidgetPlacement(
     val fillsScreen: Boolean = false,
     /** When true this widget stands in for the glance clock; the date stays below it (parity W3). */
     val replacesClock: Boolean = false,
+    /** The stack this widget pages inside, or null when it stands alone. */
+    val stackId: String? = null,
+    /** The page order inside [stackId]; meaningless when [stackId] is null. */
+    val stackOrder: Int = 0,
 )

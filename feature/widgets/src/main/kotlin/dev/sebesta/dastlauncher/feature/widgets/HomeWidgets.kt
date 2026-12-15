@@ -213,6 +213,7 @@ private fun HomeInlineSlotContent(
         slot = slot,
         actions = slotActions,
         windowHeightDp = current.windowHeightDp,
+        stacks = current.homeStacks,
     )
 }
 
@@ -255,6 +256,9 @@ private fun placedActions(
     onAddAnother = { onEvent(WidgetsEvent.AddAnotherRequested) },
     onMoveUp = { uuid -> onEvent(WidgetsEvent.WidgetMoveUpRequested(uuid)) },
     onMoveDown = { uuid -> onEvent(WidgetsEvent.WidgetMoveDownRequested(uuid)) },
+    onAddToStack = { uuid -> onEvent(WidgetsEvent.WidgetAddToStackRequested(uuid)) },
+    onRemoveFromStack = { uuid -> onEvent(WidgetsEvent.WidgetRemoveFromStackRequested(uuid)) },
+    onStackPageSelected = { stackId, page -> onEvent(WidgetsEvent.StackPageSelected(stackId, page)) },
     resizingUuid = resizingUuid,
     resizeBounds = resizeBounds,
     onResizeHeight = { onEvent(WidgetsEvent.HeightChanged(it)) },

@@ -26,9 +26,11 @@ import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightMetrics
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
+import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetsViewModel
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
@@ -86,6 +88,7 @@ internal fun HomeInlineWidgetsSlot(
     actions: HomeInlineSlotActions,
     modifier: Modifier = Modifier,
     windowHeightDp: Int? = null,
+    stacks: List<WidgetStackRecord> = emptyList(),
 ) {
     if (placements.isEmpty()) return
     val density = LocalDensity.current.density
@@ -118,29 +121,79 @@ internal fun HomeInlineWidgetsSlot(
         }
     }
 
+    val items = remember(placements, stacks) { homeSlotItems(placements, stacks) }
     Column(modifier = modifier.fillMaxWidth()) {
-        placements.forEachIndexed { index, placement ->
-            // The fill-screen dialog and the header slot own these ids' single host view.
-            if (placement.fillsScreen || placement.replacesClock) return@forEachIndexed
-            key(placement.uuid) {
-                SingleInlineWidgetItem(
-                    placement = placement,
-                    index = index,
-                    totalCount = placements.size,
-                    session = session,
-                    windowHeightDp = effectiveWindowHeightDp,
-                    density = density,
-                    actions = actions,
-                    onViewReady = { view ->
-                        if (view != null) viewsByUuid[placement.uuid] = view else viewsByUuid.remove(placement.uuid)
-                    },
-                    onTouchDown = { lastTouchedUuid = placement.uuid },
-                    onBoundsChange = { rect ->
-                        if (rect != null) boundsByUuid[placement.uuid] = rect else boundsByUuid.remove(placement.uuid)
-                        slot.bounds = unionRect(boundsByUuid.values)
-                    },
-                )
-            }
+        items.forEachIndexed { index, item ->
+            HomeSlotItemEntry(
+                item = item,
+                index = index,
+                totalCount = items.size,
+                session = session,
+                windowHeightDp = effectiveWindowHeightDp,
+                density = density,
+                actions = actions,
+                onViewReady = { uuid, view ->
+                    if (view != null) {
+                        viewsByUuid[uuid] = view
+                    } else {
+                        viewsByUuid.remove(uuid)
+                    }
+                },
+                onBoundsChange = { uuid, rect ->
+                    if (rect != null) {
+                        boundsByUuid[uuid] = rect
+                    } else {
+                        boundsByUuid.remove(uuid)
+                    }
+                    slot.bounds = unionRect(boundsByUuid.values)
+                },
+                onTouchUuid = { lastTouchedUuid = it },
+            )
+        }
+    }
+}
+
+@Composable
+private fun HomeSlotItemEntry(
+    item: HomeSlotItem,
+    index: Int,
+    totalCount: Int,
+    session: WidgetHostSession,
+    windowHeightDp: Int,
+    density: Float,
+    actions: HomeInlineSlotActions,
+    onViewReady: (String, AppWidgetHostView?) -> Unit,
+    onBoundsChange: (String, Rect?) -> Unit,
+    onTouchUuid: (String) -> Unit,
+) {
+    when (item) {
+        is HomeSlotItem.Single -> key(item.placement.uuid) {
+            SingleInlineWidgetItem(
+                placement = item.placement,
+                index = index,
+                totalCount = totalCount,
+                session = session,
+                windowHeightDp = windowHeightDp,
+                density = density,
+                actions = actions,
+                onViewReady = { view -> onViewReady(item.placement.uuid, view) },
+                onTouchDown = { onTouchUuid(item.placement.uuid) },
+                onBoundsChange = { rect -> onBoundsChange(item.placement.uuid, rect) },
+            )
+        }
+
+        is HomeSlotItem.Stack -> key(item.stack.id) {
+            WidgetStackHost(
+                stack = item.stack,
+                members = item.members,
+                session = session,
+                windowHeightDp = windowHeightDp,
+                density = density,
+                actions = actions,
+                onViewReady = onViewReady,
+                onTouchDown = onTouchUuid,
+                onBoundsChange = { rect -> onBoundsChange(item.stack.id, rect) },
+            )
         }
     }
 }
@@ -194,7 +247,7 @@ private fun SingleInlineWidgetItem(
 }
 
 @Composable
-private fun InlineItemBody(
+internal fun InlineItemBody(
     placement: WidgetPlacement,
     info: AppWidgetProviderInfo?,
     view: AppWidgetHostView?,
@@ -207,6 +260,10 @@ private fun InlineItemBody(
     onTouchDown: () -> Unit,
     onBoundsChange: (Rect?) -> Unit,
     modifier: Modifier = Modifier,
+    moveActionsOverride: HostedWidgetMoveActions? = null,
+    optionActionsOverride: HostedWidgetOptionActions? = null,
+    heightDpOverride: Int? = null,
+    maxHeightDpOverride: Int? = null,
 ) {
     val appWidgetId = placement.appWidgetId
     when {
@@ -232,9 +289,9 @@ private fun InlineItemBody(
             view = view,
             windowHeightDp = windowHeightDp,
             density = density,
-            moveActions = inlineMoveActions(index, totalCount, placement.uuid, actions),
+            moveActions = moveActionsOverride ?: inlineMoveActions(index, totalCount, placement.uuid, actions),
             onOptions = { actions.onOptions(placement.uuid) },
-            optionActions = hostedWidgetOptionActions(placement, actions),
+            optionActions = optionActionsOverride ?: hostedWidgetOptionActions(placement, actions),
             onTouchDown = onTouchDown,
             onBoundsChange = onBoundsChange,
             resizing = actions.resizingUuid == placement.uuid,
@@ -242,6 +299,8 @@ private fun InlineItemBody(
             onResizeHeight = actions.onResizeHeight,
             onResizeEnd = actions.onResizeEnd,
             modifier = modifier,
+            heightDpOverride = heightDpOverride,
+            maxHeightDpOverride = maxHeightDpOverride,
         )
     }
 }
@@ -261,7 +320,7 @@ private fun inlineMoveActions(
 
 /** The hosted widget itself, inside the resize frame while resizing and plain otherwise. */
 @Composable
-private fun PlacedWidgetContent(
+internal fun PlacedWidgetContent(
     placement: WidgetPlacement,
     info: AppWidgetProviderInfo,
     view: AppWidgetHostView,
@@ -277,6 +336,8 @@ private fun PlacedWidgetContent(
     onResizeHeight: (Int) -> Unit,
     onResizeEnd: () -> Unit,
     modifier: Modifier = Modifier,
+    heightDpOverride: Int? = null,
+    maxHeightDpOverride: Int? = null,
 ) {
     val hostedLabel = if (placement.profileKind == WidgetProfileKind.Work) {
         stringResource(R.string.widgets_label_work, placement.savedLabel)
@@ -284,17 +345,9 @@ private fun PlacedWidgetContent(
         placement.savedLabel
     }
     val optionsLabel = stringResource(R.string.widgets_options)
-    val effectiveBounds = WidgetResizePolicy.bounds(info, windowHeightDp, density)
-    val resolvedHeightDp = if (placement.heightDp > 0) {
-        effectiveBounds.clamp(placement.heightDp)
-    } else {
-        WidgetResizePolicy.initialHeightDp(info, windowHeightDp, density)
-    }
-    val windowCapDp = maxOf(
-        resolvedHeightDp,
-        windowHeightDp * WidgetHeightMetrics.MAX_WINDOW_PERCENT / 100,
-    )
-    val maxHeightDp = maxOf(effectiveBounds.maxDp, windowCapDp)
+    val (memberHeightDp, memberMaxHeightDp) = widgetHeightLayout(placement, info, windowHeightDp, density)
+    val resolvedHeightDp = heightDpOverride ?: memberHeightDp
+    val maxHeightDp = maxHeightDpOverride ?: maxOf(memberMaxHeightDp, resolvedHeightDp)
 
     val hosted: @Composable (Int, Int, Modifier) -> Unit = { minHeightDp, maxAllowedDp, hostedModifier ->
         HostedWidgetView(
@@ -322,6 +375,68 @@ private fun PlacedWidgetContent(
     } else {
         hosted(resolvedHeightDp, maxHeightDp, modifier)
     }
+}
+
+/** Resolved height and the wrap ceiling for one placed widget, shared by single items and stack pages. */
+internal fun widgetHeightLayout(
+    placement: WidgetPlacement,
+    info: AppWidgetProviderInfo,
+    windowHeightDp: Int,
+    density: Float,
+): Pair<Int, Int> {
+    val bounds = WidgetResizePolicy.bounds(info, windowHeightDp, density)
+    val resolved = if (placement.heightDp > 0) {
+        bounds.clamp(placement.heightDp)
+    } else {
+        WidgetResizePolicy.initialHeightDp(info, windowHeightDp, density)
+    }
+    val windowCap = maxOf(resolved, windowHeightDp * WidgetHeightMetrics.MAX_WINDOW_PERCENT / 100)
+    return resolved to maxOf(bounds.maxDp, windowCap)
+}
+
+private sealed interface HomeSlotItem {
+    val sortOrder: Int
+    val key: String
+
+    data class Single(
+        val placement: WidgetPlacement,
+        override val sortOrder: Int,
+        override val key: String,
+    ) : HomeSlotItem
+
+    data class Stack(
+        val stack: WidgetStackRecord,
+        val members: List<WidgetPlacement>,
+        override val sortOrder: Int,
+        override val key: String,
+    ) : HomeSlotItem
+}
+
+private fun homeSlotItems(
+    placements: List<WidgetPlacement>,
+    stacks: List<WidgetStackRecord>,
+): List<HomeSlotItem> {
+    val eligible = { placement: WidgetPlacement ->
+        !placement.fillsScreen && !placement.replacesClock
+    }
+    val placementByUuid = placements.associateBy { it.uuid }
+    val stackItems = stacks
+        .filter { it.surface == WidgetSurface.HomeInline }
+        .mapNotNull { stack ->
+            val members = stack.memberUuids
+                .mapNotNull(placementByUuid::get)
+                .filter(eligible)
+            if (members.size >= 2) {
+                HomeSlotItem.Stack(stack, members, stack.sortOrder, stack.id)
+            } else {
+                null
+            }
+        }
+    val stackedIds = stackItems.mapTo(HashSet()) { it.stack.id }
+    val singles = placements
+        .filter { eligible(it) && (it.stackId == null || it.stackId !in stackedIds) }
+        .map { HomeSlotItem.Single(it, it.sortOrder, it.uuid) }
+    return (singles + stackItems).sortedWith(compareBy({ it.sortOrder }, { it.key }))
 }
 
 private fun unionRect(rects: Collection<Rect>): Rect? {

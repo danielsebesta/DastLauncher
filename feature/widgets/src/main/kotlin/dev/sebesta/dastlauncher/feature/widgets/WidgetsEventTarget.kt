@@ -117,6 +117,21 @@ private fun dispatchLayoutOrRemoveEvent(
         is WidgetsEvent.WidgetMoveDownRequested -> target.moveWidget(event.uuid, MOVE_DOWN_DELTA)
         WidgetsEvent.RemoveRequested -> target.removeWidget(activeUuid)
         is WidgetsEvent.RemoveWidgetRequested -> target.removeWidget(event.uuid)
+        else -> dispatchStackEvent(event, activeUuid, target)
+    }
+}
+
+private fun dispatchStackEvent(
+    event: WidgetsEvent,
+    activeUuid: String?,
+    target: WidgetsPlacementTarget,
+) {
+    when (event) {
+        WidgetsEvent.AddToStackRequested -> target.addToStack(activeUuid)
+        WidgetsEvent.RemoveFromStackRequested -> target.removeFromStack(activeUuid)
+        is WidgetsEvent.WidgetAddToStackRequested -> target.addToStack(event.uuid)
+        is WidgetsEvent.WidgetRemoveFromStackRequested -> target.removeFromStack(event.uuid)
+        is WidgetsEvent.StackPageSelected -> target.selectStackPage(event.stackId, event.page)
         else -> Unit
     }
 }

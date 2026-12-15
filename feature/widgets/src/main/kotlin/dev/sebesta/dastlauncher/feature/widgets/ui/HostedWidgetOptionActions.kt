@@ -16,6 +16,14 @@ internal data class HostedWidgetOptionActions(
     val onFillScreen: (() -> Unit)? = null,
     val addAnotherLabel: String = "",
     val onAddAnother: (() -> Unit)? = null,
+    val addToStackLabel: String = "",
+    val onAddToStack: (() -> Unit)? = null,
+    val removeFromStackLabel: String = "",
+    val onRemoveFromStack: (() -> Unit)? = null,
+    val previousPageLabel: String = "",
+    val onPreviousPage: (() -> Unit)? = null,
+    val nextPageLabel: String = "",
+    val onNextPage: (() -> Unit)? = null,
     val removeLabel: String = "",
     val onRemove: (() -> Unit)? = null,
 )
@@ -39,6 +47,18 @@ internal fun hostedWidgetOptionActions(
     },
     addAnotherLabel = stringResource(R.string.widgets_action_add_another),
     onAddAnother = actions.onAddAnother,
+    addToStackLabel = stringResource(R.string.widgets_action_add_to_stack),
+    onAddToStack = if (placement.stackId == null) {
+        actions.onAddToStack?.let { callback -> { callback(placement.uuid) } }
+    } else {
+        null
+    },
+    removeFromStackLabel = stringResource(R.string.widgets_action_remove_from_stack),
+    onRemoveFromStack = if (placement.stackId != null) {
+        actions.onRemoveFromStack?.let { callback -> { callback(placement.uuid) } }
+    } else {
+        null
+    },
     removeLabel = stringResource(R.string.widgets_action_remove),
     onRemove = { actions.onRemove(placement.uuid) },
 )

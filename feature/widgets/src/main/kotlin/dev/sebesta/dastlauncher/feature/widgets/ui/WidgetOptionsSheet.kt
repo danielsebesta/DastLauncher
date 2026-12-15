@@ -16,6 +16,8 @@ import androidx.compose.material.icons.outlined.ArrowUpward
 import androidx.compose.material.icons.outlined.AspectRatio
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Height
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.LayersClear
 import androidx.compose.material.icons.outlined.OpenInFull
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Settings
@@ -99,7 +101,7 @@ internal fun WidgetOptionsContent(
         )
         SegmentedCardGroup {
             layoutAndSettingsRows(state = state, onEvent = onEvent)
-            placementRows(onEvent = onEvent)
+            placementRows(state = state, onEvent = onEvent)
         }
     }
 }
@@ -177,7 +179,24 @@ private fun SegmentedCardGroupScope.toggleRows(
     }
 }
 
-private fun SegmentedCardGroupScope.placementRows(onEvent: (WidgetsEvent) -> Unit) {
+private fun SegmentedCardGroupScope.placementRows(
+    state: WidgetOptionsState,
+    onEvent: (WidgetsEvent) -> Unit,
+) {
+    if (state.canAddToStack) {
+        actionRow(
+            titleRes = R.string.widgets_action_add_to_stack,
+            icon = Icons.Outlined.Layers,
+            onClick = { onEvent(WidgetsEvent.AddToStackRequested) },
+        )
+    }
+    if (state.canRemoveFromStack) {
+        actionRow(
+            titleRes = R.string.widgets_action_remove_from_stack,
+            icon = Icons.Outlined.LayersClear,
+            onClick = { onEvent(WidgetsEvent.RemoveFromStackRequested) },
+        )
+    }
     actionRow(
         titleRes = R.string.widgets_action_add_another,
         icon = Icons.Outlined.Add,

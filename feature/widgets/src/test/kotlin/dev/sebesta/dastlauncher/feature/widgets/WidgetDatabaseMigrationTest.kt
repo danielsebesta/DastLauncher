@@ -14,6 +14,8 @@ import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -70,6 +72,7 @@ class WidgetDatabaseMigrationTest {
                 WidgetDatabase.MIGRATION_1_2,
                 WidgetDatabase.MIGRATION_2_3,
                 WidgetDatabase.MIGRATION_3_4,
+                WidgetDatabase.MIGRATION_4_5,
             )
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
@@ -133,7 +136,7 @@ class WidgetDatabaseMigrationTest {
             sqlite.version = 2
         }
         val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
-            .addMigrations(WidgetDatabase.MIGRATION_2_3, WidgetDatabase.MIGRATION_3_4)
+            .addMigrations(WidgetDatabase.MIGRATION_2_3, WidgetDatabase.MIGRATION_3_4, WidgetDatabase.MIGRATION_4_5)
             .setQueryCoroutineContext(Dispatchers.Unconfined)
             .build()
         try {
@@ -141,6 +144,60 @@ class WidgetDatabaseMigrationTest {
             assertEquals(true, loaded.fullWidth)
             assertFalse(loaded.fillsScreen)
             assertFalse(loaded.replacesClock)
+        } finally {
+            migrated.close()
+            context.deleteDatabase(name)
+        }
+    }
+
+    @Test
+    fun `migrates v4 to v5 with stack membership empty`() = runTest {
+        val name = "w-mig-4.db"
+        val dbFile = context.getDatabasePath(name)
+        dbFile.parentFile?.mkdirs()
+        SQLiteDatabase.openOrCreateDatabase(dbFile, null).use { sqlite ->
+            sqlite.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `widget_placements` (
+                    `uuid` TEXT NOT NULL, `appWidgetId` INTEGER, `providerPackage` TEXT NOT NULL,
+                    `providerClass` TEXT NOT NULL, `profileKind` TEXT NOT NULL, `profileSerial` INTEGER,
+                    `surface` TEXT NOT NULL, `heightDp` INTEGER NOT NULL, `savedLabel` TEXT NOT NULL,
+                    `isPendingConfig` INTEGER NOT NULL, `fullWidth` INTEGER NOT NULL DEFAULT 0,
+                    `sortOrder` INTEGER NOT NULL DEFAULT 0, `fillsScreen` INTEGER NOT NULL DEFAULT 0,
+                    `replacesClock` INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(`uuid`)
+                )
+                """.trimIndent(),
+            )
+            sqlite.execSQL(
+                """
+                INSERT INTO widget_placements (
+                    uuid, appWidgetId, providerPackage, providerClass, profileKind,
+                    profileSerial, surface, heightDp, savedLabel, isPendingConfig,
+                    fullWidth, sortOrder, fillsScreen, replacesClock
+                ) VALUES
+                    ('a', 1, 'dev.example', 'dev.example.Widget', 'personal', 0,
+                     'home_inline', 120, 'One', 0, 0, 0, 0, 0),
+                    ('b', 2, 'dev.example', 'dev.example.Widget', 'personal', 0,
+                     'home_inline', 120, 'Two', 0, 0, 1, 0, 0)
+                """.trimIndent(),
+            )
+            sqlite.version = 4
+        }
+        val migrated = Room.databaseBuilder<WidgetDatabase>(context, name)
+            .addMigrations(WidgetDatabase.MIGRATION_4_5)
+            .setQueryCoroutineContext(Dispatchers.Unconfined)
+            .build()
+        try {
+            val store = RoomWidgetPlacementStore(migrated)
+            val loaded = store.list().associateBy { it.uuid }
+            assertNull(loaded.getValue("a").stackId)
+            assertEquals(0, loaded.getValue("a").stackOrder)
+            assertTrue(store.stacks().isEmpty())
+
+            assertTrue(store.addToStack("a"))
+            val stack = store.stacks().single()
+            assertEquals(2, stack.size)
+            assertEquals(setOf("a", "b"), stack.memberUuids.toSet())
         } finally {
             migrated.close()
             context.deleteDatabase(name)

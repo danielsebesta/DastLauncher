@@ -106,6 +106,10 @@ private fun buildCustomActions(
     addAction(optionActions.replaceClockLabel, optionActions.onReplaceClock)
     addAction(optionActions.fillScreenLabel, optionActions.onFillScreen)
     addAction(optionActions.addAnotherLabel, optionActions.onAddAnother)
+    addAction(optionActions.addToStackLabel, optionActions.onAddToStack)
+    addAction(optionActions.removeFromStackLabel, optionActions.onRemoveFromStack)
+    addAction(optionActions.previousPageLabel, optionActions.onPreviousPage)
+    addAction(optionActions.nextPageLabel, optionActions.onNextPage)
     addAction(optionActions.removeLabel, optionActions.onRemove)
 }
 

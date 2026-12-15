@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.data
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 
 /** Saves placements: provider, profile, size and the device-local widget id. Never widget content. */
@@ -51,6 +52,24 @@ interface WidgetPlacementStore {
 
     /** Moves an existing committed placement by [delta] positions (-1 for up, +1 for down) within its surface. */
     suspend fun moveOrder(uuid: String, delta: Int) = Unit
+
+    /** Committed stacks on every surface, assembled from placement membership. */
+    fun observeStacks(): Flow<List<WidgetStackRecord>> = flowOf(emptyList())
+
+    suspend fun stacks(): List<WidgetStackRecord> = emptyList()
+
+    /**
+     * Adds the committed placement [uuid] to a stack on its surface: an existing stack with room when one
+     * exists, otherwise a new stack paired with the nearest eligible placement. False when there is nothing
+     * to stack with or the stack limit is reached.
+     */
+    suspend fun addToStack(uuid: String): Boolean = false
+
+    /** Takes [uuid] out of its stack. The stack dissolves when fewer than two pages remain. */
+    suspend fun removeFromStack(uuid: String): Boolean = false
+
+    /** Remembers the page a stack is showing so a recreated host opens on it. */
+    suspend fun selectStackPage(stackId: String, page: Int) = Unit
 
     suspend fun delete(uuid: String)
 }

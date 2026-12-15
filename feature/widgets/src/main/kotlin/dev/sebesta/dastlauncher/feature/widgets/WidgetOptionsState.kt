@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets
 
 import android.appwidget.AppWidgetProviderInfo
+import dev.sebesta.dastlauncher.data.widgets.WidgetStackLimits
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetReconfigurePolicy
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetSettingsPolicy
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
@@ -26,6 +27,9 @@ internal data class WidgetOptionsState(
     val replacesClock: Boolean = false,
     val canMoveUp: Boolean = false,
     val canMoveDown: Boolean = false,
+    val inStack: Boolean = false,
+    val canAddToStack: Boolean = false,
+    val canRemoveFromStack: Boolean = false,
 ) {
     val canMove: Boolean get() = canMoveUp || canMoveDown
 
@@ -37,6 +41,17 @@ internal data class WidgetOptionsState(
         ): WidgetOptionsState {
             val index = allWidgets.indexOfFirst { it.uuid == placement.uuid }
             val hasMultiple = allWidgets.size > 1 && index >= 0
+            val inStack = placement.stackId != null
+            val stackHasRoom = allWidgets
+                .filter { it.stackId != null }
+                .groupBy { it.stackId }
+                .values
+                .any { it.size < WidgetStackLimits.MAX_WIDGETS }
+            val hasStackPartner = allWidgets.any {
+                it.uuid != placement.uuid && it.stackId == null && !it.fillsScreen && !it.replacesClock
+            }
+            val canAddToStack = !inStack && !placement.fillsScreen && !placement.replacesClock &&
+                (stackHasRoom || hasStackPartner)
             return WidgetOptionsState(
                 uuid = placement.uuid,
                 label = placement.savedLabel,
@@ -48,6 +63,9 @@ internal data class WidgetOptionsState(
                 replacesClock = placement.replacesClock,
                 canMoveUp = hasMultiple && index > 0,
                 canMoveDown = hasMultiple && index < allWidgets.lastIndex,
+                inStack = inStack,
+                canAddToStack = canAddToStack,
+                canRemoveFromStack = inStack,
             )
         }
     }

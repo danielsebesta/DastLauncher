@@ -129,6 +129,17 @@
   <string name="settings_notifications_access_details">Previews under rows, badges on icons, the notification listener</string>
   <string name="settings_notifications_dnd_title">Respect Do Not Disturb</string>
   <string name="settings_notifications_dnd_summary">Hide badges and previews while the system silences notifications</string>
+  <string name="settings_summary_group_title">Notification summary</string>
+  <string name="settings_summary_enabled_title">Scheduled summary</string>
+  <string name="settings_summary_enabled_summary">One quiet notification with just the counts, at the times below</string>
+  <string name="settings_summary_times_title">Summary times</string>
+  <string name="settings_summary_permission_title">Allow notifications?</string>
+  <string name="settings_summary_permission_message">To post the summary, DastLauncher needs permission to show notifications. The summary says only how many notifications are waiting, never what they say.</string>
+  <string name="settings_summary_permission_continue">Continue</string>
+  <string name="settings_summary_permission_not_now">Not now</string>
+  <string name="settings_summary_blocked_message">Notifications are blocked for DastLauncher, so the summary can\'t be posted. Allow them in the system settings.</string>
+  <string name="settings_summary_blocked_open">Open settings</string>
+  <string name="settings_summary_blocked_dismiss">Dismiss</string>
   <string name="settings_about_version">Version</string>
   <string name="settings_about_app_info">App info</string>
   <string name="settings_about_default_launcher">Change default launcher</string>
@@ -365,6 +376,8 @@
   <string name="settings_search_synonyms_web_engine">browser, internet, google, duckduckgo, seznam</string>
   <string name="settings_search_synonyms_notification_access">notifications, alerts, listener, previews, badges</string>
   <string name="settings_search_synonyms_do_not_disturb">dnd, silent, quiet, interruptions</string>
+  <string name="settings_search_synonyms_notification_summary">digest, daily, schedule, recap, report</string>
+  <string name="settings_search_synonyms_notification_summary_times">time, hour, when, morning, evening</string>
   <string name="settings_search_synonyms_swipe_down">notifications, shade, quick settings</string>
   <string name="settings_search_synonyms_double_tap">double tap, tap twice, lock</string>
   <string name="settings_search_synonyms_long_press">long press, press and hold</string>

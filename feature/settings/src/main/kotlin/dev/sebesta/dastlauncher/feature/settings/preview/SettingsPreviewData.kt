@@ -9,6 +9,7 @@ import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
@@ -58,6 +59,11 @@ internal object SettingsPreviewData {
         notificationAccessGranted = false,
         respectDoNotDisturb = true,
         isLoading = false,
+    )
+
+    val notificationsSummaryOn = notifications.copy(
+        notificationAccessGranted = true,
+        summarySchedule = SummarySchedule(enabled = true),
     )
 
     val gestures = SettingsUiState(

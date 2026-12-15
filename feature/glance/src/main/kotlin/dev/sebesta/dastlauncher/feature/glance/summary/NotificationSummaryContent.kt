@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
-import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +11,7 @@ import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.pluralStringResource
@@ -24,17 +24,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
-import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
-import dev.sebesta.dastlauncher.core.designsystem.component.items
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.feature.glance.R
 
 /**
  * The summary sheet's body without the modal wrapper, for previews and goldens: the access prompt while access is
- * off, an empty state when nothing is waiting, and otherwise one row per app, newest first.
+ * off, an empty state when nothing is waiting, and otherwise a section per app, newest first, with the footer.
  *
  * @param onOpenAccessSettings opens the system page where notification access is granted.
  * @param onOpenAppInfo opens DastLauncher's App info, where "Allow restricted settings" lives.
@@ -87,6 +84,9 @@ internal fun NotificationSummaryContent(
 
             else -> SummaryList(state = state, onEvent = onEvent)
         }
+        if (state.accessGranted && !state.explanationShown) {
+            NotificationSummaryFooter(nextSummaryMillis = state.nextSummaryMillis, onEvent = onEvent)
+        }
     }
 }
 
@@ -94,9 +94,14 @@ internal fun NotificationSummaryContent(
 private fun SummaryList(state: NotificationSummaryUiState, onEvent: (NotificationSummaryEvent) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.Medium)) {
         SummaryHeadline(state)
-        SegmentedCardGroup {
-            items(state.groups) { group ->
-                NotificationSummaryRow(group = group, nowMillis = state.nowMillis, onEvent = onEvent)
+        state.groups.forEach { group ->
+            key(group.appId) {
+                NotificationSummaryGroupSection(
+                    group = group,
+                    expanded = group.appId in state.expanded,
+                    nowMillis = state.nowMillis,
+                    onEvent = onEvent,
+                )
             }
         }
     }
@@ -124,37 +129,6 @@ private fun SummaryHeadline(state: NotificationSummaryUiState) {
             )
         }
     }
-}
-
-internal object NotificationSummaryPreviewData {
-    const val NOW_MILLIS: Long = 10 * DateUtils.HOUR_IN_MILLIS
-    private const val WORK_SERIAL = 10L
-
-    val groups: List<NotificationSummaryGroup> = listOf(
-        group("dev.example.chat", "Chat", count = 3, title = "Alice", minutesAgo = 2),
-        group("dev.example.mail", "Mail", count = 12, title = "Weekly report from the planning team", minutesAgo = 45),
-        group("dev.example.bank", "Bank", count = 1, title = null, minutesAgo = 90, clearable = false),
-        group("dev.example.tasks", "Tasks", count = 2, title = "Review", minutesAgo = 300, workProfile = true),
-    )
-
-    private fun group(
-        packageName: String,
-        label: String,
-        count: Int,
-        title: String?,
-        minutesAgo: Long,
-        clearable: Boolean = true,
-        workProfile: Boolean = false,
-    ) = NotificationSummaryGroup(
-        appId = AppEntryId(packageName, "$packageName.Main", if (workProfile) WORK_SERIAL else 0L),
-        label = label,
-        workProfile = workProfile,
-        count = count,
-        title = title,
-        postedAtMillis = NOW_MILLIS - minutesAgo * DateUtils.MINUTE_IN_MILLIS,
-        newestKey = "$packageName|newest",
-        clearableKeys = if (clearable) List(count) { "$packageName|$it" } else emptyList(),
-    )
 }
 
 @Preview(widthDp = 360, heightDp = 640)

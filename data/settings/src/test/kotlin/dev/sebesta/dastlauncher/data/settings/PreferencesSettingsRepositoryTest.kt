@@ -494,6 +494,37 @@ class PreferencesSettingsRepositoryTest {
         assertTrue(File(fontsDir, "font-1").isFile)
     }
 
+    @Test
+    fun anEmptyFileReadsTheSummaryScheduleAsOffWithTheDefaultTimes() = runTest {
+        assertEquals(SummarySchedule(), repository().summarySchedule.first())
+        assertEquals(false, SummarySchedule().enabled)
+        assertEquals(listOf("08:00", "13:00", "19:00"), SummarySchedule().times.map(SummaryTime::format))
+    }
+
+    @Test
+    fun theSummaryScheduleIsStoredUnderItsBackupNamesAndReadBack() = runTest {
+        val store = store()
+        val repository = repository(store)
+        val schedule = SummarySchedule(enabled = true, times = listOf(SummaryTime(19, 30), SummaryTime(7, 5)))
+
+        repository.setSummarySchedule(schedule)
+
+        assertEquals(schedule.normalized(), repository.summarySchedule.first())
+        assertEquals(true, store.data.first()[booleanPreferencesKey("notification_summary_enabled")])
+        assertEquals("07:05,19:30", store.data.first()[stringPreferencesKey("notification_summary_times")])
+    }
+
+    @Test
+    fun aDamagedSummaryTimeListReadsAsTheDefaultTimesAndKeepsTheSwitch() = runTest {
+        val store = store()
+        store.edit {
+            it[booleanPreferencesKey("notification_summary_enabled")] = true
+            it[stringPreferencesKey("notification_summary_times")] = "25:00,noon,8:7"
+        }
+
+        assertEquals(SummarySchedule(enabled = true), repository(store).summarySchedule.first())
+    }
+
     private fun store(): DataStore<Preferences> {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scopes += scope

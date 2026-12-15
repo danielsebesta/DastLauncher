@@ -36,6 +36,10 @@ internal object StoredKeys {
     val FontFamily = stringPreferencesKey("font_family")
     val CustomFontFile = stringPreferencesKey("custom_font_file")
     val CustomFontName = stringPreferencesKey("custom_font_name")
+    val NotificationSummaryEnabled = booleanPreferencesKey("notification_summary_enabled")
+
+    /** The summary times as `HH:mm` joined by commas; the backup carries the same strings as a list. */
+    val NotificationSummaryTimes = stringPreferencesKey("notification_summary_times")
 
     /** Android 15's hide-when-locked switch; deliberately absent from the backup catalog. */
     val PrivateSpaceHideWhenLocked = booleanPreferencesKey("private_space_hide_when_locked")

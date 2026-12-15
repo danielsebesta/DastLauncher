@@ -8,6 +8,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 /**
  * Every stored setting (settings spec section 7, customisation spec section 7). Values are read as flows, so a change
@@ -28,6 +29,12 @@ interface SettingsRepository {
     /** The seven gesture bindings (gestures spec section 2.6); defaults until each is changed. */
     val gestures: Flow<GestureBindings>
 
+    /**
+     * The scheduled notification summary (parity N5): off with the default times until the user turns it on. A
+     * stored value that cannot be read falls back to its default without touching the other.
+     */
+    val summarySchedule: Flow<SummarySchedule> get() = flowOf(SummarySchedule())
+
     suspend fun setTheme(theme: ThemeMode)
 
     /**
@@ -46,6 +53,9 @@ interface SettingsRepository {
         setUnknownAppIconFallback(next.unknownAppIconFallback)
         setCustomFont(next.customFont)
     }
+
+    /** Stores [schedule] in canonical form; the alarm that fires it follows the stored value, not this call. */
+    suspend fun setSummarySchedule(schedule: SummarySchedule) = Unit
 
     suspend fun setAccent(accent: AccentSource)
 

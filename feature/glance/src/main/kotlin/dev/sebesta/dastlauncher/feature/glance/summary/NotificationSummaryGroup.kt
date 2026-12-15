@@ -4,27 +4,28 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
 /**
- * The notifications of one app as the summary shows them: how many, when the newest came, and the newest one's
- * lock-screen title (notifications spec §2.9).
+ * The notifications of one app as the summary lists them (notifications spec §2.9 rules 39–40).
  *
- * @property title the title a lock screen would show for the newest notification, or null when the app marked it
- *   secret, or private without a public version; the row then shows the app and the count only.
- * @property newestKey the notification a tap opens. It is a notification key, so it never leaves memory.
- * @property clearableKeys the notifications "Dismiss" may cancel; empty when the system lets none go.
+ * @property notifications every normal notification of the app, newest first and never empty. The sheet shows the
+ *   first [COLLAPSED_COUNT] until the group is expanded.
  */
 @Immutable
 data class NotificationSummaryGroup(
     val appId: AppEntryId,
     val label: String,
     val workProfile: Boolean,
-    val count: Int,
-    val title: String?,
-    val postedAtMillis: Long,
-    val newestKey: String,
-    val clearableKeys: List<String>,
+    val notifications: List<SummaryNotification>,
 ) {
-    /** Notifications spec rule 36: no label, package, title or key reaches a log line or a test-failure message. */
+    val count: Int get() = notifications.size
+
+    val postedAtMillis: Long get() = notifications.maxOf { it.postedAtMillis }
+
+    /** Notifications spec rule 36: no label, package, title, text or key reaches a log line or a failure message. */
     override fun toString(): String =
-        "NotificationSummaryGroup(count=$count, hasTitle=${title != null}, clearable=${clearableKeys.size}, " +
-            "workProfile=$workProfile, postedAtMillis=$postedAtMillis)"
+        "NotificationSummaryGroup(count=$count, workProfile=$workProfile, postedAtMillis=$postedAtMillis)"
+
+    companion object {
+        /** How many notifications of an app show before "Show more". */
+        const val COLLAPSED_COUNT: Int = 5
+    }
 }

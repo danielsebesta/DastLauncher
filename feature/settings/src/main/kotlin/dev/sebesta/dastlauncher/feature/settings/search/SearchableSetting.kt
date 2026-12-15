@@ -261,6 +261,17 @@ enum class SearchableSetting(
         listOf(R.string.settings_notifications_dnd_summary),
         R.string.settings_search_synonyms_do_not_disturb,
     ),
+    NotificationSummary(
+        SettingsPage.Notifications,
+        R.string.settings_summary_enabled_title,
+        listOf(R.string.settings_summary_enabled_summary),
+        R.string.settings_search_synonyms_notification_summary,
+    ),
+    NotificationSummaryTimes(
+        SettingsPage.Notifications,
+        R.string.settings_summary_times_title,
+        synonyms = R.string.settings_search_synonyms_notification_summary_times,
+    ),
     SwipeUp(SettingsPage.Gestures, R.string.settings_gesture_swipe_up),
     SwipeDown(
         SettingsPage.Gestures,

@@ -235,6 +235,10 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     FlagDef(SettingKey.NOTIFICATION_SHOW_SILENT, false),
     FlagDef(SettingKey.NOTIFICATION_SHOW_ONGOING, false),
     FlagDef(SettingKey.NOTIFICATION_RESPECT_DND, true),
+    // The scheduled summary (parity N5): off until chosen. Times are validated where they are applied, because this
+    // module does not know the schedule's rules.
+    FlagDef(SettingKey.NOTIFICATION_SUMMARY_ENABLED, false),
+    ListDef(SettingKey.NOTIFICATION_SUMMARY_TIMES),
     FlagDef(SettingKey.MEDIA_CONTROLS, true),
     FlagDef(SettingKey.MEDIA_KEEP_PAUSED_PLAYER, true),
     FlagDef(SettingKey.MEDIA_SHOW_ARTWORK, true),

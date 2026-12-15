@@ -29,6 +29,8 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
+import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
@@ -533,6 +535,38 @@ class BackupBridgeTest {
 
         fixture.applier().apply(base)
         assertFalse(fixture.settingsRepo.appearance.first().materialSymbolsDefault)
+    }
+
+    @Test
+    fun theSummaryScheduleSurvivesExportAndImport() = runTest {
+        val fixture = BridgeFixture(context)
+        fixture.arrangeLiveState()
+        val schedule = SummarySchedule(enabled = true, times = listOf(SummaryTime(7, 30), SummaryTime(21, 0)))
+        fixture.settingsRepo.setSummarySchedule(schedule)
+
+        val exported = BackupCodec.export(fixture.exportSource().exportRequest(writtenOn)).settings
+
+        assertEquals(true, exported.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED])
+        assertEquals(listOf("07:30", "21:00"), exported.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES])
+        fixture.settingsRepo.setSummarySchedule(SummarySchedule())
+        val base = plannedRestore()
+        fixture.applier().apply(base.copy(applied = base.applied.copy(settings = exported)))
+        assertEquals(schedule, fixture.settingsRepo.summarySchedule.first())
+    }
+
+    @Test
+    fun anUnreadableSummaryTimeListImportsAsTheDefaultTimesAndKeepsTheSwitch() = runTest {
+        val fixture = BridgeFixture(context)
+        fixture.arrangeLiveState()
+        val base = plannedRestore()
+        val damaged = base.applied.settings!!.copy(
+            flags = base.applied.settings!!.flags + (SettingKey.NOTIFICATION_SUMMARY_ENABLED to true),
+            lists = base.applied.settings!!.lists + (SettingKey.NOTIFICATION_SUMMARY_TIMES to listOf("25:99", "soon")),
+        )
+
+        fixture.applier().apply(base.copy(applied = base.applied.copy(settings = damaged)))
+
+        assertEquals(SummarySchedule(enabled = true), fixture.settingsRepo.summarySchedule.first())
     }
 
     @Test

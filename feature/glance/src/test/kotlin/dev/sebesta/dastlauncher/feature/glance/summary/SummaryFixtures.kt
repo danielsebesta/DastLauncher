@@ -48,6 +48,7 @@ internal fun entry(
     postedAtMillis: Long,
     title: String = "Title $key",
     lockScreenTitle: String? = title,
+    lockScreenText: String? = "Text $key",
     clearable: Boolean = true,
 ) = SheetEntry(
     key = key,
@@ -57,6 +58,7 @@ internal fun entry(
     clearable = clearable,
     progress = null,
     lockScreenTitle = lockScreenTitle,
+    lockScreenText = lockScreenText,
 )
 
 internal fun sheet(

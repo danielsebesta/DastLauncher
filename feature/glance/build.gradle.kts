@@ -29,6 +29,7 @@ dependencies {
     implementation(project(":data:icons"))
     implementation(project(":data:media"))
     implementation(project(":data:notifications"))
+    implementation(project(":data:settings"))
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.extended)

@@ -13,6 +13,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryDigestIntents
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
 import dev.sebesta.dastlauncher.feature.search.SearchKey
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetActivityResults
 import dev.sebesta.dastlauncher.home.FirstRunGate
@@ -37,6 +39,9 @@ class HomeActivity : ComponentActivity() {
     @Inject
     internal lateinit var settings: SettingsRepository
 
+    @Inject
+    internal lateinit var summaryOpenRequests: SummaryOpenRequests
+
     /**
      * What a hardware key that opens search from home does; the home surface registers it while it is on screen, so
      * keys pressed while home is not showing do nothing (search rule 1). Null means no surface wants one.
@@ -56,7 +61,10 @@ class HomeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
         enableLauncherEdgeToEdge(darkTheme = true)
-        if (savedInstanceState == null) showReadyScreenOnFirstStartAsHome()
+        if (savedInstanceState == null) {
+            showReadyScreenOnFirstStartAsHome()
+            openSummaryWhenAsked(intent)
+        }
         setContent {
             AppTheme {
                 HomeRoute()
@@ -86,6 +94,12 @@ class HomeActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.hasCategory(Intent.CATEGORY_HOME)) lifecycleScope.launch { firstRunGate.homePressed() }
+        openSummaryWhenAsked(intent)
+    }
+
+    /** The scheduled summary's notification opens home with the summary sheet showing. */
+    private fun openSummaryWhenAsked(intent: Intent) {
+        if (intent.action == SummaryDigestIntents.ACTION_OPEN) summaryOpenRequests.request()
     }
 
     /** Onboarding spec rule 8: becoming the home app by any path shows the Ready screen once. */

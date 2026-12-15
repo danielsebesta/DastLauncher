@@ -1,7 +1,12 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
+import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
+import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.PackageChange
@@ -13,11 +18,22 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
+import dev.sebesta.dastlauncher.data.settings.AccentSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.GlanceClock
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.DigestCounts
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryAlarms
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryClock
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryNotifier
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
+import java.time.ZonedDateTime
 
 internal class FakeNotificationAccess(granted: Boolean = true) : NotificationAccess {
     val state = MutableStateFlow(granted)
@@ -37,7 +53,7 @@ internal class FakeRowNotificationsSource : RowNotificationsSource {
     val sheetState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
     val openable = mutableSetOf<String>()
     val opened = mutableListOf<String>()
-    val dismissed = mutableListOf<List<String>>()
+    val dismissed = mutableListOf<String>()
 
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = MutableStateFlow(emptyMap())
 
@@ -48,8 +64,8 @@ internal class FakeRowNotificationsSource : RowNotificationsSource {
         return key in openable
     }
 
-    override fun dismissAll(keys: List<String>) {
-        dismissed += keys
+    override fun dismiss(key: String) {
+        dismissed += key
     }
 
     fun show(vararg sheets: AppSheet) {
@@ -109,5 +125,87 @@ internal class FakeSummaryClock(var moment: Long = 0L) : GlanceClock {
 
     fun tick() {
         ticks.value += 1
+    }
+}
+
+/** Only the schedule matters to the summary and its digest; every other setting is out of reach here. */
+internal class FakeSettingsRepository : SettingsRepository {
+    private val scheduleState = MutableStateFlow(SummarySchedule())
+
+    override val summarySchedule: StateFlow<SummarySchedule> = scheduleState
+
+    override suspend fun setSummarySchedule(schedule: SummarySchedule) {
+        store(schedule)
+    }
+
+    /** Sets the stored schedule as the settings screen would, without a coroutine. */
+    fun store(schedule: SummarySchedule) {
+        scheduleState.value = schedule.normalized()
+    }
+
+    override val appearance: Flow<AppearanceSettings> get() = error(NOT_USED)
+
+    override val home: Flow<HomeSettings> get() = error(NOT_USED)
+
+    override val gestures: Flow<GestureBindings> get() = error(NOT_USED)
+
+    override suspend fun setTheme(theme: ThemeMode) = error(NOT_USED)
+
+    override suspend fun setAccent(accent: AccentSource) = error(NOT_USED)
+
+    override suspend fun setPitchBlack(on: Boolean) = error(NOT_USED)
+
+    override suspend fun setWallpaperDim(percent: Int) = error(NOT_USED)
+
+    override suspend fun setIconShape(shape: AppIconShape) = error(NOT_USED)
+
+    override suspend fun setFont(font: LauncherFont) = error(NOT_USED)
+
+    override suspend fun setThemedIcons(on: Boolean) = error(NOT_USED)
+
+    override suspend fun setThumbSide(side: ThumbSide) = error(NOT_USED)
+
+    override suspend fun setShowFavouriteLabels(on: Boolean) = error(NOT_USED)
+
+    override suspend fun setShowRail(on: Boolean) = error(NOT_USED)
+
+    override suspend fun setTickPerLetter(on: Boolean) = error(NOT_USED)
+
+    override suspend fun setUsageBasedHomeOrder(showSuggestions: Boolean, sortWithinSectionByUsage: Boolean) =
+        error(NOT_USED)
+
+    override suspend fun setGestures(bindings: GestureBindings) = error(NOT_USED)
+
+    private companion object {
+        const val NOT_USED: String = "Not used in this test"
+    }
+}
+
+/** The one alarm, as a test sees it: the last time armed, and whether it was cancelled. */
+internal class FakeSummaryAlarms : SummaryAlarms {
+    var armedAtMillis: Long? = null
+    var cancels: Int = 0
+
+    override fun setAt(triggerAtMillis: Long) {
+        armedAtMillis = triggerAtMillis
+    }
+
+    override fun cancel() {
+        cancels++
+        armedAtMillis = null
+    }
+}
+
+/** A wall clock a test sets, in a zone it chooses, so the next summary time is the same on every machine. */
+internal class FakeDigestClock(var at: ZonedDateTime) : SummaryClock {
+    override fun now(): ZonedDateTime = at
+}
+
+/** The scheduled summary's notification, as a test sees it: what was posted, and how often. */
+internal class FakeSummaryNotifier : SummaryNotifier {
+    val posted = mutableListOf<DigestCounts>()
+
+    override fun post(counts: DigestCounts) {
+        posted += counts
     }
 }

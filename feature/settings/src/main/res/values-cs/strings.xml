@@ -129,6 +129,17 @@
   <string name="settings_notifications_access_details">Náhledy pod řádky, odznaky na ikonách, posluchač oznámení</string>
   <string name="settings_notifications_dnd_title">Respektovat Nerušit</string>
   <string name="settings_notifications_dnd_summary">Skrýt odznaky a náhledy, když systém oznámení tlumí</string>
+  <string name="settings_summary_group_title">Souhrn oznámení</string>
+  <string name="settings_summary_enabled_title">Plánovaný souhrn</string>
+  <string name="settings_summary_enabled_summary">Jedno tiché oznámení jen s počty, v níže zvolených časech</string>
+  <string name="settings_summary_times_title">Časy souhrnu</string>
+  <string name="settings_summary_permission_title">Povolit oznámení?</string>
+  <string name="settings_summary_permission_message">Aby DastLauncher souhrn zobrazil, potřebuje oprávnění zobrazovat oznámení. Souhrn říká jen to, kolik oznámení čeká, nikdy ne co v nich stojí.</string>
+  <string name="settings_summary_permission_continue">Pokračovat</string>
+  <string name="settings_summary_permission_not_now">Teď ne</string>
+  <string name="settings_summary_blocked_message">Oznámení jsou pro DastLauncher zablokovaná, souhrn proto nejde zobrazit. Povolte je v nastavení systému.</string>
+  <string name="settings_summary_blocked_open">Otevřít nastavení</string>
+  <string name="settings_summary_blocked_dismiss">Zavřít</string>
   <string name="settings_about_version">Verze</string>
   <string name="settings_about_app_info">Informace o aplikaci</string>
   <string name="settings_about_default_launcher">Změnit výchozí launcher</string>
@@ -377,6 +388,8 @@
   <string name="settings_search_synonyms_web_engine">prohlížeč, internet, google, duckduckgo, seznam</string>
   <string name="settings_search_synonyms_notification_access">oznámení, notifikace, upozornění, posluchač, náhledy, odznaky</string>
   <string name="settings_search_synonyms_do_not_disturb">nerušit, ticho, přerušení, klid</string>
+  <string name="settings_search_synonyms_notification_summary">souhrn, denní, plán, shrnutí, přehled, digest</string>
+  <string name="settings_search_synonyms_notification_summary_times">čas, hodina, kdy, ráno, večer</string>
   <string name="settings_search_synonyms_swipe_down">oznámení, notifikace, rychlá nastavení</string>
   <string name="settings_search_synonyms_double_tap">dvojklik, dvojité poklepání, zamknout</string>
   <string name="settings_search_synonyms_long_press">podržení, dlouhý stisk</string>

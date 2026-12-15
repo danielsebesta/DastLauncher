@@ -158,6 +158,7 @@ internal class StoreBackupApplier @Inject constructor(
         applyHomeChoices(backupSettings)
         backupSettings.lists[SettingKey.ICON_PACK_PACKAGES]?.let { launcherSettings.setIconPacks(it) }
         backupSettings.flags[SettingKey.NOTIFICATION_RESPECT_DND]?.let { launcherSettings.setRespectDoNotDisturb(it) }
+        settings.setSummarySchedule(BackupSettingsMapping.summaryScheduleOf(backupSettings))
         backupSettings.flags[SettingKey.SEARCH_LAUNCH_SINGLE_MATCH]?.let { searchPreferences.setAutoLaunch(it) }
         settings.setGestures(BackupSettingsMapping.gesturesOf(backupSettings))
         glancePreferences.setClockTapAction(GlanceTapBackupMapping.clockTapActionOf(backupSettings))

@@ -26,9 +26,10 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /**
- * The notifications section (settings spec rule 25): the notification access row with its explanation sheet, and
- * the Do Not Disturb switch home already honours. The spec's remaining rows — previews under favourites, silent
- * notifications and media controls — wait on stores in the notifications and media data modules.
+ * The notifications section (settings spec rule 25): the notification access row with its explanation sheet, the
+ * Do Not Disturb switch home already honours, and the scheduled notification summary. The spec's remaining rows —
+ * previews under favourites, silent notifications and media controls — wait on stores in the notifications and media
+ * data modules.
  */
 @Composable
 internal fun NotificationsSettingsPage(
@@ -74,6 +75,7 @@ internal fun NotificationsSettingsPage(
                 )
             }
         }
+        SummarySettingsGroup(state = state, onEvent = onEvent)
     }
     if (showAccessExplanation) {
         ExplanationSheet(onDismiss = { showAccessExplanation = false }) {

@@ -15,6 +15,7 @@ import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.settings.CustomFontStore
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.SettingsSearch
@@ -81,7 +82,8 @@ class SettingsViewModel @Inject internal constructor(
     private val notificationsState = combine(
         notificationAccess.granted,
         launcherSettings.respectDoNotDisturb,
-    ) { granted, respectDnd -> NotificationsState(granted, respectDnd) }
+        settings.summarySchedule,
+    ) { granted, respectDnd, schedule -> NotificationsState(granted, respectDnd, schedule) }
     private val accessOutsideStore = installSource.isOutsideStore()
 
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -121,6 +123,7 @@ class SettingsViewModel @Inject internal constructor(
             notificationAccessGranted = notifications.granted,
             notificationAccessOutsideStore = accessOutsideStore,
             respectDoNotDisturb = notifications.respectDoNotDisturb,
+            summarySchedule = notifications.summarySchedule,
         )
     }.combine(search) { base, found ->
         base.copy(
@@ -398,6 +401,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.SummaryScheduleChanged -> {
+            save { setSummarySchedule(event.schedule) }
+            true
+        }
+
         else -> false
     }
 
@@ -453,4 +461,8 @@ private data class IconPackPickerState(
     val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
 )
 
-private data class NotificationsState(val granted: Boolean, val respectDoNotDisturb: Boolean)
+private data class NotificationsState(
+    val granted: Boolean,
+    val respectDoNotDisturb: Boolean,
+    val summarySchedule: SummarySchedule,
+)

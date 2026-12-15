@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
@@ -118,6 +119,9 @@ sealed interface SettingsEvent {
 
     /** Home hides the badges and previews the system suppressed under Do Not Disturb. */
     data class RespectDoNotDisturbChanged(val on: Boolean) : SettingsEvent
+
+    /** The scheduled notification summary: its switch or its times changed (parity N5). */
+    data class SummaryScheduleChanged(val schedule: SummarySchedule) : SettingsEvent
 
     /** The Private space "hide when locked" switch, Android 15's own setting (app index spec rule 54). */
     data class PrivateSpaceHideWhenLockedChanged(val on: Boolean) : SettingsEvent

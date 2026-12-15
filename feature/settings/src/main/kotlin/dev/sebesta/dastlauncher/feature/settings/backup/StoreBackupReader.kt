@@ -84,6 +84,7 @@ internal class StoreBackupReader @Inject constructor(
         weather = glancePreferences.weather,
         musicAppPackages = musicApps.markedPackages.first().sorted(),
         usageBreakerPauseSeconds = usageBreakerPause.pauseLength.first().inWholeSeconds.toInt(),
+        summarySchedule = settings.summarySchedule.first(),
     )
 
     suspend fun webSearch(): WebSearchChoice {

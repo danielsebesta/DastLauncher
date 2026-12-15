@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /**
@@ -35,6 +36,8 @@ data class SettingsUiState(
     val notificationAccessOutsideStore: Boolean = false,
     /** Whether home hides the badges and previews the system suppressed under Do Not Disturb. */
     val respectDoNotDisturb: Boolean = true,
+    /** The scheduled notification summary: its switch and its times (parity N5). */
+    val summarySchedule: SummarySchedule = SummarySchedule(),
     val webEngineId: String = WebEngine.Default.id,
     val isHomeApp: Boolean = false,
     /** Android 15+ shows the Private space rows on every device, so they reveal nothing (app index spec rule 48). */

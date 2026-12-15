@@ -63,7 +63,6 @@
   <string name="glance_summary_title">Notification summary</string>
   <string name="glance_summary_open">Open</string>
   <string name="glance_summary_work">Work</string>
-  <string name="glance_summary_dismiss_app">Dismiss %1$s notifications</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_contents_hidden">Contents hidden</string>
   <string name="glance_summary_open_failed">Can\'t open notification</string>
@@ -72,6 +71,29 @@
   <string name="glance_summary_access_message">Turn on notification access to see a summary of your notifications here</string>
   <string name="glance_summary_access_allow">Allow</string>
   <string name="glance_summary_access_not_now">Not now</string>
+  <string name="glance_summary_open_app">Open app</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Dismiss notification from %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Show %1$d more</item>
+    <item quantity="other">Show %1$d more</item>
+  </plurals>
+  <string name="glance_summary_show_less">Show less</string>
+  <string name="glance_summary_close">Close summary</string>
+  <string name="glance_summary_close_and_schedule">Close &amp; schedule next</string>
+  <string name="glance_summary_next_at">Next summary at %1$s</string>
+  <string name="glance_summary_schedule_hint">Get one quiet notification with just the counts, at times you choose.</string>
+  <string name="glance_summary_channel_name">Notification summary</string>
+  <string name="glance_summary_channel_description">A quiet note of how many notifications are waiting.</string>
+  <string name="glance_schedule_title">Daily summary</string>
+  <string name="glance_schedule_explanation">At the times below, DastLauncher posts one quiet notification that says how many notifications are waiting, and nothing about what they say. Tapping it opens this summary.</string>
+  <string name="glance_schedule_turn_on">Turn on</string>
+  <string name="glance_schedule_cancel">Cancel</string>
+  <string name="glance_schedule_permission_denied">Notifications are blocked for DastLauncher, so the summary can\'t be posted. Allow them in the system settings, then try again.</string>
+  <string name="glance_schedule_add_time">Add a time</string>
+  <string name="glance_schedule_remove_time">Remove %1$s</string>
+  <string name="glance_schedule_time_title">Summary time</string>
+  <string name="glance_schedule_time_confirm">OK</string>
   <plurals name="glance_summary_notifications">
     <item quantity="one">%1$d notification</item>
     <item quantity="other">%1$d notifications</item>

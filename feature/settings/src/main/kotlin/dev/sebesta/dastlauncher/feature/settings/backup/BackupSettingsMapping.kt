@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
+import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
@@ -52,6 +54,7 @@ internal object BackupSettingsMapping {
         weather: Boolean = false,
         musicAppPackages: List<String> = emptyList(),
         usageBreakerPauseSeconds: Int = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH.inWholeSeconds.toInt(),
+        summarySchedule: SummarySchedule = SummarySchedule(),
     ): BackupSettings {
         val choices = mutableMapOf<String, String>()
         val texts = mutableMapOf<String, String>()
@@ -86,6 +89,7 @@ internal object BackupSettingsMapping {
                 SettingKey.THEMED_ICONS to appearance.themedIcons,
                 SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
+                SettingKey.NOTIFICATION_SUMMARY_ENABLED to summarySchedule.enabled,
                 SettingKey.SEARCH_LAUNCH_SINGLE_MATCH to launchSingleMatch,
                 SettingKey.HIDE_STATUS_BAR to home.hideStatusBar,
                 SettingKey.GLANCE_NEXT_EVENT to nextEvent,
@@ -103,6 +107,7 @@ internal object BackupSettingsMapping {
             lists = mapOf(
                 SettingKey.ICON_PACK_PACKAGES to iconPacks,
                 SettingKey.MUSIC_APP_PACKAGES to musicAppPackages,
+                SettingKey.NOTIFICATION_SUMMARY_TIMES to summarySchedule.times.map(SummaryTime::format),
             ),
         )
         return BackupTheme.withChoice(base, themeWire(appearance.theme))
@@ -170,6 +175,15 @@ internal object BackupSettingsMapping {
     /** The unknown-app icon [settings] holds; a missing or unrecognised value reads as the default. */
     fun unknownAppIconFallbackOf(settings: BackupSettings): UnknownAppIconFallback =
         UnknownAppIconFallback.fromStorageKey(settings.choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK])
+
+    /**
+     * The scheduled summary [settings] holds; a time that does not read is dropped and a file with none falls back
+     * to the default times, so a damaged list never switches the schedule off or breaks it.
+     */
+    fun summaryScheduleOf(settings: BackupSettings): SummarySchedule = SummarySchedule.fromStored(
+        enabled = settings.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED],
+        times = settings.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES],
+    )
 
     /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */
     fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false

@@ -111,6 +111,21 @@ internal class PreferencesSettingsRepository @Inject constructor(
         )
     }
 
+    override val summarySchedule: Flow<SummarySchedule> = values.map { preferences ->
+        SummarySchedule.fromStored(
+            enabled = preferences[StoredKeys.NotificationSummaryEnabled],
+            times = preferences[StoredKeys.NotificationSummaryTimes]?.split(','),
+        )
+    }
+
+    override suspend fun setSummarySchedule(schedule: SummarySchedule) {
+        val canonical = schedule.normalized()
+        dataStore.edit { preferences ->
+            preferences[StoredKeys.NotificationSummaryEnabled] = canonical.enabled
+            preferences[StoredKeys.NotificationSummaryTimes] = canonical.times.joinToString(",") { it.format() }
+        }
+    }
+
     override val gestures: Flow<GestureBindings> = values.map { preferences ->
         val defaults = GestureBindings.Defaults
         GestureBindings(

@@ -16,6 +16,10 @@ internal fun SearchableSetting.rowShownIn(state: SettingsUiState): SearchableSet
     SearchableSetting.CustomAccent ->
         if (state.appearance.accent is Accent.Custom) this else SearchableSetting.AccentSource
 
+    // The times exist only while the schedule is on; until then the switch is where they are turned on.
+    SearchableSetting.NotificationSummaryTimes ->
+        if (state.summarySchedule.enabled) this else SearchableSetting.NotificationSummary
+
     SearchableSetting.UnknownAppOwnIcon,
     SearchableSetting.UnknownAppMonogram,
     SearchableSetting.UnknownAppRing,

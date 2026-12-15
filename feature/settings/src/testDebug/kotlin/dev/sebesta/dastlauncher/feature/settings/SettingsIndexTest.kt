@@ -72,6 +72,12 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.home),
         settingsScene(SettingsPreviewData.search),
         settingsScene(SettingsPreviewData.notifications),
+        settingsScene(
+            SettingsPreviewData.notificationsSummaryOn,
+            // A test device has not granted the notification permission, so the summary's own banner offers both of
+            // its buttons on this page.
+            others = setOf("Dismiss", "Open settings"),
+        ),
         settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
         settingsScene(SettingsPreviewData.privacy),
         settingsScene(SettingsPreviewData.about),

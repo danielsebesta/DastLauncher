@@ -1,13 +1,22 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
+import dev.sebesta.dastlauncher.data.settings.SummaryTime
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduler
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import java.time.ZoneOffset
+import java.time.ZonedDateTime
 
-/** The summary sheet's state and taps (notifications spec §2.9). */
+/** The summary sheet's state, its taps and the footer that schedules the next one (notifications spec §2.9). */
 class NotificationSummaryViewModelTest {
     @get:Rule
     val dispatcher = MainDispatcherRule()
@@ -19,9 +28,23 @@ class NotificationSummaryViewModelTest {
     private val launcher = FakeAppLauncher()
     private val installSource = FakeInstallSource()
     private val clock = FakeSummaryClock(moment = 1_000L)
+    private val settings = FakeSettingsRepository()
+    private val alarms = FakeSummaryAlarms()
+    private val digestClock = FakeDigestClock(ZonedDateTime.of(2026, 12, 12, 7, 0, 0, 0, ZoneOffset.UTC))
+    private val scheduler = SummaryScheduler(alarms, digestClock)
+    private val openRequests = SummaryOpenRequests()
 
-    private fun viewModel() =
-        NotificationSummaryViewModel(access, notifications, appIndex, launcher, installSource, clock)
+    private fun viewModel() = NotificationSummaryViewModel(
+        access,
+        notifications,
+        appIndex,
+        launcher,
+        installSource,
+        clock,
+        settings,
+        scheduler,
+        openRequests,
+    )
 
     @Test
     fun `the sheet stays closed until the menu asks for it`() {
@@ -35,10 +58,22 @@ class NotificationSummaryViewModelTest {
     }
 
     @Test
+    fun `the summary notification opens the sheet through the pending request`() = runTest {
+        val viewModel = viewModel()
+
+        openRequests.request()
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.open)
+        assertFalse("the request is taken once", openRequests.requested.value)
+    }
+
+    @Test
     fun `the groups follow the notifications in memory`() {
         val viewModel = viewModel()
         notifications.show(sheet(chat.id.packageName, listOf(entry("a", 1), entry("b", 2))))
 
+        assertEquals(listOf("b", "a"), viewModel.uiState.value.groups.single().notifications.map { it.key })
         assertEquals(2, viewModel.uiState.value.groups.single().count)
 
         notifications.show()
@@ -75,13 +110,13 @@ class NotificationSummaryViewModelTest {
     }
 
     @Test
-    fun `tapping a group opens its newest notification and closes the sheet`() {
+    fun `tapping a notification opens it and closes the sheet`() {
         notifications.show(sheet(chat.id.packageName, listOf(entry("old", 1), entry("new", 2))))
         notifications.openable += "new"
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
 
-        viewModel.onEvent(NotificationSummaryEvent.GroupTapped(chat.id))
+        viewModel.onEvent(NotificationSummaryEvent.NotificationTapped("new"))
 
         assertEquals(listOf("new"), notifications.opened)
         assertTrue(launcher.launched.isEmpty())
@@ -94,7 +129,7 @@ class NotificationSummaryViewModelTest {
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
 
-        viewModel.onEvent(NotificationSummaryEvent.GroupTapped(chat.id))
+        viewModel.onEvent(NotificationSummaryEvent.NotificationTapped("a"))
 
         assertEquals(listOf(chat.id), launcher.launched)
         assertEquals(listOf(chat.id), appIndex.marked)
@@ -108,7 +143,7 @@ class NotificationSummaryViewModelTest {
         val viewModel = viewModel()
         viewModel.onEvent(NotificationSummaryEvent.Opened)
 
-        viewModel.onEvent(NotificationSummaryEvent.GroupTapped(chat.id))
+        viewModel.onEvent(NotificationSummaryEvent.NotificationTapped("a"))
 
         assertTrue(viewModel.uiState.value.open)
         assertTrue(viewModel.uiState.value.openFailed)
@@ -116,25 +151,48 @@ class NotificationSummaryViewModelTest {
     }
 
     @Test
-    fun `dismissing a group cancels only its clearable notifications`() {
-        notifications.show(
-            sheet(chat.id.packageName, listOf(entry("a", 1), entry("ongoing", 2, clearable = false), entry("b", 3))),
-        )
+    fun `the app header opens the app and closes the sheet`() {
+        notifications.show(sheet(chat.id.packageName, listOf(entry("a", 1))))
         val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
 
-        viewModel.onEvent(NotificationSummaryEvent.GroupDismissed(chat.id))
+        viewModel.onEvent(NotificationSummaryEvent.AppTapped(chat.id))
 
-        assertEquals(setOf("a", "b"), notifications.dismissed.single().toSet())
+        assertEquals(listOf(chat.id), launcher.launched)
+        assertEquals(listOf(chat.id), appIndex.marked)
+        assertFalse(viewModel.uiState.value.open)
     }
 
     @Test
-    fun `a group with nothing clearable dismisses nothing`() {
+    fun `dismissing one notification cancels just that one`() {
+        notifications.show(sheet(chat.id.packageName, listOf(entry("a", 1), entry("b", 2))))
+        val viewModel = viewModel()
+
+        viewModel.onEvent(NotificationSummaryEvent.NotificationDismissed("b"))
+
+        assertEquals(listOf("b"), notifications.dismissed)
+    }
+
+    @Test
+    fun `a notification the system keeps is not cancelled`() {
         notifications.show(sheet(chat.id.packageName, listOf(entry("ongoing", 2, clearable = false))))
         val viewModel = viewModel()
 
-        viewModel.onEvent(NotificationSummaryEvent.GroupDismissed(chat.id))
+        viewModel.onEvent(NotificationSummaryEvent.NotificationDismissed("ongoing"))
 
         assertTrue(notifications.dismissed.isEmpty())
+    }
+
+    @Test
+    fun `an app shows its full list only while it is expanded`() {
+        notifications.show(sheet(chat.id.packageName, listOf(entry("a", 1))))
+        val viewModel = viewModel()
+
+        viewModel.onEvent(NotificationSummaryEvent.GroupExpansionToggled(chat.id))
+        assertEquals(setOf(chat.id), viewModel.uiState.value.expanded)
+
+        viewModel.onEvent(NotificationSummaryEvent.GroupExpansionToggled(chat.id))
+        assertTrue(viewModel.uiState.value.expanded.isEmpty())
     }
 
     @Test
@@ -158,5 +216,91 @@ class NotificationSummaryViewModelTest {
 
         assertFalse(viewModel.uiState.value.open)
         assertEquals(2, access.refreshes)
+    }
+
+    @Test
+    fun `there is no next summary while the schedule is off`() {
+        val viewModel = viewModel()
+
+        assertNull(viewModel.uiState.value.nextSummaryMillis)
+        assertFalse(viewModel.uiState.value.schedule.enabled)
+    }
+
+    @Test
+    fun `with a schedule the sheet says when the next summary comes`() {
+        settings.store(SummarySchedule(enabled = true, times = listOf(SummaryTime(8, 0), SummaryTime(13, 0))))
+
+        val viewModel = viewModel()
+
+        assertEquals(
+            digestClock.at.withHour(8).withMinute(0).toInstant().toEpochMilli(),
+            viewModel.uiState.value.nextSummaryMillis,
+        )
+    }
+
+    @Test
+    fun `close and schedule next offers the picker while no schedule is set up`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
+
+        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+
+        assertTrue(viewModel.uiState.value.pickerOpen)
+        assertNull("nothing is armed before the user chooses", alarms.armedAtMillis)
+        assertTrue("the sheet stays while the picker asks", viewModel.uiState.value.open)
+    }
+
+    @Test
+    fun `close and schedule next arms the stored schedule and closes the sheet`() {
+        settings.store(SummarySchedule(enabled = true, times = listOf(SummaryTime(8, 0))))
+        val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
+
+        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+
+        assertEquals(digestClock.at.withHour(8).withMinute(0).toInstant().toEpochMilli(), alarms.armedAtMillis)
+        assertFalse(viewModel.uiState.value.open)
+        assertFalse(viewModel.uiState.value.pickerOpen)
+    }
+
+    @Test
+    fun `a picked schedule is stored, armed and closes the sheet`() = runTest {
+        val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
+        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+
+        viewModel.onEvent(NotificationSummaryEvent.SchedulePicked(SummarySchedule(times = listOf(SummaryTime(9, 30)))))
+        advanceUntilIdle()
+
+        assertTrue(settings.summarySchedule.value.enabled)
+        assertEquals(listOf(SummaryTime(9, 30)), settings.summarySchedule.value.times)
+        assertEquals(digestClock.at.withHour(9).withMinute(30).toInstant().toEpochMilli(), alarms.armedAtMillis)
+        assertFalse(viewModel.uiState.value.open)
+    }
+
+    @Test
+    fun `a refused notification permission keeps the picker open and says why`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+
+        viewModel.onEvent(NotificationSummaryEvent.SchedulePermissionDenied)
+
+        assertTrue(viewModel.uiState.value.pickerOpen)
+        assertTrue(viewModel.uiState.value.permissionDenied)
+        assertNull(alarms.armedAtMillis)
+    }
+
+    @Test
+    fun `dismissing the picker keeps the sheet and forgets the refusal`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(NotificationSummaryEvent.Opened)
+        viewModel.onEvent(NotificationSummaryEvent.CloseAndScheduleNext)
+        viewModel.onEvent(NotificationSummaryEvent.SchedulePermissionDenied)
+
+        viewModel.onEvent(NotificationSummaryEvent.SchedulePickerDismissed)
+
+        assertFalse(viewModel.uiState.value.pickerOpen)
+        assertFalse(viewModel.uiState.value.permissionDenied)
+        assertTrue(viewModel.uiState.value.open)
     }
 }

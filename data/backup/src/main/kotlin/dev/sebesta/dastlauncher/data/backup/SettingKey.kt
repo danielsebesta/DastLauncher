@@ -144,6 +144,10 @@ object SettingKey {
     const val NOTIFICATION_SHOW_SILENT: String = "notification_show_silent"
     const val NOTIFICATION_SHOW_ONGOING: String = "notification_show_ongoing"
     const val NOTIFICATION_RESPECT_DND: String = "notification_respect_dnd"
+    const val NOTIFICATION_SUMMARY_ENABLED: String = "notification_summary_enabled"
+
+    /** The scheduled summary's times as `HH:mm` strings, at most four. */
+    const val NOTIFICATION_SUMMARY_TIMES: String = "notification_summary_times"
     const val MEDIA_CONTROLS: String = "media_controls"
     const val MEDIA_KEEP_PAUSED_PLAYER: String = "media_keep_paused_player"
     const val MEDIA_SHOW_ARTWORK: String = "media_show_artwork"

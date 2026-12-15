@@ -110,6 +110,7 @@ internal class StatusBarNotificationMapper @Inject constructor(
             messages = messagesOf(extras),
             progress = progressOf(extras),
             publicTitle = notification.publicVersion?.extras?.text(Notification.EXTRA_TITLE).orEmpty(),
+            publicBody = notification.publicVersion?.extras?.text(Notification.EXTRA_TEXT).orEmpty(),
         )
     }
 

@@ -1,0 +1,169 @@
+package dev.sebesta.dastlauncher.feature.settings.ui
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryTimesGroup
+import dev.sebesta.dastlauncher.feature.glance.summary.digest.rememberSummaryNotificationPermission
+import dev.sebesta.dastlauncher.feature.settings.R
+import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
+import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
+
+/**
+ * The scheduled notification summary on the Notifications page (notifications spec §2.9, opt-in): the switch, and
+ * while it is on, up to four daily times. Turning it on asks for the notification permission first, with a line on
+ * why; a refusal keeps it off and says where to allow it.
+ */
+@Composable
+internal fun SummarySettingsGroup(
+    state: SettingsUiState,
+    onEvent: (SettingsEvent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val schedule = state.summarySchedule
+    var explaining by remember { mutableStateOf(false) }
+    var refused by remember { mutableStateOf(false) }
+    val permission = rememberSummaryNotificationPermission { result ->
+        refused = !result
+        if (result) onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)))
+    }
+    val blocked = refused || (schedule.enabled && !permission.granted)
+    SettingsGroup(heading = stringResource(R.string.settings_summary_group_title), modifier = modifier) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+            SettingsCardGroup {
+                setting(SearchableSetting.NotificationSummary) {
+                    SettingsSwitchRow(
+                        title = stringResource(R.string.settings_summary_enabled_title),
+                        summary = stringResource(R.string.settings_summary_enabled_summary),
+                        checked = schedule.enabled,
+                        onCheckedChange = { on ->
+                            when {
+                                !on -> onEvent(SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = false)))
+
+                                permission.granted -> onEvent(
+                                    SettingsEvent.SummaryScheduleChanged(schedule.copy(enabled = true)),
+                                )
+
+                                else -> explaining = true
+                            }
+                        },
+                        enabled = !state.isLoading,
+                    )
+                }
+            }
+            if (blocked) {
+                InlineBanner(
+                    message = stringResource(R.string.settings_summary_blocked_message),
+                    confirmLabel = stringResource(R.string.settings_summary_blocked_open),
+                    onConfirm = { context.openNotificationSettings() },
+                    dismissLabel = stringResource(R.string.settings_summary_blocked_dismiss),
+                    onDismiss = { refused = false },
+                    modifier = Modifier.padding(horizontal = Spacing.Large),
+                )
+            }
+            if (schedule.enabled) {
+                SummaryTimesSection(schedule = schedule, enabled = !state.isLoading, onEvent = onEvent)
+            }
+        }
+    }
+    if (explaining) {
+        SummaryPermissionDialog(
+            onExplain = {
+                explaining = false
+                permission.request()
+            },
+            onNotNow = { explaining = false },
+        )
+    }
+}
+
+/** The times of the enabled schedule, as the page lists them under their own heading. */
+@Composable
+private fun SummaryTimesSection(
+    schedule: SummarySchedule,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+) {
+    SettingAnchor(SearchableSetting.NotificationSummaryTimes) {
+        SettingsGroup(heading = stringResource(R.string.settings_summary_times_title)) {
+            SummaryTimesGroup(
+                schedule = schedule,
+                onChange = { onEvent(SettingsEvent.SummaryScheduleChanged(it)) },
+                modifier = Modifier.padding(horizontal = Spacing.Large),
+                enabled = enabled,
+            )
+        }
+    }
+}
+
+/** Why the switch needs the notification permission, before the system asks for it (notifications spec rule 3). */
+@Composable
+private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onNotNow,
+        title = { Text(text = stringResource(R.string.settings_summary_permission_title)) },
+        text = { Text(text = stringResource(R.string.settings_summary_permission_message)) },
+        confirmButton = {
+            TextButton(onClick = onExplain) {
+                Text(text = stringResource(R.string.settings_summary_permission_continue))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onNotNow) {
+                Text(text = stringResource(R.string.settings_summary_permission_not_now))
+            }
+        },
+    )
+}
+
+/** DastLauncher's own notification page; a device without it falls back to the general settings. */
+private fun Context.openNotificationSettings() {
+    val page = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+    try {
+        startActivity(page)
+    } catch (_: ActivityNotFoundException) {
+        startActivity(Intent(Settings.ACTION_SETTINGS))
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun SummaryPermissionDialogPreview() {
+    DastLauncherTheme { SummaryPermissionDialog(onExplain = {}, onNotNow = {}) }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun SummarySettingsGroupOffPreview() {
+    DastLauncherTheme { SummarySettingsGroup(state = SettingsPreviewData.notifications, onEvent = {}) }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun SummarySettingsGroupOnPreview() {
+    DastLauncherTheme { SummarySettingsGroup(state = SettingsPreviewData.notificationsSummaryOn, onEvent = {}) }
+}

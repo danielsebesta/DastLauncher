@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,10 +22,16 @@ class FakeSettingsRepository : SettingsRepository {
     private val appearanceState = MutableStateFlow(AppearanceSettings())
     private val homeState = MutableStateFlow(HomeSettings())
     private val gesturesState = MutableStateFlow(GestureBindings.Defaults)
+    private val summaryScheduleState = MutableStateFlow(SummarySchedule())
 
     override val appearance: StateFlow<AppearanceSettings> = appearanceState
     override val home: StateFlow<HomeSettings> = homeState
     override val gestures: StateFlow<GestureBindings> = gesturesState
+    override val summarySchedule: StateFlow<SummarySchedule> = summaryScheduleState
+
+    override suspend fun setSummarySchedule(schedule: SummarySchedule) {
+        summaryScheduleState.value = schedule.normalized()
+    }
 
     override suspend fun setTheme(theme: ThemeMode) {
         appearanceState.value = appearanceState.value.copy(theme = theme)

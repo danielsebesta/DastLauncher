@@ -11,6 +11,11 @@
          confirms in the system dialog; no runtime prompt. Audited by tools/check-merged-manifest.ps1. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- The scheduled notification summary posts one low-importance notification (counts only). Android 13+ asks for
+         this at runtime, from the Notifications settings toggle, never at startup. It is the only permission the
+         summary adds: the alarm is inexact and needs none, and there is no boot receiver. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
   <application
     android:name=".DastLauncherApplication"
     android:allowBackup="false"
@@ -40,6 +45,15 @@
         <category android:name="android.intent.category.DEFAULT" />
       </intent-filter>
     </activity>
+
+    <!-- The summary alarm (AlarmManager.setAndAllowWhileIdle) lands here. Only the system's PendingIntent reaches it. -->
+    <receiver
+      android:name=".SummaryDigestReceiver"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="dev.sebesta.dastlauncher.action.FIRE_NOTIFICATION_SUMMARY" />
+      </intent-filter>
+    </receiver>
 
     <activity
       android:name=".SettingsActivity"

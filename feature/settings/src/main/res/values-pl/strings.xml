@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="settings_title">Ustawienia</string>
+  <string name="settings_section_appearance">Wygląd</string>
+  <string name="settings_section_home">Ekran główny</string>
+  <string name="settings_section_search">Wyszukiwanie</string>
+  <string name="settings_section_notifications">Powiadomienia i multimedia</string>
+  <string name="settings_section_gestures">Gesty</string>
+  <string name="settings_section_privacy">Profile i prywatność</string>
+  <string name="settings_section_backup">Kopia zapasowa i resetowanie</string>
+  <string name="settings_section_about">Informacje</string>
+  <string name="settings_coming_soon">Wkrótce</string>
+  <string name="settings_theme_title">Motyw</string>
+  <string name="settings_theme_system">Systemowy</string>
+  <string name="settings_theme_light">Jasny</string>
+  <string name="settings_theme_dark">Ciemny</string>
+  <string name="settings_theme_pure_black">Czysta czerń</string>
+  <string name="settings_pitch_black_title">Czarne tło w ciemnym motywie</string>
+  <string name="settings_pitch_black_summary">Czysta czerń pod wszystkim, gdy włączony jest ciemny motyw</string>
+  <string name="settings_accent_source_title">Źródło koloru akcentowego</string>
+  <string name="settings_accent_source_wallpaper">Kolory tapety</string>
+  <string name="settings_accent_source_preset">Preset</string>
+  <string name="settings_accent_source_custom">Własny</string>
+  <string name="settings_accent_preset_title">Preset koloru akcentowego</string>
+  <string name="settings_accent_preset_blue">Niebieski</string>
+  <string name="settings_accent_preset_teal">Turkusowy</string>
+  <string name="settings_accent_preset_green">Zielony</string>
+  <string name="settings_accent_preset_amber">Bursztynowy</string>
+  <string name="settings_accent_preset_orange">Pomarańczowy</string>
+  <string name="settings_accent_preset_red">Czerwony</string>
+  <string name="settings_accent_preset_rose">Różowy</string>
+  <string name="settings_accent_preset_violet">Fioletowy</string>
+  <string name="settings_accent_custom_title">Własny kolor akcentowy</string>
+  <string name="settings_accent_picker_presets">Presety</string>
+  <string name="settings_accent_wallpaper_colour">Kolor tapety %1$d</string>
+  <string name="settings_accent_hue">Odcień</string>
+  <string name="settings_accent_chroma">Nasycenie</string>
+  <string name="settings_accent_tone">Ton</string>
+  <string name="settings_accent_custom_hex_label">Kolor, sześć cyfr szesnastkowych</string>
+  <string name="settings_accent_custom_hex_error">Podaj sześć cyfr szesnastkowych, na przykład 1E88E5</string>
+  <string name="settings_wallpaper_dim_title">Przyciemnienie tapety</string>
+  <string name="settings_wallpaper_dim_value">%1$d %%</string>
+  <string name="settings_themes_title">Motywy</string>
+  <string name="settings_themes_summary">Podgląd i zastosowanie gotowego wyglądu</string>
+  <string name="settings_themes_apply">Zastosuj</string>
+  <string name="settings_themes_apply_theme">Zastosuj %1$s</string>
+  <string name="settings_themes_applied">Zastosowano motyw: %1$s</string>
+  <string name="settings_theme_preset_calm">Spokojny</string>
+  <string name="settings_theme_preset_midnight">Północny</string>
+  <string name="settings_theme_preset_paper">Papierowy</string>
+  <string name="settings_theme_preset_sunset">Zachód słońca</string>
+  <string name="settings_theme_preset_forest">Leśny</string>
+  <string name="settings_theme_preset_mono">Mono</string>
+  <string name="settings_themes_preview_time">9:41</string>
+  <string name="settings_themes_preview_date">wtorek, 12 maja</string>
+  <string name="settings_themes_preview_apps">Wiadomości\nAparat\nMapy</string>
+  <string name="settings_themes_preview_rail">ABC</string>
+  <string name="settings_system_font_title">Czcionka systemowa</string>
+  <string name="settings_system_font_summary">Użyj czcionki systemowej zamiast dołączonej</string>
+  <string name="settings_font_title">Czcionka</string>
+  <string name="settings_font_preview">Zażółć gęślą jaźń</string>
+  <string name="settings_font_bundled">Allo</string>
+  <string name="settings_font_bundled_summary">Dołączona do DastLaunchera</string>
+  <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
+  <string name="settings_font_plus_jakarta_sans_summary">Dołączona do DastLaunchera, szersza i geometryczna</string>
+  <string name="settings_font_custom_fallback">Własna czcionka</string>
+  <string name="settings_font_add_file">Dodaj plik czcionki</string>
+  <string name="settings_font_remove_file">Usuń plik czcionki</string>
+  <string name="settings_font_error_title">Czcionka nie została zastosowana</string>
+  <string name="settings_font_error_not_a_font">Ten plik nie jest użyteczną czcionką. Wybierz plik czcionki .ttf lub .otf.</string>
+  <string name="settings_font_error_too_large">Ten plik czcionki jest za duży. Wybierz plik o rozmiarze 4 MB lub mniejszym.</string>
+  <string name="settings_font_error_unreadable">Nie udało się odczytać pliku czcionki. Spróbuj wybrać go ponownie.</string>
+  <string name="settings_font_error_close">Zamknij</string>
+  <string name="settings_font_size_title">Rozmiar czcionki</string>
+  <string name="settings_font_size_preview">Zażółć gęślą jaźń</string>
+  <string name="settings_font_size_small">Mały</string>
+  <string name="settings_font_size_default">Domyślny</string>
+  <string name="settings_font_size_large">Duży</string>
+  <string name="settings_font_size_larger">Większy</string>
+  <string name="settings_themed_icons_title">Ikony z motywem</string>
+  <string name="settings_themed_icons_summary">Barwi warstwę monochromatyczną każdej aplikacji kolorem akcentowym</string>
+  <string name="settings_themed_icons_summary_before_api33">Wymaga pakietu ikon z motywem w tej wersji Androida</string>
+  <string name="settings_icon_shape_title">Kształt ikon</string>
+  <string name="settings_icon_shape_system">Systemowy</string>
+  <string name="settings_icon_shape_circle">Koło</string>
+  <string name="settings_icon_shape_squircle">Squircle</string>
+  <string name="settings_icon_shape_rounded_square">Zaokrąglony kwadrat</string>
+  <string name="settings_icon_shape_square">Kwadrat</string>
+  <string name="settings_icon_shape_teardrop">Łezka</string>
+  <string name="settings_icon_shape_cookie4">Ciastko (4)</string>
+  <string name="settings_icon_shape_cookie7">Ciastko (7)</string>
+  <string name="settings_icon_shape_clover4">Koniczyna (4)</string>
+  <string name="settings_icon_shape_arch">Łuk</string>
+  <string name="settings_icon_shape_soft_burst">Miękki rozbłysk</string>
+  <string name="settings_icon_shape_pebble">Kamyk</string>
+  <string name="settings_home_app_title">Aplikacja ekranu głównego</string>
+  <string name="settings_home_app_is_home">DastLauncher jest Twoim ekranem głównym</string>
+  <string name="settings_home_app_is_not_home">DastLauncher nie jest Twoim ekranem głównym</string>
+  <string name="settings_thumb_side_title">Strona kciuka</string>
+  <string name="settings_thumb_side_left">Lewa</string>
+  <string name="settings_thumb_side_right">Prawa</string>
+  <string name="settings_clock_style_title">Styl zegara</string>
+  <string name="settings_clock_tap_title">Dotknięcie zegara otwiera</string>
+  <string name="settings_date_tap_title">Dotknięcie daty otwiera</string>
+  <string name="settings_tap_clock_app">Aplikację zegara</string>
+  <string name="settings_tap_calendar_app">Aplikację kalendarza</string>
+  <string name="settings_hide_status_bar_title">Ukryj pasek stanu</string>
+  <string name="settings_hide_status_bar_summary">Przesuń palcem w dół od góry, żeby go podejrzeć</string>
+  <string name="settings_rotation_title">Orientacja</string>
+  <string name="settings_rotation_follow_system">Zgodnie z systemem</string>
+  <string name="settings_rotation_portrait_only">Tylko pionowa</string>
+  <string name="settings_favourite_labels_title">Pokazuj nazwy ulubionych</string>
+  <string name="settings_favourite_labels_summary">Wyłączone zostawia tylko ikonę przy każdej ulubionej</string>
+  <string name="settings_rail_title">Pokaż pasek alfabetu</string>
+  <string name="settings_rail_summary">Pasek liter na krawędzi. Wyłączony: przewijaj listę albo użyj działania Otwórz listę aplikacji</string>
+  <string name="settings_tick_title">Wibracja przy każdej literze</string>
+  <string name="settings_tick_summary">Niewielka wibracja podczas przesuwania po pasku, jeśli system zezwala na informację zwrotną dotyku</string>
+  <string name="settings_suggestions_title">Sugerowane aplikacje</string>
+  <string name="settings_suggestions_summary">Najczęściej używane aplikacje uzupełniają koniec Twoich ulubionych. Odrzucona sugestia zostaje ukryta</string>
+  <string name="settings_sort_by_usage_title">Sortuj każdą literę według użycia</string>
+  <string name="settings_sort_by_usage_summary">W każdej literze najczęściej używane aplikacje na początku. Wyłączone zachowuje kolejność alfabetyczną</string>
+  <string name="settings_web_engine_title">Wyszukiwarka internetowa</string>
+  <string name="settings_web_engine_none">Brak</string>
+  <string name="settings_web_engine_none_summary">Wyłącz wyszukiwanie w internecie</string>
+  <string name="settings_web_engine_system">Systemowa wyszukiwarka internetowa</string>
+  <string name="settings_notifications_access_title">Dostęp do powiadomień</string>
+  <string name="settings_notifications_access_on">Włączony</string>
+  <string name="settings_notifications_access_off">Wyłączony</string>
+  <string name="settings_notifications_access_details">Podglądy pod wierszami, odznaki na ikonach, nasłuchiwanie powiadomień</string>
+  <string name="settings_notifications_dnd_title">Uwzględniaj „Nie przeszkadzać”</string>
+  <string name="settings_notifications_dnd_summary">Ukrywaj odznaki i podglądy, gdy system wycisza powiadomienia</string>
+  <string name="settings_summary_group_title">Podsumowanie powiadomień</string>
+  <string name="settings_summary_enabled_title">Zaplanowane podsumowanie</string>
+  <string name="settings_summary_enabled_summary">Jedno ciche powiadomienie tylko z liczbami, o poniższych porach</string>
+  <string name="settings_summary_times_title">Pory podsumowania</string>
+  <string name="settings_summary_permission_title">Zezwolić na powiadomienia?</string>
+  <string name="settings_summary_permission_message">Żeby publikować podsumowanie, DastLauncher potrzebuje uprawnienia do pokazywania powiadomień. Podsumowanie mówi tylko, ile powiadomień czeka, nigdy co zawierają.</string>
+  <string name="settings_summary_permission_continue">Kontynuuj</string>
+  <string name="settings_summary_permission_not_now">Nie teraz</string>
+  <string name="settings_summary_blocked_message">Powiadomienia są zablokowane dla DastLaunchera, więc podsumowanie nie może zostać opublikowane. Zezwól na nie w ustawieniach systemu.</string>
+  <string name="settings_summary_blocked_open">Otwórz ustawienia</string>
+  <string name="settings_summary_blocked_dismiss">Odrzuć</string>
+  <string name="settings_about_version">Wersja</string>
+  <string name="settings_about_app_info">Informacje o aplikacji</string>
+  <string name="settings_about_default_launcher">Zmień domyślny launcher</string>
+  <string name="settings_about_default_launcher_summary">Otwiera stronę systemową, na której wybierasz aplikację ekranu głównego</string>
+  <string name="settings_about_changelog">Lista zmian</string>
+  <string name="settings_about_licence">Licencja</string>
+  <string name="settings_about_licence_summary">Apache License 2.0</string>
+  <string name="settings_about_source">Kod źródłowy</string>
+  <string name="settings_choice_cancel">Anuluj</string>
+  <string name="settings_choice_save">Zapisz</string>
+  <string name="onboarding_welcome_name">DastLauncher</string>
+  <string name="onboarding_welcome_tagline">Aplikacje w jednej długiej liście, pasek liter pod kciukiem i wyszukiwanie jednym przesunięciem.</string>
+  <string name="onboarding_welcome_offline">Brak dostępu do internetu i konta.</string>
+  <string name="onboarding_welcome_what_happens">Jeśli ustawisz DastLaunchera jako ekran główny, naciśnięcie Home będzie otwierać go zamiast obecnego ekranu głównego. Twoje aplikacje, tapeta i pliki zostają takie, jakie są — zmienia się tylko ekran za przyciskiem Home.</string>
+  <string name="onboarding_welcome_switch_back">Zmienisz zdanie później? Wybierz poprzedni ekran główny ponownie w Ustawieniach, w sekcji Ekran główny — albo odinstaluj DastLaunchera, co też zwróci przycisk Home.</string>
+  <string name="onboarding_welcome_set_as_home">Ustaw jako ekran główny</string>
+  <string name="onboarding_welcome_look_around">Najpierw się rozejrzyj</string>
+  <string name="onboarding_welcome_later">Możesz ustawić go jako ekran główny później, w Ustawieniach, w sekcji Ekran główny.</string>
+  <string name="onboarding_welcome_restore">Przywróć z kopii zapasowej</string>
+  <string name="onboarding_welcome_restore_nothing">Nic nie zostało przywrócone. Spróbuj ponownie albo przywróć później w Ustawieniach, w sekcji Kopia zapasowa i resetowanie.</string>
+  <string name="onboarding_ready_title">Gotowe</string>
+  <string name="onboarding_ready_message">DastLauncher jest teraz Twoim ekranem głównym.</string>
+  <string name="onboarding_ready_pressing_home">Od teraz przycisk Home otwiera DastLaunchera. Wrócisz, wybierając inny ekran główny w systemowych Ustawieniach albo odinstalowując DastLaunchera.</string>
+  <string name="onboarding_ready_later">Wybierz ulubione teraz albo zacznij od pustego — obie rzeczy zmienisz później w Ustawieniach, w sekcji Ekran główny. Podczas konfiguracji nic nie jest włączane; każda funkcja poprosi o uprawnienie dopiero przy pierwszym użyciu.</string>
+  <string name="onboarding_ready_pick_favourites">Wybierz ulubione</string>
+  <string name="onboarding_ready_start_empty">Zacznij od pustego</string>
+  <string name="onboarding_picker_title">Wybierz ulubione</string>
+  <string name="onboarding_picker_message">Zwykłe niezbędniki są już zaznaczone w sekcji Sugerowane. Zaznacz lub odznacz dowolną aplikację — zmienisz to później w Ustawieniach.</string>
+  <string name="onboarding_picker_suggestions">Sugerowane</string>
+  <string name="onboarding_picker_search">Szukaj aplikacji</string>
+  <string name="onboarding_picker_back">Wstecz</string>
+  <string name="onboarding_picker_done">Gotowe</string>
+  <string name="onboarding_setup_card_customisation_title">Dostosuj go</string>
+  <string name="onboarding_setup_card_customisation_message">Motyw, kolor akcentowy, przyciemnienie tapety i kształty ikon znajdziesz w Ustawieniach, w sekcji Wygląd.</string>
+  <string name="onboarding_setup_card_features_title">Włącz funkcje</string>
+  <string name="onboarding_setup_card_features_message">Źródła wyszukiwania, widgety, gesty i nagłówek Glance możesz dostroić w Ustawieniach, kiedy zechcesz.</string>
+  <string name="onboarding_setup_card_accessibility_title">O funkcjach ułatwień dostępu</string>
+  <string name="onboarding_setup_card_accessibility_message">DastLauncher używa usługi ułatwień dostępu tylko do opcjonalnego gestu blokady ekranu. Nic nie odczytuje na ekranie i jest wyłączona, dopóki jej nie włączysz.</string>
+  <string name="onboarding_setup_card_open_settings">Otwórz ustawienia</string>
+  <string name="onboarding_setup_card_dismiss">Odrzuć</string>
+  <string name="onboarding_picker_loading">Odczytywanie aplikacji</string>
+  <string name="onboarding_picker_no_match">Brak pasujących aplikacji</string>
+  <plurals name="onboarding_picker_selected">
+    <item quantity="one">%d aplikacja wybrana</item>
+    <item quantity="few">%d aplikacje wybrane</item>
+    <item quantity="many">%d aplikacji wybranych</item>
+    <item quantity="other">%d aplikacji wybranych</item>
+  </plurals>
+  <string name="settings_gesture_group_home">Ekran główny</string>
+  <string name="settings_gesture_group_rows">Wiersze aplikacji</string>
+  <string name="settings_gesture_swipe_up">Przesunięcie w górę na ekranie głównym</string>
+  <string name="settings_gesture_swipe_down">Przesunięcie w dół na ekranie głównym</string>
+  <string name="settings_gesture_double_tap">Podwójne dotknięcie pustego miejsca</string>
+  <string name="settings_gesture_long_press">Długie przytrzymanie pustego miejsca</string>
+  <string name="settings_gesture_home_while_home">Naciśnięcie Home na ekranie głównym</string>
+  <string name="settings_gesture_row_swipe_toward_thumb">Przesunięcie wiersza w stronę kciuka</string>
+  <string name="settings_gesture_row_swipe_toward_other">Przesunięcie wiersza od kciuka</string>
+  <string name="settings_action_nothing">Nic</string>
+  <string name="settings_action_open_search">Otwórz wyszukiwanie</string>
+  <string name="settings_action_open_app_list">Otwórz listę aplikacji</string>
+  <string name="settings_action_open_widget_page">Otwórz stronę widgetów</string>
+  <string name="settings_action_open_home_menu">Otwórz menu ekranu głównego</string>
+  <string name="settings_action_notification_shade">Panel powiadomień</string>
+  <string name="settings_action_quick_settings">Szybkie ustawienia</string>
+  <string name="settings_action_lock_screen">Zablokuj ekran</string>
+  <string name="settings_action_open_settings">Otwórz ustawienia</string>
+  <string name="settings_action_open_app_sheet">Otwórz menu wiersza</string>
+  <string name="settings_action_open_app_info">Otwórz informacje o aplikacji</string>
+  <string name="settings_action_open_app">Otwórz aplikację</string>
+  <string name="settings_gesture_needs_lock_service">Wymaga usługi blokady</string>
+  <string name="settings_gesture_app_picker_search">Szukaj aplikacji</string>
+  <string name="settings_gesture_app_picker_no_match">Brak pasujących aplikacji</string>
+  <string name="settings_gesture_lock_service_title">Usługa blokady ekranu</string>
+  <string name="settings_gesture_lock_service_on">Włączona</string>
+  <string name="settings_gesture_lock_service_off">Wyłączona</string>
+  <string name="settings_gesture_lock_service_turn_on">Włącz</string>
+  <string name="settings_gesture_lock_service_open_settings">Otwórz ustawienia ułatwień dostępu</string>
+  <string name="settings_gesture_lock_service_summary_off">Pozwala gestowi zablokować ekran. Android pokazuje ją jako usługę ułatwień dostępu</string>
+  <string name="settings_gesture_lock_service_summary_on">Włączona. Wyłączysz ją w systemowych ustawieniach ułatwień dostępu</string>
+  <string name="settings_gesture_lock_disclosure_title">Zezwolić DastLauncherowi na blokowanie ekranu?</string>
+  <string name="settings_gesture_lock_disclosure_body">Android nazywa to usługą ułatwień dostępu. DastLauncher używa jej do jednej rzeczy: naciśnięcia przycisku blokady, gdy o to poprosisz. Nie czyta ekranu, tego, co piszesz, ani Twoich aplikacji. Możesz ją wyłączyć w każdej chwili. Android może od czasu do czasu pokazywać przypomnienie o tej usłudze; to normalne.</string>
+  <string name="settings_gesture_lock_disclosure_continue">Kontynuuj</string>
+  <string name="settings_gesture_lock_disclosure_not_now">Nie teraz</string>
+  <string name="settings_gestures_reset">Resetuj gesty do domyślnych</string>
+  <string name="settings_gestures_reset_summary">Każde powiązanie wraca do pierwotnego ustawienia. Usługa blokady zostaje bez zmian</string>
+  <string name="settings_private_space_title">Przestrzeń prywatna</string>
+  <string name="settings_private_space_summary">Osobna przestrzeń Androida na aplikacje, na końcu listy aplikacji</string>
+  <string name="settings_private_space_needs_home">Wymaga DastLaunchera jako aplikacji ekranu głównego</string>
+  <string name="settings_private_space_hide_title">Ukryj po zablokowaniu</string>
+  <string name="settings_private_space_hide_summary">Gdy przestrzeń jest zablokowana, nie pokazuje się nawet jej nagłówek</string>
+  <string name="settings_private_space_sheet_body">Przestrzeń prywatna to osobna przestrzeń Androida na aplikacje. Gdy jest odblokowana, jej aplikacje pokazują się we własnej sekcji na końcu listy aplikacji; gdy jest zablokowana, żadna się nie pokazuje.</string>
+  <string name="settings_private_space_sheet_needs_home_body">Przestrzeń prywatna to osobna przestrzeń Androida na aplikacje. DastLauncher pokazuje ją tylko wtedy, gdy jest Twoją aplikacją ekranu głównego.</string>
+  <string name="settings_private_space_sheet_not_now">Nie teraz</string>
+  <string name="settings_private_space_sheet_got_it">Rozumiem</string>
+  <string name="backup_note">Kopie zapasowe to zwykły tekst, chyba że zabezpieczysz eksport hasłem.</string>
+  <string name="backup_export_title">Eksportuj do pliku</string>
+  <string name="backup_export_summary">Ustawienia, ulubione, foldery, ukryte aplikacje, wybory ikon i widgety</string>
+  <string name="backup_import_title">Importuj z pliku</string>
+  <string name="backup_import_summary">Zastępuje zaznaczone sekcje; nic nie jest scalane</string>
+  <string name="backup_reset_title">Resetuj wszystkie ustawienia</string>
+  <string name="backup_reset_summary">Przywraca wszystkie domyślne. Ulubione, foldery, zmiany nazw, ukryte aplikacje, wybory ikon, widgety i historia użycia zostają</string>
+  <string name="backup_reset_body">Ulubione, foldery, zmiany nazw, ukryte aplikacje, wybory ikon, widgety i historia użycia zostają. Wszystko inne wraca do domyślnych. Możesz cofnąć do końca tej sesji.</string>
+  <string name="backup_reset_confirm">Resetuj</string>
+  <string name="backup_reset_cancel">Anuluj</string>
+  <string name="backup_reset_done">Ustawienia zostały zresetowane do domyślnych</string>
+  <string name="backup_reset_undo">Cofnij</string>
+  <string name="backup_exported">Kopia zapasowa zapisana w %1$s</string>
+  <string name="backup_file_name">Kopia zapasowa DastLauncher %1$s</string>
+  <string name="backup_export_failed">Nie udało się zapisać kopii zapasowej</string>
+  <string name="backup_picker_missing">Ten telefon nie ma aplikacji do wybierania plików</string>
+  <string name="backup_progress_exporting">Zapisywanie pliku</string>
+  <string name="backup_progress_reading">Odczytywanie pliku</string>
+  <string name="backup_progress_applying">Przywracanie</string>
+  <string name="backup_refusal_title">Nic się nie zmieniło</string>
+  <string name="backup_refusal_choose_another">Wybierz inny plik</string>
+  <string name="backup_refusal_close">Zamknij</string>
+  <string name="backup_error_invalid_file">Plik jest nieprawidłowy.</string>
+  <string name="backup_error_wrong_format">Plik nie jest kopią zapasową DastLaunchera.</string>
+  <string name="backup_error_too_large">Plik jest większy niż 5 MB.</string>
+  <string name="backup_error_app_list_not_loaded">Lista aplikacji nie została jeszcze wczytana. Spróbuj za chwilę.</string>
+  <string name="backup_error_other_install">Dane w tym telefonie pochodzą z innej instalacji. Uruchom DastLaunchera ponownie, żeby je wyczyścić, a potem zaimportuj plik ponownie.</string>
+  <string name="backup_error_read_failed">Nie udało się odczytać pliku.</string>
+  <string name="backup_error_write_failed">Nie udało się zapisać pliku.</string>
+  <string name="backup_error_restore_failed">Przywracanie nie powiodło się. Nic się nie zmieniło.</string>
+  <string name="backup_error_encryption_unsupported">Ta kopia zapasowa używa wersji szyfrowania, której ta wersja DastLaunchera nie może otworzyć.</string>
+  <string name="backup_password_export_title">Zabezpieczyć tę kopię hasłem?</string>
+  <string name="backup_password_export_body">Opcjonalnie. Zostaw oba pola puste, żeby powstał zwykły plik, który może odczytać każdy; z hasłem przywróci go tylko osoba, która je zna.</string>
+  <string name="backup_password_field">Hasło</string>
+  <string name="backup_password_confirm_field">Powtórz hasło</string>
+  <string name="backup_password_mismatch">Hasła się nie zgadzają</string>
+  <string name="backup_password_export_confirm">Eksportuj</string>
+  <string name="backup_password_import_title">Kopia zapasowa chroniona hasłem</string>
+  <string name="backup_password_import_body">Ten plik jest zaszyfrowany. Podaj hasło, którym został wyeksportowany.</string>
+  <string name="backup_password_wrong">Nieprawidłowe hasło. Spróbuj ponownie.</string>
+  <string name="backup_password_import_confirm">Kontynuuj</string>
+  <string name="backup_confirm_title">Zastąpić to, co zawiera ten plik?</string>
+  <string name="backup_confirm_written">Zapisano %1$s, DastLauncher %2$s</string>
+  <string name="backup_confirm_theme">Motyw: %1$s</string>
+  <string name="backup_confirm_dim">Przyciemnienie tapety: %1$d%%</string>
+  <string name="backup_confirm_sections">Sekcje</string>
+  <string name="backup_confirm_invalid">Nie przywrócono: %1$s</string>
+  <string name="backup_confirm_replace">Zastąp</string>
+  <string name="backup_confirm_cancel">Anuluj</string>
+  <string name="backup_changes_none">Brak zmian</string>
+  <plurals name="backup_changes_count">
+    <item quantity="one">%d zmiana</item>
+    <item quantity="few">%d zmiany</item>
+    <item quantity="many">%d zmian</item>
+    <item quantity="other">%d zmiany</item>
+  </plurals>
+  <plurals name="backup_confirm_skipped">
+    <item quantity="one">%d pozycja pominięta</item>
+    <item quantity="few">%d pozycje pominięte</item>
+    <item quantity="many">%d pozycji pominiętych</item>
+    <item quantity="other">%d pozycji pominiętych</item>
+  </plurals>
+  <plurals name="backup_missing_apps">
+    <item quantity="one">%d aplikacja z pliku nie jest zainstalowana</item>
+    <item quantity="few">%d aplikacje z pliku nie są zainstalowane</item>
+    <item quantity="many">%d aplikacji z pliku nie jest zainstalowanych</item>
+    <item quantity="other">%d aplikacji z pliku nie jest zainstalowanych</item>
+  </plurals>
+  <plurals name="backup_missing_icon_packs">
+    <item quantity="one">%d pakiet ikon nie jest zainstalowany</item>
+    <item quantity="few">%d pakiety ikon nie są zainstalowane</item>
+    <item quantity="many">%d pakietów ikon nie jest zainstalowanych</item>
+    <item quantity="other">%d pakietów ikon nie jest zainstalowanych</item>
+  </plurals>
+  <plurals name="backup_missing_work_profiles">
+    <item quantity="one">%d pozycja służbowa nie ma tutaj profilu służbowego</item>
+    <item quantity="few">%d pozycje służbowe nie mają tutaj profilu służbowego</item>
+    <item quantity="many">%d pozycji służbowych nie ma tutaj profilu służbowego</item>
+    <item quantity="other">%d pozycji służbowych nie ma tutaj profilu służbowego</item>
+  </plurals>
+  <string name="backup_note_newer_version">Niektóre ustawienia z nowszej wersji zostaną pominięte</string>
+  <string name="backup_note_apps_may_be_installing">Niektóre aplikacje mogą być jeszcze instalowane. Ponowne zaimportowanie tego pliku później jest bezpieczne.</string>
+  <string name="backup_note_search_button_repaired">Przycisk wyszukiwania w nagłówku został włączony, żeby ustawienia były dostępne</string>
+  <string name="backup_note_labels_repaired">Etykiety aplikacji zostały włączone, żeby każda aplikacja miała nazwę</string>
+  <string name="backup_report_title">Przywrócono</string>
+  <string name="backup_report_nothing">Nic się nie zmieniło: zaznaczone sekcje już odpowiadały plikowi</string>
+  <string name="backup_report_close">Zamknij</string>
+  <string name="backup_report_section_line">%1$s · %2$s</string>
+  <string name="backup_report_skipped_line">%1$s · %2$s</string>
+  <string name="backup_report_invalid">Nie przywrócono: %1$s</string>
+  <string name="backup_skip_missing_app">aplikacja nie jest zainstalowana</string>
+  <string name="backup_skip_missing_icon_pack">pakiet ikon nie jest zainstalowany</string>
+  <string name="backup_skip_missing_work_profile">brak profilu służbowego w tym telefonie</string>
+  <string name="backup_section_settings">Ustawienia</string>
+  <string name="backup_section_favourites">Ulubione i foldery</string>
+  <string name="backup_section_renames">Zmiany nazw</string>
+  <string name="backup_section_hidden">Ukryte aplikacje</string>
+  <string name="backup_section_popup_content">Zawartość okna popup</string>
+  <string name="backup_section_icons">Wybory ikon</string>
+  <string name="backup_section_widgets">Widgety</string>
+  <string name="backup_section_usage">Historia użycia</string>
+  <string name="backup_theme_system">Systemowy</string>
+  <string name="backup_theme_light">Jasny</string>
+  <string name="backup_theme_dark">Ciemny</string>
+  <string name="backup_theme_pure_black">Czarny</string>
+  <string name="appearance_group_theme">Motyw</string>
+  <string name="appearance_group_text_icons">Tekst i ikony</string>
+  <string name="settings_icon_packs_title">Pakiet ikon</string>
+  <string name="settings_icon_pack_system">Systemowy</string>
+  <string name="settings_icon_pack_themed">Pakiet ikon z motywem</string>
+  <string name="settings_icon_pack_system_summary">Używaj własnych ikon każdej aplikacji</string>
+  <string name="settings_icon_pack_preset_material_you_summary">Systemowe ikony monochromatyczne, gdy aplikacja je oferuje</string>
+  <string name="settings_icon_pack_preset_material_symbols_summary">Dołączone symbole Material Symbols tam, gdzie istnieje domyślny</string>
+  <string name="settings_icon_pack_picker_heading">Wybierz jeden globalny pakiet ikon</string>
+  <string name="settings_unknown_app_icons_heading">Nieznane aplikacje</string>
+  <string name="settings_unknown_app_icon_own">Własna ikona aplikacji</string>
+  <string name="settings_unknown_app_icon_own_summary">Ikona dostarczana przez aplikację</string>
+  <string name="settings_unknown_app_icon_monogram">Monogram</string>
+  <string name="settings_unknown_app_icon_monogram_summary">Litery z nazwy aplikacji</string>
+  <string name="settings_unknown_app_icon_ring">Pierścień</string>
+  <string name="settings_unknown_app_icon_ring_summary">Prosty kontur bez liter</string>
+  <string name="settings_group_personalisation">Personalizacja</string>
+  <string name="settings_group_features">Wyszukiwanie i sterowanie</string>
+  <string name="settings_group_privacy">Prywatność i informacje</string>
+  <string name="settings_search_hint">Szukaj w ustawieniach</string>
+  <string name="settings_search_clear">Wyczyść wyszukiwanie</string>
+  <string name="settings_search_no_match">Brak pasujących ustawień</string>
+  <string name="settings_search_path">%1$s › %2$s</string>
+  <string name="settings_search_synonyms_theme">dark mode, night mode, appearance, colours, tryb ciemny, tryb nocny, wygląd, kolory</string>
+
+  <string name="settings_search_synonyms_pitch_black">dark mode, night mode, amoled, oled, true black, tryb ciemny, tryb nocny, amoled, oled, czysta czerń</string>
+
+  <string name="settings_search_synonyms_accent">color, colour, material you, dynamic colour, wallpaper colours, kolor, kolory, material you, kolor dynamiczny, kolory tapety</string>
+
+  <string name="settings_search_synonyms_colour">color, colour, kolor, barwa</string>
+
+  <string name="settings_search_synonyms_custom_accent">color, colour, hex, picker, kolor, barwa, hex, próbnik</string>
+
+  <string name="settings_search_synonyms_wallpaper_dim">darken, brightness, background, dark, przyciemnić, jasność, tło, ciemne</string>
+
+  <string name="settings_search_synonyms_themes">themes, presets, looks, ready-made, calm, midnight, paper, sunset, forest, mono, motywy, presety, wyglądy, gotowe, spokojny, północny, papierowy, zachód słońca, leśny, mono</string>
+
+  <string name="settings_search_synonyms_font">typeface, text, letters, krój pisma, tekst, litery</string>
+
+  <string name="settings_search_synonyms_font_size">text size, larger text, smaller text, font scale, rozmiar tekstu, większy tekst, mniejszy tekst, skala czcionki</string>
+
+  <string name="settings_search_synonyms_themed_icons">monochrome, material you, icon theme, monochromatyczne, material you, motyw ikon</string>
+
+  <string name="settings_search_synonyms_icon_shape">squircle, mask, round icons, squircle, maska, okrągłe ikony</string>
+
+  <string name="settings_search_synonyms_icon_pack">icons, icon theme, material you, material symbols, ikony, motyw ikon, pakiet ikon, material you, material symbols</string>
+
+  <string name="settings_search_synonyms_default_launcher">default app, launcher, home app, switch back, aplikacja domyślna, launcher, aplikacja ekranu głównego, przełącz z powrotem</string>
+
+  <string name="settings_search_synonyms_thumb_side">left-handed, right-handed, lefty, handedness, mirror, leworęczność, praworęczność, lewa ręka, prawa ręka, lustrzane odbicie</string>
+
+  <string name="settings_search_synonyms_clock_style">time, clock face, digits, two-line, glance, czas, tarcza zegara, cyfry, dwuliniowy, glance</string>
+
+  <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, dotknięcie, nagłówek, czas, glance</string>
+
+  <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, dotknięcie, nagłówek, data, agenda, dziś</string>
+
+  <string name="settings_search_synonyms_hide_status_bar">status bar, immersive, fullscreen, peek, pasek stanu, pełny ekran, podgląd</string>
+
+  <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, orientacja, pozioma, pionowa, obrót</string>
+
+  <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, dok, ulubione, etykiety, tylko ikony</string>
+
+  <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, szuflada, lista aplikacji, alfabet, a-z, suwak</string>
+
+  <string name="settings_search_synonyms_tick">haptics, vibration, drawer, haptyka, wibracje, szuflada</string>
+
+  <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, dok, ulubione, przewidywania, najczęściej używane</string>
+
+  <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, szuflada, lista aplikacji, kolejność, częstotliwość</string>
+
+  <string name="settings_search_synonyms_web_engine">browser, internet, google, duckduckgo, seznam, przeglądarka, internet, google, duckduckgo, seznam</string>
+
+  <string name="settings_search_synonyms_notification_access">notifications, alerts, listener, previews, badges, powiadomienia, alerty, nasłuchiwanie, podglądy, odznaki</string>
+
+  <string name="settings_search_synonyms_do_not_disturb">dnd, silent, quiet, interruptions, dnd, cisza, cicho, przerwania</string>
+
+  <string name="settings_search_synonyms_notification_summary">digest, daily, schedule, recap, report, digest, dzienne, harmonogram, podsumowanie, raport</string>
+
+  <string name="settings_search_synonyms_notification_summary_times">time, hour, when, morning, evening, czas, godzina, kiedy, rano, wieczorem</string>
+
+  <string name="settings_search_synonyms_swipe_down">notifications, shade, quick settings, powiadomienia, panel, szybkie ustawienia</string>
+
+  <string name="settings_search_synonyms_double_tap">double tap, tap twice, lock, podwójne dotknięcie, dwa razy, blokada</string>
+
+  <string name="settings_search_synonyms_long_press">long press, press and hold, długie przytrzymanie, przytrzymaj</string>
+
+  <string name="settings_search_synonyms_home_button">home button, przycisk home</string>
+
+  <string name="settings_search_synonyms_lock">lock, screen off, accessibility, blokada, wyłącz ekran, ułatwienia dostępu</string>
+
+  <string name="settings_search_synonyms_private_space">soukromý prostor, private profile, secret apps, hidden apps, przestrzeń prywatna, profil prywatny, tajne aplikacje, ukryte aplikacje</string>
+
+  <string name="settings_search_synonyms_export">export, backup, save, eksport, kopia zapasowa, zapisz</string>
+
+  <string name="settings_search_synonyms_import">import, restore, backup, import, przywróć, kopia zapasowa</string>
+
+  <string name="settings_search_synonyms_reset">restore defaults, factory reset, przywróć domyślne, ustawienia fabryczne</string>
+
+  <string name="settings_search_synonyms_changelog">release notes, what’s new, update, lista zmian, co nowego, aktualizacja</string>
+
+  <string name="settings_search_synonyms_licence">license, legal, open source, licencja, aspekty prawne, open source</string>
+
+  <string name="settings_search_synonyms_source">github, open source, code, github, open source, kod</string>
+
+  <string name="settings_dast_button_group">Przycisk Dast</string>
+  <string name="settings_dast_button_title">Pokaż przycisk Dast</string>
+  <string name="settings_dast_button_logo_title">Użyj logo Dast</string>
+  <string name="settings_dast_button_logo_summary">Rysuje znak Dast na przycisku zamiast ikony działania dotknięcia. Przycisk nadal zapowiada, co robi dotknięcie.</string>
+  <string name="settings_dast_button_summary">Jeden przycisk w dolnym rogu po stronie kciuka. Dotknij go, przesuń od niego w górę albo przytrzymaj, żeby otworzyć jego menu, w którym można też wybrać skrót aplikacji.</string>
+  <string name="settings_dast_button_tap_title">Dotknięcie</string>
+  <string name="settings_dast_button_swipe_title">Przesunięcie w górę</string>
+  <string name="settings_dast_picker_tap_title">Co robi dotknięcie</string>
+  <string name="settings_dast_picker_swipe_title">Co robi przesunięcie w górę</string>
+  <string name="settings_dast_action_search">Szukaj</string>
+  <string name="settings_dast_action_search_summary">Szukaj w aplikacjach, kontaktach i nie tylko</string>
+  <string name="settings_dast_action_flashlight">Latarka</string>
+  <string name="settings_dast_action_flashlight_summary">Włącza i wyłącza latarkę; przycisk pokazuje, jaki jest stan</string>
+  <string name="settings_dast_action_camera">Aparat</string>
+  <string name="settings_dast_action_camera_summary">Otwiera aplikację aparatu, żeby zrobić zdjęcie</string>
+  <string name="settings_dast_action_notification_summary">Podsumowanie powiadomień</string>
+  <string name="settings_dast_action_notification_summary_summary">Twoje powiadomienia pogrupowane według aplikacji</string>
+  <string name="settings_dast_action_quick_actions">Szybkie działania</string>
+  <string name="settings_dast_action_quick_actions_summary">Małe menu: wyszukiwanie, lista aplikacji, widgety i ustawienia</string>
+  <string name="settings_dast_action_lock_screen">Zablokuj ekran</string>
+  <string name="settings_dast_action_lock_screen_summary">Blokuje telefon</string>
+  <string name="settings_dast_action_lock_screen_off">Włącz usługę blokady w Gestach, żeby tego użyć</string>
+  <string name="settings_dast_action_notification_shade">Panel powiadomień</string>
+  <string name="settings_dast_action_notification_shade_summary">Odsłania systemowe powiadomienia</string>
+  <string name="settings_dast_action_add_widget">Dodaj widget</string>
+  <string name="settings_dast_action_add_widget_summary">Otwiera wybór widgetów</string>
+  <string name="settings_dast_action_settings">Ustawienia DastLaunchera</string>
+  <string name="settings_dast_action_settings_summary">Otwiera te ustawienia</string>
+  <string name="settings_dast_action_calculator">Kalkulator</string>
+  <string name="settings_dast_action_calculator_summary">Otwiera domyślny kalkulator, jeśli telefon go ma</string>
+  <string name="settings_dast_action_alarms">Alarmy</string>
+  <string name="settings_dast_action_alarms_summary">Otwiera alarmy w aplikacji zegara</string>
+  <string name="settings_dast_action_calendar">Kalendarz</string>
+  <string name="settings_dast_action_calendar_summary">Otwiera domyślny kalendarz, jeśli telefon go ma</string>
+  <string name="settings_dast_action_app">Aplikację</string>
+  <string name="settings_dast_action_app_summary">Otwiera wybraną przez Ciebie aplikację</string>
+  <string name="settings_dast_action_nothing">Nic</string>
+  <string name="settings_dast_action_nothing_summary">Przesunięcie w górę nic nie robi</string>
+  <string name="settings_search_synonyms_dast_button_logo">dast, logo, mark, icon, brand, corner button, dast, logo, znak, ikona, marka, przycisk w rogu</string>
+
+  <string name="settings_search_synonyms_dast_button">dast, corner button, action button, fab, quick actions, search button, one-handed, dast, przycisk w rogu, przycisk akcji, fab, szybkie działania, przycisk wyszukiwania, jedną ręką</string>
+
+  <string name="settings_search_synonyms_dast_button_tap">dast, button tap, flashlight, torch, camera, lock, calculator, alarm, clock, calendar, notification summary, dast, dotknięcie przycisku, latarka, aparat, blokada, kalkulator, alarm, zegar, kalendarz, podsumowanie powiadomień</string>
+
+  <string name="settings_search_synonyms_dast_button_swipe">dast, button swipe, swipe up, camera, secondary action, dast, przesunięcie z przycisku, przesunięcie w górę, aparat, drugie działanie</string>
+
+  <string name="settings_dast_action_voice_assistant">Asystent głosowy</string>
+  <string name="settings_dast_action_voice_assistant_summary">Uruchamia asystenta głosowego, jeśli telefon go ma</string>
+  <string name="settings_dast_action_shortcut">Skrót aplikacji</string>
+  <string name="settings_dast_action_shortcut_of">Skrót aplikacji %1$s</string>
+</resources>

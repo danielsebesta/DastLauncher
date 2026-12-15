@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Włącz dostęp do powiadomień, żeby wyświetlały się tutaj</string>
+  <string name="ui_notification_access_allow">Zezwól</string>
+  <string name="ui_notification_access_not_now">Nie teraz</string>
+  <string name="ui_notification_access_title">Dostęp do powiadomień</string>
+  <string name="ui_notification_access_why">DastLauncher odczytuje powiadomienia, żeby pokazać najnowsze pod wierszem aplikacji i policzyć je na jej ikonie.</string>
+  <string name="ui_notification_access_private">Tekst powiadomień zostaje w pamięci tego telefonu, dopóki launcher działa. Nigdy nie jest zapisywany, nie opuszcza urządzenia, a DastLauncher nie ma dostępu do internetu.</string>
+  <string name="ui_notification_access_continue">Kontynuuj</string>
+  <string name="ui_notification_access_restricted_link">Blokuje to „ustawienie ograniczone”?</string>
+  <string name="ui_notification_access_restricted_title">Zezwól na ustawienia ograniczone</string>
+  <string name="ui_notification_access_step_open">Otwórz ustawienie</string>
+  <string name="ui_notification_access_step_open_body">Android wyświetli tam komunikat „Ustawienie ograniczone”.</string>
+  <string name="ui_notification_access_step_info">Otwórz Informacje o aplikacji</string>
+  <string name="ui_notification_access_step_info_body">W Informacjach o aplikacji otwórz menu, wybierz „Zezwól na ustawienia ograniczone” i potwierdź blokadą ekranu.</string>
+  <string name="ui_notification_access_step_try">Spróbuj ponownie</string>
+  <string name="ui_notification_access_step_try_body">Otwórz ustawienie ponownie i zezwól na powiadomienia.</string>
+  <string name="ui_notification_access_restricted_note">Android robi to aplikacjom instalowanym spoza sklepu z aplikacjami. DastLauncher nie może tego obejść.</string>
+  <string name="ui_notification_access_step_done">Gotowe</string>
+</resources>

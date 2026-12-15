@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Nieprzeczytane powiadomienie: %1$s</string>
+  <string name="designsystem_notification">Powiadomienie: %1$s</string>
+  <string name="designsystem_action_back">Wstecz</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d powiadomienie</item>
+    <item quantity="few">%1$d powiadomienia</item>
+    <item quantity="many">%1$d powiadomień</item>
+    <item quantity="other">%1$d powiadomienia</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Ponad %1$s powiadomienie</item>
+    <item quantity="few">Ponad %1$s powiadomienia</item>
+    <item quantity="many">Ponad %1$s powiadomień</item>
+    <item quantity="other">Ponad %1$s powiadomienia</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

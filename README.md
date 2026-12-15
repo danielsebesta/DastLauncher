@@ -46,7 +46,7 @@ How far we are from a real product, counted on **2026-12-15** at `rb262` HEAD (`
 | M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
 | M2 Design system | Theme, tokens, components, screenshot tests | `█████████░` 88 % | refresh and close [the M2 audit](docs/research/m2-material3-audit.md) after its implemented fixes |
 | M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████████░` 91 % | folder creation from the app list (parity P11); device-recorded budgets (macrobenchmarks and Baseline Profile are merged, #50) |
-| M4 Search | Search engine and providers, calculator, unit converter | `██████████` 100 % | (search benchmark for M4 exit not yet recorded) |
+| M4 Search | Search engine and providers, calculator, unit converter | `█████████░` 94 % | (search benchmark for M4 exit not yet recorded) |
 | M5 Live content | Notifications, media controls, glance header | `█████████░` 88 % | weather from an installed provider app (no data contract yet); scheduled digest alarm not yet device-tested |
 | M6 Widgets | Widget hosting, placement, stacks | `████████░░` 75 % | pin-widget requests (`CONFIRM_PIN_APPWIDGET`); live widget host not yet device-tested |
 | M7 Customisation | Icon packs, themes, fonts, gestures, backup | `████████░░` 83 % | live-preview theme editor (parity C3); live lock-out warning UI in Settings (`LockOut` logic and backup repair exist) |

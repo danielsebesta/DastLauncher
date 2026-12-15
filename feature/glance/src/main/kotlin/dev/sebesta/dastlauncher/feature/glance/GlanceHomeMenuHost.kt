@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 
 /**
@@ -26,6 +27,12 @@ data class GlanceHomeMenuHost(
      * touch on it as the widget's. Null while the clock itself is shown.
      */
     val clockWidgetSlot: WidgetSlotState? = null,
+    /**
+     * The language's own layout direction, for the sheets the header opens. Home lays the header out left to right
+     * to keep it on the rows' axis, but a sheet is a page of text and must read right to left where the language
+     * does. Null keeps the direction around the header.
+     */
+    val sheetLayoutDirection: LayoutDirection? = null,
 )
 
 @Suppress("CompositionLocalAllowlist")

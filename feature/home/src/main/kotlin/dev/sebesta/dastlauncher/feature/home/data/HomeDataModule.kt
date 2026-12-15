@@ -39,6 +39,9 @@ internal interface HomeDataModule {
         source: DataStoreSuggestionDismissalSource,
     ): SuggestionDismissalSource
 
+    @Binds
+    fun railTeachStore(source: SharedPreferencesRailTeachStore): RailTeachStore
+
     companion object {
         @Provides
         @IntoSet

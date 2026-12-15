@@ -62,6 +62,12 @@ internal object HomeTokens {
     /** The part of the wave reach that is left while battery saver is on. */
     const val REDUCED_WAVE_SHARE = 0.5f
 
+    /** The rail teach hint (parity O4): room kept inward of the strip for the hand and its text. */
+    val TeachHintRoom = 180.dp
+    val TeachHandPadRadius = 5.dp
+    val TeachFingerWidth = 10.dp
+    val TeachFingerLength = 30.dp
+
     val BubbleGap = 16.dp
     val BubbleLift = 48.dp
 

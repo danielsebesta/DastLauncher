@@ -132,10 +132,7 @@ internal fun HomeSurface(
         // After the column: the list fills the window, and only the sibling composed last gets a touch and stays in
         // the accessibility tree where two overlap.
         HeaderZone(scene, header, onHeaderHeight)
-        ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
-            BottomCornerPanes(scene, onEvent)
-            if (!scene.state.sheetOpen && scene.state.preferences.showRail) RailPane(scene)
-        }
+        ScrimPanes(scene, atRest, onEvent)
     }
 }
 
@@ -365,9 +362,20 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     }
 }
 
+/** The panes that float over the scrim: the corner actions and the rail with its teach hint (parity O4). */
+@Composable
+private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (HomeEvent) -> Unit) {
+    ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
+        BottomCornerPanes(scene, onEvent)
+        if (!scene.state.sheetOpen && scene.state.preferences.showRail) {
+            RailPane(scene, showTeachHint = scene.state.railTeach && atRest, onEvent = onEvent)
+        }
+    }
+}
+
 /** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */
 @Composable
-private fun RailPane(scene: HomeScene) {
+private fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEvent) -> Unit) {
     val controller = scene.gestures.controller
     ExpressiveMotion {
         AlphabetRail(
@@ -387,6 +395,13 @@ private fun RailPane(scene: HomeScene) {
             layout = scene.metrics.layout,
             controller = controller,
         )
+        // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
+        if (showTeachHint) {
+            RailTeachHint(
+                layout = scene.metrics.layout,
+                onFinish = { onEvent(HomeEvent.RailTeachDismissed) },
+            )
+        }
     }
 }
 

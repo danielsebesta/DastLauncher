@@ -80,4 +80,5 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Dismiss suggestion</string>
   <string name="home_suggestions_heading">Suggested apps</string>
+  <string name="home_rail_teach_hint">Slide along the edge to jump between letters</string>
 </resources>

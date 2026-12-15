@@ -97,6 +97,9 @@ internal class HomeGestures(
             railDoubleTap.config = value
         }
 
+    /** The rail teach hint is up (parity O4); the next rail touch ends its showing. Refreshed per composition. */
+    var railTeachActive = false
+
     /** The favourites block's row keys in order, refreshed on every composition; a drag arms against it. */
     var favouriteKeys: List<String> = emptyList()
 
@@ -207,7 +210,11 @@ internal class HomeGestures(
     }
 
     private fun handleRail(effect: ArbiterEffect): Boolean {
-        if (effect is ArbiterEffect.RailDown) emptySpaceDoubleTap.clear()
+        if (effect is ArbiterEffect.RailDown) {
+            emptySpaceDoubleTap.clear()
+            // A rail touch is the hint's dismissal (parity O4); the touch itself still scrubs as usual.
+            if (railTeachActive) onEvent(HomeEvent.RailTeachDismissed)
+        }
         return railDoubleTap.handle(effect, eventTimeMs ?: clock())
     }
 
@@ -403,6 +410,7 @@ internal fun rememberHomeGestures(
         longPressTimeoutMs = viewConfiguration.longPressTimeoutMillis,
     )
     gestures.onEvent = onEvent
+    gestures.railTeachActive = state.railTeach
     gestures.cornerActionEnabled = state.preferences.cornerActionEnabled
     gestures.topLine = metrics.topLine
     gestures.usableTop = metrics.topInset

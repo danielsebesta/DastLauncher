@@ -16,6 +16,8 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
+import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RecentlyInstalledDismissalSource
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
@@ -35,6 +37,7 @@ internal fun testHomeViewModel(
     appIndex: FakeAppIndexRepository = FakeAppIndexRepository(),
     privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     homePreferences: HomePreferences = HomePreferences(),
+    railTeachStore: RailTeachStore = IdleRailTeachStore,
 ): HomeViewModel {
     val library = FakeHomeLibrarySource()
     return HomeViewModel(
@@ -63,6 +66,7 @@ internal fun testHomeViewModel(
         suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
         settings = settings,
         privateSpaceActions = privateSpaceActions,
+        railTeachStore = railTeachStore,
     )
 }
 

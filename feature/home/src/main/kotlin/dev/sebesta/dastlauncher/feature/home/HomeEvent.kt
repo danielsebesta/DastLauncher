@@ -229,4 +229,10 @@ sealed interface HomeEvent {
 
     /** A suggestion row's dismiss action for [app]: this suggestion stays hidden for good. */
     data class SuggestionDismissed(val app: AppEntry) : HomeEvent
+
+    /**
+     * The rail teach hint's showing ended (parity O4): the user touched the rail or its loops ran out.
+     * Home latches it for this start and counts it against the stored maximum.
+     */
+    data object RailTeachDismissed : HomeEvent
 }

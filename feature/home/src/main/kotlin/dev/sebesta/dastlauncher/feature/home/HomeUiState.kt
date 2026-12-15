@@ -80,6 +80,11 @@ sealed interface HomeUiState {
         val musicSuggestion: MusicAppSuggestion? = null,
         /** The pause length the usage-breaker screen counts down for a flagged app (parity T5). */
         val breakerPauseLength: Duration = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH,
+        /**
+         * The rail teach hint may show (parity O4): the rail is on, its stored showings are below the maximum
+         * and it was not dismissed yet this start. The surface still gates it on home being at rest.
+         */
+        val railTeach: Boolean = false,
     ) : HomeUiState {
         /** The plain favourite apps, in order. A folder's apps are not plain favourites. */
         val favourites: List<AppEntry>

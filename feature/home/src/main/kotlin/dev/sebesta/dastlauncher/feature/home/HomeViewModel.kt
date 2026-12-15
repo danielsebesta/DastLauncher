@@ -49,6 +49,9 @@ import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
+import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
+import dev.sebesta.dastlauncher.feature.home.data.RAIL_TEACH_MAX_SHOWINGS
+import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
@@ -114,6 +117,7 @@ class HomeViewModel @Inject internal constructor(
     private val iconChoices: PerAppIconChoiceRepository = IdleIconChoices,
     private val iconPacks: InstalledIconPackCatalog = IdleIconPacks,
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
+    private val railTeachStore: RailTeachStore = IdleRailTeachStore,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -189,6 +193,12 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch {
             suggestedAppsHolder.dismissed.collect { dismissed ->
                 local.update { it.copy(dismissedSuggestions = dismissed) }
+            }
+        }
+        // The hint's count travels through LocalState for the same reason (parity O4).
+        viewModelScope.launch {
+            railTeachStore.timesShown.collect { shown ->
+                local.update { it.copy(railTeachTimesShown = shown) }
             }
         }
         viewModelScope.launch { iconChoices.choices.collect { storedIconChoices.value = it } }
@@ -395,6 +405,11 @@ class HomeViewModel @Inject internal constructor(
             true
         }
 
+        HomeEvent.RailTeachDismissed -> {
+            onRailTeachDismissed()
+            true
+        }
+
         is HomeEvent.MusicSuggestionEvent,
         is HomeEvent.MediaCardAction,
         -> onMediaCardEvent(event)
@@ -436,6 +451,27 @@ class HomeViewModel @Inject internal constructor(
         }
 
         else -> false
+    }
+
+    /**
+     * Whether the rail teach hint may show this start (parity O4): the rail is on, its stored showings are
+     * below the maximum and it was not dismissed yet. The count is null until the store answers, which
+     * counts as spent so a slow read cannot flash the hint.
+     */
+    private fun railTeachEligible(showRail: Boolean, local: LocalState): Boolean =
+        showRail &&
+            !local.railTeachDismissed &&
+            (local.railTeachTimesShown ?: Int.MAX_VALUE) < RAIL_TEACH_MAX_SHOWINGS
+
+    /**
+     * One showing of the rail teach hint is over, whether the user touched the rail or the loops ran out
+     * (parity O4): latch it for this start and count it against the stored maximum. The first event of a
+     * start wins, so the gesture path and the loops finishing cannot count twice.
+     */
+    private fun onRailTeachDismissed() {
+        if (local.value.railTeachDismissed) return
+        local.update { it.copy(railTeachDismissed = true) }
+        railTeachStore.recordShown()
     }
 
     /** The paused-profile prompt and the usage-breaker pause: each ends in a confirm or a dismissal. */
@@ -791,6 +827,7 @@ class HomeViewModel @Inject internal constructor(
             popupFallbacks = local.popupFallbacks,
             searchRequests = local.searchRequests,
             lockRequests = local.lockRequests,
+            railTeach = railTeachEligible(preferences.showRail, local),
         )
     }
 
@@ -974,6 +1011,13 @@ class HomeViewModel @Inject internal constructor(
         val dismissedSuggestions: Set<AppKey> = emptySet(),
         /** The private section's apps. Memory only; a stop or an unlock opens it again. */
         val privateExpanded: Boolean = true,
+        /**
+         * The rail teach hint's finished showings, as stored; kept across a stop like the dismissals
+         * above. Null until the store answers, so a stale zero cannot flash the hint for a spent budget.
+         */
+        val railTeachTimesShown: Int? = null,
+        /** The rail teach hint already played or was touched away this start; it may return on the next. */
+        val railTeachDismissed: Boolean = false,
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
@@ -995,6 +1039,7 @@ class HomeViewModel @Inject internal constructor(
             dismissedRecentlyInstalled = dismissedRecentlyInstalled,
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
+            railTeachTimesShown = railTeachTimesShown,
         )
     }
 }

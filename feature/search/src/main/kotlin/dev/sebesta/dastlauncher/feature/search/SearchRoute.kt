@@ -5,6 +5,7 @@ import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -47,6 +48,7 @@ fun SearchRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
+    LeaveWithoutClose { viewModel.onEvent(SearchEvent.Left) }
     val reducedMotion = DastTheme.reducedMotion
     var backProgress by remember { mutableFloatStateOf(0f) }
     PredictiveBackHandler { progress ->
@@ -107,4 +109,20 @@ fun SearchRoute(
         },
         focusRequester = focusRequester,
     )
+}
+
+/**
+ * The Home button takes search off the screen without Back or a close request, and the view model outlives it in the
+ * activity, so [onLeave] tells it: otherwise the next open would treat the old text as just typed and keep it past
+ * the thirty seconds of rule 5. A configuration change also disposes the route, and the text typed must survive it.
+ */
+@Composable
+private fun LeaveWithoutClose(onLeave: () -> Unit) {
+    val activity = LocalActivity.current
+    val latestOnLeave by rememberUpdatedState(onLeave)
+    DisposableEffect(activity) {
+        onDispose {
+            if (activity?.isChangingConfigurations != true) latestOnLeave()
+        }
+    }
 }

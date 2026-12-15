@@ -86,10 +86,8 @@ internal fun HomeSurface(
     val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
     val column = scene.column
     // At rest means no list behind the scrim and no sheet or popup over the column (a folder row's sheet included).
-    val atRest = !column.listOpen &&
-        column.atRest &&
-        !scene.state.sheetOpen &&
-        scene.state.pausedPrompt == null
+    val listClosed = !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null
+    val atRest = listClosed && column.atRest
     val searchFromColumn = !column.listState.canScrollForward
     val emptySpaceDoubleTapEnabled = scene.state.gestures.doubleTap != GestureAction.Nothing
     val rowSwipeTowardThumb = scene.state.gestures.rowSwipeTowardThumb != GestureAction.Nothing
@@ -99,6 +97,7 @@ internal fun HomeSurface(
         swipeArm,
         thumbSide,
         atRest,
+        listClosed,
         searchFromColumn,
         emptySpaceDoubleTapEnabled,
         rowSwipeTowardThumb,
@@ -113,6 +112,7 @@ internal fun HomeSurface(
             emptySpaceDoubleTapEnabled = emptySpaceDoubleTapEnabled,
             rowSwipeTowardThumb = rowSwipeTowardThumb,
             rowSwipeTowardOther = rowSwipeTowardOther,
+            listClosed = listClosed,
         )
     }
     val environment = rowEnvironment(scene, onEvent)

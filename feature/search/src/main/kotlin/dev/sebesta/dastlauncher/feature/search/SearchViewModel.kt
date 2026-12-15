@@ -122,7 +122,7 @@ class SearchViewModel @Inject internal constructor(
             is SearchEvent.Opened -> open(event.initialText)
             is SearchEvent.TextChanged -> changeText(event.text, event.composing)
             SearchEvent.EnterPressed -> pressEnter()
-            SearchEvent.CloseRequested -> close()
+            SearchEvent.CloseRequested, SearchEvent.Left -> close(requestClose = event == SearchEvent.CloseRequested)
             SearchEvent.CloseHandled -> local.update { it.copy(closeRequested = false) }
             is SearchEvent.FilterSelected -> local.update { it.copy(selectedFilter = event.source) }
             SearchEvent.MessageShown -> local.update { it.copy(message = null) }
@@ -247,7 +247,14 @@ class SearchViewModel @Inject internal constructor(
         if (local.value.editedSinceOpened) return
         val restored = if (initialText.isEmpty()) memory.restore() else ""
         val text = initialText.ifEmpty { restored }
-        if (text.isEmpty()) return
+        if (text.isEmpty()) {
+            // The text of the last search is older than thirty seconds or was discarded: the field opens empty.
+            if (local.value.text.isNotEmpty() || local.value.fieldText != null) {
+                savedState[KEY_TEXT] = ""
+                local.update { it.copy(text = "", fieldText = FieldTextRequest(""), selectedFilter = null) }
+            }
+            return
+        }
         // Kept across process death, so a relaunch shows what the user was looking at. Only the saved state holds it;
         // nothing is written to disk by us (rule 66).
         savedState[KEY_TEXT] = text
@@ -334,8 +341,17 @@ class SearchViewModel @Inject internal constructor(
         permission?.let { value -> local.update { state -> state.copy(permissionToAsk = value) } }
     }
 
-    /** Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. */
-    private fun close(discardText: Boolean = false) {
+    /**
+     * Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. The kept text
+     * lives in [memory] only; the field's request to show it is dropped, so a later open shows it only through
+     * [open], while the thirty seconds last.
+     *
+     * @param requestClose false when search has already left the screen, as on the Home button, so there is nothing
+     *   left to close and the next open must not close at once. A search left after a close has nothing to keep: its
+     *   thirty seconds already run from that close.
+     */
+    private fun close(discardText: Boolean = false, requestClose: Boolean = true) {
+        if (!requestClose && !local.value.editedSinceOpened) return
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
@@ -346,7 +362,8 @@ class SearchViewModel @Inject internal constructor(
             it.copy(
                 text = text,
                 editedSinceOpened = false,
-                closeRequested = true,
+                closeRequested = requestClose,
+                fieldText = null,
                 privacyNote = null,
                 pendingCommand = null,
             )

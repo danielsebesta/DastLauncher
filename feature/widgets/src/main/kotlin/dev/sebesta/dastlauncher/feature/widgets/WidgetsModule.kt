@@ -9,6 +9,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.RecreateOnCorruptionDriver
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import dev.sebesta.dastlauncher.feature.widgets.bind.AndroidWidgetManagerGateway
@@ -53,6 +54,10 @@ internal interface WidgetsModule {
                     WidgetDatabase.MIGRATION_4_5,
                     WidgetDatabase.MIGRATION_5_6,
                 )
+                // A downgrade or an unreadable file recreates the placements rather than crashing the home
+                // screen; every ordinary upgrade still runs the explicit migrations above.
+                .fallbackToDestructiveMigrationOnDowngrade()
+                .setDriver(RecreateOnCorruptionDriver())
                 .build()
 
         @Provides

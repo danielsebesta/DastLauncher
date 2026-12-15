@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.CalendarContract
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emptyFlow
 import javax.inject.Inject
 
 /**
@@ -16,6 +18,9 @@ import javax.inject.Inject
 internal class PlatformNextCalendarSource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : NextCalendarSource {
+    /** Answers synchronously, so there is never a later answer to announce. */
+    override val changes: Flow<Unit> = emptyFlow()
+
     override fun upcoming(fromMillis: Long, untilMillis: Long): List<CalendarEventSnapshot> {
         if (context.checkSelfPermission(CalendarAccess.PERMISSION) != PackageManager.PERMISSION_GRANTED) {
             return emptyList()

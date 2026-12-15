@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import android.os.Build
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -55,17 +56,23 @@ class SettingsViewModel @Inject internal constructor(
     private val glancePreferences: MutableGlancePreferences,
     private val customFonts: CustomFontStore,
     deviceSdk: DeviceSdk = DeviceSdk { 0 },
+    private val savedState: SavedStateHandle,
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
-    private val page = MutableStateFlow(SettingsPage.Root)
+    // The open page and the typed query survive process death: settings reopen where they were left.
+    private val page = MutableStateFlow(
+        savedState.get<String>(PAGE_KEY)
+            ?.let { name -> SettingsPage.entries.firstOrNull { it.name == name } }
+            ?: SettingsPage.Root,
+    )
     private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
 
     // App index spec rules 48 and 54: the Private space rows exist on Android 15+; the hide switch is Android 15's
     // own setting, while Android 16+ follows the system's.
     private val sdkInt = deviceSdk.sdkInt()
-    private val query = MutableStateFlow("")
+    private val query = MutableStateFlow(savedState.get<String>(QUERY_KEY).orEmpty())
     private val highlight = MutableStateFlow<SearchableSetting?>(null)
     private val fontImportError = MutableStateFlow<FontImportResult.Rejection?>(null)
     private val themeReveal = MutableStateFlow<ThemeRevealRequest?>(null)
@@ -178,7 +185,10 @@ class SettingsViewModel @Inject internal constructor(
                 highlight.value = event.entry.rowShownIn(uiState.value)
             }
 
-            is SettingsEvent.SearchQueryChanged -> query.value = event.query
+            is SettingsEvent.SearchQueryChanged -> {
+                query.value = event.query
+                savedState[QUERY_KEY] = event.query
+            }
 
             SettingsEvent.HighlightShown -> highlight.value = null
 
@@ -186,6 +196,7 @@ class SettingsViewModel @Inject internal constructor(
                 highlight.value = null
                 themeReveal.value = null
                 page.value = SettingsPage.Root
+                savedState[PAGE_KEY] = SettingsPage.Root.name
             }
 
             else -> Unit
@@ -195,6 +206,7 @@ class SettingsViewModel @Inject internal constructor(
     private fun openPage(opened: SettingsPage) {
         highlight.value = null
         page.value = opened
+        savedState[PAGE_KEY] = opened.name
         if (opened == SettingsPage.IconPacks) {
             viewModelScope.launch { iconPackSettings.refreshCatalog() }
         }
@@ -460,6 +472,9 @@ private data class IconPackPickerState(
     val selected: List<String>,
     val installed: List<dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption>,
 )
+
+private const val PAGE_KEY = "settings.page"
+private const val QUERY_KEY = "settings.query"
 
 private data class NotificationsState(
     val granted: Boolean,

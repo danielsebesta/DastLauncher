@@ -20,18 +20,19 @@ private val animationScaleNames = listOf(
 )
 
 /**
- * True while any of the system's three animation scales is 0, which is what "Remove animations" in the
- * accessibility settings sets. Compose already skips its own animations then; this tells our custom physics to
- * do the same.
+ * True while any of the system's three animation scales is below full speed. "Remove animations" sets them to
+ * 0; a fractional scale (0.5 and friends) asks for calmer motion too, and our springs cannot scale, so the
+ * snap-only scheme is the honest answer either way. Compose already shortens its own animations by the scale;
+ * this tells our custom physics to do the same.
  */
 @Composable
 fun rememberReducedMotion(): Boolean {
     val resolver = LocalContext.current.contentResolver
-    var reduced by remember(resolver) { mutableStateOf(resolver.animationsOff()) }
+    var reduced by remember(resolver) { mutableStateOf(resolver.animationsReduced()) }
     DisposableEffect(resolver) {
         val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
-                reduced = resolver.animationsOff()
+                reduced = resolver.animationsReduced()
             }
         }
         animationScaleNames.forEach { name ->
@@ -42,6 +43,6 @@ fun rememberReducedMotion(): Boolean {
     return reduced
 }
 
-internal fun ContentResolver.animationsOff(): Boolean = animationScaleNames.any { name ->
-    Settings.Global.getFloat(this, name, 1f) == 0f
+internal fun ContentResolver.animationsReduced(): Boolean = animationScaleNames.any { name ->
+    Settings.Global.getFloat(this, name, 1f) < 1f
 }

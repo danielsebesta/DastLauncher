@@ -8,6 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
+import dev.sebesta.dastlauncher.core.datastore.RecreateOnCorruptionDriver
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import javax.inject.Singleton
@@ -20,6 +21,8 @@ internal object LibraryModule {
     fun libraryDatabase(@ApplicationContext context: Context): LibraryDatabase =
         Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME)
             .addMigrations(LibraryDatabase.MIGRATION_1_2)
+            .fallbackToDestructiveMigrationOnDowngrade()
+            .setDriver(RecreateOnCorruptionDriver())
             .build()
 
     @Provides
@@ -37,7 +40,10 @@ internal object LibraryModule {
     @Provides
     @Singleton
     fun launchHistoryDatabase(@ApplicationContext context: Context): LaunchHistoryDatabase =
-        Room.databaseBuilder<LaunchHistoryDatabase>(context, LAUNCH_HISTORY_DATABASE_NAME).build()
+        Room.databaseBuilder<LaunchHistoryDatabase>(context, LAUNCH_HISTORY_DATABASE_NAME)
+            .fallbackToDestructiveMigrationOnDowngrade()
+            .setDriver(RecreateOnCorruptionDriver())
+            .build()
 
     @Provides
     @IntoSet

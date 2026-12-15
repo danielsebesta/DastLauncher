@@ -4,7 +4,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,7 +39,7 @@ internal fun AppearanceSettingsPage(
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var dialog by remember { mutableStateOf<AppearanceDialog?>(null) }
+    var dialog by rememberSaveable { mutableStateOf<AppearanceDialog?>(null) }
     val appearance = state.appearance
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {

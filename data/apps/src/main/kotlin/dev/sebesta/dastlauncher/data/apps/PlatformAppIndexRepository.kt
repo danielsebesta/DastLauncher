@@ -357,7 +357,8 @@ internal class PlatformAppIndexRepository(
         newTagExpiry?.cancel()
         newTagExpiry = expiry?.let {
             scope.launch {
-                delay(it - now)
+                // The wall clock can move between the read and this delay; never schedule a negative one.
+                delay((it - now).coerceAtLeast(0))
                 commands.send(Command.Publish)
             }
         }

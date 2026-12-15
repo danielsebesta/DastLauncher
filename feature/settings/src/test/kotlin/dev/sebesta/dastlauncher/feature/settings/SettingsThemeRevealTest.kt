@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
@@ -46,6 +47,7 @@ class SettingsThemeRevealTest {
         glancePreferences = FakeGlancePreferences(),
         customFonts = FakeCustomFontStore(),
         deviceSdk = DeviceSdk { 0 },
+        savedState = SavedStateHandle(),
     )
 
     @Test

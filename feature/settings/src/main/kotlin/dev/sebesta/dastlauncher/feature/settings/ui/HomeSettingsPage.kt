@@ -3,7 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -40,12 +40,12 @@ internal fun HomeSettingsPage(
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) {
-    var choosingThumbSide by remember { mutableStateOf(false) }
-    var choosingClockStyle by remember { mutableStateOf(false) }
-    var choosingTap by remember { mutableStateOf<TapTarget?>(null) }
-    var pickingAppFor by remember { mutableStateOf<TapTarget?>(null) }
-    var choosingRotation by remember { mutableStateOf(false) }
-    var choosingButton by remember { mutableStateOf<DastButtonSlot?>(null) }
+    var choosingThumbSide by rememberSaveable { mutableStateOf(false) }
+    var choosingClockStyle by rememberSaveable { mutableStateOf(false) }
+    var choosingTap by rememberSaveable { mutableStateOf<TapTarget?>(null) }
+    var pickingAppFor by rememberSaveable { mutableStateOf<TapTarget?>(null) }
+    var choosingRotation by rememberSaveable { mutableStateOf(false) }
+    var choosingButton by rememberSaveable { mutableStateOf<DastButtonSlot?>(null) }
     SettingsPageColumn(modifier = modifier) {
         HomeSettingsGroup(
             state = state,
@@ -157,7 +157,7 @@ private fun DastButtonDialogs(
     onChoosing: (DastButtonSlot?) -> Unit,
     onEvent: (SettingsEvent) -> Unit,
 ) {
-    var pickingAppFor by remember { mutableStateOf<DastButtonSlot?>(null) }
+    var pickingAppFor by rememberSaveable { mutableStateOf<DastButtonSlot?>(null) }
     val button = state.home.dastButton
     fun choose(target: DastButtonSlot, action: DastButtonAction) {
         onEvent(SettingsEvent.DastButtonChanged(button.with(target, action)))

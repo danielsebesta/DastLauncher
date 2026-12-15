@@ -29,6 +29,9 @@ class NewTagTest {
             Case("launched since", firstRun + day, firstRun + 2 * day, firstRun + day, expected = false),
             // Reinstalling changes the install time, so the earlier launch no longer counts.
             Case("launched, then reinstalled", firstRun + 2 * day, firstRun + 2 * day, firstRun + day, expected = true),
+            // A clock set back or a broken install-time report must not pin the tag on forever.
+            Case("install time in the future", firstRun + 3 * day, firstRun + 2 * day, expected = false),
+            Case("install time at the epoch", 0, firstRun + day, expected = false),
         )
 
         cases.forEach {

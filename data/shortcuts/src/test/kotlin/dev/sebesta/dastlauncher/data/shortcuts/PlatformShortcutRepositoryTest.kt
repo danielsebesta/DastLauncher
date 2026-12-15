@@ -117,6 +117,24 @@ class PlatformShortcutRepositoryTest {
         assertEquals(0, platform.iconReads.size)
     }
 
+    @Test
+    fun aPausedProfileReadsAsEmptyAndItsCachedRowsLeave() = runTest {
+        val repository = repository()
+        platform.shortcuts = listOf(shortcut("a"))
+        repository.load(app())
+        repository.icon(app(), "a", sizePx = 96)
+
+        val paused = app().copy(isProfilePaused = true)
+        assertEquals(emptyList<AppShortcut>(), repository.cached(paused))
+        assertEquals(emptyList<AppShortcut>(), repository.load(paused))
+        assertNull(repository.icon(paused, "a", sizePx = 96))
+
+        // The pause dropped the profile's rows, so an unpaused app reads fresh instead of the stale list.
+        platform.shortcuts = listOf(shortcut("b"))
+        assertEquals(listOf(shortcut("b")), repository.load(app()))
+        assertEquals(2, platform.queries)
+    }
+
     private fun TestScope.repository() = PlatformShortcutRepository(platform, StandardTestDispatcher(testScheduler))
 
     private fun app(packageName: String = "com.example", profile: ProfileKind = ProfileKind.Personal) = AppEntry(

@@ -33,11 +33,18 @@ class SettingsActivity : ComponentActivity() {
                         onOpenHome = ::openHome,
                         settings = {
                             SettingsRoute(
-                                onOpenHomeSettings = { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) },
-                                onOpenAppInfo = ::openAppInfo,
+                                onOpenHomeSettings = { startSafely(Intent(Settings.ACTION_HOME_SETTINGS)) },
+                                onOpenAppInfo = {
+                                    startSafely(
+                                        Intent(
+                                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                            "package:$packageName".toUri(),
+                                        ),
+                                    )
+                                },
                                 onOpenLink = { link -> openLink(link.url) },
                                 onOpenAccessibilitySettings = {
-                                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                                    startSafely(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                                 },
                             )
                         },
@@ -49,15 +56,16 @@ class SettingsActivity : ComponentActivity() {
 
     /** A phone without a browser has nowhere to show the page, and nothing else to do about it. */
     private fun openLink(url: String) {
+        startSafely(Intent(Intent.ACTION_VIEW, url.toUri()))
+    }
+
+    /** A device with no handler for the intent must not crash the settings screen. */
+    private fun startSafely(intent: Intent) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+            startActivity(intent)
         } catch (_: ActivityNotFoundException) {
             Unit
         }
-    }
-
-    private fun openAppInfo() {
-        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:$packageName".toUri()))
     }
 
     private fun openHome() {

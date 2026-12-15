@@ -11,7 +11,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -57,7 +59,7 @@ private fun ThemePresetCarousel(
             state = pagerState,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(ThemeCarouselHeight),
+                .height(carouselHeight()),
             contentPadding = PaddingValues(horizontal = Spacing.Large),
             pageSpacing = Spacing.Medium,
         ) { page ->
@@ -82,6 +84,13 @@ private fun ThemePresetCarousel(
 }
 
 private val ThemeCarouselHeight = 352.dp
+
+/**
+ * The pager needs a bounded height for the card's weighted preview, so it cannot wrap its content; it grows with the
+ * system font scale instead, which leaves the card's name and Apply button room to wrap at 200 %.
+ */
+@Composable
+private fun carouselHeight(): Dp = ThemeCarouselHeight * LocalDensity.current.fontScale.coerceAtLeast(1f)
 
 @Preview(widthDp = 360, heightDp = 640)
 @Composable

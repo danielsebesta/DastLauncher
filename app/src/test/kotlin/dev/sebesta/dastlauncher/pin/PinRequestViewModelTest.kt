@@ -1,11 +1,13 @@
 package dev.sebesta.dastlauncher.pin
 
+import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.shortcuts.IncomingPinRequest
+import dev.sebesta.dastlauncher.data.shortcuts.PinAccept
 import dev.sebesta.dastlauncher.data.shortcuts.PinOutcome
 import dev.sebesta.dastlauncher.data.shortcuts.PinProfileKind
 import dev.sebesta.dastlauncher.data.shortcuts.PinRequestKind
@@ -13,6 +15,9 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinRequestReader
 import dev.sebesta.dastlauncher.data.shortcuts.PinRequestSession
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheet
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheetVariant
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
+import dev.sebesta.dastlauncher.feature.widgets.pin.PinnedWidgetRequest
+import dev.sebesta.dastlauncher.feature.widgets.pin.WidgetPinRequests
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
@@ -33,11 +38,12 @@ class PinRequestViewModelTest {
 
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val reader = FakePinRequestReader()
+    private val widgetRequests = FakeWidgetPinRequests()
     private val session = FakePinRequestSession()
 
     // Built inside each test: the scope captures Dispatchers.Main when the ViewModel is created, and the rule
     // replaces Main only once the test starts.
-    private fun viewModel() = PinRequestViewModel(reader, session, context)
+    private fun viewModel() = PinRequestViewModel(reader, widgetRequests, session, context)
 
     @Test
     fun anIntentWithoutARequestClosesTheScreen() = runTest(mainDispatcherRule.testDispatcher) {
@@ -120,6 +126,70 @@ class PinRequestViewModelTest {
         assertTrue(viewModel.uiState.first { it.isDone }.isDone)
     }
 
+    @Test
+    fun aWidgetRequestIsAnsweredWhenTheShortcutReaderHasNothing() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = viewModel()
+        val widget = FakePinnedWidgetRequest()
+        widgetRequests.request = widget
+        session.show(PinSheetVariant.Confirm, PinRequestKind.AppWidget)
+
+        viewModel.open(Intent())
+
+        assertEquals(widget, widgetRequests.asked)
+        assertEquals(PinRequestKind.AppWidget, viewModel.uiState.first { it.sheet != null }.sheet?.kind)
+    }
+
+    @Test
+    fun aWidgetThatNeedsItsConfigureScreenKeepsTheScreenOpen() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = viewModel()
+        val widget = FakePinnedWidgetRequest()
+        widgetRequests.request = widget
+        session.outcome = PinOutcome.WidgetNeedsConfiguration(appWidgetId = 42)
+        session.show(PinSheetVariant.Confirm, PinRequestKind.AppWidget)
+        viewModel.open(Intent())
+        viewModel.uiState.first { it.sheet != null }
+
+        viewModel.onEvent(PinRequestUiEvent.Add)
+
+        val state = viewModel.uiState.first { it.configureAppWidgetId != null }
+        assertEquals(42, state.configureAppWidgetId)
+        assertFalse(state.isDone)
+    }
+
+    @Test
+    fun theConfigureAnswerPlacesTheWidgetAndClosesTheScreen() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = viewModel()
+        val widget = FakePinnedWidgetRequest()
+        widgetRequests.request = widget
+        session.outcome = PinOutcome.WidgetNeedsConfiguration(appWidgetId = 42)
+        session.show(PinSheetVariant.Confirm, PinRequestKind.AppWidget)
+        viewModel.open(Intent())
+        viewModel.uiState.first { it.sheet != null }
+        viewModel.onEvent(PinRequestUiEvent.Add)
+        viewModel.uiState.first { it.configureAppWidgetId != null }
+
+        viewModel.onConfigureResult(configured = true)
+
+        assertEquals(true, widget.configured)
+        assertTrue(viewModel.uiState.first { it.isDone }.isDone)
+    }
+
+    @Test
+    fun aWidgetTheUserDoesNotAcceptPlacesNothing() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = viewModel()
+        val widget = FakePinnedWidgetRequest()
+        widgetRequests.request = widget
+        session.show(PinSheetVariant.Confirm, PinRequestKind.AppWidget)
+        viewModel.open(Intent())
+        viewModel.uiState.first { it.sheet != null }
+
+        viewModel.onEvent(PinRequestUiEvent.Cancel)
+
+        assertTrue(session.cancelled)
+        assertTrue(viewModel.uiState.first { it.isDone }.isDone)
+        assertNull(widget.configured)
+    }
+
     /** Opens a usable request and waits until its sheet is on screen. */
     private suspend fun ask(viewModel: PinRequestViewModel) {
         reader.request = FakeIncomingPinRequest()
@@ -139,6 +209,7 @@ private class FakePinRequestReader : PinRequestReader {
 }
 
 private class FakeIncomingPinRequest : IncomingPinRequest {
+    override val kind = PinRequestKind.Shortcut
     override val packageName = "com.example.browser"
     override val itemId = "pin-home"
     override val profileKind = PinProfileKind.Personal
@@ -150,9 +221,46 @@ private class FakeIncomingPinRequest : IncomingPinRequest {
 
     override fun icon(sizePx: Int): Bitmap? = null
 
-    override fun accept(): Boolean = true
+    override suspend fun accept(destination: WidgetPinDestination?): PinAccept = PinAccept.Accepted
 
     override fun toString(): String = "FakeIncomingPinRequest()"
+}
+
+private class FakeWidgetPinRequests : WidgetPinRequests {
+    var request: PinnedWidgetRequest? = null
+
+    /** The request the screen asked about, so a test can tell the widget path was taken. */
+    var asked: PinnedWidgetRequest? = null
+        private set
+
+    override fun read(intent: Intent): PinnedWidgetRequest? = request?.also { asked = it }
+}
+
+private class FakePinnedWidgetRequest : PinnedWidgetRequest {
+    override val kind = PinRequestKind.AppWidget
+    override val packageName = "com.example.weather"
+    override val itemId = "com.example.weather.WeatherProvider"
+    override val profileKind = PinProfileKind.Personal
+    override val profileSerial = 0L
+    override val label = "Weather"
+    override val requestingAppLabel = "Weather"
+
+    var configured: Boolean? = null
+
+    override fun isValid(): Boolean = true
+
+    override fun icon(sizePx: Int): Bitmap? = null
+
+    override suspend fun accept(destination: WidgetPinDestination?): PinAccept = PinAccept.Configure(appWidgetId = 42)
+
+    override fun startConfigure(activity: Activity): Boolean = true
+
+    override suspend fun finishConfigure(configured: Boolean): Boolean {
+        this.configured = configured
+        return configured
+    }
+
+    override fun toString(): String = "FakePinnedWidgetRequest()"
 }
 
 private class FakePinRequestSession : PinRequestSession {
@@ -166,10 +274,10 @@ private class FakePinRequestSession : PinRequestSession {
     var cancelled = false
     var closed = false
 
-    fun show(variant: PinSheetVariant) {
+    fun show(variant: PinSheetVariant, kind: PinRequestKind = PinRequestKind.Shortcut) {
         sheetState.value = PinSheet(
             variant = variant,
-            kind = PinRequestKind.Shortcut,
+            kind = kind,
             label = "Example site",
             requestingAppLabel = "Browser",
             profileKind = PinProfileKind.Personal,
@@ -180,7 +288,7 @@ private class FakePinRequestSession : PinRequestSession {
 
     override suspend fun confirm(): PinOutcome {
         confirmed = true
-        if (outcome == PinOutcome.ShortcutAdded) sheetState.value = null
+        if (outcome == PinOutcome.ShortcutAdded || outcome == PinOutcome.WidgetAdded) sheetState.value = null
         return outcome
     }
 

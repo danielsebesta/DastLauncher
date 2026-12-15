@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.shortcuts
 
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,14 +19,12 @@ internal class DefaultPinRequestSession @Inject constructor(
     override suspend fun receive(request: IncomingPinRequest): Boolean {
         val facts = request.toFacts()
         apply(PinRequestEvent.HomeRoleChanged(reader.holdsHomeRole()))
-        val alreadyPinned = favourites.isPinned(facts)
         apply(
             PinRequestEvent.Received(
                 request = facts,
                 stillValid = request.isValid(),
-                alreadyPinned = alreadyPinned,
-                // No widget is placed from here, so there is no destination to offer.
-                defaultWidgetDestination = null,
+                alreadyPinned = facts.kind == PinRequestKind.Shortcut && favourites.isPinned(facts),
+                defaultWidgetDestination = facts.kind.defaultDestination,
             ),
         )
         current = request.takeIf { state.sheet != null }
@@ -39,7 +38,10 @@ internal class DefaultPinRequestSession @Inject constructor(
             .filterIsInstance<PinRequestEffect.Accept>()
             .firstOrNull()
             ?: return PinOutcome.NotAdded
-        return acceptShortcut(request, accept.request)
+        return when (accept.request.kind) {
+            PinRequestKind.Shortcut -> acceptShortcut(request, accept.request)
+            PinRequestKind.AppWidget -> acceptWidget(request, accept.request, accept.widgetDestination)
+        }
     }
 
     override fun cancel() {
@@ -53,7 +55,7 @@ internal class DefaultPinRequestSession @Inject constructor(
     }
 
     private suspend fun acceptShortcut(request: IncomingPinRequest, facts: PinRequest): PinOutcome {
-        if (!request.accept()) {
+        if (request.accept(destination = null) != PinAccept.Accepted) {
             apply(PinRequestEvent.AcceptRefused(facts))
             return PinOutcome.NotAdded
         }
@@ -66,6 +68,28 @@ internal class DefaultPinRequestSession @Inject constructor(
         return PinOutcome.ShortcutAdded
     }
 
+    /** The request saves and places the widget itself; this only reports what the system answered. */
+    private suspend fun acceptWidget(
+        request: IncomingPinRequest,
+        facts: PinRequest,
+        destination: WidgetPinDestination?,
+    ): PinOutcome = when (val accept = request.accept(destination)) {
+        PinAccept.Accepted -> {
+            current = null
+            PinOutcome.WidgetAdded
+        }
+
+        is PinAccept.Configure -> {
+            current = null
+            PinOutcome.WidgetNeedsConfiguration(accept.appWidgetId)
+        }
+
+        PinAccept.Refused -> {
+            apply(PinRequestEvent.AcceptRefused(facts))
+            PinOutcome.NotAdded
+        }
+    }
+
     private fun apply(event: PinRequestEvent): PinRequestTransition {
         val transition = applyPinRequestEvent(state, event)
         state = transition.state
@@ -74,8 +98,18 @@ internal class DefaultPinRequestSession @Inject constructor(
     }
 }
 
+/**
+ * Where a widget the user accepts is placed. The widget page is refused on purpose (parity conflict 12), so home is
+ * the only destination and the sheet offers no choice.
+ */
+private val PinRequestKind.defaultDestination: WidgetPinDestination?
+    get() = when (this) {
+        PinRequestKind.Shortcut -> null
+        PinRequestKind.AppWidget -> WidgetPinDestination.HomeInline
+    }
+
 private fun IncomingPinRequest.toFacts() = PinRequest(
-    kind = PinRequestKind.Shortcut,
+    kind = kind,
     packageName = packageName,
     itemId = itemId,
     profileKind = profileKind,

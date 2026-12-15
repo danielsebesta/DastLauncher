@@ -18,9 +18,8 @@ internal class AndroidPinRequestReader @Inject constructor(
     override fun holdsHomeRole(): Boolean = launcherApps.hasShortcutHostPermission()
 
     /**
-     * Widget pin requests are not answered: accepting one means allocating and placing a host view, which the
-     * launcher does elsewhere, and the manifest declares no handler for them, so the system tells an app asking
-     * for a widget that this home screen cannot pin one.
+     * Shortcuts only: a widget pin request carries no shortcut, so it is left for the widget host that reads the same
+     * intent (widgets spec rule 19) and it answers null here.
      */
     override fun read(intent: Intent): IncomingPinRequest? {
         val request = try {

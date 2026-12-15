@@ -17,29 +17,25 @@ class PinRequestActivityTest {
 
     @Test
     fun theLauncherHandlesShortcutPinRequests() {
-        val names = context.packageManager
-            .queryIntentActivities(
-                Intent(LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .setPackage(context.packageName),
-                PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
-            )
-            .map { it.activityInfo.name }
+        val names = activitiesFor(LauncherApps.ACTION_CONFIRM_PIN_SHORTCUT)
 
         assertEquals(listOf("dev.sebesta.dastlauncher.pin.PinRequestActivity"), names)
     }
 
+    /** Widget pins use the same confirmation (app-popup rule 49, widgets section 2.5). */
     @Test
-    fun noWidgetPinRequestsAreClaimed() {
-        val names = context.packageManager
-            .queryIntentActivities(
-                Intent(LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET)
-                    .addCategory(Intent.CATEGORY_DEFAULT)
-                    .setPackage(context.packageName),
-                PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
-            )
-            .map { it.activityInfo.name }
+    fun theLauncherHandlesWidgetPinRequests() {
+        val names = activitiesFor(LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET)
 
-        assertEquals(emptyList<String>(), names)
+        assertEquals(listOf("dev.sebesta.dastlauncher.pin.PinRequestActivity"), names)
     }
+
+    private fun activitiesFor(action: String): List<String> = context.packageManager
+        .queryIntentActivities(
+            Intent(action)
+                .addCategory(Intent.CATEGORY_DEFAULT)
+                .setPackage(context.packageName),
+            PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_DEFAULT_ONLY.toLong()),
+        )
+        .map { it.activityInfo.name }
 }

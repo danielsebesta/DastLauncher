@@ -72,14 +72,37 @@ class PinRequestScreenTest {
         composeRule.onNodeWithText(context.getString(R.string.pin_request_close)).assertIsDisplayed()
     }
 
-    private fun show(variant: PinSheetVariant, profileKind: PinProfileKind = PinProfileKind.Personal) {
+    @Test
+    fun aWidgetAsksInWidgetWords() {
+        show(PinSheetVariant.Confirm, kind = PinRequestKind.AppWidget)
+
+        composeRule.onNodeWithText(context.getString(R.string.pin_request_widget_title)).assertIsDisplayed()
+        composeRule.onNodeWithText(context.getString(R.string.pin_request_add_widget)).assertIsDisplayed()
+        composeRule.onNodeWithText(context.getString(R.string.pin_request_add_widget)).performClick()
+        assertEquals(PinRequestUiEvent.Add, lastEvent)
+    }
+
+    @Test
+    fun aWidgetThatLapsedSaysSo() {
+        show(PinSheetVariant.CannotAddAnymore, kind = PinRequestKind.AppWidget)
+
+        composeRule.onNodeWithText(context.getString(R.string.pin_request_widget_cannot_add)).assertIsDisplayed()
+        composeRule.onNodeWithText(context.getString(R.string.pin_request_close)).assertIsDisplayed()
+    }
+
+    private fun show(
+        variant: PinSheetVariant,
+        profileKind: PinProfileKind = PinProfileKind.Personal,
+        kind: PinRequestKind = PinRequestKind.Shortcut,
+    ) {
         val sheet = PinSheet(
             variant = variant,
-            kind = PinRequestKind.Shortcut,
+            kind = kind,
             label = "Example site",
             requestingAppLabel = "Browser",
             profileKind = profileKind,
         )
+
         composeRule.setContent {
             DastLauncherTheme {
                 PinRequestContent(

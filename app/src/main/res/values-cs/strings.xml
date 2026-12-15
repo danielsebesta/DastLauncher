@@ -12,4 +12,7 @@
   <string name="pin_request_cannot_add">Tuhle zkratku už nejde přidat</string>
   <string name="pin_request_private_space">Zkratky ze Soukromého prostoru přidat nelze</string>
   <string name="pin_request_work_profile">Pracovní</string>
+  <string name="pin_request_widget_title">Přidat tenhle widget na plochu?</string>
+  <string name="pin_request_add_widget">Přidat widget</string>
+  <string name="pin_request_widget_cannot_add">Tenhle widget už nejde přidat</string>
 </resources>

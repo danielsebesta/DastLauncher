@@ -23,6 +23,8 @@ import dev.sebesta.dastlauncher.feature.widgets.host.AndroidWidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.picker.AndroidWidgetCatalog
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetCatalog
+import dev.sebesta.dastlauncher.feature.widgets.pin.AndroidWidgetPinRequests
+import dev.sebesta.dastlauncher.feature.widgets.pin.WidgetPinRequests
 import javax.inject.Singleton
 
 @Module
@@ -39,6 +41,9 @@ internal interface WidgetsModule {
 
     @Binds
     fun catalog(impl: AndroidWidgetCatalog): WidgetCatalog
+
+    @Binds
+    fun pinRequests(impl: AndroidWidgetPinRequests): WidgetPinRequests
 
     companion object {
         private const val DATABASE_NAME = "widgets.db"

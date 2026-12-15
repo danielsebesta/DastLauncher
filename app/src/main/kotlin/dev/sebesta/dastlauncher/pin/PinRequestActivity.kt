@@ -9,13 +9,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 
 /**
- * Answers another app's request to pin a shortcut (app-popup rules 41 to 48): a translucent surface over the
- * requesting app, so the user never leaves it and home never comes to the front. Any intent without a usable
- * request closes it at once.
+ * Answers another app's request to pin a shortcut (app-popup rules 41 to 48) or a widget (widgets rules 19 to 21): a
+ * translucent surface over the requesting app, so the user never leaves it and home never comes to the front. Any
+ * intent without a usable request closes it at once.
  */
 @AndroidEntryPoint
 class PinRequestActivity : ComponentActivity() {
@@ -32,6 +33,10 @@ class PinRequestActivity : ComponentActivity() {
                     state.isDone -> LaunchedEffect(Unit) { finish() }
                     state.sheet != null -> PinRequestSheet(state = state, onEvent = viewModel::onEvent)
                 }
+                val configureAppWidgetId = state.configureAppWidgetId
+                if (configureAppWidgetId != null) {
+                    LaunchedEffect(configureAppWidgetId) { viewModel.startConfigure(this@PinRequestActivity) }
+                }
             }
         }
         if (savedInstanceState == null) viewModel.open(intent)
@@ -42,5 +47,14 @@ class PinRequestActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         viewModel.open(intent)
+    }
+
+    // The widget host starts the provider's configure screen, so its answer can only come back here.
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == WidgetHostIds.REQUEST_CONFIGURE) {
+            viewModel.onConfigureResult(configured = resultCode == RESULT_OK)
+        }
     }
 }

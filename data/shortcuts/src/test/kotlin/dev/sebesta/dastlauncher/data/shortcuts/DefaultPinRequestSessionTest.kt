@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.shortcuts
 
 import android.content.Intent
 import android.graphics.Bitmap
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -44,7 +45,7 @@ class DefaultPinRequestSessionTest {
 
     @Test
     fun aRefusedAcceptStoresNothing() = runTest {
-        request.acceptResult = false
+        request.acceptResult = PinAccept.Refused
         session.receive(request)
 
         assertEquals(PinOutcome.NotAdded, session.confirm())
@@ -96,6 +97,61 @@ class DefaultPinRequestSessionTest {
     }
 
     @Test
+    fun aWidgetIsAcceptedOnHome() = runTest {
+        request.kind = PinRequestKind.AppWidget
+        session.receive(request)
+
+        assertEquals(PinRequestKind.AppWidget, session.sheet.value?.kind)
+        assertEquals(PinOutcome.WidgetAdded, session.confirm())
+        assertTrue(request.accepted)
+        assertEquals(WidgetPinDestination.HomeInline, request.destination)
+        assertTrue(favourites.added.isEmpty())
+        assertNull(session.sheet.value)
+    }
+
+    @Test
+    fun aWidgetThatAsksForItsConfigureScreenIsPlacedLater() = runTest {
+        request.kind = PinRequestKind.AppWidget
+        request.acceptResult = PinAccept.Configure(appWidgetId = 42)
+        session.receive(request)
+
+        assertEquals(PinOutcome.WidgetNeedsConfiguration(42), session.confirm())
+        assertTrue(favourites.added.isEmpty())
+    }
+
+    @Test
+    fun aRefusedWidgetPlacesNothing() = runTest {
+        request.kind = PinRequestKind.AppWidget
+        request.acceptResult = PinAccept.Refused
+        session.receive(request)
+
+        assertEquals(PinOutcome.NotAdded, session.confirm())
+        assertEquals(PinSheetVariant.CannotAddAnymore, session.sheet.value?.variant)
+        assertTrue(favourites.added.isEmpty())
+    }
+
+    @Test
+    fun aWidgetThatLapsedCannotBeAdded() = runTest {
+        request.kind = PinRequestKind.AppWidget
+        request.valid = false
+        session.receive(request)
+
+        assertEquals(PinSheetVariant.CannotAddAnymore, session.sheet.value?.variant)
+        assertFalse(request.accepted)
+    }
+
+    @Test
+    fun aPrivateSpaceWidgetIsRefusedAndNeverStored() = runTest {
+        request.kind = PinRequestKind.AppWidget
+        request.profileKind = PinProfileKind.Private
+        session.receive(request)
+
+        assertEquals(PinSheetVariant.PrivateSpaceRefused, session.sheet.value?.variant)
+        assertEquals(PinOutcome.NotAdded, session.confirm())
+        assertFalse(request.accepted)
+    }
+
+    @Test
     fun aWorkRequestCarriesItsProfileToTheSheet() = runTest {
         request.profileKind = PinProfileKind.Work
         request.profileSerial = 10L
@@ -107,6 +163,7 @@ class DefaultPinRequestSessionTest {
 }
 
 internal class FakeIncomingPinRequest : IncomingPinRequest {
+    override var kind = PinRequestKind.Shortcut
     override val packageName = "com.example.browser"
     override val itemId = "pin-home"
     override val label = "Example site"
@@ -115,15 +172,17 @@ internal class FakeIncomingPinRequest : IncomingPinRequest {
     override var profileSerial = 0L
 
     var valid = true
-    var acceptResult = true
+    var acceptResult: PinAccept = PinAccept.Accepted
     var accepted = false
+    var destination: WidgetPinDestination? = null
 
     override fun isValid(): Boolean = valid
 
     override fun icon(sizePx: Int): Bitmap? = null
 
-    override fun accept(): Boolean {
+    override suspend fun accept(destination: WidgetPinDestination?): PinAccept {
         accepted = true
+        this.destination = destination
         return acceptResult
     }
 

@@ -91,11 +91,11 @@ internal fun PinRequestContent(
             StatusTag(text = stringResource(R.string.pin_request_work_profile))
         }
         Text(
-            text = stringResource(sheet.variant.message),
+            text = stringResource(sheet.variant.message(sheet.kind)),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
         )
-        PinRequestActions(variant = sheet.variant, onEvent = onEvent)
+        PinRequestActions(variant = sheet.variant, kind = sheet.kind, onEvent = onEvent)
     }
 }
 
@@ -103,6 +103,7 @@ internal fun PinRequestContent(
 @Composable
 private fun PinRequestActions(
     variant: PinSheetVariant,
+    kind: PinRequestKind,
     onEvent: (PinRequestUiEvent) -> Unit,
 ) {
     Column(
@@ -118,7 +119,7 @@ private fun PinRequestActions(
                     onClick = { onEvent(PinRequestUiEvent.Add) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(text = stringResource(R.string.pin_request_add))
+                    Text(text = stringResource(addLabel(kind)))
                 }
                 TextButton(
                     onClick = { onEvent(PinRequestUiEvent.Cancel) },
@@ -170,67 +171,28 @@ private fun LetterPlate(label: String) {
     }
 }
 
-@get:StringRes
-private val PinSheetVariant.message: Int
-    get() = when (this) {
-        PinSheetVariant.Confirm -> R.string.pin_request_title
-        PinSheetVariant.AlreadyInFavourites -> R.string.pin_request_already_pinned
-        PinSheetVariant.CannotAddAnymore -> R.string.pin_request_cannot_add
-        PinSheetVariant.PrivateSpaceRefused -> R.string.pin_request_private_space
+/** What the sheet says: a shortcut goes to favourites, a widget to the home screen (widgets spec rule 20). */
+@StringRes
+private fun PinSheetVariant.message(kind: PinRequestKind): Int = when (this) {
+    PinSheetVariant.Confirm -> if (kind == PinRequestKind.AppWidget) {
+        R.string.pin_request_widget_title
+    } else {
+        R.string.pin_request_title
     }
 
-private val previewSheet = PinSheet(
-    variant = PinSheetVariant.Confirm,
-    kind = PinRequestKind.Shortcut,
-    label = "Example site",
-    requestingAppLabel = "Browser",
-    profileKind = PinProfileKind.Personal,
-)
+    PinSheetVariant.AlreadyInFavourites -> R.string.pin_request_already_pinned
 
-@Preview(widthDp = 360, heightDp = 400)
-@Composable
-private fun PinRequestContentPreview() {
-    DastLauncherTheme {
-        PinRequestContent(state = PinRequestUiState(sheet = previewSheet), onEvent = {})
+    PinSheetVariant.CannotAddAnymore -> if (kind == PinRequestKind.AppWidget) {
+        R.string.pin_request_widget_cannot_add
+    } else {
+        R.string.pin_request_cannot_add
     }
+
+    PinSheetVariant.PrivateSpaceRefused -> R.string.pin_request_private_space
 }
 
-@Preview(widthDp = 360, heightDp = 400)
-@Composable
-private fun PinRequestContentWorkPreview() {
-    DastLauncherTheme {
-        PinRequestContent(
-            state = PinRequestUiState(sheet = previewSheet.copy(profileKind = PinProfileKind.Work)),
-            onEvent = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 400)
-@Composable
-private fun PinRequestContentAlreadyPinnedPreview() {
-    DastLauncherTheme {
-        PinRequestContent(
-            state = PinRequestUiState(
-                sheet = previewSheet.copy(variant = PinSheetVariant.AlreadyInFavourites),
-            ),
-            onEvent = {},
-        )
-    }
-}
-
-@Preview(widthDp = 360, heightDp = 400)
-@Composable
-private fun PinRequestContentPrivateSpacePreview() {
-    DastLauncherTheme {
-        PinRequestContent(
-            state = PinRequestUiState(
-                sheet = previewSheet.copy(
-                    profileKind = PinProfileKind.Private,
-                    variant = PinSheetVariant.PrivateSpaceRefused,
-                ),
-            ),
-            onEvent = {},
-        )
-    }
+@StringRes
+private fun addLabel(kind: PinRequestKind): Int = when (kind) {
+    PinRequestKind.Shortcut -> R.string.pin_request_add
+    PinRequestKind.AppWidget -> R.string.pin_request_add_widget
 }

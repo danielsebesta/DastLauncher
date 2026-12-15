@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.data.shortcuts
 import android.content.pm.LauncherApps
 import android.content.pm.ShortcutInfo
 import android.graphics.Bitmap
+import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 
 internal class ShortcutPinRequest(
     private val request: LauncherApps.PinItemRequest,
@@ -11,6 +12,7 @@ internal class ShortcutPinRequest(
     private val densityDpi: Int,
     profiles: PinProfiles,
 ) : IncomingPinRequest {
+    override val kind = PinRequestKind.Shortcut
     override val packageName: String = info.`package`
     override val itemId: String = info.id
     override val profileKind = profiles.kindOf(info.userHandle)
@@ -28,10 +30,11 @@ internal class ShortcutPinRequest(
         null
     }
 
-    override fun accept(): Boolean = try {
-        request.accept()
+    /** A shortcut needs no destination: the system pins it and the session appends it to favourites. */
+    override suspend fun accept(destination: WidgetPinDestination?): PinAccept = try {
+        if (request.accept()) PinAccept.Accepted else PinAccept.Refused
     } catch (_: IllegalStateException) {
-        false
+        PinAccept.Refused
     }
 
     /** The labels can name a Private Space app, so nothing but the profile is printed. */

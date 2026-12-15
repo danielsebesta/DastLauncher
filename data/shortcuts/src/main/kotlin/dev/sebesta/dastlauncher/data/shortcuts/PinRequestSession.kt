@@ -14,7 +14,10 @@ interface PinRequestSession {
     /** Starts asking about [request]. False when no sheet will show, for example without the home role. */
     suspend fun receive(request: IncomingPinRequest): Boolean
 
-    /** The user chose "Add": checks the request is still valid, accepts it, then appends it to favourites. */
+    /**
+     * The user chose "Add": checks the request is still valid, accepts it, then appends the shortcut to favourites or
+     * places the widget where the launcher keeps its widget slot.
+     */
     suspend fun confirm(): PinOutcome
 
     /** Cancel, Back or a tap outside: nothing is stored and the requesting app is told nothing. */

@@ -352,8 +352,9 @@ private fun ReplyField(label: String, value: String, onValueChange: (String) -> 
     }
 }
 
-private fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
-    postedAtMillis,
+/** How long ago a notification was posted; a clock moved back never makes it "in 5 minutes". */
+internal fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
+    postedAtMillis.coerceAtMost(nowMillis),
     nowMillis,
     DateUtils.MINUTE_IN_MILLIS,
     DateUtils.FORMAT_ABBREV_RELATIVE,

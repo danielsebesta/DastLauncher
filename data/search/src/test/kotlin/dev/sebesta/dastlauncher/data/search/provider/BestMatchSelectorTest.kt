@@ -60,6 +60,7 @@ class BestMatchSelectorTest {
         is ToolResult -> "calc"
         is TypedValueResult -> "typed"
         is WebResult -> "web"
+        is dev.sebesta.dastlauncher.data.search.CommandResult -> "command"
         is dev.sebesta.dastlauncher.data.search.EntryResult -> result.entry.title
         null -> "none"
     }

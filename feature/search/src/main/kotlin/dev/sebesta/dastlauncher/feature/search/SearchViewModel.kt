@@ -5,11 +5,13 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.SearchBannerSource
 import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
@@ -17,7 +19,9 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
@@ -45,6 +49,10 @@ class SearchViewModel @Inject internal constructor(
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState(store = storeSearch.find()))
     private val response = MutableStateFlow<SearchResponse?>(null)
+
+    /** Slash commands the user confirmed; the host runs each one (parity S12). */
+    private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
+    internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
     private val suggestedApps = SuggestedApps(usage)
     private var enterPending = false
 
@@ -95,7 +103,7 @@ class SearchViewModel @Inject internal constructor(
     }
 
     internal fun onEvent(event: SearchEvent) {
-        if (onBannerEvent(event) || handOff.onEvent(event)) return
+        if (onBannerEvent(event) || handOff.onEvent(event) || onCommandEvent(event)) return
         when (event) {
             is SearchEvent.Opened -> open(event.initialText)
             is SearchEvent.TextChanged -> changeText(event.text, event.composing)
@@ -107,6 +115,29 @@ class SearchViewModel @Inject internal constructor(
             is SearchEvent.Acted -> actor.onActed(event)
             else -> Unit
         }
+    }
+
+    /** Slash commands ask before they run: a tap or Enter only raises the dialog (parity S12). */
+    private fun onCommandEvent(event: SearchEvent): Boolean = when (event) {
+        is SearchEvent.CommandClicked -> {
+            local.update { it.copy(pendingCommand = event.command) }
+            true
+        }
+
+        is SearchEvent.CommandConfirmed -> {
+            // The dialog's Run: the command goes to the host and search closes like it did for an opened result.
+            local.update { it.copy(pendingCommand = null) }
+            viewModelScope.launch { commandRequests.emit(event.command) }
+            close(discardText = true)
+            true
+        }
+
+        SearchEvent.CommandCancelled -> {
+            local.update { it.copy(pendingCommand = null) }
+            true
+        }
+
+        else -> false
     }
 
     /** Banner cards, their buttons and the permission answers belong to the banner source (section 3). */
@@ -155,6 +186,7 @@ class SearchViewModel @Inject internal constructor(
                 closeRequested = local.closeRequested,
                 menu = options,
                 privacyNote = local.privacyNote,
+                pendingCommand = local.pendingCommand,
             )
         }
         val mapped = SearchResponseMapper(index).map(response, banners, local.selectedFilter)
@@ -173,6 +205,7 @@ class SearchViewModel @Inject internal constructor(
             closeRequested = local.closeRequested,
             menu = options,
             privacyNote = local.privacyNote,
+            pendingCommand = local.pendingCommand,
         )
     }
 
@@ -189,7 +222,11 @@ class SearchViewModel @Inject internal constructor(
         autoLaunchedFor = null
         if (text.isEmpty()) return
         local.update {
-            it.copy(text = text, fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()))
+            it.copy(
+                text = text,
+                fieldText = FieldTextRequest(text, selectAll = restored.isNotEmpty()),
+                pendingCommand = null,
+            )
         }
     }
 
@@ -216,7 +253,9 @@ class SearchViewModel @Inject internal constructor(
         enterPending = false
         val best = current.bestMatch ?: return
         val text = current.text.trim()
-        if (best is WebResult) {
+        if (best is CommandResult) {
+            local.update { it.copy(pendingCommand = best.command) }
+        } else if (best is WebResult) {
             handOff.openResult(best.engine.id, text, best.url) { actor.openBest(best, text) }
         } else {
             actor.openBest(best, text)
@@ -249,7 +288,9 @@ class SearchViewModel @Inject internal constructor(
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
-        local.update { it.copy(text = text, closeRequested = true, privacyNote = null) }
+        local.update {
+            it.copy(text = text, closeRequested = true, privacyNote = null, pendingCommand = null)
+        }
     }
 
     private data class LocalState(
@@ -262,5 +303,6 @@ class SearchViewModel @Inject internal constructor(
         val fieldText: FieldTextRequest? = null,
         val opening: String? = null,
         val privacyNote: WebPrivacyPrompt? = null,
+        val pendingCommand: SearchCommand? = null,
     )
 }

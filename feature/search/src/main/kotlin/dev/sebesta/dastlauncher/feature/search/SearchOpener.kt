@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.search
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
+import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.search.SearchSource
@@ -43,6 +44,9 @@ internal class SearchOpener @Inject constructor(
 ) {
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
+
+        // Commands run only through the confirmation dialog, never straight from a result (parity S12).
+        is CommandResult -> SearchOutcome.Kept(null)
 
         is ToolResult.Calculation -> when (val answer = result.result) {
             is CalculatorResult.Value -> copy(answer.text)
@@ -114,7 +118,7 @@ internal class SearchOpener @Inject constructor(
                     SearchOutcome.Kept(null)
                 }
 
-            SearchSource.Tools, SearchSource.Calendar, SearchSource.Files,
+            SearchSource.Commands, SearchSource.Tools, SearchSource.Calendar, SearchSource.Files,
             SearchSource.TypedValues, SearchSource.Web,
             -> SearchOutcome.Kept(null)
         }

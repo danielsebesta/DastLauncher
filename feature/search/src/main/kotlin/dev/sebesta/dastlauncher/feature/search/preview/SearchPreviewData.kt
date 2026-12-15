@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.settings.LauncherSettingsEntry
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionLine
@@ -225,6 +226,19 @@ internal object SearchPreviewData {
         bestMatchKey = launcherSettingsRow.key,
         filters = listOf(SearchSource.Settings),
     )
+
+    val commandRow = SearchRow.Command(SearchCommand.OpenSettings)
+
+    val command = SearchUiState(
+        text = "/settings",
+        body = SearchBody.Results(
+            listOf(SearchBlock.Rows(SearchSource.Commands, listOf(commandRow))),
+        ),
+        bestMatchKey = commandRow.key,
+        filters = listOf(SearchSource.Commands),
+    )
+
+    val commandDialog = command.copy(pendingCommand = SearchCommand.OpenSettings)
 
     val loadingApps = SearchUiState(
         text = "ma",

@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.ResultBlock
 import dev.sebesta.dastlauncher.data.search.SearchEntry
@@ -16,6 +17,7 @@ import dev.sebesta.dastlauncher.data.search.ToolResult
 import dev.sebesta.dastlauncher.data.search.TypedValueResult
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.toSearchId
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
@@ -75,6 +77,8 @@ internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com
     FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
     usageLevel = 0,
 )
+
+internal fun commandResult(command: SearchCommand = SearchCommand.OpenSettings) = CommandResult(command)
 
 internal fun settingsResult(title: String = "DastLauncher settings") = EntryResult(
     LauncherSettingsEntry.entry(title, "Nastavení DastLauncheru"),

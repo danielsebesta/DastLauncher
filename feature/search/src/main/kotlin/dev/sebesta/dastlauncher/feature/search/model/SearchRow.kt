@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
@@ -52,6 +53,11 @@ internal sealed interface SearchRow {
         val usageKey: UsageKey?,
     ) : SearchRow {
         override val key: String get() = "setting:$id"
+    }
+
+    /** A launcher command from a query that starts with "/"; it runs only after the user confirms (parity S12). */
+    data class Command(val command: SearchCommand) : SearchRow {
+        override val key: String get() = "command:${command.id}"
     }
 
     data class Calculation(val result: CalculatorResult) : SearchRow {

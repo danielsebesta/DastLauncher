@@ -5,6 +5,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.search.Availability
+import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.ResultBlock
@@ -66,6 +67,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
 
     private fun rowOf(result: SearchResult): SearchRow? = when (result) {
         is EntryResult -> rowOfEntry(result)
+        is CommandResult -> SearchRow.Command(result.command)
         is ToolResult.Calculation -> SearchRow.Calculation(result.result)
         is ToolResult.Conversion -> SearchRow.Conversion(result.result)
         is ToolResult.TimeZone -> SearchRow.TimeZone(result.result)
@@ -98,7 +100,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
                 null
             }
 
-        SearchSource.Calendar, SearchSource.Files,
+        SearchSource.Commands, SearchSource.Calendar, SearchSource.Files,
         SearchSource.Tools, SearchSource.TypedValues, SearchSource.Web,
         -> null
     }
@@ -111,7 +113,7 @@ internal class SearchResponseMapper(private val index: AppIndex) {
                 ActionChip.Web(result.engine.id, result.engine.name, response.text.trim(), result.url),
             )
 
-            is EntryResult, is ToolResult -> emptyList()
+            is EntryResult, is ToolResult, is CommandResult -> emptyList()
         }
     }
 
@@ -125,6 +127,8 @@ internal class SearchResponseMapper(private val index: AppIndex) {
     /** The key of the row or chip that Enter opens; null for an answer that has nothing to open, such as `5/0`. */
     private fun keyOf(result: SearchResult, chips: List<ActionChip>): String? = when (result) {
         is EntryResult -> rowOfEntry(result)?.key
+
+        is CommandResult -> SearchRow.Command(result.command).key
 
         is ToolResult.Calculation ->
             SearchRow.CALCULATOR_KEY.takeIf {

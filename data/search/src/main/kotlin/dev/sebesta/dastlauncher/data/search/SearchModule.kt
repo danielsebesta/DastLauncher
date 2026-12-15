@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import dev.sebesta.dastlauncher.data.search.preferences.DataStoreSearchPreferences
 import dev.sebesta.dastlauncher.data.search.preferences.SearchOptionPreferences
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
+import dev.sebesta.dastlauncher.data.search.provider.CommandProvider
 import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
 import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
@@ -130,6 +131,11 @@ internal interface SearchModule {
         @Provides
         @IntoSet
         fun typedValueProvider(): SearchProvider = TypedValueProvider()
+
+        // Slash commands (parity S12): a query that names one gets a row that asks before it runs.
+        @Provides
+        @IntoSet
+        fun commandProvider(): SearchProvider = CommandProvider()
 
         // DastLauncher's own settings: the settings result no setting can turn off (settings spec rule 13).
         @Provides

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.provider
 
+import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.DefaultSearchEngine
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.HiddenLevel
@@ -7,6 +8,7 @@ import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.support.FakeAppProvider
 import dev.sebesta.dastlauncher.data.search.support.ScriptedProvider
@@ -132,7 +134,13 @@ class SearchEngineTest {
         val all = SearchSource.entries.map(::recording)
         engine(*all.toTypedArray()).search("a").first { it.isComplete }
         assertEquals(
-            listOf(SearchSource.Apps, SearchSource.Tools, SearchSource.TypedValues, SearchSource.Web),
+            listOf(
+                SearchSource.Commands,
+                SearchSource.Apps,
+                SearchSource.Tools,
+                SearchSource.TypedValues,
+                SearchSource.Web,
+            ),
             asked,
         )
         asked.clear()
@@ -304,6 +312,28 @@ class SearchEngineTest {
         assertEquals("Wallet", second.titles(SearchSource.Apps).first())
         assertEquals(first.titles(SearchSource.Apps).toSet(), second.titles(SearchSource.Apps).toSet())
         assertEquals(UsageKey(UsageKind.App, wallet.id, ProfileKind.Personal), wallet.usageKey)
+    }
+
+    @Test
+    fun `a query that names a command gets its row first and as the best match`() = runTest {
+        val response = engine(CommandProvider(), apps).search("/settings").first { it.isComplete }
+        assertEquals(SearchSource.Commands, response.blocks.single().source)
+        assertEquals(CommandResult(SearchCommand.OpenSettings), response.blocks.single().results.single())
+        assertEquals(SearchSource.Commands, response.bestMatch?.source)
+        assertTrue(response.isBestMatchFinal)
+    }
+
+    @Test
+    fun `a slash query that names no command gets no command row`() = runTest {
+        val response = engine(CommandProvider(), apps).search("/unknown").first { it.isComplete }
+        assertTrue(response.blocks.none { it.source == SearchSource.Commands })
+        assertTrue(response.bestMatch?.source != SearchSource.Commands)
+    }
+
+    @Test
+    fun `a query without a slash gets no command row`() = runTest {
+        val response = engine(CommandProvider(), apps).search("settings").first { it.isComplete }
+        assertTrue(response.blocks.none { it.source == SearchSource.Commands })
     }
 
     @Test

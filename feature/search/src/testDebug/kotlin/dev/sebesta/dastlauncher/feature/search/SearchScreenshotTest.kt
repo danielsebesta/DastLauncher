@@ -100,6 +100,8 @@ internal class SearchScreenshotTest(
         NoResults(SearchPreviewData.noResults),
         PermissionBanner(SearchPreviewData.permissionBanner),
         SuspendedApp(SearchPreviewData.suspendedApp),
+        Command(SearchPreviewData.command),
+        CommandDialog(SearchPreviewData.commandDialog),
     }
 
     companion object {

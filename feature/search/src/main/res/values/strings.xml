@@ -13,6 +13,7 @@
   <string name="search_store_generic">an app store</string>
   <string name="search_show_all">Show all (%1$d)</string>
 
+  <string name="search_source_commands">Commands</string>
   <string name="search_source_apps">Apps</string>
   <string name="search_source_tools">Calculator, units and time</string>
   <string name="search_source_shortcuts">Shortcuts</string>
@@ -88,4 +89,14 @@
   <string name="search_privacy_message">The text you typed leaves this device. Your browser sends it to %1$s, not DastLauncher.</string>
   <string name="search_privacy_confirm">Search</string>
   <string name="search_privacy_cancel">Cancel</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Open DastLauncher settings</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Show or hide the alphabet rail</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Switch to the next theme style</string>
+  <string name="search_command_dialog_title">Run %1$s?</string>
+  <string name="search_command_run">Run</string>
+  <string name="search_command_cancel">Cancel</string>
 </resources>

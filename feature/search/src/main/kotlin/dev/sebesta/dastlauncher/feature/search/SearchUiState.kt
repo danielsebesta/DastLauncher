@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.search
 
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
@@ -26,6 +27,7 @@ import dev.sebesta.dastlauncher.feature.search.model.StoreApp
  * @property closeRequested the screen should close; it tells the view model when it has.
  * @property menu the search options the field menu shows and writes.
  * @property privacyNote the web hand-off waiting for confirm or cancel, or null when nothing is waiting.
+ * @property pendingCommand the slash command waiting for the confirmation dialog, or null (parity S12).
  */
 @Immutable
 internal data class SearchUiState(
@@ -44,4 +46,5 @@ internal data class SearchUiState(
     val closeRequested: Boolean = false,
     val menu: SearchMenuState = SearchMenuState(),
     val privacyNote: WebPrivacyPrompt? = null,
+    val pendingCommand: SearchCommand? = null,
 )

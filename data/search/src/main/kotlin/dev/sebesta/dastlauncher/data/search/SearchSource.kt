@@ -9,6 +9,8 @@ package dev.sebesta.dastlauncher.data.search
  * @property isStreaming whether the source may answer later than the frame of the keystroke
  */
 enum class SearchSource(val minTextLength: Int, val blockCap: Int?, val isStreaming: Boolean = false) {
+    // Slash commands (parity S12) sit nearest the field: a query that names one means the command, not a search.
+    Commands(minTextLength = 1, blockCap = 1),
     Apps(minTextLength = 1, blockCap = 6),
     Tools(minTextLength = 1, blockCap = 4),
     Shortcuts(minTextLength = 2, blockCap = 3),

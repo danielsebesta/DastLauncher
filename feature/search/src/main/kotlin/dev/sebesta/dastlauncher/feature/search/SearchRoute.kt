@@ -19,6 +19,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import kotlinx.coroutines.CancellationException
 
 /**
@@ -32,12 +33,14 @@ import kotlinx.coroutines.CancellationException
  * @param initialText the character a hardware key typed on home before search opened, empty when it was not a key
  *   (rule 1). The last search's text comes back on its own when it is younger than thirty seconds (rule 5).
  * @param onClose called once when search should leave the screen: after a result opened, or on Back and the back arrow.
+ * @param onCommand called with a slash command the user confirmed (parity S12); the host decides what it does.
  */
 @Composable
 fun SearchRoute(
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
     initialText: String = "",
+    onCommand: (SearchCommand) -> Unit = {},
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -63,6 +66,11 @@ fun SearchRoute(
             latestOnClose()
             viewModel.onEvent(SearchEvent.CloseHandled)
         }
+    }
+
+    val latestOnCommand by rememberUpdatedState(onCommand)
+    LaunchedEffect(Unit) {
+        viewModel.confirmedCommands.collect { latestOnCommand(it) }
     }
 
     val permissionRequest = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {

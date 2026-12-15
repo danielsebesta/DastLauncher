@@ -116,6 +116,9 @@ private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
         is SearchRow.Settings ->
             SettingsResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.SettingsClicked(row)) })
 
+        is SearchRow.Command ->
+            CommandResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.CommandClicked(row.command)) })
+
         is SearchRow.Calculation ->
             CalculationResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
 

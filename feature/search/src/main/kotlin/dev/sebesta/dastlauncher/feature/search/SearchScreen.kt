@@ -43,6 +43,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
+import dev.sebesta.dastlauncher.feature.search.ui.CommandConfirmDialog
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
 import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
@@ -97,6 +98,14 @@ internal fun SearchScreen(
             engineName = searchEngineLabel(note.engineId),
             onConfirm = { onEvent(SearchEvent.PrivacyNoteConfirmed) },
             onDismiss = { onEvent(SearchEvent.PrivacyNoteDismissed) },
+        )
+    }
+    val command = state.pendingCommand
+    if (command != null) {
+        CommandConfirmDialog(
+            command = command,
+            onConfirm = { onEvent(SearchEvent.CommandConfirmed(command)) },
+            onDismiss = { onEvent(SearchEvent.CommandCancelled) },
         )
     }
     Surface(modifier = modifier, color = MaterialTheme.colorScheme.surface) {

@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
@@ -78,4 +79,13 @@ internal sealed interface SearchEvent {
 
     /** The user keeps the typed text on the device. */
     data object PrivacyNoteDismissed : SearchEvent
+
+    /** A command row was tapped, or Enter opened it: the confirmation dialog asks before it runs (parity S12). */
+    data class CommandClicked(val command: SearchCommand) : SearchEvent
+
+    /** The user confirmed the command dialog; the host runs [command]. */
+    data class CommandConfirmed(val command: SearchCommand) : SearchEvent
+
+    /** The user dismissed the command dialog; the row stays and nothing runs. */
+    data object CommandCancelled : SearchEvent
 }

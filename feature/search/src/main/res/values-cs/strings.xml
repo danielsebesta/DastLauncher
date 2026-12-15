@@ -13,6 +13,7 @@
   <string name="search_store_generic">obchodě s aplikacemi</string>
   <string name="search_show_all">Zobrazit vše (%1$d)</string>
 
+  <string name="search_source_commands">Příkazy</string>
   <string name="search_source_apps">Aplikace</string>
   <string name="search_source_tools">Kalkulačka, jednotky a čas</string>
   <string name="search_source_shortcuts">Zkratky</string>
@@ -92,4 +93,14 @@
   <string name="search_privacy_message">Napsaný text opustí toto zařízení. Váš prohlížeč ho odešle službě %1$s, ne DastLauncher.</string>
   <string name="search_privacy_confirm">Hledat</string>
   <string name="search_privacy_cancel">Zrušit</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Otevřít nastavení DastLauncheru</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Zobrazit nebo skrýt abecední lištu</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Přepnout na další motiv</string>
+  <string name="search_command_dialog_title">Spustit %1$s?</string>
+  <string name="search_command_run">Spustit</string>
+  <string name="search_command_cancel">Zrušit</string>
 </resources>

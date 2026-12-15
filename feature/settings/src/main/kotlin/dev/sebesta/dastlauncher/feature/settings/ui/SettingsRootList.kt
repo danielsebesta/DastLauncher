@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -19,7 +18,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
@@ -133,22 +131,27 @@ private fun SettingsSectionGroup(
 private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
     page.takeIf { this != SettingsSection.Privacy || state.privateSpaceSupported }
 
+/**
+ * A section's symbol as a plain leading icon, no tile: the root then speaks the same row language as the pages it
+ * opens, where rows carry no badges.
+ */
 @Composable
 private fun SettingsSectionBadge(symbol: String, fontFamily: FontFamily) {
     val codepoint = MaterialSymbolCatalog.codepointOf(symbol) ?: return
+    // The glyph's line is sized in dp like its box: a font-scaled line height would push it out of the 24 dp slot.
+    val iconSize = with(LocalDensity.current) { Sizes.RowIcon.toSp() }
     Box(
         modifier = Modifier
-            .size(Sizes.AppIcon)
-            .clip(MaterialTheme.shapes.small)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .size(Sizes.RowIcon)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = String(Character.toChars(codepoint)),
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontFamily = fontFamily,
-            fontSize = with(LocalDensity.current) { Sizes.RowIcon.toSp() },
+            fontSize = iconSize,
+            lineHeight = iconSize,
         )
     }
 }

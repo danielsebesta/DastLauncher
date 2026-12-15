@@ -22,7 +22,11 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/** The title of a settings page, with the way back to the root on every page but the root. */
+/**
+ * The title of a settings page, with the way back to the root on every page but the root. One calm 64 dp bar for
+ * the root and every sub-page alike: the title in `titleLarge` on the content's 16 dp axis, or 56 dp in when the back
+ * button leads, as a small Material top app bar places it.
+ */
 @Composable
 internal fun SettingsHeader(
     title: String,
@@ -32,8 +36,8 @@ internal fun SettingsHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .padding(horizontal = Spacing.Small),
+            .heightIn(min = Sizes.TopBarHeight)
+            .padding(horizontal = Spacing.ExtraSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
@@ -47,9 +51,14 @@ internal fun SettingsHeader(
         Text(
             text = title,
             modifier = Modifier
-                .padding(horizontal = Spacing.Medium)
+                .padding(
+                    start = if (onBack != null) Spacing.ExtraSmall else Spacing.Medium,
+                    end = Spacing.Medium,
+                    top = Spacing.Small,
+                    bottom = Spacing.Small,
+                )
                 .semantics { heading() },
-            style = MaterialTheme.typography.headlineSmall,
+            style = MaterialTheme.typography.titleLarge,
         )
     }
 }

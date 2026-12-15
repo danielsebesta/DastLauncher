@@ -19,6 +19,9 @@ object Sizes {
     /** A group heading in settings: tall enough for one line of label text with a little air, no more. */
     val SectionHeaderCompact = 32.dp
 
+    /** A page's top bar: the 64 dp of a small Material top app bar, so every page title sits on one line. */
+    val TopBarHeight = 64.dp
+
     /** Minimum height of each tile in a connected button group (vertical icon + label stack). */
     val ConnectedButtonMinHeight = 64.dp
 

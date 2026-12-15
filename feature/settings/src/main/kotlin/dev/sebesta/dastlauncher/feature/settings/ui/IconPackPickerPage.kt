@@ -30,8 +30,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.graphics.drawable.toBitmap
-import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
@@ -62,32 +60,30 @@ internal fun IconPackPickerPage(
     // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     Surface(modifier = modifier) {
         SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICON_PACK_PICKER_LIST_TEST_TAG)) {
-            SectionHeader(
-                text = stringResource(R.string.settings_icon_pack_picker_heading),
-                backdrop = Backdrop.Surface,
-            )
-            SettingsCardGroup {
-                IconSourcePreset.catalog.forEach { preset ->
-                    setting(preset.searchEntry()) {
+            SettingsGroup(stringResource(R.string.settings_icon_pack_picker_heading)) {
+                SettingsCardGroup {
+                    IconSourcePreset.catalog.forEach { preset ->
+                        setting(preset.searchEntry()) {
+                            IconPackOptionRow(
+                                label = stringResource(preset.labelRes),
+                                summary = stringResource(preset.pickerSummaryRes()),
+                                leading = { Icon(imageVector = preset.leadingIcon(), contentDescription = null) },
+                                selected = selectedPreset == preset,
+                                enabled = !state.isLoading,
+                                onClick = { onEvent(SettingsEvent.IconSourcePresetSelected(preset)) },
+                            )
+                        }
+                    }
+                    unindexed(state.installedIconPacks) { pack ->
                         IconPackOptionRow(
-                            label = stringResource(preset.labelRes),
-                            summary = stringResource(preset.pickerSummaryRes()),
-                            leading = { Icon(imageVector = preset.leadingIcon(), contentDescription = null) },
-                            selected = selectedPreset == preset,
+                            label = pack.label,
+                            summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
+                            leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
+                            selected = selectedPack == pack.packageName,
                             enabled = !state.isLoading,
-                            onClick = { onEvent(SettingsEvent.IconSourcePresetSelected(preset)) },
+                            onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
                         )
                     }
-                }
-                unindexed(state.installedIconPacks) { pack ->
-                    IconPackOptionRow(
-                        label = pack.label,
-                        summary = if (pack.themed) stringResource(R.string.settings_icon_pack_themed) else null,
-                        leading = { InstalledPackIcon(pack.packageName, onLoadPreview) },
-                        selected = selectedPack == pack.packageName,
-                        enabled = !state.isLoading,
-                        onClick = { onEvent(SettingsEvent.IconPackSelected(pack.packageName)) },
-                    )
                 }
             }
             if (selectedPreset == IconSourcePreset.MaterialSymbols) {

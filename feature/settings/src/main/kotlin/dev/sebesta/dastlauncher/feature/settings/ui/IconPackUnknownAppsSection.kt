@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -18,8 +17,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
-import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -30,24 +27,22 @@ import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 private const val OWN_ICON_CORNER_FRACTION = 0.3f
 
 @Composable
-internal fun ColumnScope.UnknownAppIconFallbackSection(
+internal fun UnknownAppIconFallbackSection(
     selected: UnknownAppIconFallback,
     enabled: Boolean,
     onEvent: (SettingsEvent) -> Unit,
 ) {
-    SectionHeader(
-        text = stringResource(R.string.settings_unknown_app_icons_heading),
-        backdrop = Backdrop.Surface,
-    )
-    SettingsCardGroup {
-        UnknownAppIconFallback.entries.forEach { fallback ->
-            setting(fallback.searchEntry()) {
-                UnknownAppFallbackRow(
-                    fallback = fallback,
-                    selected = selected == fallback,
-                    enabled = enabled,
-                    onClick = { onEvent(SettingsEvent.UnknownAppIconFallbackSelected(fallback)) },
-                )
+    SettingsGroup(stringResource(R.string.settings_unknown_app_icons_heading)) {
+        SettingsCardGroup {
+            UnknownAppIconFallback.entries.forEach { fallback ->
+                setting(fallback.searchEntry()) {
+                    UnknownAppFallbackRow(
+                        fallback = fallback,
+                        selected = selected == fallback,
+                        enabled = enabled,
+                        onClick = { onEvent(SettingsEvent.UnknownAppIconFallbackSelected(fallback)) },
+                    )
+                }
             }
         }
     }

@@ -12,14 +12,18 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.ProvideAppIconShape
@@ -65,15 +69,20 @@ internal fun ThemePresetPreview(
         colorSource = ColorSource.Seed(seed),
         wallpaper = wallpaper,
     ) {
+        // A picture of home, not text to read: kept at font scale 1 so the miniature keeps home's proportions at any
+        // system font size instead of overflowing its icons and rows.
+        val density = LocalDensity.current
         ProvideAppIconShape(appearance.iconShape) {
-            WallpaperDim(dim = appearance.homeDimPercent / PERCENT, modifier = modifier) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(seed),
-                ) {
-                    MiniHome(appearance)
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
+                WallpaperDim(dim = appearance.homeDimPercent / PERCENT, modifier = modifier) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .clip(MaterialTheme.shapes.medium)
+                            .background(seed),
+                    ) {
+                        MiniHome(appearance)
+                    }
                 }
             }
         }
@@ -84,6 +93,7 @@ internal fun ThemePresetPreview(
 private fun MiniHome(appearance: AppearanceSettings) {
     val apps = stringResource(R.string.settings_themes_preview_apps).lines()
     val railLetters = stringResource(R.string.settings_themes_preview_rail)
+    val ink = DastTheme.onWallpaperColors
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -93,71 +103,71 @@ private fun MiniHome(appearance: AppearanceSettings) {
         Column(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .padding(start = Spacing.ExtraSmall),
             verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
             Column {
                 Text(
                     text = stringResource(R.string.settings_themes_preview_time),
-                    style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.headlineMedium),
-                    color = DastTheme.onWallpaperColors.onWallpaper,
+                    style = ink.shadowed(MaterialTheme.typography.headlineSmall),
+                    color = ink.onWallpaper,
                     maxLines = 1,
                 )
                 Text(
                     text = stringResource(R.string.settings_themes_preview_date),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = DastTheme.onWallpaperColors.onWallpaperVariant,
+                    style = ink.shadowed(MaterialTheme.typography.labelMedium),
+                    color = ink.onWallpaperVariant,
                     maxLines = 1,
                 )
             }
-            apps.take(PREVIEW_APP_ROWS).forEach { app -> PreviewAppRow(app, appearance.iconShape) }
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
+                apps.take(PREVIEW_APP_ROWS).forEach { app -> PreviewAppRow(app, appearance.iconShape) }
+            }
         }
         PreviewRail(railLetters)
     }
 }
 
+/** A home row in miniature: icon and name straight on the wallpaper, as home draws them, with no card behind. */
 @Composable
 private fun PreviewAppRow(label: String, shape: AppIconShape) {
+    val ink = DastTheme.onWallpaperColors
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .background(DastTheme.wallpaperCardContainerColor)
-            .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall),
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppIcon(label = label, shape = shape, size = Sizes.AppIconSmall, showLetter = true)
+        AppIcon(label = label, shape = shape, size = Sizes.RowIcon, showLetter = true)
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
+            style = ink.shadowed(MaterialTheme.typography.bodyMedium),
+            color = ink.onWallpaper,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
+/** The rail in miniature: bare letters on the wallpaper, the touched one in the wallpaper's accent. */
 @Composable
 private fun PreviewRail(letters: String) {
+    val ink = DastTheme.onWallpaperColors
     val shown = letters.take(RAIL_LETTERS)
     val selected = SELECTED_RAIL_LETTER.coerceAtMost(shown.lastIndex)
     Column(
-        modifier = Modifier
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(vertical = Spacing.ExtraSmall),
+        modifier = Modifier.padding(vertical = Spacing.ExtraSmall),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
     ) {
         shown.forEachIndexed { index, letter ->
             Text(
                 text = letter.toString(),
-                style = MaterialTheme.typography.labelMedium,
+                style = ink.shadowed(MaterialTheme.typography.labelMedium),
                 color = if (index == selected) {
-                    MaterialTheme.colorScheme.primary
+                    ink.accents.accent.takeOrElse { ink.onWallpaper }
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    ink.onWallpaperVariant
                 },
             )
         }

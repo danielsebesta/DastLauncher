@@ -73,6 +73,9 @@ internal fun ClockStyleTile(
             ClockFace(style = style, clock = clock, ink = surfaceInk(), size = ClockSize.Tile)
         }
         Row(
+            // The check icon is taller than the label line; every tile reserves its height so the selected one is
+            // not the tallest in its row.
+            modifier = Modifier.heightIn(min = Sizes.RowIcon),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {

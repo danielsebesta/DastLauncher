@@ -3,8 +3,8 @@ package dev.sebesta.dastlauncher.feature.settings.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -17,10 +17,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.settings.R
+
+/**
+ * Low enough that the list under the card shows three or four themes on a phone. The miniature home is drawn at a
+ * fixed font scale, so only the name and Apply button below it grow with the system font.
+ */
+private val ThemePreviewHeight = 152.dp
 
 /** One carousel card: the preset's miniature home over its name and Apply button. */
 @Composable
@@ -39,15 +46,15 @@ internal fun ThemePresetCard(
     ) {
         Column(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(Spacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
+            verticalArrangement = Arrangement.spacedBy(Spacing.Small),
         ) {
             ThemePresetPreview(
                 appearance = preset.appearance,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f),
+                    .height(ThemePreviewHeight),
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -71,7 +78,7 @@ internal fun ThemePresetCard(
     }
 }
 
-@Preview(widthDp = 320, heightDp = 384)
+@Preview(widthDp = 320)
 @Composable
 private fun ThemePresetCardPreview() {
     DastLauncherTheme {

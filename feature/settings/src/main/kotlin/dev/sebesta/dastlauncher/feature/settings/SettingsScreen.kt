@@ -2,15 +2,12 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import android.graphics.drawable.Drawable
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.Scaffold
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -18,7 +15,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -29,6 +25,7 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.ui.LocalSettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
+import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
 import kotlinx.coroutines.CancellationException
 
@@ -88,19 +85,9 @@ fun SettingsScreen(
 
 @Composable
 private fun SettingsRootScaffold(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    Scaffold(
-        modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection),
-        contentWindowInsets = WindowInsets.safeDrawing,
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(stringResource(SettingsPage.Root.title())) },
-                windowInsets = TopAppBarDefaults.windowInsets,
-                scrollBehavior = scrollBehavior,
-            )
-        },
-    ) { contentPadding ->
-        SettingsRootList(state, onEvent, Modifier.fillMaxSize().padding(contentPadding))
+    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        SettingsHeader(title = stringResource(SettingsPage.Root.title()))
+        SettingsRootList(state, onEvent, Modifier.weight(1f))
     }
 }
 

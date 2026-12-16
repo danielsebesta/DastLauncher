@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="media_card_open_session">פתח את %1$s</string>
-  <string name="media_card_hide">הסתר</string>
-  <string name="media_card_show">הצג</string>
+  <string name="media_card_open_session">פתיחת %1$s</string>
+  <string name="media_card_hide">הסתרה</string>
+  <string name="media_card_show">הצגה</string>
   <string name="media_card_more_actions">פעולות נוספות</string>
-  <string name="media_card_switch_session">החלף נגן, %1$s</string>
+  <string name="media_card_switch_session">החלפת נגן, %1$s</string>
   <string name="media_card_previous">הרצועה הקודמת</string>
   <string name="media_card_next">הרצועה הבאה</string>
-  <string name="media_card_play">נגן</string>
-  <string name="media_card_pause">השהה</string>
-  <string name="media_card_stop">עצור</string>
+  <string name="media_card_play">הפעלה</string>
+  <string name="media_card_pause">השהיה</string>
+  <string name="media_card_stop">עצירה</string>
   <string name="media_card_progress">התקדמות ההשמעה</string>
   <string name="media_card_progress_position">%1$s מתוך %2$s</string>
   <string name="music_suggestion_title_wired">אוזניות מחוברות</string>
   <string name="music_suggestion_title_bluetooth">אוזניות Bluetooth מחוברות</string>
   <string name="music_suggestion_message">להתחיל להאזין ב-%1$s?</string>
-  <string name="music_suggestion_open">פתח את %1$s</string>
+  <string name="music_suggestion_open">פתיחת %1$s</string>
   <string name="music_suggestion_not_now">לא עכשיו</string>
-  <string name="music_suggestion_dismiss_icon">התעלם מההצעה</string>
+  <string name="music_suggestion_dismiss_icon">התעלמות מההצעה</string>
   <string name="music_suggestion_headphones_icon">אוזניות</string>
 </resources>

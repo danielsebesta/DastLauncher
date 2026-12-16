@@ -4,11 +4,11 @@
   <string name="search_private_space_title">מרחב פרטי</string>
   <string name="search_setting_subtitle">הגדרות</string>
   <string name="search_setting_wifi">Wi-Fi</string>
-  <string name="search_setting_wifi_keywords">wifi, wi-fi, wireless network, internet, network, ויי-פיי, אלחוטי, רשת אלחוטית, אינטרנט, רשת</string>
+  <string name="search_setting_wifi_keywords">wifi, wi-fi, wireless network, internet, network, ויי-פיי, ווי-פיי, אלחוטי, רשת אלחוטית, אינטרנט, רשת</string>
   <string name="search_setting_bluetooth">Bluetooth</string>
-  <string name="search_setting_bluetooth_keywords">bluetooth, bt, pairing, headphones, בלוטות׳, צימוד, אוזניות</string>
+  <string name="search_setting_bluetooth_keywords">bluetooth, bt, pairing, headphones, בלוטות׳, בלוטוס, צימוד, אוזניות</string>
   <string name="search_setting_mobile_network">רשת סלולרית</string>
-  <string name="search_setting_mobile_network_keywords">mobile network, carrier, sim, roaming, cellular, רשת סלולרית, ספק סלולרי, סים, נדידה</string>
+  <string name="search_setting_mobile_network_keywords">mobile network, carrier, sim, roaming, cellular, רשת סלולרית, סלולר, ספק סלולרי, סים, נדידה</string>
   <string name="search_setting_data_usage">שימוש בנתונים</string>
   <string name="search_setting_data_usage_keywords">data usage, mobile data, traffic, consumption, שימוש בנתונים, נתונים סלולריים, תעבורה, צריכה</string>
   <string name="search_setting_airplane_mode">מצב טיסה</string>
@@ -40,7 +40,7 @@
   <string name="search_setting_date_time">תאריך ושעה</string>
   <string name="search_setting_date_time_keywords">date and time, time zone, clock, 24 hour format, תאריך ושעה, אזור זמן, שעון, פורמט 24 שעות</string>
   <string name="search_setting_languages">שפות</string>
-  <string name="search_setting_languages_keywords">languages, language, region, czech, שפות, שפה, אזור, צ׳כית</string>
+  <string name="search_setting_languages_keywords">languages, language, region, czech, שפות, שפה, אזור, עברית, צ׳כית</string>
   <string name="search_setting_keyboard">מקלדת</string>
   <string name="search_setting_keyboard_keywords">keyboard, input method, gboard, spell check, מקלדת, שיטת קלט, בדיקת איות</string>
   <string name="search_setting_developer_options">אפשרויות למפתחים</string>

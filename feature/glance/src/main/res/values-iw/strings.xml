@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="glance_action_open_clock">פתח את השעון</string>
-  <string name="glance_action_open_calendar">פתח את היומן</string>
-  <string name="glance_action_open_alarm">פתח את השעון המעורר</string>
-  <string name="glance_action_open_battery">פתח את הגדרות הסוללה</string>
-  <string name="glance_action_open_event">פתח את האירוע</string>
-  <string name="glance_action_allow_calendar">אפשר גישה ליומן</string>
-  <string name="glance_action_hide_media">הסתר את בקרי המדיה</string>
-  <string name="glance_action_show_media">הצג את בקרי המדיה</string>
-  <string name="glance_action_open_menu">פתח את תפריט הבית</string>
-  <string name="glance_action_open_search">פתח חיפוש</string>
-  <string name="glance_action_lock_screen">נעל את המסך</string>
-  <string name="glance_action_open_app">פתח את האפליקציה</string>
+  <string name="glance_action_open_clock">פתיחת השעון</string>
+  <string name="glance_action_open_calendar">פתיחת היומן</string>
+  <string name="glance_action_open_alarm">פתיחת השעון המעורר</string>
+  <string name="glance_action_open_battery">פתיחת הגדרות הסוללה</string>
+  <string name="glance_action_open_event">פתיחת האירוע</string>
+  <string name="glance_action_allow_calendar">מתן גישה ליומן</string>
+  <string name="glance_action_hide_media">הסתרת בקרי המדיה</string>
+  <string name="glance_action_show_media">הצגת בקרי המדיה</string>
+  <string name="glance_action_open_menu">פתיחת תפריט הבית</string>
+  <string name="glance_action_open_search">פתיחת חיפוש</string>
+  <string name="glance_action_lock_screen">נעילת המסך</string>
+  <string name="glance_action_open_app">פתיחת האפליקציה</string>
 
   <string name="glance_menu_title">תפריט הבית</string>
   <string name="glance_menu_clock_style">סגנון שעון</string>
@@ -26,15 +26,15 @@
   <string name="glance_clock_minutes_zero">בדיוק</string>
   <string name="glance_clock_minutes_single">ו%1$s</string>
   <string name="glance_menu_calendar">יומן</string>
-  <string name="glance_menu_calendar_summary">הצג את האירוע הבא בכותרת</string>
+  <string name="glance_menu_calendar_summary">הצגת האירוע הבא בכותרת</string>
   <string name="glance_menu_add_widget">הוספת וידג׳ט מותאם</string>
   <string name="glance_menu_move_resize_widget">הזזה / שינוי גודל של וידג׳ט</string>
-  <string name="glance_menu_show_media">הצג נגן מדיה</string>
-  <string name="glance_menu_battery_percentage">הצג אחוז סוללה</string>
-  <string name="glance_menu_battery_percentage_summary">הצג תמיד את הסוללה בכותרת</string>
+  <string name="glance_menu_show_media">הצגת נגן מדיה</string>
+  <string name="glance_menu_battery_percentage">הצגת אחוז סוללה</string>
+  <string name="glance_menu_battery_percentage_summary">הצגת הסוללה תמיד בכותרת</string>
   <string name="glance_menu_move_block">הזזת השעון והמועדפים</string>
   <string name="glance_menu_go_to_favourites">מעבר למועדפים</string>
-  <string name="glance_menu_go_to_favourites_summary">לחץ לחיצה ארוכה על מועדף כדי לשנות את הסדר</string>
+  <string name="glance_menu_go_to_favourites_summary">לחיצה ארוכה על מועדף מאפשרת לשנות את הסדר</string>
   <string name="glance_menu_settings">הגדרות DastLauncher</string>
 
   <string name="glance_slot_alarm">שעון מעורר %1$s</string>
@@ -43,13 +43,13 @@
   <string name="glance_slot_battery_saver">חיסכון בסוללה · %1$d%%</string>
   <string name="glance_slot_battery_percent">סוללה · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
-  <string name="glance_slot_calendar_prompt">הצג את האירוע הבא</string>
+  <string name="glance_slot_calendar_prompt">הצגת האירוע הבא</string>
   <string name="glance_do_not_disturb_on">נא לא להפריע פועל</string>
   <string name="glance_slot_event_range">%1$s–%2$s</string>
   <string name="glance_slot_event_starting_now">מתחיל עכשיו</string>
 
   <plurals name="glance_slot_event_in_minutes">
-    <item quantity="one">בעוד %1$d דקה</item>
+    <item quantity="one">בעוד דקה</item>
     <item quantity="two">בעוד %1$d דקות</item>
     <item quantity="other">בעוד %1$d דקות</item>
   </plurals>
@@ -58,47 +58,47 @@
   <string name="glance_menu_notification_summary_summary">מה מחכה, אפליקציה אחר אפליקציה</string>
 
   <string name="glance_summary_title">סיכום התראות</string>
-  <string name="glance_summary_open">פתח</string>
+  <string name="glance_summary_open">פתיחה</string>
   <string name="glance_summary_work">עבודה</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_contents_hidden">התוכן מוסתר</string>
   <string name="glance_summary_open_failed">לא ניתן לפתוח את ההתראה</string>
   <string name="glance_summary_empty_title">אין התראות</string>
-  <string name="glance_summary_empty_message">הכל התפנה.</string>
-  <string name="glance_summary_access_message">הפעל גישה להתראות כדי לראות כאן סיכום של ההתראות שלך</string>
-  <string name="glance_summary_access_allow">אפשר</string>
+  <string name="glance_summary_empty_message">הכל מעודכן.</string>
+  <string name="glance_summary_access_message">יש להפעיל גישה להתראות כדי לראות כאן סיכום של ההתראות</string>
+  <string name="glance_summary_access_allow">לאפשר</string>
   <string name="glance_summary_access_not_now">לא עכשיו</string>
-  <string name="glance_summary_open_app">פתח אפליקציה</string>
+  <string name="glance_summary_open_app">פתיחת האפליקציה</string>
   <string name="glance_summary_group_header">%1$s · %2$d</string>
-  <string name="glance_summary_dismiss_notification">התעלם מהתראה מ-%1$s</string>
+  <string name="glance_summary_dismiss_notification">הסרת התראה מ-%1$s</string>
   <plurals name="glance_summary_show_more">
-    <item quantity="one">הצג עוד %1$d</item>
-    <item quantity="two">הצג עוד %1$d</item>
-    <item quantity="other">הצג עוד %1$d</item>
+    <item quantity="one">הצגת עוד %1$d</item>
+    <item quantity="two">הצגת עוד %1$d</item>
+    <item quantity="other">הצגת עוד %1$d</item>
   </plurals>
-  <string name="glance_summary_show_less">הצג פחות</string>
+  <string name="glance_summary_show_less">הצגת פחות</string>
   <string name="glance_summary_close">סגירת הסיכום</string>
-  <string name="glance_summary_close_and_schedule">סגור ותזמן את הבא</string>
+  <string name="glance_summary_close_and_schedule">סגירה ותזמון הסיכום הבא</string>
   <string name="glance_summary_next_at">הסיכום הבא ב-%1$s</string>
-  <string name="glance_summary_schedule_hint">קבל התראה שקטה אחת עם המספרים בלבד, בשעות שתבחר.</string>
+  <string name="glance_summary_schedule_hint">קבלת התראה שקטה אחת עם המספרים בלבד, בשעות שייבחרו.</string>
   <string name="glance_summary_channel_name">סיכום התראות</string>
   <string name="glance_summary_channel_description">התראה שקטה על מספר ההתראות שמחכות.</string>
   <string name="glance_schedule_title">סיכום יומי</string>
-  <string name="glance_schedule_explanation">בשעות שלמטה DastLauncher שולח התראה שקטה אחת שאומרת כמה התראות מחכות, וכלום על מה שהן אומרות. הקשה עליה פותחת את הסיכום הזה.</string>
-  <string name="glance_schedule_turn_on">הפעל</string>
+  <string name="glance_schedule_explanation">בשעות שלהלן DastLauncher שולח התראה שקטה אחת שמציינת כמה התראות ממתינות, בלי לפרט את תוכנן. הקשה עליה תפתח את הסיכום הזה.</string>
+  <string name="glance_schedule_turn_on">הפעלה</string>
   <string name="glance_schedule_cancel">ביטול</string>
-  <string name="glance_schedule_permission_denied">ההתראות חסומות ל-DastLauncher, ולכן לא ניתן לשלוח את הסיכום. אפשר אותן בהגדרות המערכת ונסה שוב.</string>
-  <string name="glance_schedule_add_time">הוסף שעה</string>
-  <string name="glance_schedule_remove_time">הסר את %1$s</string>
+  <string name="glance_schedule_permission_denied">ההתראות חסומות ל-DastLauncher, ולכן לא ניתן לשלוח את הסיכום. יש לאפשר אותן בהגדרות המערכת ולנסות שוב.</string>
+  <string name="glance_schedule_add_time">הוספת שעה</string>
+  <string name="glance_schedule_remove_time">הסרת %1$s</string>
   <string name="glance_schedule_time_title">שעת הסיכום</string>
   <string name="glance_schedule_time_confirm">אישור</string>
   <plurals name="glance_summary_notifications">
-    <item quantity="one">%1$d התראה</item>
+    <item quantity="one">התראה אחת</item>
     <item quantity="two">%1$d התראות</item>
     <item quantity="other">%1$d התראות</item>
   </plurals>
   <plurals name="glance_summary_apps">
-    <item quantity="one">%1$s מ-%2$d אפליקציה</item>
+    <item quantity="one">%1$s מאפליקציה אחת</item>
     <item quantity="two">%1$s מ-%2$d אפליקציות</item>
     <item quantity="other">%1$s מ-%2$d אפליקציות</item>
   </plurals>

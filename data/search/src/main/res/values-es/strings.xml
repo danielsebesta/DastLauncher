@@ -8,7 +8,7 @@
   <string name="search_setting_bluetooth">Bluetooth</string>
   <string name="search_setting_bluetooth_keywords">bluetooth, bt, emparejamiento, auriculares</string>
   <string name="search_setting_mobile_network">Red móvil</string>
-  <string name="search_setting_mobile_network_keywords">red móvil, operador, sim, itinerancia, datos móviles</string>
+  <string name="search_setting_mobile_network_keywords">red móvil, operador, sim, itinerancia, roaming, datos móviles</string>
   <string name="search_setting_data_usage">Uso de datos</string>
   <string name="search_setting_data_usage_keywords">uso de datos, datos móviles, tráfico, consumo</string>
   <string name="search_setting_airplane_mode">Modo avión</string>
@@ -43,8 +43,8 @@
   <string name="search_setting_languages_keywords">idiomas, idioma, región, español</string>
   <string name="search_setting_keyboard">Teclado</string>
   <string name="search_setting_keyboard_keywords">teclado, método de entrada, gboard, corrector ortográfico</string>
-  <string name="search_setting_developer_options">Opciones de desarrollador</string>
-  <string name="search_setting_developer_options_keywords">opciones de desarrollador, depuración usb, escala de animación</string>
-  <string name="search_setting_about_phone">Acerca del teléfono</string>
-  <string name="search_setting_about_phone_keywords">acerca del teléfono, información del dispositivo, número de compilación, versión de android</string>
+  <string name="search_setting_developer_options">Opciones para desarrolladores</string>
+  <string name="search_setting_developer_options_keywords">opciones para desarrolladores, opciones de desarrollador, depuración usb, escala de animación</string>
+  <string name="search_setting_about_phone">Información del teléfono</string>
+  <string name="search_setting_about_phone_keywords">información del teléfono, acerca del teléfono, información del dispositivo, número de compilación, versión de android</string>
 </resources>

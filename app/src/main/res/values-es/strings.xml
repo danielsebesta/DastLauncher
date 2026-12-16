@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Bloqueo de pantalla de DastLauncher</string>
-  <string name="lock_service_description">Bloquea la pantalla cuando un gesto que hayas configurado se lo pide. Nunca lee la pantalla, lo que escribes ni tus apps.</string>
+  <string name="lock_service_description">Bloquea la pantalla al usar un gesto que hayas configurado. Nunca lee la pantalla, lo que escribes ni tus apps.</string>
   <string name="pin_request_title">¿Añadir a tus favoritos?</string>
   <string name="pin_request_from_app">De %1$s</string>
   <string name="pin_request_add">Añadir</string>

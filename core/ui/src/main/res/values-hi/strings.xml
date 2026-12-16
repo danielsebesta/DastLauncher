@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">यहां सूचनाएं देखने के लिए सूचना ऐक्सेस चालू करें</string>
+  <string name="ui_notification_access_allow">अनुमति दें</string>
+  <string name="ui_notification_access_not_now">अभी नहीं</string>
+  <string name="ui_notification_access_title">सूचना ऐक्सेस</string>
+  <string name="ui_notification_access_why">DastLauncher सूचनाएं पढ़ता है ताकि हर ऐप की सबसे नई सूचना उसकी पंक्ति के नीचे दिखे और आइकन पर उनकी गिनती हो।</string>
+  <string name="ui_notification_access_private">लॉन्चर चलते समय सूचना का टेक्स्ट इस फ़ोन की मेमोरी में रहता है। इसे कभी सेव नहीं किया जाता, कभी डिवाइस से बाहर नहीं भेजा जाता, और DastLauncher के पास इंटरनेट ऐक्सेस नहीं है।</string>
+  <string name="ui_notification_access_continue">जारी रखें</string>
+  <string name="ui_notification_access_restricted_link">\"प्रतिबंधित सेटिंग\" से ब्लॉक है?</string>
+  <string name="ui_notification_access_restricted_title">प्रतिबंधित सेटिंग्स की अनुमति दें</string>
+  <string name="ui_notification_access_step_open">सेटिंग खोलें</string>
+  <string name="ui_notification_access_step_open_body">Android वहां अपना \"प्रतिबंधित सेटिंग\" संदेश दिखाता है।</string>
+  <string name="ui_notification_access_step_info">ऐप जानकारी खोलें</string>
+  <string name="ui_notification_access_step_info_body">ऐप जानकारी में मेन्यू खोलें, \"प्रतिबंधित सेटिंग्स की अनुमति दें\" चुनें, और स्क्रीन लॉक से पुष्टि करें।</string>
+  <string name="ui_notification_access_step_try">फिर कोशिश करें</string>
+  <string name="ui_notification_access_step_try_body">सेटिंग फिर खोलें और सूचनाओं की अनुमति दें।</string>
+  <string name="ui_notification_access_restricted_note">Android यह उन ऐप के साथ करता है जो किसी ऐप स्टोर के बाहर से इंस्टॉल हुए हैं। DastLauncher इसे छोड़ नहीं सकता।</string>
+  <string name="ui_notification_access_step_done">हो गया</string>
+</resources>

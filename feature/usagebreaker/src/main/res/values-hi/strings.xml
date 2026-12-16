@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">%1$s से पहले एक पल</string>
+  <string name="usagebreaker_message">आपने यह ऐप खोलने से पहले रुकने के लिए कहा था। एक गहरी सांस लें।</string>
+  <string name="usagebreaker_breathe_in">सांस लें</string>
+  <string name="usagebreaker_breathe_out">सांस छोड़ें</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">%1$s से पहले रुक रहे हैं</string>
+  <string name="usagebreaker_open_anyway">फिर भी खोलें</string>
+  <string name="usagebreaker_open_anyway_waiting">%1$d सेकंड में उपलब्ध</string>
+  <string name="usagebreaker_skip_pause">रुकना छोड़ें</string>
+  <string name="usagebreaker_not_now">अभी नहीं</string>
+</resources>

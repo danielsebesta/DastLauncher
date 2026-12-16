@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">ค้นหา</string>
+  <string name="search_action_close">ปิดการค้นหา</string>
+  <string name="search_action_clear">ล้างข้อความ</string>
+  <string name="search_best_match">รายการที่ตรงที่สุด กด Enter เพื่อเปิด</string>
+  <string name="search_hint_empty">พิมพ์เพื่อหาแอป คำนวณ หรือแปลงหน่วย</string>
+  <string name="search_suggestions_heading">แอปที่แนะนำ</string>
+  <string name="search_loading_apps">กำลังโหลดแอป</string>
+  <string name="search_no_results">ไม่พบผลลัพธ์สำหรับ “%1$s”</string>
+  <string name="search_no_results_hint">กด Enter เพื่อค้นหาในเว็บ เบราว์เซอร์ของคุณส่งข้อความไปยังเครื่องมือค้นหา ไม่ใช่ DastLauncher</string>
+  <string name="search_store_row">ค้นหา “%1$s” ใน %2$s</string>
+  <string name="search_store_generic">ร้านแอป</string>
+  <string name="search_show_all">แสดงทั้งหมด (%1$d)</string>
+
+  <string name="search_source_commands">คำสั่ง</string>
+  <string name="search_source_apps">แอป</string>
+  <string name="search_source_tools">เครื่องคิดเลข หน่วย และเวลา</string>
+  <string name="search_source_shortcuts">ทางลัด</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">ผู้ติดต่อ</string>
+  <string name="search_source_calendar">ปฏิทิน</string>
+  <string name="search_source_files">ไฟล์</string>
+  <string name="search_filter_all">ทั้งหมด</string>
+  <string name="search_filters_name">กรองผลลัพธ์</string>
+
+  <string name="search_chip_call">โทร</string>
+  <string name="search_chip_message">ข้อความ</string>
+  <string name="search_chip_add_contact">เพิ่มผู้ติดต่อ</string>
+  <string name="search_chip_email">อีเมล</string>
+  <string name="search_chip_open">เปิด</string>
+  <string name="search_chip_web_description">ค้นหาในเว็บด้วย %1$s</string>
+
+  <string name="search_profile_work">งาน</string>
+  <string name="search_profile_private">ส่วนตัว</string>
+  <string name="search_tag_paused">หยุดชั่วคราว</string>
+  <string name="search_tag_hidden">ซ่อนอยู่</string>
+  <string name="search_action_keyboard">แสดงแป้นพิมพ์</string>
+
+  <string name="search_action_copy">คัดลอก</string>
+  <string name="search_action_copy_number">คัดลอก %1$s</string>
+  <string name="search_calculation_description">%1$s เท่ากับ %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s เท่ากับ %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s คือ %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="other">+%d วัน</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="other">\u2212%d วัน</item>
+  </plurals>
+  <string name="search_error_division_by_zero">หารด้วยศูนย์ไม่ได้</string>
+  <string name="search_error_too_large">ผลลัพธ์ใหญ่เกินไป</string>
+  <string name="search_error_outside_domain">ไม่นิยามสำหรับค่านี้</string>
+  <string name="search_error_invalid_arguments">อาร์กิวเมนต์ไม่ถูกต้องสำหรับการดำเนินการนี้</string>
+  <string name="search_boolean_true">จริง</string>
+  <string name="search_boolean_false">เท็จ</string>
+
+  <string name="search_auto_launch">กำลังเปิด %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s ไม่พร้อมใช้งานแล้ว</string>
+  <string name="search_message_nothing_can_open">ไม่มีแอปที่เปิดสิ่งนี้ได้</string>
+  <string name="search_message_copied">คัดลอกแล้ว</string>
+
+  <string name="search_banner_shortcuts">ทางลัดของแอปต้องให้ DastLauncher เป็นแอปหน้าจอหลัก</string>
+  <string name="search_banner_contacts">ให้ DastLauncher อ่านผู้ติดต่อของคุณเพื่อค้นหาผู้คนตามชื่อ</string>
+  <string name="search_banner_calendar">ให้ DastLauncher อ่านปฏิทินของคุณเพื่อหากิจกรรม</string>
+  <string name="search_banner_files">ให้ DastLauncher อ่านรูปภาพ วิดีโอ และเสียงของคุณเพื่อค้นหาตามชื่อ</string>
+  <string name="search_banner_contacts_blocked">Android จะไม่ขอสิทธิ์ผู้ติดต่ออีกแล้ว เปิดให้ DastLauncher ในการตั้งค่า</string>
+  <string name="search_banner_open_settings">เปิดการตั้งค่า</string>
+  <string name="search_banner_allow">อนุญาต</string>
+  <string name="search_banner_set_home">ตั้งเป็นแอปหน้าจอหลัก</string>
+  <string name="search_banner_turn_off">ปิด</string>
+
+  <string name="search_action_options">ตัวเลือกการค้นหา</string>
+  <string name="search_menu_engine">เครื่องมือค้นหาเว็บ</string>
+  <string name="search_menu_contacts">ผู้ติดต่อ</string>
+  <string name="search_menu_suggestions">แอปที่แนะนำ</string>
+  <string name="search_menu_calculator">เครื่องคิดเลข</string>
+  <string name="search_menu_swipe_up">ปัดขึ้นเพื่อค้นหา</string>
+  <string name="search_engine_none">ไม่มี</string>
+  <string name="search_engine_none_summary">ไม่มีสิ่งใดถูกส่งไปยังเว็บ</string>
+  <string name="search_engine_system">การค้นหาเว็บของระบบ</string>
+  <string name="search_menu_engine_note">เบราว์เซอร์ของคุณส่งข้อความไปยังเครื่องมือค้นหานี้ ไม่ใช่ DastLauncher</string>
+  <string name="search_privacy_title">ค้นหาในเว็บ</string>
+  <string name="search_privacy_message">ข้อความที่คุณพิมพ์จะออกจากอุปกรณ์นี้ เบราว์เซอร์ของคุณส่งไปยัง %1$s ไม่ใช่ DastLauncher</string>
+  <string name="search_privacy_confirm">ค้นหา</string>
+  <string name="search_privacy_cancel">ยกเลิก</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">เปิดการตั้งค่า DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">แสดงหรือซ่อนแถบตัวอักษร</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">สลับไปยังรูปแบบธีมถัดไป</string>
+  <string name="search_command_dialog_title">เรียกใช้ %1$s หรือไม่</string>
+  <string name="search_command_run">เรียกใช้</string>
+  <string name="search_command_cancel">ยกเลิก</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">การแจ้งเตือนที่ยังไม่ได้อ่าน: %1$s</string>
+  <string name="designsystem_notification">การแจ้งเตือน: %1$s</string>
+  <string name="designsystem_action_back">ย้อนกลับ</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="other">%1$d การแจ้งเตือน</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="other">มากกว่า %1$s การแจ้งเตือน</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

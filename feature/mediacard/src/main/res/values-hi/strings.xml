@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">%1$s खोलें</string>
+  <string name="media_card_hide">छिपाएं</string>
+  <string name="media_card_show">दिखाएं</string>
+  <string name="media_card_more_actions">और कार्रवाइयां</string>
+  <string name="media_card_switch_session">प्लेयर बदलें, %1$s</string>
+  <string name="media_card_previous">पिछला ट्रैक</string>
+  <string name="media_card_next">अगला ट्रैक</string>
+  <string name="media_card_play">चलाएं</string>
+  <string name="media_card_pause">रोकें</string>
+  <string name="media_card_stop">बंद करें</string>
+  <string name="media_card_progress">प्लेबैक की प्रगति</string>
+  <string name="media_card_progress_position">%1$s / %2$s</string>
+  <string name="music_suggestion_title_wired">हेडफ़ोन कनेक्ट हैं</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth हेडफ़ोन कनेक्ट हैं</string>
+  <string name="music_suggestion_message">%1$s में सुनना शुरू करें?</string>
+  <string name="music_suggestion_open">%1$s खोलें</string>
+  <string name="music_suggestion_not_now">अभी नहीं</string>
+  <string name="music_suggestion_dismiss_icon">सुझाव हटाएं</string>
+  <string name="music_suggestion_headphones_icon">हेडफ़ोन</string>
+</resources>

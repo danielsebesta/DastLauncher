@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">เปิดการเข้าถึงการแจ้งเตือนเพื่อดูการแจ้งเตือนที่นี่</string>
+  <string name="ui_notification_access_allow">อนุญาต</string>
+  <string name="ui_notification_access_not_now">ไม่ใช่ตอนนี้</string>
+  <string name="ui_notification_access_title">การเข้าถึงการแจ้งเตือน</string>
+  <string name="ui_notification_access_why">DastLauncher อ่านการแจ้งเตือนเพื่อแสดงรายการล่าสุดของแอปใต้แถวของแอปนั้น และนับจำนวนบนไอคอน</string>
+  <string name="ui_notification_access_private">ข้อความแจ้งเตือนอยู่ในหน่วยความจำของโทรศัพท์นี้ขณะที่ตัวเปิดแอปทำงาน ไม่มีการบันทึก ไม่ส่งออกจากอุปกรณ์ และ DastLauncher ไม่มีการเข้าถึงอินเทอร์เน็ต</string>
+  <string name="ui_notification_access_continue">ดำเนินการต่อ</string>
+  <string name="ui_notification_access_restricted_link">ถูกบล็อกด้วย \"การตั้งค่าที่จำกัด\" หรือไม่</string>
+  <string name="ui_notification_access_restricted_title">อนุญาตการตั้งค่าที่จำกัด</string>
+  <string name="ui_notification_access_step_open">เปิดการตั้งค่านั้น</string>
+  <string name="ui_notification_access_step_open_body">Android จะแสดงข้อความ \"การตั้งค่าที่จำกัด\" ที่นั่น</string>
+  <string name="ui_notification_access_step_info">เปิดข้อมูลแอป</string>
+  <string name="ui_notification_access_step_info_body">เปิดเมนูในหน้าข้อมูลแอป เลือก \"อนุญาตการตั้งค่าที่จำกัด\" แล้วยืนยันด้วยการล็อกหน้าจอ</string>
+  <string name="ui_notification_access_step_try">ลองอีกครั้ง</string>
+  <string name="ui_notification_access_step_try_body">เปิดการตั้งค่านั้นอีกครั้งแล้วอนุญาตการแจ้งเตือน</string>
+  <string name="ui_notification_access_restricted_note">Android ทำเช่นนี้กับแอปที่ติดตั้งนอกเหนือจากร้านแอป DastLauncher ข้ามขั้นตอนนี้ไม่ได้</string>
+  <string name="ui_notification_access_step_done">เสร็จสิ้น</string>
+</resources>

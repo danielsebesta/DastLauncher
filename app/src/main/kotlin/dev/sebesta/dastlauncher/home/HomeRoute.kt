@@ -35,8 +35,7 @@ fun HomeRoute(
     searchCommands: SearchCommandsViewModel = hiltViewModel(),
     homeViewModel: HomeViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
-    val openSettings = { context.startActivity(settingsIntent(context)) }
+    val openSettings = rememberOpenSettings()
     ProvideLauncherIcons {
         // The host signals are advisory mirrors: the placement flags drive the header swap and the fill overlay.
         val widgets = rememberHomeWidgets(
@@ -83,10 +82,12 @@ fun HomeRoute(
                         },
                     )
                 },
-                search = { initialText, onClose ->
+                search = { initialText, onClose, blurred, scrimProgress ->
                     HomeSearchEntry(
                         initialText = initialText,
                         onClose = onClose,
+                        blurred = blurred,
+                        scrimProgress = scrimProgress,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
                         onAppOptions = homeSearchAppOptions(homeViewModel, onClose),
                     )
@@ -97,11 +98,19 @@ fun HomeRoute(
     }
 }
 
+@Composable
+private fun rememberOpenSettings(): () -> Unit {
+    val context = LocalContext.current
+    return remember(context) { { context.startActivity(settingsIntent(context)) } }
+}
+
 /** Search above home; a confirmed slash command runs through [onCommand] (parity S12). */
 @Composable
 private fun HomeSearchEntry(
     initialText: String,
     onClose: () -> Unit,
+    blurred: Boolean,
+    scrimProgress: () -> Float,
     onCommand: (SearchCommand) -> Unit,
     onAppOptions: (AppEntryId) -> Unit,
 ) {
@@ -110,6 +119,8 @@ private fun HomeSearchEntry(
         initialText = initialText,
         onCommand = onCommand,
         onOpenAppOptions = onAppOptions,
+        blurred = blurred,
+        scrimProgress = scrimProgress,
     )
 }
 

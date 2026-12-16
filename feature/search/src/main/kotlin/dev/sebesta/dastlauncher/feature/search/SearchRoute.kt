@@ -37,6 +37,8 @@ import dev.sebesta.dastlauncher.data.search.command.SearchCommand
  * @param initialText the character a hardware key typed on home before search opened, empty when it was not a key
  *   (rule 1). The last search's text comes back on its own when it is younger than thirty seconds (rule 5).
  * @param onClose called once when search should leave the screen: after a result opened, or on Back and the back arrow.
+ * @param blurred whether Android currently supports the native cross-window blur.
+ * @param scrimProgress the draw-phase progress of the wallpaper scrim.
  * @param onCommand called with a slash command the user confirmed (parity S12); the host decides what it does.
  */
 @Composable
@@ -46,6 +48,8 @@ fun SearchRoute(
     initialText: String = "",
     onCommand: (SearchCommand) -> Unit = {},
     onOpenAppOptions: (AppEntryId) -> Unit = {},
+    blurred: Boolean = false,
+    scrimProgress: () -> Float = { 1f },
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -102,6 +106,8 @@ fun SearchRoute(
         focusRequester = focusRequester,
         contactPhotoLoader = viewModel.contactPhotoLoader,
         onOpenAppOptions = onOpenAppOptions,
+        blurred = blurred,
+        scrimProgress = scrimProgress,
     )
 }
 

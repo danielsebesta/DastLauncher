@@ -19,7 +19,6 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +40,8 @@ import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.OverlayScrim
+import dev.sebesta.dastlauncher.core.designsystem.wallpaper.overlayScrimColor
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
@@ -78,6 +79,8 @@ internal fun SearchScreen(
     imeVisible: Boolean? = null,
     contactPhotoLoader: ContactPhotoLoader? = null,
     onOpenAppOptions: (AppEntryId) -> Unit = {},
+    blurred: Boolean = false,
+    scrimProgress: () -> Float = { 1f },
 ) {
     val fieldState = rememberTextFieldState(state.text)
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -117,7 +120,11 @@ internal fun SearchScreen(
             onDismiss = { onEvent(SearchEvent.CommandCancelled) },
         )
     }
-    Surface(modifier = modifier, color = MaterialTheme.colorScheme.surface) {
+    Box(modifier = modifier.fillMaxSize()) {
+        OverlayScrim(
+            scrim = overlayScrimColor(MaterialTheme.colorScheme, blurred),
+            progress = scrimProgress,
+        )
         SearchColumn(
             state = state,
             onEvent = onEvent,

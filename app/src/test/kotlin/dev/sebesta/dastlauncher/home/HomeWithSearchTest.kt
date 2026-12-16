@@ -40,7 +40,7 @@ class HomeWithSearchTest {
             DastLauncherTheme {
                 HomeWithSearch(
                     home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose -> SearchStandIn(initialText, onClose) },
+                    search = { initialText, onClose, _, _ -> SearchStandIn(initialText, onClose) },
                 )
             }
         }
@@ -53,7 +53,7 @@ class HomeWithSearchTest {
             DastLauncherTheme {
                 HomeWithSearch(
                     home = { onOpenSearch, _, modifier -> HomeStandIn(onOpenSearch, modifier) },
-                    search = { initialText, onClose -> SearchStandIn(initialText, onClose) },
+                    search = { initialText, onClose, _, _ -> SearchStandIn(initialText, onClose) },
                 )
             }
         }

@@ -48,4 +48,7 @@ object Sizes {
     val Stroke = 1.dp
     val StrokeThick = 1.5.dp
     val ProfileBadgePadding = 2.dp
+
+    /** Native background blur for the full-screen search overlay. */
+    val SearchBackgroundBlurRadius = 24.dp
 }

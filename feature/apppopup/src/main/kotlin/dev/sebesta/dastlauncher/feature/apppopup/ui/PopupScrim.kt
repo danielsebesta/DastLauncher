@@ -13,6 +13,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarOverlay
+import dev.sebesta.dastlauncher.core.designsystem.systembars.registerSystemBarOverlay
 
 /**
  * The standard scrim. It takes every touch away from home, and a tap or the start of a drag on it closes the popup,
@@ -28,6 +30,8 @@ internal fun PopupScrim(
 ) {
     val currentDismiss by rememberUpdatedState(onDismiss)
     val color = BottomSheetDefaults.ScrimColor
+    // The scrim lies over both bars too: their icons are chosen against it, not against the theme (second pass, bug 5).
+    registerSystemBarOverlay(SystemBarOverlay.scrim(color))
     Box(
         modifier
             .fillMaxSize()

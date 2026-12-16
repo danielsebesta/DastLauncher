@@ -19,6 +19,10 @@ import androidx.compose.ui.text.TextStyle
  *   carries no scrim at rest and leans on [shadow] instead (maintainer, 2026-12-15).
  * @property topScrim the soft top-edge gradient behind the status bar: the scrim tone at a fixed subtle alpha,
  *   dark over dark wallpapers and light over light ones, so it always sits opposite the status-bar icon tone.
+ * @property headerScrim the soft gradient home draws behind the glance header, as part of the wallpaper layer rather
+ *   than a plate behind the text: the scrim tone at the alpha the header's text needs over the worst pixel the
+ *   wallpaper may have there, or transparent when every colour the wallpaper reports already reads with a wide margin,
+ *   so a dark wallpaper is never darkened (night lane, bug 8).
  * @property shadow a soft halo in the opposite tone that lifts text and glyphs off a busy wallpaper, strong enough
  *   to carry a row on its own now that rows draw no container at rest.
  * @property container the tone of the rounded plate a row shows only while it is in use: pressed, hovered, focused
@@ -33,6 +37,7 @@ data class OnWallpaperColors(
     val onWallpaperMuted: Color,
     val scrim: Color,
     val topScrim: Color,
+    val headerScrim: Color = Color.Transparent,
     val shadow: Shadow = Shadow.None,
     val container: Color = Color.Transparent,
     val lightWallpaperAccents: WallpaperAccents = WallpaperAccents.Unspecified,

@@ -26,6 +26,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -63,6 +64,7 @@ internal fun PopupSheet(
     // otherwise ignore LocalLayoutDirection and draw LTR.
     val layoutDirection = LocalLayoutDirection.current
     ModalBottomSheet(
+        properties = sheetPropertiesOverScreen(MaterialTheme.colorScheme.surfaceContainer),
         onDismissRequest = onDismiss,
         modifier = placed,
         sheetState = sheetState,

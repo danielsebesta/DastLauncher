@@ -40,6 +40,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupSc
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
+import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
@@ -65,6 +66,7 @@ internal fun GlanceHomeMenuSheet(
     // BottomSheetDefaults.ExpandedShape is the M3 28dp top-corner sheet (matches the brief); designsystem stays
     // read-only in Wave 2. Prefer a named CornerRadius.MenuSheet token later if sheets diverge.
     ModalBottomSheet(
+        properties = sheetPropertiesOverScreen(),
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = BottomSheetDefaults.ExpandedShape,

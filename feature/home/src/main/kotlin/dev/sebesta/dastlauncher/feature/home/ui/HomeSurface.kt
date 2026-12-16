@@ -135,7 +135,7 @@ internal fun HomeSurface(
                 onPointerTime = { gestures.eventTimeMs = it },
             ),
     ) {
-        ListScrimLayer(scene.scrim)
+        SurfaceShades(scene)
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
             ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection)
         }
@@ -380,10 +380,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val density = LocalDensity.current
     val preferences = scene.state.preferences
     val metrics = scene.metrics
-    val fadeDistance = with(density) { Sizes.HomeRowMinHeight.toPx() }
-    val alpha = {
-        (1f - scene.column.scrolledFromRest / fadeDistance).coerceIn(0f, 1f) * (1f - scene.scrim.visible)
-    }
+    val alpha = scene.headerAlpha()
     val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val drag = remember { MutableInteractionSource() }
     val dragging by drag.collectIsDraggedAsState()
@@ -411,7 +408,7 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             // header moving up with the column does not shrink the drag. Taps and long-presses stay the header's.
             .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
             .graphicsLayer {
-                translationY = -scene.column.scrolledFromRest.coerceAtMost(metrics.topLine)
+                translationY = -scene.headerShift()
                 this.alpha = alpha()
             },
         contentAlignment = Alignment.TopStart,
@@ -422,6 +419,13 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 .onGloballyPositioned { coordinates.value = it },
         ) { header() }
     }
+}
+
+/** The shades under everything on the surface: the header scrim over the wallpaper, then the list scrim over both. */
+@Composable
+private fun SurfaceShades(scene: HomeScene) {
+    HeaderScrim(scene)
+    ListScrimLayer(scene.scrim)
 }
 
 /** The panes that float over the scrim: the corner actions and the rail with its teach hint (parity O4). */

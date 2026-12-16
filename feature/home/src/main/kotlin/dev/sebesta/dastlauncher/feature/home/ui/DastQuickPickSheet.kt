@@ -35,6 +35,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -66,6 +67,7 @@ internal fun DastQuickPickSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     ModalBottomSheet(
+        properties = sheetPropertiesOverScreen(),
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = BottomSheetDefaults.ExpandedShape,

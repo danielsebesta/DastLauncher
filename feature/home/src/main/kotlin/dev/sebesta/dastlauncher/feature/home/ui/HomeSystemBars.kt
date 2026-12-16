@@ -2,17 +2,19 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarIcons
-import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarIcons
+import androidx.compose.ui.graphics.compositeOver
+import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarBackdrop
+import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarBackdrop
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.effectiveWallpaperDim
 
 /**
- * Status-bar and navigation-bar icon tone for Home, each for what is behind that bar: the wallpaper under the dim home
- * draws (and under the status bar its top scrim), or [cover] while an opaque list scrim or a sheet covers home. The
- * theme alone never decides it, so a light theme over a dark wallpaper keeps light navigation icons (night lane, bug
- * 3). The window's theme applies the request; see
- * [dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarIconsHost].
+ * Tells the window what home draws behind the status and navigation bars: the wallpaper under the dim home draws (and
+ * under the status bar the header scrim and its top scrim), or [cover] while the opaque list scrim covers home. A
+ * popup or a sheet over home adds its own scrim to this (see
+ * [dev.sebesta.dastlauncher.core.designsystem.systembars.registerSystemBarOverlay]), so the theme alone never decides
+ * the icons: a light theme over a dark wallpaper keeps light icons, with or without a popup open (night lane, bug 3;
+ * second emulator pass, bug 5).
  *
  * @param dim the user's home dim, from 0 to 1; the dim drawn may be stronger (see [effectiveWallpaperDim]).
  * @param statusBarScrim whether home draws its top scrim under the status bar.
@@ -21,15 +23,16 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.effectiveWallpaperDi
 @Composable
 internal fun ApplyHomeSystemBars(dim: Float, statusBarScrim: Boolean, cover: Color?) {
     val hint = DastTheme.wallpaperHint
-    val topScrim = DastTheme.onWallpaperColors.topScrim
-    val icons = if (cover != null) {
-        SystemBarIcons.overSurface(cover)
+    val colors = DastTheme.onWallpaperColors
+    val backdrop = if (cover != null) {
+        SystemBarBackdrop.overSurface(cover)
     } else {
-        SystemBarIcons.overWallpaper(
+        val topScrim = if (statusBarScrim) colors.topScrim else Color.Transparent
+        SystemBarBackdrop.overWallpaper(
             hint = hint,
             dim = effectiveWallpaperDim(hint, dim),
-            statusScrim = if (statusBarScrim) topScrim else Color.Transparent,
+            statusScrim = topScrim.compositeOver(colors.headerScrim),
         )
     }
-    RequestSystemBarIcons(icons)
+    RequestSystemBarBackdrop(backdrop)
 }

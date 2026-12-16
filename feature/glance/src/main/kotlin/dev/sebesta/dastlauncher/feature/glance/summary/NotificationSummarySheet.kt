@@ -13,6 +13,7 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummarySchedulePickerDialog
 
@@ -29,6 +30,7 @@ internal fun NotificationSummarySheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     ModalBottomSheet(
+        properties = sheetPropertiesOverScreen(),
         onDismissRequest = { onEvent(NotificationSummaryEvent.Dismissed) },
         sheetState = sheetState,
         shape = BottomSheetDefaults.ExpandedShape,

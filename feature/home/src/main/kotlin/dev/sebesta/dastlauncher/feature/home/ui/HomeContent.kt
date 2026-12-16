@@ -151,15 +151,12 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     ) {
         // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
-            // Opaque list scrim or any sheet over home: the bars follow that surface; otherwise the dimmed wallpaper.
+            // The opaque list scrim: the bars follow that surface; otherwise the dimmed wallpaper. A popup or a sheet
+            // over home registers its own scrim on top of this.
             ApplyHomeSystemBars(
                 dim = state.preferences.homeDimPercent / PERCENT,
                 statusBarScrim = state.preferences.statusBarVisible,
-                cover = when {
-                    scrim.coversWallpaper -> MaterialTheme.colorScheme.surfaceContainerLow
-                    state.sheetOpen -> MaterialTheme.colorScheme.surface
-                    else -> null
-                },
+                cover = MaterialTheme.colorScheme.surfaceContainerLow.takeIf { scrim.coversWallpaper },
             )
             // Above the wallpaper and its dim, below the whole surface: the status-bar icons' shade (parity C10).
             StatusBarScrim(visible = state.preferences.statusBarVisible)

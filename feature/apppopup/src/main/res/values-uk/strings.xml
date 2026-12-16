@@ -25,7 +25,7 @@
   <string name="apppopup_work_paused">Робочі додатки призупинено</string>
   <string name="apppopup_turn_on">Увімкнути</string>
   <string name="apppopup_app_paused">Цей додаток призупинено</string>
-  <string name="apppopup_paused_by">Призупинив %1$s</string>
+  <string name="apppopup_paused_by">Призупинено: %1$s</string>
   <string name="apppopup_open">Відкрити</string>
   <string name="apppopup_archived_line">Архівовано. Відкрийте, щоб відновити.</string>
   <string name="apppopup_restore">Відновити</string>
@@ -64,7 +64,7 @@
   <string name="apppopup_notice_shortcut_unavailable">Цей ярлик більше недоступний</string>
   <string name="apppopup_row_popup_title">Сповіщення й ярлики для %1$s</string>
   <string name="apppopup_more_options">Більше параметрів</string>
-  <string name="apppopup_nothing_to_show">Немає що показати для цього додатка</string>
+  <string name="apppopup_nothing_to_show">Немає чого показати для цього додатка</string>
   <string name="apppopup_heading_silent">Без звуку</string>
   <string name="apppopup_dismiss_notification">Відхилити</string>
   <string name="apppopup_clear_all">Очистити все</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Ярлики</string>
   <string name="apppopup_popup_shortcuts_summary">Ярлики додатка</string>
   <string name="apppopup_popup_content_reset">Скинути до типового</string>
-  <string name="apppopup_pin_failed">Не вдалося закріпити</string>
+  <string name="apppopup_pin_failed">Не вдалося змінити закріплення</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d хв сьогодні</item>
     <item quantity="few">%1$d хв сьогодні</item>
@@ -99,8 +99,8 @@
   </plurals>
   <string name="apppopup_tile_favourite">Обране</string>
   <string name="apppopup_tile_icon">Значок</string>
-  <string name="apppopup_icon_system">Системний типовий</string>
-  <string name="apppopup_icon_system_summary">Дотримуватися пакетів значків і системного значка</string>
+  <string name="apppopup_icon_system">Як у системі</string>
+  <string name="apppopup_icon_system_summary">Використовувати пакети значків і системний значок</string>
   <string name="apppopup_heading_icon_packs">Пакети значків</string>
   <string name="apppopup_icon_themed">Тематичний пакет</string>
   <string name="apppopup_heading_symbols">Символи</string>
@@ -113,9 +113,9 @@
   <string name="apppopup_notification_dismissed">Сповіщення відхилено</string>
   <string name="apppopup_cant_dismiss">Не можна відхилити</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d учасник</item>
-    <item quantity="few">%1$d учасники</item>
-    <item quantity="many">%1$d учасників</item>
-    <item quantity="other">%1$d учасника</item>
+    <item quantity="one">%1$d елемент</item>
+    <item quantity="few">%1$d елементи</item>
+    <item quantity="many">%1$d елементів</item>
+    <item quantity="other">%1$d елемента</item>
   </plurals>
 </resources>

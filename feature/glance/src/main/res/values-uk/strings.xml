@@ -23,7 +23,7 @@
   <string name="glance_clock_style_spaced_thin">Розріджений тонкий</string>
   <string name="glance_clock_style_spelled_out">Словами</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
-  <string name="glance_clock_minutes_zero">рівно</string>
+  <string name="glance_clock_minutes_zero">нуль нуль</string>
   <string name="glance_clock_minutes_single">нуль %1$s</string>
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію в заголовку</string>
@@ -34,7 +34,7 @@
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
   <string name="glance_menu_go_to_favourites">Перейти до обраного</string>
-  <string name="glance_menu_go_to_favourites_summary">Утримуйте обране, щоб змінити порядок</string>
+  <string name="glance_menu_go_to_favourites_summary">Утримайте додаток у обраному, щоб змінити порядок</string>
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>
@@ -66,7 +66,7 @@
   <string name="glance_summary_open_failed">Не вдалося відкрити сповіщення</string>
   <string name="glance_summary_empty_title">Немає сповіщень</string>
   <string name="glance_summary_empty_message">Ви нічого не пропустили.</string>
-  <string name="glance_summary_access_message">Увімкніть доступ до сповіщень, щоб бачити тут їхній підсумок</string>
+  <string name="glance_summary_access_message">Увімкніть доступ до сповіщень, щоб бачити тут підсумок сповіщень</string>
   <string name="glance_summary_access_allow">Дозволити</string>
   <string name="glance_summary_access_not_now">Не зараз</string>
   <string name="glance_summary_open_app">Відкрити додаток</string>
@@ -82,11 +82,11 @@
   <string name="glance_summary_close">Закрити підсумок</string>
   <string name="glance_summary_close_and_schedule">Закрити й запланувати наступний</string>
   <string name="glance_summary_next_at">Наступний підсумок о %1$s</string>
-  <string name="glance_summary_schedule_hint">Одне тихе сповіщення лише з кількістю, у вибрані вами часи.</string>
+  <string name="glance_summary_schedule_hint">Одне тихе сповіщення лише з кількістю, у вибраний вами час.</string>
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
   <string name="glance_summary_channel_description">Тихе повідомлення про те, скільки сповіщень чекає.</string>
   <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">У вказані нижче часи DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про їхній вміст. Натисніть його, щоб відкрити цей підсумок.</string>
+  <string name="glance_schedule_explanation">У вказані нижче часи DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити цей підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
   <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher заблоковані, тому підсумок не надіслати. Дозвольте їх у системних налаштуваннях і спробуйте ще раз.</string>

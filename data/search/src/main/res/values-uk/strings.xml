@@ -18,7 +18,7 @@
   <string name="search_setting_display">Екран</string>
   <string name="search_setting_display_keywords">екран, дисплей, яскравість, темна тема, частота оновлення</string>
   <string name="search_setting_sound">Звук</string>
-  <string name="search_setting_sound_keywords">звук, гучність, рингтон, вібрація, не турбувати</string>
+  <string name="search_setting_sound_keywords">звук, гучність, мелодія дзвінка, вібрація, не турбувати</string>
   <string name="search_setting_battery">Акумулятор</string>
   <string name="search_setting_battery_keywords">акумулятор, батарея, енергозбереження, заряджання</string>
   <string name="search_setting_storage">Пам\'ять</string>
@@ -32,7 +32,7 @@
   <string name="search_setting_location">Місцезнаходження</string>
   <string name="search_setting_location_keywords">місцезнаходження, gps, геолокація</string>
   <string name="search_setting_security">Безпека</string>
-  <string name="search_setting_security_keywords">безпека, блокування екрана, відбиток пальця, пін, шифрування</string>
+  <string name="search_setting_security_keywords">безпека, блокування екрана, відбиток пальця, пін, pin-код, шифрування</string>
   <string name="search_setting_privacy">Конфіденційність</string>
   <string name="search_setting_privacy_keywords">конфіденційність, дозволи, реклама, особисті дані</string>
   <string name="search_setting_accessibility">Спеціальні можливості</string>
@@ -42,7 +42,7 @@
   <string name="search_setting_languages">Мови</string>
   <string name="search_setting_languages_keywords">мови, мова, регіон, українська</string>
   <string name="search_setting_keyboard">Клавіатура</string>
-  <string name="search_setting_keyboard_keywords">клавіатура, gboard, перевірка орфографії</string>
+  <string name="search_setting_keyboard_keywords">клавіатура, спосіб введення, gboard, перевірка орфографії</string>
   <string name="search_setting_developer_options">Параметри розробника</string>
   <string name="search_setting_developer_options_keywords">параметри розробника, налагодження usb, масштаб анімації</string>
   <string name="search_setting_about_phone">Про телефон</string>

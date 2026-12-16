@@ -5,9 +5,9 @@
   <string name="ui_notification_access_not_now">Не зараз</string>
   <string name="ui_notification_access_title">Доступ до сповіщень</string>
   <string name="ui_notification_access_why">DastLauncher читає сповіщення, щоб показати найновіше з них під рядком додатка та порахувати їх на значку.</string>
-  <string name="ui_notification_access_private">Текст сповіщень зберігається в пам\'яті цього телефона, поки працює лаунчер. Він ніколи не зберігається, не залишає пристрій, а DastLauncher не має доступу до інтернету.</string>
+  <string name="ui_notification_access_private">Текст сповіщень зберігається в пам\'яті цього телефона, поки працює DastLauncher. Він ніколи не записується на диск, не покидає пристрій, а DastLauncher не має доступу до інтернету.</string>
   <string name="ui_notification_access_continue">Продовжити</string>
-  <string name="ui_notification_access_restricted_link">Блокує «Обмежені налаштування»?</string>
+  <string name="ui_notification_access_restricted_link">Заблоковано через «Обмежені налаштування»?</string>
   <string name="ui_notification_access_restricted_title">Дозволити обмежені налаштування</string>
   <string name="ui_notification_access_step_open">Відкрийте налаштування</string>
   <string name="ui_notification_access_step_open_body">Android покаже там повідомлення «Обмежені налаштування».</string>

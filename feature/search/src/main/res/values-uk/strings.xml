@@ -8,7 +8,7 @@
   <string name="search_suggestions_heading">Рекомендовані додатки</string>
   <string name="search_loading_apps">Завантаження додатків</string>
   <string name="search_no_results">Немає результатів для «%1$s»</string>
-  <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті. Текст надсилає пошуковій системі ваш браузер, а не DastLauncher.</string>
+  <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті. Ваш браузер надсилає текст пошуковій системі, а не DastLauncher.</string>
   <string name="search_store_row">Шукати «%1$s» у %2$s</string>
   <string name="search_store_generic">магазині додатків</string>
   <string name="search_show_all">Показати все (%1$d)</string>
@@ -65,13 +65,13 @@
   <string name="search_boolean_true">істина</string>
   <string name="search_boolean_false">хибність</string>
 
-  <string name="search_auto_launch">Відкриваю %1$s</string>
+  <string name="search_auto_launch">Відкриття %1$s</string>
 
   <string name="search_message_app_unavailable">%1$s більше недоступний</string>
   <string name="search_message_nothing_can_open">Жоден додаток не може це відкрити</string>
   <string name="search_message_copied">Скопійовано</string>
 
-  <string name="search_banner_shortcuts">Ярлики додатків потребують DastLauncher як головного додатка.</string>
+  <string name="search_banner_shortcuts">Щоб показувати ярлики додатків, зробіть DastLauncher головним додатком.</string>
   <string name="search_banner_contacts">Дозвольте DastLauncher читати контакти, щоб знаходити людей за іменем.</string>
   <string name="search_banner_calendar">Дозвольте DastLauncher читати календар, щоб знаходити події.</string>
   <string name="search_banner_files">Дозвольте DastLauncher читати фото, відео й аудіо, щоб знаходити їх за назвою.</string>
@@ -90,7 +90,7 @@
   <string name="search_engine_none">Немає</string>
   <string name="search_engine_none_summary">В інтернет нічого не надсилається</string>
   <string name="search_engine_system">Системний пошук в інтернеті</string>
-  <string name="search_menu_engine_note">Текст надсилає цій системі ваш браузер, а не DastLauncher.</string>
+  <string name="search_menu_engine_note">Ваш браузер надсилає текст цій системі, а не DastLauncher.</string>
   <string name="search_privacy_title">Пошук в інтернеті</string>
   <string name="search_privacy_message">Введений текст залишає цей пристрій. Ваш браузер надсилає його %1$s, а не DastLauncher.</string>
   <string name="search_privacy_confirm">Шукати</string>
@@ -101,7 +101,7 @@
   <string name="search_command_rail">/rail</string>
   <string name="search_command_rail_desc">Показати або сховати літерну смугу</string>
   <string name="search_command_theme">/theme</string>
-  <string name="search_command_theme_desc">Перемкнути на наступну тему</string>
+  <string name="search_command_theme_desc">Перемкнути на наступний стиль теми</string>
   <string name="search_command_dialog_title">Запустити %1$s?</string>
   <string name="search_command_run">Запустити</string>
   <string name="search_command_cancel">Скасувати</string>

@@ -14,7 +14,7 @@
   <string name="home_action_search">Пошук</string>
   <string name="home_action_notifications">Сповіщення</string>
   <string name="home_action_lock_screen">Заблокувати екран</string>
-  <string name="home_screen_lock_unavailable">Для блокування потрібна служба блокування DastLauncher, а вона вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
+  <string name="home_screen_lock_unavailable">Для блокування потрібна служба блокування екрана DastLauncher, а вона вимкнена. Увімкніть її в налаштуваннях, у розділі «Жести».</string>
   <string name="home_notification_shade_unavailable">Android не дозволяє DastLauncher відкривати панель сповіщень на цьому телефоні. Проведіть пальцем униз від верхнього краю.</string>
   <string name="home_quick_settings_unavailable">Android не дозволяє DastLauncher відкривати швидкі налаштування на цьому телефоні. Проведіть пальцем униз від верхнього краю.</string>
   <string name="home_action_add_widget">Додати віджет</string>
@@ -25,7 +25,7 @@
   <string name="home_menu_title">Меню головного екрана</string>
   <string name="home_menu_widgets">Віджети</string>
   <string name="home_menu_edit_favourites">Редагувати обране</string>
-  <string name="home_menu_edit_favourites_summary">Утримуйте обране, щоб змінити порядок</string>
+  <string name="home_menu_edit_favourites_summary">Утримайте додаток у обраному, щоб змінити порядок</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -44,7 +44,7 @@
     <item quantity="many">%1$d додатків</item>
     <item quantity="other">%1$d додатка</item>
   </plurals>
-  <string name="home_empty_favourites">Поки що немає обраного. Утримуйте додаток у списку, щоб додати його.</string>
+  <string name="home_empty_favourites">Поки що немає обраного. Утримайте додаток у списку, щоб додати його.</string>
   <string name="home_error_title">Зараз не вдалося прочитати ваші додатки</string>
   <string name="home_error_retry">Повторити</string>
   <string name="home_app_unavailable">%1$s більше недоступний</string>
@@ -58,7 +58,7 @@
   <string name="home_tag_new">Нове</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Робочі додатки</string>
-  <string name="home_work_apps_needs_home_app">Призупинення робочих додатків потребує DastLauncher як головного додатка.</string>
+  <string name="home_work_apps_needs_home_app">Щоб призупиняти робочі додатки, зробіть DastLauncher головним додатком.</string>
   <string name="home_private_title">Приватний простір</string>
   <string name="home_private_lock">Заблокувати</string>
   <string name="home_private_unlock">Розблокувати</string>
@@ -70,7 +70,7 @@
   <string name="home_paused_message">Увімкніть робочі додатки, щоб відкрити %1$s.</string>
   <string name="home_paused_turn_on">Увімкнути</string>
   <string name="home_paused_cancel">Скасувати</string>
-  <string name="home_not_home_message">DastLauncher ще не ваш головний екран.</string>
+  <string name="home_not_home_message">DastLauncher ще не є вашим головним екраном.</string>
   <string name="home_not_home_set">Зробити головним</string>
   <string name="home_not_home_not_now">Не зараз</string>
   <string name="home_action_camera">Камера</string>

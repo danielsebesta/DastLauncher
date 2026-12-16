@@ -51,7 +51,8 @@
   <string name="apppopup_reorder">Reorder</string>
   <string name="apppopup_remove">Remove</string>
   <string name="apppopup_add_apps">Add apps</string>
-  <string name="apppopup_open_app_sheet">Open %1$s sheet</string>
+  <!-- In this launcher, the app menu is the panel with actions for one app row. -->
+  <string name="apppopup_open_app_sheet">Open the menu for %1$s</string>
   <string name="apppopup_app_options">App options</string>
   <string name="apppopup_shortcut_options">Shortcut options</string>
   <string name="apppopup_undo">Undo</string>
@@ -82,7 +83,8 @@
   <string name="apppopup_pause_before_opening">Pause before opening</string>
   <string name="apppopup_pause_before_opening_summary">Adds a short wait</string>
   <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
-  <string name="apppopup_popup_content">Popup content</string>
+  <!-- These are the items shown in the app menu: widgets, notifications and shortcuts. -->
+  <string name="apppopup_popup_content">App menu contents</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">The widget added for this app</string>
   <string name="apppopup_popup_notifications">Notifications</string>
@@ -90,7 +92,8 @@
   <string name="apppopup_popup_shortcuts">Shortcuts</string>
   <string name="apppopup_popup_shortcuts_summary">The app\'s shortcuts</string>
   <string name="apppopup_popup_content_reset">Reset to default</string>
-  <string name="apppopup_pin_failed">Couldn\'t change the pin</string>
+  <!-- Pinning here means pinning or unpinning an app shortcut. -->
+  <string name="apppopup_pin_failed">Couldn\'t pin or unpin the shortcut</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min today</item>
     <item quantity="other">%1$d min today</item>

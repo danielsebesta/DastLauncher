@@ -113,12 +113,13 @@
   <string name="settings_favourite_labels_summary">Off leaves only the icon on each favourite</string>
   <string name="settings_rail_title">Show the rail</string>
   <string name="settings_rail_summary">The alphabet strip on the edge. Off, scroll the list or use the Open app list action</string>
-  <string name="settings_tick_title">Tick on every letter</string>
-  <string name="settings_tick_summary">A small vibration while you slide along the rail, if the system allows touch feedback</string>
+  <!-- Tick means haptic vibration as the alphabet rail moves between letters. -->
+  <string name="settings_tick_title">Vibrate on each letter</string>
+  <string name="settings_tick_summary">Vibrate as you move between letters, if the system allows touch feedback.</string>
   <string name="settings_suggestions_title">Suggested apps</string>
-  <string name="settings_suggestions_summary">Your most-used apps fill the end of your favourites. A dismissed suggestion stays hidden</string>
+  <string name="settings_suggestions_summary">Your most-used apps fill the end of your favourites. A dismissed suggestion stays hidden.</string>
   <string name="settings_sort_by_usage_title">Sort each letter by usage</string>
-  <string name="settings_sort_by_usage_summary">Inside every letter, the most-used apps first. Off keeps alphabetical order</string>
+  <string name="settings_sort_by_usage_summary">Within each letter, the most-used apps appear first. Turn this off to keep alphabetical order.</string>
   <string name="settings_web_engine_title">Web search engine</string>
   <string name="settings_web_engine_none">None</string>
   <string name="settings_web_engine_none_summary">Turn off web search</string>
@@ -167,7 +168,7 @@
   <string name="onboarding_ready_pick_favourites">Pick favourites</string>
   <string name="onboarding_ready_start_empty">Start empty</string>
   <string name="onboarding_picker_title">Pick favourites</string>
-  <string name="onboarding_picker_message">The usual essentials are ticked already under Suggested. Tick or untick any app — you can change this later in Settings.</string>
+  <string name="onboarding_picker_message">The usual essentials are already selected under Suggested. Select or clear any app — you can change this later in Settings.</string>
   <string name="onboarding_picker_suggestions">Suggested</string>
   <string name="onboarding_picker_search">Search apps</string>
   <string name="onboarding_picker_back">Back</string>
@@ -273,7 +274,7 @@
   <string name="backup_password_import_body">This file is encrypted. Enter the password it was exported with.</string>
   <string name="backup_password_wrong">Wrong password. Try again.</string>
   <string name="backup_password_import_confirm">Continue</string>
-  <string name="backup_confirm_title">Replace what this file carries?</string>
+  <string name="backup_confirm_title">Replace the selected sections?</string>
   <string name="backup_confirm_written">Written %1$s by DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Theme: %1$s</string>
   <string name="backup_confirm_dim">Wallpaper dim: %1$d%%</string>
@@ -319,7 +320,8 @@
   <string name="backup_section_favourites">Favourites and folders</string>
   <string name="backup_section_renames">Renames</string>
   <string name="backup_section_hidden">Hidden apps</string>
-  <string name="backup_section_popup_content">Popup content</string>
+  <!-- These are the items shown in the app menu: widgets, notifications and shortcuts. -->
+  <string name="backup_section_popup_content">App menu contents</string>
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Usage history</string>
@@ -332,12 +334,12 @@
   <string name="settings_icon_packs_title">Icon pack</string>
   <string name="settings_icon_pack_system">System</string>
   <string name="settings_icon_pack_themed">Themed icon pack</string>
-  <string name="settings_icon_pack_system_summary">Use each app’s own icon</string>
+  <string name="settings_icon_pack_system_summary">Use each app\'s own icon</string>
   <string name="settings_icon_pack_preset_material_you_summary">Platform monochrome icons when the app offers them</string>
   <string name="settings_icon_pack_preset_material_symbols_summary">Bundled Material Symbols glyphs where a default exists</string>
   <string name="settings_icon_pack_picker_heading">Choose one global icon pack</string>
   <string name="settings_unknown_app_icons_heading">Unknown apps</string>
-  <string name="settings_unknown_app_icon_own">App’s own icon</string>
+  <string name="settings_unknown_app_icon_own">App\'s own icon</string>
   <string name="settings_unknown_app_icon_own_summary">The icon the app ships with</string>
   <string name="settings_unknown_app_icon_monogram">Monogram</string>
   <string name="settings_unknown_app_icon_monogram_summary">Letters from the app name</string>

@@ -13,11 +13,12 @@ object NotificationAccessPages {
      * The page where the user allows DastLauncher to read notifications.
      *
      * Android 11 and newer open DastLauncher's own row in that list, so the user does not have to find it; Android 10
-     * opens the list itself.
+     * opens the list itself. The row page reads the component as a flattened string; handed a [ComponentName] it
+     * finds no row and closes at once, so the user only sees Settings flash.
      */
     fun access(context: Context): Intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
-            .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, component(context))
+            .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, component(context).flattenToString())
     } else {
         Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
     }

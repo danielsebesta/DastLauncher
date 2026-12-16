@@ -152,7 +152,7 @@ private fun AppPickerRow(option: GestureAppOption, onSelect: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.MinTouchTarget)
-            .selectable(selected = false, role = Role.RadioButton) { onSelect() }
+            .selectable(selected = false, role = Role.Button) { onSelect() }
             .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {

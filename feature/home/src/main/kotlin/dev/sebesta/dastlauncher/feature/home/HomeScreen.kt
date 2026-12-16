@@ -25,6 +25,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
@@ -90,7 +92,15 @@ fun HomeScreen(
                     // Capture locale/screenshot direction before HomeContent forces LTR for the thumb edge, then
                     // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
                     val overlayDirection = LocalLayoutDirection.current
-                    HomeContent(readyState, onEvent, header = header, widget = widget, setupCards = setupCards)
+                    val popupOpen = readyState.rowPopup != null
+                    HomeContent(
+                        readyState,
+                        onEvent,
+                        modifier = if (popupOpen) Modifier.clearAndSetSemantics {} else Modifier,
+                        header = header,
+                        widget = widget,
+                        setupCards = setupCards,
+                    )
                     PopupFallbackTick(readyState.popupFallbacks)
                     HomeReadyOverlays(
                         readyState = readyState,

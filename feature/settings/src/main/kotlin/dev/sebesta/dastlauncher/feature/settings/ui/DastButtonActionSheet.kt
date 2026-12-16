@@ -22,6 +22,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -84,7 +86,7 @@ internal fun DastButtonActionContent(
                 },
             ),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = Spacing.Large),
+            modifier = Modifier.padding(horizontal = Spacing.Large).semantics { heading() },
         )
         val fixed = DastButtonAction.Fixed.map { DastButtonChoice.Fixed(it) }
         val choices = fixed + DastButtonChoice.App +

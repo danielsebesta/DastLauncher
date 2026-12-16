@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -68,7 +70,14 @@ fun HomeScreen(
                     is HomeUiState.Ready -> HomePhase.Ready
                 }
             },
-            transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+            transitionSpec = {
+                // Cold start shows the apps the moment they exist; a fade here would only delay them.
+                if (initialState == HomePhase.Loading && targetState == HomePhase.Ready) {
+                    EnterTransition.None togetherWith ExitTransition.None
+                } else {
+                    fadeIn(effects) togetherWith fadeOut(effects)
+                }
+            },
             label = "home screen phase",
         ) { phase, currentState ->
             when (phase) {

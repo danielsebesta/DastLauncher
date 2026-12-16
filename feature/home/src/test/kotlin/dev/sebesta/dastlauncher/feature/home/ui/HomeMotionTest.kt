@@ -48,7 +48,7 @@ class HomeMotionTest {
     )
 
     @Test
-    fun homeLoadingToReadyCrossfadesAndKeepsLoadingDuringTransition() {
+    fun homeLoadingToReadyShowsTheAppsWithoutAFade() {
         var state by mutableStateOf<HomeUiState>(HomeUiState.Loading)
         compose.setContent {
             DastLauncherTheme(reducedMotion = false) {
@@ -61,11 +61,6 @@ class HomeMotionTest {
         Snapshot.withMutableSnapshot { state = ready() }
         compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeByFrame()
-        compose.onNodeWithText(context.getString(R.string.home_loading)).assertExists()
-        compose.onNodeWithText("Phone").assertExists()
-
-        compose.mainClock.autoAdvance = true
-        compose.waitForIdle()
         compose.onNodeWithText(context.getString(R.string.home_loading)).assertDoesNotExist()
         compose.onNodeWithText("Phone").assertIsDisplayed()
     }

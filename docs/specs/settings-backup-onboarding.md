@@ -214,7 +214,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 - **TalkBack:** each row is one focus stop reading title, value and state; switches, sliders (value and unit), connected button groups (as a radio group) and list pickers use their standard roles. Colour swatches have names. Reordering has "Move up" and "Move down" actions. The search result count, refusals (rules 36–37) and import completion are announced politely. The import summary uses headings per section.
 - **Switch Access:** every action is reachable without dragging; reordering uses the move actions; the colour picker's hex field replaces the sliders.
-- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; the welcome screen scrolls and keeps its primary button visible.
+- **Large text:** at 200 % rows wrap instead of truncating; a connected button group whose labels do not fit becomes a list picker; the sample pane collapses into a "Show sample" button that opens it full screen; the welcome screen scrolls as one column when its actions fill more than half of the window, with the actions at the end, so the primary button is reachable by scrolling but not always on screen.
 - **Reduced motion:** the search-result highlight is a static tint; onboarding has no animation; sample panes update without transitions.
 - **RTL:** settings and onboarding follow the layout direction; thumb side stays physical (rule 39).
 - **Keyboard:** focus order is search bar, "Needs attention", sections; Enter activates; Escape clears search, then goes back. In list-detail, arrow keys move between panes.

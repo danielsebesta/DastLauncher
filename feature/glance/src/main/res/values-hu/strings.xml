@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Nyissa ki az órát</string>
+  <string name="glance_action_open_calendar">Nyissa meg a naptárt</string>
+  <string name="glance_action_open_alarm">Nyissa ki az ébresztőt</string>
+  <string name="glance_action_open_battery">Nyissa meg az akkumulátor beállításait</string>
+  <string name="glance_action_open_event">Nyissa meg az eseményt</string>
+  <string name="glance_action_allow_calendar">A naptárhoz való hozzáférés engedélyezése</string>
+  <string name="glance_action_hide_media">Médiavezérlők elrejtése</string>
+  <string name="glance_action_show_media">Médiavezérlők megjelenítése</string>
+  <string name="glance_action_open_menu">Nyissa meg a főmenüt</string>
+  <string name="glance_action_open_search">Nyissa meg a keresést</string>
+  <string name="glance_action_lock_screen">Zárja le a képernyőt</string>
+  <string name="glance_action_open_app">Nyissa meg az alkalmazást</string>
+  <string name="glance_menu_title">Főmenü</string>
+  <string name="glance_menu_clock_style">Óra stílus</string>
+  <string name="glance_menu_clock_style_default">Alapértelmezett</string>
+  <string name="glance_menu_clock_style_bold">Félkövér kétsoros</string>
+  <string name="glance_clock_style_compact">Kompakt</string>
+  <string name="glance_clock_style_tonal_two_line">Tonális kétsoros</string>
+  <string name="glance_clock_style_weight_contrast">Merész és könnyű</string>
+  <string name="glance_clock_style_spaced_thin">Vékonyan elhelyezett</string>
+  <string name="glance_clock_style_spelled_out">Kiírva</string>
+  <string name="glance_clock_style_divider">Osztva</string>
+  <string name="glance_clock_minutes_zero">óra</string>
+  <string name="glance_clock_minutes_single">oh %1$s</string>
+  <string name="glance_menu_calendar">Naptár</string>
+  <string name="glance_menu_calendar_summary">A következő esemény megjelenítése a fejlécben</string>
+  <string name="glance_menu_add_widget">Egyéni widget hozzáadása</string>
+  <string name="glance_menu_move_resize_widget">Widget áthelyezése / átméretezése</string>
+  <string name="glance_menu_show_media">Médialejátszó megjelenítése</string>
+  <string name="glance_menu_battery_percentage">Az akkumulátor százalékos megjelenítése</string>
+  <string name="glance_menu_battery_percentage_summary">Mindig mutasd meg az akkumulátort a fejlécben</string>
+  <string name="glance_menu_move_block">Óra és kedvencek mozgatása</string>
+  <string name="glance_menu_go_to_favourites">Ugrás a kedvencekhez</string>
+  <string name="glance_menu_go_to_favourites_summary">Nyomja meg hosszan a kedvencet az átrendezéshez</string>
+  <string name="glance_menu_settings">DastLauncher beállítások</string>
+  <string name="glance_slot_alarm">Riasztás %1$s</string>
+  <string name="glance_slot_charging">Töltés · %1$d %%</string>
+  <string name="glance_slot_low_battery">Lemerült akkumulátor · %1$d %%</string>
+  <string name="glance_slot_battery_saver">Akkumulátorkímélő · %1$d %%</string>
+  <string name="glance_slot_battery_percent">Akkumulátor · %1$d %%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Következő esemény megjelenítése</string>
+  <string name="glance_do_not_disturb_on">A Ne zavarjanak funkció bekapcsolva</string>
+  <string name="glance_slot_event_range">%1$s – %2$s</string>
+  <string name="glance_slot_event_starting_now">most kezdődik</string>
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">%1$d percben</item>
+    <item quantity="other">%1$d percben</item>
+  </plurals>
+  <string name="glance_menu_notification_summary">Értesítés összefoglalója</string>
+  <string name="glance_menu_notification_summary_summary">Ami vár, alkalmazásról alkalmazásra</string>
+  <string name="glance_summary_title">Értesítés összefoglalója</string>
+  <string name="glance_summary_open">Nyissa meg</string>
+  <string name="glance_summary_work">Munka</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">A tartalom elrejtve</string>
+  <string name="glance_summary_open_failed">Az értesítés nem nyitható meg</string>
+  <string name="glance_summary_empty_title">Nincsenek értesítések</string>
+  <string name="glance_summary_empty_message">Mindannyian elkaptak.</string>
+  <string name="glance_summary_access_message">Kapcsolja be az értesítésekhez való hozzáférést, hogy itt megtekinthesse az értesítések összefoglalóját</string>
+  <string name="glance_summary_access_allow">Engedélyezze</string>
+  <string name="glance_summary_access_not_now">Most nem</string>
+  <string name="glance_summary_open_app">Nyissa meg az alkalmazást</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">A %1$s értesítésének elvetése</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Mutasd a %1$d többet</item>
+    <item quantity="other">Mutasd a %1$d többet</item>
+  </plurals>
+  <string name="glance_summary_show_less">Mutass kevesebbet</string>
+  <string name="glance_summary_close">Összefoglaló bezárása</string>
+  <string name="glance_summary_close_and_schedule">Bezárás és ütemezés a következőhöz</string>
+  <string name="glance_summary_next_at">Következő összefoglaló itt: %1$s</string>
+  <string name="glance_summary_schedule_hint">Egyetlen csendes értesítést kaphat, csak a számlálással, tetszés szerint.</string>
+  <string name="glance_summary_channel_name">Értesítés összefoglalója</string>
+  <string name="glance_summary_channel_description">Csendes jegyzet arról, hogy hány értesítés vár.</string>
+  <string name="glance_schedule_title">Napi összefoglaló</string>
+  <string name="glance_schedule_explanation">Az alábbi időpontokban a DastLauncher egy csendes értesítést tesz közzé, amely jelzi, hogy hány értesítés vár, és semmit sem mond arról, hogy mit mondanak. Ha megérinti, megnyílik ez az összefoglaló.</string>
+  <string name="glance_schedule_turn_on">Kapcsolja be</string>
+  <string name="glance_schedule_cancel">Mégse</string>
+  <string name="glance_schedule_permission_denied">A DastLauncher értesítései le vannak tiltva, így az összefoglalót nem lehet közzétenni. Engedélyezze őket a rendszerbeállításokban, majd próbálja újra.</string>
+  <string name="glance_schedule_add_time">Adjon hozzá egy időpontot</string>
+  <string name="glance_schedule_remove_time">Távolítsa el a %1$s elemet</string>
+  <string name="glance_schedule_time_title">Összegzés ideje</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d értesítés</item>
+    <item quantity="other">%1$d értesítés</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s a %2$d alkalmazásból</item>
+    <item quantity="other">%1$s a %2$d alkalmazásból</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>nulla</item>
+    <item>egyet</item>
+    <item>kettőt</item>
+    <item>három</item>
+    <item>négy</item>
+    <item>öt</item>
+    <item>hat</item>
+    <item>hét</item>
+    <item>nyolc</item>
+    <item>kilenc</item>
+    <item>tíz</item>
+    <item>tizenegy</item>
+    <item>tizenkettő</item>
+    <item>tizenhárom</item>
+    <item>tizennégy</item>
+    <item>tizenöt</item>
+    <item>tizenhat</item>
+    <item>tizenhét</item>
+    <item>tizennyolc</item>
+    <item>tizenkilenc</item>
+    <item>húsz</item>
+    <item>huszonegy</item>
+    <item>huszonkettő</item>
+    <item>huszonhárom</item>
+    <item>huszonnégy</item>
+    <item>huszonöt</item>
+    <item>huszonhat</item>
+    <item>huszonhét</item>
+    <item>huszonnyolc</item>
+    <item>huszonkilenc</item>
+    <item>harminc</item>
+    <item>harmincegy</item>
+    <item>harminckettő</item>
+    <item>harminchárom</item>
+    <item>harmincnégy</item>
+    <item>harmincöt</item>
+    <item>harminchat</item>
+    <item>harminchét</item>
+    <item>harmincnyolc</item>
+    <item>harminckilenc</item>
+    <item>negyven</item>
+    <item>negyvenegy</item>
+    <item>negyvenkettő</item>
+    <item>negyvenhárom</item>
+    <item>negyvennégy</item>
+    <item>negyvenöt</item>
+    <item>negyvenhat</item>
+    <item>negyvenhét</item>
+    <item>negyvennyolc</item>
+    <item>negyvenkilenc</item>
+    <item>ötven</item>
+    <item>ötvenegy</item>
+    <item>ötvenkettő</item>
+    <item>ötvenhárom</item>
+    <item>ötvennégy</item>
+    <item>ötvenöt</item>
+    <item>ötvenhat</item>
+    <item>ötvenhét</item>
+    <item>ötvennyolc</item>
+    <item>ötvenkilenc</item>
+  </string-array>
+</resources>

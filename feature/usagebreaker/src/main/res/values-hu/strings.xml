@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">Egy pillanattal %1$s előtt</string>
+  <string name="usagebreaker_message">Szünetet kért az alkalmazás megnyitása előtt. Vegyél levegőt.</string>
+  <string name="usagebreaker_breathe_in">Lélegezz be</string>
+  <string name="usagebreaker_breathe_out">Lélegezz ki</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">Szünet a %1$s előtt</string>
+  <string name="usagebreaker_open_anyway">Amúgy nyitva</string>
+  <string name="usagebreaker_open_anyway_waiting">Kapható %1$d s</string>
+  <string name="usagebreaker_skip_pause">Hagyja ki a szünetet</string>
+  <string name="usagebreaker_not_now">Most nem</string>
+</resources>

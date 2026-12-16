@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">Nyissa meg a %1$s elemet</string>
+  <string name="media_card_hide">Elrejtés</string>
+  <string name="media_card_show">Megjelenítés</string>
+  <string name="media_card_more_actions">További műveletek</string>
+  <string name="media_card_switch_session">Kapcsoló lejátszó, %1$s</string>
+  <string name="media_card_previous">Előző szám</string>
+  <string name="media_card_next">Következő szám</string>
+  <string name="media_card_play">Játssz</string>
+  <string name="media_card_pause">Szünet</string>
+  <string name="media_card_stop">Állj</string>
+  <string name="media_card_progress">Lejátszás folyamata</string>
+  <string name="media_card_progress_position">%1$s/%2$s</string>
+  <string name="music_suggestion_title_wired">Fejhallgató csatlakoztatva</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth fejhallgató csatlakoztatva</string>
+  <string name="music_suggestion_message">Kezdje el hallgatni a %1$s formátumban?</string>
+  <string name="music_suggestion_open">Nyissa meg a %1$s elemet</string>
+  <string name="music_suggestion_not_now">Most nem</string>
+  <string name="music_suggestion_dismiss_icon">Javaslat elvetése</string>
+  <string name="music_suggestion_headphones_icon">Fejhallgató</string>
+</resources>

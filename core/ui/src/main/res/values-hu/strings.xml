@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Kapcsolja be az értesítésekhez való hozzáférést, ha itt szeretné látni az értesítéseket</string>
+  <string name="ui_notification_access_allow">Engedélyezze</string>
+  <string name="ui_notification_access_not_now">Most nem</string>
+  <string name="ui_notification_access_title">Értesítési hozzáférés</string>
+  <string name="ui_notification_access_why">A DastLauncher beolvassa az értesítéseket, hogy megjelenítse az alkalmazás legújabb verzióját a sora alatt, és megszámolja őket az ikonján.</string>
+  <string name="ui_notification_access_private">Az értesítési szöveg a telefon memóriájában marad, amíg az indító fut. Soha nem menti el, soha nem hagyja el az eszközt, és a DastLauncher nem rendelkezik internet-hozzáféréssel.</string>
+  <string name="ui_notification_access_continue">Folytatás</string>
+  <string name="ui_notification_access_restricted_link">Letiltotta a \"Korlátozott beállítás\"?</string>
+  <string name="ui_notification_access_restricted_title">Korlátozott beállítások engedélyezése</string>
+  <string name="ui_notification_access_step_open">Nyissa meg a beállítást</string>
+  <string name="ui_notification_access_step_open_body">Az Android a \"Korlátozott beállítás\" üzenetet jeleníti meg ott.</string>
+  <string name="ui_notification_access_step_info">Nyissa meg az Alkalmazásinformációkat</string>
+  <string name="ui_notification_access_step_info_body">Nyissa meg az Alkalmazásinformációk menüt, válassza a \"Korlátozott beállítások engedélyezése\" lehetőséget, és erősítse meg a képernyőzárral.</string>
+  <string name="ui_notification_access_step_try">Próbáld újra</string>
+  <string name="ui_notification_access_step_try_body">Nyissa meg újra a beállítást, és engedélyezze az értesítéseket.</string>
+  <string name="ui_notification_access_restricted_note">Az Android ezt az alkalmazásbolton kívül telepített alkalmazásoknál teszi. A DastLauncher nem hagyhatja ki.</string>
+  <string name="ui_notification_access_step_done">Kész</string>
+</resources>

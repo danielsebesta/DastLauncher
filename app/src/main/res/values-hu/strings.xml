@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncher zár képernyőn</string>
+  <string name="lock_service_description">Zárolja a képernyőt, amikor egy beállított kézmozdulat erre kéri. Soha nem olvassa be a képernyőt, a gépelést vagy az alkalmazásokat.</string>
+  <string name="pin_request_title">Hozzáadás a kedvencekhez?</string>
+  <string name="pin_request_from_app">A %1$s-től</string>
+  <string name="pin_request_add">Hozzáadás</string>
+  <string name="pin_request_cancel">Mégse</string>
+  <string name="pin_request_close">Bezárás</string>
+  <string name="pin_request_already_pinned">Már a kedvencei között</string>
+  <string name="pin_request_cannot_add">Ez a parancsikon többé nem adható hozzá</string>
+  <string name="pin_request_private_space">A Privát tér parancsikonjai nem adhatók hozzá</string>
+  <string name="pin_request_work_profile">Munka</string>
+  <string name="pin_request_widget_title">Hozzáadja ezt a modult a kezdőképernyőhöz?</string>
+  <string name="pin_request_add_widget">Widget hozzáadása</string>
+  <string name="pin_request_widget_cannot_add">Ez a modul már nem adható hozzá</string>
+</resources>

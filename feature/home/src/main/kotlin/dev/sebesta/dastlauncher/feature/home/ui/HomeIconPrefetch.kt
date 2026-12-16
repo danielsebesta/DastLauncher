@@ -1,0 +1,93 @@
+package dev.sebesta.dastlauncher.feature.home.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.platform.LocalDensity
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.rememberAppIconPreloader
+import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import kotlinx.coroutines.flow.distinctUntilChanged
+
+private const val PREFETCH_PER_LETTER = 4
+private const val SCROLL_PREFETCH_LOOKAHEAD = 6
+
+@Composable
+internal fun HomeIconPrefetchEffect(
+    state: HomeUiState.Ready,
+    column: HomeColumnState,
+) {
+    val preloader = rememberAppIconPreloader()
+    val rowIconSizePx = with(LocalDensity.current) { Sizes.HomeRowIcon.roundToPx() }
+    LaunchedEffect(
+        preloader,
+        state.favouriteItems,
+        state.suggestedApps,
+        state.recentlyInstalled,
+        state.sections,
+        rowIconSizePx,
+    ) {
+        preloader.requestPrefetch(collectInitialPrefetchIds(state), rowIconSizePx)
+    }
+    val keyToIds = remember(state.favouriteItems, state.suggestedApps, state.sections, column.listOpen) {
+        buildPrefetchKeyMap(state, includeSections = column.listOpen)
+    }
+    LaunchedEffect(preloader, column.listState, keyToIds, rowIconSizePx) {
+        val orderedKeys = keyToIds.keys.toList()
+        val indexByKey = orderedKeys.withIndex().associate { (index, key) -> key to index }
+        snapshotFlow { visiblePrefetchKeys(column, orderedKeys, indexByKey) }
+            .distinctUntilChanged()
+            .collect { keys ->
+                val ids = keys.flatMap { keyToIds[it].orEmpty() }
+                preloader.requestPrefetch(ids, rowIconSizePx)
+            }
+    }
+}
+
+private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId> = buildList {
+    state.favouriteItems.forEach { fav -> addFavouritePrefetchIds(fav) }
+    state.suggestedApps.forEach { add(it.id) }
+    state.recentlyInstalled.forEach { add(it.id) }
+    state.sections.forEach { section ->
+        section.entries.take(PREFETCH_PER_LETTER).forEach { add(it.id) }
+    }
+}
+
+private fun MutableList<AppEntryId>.addFavouritePrefetchIds(favourite: HomeFavourite) {
+    when (favourite) {
+        is HomeFavourite.App -> add(favourite.entry.id)
+        is HomeFavourite.Folder -> favourite.members.take(PREFETCH_PER_LETTER).forEach { add(it.id) }
+    }
+}
+
+private fun buildPrefetchKeyMap(
+    state: HomeUiState.Ready,
+    includeSections: Boolean,
+): Map<String, List<AppEntryId>> = buildMap {
+    state.favouriteItems.forEach { fav ->
+        val ids = buildList { addFavouritePrefetchIds(fav) }
+        put(favouriteKey(fav), ids)
+    }
+    state.suggestedApps.forEach { put("suggestion:${rowId(it.id)}", listOf(it.id)) }
+    if (includeSections) {
+        state.sections.forEach { section ->
+            section.entries.forEach { put("row:${rowId(it.id)}", listOf(it.id)) }
+        }
+    }
+}
+
+private fun visiblePrefetchKeys(
+    column: HomeColumnState,
+    orderedKeys: List<String>,
+    indexByKey: Map<String, Int>,
+): List<String> {
+    val visible = column.listState.layoutInfo.visibleItemsInfo
+    if (visible.isEmpty()) return emptyList()
+    val keys = visible.mapNotNull { it.key as? String }
+    val lastVisibleOrder = keys.mapNotNull { indexByKey[it] }.maxOrNull() ?: return keys
+    val end = (lastVisibleOrder + SCROLL_PREFETCH_LOOKAHEAD).coerceAtMost(orderedKeys.lastIndex)
+    return keys + orderedKeys.subList(lastVisibleOrder + 1, end + 1)
+}

@@ -1,9 +1,11 @@
 package dev.sebesta.dastlauncher.data.apps
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.data.library.LibraryStore
@@ -12,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.io.File
 import javax.inject.Singleton
 
 @Module
@@ -53,6 +56,11 @@ internal interface AppsModule {
         @Singleton
         fun appCustomisation(library: LibraryStore): Flow<AppCustomisation> =
             combine(library.customLabels, library.hiddenApps, ::customisationOf)
+
+        @Provides
+        @Singleton
+        fun appCatalogSnapshotStore(@ApplicationContext context: Context): AppCatalogSnapshotStore =
+            FileAppCatalogSnapshotStore(File(context.cacheDir, FileAppCatalogSnapshotStore.FILE_NAME))
 
         @Provides
         @Singleton

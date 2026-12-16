@@ -50,6 +50,16 @@ interface AppIconLoader {
     suspend fun kindOf(id: AppEntryId, style: IconStyle = IconStyle.Colour): AppIconKind?
 
     /**
+     * Synchronous in-memory lookup of an already-resolved kind for [id] and [style], or null when not yet cached.
+     * Safe to call on the main thread during composition so warm icons avoid a frame of loading state.
+     */
+    fun cachedKindOf(id: AppEntryId, style: IconStyle = IconStyle.Colour): AppIconKind? = null
+
+    /** Preloads app icons into the memory and disk caches ahead of scroll and rail jumps. */
+    val preloader: AppIconPreloader
+        get() = AppIconPreloader.NoOp
+
+    /**
      * The system's badge for a work, clone or private profile, ready for the design system's profile badge. Null for
      * the personal profile and wherever the system gives no badge, in which case the design system's own work glyph
      * stands in.

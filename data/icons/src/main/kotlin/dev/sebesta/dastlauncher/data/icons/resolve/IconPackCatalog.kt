@@ -19,6 +19,7 @@ internal data class IconPackCatalog(
     val installed: Boolean = true,
     val readable: Boolean = true,
     val themed: Boolean = false,
+    val stamp: String = "",
 ) {
     /** An item from the pack file: a component string and a drawable resource name. */
     data class Item(

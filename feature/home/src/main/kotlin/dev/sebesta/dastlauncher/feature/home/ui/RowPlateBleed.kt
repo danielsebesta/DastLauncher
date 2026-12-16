@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
@@ -18,21 +19,35 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  * The plate never reaches into the rail strip: toward the strip it stops at the gap the column already keeps. Both
  * are physical edges, so a right-to-left row's plate mirrors with its content while the strip stays put.
  */
-internal class RowPlateBleed(val left: Dp, val right: Dp) {
+@Immutable
+internal data class RowPlateBleed(val left: Dp, val right: Dp) {
+    private val defaultRowPadding = PaddingValues.Absolute(
+        left = left,
+        top = HomeTokens.RowVerticalPadding,
+        right = right,
+        bottom = HomeTokens.RowVerticalPadding,
+    )
+
     /** The row's content padding: the bleed on each side, so the content does not move. */
     fun contentPadding(vertical: Dp): PaddingValues =
-        PaddingValues.Absolute(left = left, top = vertical, right = right, bottom = vertical)
+        if (vertical == HomeTokens.RowVerticalPadding) {
+            defaultRowPadding
+        } else {
+            PaddingValues.Absolute(left = left, top = vertical, right = right, bottom = vertical)
+        }
 
     companion object {
-        fun of(thumbSide: ThumbSide, direction: LayoutDirection = LayoutDirection.Ltr): RowPlateBleed {
-            // Toward a strip on the start edge the column keeps a gap past it; on the end edge it keeps none.
-            val (start, end) = if (railOnStart(thumbSide, direction)) {
-                HomeTokens.StripGap to Sizes.RowPlateInset
+        private val railOnStartLtr = RowPlateBleed(HomeTokens.StripGap, Sizes.RowPlateInset)
+        private val railOnStartRtl = RowPlateBleed(Sizes.RowPlateInset, HomeTokens.StripGap)
+        private val railOnEndLtr = RowPlateBleed(Sizes.RowPlateInset, 0.dp)
+        private val railOnEndRtl = RowPlateBleed(0.dp, Sizes.RowPlateInset)
+
+        fun of(thumbSide: ThumbSide, direction: LayoutDirection = LayoutDirection.Ltr): RowPlateBleed =
+            if (railOnStart(thumbSide, direction)) {
+                if (direction == LayoutDirection.Ltr) railOnStartLtr else railOnStartRtl
             } else {
-                Sizes.RowPlateInset to 0.dp
+                if (direction == LayoutDirection.Ltr) railOnEndLtr else railOnEndRtl
             }
-            return if (direction == LayoutDirection.Ltr) RowPlateBleed(start, end) else RowPlateBleed(end, start)
-        }
     }
 }
 

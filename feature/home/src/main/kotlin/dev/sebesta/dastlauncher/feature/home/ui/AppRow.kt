@@ -9,11 +9,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
@@ -70,13 +71,19 @@ internal fun AppRow(
     val id = idPrefix + rowId(app.id)
     val bounds = environment.bounds
     val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
-    val dismissPreviewLabel = stringResource(R.string.home_app_action_dismiss_preview)
-    val dismissSuggestionLabel = stringResource(R.string.home_suggestion_dismiss)
-    val openRowPopup: () -> Unit = {
-        bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
+    val openRowPopup = remember(bounds, layer, id, app, environment) {
+        {
+            bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
+            Unit
+        }
     }
-    val openPreview: (String) -> Unit = { key ->
-        environment.onPreviewOpen(app, key, bounds.boundsOf(layer, id)?.toSourceBounds())
+    val openPreview = remember(bounds, layer, id, app, environment) {
+        { key: String ->
+            environment.onPreviewOpen(app, key, bounds.boundsOf(layer, id)?.toSourceBounds())
+        }
+    }
+    val onClick = remember(bounds, layer, id, app, environment) {
+        { environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds()) }
     }
     val states = rememberAppRowStates(app)
     val notifications = environment.notifications.of(app.id)
@@ -84,13 +91,22 @@ internal fun AppRow(
     val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
+    val customActions = rememberAppRowCustomActions(
+        app = app,
+        environment = environment,
+        favouriteIndex = favouriteIndex,
+        favouriteCount = favouriteCount,
+        preview = preview,
+        isSuggestion = isSuggestion,
+        openNotificationLabel = openNotificationLabel,
+        openRowPopup = openRowPopup,
+        openPreview = openPreview,
+    )
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     DesignSystemAppRow(
         label = app.label,
-        onClick = {
-            environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds())
-        },
+        onClick = onClick,
         icon = { RowIcon(app, states) },
         modifier = modifier.rowPlateBleed(bleed).rowChrome(environment, layer, id, alpha, openRowPopup),
         preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
@@ -101,24 +117,7 @@ internal fun AppRow(
         profileLabel = states.profileLabel,
         statusTags = states.tags,
         suspended = states.suspended,
-        customActions = listOfNotNull(
-            CustomAccessibilityAction(stringResource(R.string.home_app_action_options)) {
-                environment.onOptions(app)
-                true
-            },
-            CustomAccessibilityAction(stringResource(R.string.home_app_action_row_popup)) {
-                openRowPopup()
-                true
-            },
-        ) + favouriteMoveActions(environment, favouriteIndex, favouriteCount) + previewActions(
-            preview,
-            openNotificationLabel,
-            dismissPreviewLabel,
-            openPreview,
-            environment.onPreviewDismiss,
-        ) + suggestionActions(isSuggestion, dismissSuggestionLabel) {
-            environment.onDismissSuggestion(app)
-        },
+        customActions = customActions,
         onClickLabel = stringResource(R.string.home_app_action_open),
         showLabel = showsLabel,
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
@@ -126,6 +125,70 @@ internal fun AppRow(
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
         active = environment.rowInUse(layer, id),
     )
+}
+
+@Composable
+@Suppress("LongParameterList")
+private fun rememberAppRowCustomActions(
+    app: AppEntry,
+    environment: RowEnvironment,
+    favouriteIndex: Int,
+    favouriteCount: Int,
+    preview: RowNotificationPreview?,
+    isSuggestion: Boolean,
+    openNotificationLabel: String,
+    openRowPopup: () -> Unit,
+    openPreview: (String) -> Unit,
+): List<CustomAccessibilityAction> {
+    val dismissPreviewLabel = stringResource(R.string.home_app_action_dismiss_preview)
+    val dismissSuggestionLabel = stringResource(R.string.home_suggestion_dismiss)
+    val optionsActionLabel = stringResource(R.string.home_app_action_options)
+    val rowPopupActionLabel = stringResource(R.string.home_app_action_row_popup)
+    val moveActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount)
+    return remember(
+        app,
+        environment,
+        optionsActionLabel,
+        rowPopupActionLabel,
+        openRowPopup,
+        moveActions,
+        preview,
+        openNotificationLabel,
+        dismissPreviewLabel,
+        openPreview,
+        isSuggestion,
+        dismissSuggestionLabel,
+    ) {
+        buildList {
+            add(
+                CustomAccessibilityAction(optionsActionLabel) {
+                    environment.onOptions(app)
+                    true
+                },
+            )
+            add(
+                CustomAccessibilityAction(rowPopupActionLabel) {
+                    openRowPopup()
+                    true
+                },
+            )
+            addAll(moveActions)
+            addAll(
+                previewActions(
+                    preview,
+                    openNotificationLabel,
+                    dismissPreviewLabel,
+                    openPreview,
+                    environment.onPreviewDismiss,
+                ),
+            )
+            addAll(
+                suggestionActions(isSuggestion, dismissSuggestionLabel) {
+                    environment.onDismissSuggestion(app)
+                },
+            )
+        }
+    }
 }
 
 /**
@@ -168,7 +231,7 @@ private fun Modifier.rowChrome(
         translationY = environment.drag.translationOf(id)
     }
         .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
-        .onGloballyPositioned { environment.bounds.update(layer, id, it) }
+        .onPlaced { environment.bounds.update(layer, id, it) }
         .onContextMenuKey(openRowPopup)
         .onSecondaryClick(openRowPopup)
 

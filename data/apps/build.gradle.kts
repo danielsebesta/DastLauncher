@@ -1,6 +1,7 @@
 plugins {
     id("dastlauncher.android.library")
     id("dastlauncher.hilt")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -15,6 +16,7 @@ dependencies {
     implementation(project(":data:homerole"))
     implementation(project(":data:icons"))
     implementation(project(":data:library"))
+    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(project(":core:testing"))
     testImplementation(libs.androidx.test.core)

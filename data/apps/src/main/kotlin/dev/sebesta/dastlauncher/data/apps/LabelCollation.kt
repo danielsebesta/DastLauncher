@@ -47,6 +47,13 @@ internal class LabelCollation(
 
     fun sortKey(label: String): SortKey = keys.getOrPut(label) { computeSortKey(label) }
 
+    /** Normalized sort key persisted in the cold-start catalog snapshot. */
+    fun normalizedKey(label: String): String {
+        if (label.isEmpty()) return ""
+        val text = if (isListedScript(label)) label else toLatin?.transliterate(label) ?: label
+        return text.lowercase(primary)
+    }
+
     private fun computeSortKey(label: String): SortKey {
         if (!UCharacter.isLetter(label.codePointAt(0))) return otherKey(label)
         val text = if (isListedScript(label)) label else toLatin?.transliterate(label) ?: label

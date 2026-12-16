@@ -84,6 +84,7 @@ internal fun HomeContent(
     LaunchedEffect(column) {
         snapshotFlow { column.listOpen }.drop(1).collect { currentOnEvent(HomeEvent.AppListOpenChanged(it)) }
     }
+    HomeIconPrefetchEffect(state = state, column = column)
 
     BoxWithConstraints(
         modifier

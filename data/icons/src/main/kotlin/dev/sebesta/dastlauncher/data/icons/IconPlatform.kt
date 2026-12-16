@@ -34,8 +34,27 @@ internal interface IconPlatform {
     fun monogramForLauncherActivity(id: AppEntryId): String = "?"
 
     /**
+     * Package last-update timestamp in epoch milliseconds for [id], or 0 when unavailable. Used in the disk cache key
+     * so an updated app misses stale cached bitmaps.
+     */
+    fun packageLastUpdateTime(id: AppEntryId): Long = 0L
+
+    /**
+     * Revision stamp of the active icon pack configuration, or `"platform"` when no pack is active. Used in the disk
+     * cache key so pack changes miss stale cached bitmaps.
+     */
+    fun packRevision(): String = PLATFORM_PACK_REVISION
+
+    /** True when [profileSerial] belongs to the Private Space profile, whose icons must never touch disk. */
+    fun isPrivateProfile(profileSerial: Long): Boolean = false
+
+    /**
      * A transparent square of [sizePx] with the system's badge for the profile drawn on it, and the badge's place in
      * [badgeBounds]. Null when the profile has no badge or is not there.
      */
     fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable?
+
+    companion object {
+        const val PLATFORM_PACK_REVISION = "platform"
+    }
 }

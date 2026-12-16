@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.PrivateEntryBadge
@@ -45,18 +46,20 @@ internal fun rememberAppRowStates(app: AppEntry): AppRowStates {
         ProfileKind.Private -> stringResource(R.string.home_profile_private)
         ProfileKind.Personal, ProfileKind.Clone -> null
     }
-    val tags = listOfNotNull(
-        paused.takeIf { app.isProfilePaused || app.isSuspended },
-        archived.takeIf { app.isArchived },
-        new.takeIf { app.isNew },
-        loading,
-    )
-    return AppRowStates(
-        profileLabel = profileLabel,
-        tags = tags,
-        dimmed = app.isProfilePaused || app.isArchived,
-        suspended = app.isSuspended,
-        showsWorkBadge = app.profileKind == ProfileKind.Work || app.profileKind == ProfileKind.Clone,
-        privateBadge = PrivateEntryBadge.takeIf { app.profileKind == ProfileKind.Private },
-    )
+    return remember(app, paused, archived, new, loading, profileLabel) {
+        val tags = listOfNotNull(
+            paused.takeIf { app.isProfilePaused || app.isSuspended },
+            archived.takeIf { app.isArchived },
+            new.takeIf { app.isNew },
+            loading,
+        )
+        AppRowStates(
+            profileLabel = profileLabel,
+            tags = tags,
+            dimmed = app.isProfilePaused || app.isArchived,
+            suspended = app.isSuspended,
+            showsWorkBadge = app.profileKind == ProfileKind.Work || app.profileKind == ProfileKind.Clone,
+            privateBadge = PrivateEntryBadge.takeIf { app.profileKind == ProfileKind.Private },
+        )
+    }
 }

@@ -33,12 +33,13 @@ import javax.inject.Singleton
  *
  * A snapshot reads every profile. It fails when the system cannot be asked or lists nothing for the personal
  * profile; then the previous index stays as it is and the snapshot is retried. Between snapshots, package events read
- * the affected packages again. The index is never written to disk; the only writes are launch history, through
- * [LaunchHistory].
+ * the affected packages again. Shared entries (personal, work, clone) are cached in a cold-start snapshot so the first
+ * frame renders before `PackageManager` finishes; Private Space entries are never written to disk, and the only other
+ * writes are launch history, through [LaunchHistory].
  */
 @Singleton
 // One small function per queue command reads better than fewer large ones.
-@Suppress("TooManyFunctions")
+@Suppress("TooManyFunctions", "LongParameterList")
 internal class PlatformAppIndexRepository(
     private val platform: AppPlatform,
     homeApp: Flow<Boolean>,
@@ -50,6 +51,7 @@ internal class PlatformAppIndexRepository(
     private val io: CoroutineDispatcher,
     private val launchHistory: LaunchHistory,
     private val hideWhenLocked: Flow<Boolean> = flowOf(false),
+    private val snapshotStore: AppCatalogSnapshotStore = AppCatalogSnapshotStore.NoOp,
 ) : AppIndexRepository {
     @Inject
     constructor(
@@ -63,6 +65,7 @@ internal class PlatformAppIndexRepository(
         @IoDispatcher io: CoroutineDispatcher,
         launchHistory: LaunchHistory,
         hidePreference: PrivateSpaceHidePreference,
+        snapshotStore: AppCatalogSnapshotStore,
     ) : this(
         platform,
         homeRole.isHomeApp,
@@ -74,9 +77,12 @@ internal class PlatformAppIndexRepository(
         io,
         launchHistory,
         hidePreference.hideWhenLocked,
+        snapshotStore,
     )
 
     private sealed interface Command {
+        data object LoadCachedSnapshot : Command
+
         data object Snapshot : Command
 
         data class Packages(val profileSerial: Long, val packageNames: List<String>) : Command
@@ -113,6 +119,7 @@ internal class PlatformAppIndexRepository(
     private var hidePrivateWhenLocked: Boolean = false
     private var coldStartTimedOut = false
     private var collation: LabelCollation? = null
+    private var cachedIndex: AppIndex? = null
     private var failedSnapshots = 0
     private var retry: Job? = null
     private var newTagExpiry: Job? = null
@@ -140,6 +147,7 @@ internal class PlatformAppIndexRepository(
             delay(COLD_START_TIMEOUT_MS)
             commands.send(Command.ColdStartTimedOut)
         }
+        commands.trySend(Command.LoadCachedSnapshot)
         requestSnapshot()
     }
 
@@ -190,6 +198,8 @@ internal class PlatformAppIndexRepository(
 
     private suspend fun handle(command: Command) {
         when (command) {
+            Command.LoadCachedSnapshot -> loadCachedSnapshot()
+
             Command.Snapshot -> {
                 snapshotQueued.set(false)
                 snapshot()
@@ -226,41 +236,67 @@ internal class PlatformAppIndexRepository(
         }
     }
 
+    private suspend fun loadCachedSnapshot() {
+        if (isLoaded) return
+        val cached = withContext(io) { snapshotStore.read() } ?: return
+        val locales = attempt { withContext(io) { platform.locales() } }
+        val localeMatches = locales == null || cached.localeTags == locales.map { it.toLanguageTag() }
+        val packageMatches = cached.ownPackageName.isEmpty() || cached.ownPackageName == platform.ownPackageName
+        if (!localeMatches || !packageMatches) {
+            withContext(io) { snapshotStore.invalidate() }
+            return
+        }
+        cachedIndex = cached.toAppIndex(isHomeApp, platform.supportsPrivateSpace)
+        publish()
+    }
+
     private suspend fun snapshot() {
         val read = attempt { withContext(io) { reader.readAll(known, isHomeApp, collation) } }
         if (read == null) {
             scheduleRetry()
+            publish()
         } else {
             retry?.cancel()
             failedSnapshots = 0
             collation = read.collation
             known = read.state
+            cachedIndex = null
             isLoaded = true
             // A successful snapshot is authoritative: history of apps it no longer lists (uninstalled while the
             // process was dead, a removed profile) is forgotten. A failed snapshot never reaches this.
             launchHistory.pruneTo(presentKeys(read.state))
+            val published = publish()
+            persistSnapshot(published, read.collation)
         }
-        publish()
     }
 
     private suspend fun readPackages(profileSerial: Long, packageNames: List<String>) {
         val profile = known.profile(profileSerial)
         if (profile == null) {
             // An event for a profile the last snapshot did not know: the profile list itself has changed.
+            attempt { withContext(io) { snapshotStore.invalidate() } }
             requestSnapshot()
             return
         }
         if (profile.kind == ProfileKind.Private && profile.isQuietModeEnabled) return
+        attempt { withContext(io) { snapshotStore.invalidate() } }
         val current = known.activitiesOf(profileSerial)
         val read = attempt { withContext(io) { reader.readPackages(profile, packageNames, current) } }
         if (read == null) {
             requestSnapshot()
         } else {
             known = known.withActivities(profileSerial, read)
-            publish()
+            val published = publish()
             packageNames.forEach { changes.tryEmit(PackageChange(profileSerial, it)) }
             forgetRemovedPackages(profile, packageNames)
+            collation?.let { activeCollation -> persistSnapshot(published, activeCollation) }
         }
+    }
+
+    private suspend fun persistSnapshot(index: AppIndex, activeCollation: LabelCollation) {
+        if (index.status != AppIndexStatus.Ready) return
+        val snapshot = AppCatalogSnapshot.fromIndex(index, activeCollation, platform.ownPackageName)
+        attempt { withContext(io) { snapshotStore.write(snapshot) } }
     }
 
     // The single launch path: LaunchCoordinator (home) and SearchOpener both call markLaunched after a successful
@@ -306,14 +342,17 @@ internal class PlatformAppIndexRepository(
         requestSnapshot()
     }
 
-    private fun publish() {
+    private fun publish(): AppIndex {
         // Pre-API-35 and a lost home role keep no private activities in memory (rule 48).
         if (!isHomeApp || !platform.supportsPrivateSpace) {
             known = known.withoutPrivateProfile()
         }
         val collation = collation
         val index = if (!isLoaded || collation == null) {
-            AppIndex.Loading.copy(
+            cachedIndex?.copy(
+                canPauseProfiles = isHomeApp,
+                isPrivateSpaceEntryAvailable = platform.supportsPrivateSpace && isHomeApp,
+            ) ?: AppIndex.Loading.copy(
                 status = if (coldStartTimedOut) AppIndexStatus.Unavailable else AppIndexStatus.Loading,
             )
         } else {
@@ -325,7 +364,6 @@ internal class PlatformAppIndexRepository(
                 platform.supportsPrivateSpace,
             ).build(known.profiles, known.activities, isHomeApp, customisation, hidePrivateWhenLocked)
         }
-        state.value = index
         // Every path that locks, hides or removes the private space (the unavailable broadcast, a snapshot that
         // finds it locked or gone, losing the home role) republishes without its unlocked entries. Forgetting
         // the icons here, on that transition only, covers all of them exactly once.
@@ -337,7 +375,9 @@ internal class PlatformAppIndexRepository(
         privateUnlockedSerial = unlockedSerial
         // App index spec rule 63: the loader asks for the private space's icons with its memory cache off.
         iconLoader.setPrivateProfileSerial(index.privateSpace?.serial)
+        state.value = index
         scheduleNewTagExpiry()
+        return index
     }
 
     // Several snapshots can fail at once (start-up, a refresh); they share one retry, so the back-off is not skipped.

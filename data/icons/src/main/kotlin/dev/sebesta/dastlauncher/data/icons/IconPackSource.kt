@@ -104,6 +104,16 @@ internal class IconPackSource @Inject constructor(
     fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? =
         platform.loadDrawable(packPackage, drawableName, densityDpi)
 
+    /**
+     * Revision stamp of the active installed and readable packs in priority order, or
+     * [IconPlatform.PLATFORM_PACK_REVISION] when no pack is active.
+     */
+    fun activePackRevision(): String {
+        val catalogs = active.value.filter { it.installed && it.readable }
+        if (catalogs.isEmpty()) return IconPlatform.PLATFORM_PACK_REVISION
+        return catalogs.joinToString("|") { "${it.packageName}@${it.stamp}" }
+    }
+
     private fun scheduleRefresh() {
         synchronized(lock) {
             refreshJob?.cancel()
@@ -153,6 +163,7 @@ internal class IconPackSource @Inject constructor(
         val drawableNames = drawableListOf(pack.packageName)
         val items = parsed?.items.orEmpty()
         val calendars = parsed?.calendars.orEmpty()
+        val stamp = pack.stamp()
         val catalog = IconPackCatalog(
             packageName = pack.packageName,
             items = items,
@@ -161,8 +172,9 @@ internal class IconPackSource @Inject constructor(
             installed = true,
             readable = parsed != null,
             themed = pack.themed,
+            stamp = stamp,
         )
-        return CachedPack(pack.stamp(), catalog)
+        return CachedPack(stamp, catalog)
     }
 
     private fun drawableListOf(packPackage: String): List<String>? = try {

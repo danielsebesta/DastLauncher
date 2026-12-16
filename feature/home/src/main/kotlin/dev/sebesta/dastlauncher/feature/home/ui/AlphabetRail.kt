@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -112,6 +113,7 @@ internal fun AlphabetRail(
             }
             .focusRing(rememberFocusRingColors(onWallpaper = true))
             .focusable()
+            .graphicsLayer { }
             .drawBehind {
                 val visibility = max(restVisibility(), controller.strength.value)
                 if (visibility > 0f) drawRail(entries, glyphs, layout, controller, committedEntry, paint, visibility)
@@ -165,28 +167,30 @@ private fun railActions(last: Int, current: Int, onJump: (Int) -> Unit): List<Cu
     val first = stringResource(R.string.home_rail_action_first)
     val final = stringResource(R.string.home_rail_action_last)
     val home = stringResource(R.string.home_rail_action_home)
-    return listOf(
-        CustomAccessibilityAction(previous) {
-            onJump((current - 1).coerceAtLeast(0))
-            true
-        },
-        CustomAccessibilityAction(next) {
-            onJump((current + 1).coerceAtMost(last))
-            true
-        },
-        CustomAccessibilityAction(first) {
-            onJump(1.coerceAtMost(last))
-            true
-        },
-        CustomAccessibilityAction(final) {
-            onJump(last)
-            true
-        },
-        CustomAccessibilityAction(home) {
-            onJump(0)
-            true
-        },
-    )
+    return remember(previous, next, first, final, home, last, current, onJump) {
+        listOf(
+            CustomAccessibilityAction(previous) {
+                onJump((current - 1).coerceAtLeast(0))
+                true
+            },
+            CustomAccessibilityAction(next) {
+                onJump((current + 1).coerceAtMost(last))
+                true
+            },
+            CustomAccessibilityAction(first) {
+                onJump(1.coerceAtMost(last))
+                true
+            },
+            CustomAccessibilityAction(final) {
+                onJump(last)
+                true
+            },
+            CustomAccessibilityAction(home) {
+                onJump(0)
+                true
+            },
+        )
+    }
 }
 
 private fun keyJump(key: Key, last: Int, current: Int, onJump: (Int) -> Unit): Boolean {
@@ -284,9 +288,26 @@ private fun DrawScope.drawKindGlyph(
     paint: RailPaint,
 ) {
     when (entry.kind) {
-        RailEntryKind.Favourites -> drawStarGlyph(center, paint.starSize, color, alpha, highlighted)
+        RailEntryKind.Favourites -> drawStarGlyph(
+            center,
+            paint.starSize,
+            color,
+            alpha,
+            highlighted,
+            path = paint.starPath,
+        )
+
         RailEntryKind.Symbols -> drawCircleGlyph(center, paint.circleRadius, color, alpha, highlighted)
-        RailEntryKind.Settings -> drawGearGlyph(center, paint.gearSize, color, alpha, highlighted)
+
+        RailEntryKind.Settings -> drawGearGlyph(
+            center,
+            paint.gearSize,
+            color,
+            alpha,
+            highlighted,
+            path = paint.gearPath,
+        )
+
         RailEntryKind.Section -> Unit
     }
 }

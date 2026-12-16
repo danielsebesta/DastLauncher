@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.AppEntry
 
 /** Lazy-column key prefix of the synthetic "DastLauncher" section at the end of the app list. */
@@ -17,6 +18,7 @@ internal const val DASTLAUNCHER_SECTION_RECENT_MAX = 5
  * @property recentApps the recently installed apps shown as rows, newest first, at most
  *   [DASTLAUNCHER_SECTION_RECENT_MAX]. DastLauncher's own entry never qualifies, so Settings never appears here.
  */
+@Immutable
 data class DastLauncherSection(
     val recentApps: List<AppEntry>,
 ) {

@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.AutomaticPerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
@@ -36,6 +37,8 @@ internal class IconPipeline @Inject constructor(
     private val packSource: IconPackSource? = null,
     private val choiceSource: PerAppIconChoiceSource = AutomaticPerAppIconChoiceSource,
     private val glyphTypefaces: BundledGlyphTypefaces? = null,
+    private val diskCache: IconDiskCache? = null,
+    private val privateProfileGuard: PrivateProfileGuard = PrivateProfileGuard(platform),
 ) {
     @Volatile
     private var materialSymbolsDefault = false
@@ -44,6 +47,47 @@ internal class IconPipeline @Inject constructor(
     private var unknownAppIconFallback = UnknownAppIconFallback.Default
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
+
+    fun setPrivateProfileSerial(serial: Long?) {
+        privateProfileGuard.setSerial(serial)
+        if (serial != null) {
+            diskCache?.evictProfile(serial)
+        }
+    }
+
+    fun isPrivateProfile(profileSerial: Long): Boolean = privateProfileGuard.isPrivate(profileSerial)
+
+    fun cachedKindOf(id: AppEntryId, style: IconStyle): AppIconKind? = kinds.get(kindCacheKey(id, style))
+
+    fun rememberKind(id: AppEntryId, style: IconStyle, kind: AppIconKind) {
+        kinds.put(kindCacheKey(id, style), kind)
+    }
+
+    fun diskCacheKey(request: IconRequest): IconDiskCacheKey {
+        val packPart = packSource?.activePackRevision()
+            ?.takeUnless {
+                it == IconPlatform.PLATFORM_PACK_REVISION &&
+                    platform.packRevision() != IconPlatform.PLATFORM_PACK_REVISION
+            }
+            ?: platform.packRevision()
+        val stored = choiceSource.storedChoice(request.id)
+        val effectivePack = buildString {
+            append(packPart)
+            if (stored != PerAppIconChoice.Automatic) {
+                append(":choice=")
+                append(stored)
+            }
+            if (materialSymbolsDefault) {
+                append(":symbols=1:")
+                append(unknownAppIconFallback.name)
+            }
+        }
+        return IconDiskCacheKey.of(
+            request = request,
+            packageLastUpdateTime = platform.packageLastUpdateTime(request.id),
+            packRevision = effectivePack,
+        )
+    }
 
     fun render(request: IconRequest): RenderedIcon? {
         val stored = choiceSource.storedChoice(request.id)
@@ -65,9 +109,24 @@ internal class IconPipeline @Inject constructor(
         return rendered
     }
 
-    fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? {
+    fun kindOf(
+        id: AppEntryId,
+        style: IconStyle,
+        sizePx: Int = platform.defaultSizePx,
+        shape: AppIconShape = AppIconShape.System,
+    ): AppIconKind? {
         val key = kindCacheKey(id, style)
         kinds.get(key)?.let { return it }
+        if (diskCache != null && !isPrivateProfile(id.profileSerial)) {
+            val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
+            val diskKind = diskCache.readKind(
+                diskCacheKey(IconRequest(id, mask, style, sizePx, appIconShape = shape)),
+            )
+            if (diskKind != null) {
+                kinds.put(key, diskKind)
+                return diskKind
+            }
+        }
         val themed = style == IconStyle.Monochrome
         val stored = choiceSource.storedChoice(id)
         val choice = Choice(id, themed, stored)
@@ -95,6 +154,7 @@ internal class IconPipeline @Inject constructor(
     fun forgetPackage(packageName: String) {
         platform.forgetPackage(packageName)
         kinds.snapshot().keys.filter { it.isKeyOfPackage(packageName) }.forEach(kinds::remove)
+        diskCache?.evictPackage(packageName)
     }
 
     fun setMaterialSymbolsDefault(enabled: Boolean) {
@@ -112,6 +172,7 @@ internal class IconPipeline @Inject constructor(
     fun forgetProfile(profileSerial: Long) {
         kinds.snapshot().keys.filter { it.isKeyOfProfile(profileSerial) }.forEach(kinds::remove)
         synchronized(badges) { badges.remove(profileSerial) }
+        diskCache?.evictProfile(profileSerial)
     }
 
     /** Forgets every remembered kind, after the pack order, a pack's contents, or the themed switch changed. */

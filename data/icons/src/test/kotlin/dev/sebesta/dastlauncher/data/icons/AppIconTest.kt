@@ -52,6 +52,8 @@ class AppIconTest {
     private val context = ApplicationProvider.getApplicationContext<Application>()
     private val maps = AppEntryId("preview.maps", "Main", profileSerial = 0)
     private var plate = Color.Unspecified
+    private var placeholder = Color.Unspecified
+    private var onPlaceholder = Color.Unspecified
 
     /** The preview loader with the answers a test controls. */
     private class ControlledLoader(
@@ -71,6 +73,8 @@ class AppIconTest {
         compose.setContent {
             DastLauncherTheme {
                 plate = MaterialTheme.colorScheme.surfaceContainerHighest
+                placeholder = MaterialTheme.colorScheme.secondaryContainer
+                onPlaceholder = MaterialTheme.colorScheme.onSecondaryContainer
                 ProvideAppIconLoader(loader) {
                     AppIcon(id = id, label = "Maps", shape = shape, modifier = Modifier.testTag(ICON_TAG))
                 }
@@ -78,11 +82,13 @@ class AppIconTest {
         }
     }
 
-    /** The icon as drawn, once the picture has arrived. */
+    /** The icon as drawn, once the real icon has replaced the loading placeholder and finished fading in. */
     private fun drawnIcon(): PixelMap {
         compose.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
             val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
-            pixels[pixels.width / 2, pixels.height / 2].alpha > 0f
+            val center = pixels[pixels.width / 2, pixels.height / 2]
+            val argb = center.toArgb()
+            center.alpha == 1f && argb != placeholder.toArgb() && argb != onPlaceholder.toArgb()
         }
         return compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
     }

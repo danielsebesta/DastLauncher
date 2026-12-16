@@ -7,7 +7,7 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 
-private const val REVISION_KEY = "iconRevision"
+internal const val REVISION_KEY = "iconRevision"
 
 /**
  * The Coil request for one icon. The revision is part of the memory-cache key, so an icon that is asked for again after

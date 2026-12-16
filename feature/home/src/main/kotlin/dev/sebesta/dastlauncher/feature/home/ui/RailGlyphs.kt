@@ -4,6 +4,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -29,15 +30,23 @@ private const val GEAR_TOOTH_IN = 0.72f
 private const val GEAR_HOLE = 0.28f
 
 /** The favourites glyph: a star, outlined at rest and filled while selected, so selection is not colour alone. */
-internal fun DrawScope.drawStarGlyph(center: Offset, size: Float, color: Color, alpha: Float, filled: Boolean) {
+internal fun DrawScope.drawStarGlyph(
+    center: Offset,
+    size: Float,
+    color: Color,
+    alpha: Float,
+    filled: Boolean,
+    path: Path = Path(),
+) {
     val outer = size / 2f
     val inner = outer * STAR_INNER_SHARE
-    val path = Path()
+    path.reset()
     repeat(STAR_POINTS * 2) { step ->
         val radius = if (step % 2 == 0) outer else inner
         val angle = -PI / 2 + step * PI / STAR_POINTS
-        val point = Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
-        if (step == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+        val pointX = center.x + radius * cos(angle).toFloat()
+        val pointY = center.y + radius * sin(angle).toFloat()
+        if (step == 0) path.moveTo(pointX, pointY) else path.lineTo(pointX, pointY)
     }
     path.close()
     drawPath(path, color, alpha, glyphStyle(size, filled))
@@ -52,17 +61,26 @@ internal fun DrawScope.drawCircleGlyph(center: Offset, radius: Float, color: Col
  * The Settings glyph: a gear drawn as a path, not U+2699, so it stays non-tofu at every font scale and mirrors with
  * the rail on the Left thumb side (home and rail spec rule 18).
  */
-internal fun DrawScope.drawGearGlyph(center: Offset, size: Float, color: Color, alpha: Float, filled: Boolean) {
+internal fun DrawScope.drawGearGlyph(
+    center: Offset,
+    size: Float,
+    color: Color,
+    alpha: Float,
+    filled: Boolean,
+    path: Path = Path(),
+) {
     val outer = size / 2f
     val tooth = outer * GEAR_TOOTH_OUT
     val valley = outer * GEAR_TOOTH_IN
     val hole = outer * GEAR_HOLE
-    val path = Path().apply { fillType = PathFillType.EvenOdd }
+    path.reset()
+    path.fillType = PathFillType.EvenOdd
     repeat(GEAR_TEETH * 2) { step ->
         val radius = if (step % 2 == 0) tooth else valley
         val angle = -PI / 2 + step * PI / GEAR_TEETH
-        val point = Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
-        if (step == 0) path.moveTo(point.x, point.y) else path.lineTo(point.x, point.y)
+        val pointX = center.x + radius * cos(angle).toFloat()
+        val pointY = center.y + radius * sin(angle).toFloat()
+        if (step == 0) path.moveTo(pointX, pointY) else path.lineTo(pointX, pointY)
     }
     path.close()
     path.addOval(Rect(center.x - hole, center.y - hole, center.x + hole, center.y + hole))
@@ -74,16 +92,32 @@ private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fi
 /** The filled star shown in the letter bubble while the favourites entry is selected. */
 @Composable
 internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
+    val path = remember { Path() }
     Canvas(modifier.size(HomeTokens.BubbleGlyphSize)) {
-        drawStarGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f, filled = true)
+        drawStarGlyph(
+            Offset(size.width / 2f, size.height / 2f),
+            size.width,
+            color,
+            alpha = 1f,
+            filled = true,
+            path = path,
+        )
     }
 }
 
 /** The filled gear shown in the letter bubble while the Settings entry is selected. */
 @Composable
 internal fun GearGlyph(color: Color, modifier: Modifier = Modifier) {
+    val path = remember { Path() }
     Canvas(modifier.size(HomeTokens.BubbleGlyphSize)) {
-        drawGearGlyph(Offset(size.width / 2f, size.height / 2f), size.width, color, alpha = 1f, filled = true)
+        drawGearGlyph(
+            Offset(size.width / 2f, size.height / 2f),
+            size.width,
+            color,
+            alpha = 1f,
+            filled = true,
+            path = path,
+        )
     }
 }
 

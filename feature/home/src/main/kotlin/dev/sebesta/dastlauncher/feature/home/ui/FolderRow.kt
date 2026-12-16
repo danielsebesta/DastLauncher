@@ -8,10 +8,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -50,11 +51,13 @@ internal fun FolderRow(
     val bounds = environment.bounds
     val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
+    val onClick = remember(environment, folder.id) { { environment.onFolder(folder.id) } }
+    val customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
     DesignSystemAppRow(
         label = folder.name,
-        onClick = { environment.onFolder(folder.id) },
+        onClick = onClick,
         icon = { FolderIcons(folder.members) },
         modifier = modifier
             .rowPlateBleed(bleed)
@@ -64,9 +67,9 @@ internal fun FolderRow(
                 translationY = environment.drag.translationOf(key)
             }
             .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
-            .onGloballyPositioned { bounds.update(RowLayer.Favourites, key, it) },
+            .onPlaced { bounds.update(RowLayer.Favourites, key, it) },
         preview = { FolderCount(count) },
-        customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount),
+        customActions = customActions,
         profileLabel = count,
         onClickLabel = stringResource(R.string.home_folder_action_open),
         minHeight = Sizes.HomeRowMinHeight,
@@ -98,9 +101,10 @@ private fun FolderIcons(members: List<AppEntry>) {
     } else {
         HomeTokens.FolderIconSize
     }
+    val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }
     AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
         Column(verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
-            members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW).forEach { rowMembers ->
+            shownRows.forEach { rowMembers ->
                 Row(horizontalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
                     rowMembers.forEach { member ->
                         AppIcon(

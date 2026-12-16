@@ -17,26 +17,11 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.LayoutCoordinates
-import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalViewConfiguration
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
@@ -121,21 +106,32 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
     val density = LocalDensity.current
     val gap = with(density) { HomeTokens.BubbleGap.toPx() }
     val lift = with(density) { HomeTokens.BubbleLift.toPx() }
-    val reach = WaveReach(
-        base = with(density) { HomeTokens.WaveBase.toPx() },
-        deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
-        cap = with(density) { HomeTokens.WaveCap.toPx() },
-        share = waveShare(DastTheme.reducedEffects),
-    )
-    var measured by remember { mutableStateOf(IntSize.Zero) }
+    val reducedEffects = DastTheme.reducedEffects
+    val reach = remember(density, reducedEffects) {
+        WaveReach(
+            base = with(density) { HomeTokens.WaveBase.toPx() },
+            deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
+            cap = with(density) { HomeTokens.WaveCap.toPx() },
+            share = waveShare(reducedEffects),
+        )
+    }
+    val measured = remember { intArrayOf(0, 0) }
     val fallbackDiameter = with(density) { Sizes.LetterBubble.toPx() }
-    val diameter = if (measured == IntSize.Zero) fallbackDiameter else max(measured.width, measured.height).toFloat()
     val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
 
     LetterBubble(
         letter = entry?.label.orEmpty(),
         modifier = Modifier
-            .offset {
+            .onSizeChanged {
+                measured[0] = it.width
+                measured[1] = it.height
+            }
+            .graphicsLayer {
+                val diameter = if (measured[0] == 0 && measured[1] == 0) {
+                    fallbackDiameter
+                } else {
+                    max(measured[0], measured[1]).toFloat()
+                }
                 val placement = BubbleLayout.place(
                     fingerY = controller.fingerY.floatValue,
                     diameter = diameter,
@@ -144,13 +140,10 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
                     waveReach = reach.at(controller.edgeDistance.floatValue),
                     layout = layout,
                 )
-                IntOffset(
-                    (placement.centerX - diameter / 2f).roundToInt(),
-                    (placement.centerY - diameter / 2f).roundToInt(),
-                )
-            }
-            .onSizeChanged { measured = it }
-            .graphicsLayer { alpha = controller.strength.value.coerceIn(0f, 1f) },
+                translationX = (placement.centerX - diameter / 2f).roundToInt().toFloat()
+                translationY = (placement.centerY - diameter / 2f).roundToInt().toFloat()
+                alpha = controller.strength.value.coerceIn(0f, 1f)
+            },
         glyph = when (entry?.kind) {
             RailEntryKind.Favourites -> {
                 { StarGlyph(glyphColor) }

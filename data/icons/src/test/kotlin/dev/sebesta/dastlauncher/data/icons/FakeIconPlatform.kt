@@ -16,11 +16,20 @@ class FakeIconPlatform(
     val icons = mutableMapOf<AppEntryId, () -> Drawable>()
     val loads = mutableListOf<AppEntryId>()
     val badgedProfiles = mutableSetOf<Long>()
+    val lastUpdateTimes = mutableMapOf<AppEntryId, Long>()
+    var packRev: String = IconPlatform.PLATFORM_PACK_REVISION
+    val privateProfiles = mutableSetOf<Long>()
 
     override fun loadIcon(id: AppEntryId): Drawable? {
         loads += id
         return icons[id]?.invoke()
     }
+
+    override fun packageLastUpdateTime(id: AppEntryId): Long = lastUpdateTimes[id] ?: 0L
+
+    override fun packRevision(): String = packRev
+
+    override fun isPrivateProfile(profileSerial: Long): Boolean = profileSerial in privateProfiles
 
     override fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable? {
         if (profileSerial !in badgedProfiles) return null

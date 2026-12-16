@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
@@ -29,6 +30,9 @@ internal class RailPaint(
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
 ) {
+    val starPath = Path()
+    val gearPath = Path()
+
     /**
      * The glyph shadows for every opacity a glyph can take, made once: the rail is redrawn on every frame of a scrub,
      * and a new [Shadow] per glyph per frame is garbage the frame cannot afford at 120 Hz.

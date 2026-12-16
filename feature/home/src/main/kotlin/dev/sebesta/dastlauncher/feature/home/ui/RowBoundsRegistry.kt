@@ -22,37 +22,42 @@ internal data class RowRef(val layer: RowLayer, val id: String)
  * drag or launch. Resolving lazily keeps the per-frame write a plain reference store.
  */
 internal class RowBoundsRegistry {
+    private val coordinates = RowLayer.entries.associateWith { HashMap<String, LayoutCoordinates>() }
     private val providers = RowLayer.entries.associateWith { HashMap<String, () -> Rect?>() }
 
     fun update(layer: RowLayer, id: String, coordinates: LayoutCoordinates) {
-        providers.getValue(layer)[id] = { coordinates.windowBounds() }
+        this.coordinates.getValue(layer)[id] = coordinates
+        providers.getValue(layer).remove(id)
     }
 
     /** Fixed bounds for tests, where there is no layout to ask. */
     fun update(layer: RowLayer, id: String, bounds: () -> Rect?) {
         providers.getValue(layer)[id] = bounds
+        coordinates.getValue(layer).remove(id)
     }
 
     fun remove(layer: RowLayer, id: String) {
+        coordinates.getValue(layer).remove(id)
         providers.getValue(layer).remove(id)
     }
 
-    fun boundsOf(layer: RowLayer, id: String): Rect? = providers.getValue(layer)[id]?.invoke()
+    fun boundsOf(layer: RowLayer, id: String): Rect? =
+        coordinates.getValue(layer)[id]?.windowBounds() ?: providers.getValue(layer)[id]?.invoke()
 
     fun rowAt(x: Float, y: Float): RowRef? = find { it.contains(Offset(x, y)) }
 
     fun rowAtHeight(y: Float): RowRef? = find { y >= it.top && y < it.bottom }
 
     private fun find(matches: (Rect) -> Boolean): RowRef? = RowLayer.entries.firstNotNullOfOrNull { layer ->
-        providers.getValue(layer).entries
-            .firstNotNullOfOrNull { (id, provider) ->
-                provider()?.let { bounds ->
-                    if (matches(bounds)) RowRef(layer, id) else null
-                }
-            }
+        val coordMatch = coordinates.getValue(layer).entries.firstNotNullOfOrNull { (id, coords) ->
+            coords.windowBounds()?.let { bounds -> if (matches(bounds)) RowRef(layer, id) else null }
+        }
+        coordMatch ?: providers.getValue(layer).entries.firstNotNullOfOrNull { (id, provider) ->
+            provider()?.let { bounds -> if (matches(bounds)) RowRef(layer, id) else null }
+        }
     }
 
     /** A row can be disposed between the touch and this read; its coordinates are then detached and refuse. */
     private fun LayoutCoordinates.windowBounds(): Rect? =
-        runCatching { boundsInWindow() }.getOrNull()
+        if (isAttached) runCatching { boundsInWindow() }.getOrNull() else null
 }

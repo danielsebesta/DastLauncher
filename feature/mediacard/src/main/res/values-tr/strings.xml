@@ -11,7 +11,7 @@
     <string name="media_card_pause">Duraklat</string>
     <string name="media_card_stop">Durdur</string>
     <string name="media_card_progress">Oynatma ilerlemesi</string>
-    <string name="media_card_progress_position">%2$s içinde %1$s</string>
+    <string name="media_card_progress_position">%1$s / %2$s</string>
     <string name="music_suggestion_title_wired">Kulaklık bağlandı</string>
     <string name="music_suggestion_title_bluetooth">Bluetooth kulaklık bağlandı</string>
     <string name="music_suggestion_message">%1$s uygulamasında müzik dinlemeye başlansın mı?</string>

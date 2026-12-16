@@ -39,7 +39,7 @@
     <string name="search_calculation_result">= %1$s</string>
     <string name="search_conversion_description">%1$s, %2$s eder</string>
     <string name="search_conversion_result">= %1$s</string>
-    <string name="search_timezone_description">%1$s, %2$s demek</string>
+    <string name="search_timezone_description">%1$s, %2$s anlamına gelir</string>
     <string name="search_timezone_result">= %1$s</string>
     <string name="search_timezone_value">%1$s (%2$s)</string>
     <plurals name="search_timezone_days_ahead">

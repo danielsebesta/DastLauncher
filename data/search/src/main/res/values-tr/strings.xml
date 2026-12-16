@@ -40,7 +40,7 @@
     <string name="search_setting_date_time">Tarih ve saat</string>
     <string name="search_setting_date_time_keywords">tarih ve saat, saat dilimi, saat, 24 saat biçimi</string>
     <string name="search_setting_languages">Diller</string>
-    <string name="search_setting_languages_keywords">diller, dil, bölge, Türkçe</string>
+    <string name="search_setting_languages_keywords">languages, language, region, czech, diller, dil, bölge, Türkçe</string>
     <string name="search_setting_keyboard">Klavye</string>
     <string name="search_setting_keyboard_keywords">klavye, giriş yöntemi, gboard, yazım denetimi</string>
     <string name="search_setting_developer_options">Geliştirici seçenekleri</string>

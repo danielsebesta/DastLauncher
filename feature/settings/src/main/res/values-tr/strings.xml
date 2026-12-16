@@ -34,8 +34,8 @@
     <string name="settings_accent_picker_presets">Hazır seçenekler</string>
     <string name="settings_accent_wallpaper_colour">Duvar kâğıdı rengi %1$d</string>
     <string name="settings_accent_hue">Ton</string>
-    <string name="settings_accent_chroma">Kroma</string>
-    <string name="settings_accent_tone">Ton</string>
+    <string name="settings_accent_chroma">Doygunluk</string>
+    <string name="settings_accent_tone">Parlaklık</string>
     <string name="settings_accent_custom_hex_label">Renk, altı onaltılık basamak</string>
     <string name="settings_accent_custom_hex_error">Örneğin 1E88E5 gibi altı onaltılık basamak girin</string>
     <string name="settings_wallpaper_dim_title">Duvar kâğıdı karartma</string>
@@ -83,13 +83,13 @@
     <string name="settings_icon_shape_title">Simge şekli</string>
     <string name="settings_icon_shape_system">Sistem</string>
     <string name="settings_icon_shape_circle">Daire</string>
-    <string name="settings_icon_shape_squircle">Yuvarlatılmış kare</string>
+    <string name="settings_icon_shape_squircle">Squircle</string>
     <string name="settings_icon_shape_rounded_square">Yuvarlatılmış kare</string>
     <string name="settings_icon_shape_square">Kare</string>
     <string name="settings_icon_shape_teardrop">Damla</string>
-    <string name="settings_icon_shape_cookie4">Dört yapraklı</string>
-    <string name="settings_icon_shape_cookie7">Yedi yapraklı</string>
-    <string name="settings_icon_shape_clover4">Dört yapraklı yonca</string>
+    <string name="settings_icon_shape_cookie4">Çerez (4)</string>
+    <string name="settings_icon_shape_cookie7">Çerez (7)</string>
+    <string name="settings_icon_shape_clover4">Yonca (4)</string>
     <string name="settings_icon_shape_arch">Kemer</string>
     <string name="settings_icon_shape_soft_burst">Yumuşak ışın</string>
     <string name="settings_icon_shape_pebble">Çakıl</string>
@@ -111,7 +111,7 @@
     <string name="settings_rotation_portrait_only">Yalnızca dikey</string>
     <string name="settings_favourite_labels_title">Favori adlarını göster</string>
     <string name="settings_favourite_labels_summary">Kapalıyken her favoride yalnızca simge görünür</string>
-    <string name="settings_rail_title">Harf çubuğunu göster</string>
+    <string name="settings_rail_title">Alfabe çubuğunu göster</string>
     <string name="settings_rail_summary">Kenar boyunca uzanan alfabe çubuğu. Kapalıysa listeyi kaydırın veya Uygulama listesini aç işlemini kullanın</string>
     <string name="settings_tick_title">Her harfte titreşim</string>
     <string name="settings_tick_summary">Sistem dokunma geri bildirimine izin veriyorsa çubukta kaydırırken hafifçe titreşir</string>
@@ -204,7 +204,7 @@
     <string name="settings_action_quick_settings">Hızlı ayarlar</string>
     <string name="settings_action_lock_screen">Ekranı kilitle</string>
     <string name="settings_action_open_settings">Ayarları aç</string>
-    <string name="settings_action_open_app_sheet">Satır açılır menüsünü aç</string>
+    <string name="settings_action_open_app_sheet">Satır menüsünü aç</string>
     <string name="settings_action_open_app_info">Uygulama bilgilerini aç</string>
     <string name="settings_action_open_app">Bir uygulama aç</string>
     <string name="settings_gesture_needs_lock_service">Kilit hizmeti gerekir</string>
@@ -299,8 +299,8 @@
         <item quantity="other">%d simge paketi yüklü değil</item>
     </plurals>
     <plurals name="backup_missing_work_profiles">
-        <item quantity="one">%d iş öğesinin burada iş profili yok</item>
-        <item quantity="other">%d iş öğesinin burada iş profili yok</item>
+        <item quantity="one">%d iş uygulaması için bu telefonda iş profili yok</item>
+        <item quantity="other">%d iş uygulaması için bu telefonda iş profili yok</item>
     </plurals>
     <string name="backup_note_newer_version">Daha yeni bir sürümden gelen bazı ayarlar atlanacak</string>
     <string name="backup_note_apps_may_be_installing">Bazı uygulamalar hâlâ yükleniyor olabilir. Bu dosyayı daha sonra yeniden içe aktarmak güvenlidir.</string>
@@ -319,7 +319,7 @@
     <string name="backup_section_favourites">Favoriler ve klasörler</string>
     <string name="backup_section_renames">Ad değişiklikleri</string>
     <string name="backup_section_hidden">Gizli uygulamalar</string>
-    <string name="backup_section_popup_content">Açılır pencere içeriği</string>
+    <string name="backup_section_popup_content">Satır menüsü içeriği</string>
     <string name="backup_section_icons">Simge seçimleri</string>
     <string name="backup_section_widgets">Widget’lar</string>
     <string name="backup_section_usage">Kullanım geçmişi</string>
@@ -384,7 +384,7 @@
     <string name="settings_search_synonyms_long_press">long press, press and hold, uzun bas, basılı tut</string>
     <string name="settings_search_synonyms_home_button">home button, ana ekran düğmesi</string>
     <string name="settings_search_synonyms_lock">lock, screen off, accessibility, kilit, ekranı kapat, erişilebilirlik</string>
-    <string name="settings_search_synonyms_private_space">soukromý prostor, private profile, secret apps, hidden apps, soukromý prostor, private profile, secret apps, hidden apps, özel alan, gizli uygulamalar</string>
+    <string name="settings_search_synonyms_private_space">soukromý prostor, private profile, secret apps, hidden apps, özel alan, gizli uygulamalar</string>
     <string name="settings_search_synonyms_export">export, backup, save, dışa aktar, yedekle, kaydet</string>
     <string name="settings_search_synonyms_import">import, restore, backup, içe aktar, geri yükle, yedek</string>
     <string name="settings_search_synonyms_reset">restore defaults, factory reset, varsayılanları geri yükle, fabrika ayarlarına sıfırla</string>

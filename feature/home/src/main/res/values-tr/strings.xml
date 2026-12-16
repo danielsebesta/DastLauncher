@@ -42,7 +42,7 @@
         <item quantity="one">%1$d uygulama</item>
         <item quantity="other">%1$d uygulama</item>
     </plurals>
-    <string name="home_empty_favourites">Henüz favori yok. Bir uygulamayı favorilere eklemek için listedeki uygulamaya uzun basın.</string>
+    <string name="home_empty_favourites">Henüz favori yok. Listede bir uygulamaya uzun basarak favori ekleyebilirsiniz.</string>
     <string name="home_error_title">Uygulamalarınız şu anda okunamıyor</string>
     <string name="home_error_retry">Yeniden dene</string>
     <string name="home_app_unavailable">%1$s artık kullanılamıyor</string>

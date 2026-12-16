@@ -42,7 +42,7 @@
     <string name="apppopup_create">Oluştur</string>
     <string name="apppopup_cancel">İptal</string>
     <string name="apppopup_rename">Yeniden adlandır</string>
-    <string name="apppopup_edit_members">Üyeleri düzenle</string>
+    <string name="apppopup_edit_members">Uygulamaları düzenle</string>
     <string name="apppopup_delete_folder">Klasörü sil</string>
     <string name="apppopup_delete_folder_body">Uygulamalar yüklü kalır ve uygulama listesinde görünmeye devam eder.</string>
     <string name="apppopup_delete">Sil</string>
@@ -82,7 +82,7 @@
     <string name="apppopup_pause_before_opening">Açmadan önce beklet</string>
     <string name="apppopup_pause_before_opening_summary">Kısa bir bekleme ekler</string>
     <string name="apppopup_dont_suggest">Bu uygulamayı önerme</string>
-    <string name="apppopup_popup_content">Açılır pencere içeriği</string>
+    <string name="apppopup_popup_content">Satır menüsü içeriği</string>
     <string name="apppopup_popup_widget">Widget</string>
     <string name="apppopup_popup_widget_summary">Bu uygulama için eklenen widget</string>
     <string name="apppopup_popup_notifications">Bildirimler</string>
@@ -111,7 +111,7 @@
     <string name="apppopup_notification_dismissed">Bildirim kapatıldı</string>
     <string name="apppopup_cant_dismiss">Kapatılamıyor</string>
     <plurals name="apppopup_member_count">
-        <item quantity="one">%1$d üye</item>
-        <item quantity="other">%1$d üye</item>
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
     </plurals>
 </resources>

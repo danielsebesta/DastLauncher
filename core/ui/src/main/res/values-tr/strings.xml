@@ -4,7 +4,7 @@
     <string name="ui_notification_access_allow">İzin ver</string>
     <string name="ui_notification_access_not_now">Şimdi değil</string>
     <string name="ui_notification_access_title">Bildirim erişimi</string>
-    <string name="ui_notification_access_why">DastLauncher, uygulama satırının altında en yeni bildirimi göstermek ve simgesindeki bildirim sayısını belirtmek için bildirimleri okur.</string>
+    <string name="ui_notification_access_why">DastLauncher, bildirimleri okuyarak bir uygulamanın en yeni bildirimini satırının altında ve simgesindeki sayısını gösterir.</string>
     <string name="ui_notification_access_private">Başlatıcı çalışırken bildirim metni bu telefonun belleğinde kalır. Asla kaydedilmez veya cihazdan çıkmaz; DastLauncher internet erişimine sahip değildir.</string>
     <string name="ui_notification_access_continue">Devam</string>
     <string name="ui_notification_access_restricted_link">“Kısıtlanmış ayar” nedeniyle engellendi mi?</string>

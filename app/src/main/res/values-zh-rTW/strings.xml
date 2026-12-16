@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncher 螢幕鎖定</string>
+  <string name="lock_service_description">在您設定的手勢要求時鎖定螢幕。它絕不會讀取螢幕內容、您的輸入或您的應用程式。</string>
+  <string name="pin_request_title">要加入收藏嗎？</string>
+  <string name="pin_request_from_app">來自 %1$s</string>
+  <string name="pin_request_add">新增</string>
+  <string name="pin_request_cancel">取消</string>
+  <string name="pin_request_close">關閉</string>
+  <string name="pin_request_already_pinned">已在收藏中</string>
+  <string name="pin_request_cannot_add">無法再新增這個捷徑</string>
+  <string name="pin_request_private_space">無法新增私人空間中的捷徑</string>
+  <string name="pin_request_work_profile">工作</string>
+  <string name="pin_request_widget_title">要將這個小工具加入主螢幕嗎？</string>
+  <string name="pin_request_add_widget">新增小工具</string>
+  <string name="pin_request_widget_cannot_add">無法再新增這個小工具</string>
+</resources>

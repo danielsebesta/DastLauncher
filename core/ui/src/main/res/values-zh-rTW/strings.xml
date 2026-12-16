@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">開啟通知存取權，即可在這裡查看通知</string>
+  <string name="ui_notification_access_allow">允許</string>
+  <string name="ui_notification_access_not_now">稍後再說</string>
+  <string name="ui_notification_access_title">通知存取權</string>
+  <string name="ui_notification_access_why">DastLauncher 會讀取通知，以便在應用程式列下方顯示最新一則通知，並在圖示上顯示通知數量。</string>
+  <string name="ui_notification_access_private">啟動器執行期間，通知文字只保留在這支手機的記憶體中。它絕不會被儲存，也不會離開裝置，而且 DastLauncher 沒有網際網路存取權。</string>
+  <string name="ui_notification_access_continue">繼續</string>
+  <string name="ui_notification_access_restricted_link">被「限制設定」封鎖了嗎？</string>
+  <string name="ui_notification_access_restricted_title">允許受限設定</string>
+  <string name="ui_notification_access_step_open">開啟設定</string>
+  <string name="ui_notification_access_step_open_body">Android 會在這裡顯示「限制設定」訊息。</string>
+  <string name="ui_notification_access_step_info">開啟應用程式資訊</string>
+  <string name="ui_notification_access_step_info_body">在應用程式資訊中開啟選單，選擇「允許受限設定」，然後用螢幕鎖定確認。</string>
+  <string name="ui_notification_access_step_try">再試一次</string>
+  <string name="ui_notification_access_step_try_body">再次開啟設定並允許通知。</string>
+  <string name="ui_notification_access_restricted_note">對於從應用程式商店以外安裝的應用程式，Android 會這麼做。DastLauncher 無法跳過這個步驟。</string>
+  <string name="ui_notification_access_step_done">完成</string>
+</resources>

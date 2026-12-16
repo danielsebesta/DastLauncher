@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">開啟時鐘</string>
+  <string name="glance_action_open_calendar">開啟日曆</string>
+  <string name="glance_action_open_alarm">開啟鬧鐘</string>
+  <string name="glance_action_open_battery">開啟電池設定</string>
+  <string name="glance_action_open_event">開啟行程</string>
+  <string name="glance_action_allow_calendar">允許存取日曆</string>
+  <string name="glance_action_hide_media">隱藏媒體控制項</string>
+  <string name="glance_action_show_media">顯示媒體控制項</string>
+  <string name="glance_action_open_menu">開啟主螢幕選單</string>
+  <string name="glance_action_open_search">開啟搜尋</string>
+  <string name="glance_action_lock_screen">鎖定螢幕</string>
+  <string name="glance_action_open_app">開啟應用程式</string>
+
+  <string name="glance_menu_title">主螢幕選單</string>
+  <string name="glance_menu_clock_style">時鐘樣式</string>
+  <string name="glance_menu_clock_style_default">預設</string>
+  <string name="glance_menu_clock_style_bold">粗體雙行</string>
+  <string name="glance_clock_style_compact">精巧</string>
+  <string name="glance_clock_style_tonal_two_line">色調雙行</string>
+  <string name="glance_clock_style_weight_contrast">粗細對比</string>
+  <string name="glance_clock_style_spaced_thin">疏朗細體</string>
+  <string name="glance_clock_style_spelled_out">文字顯示</string>
+  <string name="glance_clock_style_divider">含分隔線</string>
+  <string name="glance_clock_minutes_zero">點</string>
+  <string name="glance_clock_minutes_single">零%1$s</string>
+  <string name="glance_menu_calendar">日曆</string>
+  <string name="glance_menu_calendar_summary">在標題列顯示下一個行程</string>
+  <string name="glance_menu_add_widget">新增自訂小工具</string>
+  <string name="glance_menu_move_resize_widget">移動或調整小工具大小</string>
+  <string name="glance_menu_show_media">顯示媒體播放器</string>
+  <string name="glance_menu_battery_percentage">顯示電池電量百分比</string>
+  <string name="glance_menu_battery_percentage_summary">在標題列一律顯示電池電量</string>
+  <string name="glance_menu_move_block">移動時鐘和收藏</string>
+  <string name="glance_menu_go_to_favourites">前往收藏</string>
+  <string name="glance_menu_go_to_favourites_summary">長按收藏可調整順序</string>
+  <string name="glance_menu_settings">DastLauncher 設定</string>
+
+  <string name="glance_slot_alarm">鬧鐘 %1$s</string>
+  <string name="glance_slot_charging">充電中 · %1$d%%</string>
+  <string name="glance_slot_low_battery">電量不足 · %1$d%%</string>
+  <string name="glance_slot_battery_saver">省電模式 · %1$d%%</string>
+  <string name="glance_slot_battery_percent">電池 · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">顯示下一個行程</string>
+  <string name="glance_do_not_disturb_on">勿擾模式已開啟</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">即將開始</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="other">%1$d 分鐘後</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">通知摘要</string>
+  <string name="glance_menu_notification_summary_summary">依應用程式列出待查看的通知</string>
+
+  <string name="glance_summary_title">通知摘要</string>
+  <string name="glance_summary_open">開啟</string>
+  <string name="glance_summary_work">工作</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">內容已隱藏</string>
+  <string name="glance_summary_open_failed">無法開啟通知</string>
+  <string name="glance_summary_empty_title">沒有通知</string>
+  <string name="glance_summary_empty_message">您已處理完所有通知。</string>
+  <string name="glance_summary_access_message">開啟通知存取權，即可在這裡查看通知摘要</string>
+  <string name="glance_summary_access_allow">允許</string>
+  <string name="glance_summary_access_not_now">稍後再說</string>
+  <string name="glance_summary_open_app">開啟應用程式</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">清除來自 %1$s 的通知</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="other">再顯示 %1$d 則</item>
+  </plurals>
+  <string name="glance_summary_show_less">收合</string>
+  <string name="glance_summary_close">關閉摘要</string>
+  <string name="glance_summary_close_and_schedule">關閉並安排下一次</string>
+  <string name="glance_summary_next_at">下次摘要時間：%1$s</string>
+  <string name="glance_summary_schedule_hint">只在您選定的時間，收到一則只有數量的安靜通知。</string>
+  <string name="glance_summary_channel_name">通知摘要</string>
+  <string name="glance_summary_channel_description">一則安靜的通知，只說明有多少則通知在等待。</string>
+  <string name="glance_schedule_title">每日摘要</string>
+  <string name="glance_schedule_explanation">在以下時間，DastLauncher 會發布一則安靜的通知，只說明有多少則通知在等待，完全不含通知內容。輕觸該通知即可開啟這個摘要。</string>
+  <string name="glance_schedule_turn_on">開啟</string>
+  <string name="glance_schedule_cancel">取消</string>
+  <string name="glance_schedule_permission_denied">已禁止 DastLauncher 顯示通知，因此無法發布摘要。請在系統設定中允許通知，然後再試一次。</string>
+  <string name="glance_schedule_add_time">新增時間</string>
+  <string name="glance_schedule_remove_time">移除 %1$s</string>
+  <string name="glance_schedule_time_title">摘要時間</string>
+  <string name="glance_schedule_time_confirm">確定</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="other">%1$d 則通知</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="other">%2$d 個應用程式中的 %1$s</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>零</item>
+    <item>一</item>
+    <item>二</item>
+    <item>三</item>
+    <item>四</item>
+    <item>五</item>
+    <item>六</item>
+    <item>七</item>
+    <item>八</item>
+    <item>九</item>
+    <item>十</item>
+    <item>十一</item>
+    <item>十二</item>
+    <item>十三</item>
+    <item>十四</item>
+    <item>十五</item>
+    <item>十六</item>
+    <item>十七</item>
+    <item>十八</item>
+    <item>十九</item>
+    <item>二十</item>
+    <item>二十一</item>
+    <item>二十二</item>
+    <item>二十三</item>
+    <item>二十四</item>
+    <item>二十五</item>
+    <item>二十六</item>
+    <item>二十七</item>
+    <item>二十八</item>
+    <item>二十九</item>
+    <item>三十</item>
+    <item>三十一</item>
+    <item>三十二</item>
+    <item>三十三</item>
+    <item>三十四</item>
+    <item>三十五</item>
+    <item>三十六</item>
+    <item>三十七</item>
+    <item>三十八</item>
+    <item>三十九</item>
+    <item>四十</item>
+    <item>四十一</item>
+    <item>四十二</item>
+    <item>四十三</item>
+    <item>四十四</item>
+    <item>四十五</item>
+    <item>四十六</item>
+    <item>四十七</item>
+    <item>四十八</item>
+    <item>四十九</item>
+    <item>五十</item>
+    <item>五十一</item>
+    <item>五十二</item>
+    <item>五十三</item>
+    <item>五十四</item>
+    <item>五十五</item>
+    <item>五十六</item>
+    <item>五十七</item>
+    <item>五十八</item>
+    <item>五十九</item>
+  </string-array>
+</resources>

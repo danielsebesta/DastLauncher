@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="glance_action_open_clock">Saati aç</string>
     <string name="glance_action_open_calendar">Takvimi aç</string>
     <string name="glance_action_open_alarm">Alarmı aç</string>
@@ -22,7 +22,9 @@
     <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
     <string name="glance_clock_style_spelled_out">Yazıyla</string>
     <string name="glance_clock_style_divider">Bölünmüş</string>
-    <string name="glance_clock_minutes_zero">sıfır sıfır</string>
+    <!-- Spoken time needs the repeated word (14:00 is "on dört sıfır sıfır"); the lint Typos check
+         does not know that. -->
+    <string name="glance_clock_minutes_zero" tools:ignore="Typos">sıfır sıfır</string>
     <string name="glance_clock_minutes_single">%1$s</string>
     <string name="glance_menu_calendar">Takvim</string>
     <string name="glance_menu_calendar_summary">Başlıkta sıradaki etkinliği göster</string>

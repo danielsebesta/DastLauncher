@@ -70,7 +70,7 @@ internal class BackupScreenTest {
     fun theConfirmationCarriesTheFileAndAnswersItsBoxes() {
         show(BackupPreviewData.confirm)
 
-        composeRule.onNodeWithText("Replace what this file carries?").assertIsDisplayed()
+        composeRule.onNodeWithText("Replace the selected sections?").assertIsDisplayed()
         composeRule.onNodeWithText("Theme: Dark").assertIsDisplayed()
         composeRule.onNodeWithText("Wallpaper dim: 30%").assertIsDisplayed()
         composeRule.onNodeWithText("Some settings from a newer version will be skipped").assertIsDisplayed()

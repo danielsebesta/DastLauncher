@@ -23,8 +23,8 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Show favourite names").performClick()
         composeRule.onNodeWithText("Show the rail").performScrollTo()
         composeRule.onNodeWithText("Show the rail").performClick()
-        composeRule.onNodeWithText("Tick on every letter").performScrollTo()
-        composeRule.onNodeWithText("Tick on every letter").performClick()
+        composeRule.onNodeWithText("Vibrate on each letter").performScrollTo()
+        composeRule.onNodeWithText("Vibrate on each letter").performClick()
 
         assertEquals(
             listOf<SettingsEvent>(

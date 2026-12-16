@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="settings_title">Settings</string>
   <string name="settings_section_appearance">Appearance</string>
   <string name="settings_section_home">Home</string>
@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Soft burst</string>
   <string name="settings_icon_shape_pebble">Pebble</string>
   <string name="settings_home_app_title">Home screen app</string>
+  <string name="settings_home_group_screen" tools:ignore="MissingTranslation">Home screen</string>
   <string name="settings_home_app_is_home">DastLauncher is your home screen</string>
   <string name="settings_home_app_is_not_home">DastLauncher is not your home screen</string>
   <string name="settings_thumb_side_title">Thumb side</string>
@@ -125,6 +126,7 @@
   <string name="settings_web_engine_none_summary">Turn off web search</string>
   <string name="settings_web_engine_system">System web search</string>
   <string name="settings_notifications_access_title">Notification access</string>
+  <string name="settings_notifications_group_previews" tools:ignore="MissingTranslation">Badges and previews</string>
   <string name="settings_notifications_access_on">On</string>
   <string name="settings_notifications_access_off">Off</string>
   <string name="settings_notifications_access_details">Previews under rows, badges on icons, the notification listener</string>
@@ -226,6 +228,7 @@
   <string name="settings_gestures_reset">Reset gestures to defaults</string>
   <string name="settings_gestures_reset_summary">Every binding back to what it was first set to. The lock service is left alone</string>
   <string name="settings_private_space_title">Private space</string>
+  <string name="settings_privacy_group_profiles" tools:ignore="MissingTranslation">Profiles</string>
   <string name="settings_private_space_summary">Android\'s separate space for apps, at the end of the app list</string>
   <string name="settings_private_space_needs_home">Needs DastLauncher as the home screen app</string>
   <string name="settings_private_space_hide_title">Hide when locked</string>

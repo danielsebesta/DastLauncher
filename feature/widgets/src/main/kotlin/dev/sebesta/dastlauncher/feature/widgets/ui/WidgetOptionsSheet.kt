@@ -101,9 +101,17 @@ internal fun WidgetOptionsContent(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
+        // Three groups in the order the rows always had, so TalkBack users keep their way through the sheet: how the
+        // widget looks and sits, where it goes, and Remove on its own, set apart from the routine actions.
+        SegmentedCardGroup { layoutAndSettingsRows(state = state, onEvent = onEvent) }
+        SegmentedCardGroup { placementRows(state = state, onEvent = onEvent) }
         SegmentedCardGroup {
-            layoutAndSettingsRows(state = state, onEvent = onEvent)
-            placementRows(state = state, onEvent = onEvent)
+            actionRow(
+                titleRes = R.string.widgets_action_remove,
+                icon = Icons.Outlined.DeleteOutline,
+                onClick = { onEvent(WidgetsEvent.RemoveRequested) },
+                destructive = true,
+            )
         }
     }
 }
@@ -211,17 +219,13 @@ private fun SegmentedCardGroupScope.placementRows(
         icon = Icons.Outlined.SwapHoriz,
         onClick = { onEvent(WidgetsEvent.ReplaceRequested) },
     )
-    actionRow(
-        titleRes = R.string.widgets_action_remove,
-        icon = Icons.Outlined.DeleteOutline,
-        onClick = { onEvent(WidgetsEvent.RemoveRequested) },
-    )
 }
 
 private fun SegmentedCardGroupScope.actionRow(
     titleRes: Int,
     icon: ImageVector,
     onClick: () -> Unit,
+    destructive: Boolean = false,
 ) {
     item {
         SettingsNavigationRow(
@@ -229,6 +233,7 @@ private fun SegmentedCardGroupScope.actionRow(
             onClick = onClick,
             icon = rememberVectorPainter(icon),
             showChevron = false,
+            destructive = destructive,
         )
     }
 }

@@ -31,7 +31,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 
 /**
  * The modal sheet a settings explanation opens in (settings spec rules 15-16): calm and scrollable, dismissed by
- * the scrim, a swipe down or Back. [content] draws inside the sheet's column.
+ * the scrim, a swipe down or Back. [content] draws inside the sheet's scrolling column, so it must not scroll itself.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -50,7 +50,15 @@ internal fun ExplanationSheet(
         shape = BottomSheetDefaults.ExpandedShape,
         modifier = modifier,
     ) {
-        Column(Modifier.navigationBarsPadding(), content = content)
+        // The sheet scrolls, not each body: a long body (the sideloaded notification access guide at 200 %) would
+        // otherwise be cut at the window's bottom. The inset sits inside the scroll, so the last button clears the
+        // navigation bar.
+        Column(
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding(),
+            content = content,
+        )
     }
 }
 
@@ -72,7 +80,6 @@ internal fun ExplanationContent(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {

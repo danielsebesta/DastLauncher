@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -48,32 +46,34 @@ internal fun PrivacySettingsPage(
     val enabled = !state.isLoading
     SettingsPageColumn(modifier = modifier) {
         if (state.privateSpaceSupported) {
-            SettingsCardGroup {
-                setting(SearchableSetting.PrivateSpace) {
-                    SettingsNavigationRow(
-                        title = stringResource(R.string.settings_private_space_title),
-                        summary = stringResource(
-                            if (state.isHomeApp) {
-                                R.string.settings_private_space_summary
-                            } else {
-                                R.string.settings_private_space_needs_home
-                            },
-                        ),
-                        onClick = { showPrivateSpaceExplanation = true },
-                        enabled = enabled,
-                    )
-                }
-                if (state.privateSpaceHideSwitchShown) {
-                    setting(SearchableSetting.PrivateSpaceHideWhenLocked) {
-                        SettingsSwitchRow(
-                            title = stringResource(R.string.settings_private_space_hide_title),
-                            summary = stringResource(R.string.settings_private_space_hide_summary),
-                            checked = state.home.privateSpaceHideWhenLocked,
-                            onCheckedChange = {
-                                onEvent(SettingsEvent.PrivateSpaceHideWhenLockedChanged(it))
-                            },
+            SettingsGroup(stringResource(R.string.settings_privacy_group_profiles)) {
+                SettingsCardGroup {
+                    setting(SearchableSetting.PrivateSpace) {
+                        SettingsNavigationRow(
+                            title = stringResource(R.string.settings_private_space_title),
+                            summary = stringResource(
+                                if (state.isHomeApp) {
+                                    R.string.settings_private_space_summary
+                                } else {
+                                    R.string.settings_private_space_needs_home
+                                },
+                            ),
+                            onClick = { showPrivateSpaceExplanation = true },
                             enabled = enabled,
                         )
+                    }
+                    if (state.privateSpaceHideSwitchShown) {
+                        setting(SearchableSetting.PrivateSpaceHideWhenLocked) {
+                            SettingsSwitchRow(
+                                title = stringResource(R.string.settings_private_space_hide_title),
+                                summary = stringResource(R.string.settings_private_space_hide_summary),
+                                checked = state.home.privateSpaceHideWhenLocked,
+                                onCheckedChange = {
+                                    onEvent(SettingsEvent.PrivateSpaceHideWhenLockedChanged(it))
+                                },
+                                enabled = enabled,
+                            )
+                        }
                     }
                 }
             }
@@ -106,7 +106,6 @@ private fun PrivateSpaceExplanation(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
     ) {

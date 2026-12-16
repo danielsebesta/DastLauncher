@@ -22,6 +22,8 @@ import dev.sebesta.dastlauncher.core.designsystem.R
  * @param trailingContent a trailing element of the caller's own, such as a check mark; it replaces the chevron.
  * @param highlighted whether the row is the one in use among choices: it fills with `secondaryContainer`, the tone of
  *   a selected connected button, so the choice reads at a glance and not only from its check and summary.
+ * @param destructive whether the row removes something: title and icon take the `error` role, as the App Sheet's
+ *   Uninstall does, so the row is set apart from routine actions by more than its position.
  */
 @Composable
 fun SettingsNavigationRow(
@@ -35,6 +37,7 @@ fun SettingsNavigationRow(
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
     highlighted: Boolean = false,
+    destructive: Boolean = false,
 ) {
     ListItem(
         onClick = onClick,
@@ -48,7 +51,11 @@ fun SettingsNavigationRow(
         },
         supportingContent = summary?.let { { Text(text = it) } },
         verticalAlignment = Alignment.CenterVertically,
-        colors = if (highlighted) highlightedListItemColors() else calmListItemColors(),
+        colors = when {
+            highlighted -> highlightedListItemColors()
+            destructive -> destructiveListItemColors()
+            else -> calmListItemColors()
+        },
         shapes = calmListItemShapes(),
     ) {
         // A compound longer than the row (German "Benachrichtigungen" at 200 %) breaks at a syllable with a hyphen

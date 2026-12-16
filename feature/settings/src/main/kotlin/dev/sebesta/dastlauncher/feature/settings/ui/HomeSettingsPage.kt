@@ -47,19 +47,21 @@ internal fun HomeSettingsPage(
     var choosingRotation by rememberSaveable { mutableStateOf(false) }
     var choosingButton by rememberSaveable { mutableStateOf<DastButtonSlot?>(null) }
     SettingsPageColumn(modifier = modifier) {
-        HomeSettingsGroup(
-            state = state,
-            onEvent = onEvent,
-            enabled = !state.isLoading,
-            onChooseThumbSide = { choosingThumbSide = true },
-            clockStyle = clockStyle,
-            onChooseClockStyle = { choosingClockStyle = true },
-            clockTapAction = clockTapAction,
-            onChooseClockTap = { choosingTap = TapTarget.Clock },
-            dateTapAction = dateTapAction,
-            onChooseDateTap = { choosingTap = TapTarget.Date },
-            onChooseRotation = { choosingRotation = true },
-        )
+        SettingsGroup(stringResource(R.string.settings_home_group_screen)) {
+            HomeSettingsGroup(
+                state = state,
+                onEvent = onEvent,
+                enabled = !state.isLoading,
+                onChooseThumbSide = { choosingThumbSide = true },
+                clockStyle = clockStyle,
+                onChooseClockStyle = { choosingClockStyle = true },
+                clockTapAction = clockTapAction,
+                onChooseClockTap = { choosingTap = TapTarget.Clock },
+                dateTapAction = dateTapAction,
+                onChooseDateTap = { choosingTap = TapTarget.Date },
+                onChooseRotation = { choosingRotation = true },
+            )
+        }
         DastButtonSettingsGroup(
             state = state,
             onEvent = onEvent,

@@ -39,3 +39,15 @@ internal fun highlightedListItemColors(): ListItemColors {
         trailingIconColor = scheme.onSecondaryContainer,
     )
 }
+
+/** A row that removes something: `error` title and icons on the transparent settings container. */
+@Composable
+internal fun destructiveListItemColors(): ListItemColors {
+    val error = MaterialTheme.colorScheme.error
+    return ListItemDefaults.colors(
+        containerColor = Color.Transparent,
+        headlineColor = error,
+        leadingIconColor = error,
+        trailingIconColor = error,
+    )
+}

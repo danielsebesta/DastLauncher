@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Klepnutie</string>
+  <string name="home_quickpick_slot_swipe_up">Potiahnutie nahor</string>
+  <string name="home_quickpick_flashlight">Baterka</string>
+  <string name="home_quickpick_state_on">Zapnuté</string>
+  <string name="home_quickpick_state_off">Vypnuté</string>
+</resources>

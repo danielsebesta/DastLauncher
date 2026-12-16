@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Checks every values-<lang> resource folder against the default values folder.
 
+Every ``values/strings*.xml`` file is checked against the ``strings*.xml`` file of the
+same name in each ``values-<lang>`` folder, so a module that splits its strings over
+several files (``strings_dast_quickpick.xml``) is covered as well.
+
 Usage: python tools/check-translations.py [lang ...]   (default: every values-<lang> folder found)
 Fails (exit 1) on: a missing or extra string / plurals / string-array name, a different set of
 format placeholders (%1$s, %d, ...), a missing plural quantity the language needs, an empty
-translation, or an XML error. Strings with translatable="false" are skipped.
+translation, a translated strings file without a default, or an XML error. Strings with
+translatable="false" are skipped.
 """
 import glob
 import os
@@ -74,7 +79,7 @@ def lang_of(folder):
 def check(default_path, lang_dir, lang):
     errors = []
     default = load(default_path)
-    translated_path = os.path.join(lang_dir, "strings.xml")
+    translated_path = os.path.join(lang_dir, os.path.basename(default_path))
     if not os.path.exists(translated_path):
         return [f"{translated_path}: missing file"]
     try:
@@ -113,13 +118,15 @@ def check(default_path, lang_dir, lang):
     return errors
 
 
-def main():
-    wanted = set(sys.argv[1:])
+def scan(wanted=()):
     errors, checked = [], 0
-    for default_path in sorted(glob.glob("**/src/main/res/values/strings.xml", recursive=True)):
-        if "/build/" in default_path.replace("\\", "/"):
+    for default_dir in sorted(glob.glob(os.path.join("**", "src", "main", "res", "values"), recursive=True)):
+        if "/build/" in default_dir.replace("\\", "/"):
             continue
-        res = os.path.dirname(os.path.dirname(default_path))
+        res = os.path.dirname(default_dir)
+        defaults = sorted(os.path.basename(path) for path in glob.glob(os.path.join(default_dir, "strings*.xml")))
+        if not defaults:
+            continue
         for lang_dir in sorted(glob.glob(os.path.join(res, "values-*"))):
             base = os.path.basename(lang_dir)
             if base in ("values-night",) or re.match(r"values-(v\d+|sw\d+dp|w\d+dp|h\d+dp|land|port|ldrtl|ldltr|night|notnight|[a-z]*dpi|large|xlarge|small|normal)", base):
@@ -127,11 +134,20 @@ def main():
             lang = lang_of(lang_dir)
             if wanted and lang not in wanted and base[len("values-"):] not in wanted:
                 continue
-            checked += 1
-            errors += check(default_path, lang_dir, lang)
+            for name in defaults:
+                checked += 1
+                errors += check(os.path.join(default_dir, name), lang_dir, lang)
+            for path in sorted(glob.glob(os.path.join(lang_dir, "strings*.xml"))):
+                if os.path.basename(path) not in defaults:
+                    errors.append(f"{path}: no default file {os.path.join(default_dir, os.path.basename(path))}")
+    return errors, checked
+
+
+def main():
+    errors, checked = scan(set(sys.argv[1:]))
     for line in errors:
         print(line)
-    print(f"checked {checked} resource folders, {len(errors)} problems")
+    print(f"checked {checked} resource files, {len(errors)} problems")
     sys.exit(1 if errors else 0)
 
 

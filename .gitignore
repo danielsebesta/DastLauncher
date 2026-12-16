@@ -27,3 +27,6 @@ Thumbs.db
 
 # Agent tooling: local state only
 .claude/settings.local.json
+
+# Python tooling: bytecode from tools/check-translations.py and its tests
+__pycache__/

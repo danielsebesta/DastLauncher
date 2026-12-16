@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Tocco</string>
+  <string name="home_quickpick_slot_swipe_up">Scorrimento verso l’alto</string>
+  <string name="home_quickpick_flashlight">Torcia</string>
+  <string name="home_quickpick_state_on">Attivo</string>
+  <string name="home_quickpick_state_off">Disattivo</string>
+</resources>

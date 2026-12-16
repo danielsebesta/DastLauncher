@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Dotknięcie</string>
+  <string name="home_quickpick_slot_swipe_up">Przesunięcie w górę</string>
+  <string name="home_quickpick_flashlight">Latarka</string>
+  <string name="home_quickpick_state_on">Włączony</string>
+  <string name="home_quickpick_state_off">Wyłączony</string>
+</resources>

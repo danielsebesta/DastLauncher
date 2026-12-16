@@ -221,7 +221,9 @@ internal class HomeGestures(
 
     private fun handleRow(effect: ArbiterEffect) {
         when (effect) {
-            is ArbiterEffect.SwipeMoved -> if (!reducedMotion) {
+            // The row follows the finger even with reduced motion: that is direct manipulation, not animation, and
+            // without it a swipe gives no sign of where it is heading. Only the settle afterwards stays instant.
+            is ArbiterEffect.SwipeMoved -> {
                 val edgeSign = if (effect.towardThumb) thumbSide.edgeSign else -thumbSide.edgeSign
                 swipe.pull(effect.key, effect.pull * edgeSign)
             }

@@ -4,23 +4,30 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.pm.PackageManager
 import android.database.ContentObserver
+import android.database.Cursor
 import android.os.Handler
 import android.os.Looper
 import android.provider.ContactsContract
+import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import dev.sebesta.dastlauncher.data.search.ContactPhotoOpener
 import dev.sebesta.dastlauncher.data.search.ContactsPermission
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import java.io.FileNotFoundException
+import java.io.InputStream
 import javax.inject.Inject
 
 /**
- * Reads the personal profile's contacts from [ContactsContract]: the display name in both orders and the main phone
- * number. Work-profile contacts are not searched in 1.0 (rule 61), and their directory URIs are never used.
+ * Reads the personal profile's contacts from [ContactsContract]: the display name in both orders, the main phone
+ * number and the optional photo reference. Work-profile contacts are not searched in 1.0 (rule 61), and their
+ * directory URIs are never used.
  */
 internal class AndroidContactSource @Inject constructor(
     @ApplicationContext private val context: Context,
-) : ContactSource {
+) : ContactSource,
+    ContactPhotoOpener {
     private val resolver: ContentResolver get() = context.contentResolver
 
     override val changes: Flow<Unit> = callbackFlow {
@@ -68,22 +75,43 @@ internal class AndroidContactSource @Inject constructor(
             val keyColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.LOOKUP_KEY)
             val nameColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME_PRIMARY)
             val otherColumn = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME_ALTERNATIVE)
+            val photoIdColumn = cursor.getColumnIndex(ContactsContract.Contacts.PHOTO_ID)
+            val photoThumbnailColumn = cursor.getColumnIndex(ContactsContract.Contacts.PHOTO_THUMBNAIL_URI)
+            val photoUriColumn = cursor.getColumnIndex(ContactsContract.Contacts.PHOTO_URI)
             while (cursor.moveToNext()) {
                 val name = cursor.getString(nameColumn)
                 val lookupKey = cursor.getString(keyColumn)
                 if (name.isNullOrBlank() || lookupKey == null) continue
                 val other = cursor.getString(otherColumn)?.takeIf { it.isNotBlank() && it != name }
                 val contactId = cursor.getLong(idColumn)
+                val photoId = cursor.positiveLongOrNull(photoIdColumn)?.toString()
+                val photoUri = cursor.nonBlankStringOrNull(photoThumbnailColumn)
+                    ?: cursor.nonBlankStringOrNull(photoUriColumn)
                 records += ContactRecord(
                     lookupUri = ContactsContract.Contacts.getLookupUri(contactId, lookupKey).toString(),
                     name = name,
                     familyFirst = other,
                     number = numbers[contactId],
                     lookupKey = lookupKey,
+                    photoUri = photoUri,
+                    photoId = photoId,
                 )
             }
         }
         return records
+    }
+
+    override fun open(photoUri: String): InputStream? {
+        if (photoUri.isBlank() || !hasContactsPermission()) return null
+        return try {
+            resolver.openInputStream(photoUri.toUri())
+        } catch (_: SecurityException) {
+            null
+        } catch (_: FileNotFoundException) {
+            null
+        } catch (_: IllegalArgumentException) {
+            null
+        }
     }
 
     /** The number to show for each contact: its primary one when it has one, the first stored one otherwise. */
@@ -114,6 +142,9 @@ internal class AndroidContactSource @Inject constructor(
             ContactsContract.Contacts.LOOKUP_KEY,
             ContactsContract.Contacts.DISPLAY_NAME_PRIMARY,
             ContactsContract.Contacts.DISPLAY_NAME_ALTERNATIVE,
+            ContactsContract.Contacts.PHOTO_ID,
+            ContactsContract.Contacts.PHOTO_THUMBNAIL_URI,
+            ContactsContract.Contacts.PHOTO_URI,
         )
 
         val NUMBER_PROJECTION = arrayOf(
@@ -122,4 +153,14 @@ internal class AndroidContactSource @Inject constructor(
             ContactsContract.CommonDataKinds.Phone.IS_PRIMARY,
         )
     }
+}
+
+private fun Cursor.positiveLongOrNull(columnIndex: Int): Long? {
+    if (columnIndex < 0 || isNull(columnIndex)) return null
+    return getLong(columnIndex).takeIf { it > 0L }
+}
+
+private fun Cursor.nonBlankStringOrNull(columnIndex: Int): String? {
+    if (columnIndex < 0 || isNull(columnIndex)) return null
+    return getString(columnIndex)?.takeIf { it.isNotBlank() }
 }

@@ -32,6 +32,8 @@ internal sealed interface SearchRow {
         val name: String,
         val number: String?,
         val usageKey: UsageKey?,
+        val photoUri: String? = null,
+        val photoId: String? = null,
     ) : SearchRow {
         override val key: String get() = "contact:$lookupUri"
 

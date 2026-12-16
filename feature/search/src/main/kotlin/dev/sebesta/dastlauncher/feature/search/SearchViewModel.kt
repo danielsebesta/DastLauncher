@@ -23,6 +23,7 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
+import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -53,6 +54,7 @@ class SearchViewModel @Inject internal constructor(
     private val privateSpaceOpener: PrivateSpaceSearchOpener,
     private val appSettingsOpener: AppSettingsOpener,
     private val savedState: SavedStateHandle,
+    internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(

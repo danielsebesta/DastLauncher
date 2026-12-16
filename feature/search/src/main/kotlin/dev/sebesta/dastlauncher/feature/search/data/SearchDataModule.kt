@@ -1,11 +1,18 @@
 package dev.sebesta.dastlauncher.feature.search.data
 
+import android.content.Context
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.data.search.ContactPhotoOpener
+import dev.sebesta.dastlauncher.data.search.ContactsPermission
 import dev.sebesta.dastlauncher.feature.search.SearchTextMemory
+import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -56,5 +63,19 @@ internal interface SearchDataModule {
         @Singleton
         @SearchOpenerScope
         fun searchOpenerScope(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+        @Provides
+        @Singleton
+        fun contactPhotoLoader(
+            @ApplicationContext context: Context,
+            photoOpener: ContactPhotoOpener,
+            permission: ContactsPermission,
+            @IoDispatcher dispatcher: CoroutineDispatcher,
+        ): ContactPhotoLoader = ContactPhotoLoader.create(
+            context = context,
+            photoOpener = photoOpener,
+            dispatcher = dispatcher,
+            hasPermission = { permission.granted.value },
+        )
     }
 }

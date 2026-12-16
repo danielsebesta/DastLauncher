@@ -108,11 +108,22 @@ class ContactsProviderTest {
     }
 
     @Test
-    fun `a row carries the number to show, the URI to open and the contact's usage key`() = runTest {
+    fun `a row carries the number to show, the URI to open, photo ref and the contact's usage key`() = runTest {
+        contacts.records[0] = ContactRecord(
+            lookupUri = "content://com.android.contacts/contacts/lookup/simon/1",
+            name = "Šimon Novák",
+            familyFirst = "Novák Šimon",
+            number = "777 123 456",
+            lookupKey = "simon",
+            photoUri = "content://com.android.contacts/contacts/1/photo",
+            photoId = "42",
+        )
         val row = provider().rows("sim").single()
 
         assertEquals("content://com.android.contacts/contacts/lookup/simon/1", row.entry.id)
         assertEquals("777 123 456", row.entry.subtitle)
+        assertEquals("content://com.android.contacts/contacts/1/photo", row.entry.photoUri)
+        assertEquals("42", row.entry.photoId)
         assertEquals(UsageKind.Contact, row.entry.usageKey?.kind)
         assertEquals("simon", row.entry.usageKey?.id)
     }

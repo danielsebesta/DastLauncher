@@ -51,6 +51,7 @@ internal fun ResultsList(
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
     compactBanners: Boolean = false,
+    contactPhotoLoader: ContactPhotoLoader? = null,
 ) {
     val reverse = state.fieldPosition == FieldPosition.Bottom
     val entries = state.resultEntries(reverse)
@@ -66,20 +67,30 @@ internal fun ResultsList(
                     .semantics { traversalIndex = entry.order.toFloat() }
                     .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
             ) {
-                ResultItemContent(item = entry.item, onEvent = onEvent, compactBanners = compactBanners)
+                ResultItemContent(
+                    item = entry.item,
+                    onEvent = onEvent,
+                    compactBanners = compactBanners,
+                    contactPhotoLoader = contactPhotoLoader,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit, compactBanners: Boolean) {
+private fun ResultItemContent(
+    item: ResultItem,
+    onEvent: (SearchEvent) -> Unit,
+    compactBanners: Boolean,
+    contactPhotoLoader: ContactPhotoLoader?,
+) {
     when (item) {
         is ResultItem.SourceHeading -> BlockHeading(stringResource(item.source.labelRes()))
 
         ResultItem.SuggestionsHeading -> BlockHeading(stringResource(R.string.search_suggestions_heading))
 
-        is ResultItem.Row -> RowContent(item, onEvent)
+        is ResultItem.Row -> RowContent(item, onEvent, contactPhotoLoader)
 
         is ResultItem.ShowAll -> ShowAllRow(item, onEvent)
 
@@ -112,12 +123,20 @@ private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit, 
 }
 
 @Composable
-private fun RowContent(item: ResultItem.Row, onEvent: (SearchEvent) -> Unit) {
+private fun RowContent(
+    item: ResultItem.Row,
+    onEvent: (SearchEvent) -> Unit,
+    contactPhotoLoader: ContactPhotoLoader?,
+) {
     when (val row = item.row) {
         is SearchRow.App -> AppResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.AppClicked(row)) })
 
-        is SearchRow.Contact ->
-            ContactResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.ContactClicked(row)) })
+        is SearchRow.Contact -> ContactResultRow(
+            row = row,
+            highlighted = item.highlighted,
+            onClick = { onEvent(SearchEvent.ContactClicked(row)) },
+            photoLoader = contactPhotoLoader,
+        )
 
         is SearchRow.Shortcut ->
             ShortcutResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.ShortcutClicked(row)) })

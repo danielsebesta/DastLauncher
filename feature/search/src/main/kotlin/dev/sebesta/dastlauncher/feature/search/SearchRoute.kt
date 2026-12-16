@@ -108,6 +108,7 @@ fun SearchRoute(
             alpha = searchBackAlpha(backProgress, reducedMotion)
         },
         focusRequester = focusRequester,
+        contactPhotoLoader = viewModel.contactPhotoLoader,
     )
 }
 

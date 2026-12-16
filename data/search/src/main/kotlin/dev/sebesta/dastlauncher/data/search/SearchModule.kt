@@ -63,6 +63,9 @@ internal interface SearchModule {
     fun contactSource(source: AndroidContactSource): ContactSource
 
     @Binds
+    fun contactPhotoOpener(source: AndroidContactSource): ContactPhotoOpener
+
+    @Binds
     fun shortcutSource(source: AndroidShortcutSource): ShortcutSource
 
     @Binds

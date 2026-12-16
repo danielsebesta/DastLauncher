@@ -14,6 +14,8 @@ import dev.sebesta.dastlauncher.data.usage.UsageKey
  * @property usageKey where the item's openings are counted, or null when they are not
  * @property boosted a favourite app or a starred contact, never below usage level 1
  * @property timeOrder for calendar and file rows, ascending: soonest first, or newest first when negated
+ * @property photoUri an optional contact photo URI held in memory only
+ * @property photoId an optional contact photo row id used to key the in-memory photo cache
  */
 class SearchEntry(
     val source: SearchSource,
@@ -27,4 +29,6 @@ class SearchEntry(
     val availability: Availability = Availability.Available,
     val boosted: Boolean = false,
     val timeOrder: Long = 0,
+    val photoUri: String? = null,
+    val photoId: String? = null,
 )

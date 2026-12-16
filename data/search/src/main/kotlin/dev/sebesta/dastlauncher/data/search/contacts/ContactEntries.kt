@@ -20,4 +20,6 @@ private fun ContactRecord.toSearchEntry() = SearchEntry(
     fields = listOfNotNull(familyFirst?.let { SearchField(it, FieldRole.Shown) }),
     subtitle = number,
     usageKey = UsageKey(UsageKind.Contact, lookupKey),
+    photoUri = photoUri,
+    photoId = photoId,
 )

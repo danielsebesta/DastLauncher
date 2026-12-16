@@ -4,15 +4,9 @@ import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.union
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
@@ -44,6 +38,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
 import dev.sebesta.dastlauncher.feature.search.ui.CommandConfirmDialog
+import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
 import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
@@ -73,6 +68,7 @@ internal fun SearchScreen(
     modifier: Modifier = Modifier,
     focusRequester: FocusRequester? = null,
     imeVisible: Boolean? = null,
+    contactPhotoLoader: ContactPhotoLoader? = null,
 ) {
     val fieldState = rememberTextFieldState(state.text)
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -121,6 +117,7 @@ internal fun SearchScreen(
             listState = listState,
             snackbarHost = snackbarHost,
             imeVisible = imeVisible ?: WindowInsets.isImeVisible,
+            contactPhotoLoader = contactPhotoLoader,
         )
     }
 }
@@ -135,6 +132,7 @@ private fun SearchColumn(
     listState: LazyListState,
     snackbarHost: SnackbarHostState,
     imeVisible: Boolean,
+    contactPhotoLoader: ContactPhotoLoader?,
 ) {
     val ownFocus = remember { FocusRequester() }
     val requester = focusRequester ?: ownFocus
@@ -143,12 +141,7 @@ private fun SearchColumn(
     // navigation bar when it is not, so the surface never jumps as the IME animates in (rule 2).
     Column(
         modifier = Modifier
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-            )
-            .windowInsetsPadding(
-                WindowInsets.safeDrawing.union(WindowInsets.ime).only(WindowInsetsSides.Bottom),
-            )
+            .searchWindowInsetsPadding()
             .semantics {
                 isTraversalGroup = true
             },
@@ -189,6 +182,7 @@ private fun SearchColumn(
                 keyboard?.show()
             },
             modifier = Modifier.weight(1f),
+            contactPhotoLoader = contactPhotoLoader,
         )
         SnackbarHost(hostState = snackbarHost)
         if (atBottom) {
@@ -235,6 +229,7 @@ private fun SearchResults(
     imeVisible: Boolean,
     onShowKeyboard: () -> Unit,
     modifier: Modifier = Modifier,
+    contactPhotoLoader: ContactPhotoLoader? = null,
 ) {
     Box(modifier = modifier) {
         val listModifier = if (imeVisible) {
@@ -248,6 +243,7 @@ private fun SearchResults(
             modifier = listModifier.semantics { traversalIndex = RESULTS_ORDER },
             listState = listState,
             compactBanners = imeVisible,
+            contactPhotoLoader = contactPhotoLoader,
         )
         SearchKeyboardButton(
             visible = !imeVisible,

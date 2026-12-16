@@ -90,6 +90,8 @@ internal class SearchResponseMapper(private val index: AppIndex) {
             name = result.entry.title,
             number = result.entry.subtitle,
             usageKey = result.entry.usageKey,
+            photoUri = result.entry.photoUri,
+            photoId = result.entry.photoId,
         )
 
         SearchSource.Shortcuts -> SearchRow.Shortcut(

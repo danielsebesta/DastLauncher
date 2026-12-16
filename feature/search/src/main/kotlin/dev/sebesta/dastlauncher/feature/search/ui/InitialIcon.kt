@@ -14,15 +14,20 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 @Composable
 internal fun InitialIcon(text: String) {
     AppIconContainer {
-        Box(
-            modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = text.trim().take(1).uppercase(),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-            )
-        }
+        InitialIconContent(text)
+    }
+}
+
+@Composable
+internal fun InitialIconContent(text: String) {
+    Box(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.secondaryContainer),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text.trim().take(1).uppercase(),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
     }
 }

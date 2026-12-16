@@ -28,9 +28,9 @@ import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
-import dev.sebesta.dastlauncher.data.search.settings.launcherSettingsEntry
+import dev.sebesta.dastlauncher.data.search.settings.LocaleKeyed
 import dev.sebesta.dastlauncher.data.search.settings.settingPageShortcuts
-import dev.sebesta.dastlauncher.data.search.settings.systemSettingsEntries
+import dev.sebesta.dastlauncher.data.search.settings.settingsEntriesFlow
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
@@ -41,7 +41,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.util.Locale
@@ -129,9 +128,10 @@ internal interface SearchModule {
             normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
         ): SearchProvider {
-            // Read on the first search, off the main thread, and once: the pages a device answers do not change.
-            val settingPages by lazy { context.settingPageShortcuts(normalizer) }
-            return ShortcutsProvider(index.index, shortcuts, factory, scope) { settingPages }
+            // Read on the first search, off the main thread, and once per language: the pages a device answers do
+            // not change, but their names follow the per-app language the device is set to.
+            val settingPages = LocaleKeyed(context) { it.settingPageShortcuts(normalizer) }
+            return ShortcutsProvider(index.index, shortcuts, factory, scope) { settingPages.get() }
         }
 
         @Provides
@@ -152,17 +152,15 @@ internal interface SearchModule {
 
         /**
          * The device settings screens this device answers, and DastLauncher's own settings: the one settings result no
-         * setting can turn off (search spec rule 11, settings spec rule 13).
+         * setting can turn off (search spec rule 11, settings spec rule 13). The entries are rebuilt when the
+         * per-app language changes, so the rows are always in the language the device is set to.
          */
         @Provides
         @IntoSet
         fun settingsProvider(
             @ApplicationContext context: Context,
             factory: EntryProviderFactory,
-        ): SearchProvider = factory.create(
-            SearchSource.Settings,
-            flowOf(context.systemSettingsEntries() + listOf(context.launcherSettingsEntry())),
-        )
+        ): SearchProvider = factory.create(SearchSource.Settings, context.settingsEntriesFlow())
 
         // Only the chosen engine is enabled until engines can be enabled one by one (rule 59). Its last value is kept
         // so the chip is ready in the frame of the keystroke (rule 69).

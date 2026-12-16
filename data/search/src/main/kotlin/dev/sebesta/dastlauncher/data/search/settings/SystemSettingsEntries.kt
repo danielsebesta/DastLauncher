@@ -9,6 +9,8 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 
 /**
  * The device settings screens that search offers (search spec rule 11): a fixed list shipped with the app, filtered to
@@ -50,6 +52,18 @@ internal fun Context.systemSettingsEntries(): List<SearchEntry> {
             usageKey = UsageKey(UsageKind.Setting, page.id),
         )
     }
+}
+
+/**
+ * The settings entries as a flow that search collects on every query: each collection re-reads the app's locales
+ * and reuses the built list within one language ([LocaleKeyed]), so after a per-app language switch the next search
+ * already answers in the new language and a keystroke never reads the package manager again.
+ */
+internal fun Context.settingsEntriesFlow(): Flow<List<SearchEntry>> {
+    val entries = LocaleKeyed(this) { context ->
+        context.systemSettingsEntries() + listOf(context.launcherSettingsEntry())
+    }
+    return flow { emit(entries.get()) }
 }
 
 /**

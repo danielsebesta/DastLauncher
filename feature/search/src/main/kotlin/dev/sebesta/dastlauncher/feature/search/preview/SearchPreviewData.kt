@@ -181,6 +181,20 @@ internal object SearchPreviewData {
         filters = listOf(SearchSource.Apps),
     )
 
+    /** Typing "ca" with the contacts card still waiting: what the keyboard leaves room for at a large font scale. */
+    val keyboardResults = SearchUiState(
+        text = "ca",
+        body = SearchBody.Results(
+            listOf(
+                SearchBlock.Rows(SearchSource.Apps, listOf(camera, app("Calendar"), calculator)),
+                SearchBlock.Banner(SearchBanner.Contacts),
+            ),
+        ),
+        chips = listOf(duckDuckGo),
+        bestMatchKey = camera.key,
+        filters = listOf(SearchSource.Apps),
+    )
+
     val contactsAndShortcuts = SearchUiState(
         text = "pet",
         body = SearchBody.Results(

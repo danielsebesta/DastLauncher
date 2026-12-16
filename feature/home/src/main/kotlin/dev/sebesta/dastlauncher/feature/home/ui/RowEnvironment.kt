@@ -78,6 +78,15 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"
 
+/** The entry a [rowId] names, or null when [rowId] is not one. Package and activity names never hold a slash. */
+internal fun entryIdOf(rowId: String): AppEntryId? {
+    val parts = rowId.split('/')
+    val serial = parts.getOrNull(2)?.toLongOrNull()
+    return if (parts.size == ROW_ID_PARTS && serial != null) AppEntryId(parts[0], parts[1], serial) else null
+}
+
+private const val ROW_ID_PARTS = 3
+
 internal fun Rect.toSourceBounds() = SourceBounds(
     left.roundToInt(),
     top.roundToInt(),

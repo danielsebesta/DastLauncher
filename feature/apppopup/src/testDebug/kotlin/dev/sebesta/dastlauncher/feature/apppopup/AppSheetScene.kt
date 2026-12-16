@@ -5,7 +5,9 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
+import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AddAppsPage
+import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetOptionGroups
 import dev.sebesta.dastlauncher.feature.apppopup.ui.AppSheetPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.CreateShortcutPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.EditPage
@@ -84,6 +86,15 @@ internal enum class AppSheetScene(val render: @Composable () -> Unit) {
     AppScreenTimeNoAccess({
         AppSheetPage(
             content = appContent().copy(screenTime = ScreenTimeInfo(minutesToday = null, usageAccessGranted = false)),
+            onEvent = {},
+            onOverlay = {},
+        )
+    }),
+    ScreenTimeRows({
+        AppSheetOptionGroups(
+            content = appContent().copy(screenTime = ScreenTimeInfo(minutesToday = null, usageAccessGranted = false)),
+            offered = listOf(SheetAction.AddWidget, SheetAction.ChangeIcon, SheetAction.ScreenTime),
+            ownPackageName = "",
             onEvent = {},
             onOverlay = {},
         )

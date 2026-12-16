@@ -91,6 +91,7 @@ private fun ShortcutPage(
             ),
             onClose = onDismiss,
             onActivate = { onEvent(AppPopupEvent.LaunchShortcut(content.shortcutId)) },
+            icon = { LetterIcon(label = content.shownName, profile = content.profile) },
         )
         BlockHeading(text = stringResource(R.string.apppopup_heading_actions))
         ActionBlock(

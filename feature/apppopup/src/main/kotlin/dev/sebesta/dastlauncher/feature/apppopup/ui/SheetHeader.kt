@@ -54,6 +54,10 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.HeaderTag
 
+/**
+ * The header of a sheet or popup page. [icon] is the subject's own icon; a page that is not about one app or shortcut
+ * (a picker, a form, a folder) has no avatar, so a title is never shown as a meaningless initial.
+ */
 @Composable
 internal fun SheetHeader(
     header: HeaderModel,
@@ -99,7 +103,7 @@ internal fun SheetHeader(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (icon != null) icon() else LetterIcon(label = header.title, profile = header.profile)
+            icon?.invoke()
             HeaderCopy(header = header, profileText = profileText, tagTexts = tagTexts)
         }
         IconButton(onClick = onClose, modifier = Modifier.size(Sizes.MinTouchTarget)) {

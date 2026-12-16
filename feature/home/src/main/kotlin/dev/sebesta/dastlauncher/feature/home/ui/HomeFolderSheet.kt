@@ -1,11 +1,18 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupScreen
@@ -16,6 +23,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupPage
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
+import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
+import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 
 /**
  * The Folder popup of `:feature:apppopup`, opened by a folder row: the folder's apps, with Rename, Edit members and
@@ -53,12 +62,41 @@ internal fun HomeFolderSheet(
                 onEvent(HomeFolderEvent.Sheet(event))
             }
         },
+        memberIcon = { member -> FolderMemberIcon(member) },
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
             { popupWidgets.slot(widgetOwner) }
         } else {
             null
         },
     )
+}
+
+/** A member's own icon at the size and with the badge of its favourite row (app-popup rule 36). */
+@Composable
+private fun FolderMemberIcon(member: FolderMember) {
+    val id = entryIdOf(member.id)
+    val badge: (@Composable () -> Unit)? = when (member.profile) {
+        ProfileKind.Work, ProfileKind.Clone -> {
+            { ProfileBadge(painter = painterResource(DesignSystemR.drawable.designsystem_ic_work)) }
+        }
+
+        ProfileKind.Private -> {
+            { ProfileBadge(painter = rememberVectorPainter(Icons.Outlined.Lock)) }
+        }
+
+        ProfileKind.Personal -> null
+    }
+    if (id != null) {
+        AppIcon(id = id, label = member.name, size = Sizes.AppIcon, badge = badge, desaturated = member.suspended)
+    } else {
+        PlainAppIcon(
+            label = member.name,
+            size = Sizes.AppIcon,
+            badge = badge,
+            desaturated = member.suspended,
+            showLetter = true,
+        )
+    }
 }
 
 @Preview

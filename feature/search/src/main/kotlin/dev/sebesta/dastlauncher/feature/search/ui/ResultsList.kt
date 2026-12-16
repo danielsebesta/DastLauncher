@@ -36,13 +36,19 @@ import dev.sebesta.dastlauncher.feature.search.preview.PreviewSearchConditions
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** The results. They start next to the field and grow away from it: with the field at the bottom, upwards. */
+/**
+ * The results. They start next to the field and grow away from it: with the field at the bottom, upwards.
+ *
+ * @param compactBanners the space is short (the keyboard is up), so a permission card at a large font scale keeps
+ * only its title and actions and leaves the room to the results.
+ */
 @Composable
 internal fun ResultsList(
     state: SearchUiState,
     onEvent: (SearchEvent) -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
+    compactBanners: Boolean = false,
 ) {
     val reverse = state.fieldPosition == FieldPosition.Bottom
     val entries = state.resultEntries(reverse)
@@ -58,14 +64,14 @@ internal fun ResultsList(
                     .semantics { traversalIndex = entry.order.toFloat() }
                     .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
             ) {
-                ResultItemContent(item = entry.item, onEvent = onEvent)
+                ResultItemContent(item = entry.item, onEvent = onEvent, compactBanners = compactBanners)
             }
         }
     }
 }
 
 @Composable
-private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) {
+private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit, compactBanners: Boolean) {
     when (item) {
         is ResultItem.SourceHeading -> BlockHeading(stringResource(item.source.labelRes()))
 
@@ -78,6 +84,7 @@ private fun ResultItemContent(item: ResultItem, onEvent: (SearchEvent) -> Unit) 
         is ResultItem.Banner -> BannerCard(
             banner = item.banner,
             blocked = item.blocked,
+            compact = compactBanners,
             onConfirm = { onEvent(SearchEvent.BannerConfirmed(item.banner)) },
             onDismiss = { onEvent(SearchEvent.BannerDismissed(item.banner)) },
         )

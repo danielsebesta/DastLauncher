@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.sampleAppState
  * App sheet, shortcut sheet or folder sheet.
  *
  * [appIcon] replaces the stand-in letter icon in the app sheet's header; the host draws the entry's real icon.
+ * [memberIcon] draws a folder member's real icon, as its favourite row does (rule 36); a letter stands in without it.
  * [loadShortcutIcon] reads a shortcut's own icon, [sizePx] wide, off the main thread; without it, or when it finds
  * nothing, a letter stands in.
  * [state] is the subject: header, shortcuts, limits and which actions apply. The sheet does not read
@@ -35,6 +36,7 @@ fun AppPopupScreen(
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
     appIcon: (@Composable () -> Unit)? = null,
+    memberIcon: (@Composable (FolderMember) -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     folderWidget: (@Composable () -> Unit)? = null,
     notifications: (@Composable () -> Unit)? = null,
@@ -53,6 +55,7 @@ fun AppPopupScreen(
             environment = environment,
             onEvent = onEvent,
             appIcon = appIcon,
+            memberIcon = memberIcon,
             widget = widget,
             folderWidget = folderWidget,
             notifications = notifications,
@@ -67,6 +70,7 @@ private fun SheetPage(
     environment: SheetEnvironment,
     onEvent: (AppPopupEvent) -> Unit,
     appIcon: (@Composable () -> Unit)?,
+    memberIcon: (@Composable (FolderMember) -> Unit)?,
     widget: (@Composable () -> Unit)?,
     folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
@@ -95,6 +99,7 @@ private fun SheetPage(
             page = page,
             environment = environment,
             onEvent = onEvent,
+            memberIcon = memberIcon,
             widget = widget,
             folderWidget = folderWidget,
             notifications = notifications,
@@ -108,6 +113,7 @@ private fun FolderStack(
     page: PopupPage.Folder,
     environment: SheetEnvironment,
     onEvent: (AppPopupEvent) -> Unit,
+    memberIcon: (@Composable (FolderMember) -> Unit)?,
     widget: (@Composable () -> Unit)?,
     folderWidget: (@Composable () -> Unit)?,
     notifications: (@Composable () -> Unit)?,
@@ -120,6 +126,7 @@ private fun FolderStack(
         onDismiss = { onEvent(AppPopupEvent.Close) },
         onEvent = onEvent,
         widget = folderWidget,
+        memberIcon = memberIcon,
     )
     when (child) {
         is MemberSheet.App -> AppSheetHost(

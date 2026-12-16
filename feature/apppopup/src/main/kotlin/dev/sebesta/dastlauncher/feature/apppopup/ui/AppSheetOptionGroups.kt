@@ -1,8 +1,10 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ViewList
@@ -13,9 +15,11 @@ import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -29,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.showsAppSwitches
+import dev.sebesta.dastlauncher.feature.apppopup.logic.useActionList
 
 /**
  * The rows below the Actions tiles, each group a [SegmentedCardGroup] so none sits flat on the sheet: Add widget,
@@ -124,6 +129,9 @@ private fun PopupContentRow(onOverlay: (AppOverlay) -> Unit) {
  * The Screen time row (parity P8): opens the system's per-app usage screen for the package, and shows today's
  * usage minutes when access is granted. Without access the row offers "Grant usage access" instead of the
  * minutes; the row itself is left out entirely when the host has no system screen to open.
+ *
+ * The label has priority over that button: from the large font scale on, the button moves under the row instead of
+ * squeezing "Screen time" into a column of single letters.
  */
 @Composable
 private fun ScreenTimeRow(
@@ -131,28 +139,36 @@ private fun ScreenTimeRow(
     onEvent: (AppPopupEvent) -> Unit,
 ) {
     val minutes = info.minutesToday
-    SheetOptionRow(
-        label = stringResource(R.string.apppopup_screen_time),
-        icon = Icons.Outlined.Timer,
-        onClick = { onEvent(AppPopupEvent.OpenScreenTime) },
-        summary = if (info.usageAccessGranted && minutes != null) {
-            pluralStringResource(R.plurals.apppopup_screen_time_minutes, minutes, minutes)
-        } else {
-            null
-        },
-        trailing = if (info.usageAccessGranted) {
-            null
-        } else {
-            {
-                TextButton(
-                    onClick = { onEvent(AppPopupEvent.GrantUsageAccess) },
-                    contentPadding = PaddingValues(horizontal = Spacing.Small),
-                ) {
-                    Text(text = stringResource(R.string.apppopup_grant_usage_access))
-                }
-            }
-        },
-    )
+    val grant = @Composable {
+        TextButton(
+            onClick = { onEvent(AppPopupEvent.GrantUsageAccess) },
+            contentPadding = PaddingValues(horizontal = Spacing.Small),
+        ) {
+            Text(text = stringResource(R.string.apppopup_grant_usage_access))
+        }
+    }
+    val stacked = !info.usageAccessGranted && useActionList(LocalDensity.current.fontScale)
+    val row = @Composable {
+        SheetOptionRow(
+            label = stringResource(R.string.apppopup_screen_time),
+            icon = Icons.Outlined.Timer,
+            onClick = { onEvent(AppPopupEvent.OpenScreenTime) },
+            summary = if (info.usageAccessGranted && minutes != null) {
+                pluralStringResource(R.plurals.apppopup_screen_time_minutes, minutes, minutes)
+            } else {
+                null
+            },
+            trailing = if (info.usageAccessGranted || stacked) null else grant,
+        )
+    }
+    if (stacked) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+            row()
+            Box(Modifier.padding(end = Spacing.Small, bottom = Spacing.Small)) { grant() }
+        }
+    } else {
+        row()
+    }
 }
 
 /**
@@ -189,6 +205,16 @@ private fun AppSheetOptionGroupsPreview() {
 @Preview(widthDp = 360)
 @Composable
 private fun ScreenTimeRowPreview() {
+    DastLauncherTheme {
+        SegmentedCardGroup {
+            item { ScreenTimeRow(ScreenTimeInfo(minutesToday = null, usageAccessGranted = false), onEvent = {}) }
+        }
+    }
+}
+
+@Preview(widthDp = 360, fontScale = 2f)
+@Composable
+private fun ScreenTimeRowLargeTextPreview() {
     DastLauncherTheme {
         SegmentedCardGroup {
             item { ScreenTimeRow(ScreenTimeInfo(minutesToday = null, usageAccessGranted = false), onEvent = {}) }

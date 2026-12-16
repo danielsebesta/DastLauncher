@@ -48,6 +48,7 @@ import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
 import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
 import dev.sebesta.dastlauncher.feature.search.ui.WebPrivacyDialog
+import dev.sebesta.dastlauncher.feature.search.ui.resultEntries
 import dev.sebesta.dastlauncher.feature.search.ui.searchEngineLabel
 import dev.sebesta.dastlauncher.feature.search.ui.text
 import kotlinx.coroutines.flow.filterIsInstance
@@ -88,8 +89,10 @@ internal fun SearchScreen(
     AnnounceOpening(state.opening)
     ApplySearchSystemBars()
     val listState = rememberLazyListState()
-    // Each change of the text goes back to the best match (rule 7).
-    LaunchedEffect(state.text) { listState.scrollToItem(0) }
+    val leadKey = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom).firstOrNull() }
+        ?.item
+        ?.key
+    KeepResultsAtStart(listState = listState, text = state.text, leadKey = leadKey)
     HideKeyboardWhenListIsDragged(listState)
     val snackbarHost = rememberSnackbarHost(state, onEvent)
 
@@ -244,6 +247,7 @@ private fun SearchResults(
             onEvent = onEvent,
             modifier = listModifier.semantics { traversalIndex = RESULTS_ORDER },
             listState = listState,
+            compactBanners = imeVisible,
         )
         SearchKeyboardButton(
             visible = !imeVisible,

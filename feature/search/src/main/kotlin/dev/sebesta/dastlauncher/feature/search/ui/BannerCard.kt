@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
@@ -33,6 +34,10 @@ import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
  * It is a quiet outlined card, one block high, so a missing permission never outweighs the results around it (polish
  * audit S5): the source and the reason on the start side, both actions on the end side. At large font scales the
  * actions move under the text instead of squeezing it. TalkBack reads the card as one group with its two buttons.
+ *
+ * With [compact] (the keyboard is up) at a large font scale the card drops its reason line, which would otherwise
+ * fill the little room left and push the best match out of view; TalkBack still reads the reason with the title,
+ * and the full card is back as soon as the keyboard closes.
  */
 @Composable
 internal fun BannerCard(
@@ -41,6 +46,7 @@ internal fun BannerCard(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     blocked: Boolean = false,
+    compact: Boolean = false,
 ) {
     val message = stringResource(if (blocked) banner.blockedMessageRes() else banner.messageRes())
     val confirmLabel = stringResource(
@@ -51,6 +57,7 @@ internal fun BannerCard(
         },
     )
     val stacked = LocalDensity.current.fontScale >= SearchLayout.LARGE_FONT_SCALE
+    val brief = stacked && compact
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -61,7 +68,12 @@ internal fun BannerCard(
         border = BorderStroke(Sizes.Stroke, MaterialTheme.colorScheme.outlineVariant),
     ) {
         val text = @Composable { textModifier: Modifier ->
-            BannerText(title = stringResource(banner.source.labelRes()), message = message, modifier = textModifier)
+            BannerText(
+                title = stringResource(banner.source.labelRes()),
+                message = message,
+                modifier = textModifier,
+                showMessage = !brief,
+            )
         }
         val actions = @Composable {
             TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.search_banner_turn_off)) }
@@ -88,18 +100,22 @@ internal fun BannerCard(
 }
 
 @Composable
-private fun BannerText(title: String, message: String, modifier: Modifier = Modifier) {
+private fun BannerText(title: String, message: String, modifier: Modifier = Modifier, showMessage: Boolean = true) {
+    val spoken = stringResource(R.string.search_banner_brief_description, title, message)
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.SegmentedGap)) {
         Text(
             text = title,
+            modifier = if (showMessage) Modifier else Modifier.semantics { contentDescription = spoken },
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurface,
         )
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        if (showMessage) {
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -119,4 +135,10 @@ private fun SearchBanner.messageRes(): Int = when (this) {
 @Composable
 private fun BannerCardPreview() {
     SearchPreviewTheme { BannerCard(banner = SearchBanner.Contacts, onConfirm = {}, onDismiss = {}) }
+}
+
+@Preview(widthDp = 360, fontScale = 2f)
+@Composable
+private fun BannerCardCompactPreview() {
+    SearchPreviewTheme { BannerCard(banner = SearchBanner.Contacts, onConfirm = {}, onDismiss = {}, compact = true) }
 }

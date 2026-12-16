@@ -65,7 +65,9 @@ internal fun FolderMemberBlock(
     onAddApps: () -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    memberIcon: (@Composable (FolderMember) -> Unit)? = null,
 ) {
+    val icon: @Composable (FolderMember) -> Unit = memberIcon ?: { LetterIcon(label = it.name, profile = it.profile) }
     val shown = visibleMembers(members)
     Column(modifier.fillMaxWidth()) {
         if (editing) {
@@ -75,6 +77,7 @@ internal fun FolderMemberBlock(
                     index = index,
                     last = index == shown.lastIndex,
                     onEvent = onEvent,
+                    icon = icon,
                 )
             }
             PopupRow(
@@ -91,7 +94,7 @@ internal fun FolderMemberBlock(
                 Text(text = stringResource(R.string.apppopup_done))
             }
         } else {
-            for (member in shown) MemberRow(member = member, onEvent = onEvent)
+            for (member in shown) MemberRow(member = member, onEvent = onEvent, icon = icon)
         }
     }
 }
@@ -103,6 +106,7 @@ internal fun memberCountText(count: Int): String = pluralStringResource(R.plural
 private fun MemberRow(
     member: FolderMember,
     onEvent: (AppPopupEvent) -> Unit,
+    icon: @Composable (FolderMember) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val options = stringResource(
@@ -117,7 +121,7 @@ private fun MemberRow(
                 onLongClick = { onEvent(AppPopupEvent.OpenMember(member.id)) },
                 onLongClickLabel = options,
             ),
-            leading = { LetterIcon(label = member.name, profile = member.profile) },
+            leading = { icon(member) },
         )
         MemberTags(
             member = member,
@@ -132,6 +136,7 @@ private fun EditingMemberRow(
     index: Int,
     last: Boolean,
     onEvent: (AppPopupEvent) -> Unit,
+    icon: @Composable (FolderMember) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Small)) {
@@ -142,7 +147,7 @@ private fun EditingMemberRow(
                 last = last,
                 onMove = { up -> onEvent(AppPopupEvent.MoveMember(member.id, up)) },
             )
-            LetterIcon(label = member.name, profile = member.profile)
+            icon(member)
             Text(
                 text = member.name,
                 modifier = Modifier

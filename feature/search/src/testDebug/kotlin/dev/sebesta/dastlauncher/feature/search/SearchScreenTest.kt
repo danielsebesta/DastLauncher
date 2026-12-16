@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
@@ -10,9 +15,15 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.unit.Density
+import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldTextRequest
+import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
+import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 import org.junit.Assert.assertEquals
@@ -134,5 +145,78 @@ internal class SearchScreenTest {
         composeRule.onNodeWithText("Show all (3)").performClick()
 
         assertTrue(SearchEvent.FilterSelected(SearchSource.Apps) in events)
+    }
+
+    @Test
+    fun aNewBestMatchArrivingAfterItsTextIsScrolledIntoView() {
+        // The text comes first with the old results; the new best match lands in front of the old first row.
+        val before = appResults("ca", listOf("Calendar") + filler())
+        val after = appResults("ca", listOf("Camera", "Calendar") + filler())
+        var state by mutableStateOf(before)
+        composeRule.setContent {
+            SearchPreviewTheme { SearchScreen(state = state, onEvent = {}, imeVisible = true) }
+        }
+        composeRule.waitForIdle()
+
+        state = after
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Camera").assertIsDisplayed()
+    }
+
+    @Test
+    fun withTheKeyboardUpAtLargeFontThePermissionCardKeepsOnlyItsTitleAndActions() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                SearchPreviewTheme {
+                    SearchScreen(state = SearchPreviewData.keyboardResults, onEvent = {}, imeVisible = true)
+                }
+            }
+        }
+        val reason = "Let DastLauncher read your contacts to find people by name."
+
+        composeRule.onNodeWithText(reason).assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Contacts. $reason").assertExists()
+        composeRule.onNodeWithText("Allow").assertExists()
+        composeRule.onNodeWithText("Camera").assertIsDisplayed()
+    }
+
+    @Test
+    fun withTheKeyboardClosedThePermissionCardKeepsItsReason() {
+        composeRule.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 2f)) {
+                SearchPreviewTheme {
+                    SearchScreen(state = SearchPreviewData.keyboardResults, onEvent = {}, imeVisible = false)
+                }
+            }
+        }
+
+        composeRule.onNodeWithText("Let DastLauncher read your contacts to find people by name.").assertExists()
+    }
+
+    private fun filler() = (1..FILLER_ROWS).map { "Cafe $it" }
+
+    private fun appResults(text: String, labels: List<String>): SearchUiState {
+        val rows = labels.map { label ->
+            SearchRow.App(
+                AppEntryId("test.${label.lowercase().replace(' ', '.')}", "Main", 0L),
+                label,
+                ProfileKind.Personal,
+                Availability.Available,
+            )
+        }
+        return SearchUiState(
+            text = text,
+            body = SearchBody.Results(listOf(SearchBlock.Rows(SearchSource.Apps, rows))),
+            chips = listOf(SearchPreviewData.duckDuckGo),
+            bestMatchKey = rows.first().key,
+            filters = listOf(SearchSource.Apps),
+        )
+    }
+
+    private companion object {
+        const val FILLER_ROWS = 20
     }
 }

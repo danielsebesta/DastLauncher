@@ -49,11 +49,13 @@ internal fun RowPopupContent(
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
         val closeTint = MaterialTheme.colorScheme.onSurfaceVariant
         val headingStyle = MaterialTheme.typography.labelMedium
-        if (icon != null) {
-            SheetHeader(header = header, onClose = onClose, onActivate = onActivate, closeTint = closeTint, icon = icon)
-        } else {
-            SheetHeader(header = header, onClose = onClose, onActivate = onActivate, closeTint = closeTint)
-        }
+        SheetHeader(
+            header = header,
+            onClose = onClose,
+            onActivate = onActivate,
+            closeTint = closeTint,
+            icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
+        )
         blocks.stateLine?.let { StateLineRow(line = it, onEvent = onEvent) }
         if (blocks.widget && widget != null) {
             Column(

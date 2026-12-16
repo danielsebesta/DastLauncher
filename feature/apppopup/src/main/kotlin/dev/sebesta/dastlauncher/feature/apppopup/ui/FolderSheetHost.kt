@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -17,8 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.apppopup.FolderMember
 import dev.sebesta.dastlauncher.feature.apppopup.FolderSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
@@ -33,6 +37,7 @@ internal fun FolderSheetHost(
     onDismiss: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
     widget: (@Composable () -> Unit)? = null,
+    memberIcon: (@Composable (FolderMember) -> Unit)? = null,
 ) {
     var editing by rememberSaveable(content.folderId) { mutableStateOf(false) }
     var renaming by rememberSaveable(content.folderId) { mutableStateOf(false) }
@@ -49,6 +54,7 @@ internal fun FolderSheetHost(
             content = content,
             editing = editing,
             widget = widget,
+            memberIcon = memberIcon,
             controls = FolderControls(
                 onDismiss = requestClose,
                 onEvent = onEvent,
@@ -97,6 +103,7 @@ private fun FolderPage(
     content: FolderSheetContent,
     editing: Boolean,
     widget: (@Composable () -> Unit)?,
+    memberIcon: (@Composable (FolderMember) -> Unit)?,
     controls: FolderControls,
 ) {
     val count = visibleMembers(content.members).size
@@ -105,6 +112,7 @@ private fun FolderPage(
             header = HeaderModel(title = content.name, subtitle = memberCountText(count)),
             onClose = controls.onDismiss,
             closeTint = MaterialTheme.colorScheme.onSurfaceVariant,
+            icon = { PopupRowIcon(imageVector = Icons.Outlined.Folder, slot = Sizes.AppIcon) },
         )
         // The folder's one widget sits under the header, capped so the members and actions stay reachable
         // (parity W8; the same 30 % rule the row popup's widget follows).
@@ -123,6 +131,7 @@ private fun FolderPage(
             onEvent = controls.onEvent,
             onAddApps = controls.onAddApps,
             onDone = controls.onDone,
+            memberIcon = memberIcon,
         )
         if (!editing) {
             BlockHeading(

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="media_card_open_session">Öppna %1$s</string>
+  <string name="media_card_hide">Dölj</string>
+  <string name="media_card_show">Visa</string>
+  <string name="media_card_more_actions">Fler åtgärder</string>
+  <string name="media_card_switch_session">Byt spelare, %1$s</string>
+  <string name="media_card_previous">Föregående spår</string>
+  <string name="media_card_next">Nästa spår</string>
+  <string name="media_card_play">Spela upp</string>
+  <string name="media_card_pause">Pausa</string>
+  <string name="media_card_stop">Stoppa</string>
+  <string name="media_card_progress">Uppspelningsförlopp</string>
+  <string name="media_card_progress_position">%1$s av %2$s</string>
+  <string name="music_suggestion_title_wired">Hörlurar anslutna</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth-hörlurar anslutna</string>
+  <string name="music_suggestion_message">Börja lyssna i %1$s?</string>
+  <string name="music_suggestion_open">Öppna %1$s</string>
+  <string name="music_suggestion_not_now">Inte nu</string>
+  <string name="music_suggestion_dismiss_icon">Stäng förslag</string>
+  <string name="music_suggestion_headphones_icon">Hörlurar</string>
+</resources>

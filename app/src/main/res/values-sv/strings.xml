@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncher skärmlås</string>
+  <string name="lock_service_description">Låser skärmen när en gest du har ställt in begär det. Läser aldrig av skärmen, det du skriver eller dina appar.</string>
+  <string name="pin_request_title">Lägga till i favoriter?</string>
+  <string name="pin_request_from_app">Från %1$s</string>
+  <string name="pin_request_add">Lägg till</string>
+  <string name="pin_request_cancel">Avbryt</string>
+  <string name="pin_request_close">Stäng</string>
+  <string name="pin_request_already_pinned">Redan i favoriter</string>
+  <string name="pin_request_cannot_add">Den här genvägen kan inte läggas till längre</string>
+  <string name="pin_request_private_space">Genvägar från Privat utrymme kan inte läggas till</string>
+  <string name="pin_request_work_profile">Jobb</string>
+  <string name="pin_request_widget_title">Lägga till widgeten på startskärmen?</string>
+  <string name="pin_request_add_widget">Lägg till widget</string>
+  <string name="pin_request_widget_cannot_add">Den här widgeten kan inte läggas till längre</string>
+</resources>

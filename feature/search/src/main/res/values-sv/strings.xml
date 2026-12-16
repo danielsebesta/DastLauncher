@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="search_field_label">Sök</string>
+  <string name="search_action_close">Stäng sökningen</string>
+  <string name="search_action_clear">Rensa text</string>
+  <string name="search_best_match">Bästa träffen. Tryck på Retur för att öppna.</string>
+  <string name="search_hint_empty">Skriv för att hitta en app, räkna eller konvertera enheter.</string>
+  <string name="search_suggestions_heading">Föreslagna appar</string>
+  <string name="search_loading_apps">Läser in appar</string>
+  <string name="search_no_results">Inga resultat för “%1$s”</string>
+  <string name="search_no_results_hint">Tryck på Retur för att söka på webben. Webbläsaren skickar texten till sökmotorn, inte DastLauncher.</string>
+  <string name="search_store_row">Sök “%1$s” i %2$s</string>
+  <string name="search_store_generic">appbutik</string>
+  <string name="search_show_all">Visa alla (%1$d)</string>
+  <string name="search_source_commands">Kommandon</string>
+  <string name="search_source_apps">Appar</string>
+  <string name="search_source_tools">Kalkylator, enheter och tid</string>
+  <string name="search_source_shortcuts">Genvägar</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Kontakter</string>
+  <string name="search_source_calendar">Kalender</string>
+  <string name="search_source_files">Filer</string>
+  <string name="search_filter_all">Alla</string>
+  <string name="search_filters_name">Filtrera resultat</string>
+  <string name="search_chip_call">Ring</string>
+  <string name="search_chip_message">Meddelande</string>
+  <string name="search_chip_add_contact">Lägg till kontakt</string>
+  <string name="search_chip_email">E-post</string>
+  <string name="search_chip_open">Öppna</string>
+  <string name="search_chip_web_description">Sök på webben med %1$s</string>
+  <string name="search_profile_work">Jobb</string>
+  <string name="search_profile_private">Privat</string>
+  <string name="search_tag_paused">Pausad</string>
+  <string name="search_tag_hidden">Dold</string>
+  <string name="search_action_keyboard">Visa tangentbordet</string>
+  <string name="search_action_copy">Kopiera</string>
+  <string name="search_action_copy_number">Kopiera %1$s</string>
+  <string name="search_calculation_description">%1$s är lika med %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s är lika med %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s är %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">om %d dag</item>
+    <item quantity="other">om %d dagar</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">för %d dag sedan</item>
+    <item quantity="other">för %d dagar sedan</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Cannot divide by zero</string>
+  <string name="search_error_too_large">Resultatet är för stort</string>
+  <string name="search_error_outside_domain">Odefinierat för det här värdet</string>
+  <string name="search_error_invalid_arguments">Ogiltiga argument för åtgärden</string>
+  <string name="search_boolean_true">sant</string>
+  <string name="search_boolean_false">falskt</string>
+  <string name="search_auto_launch">Öppnar %1$s</string>
+  <string name="search_message_app_unavailable">%1$s är inte längre tillgänglig</string>
+  <string name="search_message_nothing_can_open">Ingen app kan öppna det här</string>
+  <string name="search_message_copied">Kopierat</string>
+  <string name="search_banner_shortcuts">Appgenvägar kräver att DastLauncher är din startskärmsapp.</string>
+  <string name="search_banner_contacts">Tillåt DastLauncher att läsa dina kontakter för att hitta personer efter namn.</string>
+  <string name="search_banner_calendar">Tillåt DastLauncher att läsa kalendern för att hitta händelser.</string>
+  <string name="search_banner_files">Tillåt DastLauncher att läsa dina foton, videor och ljudfiler för att hitta dem efter namn.</string>
+  <string name="search_banner_contacts_blocked">Android frågar inte längre om kontaktbehörighet. Aktivera den för DastLauncher i Inställningar.</string>
+  <string name="search_banner_open_settings">Öppna inställningar</string>
+  <string name="search_banner_allow">Tillåt</string>
+  <string name="search_banner_set_home">Ange som startskärmsapp</string>
+  <string name="search_banner_turn_off">Inaktivera</string>
+  <string name="search_banner_brief_description" translatable="false">%1$s. %2$s</string>
+  <string name="search_action_options">Sökalternativ</string>
+  <string name="search_menu_engine">Sökmotor</string>
+  <string name="search_menu_contacts">Kontakter</string>
+  <string name="search_menu_suggestions">Föreslagna appar</string>
+  <string name="search_menu_calculator">Kalkylator</string>
+  <string name="search_menu_swipe_up">Svep uppåt för att söka</string>
+  <string name="search_engine_none">Inget</string>
+  <string name="search_engine_none_summary">Inget skickas till webben</string>
+  <string name="search_engine_system">Systemets webbsökning</string>
+  <string name="search_menu_engine_note">Webbläsaren skickar texten till sökmotorn, inte DastLauncher.</string>
+  <string name="search_privacy_title">Sök på webben</string>
+  <string name="search_privacy_message">Texten du skrev lämnar den här enheten. Webbläsaren skickar den till %1$s, inte DastLauncher.</string>
+  <string name="search_privacy_confirm">Sök</string>
+  <string name="search_privacy_cancel">Avbryt</string>
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Öppna DastLaunchers inställningar</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Visa eller Dölj Alfabetisk listremsa</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Byt till nästa temastil</string>
+  <string name="search_command_dialog_title">Köra %1$s?</string>
+  <string name="search_command_run">Kör</string>
+  <string name="search_command_cancel">Avbryt</string>
+</resources>

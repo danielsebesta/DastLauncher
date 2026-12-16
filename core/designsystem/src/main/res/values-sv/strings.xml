@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="designsystem_unread_notification">Oläst avisering: %1$s</string>
+  <string name="designsystem_notification">Avisering: %1$s</string>
+  <string name="designsystem_action_back">Tillbaka</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d avisering</item>
+    <item quantity="other">%1$d aviseringar</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Fler än %1$s avisering</item>
+    <item quantity="other">Fler än %1$s aviseringar</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

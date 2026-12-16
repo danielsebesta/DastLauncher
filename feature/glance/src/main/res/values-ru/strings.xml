@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Открыть часы</string>
+  <string name="glance_action_open_calendar">Открыть календарь</string>
+  <string name="glance_action_open_alarm">Открыть будильник</string>
+  <string name="glance_action_open_battery">Открыть настройки батареи</string>
+  <string name="glance_action_open_event">Открыть событие</string>
+  <string name="glance_action_allow_calendar">Разрешить доступ к календарю</string>
+  <string name="glance_action_hide_media">Скрыть управление медиа</string>
+  <string name="glance_action_show_media">Показать управление медиа</string>
+  <string name="glance_action_open_menu">Открыть меню главного экрана</string>
+  <string name="glance_action_open_search">Открыть поиск</string>
+  <string name="glance_action_lock_screen">Заблокировать экран</string>
+  <string name="glance_action_open_app">Открыть приложение</string>
+
+  <string name="glance_menu_title">Меню главного экрана</string>
+  <string name="glance_menu_clock_style">Стиль часов</string>
+  <string name="glance_menu_clock_style_default">По умолчанию</string>
+  <string name="glance_menu_clock_style_bold">Жирные в две строки</string>
+  <string name="glance_clock_style_compact">Компактный</string>
+  <string name="glance_clock_style_tonal_two_line">Тональные в две строки</string>
+  <string name="glance_clock_style_weight_contrast">Жирные и тонкие</string>
+  <string name="glance_clock_style_spaced_thin">Тонкие с интервалом</string>
+  <string name="glance_clock_style_spelled_out">Словами</string>
+  <string name="glance_clock_style_divider">Разделённые</string>
+  <string name="glance_clock_minutes_zero">ровно</string>
+  <string name="glance_clock_minutes_single">ноль %1$s</string>
+  <string name="glance_menu_calendar">Календарь</string>
+  <string name="glance_menu_calendar_summary">Показывать ближайшее событие в заголовке</string>
+  <string name="glance_menu_add_widget">Добавить свой виджет</string>
+  <string name="glance_menu_move_resize_widget">Переместить / изменить размер виджета</string>
+  <string name="glance_menu_show_media">Показывать медиаплеер</string>
+  <string name="glance_menu_battery_percentage">Показывать заряд в процентах</string>
+  <string name="glance_menu_battery_percentage_summary">Всегда показывать батарею в заголовке</string>
+  <string name="glance_menu_move_block">Переместить часы и избранное</string>
+  <string name="glance_menu_go_to_favourites">Перейти к избранному</string>
+  <string name="glance_menu_go_to_favourites_summary">Удерживайте избранное, чтобы изменить порядок</string>
+  <string name="glance_menu_settings">Настройки DastLauncher</string>
+
+  <string name="glance_slot_alarm">Будильник %1$s</string>
+  <string name="glance_slot_charging">Зарядка · %1$d%%</string>
+  <string name="glance_slot_low_battery">Низкий заряд · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Экономия заряда · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Батарея · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Показать ближайшее событие</string>
+  <string name="glance_do_not_disturb_on">Режим «Не беспокоить» включён</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">начинается сейчас</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">через %1$d минуту</item>
+    <item quantity="few">через %1$d минуты</item>
+    <item quantity="many">через %1$d минут</item>
+    <item quantity="other">через %1$d минуты</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">Сводка уведомлений</string>
+  <string name="glance_menu_notification_summary_summary">Что накопилось, по приложениям</string>
+
+  <string name="glance_summary_title">Сводка уведомлений</string>
+  <string name="glance_summary_open">Открыть</string>
+  <string name="glance_summary_work">Рабочий</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Содержимое скрыто</string>
+  <string name="glance_summary_open_failed">Не удалось открыть уведомление</string>
+  <string name="glance_summary_empty_title">Нет уведомлений</string>
+  <string name="glance_summary_empty_message">Вы всё прочитали.</string>
+  <string name="glance_summary_access_message">Включите доступ к уведомлениям, чтобы видеть здесь сводку уведомлений</string>
+  <string name="glance_summary_access_allow">Разрешить</string>
+  <string name="glance_summary_access_not_now">Не сейчас</string>
+  <string name="glance_summary_open_app">Открыть приложение</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Скрыть уведомление от %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Показать ещё %1$d</item>
+    <item quantity="few">Показать ещё %1$d</item>
+    <item quantity="many">Показать ещё %1$d</item>
+    <item quantity="other">Показать ещё %1$d</item>
+  </plurals>
+  <string name="glance_summary_show_less">Свернуть</string>
+  <string name="glance_summary_close">Закрыть сводку</string>
+  <string name="glance_summary_close_and_schedule">Закрыть и запланировать следующую</string>
+  <string name="glance_summary_next_at">Следующая сводка в %1$s</string>
+  <string name="glance_summary_schedule_hint">Получайте одно тихое уведомление только с количеством в выбранное вами время.</string>
+  <string name="glance_summary_channel_name">Сводка уведомлений</string>
+  <string name="glance_summary_channel_description">Тихое напоминание о том, сколько уведомлений вас ждёт.</string>
+  <string name="glance_schedule_title">Ежедневная сводка</string>
+  <string name="glance_schedule_explanation">В указанное ниже время DastLauncher отправляет одно тихое уведомление с количеством ожидающих уведомлений, не раскрывая их содержимого. Нажмите на него, чтобы открыть сводку.</string>
+  <string name="glance_schedule_turn_on">Включить</string>
+  <string name="glance_schedule_cancel">Отменить</string>
+  <string name="glance_schedule_permission_denied">Уведомления для DastLauncher заблокированы, поэтому сводку не отправить. Разрешите их в системных настройках и повторите попытку.</string>
+  <string name="glance_schedule_add_time">Добавить время</string>
+  <string name="glance_schedule_remove_time">Удалить %1$s</string>
+  <string name="glance_schedule_time_title">Время сводки</string>
+  <string name="glance_schedule_time_confirm">ОК</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d уведомление</item>
+    <item quantity="few">%1$d уведомления</item>
+    <item quantity="many">%1$d уведомлений</item>
+    <item quantity="other">%1$d уведомления</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s из %2$d приложения</item>
+    <item quantity="few">%1$s из %2$d приложений</item>
+    <item quantity="many">%1$s из %2$d приложений</item>
+    <item quantity="other">%1$s из %2$d приложения</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>ноль</item>
+    <item>один</item>
+    <item>два</item>
+    <item>три</item>
+    <item>четыре</item>
+    <item>пять</item>
+    <item>шесть</item>
+    <item>семь</item>
+    <item>восемь</item>
+    <item>девять</item>
+    <item>десять</item>
+    <item>одиннадцать</item>
+    <item>двенадцать</item>
+    <item>тринадцать</item>
+    <item>четырнадцать</item>
+    <item>пятнадцать</item>
+    <item>шестнадцать</item>
+    <item>семнадцать</item>
+    <item>восемнадцать</item>
+    <item>девятнадцать</item>
+    <item>двадцать</item>
+    <item>двадцать один</item>
+    <item>двадцать два</item>
+    <item>двадцать три</item>
+    <item>двадцать четыре</item>
+    <item>двадцать пять</item>
+    <item>двадцать шесть</item>
+    <item>двадцать семь</item>
+    <item>двадцать восемь</item>
+    <item>двадцать девять</item>
+    <item>тридцать</item>
+    <item>тридцать один</item>
+    <item>тридцать два</item>
+    <item>тридцать три</item>
+    <item>тридцать четыре</item>
+    <item>тридцать пять</item>
+    <item>тридцать шесть</item>
+    <item>тридцать семь</item>
+    <item>тридцать восемь</item>
+    <item>тридцать девять</item>
+    <item>сорок</item>
+    <item>сорок один</item>
+    <item>сорок два</item>
+    <item>сорок три</item>
+    <item>сорок четыре</item>
+    <item>сорок пять</item>
+    <item>сорок шесть</item>
+    <item>сорок семь</item>
+    <item>сорок восемь</item>
+    <item>сорок девять</item>
+    <item>пятьдесят</item>
+    <item>пятьдесят один</item>
+    <item>пятьдесят два</item>
+    <item>пятьдесят три</item>
+    <item>пятьдесят четыре</item>
+    <item>пятьдесят пять</item>
+    <item>пятьдесят шесть</item>
+    <item>пятьдесят семь</item>
+    <item>пятьдесят восемь</item>
+    <item>пятьдесят девять</item>
+  </string-array>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Нажатие</string>
+  <string name="home_quickpick_slot_swipe_up">Смахнуть вверх</string>
+  <string name="home_quickpick_flashlight">Фонарик</string>
+  <string name="home_quickpick_state_on">Включён</string>
+  <string name="home_quickpick_state_off">Выключен</string>
+</resources>

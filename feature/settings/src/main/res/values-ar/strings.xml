@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">نجمة ناعمة</string>
   <string name="settings_icon_shape_pebble">حصاة</string>
   <string name="settings_home_app_title">تطبيق الشاشة الرئيسية</string>
+  <string name="settings_home_group_screen">الشاشة الرئيسية</string>
   <string name="settings_home_app_is_home">DastLauncher هو شاشتك الرئيسية</string>
   <string name="settings_home_app_is_not_home">DastLauncher ليس شاشتك الرئيسية</string>
   <string name="settings_thumb_side_title">جانب الإبهام</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">إيقاف البحث على الويب</string>
   <string name="settings_web_engine_system">بحث الويب من النظام</string>
   <string name="settings_notifications_access_title">الوصول إلى الإشعارات</string>
+  <string name="settings_notifications_group_previews">الشارات والمعاينات</string>
   <string name="settings_notifications_access_on">مفعّل</string>
   <string name="settings_notifications_access_off">متوقف</string>
   <string name="settings_notifications_access_details">معاينات أسفل الصفوف، وشارات على الأيقونات، وقارئ الإشعارات</string>
@@ -228,6 +230,7 @@
   <string name="settings_gestures_reset">إعادة تعيين الإيماءات إلى الإعدادات الافتراضية</string>
   <string name="settings_gestures_reset_summary">تعود جميع الإيماءات إلى إعداداتها الأصلية، بينما تبقى خدمة القفل كما هي</string>
   <string name="settings_private_space_title">المساحة الخاصة</string>
+  <string name="settings_privacy_group_profiles">الملفات الشخصية</string>
   <string name="settings_private_space_summary">مساحة Android المنفصلة للتطبيقات، في نهاية قائمة التطبيقات</string>
   <string name="settings_private_space_needs_home">يتطلب تعيين DastLauncher كتطبيق الشاشة الرئيسية</string>
   <string name="settings_private_space_hide_title">الإخفاء عند القفل</string>

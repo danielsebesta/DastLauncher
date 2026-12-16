@@ -94,6 +94,7 @@
     <string name="settings_icon_shape_soft_burst">Yumuşak ışın</string>
     <string name="settings_icon_shape_pebble">Çakıl</string>
     <string name="settings_home_app_title">Ana ekran uygulaması</string>
+    <string name="settings_home_group_screen">Ana ekran</string>
     <string name="settings_home_app_is_home">DastLauncher ana ekran uygulamanız</string>
     <string name="settings_home_app_is_not_home">DastLauncher ana ekran uygulamanız değil</string>
     <string name="settings_thumb_side_title">Başparmak tarafı</string>
@@ -124,6 +125,7 @@
     <string name="settings_web_engine_none_summary">Web aramasını kapat</string>
     <string name="settings_web_engine_system">Sistem web araması</string>
     <string name="settings_notifications_access_title">Bildirim erişimi</string>
+    <string name="settings_notifications_group_previews">Rozetler ve önizlemeler</string>
     <string name="settings_notifications_access_on">Açık</string>
     <string name="settings_notifications_access_off">Kapalı</string>
     <string name="settings_notifications_access_details">Satırların altında önizlemeler, simgelerde rozetler ve bildirim dinleyicisi</string>
@@ -224,6 +226,7 @@
     <string name="settings_gestures_reset">Hareketleri varsayılana sıfırla</string>
     <string name="settings_gestures_reset_summary">Tüm hareket atamaları ilk ayarlarına döner. Kilit hizmeti değişmez</string>
     <string name="settings_private_space_title">Özel Alan</string>
+    <string name="settings_privacy_group_profiles">Profiller</string>
     <string name="settings_private_space_summary">Uygulama listesinin sonunda yer alan, Android’in uygulamalara özel alanı</string>
     <string name="settings_private_space_needs_home">DastLauncher’ın ana ekran uygulaması olması gerekir</string>
     <string name="settings_private_space_hide_title">Kilitliyken gizle</string>

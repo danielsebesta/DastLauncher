@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Éclat doux</string>
   <string name="settings_icon_shape_pebble">Galet</string>
   <string name="settings_home_app_title">Appli de l\'écran d\'accueil</string>
+  <string name="settings_home_group_screen">Écran d\'accueil</string>
   <string name="settings_home_app_is_home">DastLauncher est votre écran d\'accueil</string>
   <string name="settings_home_app_is_not_home">DastLauncher n\'est pas votre écran d\'accueil</string>
   <string name="settings_thumb_side_title">Côté du pouce</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Désactiver la recherche Web</string>
   <string name="settings_web_engine_system">Recherche Web du système</string>
   <string name="settings_notifications_access_title">Accès aux notifications</string>
+  <string name="settings_notifications_group_previews">Badges et aperçus</string>
   <string name="settings_notifications_access_on">Activé</string>
   <string name="settings_notifications_access_off">Désactivé</string>
   <string name="settings_notifications_access_details">Aperçus sous les lignes, badges sur les icônes, service d\'écoute des notifications</string>
@@ -225,6 +227,7 @@
   <string name="settings_gestures_reset">Rétablir les gestes par défaut</string>
   <string name="settings_gestures_reset_summary">Chaque association revient à son réglage d\'origine. Le service de verrouillage n\'est pas modifié</string>
   <string name="settings_private_space_title">Espace privé</string>
+  <string name="settings_privacy_group_profiles">Profils</string>
   <string name="settings_private_space_summary">L\'espace séparé d\'Android pour les applis, à la fin de la liste des applis</string>
   <string name="settings_private_space_needs_home">Nécessite DastLauncher comme appli de l\'écran d\'accueil</string>
   <string name="settings_private_space_hide_title">Masquer quand il est verrouillé</string>

@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Estallido suave</string>
   <string name="settings_icon_shape_pebble">Guijarro</string>
   <string name="settings_home_app_title">App de pantalla principal</string>
+  <string name="settings_home_group_screen">Pantalla principal</string>
   <string name="settings_home_app_is_home">DastLauncher es tu pantalla principal</string>
   <string name="settings_home_app_is_not_home">DastLauncher no es tu pantalla principal</string>
   <string name="settings_thumb_side_title">Lado del pulgar</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Desactivar búsqueda web</string>
   <string name="settings_web_engine_system">Búsqueda web del sistema</string>
   <string name="settings_notifications_access_title">Acceso a notificaciones</string>
+  <string name="settings_notifications_group_previews">Puntos de notificación y vistas previas</string>
   <string name="settings_notifications_access_on">Activado</string>
   <string name="settings_notifications_access_off">Desactivado</string>
   <string name="settings_notifications_access_details">Vistas previas bajo las filas, puntos de notificación en los iconos y servicio de notificaciones</string>
@@ -225,6 +227,7 @@
   <string name="settings_gestures_reset">Restablecer gestos predeterminados</string>
   <string name="settings_gestures_reset_summary">Devuelve cada gesto a su valor inicial. El servicio de bloqueo no se modifica</string>
   <string name="settings_private_space_title">Espacio privado</string>
+  <string name="settings_privacy_group_profiles">Perfiles</string>
   <string name="settings_private_space_summary">El espacio independiente de Android para apps, al final de la lista de apps</string>
   <string name="settings_private_space_needs_home">Requiere que DastLauncher sea la app de pantalla principal</string>
   <string name="settings_private_space_hide_title">Ocultar cuando esté bloqueado</string>

@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">М\'який спалах</string>
   <string name="settings_icon_shape_pebble">Галька</string>
   <string name="settings_home_app_title">Додаток головного екрана</string>
+  <string name="settings_home_group_screen">Головний екран</string>
   <string name="settings_home_app_is_home">DastLauncher — ваш головний екран</string>
   <string name="settings_home_app_is_not_home">DastLauncher не є вашим головним екраном</string>
   <string name="settings_thumb_side_title">Бік великого пальця</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Вимкнути пошук в інтернеті</string>
   <string name="settings_web_engine_system">Системний пошук в інтернеті</string>
   <string name="settings_notifications_access_title">Доступ до сповіщень</string>
+  <string name="settings_notifications_group_previews">Лічильники й перегляди</string>
   <string name="settings_notifications_access_on">Увімкнено</string>
   <string name="settings_notifications_access_off">Вимкнено</string>
   <string name="settings_notifications_access_details">Перегляди під рядками, лічильники на значках, слухач сповіщень</string>
@@ -226,6 +228,7 @@
   <string name="settings_gestures_reset">Скинути жести до типових</string>
   <string name="settings_gestures_reset_summary">Кожен жест повернеться до початкового. Служби блокування це не стосується</string>
   <string name="settings_private_space_title">Приватний простір</string>
+  <string name="settings_privacy_group_profiles">Профілі</string>
   <string name="settings_private_space_summary">Окремий простір Android для додатків, у кінці списку додатків</string>
   <string name="settings_private_space_needs_home">Потрібен DastLauncher як додаток головного екрана</string>
   <string name="settings_private_space_hide_title">Ховати, коли заблоковано</string>

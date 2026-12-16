@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Explosão suave</string>
   <string name="settings_icon_shape_pebble">Seixo</string>
   <string name="settings_home_app_title">App da tela inicial</string>
+  <string name="settings_home_group_screen">Tela inicial</string>
   <string name="settings_home_app_is_home">O DastLauncher é sua tela inicial</string>
   <string name="settings_home_app_is_not_home">O DastLauncher não é sua tela inicial</string>
   <string name="settings_thumb_side_title">Lado do polegar</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Desativar pesquisa na web</string>
   <string name="settings_web_engine_system">Pesquisa na web do sistema</string>
   <string name="settings_notifications_access_title">Acesso às notificações</string>
+  <string name="settings_notifications_group_previews">Indicadores e prévias</string>
   <string name="settings_notifications_access_on">Ativado</string>
   <string name="settings_notifications_access_off">Desativado</string>
   <string name="settings_notifications_access_details">Prévias abaixo dos apps, indicadores nos ícones e serviço de notificações</string>
@@ -225,6 +227,7 @@
   <string name="settings_gestures_reset">Redefinir gestos para o padrão</string>
   <string name="settings_gestures_reset_summary">Restaura todos os gestos para o padrão. O serviço de bloqueio não é alterado.</string>
   <string name="settings_private_space_title">Espaço privado</string>
+  <string name="settings_privacy_group_profiles">Perfis</string>
   <string name="settings_private_space_summary">Espaço separado do Android para apps, no fim da lista</string>
   <string name="settings_private_space_needs_home">Precisa do DastLauncher como app da tela inicial</string>
   <string name="settings_private_space_hide_title">Ocultar quando bloqueado</string>

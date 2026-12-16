@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Raggiera morbida</string>
   <string name="settings_icon_shape_pebble">Ciottolo</string>
   <string name="settings_home_app_title">App per la schermata Home</string>
+  <string name="settings_home_group_screen">Schermata Home</string>
   <string name="settings_home_app_is_home">DastLauncher è la schermata Home</string>
   <string name="settings_home_app_is_not_home">DastLauncher non è la schermata Home</string>
   <string name="settings_thumb_side_title">Lato del pollice</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Disattiva la ricerca web</string>
   <string name="settings_web_engine_system">Ricerca web di sistema</string>
   <string name="settings_notifications_access_title">Accesso alle notifiche</string>
+  <string name="settings_notifications_group_previews">Badge e anteprime</string>
   <string name="settings_notifications_access_on">Attivo</string>
   <string name="settings_notifications_access_off">Disattivo</string>
   <string name="settings_notifications_access_details">Anteprime sotto le righe, badge sulle icone, lettura notifiche</string>
@@ -225,6 +227,7 @@
   <string name="settings_gestures_reset">Ripristina i gesti predefiniti</string>
   <string name="settings_gestures_reset_summary">Ripristina tutte le azioni assegnate. Il servizio di blocco schermo non viene modificato</string>
   <string name="settings_private_space_title">Spazio privato</string>
+  <string name="settings_privacy_group_profiles">Profili</string>
   <string name="settings_private_space_summary">Lo spazio separato di Android per le app, in fondo all’elenco</string>
   <string name="settings_private_space_needs_home">Richiede DastLauncher come app della schermata Home</string>
   <string name="settings_private_space_hide_title">Nascondi quando bloccato</string>

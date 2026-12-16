@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Lágy csillag</string>
   <string name="settings_icon_shape_pebble">Kavics</string>
   <string name="settings_home_app_title">Kezdőképernyő-alkalmazás</string>
+  <string name="settings_home_group_screen">Kezdőképernyő</string>
   <string name="settings_home_app_is_home">A DastLauncher az alapértelmezett kezdőképernyő</string>
   <string name="settings_home_app_is_not_home">A DastLauncher nem az alapértelmezett kezdőképernyő</string>
   <string name="settings_thumb_side_title">Hüvelykujj oldala</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Webes keresés kikapcsolása</string>
   <string name="settings_web_engine_system">Rendszer webes keresése</string>
   <string name="settings_notifications_access_title">Értesítési hozzáférés</string>
+  <string name="settings_notifications_group_previews">Jelvények és előnézetek</string>
   <string name="settings_notifications_access_on">Be</string>
   <string name="settings_notifications_access_off">Ki</string>
   <string name="settings_notifications_access_details">Előnézetek a sorok alatt, jelvények az ikonokon, az értesítésfigyelő</string>
@@ -224,6 +226,7 @@
   <string name="settings_gestures_reset">Kézmozdulatok alaphelyzetbe állítása</string>
   <string name="settings_gestures_reset_summary">Minden művelet visszaáll az alapértelmezett értékére. A képernyőzár-szolgáltatás beállítása megmarad.</string>
   <string name="settings_private_space_title">Privát tér</string>
+  <string name="settings_privacy_group_profiles">Profilok</string>
   <string name="settings_private_space_summary">Az Android elkülönített alkalmazásterülete az alkalmazáslista végén</string>
   <string name="settings_private_space_needs_home">Ehhez a DastLaunchert kell beállítani kezdőképernyő-alkalmazásként.</string>
   <string name="settings_private_space_hide_title">Elrejtés zároláskor</string>

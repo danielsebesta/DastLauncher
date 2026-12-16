@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Zachte ster</string>
   <string name="settings_icon_shape_pebble">Kiezel</string>
   <string name="settings_home_app_title">Startapp</string>
+  <string name="settings_home_group_screen">Startscherm</string>
   <string name="settings_home_app_is_home">DastLauncher is je startscherm</string>
   <string name="settings_home_app_is_not_home">DastLauncher is niet je startscherm</string>
   <string name="settings_thumb_side_title">Duimzijde</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Zoeken op internet uitzetten</string>
   <string name="settings_web_engine_system">Systeemzoekmachine</string>
   <string name="settings_notifications_access_title">Toegang tot meldingen</string>
+  <string name="settings_notifications_group_previews">Badges en voorbeelden</string>
   <string name="settings_notifications_access_on">Aan</string>
   <string name="settings_notifications_access_off">Uit</string>
   <string name="settings_notifications_access_details">Voorbeelden onder rijen, badges op pictogrammen, de meldingenlistener</string>
@@ -224,6 +226,7 @@
   <string name="settings_gestures_reset">Gebaren herstellen naar standaard</string>
   <string name="settings_gestures_reset_summary">Elke koppeling terug naar hoe die eerst stond. De vergrendeldienst blijft met rust</string>
   <string name="settings_private_space_title">Privéruimte</string>
+  <string name="settings_privacy_group_profiles">Profielen</string>
   <string name="settings_private_space_summary">De aparte app-ruimte van Android, aan het eind van de app-lijst</string>
   <string name="settings_private_space_needs_home">DastLauncher moet de startapp zijn</string>
   <string name="settings_private_space_hide_title">Verbergen wanneer vergrendeld</string>

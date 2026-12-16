@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">Mäkká hviezda</string>
   <string name="settings_icon_shape_pebble">Kamienok</string>
   <string name="settings_home_app_title">Aplikácia domovskej obrazovky</string>
+  <string name="settings_home_group_screen">Domovská obrazovka</string>
   <string name="settings_home_app_is_home">DastLauncher je vaša domovská obrazovka</string>
   <string name="settings_home_app_is_not_home">DastLauncher nie je vaša domovská obrazovka</string>
   <string name="settings_thumb_side_title">Strana palca</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">Vypnúť vyhľadávanie na webe</string>
   <string name="settings_web_engine_system">Systémové vyhľadávanie na webe</string>
   <string name="settings_notifications_access_title">Prístup k oznámeniam</string>
+  <string name="settings_notifications_group_previews">Odznaky a náhľady</string>
   <string name="settings_notifications_access_on">Zapnuté</string>
   <string name="settings_notifications_access_off">Vypnuté</string>
   <string name="settings_notifications_access_details">Náhľady pod riadkami, odznaky na ikonách, sledovanie oznámení</string>
@@ -226,6 +228,7 @@
   <string name="settings_gestures_reset">Obnoviť predvolené gestá</string>
   <string name="settings_gestures_reset_summary">Vráti všetky gestá na pôvodné akcie. Služba zámku zostane bez zmeny</string>
   <string name="settings_private_space_title">Súkromný priestor</string>
+  <string name="settings_privacy_group_profiles">Profily</string>
   <string name="settings_private_space_summary">Súkromný priestor Androidu pre aplikácie, na konci zoznamu aplikácií</string>
   <string name="settings_private_space_needs_home">Vyžaduje DastLauncher ako aplikáciu domovskej obrazovky</string>
   <string name="settings_private_space_hide_title">Skryť po uzamknutí</string>

@@ -94,6 +94,7 @@
   <string name="settings_icon_shape_soft_burst">התפרצות רכה</string>
   <string name="settings_icon_shape_pebble">חלוק נחל</string>
   <string name="settings_home_app_title">אפליקציית מסך הבית</string>
+  <string name="settings_home_group_screen">מסך הבית</string>
   <string name="settings_home_app_is_home">DastLauncher הוא מסך הבית שלך</string>
   <string name="settings_home_app_is_not_home">DastLauncher אינו מסך הבית שלך</string>
   <string name="settings_thumb_side_title">צד האגודל</string>
@@ -124,6 +125,7 @@
   <string name="settings_web_engine_none_summary">כיבוי החיפוש באינטרנט</string>
   <string name="settings_web_engine_system">חיפוש האינטרנט של המערכת</string>
   <string name="settings_notifications_access_title">גישה להתראות</string>
+  <string name="settings_notifications_group_previews">תגים ותצוגות מקדימות</string>
   <string name="settings_notifications_access_on">פועל</string>
   <string name="settings_notifications_access_off">כבוי</string>
   <string name="settings_notifications_access_details">תצוגות מקדימות מתחת לשורות, תגים על הסמלים, מאזין ההתראות</string>
@@ -225,6 +227,7 @@
   <string name="settings_gestures_reset">איפוס המחוות לברירת מחדל</string>
   <string name="settings_gestures_reset_summary">כל שיוך חוזר למה שהוגדר במקור. שירות הנעילה נשאר כמו שהוא</string>
   <string name="settings_private_space_title">מרחב פרטי</string>
+  <string name="settings_privacy_group_profiles">פרופילים</string>
   <string name="settings_private_space_summary">המרחב הנפרד של אנדרואיד לאפליקציות, בסוף רשימת האפליקציות</string>
   <string name="settings_private_space_needs_home">דורש ש-DastLauncher יהיה אפליקציית מסך הבית</string>
   <string name="settings_private_space_hide_title">הסתרה כשנעול</string>

@@ -19,6 +19,13 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+        // R8 shrinks, optimises and obfuscates what ships and what the benchmark measures: an unshrunk Compose build
+        // loads several times the dex at start, so its timings describe a build nobody installs.
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
 
         // What `:benchmark` measures: the release build, signed with the debug key so a device installs it without a
         // keystore. It stays non-debuggable, because a debuggable build reports no trustworthy timings.

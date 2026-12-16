@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -25,6 +27,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import coil3.BitmapImage
 import coil3.ImageLoader
 import coil3.compose.AsyncImage
 import coil3.decode.DataSource
@@ -83,6 +86,18 @@ private fun AppIconKind?.isGlyph(): Boolean =
 /** What the system said about an icon: null for an icon that cannot be loaded, and the style it was asked in. */
 private class KindAnswer(val kind: AppIconKind?, val style: IconStyle)
 
+/**
+ * The last picture an icon showed. When the loader forgets its icons (a pack refresh, any app updated, a new
+ * wallpaper) every row asks again; the row keeps drawing this until the new picture is ready and then swaps it in
+ * without a fade, so the list does not blink through placeholders. Held in composition memory only.
+ */
+private class ShownIcon(val bitmap: ImageBitmap, val legacy: Boolean, val themed: Boolean)
+
+/** Where a row keeps its [ShownIcon]: a plain reference, because showing a picture must not recompose the row. */
+private class ShownIconSlot {
+    var icon: ShownIcon? = null
+}
+
 @Composable
 private fun LoadedAppIcon(
     loader: AppIconLoader,
@@ -104,7 +119,9 @@ private fun LoadedAppIcon(
         val cached = loader.cachedKindOf(id, requestedStyle)?.let { KindAnswer(it, requestedStyle) }
         value = cached ?: kindAnswer(loader, id, requestedStyle)
     }
+    val shown = remember(id, shape, size, requestedStyle) { ShownIconSlot() }
     val kind = answer?.kind
+    val stale = shown.icon
     when {
         answer == null -> PlainAppIcon(
             label = label,
@@ -113,8 +130,14 @@ private fun LoadedAppIcon(
             size = size,
             badge = badge,
             desaturated = desaturated,
+            legacy = stale?.legacy ?: false,
+            themed = stale?.themed ?: false,
         ) {
-            TonalMonogramPlaceholder(label = label, shape = shape)
+            if (stale != null) {
+                Image(bitmap = stale.bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
+            } else {
+                TonalMonogramPlaceholder(label = label, shape = shape)
+            }
         }
 
         kind == null -> PlainAppIcon(
@@ -140,6 +163,8 @@ private fun LoadedAppIcon(
             legacy = kind == AppIconKind.Legacy,
             themed = kind.isGlyph(),
             style = answer?.style ?: requestedStyle,
+            stale = stale,
+            onShow = { shown.icon = it },
         )
     }
 }
@@ -195,6 +220,8 @@ private fun IconImage(
     legacy: Boolean = false,
     themed: Boolean = false,
     style: IconStyle = IconStyle.Colour,
+    stale: ShownIcon? = null,
+    onShow: (ShownIcon) -> Unit = {},
 ) {
     val context = LocalContext.current
     val sizePx = with(LocalDensity.current) { size.roundToPx().coerceIn(1, IconRequest.MAX_SIZE_PX) }
@@ -213,12 +240,11 @@ private fun IconImage(
         iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette, shape)
             .newBuilder().size(sizePx, sizePx).build()
     }
-    var cachedBitmap by remember(request) {
-        mutableStateOf(loader.cachedBitmap(id, sizePx, shape, style, palette))
-    }
+    val cachedBitmap = remember(request) { loader.cachedBitmap(id, sizePx, shape, style, palette)?.asImageBitmap() }
     var loadPhase by remember(request) {
         mutableStateOf(if (cachedBitmap == null) IconLoadPhase.Loading else IconLoadPhase.LoadedFromMemory)
     }
+    if (cachedBitmap != null) SideEffect { onShow(ShownIcon(cachedBitmap, legacy, themed)) }
     val iconAlpha = rememberIconAlpha(request, loadPhase)
     PlainAppIcon(
         label = label,
@@ -232,9 +258,12 @@ private fun IconImage(
         showLetter = loadPhase == IconLoadPhase.Failed,
     ) {
         Box(Modifier.fillMaxSize()) {
-            // Themed glyphs already sit on ThemedGlyph's secondaryContainer plate; non-themed icons get a calm
-            // monogram placeholder at the exact size until the bitmap finishes fading in.
-            if (!themed && loadPhase != IconLoadPhase.Failed && iconAlpha < 1f) {
+            // A reload keeps the picture the row already showed. Otherwise themed glyphs already sit on
+            // ThemedGlyph's secondaryContainer plate, and non-themed icons get a calm monogram placeholder at the
+            // exact size until the bitmap finishes fading in.
+            if (stale != null && loadPhase == IconLoadPhase.Loading) {
+                Image(bitmap = stale.bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
+            } else if (!themed && loadPhase != IconLoadPhase.Failed && iconAlpha < 1f) {
                 TonalMonogramPlaceholder(label = label, shape = shape)
             }
             IconBitmapContent(
@@ -242,8 +271,9 @@ private fun IconImage(
                 request,
                 loader.imageLoader,
                 iconAlpha,
-                onSuccess = { dataSource ->
-                    loadPhase = if (dataSource == DataSource.MEMORY_CACHE) {
+                onSuccess = { dataSource, bitmap ->
+                    bitmap?.let { onShow(ShownIcon(it, legacy, themed)) }
+                    loadPhase = if (dataSource == DataSource.MEMORY_CACHE || stale != null) {
                         IconLoadPhase.LoadedFromMemory
                     } else {
                         IconLoadPhase.LoadedFromAsync
@@ -257,22 +287,25 @@ private fun IconImage(
 
 @Composable
 private fun IconBitmapContent(
-    cachedBitmap: android.graphics.Bitmap?,
+    cachedBitmap: ImageBitmap?,
     request: ImageRequest,
     imageLoader: ImageLoader,
     alpha: Float,
-    onSuccess: (DataSource) -> Unit,
+    onSuccess: (DataSource, ImageBitmap?) -> Unit,
     onError: () -> Unit,
 ) {
     if (cachedBitmap != null) {
-        Image(bitmap = cachedBitmap.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize())
+        Image(bitmap = cachedBitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
     } else {
         AsyncImage(
             model = request,
             contentDescription = null,
             imageLoader = imageLoader,
             modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha },
-            onSuccess = { onSuccess(it.result.dataSource) },
+            onSuccess = { success ->
+                val bitmap = (success.result.image as? BitmapImage)?.bitmap?.asImageBitmap()
+                onSuccess(success.result.dataSource, bitmap)
+            },
             onError = { onError() },
         )
     }

@@ -16,9 +16,13 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.core.app.ApplicationProvider
+import coil3.ImageLoader
+import coil3.intercept.Interceptor
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -195,5 +199,38 @@ class AppIconTest {
         compose.waitForIdle()
 
         assertEquals(listOf(maps, maps), loader.asked)
+    }
+
+    @Test
+    fun aForgottenIconKeepsItsPictureUntilTheNewOneIsReady() {
+        val red = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.RED) }
+        val reload = CompletableDeferred<AppIconKind?>()
+        val loader = object : ControlledLoader(PreviewAppIconLoader(context)) {
+            override fun cachedKindOf(id: AppEntryId, style: IconStyle) =
+                if (revision.value == 0) AppIconKind.Adaptive else null
+
+            override fun cachedBitmap(
+                id: AppEntryId,
+                sizePx: Int,
+                shape: AppIconShape,
+                style: IconStyle,
+                palette: dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette,
+            ) = red.takeIf { revision.value == 0 }
+
+            override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? = reload.await()
+
+            // The new picture never arrives, so the test sees what the row draws while it waits.
+            override val imageLoader: ImageLoader =
+                ImageLoader.Builder(context).components { add(Interceptor { awaitCancellation() }) }.build()
+        }
+        show(loader)
+        compose.waitForIdle()
+
+        loader.revision.value = 1
+        compose.waitForIdle()
+
+        val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
+        assertEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
+        assertTrue(!letterShown())
     }
 }

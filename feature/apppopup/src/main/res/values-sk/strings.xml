@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">Zmeniť poradie</string>
   <string name="apppopup_remove">Odobrať</string>
   <string name="apppopup_add_apps">Pridať aplikácie</string>
-  <string name="apppopup_open_app_sheet">Otvoriť panel: %1$s</string>
+  <string name="apppopup_open_app_sheet">Otvoriť ponuku pre %1$s</string>
   <string name="apppopup_app_options">Možnosti aplikácie</string>
   <string name="apppopup_shortcut_options">Možnosti skratky</string>
   <string name="apppopup_undo">Vrátiť</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Skratky</string>
   <string name="apppopup_popup_shortcuts_summary">Skratky aplikácie</string>
   <string name="apppopup_popup_content_reset">Obnoviť predvolené</string>
-  <string name="apppopup_pin_failed">Nepodarilo sa zmeniť pripnutie</string>
+  <string name="apppopup_pin_failed">Nepodarilo sa pripnúť ani odpnutúť skratku</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minúta dnes</item>
     <item quantity="few">%1$d minúty dnes</item>
@@ -107,7 +107,7 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Jedno alebo dve písmená</string>
   <string name="apppopup_monogram_apply">Použiť monogram</string>
-  <string name="apppopup_notification_access">Zapnite prístup k oznámeniam, aby sa tu zobrazovali</string>
+  <string name="apppopup_notification_access">Zapnite prístup k oznámeniam, aby ste ich tu videli</string>
   <string name="apppopup_notification_access_allow">Povoliť</string>
   <string name="apppopup_notification_access_not_now">Teraz nie</string>
   <string name="apppopup_notification_dismissed">Oznámenie zahodené</string>

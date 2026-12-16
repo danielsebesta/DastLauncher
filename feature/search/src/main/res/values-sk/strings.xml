@@ -67,7 +67,7 @@
 
   <string name="search_auto_launch">Otvára sa %1$s</string>
 
-  <string name="search_message_app_unavailable">Aplikácia %1$s už nie je dostupná</string>
+  <string name="search_message_app_unavailable">%1$s už nie je k dispozícii</string>
   <string name="search_message_nothing_can_open">Toto žiadna aplikácia neotvorí</string>
   <string name="search_message_copied">Skopírované</string>
 

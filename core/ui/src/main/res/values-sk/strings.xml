@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">Zapnite prístup k oznámeniam, aby sa tu zobrazovali</string>
+  <string name="ui_notification_access_card">Zapnite prístup k oznámeniam, aby ste ich tu videli</string>
   <string name="ui_notification_access_allow">Povoliť</string>
   <string name="ui_notification_access_not_now">Teraz nie</string>
   <string name="ui_notification_access_title">Prístup k oznámeniam</string>
-  <string name="ui_notification_access_why">DastLauncher číta oznámenia, aby pod riadkom aplikácie zobrazil to najnovšie a ich počet na ikone.</string>
-  <string name="ui_notification_access_private">Text oznámení zostáva v pamäti telefónu len počas behu aplikácie. Nikdy sa neukladá, neopúšťa zariadenie a DastLauncher nemá prístup na internet.</string>
+  <string name="ui_notification_access_why">DastLauncher číta oznámenia, aby pod riadkom aplikácie zobrazil jej najnovšie oznámenie a na ikone ich počet.</string>
+  <string name="ui_notification_access_private">Text oznámení zostáva v pamäti tohto telefónu, kým beží DastLauncher. Nikdy sa neukladá, neopúšťa zariadenie a DastLauncher nemá prístup na internet.</string>
   <string name="ui_notification_access_continue">Pokračovať</string>
   <string name="ui_notification_access_restricted_link">Blokuje to „Obmedzené nastavenie“?</string>
   <string name="ui_notification_access_restricted_title">Povoliť obmedzené nastavenia</string>

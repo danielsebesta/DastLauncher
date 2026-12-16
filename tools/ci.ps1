@@ -129,6 +129,20 @@ try {
                 Write-Host '--- merged manifest check : PASS ---' -ForegroundColor Green
             }
         }
+        if ($code -eq 0 -and $name -eq 'lint') {
+            # Translation completeness gate, mirroring the lint job's extra
+            # step in ci.yml: every values-<lang> folder must carry the same
+            # strings as the default values folder.
+            Write-Host '--- translation check : python tools/check-translations.py ---' -ForegroundColor Cyan
+            python tools/check-translations.py
+            $translationCode = $LASTEXITCODE
+            if ($translationCode -ne 0) {
+                Write-Host "--- translation check : FAIL (exit $translationCode) ---" -ForegroundColor Red
+                $code = $translationCode
+            } else {
+                Write-Host '--- translation check : PASS ---' -ForegroundColor Green
+            }
+        }
         $watch.Stop()
         $seconds = [math]::Round($watch.Elapsed.TotalSeconds, 1)
         if ($code -eq 0) {

@@ -12,6 +12,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,7 +49,7 @@ internal fun FolderRow(
     val key = folderRowId(folder.id)
     val bounds = environment.bounds
     val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
-    val bleed = RowPlateBleed.of(environment.thumbSide)
+    val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
     DesignSystemAppRow(

@@ -13,9 +13,8 @@ import dev.sebesta.dastlauncher.data.search.support.ScriptedProvider
 import dev.sebesta.dastlauncher.data.search.support.TestApp
 import dev.sebesta.dastlauncher.data.search.support.entryResult
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
-import dev.sebesta.dastlauncher.data.search.tools.Calculator
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
-import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
+import dev.sebesta.dastlauncher.data.search.tools.NumberTools
 import dev.sebesta.dastlauncher.data.search.typed.TypedAction
 import dev.sebesta.dastlauncher.data.search.typed.TypedValue
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
@@ -32,7 +31,8 @@ import java.util.Locale
 /** Examples 25 to 29 of the ranking table, which involve more than one source. */
 class ToolProvidersTest {
     private val locale = Locale.US
-    private val tools = ToolsProvider(Calculator(locale), UnitConverter(locale))
+    private val numbers = NumberTools(locale)
+    private val tools = ToolsProvider({ numbers })
     private val typed = TypedValueProvider()
     private val web = WebSearchProvider(MutableStateFlow(WebEngine.Defaults.take(2)))
 
@@ -110,7 +110,7 @@ class ToolProvidersTest {
 
     @Test
     fun `the calculator option hides a calculation and leaves a conversion`() = runTest {
-        val off = ToolsProvider(Calculator(locale), UnitConverter(locale), MutableStateFlow(false))
+        val off = ToolsProvider({ numbers }, MutableStateFlow(false))
         val calculation = DefaultSearchEngine(listOf(off), withTransliteration).search("2+2").first { it.isComplete }
         assertTrue(calculation.blocks.none { it.source == SearchSource.Tools })
 

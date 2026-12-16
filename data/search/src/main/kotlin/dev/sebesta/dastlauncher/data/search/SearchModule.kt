@@ -34,8 +34,7 @@ import dev.sebesta.dastlauncher.data.search.settings.settingsEntriesFlow
 import dev.sebesta.dastlauncher.data.search.shortcuts.AndroidShortcutSource
 import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLauncher
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
-import dev.sebesta.dastlauncher.data.search.tools.Calculator
-import dev.sebesta.dastlauncher.data.search.tools.UnitConverter
+import dev.sebesta.dastlauncher.data.search.tools.currentNumberTools
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -43,7 +42,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import java.util.Locale
 import javax.inject.Singleton
 
 @Module
@@ -136,10 +134,10 @@ internal interface SearchModule {
 
         @Provides
         @IntoSet
-        fun toolsProvider(options: SearchOptionPreferences): SearchProvider {
-            val locale = Locale.getDefault()
-            return ToolsProvider(Calculator(locale), UnitConverter(locale), options.calculator)
-        }
+        fun toolsProvider(
+            @ApplicationContext context: Context,
+            options: SearchOptionPreferences,
+        ): SearchProvider = ToolsProvider(context.currentNumberTools(), options.calculator)
 
         @Provides
         @IntoSet

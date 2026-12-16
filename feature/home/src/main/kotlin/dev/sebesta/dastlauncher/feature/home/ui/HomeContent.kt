@@ -139,12 +139,13 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     )
     val forwardEvent = forwardingEvents(column, entries, currentOnEvent)
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
-    // Locale / screenshot Rtl direction for sheets; the column stays LTR for the physical thumb edge.
+    // The language's direction: the column, the header and the sheets read in it; the surface around them does not.
     val contentDirection = LocalLayoutDirection.current
     val menuHost = glanceMenuHost(gestures, column, forwardEvent, contentDirection)
     val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
-    // The thumb side is a physical edge, so the surface is laid out left to right whatever the language is. Text in
-    // the rows still follows its own script (home and rail spec rules 6, 24 and 38).
+    // The thumb side is a physical edge, so the surface (rail, Dast Button, touch arbiter) is laid out left to right
+    // whatever the language is; the column and the header inside it take the language's direction back (home and
+    // rail spec rules 6, 24 and 38).
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,
@@ -162,12 +163,11 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
             StatusBarScrim(visible = state.preferences.statusBarVisible)
             HomeSurface(
                 scene = scene,
-                // The surface is pinned left to right for the physical thumb edge, the header with it so its lines
-                // stay on the rows' axis; the cards home hosts read in the language's own direction, and so do the
-                // header's sheets (through the menu host).
+                // The column, the header and the cards read in the language's direction, and so do the header's
+                // sheets (through the menu host).
                 header = header,
                 widget = widget,
-                setupCards = setupCards?.let { cards -> { InDirection(contentDirection, cards) } },
+                setupCards = setupCards,
                 contentDirection = contentDirection,
                 onHeaderHeight = onHeaderHeight,
                 onEvent = forwardEvent,

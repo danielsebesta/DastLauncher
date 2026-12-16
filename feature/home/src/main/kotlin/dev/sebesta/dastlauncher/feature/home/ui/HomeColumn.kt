@@ -16,17 +16,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -258,24 +255,20 @@ private fun LazyListScope.sectionItems(
     sections.forEachIndexed { index, section ->
         val alpha = { mask.alphaOf(rowEntry = index + 1) }
         item(key = "section:${section.label}", contentType = "section-header") {
-            // The rail's scrub wave slides this heading horizontally, so it is pinned to LTR: in RTL a
-            // translateX would push the letter into the column instead of toward the rail.
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                val description = if (section.label == AppSection.OTHER) {
-                    stringResource(R.string.home_rail_symbols)
-                } else {
-                    stringResource(R.string.home_section_heading, section.label)
-                }
-                // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
-                Box(Modifier.padding(horizontalPadding)) {
-                    SectionHeader(
-                        text = section.label,
-                        modifier = Modifier.graphicsLayer { this.alpha = alpha() },
-                        contentDescription = description,
-                        contentPadding = PaddingValues(),
-                        minHeight = HomeTokens.SectionHeaderHeight,
-                    )
-                }
+            val description = if (section.label == AppSection.OTHER) {
+                stringResource(R.string.home_rail_symbols)
+            } else {
+                stringResource(R.string.home_section_heading, section.label)
+            }
+            // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
+            Box(Modifier.padding(horizontalPadding)) {
+                SectionHeader(
+                    text = section.label,
+                    modifier = Modifier.graphicsLayer { this.alpha = alpha() },
+                    contentDescription = description,
+                    contentPadding = PaddingValues(),
+                    minHeight = HomeTokens.SectionHeaderHeight,
+                )
             }
         }
         items(section.entries, key = { "row:${rowId(it.id)}" }, contentType = { "app-row" }) { app ->

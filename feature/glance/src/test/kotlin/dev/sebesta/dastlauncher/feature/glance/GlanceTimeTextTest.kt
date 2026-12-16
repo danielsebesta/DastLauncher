@@ -4,9 +4,11 @@ import android.content.Context
 import android.provider.Settings
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import java.util.Calendar
 
@@ -29,6 +31,17 @@ internal class GlanceTimeTextTest {
 
         assertEquals("12:04 AM", text.clockText(at(0, 4)))
         assertEquals("3:04 PM", text.clockText(at(15, 4)))
+    }
+
+    @Test
+    fun dateFollowsAPerAppLanguageSwitchWithoutANewInstance() {
+        val english = text.dateText(at(15, 4))
+
+        RuntimeEnvironment.setQualifiers("de")
+        val german = text.dateText(at(15, 4))
+
+        assertEquals("Sat, Dec 12", english)
+        assertTrue(german, german.contains("Dez"))
     }
 
     private fun setClockPreference(value: String) {

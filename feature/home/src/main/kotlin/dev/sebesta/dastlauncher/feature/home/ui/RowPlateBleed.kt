@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -14,7 +15,8 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
  * content by the same amounts, so the icon and the label stay exactly on the column's axis while the plate wraps both
  * with room to spare, and the touch target grows with it.
  *
- * The plate never reaches into the rail strip: toward the strip it stops at the gap the column already keeps.
+ * The plate never reaches into the rail strip: toward the strip it stops at the gap the column already keeps. Both
+ * are physical edges, so a right-to-left row's plate mirrors with its content while the strip stays put.
  */
 internal class RowPlateBleed(val left: Dp, val right: Dp) {
     /** The row's content padding: the bleed on each side, so the content does not move. */
@@ -22,9 +24,14 @@ internal class RowPlateBleed(val left: Dp, val right: Dp) {
         PaddingValues.Absolute(left = left, top = vertical, right = right, bottom = vertical)
 
     companion object {
-        fun of(thumbSide: ThumbSide): RowPlateBleed = when (thumbSide) {
-            ThumbSide.Right -> RowPlateBleed(left = Sizes.RowPlateInset, right = 0.dp)
-            ThumbSide.Left -> RowPlateBleed(left = HomeTokens.StripGap, right = Sizes.RowPlateInset)
+        fun of(thumbSide: ThumbSide, direction: LayoutDirection = LayoutDirection.Ltr): RowPlateBleed {
+            // Toward a strip on the start edge the column keeps a gap past it; on the end edge it keeps none.
+            val (start, end) = if (railOnStart(thumbSide, direction)) {
+                HomeTokens.StripGap to Sizes.RowPlateInset
+            } else {
+                Sizes.RowPlateInset to 0.dp
+            }
+            return if (direction == LayoutDirection.Ltr) RowPlateBleed(start, end) else RowPlateBleed(end, start)
         }
     }
 }

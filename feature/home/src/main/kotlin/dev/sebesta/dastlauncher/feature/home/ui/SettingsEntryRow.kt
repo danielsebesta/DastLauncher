@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
@@ -39,7 +40,7 @@ internal fun SettingsEntryRow(
     labelRes: Int = R.string.home_settings_row,
     thumbSide: ThumbSide = ThumbSide.Right,
 ) {
-    val bleed = RowPlateBleed.of(thumbSide)
+    val bleed = RowPlateBleed.of(thumbSide, LocalLayoutDirection.current)
     val label = stringResource(labelRes)
     val iconColor = MaterialTheme.colorScheme.onSurface
     AppRow(

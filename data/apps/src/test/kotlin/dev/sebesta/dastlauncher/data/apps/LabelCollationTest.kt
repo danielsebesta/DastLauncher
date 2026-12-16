@@ -97,4 +97,20 @@ class LabelCollationTest {
         assertEquals("C", ru.sortKey("Calendar").section)
         assertEquals(listOf("Яндекс", "Calendar"), ru.sorted(listOf("Calendar", "Яндекс")))
     }
+
+    @Test
+    fun `right-to-left languages file their own initials first, in their collation, then Latin`() {
+        val ar = collation("ar")
+        val he = collation("he")
+
+        assertEquals("ا", ar.sortKey("الهاتف").section)
+        assertEquals("ص", ar.sortKey("صور").section)
+        assertEquals("C", ar.sortKey("Chrome").section)
+        assertEquals(
+            listOf("الهاتف", "جهات الاتصال", "صور", "Chrome", "YouTube"),
+            ar.sorted(listOf("YouTube", "صور", "Chrome", "جهات الاتصال", "الهاتف")),
+        )
+        assertEquals("ט", he.sortKey("טלפון").section)
+        assertEquals(listOf("גלריה", "טלפון", "Chrome"), he.sorted(listOf("Chrome", "טלפון", "גלריה")))
+    }
 }

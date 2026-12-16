@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -31,6 +32,7 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -47,7 +49,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
-import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -141,7 +142,7 @@ internal fun HomeSurface(
         }
         // After the column: the list fills the window, and only the sibling composed last gets a touch and stays in
         // the accessibility tree where two overlap.
-        HeaderZone(scene, header, onHeaderHeight)
+        InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         ScrimPanes(scene, atRest, onEvent)
     }
 }
@@ -220,48 +221,52 @@ private fun ColumnPane(
     val mask = remember(column) {
         ColumnMask(entry = { column.lastScrubbedEntry }) { 1f - column.mask.value }
     }
-    HomeColumn(
-        content = ColumnContent(
-            favourites = state.favouriteItems,
-            sections = state.sections,
-            onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
-            profileRows = profileRows,
-            card = leadingCard(state, onEvent, setupCards)?.let { card -> { InDirection(contentDirection, card) } },
-            showList = column.listOpen,
-            widget = widget?.let { slot -> { slot(widgetSlot) } },
-            suggestions = state.suggestedApps,
-            dastLauncherSection = state.dastLauncherSection,
-        ),
-        mask = mask,
-        listState = column.listState,
-        environment = environment,
-        contentPadding = PaddingValues(
-            top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
-            bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
-        ),
-        horizontalPadding = railPadding(
-            thumbSide = state.preferences.thumbSide,
-            stripWidth = state.preferences.railWidthDp.dp,
-            thumbSideClear = with(density) { metrics.thumbSideClearance.toDp() },
-        ),
-        userScrollEnabled = !column.masked,
-        modifier = Modifier
-            .padding(top = with(density) { metrics.columnStart.toDp() })
-            // A landscape navigation bar or a display cutout at a side edge: the rows stay clear of it, as the rail
-            // does, so neither reads over the system bar.
-            .padding(
-                start = with(density) { metrics.leftInset.toDp() },
-                end = with(density) { metrics.rightInset.toDp() },
-            )
-            .columnFades(
-                reducedMotion = column.reducedMotion,
-                bottomInset = metrics.bottomClearance,
-                // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only. Read
-                // while drawing, so reaching the end of the list does not recompose the column.
-                fadeBottom = { column.listState.canScrollForward },
-            )
-            .semantics { customActions = actions },
-    )
+    // The rows read in the language's direction; the strip, the swipe and the plate's reach toward it stay physical.
+    InDirection(contentDirection) {
+        HomeColumn(
+            content = ColumnContent(
+                favourites = state.favouriteItems,
+                sections = state.sections,
+                onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
+                profileRows = profileRows,
+                card = leadingCard(state, onEvent, setupCards),
+                showList = column.listOpen,
+                widget = widget?.let { slot -> { slot(widgetSlot) } },
+                suggestions = state.suggestedApps,
+                dastLauncherSection = state.dastLauncherSection,
+            ),
+            mask = mask,
+            listState = column.listState,
+            environment = environment,
+            contentPadding = PaddingValues(
+                top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
+                bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
+            ),
+            horizontalPadding = railPadding(
+                thumbSide = state.preferences.thumbSide,
+                stripWidth = state.preferences.railWidthDp.dp,
+                thumbSideClear = with(density) { metrics.thumbSideClearance.toDp() },
+                direction = contentDirection,
+            ),
+            userScrollEnabled = !column.masked,
+            modifier = Modifier
+                .padding(top = with(density) { metrics.columnStart.toDp() })
+                // A landscape navigation bar or a display cutout at a side edge: the rows stay clear of it, as the rail
+                // does, so neither reads over the system bar.
+                .absolutePadding(
+                    left = with(density) { metrics.leftInset.toDp() },
+                    right = with(density) { metrics.rightInset.toDp() },
+                )
+                .columnFades(
+                    reducedMotion = column.reducedMotion,
+                    bottomInset = metrics.bottomClearance,
+                    // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only. Read
+                    // while drawing, so reaching the end of the list does not recompose the column.
+                    fadeBottom = { column.listState.canScrollForward },
+                )
+                .semantics { customActions = actions },
+        )
+    }
 }
 
 @Composable
@@ -381,6 +386,8 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val preferences = scene.state.preferences
     val metrics = scene.metrics
     val alpha = scene.headerAlpha()
+    val direction = LocalLayoutDirection.current
+    val railOnStart = railOnStart(preferences.thumbSide, direction)
     val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val drag = remember { MutableInteractionSource() }
     val dragging by drag.collectIsDraggedAsState()
@@ -396,9 +403,9 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             )
             .padding(
                 top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },
-                // The header pads its own lines by this much, so its text lands on the rows' left edge.
-                start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp) - Spacing.Small,
-                end = if (preferences.thumbSide == ThumbSide.Right) preferences.stripWidthDp.dp else 0.dp,
+                // The header pads its own lines by this much, so its text lands on the rows' start edge.
+                start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
+                end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
             // Once faded out the header must not take the touches or TalkBack focus of the rows scrolled under it,
             // unless the drag that faded it is still going: unplacing it then would cut that drag short.

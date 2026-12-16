@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
-import java.text.Collator
 import java.util.Locale
 import javax.inject.Inject
 
@@ -18,22 +17,19 @@ internal class EntryProviderFactory @Inject constructor(
     private val usage: UsageStore,
     private val normalizer: TextNormalizer,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    private val collation: CurrentCollation = CurrentCollation.of(Locale.getDefault()),
 ) {
     fun create(
         source: SearchSource,
         entries: Flow<List<SearchEntry>>,
         profileAccess: ProfileAccess = ProfileAccess.Unrestricted,
-        locale: Locale = Locale.getDefault(),
-    ): SearchProvider {
-        val collator = Collator.getInstance(locale)
-        return EntrySearchProvider(
-            source = source,
-            entries = entries,
-            usage = usage,
-            normalizer = normalizer,
-            ranker = EntryRanker(collator::compare),
-            profileAccess = profileAccess,
-            dispatcher = dispatcher,
-        )
-    }
+    ): SearchProvider = EntrySearchProvider(
+        source = source,
+        entries = entries,
+        usage = usage,
+        normalizer = normalizer,
+        ranker = EntryRanker(collation),
+        profileAccess = profileAccess,
+        dispatcher = dispatcher,
+    )
 }

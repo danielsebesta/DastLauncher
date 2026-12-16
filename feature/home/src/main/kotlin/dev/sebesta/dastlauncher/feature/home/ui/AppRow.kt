@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -43,13 +44,13 @@ import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
 /**
- * One app, as a favourite or in the list, drawn by the design system's [DesignSystemAppRow]: the icon at the
- * left, the label right of it. This adapter only wires what the column adds around the row: its window bounds
- * for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight, and the keyboard, gamepad
- * and mouse routes to the row popup (accessibility-input spec rules 6 and 8). The surface is laid out left to
- * right (see HomeContent), so the design system's start edge is the physical left edge here, whichever the thumb
- * side is (home and rail spec rule 6). The preview under a favourite opens that notification instead of the app
- * (notifications spec rule 17).
+ * One app, as a favourite or in the list, drawn by the design system's [DesignSystemAppRow]: the icon on the
+ * start edge, the label after it, in the language's direction. This adapter only wires what the column adds around
+ * the row: its window bounds for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight,
+ * and the keyboard, gamepad and mouse routes to the row popup (accessibility-input spec rules 6 and 8). The swipe
+ * offset and the plate's reach toward the rail strip are physical, so the thumb side keeps its meaning in a
+ * right-to-left language (home and rail spec rule 6). The preview under a favourite opens that notification instead
+ * of the app (notifications spec rule 17).
  *
  * @param idPrefix prefixes the row's bounds and swipe id, so a section that can list the same app as another row
  *   (the "DastLauncher" section at the end of the list) keeps its own row identity in the arbiter.
@@ -82,7 +83,7 @@ internal fun AppRow(
     // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
     val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
-    val bleed = RowPlateBleed.of(environment.thumbSide)
+    val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     DisposableEffect(layer, id) { onDispose { bounds.remove(layer, id) } }
 
     DesignSystemAppRow(

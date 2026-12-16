@@ -86,7 +86,7 @@ private fun PrivateSpaceTitleRow(
     val wallpaper = DastTheme.onWallpaperColors
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.Absolute.Left,
+        horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(

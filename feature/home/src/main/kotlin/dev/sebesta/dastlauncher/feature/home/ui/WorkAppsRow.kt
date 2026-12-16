@@ -51,7 +51,7 @@ internal fun WorkAppsRow(
                 onValueChange = { onPausedChange(!it) },
             )
             .padding(vertical = HomeTokens.RowVerticalPadding),
-        horizontalArrangement = Arrangement.Absolute.Left,
+        horizontalArrangement = Arrangement.Start,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val switch: @Composable () -> Unit = {

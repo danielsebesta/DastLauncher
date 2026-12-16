@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -11,6 +12,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.Hyphens
 import dev.sebesta.dastlauncher.core.designsystem.R
 
 /**
@@ -49,6 +51,8 @@ fun SettingsNavigationRow(
         colors = if (highlighted) highlightedListItemColors() else calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
-        Text(text = title)
+        // A compound longer than the row (German "Benachrichtigungen" at 200 %) breaks at a syllable with a hyphen
+        // rather than at whichever letter reaches the edge.
+        Text(text = title, style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto))
     }
 }

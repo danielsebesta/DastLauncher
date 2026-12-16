@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">แตะ</string>
-  <string name="home_quickpick_slot_swipe_up">ปัดขึ้น</string>
-  <string name="home_quickpick_flashlight">ไฟฉาย</string>
-  <string name="home_quickpick_state_on">เปิด</string>
-  <string name="home_quickpick_state_off">ปิด</string>
-</resources>

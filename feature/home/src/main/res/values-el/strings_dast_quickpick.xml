@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">Πάτημα</string>
-  <string name="home_quickpick_slot_swipe_up">Σύρσιμο προς τα πάνω</string>
-  <string name="home_quickpick_flashlight">Φακός</string>
-  <string name="home_quickpick_state_on">Ενεργός</string>
-  <string name="home_quickpick_state_off">Ανενεργός</string>
-</resources>

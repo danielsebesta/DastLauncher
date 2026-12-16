@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">Toca</string>
-  <string name="home_quickpick_slot_swipe_up">Llisca cap amunt</string>
-  <string name="home_quickpick_flashlight">Llanterna</string>
-  <!-- State of the flashlight action (used for accessibility stateDescription). -->
-  <string name="home_quickpick_state_on">Activada</string>
-  <string name="home_quickpick_state_off">Desactivada</string>
-</resources>

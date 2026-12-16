@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">Dodir</string>
-  <string name="home_quickpick_slot_swipe_up">Povlačenje prema gore</string>
-  <string name="home_quickpick_flashlight">Svjetiljka</string>
-  <!-- State of the flashlight action (used for accessibility stateDescription). -->
-  <string name="home_quickpick_state_on">Uključena</string>
-  <string name="home_quickpick_state_off">Isključena</string>
-</resources>

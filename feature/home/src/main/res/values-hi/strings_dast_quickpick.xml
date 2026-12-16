@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">टैप</string>
-  <string name="home_quickpick_slot_swipe_up">ऊपर स्वाइप</string>
-  <string name="home_quickpick_flashlight">फ़्लैशलाइट</string>
-  <string name="home_quickpick_state_on">चालू</string>
-  <string name="home_quickpick_state_off">बंद</string>
-</resources>

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="home_quickpick_slot_tap">タップ</string>
-  <string name="home_quickpick_slot_swipe_up">上にスワイプ</string>
-  <string name="home_quickpick_flashlight">ライト</string>
-  <!-- ライト操作の状態（アクセシビリティの stateDescription に使用）。 -->
-  <string name="home_quickpick_state_on">オン</string>
-  <string name="home_quickpick_state_off">オフ</string>
-</resources>

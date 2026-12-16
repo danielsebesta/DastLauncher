@@ -33,7 +33,7 @@ import dev.sebesta.dastlauncher.feature.settings.ui.ThemeRevealHost
 internal fun SettingsSubPage(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
-    backProgress: Float,
+    backProgress: () -> Float,
     reducedMotion: Boolean,
     onLoadIconPackPreview: (suspend (String) -> Drawable?)?,
     clockStyle: GlanceClockStyle,
@@ -50,10 +50,11 @@ internal fun SettingsSubPage(
                 .fillMaxSize()
                 .windowInsetsPadding(WindowInsets.safeDrawing)
                 .graphicsLayer {
-                    val scale = settingsBackScale(backProgress, reducedMotion)
+                    val progress = backProgress()
+                    val scale = settingsBackScale(progress, reducedMotion)
                     scaleX = scale
                     scaleY = scale
-                    alpha = settingsBackAlpha(backProgress, reducedMotion)
+                    alpha = settingsBackAlpha(progress, reducedMotion)
                 },
         ) {
             SettingsHeader(

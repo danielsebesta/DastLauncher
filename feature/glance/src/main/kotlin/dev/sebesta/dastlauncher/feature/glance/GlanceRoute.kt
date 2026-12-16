@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -47,22 +49,29 @@ fun GlanceRoute(
         // Coming back from the system's access page shows the summary's list at once.
         summaryViewModel.onEvent(NotificationSummaryEvent.Resumed)
     }
-    GlanceHeader(
-        state = state,
-        onEvent = { event ->
+    // Read through updated states, so the handler stays one instance: the state changes every minute with the clock,
+    // and a new handler then recomposed the date and the slot along with the clock.
+    val currentState by rememberUpdatedState(state)
+    val currentHost by rememberUpdatedState(host)
+    val onEvent: (GlanceEvent) -> Unit = remember(viewModel) {
+        { event ->
             // Search and Lock screen belong to the home surface around the header; app intents stay here.
             val tapAction = when (event) {
-                GlanceEvent.ClockTapped -> state.clockTapAction
-                GlanceEvent.DateTapped -> state.dateTapAction
+                GlanceEvent.ClockTapped -> currentState.clockTapAction
+                GlanceEvent.DateTapped -> currentState.dateTapAction
                 else -> null
             }
             when (tapAction) {
                 GlanceTapAction.Nothing -> Unit
-                GlanceTapAction.OpenSearch -> host.onOpenSearch()
-                GlanceTapAction.LockScreen -> host.onLockScreen()
+                GlanceTapAction.OpenSearch -> currentHost.onOpenSearch()
+                GlanceTapAction.LockScreen -> currentHost.onLockScreen()
                 else -> viewModel.onEvent(event)
             }
-        },
+        }
+    }
+    GlanceHeader(
+        state = state,
+        onEvent = onEvent,
         modifier = modifier,
         clockReplacement = clockReplacement,
     )

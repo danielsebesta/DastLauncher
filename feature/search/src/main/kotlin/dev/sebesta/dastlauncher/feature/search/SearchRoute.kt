@@ -1,14 +1,12 @@
 package dev.sebesta.dastlauncher.feature.search
 
 import androidx.activity.compose.LocalActivity
-import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -22,16 +20,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
+import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
-import kotlinx.coroutines.CancellationException
 
 /**
  * Search with its view model: the entry that a navigation host shows. Focus goes to the field and the keyboard opens
  * as soon as it is on screen; Back closes search. A permission card's Allow reaches the system dialog from here,
  * because only a screen can show one (section 3).
  *
- * Predictive back fades the search surface so home shows through; with reduced motion, or on older APIs that only
- * deliver a completed back, the existing [SearchEvent.CloseRequested] commit runs with no mid-gesture preview.
+ * Predictive back fades the search surface so home shows through, and a cancelled gesture fades it back in; with
+ * reduced motion, or on older APIs that only deliver a completed back, the [SearchEvent.CloseRequested] commit runs
+ * with no mid-gesture preview.
  *
  * @param initialText the character a hardware key typed on home before search opened, empty when it was not a key
  *   (rule 1). The last search's text comes back on its own when it is younger than thirty seconds (rule 5).
@@ -50,20 +50,10 @@ fun SearchRoute(
     LaunchedEffect(initialText) { viewModel.onEvent(SearchEvent.Opened(initialText)) }
     LeaveWithoutClose { viewModel.onEvent(SearchEvent.Left) }
     val reducedMotion = DastTheme.reducedMotion
-    var backProgress by remember { mutableFloatStateOf(0f) }
-    PredictiveBackHandler { progress ->
-        try {
-            progress.collect { event ->
-                backProgress = if (reducedMotion) 0f else event.progress
-            }
-            viewModel.onEvent(SearchEvent.CloseRequested)
-        } catch (cancelled: CancellationException) {
-            backProgress = 0f
-            throw cancelled
-        } finally {
-            backProgress = 0f
-        }
-    }
+    // A committed gesture keeps its progress: the closing fade then starts from the frame the finger left, rather
+    // than from a fully opaque surface for one frame. The preview leaves with the route.
+    val backPreview = rememberBackPreview()
+    BackPreviewHandler(backPreview) { viewModel.onEvent(SearchEvent.CloseRequested) }
     val latestOnClose by rememberUpdatedState(onClose)
     LaunchedEffect(uiState.closeRequested) {
         if (uiState.closeRequested) {
@@ -105,7 +95,7 @@ fun SearchRoute(
         state = uiState,
         onEvent = viewModel::onEvent,
         modifier = modifier.graphicsLayer {
-            alpha = searchBackAlpha(backProgress, reducedMotion)
+            alpha = searchBackAlpha(backPreview.progress, reducedMotion)
         },
         focusRequester = focusRequester,
         contactPhotoLoader = viewModel.contactPhotoLoader,

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +63,9 @@ fun HomeRoute(
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // Tells the system, and the startup benchmark's time to full display, when the rows are on screen rather than the
+    // loading state: the first frame alone says nothing about when home became usable.
+    ReportDrawnWhen { uiState is HomeUiState.Ready }
     val activity = LocalActivity.current as? ComponentActivity
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
     // A rotation, a dark-mode switch or a window resize stops the activity only to recreate it: the user has not
@@ -80,45 +84,13 @@ fun HomeRoute(
         onLockUnavailable = { viewModel.onEvent(HomeEvent.ScreenLockUnavailable) },
     )
 
-    val context = LocalContext.current
-    val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
-    val buttonTargets = remember(context) { ActionButtonTargets(context) }
     // The glance header's own summary view model, shared through the activity's store: opening it here shows the
     // sheet the header draws (parity N5), so home needs no second summary.
-
+    val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)
     HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
-
-    val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
-    val currentOnAddWidget by rememberUpdatedState(onAddWidget)
-    val currentOnOpenSettings by rememberUpdatedState(onOpenSettings)
-    val requestHomeRole = rememberHomeRoleRequest()
-    val hostActions = HomeHostActions(
-        openSearch = { currentOnOpenSearch() },
-        openSettings = { currentOnOpenSettings() },
-        openAddWidget = { currentOnAddWidget?.invoke() },
-        openCamera = { buttonTargets.openCamera() },
-        openSystemApp = buttonTargets::openSystemApp,
-        openNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
-        openShade = { shadeOpener.open() },
-        openQuickSettings = { shadeOpener.openQuickSettings() },
-        requestHomeRole = { requestHomeRole() },
-        openWallpaper = {
-            val chooser = Intent(Intent.ACTION_SET_WALLPAPER)
-            if (chooser.resolveActivity(context.packageManager) != null) {
-                context.startActivity(chooser)
-            }
-        },
-        openScreenTime = { app ->
-            viewModel.screenTimeIntent(app)?.let { context.startActivityOrFalse(it) } ?: true
-        },
-        openUsageAccess = { context.startActivityOrFalse(viewModel.usageAccessIntent()) },
-        installPrivateApps = { viewModel.installPrivateApps(context) },
-        openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
-        forward = viewModel::onEvent,
-    )
     HomeScreen(
         state = uiState,
-        onEvent = hostActions::onEvent,
+        onEvent = onEvent,
         modifier = modifier,
         header = header,
         widget = widget,
@@ -127,6 +99,54 @@ fun HomeRoute(
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
     )
+}
+
+/**
+ * Home's event handler: the host-owned intents carried out here, everything else passed to [viewModel]. Built once and
+ * read through updated states: a new instance on every recomposition gave HomeScreen a new onEvent each time, so a
+ * search opening or any state change recomposed all of home instead of skipping it.
+ */
+@Composable
+private fun rememberHostEvents(
+    viewModel: HomeViewModel,
+    summaryViewModel: NotificationSummaryViewModel,
+    onOpenSearch: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onAddWidget: (() -> Unit)?,
+): (HomeEvent) -> Unit {
+    val context = LocalContext.current
+    val shadeOpener = remember(context) { AndroidNotificationShadeOpener(context.applicationContext) }
+    val buttonTargets = remember(context) { ActionButtonTargets(context) }
+    val currentOnOpenSearch by rememberUpdatedState(onOpenSearch)
+    val currentOnAddWidget by rememberUpdatedState(onAddWidget)
+    val currentOnOpenSettings by rememberUpdatedState(onOpenSettings)
+    val currentRequestHomeRole by rememberUpdatedState(rememberHomeRoleRequest())
+    return remember(viewModel, summaryViewModel, context, shadeOpener, buttonTargets) {
+        HomeHostActions(
+            openSearch = { currentOnOpenSearch() },
+            openSettings = { currentOnOpenSettings() },
+            openAddWidget = { currentOnAddWidget?.invoke() },
+            openCamera = { buttonTargets.openCamera() },
+            openSystemApp = buttonTargets::openSystemApp,
+            openNotificationSummary = { summaryViewModel.onEvent(NotificationSummaryEvent.Opened) },
+            openShade = { shadeOpener.open() },
+            openQuickSettings = { shadeOpener.openQuickSettings() },
+            requestHomeRole = { currentRequestHomeRole() },
+            openWallpaper = {
+                val chooser = Intent(Intent.ACTION_SET_WALLPAPER)
+                if (chooser.resolveActivity(context.packageManager) != null) {
+                    context.startActivity(chooser)
+                }
+            },
+            openScreenTime = { app ->
+                viewModel.screenTimeIntent(app)?.let { context.startActivityOrFalse(it) } ?: true
+            },
+            openUsageAccess = { context.startActivityOrFalse(viewModel.usageAccessIntent()) },
+            installPrivateApps = { viewModel.installPrivateApps(context) },
+            openPrivateSettings = { viewModel.openPrivateSpaceSettings(context) },
+            forward = viewModel::onEvent,
+        )::onEvent
+    }
 }
 
 /** Host-owned intents the route carries out without the view model. */

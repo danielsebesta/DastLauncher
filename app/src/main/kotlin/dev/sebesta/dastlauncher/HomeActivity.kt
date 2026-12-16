@@ -26,7 +26,9 @@ import dev.sebesta.dastlauncher.home.FirstRunGate
 import dev.sebesta.dastlauncher.home.HomeRoute
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 /**
@@ -35,8 +37,9 @@ import javax.inject.Inject
  */
 @AndroidEntryPoint
 class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
+    // Lazy, and only asked off the main thread: it calls the role manager, which the first frame must not wait for.
     @Inject
-    internal lateinit var firstRunGate: FirstRunGate
+    internal lateinit var firstRunGate: dagger.Lazy<FirstRunGate>
 
     @Inject
     lateinit var widgetResults: WidgetActivityResults
@@ -120,7 +123,9 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.hasCategory(Intent.CATEGORY_HOME)) lifecycleScope.launch { firstRunGate.homePressed() }
+        if (intent.hasCategory(Intent.CATEGORY_HOME)) {
+            lifecycleScope.launch { withContext(Dispatchers.Default) { firstRunGate.get().homePressed() } }
+        }
         openSummaryWhenAsked(intent)
     }
 
@@ -132,7 +137,7 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
     /** Onboarding spec rule 8: becoming the home app by any path shows the Ready screen once. */
     private fun showReadyScreenOnFirstStartAsHome() {
         lifecycleScope.launch {
-            if (firstRunGate.readyIsPending()) {
+            if (withContext(Dispatchers.Default) { firstRunGate.get().readyIsPending() }) {
                 startActivity(
                     Intent(this@HomeActivity, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )

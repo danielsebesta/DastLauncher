@@ -399,7 +399,7 @@ internal fun rememberHomeGestures(
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
     gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
-    gestures.favouriteKeys = state.favouriteItems.map(::favouriteRowKey)
+    gestures.favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
     gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp

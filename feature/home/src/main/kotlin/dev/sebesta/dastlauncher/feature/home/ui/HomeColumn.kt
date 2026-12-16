@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -134,7 +133,7 @@ internal fun HomeColumn(
                 ) { card() }
             }
         }
-        favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects)
+        favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
         suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
         if (content.showList) {
             item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
@@ -179,6 +178,7 @@ private fun LazyListScope.favouriteItems(
     mask: ColumnMask,
     itemPadding: Modifier,
     effectsSpec: FiniteAnimationSpec<Float>?,
+    placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
@@ -198,7 +198,6 @@ private fun LazyListScope.favouriteItems(
             preview.indexOf(favouriteRowKey(favourite)).takeIf { it >= 0 } ?: Int.MAX_VALUE
         }
     } ?: favourites
-    val placement = if (environment.reducedMotion) null else spring<IntOffset>()
     itemsIndexed(
         shown,
         key = { _, favourite -> favouriteKey(favourite) },
@@ -207,7 +206,8 @@ private fun LazyListScope.favouriteItems(
         },
     ) { slotIndex, favourite ->
         val index = if (shown === favourites) slotIndex else favourites.indexOf(favourite)
-        val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placement) else Modifier
+        // The theme's spatial spring, like every other item in the column, rather than a default spring of its own.
+        val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         Box(itemPadding) {
             when (favourite) {
                 is HomeFavourite.App -> AppRow(

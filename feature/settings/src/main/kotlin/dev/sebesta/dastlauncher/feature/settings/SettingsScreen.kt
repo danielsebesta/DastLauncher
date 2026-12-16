@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings
 
 import android.graphics.drawable.Drawable
-import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -14,15 +13,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
+import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditions
@@ -32,15 +30,14 @@ import dev.sebesta.dastlauncher.feature.settings.ui.LocalSettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
-import kotlinx.coroutines.CancellationException
 
 /**
  * Settings on their own opaque surface, in the theme the user chose. Back on a page returns to the root, which is
  * where settings always open (settings spec rule 14). The backup page is the one branch that holds its own view
  * model, because its state machine and pickers are not part of the settings state this screen hoists.
  *
- * Sub-pages use [PredictiveBackHandler] so a back swipe previews a calm shrink; reduced motion skips the preview and
- * commits at once. Settings stay calm: no expressive spring.
+ * Sub-pages use a predictive back preview, so a back swipe previews a calm shrink and a cancelled one eases back;
+ * reduced motion skips the preview and commits at once. Settings stay calm: no expressive spring.
  */
 @Composable
 fun SettingsScreen(
@@ -53,20 +50,11 @@ fun SettingsScreen(
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) {
     val reducedMotion = DastTheme.reducedMotion
-    var backProgress by remember { mutableFloatStateOf(0f) }
-    PredictiveBackHandler(enabled = state.page != SettingsPage.Root) { progress ->
-        try {
-            progress.collect { event ->
-                backProgress = if (reducedMotion) 0f else event.progress
-            }
-            onEvent(SettingsEvent.PageClosed)
-        } catch (cancelled: CancellationException) {
-            backProgress = 0f
-            throw cancelled
-        } finally {
-            backProgress = 0f
-        }
-    }
+    // Read only while the sub-page draws, so the gesture's frames do not recompose settings. A committed gesture
+    // leaves its page shrunk while it fades out; the preview starts over for the page that comes next.
+    val backPreview = rememberBackPreview()
+    BackPreviewHandler(backPreview, enabled = state.page != SettingsPage.Root) { onEvent(SettingsEvent.PageClosed) }
+    LaunchedEffect(state.page) { backPreview.reset() }
     val highlight = SettingHighlight(state.highlight) { onEvent(SettingsEvent.HighlightShown) }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     CompositionLocalProvider(LocalSettingHighlight provides highlight) {
@@ -83,7 +71,7 @@ fun SettingsScreen(
                     SettingsSubPage(
                         state = pageState,
                         onEvent = onEvent,
-                        backProgress = backProgress,
+                        backProgress = rememberPageBackProgress(backPreview, leaving = page != state.page),
                         reducedMotion = reducedMotion,
                         onLoadIconPackPreview = onLoadIconPackPreview,
                         clockStyle = clockStyle,

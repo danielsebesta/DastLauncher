@@ -142,11 +142,16 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
         blockOffsetDp = blockOffsetDp,
         hasActionButton = state.dastButton != null,
     )
-    val forwardEvent = forwardingEvents(column, entries, currentOnEvent)
+    val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
     // The language's direction: the column, the header and the sheets read in it; the surface around them does not.
     val contentDirection = LocalLayoutDirection.current
-    val menuHost = glanceMenuHost(gestures, column, forwardEvent, contentDirection)
+    // The host goes through a static composition local, so a new one recomposes everything under it, the glance
+    // header and every visible row included. Rebuilt only when what it carries changes, not on every home state.
+    val widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null
+    val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
+        glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
+    }
     val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
     // The thumb side is a physical edge, so the surface (rail, Dast Button, touch arbiter) is laid out left to right
     // whatever the language is; the column and the header inside it take the language's direction back (home and
@@ -285,6 +290,7 @@ private fun glanceMenuHost(
     column: HomeColumnState,
     onEvent: (HomeEvent) -> Unit,
     sheetDirection: LayoutDirection,
+    widgetPlaced: Boolean,
 ) = GlanceHomeMenuHost(
     onAddWidget = { onEvent(HomeEvent.AddWidgetRequested) },
     onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
@@ -296,7 +302,7 @@ private fun glanceMenuHost(
         val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
         slot.onLongPress?.invoke()
     },
-    widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null,
+    widgetPlaced = widgetPlaced,
     onMoveClockAndFavourites = { onEvent(HomeBlockEvent.MoveRequested) },
     clockWidgetSlot = gestures.clockWidgetSlot,
     sheetLayoutDirection = sheetDirection,

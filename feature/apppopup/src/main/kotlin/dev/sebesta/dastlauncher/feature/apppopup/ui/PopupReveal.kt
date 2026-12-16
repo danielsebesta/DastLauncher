@@ -87,9 +87,16 @@ internal class PopupReveal(
         shown.snapTo(popupBackGrowth(backProgress, reducedMotion))
     }
 
-    suspend fun restore() {
-        val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
-        if (instant) shown.snapTo(1f) else shown.animateTo(1f, growSpec)
+    /**
+     * Grows the card back after a cancelled back gesture. It runs in the reveal's own scope: the gesture's coroutine
+     * is already cancelled when this is called, and an animation started there stopped at its first frame, leaving
+     * the card shrunk where the finger let go. A new gesture or [close] interrupts it where it is.
+     */
+    fun restore() {
+        scope.launch {
+            val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
+            if (instant) shown.snapTo(1f) else shown.animateTo(1f, growSpec)
+        }
     }
 }
 

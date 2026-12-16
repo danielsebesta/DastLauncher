@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Snelkoppelingen</string>
   <string name="apppopup_popup_shortcuts_summary">De snelkoppelingen van de app</string>
   <string name="apppopup_popup_content_reset">Terug naar standaard</string>
-  <string name="apppopup_pin_failed">Kon de favoriet niet wijzigen</string>
+  <string name="apppopup_pin_failed">Kon de snelkoppeling niet vastzetten of losmaken</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min vandaag</item>
     <item quantity="other">%1$d min vandaag</item>

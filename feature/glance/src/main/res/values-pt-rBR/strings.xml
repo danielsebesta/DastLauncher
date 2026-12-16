@@ -2,7 +2,7 @@
 <resources>
   <string name="glance_action_open_clock">Abrir relógio</string>
   <string name="glance_action_open_calendar">Abrir agenda</string>
-  <string name="glance_action_open_alarm">Abrir alarmes</string>
+  <string name="glance_action_open_alarm">Abrir o alarme</string>
   <string name="glance_action_open_battery">Abrir configurações da bateria</string>
   <string name="glance_action_open_event">Abrir evento</string>
   <string name="glance_action_allow_calendar">Permitir acesso à agenda</string>

@@ -114,7 +114,7 @@
   <string name="settings_rail_title">De balk tonen</string>
   <string name="settings_rail_summary">De alfabetstrook aan de rand. Uit: scrol door de lijst of gebruik de actie App-lijst openen</string>
   <string name="settings_tick_title">Trillen bij elke letter</string>
-  <string name="settings_tick_summary">Een kleine trilling terwijl je langs de balk schuift, als het systeem aanraakfeedback toestaat</string>
+  <string name="settings_tick_summary">Een kleine trilling terwijl je tussen letters beweegt, als het systeem aanraakfeedback toestaat</string>
   <string name="settings_suggestions_title">Voorgestelde apps</string>
   <string name="settings_suggestions_summary">Je meestgebruikte apps vullen het eind van je favorieten. Een afgesloten suggestie blijft verborgen</string>
   <string name="settings_sort_by_usage_title">Elke letter op gebruik sorteren</string>
@@ -142,7 +142,7 @@
   <string name="settings_summary_blocked_dismiss">Sluiten</string>
   <string name="settings_about_version">Versie</string>
   <string name="settings_about_app_info">App-info</string>
-  <string name="settings_about_default_launcher">Standaardlauncher wijzigen</string>
+  <string name="settings_about_default_launcher">Standaardstartapp wijzigen</string>
   <string name="settings_about_default_launcher_summary">Opent de systeempagina waar je de startapp kiest</string>
   <string name="settings_about_changelog">Wijzigingslogboek</string>
   <string name="settings_about_licence">Licentie</string>
@@ -273,7 +273,7 @@
   <string name="backup_password_import_body">Dit bestand is versleuteld. Voer het wachtwoord in waarmee het is geëxporteerd.</string>
   <string name="backup_password_wrong">Verkeerd wachtwoord. Probeer het opnieuw.</string>
   <string name="backup_password_import_confirm">Doorgaan</string>
-  <string name="backup_confirm_title">Wat dit bestand bevat vervangen?</string>
+  <string name="backup_confirm_title">De geselecteerde onderdelen vervangen?</string>
   <string name="backup_confirm_written">Geschreven %1$s door DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Thema: %1$s</string>
   <string name="backup_confirm_dim">Achtergronddimmen: %1$d%%</string>

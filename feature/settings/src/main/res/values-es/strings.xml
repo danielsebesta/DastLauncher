@@ -113,8 +113,8 @@
   <string name="settings_favourite_labels_summary">Si se desactiva, solo se muestra el icono de cada favorito</string>
   <string name="settings_rail_title">Mostrar barra alfabética</string>
   <string name="settings_rail_summary">La barra alfabética del borde. Si se desactiva, desplázate por la lista o usa la acción Abrir lista de apps</string>
-  <string name="settings_tick_title">Vibración en cada letra</string>
-  <string name="settings_tick_summary">Una leve vibración al deslizar por la barra, si el sistema permite la respuesta táctil</string>
+  <string name="settings_tick_title">Vibrar en cada letra</string>
+  <string name="settings_tick_summary">Vibrar al pasar entre letras, si el sistema permite la respuesta táctil</string>
   <string name="settings_suggestions_title">Apps sugeridas</string>
   <string name="settings_suggestions_summary">Tus apps más usadas aparecen al final de favoritos. Las sugerencias descartadas permanecen ocultas</string>
   <string name="settings_sort_by_usage_title">Ordenar cada letra por uso</string>
@@ -142,7 +142,7 @@
   <string name="settings_summary_blocked_dismiss">Descartar</string>
   <string name="settings_about_version">Versión</string>
   <string name="settings_about_app_info">Información de la app</string>
-  <string name="settings_about_default_launcher">Cambiar launcher predeterminado</string>
+  <string name="settings_about_default_launcher">Cambiar la app de pantalla principal</string>
   <string name="settings_about_default_launcher_summary">Abre los ajustes del sistema donde se elige la app de pantalla principal</string>
   <string name="settings_about_changelog">Novedades</string>
   <string name="settings_about_licence">Licencia</string>
@@ -205,7 +205,7 @@
   <string name="settings_action_quick_settings">Ajustes rápidos</string>
   <string name="settings_action_lock_screen">Bloquear pantalla</string>
   <string name="settings_action_open_settings">Abrir ajustes</string>
-  <string name="settings_action_open_app_sheet">Abrir panel de la fila</string>
+  <string name="settings_action_open_app_sheet">Abrir el menú de la fila</string>
   <string name="settings_action_open_app_info">Abrir información de la app</string>
   <string name="settings_action_open_app">Abrir una app</string>
   <string name="settings_gesture_needs_lock_service">Requiere el servicio de bloqueo</string>
@@ -274,7 +274,7 @@
   <string name="backup_password_import_body">Este archivo está cifrado. Introduce la contraseña con la que se exportó.</string>
   <string name="backup_password_wrong">Contraseña incorrecta. Inténtalo de nuevo.</string>
   <string name="backup_password_import_confirm">Continuar</string>
-  <string name="backup_confirm_title">¿Sustituir los datos incluidos en este archivo?</string>
+  <string name="backup_confirm_title">¿Sustituir las secciones seleccionadas?</string>
   <string name="backup_confirm_written">Creada el %1$s por DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Tema: %1$s</string>
   <string name="backup_confirm_dim">Atenuación del fondo: %1$d%%</string>
@@ -325,7 +325,7 @@
   <string name="backup_section_favourites">Favoritos y carpetas</string>
   <string name="backup_section_renames">Nombres cambiados</string>
   <string name="backup_section_hidden">Apps ocultas</string>
-  <string name="backup_section_popup_content">Contenido del panel</string>
+  <string name="backup_section_popup_content">Contenido del menú</string>
   <string name="backup_section_icons">Iconos elegidos</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Historial de uso</string>

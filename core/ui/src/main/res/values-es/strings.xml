@@ -5,7 +5,7 @@
   <string name="ui_notification_access_not_now">Ahora no</string>
   <string name="ui_notification_access_title">Acceso a notificaciones</string>
   <string name="ui_notification_access_why">DastLauncher lee las notificaciones para mostrar la más reciente de cada app bajo su fila y contarlas en su icono.</string>
-  <string name="ui_notification_access_private">El texto de las notificaciones permanece en la memoria de este teléfono mientras el launcher está activo. Nunca se guarda, nunca sale del dispositivo y DastLauncher no tiene acceso a internet.</string>
+  <string name="ui_notification_access_private">El texto de las notificaciones permanece en la memoria de este teléfono mientras la app está en uso. Nunca se guarda, nunca sale del dispositivo y DastLauncher no tiene acceso a internet.</string>
   <string name="ui_notification_access_continue">Continuar</string>
   <string name="ui_notification_access_restricted_link">¿Bloqueado por \"Ajuste restringido\"?</string>
   <string name="ui_notification_access_restricted_title">Permitir ajustes restringidos</string>

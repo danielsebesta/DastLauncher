@@ -17,8 +17,8 @@
   <string name="glance_menu_clock_style_default">Padrão</string>
   <string name="glance_menu_clock_style_bold">Duas linhas em negrito</string>
   <string name="glance_clock_style_compact">Compacto</string>
-  <string name="glance_clock_style_tonal_two_line">Duas linhas tonais</string>
-  <string name="glance_clock_style_weight_contrast">Negrito e leve</string>
+  <string name="glance_clock_style_tonal_two_line">Duas linhas em dois tons</string>
+  <string name="glance_clock_style_weight_contrast">Negrito e fino</string>
   <string name="glance_clock_style_spaced_thin">Fino e espaçado</string>
   <string name="glance_clock_style_spelled_out">Por extenso</string>
   <string name="glance_clock_style_divider">Dividido</string>
@@ -73,16 +73,16 @@
   </plurals>
   <string name="glance_summary_show_less">Mostrar menos</string>
   <string name="glance_summary_close">Fechar resumo</string>
-  <string name="glance_summary_close_and_schedule">Fechar e agendar próxima</string>
+  <string name="glance_summary_close_and_schedule">Fechar e agendar próximo</string>
   <string name="glance_summary_next_at">Próximo resumo às %1$s</string>
-  <string name="glance_summary_schedule_hint">Receba uma notificação discreta apenas com as contagens, nos horários escolhidos.</string>
+  <string name="glance_summary_schedule_hint">Receba uma notificação discreta apenas com a quantidade, nos horários que você escolher.</string>
   <string name="glance_summary_channel_name">Resumo de notificações</string>
-  <string name="glance_summary_channel_description">Uma notificação discreta informa quantas notificações estão pendentes.</string>
+  <string name="glance_summary_channel_description">Aviso discreto de quantas notificações estão pendentes.</string>
   <string name="glance_schedule_title">Resumo diário</string>
   <string name="glance_schedule_explanation">Nos horários abaixo, o DastLauncher envia uma notificação discreta com a quantidade de notificações pendentes, sem mostrar o conteúdo. Toque nela para abrir este resumo.</string>
   <string name="glance_schedule_turn_on">Ativar</string>
   <string name="glance_schedule_cancel">Cancelar</string>
-  <string name="glance_schedule_permission_denied">As notificações estão bloqueadas para o DastLauncher, então não é possível enviar o resumo. Permita-as nas configurações do sistema e tente novamente.</string>
+  <string name="glance_schedule_permission_denied">As notificações estão bloqueadas para o DastLauncher, então não é possível enviar o resumo. Ative a permissão nas configurações do sistema e tente novamente.</string>
   <string name="glance_schedule_add_time">Adicionar horário</string>
   <string name="glance_schedule_remove_time">Remover %1$s</string>
   <string name="glance_schedule_time_title">Horário do resumo</string>

@@ -16,7 +16,7 @@
   <string name="search_setting_nfc">NFC</string>
   <string name="search_setting_nfc_keywords">nfc, comunicação por aproximação, pagamento por aproximação</string>
   <string name="search_setting_display">Tela</string>
-  <string name="search_setting_display_keywords">tela, brilho, tema escuro, taxa de atualização</string>
+  <string name="search_setting_display_keywords">tela, brilho, tema escuro, modo escuro, taxa de atualização</string>
   <string name="search_setting_sound">Som</string>
   <string name="search_setting_sound_keywords">som, volume, toque, vibração, não perturbe</string>
   <string name="search_setting_battery">Bateria</string>
@@ -26,7 +26,7 @@
   <string name="search_setting_apps">Apps</string>
   <string name="search_setting_apps_keywords">apps, aplicativos, apps instalados, desinstalar</string>
   <string name="search_setting_default_apps">Apps padrão</string>
-  <string name="search_setting_default_apps_keywords">apps padrão, navegador padrão, app de início, launcher</string>
+  <string name="search_setting_default_apps_keywords">apps padrão, navegador padrão, app de início, app da tela inicial, launcher</string>
   <string name="search_setting_notifications">Notificações</string>
   <string name="search_setting_notifications_keywords">notificações, alertas, histórico de notificações</string>
   <string name="search_setting_location">Localização</string>
@@ -46,5 +46,5 @@
   <string name="search_setting_developer_options">Opções do desenvolvedor</string>
   <string name="search_setting_developer_options_keywords">opções do desenvolvedor, depuração usb, escala de animação</string>
   <string name="search_setting_about_phone">Sobre o telefone</string>
-  <string name="search_setting_about_phone_keywords">sobre o telefone, informações do dispositivo, número da versão, versão do android</string>
+  <string name="search_setting_about_phone_keywords">sobre o telefone, celular, informações do dispositivo, número da versão, versão do android</string>
 </resources>

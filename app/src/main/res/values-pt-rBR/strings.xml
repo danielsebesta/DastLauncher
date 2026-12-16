@@ -9,10 +9,10 @@
   <string name="pin_request_cancel">Cancelar</string>
   <string name="pin_request_close">Fechar</string>
   <string name="pin_request_already_pinned">Já está nos favoritos</string>
-  <string name="pin_request_cannot_add">Este atalho não pode mais ser adicionado</string>
+  <string name="pin_request_cannot_add">Não é mais possível adicionar este atalho</string>
   <string name="pin_request_private_space">Não é possível adicionar atalhos do Espaço privado</string>
   <string name="pin_request_work_profile">Trabalho</string>
   <string name="pin_request_widget_title">Adicionar este widget à tela inicial?</string>
   <string name="pin_request_add_widget">Adicionar widget</string>
-  <string name="pin_request_widget_cannot_add">Este widget não pode mais ser adicionado</string>
+  <string name="pin_request_widget_cannot_add">Não é mais possível adicionar este widget</string>
 </resources>

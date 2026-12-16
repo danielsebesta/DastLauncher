@@ -64,7 +64,7 @@
   <string name="apppopup_notice_shortcut_unavailable">Este atalho não está mais disponível</string>
   <string name="apppopup_row_popup_title">Notificações e atalhos de %1$s</string>
   <string name="apppopup_more_options">Mais opções</string>
-  <string name="apppopup_nothing_to_show">Nada para mostrar neste app</string>
+  <string name="apppopup_nothing_to_show">Nada para mostrar para este app</string>
   <string name="apppopup_heading_silent">Silenciosas</string>
   <string name="apppopup_dismiss_notification">Dispensar</string>
   <string name="apppopup_clear_all">Limpar tudo</string>
@@ -99,7 +99,7 @@
   <string name="apppopup_tile_favourite">Favorito</string>
   <string name="apppopup_tile_icon">Ícone</string>
   <string name="apppopup_icon_system">Padrão do sistema</string>
-  <string name="apppopup_icon_system_summary">Usar pacotes de ícones e o ícone da plataforma</string>
+  <string name="apppopup_icon_system_summary">Seguir pacotes de ícones e o ícone do Android</string>
   <string name="apppopup_heading_icon_packs">Pacotes de ícones</string>
   <string name="apppopup_icon_themed">Pacote de ícones temáticos</string>
   <string name="apppopup_heading_symbols">Símbolos</string>
@@ -112,8 +112,8 @@
   <string name="apppopup_notification_dismissed">Notificação dispensada</string>
   <string name="apppopup_cant_dismiss">Não é possível dispensar</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d membro</item>
-    <item quantity="many">%1$d membros</item>
-    <item quantity="other">%1$d membros</item>
+    <item quantity="one">%1$d item</item>
+    <item quantity="many">%1$d itens</item>
+    <item quantity="other">%1$d itens</item>
   </plurals>
 </resources>

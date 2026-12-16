@@ -44,7 +44,7 @@
     <item quantity="other">%1$d apps</item>
   </plurals>
   <string name="home_empty_favourites">Você ainda não tem favoritos. Mantenha um app da lista pressionado para adicionar.</string>
-  <string name="home_error_title">Não foi possível ler seus apps agora</string>
+  <string name="home_error_title">Não foi possível carregar seus apps agora</string>
   <string name="home_error_retry">Tentar novamente</string>
   <string name="home_app_unavailable">%1$s não está mais disponível</string>
   <string name="home_options_action_failed">Não foi possível abrir. Tente novamente.</string>
@@ -55,9 +55,9 @@
   <string name="home_tag_paused">Pausado</string>
   <string name="home_tag_archived">Arquivado</string>
   <string name="home_tag_new">Novo</string>
-  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Apps de trabalho</string>
-  <string name="home_work_apps_needs_home_app">Para pausar os apps de trabalho, o DastLauncher precisa ser o app de início.</string>
+  <string name="home_work_apps_needs_home_app">Para pausar os apps de trabalho, o DastLauncher precisa ser o app da tela inicial.</string>
   <string name="home_private_title">Espaço privado</string>
   <string name="home_private_lock">Bloquear</string>
   <string name="home_private_unlock">Desbloquear</string>
@@ -92,7 +92,7 @@
   <string name="home_dast_swipe_up">Deslizar para cima: %1$s</string>
   <string name="home_dast_chooser_title">Ação do botão</string>
   <string name="home_dast_chooser_current">Em uso</string>
-  <string name="home_dast_chooser_more">Mais opções nas Configurações</string>
+  <string name="home_dast_chooser_more">Mais opções em Configurações</string>
   <string name="home_recently_installed_title">Instalados recentemente</string>
   <string name="home_recently_installed_dismiss">Dispensar</string>
   <string name="home_recently_installed_add_favourite">Adicionar aos favoritos</string>

@@ -39,7 +39,7 @@
   <string name="search_calculation_result">= %1$s</string>
   <string name="search_conversion_description">%1$s é igual a %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
-  <string name="search_timezone_description">%1$s é %2$s</string>
+  <string name="search_timezone_description">%1$s: %2$s</string>
   <string name="search_timezone_result">= %1$s</string>
   <string name="search_timezone_value">%1$s (%2$s)</string>
   <plurals name="search_timezone_days_ahead">
@@ -60,29 +60,29 @@
   <string name="search_boolean_false">falso</string>
   <string name="search_auto_launch">Abrindo %1$s</string>
   <string name="search_message_app_unavailable">%1$s não está mais disponível</string>
-  <string name="search_message_nothing_can_open">Nenhum app pode abrir isto</string>
+  <string name="search_message_nothing_can_open">Nenhum app pode abrir isso</string>
   <string name="search_message_copied">Copiado</string>
-  <string name="search_banner_shortcuts">Os atalhos de apps precisam que o DastLauncher seja seu app de início.</string>
+  <string name="search_banner_shortcuts">Os atalhos de apps precisam que o DastLauncher seja o app da tela inicial.</string>
   <string name="search_banner_contacts">Permita que o DastLauncher leia seus contatos para encontrar pessoas pelo nome.</string>
   <string name="search_banner_calendar">Permita que o DastLauncher leia sua agenda para encontrar eventos.</string>
   <string name="search_banner_files">Permita que o DastLauncher leia suas fotos, vídeos e áudios para encontrá-los pelo nome.</string>
-  <string name="search_banner_contacts_blocked">O Android não solicitará mais a permissão de contatos. Ative-a para o DastLauncher nas configurações.</string>
+  <string name="search_banner_contacts_blocked">O Android não pede mais a permissão de contatos. Ative a permissão para o DastLauncher nas configurações.</string>
   <string name="search_banner_open_settings">Abrir configurações</string>
   <string name="search_banner_allow">Permitir</string>
-  <string name="search_banner_set_home">Definir como app de início</string>
+  <string name="search_banner_set_home">Definir como tela inicial</string>
   <string name="search_banner_turn_off">Desativar</string>
   <string name="search_action_options">Opções de pesquisa</string>
   <string name="search_menu_engine">Mecanismo de pesquisa na web</string>
   <string name="search_menu_contacts">Contatos</string>
   <string name="search_menu_suggestions">Apps sugeridos</string>
   <string name="search_menu_calculator">Calculadora</string>
-  <string name="search_menu_swipe_up">Deslize para cima para pesquisar</string>
+  <string name="search_menu_swipe_up">Deslizar para cima para pesquisar</string>
   <string name="search_engine_none">Nenhum</string>
   <string name="search_engine_none_summary">Nada é enviado à web</string>
   <string name="search_engine_system">Pesquisa na web do sistema</string>
   <string name="search_menu_engine_note">Seu navegador envia o texto a este mecanismo, não ao DastLauncher.</string>
   <string name="search_privacy_title">Pesquisar na web</string>
-  <string name="search_privacy_message">O texto digitado sai deste dispositivo. Seu navegador o envia para %1$s, não para o DastLauncher.</string>
+  <string name="search_privacy_message">O texto digitado sai deste dispositivo. Seu navegador envia o texto para %1$s, não para o DastLauncher.</string>
   <string name="search_privacy_confirm">Pesquisar</string>
   <string name="search_privacy_cancel">Cancelar</string>
   <string name="search_command_settings">/settings</string>

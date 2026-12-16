@@ -12,6 +12,25 @@ import java.text.Normalizer
  * "が", the vowel sign in "हिन्दी"), so it is kept, and a name is still found by its own script as it is written.
  */
 class TextNormalizer(private val transliterator: LatinTransliterator? = null) {
+    /** Folds Latin accents and case while preserving punctuation and marks belonging to other scripts. */
+    fun foldText(text: String): String {
+        val result = StringBuilder(text.length)
+        var previousWasNonLatinLetter = false
+        var i = 0
+        while (i < text.length) {
+            val cp = text.codePointAt(i)
+            when {
+                isMark(cp) -> if (previousWasNonLatinLetter) result.appendCodePoint(cp)
+                Character.isLetter(cp) && keepsMarksOf(cp) -> result.appendCodePoint(Character.toLowerCase(cp))
+                Character.isLetterOrDigit(cp) -> result.append(fold(cp))
+                else -> result.appendCodePoint(cp)
+            }
+            if (!isMark(cp)) previousWasNonLatinLetter = Character.isLetter(cp) && keepsMarksOf(cp)
+            i += Character.charCount(cp)
+        }
+        return result.toString()
+    }
+
     fun index(text: String): IndexedName {
         val written = buildForm(text, trackSource = true)
         val forms = ArrayList<NameForm>(2)

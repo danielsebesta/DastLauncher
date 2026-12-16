@@ -27,6 +27,9 @@ internal class AndroidWidgetCatalog @Inject constructor(
 ) : WidgetCatalog {
     private val launcherApps = checkNotNull(context.getSystemService(LauncherApps::class.java))
     private val density get() = context.resources.displayMetrics.density
+    private val labelCollator by lazy(LazyThreadSafetyMode.NONE) {
+        widgetLabelCollator(context.resources.configuration.locales[0])
+    }
 
     override fun groups(safeWindowHeightDp: Int, query: String): List<WidgetProviderGroup> {
         val factsCache = mutableMapOf<Pair<String, UserHandle>, AppFacts>()
@@ -53,12 +56,19 @@ internal class AndroidWidgetCatalog @Inject constructor(
                     packageName = key.first,
                     profile = key.second,
                     profileKind = profiles.kindOf(key.second),
-                    providers = items.sortedBy { it.selection.label.lowercase() },
+                    providers = items.sortedWith(
+                        compareBy<WidgetProviderItem> { labelCollator.getCollationKey(it.selection.label) }
+                            .thenBy { it.selection.info.provider.flattenToString() },
+                    ),
                     icon = app.icon,
                     appCategory = app.category,
                 )
             }
-            .sortedBy { it.appLabel.lowercase() }
+            .sortedWith(
+                compareBy<WidgetProviderGroup> { labelCollator.getCollationKey(it.appLabel) }
+                    .thenBy { it.packageName }
+                    .thenBy { profiles.serialOf(it.profile) ?: Long.MIN_VALUE },
+            )
     }
 
     override fun popupGroups(

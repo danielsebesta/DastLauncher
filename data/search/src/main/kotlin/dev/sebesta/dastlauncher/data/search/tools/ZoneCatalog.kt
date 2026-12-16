@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
-import java.text.Normalizer
+import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import java.time.DateTimeException
 import java.time.ZoneId
 import java.util.Locale
@@ -15,6 +15,7 @@ import java.util.Locale
 internal object ZoneCatalog {
     // Declared before [zones]: that map is built by calling [fold], which reads this pattern.
     private val whitespace = Regex("""\s+""")
+    private val normalizer = TextNormalizer()
 
     fun resolve(name: String): ZoneId? {
         val folded = fold(name)
@@ -25,14 +26,7 @@ internal object ZoneCatalog {
     }
 
     /** Lower case, accents dropped, whitespace collapsed. Slashes in region ids stay. */
-    fun fold(text: String): String {
-        val decomposed = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-        val result = StringBuilder(decomposed.length)
-        for (c in decomposed) {
-            if (Character.getType(c).toByte() != Character.NON_SPACING_MARK) result.append(c)
-        }
-        return result.toString().trim().replace(whitespace, " ")
-    }
+    fun fold(text: String): String = normalizer.foldText(text).trim().replace(whitespace, " ")
 
     private fun zoneOrNull(id: String): ZoneId? = try {
         ZoneId.of(id)

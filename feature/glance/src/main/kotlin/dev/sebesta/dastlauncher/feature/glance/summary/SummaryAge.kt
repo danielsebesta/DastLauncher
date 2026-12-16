@@ -1,11 +1,39 @@
 package dev.sebesta.dastlauncher.feature.glance.summary
 
-import android.text.format.DateUtils
+import android.content.Context
+import android.icu.text.DisplayContext
+import android.icu.text.NumberFormat
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.text.RelativeDateTimeFormatter.Direction
+import android.icu.text.RelativeDateTimeFormatter.RelativeUnit
+import android.icu.text.RelativeDateTimeFormatter.Style
+import android.icu.util.ULocale
+import kotlin.math.max
 
-/** "5 min. ago": the age of a notification at [nowMillis], never negative for a clock that stepped back. */
-internal fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
-    postedAtMillis.coerceAtMost(nowMillis),
-    nowMillis,
-    DateUtils.MINUTE_IN_MILLIS,
-    DateUtils.FORMAT_ABBREV_RELATIVE,
-).toString()
+/** Localized age for a notification; a clock step cannot make a future notification appear. */
+internal fun relativeTime(context: Context, postedAtMillis: Long, nowMillis: Long): String {
+    val elapsedMillis = max(0L, nowMillis - postedAtMillis)
+    val (quantity, unit) = when {
+        elapsedMillis < HOUR_MILLIS -> elapsedMillis / MINUTE_MILLIS to RelativeUnit.MINUTES
+        elapsedMillis < DAY_MILLIS -> elapsedMillis / HOUR_MILLIS to RelativeUnit.HOURS
+        elapsedMillis < WEEK_MILLIS -> elapsedMillis / DAY_MILLIS to RelativeUnit.DAYS
+        elapsedMillis < MONTH_MILLIS -> elapsedMillis / WEEK_MILLIS to RelativeUnit.WEEKS
+        elapsedMillis < YEAR_MILLIS -> elapsedMillis / MONTH_MILLIS to RelativeUnit.MONTHS
+        else -> elapsedMillis / YEAR_MILLIS to RelativeUnit.YEARS
+    }
+    val locale = ULocale.forLocale(context.resources.configuration.locales[0])
+    val formatter = RelativeDateTimeFormatter.getInstance(
+        locale,
+        NumberFormat.getInstance(locale),
+        Style.SHORT,
+        DisplayContext.CAPITALIZATION_NONE,
+    )
+    return formatter.format(quantity.toDouble(), Direction.LAST, unit)
+}
+
+private const val MINUTE_MILLIS = 60_000L
+private const val HOUR_MILLIS = 60 * MINUTE_MILLIS
+private const val DAY_MILLIS = 24 * HOUR_MILLIS
+private const val WEEK_MILLIS = 7 * DAY_MILLIS
+private const val MONTH_MILLIS = 30 * DAY_MILLIS
+private const val YEAR_MILLIS = 365 * DAY_MILLIS

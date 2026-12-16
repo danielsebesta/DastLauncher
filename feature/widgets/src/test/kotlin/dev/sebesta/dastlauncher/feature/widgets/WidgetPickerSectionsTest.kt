@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetSizeHint
 import dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey
 import dev.sebesta.dastlauncher.feature.widgets.picker.sectionLetter
 import dev.sebesta.dastlauncher.feature.widgets.picker.suggestWidgetGroups
+import dev.sebesta.dastlauncher.feature.widgets.picker.widgetLabelCollator
 import dev.sebesta.dastlauncher.feature.widgets.picker.widgetPickerListModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -32,7 +33,7 @@ class WidgetPickerSectionsTest {
             group("Calendar", "com.calendar", "Agenda"),
             group("1Password", "com.onepassword", "Vault"),
         )
-        val model = widgetPickerListModel(groups)
+        val model = widgetPickerListModel(groups, emptyList(), emptySet(), Locale.ENGLISH)
 
         assertEquals(listOf("A", "B", "C", AppSection.OTHER), model.letters)
         assertEquals(0, model.firstIndexFor("A"))
@@ -65,7 +66,7 @@ class WidgetPickerSectionsTest {
             group("Calendar", "com.calendar", "Agenda"),
         )
         val filtered = all.filter { it.appLabel.contains("Cal", ignoreCase = true) }
-        val model = widgetPickerListModel(filtered)
+        val model = widgetPickerListModel(filtered, emptyList(), emptySet(), Locale.ENGLISH)
 
         assertEquals(listOf("C"), model.letters)
         assertNull(model.firstIndexFor("A"))
@@ -73,7 +74,12 @@ class WidgetPickerSectionsTest {
         assertEquals(1, model.entries.count { it is WidgetPickerListEntry.AppHeader })
         assertEquals(0, model.entries.count { it is WidgetPickerListEntry.Provider })
 
-        val expanded = widgetPickerListModel(filtered, expandedKeys = setOf(filtered.single().pickerGroupKey()))
+        val expanded = widgetPickerListModel(
+            filtered,
+            emptyList(),
+            setOf(filtered.single().pickerGroupKey()),
+            Locale.ENGLISH,
+        )
         assertEquals(1, expanded.entries.count { it is WidgetPickerListEntry.Provider })
     }
 
@@ -86,13 +92,32 @@ class WidgetPickerSectionsTest {
     }
 
     @Test
+    fun `widget labels use Czech collation order`() {
+        val collator = widgetLabelCollator(Locale.forLanguageTag("cs"))
+
+        assertEquals(listOf("Čas", "Řeka", "Šachy", "Zoo"), listOf("Zoo", "Šachy", "Řeka", "Čas").sortedWith(collator))
+
+        val groups = listOf(
+            group("Zoo", "com.zoo", "Widget"),
+            group("Šachy", "com.sachy", "Widget"),
+            group("Řeka", "com.reka", "Widget"),
+            group("Čas", "com.cas", "Widget"),
+        )
+        val model = widgetPickerListModel(groups, emptyList(), emptySet(), Locale.forLanguageTag("cs"))
+        assertEquals(
+            listOf("Čas", "Řeka", "Šachy", "Zoo"),
+            model.entries.filterIsInstance<WidgetPickerListEntry.AppHeader>().map { it.group.appLabel },
+        )
+    }
+
+    @Test
     fun `suggestions occupy the first rail letter and stay collapsed until expanded`() {
         val groups = listOf(
             group("Browser", "com.browser", "Tabs"),
             group("Clock", "com.clock", "Alarm"),
         )
         val suggestions = suggestWidgetGroups(groups)
-        val collapsed = widgetPickerListModel(groups, suggestions)
+        val collapsed = widgetPickerListModel(groups, suggestions, emptySet(), Locale.ENGLISH)
 
         assertEquals(listOf(SUGGESTIONS_RAIL_LETTER, "B", "C"), collapsed.letters)
         assertEquals(0, collapsed.firstIndexFor(SUGGESTIONS_RAIL_LETTER))
@@ -106,6 +131,7 @@ class WidgetPickerSectionsTest {
             groups,
             suggestions,
             setOf(suggestions.single().pickerGroupKey()),
+            Locale.ENGLISH,
         )
         assertEquals(2, expanded.entries.count { it is WidgetPickerListEntry.Provider })
     }

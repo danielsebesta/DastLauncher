@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.widgets.picker
 
 import android.content.pm.ApplicationInfo
+import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import java.util.Locale
 
 /** Rail glyph for the suggestions block. Drawn as its own letter so the rail can jump there. */
@@ -64,7 +65,8 @@ private val suggestionOrder =
 
 private fun classifyWidgetGroup(group: WidgetProviderGroup): WidgetSuggestionCategory? {
     knownPackages[group.packageName.lowercase(Locale.ROOT)]?.let { return it }
-    val normalized = normalizedForWidgetSearch("${group.packageName} ${group.appLabel}")
+    val normalized = suggestionNormalizer.foldText("${group.packageName} ${group.appLabel}")
+        .lowercase(Locale.ROOT)
     val tokens = normalized.split(tokenSplit).filter { it.isNotEmpty() }
     return keywordCategory(normalized, tokens) ?: applicationCategory(group.appCategory)
 }
@@ -83,6 +85,7 @@ private fun applicationCategory(category: Int?): WidgetSuggestionCategory? = whe
 }
 
 private val tokenSplit = Regex("[^a-z0-9]+")
+private val suggestionNormalizer = TextNormalizer()
 
 private enum class TokenMatch { Exact, Prefix, Contains }
 

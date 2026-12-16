@@ -34,6 +34,17 @@ class ScriptMarksTest {
     }
 
     @Test
+    fun `text fold preserves script marks and equates Turkish i forms`() {
+        val normalizer = TextNormalizer()
+
+        assertEquals("हिन्दी", normalizer.foldText("हिन्दी"))
+        assertEquals("ば", normalizer.foldText("ば"))
+        assertEquals("e", normalizer.foldText("é"))
+        assertEquals("isik", normalizer.foldText("Işık"))
+        assertEquals(normalizer.foldText("Işık"), normalizer.foldText("ışık"))
+    }
+
+    @Test
     fun `czech text loses its accents and keeps its word boundaries`() {
         assertEquals(listOf("chytra", "domacnost"), words("Chytrá domácnost"))
         assertEquals("zpravy", compact("Zprávy"))

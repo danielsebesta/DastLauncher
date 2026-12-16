@@ -138,6 +138,20 @@ class WidgetSuggestionsTest {
         assertTrue(matchesWidgetQuery("", "Calendar", emptyList()))
     }
 
+    @Test
+    fun `search preserves marks in other scripts and folds Latin and Turkish case`() {
+        assertEquals("हिन्दी", normalizedForWidgetSearch("हिन्दी"))
+        assertEquals("ば", normalizedForWidgetSearch("ば"))
+        assertEquals("e", normalizedForWidgetSearch("é"))
+        assertEquals("isik", normalizedForWidgetSearch("Işık"))
+        assertEquals(normalizedForWidgetSearch("Işık"), normalizedForWidgetSearch("ışık"))
+        assertTrue(matchesWidgetQuery("हिन्दी", "हिन्दी", emptyList()))
+        assertTrue(matchesWidgetQuery("ば", "ば", emptyList()))
+        assertFalse(matchesWidgetQuery("は", "ば", emptyList()))
+        assertTrue(matchesWidgetQuery("ışık", "Işık", emptyList()))
+        assertTrue(matchesWidgetQuery("ISIK", "ışık", emptyList()))
+    }
+
     private fun group(
         appLabel: String,
         packageName: String,

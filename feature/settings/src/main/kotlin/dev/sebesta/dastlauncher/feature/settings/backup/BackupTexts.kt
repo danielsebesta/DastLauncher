@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.util.Locale
 
 /** A count of changes as the confirmation reads it: "No change", or the number with its plural. */
 @Composable
@@ -21,9 +22,9 @@ internal fun changesText(count: Int): String =
         pluralStringResource(R.plurals.backup_changes_count, count, count)
     }
 
-/** The date the file says it was written, as this phone's locale writes dates. */
-internal fun writtenOnText(writtenOn: LocalDate): String =
-    writtenOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
+/** The date the file says it was written, formatted for the language the app is showing. */
+internal fun writtenOnText(writtenOn: LocalDate, locale: Locale): String =
+    writtenOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
 
 /** A note the codec made, in the user's language; a text this version does not know stays as it came. */
 @Composable

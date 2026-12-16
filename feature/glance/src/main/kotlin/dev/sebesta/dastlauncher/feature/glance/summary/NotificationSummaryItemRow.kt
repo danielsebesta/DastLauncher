@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -78,7 +79,7 @@ internal fun NotificationSummaryItemRow(
         ) {
             val lead = notification.title
                 ?: stringResource(R.string.glance_summary_contents_hidden).takeIf { notification.contentsHidden }
-            TitleAndAge(lead = lead, age = relativeTime(notification.postedAtMillis, nowMillis))
+            TitleAndAge(lead = lead, age = relativeTime(LocalContext.current, notification.postedAtMillis, nowMillis))
             notification.text?.let { text ->
                 Text(
                     text = text,

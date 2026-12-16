@@ -20,6 +20,7 @@ dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:model"))
     implementation(project(":core:ui"))
+    implementation(project(":data:search"))
     implementation(project(":data:shortcuts"))
     implementation(project(":data:widgets"))
 

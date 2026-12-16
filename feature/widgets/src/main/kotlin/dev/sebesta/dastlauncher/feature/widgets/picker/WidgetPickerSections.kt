@@ -30,22 +30,24 @@ internal sealed interface WidgetPickerListEntry {
 }
 
 /**
- * Builds the list and rail letters. Groups are sorted by section letter ( [AppSection.OTHER] last), then
- * app label, matching the home list's letter order without importing home code.
+ * Builds the list and rail letters. Groups are sorted by app label with the supplied locale, with
+ * [AppSection.OTHER] last, without importing home code.
  */
 internal fun widgetPickerListModel(
     groups: List<WidgetProviderGroup>,
-    suggestions: List<WidgetProviderGroup> = emptyList(),
-    expandedKeys: Set<String> = emptySet(),
+    suggestions: List<WidgetProviderGroup>,
+    expandedKeys: Set<String>,
+    locale: Locale,
 ): WidgetPickerListModel {
     if (groups.isEmpty()) {
         return WidgetPickerListModel(entries = emptyList(), letters = emptyList(), letterFirstIndexes = emptyMap())
     }
+    val collator = widgetLabelCollator(locale)
     val sorted = groups.sortedWith(
         compareBy<WidgetProviderGroup> { group ->
-            if (sectionLetter(group.appLabel) == AppSection.OTHER) 1 else 0
-        }.thenBy { sectionLetter(it.appLabel) }
-            .thenBy { it.appLabel.lowercase(Locale.getDefault()) },
+            if (sectionLetter(group.appLabel, locale) == AppSection.OTHER) 1 else 0
+        }.thenBy { collator.getCollationKey(it.appLabel) }
+            .thenBy { it.packageName },
     )
     val entries = mutableListOf<WidgetPickerListEntry>()
     val letters = mutableListOf<String>()
@@ -58,7 +60,7 @@ internal fun widgetPickerListModel(
     }
     var currentLetter: String? = null
     for (group in sorted) {
-        val letter = sectionLetter(group.appLabel)
+        val letter = sectionLetter(group.appLabel, locale)
         if (letter != currentLetter) {
             currentLetter = letter
             letterFirstIndexes[letter] = entries.size
@@ -91,7 +93,7 @@ private fun appendGroup(
  * collator in `data/apps`, which is not public across modules — plain first-letter here; wish-list that API
  * if picker and home must share buckets exactly.
  */
-internal fun sectionLetter(label: String, locale: Locale = Locale.getDefault()): String {
+internal fun sectionLetter(label: String, locale: Locale): String {
     val trimmed = label.trim()
     if (trimmed.isEmpty()) return AppSection.OTHER
     val first = trimmed.codePointAt(0)

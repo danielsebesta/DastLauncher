@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -48,7 +49,7 @@ internal fun RestoreConfirmDialog(
                 Text(
                     text = stringResource(
                         R.string.backup_confirm_written,
-                        writtenOnText(summary.writtenOn),
+                        writtenOnText(summary.writtenOn, LocalLocale.current.platformLocale),
                         summary.appVersion,
                     ),
                     style = MaterialTheme.typography.bodyMedium,

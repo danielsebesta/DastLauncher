@@ -128,6 +128,7 @@ internal fun WidgetPickerContent(
     modifier: Modifier = Modifier,
 ) {
     val searching = state.query.isNotBlank()
+    val locale = LocalLocale.current.platformLocale
     // A query can match a widget name, which is only on the preview row, so every visible app stays open
     // while searching. With an empty query, one app is open at a time.
     val suggestions = remember(state.groups, searching) {
@@ -136,8 +137,8 @@ internal fun WidgetPickerContent(
     val expandedKeys = remember(state.groups, state.expandedGroupKey, searching) {
         if (searching) state.groups.map { it.pickerGroupKey() }.toSet() else setOfNotNull(state.expandedGroupKey)
     }
-    val model = remember(state.groups, suggestions, expandedKeys) {
-        widgetPickerListModel(state.groups, suggestions, expandedKeys)
+    val model = remember(state.groups, suggestions, expandedKeys, locale) {
+        widgetPickerListModel(state.groups, suggestions, expandedKeys, locale)
     }
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()

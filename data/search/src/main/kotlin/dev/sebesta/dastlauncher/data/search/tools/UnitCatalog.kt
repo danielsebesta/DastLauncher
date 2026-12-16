@@ -1,12 +1,12 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
-import java.text.Normalizer
-import java.util.Locale
+import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 
 /** The units of rule 52, found by symbol or name, ignoring case and accents (rule 53). */
 internal object UnitCatalog {
     private const val KELVIN_OFFSET = 273.15
     private val WHITESPACE = Regex("\\s+")
+    private val normalizer = TextNormalizer()
 
     private fun linear(
         symbol: String,
@@ -252,11 +252,10 @@ internal object UnitCatalog {
     }
 
     private fun fold(text: String): String {
-        val decomposed = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
-        val result = StringBuilder(decomposed.length)
-        for (c in decomposed) {
+        val folded = normalizer.foldText(text)
+        val result = StringBuilder(folded.length)
+        for (c in folded) {
             when {
-                Character.getType(c).toByte() == Character.NON_SPACING_MARK -> Unit
                 c == '°' || c == '^' || c == '.' -> Unit
                 c == '²' -> result.append('2')
                 c == '³' -> result.append('3')

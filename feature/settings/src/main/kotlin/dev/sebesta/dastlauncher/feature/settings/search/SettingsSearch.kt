@@ -1,8 +1,7 @@
 package dev.sebesta.dastlauncher.feature.settings.search
 
+import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import dev.sebesta.dastlauncher.feature.settings.path
-import java.text.Normalizer
-import java.util.Locale
 
 /**
  * Finds settings on the device, ignoring case and accents. Every word typed must start a word of the setting: its
@@ -10,6 +9,7 @@ import java.util.Locale
  */
 internal object SettingsSearch {
     private val wordSeparators = Regex("[^\\p{L}\\p{N}]+")
+    private val normalizer = TextNormalizer()
 
     fun search(query: String, strings: SettingsStrings): List<SearchableSetting> {
         val wanted = words(query)
@@ -32,9 +32,7 @@ internal object SettingsSearch {
     private fun List<String>.foundIn(haystack: List<String>): Boolean =
         all { wanted -> haystack.any { word -> word.startsWith(wanted) } }
 
-    private fun words(text: String): List<String> {
-        val decomposed = Normalizer.normalize(text, Normalizer.Form.NFKD)
-        val plain = decomposed.filterNot { it.category == CharCategory.NON_SPACING_MARK }.lowercase(Locale.ROOT)
-        return plain.split(wordSeparators).filter { it.isNotEmpty() }
-    }
+    private fun words(text: String): List<String> = text.split(wordSeparators).filter {
+        it.isNotEmpty()
+    }.map { normalizer.index(it).compact }
 }

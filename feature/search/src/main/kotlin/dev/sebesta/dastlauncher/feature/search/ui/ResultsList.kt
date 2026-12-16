@@ -18,7 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
@@ -195,6 +197,9 @@ private fun MessageLine(text: String) {
 /**
  * Nothing matched: start-aligned on the content axis like every other line of the results, not a centred empty
  * state (polish audit S4). Enter still searches the web through the highlighted engine chip.
+ *
+ * The line is a polite live region so a screen reader says it when typing turns the results into none; the hint
+ * below stays out of it, or the announcement would repeat the whole privacy note on every keystroke.
  */
 @Composable
 private fun NoResultsMessage(text: String) {
@@ -206,6 +211,7 @@ private fun NoResultsMessage(text: String) {
     ) {
         Text(
             text = stringResource(R.string.search_no_results, text),
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )

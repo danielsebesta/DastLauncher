@@ -1,10 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search
 
+import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
@@ -16,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
+import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.search.Availability
@@ -27,6 +31,7 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -41,6 +46,8 @@ internal class SearchScreenTest {
     val composeRule = createComposeRule()
 
     private val events = mutableListOf<SearchEvent>()
+
+    private val context: Context = ApplicationProvider.getApplicationContext()
 
     private fun show(state: SearchUiState) {
         composeRule.setContent { SearchPreviewTheme { SearchScreen(state = state, onEvent = { events += it }) } }
@@ -127,6 +134,19 @@ internal class SearchScreenTest {
         show(SearchPreviewData.noResults.copy(chips = emptyList()))
 
         composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
+    }
+
+    @Test
+    fun theNoResultsLineIsAPoliteLiveRegionWithoutTheHint() {
+        show(SearchPreviewData.noResults)
+
+        val line = composeRule.onNodeWithText(context.getString(R.string.search_no_results, "zzqx"))
+            .fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, line.config[SemanticsProperties.LiveRegion])
+
+        val hint = composeRule.onNodeWithText(context.getString(R.string.search_no_results_hint))
+            .fetchSemanticsNode()
+        assertFalse(hint.config.contains(SemanticsProperties.LiveRegion))
     }
 
     @Test

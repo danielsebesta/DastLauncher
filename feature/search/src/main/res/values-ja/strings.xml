@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">検索</string>
+  <string name="search_action_close">検索を閉じる</string>
+  <string name="search_action_clear">テキストを消去</string>
+  <string name="search_best_match">最適な候補です。Enter キーを押すと開きます。</string>
+  <string name="search_hint_empty">入力すると、アプリの検索、計算、単位の変換ができます。</string>
+  <string name="search_suggestions_heading">おすすめのアプリ</string>
+  <string name="search_loading_apps">アプリを読み込み中</string>
+  <string name="search_no_results">「%1$s」に一致する結果はありません</string>
+  <string name="search_no_results_hint">Enter キーを押すとウェブを検索します。入力したテキストを検索エンジンに送るのはブラウザであり、DastLauncher ではありません。</string>
+  <string name="search_store_row">%2$s で「%1$s」を検索</string>
+  <string name="search_store_generic">アプリストア</string>
+  <string name="search_show_all">すべて表示（%1$d）</string>
+
+  <string name="search_source_commands">コマンド</string>
+  <string name="search_source_apps">アプリ</string>
+  <string name="search_source_tools">電卓、単位、時刻</string>
+  <string name="search_source_shortcuts">ショートカット</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">連絡先</string>
+  <string name="search_source_calendar">カレンダー</string>
+  <string name="search_source_files">ファイル</string>
+  <string name="search_filter_all">すべて</string>
+  <string name="search_filters_name">結果を絞り込む</string>
+
+  <string name="search_chip_call">電話</string>
+  <string name="search_chip_message">メッセージ</string>
+  <string name="search_chip_add_contact">連絡先に追加</string>
+  <string name="search_chip_email">メール</string>
+  <string name="search_chip_open">開く</string>
+  <string name="search_chip_web_description">%1$s でウェブを検索</string>
+
+  <string name="search_profile_work">仕事用</string>
+  <string name="search_profile_private">プライベート</string>
+  <string name="search_tag_paused">一時停止中</string>
+  <string name="search_tag_hidden">非表示</string>
+  <string name="search_action_keyboard">キーボードを表示</string>
+
+  <string name="search_action_copy">コピー</string>
+  <string name="search_action_copy_number">%1$s をコピー</string>
+  <string name="search_calculation_description">%1$s は %2$s です</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s は %2$s です</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s は %2$s です</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s（%2$s）</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="other">+%d 日</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="other">\u2212%d 日</item>
+  </plurals>
+  <string name="search_error_division_by_zero">0 で除算することはできません</string>
+  <string name="search_error_too_large">結果が大きすぎます</string>
+  <string name="search_error_outside_domain">この値では定義されていません</string>
+  <string name="search_error_invalid_arguments">この演算の引数が正しくありません</string>
+  <string name="search_boolean_true">true</string>
+  <string name="search_boolean_false">false</string>
+
+  <string name="search_auto_launch">%1$s を開いています</string>
+
+  <string name="search_message_app_unavailable">%1$s は利用できなくなりました</string>
+  <string name="search_message_nothing_can_open">これを開けるアプリはありません</string>
+  <string name="search_message_copied">コピーしました</string>
+
+  <string name="search_banner_shortcuts">アプリのショートカットを使うには、DastLauncher をホームアプリに設定する必要があります。</string>
+  <string name="search_banner_contacts">DastLauncher に連絡先へのアクセスを許可すると、名前で人を検索できます。</string>
+  <string name="search_banner_calendar">DastLauncher にカレンダーへのアクセスを許可すると、予定を検索できます。</string>
+  <string name="search_banner_files">DastLauncher に写真、動画、音声へのアクセスを許可すると、名前で検索できます。</string>
+  <string name="search_banner_contacts_blocked">Android は連絡先の権限を確認しなくなりました。設定で DastLauncher に対してオンにしてください。</string>
+  <string name="search_banner_open_settings">設定を開く</string>
+  <string name="search_banner_allow">許可</string>
+  <string name="search_banner_set_home">ホームアプリに設定</string>
+  <string name="search_banner_turn_off">オフにする</string>
+  <!-- タイトルだけに縮んだ権限カードを TalkBack が読む内容: まず提供元、次に理由。区切り記号だけなので翻訳しない。 -->
+  <string name="search_banner_brief_description" translatable="false">%1$s. %2$s</string>
+
+  <string name="search_action_options">検索のオプション</string>
+  <string name="search_menu_engine">ウェブ検索エンジン</string>
+  <string name="search_menu_contacts">連絡先</string>
+  <string name="search_menu_suggestions">おすすめのアプリ</string>
+  <string name="search_menu_calculator">電卓</string>
+  <string name="search_menu_swipe_up">上にスワイプして検索</string>
+  <string name="search_engine_none">なし</string>
+  <string name="search_engine_none_summary">ウェブには何も送信されません</string>
+  <string name="search_engine_system">システムのウェブ検索</string>
+  <string name="search_menu_engine_note">入力したテキストをこのエンジンに送るのはブラウザであり、DastLauncher ではありません。</string>
+  <string name="search_privacy_title">ウェブを検索</string>
+  <string name="search_privacy_message">入力したテキストはこの端末の外に出ます。それを %1$s に送るのはブラウザであり、DastLauncher ではありません。</string>
+  <string name="search_privacy_confirm">検索</string>
+  <string name="search_privacy_cancel">キャンセル</string>
+
+  <!-- パーサーが照合するスラッシュコマンド（/settings、/rail、/theme）。/command 名は翻訳しない。 -->
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">DastLauncher の設定を開く</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">アルファベットのレールを表示または非表示にする</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">次のテーマスタイルに切り替える</string>
+  <string name="search_command_dialog_title">%1$s を実行しますか？</string>
+  <string name="search_command_run">実行</string>
+  <string name="search_command_cancel">キャンセル</string>
+</resources>

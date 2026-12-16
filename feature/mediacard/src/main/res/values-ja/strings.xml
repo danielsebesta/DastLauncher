@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">%1$s を開く</string>
+  <string name="media_card_hide">非表示</string>
+  <string name="media_card_show">表示</string>
+  <string name="media_card_more_actions">その他の操作</string>
+  <string name="media_card_switch_session">プレーヤーを切り替え、%1$s</string>
+  <string name="media_card_previous">前の曲</string>
+  <string name="media_card_next">次の曲</string>
+  <string name="media_card_play">再生</string>
+  <string name="media_card_pause">一時停止</string>
+  <string name="media_card_stop">停止</string>
+  <string name="media_card_progress">再生の進行状況</string>
+  <string name="media_card_progress_position">%1$s / %2$s</string>
+  <string name="music_suggestion_title_wired">ヘッドフォンが接続されました</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth ヘッドフォンが接続されました</string>
+  <string name="music_suggestion_message">%1$s で再生を始めますか？</string>
+  <string name="music_suggestion_open">%1$s を開く</string>
+  <string name="music_suggestion_not_now">後で</string>
+  <string name="music_suggestion_dismiss_icon">提案を閉じる</string>
+  <string name="music_suggestion_headphones_icon">ヘッドフォン</string>
+</resources>

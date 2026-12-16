@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">未読の通知: %1$s</string>
+  <string name="designsystem_notification">通知: %1$s</string>
+  <string name="designsystem_action_back">戻る</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="other">%1$d 件の通知</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="other">%1$s 件を超える通知</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

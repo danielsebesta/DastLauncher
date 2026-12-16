@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">DastLauncher</string>
+    <string name="lock_service_label">DastLauncher ekran kilidi</string>
+    <string name="lock_service_description">Ayarladığınız bir hareket istediğinde ekranı kilitler. Ekranı, yazdıklarınızı veya uygulamalarınızı asla okumaz.</string>
+    <string name="pin_request_title">Favorilerinize eklensin mi?</string>
+    <string name="pin_request_from_app">%1$s uygulamasından</string>
+    <string name="pin_request_add">Ekle</string>
+    <string name="pin_request_cancel">İptal</string>
+    <string name="pin_request_close">Kapat</string>
+    <string name="pin_request_already_pinned">Zaten favorilerinizde</string>
+    <string name="pin_request_cannot_add">Bu kısayol artık eklenemiyor</string>
+    <string name="pin_request_private_space">Özel Alan kısayolları eklenemez</string>
+    <string name="pin_request_work_profile">İş</string>
+    <string name="pin_request_widget_title">Bu widget ana ekranınıza eklensin mi?</string>
+    <string name="pin_request_add_widget">Widget ekle</string>
+    <string name="pin_request_widget_cannot_add">Bu widget artık eklenemiyor</string>
+</resources>

@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="glance_action_open_clock">Saati aç</string>
+    <string name="glance_action_open_calendar">Takvimi aç</string>
+    <string name="glance_action_open_alarm">Alarmı aç</string>
+    <string name="glance_action_open_battery">Pil ayarlarını aç</string>
+    <string name="glance_action_open_event">Etkinliği aç</string>
+    <string name="glance_action_allow_calendar">Takvim erişimine izin ver</string>
+    <string name="glance_action_hide_media">Medya denetimlerini gizle</string>
+    <string name="glance_action_show_media">Medya denetimlerini göster</string>
+    <string name="glance_action_open_menu">Ana ekran menüsünü aç</string>
+    <string name="glance_action_open_search">Aramayı aç</string>
+    <string name="glance_action_lock_screen">Ekranı kilitle</string>
+    <string name="glance_action_open_app">Uygulamayı aç</string>
+    <string name="glance_menu_title">Ana ekran menüsü</string>
+    <string name="glance_menu_clock_style">Saat biçimi</string>
+    <string name="glance_menu_clock_style_default">Varsayılan</string>
+    <string name="glance_menu_clock_style_bold">İki satırlı kalın</string>
+    <string name="glance_clock_style_compact">Kompakt</string>
+    <string name="glance_clock_style_tonal_two_line">İki satırlı tonlu</string>
+    <string name="glance_clock_style_weight_contrast">Kalın ve ince</string>
+    <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
+    <string name="glance_clock_style_spelled_out">Yazıyla</string>
+    <string name="glance_clock_style_divider">Bölünmüş</string>
+    <string name="glance_clock_minutes_zero">tam saat</string>
+    <string name="glance_clock_minutes_single">%1$s</string>
+    <string name="glance_menu_calendar">Takvim</string>
+    <string name="glance_menu_calendar_summary">Başlıkta sıradaki etkinliği göster</string>
+    <string name="glance_menu_add_widget">Özel widget ekle</string>
+    <string name="glance_menu_move_resize_widget">Widget’ı taşı / yeniden boyutlandır</string>
+    <string name="glance_menu_show_media">Medya oynatıcısını göster</string>
+    <string name="glance_menu_battery_percentage">Pil yüzdesini göster</string>
+    <string name="glance_menu_battery_percentage_summary">Pil düzeyini başlıkta her zaman göster</string>
+    <string name="glance_menu_move_block">Saati ve favorileri taşı</string>
+    <string name="glance_menu_go_to_favourites">Favorilere git</string>
+    <string name="glance_menu_go_to_favourites_summary">Yeniden sıralamak için bir favoriye uzun basın</string>
+    <string name="glance_menu_settings">DastLauncher ayarları</string>
+    <string name="glance_slot_alarm">Alarm %1$s</string>
+    <string name="glance_slot_charging">Şarj oluyor · %1$d%%</string>
+    <string name="glance_slot_low_battery">Pil az · %1$d%%</string>
+    <string name="glance_slot_battery_saver">Pil tasarrufu · %1$d%%</string>
+    <string name="glance_slot_battery_percent">Pil · %1$d%%</string>
+    <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+    <string name="glance_slot_calendar_prompt">Sıradaki etkinliği göster</string>
+    <string name="glance_do_not_disturb_on">Rahatsız Etmeyin açık</string>
+    <string name="glance_slot_event_range">%1$s–%2$s</string>
+    <string name="glance_slot_event_starting_now">şimdi başlıyor</string>
+    <plurals name="glance_slot_event_in_minutes">
+        <item quantity="one">%1$d dakika içinde</item>
+        <item quantity="other">%1$d dakika içinde</item>
+    </plurals>
+    <string name="glance_menu_notification_summary">Bildirim özeti</string>
+    <string name="glance_menu_notification_summary_summary">Her uygulama için bekleyenler</string>
+    <string name="glance_summary_title">Bildirim özeti</string>
+    <string name="glance_summary_open">Aç</string>
+    <string name="glance_summary_work">İş</string>
+    <string name="glance_summary_age_suffix">“ · %1$s”</string>
+    <string name="glance_summary_contents_hidden">İçerik gizli</string>
+    <string name="glance_summary_open_failed">Bildirim açılamıyor</string>
+    <string name="glance_summary_empty_title">Bildirim yok</string>
+    <string name="glance_summary_empty_message">Hepsini gördünüz.</string>
+    <string name="glance_summary_access_message">Bildirim özetinizi burada görmek için bildirim erişimini açın</string>
+    <string name="glance_summary_access_allow">İzin ver</string>
+    <string name="glance_summary_access_not_now">Şimdi değil</string>
+    <string name="glance_summary_open_app">Uygulamayı aç</string>
+    <string name="glance_summary_group_header">%1$s · %2$d</string>
+    <string name="glance_summary_dismiss_notification">%1$s bildirimini kapat</string>
+    <plurals name="glance_summary_show_more">
+        <item quantity="one">%1$d tane daha göster</item>
+        <item quantity="other">%1$d tane daha göster</item>
+    </plurals>
+    <string name="glance_summary_show_less">Daha az göster</string>
+    <string name="glance_summary_close">Özeti kapat</string>
+    <string name="glance_summary_close_and_schedule">Kapat ve sonrakini planla</string>
+    <string name="glance_summary_next_at">Sonraki özet: %1$s</string>
+    <string name="glance_summary_schedule_hint">Seçtiğiniz saatlerde yalnızca sayıları içeren sessiz bir bildirim alın.</string>
+    <string name="glance_summary_channel_name">Bildirim özeti</string>
+    <string name="glance_summary_channel_description">Bekleyen bildirim sayısını belirten sessiz bir not.</string>
+    <string name="glance_schedule_title">Günlük özet</string>
+    <string name="glance_schedule_explanation">DastLauncher aşağıdaki saatlerde, içerikleri belirtmeden yalnızca kaç bildirimin beklediğini söyleyen sessiz bir bildirim gönderir. Bildirime dokununca bu özet açılır.</string>
+    <string name="glance_schedule_turn_on">Aç</string>
+    <string name="glance_schedule_cancel">İptal</string>
+    <string name="glance_schedule_permission_denied">DastLauncher için bildirimler engellendiğinden özet gönderilemiyor. Sistem ayarlarından bildirimlere izin verip yeniden deneyin.</string>
+    <string name="glance_schedule_add_time">Saat ekle</string>
+    <string name="glance_schedule_remove_time">%1$s saatini kaldır</string>
+    <string name="glance_schedule_time_title">Özet saati</string>
+    <string name="glance_schedule_time_confirm">Tamam</string>
+    <plurals name="glance_summary_notifications">
+        <item quantity="one">%1$d bildirim</item>
+        <item quantity="other">%1$d bildirim</item>
+    </plurals>
+    <plurals name="glance_summary_apps">
+        <item quantity="one">%1$s · %2$d uygulamadan</item>
+        <item quantity="other">%1$s · %2$d uygulamadan</item>
+    </plurals>
+    <string-array name="glance_clock_numbers">
+        <item>sıfır</item>
+        <item>bir</item>
+        <item>iki</item>
+        <item>üç</item>
+        <item>dört</item>
+        <item>beş</item>
+        <item>altı</item>
+        <item>yedi</item>
+        <item>sekiz</item>
+        <item>dokuz</item>
+        <item>on</item>
+        <item>on bir</item>
+        <item>on iki</item>
+        <item>on üç</item>
+        <item>on dört</item>
+        <item>on beş</item>
+        <item>on altı</item>
+        <item>on yedi</item>
+        <item>on sekiz</item>
+        <item>on dokuz</item>
+        <item>yirmi</item>
+        <item>yirmi bir</item>
+        <item>yirmi iki</item>
+        <item>yirmi üç</item>
+        <item>yirmi dört</item>
+        <item>yirmi beş</item>
+        <item>yirmi altı</item>
+        <item>yirmi yedi</item>
+        <item>yirmi sekiz</item>
+        <item>yirmi dokuz</item>
+        <item>otuz</item>
+        <item>otuz bir</item>
+        <item>otuz iki</item>
+        <item>otuz üç</item>
+        <item>otuz dört</item>
+        <item>otuz beş</item>
+        <item>otuz altı</item>
+        <item>otuz yedi</item>
+        <item>otuz sekiz</item>
+        <item>otuz dokuz</item>
+        <item>kırk</item>
+        <item>kırk bir</item>
+        <item>kırk iki</item>
+        <item>kırk üç</item>
+        <item>kırk dört</item>
+        <item>kırk beş</item>
+        <item>kırk altı</item>
+        <item>kırk yedi</item>
+        <item>kırk sekiz</item>
+        <item>kırk dokuz</item>
+        <item>elli</item>
+        <item>elli bir</item>
+        <item>elli iki</item>
+        <item>elli üç</item>
+        <item>elli dört</item>
+        <item>elli beş</item>
+        <item>elli altı</item>
+        <item>elli yedi</item>
+        <item>elli sekiz</item>
+        <item>elli dokuz</item>
+    </string-array>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="designsystem_unread_notification">Okunmamış bildirim: %1$s</string>
+    <string name="designsystem_notification">Bildirim: %1$s</string>
+    <string name="designsystem_action_back">Geri</string>
+    <plurals name="designsystem_notification_count">
+        <item quantity="one">%1$d bildirim</item>
+        <item quantity="other">%1$d bildirim</item>
+    </plurals>
+    <plurals name="designsystem_notification_count_over_cap">
+        <item quantity="one">%1$s üzerinde bildirim</item>
+        <item quantity="other">%1$s üzerinde bildirim</item>
+    </plurals>
+    <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

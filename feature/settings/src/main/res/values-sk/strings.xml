@@ -414,8 +414,8 @@
   <string name="settings_dast_picker_swipe_title">Čo robí potiahnutie nahor</string>
   <string name="settings_dast_action_search">Hľadať</string>
   <string name="settings_dast_action_search_summary">Vyhľadávanie v aplikáciách, kontaktoch a ďalšom obsahu</string>
-  <string name="settings_dast_action_flashlight">Baterka</string>
-  <string name="settings_dast_action_flashlight_summary">Zapne alebo vypne baterku; tlačidlo zobrazuje jej stav</string>
+  <string name="settings_dast_action_flashlight">Svietidlo</string>
+  <string name="settings_dast_action_flashlight_summary">Zapne alebo vypne svietidlo; tlačidlo zobrazuje jeho stav</string>
   <string name="settings_dast_action_camera">Fotoaparát</string>
   <string name="settings_dast_action_camera_summary">Otvorí aplikáciu fotoaparátu na odfotenie</string>
   <string name="settings_dast_action_notification_summary">Súhrn oznámení</string>

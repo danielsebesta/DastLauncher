@@ -19,9 +19,9 @@
   <string name="settings_pitch_black_summary">Чисто чорний колір під усім, поки ввімкнено темну тему</string>
   <string name="settings_accent_source_title">Джерело акценту</string>
   <string name="settings_accent_source_wallpaper">Кольори шпалер</string>
-  <string name="settings_accent_source_preset">Передустановлений</string>
+  <string name="settings_accent_source_preset">Попередньо встановлене</string>
   <string name="settings_accent_source_custom">Власний</string>
-  <string name="settings_accent_preset_title">Передустановлений акцент</string>
+  <string name="settings_accent_preset_title">Попередньо встановлений акцент</string>
   <string name="settings_accent_preset_blue">Синій</string>
   <string name="settings_accent_preset_teal">Бірюзовий</string>
   <string name="settings_accent_preset_green">Зелений</string>

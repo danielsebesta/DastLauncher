@@ -23,7 +23,7 @@
   <string name="glance_clock_style_spaced_thin">Розріджений тонкий</string>
   <string name="glance_clock_style_spelled_out">Словами</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
-  <string name="glance_clock_minutes_zero">нуль нуль</string>
+  <string name="glance_clock_minutes_zero">рівно</string>
   <string name="glance_clock_minutes_single">нуль %1$s</string>
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію в заголовку</string>

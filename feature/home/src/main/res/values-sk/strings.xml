@@ -76,7 +76,7 @@
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrať akciu tlačidla</string>
   <string name="home_camera_unavailable">Žiadna aplikácia fotoaparátu teraz nedokáže odfotiť</string>
-  <string name="home_flashlight_unavailable">Baterka teraz nie je k dispozícii. Fotoaparát možno používa iná aplikácia.</string>
+  <string name="home_flashlight_unavailable">Svietidlo teraz nie je k dispozícii. Fotoaparát možno používa iná aplikácia.</string>
   <string name="home_system_app_unavailable">Žiadna aplikácia v telefóne to nedokáže otvoriť</string>
   <string name="home_dast_notification_summary">Súhrn oznámení</string>
   <string name="home_dast_notification_shade">Panel oznámení</string>

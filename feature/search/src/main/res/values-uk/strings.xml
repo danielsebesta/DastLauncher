@@ -63,7 +63,7 @@
   <string name="search_error_outside_domain">Не визначено для цього значення</string>
   <string name="search_error_invalid_arguments">Недійсні аргументи для цієї операції</string>
   <string name="search_boolean_true">істина</string>
-  <string name="search_boolean_false">хибність</string>
+  <string name="search_boolean_false">хиба</string>
 
   <string name="search_auto_launch">Відкриття %1$s</string>
 

@@ -39,21 +39,53 @@ private const val PURE_WHITE_ARGB = -1
  * The helper asserts nothing. The single `captureRoboImage` call at the end is the only verdict, with the
  * same file and options the node was captured with before, so a genuine blank or wrong capture still fails
  * (or records) exactly as it did without the poll.
+ *
+ * The verdict stays a fresh Roborazzi window read on purpose: for nodes inside dialogs, sheets and other
+ * secondary windows `captureToImage` and Roborazzi resolve different windows and their pixels differ, so
+ * the verified probe bitmap is not interchangeable there. Scenes that need the verified image as the
+ * verdict use [captureNodeImageWhenSettled] instead.
  */
 fun SemanticsNodeInteraction.captureRoboImageWhenSettled(
     filePath: String,
     roborazziOptions: RoborazziOptions,
     waitForIdle: () -> Unit,
 ) {
+    pollSettledCapture(waitForIdle)
+    captureRoboImage(filePath = filePath, roborazziOptions = roborazziOptions)
+}
+
+/**
+ * Returns this node's capture once its surface has settled, for callers whose verdict must be the image
+ * the poll verified rather than a fresh window read.
+ *
+ * Same poll as [captureRoboImageWhenSettled], but the settled bitmap is returned instead of discarded:
+ * on SDK 37 Robolectric's real draw traversals can leave the window surface stale between the last
+ * probe and a later `PixelCopy` (the residual of robolectric/robolectric#11392 after the 2 ms
+ * frame-drop fix), so a scene that settled can still compare a blank frame when the verdict re-reads
+ * the surface. The probe reads the same window region a node capture crops to, so the pixels are
+ * identical for scenes in the main window. A scene that never settles returns the last probe, so a
+ * genuine blank still fails against its golden exactly as before.
+ */
+fun SemanticsNodeInteraction.captureNodeImageWhenSettled(waitForIdle: () -> Unit): Bitmap =
+    pollSettledCapture(waitForIdle) ?: captureToImage().asAndroidBitmap()
+
+/**
+ * The shared settle poll: [waitForIdle], capture, repeat while the capture has not settled, and return
+ * the bitmap once it has — or the last probe when the poll is exhausted unsettled.
+ */
+private fun SemanticsNodeInteraction.pollSettledCapture(waitForIdle: () -> Unit): Bitmap? {
     var previousSamples: List<Int>? = null
+    var lastBitmap: Bitmap? = null
     for (attempt in 1..SETTLED_CAPTURE_MAX_ATTEMPTS) {
         waitForIdle()
-        val samples = captureSamples(captureToImage().asAndroidBitmap())
-        if (!isBlankCaptureSamples(samples) && samples == previousSamples) break
+        val bitmap = captureToImage().asAndroidBitmap()
+        lastBitmap = bitmap
+        val samples = captureSamples(bitmap)
+        if (!isBlankCaptureSamples(samples) && samples == previousSamples) return bitmap
         previousSamples = samples
         if (attempt < SETTLED_CAPTURE_MAX_ATTEMPTS) Thread.sleep(SETTLED_CAPTURE_RETRY_DELAY_MS)
     }
-    captureRoboImage(filePath = filePath, roborazziOptions = roborazziOptions)
+    return lastBitmap
 }
 
 /**

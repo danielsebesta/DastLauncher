@@ -35,11 +35,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
 import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
-import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
+import dev.sebesta.dastlauncher.core.testing.captureNodeImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -129,11 +130,12 @@ internal class WidgetSlotScreenshotTest(
             capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
             redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
         )
-        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
-            filePath = "src/test/screenshots/WidgetSlot${scene.name}_${variant.name}.png",
-            roborazziOptions = screenshotOptions(),
-            waitForIdle = composeRule::waitForIdle,
-        )
+        composeRule.onNodeWithTag(SCREEN_TAG)
+            .captureNodeImageWhenSettled(waitForIdle = composeRule::waitForIdle)
+            .captureRoboImage(
+                filePath = "src/test/screenshots/WidgetSlot${scene.name}_${variant.name}.png",
+                roborazziOptions = screenshotOptions(),
+            )
     }
 
     private fun fakeSession(

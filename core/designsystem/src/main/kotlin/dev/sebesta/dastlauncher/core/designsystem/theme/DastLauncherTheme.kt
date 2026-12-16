@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
+import dev.sebesta.dastlauncher.core.designsystem.focus.ProvideFocusRingIndication
 import dev.sebesta.dastlauncher.core.designsystem.motion.motionSchemeFor
 import dev.sebesta.dastlauncher.core.designsystem.motion.rememberReducedMotion
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
@@ -77,8 +78,9 @@ fun DastLauncherTheme(
             motionScheme = motionSchemeFor(expressive = false, reducedMotion = reducedMotion),
             shapes = DastShapes,
             typography = typography,
-            content = content,
-        )
+        ) {
+            ProvideFocusRingIndication(content)
+        }
     }
 }
 

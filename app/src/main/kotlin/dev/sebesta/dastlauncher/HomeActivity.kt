@@ -1,15 +1,20 @@
 package dev.sebesta.dastlauncher
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.os.Bundle
 import android.view.KeyEvent
+import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
+import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
+import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -29,7 +34,7 @@ import javax.inject.Inject
  * carries onboarding and settings in a task of their own (settings spec rule 69).
  */
 @AndroidEntryPoint
-class HomeActivity : ComponentActivity() {
+class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
     @Inject
     internal lateinit var firstRunGate: FirstRunGate
 
@@ -48,8 +53,30 @@ class HomeActivity : ComponentActivity() {
      */
     internal var searchKeyListener: ((String) -> Unit)? = null
 
-    /** Search rule 1: a printable key opens search with its character, and the Search key or Ctrl+F opens it empty. */
+    override val keyHost = LauncherKeyHost()
+
+    private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = false) }
+
+    /**
+     * Gamepad A is the D-pad's centre key, so every key is translated before the view hierarchy sees it. Lint's
+     * group restriction on the super call is about androidx's own libraries: here it is the only way into the
+     * hierarchy's usual dispatch, which this override must keep.
+     */
+    @SuppressLint("RestrictedApi")
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = super.dispatchKeyEvent(inputBridge.translate(event))
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean =
+        inputBridge.onGenericMotion(event) || super.dispatchGenericMotionEvent(event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        inputBridge.onKeyUp(event) || super.onKeyUp(keyCode, event)
+
+    /**
+     * A launcher key no focused element took goes to the surface that is showing (accessibility-input rule 3). Search
+     * rule 1 then lets a printable key open search with its character, and the Search key or Ctrl+F open it empty.
+     */
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (inputBridge.onKeyDown(event)) return true
         val listener = searchKeyListener
         val text = if (listener == null) null else SearchKey.initialTextFor(event)
         if (listener == null || text == null) return super.onKeyDown(keyCode, event)

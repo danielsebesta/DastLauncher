@@ -40,8 +40,11 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
+import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
+import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.input.RailKeys
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
@@ -51,8 +54,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailWave
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
-
-private const val PAGE_STEP = 5
 
 /**
  * The alphabet rail: draws the glyphs and the wave, shields its strip from the back gesture and describes itself to
@@ -109,6 +110,7 @@ internal fun AlphabetRail(
             .onKeyEvent { event ->
                 event.type == KeyEventType.KeyDown && keyJump(event.key, entries.lastIndex, committedEntry, onJump)
             }
+            .focusRing(rememberFocusRingColors(onWallpaper = true))
             .focusable()
             .drawBehind {
                 val visibility = max(restVisibility(), controller.strength.value)
@@ -188,16 +190,8 @@ private fun railActions(last: Int, current: Int, onJump: (Int) -> Unit): List<Cu
 }
 
 private fun keyJump(key: Key, last: Int, current: Int, onJump: (Int) -> Unit): Boolean {
-    val target = when (key) {
-        Key.DirectionUp -> current - 1
-        Key.DirectionDown -> current + 1
-        Key.PageUp -> current - PAGE_STEP
-        Key.PageDown -> current + PAGE_STEP
-        Key.MoveHome -> 0
-        Key.MoveEnd -> last
-        else -> return false
-    }
-    onJump(target.coerceIn(0, last.coerceAtLeast(0)))
+    val target = RailKeys.target(key, current, last) ?: return false
+    onJump(target)
     return true
 }
 

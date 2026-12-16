@@ -1,0 +1,62 @@
+# Keyboard, gamepad and assistive input
+
+Status: rules 1 to 10 are implemented on `feat/input-keyboard-gamepad`; rules 11 to 14 are the target the audit in
+[../research/input-and-assistive-audit.md](../research/input-and-assistive-audit.md) still owes. Every gesture already has a
+non-gesture alternative (AGENTS.md); this spec adds the input paths that are not a finger.
+
+## Rules
+
+1. **Focus indicator.** A control focused by keyboard, D-pad or gamepad shows a two-tone ring: 3 dp, 2 dp clear of the
+   control, with a 1 dp halo in the opposite tone on both sides, so it keeps 3:1 on any surface or wallpaper. It is drawn
+   only while the window is in keyboard input mode, never for touch. Controls that take the theme's indication get it
+   from `ProvideFocusRingIndication`, wallpaper rows from `wallpaperRowContainer`, the rail and the Dast Button and
+   Material 3 buttons from `Modifier.focusRing`. (`core/designsystem/.../focus`)
+2. **One key map.** `LauncherKeyMap` is the only place that names a key or a gamepad button (table below). Focus
+   movement (Tab, Shift+Tab, arrows, D-pad) and activation (Enter, Space, D-pad centre) belong to Compose.
+3. **Keys nobody took.** Compose delivers a key only to the focus owner and its ancestors, so with nothing focused a
+   surface cannot see Start or Page Down. The activity forwards every launcher key no focused element took to
+   `LauncherKeyHost`; handlers form a stack and the newest answers first. Home answers while no sheet, popup or prompt
+   covers it.
+4. **Gamepad.** A is the D-pad centre key (Compose does not click on A); the left stick and the hat are D-pad presses
+   with a dead zone of 0.6 and a repeat after 400 ms then every 120 ms (`StickDirectionKeys`); B and Escape are Back.
+   Escape never closes home at rest; in settings it closes like Back.
+5. **Home keys.** Start, Menu and X open home's menu, Y and Select open search, L1, R1, Page Up and Page Down step one
+   section (from the favourites the next section opens the list), Home and End go to the first and last section.
+6. **Long-press equivalent.** Shift+Enter, Shift+F10, Menu and gamepad X do what a long press does on the focused
+   control: a row opens its popup, the Dast Button its chooser, empty space home's menu. Both phases of the key are
+   consumed so the Enter release does not also click.
+7. **Rail.** A focused alphabet rail (home's and the widget picker's) moves with Up and Down, L1 and R1 one entry, Page
+   Up and Page Down five, Home and End to the ends (`RailKeys`). It stays an adjustable control for TalkBack
+   (`progressBarRangeInfo`, `setProgress`, custom actions).
+8. **Secondary click.** A right click or trackpad secondary click on a row does what a long press does and is consumed so
+   the row does not also launch. A primary click still launches.
+9. **Wheel.** A scroll wheel or two-finger scroll down over home at rest opens the app list, as a swipe up does; once the
+   list is open the column scrolls itself.
+10. **Dismiss.** Escape and gamepad B close the popup, the search field's text and then search, the app list, a settings
+    page, in that order, through the same Back route the system button takes.
+11. *(planned)* **Overlays trap focus.** A popup that is not a window takes focus when it opens, keeps Tab and the arrows
+    inside it (`focusProperties { exit = Cancel }` on a focus group), hides the surface behind it from focus, swallows
+    printable keys so search does not open behind it, and gives focus back to the row it came from when it closes.
+12. *(planned)* **Windows.** Sheets and dialogs are their own windows and bypass the activity: gamepad A and the stick need
+    the same translation there.
+13. **No path-only gesture, no timed control.** Every swipe, drag and long press has a semantics action (see the audit),
+    48 dp is the least target (`Sizes.MinTouchTarget`), the long-press time is the system's, and no control disappears
+    on a timer; the usage breaker always offers "Skip the pause".
+14. **Not by colour or sound alone.** Selected, paused, new and error states carry text, an icon or a semantics state as
+    well as colour; haptics are optional and never the only feedback; nothing is conveyed by sound.
+
+## Key map
+
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move focus | Tab, Shift+Tab, arrows | D-pad, hat, left stick |
+| Activate | Enter, Numpad Enter, Space | A (as D-pad centre), D-pad centre |
+| Dismiss / Back | Escape | B |
+| Long-press equivalent | Shift+Enter, Shift+F10, Menu | X |
+| Home's menu | Menu on empty space | Start |
+| Search | printable key, Search, Ctrl+F | Y, Select |
+| Previous / next section | Page Up / Page Down | L1 / R1 |
+| First / last section | Home / End | |
+| Rail entry | Up, Down, Page keys, Home, End | L1, R1 |
+| Right click | secondary mouse button = long press | |
+| Scroll wheel down at rest | opens the app list | |

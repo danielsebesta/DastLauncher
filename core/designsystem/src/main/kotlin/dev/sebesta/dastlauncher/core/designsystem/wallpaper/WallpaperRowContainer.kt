@@ -13,6 +13,10 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalInputModeManager
+import dev.sebesta.dastlauncher.core.designsystem.focus.drawFocusRing
+import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -22,6 +26,10 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
  * focused, or [active] for a use the row's own click does not see, such as a drag, a swipe or a rail choose. At
  * rest it draws nothing at all, so home reads as text on the wallpaper lifted by [OnWallpaperColors.shadow] rather
  * than a column of dark cards (maintainer, 2026-12-15).
+ *
+ * Keyboard, D-pad and gamepad focus also draws the focus ring of
+ * [dev.sebesta.dastlauncher.core.designsystem.focus.FocusRing] around the plate: the plate alone is a 24 % tint, far
+ * from the 3:1 a focus indicator needs on a busy wallpaper.
  *
  * The plate spans the whole row, icon and label together, and grows in from slightly smaller while it fades in, over
  * the theme's default effects spec. The theme swaps that spec for a snap while reduced motion is on, so the plate
@@ -41,6 +49,8 @@ fun Modifier.wallpaperRowContainer(
     val pressed by interactionSource.collectIsPressedAsState()
     val hovered by interactionSource.collectIsHoveredAsState()
     val focused by interactionSource.collectIsFocusedAsState()
+    val inputMode = LocalInputModeManager.current
+    val ring = rememberFocusRingColors(onWallpaper = true)
     val touched = pressed || hovered || focused
     val progress = animateFloatAsState(
         targetValue = if (active || touched) 1f else 0f,
@@ -54,6 +64,7 @@ fun Modifier.wallpaperRowContainer(
     return drawWithCache {
         val outline = shape.createOutline(size, layoutDirection, this)
         onDrawBehind {
+            if (focused && inputMode.inputMode == InputMode.Keyboard) drawFocusRing(ring, CornerRadius.RowPlate)
             val shown = progress.value
             if (shown > 0f) {
                 val grow = PLATE_START_SCALE + (1f - PLATE_START_SCALE) * shown

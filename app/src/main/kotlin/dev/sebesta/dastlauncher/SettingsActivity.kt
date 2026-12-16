@@ -1,13 +1,19 @@
 package dev.sebesta.dastlauncher
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.view.KeyEvent
+import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.net.toUri
 import dagger.hilt.android.AndroidEntryPoint
+import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
+import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
+import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
 import dev.sebesta.dastlauncher.feature.settings.SettingsRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.OnboardingRoute
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
@@ -19,7 +25,21 @@ import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
  * they were left (settings spec rules 14 and 69). The system's Home press returns to home without any help from here.
  */
 @AndroidEntryPoint
-class SettingsActivity : ComponentActivity() {
+class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
+    override val keyHost = LauncherKeyHost()
+
+    private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = true) }
+
+    /** Gamepad A as the D-pad's centre key; see [HomeActivity.dispatchKeyEvent] for the lint suppression. */
+    @SuppressLint("RestrictedApi")
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean = super.dispatchKeyEvent(inputBridge.translate(event))
+
+    override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean =
+        inputBridge.onGenericMotion(event) || super.dispatchGenericMotionEvent(event)
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        inputBridge.onKeyUp(event) || super.onKeyUp(keyCode, event)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.

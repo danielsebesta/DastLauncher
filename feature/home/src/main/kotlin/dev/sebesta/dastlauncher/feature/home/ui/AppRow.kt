@@ -13,12 +13,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
-import androidx.compose.ui.input.key.isShiftPressed
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -35,6 +29,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
+import dev.sebesta.dastlauncher.core.ui.input.onSecondaryClick
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
@@ -49,10 +45,11 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSyst
 /**
  * One app, as a favourite or in the list, drawn by the design system's [DesignSystemAppRow]: the icon at the
  * left, the label right of it. This adapter only wires what the column adds around the row: its window bounds
- * for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight, and the keyboard
- * shortcut to the row popup. The surface is laid out left to right (see HomeContent), so the design system's
- * start edge is the physical left edge here, whichever the thumb side is (home and rail spec rule 6). The preview
- * under a favourite opens that notification instead of the app (notifications spec rule 17).
+ * for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight, and the keyboard, gamepad
+ * and mouse routes to the row popup (accessibility-input spec rules 6 and 8). The surface is laid out left to
+ * right (see HomeContent), so the design system's start edge is the physical left edge here, whichever the thumb
+ * side is (home and rail spec rule 6). The preview under a favourite opens that notification instead of the app
+ * (notifications spec rule 17).
  *
  * @param idPrefix prefixes the row's bounds and swipe id, so a section that can list the same app as another row
  *   (the "DastLauncher" section at the end of the list) keeps its own row identity in the arbiter.
@@ -154,7 +151,7 @@ private fun TappablePreviewLine(
 
 /**
  * What the column adds around a row's own layout: the scrub alpha and swipe offset, the row's window bounds for
- * the touch arbiter, and Shift+Enter for the row popup.
+ * the touch arbiter, and the key and right-click routes to the row popup.
  */
 @Composable
 private fun Modifier.rowChrome(
@@ -171,11 +168,8 @@ private fun Modifier.rowChrome(
     }
         .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
         .onGloballyPositioned { environment.bounds.update(layer, id, it) }
-        .onPreviewKeyEvent { event ->
-            val shiftEnter = event.isShiftPressed && event.key == Key.Enter && event.type == KeyEventType.KeyUp
-            if (shiftEnter) openRowPopup()
-            shiftEnter
-        }
+        .onContextMenuKey(openRowPopup)
+        .onSecondaryClick(openRowPopup)
 
 @Composable
 private fun RowIcon(app: AppEntry, states: AppRowStates) {

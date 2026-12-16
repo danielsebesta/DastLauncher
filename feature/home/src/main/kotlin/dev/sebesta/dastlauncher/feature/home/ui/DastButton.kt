@@ -36,11 +36,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
+import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
+import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.core.ui.input.onContextMenuKey
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.R
@@ -82,6 +85,7 @@ internal fun DastButton(
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
+                .dastButtonFocus(onChoose)
                 .clip(roundedCornerShape(corner))
                 .background(dastButtonContainer())
                 .combinedClickable(
@@ -119,6 +123,12 @@ internal fun DastButton(
         }
     }
 }
+
+/** Keyboard and gamepad on the button: the focus ring, and the context key that opens the chooser (spec rules 1, 6). */
+@Composable
+private fun Modifier.dastButtonFocus(onChoose: () -> Unit): Modifier =
+    focusRing(rememberFocusRingColors(onWallpaper = true), HomeTokens.ActionButtonCorner)
+        .onContextMenuKey(onChoose)
 
 /**
  * The button sits on the wallpaper, so it takes the container of the scheme that matches the wallpaper: a deep tone

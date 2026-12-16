@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentC
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -80,11 +81,10 @@ internal fun HomeSurface(
     setupCards: (@Composable () -> Unit)? = null,
     contentDirection: LayoutDirection = LayoutDirection.Ltr,
 ) {
-    val density = LocalDensity.current
     val viewConfiguration = LocalViewConfiguration.current
     val gestures = scene.gestures
     val thumbSide = scene.state.preferences.thumbSide
-    val swipeArm = with(density) { HomeTokens.SwipeArm.toPx() }
+    val swipeArm = with(LocalDensity.current) { HomeTokens.SwipeArm.toPx() }
     val column = scene.column
     // At rest means no list behind the scrim and no sheet or popup over the column (a folder row's sheet included).
     // Read through derived state: scroll-offset reads change on every frame, and only a flip may recompose.
@@ -120,10 +120,12 @@ internal fun HomeSurface(
         )
     }
     val environment = rowEnvironment(scene, onEvent)
+    HomeSurfaceKeys(scene, onEvent)
 
     Box(
         modifier
             .fillMaxSize()
+            .openListOnWheel(enabled = atRest) { column.jumpTo(1.coerceAtMost(scene.entries.lastIndex)) }
             .homeTouchArbiter(
                 config = arbiterConfig,
                 longPressMillis = viewConfiguration.longPressTimeoutMillis,
@@ -142,6 +144,35 @@ internal fun HomeSurface(
         HeaderZone(scene, header, onHeaderHeight)
         ScrimPanes(scene, atRest, onEvent)
     }
+}
+
+/**
+ * A wheel or trackpad scroll down over home at rest opens the app list, as the swipe up does; once it is open the
+ * column scrolls itself (accessibility-input spec rule 9).
+ */
+@Composable
+private fun Modifier.openListOnWheel(enabled: Boolean, open: () -> Unit): Modifier = onWheelScroll { delta ->
+    val opens = delta > 0f && enabled
+    if (opens) open()
+    opens
+}
+
+/** The launcher keys home answers while it is the surface showing (accessibility-input spec rule 5). */
+@Composable
+private fun HomeSurfaceKeys(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
+    val state = scene.state
+    HomeKeyHandler(
+        enabled = !state.sheetOpen && state.pausedPrompt == null && state.breakerPause == null,
+        shownEntry = { scene.column.shownEntry },
+        lastEntry = scene.entries.lastIndex,
+        onIntent = { intent ->
+            when (intent) {
+                HomeKeyIntent.OpenMenu -> onEvent(HomeEvent.HomeMenuRequested)
+                HomeKeyIntent.OpenSearch -> onEvent(HomeEvent.OpenSearchRequested)
+                is HomeKeyIntent.JumpTo -> scene.column.jumpTo(intent.entry)
+            }
+        },
+    )
 }
 
 @Composable

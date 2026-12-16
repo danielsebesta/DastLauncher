@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import dev.sebesta.dastlauncher.core.designsystem.theme.GLANCE_CLOCK_MUTED_ALPHA
 import dev.sebesta.dastlauncher.core.designsystem.theme.LocalOnWallpaperColors
 
 /**
@@ -21,6 +22,7 @@ fun ProvideScrimContentColors(onScrim: Boolean, content: @Composable () -> Unit)
     val colors = OnWallpaperColors(
         onWallpaper = scheme.onSurface,
         onWallpaperVariant = scheme.onSurfaceVariant,
+        onWallpaperMuted = scheme.onSurface.copy(alpha = GLANCE_CLOCK_MUTED_ALPHA),
         scrim = Color.Transparent,
         topScrim = Color.Transparent,
         shadow = Shadow.None,

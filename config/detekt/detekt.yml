@@ -121,6 +121,8 @@ Compose:
       # both through every page composable.
       - LocalSettingHighlight
       - LocalSettingsPageScroll
+      # The window's one owner of the system-bar icon tone: home and search ask it from deep inside their trees.
+      - LocalSystemBarIconsHost
   CompositionLocalNaming:
     active: true
   ComputedStateNeverEqualPolicy:

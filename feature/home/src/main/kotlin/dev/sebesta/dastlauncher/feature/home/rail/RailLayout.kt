@@ -42,6 +42,10 @@ internal data class RailLayout(
          *
          * The strip is flush with the thumb side's safe edge: the window edge less [leftInset] or [rightInset], so a
          * landscape navigation bar or display cutout never sits under the glyphs (see [safeLeft], [safeRight]).
+         *
+         * [glyphHeight] is the tallest glyph drawn. When a slot is shorter than it, as at the minimum pitch in
+         * landscape, the last glyph would reach past [columnBottom] into the Dast Button's clearance, so the rail moves
+         * up by the overhang (night lane, bug 5).
          */
         fun compute(
             windowWidth: Float,
@@ -54,14 +58,16 @@ internal data class RailLayout(
             thumbSide: ThumbSide,
             leftInset: Float = 0f,
             rightInset: Float = 0f,
+            glyphHeight: Float = 0f,
         ): RailLayout {
             val count = max(entryCount, 1)
             val span = max(columnBottom - railTop, 0f)
             val pitch = (span / count).coerceIn(minPitch, maxPitch)
+            val end = columnBottom - max(0f, (glyphHeight - pitch) / 2)
             val top = if (pitch >= maxPitch) {
-                columnBottom - pitch * count
+                end - pitch * count
             } else {
-                min(railTop, columnBottom - pitch * count)
+                min(railTop, end - pitch * count)
             }
             val geometry = RailGeometry(top, pitch, entryCount)
             val bottom = top + pitch * count

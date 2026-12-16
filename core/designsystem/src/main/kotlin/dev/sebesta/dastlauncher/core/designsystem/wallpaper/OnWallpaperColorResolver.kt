@@ -2,10 +2,13 @@ package dev.sebesta.dastlauncher.core.designsystem.wallpaper
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import dev.sebesta.dastlauncher.core.designsystem.theme.GLANCE_CLOCK_MUTED_ALPHA
 
 internal const val MIN_TEXT_CONTRAST = 4.5f
+
+/** WCAG's minimum for large text, which the clock and the date are: 3:1. */
+internal const val MIN_LARGE_TEXT_CONTRAST = 3f
 
 private val LightText = Color(0xFFFFFFFF)
 private val LightTextVariant = LightText.copy(alpha = 0.86f)
@@ -18,6 +21,10 @@ private const val SCRIM_ALPHA_STEPS = 20
 
 // Subtle enough to read as shading, strong enough to carry the status-bar icons over a bright sky.
 private const val TOP_SCRIM_ALPHA = 0.32f
+
+// The muted ink may rise this far over a mid-tone wallpaper; past it, it would read as the main ink.
+private const val MAX_MUTED_ALPHA = 0.86f
+private const val MUTED_ALPHA_STEPS = 16
 
 private data class TextPair(val text: Color, val variant: Color, val scrimBase: Color)
 
@@ -39,24 +46,43 @@ internal fun resolveOnWallpaperColors(hint: WallpaperHint, dim: Float, density: 
         return OnWallpaperColors(
             onWallpaper = LightPair.text,
             onWallpaperVariant = LightPair.variant,
+            onWallpaperMuted = LightPair.text.copy(alpha = GLANCE_CLOCK_MUTED_ALPHA),
             scrim = LightPair.scrimBase.copy(alpha = FIXED_SCRIM_ALPHA),
             topScrim = LightPair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
             shadow = onWallpaperShadow(LightPair.scrimBase, density),
             container = onWallpaperContainer(LightPair.scrimBase),
         )
     }
-    val backgrounds = hint.colors.map { lerp(it, Color.Black, dim.coerceIn(0f, 1f)) }
+    val backgrounds = dimmedBackgrounds(hint, dim)
     val preferred = if (hint.supportsDarkText) listOf(DarkPair, LightPair) else listOf(LightPair, DarkPair)
     val pair = preferred.maxBy { it.worstContrast(backgrounds) }
     return OnWallpaperColors(
         onWallpaper = pair.text,
         onWallpaperVariant = pair.variant,
+        onWallpaperMuted = pair.text.copy(alpha = pair.mutedAlphaFor(backgrounds)),
         scrim = pair.scrimBase.copy(alpha = pair.scrimAlphaFor(backgrounds)),
         topScrim = pair.scrimBase.copy(alpha = TOP_SCRIM_ALPHA),
         shadow = onWallpaperShadow(pair.scrimBase, density),
         container = onWallpaperContainer(pair.scrimBase),
     )
 }
+
+/**
+ * The wallpaper's colours as they show through a black overlay of [dim]: the overlay is composited in the encoded
+ * sRGB space the screen draws in. An Oklab interpolation toward black darkened them far more than the drawn dim
+ * does, so mid-tone wallpapers got white text that measured 2.35:1 on a device (night lane, bug 8).
+ */
+internal fun dimmedBackgrounds(hint: WallpaperHint, dim: Float): List<Color> {
+    val overlay = Color.Black.copy(alpha = dim.coerceIn(0f, 1f))
+    return hint.colors.map { overlay.compositeOver(it) }
+}
+
+/** The lowest muted alpha from the clock's own that keeps large text at 3:1 on every background, capped. */
+private fun TextPair.mutedAlphaFor(backgrounds: List<Color>): Float = (0..MUTED_ALPHA_STEPS)
+    .map { step -> GLANCE_CLOCK_MUTED_ALPHA + (MAX_MUTED_ALPHA - GLANCE_CLOCK_MUTED_ALPHA) * step / MUTED_ALPHA_STEPS }
+    .firstOrNull { alpha ->
+        backgrounds.all { contrast(text.copy(alpha = alpha), it) >= MIN_LARGE_TEXT_CONTRAST }
+    } ?: MAX_MUTED_ALPHA
 
 private fun TextPair.worstContrast(backgrounds: List<Color>): Float = backgrounds.minOf { background ->
     minOf(contrast(text, background), contrast(variant, background))

@@ -21,12 +21,12 @@ internal class ClockInk(val primary: Color, val muted: Color, private val shadow
     fun style(base: TextStyle): TextStyle = base.copy(shadow = shadow)
 }
 
-/** The ink for the header: the on-wallpaper roles. */
+/** The ink for the header: the on-wallpaper roles, whose muted tone keeps 3:1 over a mid-tone wallpaper too. */
 @Composable
 internal fun wallpaperInk(): ClockInk {
     val colors = DastTheme.onWallpaperColors
     return remember(colors) {
-        ClockInk(colors.onWallpaper, colors.onWallpaper.copy(alpha = GLANCE_CLOCK_MUTED_ALPHA), colors.shadow)
+        ClockInk(colors.onWallpaper, colors.onWallpaperMuted, colors.shadow)
     }
 }
 

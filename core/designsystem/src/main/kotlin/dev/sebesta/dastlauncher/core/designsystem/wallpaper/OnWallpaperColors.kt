@@ -13,6 +13,8 @@ import androidx.compose.ui.text.TextStyle
  *
  * @property onWallpaper labels and icons.
  * @property onWallpaperVariant secondary text such as a notification preview.
+ * @property onWallpaperMuted the quieter tone of large text such as the clock's minutes: [onWallpaper] at the clock's
+ *   muted share, raised over a mid-tone wallpaper until it keeps 3:1 (night lane, bug 8).
  * @property scrim drawn behind a text region that must reach 4.5:1 over a busy wallpaper, such as a heading; a row
  *   carries no scrim at rest and leans on [shadow] instead (maintainer, 2026-12-15).
  * @property topScrim the soft top-edge gradient behind the status bar: the scrim tone at a fixed subtle alpha,
@@ -28,6 +30,7 @@ import androidx.compose.ui.text.TextStyle
 data class OnWallpaperColors(
     val onWallpaper: Color,
     val onWallpaperVariant: Color,
+    val onWallpaperMuted: Color,
     val scrim: Color,
     val topScrim: Color,
     val shadow: Shadow = Shadow.None,

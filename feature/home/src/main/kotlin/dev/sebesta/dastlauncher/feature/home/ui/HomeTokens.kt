@@ -11,9 +11,12 @@ internal object HomeTokens {
     /** From the left edge to the icon, for both thumb sides (spec rule 6). */
     val RowStartMargin = 24.dp
 
-    /** A folder row's icon place holds its first four apps' icons, two by two: 16 + 4 + 16 dp inside the 40 dp slot. */
-    val FolderIconSize = 16.dp
-    val FolderIconGap = 4.dp
+    /**
+     * A folder row's icon place is a 40 dp tonal plate holding its first four apps' icons two by two: 13 + 2 + 13 dp
+     * inside the plate's 28.8 dp inner area, like a legacy icon on its plate.
+     */
+    val FolderIconSize = 13.dp
+    val FolderIconGap = 2.dp
 
     /** Between the icon and the label. */
     val IconLabelGap = 16.dp

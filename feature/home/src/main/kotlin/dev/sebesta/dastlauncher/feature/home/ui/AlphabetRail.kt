@@ -46,6 +46,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
+import dev.sebesta.dastlauncher.feature.home.rail.RailThinning
 import dev.sebesta.dastlauncher.feature.home.rail.RailWave
 import kotlin.math.max
 import kotlin.math.min
@@ -230,7 +231,7 @@ private fun DrawScope.drawRail(
             else -> RailWave.opacity(weight)
         }
         val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
-        val thinned = geometry.pitch < paint.thinPitch && index % 2 == 1
+        val thinned = RailThinning.isThinned(entries, index, geometry.pitch, paint.thinPitch)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
         // Only sections draw a letter (or a dot when thinned); the other entries are glyph shapes, so the
         // letter's text layout is fetched lazily and no closure is allocated per entry per frame.

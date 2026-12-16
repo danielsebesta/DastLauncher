@@ -14,14 +14,15 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LocalWallpaperHint
 
 /**
  * The home dim (design brief section 5, layer 2): a black overlay of [dim] over the wallpaper behind [content], with
- * the on-wallpaper roles resolved against the dimmed wallpaper, so text needs no box of its own.
+ * the on-wallpaper roles resolved against the dimmed wallpaper, so text needs no box of its own. The dim drawn is
+ * [effectiveWallpaperDim]: the user's, raised over a mid-tone wallpaper until the clock keeps 3:1.
  *
- * @param dim from 0 (none) to 1 (black).
+ * @param dim the user's dim, from 0 (none) to 1 (black).
  */
 @Composable
 fun WallpaperDim(dim: Float, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val hint = LocalWallpaperHint.current
-    val amount = dim.coerceIn(0f, 1f)
+    val amount = remember(hint, dim) { effectiveWallpaperDim(hint, dim) }
     val density = LocalDensity.current.density
     val outer = LocalOnWallpaperColors.current
     val colors = remember(hint, amount, density, outer) {

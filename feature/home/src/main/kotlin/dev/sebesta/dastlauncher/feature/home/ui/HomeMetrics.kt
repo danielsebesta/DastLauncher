@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * The window's size and the system insets it keeps clear, in pixels.
@@ -231,4 +232,13 @@ private fun Density.railLayout(
     thumbSide = thumbSide,
     leftInset = window.leftInset,
     rightInset = window.rightInset,
+    glyphHeight = railGlyphHeight(),
+)
+
+/** The tallest glyph the rail draws: a letter at the largest font scale the rail follows, or the star and gear. */
+internal fun Density.railGlyphHeight(): Float = maxOf(
+    // The letters follow the font scale only up to the rail's cap, as the glyphs themselves are measured.
+    HomeTokens.GlyphFontSize.value * min(fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE) * density,
+    HomeTokens.StarGlyphSize.toPx(),
+    HomeTokens.GearGlyphSize.toPx(),
 )

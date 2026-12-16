@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -150,9 +151,16 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     ) {
         // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
-            // Opaque list scrim or any sheet over the top: the bars follow the theme; otherwise the tone of the text
-            // on the dimmed wallpaper.
-            ApplyHomeSystemBars(opaqueTop = scrim.coversWallpaper || state.sheetOpen)
+            // Opaque list scrim or any sheet over home: the bars follow that surface; otherwise the dimmed wallpaper.
+            ApplyHomeSystemBars(
+                dim = state.preferences.homeDimPercent / PERCENT,
+                statusBarScrim = state.preferences.statusBarVisible,
+                cover = when {
+                    scrim.coversWallpaper -> MaterialTheme.colorScheme.surfaceContainerLow
+                    state.sheetOpen -> MaterialTheme.colorScheme.surface
+                    else -> null
+                },
+            )
             // Above the wallpaper and its dim, below the whole surface: the status-bar icons' shade (parity C10).
             StatusBarScrim(visible = state.preferences.statusBarVisible)
             HomeSurface(

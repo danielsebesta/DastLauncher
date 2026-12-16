@@ -1,17 +1,14 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -19,6 +16,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.zIndex
+import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -86,10 +84,14 @@ private fun FolderCount(count: String) {
     )
 }
 
-/** The first four apps' icons in two rows of two, the grid centred in the icon's place and filled from the start. */
+/**
+ * The first four apps' icons in two rows of two on a tonal plate in the user's icon shape, the size of an app icon,
+ * so the folder carries the same visual weight as the app rows around it (night lane, bug 2). The grid is centred on
+ * the plate and filled from the start.
+ */
 @Composable
 private fun FolderIcons(members: List<AppEntry>) {
-    Box(Modifier.size(Sizes.HomeRowIcon), contentAlignment = Alignment.Center) {
+    AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
         Column(verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
             members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW).forEach { rowMembers ->
                 Row(horizontalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {

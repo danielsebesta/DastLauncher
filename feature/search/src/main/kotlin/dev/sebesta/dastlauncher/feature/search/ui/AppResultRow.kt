@@ -30,6 +30,7 @@ internal fun AppResultRow(
     highlighted: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onLongClick: () -> Unit = {},
 ) {
     // A suspended app is spoken as "Paused" (home design brief, section 11), like a paused work app.
     val suspended = row.availability == Availability.Suspended
@@ -43,6 +44,8 @@ internal fun AppResultRow(
     AppRow(
         label = row.label,
         onClick = onClick,
+        onLongClick = onLongClick,
+        onLongClickLabel = stringResource(R.string.search_app_options),
         icon = {
             AppIcon(
                 id = row.appId,

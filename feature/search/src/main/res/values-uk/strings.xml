@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="search_app_options">Параметри додатка</string>
   <string name="search_field_label">Пошук</string>
   <string name="search_action_close">Закрити пошук</string>
   <string name="search_action_clear">Очистити текст</string>

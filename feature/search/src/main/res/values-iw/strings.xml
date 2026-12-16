@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="search_app_options">אפשרויות אפליקציה</string>
   <string name="search_field_label">חיפוש</string>
   <string name="search_action_close">סגירת החיפוש</string>
   <string name="search_action_clear">ניקוי הטקסט</string>

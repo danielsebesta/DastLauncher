@@ -182,7 +182,10 @@ internal object TouchArbiter {
                 } else {
                     ArbiterEffect.LongPressed(target.key)
                 }
-                ArbiterTransition(armed, listOf(effect))
+                ArbiterTransition(
+                    armed,
+                    if (target.favourite) listOf(ArbiterEffect.LongPressed(target.key), effect) else listOf(effect),
+                )
             }
 
             TouchTarget.Widget ->

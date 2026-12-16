@@ -19,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.model.AppEntryId
@@ -96,6 +97,31 @@ internal class SearchScreenTest {
 
         val click = events.filterIsInstance<SearchEvent.AppClicked>().single()
         assertEquals("Mail", click.app.label)
+    }
+
+    @Test
+    fun aLongPressOnAnAppResultRequestsOptionsBeforeTheFingerLifts() {
+        val opened = mutableListOf<AppEntryId>()
+        composeRule.mainClock.autoAdvance = false
+        composeRule.setContent {
+            SearchPreviewTheme {
+                SearchScreen(
+                    state = appResults("ma", listOf("Mail")),
+                    onEvent = { events += it },
+                    onOpenAppOptions = opened::add,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("Mail").performTouchInput { down(center) }
+        composeRule.mainClock.advanceTimeBy(900)
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+
+        assertEquals(listOf(AppEntryId("test.mail", "Main", 0L)), opened)
+        composeRule.onNodeWithText("Mail").performTouchInput { up() }
+        composeRule.waitForIdle()
+        assertTrue(events.none { it is SearchEvent.AppClicked })
     }
 
     @Test

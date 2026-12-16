@@ -36,6 +36,7 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchEvent
@@ -80,6 +81,7 @@ internal fun ResultsList(
     listState: LazyListState = rememberLazyListState(),
     compactBanners: Boolean = false,
     contactPhotoLoader: ContactPhotoLoader? = null,
+    onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -117,6 +119,7 @@ internal fun ResultsList(
                         onEvent = onEvent,
                         compactBanners = compactBanners,
                         contactPhotoLoader = contactPhotoLoader,
+                        onOpenAppOptions = onOpenAppOptions,
                     )
                 }
             }
@@ -130,13 +133,14 @@ private fun ResultItemContent(
     onEvent: (SearchEvent) -> Unit,
     compactBanners: Boolean,
     contactPhotoLoader: ContactPhotoLoader?,
+    onOpenAppOptions: (AppEntryId) -> Unit,
 ) {
     when (item) {
         is ResultItem.SourceHeading -> BlockHeading(stringResource(item.source.labelRes()))
 
         ResultItem.SuggestionsHeading -> BlockHeading(stringResource(R.string.search_suggestions_heading))
 
-        is ResultItem.Row -> RowContent(item, onEvent, contactPhotoLoader)
+        is ResultItem.Row -> RowContent(item, onEvent, contactPhotoLoader, onOpenAppOptions)
 
         is ResultItem.ShowAll -> ShowAllRow(item, onEvent)
 
@@ -173,9 +177,15 @@ private fun RowContent(
     item: ResultItem.Row,
     onEvent: (SearchEvent) -> Unit,
     contactPhotoLoader: ContactPhotoLoader?,
+    onOpenAppOptions: (AppEntryId) -> Unit,
 ) {
     when (val row = item.row) {
-        is SearchRow.App -> AppResultRow(row, item.highlighted, onClick = { onEvent(SearchEvent.AppClicked(row)) })
+        is SearchRow.App -> AppResultRow(
+            row = row,
+            highlighted = item.highlighted,
+            onClick = { onEvent(SearchEvent.AppClicked(row)) },
+            onLongClick = { onOpenAppOptions(row.appId) },
+        )
 
         is SearchRow.Contact -> ContactResultRow(
             row = row,

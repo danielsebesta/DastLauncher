@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -96,6 +98,47 @@ class HomeAppSheetTest {
         compose.onNodeWithContentDescription(string(SheetR.string.apppopup_app_info)).assertIsDisplayed()
         compose.onNodeWithContentDescription(string(SheetR.string.apppopup_uninstall)).assertIsDisplayed()
         compose.onNodeWithText(string(SheetR.string.apppopup_folder)).assertIsDisplayed()
+    }
+
+    @Test
+    fun aLongPressOpensTheSheetBeforeTheFingerLifts() {
+        show()
+        compose.mainClock.autoAdvance = false
+
+        val row = HomeTestTags.appRow(rowId(phone.id))
+        compose.onNodeWithTag(row).performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(900)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+
+        assertTrue(events.any { it is HomeEvent.AppOptionsRequested && it.app == phone })
+        compose.onNodeWithText(string(SheetR.string.apppopup_tile_favourite)).assertIsDisplayed()
+
+        compose.onNodeWithTag(row).performTouchInput { up() }
+        compose.waitForIdle()
+
+        compose.onNodeWithText(string(SheetR.string.apppopup_tile_favourite)).assertIsDisplayed()
+        assertTrue(events.none { it is HomeEvent.AppLaunchRequested })
+        assertTrue(
+            events.none {
+                it is HomeEvent.AddFavourite || it is HomeEvent.RemoveFavourite ||
+                    it is HomeEvent.ShortcutLaunchRequested
+            },
+        )
+    }
+
+    @Test
+    fun theAccessibilityOptionsActionStillOpensTheSheet() {
+        show()
+
+        val optionsLabel = string(dev.sebesta.dastlauncher.feature.home.R.string.home_app_action_options)
+        val option = compose.onNodeWithTag(HomeTestTags.appRow(rowId(phone.id)))
+            .fetchSemanticsNode().config[SemanticsActions.CustomActions]
+            .single { it.label == optionsLabel }
+        compose.runOnIdle { option.action() }
+
+        assertTrue(events.any { it is HomeEvent.AppOptionsRequested && it.app == phone })
+        compose.onNodeWithText(string(SheetR.string.apppopup_tile_favourite)).assertIsDisplayed()
     }
 
     @Test

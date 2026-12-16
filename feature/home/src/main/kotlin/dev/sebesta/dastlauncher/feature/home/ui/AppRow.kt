@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -108,7 +109,10 @@ internal fun AppRow(
         label = app.label,
         onClick = onClick,
         icon = { RowIcon(app, states) },
-        modifier = modifier.rowPlateBleed(bleed).rowChrome(environment, layer, id, alpha, openRowPopup),
+        modifier = modifier
+            .rowPlateBleed(bleed)
+            .rowChrome(environment, layer, id, alpha, openRowPopup)
+            .testTag(HomeTestTags.appRow(id)),
         preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
         // A suggestion carries no visible dismiss button: the row's own swipe and the App sheet's
         // "Don't suggest this app" row do that, and TalkBack gets the custom action below (maintainer, 2026-12-15).

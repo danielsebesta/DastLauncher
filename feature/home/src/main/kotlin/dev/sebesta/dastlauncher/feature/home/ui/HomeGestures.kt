@@ -20,6 +20,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
+import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
@@ -111,6 +112,7 @@ internal class HomeGestures(
 
     private var touchedRow: RowRef? = null
     private var touchedWidgetSlot: WidgetSlotState? = null
+    private var longPressMenuKey: String? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
     /** The Dast Button's bounds in the window; a touch there is the button's own. Zero while it is turned off. */
@@ -243,8 +245,7 @@ internal class HomeGestures(
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
 
             is ArbiterEffect.LongPressed -> {
-                // On a favourite row this is a hold that never turned into a drag: the arm falls away and
-                // the sheet opens on lift, as it always did at the long-press time on a list row.
+                // A favourite can still become a reorder drag; its menu closes when that movement starts.
                 drag.clearArmed(effect.key)
                 haptics.tick(TickStrength.Boundary)
                 requestOptions(effect.key)
@@ -263,7 +264,6 @@ internal class HomeGestures(
     private fun handleDrag(effect: ArbiterEffect) {
         when (effect) {
             is ArbiterEffect.DragArmed -> {
-                haptics.tick(TickStrength.Boundary)
                 // Arm against the heights the bounds registry knows; a favourite scrolled out of view has
                 // no measured height yet, so it borrows the dragged row's. Without even that there is
                 // nothing to drag against, and the sheet opens as it always did.
@@ -280,16 +280,28 @@ internal class HomeGestures(
                 }
             }
 
-            is ArbiterEffect.DragMoved -> if (drag.dragTo(effect.offsetY)) {
-                haptics.tick(TickStrength.Letter)
+            is ArbiterEffect.DragMoved -> {
+                if (longPressMenuKey == effect.key) {
+                    longPressMenuKey = null
+                    if (effect.key.isFolderKey()) {
+                        onEvent(HomeFolderEvent.Sheet(AppPopupEvent.Close))
+                    } else {
+                        onEvent(HomeEvent.AppOptionsDismissed)
+                    }
+                }
+                if (drag.dragTo(effect.offsetY)) haptics.tick(TickStrength.Letter)
             }
 
             is ArbiterEffect.DragCommitted -> {
                 drag.dragTo(effect.offsetY)
                 drag.commit()?.let { (from, to) -> onEvent(HomeEvent.Reorder(from, to)) }
+                longPressMenuKey = null
             }
 
-            is ArbiterEffect.DragCancelled -> drag.cancel()
+            is ArbiterEffect.DragCancelled -> {
+                drag.cancel()
+                longPressMenuKey = null
+            }
 
             else -> Unit
         }
@@ -327,6 +339,7 @@ internal class HomeGestures(
     }
 
     private fun requestOptions(key: String) {
+        longPressMenuKey = key
         if (key.isFolderKey()) return requestFolder(key)
         appsById[key]?.let { onEvent(HomeEvent.AppOptionsRequested(it)) }
     }

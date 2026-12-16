@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="search_app_options">Options de l\'appli</string>
   <string name="search_field_label">Rechercher</string>
   <string name="search_action_close">Fermer la recherche</string>
   <string name="search_action_clear">Effacer le texte</string>

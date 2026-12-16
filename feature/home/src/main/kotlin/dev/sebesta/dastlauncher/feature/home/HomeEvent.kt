@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
@@ -135,6 +136,8 @@ sealed interface HomeEvent {
     }
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent
+
+    data class AppOptionsRequestedById(val appId: AppEntryId) : HomeEvent
 
     /** The row swipe toward the thumb edge, or "Notifications and shortcuts": open the Row popup out of [bounds]. */
     data class RowPopupRequested(val app: AppEntry, val bounds: SourceBounds) : HomeEvent

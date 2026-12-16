@@ -241,6 +241,20 @@ class AppSheetViewModelTest {
     }
 
     @Test
+    fun appSheetIsPublishedBeforeShortcutReadsFinish() = runTest {
+        shortcuts.readDelayMillis = 500
+        val viewModel = started()
+
+        viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
+
+        assertEquals(maps, viewModel.options()?.app)
+        assertTrue(viewModel.options()?.content?.shortcuts?.isEmpty() == true)
+        advanceTimeBy(500)
+        runCurrent()
+        assertEquals(maps.id, shortcuts.reads.single())
+    }
+
+    @Test
     fun sheetCardsFollowTheOpenEntryAndClearWhenClosedOrAccessIsOff() = runTest {
         val source = RecordingSheetNotifications()
         val card = RowNotification("private-key", "Title", "Body", 1L)
@@ -693,7 +707,8 @@ class AppSheetViewModelTest {
         val viewModel = started()
 
         viewModel.onEvent(HomeEvent.AppOptionsRequested(maps))
-        assertNull(viewModel.options())
+        assertEquals(maps, viewModel.options()?.app)
+        assertTrue(viewModel.options()!!.content.shortcuts.isEmpty())
 
         advanceTimeBy(SHORTCUT_WAIT_MILLIS + 1)
         runCurrent()

@@ -381,6 +381,9 @@ class HomeViewModel @Inject internal constructor(
         )
         if (handledByGesture) return
         when (event) {
+            is HomeEvent.AppOptionsRequestedById ->
+                appIndex.index.value.entryOf(event.appId)?.let { onSheetEvent(HomeEvent.AppOptionsRequested(it)) }
+
             is HomeEvent.AppLaunchRequested -> {
                 rowPopups.close()
                 sheet.close()

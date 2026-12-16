@@ -12,9 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.sebesta.dastlauncher.SettingsActivity
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.glance.GlanceRoute
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
+import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeViewModel
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.search.SearchRoute
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SetupCardsRoute
@@ -30,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 fun HomeRoute(
     modifier: Modifier = Modifier,
     searchCommands: SearchCommandsViewModel = hiltViewModel(),
+    homeViewModel: HomeViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
     val openSettings = { context.startActivity(settingsIntent(context)) }
@@ -84,6 +88,7 @@ fun HomeRoute(
                         initialText = initialText,
                         onClose = onClose,
                         onCommand = { command -> searchCommands.onCommand(command, openSettings) },
+                        onAppOptions = homeSearchAppOptions(homeViewModel, onClose),
                     )
                 },
             )
@@ -98,8 +103,22 @@ private fun HomeSearchEntry(
     initialText: String,
     onClose: () -> Unit,
     onCommand: (SearchCommand) -> Unit,
+    onAppOptions: (AppEntryId) -> Unit,
 ) {
-    SearchRoute(onClose = onClose, initialText = initialText, onCommand = onCommand)
+    SearchRoute(
+        onClose = onClose,
+        initialText = initialText,
+        onCommand = onCommand,
+        onOpenAppOptions = onAppOptions,
+    )
+}
+
+private fun homeSearchAppOptions(
+    homeViewModel: HomeViewModel,
+    onClose: () -> Unit,
+): (AppEntryId) -> Unit = { appId ->
+    homeViewModel.onEvent(HomeEvent.AppOptionsRequestedById(appId))
+    onClose()
 }
 
 /** Settings run in a task of their own, so they stay in Recents and reopen where they were left (spec rule 14). */

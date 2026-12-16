@@ -118,6 +118,24 @@ class FolderPopupTest {
     }
 
     @Test
+    fun aLongPressOnAMemberOpensOptionsBeforeUpAndUpDoesNotActivateTheMember() {
+        show()
+        compose.mainClock.autoAdvance = false
+        val member = compose.onNodeWithText("Docs")
+
+        member.performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(900)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+
+        assertEquals(listOf(AppPopupEvent.OpenMember("Docs")), events)
+        member.performTouchInput { up() }
+        compose.waitForIdle()
+
+        assertEquals(listOf(AppPopupEvent.OpenMember("Docs")), events)
+    }
+
+    @Test
     fun backCloses() {
         show()
 

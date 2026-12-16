@@ -116,4 +116,23 @@ class DastButtonHomeTest {
         compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
         compose.onNodeWithText(string(R.string.home_dast_chooser_current)).assertIsDisplayed()
     }
+
+    @Test
+    fun aLongPressShowsTheChooserBeforeUpAndUpDoesNotRunTheButtonAction() {
+        show(DastButtonState(tap = DastButtonAction.Camera))
+        compose.mainClock.autoAdvance = false
+
+        button().performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(900)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+
+        assertTrue(state.dastChooserOpen)
+        compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
+        button().performTouchInput { up() }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(HomeTestTags.DAST_CHOOSER).assertIsDisplayed()
+        assertEquals(listOf(HomeEvent.DastButtonChooserRequested), events)
+    }
 }

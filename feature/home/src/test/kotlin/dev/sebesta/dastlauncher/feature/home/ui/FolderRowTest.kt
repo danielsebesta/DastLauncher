@@ -2,10 +2,14 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -91,6 +95,39 @@ class FolderRowTest {
 
         assertEquals(listOf(HomeFolderEvent.Opened(folderId)), opened())
         assertTrue(events.none { it is HomeEvent.AppOptionsRequested })
+    }
+
+    @Test
+    fun aLongPressShowsTheFolderSheetBeforeTheFingerLiftsAndUpDoesNotCloseIt() {
+        val members = listOf(FolderMember("member", "Folio", FolderMember.Kind.App, ProfileKind.Personal))
+        var state by mutableStateOf<HomeUiState>(ready())
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            DastLauncherTheme {
+                HomeScreen(state, onEvent = { event ->
+                    events += event
+                    if (event == HomeFolderEvent.Opened(folderId)) {
+                        state = (state as HomeUiState.Ready).copy(
+                            folderSheet = FolderSheetContent(folderId.toString(), "Work", members),
+                        )
+                    }
+                })
+            }
+        }
+        val row = HomeTestTags.folderRow(folderId)
+
+        compose.onNodeWithTag(row).performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(900)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+
+        assertEquals(listOf(HomeFolderEvent.Opened(folderId)), opened())
+        compose.onNodeWithText("Folio").assertIsDisplayed()
+        compose.onNodeWithTag(row).performTouchInput { up() }
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Folio").assertIsDisplayed()
+        assertTrue(events.none { it is HomeEvent.AppLaunchRequested })
     }
 
     @Test

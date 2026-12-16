@@ -427,23 +427,26 @@ class TouchArbiterTest {
     }
 
     @Test
-    fun theLongPressTimeOnAFavouriteRowArmsADragInsteadOfAskingForTheSheet() {
+    fun theLongPressTimeOnAFavouriteRowOpensTheSheetAndArmsADrag() {
         val run = run().down(TouchTarget.Row("row", favourite = true)).feed(ArbiterInput.LongPressElapsed)
 
         assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.DragArmed("row")), run.effects)
+        assertEquals(
+            listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row"), ArbiterEffect.DragArmed("row")),
+            run.effects,
+        )
         assertTrue(run.state.consumesTouches)
     }
 
     @Test
-    fun aFavouriteHoldThatNeverDragsAsksForTheSheetOnLift() {
+    fun aFavouriteHoldThatNeverDragsDoesNotRequestTheSheetAgainOnLift() {
         val run = run().down(TouchTarget.Row("row", favourite = true))
             .feed(ArbiterInput.LongPressElapsed)
             .move(503f, 508f)
             .clearEffects()
             .up()
 
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
+        assertTrue(run.effects.isEmpty())
         assertEquals(ArbiterState.Idle, run.state)
     }
 
@@ -474,7 +477,7 @@ class TouchArbiterTest {
         assertEquals(ArbiterState.RowLongPress(1, "row", 500f, 500f, favourite = true), run.state)
 
         run.clearEffects().up()
-        assertEquals(listOf<ArbiterEffect>(ArbiterEffect.LongPressed("row")), run.effects)
+        assertTrue(run.effects.isEmpty())
     }
 
     @Test

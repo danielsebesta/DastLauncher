@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+  <string name="search_app_options">Uygulama seçenekleri</string>
     <string name="search_field_label">Arama</string>
     <string name="search_action_close">Aramayı kapat</string>
     <string name="search_action_clear">Metni temizle</string>

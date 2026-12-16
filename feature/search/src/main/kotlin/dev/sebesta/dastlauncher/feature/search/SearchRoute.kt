@@ -20,6 +20,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.ui.back.BackPreviewHandler
 import dev.sebesta.dastlauncher.core.ui.back.rememberBackPreview
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
@@ -44,6 +45,7 @@ fun SearchRoute(
     modifier: Modifier = Modifier,
     initialText: String = "",
     onCommand: (SearchCommand) -> Unit = {},
+    onOpenAppOptions: (AppEntryId) -> Unit = {},
     viewModel: SearchViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -99,6 +101,7 @@ fun SearchRoute(
         },
         focusRequester = focusRequester,
         contactPhotoLoader = viewModel.contactPhotoLoader,
+        onOpenAppOptions = onOpenAppOptions,
     )
 }
 

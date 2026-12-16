@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="search_app_options">App-opties</string>
   <string name="search_field_label">Zoeken</string>
   <string name="search_action_close">Zoeken sluiten</string>
   <string name="search_action_clear">Tekst wissen</string>

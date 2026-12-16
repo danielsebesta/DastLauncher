@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -67,7 +68,8 @@ internal fun FolderRow(
                 translationY = environment.drag.translationOf(key)
             }
             .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
-            .onPlaced { bounds.update(RowLayer.Favourites, key, it) },
+            .onPlaced { bounds.update(RowLayer.Favourites, key, it) }
+            .testTag(HomeTestTags.folderRow(folder.id)),
         preview = { FolderCount(count) },
         customActions = customActions,
         profileLabel = count,

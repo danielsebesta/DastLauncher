@@ -10,4 +10,8 @@ internal object HomeTestTags {
     const val ACTION_BUTTON = "home_action_button"
     const val DAST_CHOOSER = "home_dast_chooser"
     const val PRIVATE_SETTINGS = "home_private_settings"
+
+    fun appRow(id: String) = "home_app_row_$id"
+
+    fun folderRow(id: Long) = "home_folder_row_$id"
 }

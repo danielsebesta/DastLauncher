@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -77,18 +78,19 @@ class HomeTouchArbiterTest {
     }
 
     @Test
-    fun aLongPressHoldOnAFavouriteArmsThenOpensTheSheetOnLiftInsteadOfLaunching() {
+    fun aLongPressHoldOnAFavouriteOpensTheSheetAtTimeoutAndKeepsReorderArmed() {
         setContent(favourite = true)
         compose.mainClock.autoAdvance = false
 
         compose.onNodeWithTag("zone").performTouchInput { down(center) }
         compose.mainClock.advanceTimeBy(900)
+        compose.waitForIdle()
+        assertTrue(effects.contains(ArbiterEffect.LongPressed("row")))
+        assertTrue(effects.contains(ArbiterEffect.DragArmed("row")))
         compose.onNodeWithTag("zone").performTouchInput { up() }
         compose.waitForIdle()
 
         assertEquals(0, clicks)
-        assertTrue(effects.contains(ArbiterEffect.DragArmed("row")))
-        assertTrue(effects.contains(ArbiterEffect.LongPressed("row")))
     }
 
     @Test
@@ -103,6 +105,24 @@ class HomeTouchArbiterTest {
 
         assertEquals(0, clicks)
         assertTrue(effects.contains(ArbiterEffect.LongPressed("row")))
+    }
+
+    @Test
+    fun movingBeyondSlopBeforeTimeoutCancelsLongPressAndKeepsTheSwipe() {
+        setContent(favourite = false)
+        compose.mainClock.autoAdvance = false
+
+        compose.onNodeWithTag("zone").performTouchInput {
+            down(center)
+            moveBy(Offset(120f, 0f))
+        }
+        compose.mainClock.advanceTimeBy(900)
+        compose.onNodeWithTag("zone").performTouchInput { up() }
+        compose.waitForIdle()
+
+        assertTrue(effects.none { it is ArbiterEffect.LongPressed })
+        assertEquals(1, effects.filterIsInstance<ArbiterEffect.SwipeCommitted>().size)
+        assertEquals(0, clicks)
     }
 
     @Test

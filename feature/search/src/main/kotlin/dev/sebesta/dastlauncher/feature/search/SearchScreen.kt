@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.IntSize
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
@@ -76,6 +77,7 @@ internal fun SearchScreen(
     focusRequester: FocusRequester? = null,
     imeVisible: Boolean? = null,
     contactPhotoLoader: ContactPhotoLoader? = null,
+    onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
     val fieldState = rememberTextFieldState(state.text)
     val latestOnEvent by rememberUpdatedState(onEvent)
@@ -125,6 +127,7 @@ internal fun SearchScreen(
             snackbarHost = snackbarHost,
             imeVisible = imeVisible ?: WindowInsets.isImeVisible,
             contactPhotoLoader = contactPhotoLoader,
+            onOpenAppOptions = onOpenAppOptions,
         )
     }
 }
@@ -140,6 +143,7 @@ private fun SearchColumn(
     snackbarHost: SnackbarHostState,
     imeVisible: Boolean,
     contactPhotoLoader: ContactPhotoLoader?,
+    onOpenAppOptions: (AppEntryId) -> Unit,
 ) {
     val ownFocus = remember { FocusRequester() }
     val requester = focusRequester ?: ownFocus
@@ -187,6 +191,7 @@ private fun SearchColumn(
             },
             modifier = Modifier.weight(1f),
             contactPhotoLoader = contactPhotoLoader,
+            onOpenAppOptions = onOpenAppOptions,
         )
         SnackbarHost(hostState = snackbarHost)
         if (atBottom) {
@@ -257,6 +262,7 @@ private fun SearchResults(
     onShowKeyboard: () -> Unit,
     modifier: Modifier = Modifier,
     contactPhotoLoader: ContactPhotoLoader? = null,
+    onOpenAppOptions: (AppEntryId) -> Unit = {},
 ) {
     Box(modifier = modifier) {
         val listModifier = if (imeVisible) {
@@ -271,6 +277,7 @@ private fun SearchResults(
             listState = listState,
             compactBanners = imeVisible,
             contactPhotoLoader = contactPhotoLoader,
+            onOpenAppOptions = onOpenAppOptions,
         )
         SearchKeyboardButton(
             visible = !imeVisible,

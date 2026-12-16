@@ -20,7 +20,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration.Companion.milliseconds
 
-/** App sheet rule 11: the sheet waits this long for the shortcuts, then opens without them. */
+/** App sheet rule 11: shortcuts that arrive within this window are ready when the sheet settles. */
 private val ShortcutWait = 150.milliseconds
 
 /**
@@ -45,16 +45,17 @@ internal class AppSheetCoordinator(
     private var undo: UndoAction? = null
 
     /**
-     * Opens with the shortcuts and the Screen time row when they arrive within [ShortcutWait], and adds them
-     * afterwards when they do not. Without the home role the system hands out no shortcuts, so none is asked for.
+     * Opens immediately, adds shortcuts and the Screen time row when they arrive within [ShortcutWait], then fills
+     * them in later when they do not. Without the home role the system hands out no shortcuts, so none is asked for.
      */
     fun open(app: AppEntry) {
         opening?.cancel()
+        change { SheetState(entry = app.id) }
         opening = scope.launch {
             val read = if (isHomeApp.first()) async { shortcuts.read(app.id) } else null
             val screenRead = async { readScreenTimeInfo(screenTime, app) }
             val early = read?.let { withTimeoutOrNull(ShortcutWait) { it.await() } }
-            change { SheetState(entry = app.id, shortcuts = early.orEmpty()) }
+            change { if (it.entry == app.id) it.copy(shortcuts = early.orEmpty()) else it }
             if (read != null && early == null) {
                 val late = read.await()
                 change { if (it.entry == app.id) it.copy(shortcuts = late) else it }

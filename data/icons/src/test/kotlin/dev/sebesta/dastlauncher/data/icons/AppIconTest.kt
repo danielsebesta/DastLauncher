@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import android.app.Application
+import android.graphics.Bitmap
 import android.graphics.drawable.ColorDrawable
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +57,7 @@ class AppIconTest {
     private var onPlaceholder = Color.Unspecified
 
     /** The preview loader with the answers a test controls. */
-    private class ControlledLoader(
+    private open class ControlledLoader(
         private val delegate: PreviewAppIconLoader,
         var kind: AppIconKind? = AppIconKind.Adaptive,
     ) : AppIconLoader by delegate {
@@ -150,6 +151,28 @@ class AppIconTest {
         compose.waitForIdle()
 
         assertTrue(letterShown())
+    }
+
+    @Test
+    fun aMemoryCachedBitmapIsDrawnOnTheFirstFrame() {
+        val bitmap = Bitmap.createBitmap(8, 8, Bitmap.Config.ARGB_8888).apply { eraseColor(android.graphics.Color.RED) }
+        val loader = object : ControlledLoader(PreviewAppIconLoader(context)) {
+            override fun cachedKindOf(id: AppEntryId, style: IconStyle) = AppIconKind.Adaptive
+
+            override fun cachedBitmap(
+                id: AppEntryId,
+                sizePx: Int,
+                shape: AppIconShape,
+                style: IconStyle,
+                palette: dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette,
+            ) = bitmap
+        }
+        show(loader)
+
+        val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
+
+        assertEquals(Color.Red, pixels[pixels.width / 2, pixels.height / 2])
+        assertTrue(!letterShown())
     }
 
     @Test

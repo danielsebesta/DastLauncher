@@ -2,7 +2,9 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.graphics.Bitmap
 import coil3.ImageLoader
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -54,6 +56,15 @@ interface AppIconLoader {
      * Safe to call on the main thread during composition so warm icons avoid a frame of loading state.
      */
     fun cachedKindOf(id: AppEntryId, style: IconStyle = IconStyle.Colour): AppIconKind? = null
+
+    /** Returns the exact rendered bitmap already in RAM, without starting a fetch. */
+    fun cachedBitmap(
+        id: AppEntryId,
+        sizePx: Int,
+        shape: AppIconShape,
+        style: IconStyle,
+        palette: IconGlyphTintPalette,
+    ): Bitmap? = null
 
     /** Preloads app icons into the memory and disk caches ahead of scroll and rail jumps. */
     val preloader: AppIconPreloader

@@ -85,6 +85,16 @@ class AppIconPreloaderTest {
 
         assertTrue(diskCache.totalSizeBytes() > 0L)
         assertNotNull(loader.cachedKindOf(personal, IconStyle.Colour))
+        assertNotNull(
+            "The bitmap and kind are both available synchronously before composition draws",
+            loader.cachedBitmap(
+                personal,
+                sizePx = 48,
+                shape = AppIconShape.System,
+                style = IconStyle.Colour,
+                palette = dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette.Untinted,
+            ),
+        )
         assertNotNull(loader.cachedKindOf(work, IconStyle.Colour))
         assertNull(loader.cachedKindOf(privateApp, IconStyle.Colour))
 

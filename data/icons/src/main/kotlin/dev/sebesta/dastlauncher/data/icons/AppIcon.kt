@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.icons
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,13 +18,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
+import coil3.ImageLoader
 import coil3.compose.AsyncImage
 import coil3.decode.DataSource
+import coil3.request.ImageRequest
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.LocalAppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
@@ -192,6 +197,7 @@ private fun IconImage(
     style: IconStyle = IconStyle.Colour,
 ) {
     val context = LocalContext.current
+    val sizePx = with(LocalDensity.current) { size.roundToPx().coerceIn(1, IconRequest.MAX_SIZE_PX) }
     val privateProfileSerial by loader.privateProfileSerial.collectAsState()
     val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
     val scheme = MaterialTheme.colorScheme
@@ -203,10 +209,16 @@ private fun IconImage(
             onSurfaceVariant = scheme.onSurfaceVariant,
         )
     }
-    val request = remember(context, id, revision, privateProfileSerial, mask, style, palette, shape) {
+    val request = remember(context, id, revision, privateProfileSerial, mask, style, palette, shape, sizePx) {
         iconImageRequest(context, id, revision, privateProfileSerial, mask, style, palette, shape)
+            .newBuilder().size(sizePx, sizePx).build()
     }
-    var loadPhase by remember(request) { mutableStateOf(IconLoadPhase.Loading) }
+    var cachedBitmap by remember(request) {
+        mutableStateOf(loader.cachedBitmap(id, sizePx, shape, style, palette))
+    }
+    var loadPhase by remember(request) {
+        mutableStateOf(if (cachedBitmap == null) IconLoadPhase.Loading else IconLoadPhase.LoadedFromMemory)
+    }
     val iconAlpha = rememberIconAlpha(request, loadPhase)
     PlainAppIcon(
         label = label,
@@ -225,15 +237,13 @@ private fun IconImage(
             if (!themed && loadPhase != IconLoadPhase.Failed && iconAlpha < 1f) {
                 TonalMonogramPlaceholder(label = label, shape = shape)
             }
-            AsyncImage(
-                model = request,
-                contentDescription = null,
-                imageLoader = loader.imageLoader,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .graphicsLayer { alpha = iconAlpha },
-                onSuccess = { success ->
-                    loadPhase = if (success.result.dataSource == DataSource.MEMORY_CACHE) {
+            IconBitmapContent(
+                cachedBitmap,
+                request,
+                loader.imageLoader,
+                iconAlpha,
+                onSuccess = { dataSource ->
+                    loadPhase = if (dataSource == DataSource.MEMORY_CACHE) {
                         IconLoadPhase.LoadedFromMemory
                     } else {
                         IconLoadPhase.LoadedFromAsync
@@ -242,6 +252,29 @@ private fun IconImage(
                 onError = { loadPhase = IconLoadPhase.Failed },
             )
         }
+    }
+}
+
+@Composable
+private fun IconBitmapContent(
+    cachedBitmap: android.graphics.Bitmap?,
+    request: ImageRequest,
+    imageLoader: ImageLoader,
+    alpha: Float,
+    onSuccess: (DataSource) -> Unit,
+    onError: () -> Unit,
+) {
+    if (cachedBitmap != null) {
+        Image(bitmap = cachedBitmap.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize())
+    } else {
+        AsyncImage(
+            model = request,
+            contentDescription = null,
+            imageLoader = imageLoader,
+            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha },
+            onSuccess = { onSuccess(it.result.dataSource) },
+            onError = { onError() },
+        )
     }
 }
 

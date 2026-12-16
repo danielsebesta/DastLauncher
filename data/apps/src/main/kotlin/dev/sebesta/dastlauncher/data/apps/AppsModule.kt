@@ -64,6 +64,11 @@ internal interface AppsModule {
 
         @Provides
         @Singleton
+        fun appIconCatalog(snapshotStore: AppCatalogSnapshotStore): AppIconCatalog =
+            SnapshotAppIconCatalog(snapshotStore)
+
+        @Provides
+        @Singleton
         @AppsScope
         fun appsScope(@DefaultDispatcher dispatcher: CoroutineDispatcher): CoroutineScope =
             CoroutineScope(SupervisorJob() + dispatcher)

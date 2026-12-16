@@ -85,6 +85,10 @@ class AppCatalogSnapshotStoreTest {
         assertEquals(listOf("Alpha", "Beta", "Work Mail"), restored.entries.map { it.label })
         assertEquals(listOf("A", "B", "W"), restored.sections.map { it.label })
         assertEquals(listOf(ProfileKind.Personal, ProfileKind.Work), restored.profiles.map { it.kind })
+        assertEquals(
+            listOf("com.alpha", "com.beta", "com.work.mail"),
+            SnapshotAppIconCatalog(store).readWarmupIds(limit = 10).map { it.packageName },
+        )
     }
 
     @Test

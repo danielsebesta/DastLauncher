@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.icons
 
 import android.content.Context
 import android.graphics.Bitmap
+import coil3.BitmapImage
 import coil3.ImageLoader
 import coil3.memory.MemoryCache
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -16,7 +17,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +54,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val currentShape = AtomicReference(AppIconShape.System)
     private val currentPalette = AtomicReference(IconGlyphTintPalette.Untinted)
     private val prefetchScope = CoroutineScope(SupervisorJob() + prefetchDispatcher)
-    private val prefetchQueue = Channel<Pair<List<AppEntryId>, Int>>(Channel.UNLIMITED)
+    private val prefetchQueue = LatestIconPrefetchQueue(prefetchScope, ::prefetch)
 
     override val revision: StateFlow<Int> = forgotten.asStateFlow()
 
@@ -105,11 +105,6 @@ internal class PlatformAppIconLoader @Inject constructor(
                 forgetFinishedIcons()
             }
         }
-        prefetchScope.launch {
-            for ((ids, sizePx) in prefetchQueue) {
-                prefetch(ids, sizePx)
-            }
-        }
     }
 
     internal fun updateGlyphTintPalette(palette: IconGlyphTintPalette) {
@@ -136,6 +131,21 @@ internal class PlatformAppIconLoader @Inject constructor(
 
     override fun cachedKindOf(id: AppEntryId, style: IconStyle): AppIconKind? =
         pipeline.cachedKindOf(id, style)
+
+    override fun cachedBitmap(
+        id: AppEntryId,
+        sizePx: Int,
+        shape: AppIconShape,
+        style: IconStyle,
+        palette: IconGlyphTintPalette,
+    ): Bitmap? {
+        if (id.profileSerial == privateProfile.value || pipeline.isPrivateProfile(id.profileSerial)) return null
+        val mask = if (shape == AppIconShape.System) IconMask.System else IconMask.None
+        val request = IconRequest(id, mask, style, sizePx, palette, shape)
+        val cache = imageLoader.memoryCache ?: return null
+        val key = MemoryCache.Key(request.cacheKey(), mapOf(REVISION_KEY to revision.value.toString()))
+        return (cache[key]?.image as? BitmapImage)?.bitmap
+    }
 
     override suspend fun profileBadge(profileSerial: Long): Bitmap? =
         withContext(dispatcher) { pipeline.profileBadge(profileSerial) }
@@ -209,8 +219,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     }
 
     override fun requestPrefetch(ids: List<AppEntryId>, sizePx: Int) {
-        if (ids.isEmpty()) return
-        prefetchQueue.trySend(ids to sizePx)
+        prefetchQueue.submit(ids, sizePx)
     }
 
     private fun resolveStyleForPrefetch(

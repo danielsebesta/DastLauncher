@@ -15,7 +15,8 @@ private fun entryKeyPrefix(id: AppEntryId): String =
     profileKeyPrefix(id.profileSerial) + id.packageName + SEPARATOR + id.activityName + SEPARATOR
 
 internal fun IconRequest.cacheKey(): String =
-    entryKeyPrefix(id) + "$mask$SEPARATOR$style$SEPARATOR$sizePx$SEPARATOR${glyphTintPalette.cacheSegment()}"
+    entryKeyPrefix(id) +
+        "$mask$SEPARATOR$style$SEPARATOR$sizePx$SEPARATOR$appIconShape$SEPARATOR${glyphTintPalette.cacheSegment()}"
 
 private fun IconGlyphTintPalette.cacheSegment(): String =
     listOf(onPrimaryContainer, onSecondaryContainer, onTertiaryContainer, onSurfaceVariant).joinToString("-")

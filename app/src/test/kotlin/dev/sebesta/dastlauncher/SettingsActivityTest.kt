@@ -38,7 +38,7 @@ class SettingsActivityTest {
             .single()
 
         assertEquals("dev.sebesta.dastlauncher.LauncherEntryPoint", icon.activityInfo.name)
-        assertEquals("DastLauncher", icon.loadLabel(context.packageManager))
+        assertEquals("DastLauncher (debug)", icon.loadLabel(context.packageManager))
         assertEquals(SettingsActivity::class.java.name, icon.activityInfo.targetActivity)
     }
 

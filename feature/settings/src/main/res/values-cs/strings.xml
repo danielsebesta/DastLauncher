@@ -113,8 +113,8 @@
   <string name="settings_favourite_labels_summary">Po vypnutí zůstane u každé oblíbené jen ikona</string>
   <string name="settings_rail_title">Zobrazit abecední lištu</string>
   <string name="settings_rail_summary">Abecední lišta na okraji. Po vypnutí seznam posouvejte nebo použijte akci Otevřít seznam aplikací</string>
-  <string name="settings_tick_title">Cvaknutí na každém písmenu</string>
-  <string name="settings_tick_summary">Jemná vibrace při posunu po liště, pokud systém povoluje hmatovou odezvu</string>
+  <string name="settings_tick_title">Vibrovat při každém písmenu</string>
+  <string name="settings_tick_summary">Vibrovat při přechodu mezi písmeny, pokud systém umožňuje hmatovou odezvu.</string>
   <string name="settings_suggestions_title">Navrhované aplikace</string>
   <string name="settings_suggestions_summary">Nejčastěji používané aplikace doplní konec vašich oblíbených. Zamítnutý návrh zůstane skrytý</string>
   <string name="settings_sort_by_usage_title">Řadit každé písmeno podle použití</string>
@@ -167,7 +167,7 @@
   <string name="onboarding_ready_pick_favourites">Vybrat oblíbené</string>
   <string name="onboarding_ready_start_empty">Začít naprázdno</string>
   <string name="onboarding_picker_title">Vybrat oblíbené</string>
-  <string name="onboarding_picker_message">Běžné nezbytnosti už jsou zaškrtnuté v části Navrhované. Zaškrtněte nebo odškrtněte libovolnou aplikaci — později to změníte v Nastavení.</string>
+  <string name="onboarding_picker_message">Základní aplikace už jsou vybrané v části Doporučené. Vyberte aplikace nebo zrušte jejich výběr; později to můžete změnit v Nastavení.</string>
   <string name="onboarding_picker_suggestions">Navrhované</string>
   <string name="onboarding_picker_search">Hledat aplikace</string>
   <string name="onboarding_picker_back">Zpět</string>
@@ -206,7 +206,7 @@
   <string name="settings_action_quick_settings">Rychlé nastavení</string>
   <string name="settings_action_lock_screen">Zamknout obrazovku</string>
   <string name="settings_action_open_settings">Otevřít nastavení</string>
-  <string name="settings_action_open_app_sheet">Otevřít nabídku řádku</string>
+  <string name="settings_action_open_app_sheet">Otevřít nabídku aplikace</string>
   <string name="settings_action_open_app_info">Informace o aplikaci</string>
   <string name="settings_action_open_app">Otevřít aplikaci</string>
   <string name="settings_gesture_needs_lock_service">Vyžaduje službu zámku</string>
@@ -275,7 +275,7 @@
   <string name="backup_password_import_body">Tento soubor je šifrovaný. Zadejte heslo, se kterým byl exportován.</string>
   <string name="backup_password_wrong">Nesprávné heslo. Zkuste to znovu.</string>
   <string name="backup_password_import_confirm">Pokračovat</string>
-  <string name="backup_confirm_title">Nahradit data obsažená v souboru?</string>
+  <string name="backup_confirm_title">Nahradit vybrané části?</string>
   <string name="backup_confirm_written">Zapsáno %1$s, DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Motiv: %1$s</string>
   <string name="backup_confirm_dim">Ztmavení tapety: %1$d %%</string>
@@ -287,7 +287,7 @@
   <plurals name="backup_changes_count">
     <item quantity="one">%d změna</item>
     <item quantity="few">%d změny</item>
-    <item quantity="many">%d změny</item>
+    <item quantity="many">%d změn</item>
     <item quantity="other">%d změn</item>
   </plurals>
   <plurals name="backup_confirm_skipped">
@@ -311,7 +311,7 @@
   <plurals name="backup_missing_work_profiles">
     <item quantity="one">%d pracovní položka nemá v tomto telefonu pracovní profil</item>
     <item quantity="few">%d pracovní položky nemají v tomto telefonu pracovní profil</item>
-    <item quantity="many">%d pracovní položky nemá v tomto telefonu pracovní profil</item>
+    <item quantity="many">%d pracovních položek nemá v tomto telefonu pracovní profil</item>
     <item quantity="other">%d pracovních položek nemá v tomto telefonu pracovní profil</item>
   </plurals>
   <string name="backup_note_newer_version">Některá nastavení z novější verze se přeskočí</string>
@@ -331,7 +331,7 @@
   <string name="backup_section_favourites">Oblíbené a složky</string>
   <string name="backup_section_renames">Přejmenování</string>
   <string name="backup_section_hidden">Skryté aplikace</string>
-  <string name="backup_section_popup_content">Obsah nabídky</string>
+  <string name="backup_section_popup_content">Obsah nabídky aplikace</string>
   <string name="backup_section_icons">Volby ikon</string>
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historie používání</string>

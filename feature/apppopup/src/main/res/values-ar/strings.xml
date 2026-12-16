@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">إعادة الترتيب</string>
   <string name="apppopup_remove">إزالة</string>
   <string name="apppopup_add_apps">إضافة تطبيقات</string>
-  <string name="apppopup_open_app_sheet">فتح لوحة %1$s</string>
+  <string name="apppopup_open_app_sheet">فتح قائمة التطبيق %1$s</string>
   <string name="apppopup_app_options">خيارات التطبيق</string>
   <string name="apppopup_shortcut_options">خيارات الاختصار</string>
   <string name="apppopup_undo">تراجع</string>
@@ -82,7 +82,7 @@
   <string name="apppopup_pause_before_opening">التوقف قبل الفتح</string>
   <string name="apppopup_pause_before_opening_summary">يضيف مهلة قصيرة</string>
   <string name="apppopup_dont_suggest">عدم اقتراح هذا التطبيق</string>
-  <string name="apppopup_popup_content">محتوى النافذة المنبثقة</string>
+  <string name="apppopup_popup_content">محتويات قائمة التطبيق</string>
   <string name="apppopup_popup_widget">الأداة</string>
   <string name="apppopup_popup_widget_summary">الأداة المضافة لهذا التطبيق</string>
   <string name="apppopup_popup_notifications">الإشعارات</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">الاختصارات</string>
   <string name="apppopup_popup_shortcuts_summary">اختصارات التطبيق</string>
   <string name="apppopup_popup_content_reset">إعادة التعيين إلى الافتراضي</string>
-  <string name="apppopup_pin_failed">تعذّر تعديل التثبيت</string>
+  <string name="apppopup_pin_failed">تعذّر تثبيت الاختصار أو إزالة تثبيته</string>
   <plurals name="apppopup_screen_time_minutes">
   <item quantity="zero">0 دقيقة اليوم</item>
   <item quantity="one">دقيقة واحدة اليوم</item>

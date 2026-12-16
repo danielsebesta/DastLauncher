@@ -82,7 +82,7 @@
     <string name="apppopup_pause_before_opening">Açmadan önce beklet</string>
     <string name="apppopup_pause_before_opening_summary">Kısa bir bekleme ekler</string>
     <string name="apppopup_dont_suggest">Bu uygulamayı önerme</string>
-    <string name="apppopup_popup_content">Satır menüsü içeriği</string>
+  <string name="apppopup_popup_content">Uygulama menüsünün içeriği</string>
     <string name="apppopup_popup_widget">Widget</string>
     <string name="apppopup_popup_widget_summary">Bu uygulama için eklenen widget</string>
     <string name="apppopup_popup_notifications">Bildirimler</string>
@@ -90,7 +90,7 @@
     <string name="apppopup_popup_shortcuts">Kısayollar</string>
     <string name="apppopup_popup_shortcuts_summary">Uygulamanın kısayolları</string>
     <string name="apppopup_popup_content_reset">Varsayılana sıfırla</string>
-    <string name="apppopup_pin_failed">Sabitleme değiştirilemedi</string>
+  <string name="apppopup_pin_failed">Kısayol sabitlenemedi veya sabitlemesi kaldırılamadı</string>
     <plurals name="apppopup_screen_time_minutes">
         <item quantity="one">Bugün %1$d dk</item>
         <item quantity="other">Bugün %1$d dk</item>

@@ -17,8 +17,8 @@
   <string name="glance_menu_clock_style_default">Predefinito</string>
   <string name="glance_menu_clock_style_bold">Grassetto su due righe</string>
   <string name="glance_clock_style_compact">Compatto</string>
-  <string name="glance_clock_style_tonal_two_line">Tonalità su due righe</string>
-  <string name="glance_clock_style_weight_contrast">Grassetto e leggero</string>
+  <string name="glance_clock_style_tonal_two_line">Tonale su due righe</string>
+  <string name="glance_clock_style_weight_contrast">Grassetto e sottile</string>
   <string name="glance_clock_style_spaced_thin">Sottile e distanziato</string>
   <string name="glance_clock_style_spelled_out">In lettere</string>
   <string name="glance_clock_style_divider">Diviso</string>
@@ -28,7 +28,7 @@
   <string name="glance_menu_calendar_summary">Mostra il prossimo evento nell’intestazione</string>
   <string name="glance_menu_add_widget">Aggiungi widget personalizzato</string>
   <string name="glance_menu_move_resize_widget">Sposta o ridimensiona widget</string>
-  <string name="glance_menu_show_media">Mostra player multimediale</string>
+  <string name="glance_menu_show_media">Mostra lettore multimediale</string>
   <string name="glance_menu_battery_percentage">Mostra percentuale batteria</string>
   <string name="glance_menu_battery_percentage_summary">Mostra sempre la batteria nell’intestazione</string>
   <string name="glance_menu_move_block">Sposta orologio e preferiti</string>
@@ -67,15 +67,15 @@
   <string name="glance_summary_group_header">%1$s · %2$d</string>
   <string name="glance_summary_dismiss_notification">Ignora notifica di %1$s</string>
   <plurals name="glance_summary_show_more">
-    <item quantity="one">Mostra altri %1$d</item>
-    <item quantity="other">Mostra altri %1$d</item>
-    <item quantity="many">Mostra altri %1$d</item>
+    <item quantity="one">Mostra %1$d in più</item>
+    <item quantity="other">Mostra %1$d in più</item>
+    <item quantity="many">Mostra %1$d in più</item>
   </plurals>
   <string name="glance_summary_show_less">Mostra meno</string>
   <string name="glance_summary_close">Chiudi riepilogo</string>
   <string name="glance_summary_close_and_schedule">Chiudi e programma il prossimo</string>
   <string name="glance_summary_next_at">Prossimo riepilogo alle %1$s</string>
-  <string name="glance_summary_schedule_hint">Ricevi una notifica discreta con il solo conteggio, agli orari scelti.</string>
+  <string name="glance_summary_schedule_hint">Ricevi una notifica discreta con il solo conteggio agli orari scelti.</string>
   <string name="glance_summary_channel_name">Riepilogo notifiche</string>
   <string name="glance_summary_channel_description">Una notifica discreta indica quante notifiche sono in attesa.</string>
   <string name="glance_schedule_title">Riepilogo giornaliero</string>

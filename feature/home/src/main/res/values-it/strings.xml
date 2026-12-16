@@ -14,7 +14,7 @@
   <string name="home_action_search">Cerca</string>
   <string name="home_action_notifications">Notifiche</string>
   <string name="home_action_lock_screen">Blocca schermo</string>
-  <string name="home_screen_lock_unavailable">Per bloccare lo schermo serve il servizio DastLauncher, che è disattivato. Attivalo in Impostazioni, nella sezione Gesti.</string>
+  <string name="home_screen_lock_unavailable">Per bloccare lo schermo serve il servizio di blocco schermo di DastLauncher, che è disattivato. Attivalo in Impostazioni, nella sezione Gesti.</string>
   <string name="home_notification_shade_unavailable">Android non consente a DastLauncher di aprire il pannello notifiche su questo telefono. Scorri verso il basso dal bordo superiore.</string>
   <string name="home_quick_settings_unavailable">Android non consente a DastLauncher di aprire le impostazioni rapide su questo telefono. Scorri verso il basso dal bordo superiore.</string>
   <string name="home_action_add_widget">Aggiungi widget</string>

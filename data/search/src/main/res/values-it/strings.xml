@@ -15,10 +15,10 @@
   <string name="search_setting_airplane_mode_keywords">modalità aereo, modalità volo, offline</string>
   <string name="search_setting_nfc">NFC</string>
   <string name="search_setting_nfc_keywords">nfc, near field communication, pagamenti contactless</string>
-  <string name="search_setting_display">Schermo</string>
-  <string name="search_setting_display_keywords">schermo, luminosità, tema scuro, frequenza di aggiornamento</string>
-  <string name="search_setting_sound">Audio</string>
-  <string name="search_setting_sound_keywords">audio, volume, suoneria, vibrazione, non disturbare</string>
+  <string name="search_setting_display">Display</string>
+  <string name="search_setting_display_keywords">display, schermo, luminosità, tema scuro, frequenza di aggiornamento</string>
+  <string name="search_setting_sound">Suoni</string>
+  <string name="search_setting_sound_keywords">suoni, audio, volume, suoneria, vibrazione, non disturbare</string>
   <string name="search_setting_battery">Batteria</string>
   <string name="search_setting_battery_keywords">batteria, risparmio energetico, ricarica</string>
   <string name="search_setting_storage">Spazio di archiviazione</string>

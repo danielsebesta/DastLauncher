@@ -25,7 +25,7 @@
   <string name="apppopup_work_paused">Le app di lavoro sono in pausa</string>
   <string name="apppopup_turn_on">Attiva</string>
   <string name="apppopup_app_paused">Questa app è in pausa</string>
-  <string name="apppopup_paused_by">In pausa per %1$s</string>
+  <string name="apppopup_paused_by">Messa in pausa da %1$s</string>
   <string name="apppopup_open">Apri</string>
   <string name="apppopup_archived_line">Archiviata. Aprila per ripristinarla.</string>
   <string name="apppopup_restore">Ripristina</string>
@@ -82,7 +82,7 @@
   <string name="apppopup_pause_before_opening">Attendi prima di aprire</string>
   <string name="apppopup_pause_before_opening_summary">Aggiunge una breve attesa</string>
   <string name="apppopup_dont_suggest">Non suggerire questa app</string>
-  <string name="apppopup_popup_content">Contenuti del popup</string>
+  <string name="apppopup_popup_content">Contenuti del menu</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget aggiunto per questa app</string>
   <string name="apppopup_popup_notifications">Notifiche</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Scorciatoie</string>
   <string name="apppopup_popup_shortcuts_summary">Scorciatoie dell’app</string>
   <string name="apppopup_popup_content_reset">Ripristina predefiniti</string>
-  <string name="apppopup_pin_failed">Impossibile modificare il fissaggio</string>
+  <string name="apppopup_pin_failed">Impossibile aggiornare i preferiti</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min oggi</item>
     <item quantity="other">%1$d min oggi</item>
@@ -99,7 +99,7 @@
   <string name="apppopup_tile_favourite">Preferito</string>
   <string name="apppopup_tile_icon">Icona</string>
   <string name="apppopup_icon_system">Predefinita di sistema</string>
-  <string name="apppopup_icon_system_summary">Segui i pacchetti di icone e l’icona della piattaforma</string>
+  <string name="apppopup_icon_system_summary">Segue i pacchetti di icone e l’icona di sistema</string>
   <string name="apppopup_heading_icon_packs">Pacchetti di icone</string>
   <string name="apppopup_icon_themed">Pacchetto a tema</string>
   <string name="apppopup_heading_symbols">Simboli</string>

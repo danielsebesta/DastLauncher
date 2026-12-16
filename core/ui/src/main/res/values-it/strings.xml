@@ -4,13 +4,13 @@
   <string name="ui_notification_access_allow">Consenti</string>
   <string name="ui_notification_access_not_now">Non ora</string>
   <string name="ui_notification_access_title">Accesso alle notifiche</string>
-  <string name="ui_notification_access_why">DastLauncher legge le notifiche per mostrare quella più recente sotto la riga dell’app e contarle sulla sua icona.</string>
+  <string name="ui_notification_access_why">DastLauncher legge le notifiche per mostrare quella più recente sotto la riga dell’app e mostrarne il conteggio sull’icona.</string>
   <string name="ui_notification_access_private">Il testo delle notifiche resta nella memoria di questo telefono mentre il launcher è in esecuzione. Non viene salvato né lascia mai il dispositivo. DastLauncher non accede a Internet.</string>
   <string name="ui_notification_access_continue">Continua</string>
   <string name="ui_notification_access_restricted_link">Bloccato da «Impostazione con limitazioni»?</string>
   <string name="ui_notification_access_restricted_title">Consenti impostazioni con limitazioni</string>
   <string name="ui_notification_access_step_open">Apri l’impostazione</string>
-  <string name="ui_notification_access_step_open_body">Android mostra qui il messaggio «Impostazione con limitazioni».</string>
+  <string name="ui_notification_access_step_open_body">Lì Android mostra il messaggio «Impostazione con limitazioni».</string>
   <string name="ui_notification_access_step_info">Apri Informazioni app</string>
   <string name="ui_notification_access_step_info_body">Apri il menu in Informazioni app, scegli «Consenti impostazioni con limitazioni» e conferma con il blocco schermo.</string>
   <string name="ui_notification_access_step_try">Riprova</string>

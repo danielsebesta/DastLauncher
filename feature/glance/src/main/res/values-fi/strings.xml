@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Avaa kello</string>
+  <string name="glance_action_open_calendar">Avaa kalenteri</string>
+  <string name="glance_action_open_alarm">Avaa hälytys</string>
+  <string name="glance_action_open_battery">Avaa akun asetukset</string>
+  <string name="glance_action_open_event">Avaa tapahtuma</string>
+  <string name="glance_action_allow_calendar">Salli kalenterin käyttöoikeus</string>
+  <string name="glance_action_hide_media">Piilota mediasäätimet</string>
+  <string name="glance_action_show_media">Näytä mediasäätimet</string>
+  <string name="glance_action_open_menu">Avaa kotivalikko</string>
+  <string name="glance_action_open_search">Avaa haku</string>
+  <string name="glance_action_lock_screen">Lukitse näyttö</string>
+  <string name="glance_action_open_app">Avaa sovellus</string>
+
+  <string name="glance_menu_title">Kotivalikko</string>
+  <string name="glance_menu_clock_style">Kellon tyyli</string>
+  <string name="glance_menu_clock_style_default">Oletus</string>
+  <string name="glance_menu_clock_style_bold">Lihavoitu kaksirivinen</string>
+  <string name="glance_clock_style_compact">Tiivis</string>
+  <string name="glance_clock_style_tonal_two_line">Sävytty kaksirivinen</string>
+  <string name="glance_clock_style_weight_contrast">Lihavoitu ja ohut</string>
+  <string name="glance_clock_style_spaced_thin">Väljä ohut</string>
+  <string name="glance_clock_style_spelled_out">Kirjoitettu sanoin</string>
+  <string name="glance_clock_style_divider">Jaettu</string>
+  <string name="glance_clock_minutes_zero">tasan</string>
+  <string name="glance_clock_minutes_single">nolla %1$s</string>
+  <string name="glance_menu_calendar">Kalenteri</string>
+  <string name="glance_menu_calendar_summary">Näytä seuraava tapahtuma otsikossa</string>
+  <string name="glance_menu_add_widget">Lisää mukautettu widgetti</string>
+  <string name="glance_menu_move_resize_widget">Siirrä tai muuta widgetin kokoa</string>
+  <string name="glance_menu_show_media">Näytä mediasoitin</string>
+  <string name="glance_menu_battery_percentage">Näytä akun varausprosentti</string>
+  <string name="glance_menu_battery_percentage_summary">Näytä akun varaus aina otsikossa</string>
+  <string name="glance_menu_move_block">Siirrä kelloa ja suosikkeja</string>
+  <string name="glance_menu_go_to_favourites">Siirry suosikkeihin</string>
+  <string name="glance_menu_go_to_favourites_summary">Pidä suosikkia painettuna järjestääksesi uudelleen</string>
+  <string name="glance_menu_settings">DastLauncher-asetukset</string>
+
+  <string name="glance_slot_alarm">Hälytys %1$s</string>
+  <string name="glance_slot_charging">Ladataan · %1$d%%</string>
+  <string name="glance_slot_low_battery">Akku vähissä · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Akunsäästötila · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Akku · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Näytä seuraava tapahtuma</string>
+  <string name="glance_do_not_disturb_on">Älä häiritse on päällä</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">alkaa nyt</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">%1$d minuutin päästä</item>
+    <item quantity="other">%1$d minuutin päästä</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">Ilmoitusyhteenveto</string>
+  <string name="glance_menu_notification_summary_summary">Mikä odottaa, sovellus sovellukselta</string>
+
+  <string name="glance_summary_title">Ilmoitusyhteenveto</string>
+  <string name="glance_summary_open">Avaa</string>
+  <string name="glance_summary_work">Työ</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Sisältö piilotettu</string>
+  <string name="glance_summary_open_failed">Ilmoitusta ei voi avata</string>
+  <string name="glance_summary_empty_title">Ei ilmoituksia</string>
+  <string name="glance_summary_empty_message">Kaikki on ajan tasalla.</string>
+  <string name="glance_summary_access_message">Ota ilmoitusten käyttöoikeus käyttöön nähdäksesi ilmoitusten yhteenvedon tässä</string>
+  <string name="glance_summary_access_allow">Salli</string>
+  <string name="glance_summary_access_not_now">Ei nyt</string>
+  <string name="glance_summary_open_app">Avaa sovellus</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Hylkää %1$s:n ilmoitus</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Näytä %1$d lisää</item>
+    <item quantity="other">Näytä %1$d lisää</item>
+  </plurals>
+  <string name="glance_summary_show_less">Näytä vähemmän</string>
+  <string name="glance_summary_close">Sulje yhteenveto</string>
+  <string name="glance_summary_close_and_schedule">Sulje ja ajoita seuraava</string>
+  <string name="glance_summary_next_at">Seuraava yhteenveto klo %1$s</string>
+  <string name="glance_summary_schedule_hint">Saat yhden hiljaisen ilmoituksen vain lukumäärillä valitsemissasi aikoina.</string>
+  <string name="glance_summary_channel_name">Ilmoitusyhteenveto</string>
+  <string name="glance_summary_channel_description">Hiljainen huomautus siitä, kuinka monta ilmoitusta odottaa.</string>
+  <string name="glance_schedule_title">Päivittäinen yhteenveto</string>
+  <string name="glance_schedule_explanation">Alla olevina aikoina DastLauncher julkaisee yhden hiljaisen ilmoituksen, joka kertoo vain, kuinka monta ilmoitusta odottaa, ei niiden sisältöä. Sen napauttaminen avaa tämän yhteenvedon.</string>
+  <string name="glance_schedule_turn_on">Ota käyttöön</string>
+  <string name="glance_schedule_cancel">Peruuta</string>
+  <string name="glance_schedule_permission_denied">DastLauncherin ilmoitukset on estetty, joten yhteenvetoa ei voi julkaista. Salli ne järjestelmäasetuksissa ja yritä uudelleen.</string>
+  <string name="glance_schedule_add_time">Lisää aika</string>
+  <string name="glance_schedule_remove_time">Poista %1$s</string>
+  <string name="glance_schedule_time_title">Yhteenvedon aika</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d ilmoitus</item>
+    <item quantity="other">%1$d ilmoitusta</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s %2$d sovelluksesta</item>
+    <item quantity="other">%1$s %2$d sovelluksesta</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>nolla</item>
+    <item>yksi</item>
+    <item>kaksi</item>
+    <item>kolme</item>
+    <item>neljä</item>
+    <item>viisi</item>
+    <item>kuusi</item>
+    <item>seitsemän</item>
+    <item>kahdeksan</item>
+    <item>yhdeksän</item>
+    <item>kymmenen</item>
+    <item>yksitoista</item>
+    <item>kaksitoista</item>
+    <item>kolmetoista</item>
+    <item>neljätoista</item>
+    <item>viisitoista</item>
+    <item>kuusitoista</item>
+    <item>seitsemäntoista</item>
+    <item>kahdeksantoista</item>
+    <item>yhdeksäntoista</item>
+    <item>kaksikymmentä</item>
+    <item>kaksikymmentäyksi</item>
+    <item>kaksikymmentäkaksi</item>
+    <item>kaksikymmentäkolme</item>
+    <item>kaksikymmentäneljä</item>
+    <item>kaksikymmentäviisi</item>
+    <item>kaksikymmentäkuusi</item>
+    <item>kaksikymmentäseitsemän</item>
+    <item>kaksikymmentäkahdeksan</item>
+    <item>kaksikymmentäyhdeksän</item>
+    <item>kolmekymmentä</item>
+    <item>kolmekymmentäyksi</item>
+    <item>kolmekymmentäkaksi</item>
+    <item>kolmekymmentäkolme</item>
+    <item>kolmekymmentäneljä</item>
+    <item>kolmekymmentäviisi</item>
+    <item>kolmekymmentäkuusi</item>
+    <item>kolmekymmentäseitsemän</item>
+    <item>kolmekymmentäkahdeksan</item>
+    <item>kolmekymmentäyhdeksän</item>
+    <item>neljäkymmentä</item>
+    <item>neljäkymmentäyksi</item>
+    <item>neljäkymmentäkaksi</item>
+    <item>neljäkymmentäkolme</item>
+    <item>neljäkymmentäneljä</item>
+    <item>neljäkymmentäviisi</item>
+    <item>neljäkymmentäkuusi</item>
+    <item>neljäkymmentäseitsemän</item>
+    <item>neljäkymmentäkahdeksan</item>
+    <item>neljäkymmentäyhdeksän</item>
+    <item>viisikymmentä</item>
+    <item>viisikymmentäyksi</item>
+    <item>viisikymmentäkaksi</item>
+    <item>viisikymmentäkolme</item>
+    <item>viisikymmentäneljä</item>
+    <item>viisikymmentäviisi</item>
+    <item>viisikymmentäkuusi</item>
+    <item>viisikymmentäseitsemän</item>
+    <item>viisikymmentäkahdeksan</item>
+    <item>viisikymmentäyhdeksän</item>
+  </string-array>
+</resources>

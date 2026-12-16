@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Napautus</string>
+  <string name="home_quickpick_slot_swipe_up">Pyyhkäise ylös</string>
+  <string name="home_quickpick_flashlight">Taskulamppu</string>
+  <string name="home_quickpick_state_on">Päällä</string>
+  <string name="home_quickpick_state_off">Pois päältä</string>
+</resources>

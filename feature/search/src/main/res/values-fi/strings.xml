@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Haku</string>
+  <string name="search_action_close">Sulje haku</string>
+  <string name="search_action_clear">Tyhjennä teksti</string>
+  <string name="search_best_match">Osuvin tulos. Avaa se painamalla Enter.</string>
+  <string name="search_hint_empty">Kirjoita löytääksesi sovelluksen, laskeaksesi tai muuntaaksesi yksiköitä.</string>
+  <string name="search_suggestions_heading">Ehdotetut sovellukset</string>
+  <string name="search_loading_apps">Ladataan sovelluksia</string>
+  <string name="search_no_results">Ei tuloksia haulle “%1$s”</string>
+  <string name="search_no_results_hint">Paina Enter hakeaksesi verkosta. Selaimesi lähettää tekstin hakukoneelle, ei DastLauncher.</string>
+  <string name="search_store_row">Hae “%1$s” sovelluksesta %2$s</string>
+  <string name="search_store_generic">sovelluskaupasta</string>
+  <string name="search_show_all">Näytä kaikki (%1$d)</string>
+
+  <string name="search_source_commands">Komennot</string>
+  <string name="search_source_apps">Sovellukset</string>
+  <string name="search_source_tools">Laskin, yksiköt ja aika</string>
+  <string name="search_source_shortcuts">Pikakuvakkeet</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Yhteystiedot</string>
+  <string name="search_source_calendar">Kalenteri</string>
+  <string name="search_source_files">Tiedostot</string>
+  <string name="search_filter_all">Kaikki</string>
+  <string name="search_filters_name">Suodata tuloksia</string>
+
+  <string name="search_chip_call">Soita</string>
+  <string name="search_chip_message">Viesti</string>
+  <string name="search_chip_add_contact">Lisää yhteystieto</string>
+  <string name="search_chip_email">Sähköposti</string>
+  <string name="search_chip_open">Avaa</string>
+  <string name="search_chip_web_description">Hae verkosta: %1$s</string>
+
+  <string name="search_profile_work">Työ</string>
+  <string name="search_profile_private">Yksityinen</string>
+  <string name="search_tag_paused">Tauolla</string>
+  <string name="search_tag_hidden">Piilotettu</string>
+  <string name="search_action_keyboard">Näytä näppäimistö</string>
+
+  <string name="search_action_copy">Kopioi</string>
+  <string name="search_action_copy_number">Kopioi %1$s</string>
+  <string name="search_calculation_description">%1$s on %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s on %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s on %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d päivä</item>
+    <item quantity="other">+%d päivää</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d päivä</item>
+    <item quantity="other">\u2212%d päivää</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Ei voi jakaa nollalla</string>
+  <string name="search_error_too_large">Tulos on liian suuri</string>
+  <string name="search_error_outside_domain">Ei määritelty tälle arvolle</string>
+  <string name="search_error_invalid_arguments">Virheelliset argumentit tälle toiminnolle</string>
+  <string name="search_boolean_true">tosi</string>
+  <string name="search_boolean_false">epätosi</string>
+
+  <string name="search_auto_launch">Avataan %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s ei ole enää käytettävissä</string>
+  <string name="search_message_nothing_can_open">Mikään sovellus ei voi avata tätä</string>
+  <string name="search_message_copied">Kopioitu</string>
+
+  <string name="search_banner_shortcuts">Pikakuvakkeet vaativat, että DastLauncher on kotisovellus.</string>
+  <string name="search_banner_contacts">Anna DastLauncherin lukea yhteystietosi löytääksesi ihmisiä nimellä.</string>
+  <string name="search_banner_calendar">Anna DastLauncherin lukea kalenterisi löytääksesi tapahtumia.</string>
+  <string name="search_banner_files">Anna DastLauncherin lukea kuvasi, videosi ja äänitiedostosi löytääksesi ne nimellä.</string>
+  <string name="search_banner_contacts_blocked">Android ei enää kysy yhteystietojen käyttöoikeutta. Ota se käyttöön DastLauncherille asetuksissa.</string>
+  <string name="search_banner_open_settings">Avaa asetukset</string>
+  <string name="search_banner_allow">Salli</string>
+  <string name="search_banner_set_home">Aseta kotisovellus</string>
+  <string name="search_banner_turn_off">Ota pois päältä</string>
+  <string name="search_action_options">Hakuasetukset</string>
+  <string name="search_menu_engine">Verkkohakukone</string>
+  <string name="search_menu_contacts">Yhteystiedot</string>
+  <string name="search_menu_suggestions">Ehdotetut sovellukset</string>
+  <string name="search_menu_calculator">Laskin</string>
+  <string name="search_menu_swipe_up">Pyyhkäise ylös hakeaksesi</string>
+  <string name="search_engine_none">Ei mitään</string>
+  <string name="search_engine_none_summary">Mitään ei lähetetä verkkoon</string>
+  <string name="search_engine_system">Järjestelmän verkkohaku</string>
+  <string name="search_menu_engine_note">Selaimesi lähettää tekstin tälle hakukoneelle, ei DastLauncher.</string>
+  <string name="search_privacy_title">Hae verkosta</string>
+  <string name="search_privacy_message">Kirjoittamasi teksti lähtee tästä laitteesta. Selaimesi lähettää sen osoitteeseen %1$s, ei DastLauncher.</string>
+  <string name="search_privacy_confirm">Hae</string>
+  <string name="search_privacy_cancel">Peruuta</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Avaa DastLauncher-asetukset</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Näytä tai piilota aakkospalkki</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Vaihda seuraavaan teematyyliin</string>
+  <string name="search_command_dialog_title">Suoritetaanko %1$s?</string>
+  <string name="search_command_run">Suorita</string>
+  <string name="search_command_cancel">Peruuta</string>
+</resources>

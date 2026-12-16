@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Lukematon ilmoitus: %1$s</string>
+  <string name="designsystem_notification">Ilmoitus: %1$s</string>
+  <string name="designsystem_action_back">Takaisin</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d ilmoitus</item>
+    <item quantity="other">%1$d ilmoitusta</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Yli %1$s ilmoitus</item>
+    <item quantity="other">Yli %1$s ilmoitusta</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

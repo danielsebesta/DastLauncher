@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncherin lukitusnäyttö</string>
+  <string name="lock_service_description">Lukitsee näytön, kun asettamasi ele pyytää sitä. Se ei koskaan lue näyttöäsi, kirjoitustasi tai sovelluksiasi.</string>
+  <string name="pin_request_title">Lisätäänkö suosikkeihin?</string>
+  <string name="pin_request_from_app">Sovelluksesta %1$s</string>
+  <string name="pin_request_add">Lisää</string>
+  <string name="pin_request_cancel">Peruuta</string>
+  <string name="pin_request_close">Sulje</string>
+  <string name="pin_request_already_pinned">Jo suosikeissa</string>
+  <string name="pin_request_cannot_add">Tätä pikakuvaketta ei voi enää lisätä</string>
+  <string name="pin_request_private_space">Yksityisen tilan pikakuvakkeita ei voi lisätä</string>
+  <string name="pin_request_work_profile">Työ</string>
+  <string name="pin_request_widget_title">Lisätäänkö tämä widgetti kotinäyttöösi?</string>
+  <string name="pin_request_add_widget">Lisää widgetti</string>
+  <string name="pin_request_widget_cannot_add">Tätä widgettiä ei voi enää lisätä</string>
+</resources>

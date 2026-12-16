@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -53,6 +58,8 @@ internal fun PrivateSpaceHeader(
     onInstallApps: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
 ) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -61,7 +68,12 @@ internal fun PrivateSpaceHeader(
             .padding(vertical = HomeTokens.RowVerticalPadding),
     ) {
         PrivateSpaceTitleRow(isLocked, expanded, onLockChange, onExpandedChange)
-        if (!isLocked) {
+        AnimatedVisibility(
+            visible = !isLocked,
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "private space actions",
+        ) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(HomeTokens.TagGap)) {
                 TextButton(onClick = onInstallApps) {
                     Text(stringResource(R.string.home_private_install))

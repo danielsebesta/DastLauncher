@@ -1,5 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -30,6 +33,7 @@ import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import kotlinx.coroutines.flow.drop
@@ -173,22 +177,47 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 onHeaderHeight = onHeaderHeight,
                 onEvent = forwardEvent,
             )
-            if (state.movingBlock) {
-                // A sibling over the whole surface, so neither the touch arbiter nor a row sees a touch meanwhile.
-                BlockMoveOverlay(
-                    metrics = metrics,
-                    preferences = state.preferences,
-                    offsetDp = { blockOffsetDp },
-                    onOffsetChange = { blockOffsetDp = it },
-                    onEvent = forwardEvent,
-                )
-            }
+            AnimatedBlockMoveOverlay(
+                visible = state.movingBlock,
+                metrics = metrics,
+                preferences = state.preferences,
+                offsetDp = { blockOffsetDp },
+                onOffsetChange = { blockOffsetDp = it },
+                onEvent = forwardEvent,
+            )
             HomeOverlaySheets(
                 state = state,
                 contentDirection = contentDirection,
                 onEvent = forwardEvent,
             )
         }
+    }
+}
+
+@Composable
+private fun AnimatedBlockMoveOverlay(
+    visible: Boolean,
+    metrics: HomeMetrics,
+    preferences: HomePreferences,
+    offsetDp: () -> Float,
+    onOffsetChange: (Float) -> Unit,
+    onEvent: (HomeEvent) -> Unit,
+) {
+    val blockOverlayEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(blockOverlayEffects),
+        exit = fadeOut(blockOverlayEffects),
+        label = "block move overlay",
+    ) {
+        // A sibling over the whole surface, so neither the touch arbiter nor a row sees a touch meanwhile.
+        BlockMoveOverlay(
+            metrics = metrics,
+            preferences = preferences,
+            offsetDp = offsetDp,
+            onOffsetChange = onOffsetChange,
+            onEvent = onEvent,
+        )
     }
 }
 

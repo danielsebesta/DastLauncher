@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,6 +29,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
+import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -33,6 +38,18 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.ShortcutSection
 import dev.sebesta.dastlauncher.feature.apppopup.logic.shortcutLabel
+
+private enum class ShortcutSectionKind {
+    Hidden,
+    NeedsHome,
+    Listed,
+}
+
+private fun ShortcutSection.kind(): ShortcutSectionKind = when (this) {
+    ShortcutSection.Hidden -> ShortcutSectionKind.Hidden
+    ShortcutSection.NeedsHome -> ShortcutSectionKind.NeedsHome
+    is ShortcutSection.Listed -> ShortcutSectionKind.Listed
+}
 
 @Composable
 internal fun ShortcutBlock(
@@ -44,25 +61,35 @@ internal fun ShortcutBlock(
     headingStyle: TextStyle? = null,
     loadIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)? = null,
 ) {
-    when (section) {
-        ShortcutSection.Hidden -> Unit
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+    AnimatedStateContent(
+        state = section,
+        key = { it.kind() },
+        transitionSpec = {
+            (fadeIn(effects) togetherWith fadeOut(effects)).using(SizeTransform(clip = false) { _, _ -> spatial })
+        },
+        modifier = modifier,
+        label = "shortcut section",
+    ) { _, current ->
+        when (current) {
+            ShortcutSection.Hidden -> Unit
 
-        ShortcutSection.NeedsHome -> HomeRoleLine(
-            onEvent = onEvent,
-            modifier = modifier,
-            grouped = grouped,
-            headingStyle = headingStyle,
-        )
+            ShortcutSection.NeedsHome -> HomeRoleLine(
+                onEvent = onEvent,
+                grouped = grouped,
+                headingStyle = headingStyle,
+            )
 
-        is ShortcutSection.Listed -> ListedShortcuts(
-            section = section,
-            onEvent = onEvent,
-            onCreateChoices = onCreateChoices,
-            modifier = modifier,
-            grouped = grouped,
-            headingStyle = headingStyle,
-            loadIcon = loadIcon,
-        )
+            is ShortcutSection.Listed -> ListedShortcuts(
+                section = current,
+                onEvent = onEvent,
+                onCreateChoices = onCreateChoices,
+                grouped = grouped,
+                headingStyle = headingStyle,
+                loadIcon = loadIcon,
+            )
+        }
     }
 }
 

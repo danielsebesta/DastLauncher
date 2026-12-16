@@ -1,5 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -440,7 +443,13 @@ private fun SurfaceShades(scene: HomeScene) {
 private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (HomeEvent) -> Unit) {
     ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
         BottomCornerPanes(scene, onEvent)
-        if (!scene.state.sheetOpen && scene.state.preferences.showRail) {
+        val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        AnimatedVisibility(
+            visible = !scene.state.sheetOpen && scene.state.preferences.showRail,
+            enter = fadeIn(railEffects),
+            exit = fadeOut(railEffects),
+            label = "rail pane",
+        ) {
             RailPane(scene, showTeachHint = scene.state.railTeach && atRest, onEvent = onEvent)
         }
     }

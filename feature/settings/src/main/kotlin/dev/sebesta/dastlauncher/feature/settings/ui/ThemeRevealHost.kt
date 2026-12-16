@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.THEME_REVEAL_RISE_FRACTION
 import dev.sebesta.dastlauncher.core.designsystem.component.ThemeSweep
+import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.ThemeRevealRequest
@@ -59,7 +60,8 @@ internal fun ThemeRevealHost(
 
     LaunchedEffect(request) {
         val applied = request ?: return@LaunchedEffect
-        if (!machine.start(reducedMotion)) {
+        val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
+        if (!machine.start(instant)) {
             currentOnFinish()
             return@LaunchedEffect
         }

@@ -1,9 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -25,11 +29,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
+import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.search.R
+import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchEvent
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
 import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
@@ -44,6 +52,26 @@ import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
  * @param compactBanners the space is short (the keyboard is up), so a permission card at a large font scale keeps
  * only its title and actions and leaves the room to the results.
  */
+private enum class SearchBodyPhase {
+    IdleEmpty,
+    IdleSuggestions,
+    Loading,
+    Results,
+    NoResults,
+}
+
+private fun SearchUiState.bodyPhase(): SearchBodyPhase = when (val current = body) {
+    is SearchBody.Idle -> {
+        if (current.suggestions.isEmpty()) SearchBodyPhase.IdleEmpty else SearchBodyPhase.IdleSuggestions
+    }
+
+    is SearchBody.Results -> {
+        if (current.appsLoading && current.blocks.isEmpty()) SearchBodyPhase.Loading else SearchBodyPhase.Results
+    }
+
+    SearchBody.NoResults -> SearchBodyPhase.NoResults
+}
+
 @Composable
 internal fun ResultsList(
     state: SearchUiState,
@@ -53,26 +81,44 @@ internal fun ResultsList(
     compactBanners: Boolean = false,
     contactPhotoLoader: ContactPhotoLoader? = null,
 ) {
-    val reverse = state.fieldPosition == FieldPosition.Bottom
-    val entries = state.resultEntries(reverse)
-    LazyColumn(
-        modifier = modifier.semantics { isTraversalGroup = true },
-        state = listState,
-        contentPadding = PaddingValues(vertical = Spacing.Small),
-        reverseLayout = reverse,
-    ) {
-        items(entries, key = { it.item.key }) { entry ->
-            Box(
-                modifier = Modifier
-                    .semantics { traversalIndex = entry.order.toFloat() }
-                    .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
-            ) {
-                ResultItemContent(
-                    item = entry.item,
-                    onEvent = onEvent,
-                    compactBanners = compactBanners,
-                    contactPhotoLoader = contactPhotoLoader,
-                )
+    val reducedMotion = DastTheme.reducedMotion
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val itemEffects = if (reducedMotion) null else effects
+    val itemPlacement = if (reducedMotion) null else MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    AnimatedStateContent(
+        state = state,
+        key = { it.bodyPhase() },
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        modifier = modifier,
+        label = "search results phase",
+    ) { phase, shownState ->
+        val reverse = shownState.fieldPosition == FieldPosition.Bottom
+        val entries = shownState.resultEntries(reverse)
+        val phaseListState = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true },
+            state = phaseListState,
+            contentPadding = PaddingValues(vertical = Spacing.Small),
+            reverseLayout = reverse,
+        ) {
+            items(entries, key = { it.item.key }) { entry ->
+                Box(
+                    modifier = Modifier
+                        .animateItem(
+                            fadeInSpec = itemEffects,
+                            placementSpec = itemPlacement,
+                            fadeOutSpec = itemEffects,
+                        )
+                        .semantics { traversalIndex = entry.order.toFloat() }
+                        .then(if (entry.item.isInset) Modifier.padding(horizontal = SearchLayout.Margin) else Modifier),
+                ) {
+                    ResultItemContent(
+                        item = entry.item,
+                        onEvent = onEvent,
+                        compactBanners = compactBanners,
+                        contactPhotoLoader = contactPhotoLoader,
+                    )
+                }
             }
         }
     }

@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -36,6 +41,8 @@ internal fun FolderSheetHost(
     environment: SheetEnvironment,
     onDismiss: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
+    visible: Boolean = true,
+    onExit: () -> Unit = {},
     widget: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
 ) {
@@ -49,6 +56,8 @@ internal fun FolderSheetHost(
         environment = environment.copy(notice = topNotice),
         onClose = onDismiss,
         onEvent = onEvent,
+        visible = visible,
+        onExit = onExit,
     ) { requestClose ->
         FolderPage(
             content = content,
@@ -66,34 +75,59 @@ internal fun FolderSheetHost(
             ),
         )
     }
+    FolderSheetDialogs(
+        content = content,
+        environment = environment,
+        renaming = renaming,
+        adding = adding,
+        confirmingDelete = confirmingDelete,
+        onDismissRename = { renaming = false },
+        onDismissAdd = { adding = false },
+        onDismissDelete = { confirmingDelete = false },
+        onEvent = onEvent,
+    )
+}
+
+@Composable
+private fun FolderSheetDialogs(
+    content: FolderSheetContent,
+    environment: SheetEnvironment,
+    renaming: Boolean,
+    adding: Boolean,
+    confirmingDelete: Boolean,
+    onDismissRename: () -> Unit,
+    onDismissAdd: () -> Unit,
+    onDismissDelete: () -> Unit,
+    onEvent: (AppPopupEvent) -> Unit,
+) {
     if (renaming) {
-        PopupSheet(environment = environment, onDismiss = { renaming = false }, onEvent = onEvent) {
+        PopupSheet(environment = environment, onDismiss = onDismissRename, onEvent = onEvent) {
             FolderRenamePage(
                 name = content.name,
                 onRename = { renamed ->
                     onEvent(AppPopupEvent.Rename(renamed))
-                    renaming = false
+                    onDismissRename()
                 },
-                onCancel = { renaming = false },
+                onCancel = onDismissRename,
             )
         }
     }
     if (adding) {
-        PopupSheet(environment = environment, onDismiss = { adding = false }, onEvent = onEvent) {
+        PopupSheet(environment = environment, onDismiss = onDismissAdd, onEvent = onEvent) {
             AddAppsPage(
                 candidates = content.candidates,
                 onMembership = { id, member -> onEvent(AppPopupEvent.CandidateMembership(id, member)) },
-                onCancel = { adding = false },
+                onCancel = onDismissAdd,
             )
         }
     }
     if (confirmingDelete) {
         DeleteFolderDialog(
             onConfirm = {
-                confirmingDelete = false
+                onDismissDelete()
                 onEvent(AppPopupEvent.ConfirmDeleteFolder)
             },
-            onDismiss = { confirmingDelete = false },
+            onDismiss = onDismissDelete,
         )
     }
 }
@@ -133,15 +167,23 @@ private fun FolderPage(
             onDone = controls.onDone,
             memberIcon = memberIcon,
         )
-        if (!editing) {
-            BlockHeading(
-                text = stringResource(R.string.apppopup_heading_actions),
-                style = MaterialTheme.typography.labelMedium,
-            )
-            ActionBlock(
-                items = folderActionItems(canAddWidget = content.canAddWidget),
-                onAction = { onFolderAction(it, controls) },
-            )
+        val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+        AnimatedVisibility(
+            visible = !editing,
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+        ) {
+            Column(Modifier.fillMaxWidth()) {
+                BlockHeading(
+                    text = stringResource(R.string.apppopup_heading_actions),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                ActionBlock(
+                    items = folderActionItems(canAddWidget = content.canAddWidget),
+                    onAction = { onFolderAction(it, controls) },
+                )
+            }
         }
     }
 }

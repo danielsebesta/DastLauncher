@@ -1,5 +1,8 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -85,7 +88,13 @@ internal fun SearchField(
             trailingIcon = {
                 Row {
                     SearchOptionsMenu(menu = menu, onEvent = onMenuEvent)
-                    if (fieldState.text.isNotEmpty()) {
+                    val clearEffects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+                    AnimatedVisibility(
+                        visible = fieldState.text.isNotEmpty(),
+                        enter = fadeIn(clearEffects),
+                        exit = fadeOut(clearEffects),
+                        label = "search clear button",
+                    ) {
                         IconButton(onClick = { fieldState.clearText() }) {
                             Icon(
                                 painterResource(R.drawable.search_ic_clear),

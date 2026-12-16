@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.settings
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -13,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
+import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -96,5 +101,25 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         assertEquals(SettingsEvent.PageClosed, events.single())
+    }
+
+    @Test
+    fun closingASubPageKeepsItsTitleComposedDuringCrossfadeAndSettlesOnRoot() {
+        var state by mutableStateOf(SettingsPreviewData.about)
+        composeRule.setContent {
+            SettingsPreviewTheme { SettingsScreen(state = state, onEvent = {}) }
+        }
+        composeRule.onNodeWithText("About").assertIsDisplayed()
+
+        composeRule.mainClock.autoAdvance = false
+        Snapshot.withMutableSnapshot { state = SettingsPreviewData.root }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText("About").assertExists()
+        composeRule.onNodeWithText("Personalisation").assertExists()
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Personalisation").assertIsDisplayed()
     }
 }

@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -94,7 +98,6 @@ internal fun DastQuickPickContent(
     initialSlot: DastButtonSlot = DastButtonSlot.Tap,
 ) {
     var slot by rememberSaveable { mutableStateOf(initialSlot) }
-    val pick = state.quickPick(slot)
     Column(
         modifier
             .fillMaxWidth()
@@ -118,8 +121,15 @@ internal fun DastQuickPickContent(
             icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
             compact = true,
         )
-        SegmentedCardGroup {
-            quickPickRows(state, pick) { onPick(slot, it) }
+        val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        AnimatedContent(
+            targetState = slot,
+            transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+            label = "dast quick pick slot",
+        ) { selectedSlot ->
+            SegmentedCardGroup {
+                quickPickRows(state, state.quickPick(selectedSlot)) { onPick(selectedSlot, it) }
+            }
         }
         SegmentedCardGroup {
             item {

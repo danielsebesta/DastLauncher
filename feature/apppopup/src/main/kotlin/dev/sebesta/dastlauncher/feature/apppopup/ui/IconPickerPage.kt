@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -161,19 +162,24 @@ private fun PackGlyph(
     val preview by produceState<Drawable?>(initialValue = null, packageName, loadPreview) {
         value = loadPreview?.invoke(packageName)
     }
-    val drawable = preview
-    if (drawable == null) {
-        Box(
-            modifier = Modifier
-                .size(Sizes.AppIconSmall)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small),
-        )
-    } else {
-        AndroidView(
-            modifier = Modifier.size(Sizes.AppIconSmall),
-            factory = { context -> ImageView(context) },
-            update = { view -> view.setImageDrawable(drawable) },
-        )
+    Crossfade(
+        targetState = preview,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "icon pack preview",
+    ) { drawable ->
+        if (drawable == null) {
+            Box(
+                modifier = Modifier
+                    .size(Sizes.AppIconSmall)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.small),
+            )
+        } else {
+            AndroidView(
+                modifier = Modifier.size(Sizes.AppIconSmall),
+                factory = { context -> ImageView(context) },
+                update = { view -> view.setImageDrawable(drawable) },
+            )
+        }
     }
 }
 

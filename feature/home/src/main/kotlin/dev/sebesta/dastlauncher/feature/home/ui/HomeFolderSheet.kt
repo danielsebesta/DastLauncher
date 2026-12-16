@@ -3,7 +3,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -34,21 +37,24 @@ import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
  */
 @Composable
 internal fun HomeFolderSheet(
-    content: FolderSheetContent,
+    content: FolderSheetContent?,
     thumbSide: ThumbSide,
     onEvent: (HomeEvent) -> Unit,
     popupWidgets: PopupWidgets? = null,
 ) {
-    val widgetOwner = remember(content.folderId) {
-        content.folderId.toLongOrNull()?.let(PopupWidgetOwner::Folder)
+    var retained by remember { mutableStateOf(content) }
+    if (content != null) retained = content
+    val active = retained ?: return
+    val widgetOwner = remember(active.folderId) {
+        active.folderId.toLongOrNull()?.let(PopupWidgetOwner::Folder)
     }
     val adjusted = if (popupWidgets != null && widgetOwner != null) {
-        content.copy(
+        active.copy(
             hasWidget = popupWidgets.hasWidget(widgetOwner),
             canAddWidget = popupWidgets.offersWidgets(widgetOwner),
         )
     } else {
-        content
+        active
     }
     val state = remember(adjusted, thumbSide) {
         AppPopupUiState(PopupPage.Folder(adjusted), thumbSide)
@@ -62,6 +68,8 @@ internal fun HomeFolderSheet(
                 onEvent(HomeFolderEvent.Sheet(event))
             }
         },
+        visible = content != null,
+        onExit = { if (content == null) retained = null },
         memberIcon = { member -> FolderMemberIcon(member) },
         folderWidget = if (popupWidgets != null && widgetOwner != null) {
             { popupWidgets.slot(widgetOwner) }

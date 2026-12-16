@@ -25,8 +25,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
@@ -58,24 +60,32 @@ internal fun SettingsRootList(
     val query = rememberTextFieldState(state.searchQuery)
     SearchQuerySync(query, state.searchQuery, onEvent)
     val focus = LocalFocusManager.current
+    val itemEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { DastTheme.reducedMotion }
+    val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
+        DastTheme.reducedMotion
+    }
     LazyColumn(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         item(key = "search") { SettingsSearchField(query) }
         if (state.searchQuery.isBlank()) {
             groups.forEach { (heading, sections) ->
                 item(key = "group-$heading") {
-                    SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, fontFamily)
+                    Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
+                        SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, fontFamily)
+                    }
                 }
             }
         } else {
             item(key = "search-results") {
-                SettingsSearchResults(
-                    query = state.searchQuery,
-                    results = state.searchResults,
-                    onOpen = { entry ->
-                        focus.clearFocus()
-                        onEvent(SettingsEvent.SearchResultOpened(entry))
-                    },
-                )
+                Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
+                    SettingsSearchResults(
+                        query = state.searchQuery,
+                        results = state.searchResults,
+                        onOpen = { entry ->
+                            focus.clearFocus()
+                            onEvent(SettingsEvent.SearchResultOpened(entry))
+                        },
+                    )
+                }
             }
         }
     }

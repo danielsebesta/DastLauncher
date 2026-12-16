@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -214,6 +215,35 @@ internal class SearchScreenTest {
         }
 
         composeRule.onNodeWithText("Let DastLauncher read your contacts to find people by name.").assertExists()
+    }
+
+    @Test
+    fun searchCrossfadesLoadingToResultsAndRetainsChipsDuringExit() {
+        val loading = SearchUiState(
+            text = "ma",
+            body = SearchBody.Results(blocks = emptyList(), appsLoading = true),
+            chips = listOf(SearchPreviewData.duckDuckGo),
+        )
+        var state by mutableStateOf(loading)
+        composeRule.setContent {
+            SearchPreviewTheme { SearchScreen(state = state, onEvent = {}) }
+        }
+        composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertIsDisplayed()
+        composeRule.onNodeWithText("DuckDuckGo").assertIsDisplayed()
+
+        composeRule.mainClock.autoAdvance = false
+        Snapshot.withMutableSnapshot { state = SearchPreviewData.results.copy(chips = emptyList()) }
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.mainClock.advanceTimeByFrame()
+        composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertExists()
+        composeRule.onNodeWithText("Mail").assertExists()
+        composeRule.onNodeWithText("DuckDuckGo").assertExists()
+
+        composeRule.mainClock.autoAdvance = true
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText(context.getString(R.string.search_loading_apps)).assertDoesNotExist()
+        composeRule.onNodeWithText("Mail").assertIsDisplayed()
+        composeRule.onNodeWithText("DuckDuckGo").assertDoesNotExist()
     }
 
     private fun filler() = (1..FILLER_ROWS).map { "Cafe $it" }

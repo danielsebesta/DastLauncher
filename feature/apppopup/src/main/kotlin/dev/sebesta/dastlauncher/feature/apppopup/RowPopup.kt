@@ -34,6 +34,8 @@ fun RowPopup(
     state: RowPopupUiState,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
+    onExit: () -> Unit = {},
     icon: (@Composable () -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
     nowMillis: () -> Long = System::currentTimeMillis,
@@ -47,6 +49,8 @@ fun RowPopup(
         modifier = modifier,
         anchor = state.anchor,
         maxHeightFraction = PopupMetrics.ROW_POPUP_HEIGHT_FRACTION,
+        visible = visible,
+        onExit = onExit,
         footer = {
             PopupFooterAction(
                 text = stringResource(R.string.apppopup_more_options),

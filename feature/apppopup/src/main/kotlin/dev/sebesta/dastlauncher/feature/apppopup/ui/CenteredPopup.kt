@@ -53,11 +53,13 @@ internal fun CenteredPopup(
     modifier: Modifier = Modifier,
     anchor: RowAnchor? = null,
     maxHeightFraction: Float = PopupMetrics.MAX_HEIGHT_FRACTION,
+    visible: Boolean = true,
+    onExit: () -> Unit = {},
     footer: (@Composable () -> Unit)? = null,
     content: @Composable (requestClose: () -> Unit) -> Unit,
 ) {
     ExpressiveMotion {
-        val reveal = rememberPopupReveal(onClose = onClose)
+        val reveal = rememberPopupReveal(onClose = onClose, visible = visible, onExit = onExit)
         Box(
             modifier
                 .fillMaxSize()

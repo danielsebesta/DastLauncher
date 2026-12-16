@@ -1,6 +1,12 @@
 package dev.sebesta.dastlauncher.feature.settings.ui
 
 import android.graphics.drawable.Drawable
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -12,6 +18,7 @@ import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -29,6 +36,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.drawable.toBitmap
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -86,7 +94,14 @@ internal fun IconPackPickerPage(
                     }
                 }
             }
-            if (selectedPreset == IconSourcePreset.MaterialSymbols) {
+            val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+            val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+            AnimatedVisibility(
+                visible = selectedPreset == IconSourcePreset.MaterialSymbols,
+                enter = fadeIn(effects) + expandVertically(spatial),
+                exit = fadeOut(effects) + shrinkVertically(spatial),
+                label = "unknown app icon fallback",
+            ) {
                 UnknownAppIconFallbackSection(
                     selected = state.appearance.unknownAppIconFallback,
                     enabled = !state.isLoading,
@@ -139,10 +154,16 @@ private fun InstalledPackIcon(
     val painter = remember(packPreview, appIcon) {
         (packPreview ?: appIcon)?.let { BitmapPainter(it.toBitmap().asImageBitmap()) }
     }
-    if (painter != null) {
-        Image(painter = painter, contentDescription = null, modifier = Modifier.size(Sizes.AppIconSmall))
-    } else {
-        Icon(imageVector = Icons.Outlined.Extension, contentDescription = null)
+    Crossfade(
+        targetState = painter,
+        animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
+        label = "installed pack icon",
+    ) { loaded ->
+        if (loaded != null) {
+            Image(painter = loaded, contentDescription = null, modifier = Modifier.size(Sizes.AppIconSmall))
+        } else {
+            Icon(imageVector = Icons.Outlined.Extension, contentDescription = null)
+        }
     }
 }
 

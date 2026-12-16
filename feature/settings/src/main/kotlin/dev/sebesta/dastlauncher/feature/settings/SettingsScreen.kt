@@ -2,11 +2,15 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import android.graphics.drawable.Drawable
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -17,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -63,21 +68,29 @@ fun SettingsScreen(
         }
     }
     val highlight = SettingHighlight(state.highlight) { onEvent(SettingsEvent.HighlightShown) }
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     CompositionLocalProvider(LocalSettingHighlight provides highlight) {
         Surface(modifier = modifier.fillMaxSize()) {
-            if (state.page == SettingsPage.Root) {
-                SettingsRootScaffold(state = state, onEvent = onEvent)
-            } else {
-                SettingsSubPage(
-                    state = state,
-                    onEvent = onEvent,
-                    backProgress = backProgress,
-                    reducedMotion = reducedMotion,
-                    onLoadIconPackPreview = onLoadIconPackPreview,
-                    clockStyle = clockStyle,
-                    clockTapAction = clockTapAction,
-                    dateTapAction = dateTapAction,
-                )
+            AnimatedStateContent(
+                state = state,
+                key = { it.page },
+                transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+                label = "settings page",
+            ) { page, pageState ->
+                if (page == SettingsPage.Root) {
+                    SettingsRootScaffold(state = pageState, onEvent = onEvent)
+                } else {
+                    SettingsSubPage(
+                        state = pageState,
+                        onEvent = onEvent,
+                        backProgress = backProgress,
+                        reducedMotion = reducedMotion,
+                        onLoadIconPackPreview = onLoadIconPackPreview,
+                        clockStyle = clockStyle,
+                        clockTapAction = clockTapAction,
+                        dateTapAction = dateTapAction,
+                    )
+                }
             }
         }
     }

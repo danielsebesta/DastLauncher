@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import kotlinx.coroutines.CancellationException
 
@@ -40,13 +41,24 @@ internal class ListScrim {
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 }
 
+/**
+ * Remembers and animates [ListScrim] against [open].
+ *
+ * `Animatable.animateTo` with `MaterialTheme.motionScheme.defaultEffectsSpec()` scales with
+ * `Settings.Global.ANIMATOR_DURATION_SCALE` via Compose's `MotionDurationScale`, and snaps immediately when the scale
+ * is `0` or [reducedMotion] is true.
+ */
 @Composable
 internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim {
     val scrim = remember { ListScrim() }
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     LaunchedEffect(open, reducedMotion) {
         val target = if (open) 1f else 0f
-        if (reducedMotion) scrim.fraction.snapTo(target) else scrim.fraction.animateTo(target, spec)
+        if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
+            scrim.fraction.snapTo(target)
+        } else {
+            scrim.fraction.animateTo(target, spec)
+        }
     }
     return scrim
 }

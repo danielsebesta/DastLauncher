@@ -1,5 +1,9 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -69,32 +73,40 @@ internal fun FolderMemberBlock(
 ) {
     val icon: @Composable (FolderMember) -> Unit = memberIcon ?: { LetterIcon(label = it.name, profile = it.profile) }
     val shown = visibleMembers(members)
-    Column(modifier.fillMaxWidth()) {
-        if (editing) {
-            for (index in shown.indices) {
-                EditingMemberRow(
-                    member = shown[index],
-                    index = index,
-                    last = index == shown.lastIndex,
-                    onEvent = onEvent,
-                    icon = icon,
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    AnimatedContent(
+        targetState = editing,
+        modifier = modifier.fillMaxWidth(),
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        label = "folder members mode",
+    ) { isEditing ->
+        Column(Modifier.fillMaxWidth()) {
+            if (isEditing) {
+                for (index in shown.indices) {
+                    EditingMemberRow(
+                        member = shown[index],
+                        index = index,
+                        last = index == shown.lastIndex,
+                        onEvent = onEvent,
+                        icon = icon,
+                    )
+                }
+                PopupRow(
+                    label = stringResource(R.string.apppopup_add_apps),
+                    click = RowClick(onClick = onAddApps),
+                    leading = { Icon(Icons.Filled.Add, contentDescription = null) },
                 )
+                Button(
+                    onClick = onDone,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(Spacing.Large),
+                ) {
+                    Text(text = stringResource(R.string.apppopup_done))
+                }
+            } else {
+                for (member in shown) MemberRow(member = member, onEvent = onEvent, icon = icon)
             }
-            PopupRow(
-                label = stringResource(R.string.apppopup_add_apps),
-                click = RowClick(onClick = onAddApps),
-                leading = { Icon(Icons.Filled.Add, contentDescription = null) },
-            )
-            Button(
-                onClick = onDone,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(Spacing.Large),
-            ) {
-                Text(text = stringResource(R.string.apppopup_done))
-            }
-        } else {
-            for (member in shown) MemberRow(member = member, onEvent = onEvent, icon = icon)
         }
     }
 }

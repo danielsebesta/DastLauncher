@@ -7,6 +7,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import dev.sebesta.dastlauncher.core.designsystem.motion.motionDurationScale
 import dev.sebesta.dastlauncher.feature.home.rail.RailConfig
 import dev.sebesta.dastlauncher.feature.home.rail.RailEffect
 import dev.sebesta.dastlauncher.feature.home.rail.RailInput
@@ -51,6 +52,9 @@ internal class RailController(
     val edgeDistance = mutableFloatStateOf(0f)
     val choosing = mutableStateOf(false)
 
+    /** True while the finger is scrubbing or a preview places a bubble on the rail. */
+    val hasBubble = mutableStateOf(initialStrength > 0f)
+
     /** 0 at rest, 1 while the finger is down. Drives the wave and the bubble. */
     val strength = Animatable(initialStrength)
 
@@ -58,6 +62,7 @@ internal class RailController(
         tickGate.reset()
         track(x, y)
         apply(RailInput.Down(y, layout.inwardBeyondStrip(x)))
+        hasBubble.value = true
         animateStrength(to = 1f)
     }
 
@@ -69,12 +74,14 @@ internal class RailController(
     fun onUp() {
         apply(RailInput.Up)
         tickGate.reset()
+        hasBubble.value = false
         animateStrength(to = 0f)
     }
 
     fun onCancel() {
         apply(RailInput.Cancel)
         tickGate.reset()
+        hasBubble.value = false
         animateStrength(to = 0f)
     }
 
@@ -117,7 +124,11 @@ internal class RailController(
 
     private fun animateStrength(to: Float) {
         scope.launch {
-            if (reducedMotion) strength.snapTo(to) else strength.animateTo(to, motionSpec)
+            if (reducedMotion || coroutineContext.motionDurationScale() <= 0f) {
+                strength.snapTo(to)
+            } else {
+                strength.animateTo(to, motionSpec)
+            }
         }
     }
 

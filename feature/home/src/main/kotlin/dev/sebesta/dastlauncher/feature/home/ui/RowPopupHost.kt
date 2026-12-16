@@ -2,6 +2,10 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
@@ -14,32 +18,40 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 
-/** The Row popup over home, with the row's own icon in its header and its choices turned into home events. */
+/**
+ * The Row popup over home, with the row's own icon in its header and its choices turned into home events.
+ * Keeps the last non-null [popup] composed until its exit transition completes so content never vanishes early.
+ */
 @Composable
 internal fun RowPopupHost(
-    popup: HomeRowPopup,
+    popup: HomeRowPopup?,
     onEvent: (HomeEvent) -> Unit,
     modifier: Modifier = Modifier,
     popupWidgets: PopupWidgets? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
-    val app = popup.app
+    var retained by remember { mutableStateOf(popup) }
+    if (popup != null) retained = popup
+    val active = retained ?: return
+    val app = active.app
     // The popup's widget belongs to the app, not the activity: two rows of one package share it (W7).
     val widgetOwner = PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
     val state = if (popupWidgets != null) {
-        popup.ui.copy(
-            content = popup.ui.content.copy(
+        active.ui.copy(
+            content = active.ui.content.copy(
                 hasWidget = popupWidgets.hasWidget(widgetOwner),
                 publishesWidgets = popupWidgets.offersWidgets(widgetOwner),
             ),
         )
     } else {
-        popup.ui
+        active.ui
     }
     RowPopup(
         state = state,
-        onEvent = { event -> event.toHomeEvent(popup)?.let(onEvent) },
+        onEvent = { event -> event.toHomeEvent(active)?.let(onEvent) },
         modifier = modifier,
+        visible = popup != null,
+        onExit = { if (popup == null) retained = null },
         icon = {
             AppIcon(id = app.id, label = app.label, size = Sizes.AppIcon)
         },

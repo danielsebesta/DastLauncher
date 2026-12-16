@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.apppopup.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -13,6 +18,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
@@ -44,6 +51,8 @@ internal fun RowPopupContent(
 ) {
     val content = state.content
     val blocks = state.blocks(hasWidgetSlot = widget != null)
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     Column(modifier) {
         val header = content.toHeader(LocalContext.current.packageName)
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
@@ -56,7 +65,14 @@ internal fun RowPopupContent(
             closeTint = closeTint,
             icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
         )
-        blocks.stateLine?.let { StateLineRow(line = it, onEvent = onEvent) }
+        RetainedAnimatedVisibility(
+            value = blocks.stateLine,
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "row popup state line",
+        ) { stateLine ->
+            StateLineRow(line = stateLine, onEvent = onEvent)
+        }
         if (blocks.widget && widget != null) {
             Column(
                 Modifier.fillMaxWidth().heightIn(
@@ -67,16 +83,15 @@ internal fun RowPopupContent(
                 widget()
             }
         }
-        if (blocks.accessPrompt) {
-            NotificationAccessPrompt(
-                onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
-                onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
-                modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
-            )
-        }
-        if (blocks.notifications.isNotEmpty()) {
+        RowPopupAccessPrompt(visible = blocks.accessPrompt, onEvent = onEvent)
+        RetainedAnimatedVisibility(
+            value = blocks.notifications.takeIf { it.isNotEmpty() },
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "row popup notifications",
+        ) { notifications ->
             RowNotificationsBlock(
-                notifications = blocks.notifications,
+                notifications = notifications,
                 nowMillis = nowMillis,
                 onEvent = onEvent,
                 sendingKeys = state.content.sendingReplyKeys,
@@ -93,6 +108,27 @@ internal fun RowPopupContent(
     }
 }
 
+@Composable
+private fun RowPopupAccessPrompt(
+    visible: Boolean,
+    onEvent: (AppPopupEvent) -> Unit,
+) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(effects) + expandVertically(spatial),
+        exit = fadeOut(effects) + shrinkVertically(spatial),
+        label = "row popup access prompt",
+    ) {
+        NotificationAccessPrompt(
+            onAllow = { onEvent(AppPopupEvent.AllowNotificationAccess) },
+            onDismiss = { onEvent(AppPopupEvent.DismissNotificationAccess) },
+            modifier = Modifier.padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+        )
+    }
+}
+
 /** The shortcut block, or the "Nothing to show" line when no block above it had anything either. */
 @Composable
 private fun ShortcutsOrNothing(
@@ -101,6 +137,8 @@ private fun ShortcutsOrNothing(
     headingStyle: TextStyle,
     loadShortcutIcon: (suspend (shortcutId: String, sizePx: Int) -> ImageBitmap?)?,
 ) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     Column(Modifier.fillMaxWidth()) {
         ShortcutBlock(
             section = blocks.shortcuts,
@@ -109,7 +147,12 @@ private fun ShortcutsOrNothing(
             headingStyle = headingStyle,
             loadIcon = loadShortcutIcon,
         )
-        if (blocks.isEmpty) {
+        AnimatedVisibility(
+            visible = blocks.isEmpty,
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "row popup empty",
+        ) {
             Text(
                 text = stringResource(R.string.apppopup_nothing_to_show),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Large, vertical = Spacing.Medium),

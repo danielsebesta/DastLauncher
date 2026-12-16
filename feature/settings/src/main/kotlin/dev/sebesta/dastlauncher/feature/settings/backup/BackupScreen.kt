@@ -1,6 +1,10 @@
 package dev.sebesta.dastlauncher.feature.settings.backup
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +22,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntSize
+import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -44,12 +50,19 @@ internal fun BackupScreen(
     BackHandler(enabled = state.step == BackupStep.ConfirmReset) { onEvent(BackupEvent.ResetCancelled) }
     BackHandler(enabled = state.isBusy && state.step != BackupStep.ConfirmReset) {}
     // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     Surface(modifier = modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             SettingsPageColumn(modifier = Modifier.weight(1f)) {
                 BackupFileNote()
                 BackupActionsGroup(enabled = !state.isBusy, onEvent = onEvent)
-                state.notice?.let { notice ->
+                RetainedAnimatedVisibility(
+                    value = state.notice,
+                    enter = fadeIn(effects) + expandVertically(spatial),
+                    exit = fadeOut(effects) + shrinkVertically(spatial),
+                    label = "backup notice",
+                ) { notice ->
                     BackupNoticeLine(
                         notice = notice,
                         onUndoReset = if (notice == BackupNotice.SettingsReset) {
@@ -60,7 +73,12 @@ internal fun BackupScreen(
                     )
                 }
             }
-            state.step.progressLabel()?.let { label ->
+            RetainedAnimatedVisibility(
+                value = state.step.progressLabel(),
+                enter = fadeIn(effects) + expandVertically(spatial),
+                exit = fadeOut(effects) + shrinkVertically(spatial),
+                label = "backup progress",
+            ) { label ->
                 BackupProgressRow(label = stringResource(label))
             }
         }

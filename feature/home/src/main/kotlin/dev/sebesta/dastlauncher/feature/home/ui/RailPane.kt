@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -26,6 +31,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -49,14 +55,22 @@ import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+private const val BUBBLE_HIDDEN_SCALE = 0.8f
+
 /** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */
 @Composable
 internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEvent) -> Unit) {
     ExpressiveMotion {
         CommittedRail(scene)
         SelectedEntryBubble(scene)
+        val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
-        if (showTeachHint) {
+        AnimatedVisibility(
+            visible = showTeachHint,
+            enter = fadeIn(effects),
+            exit = fadeOut(effects),
+            label = "rail teach hint",
+        ) {
             RailTeachHint(
                 layout = scene.metrics.layout,
                 onFinish = { onEvent(HomeEvent.RailTeachDismissed) },
@@ -118,42 +132,50 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
     val measured = remember { intArrayOf(0, 0) }
     val fallbackDiameter = with(density) { Sizes.LetterBubble.toPx() }
     val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
+    val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+    val shownEntry = if (controller.hasBubble.value) entry else null
 
-    LetterBubble(
-        letter = entry?.label.orEmpty(),
-        modifier = Modifier
-            .onSizeChanged {
+    RetainedAnimatedVisibility(
+        value = shownEntry,
+        enter = fadeIn(effects) + scaleIn(spatial, initialScale = BUBBLE_HIDDEN_SCALE),
+        exit = fadeOut(effects) + scaleOut(spatial, targetScale = BUBBLE_HIDDEN_SCALE),
+        modifier = Modifier.graphicsLayer {
+            val diameter = if (measured[0] == 0 && measured[1] == 0) {
+                fallbackDiameter
+            } else {
+                max(measured[0], measured[1]).toFloat()
+            }
+            val placement = BubbleLayout.place(
+                fingerY = controller.fingerY.floatValue,
+                diameter = diameter,
+                gap = gap,
+                lift = lift,
+                waveReach = reach.at(controller.edgeDistance.floatValue),
+                layout = layout,
+            )
+            translationX = (placement.centerX - diameter / 2f).roundToInt().toFloat()
+            translationY = (placement.centerY - diameter / 2f).roundToInt().toFloat()
+        },
+        label = "rail letter bubble",
+    ) { currentEntry ->
+        LetterBubble(
+            letter = currentEntry.label,
+            modifier = Modifier.onSizeChanged {
                 measured[0] = it.width
                 measured[1] = it.height
-            }
-            .graphicsLayer {
-                val diameter = if (measured[0] == 0 && measured[1] == 0) {
-                    fallbackDiameter
-                } else {
-                    max(measured[0], measured[1]).toFloat()
-                }
-                val placement = BubbleLayout.place(
-                    fingerY = controller.fingerY.floatValue,
-                    diameter = diameter,
-                    gap = gap,
-                    lift = lift,
-                    waveReach = reach.at(controller.edgeDistance.floatValue),
-                    layout = layout,
-                )
-                translationX = (placement.centerX - diameter / 2f).roundToInt().toFloat()
-                translationY = (placement.centerY - diameter / 2f).roundToInt().toFloat()
-                alpha = controller.strength.value.coerceIn(0f, 1f)
             },
-        glyph = when (entry?.kind) {
-            RailEntryKind.Favourites -> {
-                { StarGlyph(glyphColor) }
-            }
+            glyph = when (currentEntry.kind) {
+                RailEntryKind.Favourites -> {
+                    { StarGlyph(glyphColor) }
+                }
 
-            RailEntryKind.Settings -> {
-                { GearGlyph(glyphColor) }
-            }
+                RailEntryKind.Settings -> {
+                    { GearGlyph(glyphColor) }
+                }
 
-            else -> null
-        },
-    )
+                else -> null
+            },
+        )
+    }
 }

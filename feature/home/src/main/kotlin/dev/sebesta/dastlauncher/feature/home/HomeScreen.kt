@@ -2,11 +2,15 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -20,7 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
+import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
+import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -50,63 +57,115 @@ fun HomeScreen(
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     Box(modifier.fillMaxSize()) {
-        when (state) {
-            HomeUiState.Loading -> LoadingContent()
-
-            HomeUiState.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
-
-            is HomeUiState.Ready -> {
-                // Capture locale/screenshot direction before HomeContent forces LTR for the thumb edge, then
-                // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
-                val overlayDirection = LocalLayoutDirection.current
-                HomeContent(state, onEvent, header = header, widget = widget, setupCards = setupCards)
-                PopupFallbackTick(state.popupFallbacks)
-                CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
-                    state.rowPopup?.let {
-                        RowPopupHost(it, onEvent, popupWidgets = popupWidgets, loadShortcutIcon = loadShortcutIcon)
-                    }
-                    state.folderSheet?.let {
-                        HomeFolderSheet(it, state.preferences.thumbSide, onEvent, popupWidgets = popupWidgets)
-                    }
-                    state.optionsFor?.let { options ->
-                        HomeAppSheet(
-                            options = options,
-                            thumbSide = state.preferences.thumbSide,
-                            notificationAccessGranted = state.notificationAccessGranted,
-                            onEvent = onEvent,
-                            popupWidgets = popupWidgets,
-                            loadIconPackPreview = loadIconPackPreview,
-                            loadShortcutIcon = loadShortcutIcon,
-                        )
-                    }
-                    state.pausedPrompt?.let { app ->
-                        PausedWorkDialog(
-                            app = app,
-                            onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
-                            onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
-                        )
-                    }
-                    state.breakerPause?.let { pause ->
-                        UsageBreakerPause(
-                            appLabel = pause.appLabel,
-                            pauseLength = state.breakerPauseLength,
-                            onEvent = { event ->
-                                onEvent(
-                                    when (event) {
-                                        UsageBreakerEvent.OpenAnyway -> HomeEvent.UsageBreakerOpenAnyway
-                                        UsageBreakerEvent.NotNow -> HomeEvent.UsageBreakerNotNow
-                                    },
-                                )
-                            },
-                        )
-                    }
+        AnimatedStateContent(
+            state = state,
+            key = { value ->
+                when (value) {
+                    HomeUiState.Loading -> HomePhase.Loading
+                    HomeUiState.Unavailable -> HomePhase.Unavailable
+                    is HomeUiState.Ready -> HomePhase.Ready
                 }
-                MessageHost(state.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })
+            },
+            transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+            label = "home screen phase",
+        ) { phase, currentState ->
+            when (phase) {
+                HomePhase.Loading -> LoadingContent()
+
+                HomePhase.Unavailable -> UnavailableContent(onRetry = { onEvent(HomeEvent.RetryRequested) })
+
+                HomePhase.Ready -> {
+                    val readyState = currentState as? HomeUiState.Ready ?: return@AnimatedStateContent
+                    // Capture locale/screenshot direction before HomeContent forces LTR for the thumb edge, then
+                    // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
+                    val overlayDirection = LocalLayoutDirection.current
+                    HomeContent(readyState, onEvent, header = header, widget = widget, setupCards = setupCards)
+                    PopupFallbackTick(readyState.popupFallbacks)
+                    HomeReadyOverlays(
+                        readyState = readyState,
+                        overlayDirection = overlayDirection,
+                        onEvent = onEvent,
+                        popupWidgets = popupWidgets,
+                        loadIconPackPreview = loadIconPackPreview,
+                        loadShortcutIcon = loadShortcutIcon,
+                    )
+                    MessageHost(readyState.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })
+                }
             }
         }
         SnackbarHost(snackbarHost, Modifier.align(Alignment.BottomCenter).safeDrawingPadding())
     }
+}
+
+@Composable
+private fun HomeReadyOverlays(
+    readyState: HomeUiState.Ready,
+    overlayDirection: LayoutDirection,
+    onEvent: (HomeEvent) -> Unit,
+    popupWidgets: PopupWidgets?,
+    loadIconPackPreview: (suspend (String) -> Drawable?)?,
+    loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)?,
+) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
+        RowPopupHost(
+            popup = readyState.rowPopup,
+            onEvent = onEvent,
+            popupWidgets = popupWidgets,
+            loadShortcutIcon = loadShortcutIcon,
+        )
+        HomeFolderSheet(
+            content = readyState.folderSheet,
+            thumbSide = readyState.preferences.thumbSide,
+            onEvent = onEvent,
+            popupWidgets = popupWidgets,
+        )
+        readyState.optionsFor?.let { options ->
+            HomeAppSheet(
+                options = options,
+                thumbSide = readyState.preferences.thumbSide,
+                notificationAccessGranted = readyState.notificationAccessGranted,
+                onEvent = onEvent,
+                popupWidgets = popupWidgets,
+                loadIconPackPreview = loadIconPackPreview,
+                loadShortcutIcon = loadShortcutIcon,
+            )
+        }
+        readyState.pausedPrompt?.let { app ->
+            PausedWorkDialog(
+                app = app,
+                onTurnOn = { onEvent(HomeEvent.PausedPromptConfirmed) },
+                onDismiss = { onEvent(HomeEvent.PausedPromptDismissed) },
+            )
+        }
+        RetainedAnimatedVisibility(
+            value = readyState.breakerPause,
+            enter = fadeIn(effects),
+            exit = fadeOut(effects),
+            label = "usage breaker pause",
+        ) { pause ->
+            UsageBreakerPause(
+                appLabel = pause.appLabel,
+                pauseLength = readyState.breakerPauseLength,
+                onEvent = { event ->
+                    onEvent(
+                        when (event) {
+                            UsageBreakerEvent.OpenAnyway -> HomeEvent.UsageBreakerOpenAnyway
+                            UsageBreakerEvent.NotNow -> HomeEvent.UsageBreakerNotNow
+                        },
+                    )
+                },
+            )
+        }
+    }
+}
+
+private enum class HomePhase {
+    Loading,
+    Unavailable,
+    Ready,
 }
 
 @Composable

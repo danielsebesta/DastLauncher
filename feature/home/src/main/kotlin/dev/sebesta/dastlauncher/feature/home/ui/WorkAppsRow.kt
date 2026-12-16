@@ -1,5 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -74,7 +79,14 @@ private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
             color = wallpaperColors.onWallpaper,
             textAlign = textAlign,
         )
-        if (!canPause) {
+        val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
+        AnimatedVisibility(
+            visible = !canPause,
+            enter = fadeIn(effects) + expandVertically(spatial),
+            exit = fadeOut(effects) + shrinkVertically(spatial),
+            label = "work apps needs home hint",
+        ) {
             Text(
                 text = stringResource(R.string.home_work_apps_needs_home_app),
                 style = wallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),

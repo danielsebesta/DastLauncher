@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
@@ -130,5 +133,58 @@ class RowPopupHostTest {
         compose.waitForIdle()
 
         assertEquals(listOf<HomeEvent>(HomeEvent.RowPopupDismissed), events)
+    }
+
+    @Test
+    fun externalDismissalKeepsLastValidContentDuringExitAndClearsWhenSettled() {
+        var rowPopup by mutableStateOf<HomeRowPopup?>(popup())
+        compose.setContent {
+            DastLauncherTheme(reducedMotion = false) {
+                HomeScreen(
+                    HomeUiState.Ready(
+                        favouriteItems = PreviewData.favouriteItems,
+                        sections = PreviewData.sections,
+                        preferences = HomePreferences(),
+                        rowPopup = rowPopup,
+                    ),
+                    onEvent = { received += it },
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Alice").assertIsDisplayed()
+
+        compose.mainClock.autoAdvance = false
+        rowPopup = null
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithText("Alice").assertExists()
+
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        compose.onNodeWithText("Alice").assertDoesNotExist()
+    }
+
+    @Test
+    fun externalDismissalWithReducedMotionClearsImmediately() {
+        var rowPopup by mutableStateOf<HomeRowPopup?>(popup())
+        compose.setContent {
+            DastLauncherTheme(reducedMotion = true) {
+                HomeScreen(
+                    HomeUiState.Ready(
+                        favouriteItems = PreviewData.favouriteItems,
+                        sections = PreviewData.sections,
+                        preferences = HomePreferences(),
+                        rowPopup = rowPopup,
+                    ),
+                    onEvent = { received += it },
+                )
+            }
+        }
+        compose.waitForIdle()
+        compose.onNodeWithText("Alice").assertIsDisplayed()
+
+        rowPopup = null
+        compose.waitForIdle()
+        compose.onNodeWithText("Alice").assertDoesNotExist()
     }
 }

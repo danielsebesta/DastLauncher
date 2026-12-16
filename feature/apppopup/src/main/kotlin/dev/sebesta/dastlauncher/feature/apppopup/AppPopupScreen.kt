@@ -35,6 +35,8 @@ fun AppPopupScreen(
     state: AppPopupUiState,
     onEvent: (AppPopupEvent) -> Unit,
     modifier: Modifier = Modifier,
+    visible: Boolean = true,
+    onExit: () -> Unit = {},
     appIcon: (@Composable () -> Unit)? = null,
     memberIcon: (@Composable (FolderMember) -> Unit)? = null,
     widget: (@Composable () -> Unit)? = null,
@@ -53,6 +55,8 @@ fun AppPopupScreen(
         SheetPage(
             state = state,
             environment = environment,
+            visible = visible,
+            onExit = onExit,
             onEvent = onEvent,
             appIcon = appIcon,
             memberIcon = memberIcon,
@@ -68,6 +72,8 @@ fun AppPopupScreen(
 private fun SheetPage(
     state: AppPopupUiState,
     environment: SheetEnvironment,
+    visible: Boolean,
+    onExit: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
     appIcon: (@Composable () -> Unit)?,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
@@ -98,6 +104,8 @@ private fun SheetPage(
         is PopupPage.Folder -> FolderStack(
             page = page,
             environment = environment,
+            visible = visible,
+            onExit = onExit,
             onEvent = onEvent,
             memberIcon = memberIcon,
             widget = widget,
@@ -112,6 +120,8 @@ private fun SheetPage(
 private fun FolderStack(
     page: PopupPage.Folder,
     environment: SheetEnvironment,
+    visible: Boolean,
+    onExit: () -> Unit,
     onEvent: (AppPopupEvent) -> Unit,
     memberIcon: (@Composable (FolderMember) -> Unit)?,
     widget: (@Composable () -> Unit)?,
@@ -125,6 +135,8 @@ private fun FolderStack(
         environment = environment.copy(notice = if (child == null) environment.notice else null),
         onDismiss = { onEvent(AppPopupEvent.Close) },
         onEvent = onEvent,
+        visible = visible,
+        onExit = onExit,
         widget = folderWidget,
         memberIcon = memberIcon,
     )

@@ -1,5 +1,8 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding.ui
 
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +37,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
+import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -112,42 +116,66 @@ internal fun FavouritePickerScreen(
     }
 }
 
+private enum class PickerPhase {
+    Loading,
+    Empty,
+    Content,
+}
+
+private fun FavouritePickerState.phase(): PickerPhase = when {
+    isLoading -> PickerPhase.Loading
+    rows.isEmpty() && suggestions.isEmpty() -> PickerPhase.Empty
+    else -> PickerPhase.Content
+}
+
 @Composable
 private fun PickerList(
     state: FavouritePickerState,
     onEvent: (FavouritePickerEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    when {
-        state.isLoading -> CenteredMessage(stringResource(R.string.onboarding_picker_loading), modifier)
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    AnimatedStateContent(
+        state = state,
+        key = { it.phase() },
+        transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+        modifier = modifier,
+        label = "favourite picker list",
+    ) { phase, shownState ->
+        when (phase) {
+            PickerPhase.Loading -> CenteredMessage(
+                stringResource(R.string.onboarding_picker_loading),
+                Modifier.fillMaxSize(),
+            )
 
-        state.rows.isEmpty() && state.suggestions.isEmpty() -> EmptyState(
-            title = stringResource(R.string.onboarding_picker_no_match),
-            modifier = modifier,
-            backdrop = Backdrop.Surface,
-        )
+            PickerPhase.Empty -> EmptyState(
+                title = stringResource(R.string.onboarding_picker_no_match),
+                modifier = Modifier.fillMaxSize(),
+                backdrop = Backdrop.Surface,
+            )
 
-        else -> LazyColumn(modifier = modifier.fillMaxWidth()) {
-            if (state.suggestions.isNotEmpty()) {
-                item(key = "section-suggestions") {
-                    SectionHeading(stringResource(R.string.onboarding_picker_suggestions))
+            PickerPhase.Content -> LazyColumn(modifier = Modifier.fillMaxSize()) {
+                if (shownState.suggestions.isNotEmpty()) {
+                    item(key = "section-suggestions") {
+                        SectionHeading(stringResource(R.string.onboarding_picker_suggestions))
+                    }
+                    items(
+                        shownState.suggestions,
+                        key = { row -> "suggestion-${rowKey(row)}" },
+                    ) { row ->
+                        PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
+                    }
                 }
-                items(
-                    state.suggestions,
-                    key = { row -> "suggestion-${rowKey(row)}" },
-                ) { row ->
-                    PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
-                }
-            }
-            state.sections.forEach { section ->
-                item(key = "section-${section.label}") {
-                    SectionHeading(section.label)
-                }
-                items(
-                    section.rows,
-                    key = { row -> "app-${rowKey(row)}" },
-                ) { row ->
-                    PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
+                shownState.sections.forEach { section ->
+                    item(key = "section-${section.label}") {
+                        SectionHeading(section.label)
+                    }
+                    items(
+                        section.rows,
+                        key = { row -> "app-${rowKey(row)}" },
+                    ) { row ->
+                        PickerRow(row, onToggle = { onEvent(FavouritePickerEvent.Toggled(row.id)) })
+                    }
                 }
             }
         }

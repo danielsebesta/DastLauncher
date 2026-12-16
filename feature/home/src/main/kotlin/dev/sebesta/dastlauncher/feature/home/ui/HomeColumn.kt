@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -108,10 +109,9 @@ internal fun HomeColumn(
     horizontalPadding: PaddingValues = PaddingValues(),
 ) {
     val horizontalPaddingModifier = remember(horizontalPadding) { Modifier.padding(horizontalPadding) }
-    val suggestionFadeOut = if (environment.reducedMotion) {
-        null
-    } else {
-        MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val itemEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>().takeUnless { environment.reducedMotion }
+    val itemPlacement = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>().takeUnless {
+        environment.reducedMotion
     }
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag(HomeTestTags.APP_LIST),
@@ -127,11 +127,15 @@ internal fun HomeColumn(
         }
         content.card?.let { card ->
             item(key = "card", contentType = "card") {
-                Box(horizontalPaddingModifier.graphicsLayer { alpha = mask.alphaOf(0) }) { card() }
+                Box(
+                    horizontalPaddingModifier
+                        .animateItem(fadeInSpec = itemEffects, placementSpec = itemPlacement, fadeOutSpec = itemEffects)
+                        .graphicsLayer { alpha = mask.alphaOf(0) },
+                ) { card() }
             }
         }
-        favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier)
-        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, suggestionFadeOut)
+        favouriteItems(content.favourites, environment, mask, horizontalPaddingModifier, itemEffects)
+        suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
         if (content.showList) {
             item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask, horizontalPaddingModifier)
@@ -147,7 +151,14 @@ internal fun HomeColumn(
             // Profile rows sit after the "DastLauncher" section and before Settings; not rail entries, so they fade
             // with any scrub.
             val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
-            profileItems(content.profileRows, environment, profileAlpha, horizontalPaddingModifier)
+            profileItems(
+                rows = content.profileRows,
+                environment = environment,
+                alpha = profileAlpha,
+                itemPadding = horizontalPaddingModifier,
+                effectsSpec = itemEffects,
+                placementSpec = itemPlacement,
+            )
             settingsSection(
                 content.sections.size,
                 content.onOpenSettings,
@@ -167,11 +178,14 @@ private fun LazyListScope.favouriteItems(
     environment: RowEnvironment,
     mask: ColumnMask,
     itemPadding: Modifier,
+    effectsSpec: FiniteAnimationSpec<Float>?,
 ) {
     val alpha = { mask.alphaOf(rowEntry = 0) }
     if (favourites.isEmpty()) {
         item(key = "no-favourites", contentType = "favourites-empty") {
-            Box(itemPadding) { NoFavouritesLine(alpha) }
+            Box(itemPadding.animateItem(fadeInSpec = effectsSpec, placementSpec = null, fadeOutSpec = effectsSpec)) {
+                NoFavouritesLine(alpha)
+            }
         }
         return
     }
@@ -296,17 +310,31 @@ private fun LazyListScope.profileItems(
     environment: RowEnvironment,
     alpha: () -> Float,
     itemPadding: Modifier,
+    effectsSpec: FiniteAnimationSpec<Float>?,
+    placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     rows.workApps?.let { workApps ->
         item(key = "work-apps", contentType = "work-apps") {
-            Box(itemPadding) {
+            Box(
+                itemPadding.animateItem(
+                    fadeInSpec = effectsSpec,
+                    placementSpec = placementSpec,
+                    fadeOutSpec = effectsSpec,
+                ),
+            ) {
                 WorkAppsRow(workApps, alpha, rows.onWorkPausedChange)
             }
         }
     }
     rows.privateSpace?.let { space ->
         item(key = "private-space", contentType = "private-space") {
-            Box(itemPadding) {
+            Box(
+                itemPadding.animateItem(
+                    fadeInSpec = effectsSpec,
+                    placementSpec = placementSpec,
+                    fadeOutSpec = effectsSpec,
+                ),
+            ) {
                 PrivateSpaceHeader(
                     isLocked = space.isLocked,
                     alpha = alpha,
@@ -321,7 +349,13 @@ private fun LazyListScope.profileItems(
         }
         if (!space.isLocked && rows.privateExpanded) {
             items(space.entries, key = { "row:${rowId(it.id)}" }, contentType = { "app-row" }) { app ->
-                Box(itemPadding) {
+                Box(
+                    itemPadding.animateItem(
+                        fadeInSpec = effectsSpec,
+                        placementSpec = placementSpec,
+                        fadeOutSpec = effectsSpec,
+                    ),
+                ) {
                     AppRow(app, RowLayer.AppList, environment, alpha)
                 }
             }

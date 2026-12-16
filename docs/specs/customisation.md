@@ -41,7 +41,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 [icon-packs.md](icon-packs.md) owns how an icon is chosen: discovery of installed packs, the order in which packs and the platform icon are tried, calendar icons, shapes and plates, themed monochrome icons, the per-app override, profile rules, and what a backup carries. This spec owns where the controls sit and the icon picker. Where the two overlap, [icon-packs.md](icon-packs.md) wins.
 
-19. The three Appearance rows are the ones that spec defines, with its defaults: "Icon packs" (reorderable list, empty: platform icons), "Themed icons" (switch, off) and "Icon shape" (list picker: System, Circle, Squircle, Rounded square, Square; System). Each change redraws the sample pane.
+19. The three Appearance rows are the ones that spec defines, with its defaults: "Icon packs" (reorderable list, empty: platform icons), "Themed icons" (switch, off) and "Icon shape" (list picker: System, Circle, Squircle, Rounded square, Square, Teardrop, then the six expressive shapes — Cookie 4, Cookie 7, Clover 4, Arch, Soft burst, Pebble ([home-design-brief.md](home-design-brief.md) section 12); System). Each change redraws the sample pane.
 20. "Themed icons" is shown on every API level. On API 33+ it tints an app's monochrome layer with the accent. Below 33 it has no platform source, and its summary says that a themed look there comes from an icon pack, as [icon-packs.md](icon-packs.md) rule 41 states. DastLauncher does not draw its own monochrome glyphs for apps that supply none.
 21. Plate colour: a plate behind a single-layer icon uses `surfaceContainerHigh`; a plate behind a themed glyph uses `secondaryContainer` with the glyph in `onSecondaryContainer`, the calmest accent container, so themed icons read as a quiet tint rather than filled buttons. Every container pair is tonal: tone 30 under tone 90 content in the dark theme, tone 90 under tone 30 in the light theme, also with wallpaper colour (rule 11). Whether a pack's own bitmap gets a plate is decided by [icon-packs.md](icon-packs.md) rule 34.
 22. **The icon picker** opens from the edit sheet's icon ([app-popup.md](app-popup.md) rule 23), for personal and work entries and for no private entry. It is a modal bottom sheet at full height with a search field at the top, the entry's current icon beside it, and from top to bottom:
@@ -92,7 +92,7 @@ Words used in this spec: the **sample pane** is the live picture of home at the 
 
 ### 2.9 Wallpaper dim and text on the wallpaper
 
-46. "Wallpaper dim" is a slider from 0 % to 80 % in steps of 5 %, default 0 %, with its value shown. It draws a black layer between the wallpaper and everything on home and in the app list. It is not drawn behind sheets, search or settings, which have their own scrims and surfaces. It does not recolour any role.
+46. "Wallpaper dim" is a slider from 0 % to 80 % in steps of 5 %, default 25 %, with its value shown. It draws a black layer between the wallpaper and everything on home and in the app list. It is not drawn behind sheets, search or settings, which have their own scrims and surfaces. It does not recolour any role.
 47. `onWallpaper` and `onWallpaperVariant` are one light or one dark pair, chosen as follows. The platform's dark-text hint decides first: no hint means light text. Then the dim is applied to the wallpaper's primary colour (blended toward black by the dim value), and if the chosen dark text now has less contrast against it than light text would, the pair switches to light. Dim can turn dark text light, never the other way, because dimming only darkens. With no wallpaper colours, the pair is light.
 48. Whatever the pair, a scrim sits behind a text region when its contrast against the dimmed wallpaper colour is under 4.5:1 (an adaptive scrim), and a fixed scrim sits there when the wallpaper reports no colours. The scrim is a theme treatment; screens do not set it. Opacity is computed in the theme.
 49. The pair is recomputed when the wallpaper colours change, when the dim changes and when the window is first shown. Reading the colours can block, so it happens off the main thread. Until the first answer arrives, the fixed scrim and light text are used, and the swap, when it comes, is a crossfade (an instant swap under reduced motion).
@@ -139,9 +139,9 @@ Defaults here win over the table in [settings-backup-onboarding.md](settings-bac
 | Appearance | Accent source | Button group: Wallpaper, Preset, Custom | Wallpaper |
 | Appearance | Preset accent (shown for Preset) | List picker with swatches | Blue |
 | Appearance | Custom accent (shown for Custom) | Colour picker sheet | Wallpaper's primary colour |
-| Appearance | Wallpaper dim | Slider, 0–80 %, step 5 | 0 % |
+| Appearance | Wallpaper dim | Slider, 0–80 %, step 5 | 25 % |
 | Appearance | Font | List picker | Roboto Flex |
-| Appearance | Clock style (new) | List picker | Large |
+| Appearance | Clock style (new) | Grid of eight typographic samples (rules 32–35) | Default |
 | Appearance | List density (new) | Button group: Compact, Comfortable, Spacious | Comfortable |
 | Appearance | Icon packs, Themed icons, Icon shape | As [icon-packs.md](icon-packs.md) | Empty, Off, System |
 | Home | Thumb side | Button group: Left, Right | Right |

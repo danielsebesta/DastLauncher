@@ -33,11 +33,11 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 - Fixed strip **40 dp** wide at the thumb edge; transparent, no background.
 - Glyphs: only sections that exist, a star at the top (favourites) and a small circle at the bottom (`#`).
 - The rail spans from the favourites' top to above the action button (section 3).
-- Scrubbing: glyphs bow away from the edge in a spring wave; the letter bubble sits **56–64 dp** in from the finger so
-  the thumb never covers it; haptic tick per section change.
-- **Home at rest shows no A–Z list.** Rail glyphs at rest: hidden by default (an invisible touch strip stays live; the
-  glyphs fade in on touch or when the list is open), with a setting "Show alphabet on home". The maintainer may flip the
-  default after the phone test.
+- Scrubbing: glyphs bow away from the edge in a spring wave; the letter bubble sits **16 dp** inward of the wave's peak
+  and **48 dp** above the finger so the thumb never covers it (home-and-rail.md rule 28); haptic tick per section change.
+- **Home at rest shows no A–Z list.** Rail glyphs at rest: visible by default (maintainer decision, 2026-12-13, which
+  reversed the earlier hidden-at-rest draft; home-and-rail.md rule 1), with a setting "Show alphabet on home" that hides
+  them at rest until the list opens.
 
 ### Vertical layout of home
 

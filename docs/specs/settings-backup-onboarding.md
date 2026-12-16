@@ -163,7 +163,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 
 ## 4. Settings
 
-"Owner" names the spec that holds the detail; its default wins over the one given here. The rail, App list, search, glance, notifications, widgets, gestures, customisation and profiles specs are in progress (M1).
+"Owner" names the spec that holds the detail; its default wins over the one given here. The owner specs exist: [home-and-rail.md](home-and-rail.md), [search.md](search.md), [glance-header.md](glance-header.md), [notifications-and-media.md](notifications-and-media.md), [widgets.md](widgets.md), [gestures.md](gestures.md), [customisation.md](customisation.md), [icon-packs.md](icon-packs.md) and [app-index-and-profiles.md](app-index-and-profiles.md).
 
 | Section | Setting | Control | Default | Owner |
 |---|---|---|---|---|
@@ -172,7 +172,7 @@ The user installs DastLauncher, makes it the home screen in one step, and is nev
 | Appearance | Accent source | Button group: Wallpaper, Preset, Custom | Wallpaper | customisation |
 | Appearance | Preset accent | List picker with swatches | First preset | customisation |
 | Appearance | Custom accent | Colour picker | Wallpaper's main colour | customisation |
-| Appearance | Wallpaper dim | Slider, 0–80 % | 0 % | customisation |
+| Appearance | Wallpaper dim | Slider, 0–80 % | 25 % | customisation |
 | Appearance | Font | List picker | Bundled font | customisation |
 | Appearance | Icon packs | Reorderable list | None (app icons) | customisation |
 | Appearance | Themed icons | Switch | Off | customisation |

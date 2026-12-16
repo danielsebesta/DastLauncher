@@ -62,7 +62,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 | Folder | Opens the folder picker (rule 34) | Personal and work entries |
 | Edit | Opens the edit sheet: name field and icon (rules 22–23) | Personal and work entries except DastLauncher's own entry |
 | Hide | Opens the visibility menu (rule 24) | Personal and work entries except DastLauncher's own entry, which is never hidden |
-| Add widget | Opens the widget picker filtered to this app ([widgets.md](widgets.md) rule 9) | Apps that publish widgets, from M6 |
+| Add widget | Opens the widget picker filtered to this app ([widgets.md](widgets.md) rule 9) | Apps that publish widgets |
 | App info | Opens the system's app details page for the entry's profile | Every entry |
 | Uninstall | Opens the system's uninstall confirmation for the entry's profile | Every app that is not part of the system image, and every system app with an update installed over it (the system then removes the updates), except DastLauncher's own entry |
 

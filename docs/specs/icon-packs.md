@@ -68,9 +68,9 @@ Words used in this spec: a **pack** is an installed icon pack; its **mapping** s
 ### 2.7 Shape, plates and themed icons
 
 30. "Icon shape" applies to icons DastLauncher draws from layers: platform adaptive icons, legacy icons on a plate, picked images, and the letter tile (rule 58). It does not change a pack's own art (rule 34).
-31. Options: System (default), Circle, Squircle, Rounded square, Square. The four fixed outlines are tokens in the design-system module, not values in feature code. The layers are scaled so that the part the mask shows fills the icon box.
+31. Options: System (default), then the classic outlines Circle, Squircle, Rounded square, Square and Teardrop, then the six expressive shapes Cookie 4, Cookie 7, Clover 4, Arch, Soft burst and Pebble ([home-design-brief.md](home-design-brief.md) section 12). Every outline is a token in the design-system module, not a value in feature code; the expressive ones wrap `MaterialShapes` (`graphics-shapes`). The layers are scaled so that the part the mask shows fills the icon box.
 32. System uses the device's own mask, so icons match the rest of the phone. If the mask cannot be read, Rounded square is used.
-33. The 66 dp safe zone of the 108 dp layers is never clipped by any of the five shapes. An icon whose art leaves the safe zone may be clipped by Circle, as on the system launcher.
+33. The 66 dp safe zone of the 108 dp layers is never clipped by any of the shapes. An icon whose art leaves the safe zone may be clipped by Circle, as on the system launcher.
 34. **A pack's own bitmap gets no plate and no mask.** It is drawn as the pack drew it, filling the icon box, with transparent corners left transparent. Reason: a pack draws its own shape and background; masking it again clips art, and a plate shows through where the pack wanted none.
 35. A legacy icon is scaled to fit inside the safe zone, centred on a plate, and masked. The plate uses `surfaceContainerHigh` ([customisation.md](customisation.md) rule 21), follows the effective theme live, and scales with the icon.
 36. An adaptive icon never gets a plate; its own background layer fills the shape. A picked image is centre-cropped to a square and drawn through the shape, with no plate.
@@ -141,7 +141,7 @@ All three rows sit in Settings > Appearance, in the order of [customisation.md](
 |---|---|---|---|
 | Appearance | Icon packs (opens the page of rule 7) | Reorderable list | Empty: "System icons" only |
 | Appearance | Themed icons | Switch | Off |
-| Appearance | Icon shape | List picker: System, Circle, Squircle, Rounded square, Square | System |
+| Appearance | Icon shape | List picker: the shapes of rule 31 | System |
 | Appearance | Reset all custom icons (on the Icon packs page) | Action with confirmation | Not applicable |
 
 "Reset this section" on Appearance: rule 61. Settings search finds these rows by their titles and the synonyms: icon set, theme pack, restyle icons (Icon packs); round icons, circle icons, squircle, mask (Icon shape). "Icon theme" and "monochrome" already belong to Themed icons ([customisation.md](customisation.md) section 4).
@@ -199,7 +199,7 @@ Checked against developer.android.com on 2026-12-12.
 5. A pack whose named drawable is missing for one app: that app falls to the next pack or the platform icon; the other apps keep the pack icons; no message is shown.
 6. A work copy of a mapped app shows the same pack drawable with the system's work badge on top, unclipped. Giving only the work copy a custom icon leaves the personal copy unchanged.
 7. A calendar-mapped app shows the drawable for today. With the clock moved past midnight, every visible calendar icon changes within 1 s; with a pack lacking that day, the plain drawable shows.
-8. Shape: Circle, Squircle, Rounded square, Square and System each redraw the sample pane and Home in one frame. A legacy icon sits on a `surfaceContainerHigh` plate, an adaptive icon has none, a picked image fills the shape with none.
+8. Shape: every shape of rule 31, System included, redraws the sample pane and Home in one frame. A legacy icon sits on a `surfaceContainerHigh` plate, an adaptive icon has none, a picked image fills the shape with none.
 9. API 33 with Themed icons On: an app with a monochrome layer shows `onPrimaryContainer` on `primaryContainer`; an app without one is unchanged; changing the accent recolours the glyph live.
 10. API 29–32 with Themed icons On and no themed pack: nothing changes and the summary reads as in rule 41. With a themed pack in use, its glyphs are tinted; with the switch Off they are skipped.
 11. With Themed icons On and an ordinary pack in use, a pack-covered app shows the pack art untinted and an uncovered app shows its monochrome glyph.

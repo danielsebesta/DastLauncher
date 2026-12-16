@@ -23,18 +23,18 @@
   <string name="glance_clock_style_spaced_thin">Roztiahnuté a tenké</string>
   <string name="glance_clock_style_spelled_out">Vypísané slovom</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
-  <string name="glance_clock_minutes_zero">hodín</string>
+  <string name="glance_clock_minutes_zero">presne</string>
   <string name="glance_clock_minutes_single">nula %1$s</string>
   <string name="glance_menu_calendar">Kalendár</string>
-  <string name="glance_menu_calendar_summary">Zobraziť v záhlaví ďalšiu udalosť</string>
+  <string name="glance_menu_calendar_summary">Zobraziť ďalšiu udalosť v hlavičke</string>
   <string name="glance_menu_add_widget">Pridať vlastný widget</string>
   <string name="glance_menu_move_resize_widget">Presunúť / zmeniť veľkosť widgetu</string>
   <string name="glance_menu_show_media">Zobraziť prehrávač médií</string>
   <string name="glance_menu_battery_percentage">Zobraziť percentá batérie</string>
-  <string name="glance_menu_battery_percentage_summary">Vždy zobraziť batériu v záhlaví</string>
+  <string name="glance_menu_battery_percentage_summary">Vždy zobraziť batériu v hlavičke</string>
   <string name="glance_menu_move_block">Presunúť hodiny a obľúbené</string>
   <string name="glance_menu_go_to_favourites">Prejsť na obľúbené</string>
-  <string name="glance_menu_go_to_favourites_summary">Podržaním obľúbenej aplikácie zmeníte poradie</string>
+  <string name="glance_menu_go_to_favourites_summary">Podržaním zmeníte poradie obľúbených</string>
   <string name="glance_menu_settings">Nastavenia DastLauncher</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
@@ -49,14 +49,14 @@
   <string name="glance_slot_event_starting_now">začína teraz</string>
 
   <plurals name="glance_slot_event_in_minutes">
-    <item quantity="one">za %1$d minútu</item>
-    <item quantity="few">za %1$d minúty</item>
-    <item quantity="many">za %1$d minúty</item>
-    <item quantity="other">za %1$d minút</item>
+    <item quantity="one">o %1$d minútu</item>
+    <item quantity="few">o %1$d minúty</item>
+    <item quantity="many">o %1$d minúty</item>
+    <item quantity="other">o %1$d minút</item>
   </plurals>
 
   <string name="glance_menu_notification_summary">Súhrn oznámení</string>
-  <string name="glance_menu_notification_summary_summary">Čo na vás čaká, aplikácia po aplikácii</string>
+  <string name="glance_menu_notification_summary_summary">Čo na vás čaká podľa aplikácií</string>
 
   <string name="glance_summary_title">Súhrn oznámení</string>
   <string name="glance_summary_open">Otvoriť</string>
@@ -82,11 +82,11 @@
   <string name="glance_summary_close">Zavrieť súhrn</string>
   <string name="glance_summary_close_and_schedule">Zavrieť a naplánovať ďalší</string>
   <string name="glance_summary_next_at">Ďalší súhrn o %1$s</string>
-  <string name="glance_summary_schedule_hint">Dostanete jedno tiché oznámenie len s počtami, v časoch, ktoré si zvolíte.</string>
+  <string name="glance_summary_schedule_hint">Jedno tiché oznámenie iba s počtami vo vami zvolených časoch.</string>
   <string name="glance_summary_channel_name">Súhrn oznámení</string>
-  <string name="glance_summary_channel_description">Tichá správa o tom, koľko oznámení na vás čaká.</string>
+  <string name="glance_summary_channel_description">Tiché upozornenie s počtom čakajúcich oznámení.</string>
   <string name="glance_schedule_title">Denný súhrn</string>
-  <string name="glance_schedule_explanation">V časoch nižšie vám DastLauncher pošle jedno tiché oznámenie, ktoré povie, koľko oznámení čaká, a nič o ich obsahu. Klepnutím otvoríte tento súhrn.</string>
+  <string name="glance_schedule_explanation">Vo vami zvolených časoch zobrazí DastLauncher jedno tiché oznámenie len s počtom čakajúcich oznámení, bez ich obsahu. Klepnutím otvoríte tento súhrn.</string>
   <string name="glance_schedule_turn_on">Zapnúť</string>
   <string name="glance_schedule_cancel">Zrušiť</string>
   <string name="glance_schedule_permission_denied">Oznámenia sú pre DastLauncher zablokované, preto sa súhrn nedá zobraziť. Povoľte ich v nastaveniach systému a skúste to znova.</string>
@@ -108,7 +108,7 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>nula</item>
-    <item>jeden</item>
+    <item>jedna</item>
     <item>dva</item>
     <item>tri</item>
     <item>štyri</item>

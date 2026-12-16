@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Vybrať widget</string>
-  <string name="widgets_picker_subtitle">Vyberte widget na pridanie na plochu</string>
+  <string name="widgets_picker_subtitle">Vyberte widget, ktorý chcete pridať na plochu</string>
   <string name="widgets_picker_suggestions">Odporúčané</string>
   <string name="widgets_picker_expanded">Rozbalené</string>
   <string name="widgets_picker_collapsed">Zbalené</string>
@@ -12,7 +12,7 @@
     <item quantity="other">%1$d widgetov</item>
   </plurals>
   <string name="widgets_picker_search">Hľadať widgety</string>
-  <string name="widgets_picker_empty">Žiadny widget neodpovedá</string>
+  <string name="widgets_picker_empty">Žiadny widget nevyhovuje</string>
   <string name="widgets_picker_group_work">%1$s, pracovné</string>
   <string name="widgets_picker_size_cells">Bunky: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
@@ -24,17 +24,17 @@
   <string name="widgets_picker_rail_action_next">Ďalšia sekcia</string>
   <string name="widgets_picker_rail_action_first">Prvá sekcia</string>
   <string name="widgets_picker_rail_action_last">Posledná sekcia</string>
-  <string name="widgets_not_added">Widget sa nepridal</string>
+  <string name="widgets_not_added">Widget nebol pridaný</string>
   <string name="widgets_options">Možnosti widgetu</string>
   <string name="widgets_action_settings">Nastavenia widgetu</string>
   <string name="widgets_action_replace_clock">Nahradiť hodiny</string>
   <string name="widgets_action_replace_clock_summary">Zobrazí tento widget namiesto hodín</string>
   <string name="widgets_action_show_clock">Zobraziť hodiny</string>
   <string name="widgets_action_fill_screen">Vyplniť obrazovku</string>
-  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, kým neodídete</string>
+  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, kým z nej neodídete</string>
   <string name="widgets_fill_screen_close">Zavrieť</string>
   <string name="widgets_action_full_width">Plná šírka</string>
-  <string name="widgets_action_full_width_summary">Od okraja k okraju bez bočných okrajov</string>
+  <string name="widgets_action_full_width_summary">Cez celú šírku bez bočných okrajov</string>
   <string name="widgets_action_move">Presunúť</string>
   <string name="widgets_action_move_up">Posunúť nahor</string>
   <string name="widgets_action_move_down">Posunúť nadol</string>

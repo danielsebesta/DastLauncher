@@ -12,7 +12,7 @@
   <string name="apppopup_heading_notifications">Oznámenia</string>
   <string name="apppopup_heading_shortcuts">Skratky</string>
   <string name="apppopup_heading_actions">Akcie</string>
-  <string name="apppopup_shortcuts_need_home">Skratky sa zobrazia, keď je DastLauncher domovská obrazovka</string>
+  <string name="apppopup_shortcuts_need_home">Skratky sa zobrazia, keď je DastLauncher vašou domovskou obrazovkou</string>
   <string name="apppopup_set_as_home">Nastaviť ako domovskú</string>
   <string name="apppopup_create_shortcut">Vytvoriť skratku</string>
   <string name="apppopup_tag_work">Pracovné</string>
@@ -25,9 +25,9 @@
   <string name="apppopup_work_paused">Pracovné aplikácie sú pozastavené</string>
   <string name="apppopup_turn_on">Zapnúť</string>
   <string name="apppopup_app_paused">Táto aplikácia je pozastavená</string>
-  <string name="apppopup_paused_by">Pozastavil %1$s</string>
+  <string name="apppopup_paused_by">Pozastavené aplikáciou %1$s</string>
   <string name="apppopup_open">Otvoriť</string>
-  <string name="apppopup_archived_line">Archivované. Otvorením sa obnoví.</string>
+  <string name="apppopup_archived_line">Archivované. Otvorením aplikáciu obnovíte.</string>
   <string name="apppopup_restore">Obnoviť</string>
   <string name="apppopup_name">Názov</string>
   <string name="apppopup_reset_name">Obnoviť názov</string>
@@ -42,16 +42,16 @@
   <string name="apppopup_create">Vytvoriť</string>
   <string name="apppopup_cancel">Zrušiť</string>
   <string name="apppopup_rename">Premenovať</string>
-  <string name="apppopup_edit_members">Upraviť členov</string>
+  <string name="apppopup_edit_members">Upraviť položky</string>
   <string name="apppopup_delete_folder">Odstrániť priečinok</string>
-  <string name="apppopup_delete_folder_body">Aplikácie zostanú nainštalované a zostanú v zozname aplikácií.</string>
+  <string name="apppopup_delete_folder_body">Aplikácie zostanú nainštalované aj v zozname aplikácií.</string>
   <string name="apppopup_delete">Odstrániť</string>
   <string name="apppopup_move_up">Posunúť nahor</string>
   <string name="apppopup_move_down">Posunúť nadol</string>
   <string name="apppopup_reorder">Zmeniť poradie</string>
   <string name="apppopup_remove">Odobrať</string>
   <string name="apppopup_add_apps">Pridať aplikácie</string>
-  <string name="apppopup_open_app_sheet">Otvoriť panel aplikácie %1$s</string>
+  <string name="apppopup_open_app_sheet">Otvoriť panel: %1$s</string>
   <string name="apppopup_app_options">Možnosti aplikácie</string>
   <string name="apppopup_shortcut_options">Možnosti skratky</string>
   <string name="apppopup_undo">Vrátiť</string>
@@ -78,11 +78,11 @@
   <string name="apppopup_screen_time">Čas na obrazovke</string>
   <string name="apppopup_grant_usage_access">Udeliť prístup k používaniu</string>
   <string name="apppopup_music_app">Hudobná aplikácia</string>
-  <string name="apppopup_music_app_summary">Návrh po pripojení slúchadiel</string>
+  <string name="apppopup_music_app_summary">Navrhnúť po pripojení slúchadiel</string>
   <string name="apppopup_pause_before_opening">Pauza pred otvorením</string>
-  <string name="apppopup_pause_before_opening_summary">Pridá krátke čakanie</string>
+  <string name="apppopup_pause_before_opening_summary">Pridá krátke oneskorenie</string>
   <string name="apppopup_dont_suggest">Túto aplikáciu nenavrhovať</string>
-  <string name="apppopup_popup_content">Obsah vyskakovacieho okna</string>
+  <string name="apppopup_popup_content">Obsah ponuky riadku</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget pridaný pre túto aplikáciu</string>
   <string name="apppopup_popup_notifications">Oznámenia</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Skratky</string>
   <string name="apppopup_popup_shortcuts_summary">Skratky aplikácie</string>
   <string name="apppopup_popup_content_reset">Obnoviť predvolené</string>
-  <string name="apppopup_pin_failed">Pripnutie sa nepodarilo</string>
+  <string name="apppopup_pin_failed">Nepodarilo sa zmeniť pripnutie</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minúta dnes</item>
     <item quantity="few">%1$d minúty dnes</item>
@@ -107,15 +107,15 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Jedno alebo dve písmená</string>
   <string name="apppopup_monogram_apply">Použiť monogram</string>
-  <string name="apppopup_notification_access">Zapnite prístup k oznámeniam, aby sa tu oznámenia zobrazovali</string>
+  <string name="apppopup_notification_access">Zapnite prístup k oznámeniam, aby sa tu zobrazovali</string>
   <string name="apppopup_notification_access_allow">Povoliť</string>
   <string name="apppopup_notification_access_not_now">Teraz nie</string>
   <string name="apppopup_notification_dismissed">Oznámenie zahodené</string>
   <string name="apppopup_cant_dismiss">Nedá sa zahodiť</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d člen</item>
-    <item quantity="few">%1$d členovia</item>
-    <item quantity="many">%1$d člena</item>
-    <item quantity="other">%1$d členov</item>
+    <item quantity="one">%1$d položka</item>
+    <item quantity="few">%1$d položky</item>
+    <item quantity="many">%1$d položky</item>
+    <item quantity="other">%1$d položiek</item>
   </plurals>
 </resources>

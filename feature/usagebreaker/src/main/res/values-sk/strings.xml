@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Chvíľka pred otvorením: %1$s</string>
-  <string name="usagebreaker_message">Požiadali ste o pauzu pred otvorením tejto aplikácie. Nadýchnite sa.</string>
+  <string name="usagebreaker_message">Nastavili ste si pauzu pred otvorením tejto aplikácie. Nadýchnite sa.</string>
   <string name="usagebreaker_breathe_in">Nádych</string>
   <string name="usagebreaker_breathe_out">Výdych</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Pauza pred otvorením aplikácie %1$s</string>
   <string name="usagebreaker_open_anyway">Napriek tomu otvoriť</string>
-  <string name="usagebreaker_open_anyway_waiting">K dispozícii za %1$d s</string>
+  <string name="usagebreaker_open_anyway_waiting">K dispozícii o %1$d s</string>
   <string name="usagebreaker_skip_pause">Preskočiť pauzu</string>
   <string name="usagebreaker_not_now">Teraz nie</string>
 </resources>

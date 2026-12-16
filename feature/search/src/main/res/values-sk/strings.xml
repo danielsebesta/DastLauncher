@@ -4,11 +4,11 @@
   <string name="search_action_close">Zavrieť vyhľadávanie</string>
   <string name="search_action_clear">Vymazať text</string>
   <string name="search_best_match">Najlepšia zhoda. Otvoríte ju stlačením Enter.</string>
-  <string name="search_hint_empty">Píšte a nájdete aplikáciu, spočítate príklad alebo prevediete jednotky.</string>
+  <string name="search_hint_empty">Píšte a nájdete aplikáciu, vypočítate príklad alebo prevediete jednotky.</string>
   <string name="search_suggestions_heading">Navrhované aplikácie</string>
   <string name="search_loading_apps">Načítavajú sa aplikácie</string>
-  <string name="search_no_results">Nič sa nenašlo pre „%1$s“</string>
-  <string name="search_no_results_hint">Enter vyhľadá na webe. Text odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
+  <string name="search_no_results">Žiadne výsledky pre „%1$s“</string>
+  <string name="search_no_results_hint">Stlačením Enter vyhľadáte na webe. Text odošle vyhľadávaču váš prehliadač, nie DastLauncher.</string>
   <string name="search_store_row">Hľadať „%1$s“ v %2$s</string>
   <string name="search_store_generic">obchode s aplikáciami</string>
   <string name="search_show_all">Zobraziť všetko (%1$d)</string>
@@ -61,7 +61,7 @@
   <string name="search_error_division_by_zero">Nedá sa deliť nulou</string>
   <string name="search_error_too_large">Výsledok je príliš veľký</string>
   <string name="search_error_outside_domain">Pre túto hodnotu nie je definované</string>
-  <string name="search_error_invalid_arguments">Neplatné argumenty tejto operácie</string>
+  <string name="search_error_invalid_arguments">Neplatné argumenty pre túto operáciu</string>
   <string name="search_boolean_true">pravda</string>
   <string name="search_boolean_false">nepravda</string>
 
@@ -71,11 +71,11 @@
   <string name="search_message_nothing_can_open">Toto žiadna aplikácia neotvorí</string>
   <string name="search_message_copied">Skopírované</string>
 
-  <string name="search_banner_shortcuts">Skratky aplikácií vyžadujú, aby bol DastLauncher vaša domovská aplikácia.</string>
+  <string name="search_banner_shortcuts">Skratky aplikácií vyžadujú, aby bol DastLauncher vašou domovskou aplikáciou.</string>
   <string name="search_banner_contacts">Povoľte DastLauncheru čítať kontakty, aby sa dali nájsť podľa mena.</string>
   <string name="search_banner_calendar">Povoľte DastLauncheru čítať kalendár, aby sa dali nájsť udalosti.</string>
-  <string name="search_banner_files">Povoľte DastLauncheru čítať fotky, videá a zvuky, aby sa dali nájsť podľa názvu.</string>
-  <string name="search_banner_contacts_blocked">Android sa už na povolenie ku kontaktom nepýta. Povoľte ho DastLauncheru v nastaveniach aplikácie.</string>
+  <string name="search_banner_files">Povoľte DastLauncheru čítať fotky, videá a zvukové súbory, aby sa dali nájsť podľa názvu.</string>
+  <string name="search_banner_contacts_blocked">Android sa už na prístup ku kontaktom nepýta. Povoľte ho DastLauncheru v nastaveniach.</string>
   <string name="search_banner_open_settings">Otvoriť nastavenia</string>
   <string name="search_banner_allow">Povoliť</string>
   <string name="search_banner_set_home">Nastaviť ako domovskú aplikáciu</string>
@@ -92,7 +92,7 @@
   <string name="search_engine_system">Systémové vyhľadávanie na webe</string>
   <string name="search_menu_engine_note">Text odošle tomuto vyhľadávaču váš prehliadač, nie DastLauncher.</string>
   <string name="search_privacy_title">Hľadať na webe</string>
-  <string name="search_privacy_message">Napísaný text opustí toto zariadenie. Váš prehliadač ho odošle službe %1$s, nie DastLauncher.</string>
+  <string name="search_privacy_message">Napísaný text opustí toto zariadenie. Váš prehliadač ho odošle službe %1$s, nie aplikácii DastLauncher.</string>
   <string name="search_privacy_confirm">Hľadať</string>
   <string name="search_privacy_cancel">Zrušiť</string>
 

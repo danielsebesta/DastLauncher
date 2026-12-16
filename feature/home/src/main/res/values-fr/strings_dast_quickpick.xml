@@ -3,6 +3,6 @@
   <string name="home_quickpick_slot_tap">Appui</string>
   <string name="home_quickpick_slot_swipe_up">Balayage vers le haut</string>
   <string name="home_quickpick_flashlight">Lampe torche</string>
-  <string name="home_quickpick_state_on">Activé</string>
-  <string name="home_quickpick_state_off">Désactivé</string>
+  <string name="home_quickpick_state_on">Activée</string>
+  <string name="home_quickpick_state_off">Désactivée</string>
 </resources>

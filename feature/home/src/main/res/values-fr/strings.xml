@@ -25,7 +25,7 @@
   <string name="home_menu_title">Menu de l\'accueil</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Modifier les favoris</string>
-  <string name="home_menu_edit_favourites_summary">Appuyez longuement sur un favori pour le réordonner</string>
+  <string name="home_menu_edit_favourites_summary">Appuyez longuement sur un favori pour le déplacer</string>
   <string name="home_menu_wallpaper">Fond d\'écran</string>
   <string name="home_settings_row">Paramètres</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -44,7 +44,7 @@
     <item quantity="other">%1$d applis</item>
   </plurals>
   <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez longuement sur une appli de la liste pour en ajouter un.</string>
-  <string name="home_error_title">Impossible de lire vos applis pour l\'instant</string>
+  <string name="home_error_title">Impossible de charger vos applis pour l\'instant</string>
   <string name="home_error_retry">Réessayer</string>
   <string name="home_app_unavailable">%1$s n\'est plus disponible</string>
   <string name="home_options_action_failed">L\'ouverture a échoué. Réessayez.</string>
@@ -74,9 +74,9 @@
   <string name="home_not_home_not_now">Plus tard</string>
   <string name="home_action_camera">Appareil photo</string>
   <string name="home_action_button_choose">Choisir ce que fait le bouton</string>
-  <string name="home_camera_unavailable">Aucune appli photo ne peut prendre de photo pour l\'instant</string>
+  <string name="home_camera_unavailable">Aucune appli ne peut prendre de photo pour l\'instant</string>
   <string name="home_flashlight_unavailable">La lampe torche n\'est pas disponible pour l\'instant. Une autre appli utilise peut-être l\'appareil photo.</string>
-  <string name="home_system_app_unavailable">Aucune appli de ce téléphone ne peut ouvrir cela</string>
+  <string name="home_system_app_unavailable">Aucune appli sur ce téléphone ne peut ouvrir cela</string>
   <string name="home_dast_notification_summary">Résumé des notifications</string>
   <string name="home_dast_notification_shade">Panneau de notifications</string>
   <string name="home_dast_settings">Paramètres DastLauncher</string>
@@ -99,5 +99,5 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Ignorer la suggestion</string>
   <string name="home_suggestions_heading">Applications suggérées</string>
-  <string name="home_rail_teach_hint">Faites glisser le long du bord pour passer d\'une lettre à l\'autre</string>
+  <string name="home_rail_teach_hint">Glissez le long du bord pour passer d\'une lettre à l\'autre</string>
 </resources>

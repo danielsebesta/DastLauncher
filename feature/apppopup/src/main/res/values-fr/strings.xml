@@ -42,9 +42,9 @@
   <string name="apppopup_create">Créer</string>
   <string name="apppopup_cancel">Annuler</string>
   <string name="apppopup_rename">Renommer</string>
-  <string name="apppopup_edit_members">Modifier les membres</string>
+  <string name="apppopup_edit_members">Modifier les éléments</string>
   <string name="apppopup_delete_folder">Supprimer le dossier</string>
-  <string name="apppopup_delete_folder_body">Les applis restent installées et restent dans la liste des applis.</string>
+  <string name="apppopup_delete_folder_body">Les applis restent installées et restent dans la liste.</string>
   <string name="apppopup_delete">Supprimer</string>
   <string name="apppopup_move_up">Déplacer vers le haut</string>
   <string name="apppopup_move_down">Déplacer vers le bas</string>
@@ -82,15 +82,15 @@
   <string name="apppopup_pause_before_opening">Pause avant l\'ouverture</string>
   <string name="apppopup_pause_before_opening_summary">Ajoute une courte attente</string>
   <string name="apppopup_dont_suggest">Ne pas suggérer cette appli</string>
-  <string name="apppopup_popup_content">Contenu du pop-up</string>
+  <string name="apppopup_popup_content">Contenu du panneau</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Le widget ajouté pour cette appli</string>
   <string name="apppopup_popup_notifications">Notifications</string>
-  <string name="apppopup_popup_notifications_summary">Alertes publiées par cette appli</string>
+  <string name="apppopup_popup_notifications_summary">Alertes envoyées par cette appli</string>
   <string name="apppopup_popup_shortcuts">Raccourcis</string>
   <string name="apppopup_popup_shortcuts_summary">Les raccourcis de l\'appli</string>
   <string name="apppopup_popup_content_reset">Rétablir par défaut</string>
-  <string name="apppopup_pin_failed">Impossible de modifier l\'épinglage</string>
+  <string name="apppopup_pin_failed">Impossible de modifier les favoris</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min aujourd\'hui</item>
     <item quantity="many">%1$d min aujourd\'hui</item>
@@ -99,7 +99,7 @@
   <string name="apppopup_tile_favourite">Favori</string>
   <string name="apppopup_tile_icon">Icône</string>
   <string name="apppopup_icon_system">Système</string>
-  <string name="apppopup_icon_system_summary">Suivre les packs d\'icônes et l\'icône de la plateforme</string>
+  <string name="apppopup_icon_system_summary">Suivre les packs d\'icônes et l\'icône du système</string>
   <string name="apppopup_heading_icon_packs">Packs d\'icônes</string>
   <string name="apppopup_icon_themed">Pack à thème</string>
   <string name="apppopup_heading_symbols">Symboles</string>
@@ -112,8 +112,8 @@
   <string name="apppopup_notification_dismissed">Notification ignorée</string>
   <string name="apppopup_cant_dismiss">Ne peut pas être ignorée</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d membre</item>
-    <item quantity="many">%1$d membres</item>
-    <item quantity="other">%1$d membres</item>
+    <item quantity="one">%1$d élément</item>
+    <item quantity="many">%1$d éléments</item>
+    <item quantity="other">%1$d éléments</item>
   </plurals>
 </resources>

@@ -34,14 +34,14 @@
   <string name="glance_menu_battery_percentage_summary">Toujours afficher la batterie dans l\'en-tête</string>
   <string name="glance_menu_move_block">Déplacer l\'horloge et les favoris</string>
   <string name="glance_menu_go_to_favourites">Aller aux favoris</string>
-  <string name="glance_menu_go_to_favourites_summary">Appuyez longuement sur un favori pour le réordonner</string>
+  <string name="glance_menu_go_to_favourites_summary">Appuyez longuement sur un favori pour le déplacer</string>
   <string name="glance_menu_settings">Paramètres DastLauncher</string>
 
   <string name="glance_slot_alarm">Alarme %1$s</string>
-  <string name="glance_slot_charging">En charge · %1$d%%</string>
-  <string name="glance_slot_low_battery">Batterie faible · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Économiseur de batterie · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Batterie · %1$d%%</string>
+  <string name="glance_slot_charging">En charge · %1$d\u00A0%%</string>
+  <string name="glance_slot_low_battery">Batterie faible · %1$d\u00A0%%</string>
+  <string name="glance_slot_battery_saver">Économiseur de batterie · %1$d\u00A0%%</string>
+  <string name="glance_slot_battery_percent">Batterie · %1$d\u00A0%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Afficher le prochain événement</string>
   <string name="glance_do_not_disturb_on">Ne pas déranger activé</string>
@@ -55,7 +55,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Résumé des notifications</string>
-  <string name="glance_menu_notification_summary_summary">Ce qui attend, appli par appli</string>
+  <string name="glance_menu_notification_summary_summary">Les notifications en attente, appli par appli</string>
 
   <string name="glance_summary_title">Résumé des notifications</string>
   <string name="glance_summary_open">Ouvrir</string>
@@ -80,14 +80,14 @@
   <string name="glance_summary_close">Fermer le résumé</string>
   <string name="glance_summary_close_and_schedule">Fermer et planifier le suivant</string>
   <string name="glance_summary_next_at">Prochain résumé à %1$s</string>
-  <string name="glance_summary_schedule_hint">Recevez une notification discrète avec seulement les nombres, aux heures de votre choix.</string>
+  <string name="glance_summary_schedule_hint">Recevez une notification discrète indiquant uniquement le nombre, aux heures de votre choix.</string>
   <string name="glance_summary_channel_name">Résumé des notifications</string>
-  <string name="glance_summary_channel_description">Une note discrète indiquant combien de notifications attendent.</string>
+  <string name="glance_summary_channel_description">Un rappel discret du nombre de notifications en attente.</string>
   <string name="glance_schedule_title">Résumé quotidien</string>
-  <string name="glance_schedule_explanation">Aux heures ci-dessous, DastLauncher publie une notification discrète qui indique combien de notifications attendent, sans rien dire de leur contenu. Appuyez dessus pour ouvrir ce résumé.</string>
+  <string name="glance_schedule_explanation">Aux heures ci-dessous, DastLauncher affiche une notification discrète indiquant le nombre de notifications en attente, sans rien révéler de leur contenu. Appuyez dessus pour ouvrir ce résumé.</string>
   <string name="glance_schedule_turn_on">Activer</string>
   <string name="glance_schedule_cancel">Annuler</string>
-  <string name="glance_schedule_permission_denied">Les notifications sont bloquées pour DastLauncher, le résumé ne peut donc pas être publié. Autorisez-les dans les paramètres du système, puis réessayez.</string>
+  <string name="glance_schedule_permission_denied">Les notifications sont bloquées pour DastLauncher, le résumé ne peut donc pas être affiché. Autorisez-les dans les paramètres du système, puis réessayez.</string>
   <string name="glance_schedule_add_time">Ajouter une heure</string>
   <string name="glance_schedule_remove_time">Supprimer %1$s</string>
   <string name="glance_schedule_time_title">Heure du résumé</string>

@@ -4,7 +4,7 @@
   <string name="search_action_close">Fermer la recherche</string>
   <string name="search_action_clear">Effacer le texte</string>
   <string name="search_best_match">Meilleur résultat. Appuyez sur Entrée pour l\'ouvrir.</string>
-  <string name="search_hint_empty">Saisissez pour trouver une appli, calculer ou convertir des unités.</string>
+  <string name="search_hint_empty">Tapez pour trouver une appli, calculer ou convertir des unités.</string>
   <string name="search_suggestions_heading">Applications suggérées</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>

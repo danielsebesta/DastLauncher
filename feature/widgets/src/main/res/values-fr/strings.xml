@@ -30,7 +30,7 @@
   <string name="widgets_action_replace_clock_summary">Afficher ce widget à la place de l\'horloge</string>
   <string name="widgets_action_show_clock">Afficher l\'horloge</string>
   <string name="widgets_action_fill_screen">Remplir l\'écran</string>
-  <string name="widgets_action_fill_screen_summary">Couvrir l\'écran jusqu\'à ce que vous en sortiez</string>
+  <string name="widgets_action_fill_screen_summary">Couvrir l\'écran jusqu\'à la fermeture</string>
   <string name="widgets_fill_screen_close">Fermer</string>
   <string name="widgets_action_full_width">Pleine largeur</string>
   <string name="widgets_action_full_width_summary">D\'un bord à l\'autre, sans marge latérale</string>

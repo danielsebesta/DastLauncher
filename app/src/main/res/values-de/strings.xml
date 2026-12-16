@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLauncher: Bildschirmsperre</string>
+  <string name="lock_service_description">Sperrt den Bildschirm, wenn eine von dir festgelegte Geste dies auslöst. Liest weder den Bildschirm noch deine Eingaben oder Apps.</string>
+  <string name="pin_request_title">Zu den Favoriten hinzufügen?</string>
+  <string name="pin_request_from_app">Von %1$s</string>
+  <string name="pin_request_add">Hinzufügen</string>
+  <string name="pin_request_cancel">Abbrechen</string>
+  <string name="pin_request_close">Schließen</string>
+  <string name="pin_request_already_pinned">Bereits in den Favoriten</string>
+  <string name="pin_request_cannot_add">Diese Verknüpfung kann nicht mehr hinzugefügt werden</string>
+  <string name="pin_request_private_space">Verknüpfungen aus dem Privaten Bereich können nicht hinzugefügt werden</string>
+  <string name="pin_request_work_profile">Arbeit</string>
+  <string name="pin_request_widget_title">Dieses Widget zum Startbildschirm hinzufügen?</string>
+  <string name="pin_request_add_widget">Widget hinzufügen</string>
+  <string name="pin_request_widget_cannot_add">Dieses Widget kann nicht mehr hinzugefügt werden</string>
+</resources>

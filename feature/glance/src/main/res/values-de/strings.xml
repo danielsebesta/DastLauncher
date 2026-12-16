@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Uhr öffnen</string>
+  <string name="glance_action_open_calendar">Kalender öffnen</string>
+  <string name="glance_action_open_alarm">Wecker öffnen</string>
+  <string name="glance_action_open_battery">Akku-Einstellungen öffnen</string>
+  <string name="glance_action_open_event">Termin öffnen</string>
+  <string name="glance_action_allow_calendar">Kalenderzugriff erlauben</string>
+  <string name="glance_action_hide_media">Mediensteuerung ausblenden</string>
+  <string name="glance_action_show_media">Mediensteuerung anzeigen</string>
+  <string name="glance_action_open_menu">Startmenü öffnen</string>
+  <string name="glance_action_open_search">Suche öffnen</string>
+  <string name="glance_action_lock_screen">Bildschirm sperren</string>
+  <string name="glance_action_open_app">App öffnen</string>
+
+  <string name="glance_menu_title">Startmenü</string>
+  <string name="glance_menu_clock_style">Uhrstil</string>
+  <string name="glance_menu_clock_style_default">Standard</string>
+  <string name="glance_menu_clock_style_bold">Fett, zweizeilig</string>
+  <string name="glance_clock_style_compact">Kompakt</string>
+  <string name="glance_clock_style_tonal_two_line">Zweizeilig, tonal</string>
+  <string name="glance_clock_style_weight_contrast">Fett und dünn</string>
+  <string name="glance_clock_style_spaced_thin">Dünn, mit Abstand</string>
+  <string name="glance_clock_style_spelled_out">Ausgeschrieben</string>
+  <string name="glance_clock_style_divider">Geteilt</string>
+  <string name="glance_clock_minutes_zero">Uhr</string>
+  <string name="glance_clock_minutes_single">%1$s</string>
+  <string name="glance_menu_calendar">Kalender</string>
+  <string name="glance_menu_calendar_summary">Nächsten Termin in der Kopfzeile anzeigen</string>
+  <string name="glance_menu_add_widget">Eigenes Widget hinzufügen</string>
+  <string name="glance_menu_move_resize_widget">Widget verschieben oder Größe ändern</string>
+  <string name="glance_menu_show_media">Medienplayer anzeigen</string>
+  <string name="glance_menu_battery_percentage">Akku-Prozent anzeigen</string>
+  <string name="glance_menu_battery_percentage_summary">Akku immer in der Kopfzeile anzeigen</string>
+  <string name="glance_menu_move_block">Uhr und Favoriten verschieben</string>
+  <string name="glance_menu_go_to_favourites">Zu Favoriten wechseln</string>
+  <string name="glance_menu_go_to_favourites_summary">Favorit gedrückt halten, um ihn neu anzuordnen</string>
+  <string name="glance_menu_settings">DastLauncher-Einstellungen</string>
+
+  <string name="glance_slot_alarm">Wecker: %1$s</string>
+  <string name="glance_slot_charging">Wird geladen · %1$d%%</string>
+  <string name="glance_slot_low_battery">Akku fast leer · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Energiesparmodus · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Akku · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Nächsten Termin anzeigen</string>
+  <string name="glance_do_not_disturb_on">Bitte nicht stören aktiviert</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">Beginnt jetzt</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">in %1 Minute</item>
+    <item quantity="other">in %1 Minuten</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">Benachrichtigungsübersicht</string>
+  <string name="glance_menu_notification_summary_summary">Was ansteht, nach App geordnet</string>
+
+  <string name="glance_summary_title">Benachrichtigungsübersicht</string>
+  <string name="glance_summary_open">Öffnen</string>
+  <string name="glance_summary_work">Arbeit</string>
+  <string name="glance_summary_age_suffix"> · %1$s</string>
+  <string name="glance_summary_contents_hidden">Inhalte ausgeblendet</string>
+  <string name="glance_summary_open_failed">Benachrichtigung kann nicht geöffnet werden</string>
+  <string name="glance_summary_empty_title">Keine Benachrichtigungen</string>
+  <string name="glance_summary_empty_message">Du bist auf dem neuesten Stand.</string>
+  <string name="glance_summary_access_message">Aktiviere den Benachrichtigungszugriff, um hier eine Übersicht zu sehen</string>
+  <string name="glance_summary_access_allow">Zulassen</string>
+  <string name="glance_summary_access_not_now">Jetzt nicht</string>
+  <string name="glance_summary_open_app">App öffnen</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Benachrichtigung von %1$s schließen</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">%1 weitere anzeigen</item>
+    <item quantity="other">%1 weitere anzeigen</item>
+  </plurals>
+  <string name="glance_summary_show_less">Weniger anzeigen</string>
+  <string name="glance_summary_close">Übersicht schließen</string>
+  <string name="glance_summary_close_and_schedule">Schließen und nächste planen</string>
+  <string name="glance_summary_next_at">Nächste Übersicht um %1$s</string>
+  <string name="glance_summary_schedule_hint">Erhalte zu festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl.</string>
+  <string name="glance_summary_channel_name">Benachrichtigungsübersicht</string>
+  <string name="glance_summary_channel_description">Unaufdringlicher Hinweis zur Anzahl ausstehender Benachrichtigungen.</string>
+  <string name="glance_schedule_title">Tägliche Übersicht</string>
+  <string name="glance_schedule_explanation">DastLauncher sendet zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ausstehender Benachrichtigungen. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
+  <string name="glance_schedule_turn_on">Aktivieren</string>
+  <string name="glance_schedule_cancel">Abbrechen</string>
+  <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind blockiert. Erlaube sie in den Systemeinstellungen und versuche es erneut.</string>
+  <string name="glance_schedule_add_time">Zeit hinzufügen</string>
+  <string name="glance_schedule_remove_time">%1$s entfernen</string>
+  <string name="glance_schedule_time_title">Zeitpunkt der Übersicht</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1 Benachrichtigung</item>
+    <item quantity="other">%1 Benachrichtigungen</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1 von %2 App</item>
+    <item quantity="other">%1 von %2 Apps</item>
+  </plurals>
+  <string-array name="glance_clock_numbers"><item>null</item><item>eins</item><item>zwei</item><item>drei</item><item>vier</item><item>fünf</item><item>sechs</item><item>sieben</item><item>acht</item><item>neun</item><item>zehn</item><item>elf</item><item>zwölf</item><item>dreizehn</item><item>vierzehn</item><item>fünfzehn</item><item>sechzehn</item><item>siebzehn</item><item>achtzehn</item><item>neunzehn</item><item>zwanzig</item><item>einundzwanzig</item><item>zweiundzwanzig</item><item>dreiundzwanzig</item><item>vierundzwanzig</item><item>fünfundzwanzig</item><item>sechsundzwanzig</item><item>siebenundzwanzig</item><item>achtundzwanzig</item><item>neunundzwanzig</item><item>dreißig</item><item>einunddreißig</item><item>zweiunddreißig</item><item>dreiunddreißig</item><item>vierunddreißig</item><item>fünfunddreißig</item><item>sechsunddreißig</item><item>siebenunddreißig</item><item>achtunddreißig</item><item>neununddreißig</item><item>vierzig</item><item>einundvierzig</item><item>zweiundvierzig</item><item>dreiundvierzig</item><item>vierundvierzig</item><item>fünfundvierzig</item><item>sechsundvierzig</item><item>siebenundvierzig</item><item>achtundvierzig</item><item>neunundvierzig</item><item>fünfzig</item><item>einundfünfzig</item><item>zweiundfünfzig</item><item>dreiundfünfzig</item><item>vierundfünfzig</item><item>fünfundfünfzig</item><item>sechsundfünfzig</item><item>siebenundfünfzig</item><item>achtundfünfzig</item><item>neunundfünfzig</item></string-array>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">%1$s öffnen</string>
+  <string name="media_card_hide">Ausblenden</string>
+  <string name="media_card_show">Anzeigen</string>
+  <string name="media_card_more_actions">Weitere Aktionen</string>
+  <string name="media_card_switch_session">Wiedergabe wechseln, %1$s</string>
+  <string name="media_card_previous">Vorheriger Titel</string>
+  <string name="media_card_next">Nächster Titel</string>
+  <string name="media_card_play">Wiedergeben</string>
+  <string name="media_card_pause">Pausieren</string>
+  <string name="media_card_stop">Stopp</string>
+  <string name="media_card_progress">Wiedergabefortschritt</string>
+  <string name="media_card_progress_position">%1$s von %2$s</string>
+  <string name="music_suggestion_title_wired">Kopfhörer verbunden</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth-Kopfhörer verbunden</string>
+  <string name="music_suggestion_message">Wiedergabe in %1$s starten?</string>
+  <string name="music_suggestion_open">%1$s öffnen</string>
+  <string name="music_suggestion_not_now">Jetzt nicht</string>
+  <string name="music_suggestion_dismiss_icon">Vorschlag schließen</string>
+  <string name="music_suggestion_headphones_icon">Kopfhörer</string>
+</resources>

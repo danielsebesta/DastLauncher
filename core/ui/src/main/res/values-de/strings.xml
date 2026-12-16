@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Aktiviere den Benachrichtigungszugriff, um Benachrichtigungen hier zu sehen</string>
+  <string name="ui_notification_access_allow">Zulassen</string>
+  <string name="ui_notification_access_not_now">Jetzt nicht</string>
+  <string name="ui_notification_access_title">Benachrichtigungszugriff</string>
+  <string name="ui_notification_access_why">DastLauncher liest Benachrichtigungen, um die neueste unter dem jeweiligen App-Eintrag anzuzeigen und sie auf dem App-Symbol zu zählen.</string>
+  <string name="ui_notification_access_private">Benachrichtigungstexte bleiben während der Nutzung im Arbeitsspeicher dieses Smartphones. Sie werden nie gespeichert oder vom Gerät übertragen. DastLauncher hat keinen Internetzugriff.</string>
+  <string name="ui_notification_access_continue">Weiter</string>
+  <string name="ui_notification_access_restricted_link">Durch „Eingeschränkte Einstellung“ blockiert?</string>
+  <string name="ui_notification_access_restricted_title">Eingeschränkte Einstellungen erlauben</string>
+  <string name="ui_notification_access_step_open">Einstellung öffnen</string>
+  <string name="ui_notification_access_step_open_body">Android zeigt dort den Hinweis „Eingeschränkte Einstellung“ an.</string>
+  <string name="ui_notification_access_step_info">App-Info öffnen</string>
+  <string name="ui_notification_access_step_info_body">Öffne das Menü in der App-Info, wähle „Eingeschränkte Einstellungen erlauben“ und bestätige mit deiner Bildschirmsperre.</string>
+  <string name="ui_notification_access_step_try">Erneut versuchen</string>
+  <string name="ui_notification_access_step_try_body">Öffne die Einstellung erneut und erlaube Benachrichtigungen.</string>
+  <string name="ui_notification_access_restricted_note">Android schützt Apps, die außerhalb eines App-Stores installiert wurden. DastLauncher kann das nicht umgehen.</string>
+  <string name="ui_notification_access_step_done">Fertig</string>
+</resources>

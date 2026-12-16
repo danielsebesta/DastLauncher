@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Tippen</string>
+  <string name="home_quickpick_slot_swipe_up">Nach oben wischen</string>
+  <string name="home_quickpick_flashlight">Taschenlampe</string>
+  <string name="home_quickpick_state_on">Ein</string>
+  <string name="home_quickpick_state_off">Aus</string>
+</resources>

@@ -21,7 +21,7 @@
   <string name="apppopup_tag_suspended">Suspendue</string>
   <string name="apppopup_tag_archived">Archivée</string>
   <string name="apppopup_tag_hidden">Masquée</string>
-  <string name="apppopup_tag_new">Nouveau</string>
+  <string name="apppopup_tag_new">Nouvelle</string>
   <string name="apppopup_work_paused">Les applis professionnelles sont en pause</string>
   <string name="apppopup_turn_on">Activer</string>
   <string name="apppopup_app_paused">Cette appli est en pause</string>
@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">Réorganiser</string>
   <string name="apppopup_remove">Retirer</string>
   <string name="apppopup_add_apps">Ajouter des applis</string>
-  <string name="apppopup_open_app_sheet">Ouvrir le panneau de %1$s</string>
+  <string name="apppopup_open_app_sheet">Ouvrir le menu de %1$s</string>
   <string name="apppopup_app_options">Options de l\'appli</string>
   <string name="apppopup_shortcut_options">Options du raccourci</string>
   <string name="apppopup_undo">Annuler</string>
@@ -82,7 +82,7 @@
   <string name="apppopup_pause_before_opening">Pause avant l\'ouverture</string>
   <string name="apppopup_pause_before_opening_summary">Ajoute une courte attente</string>
   <string name="apppopup_dont_suggest">Ne pas suggérer cette appli</string>
-  <string name="apppopup_popup_content">Contenu du panneau</string>
+  <string name="apppopup_popup_content">Contenu du menu de l\'appli</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Le widget ajouté pour cette appli</string>
   <string name="apppopup_popup_notifications">Notifications</string>
@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Raccourcis</string>
   <string name="apppopup_popup_shortcuts_summary">Les raccourcis de l\'appli</string>
   <string name="apppopup_popup_content_reset">Rétablir par défaut</string>
-  <string name="apppopup_pin_failed">Impossible de modifier l\'épinglage</string>
+  <string name="apppopup_pin_failed">Impossible d\'épingler ou de désépingler le raccourci</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min aujourd\'hui</item>
     <item quantity="many">%1$d min aujourd\'hui</item>

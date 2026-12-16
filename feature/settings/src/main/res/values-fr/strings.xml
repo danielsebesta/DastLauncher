@@ -114,7 +114,7 @@
   <string name="settings_rail_title">Afficher l\'index alphabétique</string>
   <string name="settings_rail_summary">La bande alphabétique sur le bord. S\'il est désactivé, faites défiler la liste ou utilisez l\'action Ouvrir la liste des applis</string>
   <string name="settings_tick_title">Vibration à chaque lettre</string>
-  <string name="settings_tick_summary">Une petite vibration pendant que vous glissez sur l\'index, si le système autorise le retour tactile</string>
+  <string name="settings_tick_summary">Une petite vibration au passage d\'une lettre à l\'autre, si le système autorise le retour tactile</string>
   <string name="settings_suggestions_title">Applications suggérées</string>
   <string name="settings_suggestions_summary">Vos applis les plus utilisées complètent la fin de vos favoris. Une suggestion ignorée reste masquée</string>
   <string name="settings_sort_by_usage_title">Trier chaque lettre par utilisation</string>
@@ -154,7 +154,7 @@
   <string name="onboarding_welcome_tagline">Vos applis dans une seule longue liste, un index alphabétique sous le pouce et la recherche d\'un balayage.</string>
   <string name="onboarding_welcome_offline">Aucun accès à Internet et aucun compte.</string>
   <string name="onboarding_welcome_what_happens">Si vous faites de DastLauncher votre écran d\'accueil, appuyer sur Accueil l\'ouvrira à la place de votre écran d\'accueil actuel. Vos applis, votre fond d\'écran et vos fichiers restent tels quels\u00A0: seul l\'écran derrière Accueil change.</string>
-  <string name="onboarding_welcome_switch_back">Vous changez d\'avis plus tard\u00A0? Choisissez à nouveau votre écran d\'accueil précédent dans Paramètres, sous Accueil, ou désinstallez DastLauncher, ce qui rend aussi la touche Accueil à votre ancien écran d\'accueil.</string>
+  <string name="onboarding_welcome_switch_back">Vous changez d\'avis plus tard\u00A0? Choisissez à nouveau votre écran d\'accueil précédent dans Paramètres, sous Accueil, ou désinstallez DastLauncher, ce qui redonne aussi la touche Accueil à votre ancien écran d\'accueil.</string>
   <string name="onboarding_welcome_set_as_home">Définir comme écran d\'accueil</string>
   <string name="onboarding_welcome_look_around">Explorer d\'abord</string>
   <string name="onboarding_welcome_later">Vous pourrez en faire votre écran d\'accueil plus tard dans Paramètres, sous Accueil.</string>
@@ -167,7 +167,7 @@
   <string name="onboarding_ready_pick_favourites">Choisir les favoris</string>
   <string name="onboarding_ready_start_empty">Démarrer à vide</string>
   <string name="onboarding_picker_title">Choisir les favoris</string>
-  <string name="onboarding_picker_message">Les applis essentielles sont déjà cochées sous Suggérées. Cochez ou décochez n\'importe quelle appli\u00A0: vous pourrez changer cela plus tard dans Paramètres.</string>
+  <string name="onboarding_picker_message">Les applis essentielles sont déjà sélectionnées sous Suggérées. Sélectionnez ou désélectionnez n\'importe quelle appli\u00A0: vous pourrez changer cela plus tard dans Paramètres.</string>
   <string name="onboarding_picker_suggestions">Suggérées</string>
   <string name="onboarding_picker_search">Rechercher des applis</string>
   <string name="onboarding_picker_back">Retour</string>
@@ -205,7 +205,7 @@
   <string name="settings_action_quick_settings">Réglages rapides</string>
   <string name="settings_action_lock_screen">Verrouiller l\'écran</string>
   <string name="settings_action_open_settings">Ouvrir les paramètres</string>
-  <string name="settings_action_open_app_sheet">Ouvrir le panneau de la ligne</string>
+  <string name="settings_action_open_app_sheet">Ouvrir le menu de la ligne</string>
   <string name="settings_action_open_app_info">Ouvrir Infos sur l\'appli</string>
   <string name="settings_action_open_app">Ouvrir une appli</string>
   <string name="settings_gesture_needs_lock_service">Nécessite le service de verrouillage</string>
@@ -274,7 +274,7 @@
   <string name="backup_password_import_body">Ce fichier est chiffré. Saisissez le mot de passe utilisé lors de l\'export.</string>
   <string name="backup_password_wrong">Mot de passe incorrect. Réessayez.</string>
   <string name="backup_password_import_confirm">Continuer</string>
-  <string name="backup_confirm_title">Remplacer par le contenu de ce fichier\u00A0?</string>
+  <string name="backup_confirm_title">Remplacer les sections sélectionnées\u00A0?</string>
   <string name="backup_confirm_written">Créée le %1$s par DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Thème\u00A0: %1$s</string>
   <string name="backup_confirm_dim">Assombrissement du fond d\'écran\u00A0: %1$d\u00A0%%</string>
@@ -325,7 +325,7 @@
   <string name="backup_section_favourites">Favoris et dossiers</string>
   <string name="backup_section_renames">Renommages</string>
   <string name="backup_section_hidden">Applis masquées</string>
-  <string name="backup_section_popup_content">Contenu du panneau</string>
+  <string name="backup_section_popup_content">Contenu du menu de l\'appli</string>
   <string name="backup_section_icons">Choix d\'icônes</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Historique d\'utilisation</string>

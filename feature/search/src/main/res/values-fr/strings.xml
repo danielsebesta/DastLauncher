@@ -56,7 +56,7 @@
     <item quantity="many">\u2212%d jours</item>
     <item quantity="other">\u2212%d jours</item>
   </plurals>
-  <string name="search_error_division_by_zero">Division par zéro impossible</string>
+  <string name="search_error_division_by_zero">Impossible de diviser par zéro</string>
   <string name="search_error_too_large">Le résultat est trop grand</string>
   <string name="search_error_outside_domain">Non défini pour cette valeur</string>
   <string name="search_error_invalid_arguments">Arguments non valides pour cette opération</string>

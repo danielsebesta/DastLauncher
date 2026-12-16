@@ -44,7 +44,7 @@
     <item quantity="other">%1$d applis</item>
   </plurals>
   <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez longuement sur une appli de la liste pour en ajouter un.</string>
-  <string name="home_error_title">Impossible de charger vos applis pour l\'instant</string>
+  <string name="home_error_title">Impossible de lire vos applis pour l\'instant</string>
   <string name="home_error_retry">Réessayer</string>
   <string name="home_app_unavailable">%1$s n\'est plus disponible</string>
   <string name="home_options_action_failed">L\'ouverture a échoué. Réessayez.</string>
@@ -54,7 +54,7 @@
   <string name="home_profile_private">Privé</string>
   <string name="home_tag_paused">En pause</string>
   <string name="home_tag_archived">Archivée</string>
-  <string name="home_tag_new">Nouveau</string>
+  <string name="home_tag_new">Nouvelle</string>
   <string name="home_tag_loading">%1$d\u00A0%%</string>
   <string name="home_work_apps_title">Applis professionnelles</string>
   <string name="home_work_apps_needs_home_app">La mise en pause des applis professionnelles nécessite DastLauncher comme appli d\'accueil.</string>

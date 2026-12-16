@@ -45,6 +45,22 @@ PLURALS = {
     "ja": {"other"},
     "ko": {"other"},
     "zh": {"other"},
+    "el": {"one", "other"},
+    "bg": {"one", "other"},
+    "hr": {"one", "few", "other"},
+    "sr": {"one", "few", "other"},
+    "ca": {"one", "many", "other"},
+    "id": {"other"},
+    "vi": {"other"},
+    "th": {"other"},
+    "hi": {"one", "other"},
+    "lt": {"one", "few", "many", "other"},
+    "lv": {"zero", "one", "other"},
+    "et": {"one", "other"},
+    "sl": {"one", "two", "few", "other"},
+    "ms": {"other"},
+    "fa": {"one", "other"},
+    "bn": {"one", "other"},
 }
 # Android's legacy code for Hebrew is "iw"; accept either spelling when filtering by language.
 ALIASES = {"he": "iw", "iw": "he"}

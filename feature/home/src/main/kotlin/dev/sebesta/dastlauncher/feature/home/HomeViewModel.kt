@@ -177,7 +177,7 @@ class HomeViewModel @Inject internal constructor(
 
     // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
     // a Home press may run its binding (decision D3). The bindings are the stored ones, followed live.
-    private val homePress = HomePressDecider(clock = { System.nanoTime() / NANOS_PER_MS })
+    private val homePress = HomePressDecider(clock = ::monotonicMs)
 
     /** The stored bindings home runs; the defaults rule until the first read lands. */
     private val currentGestures = MutableStateFlow(GestureBindings.Defaults)
@@ -185,6 +185,17 @@ class HomeViewModel @Inject internal constructor(
     private var columnAtRest = true
     private var appListOpen = false
     private var searchCovered = false
+
+    /**
+     * When the user last opened an app from a row, on the monotonic clock in milliseconds. Home stopping soon after
+     * means that app came to the front, and the column keeps its place for the way back (spec rule 10).
+     */
+    private var rowLaunchAtMs: Long? = null
+
+    /** Home stopped behind an app opened from a row and kept the column; the Home press that brings it back must not
+     *  undo that (spec rule 10). Cleared by that press or by the first touch. */
+    private var columnKeptForReturn = false
+    private var startedAtMs = 0L
 
     private val libraryWrites = LibraryController(library, viewModelScope)
 
@@ -388,6 +399,7 @@ class HomeViewModel @Inject internal constructor(
                 rowPopups.close()
                 sheet.close()
                 folders.close()
+                rowLaunchAtMs = monotonicMs()
                 launches.launch(event.app, event.bounds)
             }
 
@@ -571,6 +583,7 @@ class HomeViewModel @Inject internal constructor(
     private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.Started -> {
             inForeground = true
+            startedAtMs = monotonicMs()
             homePress.onUnsettled()
             start()
             true
@@ -581,11 +594,15 @@ class HomeViewModel @Inject internal constructor(
             inForeground = false
             homePress.onUnsettled()
             sheet.cancelOpening()
-            local.update { it.afterStop() }
+            val keepColumn = rowLaunchAtMs?.let { monotonicMs() - it <= LAUNCH_STOP_WINDOW_MS } == true
+            rowLaunchAtMs = null
+            columnKeptForReturn = keepColumn
+            local.update { it.afterStop(returnToRest = !keepColumn) }
             true
         }
 
         HomeEvent.TouchEnded -> {
+            columnKeptForReturn = false
             homePress.onUnsettled()
             true
         }
@@ -1052,6 +1069,14 @@ class HomeViewModel @Inject internal constructor(
      * it again either way (rule 14).
      */
     private fun onHomePressed() {
+        // The press that returns from the app opened out of the list arrives just before or just after the start.
+        val returningToKeptColumn = columnKeptForReturn &&
+            (!inForeground || monotonicMs() - startedAtMs <= RETURN_PRESS_WINDOW_MS)
+        columnKeptForReturn = false
+        if (returningToKeptColumn) {
+            homePress.onUnsettled()
+            return
+        }
         val state = local.value
         val overlayOpen = state.coversHome || searchCovered || !columnAtRest || appListOpen
         val situation = when {
@@ -1151,9 +1176,9 @@ class HomeViewModel @Inject internal constructor(
                 pausedPrompt != null ||
                 breakerPause != null
 
-        fun afterStop() = LocalState(
+        fun afterStop(returnToRest: Boolean = true) = LocalState(
             notHomeCardDismissed = notHomeCardDismissed,
-            restRequests = restRequests + 1,
+            restRequests = if (returnToRest) restRequests + 1 else restRequests,
             searchRequests = searchRequests,
             popupFallbacks = popupFallbacks,
             lockRequests = lockRequests,
@@ -1205,3 +1230,11 @@ private fun runBoundHomeAction(
 }
 
 private const val NANOS_PER_MS = 1_000_000L
+
+// An app opened from a row reaches the front well within this; a later stop (screen off, a notification) is not it.
+private const val LAUNCH_STOP_WINDOW_MS = 5_000L
+
+// The Home press that brings home back is delivered around its start; a later one is the user pressing Home again.
+private const val RETURN_PRESS_WINDOW_MS = 1_000L
+
+private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS

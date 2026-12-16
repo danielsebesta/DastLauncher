@@ -254,11 +254,9 @@ private fun AppearanceDialogs(
         AppearanceDialog.AccentSource, AppearanceDialog.PresetAccent, AppearanceDialog.CustomAccent ->
             AccentAppearanceDialogs(dialog, appearance, wallpaperPrimary, onEvent, onClose)
 
-        AppearanceDialog.IconShape -> SettingsChoiceDialog(
-            title = stringResource(R.string.settings_icon_shape_title),
-            choices = AppIconShape.entries.map { SettingsChoice(it, stringResource(it.label())) },
+        AppearanceDialog.IconShape -> IconShapeDialog(
             selected = appearance.iconShape,
-            onSelect = {
+            onApply = {
                 onClose()
                 onEvent(SettingsEvent.IconShapeSelected(it))
             },

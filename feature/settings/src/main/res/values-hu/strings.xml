@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">Az alkalmazások monokróm ikonjainak színezése a kiemelőszínnel</string>
   <string name="settings_themed_icons_summary_before_api33">Ehhez az Android verzióhoz tematikus ikoncsomag szükséges</string>
   <string name="settings_icon_shape_title">Ikonforma</string>
+  <string name="settings_icon_shape_previous">Előző forma</string>
+  <string name="settings_icon_shape_next">Következő forma</string>
   <string name="settings_icon_shape_system">Rendszer</string>
   <string name="settings_icon_shape_circle">Kör</string>
   <string name="settings_icon_shape_squircle">Szuperellipszis</string>

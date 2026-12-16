@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">تلوين الطبقة أحادية اللون لكل تطبيق بلون التمييز</string>
   <string name="settings_themed_icons_summary_before_api33">يتطلب حزمة أيقونات متناسقة مع المظهر في هذا الإصدار من Android</string>
   <string name="settings_icon_shape_title">شكل الأيقونة</string>
+  <string name="settings_icon_shape_previous">الشكل السابق</string>
+  <string name="settings_icon_shape_next">الشكل التالي</string>
   <string name="settings_icon_shape_system">حسب النظام</string>
   <string name="settings_icon_shape_circle">دائرة</string>
   <string name="settings_icon_shape_squircle">مربع ناعم الحواف</string>

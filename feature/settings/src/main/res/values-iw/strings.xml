@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">צביעת השכבה החד-גונית של כל אפליקציה בצבע ההדגשה</string>
   <string name="settings_themed_icons_summary_before_api33">דורש חבילת סמלים עם ערכת נושא בגרסת אנדרואיד הזו</string>
   <string name="settings_icon_shape_title">צורת סמלים</string>
+  <string name="settings_icon_shape_previous">הצורה הקודמת</string>
+  <string name="settings_icon_shape_next">הצורה הבאה</string>
   <string name="settings_icon_shape_system">מערכת</string>
   <string name="settings_icon_shape_circle">עיגול</string>
   <string name="settings_icon_shape_squircle">סקוורקל</string>

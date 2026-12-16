@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -21,6 +22,7 @@ import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.math.abs
 
 internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
@@ -86,7 +88,11 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         show(SettingsPreviewData.appearance)
         composeRule.onNodeWithText("Icon shape").performScrollTo()
         composeRule.onNodeWithText("Icon shape").performClick()
-        composeRule.onNodeWithText("Squircle").performClick()
+        val steps = AppIconShape.Squircle.ordinal - SettingsPreviewData.appearance.appearance.iconShape.ordinal
+        val arrow = if (steps >= 0) "Next shape" else "Previous shape"
+        repeat(abs(steps)) { composeRule.onNodeWithContentDescription(arrow).performClick() }
+        composeRule.onNodeWithText("Squircle").assertIsDisplayed()
+        composeRule.onNodeWithText("Apply").performClick()
 
         assertEquals(SettingsEvent.IconShapeSelected(AppIconShape.Squircle), events.single())
     }

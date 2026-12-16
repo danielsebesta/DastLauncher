@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">Barwi warstwę monochromatyczną każdej aplikacji kolorem akcentowym</string>
   <string name="settings_themed_icons_summary_before_api33">Wymaga pakietu ikon z motywem w tej wersji Androida</string>
   <string name="settings_icon_shape_title">Kształt ikon</string>
+  <string name="settings_icon_shape_previous">Poprzedni kształt</string>
+  <string name="settings_icon_shape_next">Następny kształt</string>
   <string name="settings_icon_shape_system">Systemowy</string>
   <string name="settings_icon_shape_circle">Koło</string>
   <string name="settings_icon_shape_squircle">Squircle</string>

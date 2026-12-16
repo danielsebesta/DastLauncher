@@ -81,6 +81,8 @@
     <string name="settings_themed_icons_summary">Her uygulamanın tek renkli katmanını vurgu rengiyle renklendir</string>
     <string name="settings_themed_icons_summary_before_api33">Bu Android sürümünde temalı simge paketi gerekir</string>
     <string name="settings_icon_shape_title">Simge şekli</string>
+    <string name="settings_icon_shape_previous">Önceki şekil</string>
+    <string name="settings_icon_shape_next">Sonraki şekil</string>
     <string name="settings_icon_shape_system">Sistem</string>
     <string name="settings_icon_shape_circle">Daire</string>
     <string name="settings_icon_shape_squircle">Squircle</string>

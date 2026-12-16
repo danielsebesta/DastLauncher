@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">Tiñe la capa monocroma de cada app con el color de acento</string>
   <string name="settings_themed_icons_summary_before_api33">Requiere un paquete de iconos con tema en esta versión de Android</string>
   <string name="settings_icon_shape_title">Forma del icono</string>
+  <string name="settings_icon_shape_previous">Forma anterior</string>
+  <string name="settings_icon_shape_next">Forma siguiente</string>
   <string name="settings_icon_shape_system">Sistema</string>
   <string name="settings_icon_shape_circle">Círculo</string>
   <string name="settings_icon_shape_squircle">Superelipse</string>

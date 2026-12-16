@@ -81,6 +81,8 @@
   <string name="settings_themed_icons_summary">Забарвлювати монохромний шар значка кольором акценту</string>
   <string name="settings_themed_icons_summary_before_api33">Потрібен пакет тематичних значків для цієї версії Android</string>
   <string name="settings_icon_shape_title">Форма значків</string>
+  <string name="settings_icon_shape_previous">Попередня форма</string>
+  <string name="settings_icon_shape_next">Наступна форма</string>
   <string name="settings_icon_shape_system">Системна</string>
   <string name="settings_icon_shape_circle">Коло</string>
   <string name="settings_icon_shape_squircle">Сквіркл</string>

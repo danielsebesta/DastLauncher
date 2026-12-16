@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Докосване</string>
+  <string name="home_quickpick_slot_swipe_up">Плъзгане нагоре</string>
+  <string name="home_quickpick_flashlight">Фенерче</string>
+  <!-- State of the flashlight action (used for accessibility stateDescription). -->
+  <string name="home_quickpick_state_on">Включено</string>
+  <string name="home_quickpick_state_off">Изключено</string>
+</resources>

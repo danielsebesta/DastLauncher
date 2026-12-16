@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">Zaključavanje zaslona DastLauncher</string>
+  <string name="lock_service_description">Zaključava zaslon kada to zatraži gesta koju ste postavili. Nikada ne čita zaslon, ono što tipkate niti vaše aplikacije.</string>
+  <string name="pin_request_title">Dodati u omiljeno?</string>
+  <string name="pin_request_from_app">Iz aplikacije %1$s</string>
+  <string name="pin_request_add">Dodaj</string>
+  <string name="pin_request_cancel">Odustani</string>
+  <string name="pin_request_close">Zatvori</string>
+  <string name="pin_request_already_pinned">Već je u omiljenima</string>
+  <string name="pin_request_cannot_add">Ovaj prečac više nije moguće dodati</string>
+  <string name="pin_request_private_space">Prečace iz Privatnog prostora nije moguće dodati</string>
+  <string name="pin_request_work_profile">Poslovno</string>
+  <string name="pin_request_widget_title">Dodati ovaj widget na početni zaslon?</string>
+  <string name="pin_request_add_widget">Dodaj widget</string>
+  <string name="pin_request_widget_cannot_add">Ovaj widget više nije moguće dodati</string>
+</resources>

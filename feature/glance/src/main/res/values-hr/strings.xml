@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Otvori sat</string>
+  <string name="glance_action_open_calendar">Otvori kalendar</string>
+  <string name="glance_action_open_alarm">Otvori alarm</string>
+  <string name="glance_action_open_battery">Otvori postavke baterije</string>
+  <string name="glance_action_open_event">Otvori događaj</string>
+  <string name="glance_action_allow_calendar">Dopusti pristup kalendaru</string>
+  <string name="glance_action_hide_media">Sakrij kontrole medija</string>
+  <string name="glance_action_show_media">Prikaži kontrole medija</string>
+  <string name="glance_action_open_menu">Otvori početni izbornik</string>
+  <string name="glance_action_open_search">Otvori pretraživanje</string>
+  <string name="glance_action_lock_screen">Zaključaj zaslon</string>
+  <string name="glance_action_open_app">Otvori aplikaciju</string>
+
+  <string name="glance_menu_title">Početni izbornik</string>
+  <string name="glance_menu_clock_style">Stil sata</string>
+  <string name="glance_menu_clock_style_default">Zadano</string>
+  <string name="glance_menu_clock_style_bold">Podebljani u dva retka</string>
+  <string name="glance_clock_style_compact">Kompaktni</string>
+  <string name="glance_clock_style_tonal_two_line">Tonski u dva retka</string>
+  <string name="glance_clock_style_weight_contrast">Podebljani i tanki</string>
+  <string name="glance_clock_style_spaced_thin">Razmaknuti tanki</string>
+  <string name="glance_clock_style_spelled_out">Riječima</string>
+  <string name="glance_clock_style_divider">Podijeljeni</string>
+  <!-- Second line of the spelled-out clock when minutes are :00 (below the hour from glance_clock_numbers). -->
+  <string name="glance_clock_minutes_zero">točno</string>
+  <!-- Second line of the spelled-out clock for minutes :01–:09; %1$s is a word from glance_clock_numbers. -->
+  <string name="glance_clock_minutes_single">nula %1$s</string>
+  <string name="glance_menu_calendar">Kalendar</string>
+  <string name="glance_menu_calendar_summary">Prikaži sljedeći događaj u zaglavlju</string>
+  <string name="glance_menu_add_widget">Dodaj prilagođeni widget</string>
+  <string name="glance_menu_move_resize_widget">Premjesti / promijeni veličinu widgeta</string>
+  <string name="glance_menu_show_media">Prikaži medijski reproduktor</string>
+  <string name="glance_menu_battery_percentage">Prikaži postotak baterije</string>
+  <string name="glance_menu_battery_percentage_summary">Uvijek prikaži bateriju u zaglavlju</string>
+  <string name="glance_menu_move_block">Premjesti sat i omiljeno</string>
+  <string name="glance_menu_go_to_favourites">Idi na omiljeno</string>
+  <string name="glance_menu_go_to_favourites_summary">Dugo pritisnite omiljenu stavku za promjenu redoslijeda</string>
+  <string name="glance_menu_settings">Postavke DastLaunchera</string>
+
+  <string name="glance_slot_alarm">Alarm %1$s</string>
+  <string name="glance_slot_charging">Punjenje · %1$d%%</string>
+  <string name="glance_slot_low_battery">Slaba baterija · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Štednja baterije · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Baterija · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Prikaži sljedeći događaj</string>
+  <string name="glance_do_not_disturb_on">Način Ne ometaj je uključen</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">počinje sada</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">za %1$d minutu</item>
+    <item quantity="few">za %1$d minute</item>
+    <item quantity="other">za %1$d minuta</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">Sažetak obavijesti</string>
+  <string name="glance_menu_notification_summary_summary">Što čeka, po aplikacijama</string>
+
+  <string name="glance_summary_title">Sažetak obavijesti</string>
+  <string name="glance_summary_open">Otvori</string>
+  <string name="glance_summary_work">Poslovno</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Sadržaj je skriven</string>
+  <string name="glance_summary_open_failed">Nije moguće otvoriti obavijest</string>
+  <string name="glance_summary_empty_title">Nema obavijesti</string>
+  <string name="glance_summary_empty_message">Sve ste pregledali.</string>
+  <string name="glance_summary_access_message">Uključite pristup obavijestima da biste ovdje vidjeli sažetak obavijesti</string>
+  <string name="glance_summary_access_allow">Dopusti</string>
+  <string name="glance_summary_access_not_now">Ne sada</string>
+  <string name="glance_summary_open_app">Otvori aplikaciju</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Odbaci obavijest iz aplikacije %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Prikaži još %1$d</item>
+    <item quantity="few">Prikaži još %1$d</item>
+    <item quantity="other">Prikaži još %1$d</item>
+  </plurals>
+  <string name="glance_summary_show_less">Prikaži manje</string>
+  <string name="glance_summary_close">Zatvori sažetak</string>
+  <string name="glance_summary_close_and_schedule">Zatvori i zakaži sljedeći</string>
+  <string name="glance_summary_next_at">Sljedeći sažetak u %1$s</string>
+  <string name="glance_summary_schedule_hint">Primajte jednu tihu obavijest samo s brojem obavijesti, u vrijeme koje odaberete.</string>
+  <string name="glance_summary_channel_name">Sažetak obavijesti</string>
+  <string name="glance_summary_channel_description">Tiha bilješka o tome koliko obavijesti čeka.</string>
+  <string name="glance_schedule_title">Dnevni sažetak</string>
+  <string name="glance_schedule_explanation">U dolje navedeno vrijeme DastLauncher šalje jednu tihu obavijest koja prikazuje samo koliko obavijesti čeka, bez njihova sadržaja. Dodir na nju otvara ovaj sažetak.</string>
+  <string name="glance_schedule_turn_on">Uključi</string>
+  <string name="glance_schedule_cancel">Odustani</string>
+  <string name="glance_schedule_permission_denied">Obavijesti za DastLauncher su blokirane pa nije moguće poslati sažetak. Dopustite ih u postavkama sustava i pokušajte ponovo.</string>
+  <string name="glance_schedule_add_time">Dodaj vrijeme</string>
+  <string name="glance_schedule_remove_time">Ukloni %1$s</string>
+  <string name="glance_schedule_time_title">Vrijeme sažetka</string>
+  <string name="glance_schedule_time_confirm">U redu</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d obavijest</item>
+    <item quantity="few">%1$d obavijesti</item>
+    <item quantity="other">%1$d obavijesti</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s iz %2$d aplikacije</item>
+    <item quantity="few">%1$s iz %2$d aplikacije</item>
+    <item quantity="other">%1$s iz %2$d aplikacija</item>
+  </plurals>
+  <!-- Spoken numbers 0–59 used by the spelled-out clock for both hours (0–23) and minutes (1–59). -->
+  <string-array name="glance_clock_numbers">
+    <item>nula</item>
+    <item>jedan</item>
+    <item>dva</item>
+    <item>tri</item>
+    <item>četiri</item>
+    <item>pet</item>
+    <item>šest</item>
+    <item>sedam</item>
+    <item>osam</item>
+    <item>devet</item>
+    <item>deset</item>
+    <item>jedanaest</item>
+    <item>dvanaest</item>
+    <item>trinaest</item>
+    <item>četrnaest</item>
+    <item>petnaest</item>
+    <item>šesnaest</item>
+    <item>sedamnaest</item>
+    <item>osamnaest</item>
+    <item>devetnaest</item>
+    <item>dvadeset</item>
+    <item>dvadeset jedan</item>
+    <item>dvadeset dva</item>
+    <item>dvadeset tri</item>
+    <item>dvadeset četiri</item>
+    <item>dvadeset pet</item>
+    <item>dvadeset šest</item>
+    <item>dvadeset sedam</item>
+    <item>dvadeset osam</item>
+    <item>dvadeset devet</item>
+    <item>trideset</item>
+    <item>trideset jedan</item>
+    <item>trideset dva</item>
+    <item>trideset tri</item>
+    <item>trideset četiri</item>
+    <item>trideset pet</item>
+    <item>trideset šest</item>
+    <item>trideset sedam</item>
+    <item>trideset osam</item>
+    <item>trideset devet</item>
+    <item>četrdeset</item>
+    <item>četrdeset jedan</item>
+    <item>četrdeset dva</item>
+    <item>četrdeset tri</item>
+    <item>četrdeset četiri</item>
+    <item>četrdeset pet</item>
+    <item>četrdeset šest</item>
+    <item>četrdeset sedam</item>
+    <item>četrdeset osam</item>
+    <item>četrdeset devet</item>
+    <item>pedeset</item>
+    <item>pedeset jedan</item>
+    <item>pedeset dva</item>
+    <item>pedeset tri</item>
+    <item>pedeset četiri</item>
+    <item>pedeset pet</item>
+    <item>pedeset šest</item>
+    <item>pedeset sedam</item>
+    <item>pedeset osam</item>
+    <item>pedeset devet</item>
+  </string-array>
+</resources>

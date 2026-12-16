@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Nepročitana obavijest: %1$s</string>
+  <string name="designsystem_notification">Obavijest: %1$s</string>
+  <string name="designsystem_action_back">Natrag</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d obavijest</item>
+    <item quantity="few">%1$d obavijesti</item>
+    <item quantity="other">%1$d obavijesti</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Više od %1$s obavijesti</item>
+    <item quantity="few">Više od %1$s obavijesti</item>
+    <item quantity="other">Više od %1$s obavijesti</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">Заключване на екрана на DastLauncher</string>
+  <string name="lock_service_description">Заключва екрана, когато зададен от вас жест го поиска. Никога не чете екрана, въведения текст или приложенията ви.</string>
+  <string name="pin_request_title">Да се добави ли към любими?</string>
+  <string name="pin_request_from_app">От %1$s</string>
+  <string name="pin_request_add">Добави</string>
+  <string name="pin_request_cancel">Отказ</string>
+  <string name="pin_request_close">Затвори</string>
+  <string name="pin_request_already_pinned">Вече е в любими</string>
+  <string name="pin_request_cannot_add">Този пряк път вече не може да бъде добавен</string>
+  <string name="pin_request_private_space">Преките пътища от Лично пространство не могат да се добавят</string>
+  <string name="pin_request_work_profile">Служебен</string>
+  <string name="pin_request_widget_title">Да се добави ли тази притурка към началния екран?</string>
+  <string name="pin_request_add_widget">Добави притурка</string>
+  <string name="pin_request_widget_cannot_add">Тази притурка вече не може да бъде добавена</string>
+</resources>

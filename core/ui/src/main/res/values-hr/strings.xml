@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Uključite pristup obavijestima da biste ih vidjeli ovdje</string>
+  <string name="ui_notification_access_allow">Dopusti</string>
+  <string name="ui_notification_access_not_now">Ne sada</string>
+  <string name="ui_notification_access_title">Pristup obavijestima</string>
+  <string name="ui_notification_access_why">DastLauncher čita obavijesti kako bi prikazao najnoviju obavijest aplikacije ispod njezina retka i izbrojio ih na njezinoj ikoni.</string>
+  <string name="ui_notification_access_private">Tekst obavijesti ostaje samo u memoriji telefona dok pokretač radi. Nikada se ne sprema, nikada ne napušta uređaj i DastLauncher nema pristup internetu.</string>
+  <string name="ui_notification_access_continue">Nastavi</string>
+  <string name="ui_notification_access_restricted_link">Blokirano zbog „Ograničene postavke“?</string>
+  <string name="ui_notification_access_restricted_title">Dopusti ograničene postavke</string>
+  <string name="ui_notification_access_step_open">Otvorite postavku</string>
+  <string name="ui_notification_access_step_open_body">Ondje Android prikazuje poruku „Ograničena postavka“.</string>
+  <string name="ui_notification_access_step_info">Otvorite Podatke o aplikaciji</string>
+  <string name="ui_notification_access_step_info_body">Otvorite izbornik u Podacima o aplikaciji, odaberite „Dopusti ograničene postavke“ i potvrdite zaključavanjem zaslona.</string>
+  <string name="ui_notification_access_step_try">Pokušajte ponovo</string>
+  <string name="ui_notification_access_step_try_body">Ponovo otvorite postavku i dopustite obavijesti.</string>
+  <string name="ui_notification_access_restricted_note">Android to primjenjuje na aplikacije instalirane izvan trgovine aplikacija. DastLauncher to ne može zaobići.</string>
+  <string name="ui_notification_access_step_done">Gotovo</string>
+</resources>

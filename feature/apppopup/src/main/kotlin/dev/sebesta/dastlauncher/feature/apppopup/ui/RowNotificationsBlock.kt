@@ -13,6 +13,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -71,13 +77,17 @@ internal fun RowNotificationsBlock(
     sendingKeys: Set<String> = emptySet(),
     /** True while the host reports the last reply failed, so the draft stays in the field. */
     replyFailed: Boolean = false,
+    /** True while the popup shows nothing but these cards: every card is shown and the arrow points back. */
+    notificationsOnly: Boolean = false,
+    /** Switches [notificationsOnly]; null shows no arrow. */
+    onToggleNotificationsOnly: (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     var cantDismiss by remember { mutableStateOf(false) }
     val undo = rememberNotificationDismissUndo { key -> onEvent(AppPopupEvent.DismissNotification(key)) }
     val ordered = notifications.filterNot { it.silent } + notifications.filter { it.silent }
     LaunchedEffect(ordered) { undo.retain(ordered.map { it.key }.toSet()) }
-    val shown = if (expanded) ordered else ordered.take(PopupMetrics.MAX_NOTIFICATION_CARDS)
+    val shown = if (expanded || notificationsOnly) ordered else ordered.take(PopupMetrics.MAX_NOTIFICATION_CARDS)
     val visible = shown.filter { it.key !in undo.hidden }
     val clearable = ordered.filter { it.clearable && it.key !in undo.hidden }.map { it.key }
     val params = CardParams(
@@ -91,7 +101,13 @@ internal fun RowNotificationsBlock(
     )
     Column(modifier.fillMaxWidth()) {
         if (showHeading) {
-            BlockHeading(text = stringResource(R.string.apppopup_heading_notifications), style = headingStyle)
+            BlockHeading(
+                text = stringResource(R.string.apppopup_heading_notifications),
+                style = headingStyle,
+                trailing = onToggleNotificationsOnly?.let { toggle ->
+                    { NotificationsOnlyArrow(notificationsOnly = notificationsOnly, onClick = toggle) }
+                },
+            )
         }
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<androidx.compose.ui.unit.IntSize>()
@@ -110,7 +126,7 @@ internal fun RowNotificationsBlock(
         }
         NotificationCards(notifications = visible, params = params)
         NotificationListActions(
-            orderedSize = ordered.size,
+            orderedSize = if (notificationsOnly) 0 else ordered.size,
             expanded = expanded,
             clearable = clearable,
             onToggleExpand = { expanded = !expanded },
@@ -268,6 +284,23 @@ private fun RowNotificationsBlockPreview() {
             ),
             nowMillis = 0,
             onEvent = {},
+        )
+    }
+}
+
+/** Down to see only the app's notifications, up to bring the rest of the popup back. */
+@Composable
+private fun NotificationsOnlyArrow(notificationsOnly: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.size(Sizes.MinTouchTarget)) {
+        Icon(
+            imageVector = if (notificationsOnly) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+            contentDescription = stringResource(
+                if (notificationsOnly) {
+                    R.string.apppopup_notifications_with_shortcuts
+                } else {
+                    R.string.apppopup_notifications_only
+                },
+            ),
         )
     }
 }

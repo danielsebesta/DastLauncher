@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">Elvetés</string>
   <string name="apppopup_clear_all">Összes törlése</string>
   <string name="apppopup_show_all">Összes megjelenítése (%1$d)</string>
+  <string name="apppopup_notifications_only">Csak az értesítések megjelenítése</string>
+  <string name="apppopup_notifications_with_shortcuts">Parancsikonok megjelenítése is</string>
   <string name="apppopup_show_fewer">Kevesebb megjelenítése</string>
   <string name="apppopup_reply">Válasz</string>
   <string name="apppopup_reply_hint">Válasz írása</string>

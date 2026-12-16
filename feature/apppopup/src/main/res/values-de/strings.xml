@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">Schließen</string>
   <string name="apppopup_clear_all">Alle löschen</string>
   <string name="apppopup_show_all">Alle anzeigen (%1$d)</string>
+  <string name="apppopup_notifications_only">Nur Benachrichtigungen anzeigen</string>
+  <string name="apppopup_notifications_with_shortcuts">Auch Verknüpfungen anzeigen</string>
   <string name="apppopup_show_fewer">Weniger anzeigen</string>
   <string name="apppopup_reply">Antworten</string>
   <string name="apppopup_reply_hint">Antwort eingeben</string>

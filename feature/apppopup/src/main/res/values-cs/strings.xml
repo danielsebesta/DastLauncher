@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">Zahodit oznámení</string>
   <string name="apppopup_clear_all">Vymazat vše</string>
   <string name="apppopup_show_all">Zobrazit vše (%1$d)</string>
+  <string name="apppopup_notifications_only">Zobrazit jen oznámení</string>
+  <string name="apppopup_notifications_with_shortcuts">Zobrazit i zkratky</string>
   <string name="apppopup_show_fewer">Zobrazit méně</string>
   <string name="apppopup_reply">Odpovědět</string>
   <string name="apppopup_reply_hint">Napište odpověď</string>

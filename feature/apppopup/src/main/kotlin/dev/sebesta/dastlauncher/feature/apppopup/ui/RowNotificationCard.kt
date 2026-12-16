@@ -144,7 +144,7 @@ internal const val DISMISS_BACKDROP_TAG = "notification-dismiss-backdrop"
 @Composable
 private fun DismissBackdrop(dragging: Boolean, contained: Boolean) {
     if (!dragging) return
-    val shape = if (contained) MaterialTheme.shapes.medium else RectangleShape
+    val shape = if (contained) MaterialTheme.shapes.large else RectangleShape
     Box(
         modifier = Modifier.fillMaxSize().testTag(
             DISMISS_BACKDROP_TAG,
@@ -170,15 +170,18 @@ private fun NotificationBody(
     replyFailed: Boolean,
 ) {
     val open = { onEvent(AppPopupEvent.OpenNotification(notification.key)) }
-    val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
+    val reply = notification.reply
+    var replyOpen by remember(notification.key, reply?.id) { mutableStateOf(false) }
     val column: @Composable () -> Unit = {
-        Column(
-            Modifier.padding(start = Spacing.Medium, top = Spacing.Small, bottom = Spacing.Small).then(endPad),
-        ) {
-            CardText(notification, nowMillis, Modifier.fillMaxWidth())
+        Column(Modifier.padding(start = Spacing.Large, top = Spacing.Medium, bottom = Spacing.Small)) {
+            CardText(notification, nowMillis, Modifier.fillMaxWidth().padding(end = Spacing.Large))
             CardProgress(notification)
-            CardActions(notification, onEvent)
-            ReplySection(notification, onEvent, sending = sending, replyFailed = replyFailed)
+            CardActions(
+                notification = notification,
+                onEvent = onEvent,
+                onReply = { replyOpen = true }.takeIf { reply != null && !replyOpen && !sending },
+            )
+            ReplySection(notification, onEvent, open = replyOpen, sending = sending, replyFailed = replyFailed)
         }
     }
     Box(Modifier.fillMaxWidth()) {
@@ -186,7 +189,7 @@ private fun NotificationBody(
             Surface(
                 onClick = open,
                 modifier = Modifier.fillMaxWidth(),
-                shape = MaterialTheme.shapes.medium,
+                shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
             ) {
                 column()
@@ -204,13 +207,24 @@ private fun NotificationBody(
     }
 }
 
+/**
+ * The time on its own first line, level with the dismiss button, then the title and the text each on their own
+ * lines, as the system shade lays a notification out.
+ */
 @Composable
 private fun CardText(notification: RowNotification, nowMillis: Long, modifier: Modifier = Modifier) {
-    Column(modifier.padding(top = Spacing.Small), verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
+    val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
+        Text(
+            text = relativeTime(notification.postedAtMillis, nowMillis),
+            modifier = endPad,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (notification.title.isNotBlank()) {
             Text(
                 text = notification.title,
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -218,16 +232,12 @@ private fun CardText(notification: RowNotification, nowMillis: Long, modifier: M
         if (notification.body.isNotBlank()) {
             Text(
                 text = notification.body,
-                style = MaterialTheme.typography.bodyMedium,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = PopupMetrics.NOTIFICATION_BODY_LINES,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Text(
-            text = relativeTime(notification.postedAtMillis, nowMillis),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
@@ -255,34 +265,37 @@ private fun CardProgress(notification: RowNotification) {
 }
 
 @Composable
-private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit) {
+private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit, onReply: (() -> Unit)?) {
     val actions = notification.actions.take(PopupMetrics.MAX_NOTIFICATION_ACTIONS)
-    if (actions.isEmpty()) return
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
+    if (actions.isEmpty() && onReply == null) return
+    // Reply sits in the same row as the app's own actions, one quiet text button each, as in the shade.
+    FlowRow(Modifier.padding(top = Spacing.Small), horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         for (action in actions) {
             TextButton(onClick = { onEvent(AppPopupEvent.NotificationAction(notification.key, action.id)) }) {
                 Text(text = action.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
+        if (onReply != null) {
+            TextButton(onClick = onReply) { Text(text = stringResource(R.string.apppopup_reply)) }
+        }
     }
 }
 
 /**
- * The card's inline reply (spec §2.5 rule 23): a Reply chip where the notification offers one, plus one chip per
- * quick-reply choice the notification gave; a choice sends at once. Reply opens a text field and Send inside
- * the card. While [sending] the card shows "Sending…" and no field; when the send ends the field clears, unless
- * [replyFailed] says the host could not send, in which case the typed draft stays for a retry. The draft lives
- * only in this card's memory.
+ * The card's inline reply (spec §2.5 rule 23): one chip per quick-reply choice the notification gave, which sends
+ * at once; the Reply button in the action row [open]s a text field and Send inside the card. While [sending] the
+ * card shows "Sending…" and no field; when the send ends the field clears, unless [replyFailed] says the host could
+ * not send, in which case the typed draft stays for a retry. The draft lives only in this card's memory.
  */
 @Composable
 private fun ReplySection(
     notification: RowNotification,
     onEvent: (AppPopupEvent) -> Unit,
+    open: Boolean,
     sending: Boolean,
     replyFailed: Boolean,
 ) {
     val reply = notification.reply ?: return
-    var open by remember(notification.key, reply.id) { mutableStateOf(false) }
     var draft by remember(notification.key, reply.id) { mutableStateOf("") }
     var wasSending by remember(notification.key, reply.id) { mutableStateOf(false) }
     LaunchedEffect(sending, replyFailed) {
@@ -308,11 +321,11 @@ private fun ReplySection(
         return
     }
     if (!open) {
+        if (reply.choices.isEmpty()) return
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-            modifier = Modifier.padding(top = Spacing.ExtraSmall),
+            modifier = Modifier.padding(top = Spacing.ExtraSmall, end = Spacing.Large),
         ) {
-            AssistChip(onClick = { open = true }, label = { Text(text = stringResource(R.string.apppopup_reply)) })
             for (choice in reply.choices) {
                 AssistChip(
                     onClick = { onEvent(AppPopupEvent.ReplyNotification(notification.key, reply.id, choice)) },

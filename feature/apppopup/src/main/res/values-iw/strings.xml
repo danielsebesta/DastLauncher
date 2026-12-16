@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">הסרה</string>
   <string name="apppopup_clear_all">ניקוי הכל</string>
   <string name="apppopup_show_all">הצגת הכל (%1$d)</string>
+  <string name="apppopup_notifications_only">הצגת התראות בלבד</string>
+  <string name="apppopup_notifications_with_shortcuts">הצגת קיצורי דרך גם כן</string>
   <string name="apppopup_show_fewer">הצגת פחות</string>
   <string name="apppopup_reply">תגובה</string>
   <string name="apppopup_reply_hint">כתיבת תגובה</string>

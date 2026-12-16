@@ -12,6 +12,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
@@ -53,6 +57,8 @@ internal fun RowPopupContent(
     val blocks = state.blocks(hasWidgetSlot = widget != null)
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    var notificationsOnly by rememberSaveable { mutableStateOf(false) }
+    val only = notificationsOnly && blocks.notifications.isNotEmpty()
     Column(modifier) {
         val header = content.toHeader(LocalContext.current.packageName)
         val onActivate = { onEvent(AppPopupEvent.LaunchApp(content.entryId)) }
@@ -65,24 +71,7 @@ internal fun RowPopupContent(
             closeTint = closeTint,
             icon = icon ?: { LetterIcon(label = header.title, profile = header.profile) },
         )
-        RetainedAnimatedVisibility(
-            value = blocks.stateLine,
-            enter = fadeIn(effects) + expandVertically(spatial),
-            exit = fadeOut(effects) + shrinkVertically(spatial),
-            label = "row popup state line",
-        ) { stateLine ->
-            StateLineRow(line = stateLine, onEvent = onEvent)
-        }
-        if (blocks.widget && widget != null) {
-            Column(
-                Modifier.fillMaxWidth().heightIn(
-                    max =
-                    windowSize().height * PopupMetrics.ROW_POPUP_WIDGET_FRACTION,
-                ),
-            ) {
-                widget()
-            }
-        }
+        StateLineAndWidget(blocks = blocks, widget = widget.takeUnless { only }, onEvent = onEvent)
         RowPopupAccessPrompt(visible = blocks.accessPrompt, onEvent = onEvent)
         RetainedAnimatedVisibility(
             value = blocks.notifications.takeIf { it.isNotEmpty() },
@@ -97,14 +86,46 @@ internal fun RowPopupContent(
                 sendingKeys = state.content.sendingReplyKeys,
                 replyFailed = state.notice is PopupNotice.ReplyFailed,
                 headingStyle = headingStyle,
+                notificationsOnly = only,
+                onToggleNotificationsOnly = { notificationsOnly = !notificationsOnly },
             )
         }
-        ShortcutsOrNothing(
-            blocks = blocks,
-            onEvent = onEvent,
-            headingStyle = headingStyle,
-            loadShortcutIcon = loadShortcutIcon,
-        )
+        if (!only) {
+            ShortcutsOrNothing(
+                blocks = blocks,
+                onEvent = onEvent,
+                headingStyle = headingStyle,
+                loadShortcutIcon = loadShortcutIcon,
+            )
+        }
+    }
+}
+
+@Composable
+private fun StateLineAndWidget(
+    blocks: RowPopupBlocks,
+    widget: (@Composable () -> Unit)?,
+    onEvent: (AppPopupEvent) -> Unit,
+) {
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
+    RetainedAnimatedVisibility(
+        value = blocks.stateLine,
+        enter = fadeIn(effects) + expandVertically(spatial),
+        exit = fadeOut(effects) + shrinkVertically(spatial),
+        label = "row popup state line",
+    ) { stateLine ->
+        StateLineRow(line = stateLine, onEvent = onEvent)
+    }
+    if (blocks.widget && widget != null) {
+        Column(
+            Modifier.fillMaxWidth().heightIn(
+                max =
+                windowSize().height * PopupMetrics.ROW_POPUP_WIDGET_FRACTION,
+            ),
+        ) {
+            widget()
+        }
     }
 }
 

@@ -1,10 +1,12 @@
 package dev.sebesta.dastlauncher.core.designsystem.component
 
 import androidx.compose.material3.Badge
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -26,12 +28,16 @@ internal fun formatNotificationCount(count: Int, locale: Locale): String =
  *
  * @param count the eligible notifications, already capped at 99.
  * @param exceedsCap true when the app has more than 99, which the marker shows as "99+".
+ * @param containerColor a calm tonal pill by default: a count is information, not an error, so it never takes the
+ *   alarm red a badge has by default.
  */
 @Composable
 fun NotificationCountBadge(
     count: Int,
     modifier: Modifier = Modifier,
     exceedsCap: Boolean = false,
+    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    contentColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
 ) {
     val locale = LocalConfiguration.current.locales.get(0)
     val formattedCount = remember(count, locale) { formatNotificationCount(count, locale) }
@@ -47,8 +53,12 @@ fun NotificationCountBadge(
         } else {
             formattedCount
         }
-    Badge(modifier = modifier.clearAndSetSemantics { contentDescription = description }) {
-        Text(text = label)
+    Badge(
+        modifier = modifier.clearAndSetSemantics { contentDescription = description },
+        containerColor = containerColor,
+        contentColor = contentColor,
+    ) {
+        Text(text = label, style = MaterialTheme.typography.labelMedium)
     }
 }
 

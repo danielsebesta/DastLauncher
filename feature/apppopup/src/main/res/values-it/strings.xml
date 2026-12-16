@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">Ignora</string>
   <string name="apppopup_clear_all">Cancella tutto</string>
   <string name="apppopup_show_all">Mostra tutto (%1$d)</string>
+  <string name="apppopup_notifications_only">Mostra solo le notifiche</string>
+  <string name="apppopup_notifications_with_shortcuts">Mostra anche le scorciatoie</string>
   <string name="apppopup_show_fewer">Mostra meno</string>
   <string name="apppopup_reply">Rispondi</string>
   <string name="apppopup_reply_hint">Scrivi una risposta</string>

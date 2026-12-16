@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -129,7 +130,18 @@ fun AppRow(
             }
         }
         if (notificationCount > 0) {
-            NotificationCountBadge(count = notificationCount, exceedsCap = notificationCountExceedsCap)
+            if (backdrop == Backdrop.Wallpaper) {
+                // The wallpaper's own accent pill, the one the Dast Button wears, so the count sits with the home.
+                val accents = DastTheme.onWallpaperColors.accents
+                NotificationCountBadge(
+                    count = notificationCount,
+                    exceedsCap = notificationCountExceedsCap,
+                    containerColor = accents.container.takeOrElse { MaterialTheme.colorScheme.secondaryContainer },
+                    contentColor = accents.onContainer.takeOrElse { MaterialTheme.colorScheme.onSecondaryContainer },
+                )
+            } else {
+                NotificationCountBadge(count = notificationCount, exceedsCap = notificationCountExceedsCap)
+            }
         }
         trailing?.invoke()
     }

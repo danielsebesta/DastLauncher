@@ -72,6 +72,8 @@
   <string name="apppopup_dismiss_notification">Dismiss</string>
   <string name="apppopup_clear_all">Clear all</string>
   <string name="apppopup_show_all">Show all (%1$d)</string>
+  <string name="apppopup_notifications_only">Show only notifications</string>
+  <string name="apppopup_notifications_with_shortcuts">Show shortcuts too</string>
   <string name="apppopup_show_fewer">Show fewer</string>
   <string name="apppopup_reply">Reply</string>
   <string name="apppopup_reply_hint">Type a reply</string>

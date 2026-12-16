@@ -69,6 +69,8 @@
     <string name="apppopup_dismiss_notification">Kapat</string>
     <string name="apppopup_clear_all">Tümünü temizle</string>
     <string name="apppopup_show_all">Tümünü göster (%1$d)</string>
+    <string name="apppopup_notifications_only">Yalnızca bildirimleri göster</string>
+    <string name="apppopup_notifications_with_shortcuts">Kısayolları da göster</string>
     <string name="apppopup_show_fewer">Daha az göster</string>
     <string name="apppopup_reply">Yanıtla</string>
     <string name="apppopup_reply_hint">Yanıt yazın</string>

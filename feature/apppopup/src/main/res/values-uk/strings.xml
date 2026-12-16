@@ -69,6 +69,8 @@
   <string name="apppopup_dismiss_notification">Відхилити</string>
   <string name="apppopup_clear_all">Очистити все</string>
   <string name="apppopup_show_all">Показати всі (%1$d)</string>
+  <string name="apppopup_notifications_only">Показати лише сповіщення</string>
+  <string name="apppopup_notifications_with_shortcuts">Показати також ярлики</string>
   <string name="apppopup_show_fewer">Показати менше</string>
   <string name="apppopup_reply">Відповісти</string>
   <string name="apppopup_reply_hint">Введіть відповідь</string>

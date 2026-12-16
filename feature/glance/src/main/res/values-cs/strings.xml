@@ -23,7 +23,12 @@
   <string name="glance_clock_style_spaced_thin">Tenké s rozestupy</string>
   <string name="glance_clock_style_spelled_out">Slovy</string>
   <string name="glance_clock_style_divider">S dělicí čarou</string>
-  <string name="glance_clock_minutes_zero">hodin</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">hodina</item>
+    <item quantity="few">hodiny</item>
+    <item quantity="many">hodiny</item>
+    <item quantity="other">hodin</item>
+  </plurals>
   <string name="glance_clock_minutes_single">nula %1$s</string>
   <string name="glance_menu_calendar">Kalendář</string>
   <string name="glance_menu_calendar_summary">Zobrazit další událost v záhlaví</string>
@@ -109,7 +114,7 @@
   <string-array name="glance_clock_numbers">
     <item>nula</item>
     <item>jedna</item>
-    <item>dva</item>
+    <item>dvě</item>
     <item>tři</item>
     <item>čtyři</item>
     <item>pět</item>

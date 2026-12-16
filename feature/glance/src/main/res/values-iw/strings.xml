@@ -23,7 +23,11 @@
   <string name="glance_clock_style_spaced_thin">דק ומרווח</string>
   <string name="glance_clock_style_spelled_out">במילים</string>
   <string name="glance_clock_style_divider">עם מפריד</string>
-  <string name="glance_clock_minutes_zero">בדיוק</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">בדיוק</item>
+    <item quantity="two">בדיוק</item>
+    <item quantity="other">בדיוק</item>
+  </plurals>
   <string name="glance_clock_minutes_single">ו%1$s</string>
   <string name="glance_menu_calendar">יומן</string>
   <string name="glance_menu_calendar_summary">הצגת האירוע הבא בכותרת</string>

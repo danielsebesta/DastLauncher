@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.feature.glance.R
@@ -24,7 +25,7 @@ internal fun SpelledOutFace(parts: ClockParts, ink: ClockInk, size: ClockSize, m
     }
     val numbers = stringArrayResource(R.array.glance_clock_numbers)
     val minutes = when {
-        minute == 0 -> stringResource(R.string.glance_clock_minutes_zero)
+        minute == 0 -> pluralStringResource(R.plurals.glance_clock_hours_zero, hour)
         minute < SINGLE_DIGIT_LIMIT -> stringResource(R.string.glance_clock_minutes_single, numbers[minute])
         else -> numbers[minute]
     }

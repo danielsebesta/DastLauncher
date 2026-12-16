@@ -23,7 +23,10 @@
   <string name="glance_clock_style_spaced_thin">Dünn, mit Abstand</string>
   <string name="glance_clock_style_spelled_out">Ausgeschrieben</string>
   <string name="glance_clock_style_divider">Geteilt</string>
-  <string name="glance_clock_minutes_zero">Uhr</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">Uhr</item>
+    <item quantity="other">Uhr</item>
+  </plurals>
   <string name="glance_clock_minutes_single">Uhr %1$s</string>
   <string name="glance_menu_calendar">Kalender</string>
   <string name="glance_menu_calendar_summary">Nächsten Termin in der Kopfzeile anzeigen</string>

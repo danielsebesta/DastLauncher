@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="glance_action_open_clock">Ouvrir l\'horloge</string>
   <string name="glance_action_open_calendar">Ouvrir l\'agenda</string>
   <string name="glance_action_open_alarm">Ouvrir l\'alarme</string>
@@ -23,7 +23,13 @@
   <string name="glance_clock_style_spaced_thin">Fin et espacé</string>
   <string name="glance_clock_style_spelled_out">En toutes lettres</string>
   <string name="glance_clock_style_divider">Séparé</string>
-  <string name="glance_clock_minutes_zero">heures</string>
+  <!-- The hour sits on the line above, so the unit carries no number of its own; lint ImpliedQuantity
+       expects one. -->
+  <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">
+    <item quantity="one">heures</item>
+    <item quantity="many">heures</item>
+    <item quantity="other">heures</item>
+  </plurals>
   <string name="glance_clock_minutes_single">zéro %1$s</string>
   <string name="glance_menu_calendar">Agenda</string>
   <string name="glance_menu_calendar_summary">Afficher le prochain événement dans l\'en-tête</string>

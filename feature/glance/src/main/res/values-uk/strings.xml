@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="glance_action_open_clock">Відкрити годинник</string>
   <string name="glance_action_open_calendar">Відкрити календар</string>
   <string name="glance_action_open_alarm">Відкрити будильник</string>
@@ -23,7 +23,14 @@
   <string name="glance_clock_style_spaced_thin">Розріджений тонкий</string>
   <string name="glance_clock_style_spelled_out">Словами</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
-  <string name="glance_clock_minutes_zero">рівно</string>
+  <!-- The hour sits on the line above, so the unit carries no number of its own; lint ImpliedQuantity
+       expects one. -->
+  <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">
+    <item quantity="one">рівно</item>
+    <item quantity="few">рівно</item>
+    <item quantity="many">рівно</item>
+    <item quantity="other">рівно</item>
+  </plurals>
   <string name="glance_clock_minutes_single">нуль %1$s</string>
   <string name="glance_menu_calendar">Календар</string>
   <string name="glance_menu_calendar_summary">Показати наступну подію в заголовку</string>

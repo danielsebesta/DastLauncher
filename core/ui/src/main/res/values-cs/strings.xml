@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">Zapněte přístup k oznámením, aby se zde zobrazovala</string>
+  <string name="ui_notification_access_card">Chcete-li zde vidět oznámení, zapněte přístup k oznámením.</string>
   <string name="ui_notification_access_allow">Povolit</string>
   <string name="ui_notification_access_not_now">Teď ne</string>
   <string name="ui_notification_access_title">Přístup k oznámením</string>

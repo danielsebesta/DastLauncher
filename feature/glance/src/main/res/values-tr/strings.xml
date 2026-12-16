@@ -24,7 +24,10 @@
     <string name="glance_clock_style_divider">Bölünmüş</string>
     <!-- Spoken time needs the repeated word (14:00 is "on dört sıfır sıfır"); the lint Typos check
          does not know that. -->
-    <string name="glance_clock_minutes_zero" tools:ignore="Typos">sıfır sıfır</string>
+    <plurals name="glance_clock_hours_zero" tools:ignore="Typos">
+      <item quantity="one">sıfır sıfır</item>
+      <item quantity="other">sıfır sıfır</item>
+    </plurals>
     <string name="glance_clock_minutes_single">%1$s</string>
     <string name="glance_menu_calendar">Takvim</string>
     <string name="glance_menu_calendar_summary">Başlıkta sıradaki etkinliği göster</string>

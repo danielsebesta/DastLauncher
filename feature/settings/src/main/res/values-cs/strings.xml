@@ -220,7 +220,7 @@
   <string name="settings_gesture_lock_service_turn_on">Zapnout</string>
   <string name="settings_gesture_lock_service_open_settings">Otevřít nastavení přístupnosti</string>
   <string name="settings_gesture_lock_service_summary_off">Umožňuje zamknout obrazovku gestem. Android ji zobrazuje jako službu přístupnosti</string>
-  <string name="settings_gesture_lock_service_summary_on">Zapnuto. Vypnete ji v systémovém nastavení přístupnosti</string>
+  <string name="settings_gesture_lock_service_summary_on">Zapnuto. Vypněte ji v systémovém nastavení přístupnosti</string>
   <string name="settings_gesture_lock_disclosure_title">Povolit DastLauncheru zamykat obrazovku?</string>
   <string name="settings_gesture_lock_disclosure_body">Android tuto funkci označuje jako službu přístupnosti. DastLauncher ji používá k jediné věci: zamkne obrazovku, když o to požádáte. Nečte obsah obrazovky, psaný text ani vaše aplikace. Kdykoli ji můžete vypnout. Android může tuto službu občas připomenout; to je normální.</string>
   <string name="settings_gesture_lock_disclosure_continue">Pokračovat</string>

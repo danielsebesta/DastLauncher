@@ -23,7 +23,14 @@
   <string name="glance_clock_style_spaced_thin">خفيف متباعد</string>
   <string name="glance_clock_style_spelled_out">بالكلمات</string>
   <string name="glance_clock_style_divider">مقسّم</string>
-  <string name="glance_clock_minutes_zero">تمامًا</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="zero">تمامًا</item>
+    <item quantity="one">تمامًا</item>
+    <item quantity="two">تمامًا</item>
+    <item quantity="few">تمامًا</item>
+    <item quantity="many">تمامًا</item>
+    <item quantity="other">تمامًا</item>
+  </plurals>
   <string name="glance_clock_minutes_single">و%1$s</string>
   <string name="glance_menu_calendar">التقويم</string>
   <string name="glance_menu_calendar_summary">إظهار الحدث التالي في الترويسة</string>

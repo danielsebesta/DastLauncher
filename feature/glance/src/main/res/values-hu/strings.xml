@@ -22,7 +22,10 @@
   <string name="glance_clock_style_spaced_thin">Ritkított vékony</string>
   <string name="glance_clock_style_spelled_out">Kiírva</string>
   <string name="glance_clock_style_divider">Elválasztott</string>
-  <string name="glance_clock_minutes_zero">óra</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">óra</item>
+    <item quantity="other">óra</item>
+  </plurals>
   <string name="glance_clock_minutes_single">óra %1$s</string>
   <string name="glance_menu_calendar">Naptár</string>
   <string name="glance_menu_calendar_summary">A következő esemény megjelenítése a fejlécben</string>

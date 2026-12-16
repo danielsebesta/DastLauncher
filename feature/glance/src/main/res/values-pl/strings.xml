@@ -23,7 +23,12 @@
   <string name="glance_clock_style_spaced_thin">Rozstrzelony cienki</string>
   <string name="glance_clock_style_spelled_out">Słownie</string>
   <string name="glance_clock_style_divider">Rozdzielony</string>
-  <string name="glance_clock_minutes_zero">zero zero</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">zero zero</item>
+    <item quantity="few">zero zero</item>
+    <item quantity="many">zero zero</item>
+    <item quantity="other">zero zero</item>
+  </plurals>
   <string name="glance_clock_minutes_single">zero %1$s</string>
   <string name="glance_menu_calendar">Kalendarz</string>
   <string name="glance_menu_calendar_summary">Pokazuj następne wydarzenie w nagłówku</string>

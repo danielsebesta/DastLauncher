@@ -23,7 +23,10 @@
   <string name="glance_clock_style_spaced_thin">Wijd en dun</string>
   <string name="glance_clock_style_spelled_out">Uitgeschreven</string>
   <string name="glance_clock_style_divider">Gesplitst</string>
-  <string name="glance_clock_minutes_zero">uur</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">uur</item>
+    <item quantity="other">uur</item>
+  </plurals>
   <string name="glance_clock_minutes_single">nul %1$s</string>
   <string name="glance_menu_calendar">Agenda</string>
   <string name="glance_menu_calendar_summary">Toon het volgende evenement in de kop</string>

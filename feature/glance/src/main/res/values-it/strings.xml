@@ -22,7 +22,11 @@
   <string name="glance_clock_style_spaced_thin">Sottile e distanziato</string>
   <string name="glance_clock_style_spelled_out">In lettere</string>
   <string name="glance_clock_style_divider">Diviso</string>
-  <string name="glance_clock_minutes_zero">in punto</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">in punto</item>
+    <item quantity="many">in punto</item>
+    <item quantity="other">in punto</item>
+  </plurals>
   <string name="glance_clock_minutes_single">e %1$s</string>
   <string name="glance_menu_calendar">Calendario</string>
   <string name="glance_menu_calendar_summary">Mostra il prossimo evento nell’intestazione</string>

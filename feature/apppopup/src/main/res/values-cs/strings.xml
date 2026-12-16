@@ -17,8 +17,8 @@
   <string name="apppopup_create_shortcut">Vytvořit zkratku</string>
   <string name="apppopup_tag_work">Pracovní</string>
   <string name="apppopup_tag_private">Soukromé</string>
-  <string name="apppopup_tag_paused">Pozastaveno</string>
-  <string name="apppopup_tag_suspended">Omezeno</string>
+  <string name="apppopup_tag_paused">Pauza</string>
+  <string name="apppopup_tag_suspended">Pozastaveno</string>
   <string name="apppopup_tag_archived">Archivováno</string>
   <string name="apppopup_tag_hidden">Skryto</string>
   <string name="apppopup_tag_new">Nové</string>
@@ -107,7 +107,7 @@
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Jedno nebo dvě písmena</string>
   <string name="apppopup_monogram_apply">Použít monogram</string>
-  <string name="apppopup_notification_access">Zapněte přístup k oznámením, aby se zde zobrazovala</string>
+  <string name="apppopup_notification_access">Chcete-li zde vidět oznámení, zapněte přístup k oznámením.</string>
   <string name="apppopup_notification_access_allow">Povolit</string>
   <string name="apppopup_notification_access_not_now">Teď ne</string>
   <string name="apppopup_notification_dismissed">Oznámení zahozeno</string>

@@ -23,8 +23,12 @@
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
   <string name="glance_clock_style_spelled_out">Spelled out</string>
   <string name="glance_clock_style_divider">Divided</string>
-  <!-- Second line of the spelled-out clock when minutes are :00 (below the hour from glance_clock_numbers). -->
-  <string name="glance_clock_minutes_zero">o\'clock</string>
+  <!-- Second line of the spelled-out clock on the hour (below the hour from glance_clock_numbers); the quantity is
+       the hour so languages can decline the hour word. -->
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">o\'clock</item>
+    <item quantity="other">o\'clock</item>
+  </plurals>
   <!-- Second line of the spelled-out clock for minutes :01–:09; %1$s is a word from glance_clock_numbers. -->
   <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>

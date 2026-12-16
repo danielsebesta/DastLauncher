@@ -23,7 +23,12 @@
   <string name="glance_clock_style_spaced_thin">Roztiahnuté a tenké</string>
   <string name="glance_clock_style_spelled_out">Vypísané slovom</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
-  <string name="glance_clock_minutes_zero">presne</string>
+  <plurals name="glance_clock_hours_zero">
+    <item quantity="one">presne</item>
+    <item quantity="few">presne</item>
+    <item quantity="many">presne</item>
+    <item quantity="other">presne</item>
+  </plurals>
   <string name="glance_clock_minutes_single">nula %1$s</string>
   <string name="glance_menu_calendar">Kalendár</string>
   <string name="glance_menu_calendar_summary">Zobraziť ďalšiu udalosť v hlavičke</string>

@@ -42,7 +42,7 @@
   <string name="apppopup_create">Maken</string>
   <string name="apppopup_cancel">Annuleren</string>
   <string name="apppopup_rename">Naam wijzigen</string>
-  <string name="apppopup_edit_members">Leden bewerken</string>
+  <string name="apppopup_edit_members">Apps in map bewerken</string>
   <string name="apppopup_delete_folder">Map verwijderen</string>
   <string name="apppopup_delete_folder_body">De apps blijven geïnstalleerd en staan in de app-lijst.</string>
   <string name="apppopup_delete">Verwijderen</string>
@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">Volgorde wijzigen</string>
   <string name="apppopup_remove">Verwijderen</string>
   <string name="apppopup_add_apps">Apps toevoegen</string>
-  <string name="apppopup_open_app_sheet">Venster van %1$s openen</string>
+  <string name="apppopup_open_app_sheet">Menu van %1$s openen</string>
   <string name="apppopup_app_options">App-opties</string>
   <string name="apppopup_shortcut_options">Snelkoppelingsopties</string>
   <string name="apppopup_undo">Ongedaan maken</string>
@@ -82,7 +82,7 @@
   <string name="apppopup_pause_before_opening">Pauzeren vóór openen</string>
   <string name="apppopup_pause_before_opening_summary">Voegt een korte wachttijd toe</string>
   <string name="apppopup_dont_suggest">Deze app niet voorstellen</string>
-  <string name="apppopup_popup_content">Pop-upinhoud</string>
+  <string name="apppopup_popup_content">Inhoud van het rijmenu</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">De widget die voor deze app is toegevoegd</string>
   <string name="apppopup_popup_notifications">Meldingen</string>
@@ -111,7 +111,7 @@
   <string name="apppopup_notification_dismissed">Melding gewist</string>
   <string name="apppopup_cant_dismiss">Kan niet worden gewist</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d lid</item>
-    <item quantity="other">%1$d leden</item>
+    <item quantity="one">%1$d app</item>
+    <item quantity="other">%1$d apps</item>
   </plurals>
 </resources>

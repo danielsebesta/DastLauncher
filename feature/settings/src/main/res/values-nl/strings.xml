@@ -319,7 +319,7 @@
   <string name="backup_section_favourites">Favorieten en mappen</string>
   <string name="backup_section_renames">Hernoemingen</string>
   <string name="backup_section_hidden">Verborgen apps</string>
-  <string name="backup_section_popup_content">Pop-upinhoud</string>
+  <string name="backup_section_popup_content">Inhoud van het rijmenu</string>
   <string name="backup_section_icons">Pictogramkeuzes</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Gebruiksgeschiedenis</string>
@@ -368,14 +368,14 @@
   <string name="settings_search_synonyms_clock_tap">tap, click, header, time, glance, tik, tikken, kop, tijd, glance</string>
   <string name="settings_search_synonyms_date_tap">tap, click, header, date, agenda, today, tik, tikken, kop, datum, agenda, vandaag</string>
   <string name="settings_search_synonyms_hide_status_bar">status bar, immersive, fullscreen, peek, statusbalk, meeslepend, volledig scherm, gluren</string>
-  <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, oriëntatie, liggend, staand, draaien</string>
+  <string name="settings_search_synonyms_rotation">orientation, landscape, portrait, rotate, oriëntatie, schermrotatie, liggend, staand, draaien</string>
   <string name="settings_search_synonyms_favourite_names">dock, favorites, labels, icons only, dock, favorieten, namen, alleen pictogrammen</string>
   <string name="settings_search_synonyms_rail">drawer, app list, alphabet, a-z, scrubber, app-lijst, alfabet, a-z, alfabetbalk</string>
   <string name="settings_search_synonyms_tick">haptics, vibration, drawer, haptiek, trillen, vibratie, app-lijst</string>
   <string name="settings_search_synonyms_suggestions">dock, favorites, predictions, most used, dock, favorieten, voorspellingen, meest gebruikt</string>
   <string name="settings_search_synonyms_sort">drawer, app list, order, frequency, app-lijst, volgorde, frequentie</string>
   <string name="settings_search_synonyms_web_engine">browser, internet, google, duckduckgo, seznam, browser, zoekmachine, google, duckduckgo</string>
-  <string name="settings_search_synonyms_notification_access">notifications, alerts, listener, previews, badges, meldingen, waarschuwingen, listener, voorbeelden, badges</string>
+  <string name="settings_search_synonyms_notification_access">notifications, alerts, listener, previews, badges, meldingen, waarschuwingen, meldingsvoorbeeld, meldingsvoorbeelden, meldingsservice, badges</string>
   <string name="settings_search_synonyms_do_not_disturb">dnd, silent, quiet, interruptions, niet storen, stil, rustig, onderbrekingen</string>
   <string name="settings_search_synonyms_notification_summary">digest, daily, schedule, recap, report, overzicht, dagelijks, planning, samenvatting, verslag</string>
   <string name="settings_search_synonyms_notification_summary_times">time, hour, when, morning, evening, tijd, uur, wanneer, ochtend, avond</string>

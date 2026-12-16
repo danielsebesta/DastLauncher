@@ -443,5 +443,9 @@
   <string name="settings_dast_action_voice_assistant_summary">Starts the voice assistant, when the phone has one</string>
   <string name="settings_dast_action_shortcut">App shortcut</string>
   <string name="settings_dast_action_shortcut_of">Shortcut of %1$s</string>
+  <string name="settings_language_title">Language</string>
+  <string name="settings_language_system_summary">DastLauncher follows the system language</string>
+  <string name="settings_language_unavailable">Language settings are not available on this device.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, system language, app language, translation</string>
 </resources>
 

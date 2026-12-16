@@ -497,4 +497,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Uruchamia asystenta głosowego, jeśli telefon go ma</string>
   <string name="settings_dast_action_shortcut">Skrót aplikacji</string>
   <string name="settings_dast_action_shortcut_of">Skrót aplikacji %1$s</string>
+  <string name="settings_language_title">Język</string>
+  <string name="settings_language_system_summary">DastLauncher używa języka systemu</string>
+  <string name="settings_language_unavailable">Ustawienia języka są niedostępne na tym urządzeniu.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, język systemu, język aplikacji, tłumaczenie, język</string>
 </resources>

@@ -440,4 +440,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Elindítja a hangasszisztenst, ha van a telefonon</string>
   <string name="settings_dast_action_shortcut">Alkalmazás parancsikonja</string>
   <string name="settings_dast_action_shortcut_of">A %1$s parancsikonja</string>
+  <string name="settings_language_title">Nyelv</string>
+  <string name="settings_language_system_summary">A DastLauncher a rendszer nyelvét használja</string>
+  <string name="settings_language_unavailable">A nyelvi beállítások nem érhetők el ezen az eszközön.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, rendszer nyelve, alkalmazás nyelve, fordítás, nyelv</string>
 </resources>

@@ -440,4 +440,8 @@
     <string name="settings_dast_action_voice_assistant_summary">Telefonda varsa sesli asistanı başlatır</string>
     <string name="settings_dast_action_shortcut">Uygulama kısayolu</string>
     <string name="settings_dast_action_shortcut_of">%1$s kısayolu</string>
+  <string name="settings_language_title">Dil</string>
+  <string name="settings_language_system_summary">DastLauncher sistem dilini kullanır</string>
+  <string name="settings_language_unavailable">Dil ayarları bu cihazda kullanılamıyor.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, sistem dili, uygulama dili, çeviri, dil</string>
 </resources>

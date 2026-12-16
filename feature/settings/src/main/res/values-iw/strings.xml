@@ -446,4 +446,8 @@
   <string name="settings_dast_action_voice_assistant_summary">מפעיל את העוזר הקולי, אם יש כזה בטלפון</string>
   <string name="settings_dast_action_shortcut">קיצור דרך של אפליקציה</string>
   <string name="settings_dast_action_shortcut_of">קיצור דרך של %1$s</string>
+  <string name="settings_language_title">שפה</string>
+  <string name="settings_language_system_summary">DastLauncher משתמש בשפת המערכת</string>
+  <string name="settings_language_unavailable">הגדרות השפה אינן זמינות במכשיר הזה.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, שפה, שפת מערכת, שפת האפליקציה, תרגום</string>
 </resources>

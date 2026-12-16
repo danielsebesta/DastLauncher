@@ -452,4 +452,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Запускає голосового помічника, якщо він є на телефоні</string>
   <string name="settings_dast_action_shortcut">Ярлик додатка</string>
   <string name="settings_dast_action_shortcut_of">Ярлик додатка %1$s</string>
+  <string name="settings_language_title">Мова</string>
+  <string name="settings_language_system_summary">DastLauncher використовує мову системи</string>
+  <string name="settings_language_unavailable">Налаштування мови недоступні на цьому пристрої.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, мова системи, мова застосунку, переклад, мова</string>
 </resources>

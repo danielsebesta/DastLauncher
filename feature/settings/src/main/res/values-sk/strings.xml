@@ -452,4 +452,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Spustí hlasového asistenta, ak ho telefón má</string>
   <string name="settings_dast_action_shortcut">Skratka aplikácie</string>
   <string name="settings_dast_action_shortcut_of">Skratka aplikácie %1$s</string>
+  <string name="settings_language_title">Jazyk</string>
+  <string name="settings_language_system_summary">DastLauncher používa jazyk systému</string>
+  <string name="settings_language_unavailable">Nastavenia jazyka nie sú v tomto zariadení dostupné.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, jazyk systému, jazyk aplikácie, preklad</string>
 </resources>

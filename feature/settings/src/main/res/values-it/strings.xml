@@ -446,4 +446,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Avvia l’assistente vocale, se disponibile sul telefono</string>
   <string name="settings_dast_action_shortcut">Scorciatoia app</string>
   <string name="settings_dast_action_shortcut_of">Scorciatoia di %1$s</string>
+  <string name="settings_language_title">Lingua</string>
+  <string name="settings_language_system_summary">DastLauncher segue la lingua di sistema</string>
+  <string name="settings_language_unavailable">Le impostazioni della lingua non sono disponibili su questo dispositivo.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, lingua di sistema, lingua dell’app, traduzione, lingua</string>
 </resources>

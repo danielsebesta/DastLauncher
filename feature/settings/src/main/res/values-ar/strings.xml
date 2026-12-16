@@ -464,4 +464,8 @@
   <string name="settings_dast_action_voice_assistant_summary">يشغّل المساعد الصوتي، إن وُجد على الهاتف</string>
   <string name="settings_dast_action_shortcut">اختصار تطبيق</string>
   <string name="settings_dast_action_shortcut_of">اختصار من %1$s</string>
+  <string name="settings_language_title">اللغة</string>
+  <string name="settings_language_system_summary">يتبع DastLauncher لغة النظام</string>
+  <string name="settings_language_unavailable">إعدادات اللغة غير متاحة على هذا الجهاز.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, system language, app language, translation, لغة, اللغة, إعدادات اللغة</string>
 </resources>

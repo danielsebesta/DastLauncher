@@ -440,4 +440,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Startet den Sprachassistenten, sofern auf dem Smartphone vorhanden</string>
   <string name="settings_dast_action_shortcut">App-Verknüpfung</string>
   <string name="settings_dast_action_shortcut_of">Verknüpfung von %1$s</string>
+  <string name="settings_language_title">Sprache</string>
+  <string name="settings_language_system_summary">DastLauncher verwendet die Systemsprache</string>
+  <string name="settings_language_unavailable">Spracheinstellungen sind auf diesem Gerät nicht verfügbar.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, systemsprache, app-sprache, übersetzung, sprache</string>
 </resources>

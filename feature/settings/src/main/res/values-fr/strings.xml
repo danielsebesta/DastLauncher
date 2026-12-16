@@ -446,4 +446,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Lance l\'assistant vocal, si le téléphone en a un</string>
   <string name="settings_dast_action_shortcut">Raccourci d\'appli</string>
   <string name="settings_dast_action_shortcut_of">Raccourci de %1$s</string>
+  <string name="settings_language_title">Langue</string>
+  <string name="settings_language_system_summary">DastLauncher suit la langue du système</string>
+  <string name="settings_language_unavailable">Les paramètres de langue ne sont pas disponibles sur cet appareil.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, langue du système, langue de l’application, traduction, langue</string>
 </resources>

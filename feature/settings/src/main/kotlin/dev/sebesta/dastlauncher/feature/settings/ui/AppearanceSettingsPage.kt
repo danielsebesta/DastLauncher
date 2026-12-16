@@ -184,6 +184,9 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
+        setting(SearchableSetting.Language) {
+            AppearanceLanguageRow(enabled)
+        }
     }
 }
 

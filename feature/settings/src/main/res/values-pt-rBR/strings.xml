@@ -446,4 +446,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Inicia o assistente de voz, se houver um no telefone</string>
   <string name="settings_dast_action_shortcut">Atalho de app</string>
   <string name="settings_dast_action_shortcut_of">Atalho de %1$s</string>
+  <string name="settings_language_title">Idioma</string>
+  <string name="settings_language_system_summary">DastLauncher segue o idioma do sistema</string>
+  <string name="settings_language_unavailable">As configurações de idioma não estão disponíveis neste dispositivo.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, idioma do sistema, idioma do app, tradução, idioma</string>
 </resources>

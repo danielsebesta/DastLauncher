@@ -38,6 +38,9 @@ class SettingsSearchViewModelTest {
             R.string.settings_private_space_title to "Private space",
             R.string.settings_private_space_hide_title to "Hide when locked",
             R.string.settings_search_synonyms_private_space to "soukromý prostor",
+            R.string.settings_language_title to "Language",
+            R.string.settings_search_synonyms_language to
+                "language, jazyk, locale, system language, app language, translation",
         ),
     )
 
@@ -66,6 +69,14 @@ class SettingsSearchViewModelTest {
         val state = settled()
         assertEquals("thumb", state.searchQuery)
         assertEquals(listOf(SearchableSetting.ThumbSide), state.searchResults)
+    }
+
+    @Test
+    fun languageIsFindableByEnglishAndCzechTerms() = withViewModel { viewModel ->
+        viewModel.onEvent(SettingsEvent.SearchQueryChanged("language"))
+        assertEquals(listOf(SearchableSetting.Language), settled().searchResults)
+        viewModel.onEvent(SettingsEvent.SearchQueryChanged("jazyk"))
+        assertEquals(listOf(SearchableSetting.Language), settled().searchResults)
     }
 
     @Test

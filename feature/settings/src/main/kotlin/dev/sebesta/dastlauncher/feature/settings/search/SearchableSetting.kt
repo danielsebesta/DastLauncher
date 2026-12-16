@@ -76,6 +76,11 @@ enum class SearchableSetting(
         ),
         R.string.settings_search_synonyms_themes,
     ),
+    Language(
+        SettingsPage.Appearance,
+        R.string.settings_language_title,
+        synonyms = R.string.settings_search_synonyms_language,
+    ),
     Font(
         SettingsPage.Appearance,
         R.string.settings_font_title,

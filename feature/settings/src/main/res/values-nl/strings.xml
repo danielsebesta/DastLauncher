@@ -440,4 +440,8 @@
   <string name="settings_dast_action_voice_assistant_summary">Start de spraakassistent, als de telefoon er een heeft</string>
   <string name="settings_dast_action_shortcut">Appsnelkoppeling</string>
   <string name="settings_dast_action_shortcut_of">Snelkoppeling van %1$s</string>
+  <string name="settings_language_title">Taal</string>
+  <string name="settings_language_system_summary">DastLauncher volgt de systeemtaal</string>
+  <string name="settings_language_unavailable">Taalinstellingen zijn niet beschikbaar op dit apparaat.</string>
+  <string name="settings_search_synonyms_language">language, jazyk, locale, systeemtaal, app-taal, vertaling, taal</string>
 </resources>

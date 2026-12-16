@@ -20,7 +20,7 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 - **Glance header.** 8 typographic clock styles, configurable clock/date tap targets, next calendar event, alarm/timer and battery slots, plus a header menu.
 - **Connected search.** Typo-tolerant ranking across apps, device settings screens, contacts, shortcuts, calculator, unit converter, offline time zones and `/`-prefixed slash commands.
 - **Notifications & media.** In-memory notification badges and row previews, app/row popups with inline replies and actions, an on-demand notification summary and scheduled digest, and a wired media playback card with headphone music-app suggestions.
-- **Widgets.** List-style widget picker with letter rail and search, inline home widgets, swipeable widget stacks, clock replacement, full-screen widgets, and widgets inside app and folder popups.
+- **Widgets.** List-style widget picker with letter rail and search, inline home widgets, swipeable widget stacks, clock replacement, full-screen widgets, incoming widget pin requests, and widgets inside app and folder popups.
 - **Themes & customisation.** Light, dark and pitch-black modes, wallpaper/preset/custom HCT accents, 6 ready-made theme presets with a sweep reveal animation, wallpaper dim, 12 icon shapes, icon packs with Material Symbols monochrome fallback, and bundled (Allo, Plus Jakarta Sans) or custom font files.
 - **Profiles & privacy.** Work profile pause/badge, Private Space section and search/settings integration (hidden when locked, never exported), and optional AES-256-GCM password-encrypted local backup/restore (also available on the welcome screen).
 
@@ -36,26 +36,26 @@ A list-first Android launcher you can drive with one thumb, built with Jetpack C
 
 ## Roadmap
 
-How far we are from a real product, counted on **2026-12-15** at `rb262` HEAD (`18d3fc1d`):
+How far we are from a real product, counted on **2026-12-16** against `origin/main` (`9d7349fa`):
 
 | Goal | Progress |
 |---|---|
-| **Daily-usable launcher** (M0–M3) | `█████████░` 89 % |
-| **Release 1.0** (M0–M9) | `████████░░` 78 % |
+| **Daily-usable launcher** (M0–M3) | `█████████░` 91 % |
+| **Release 1.0** (M0–M9) | `████████░░` 81 % |
 | **Niagara parity (1.0)** | `█████████░` 95 % |
 
 | Milestone | What it delivers | Progress | Missing |
 |---|---|---|---|
 | M0 Foundation | Gradle project, CI, app shell that can be set as the home app | `██████████` 100 % | |
-| M1 Research and specs | Functional specs for every area | `███████░░░` 70 % | spec critique, maintainer sign-off |
-| M2 Design system | Theme, tokens, components, screenshot tests | `█████████░` 88 % | refresh and close [the M2 audit](docs/research/m2-material3-audit.md) after its implemented fixes |
-| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████████░` 91 % | folder creation from the app list (parity P11); device-recorded budgets (macrobenchmarks and Baseline Profile are merged, #50) |
+| M1 Research and specs | Functional specs for every area | `████████░░` 80 % | maintainer sign-off on the specs (cross-spec critique landed in [spec-critique-2026-12.md](docs/research/spec-critique-2026-12.md), #275) |
+| M2 Design system | Theme, tokens, components, screenshot tests | `█████████░` 88 % | close F-25 (partially open) and combined dark + 200 % / per-state goldens in [the M2 audit](docs/research/m2-material3-audit.md) (audit refreshed in #273) |
+| M3 Core launcher | Favourites, alphabet rail, app list, app actions, work profile | `█████████░` 91 % | folder creation from the app list (parity P11); device-recorded budgets (benchmarks merged, #50) |
 | M4 Search | Search engine and providers, calculator, unit converter | `█████████░` 94 % | (search benchmark for M4 exit not yet recorded) |
-| M5 Live content | Notifications, media controls, glance header | `█████████░` 88 % | weather from an installed provider app (no data contract yet); scheduled digest alarm not yet device-tested |
-| M6 Widgets | Widget hosting, placement, stacks | `████████░░` 75 % | pin-widget requests (`CONFIRM_PIN_APPWIDGET`); live widget host not yet device-tested |
+| M5 Live content | Notifications, media controls, glance header | `█████████░` 88 % | weather from an installed provider app (G4, no data contract yet); scheduled digest alarm proven in Robolectric (#274), not yet device-tested |
+| M6 Widgets | Widget hosting, placement, stacks | `█████████░` 88 % | live widget host and incoming `CONFIRM_PIN_APPWIDGET` flow not yet device-tested (pin-widget handling landed in #280) |
 | M7 Customisation | Icon packs, themes, fonts, gestures, backup | `████████░░` 83 % | live-preview theme editor (parity C3); live lock-out warning UI in Settings (`LockOut` logic and backup repair exist) |
-| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `██████░░░░` 63 % | live TalkBack/Switch Access pass and Gemini review; device performance and battery pass against budgets (off-main `HomeViewModel` and frame fixes landed; Private Space not yet tested on Android 15+ hardware) |
-| M9 Release 1.0 | Translations, F-Droid and store listing | `░░░░░░░░░░` 0 % | everything |
+| M8 Platform polish | Private Space, predictive back, accessibility and performance passes | `██████░░░░` 63 % | open P1–P2 assistive gaps ([input-and-assistive-audit.md](docs/research/input-and-assistive-audit.md); keyboard/gamepad/mouse landed in #302), live TalkBack/Switch Access pass and Gemini review; device performance and battery pass against budgets (off-main `HomeViewModel`, lazy row bounds #283 and #306 landed); Private Space not yet tested on Android 15+ hardware |
+| M9 Release 1.0 | Translations, F-Droid and store listing | `██░░░░░░░░` 17 % | final name and application ID gate, remaining translation fixes and native review (14 locales registered #298, checker #279, partial editorial review #295/#299), `SECURITY.md` / privacy statement / fastlane images (`en-US`/`cs-CZ` metadata scaffolded #277), release signing and reproducible F-Droid build, Play path, publishing |
 
 **Post-1.0** (deferred in [the plan](docs/PLAN.md#3-scope-of-10), so excluded from the percentages above): the calendar and files search providers; the widget page; and every layout beyond one column — the expanded-width supporting pane, list-detail settings and hinge avoidance.
 
@@ -96,7 +96,7 @@ data/
   widgets/         saved widget records (provider and size), recovery planning, widget stack, popup widgets and height limits
 feature/
   apppopup/        app sheet, folder sheet and row popup screens wired into home
-  glance/          12-style clock and date header, glance/home menu, notification summary with scheduled digest, and pure slot-choice logic (calendar, alarm, battery, weather)
+  glance/          8-style clock and date header, glance/home menu, notification summary with scheduled digest, and pure slot-choice logic (calendar, alarm, battery, weather)
   home/            the one-column home: favourites, alphabet rail, app list, Dast Button with quick pick, Private Space section and home menu
   mediacard/       playback card and music-app suggestion UI wired into home
   search/          the search screen over home

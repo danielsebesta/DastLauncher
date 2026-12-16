@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">De klok openen</string>
+  <string name="glance_action_open_calendar">De agenda openen</string>
+  <string name="glance_action_open_alarm">De wekker openen</string>
+  <string name="glance_action_open_battery">Accu-instellingen openen</string>
+  <string name="glance_action_open_event">Het evenement openen</string>
+  <string name="glance_action_allow_calendar">Agendatoegang toestaan</string>
+  <string name="glance_action_hide_media">Mediabediening verbergen</string>
+  <string name="glance_action_show_media">Mediabediening tonen</string>
+  <string name="glance_action_open_menu">Startschermmenu openen</string>
+  <string name="glance_action_open_search">Zoeken openen</string>
+  <string name="glance_action_lock_screen">Het scherm vergrendelen</string>
+  <string name="glance_action_open_app">De app openen</string>
+
+  <string name="glance_menu_title">Startschermmenu</string>
+  <string name="glance_menu_clock_style">Klokstijl</string>
+  <string name="glance_menu_clock_style_default">Standaard</string>
+  <string name="glance_menu_clock_style_bold">Vet in twee regels</string>
+  <string name="glance_clock_style_compact">Compact</string>
+  <string name="glance_clock_style_tonal_two_line">Tonaal in twee regels</string>
+  <string name="glance_clock_style_weight_contrast">Vet en licht</string>
+  <string name="glance_clock_style_spaced_thin">Wijd en dun</string>
+  <string name="glance_clock_style_spelled_out">Uitgeschreven</string>
+  <string name="glance_clock_style_divider">Gesplitst</string>
+  <string name="glance_clock_minutes_zero">uur</string>
+  <string name="glance_clock_minutes_single">nul %1$s</string>
+  <string name="glance_menu_calendar">Agenda</string>
+  <string name="glance_menu_calendar_summary">Toon het volgende evenement in de kop</string>
+  <string name="glance_menu_add_widget">Aangepaste widget toevoegen</string>
+  <string name="glance_menu_move_resize_widget">Widget verplaatsen / formaat wijzigen</string>
+  <string name="glance_menu_show_media">Mediaspeler tonen</string>
+  <string name="glance_menu_battery_percentage">Accupercentage tonen</string>
+  <string name="glance_menu_battery_percentage_summary">Toont de accu altijd in de kop</string>
+  <string name="glance_menu_move_block">Klok &amp; favorieten verplaatsen</string>
+  <string name="glance_menu_go_to_favourites">Naar favorieten gaan</string>
+  <string name="glance_menu_go_to_favourites_summary">Houd een favoriet lang ingedrukt om de volgorde te wijzigen</string>
+  <string name="glance_menu_settings">DastLauncher-instellingen</string>
+
+  <string name="glance_slot_alarm">Alarm %1$s</string>
+  <string name="glance_slot_charging">Opladen · %1$d%%</string>
+  <string name="glance_slot_low_battery">Accu bijna leeg · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Accubesparing · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Accu · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Volgend evenement tonen</string>
+  <string name="glance_do_not_disturb_on">Niet storen aan</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">begint nu</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">over %1$d minuut</item>
+    <item quantity="other">over %1$d minuten</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">Meldingsoverzicht</string>
+  <string name="glance_menu_notification_summary_summary">Wat er wacht, app voor app</string>
+
+  <string name="glance_summary_title">Meldingsoverzicht</string>
+  <string name="glance_summary_open">Openen</string>
+  <string name="glance_summary_work">Werk</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Inhoud verborgen</string>
+  <string name="glance_summary_open_failed">Kan melding niet openen</string>
+  <string name="glance_summary_empty_title">Geen meldingen</string>
+  <string name="glance_summary_empty_message">Je bent helemaal bij.</string>
+  <string name="glance_summary_access_message">Zet toegang tot meldingen aan om hier een overzicht van je meldingen te zien</string>
+  <string name="glance_summary_access_allow">Toestaan</string>
+  <string name="glance_summary_access_not_now">Niet nu</string>
+  <string name="glance_summary_open_app">App openen</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Melding van %1$s wissen</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">%1$d meer tonen</item>
+    <item quantity="other">%1$d meer tonen</item>
+  </plurals>
+  <string name="glance_summary_show_less">Minder tonen</string>
+  <string name="glance_summary_close">Overzicht sluiten</string>
+  <string name="glance_summary_close_and_schedule">Sluiten &amp; volgende inplannen</string>
+  <string name="glance_summary_next_at">Volgend overzicht om %1$s</string>
+  <string name="glance_summary_schedule_hint">Krijg één stille melding met alleen de aantallen, op tijden die jij kiest.</string>
+  <string name="glance_summary_channel_name">Meldingsoverzicht</string>
+  <string name="glance_summary_channel_description">Een stille notitie over hoeveel meldingen er wachten.</string>
+  <string name="glance_schedule_title">Dagelijks overzicht</string>
+  <string name="glance_schedule_explanation">Op de tijden hieronder plaatst DastLauncher één stille melding die zegt hoeveel meldingen er wachten, en niets over wat ze zeggen. Tikken opent dit overzicht.</string>
+  <string name="glance_schedule_turn_on">Aanzetten</string>
+  <string name="glance_schedule_cancel">Annuleren</string>
+  <string name="glance_schedule_permission_denied">Meldingen zijn geblokkeerd voor DastLauncher, dus het overzicht kan niet worden geplaatst. Sta ze toe in de systeeminstellingen en probeer het opnieuw.</string>
+  <string name="glance_schedule_add_time">Tijd toevoegen</string>
+  <string name="glance_schedule_remove_time">%1$s verwijderen</string>
+  <string name="glance_schedule_time_title">Overzichttijd</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d melding</item>
+    <item quantity="other">%1$d meldingen</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s van %2$d app</item>
+    <item quantity="other">%1$s van %2$d apps</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>nul</item>
+    <item>een</item>
+    <item>twee</item>
+    <item>drie</item>
+    <item>vier</item>
+    <item>vijf</item>
+    <item>zes</item>
+    <item>zeven</item>
+    <item>acht</item>
+    <item>negen</item>
+    <item>tien</item>
+    <item>elf</item>
+    <item>twaalf</item>
+    <item>dertien</item>
+    <item>veertien</item>
+    <item>vijftien</item>
+    <item>zestien</item>
+    <item>zeventien</item>
+    <item>achttien</item>
+    <item>negentien</item>
+    <item>twintig</item>
+    <item>eenentwintig</item>
+    <item>tweeëntwintig</item>
+    <item>drieëntwintig</item>
+    <item>vierentwintig</item>
+    <item>vijfentwintig</item>
+    <item>zesentwintig</item>
+    <item>zevenentwintig</item>
+    <item>achtentwintig</item>
+    <item>negenentwintig</item>
+    <item>dertig</item>
+    <item>eenendertig</item>
+    <item>tweeëndertig</item>
+    <item>drieëndertig</item>
+    <item>vierendertig</item>
+    <item>vijfendertig</item>
+    <item>zesendertig</item>
+    <item>zevenendertig</item>
+    <item>achtendertig</item>
+    <item>negenendertig</item>
+    <item>veertig</item>
+    <item>eenenveertig</item>
+    <item>tweeënveertig</item>
+    <item>drieënveertig</item>
+    <item>vierenveertig</item>
+    <item>vijfenveertig</item>
+    <item>zesenveertig</item>
+    <item>zevenenveertig</item>
+    <item>achtenveertig</item>
+    <item>negenenveertig</item>
+    <item>vijftig</item>
+    <item>eenenvijftig</item>
+    <item>tweeënvijftig</item>
+    <item>drieënvijftig</item>
+    <item>vierenvijftig</item>
+    <item>vijfenvijftig</item>
+    <item>zesenvijftig</item>
+    <item>zevenenvijftig</item>
+    <item>achtenvijftig</item>
+    <item>negenenvijftig</item>
+  </string-array>
+</resources>

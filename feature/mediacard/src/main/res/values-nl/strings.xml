@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">%1$s openen</string>
+  <string name="media_card_hide">Verbergen</string>
+  <string name="media_card_show">Tonen</string>
+  <string name="media_card_more_actions">Meer acties</string>
+  <string name="media_card_switch_session">Speler wisselen, %1$s</string>
+  <string name="media_card_previous">Vorige nummer</string>
+  <string name="media_card_next">Volgende nummer</string>
+  <string name="media_card_play">Afspelen</string>
+  <string name="media_card_pause">Pauzeren</string>
+  <string name="media_card_stop">Stoppen</string>
+  <string name="media_card_progress">Afspeelvoortgang</string>
+  <string name="media_card_progress_position">%1$s van %2$s</string>
+  <string name="music_suggestion_title_wired">Koptelefoon aangesloten</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth-koptelefoon aangesloten</string>
+  <string name="music_suggestion_message">Gaan luisteren in %1$s?</string>
+  <string name="music_suggestion_open">%1$s openen</string>
+  <string name="music_suggestion_not_now">Niet nu</string>
+  <string name="music_suggestion_dismiss_icon">Suggestie afwijzen</string>
+  <string name="music_suggestion_headphones_icon">Koptelefoon</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Tikken</string>
+  <string name="home_quickpick_slot_swipe_up">Omhoogvegen</string>
+  <string name="home_quickpick_flashlight">Zaklamp</string>
+  <string name="home_quickpick_state_on">Aan</string>
+  <string name="home_quickpick_state_off">Uit</string>
+</resources>

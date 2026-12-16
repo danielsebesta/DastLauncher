@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">Een moment voor %1$s</string>
+  <string name="usagebreaker_message">Je vroeg om een pauze voor het openen van deze app. Adem even.</string>
+  <string name="usagebreaker_breathe_in">Adem in</string>
+  <string name="usagebreaker_breathe_out">Adem uit</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">Pauze voor %1$s</string>
+  <string name="usagebreaker_open_anyway">Toch openen</string>
+  <string name="usagebreaker_open_anyway_waiting">Beschikbaar over %1$d s</string>
+  <string name="usagebreaker_skip_pause">Pauze overslaan</string>
+  <string name="usagebreaker_not_now">Niet nu</string>
+</resources>

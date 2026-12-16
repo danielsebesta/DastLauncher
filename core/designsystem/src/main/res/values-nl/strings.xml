@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Ongelezen melding: %1$s</string>
+  <string name="designsystem_notification">Melding: %1$s</string>
+  <string name="designsystem_action_back">Terug</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d melding</item>
+    <item quantity="other">%1$d meldingen</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Meer dan %1$s melding</item>
+    <item quantity="other">Meer dan %1$s meldingen</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

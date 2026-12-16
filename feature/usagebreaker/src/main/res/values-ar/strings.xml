@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">لحظة قبل %1$s</string>
+  <string name="usagebreaker_message">طلبت التوقف قبل فتح هذا التطبيق. خذ نفسًا عميقًا.</string>
+  <string name="usagebreaker_breathe_in">شهيق</string>
+  <string name="usagebreaker_breathe_out">زفير</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">التوقف قبل %1$s</string>
+  <string name="usagebreaker_open_anyway">فتح على أي حال</string>
+  <string name="usagebreaker_open_anyway_waiting">متاح خلال %1$d ث</string>
+  <string name="usagebreaker_skip_pause">تخطي التوقف</string>
+  <string name="usagebreaker_not_now">ليس الآن</string>
+</resources>

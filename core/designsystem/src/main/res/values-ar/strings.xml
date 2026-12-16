@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">إشعار غير مقروء: %1$s</string>
+  <string name="designsystem_notification">إشعار: %1$s</string>
+  <string name="designsystem_action_back">رجوع</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="zero">لا إشعارات</item>
+    <item quantity="one">إشعار واحد</item>
+    <item quantity="two">إشعاران</item>
+    <item quantity="few">%1$d إشعارات</item>
+    <item quantity="many">%1$d إشعارًا</item>
+    <item quantity="other">%1$d إشعار</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="zero">أكثر من %1$s إشعار</item>
+    <item quantity="one">أكثر من إشعار واحد</item>
+    <item quantity="two">أكثر من إشعارين</item>
+    <item quantity="few">أكثر من %1$s إشعارات</item>
+    <item quantity="many">أكثر من %1$s إشعارًا</item>
+    <item quantity="other">أكثر من %1$s إشعار</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

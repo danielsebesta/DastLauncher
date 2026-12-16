@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">افتح الساعة</string>
+  <string name="glance_action_open_calendar">افتح التقويم</string>
+  <string name="glance_action_open_alarm">افتح المنبّه</string>
+  <string name="glance_action_open_battery">افتح إعدادات البطارية</string>
+  <string name="glance_action_open_event">افتح الحدث</string>
+  <string name="glance_action_allow_calendar">السماح بالوصول إلى التقويم</string>
+  <string name="glance_action_hide_media">إخفاء أدوات التحكم في الوسائط</string>
+  <string name="glance_action_show_media">إظهار أدوات التحكم في الوسائط</string>
+  <string name="glance_action_open_menu">افتح قائمة الشاشة الرئيسية</string>
+  <string name="glance_action_open_search">افتح البحث</string>
+  <string name="glance_action_lock_screen">اقفل الشاشة</string>
+  <string name="glance_action_open_app">افتح التطبيق</string>
+
+  <string name="glance_menu_title">قائمة الشاشة الرئيسية</string>
+  <string name="glance_menu_clock_style">نمط الساعة</string>
+  <string name="glance_menu_clock_style_default">الافتراضي</string>
+  <string name="glance_menu_clock_style_bold">عريض على سطرين</string>
+  <string name="glance_clock_style_compact">مدمج</string>
+  <string name="glance_clock_style_tonal_two_line">درجات لونية على سطرين</string>
+  <string name="glance_clock_style_weight_contrast">عريض وخفيف</string>
+  <string name="glance_clock_style_spaced_thin">خفيف متباعد</string>
+  <string name="glance_clock_style_spelled_out">بالكلمات</string>
+  <string name="glance_clock_style_divider">مقسّم</string>
+  <string name="glance_clock_minutes_zero">تمامًا</string>
+  <string name="glance_clock_minutes_single">%1$s دقائق</string>
+  <string name="glance_menu_calendar">التقويم</string>
+  <string name="glance_menu_calendar_summary">إظهار الحدث التالي في الترويسة</string>
+  <string name="glance_menu_add_widget">إضافة أداة مخصصة</string>
+  <string name="glance_menu_move_resize_widget">نقل الأداة / تغيير حجمها</string>
+  <string name="glance_menu_show_media">إظهار مشغّل الوسائط</string>
+  <string name="glance_menu_battery_percentage">إظهار نسبة البطارية</string>
+  <string name="glance_menu_battery_percentage_summary">إظهار البطارية في الترويسة دائمًا</string>
+  <string name="glance_menu_move_block">نقل الساعة والمفضلة</string>
+  <string name="glance_menu_go_to_favourites">الانتقال إلى المفضلة</string>
+  <string name="glance_menu_go_to_favourites_summary">اضغط مطولًا على عنصر مفضل لإعادة الترتيب</string>
+  <string name="glance_menu_settings">إعدادات DastLauncher</string>
+
+  <string name="glance_slot_alarm">منبّه %1$s</string>
+  <string name="glance_slot_charging">يشحن · %1$d%%</string>
+  <string name="glance_slot_low_battery">بطارية منخفضة · %1$d%%</string>
+  <string name="glance_slot_battery_saver">موفر البطارية · %1$d%%</string>
+  <string name="glance_slot_battery_percent">البطارية · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">إظهار الحدث التالي</string>
+  <string name="glance_do_not_disturb_on">وضع عدم الإزعاج مفعّل</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">يبدأ الآن</string>
+
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="zero">خلال أقل من دقيقة</item>
+    <item quantity="one">خلال دقيقة واحدة</item>
+    <item quantity="two">خلال دقيقتين</item>
+    <item quantity="few">خلال %1$d دقائق</item>
+    <item quantity="many">خلال %1$d دقيقة</item>
+    <item quantity="other">خلال %1$d دقيقة</item>
+  </plurals>
+
+  <string name="glance_menu_notification_summary">ملخص الإشعارات</string>
+  <string name="glance_menu_notification_summary_summary">ما ينتظرك، تطبيقًا بتطبيق</string>
+
+  <string name="glance_summary_title">ملخص الإشعارات</string>
+  <string name="glance_summary_open">فتح</string>
+  <string name="glance_summary_work">العمل</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">المحتوى مخفي</string>
+  <string name="glance_summary_open_failed">لا يمكن فتح الإشعار</string>
+  <string name="glance_summary_empty_title">لا إشعارات</string>
+  <string name="glance_summary_empty_message">لقد اطلعت على كل شيء.</string>
+  <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لرؤية ملخصها هنا</string>
+  <string name="glance_summary_access_allow">السماح</string>
+  <string name="glance_summary_access_not_now">ليس الآن</string>
+  <string name="glance_summary_open_app">فتح التطبيق</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">تجاهل إشعار %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="zero">عرض المزيد</item>
+    <item quantity="one">عرض عنصر آخر</item>
+    <item quantity="two">عرض عنصرين إضافيين</item>
+    <item quantity="few">عرض %1$d عناصر إضافية</item>
+    <item quantity="many">عرض %1$d عنصرًا إضافيًا</item>
+    <item quantity="other">عرض %1$d عنصر إضافي</item>
+  </plurals>
+  <string name="glance_summary_show_less">عرض أقل</string>
+  <string name="glance_summary_close">إغلاق الملخص</string>
+  <string name="glance_summary_close_and_schedule">إغلاق وجدولة التالي</string>
+  <string name="glance_summary_next_at">الملخص التالي عند %1$s</string>
+  <string name="glance_summary_schedule_hint">إشعار واحد هادئ يحمل الأعداد فقط، في الأوقات التي تختارها.</string>
+  <string name="glance_summary_channel_name">ملخص الإشعارات</string>
+  <string name="glance_summary_channel_description">تنبيه هادئ بعدد الإشعارات المنتظرة.</string>
+  <string name="glance_schedule_title">الملخص اليومي</string>
+  <string name="glance_schedule_explanation">في الأوقات أدناه، ينشر DastLauncher إشعارًا هادئًا واحدًا يذكر عدد الإشعارات المنتظرة ولا يذكر شيئًا عن محتواها. وفتحه يفتح هذا الملخص.</string>
+  <string name="glance_schedule_turn_on">تفعيل</string>
+  <string name="glance_schedule_cancel">إلغاء</string>
+  <string name="glance_schedule_permission_denied">الإشعارات محجوبة لـ DastLauncher، فلا يمكن نشر الملخص. اسمح بها في إعدادات النظام ثم أعد المحاولة.</string>
+  <string name="glance_schedule_add_time">إضافة وقت</string>
+  <string name="glance_schedule_remove_time">إزالة %1$s</string>
+  <string name="glance_schedule_time_title">وقت الملخص</string>
+  <string name="glance_schedule_time_confirm">موافق</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="zero">لا إشعارات</item>
+    <item quantity="one">إشعار واحد</item>
+    <item quantity="two">إشعاران</item>
+    <item quantity="few">%1$d إشعارات</item>
+    <item quantity="many">%1$d إشعارًا</item>
+    <item quantity="other">%1$d إشعار</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="zero">%1$s من %2$d تطبيق</item>
+    <item quantity="one">%1$s من تطبيق واحد</item>
+    <item quantity="two">%1$s من تطبيقين</item>
+    <item quantity="few">%1$s من %2$d تطبيقات</item>
+    <item quantity="many">%1$s من %2$d تطبيقًا</item>
+    <item quantity="other">%1$s من %2$d تطبيق</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>صفر</item>
+    <item>واحد</item>
+    <item>اثنان</item>
+    <item>ثلاثة</item>
+    <item>أربعة</item>
+    <item>خمسة</item>
+    <item>ستة</item>
+    <item>سبعة</item>
+    <item>ثمانية</item>
+    <item>تسعة</item>
+    <item>عشرة</item>
+    <item>أحد عشر</item>
+    <item>اثنا عشر</item>
+    <item>ثلاثة عشر</item>
+    <item>أربعة عشر</item>
+    <item>خمسة عشر</item>
+    <item>ستة عشر</item>
+    <item>سبعة عشر</item>
+    <item>ثمانية عشر</item>
+    <item>تسعة عشر</item>
+    <item>عشرون</item>
+    <item>واحد وعشرون</item>
+    <item>اثنان وعشرون</item>
+    <item>ثلاثة وعشرون</item>
+    <item>أربعة وعشرون</item>
+    <item>خمسة وعشرون</item>
+    <item>ستة وعشرون</item>
+    <item>سبعة وعشرون</item>
+    <item>ثمانية وعشرون</item>
+    <item>تسعة وعشرون</item>
+    <item>ثلاثون</item>
+    <item>واحد وثلاثون</item>
+    <item>اثنان وثلاثون</item>
+    <item>ثلاثة وثلاثون</item>
+    <item>أربعة وثلاثون</item>
+    <item>خمسة وثلاثون</item>
+    <item>ستة وثلاثون</item>
+    <item>سبعة وثلاثون</item>
+    <item>ثمانية وثلاثون</item>
+    <item>تسعة وثلاثون</item>
+    <item>أربعون</item>
+    <item>واحد وأربعون</item>
+    <item>اثنان وأربعون</item>
+    <item>ثلاثة وأربعون</item>
+    <item>أربعة وأربعون</item>
+    <item>خمسة وأربعون</item>
+    <item>ستة وأربعون</item>
+    <item>سبعة وأربعون</item>
+    <item>ثمانية وأربعون</item>
+    <item>تسعة وأربعون</item>
+    <item>خمسون</item>
+    <item>واحد وخمسون</item>
+    <item>اثنان وخمسون</item>
+    <item>ثلاثة وخمسون</item>
+    <item>أربعة وخمسون</item>
+    <item>خمسة وخمسون</item>
+    <item>ستة وخمسون</item>
+    <item>سبعة وخمسون</item>
+    <item>ثمانية وخمسون</item>
+    <item>تسعة وخمسون</item>
+  </string-array>
+</resources>

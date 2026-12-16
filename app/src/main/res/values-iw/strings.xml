@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">מסך הנעילה של DastLauncher</string>
+  <string name="lock_service_description">נועל את המסך כשמחווה שהגדרת מבקשת זאת. הוא לא קורא את המסך, את מה שאתה מקליד או את האפליקציות שלך.</string>
+  <string name="pin_request_title">להוסיף למועדפים?</string>
+  <string name="pin_request_from_app">מאת %1$s</string>
+  <string name="pin_request_add">הוספה</string>
+  <string name="pin_request_cancel">ביטול</string>
+  <string name="pin_request_close">סגירה</string>
+  <string name="pin_request_already_pinned">כבר במועדפים</string>
+  <string name="pin_request_cannot_add">לא ניתן להוסיף את קיצור הדרך הזה יותר</string>
+  <string name="pin_request_private_space">לא ניתן להוסיף קיצורי דרך מהמרחב הפרטי</string>
+  <string name="pin_request_work_profile">עבודה</string>
+  <string name="pin_request_widget_title">להוסיף את הווידג׳ט הזה למסך הבית?</string>
+  <string name="pin_request_add_widget">הוספת וידג׳ט</string>
+  <string name="pin_request_widget_cannot_add">לא ניתן להוסיף את הווידג׳ט הזה יותר</string>
+</resources>

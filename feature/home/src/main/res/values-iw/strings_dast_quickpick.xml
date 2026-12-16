@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">הקשה</string>
+  <string name="home_quickpick_slot_swipe_up">החלקה למעלה</string>
+  <string name="home_quickpick_flashlight">פנס</string>
+  <string name="home_quickpick_state_on">פועל</string>
+  <string name="home_quickpick_state_off">כבוי</string>
+</resources>

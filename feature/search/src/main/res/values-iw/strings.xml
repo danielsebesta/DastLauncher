@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">חיפוש</string>
+  <string name="search_action_close">סגור חיפוש</string>
+  <string name="search_action_clear">נקה טקסט</string>
+  <string name="search_best_match">ההתאמה הטובה ביותר. הקש Enter כדי לפתוח.</string>
+  <string name="search_hint_empty">הקלד כדי למצוא אפליקציה, לחשב או להמיר יחידות.</string>
+  <string name="search_suggestions_heading">אפליקציות מוצעות</string>
+  <string name="search_loading_apps">טוען אפליקציות</string>
+  <string name="search_no_results">אין תוצאות עבור „%1$s”</string>
+  <string name="search_no_results_hint">הקש Enter כדי לחפש באינטרנט. הדפדפן שלך שולח את הטקסט למנוע החיפוש, לא DastLauncher.</string>
+  <string name="search_store_row">חפש „%1$s” ב-%2$s</string>
+  <string name="search_store_generic">חנות אפליקציות</string>
+  <string name="search_show_all">הצג הכל (%1$d)</string>
+
+  <string name="search_source_commands">פקודות</string>
+  <string name="search_source_apps">אפליקציות</string>
+  <string name="search_source_tools">מחשבון, יחידות וזמן</string>
+  <string name="search_source_shortcuts">קיצורי דרך</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">אנשי קשר</string>
+  <string name="search_source_calendar">יומן</string>
+  <string name="search_source_files">קבצים</string>
+  <string name="search_filter_all">הכל</string>
+  <string name="search_filters_name">סינון תוצאות</string>
+
+  <string name="search_chip_call">התקשר</string>
+  <string name="search_chip_message">הודעה</string>
+  <string name="search_chip_add_contact">הוסף איש קשר</string>
+  <string name="search_chip_email">דוא״ל</string>
+  <string name="search_chip_open">פתח</string>
+  <string name="search_chip_web_description">חפש באינטרנט עם %1$s</string>
+
+  <string name="search_profile_work">עבודה</string>
+  <string name="search_profile_private">פרטי</string>
+  <string name="search_tag_paused">מושהה</string>
+  <string name="search_tag_hidden">מוסתר</string>
+  <string name="search_action_keyboard">הצג מקלדת</string>
+
+  <string name="search_action_copy">העתק</string>
+  <string name="search_action_copy_number">העתק את %1$s</string>
+  <string name="search_calculation_description">%1$s שווה %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s שווה %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s הוא %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d יום</item>
+    <item quantity="two">+%d יומיים</item>
+    <item quantity="other">+%d ימים</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d יום</item>
+    <item quantity="two">\u2212%d יומיים</item>
+    <item quantity="other">\u2212%d ימים</item>
+  </plurals>
+  <string name="search_error_division_by_zero">לא ניתן לחלק באפס</string>
+  <string name="search_error_too_large">התוצאה גדולה מדי</string>
+  <string name="search_error_outside_domain">לא מוגדר לערך הזה</string>
+  <string name="search_error_invalid_arguments">ארגומנטים לא תקינים לפעולה הזו</string>
+  <string name="search_boolean_true">אמת</string>
+  <string name="search_boolean_false">שקר</string>
+
+  <string name="search_auto_launch">פותח את %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s כבר לא זמין</string>
+  <string name="search_message_nothing_can_open">אין אפליקציה שיכולה לפתוח את זה</string>
+  <string name="search_message_copied">הועתק</string>
+
+  <string name="search_banner_shortcuts">קיצורי דרך של אפליקציות דורשים ש-DastLauncher יהיה אפליקציית הבית.</string>
+  <string name="search_banner_contacts">אפשר ל-DastLauncher לקרוא את אנשי הקשר כדי למצוא אנשים לפי שם.</string>
+  <string name="search_banner_calendar">אפשר ל-DastLauncher לקרוא את היומן כדי למצוא אירועים.</string>
+  <string name="search_banner_files">אפשר ל-DastLauncher לקרוא את התמונות, הסרטונים וקובצי השמע כדי למצוא אותם לפי שם.</string>
+  <string name="search_banner_contacts_blocked">אנדרואיד לא מבקש יותר הרשאת אנשי קשר. הפעל אותה ל-DastLauncher בהגדרות.</string>
+  <string name="search_banner_open_settings">פתח הגדרות</string>
+  <string name="search_banner_allow">אפשר</string>
+  <string name="search_banner_set_home">הגדר כאפליקציית הבית</string>
+  <string name="search_banner_turn_off">כבה</string>
+
+  <string name="search_action_options">אפשרויות חיפוש</string>
+  <string name="search_menu_engine">מנוע חיפוש באינטרנט</string>
+  <string name="search_menu_contacts">אנשי קשר</string>
+  <string name="search_menu_suggestions">אפליקציות מוצעות</string>
+  <string name="search_menu_calculator">מחשבון</string>
+  <string name="search_menu_swipe_up">החלקה למעלה לחיפוש</string>
+  <string name="search_engine_none">ללא</string>
+  <string name="search_engine_none_summary">שום דבר לא נשלח לאינטרנט</string>
+  <string name="search_engine_system">חיפוש האינטרנט של המערכת</string>
+  <string name="search_menu_engine_note">הדפדפן שלך שולח את הטקסט למנוע הזה, לא DastLauncher.</string>
+  <string name="search_privacy_title">חיפוש באינטרנט</string>
+  <string name="search_privacy_message">הטקסט שהקלדת יוצא מהמכשיר הזה. הדפדפן שלך שולח אותו ל-%1$s, לא DastLauncher.</string>
+  <string name="search_privacy_confirm">חיפוש</string>
+  <string name="search_privacy_cancel">ביטול</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">פתח את הגדרות DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">הצג או הסתר את פס האלפבית</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">עבור לסגנון ערכת הנושא הבא</string>
+  <string name="search_command_dialog_title">להריץ את %1$s?</string>
+  <string name="search_command_run">הרץ</string>
+  <string name="search_command_cancel">ביטול</string>
+</resources>

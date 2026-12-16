@@ -32,8 +32,9 @@ PLURALS = {
     "pt": {"one", "many", "other"},
     "nl": {"one", "other"},
     "ar": {"zero", "one", "two", "few", "many", "other"},
-    "he": {"one", "two", "many", "other"},
-    "iw": {"one", "two", "many", "other"},
+    # Hebrew integers never select "many" (CLDR reserves it for fractions); lint UnusedQuantity agrees.
+    "he": {"one", "two", "other"},
+    "iw": {"one", "two", "other"},
     "hu": {"one", "other"},
     "ro": {"one", "few", "other"},
     "tr": {"one", "other"},
@@ -45,6 +46,8 @@ PLURALS = {
     "ko": {"other"},
     "zh": {"other"},
 }
+# Android's legacy code for Hebrew is "iw"; accept either spelling when filtering by language.
+ALIASES = {"he": "iw", "iw": "he"}
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
 
 
@@ -120,6 +123,7 @@ def check(default_path, lang_dir, lang):
 
 def scan(wanted=()):
     errors, checked = [], 0
+    wanted = set(wanted) | {ALIASES.get(code) for code in wanted} - {None}
     for default_dir in sorted(glob.glob(os.path.join("**", "src", "main", "res", "values"), recursive=True)):
         if "/build/" in default_dir.replace("\\", "/"):
             continue

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">DastLauncher</string>
+  <string name="lock_service_label">DastLaunchers skjermlås</string>
+  <string name="lock_service_description">Låser skjermen når en bevegelse du har valgt ber om det. Den leser aldri skjermen, det du skriver eller appene dine.</string>
+  <string name="pin_request_title">Legge til i favorittene dine?</string>
+  <string name="pin_request_from_app">Fra %1$s</string>
+  <string name="pin_request_add">Legg til</string>
+  <string name="pin_request_cancel">Avbryt</string>
+  <string name="pin_request_close">Lukk</string>
+  <string name="pin_request_already_pinned">Allerede i favorittene dine</string>
+  <string name="pin_request_cannot_add">Denne snarveien kan ikke legges til lenger</string>
+  <string name="pin_request_private_space">Snarveier fra Privat område kan ikke legges til</string>
+  <string name="pin_request_work_profile">Arbeid</string>
+  <string name="pin_request_widget_title">Legge denne widgeten til på startskjermen?</string>
+  <string name="pin_request_add_widget">Legg til widget</string>
+  <string name="pin_request_widget_cannot_add">Denne widgeten kan ikke legges til lenger</string>
+</resources>

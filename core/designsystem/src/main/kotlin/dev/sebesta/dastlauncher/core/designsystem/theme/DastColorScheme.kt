@@ -12,7 +12,7 @@ import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -50,7 +50,7 @@ internal fun rememberDastColorScheme(
 internal fun rememberSystemContrastLevel(): Double {
     val context = LocalContext.current
     val uiModeManager = remember(context) { context.getSystemService(UiModeManager::class.java) }
-    var contrastLevel by remember(uiModeManager) { mutableStateOf(systemContrastLevel(uiModeManager)) }
+    var contrastLevel by remember(uiModeManager) { mutableDoubleStateOf(systemContrastLevel(uiModeManager)) }
     DisposableEffect(uiModeManager) {
         if (uiModeManager == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             onDispose { }

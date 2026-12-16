@@ -20,12 +20,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
@@ -33,6 +37,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.testing.ScreenshotVariant
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
 import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
@@ -66,9 +71,13 @@ internal class PopupWidgetSlotScreenshotTest(
     @get:Rule
     val composeRule = createComposeRule()
 
+    private var hostView: View? = null
+
     @Test
     fun matchesGolden() {
         composeRule.setContent {
+            val hostComposeView = LocalView.current
+            SideEffect { hostView = hostComposeView }
             val density = LocalDensity.current
             val context = LocalContext.current
             CompositionLocalProvider(
@@ -106,6 +115,11 @@ internal class PopupWidgetSlotScreenshotTest(
                 }
             }
         }
+        awaitFirstFrame(
+            waitForIdle = composeRule::waitForIdle,
+            capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
+            redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
         composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/PopupWidgetSlot_${variant.name}.png",
             roborazziOptions = screenshotOptions(),

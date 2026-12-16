@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Notificação não lida: %1$s</string>
+  <string name="designsystem_notification">Notificação: %1$s</string>
+  <string name="designsystem_action_back">Voltar</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d notificação</item>
+    <item quantity="many">%1$d notificações</item>
+    <item quantity="other">%1$d notificações</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Mais de %1$s notificação</item>
+    <item quantity="many">Mais de %1$s notificações</item>
+    <item quantity="other">Mais de %1$s notificações</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

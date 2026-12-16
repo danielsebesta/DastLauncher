@@ -41,4 +41,6 @@ private class AndroidSessionTransport(
     override fun skipToPrevious() = controls.skipToPrevious()
 
     override fun stop() = controls.stop()
+
+    override fun seekTo(positionMs: Long) = controls.seekTo(positionMs)
 }

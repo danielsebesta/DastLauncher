@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -18,12 +17,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -32,6 +29,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.math.abs
 
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -97,20 +95,15 @@ class MediaCardTest {
     }
 
     @Test
-    fun clickingArtworkOpensSession() {
+    fun theArtworkBackdropIsDecorationAndTheTitleStillOpensTheSession() {
         show(
             MediaCardPreviewData.playing.copy(
                 sessionSwitcherLabel = null,
                 albumArt = sampleArtwork(),
             ),
         )
-        val row = compose
-            .onNodeWithContentDescription(string(R.string.media_card_open_session, "Music"))
-            .fetchSemanticsNode()
-            .boundsInRoot
-        val density = context.resources.displayMetrics.density
-        val artworkCenterX = row.left + Sizes.MediaArtwork.value * density / 2f
-        compose.onRoot().performTouchInput { click(Offset(artworkCenterX, row.center.y)) }
+        assertUnnamedClickablesAbsent()
+        compose.onNodeWithContentDescription(string(R.string.media_card_open_session, "Music")).performClick()
         assertEquals(listOf(MediaCardEvent.OpenSession), events)
     }
 
@@ -124,21 +117,16 @@ class MediaCardTest {
             ),
         )
         compose.onAllNodesWithContentDescription("").assertCountEquals(0)
+        assertUnnamedClickablesAbsent()
+    }
+
+    private fun assertUnnamedClickablesAbsent() {
         val unnamed =
             compose
                 .onAllNodes(hasClickAction())
                 .fetchSemanticsNodes()
                 .filter { it.isUnnamedClickable() }
         assertTrue("Unnamed clickable nodes: $unnamed", unnamed.isEmpty())
-        // The empty artwork slot is space only: tapping where it sits reaches the one Row target.
-        val row = compose
-            .onNodeWithContentDescription(string(R.string.media_card_open_session, "Music"))
-            .fetchSemanticsNode()
-            .boundsInRoot
-        val density = context.resources.displayMetrics.density
-        val artworkCenterX = row.left + Sizes.MediaArtwork.value * density / 2f
-        compose.onRoot().performTouchInput { click(Offset(artworkCenterX, row.center.y)) }
-        assertEquals(listOf(MediaCardEvent.OpenSession), events)
     }
 
     @Test
@@ -160,6 +148,25 @@ class MediaCardTest {
             ),
             config.getOrNull(SemanticsProperties.ProgressBarRangeInfo),
         )
+    }
+
+    @Test
+    fun aTapAlongASeekableLineMovesTheTrackThere() {
+        val playing = MediaCardPreviewData.playing
+        show(playing.copy(progress = checkNotNull(playing.progress).copy(seekable = true)))
+        compose.onNodeWithContentDescription(string(R.string.media_card_progress)).performTouchInput { click(center) }
+
+        val seek = events.single() as MediaCardEvent.SeekTo
+        val duration = checkNotNull(playing.progress).durationMs
+        assertTrue("seek to ${seek.positionMs}", abs(seek.positionMs - duration / 2) < duration / 20)
+    }
+
+    @Test
+    fun aLineThePlayerCannotSeekIgnoresTaps() {
+        show()
+        compose.onNodeWithContentDescription(string(R.string.media_card_progress)).performTouchInput { click(center) }
+
+        assertTrue(events.none { it is MediaCardEvent.SeekTo })
     }
 
     @Test

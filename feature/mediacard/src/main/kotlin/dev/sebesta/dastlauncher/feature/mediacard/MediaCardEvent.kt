@@ -10,6 +10,9 @@ sealed interface MediaCardEvent {
 
     data object Stop : MediaCardEvent
 
+    /** Moves the track to [positionMs], from a tap or a drag along a seekable progress line. */
+    data class SeekTo(val positionMs: Long) : MediaCardEvent
+
     data object OpenSession : MediaCardEvent
 
     /** Local hide without pausing playback (spec 2.6 rule 28). */

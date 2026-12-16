@@ -11,4 +11,6 @@ internal interface SessionTransport {
     fun skipToPrevious()
 
     fun stop()
+
+    fun seekTo(positionMs: Long)
 }

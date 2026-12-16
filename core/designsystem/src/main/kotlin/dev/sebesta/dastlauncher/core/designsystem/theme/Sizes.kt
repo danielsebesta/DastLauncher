@@ -33,7 +33,10 @@ object Sizes {
      * pressed row reads as one button around both rather than a strip behind the name.
      */
     val RowPlateInset = 12.dp
-    val MediaArtwork = 56.dp
+
+    /** The media card's play and pause button: a wide pill the thumb finds without looking, as the system player's. */
+    val MediaPlayButtonWidth = 72.dp
+    val MediaPlayButtonHeight = 56.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp

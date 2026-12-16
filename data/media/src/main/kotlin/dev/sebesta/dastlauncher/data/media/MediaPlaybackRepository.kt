@@ -22,6 +22,9 @@ interface MediaPlaybackRepository {
 
     fun stop()
 
+    /** Moves the visible session to [positionMs]; ignored when that session cannot seek. */
+    fun seekTo(positionMs: Long)
+
     /** Hides the card for the visible session without pausing playback (spec 2.6 rule 28). */
     fun hideCard()
 

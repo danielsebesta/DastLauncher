@@ -197,6 +197,8 @@ class MediaCardBuilderTest {
                 override fun skipToPrevious() = Unit
 
                 override fun stop() = Unit
+
+                override fun seekTo(positionMs: Long) = Unit
             }
 
         override fun sessionActivity(): PendingIntent? = null

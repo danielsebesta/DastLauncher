@@ -28,6 +28,10 @@ internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
         commands += "next"
     }
 
+    override fun seekTo(positionMs: Long) {
+        commands += "seek $positionMs"
+    }
+
     override fun stop() {
         commands += "stop"
     }

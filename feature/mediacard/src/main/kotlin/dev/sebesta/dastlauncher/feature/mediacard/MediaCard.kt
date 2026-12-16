@@ -5,31 +5,34 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
-import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
-import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 /**
@@ -89,43 +92,74 @@ private fun MediaCardBody(
     onEvent: (MediaCardEvent) -> Unit,
 ) {
     val openLabel = stringResource(R.string.media_card_open_session, state.sessionAppLabel)
-    val onWallpaperColors = DastTheme.onWallpaperColors
-    // One contained unit (components.md): the resolver's scrim is the container colour, so on a low-contrast
-    // wallpaper it wraps the whole player; when it is transparent the on-wallpaper roles already reach 4.5:1.
-    Card(
-        shape = roundedCornerShape(CornerRadius.SegmentedOuter),
-        colors =
-        CardDefaults.cardColors(
-            containerColor = onWallpaperColors.scrim,
-            contentColor = onWallpaperColors.onWallpaper,
-        ),
+    val container = MaterialTheme.colorScheme.secondaryContainer
+    val art = state.albumArt?.takeIf { state.showAlbumArt }
+    // One contained unit, like the system's own player: the artwork fills the card under a wash of the container
+    // colour, so the controls read the same over any cover and any wallpaper.
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Small),
+            .padding(vertical = Spacing.Small)
+            .clip(MaterialTheme.shapes.extraLarge)
+            .background(container),
     ) {
-        Column(
+        // A tap anywhere off the controls, on the cover or around the title, opens the player as the system's card
+        // does. TalkBack reaches the same action through the title, so this layer stays out of its way.
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(Spacing.Medium),
-            verticalArrangement = Arrangement.spacedBy(Spacing.Medium),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
-                verticalAlignment = Alignment.Top,
+                .matchParentSize()
+                .clearAndSetSemantics { }
+                .clickable(onClick = { onEvent(MediaCardEvent.OpenSession) }),
+        )
+        if (art != null) ArtworkBackdrop(art = art, wash = container, modifier = Modifier.matchParentSize())
+        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSecondaryContainer) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(Spacing.Large),
+                verticalArrangement = Arrangement.spacedBy(Spacing.Small),
             ) {
-                TrackIdentity(
-                    state = state,
-                    openLabel = openLabel,
-                    onOpen = { onEvent(MediaCardEvent.OpenSession) },
-                    onStepSession = { onEvent(MediaCardEvent.StepSession) },
-                    modifier = Modifier.weight(1f),
-                )
-                MediaOverflowMenu(onHide = { onEvent(MediaCardEvent.Hide) })
-            }
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-                TransportButtonGroup(transport = state.transport, onEvent = onEvent)
+                PlayerHeader(state = state, onEvent = onEvent)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TrackIdentity(
+                        state = state,
+                        openLabel = openLabel,
+                        onOpen = { onEvent(MediaCardEvent.OpenSession) },
+                        modifier = Modifier.weight(1f),
+                    )
+                    PlayPauseButton(transport = state.transport, onEvent = onEvent)
+                }
+                // Previous, the progress and next keep a physical left-to-right order in every language.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                    TransportRow(state = state, onEvent = onEvent)
+                }
             }
         }
+    }
+}
+
+/** The player's app name, the player switcher when two or more play, and the card's own menu. */
+@Composable
+private fun PlayerHeader(state: MediaCardState, onEvent: (MediaCardEvent) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Small),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = state.sessionAppLabel,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        state.sessionSwitcherLabel?.let { label ->
+            SessionSwitcherChip(label = label, onClick = { onEvent(MediaCardEvent.StepSession) })
+        }
+        MediaOverflowMenu(onHide = { onEvent(MediaCardEvent.Hide) })
     }
 }

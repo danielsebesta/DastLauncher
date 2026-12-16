@@ -324,6 +324,10 @@ class AndroidMediaPlaybackRepositoryTest {
         override fun stop() {
             calls += "stop"
         }
+
+        override fun seekTo(positionMs: Long) {
+            calls += "seek $positionMs"
+        }
     }
 
     private class FakeAppIndexRepository : AppIndexRepository {

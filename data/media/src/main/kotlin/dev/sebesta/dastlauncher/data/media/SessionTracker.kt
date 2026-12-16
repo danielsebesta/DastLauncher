@@ -35,7 +35,19 @@ internal class SessionTracker(
                 controller.addCallback(callback)
             }
         }
-        (sessions.keys - seen).forEach(::remove)
+        (sessions.keys - seen).forEach(::releaseOrKeepPaused)
+    }
+
+    /**
+     * A player that drops its session while paused would take the card with it, so a paused session stays for the
+     * keep window (spec 2.6 rule 29); a play on the card still reaches its controller. A playing or stopped session
+     * that leaves goes at once, so Stop keeps hiding the card.
+     */
+    private fun releaseOrKeepPaused(key: String) {
+        val state = sessions[key] ?: return
+        val pausedAt = state.pausedAt
+        val keep = pausedAt != null && clock().isBefore(pausedAt.plus(MediaCardSelector.pausedVisibleDuration))
+        if (keep) sessions[key] = state.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
     }
 
     /** Re-reads one session after its controller reported a change, then notifies [onChanged]. */

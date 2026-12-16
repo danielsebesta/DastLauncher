@@ -2,11 +2,11 @@
 <resources>
   <string name="search_field_label">Hledat</string>
   <string name="search_action_close">Zavřít hledání</string>
-  <string name="search_action_clear">Smazat text</string>
+  <string name="search_action_clear">Vymazat text</string>
   <string name="search_best_match">Nejlepší shoda. Otevřete ji klávesou Enter.</string>
-  <string name="search_hint_empty">Pište a najdete aplikaci, spočítáte příklad nebo převedete jednotky.</string>
+  <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky</string>
   <string name="search_suggestions_heading">Navrhované aplikace</string>
-  <string name="search_loading_apps">Načítám aplikace</string>
+  <string name="search_loading_apps">Načítání aplikací</string>
   <string name="search_no_results">Nic nenalezeno pro „%1$s“</string>
   <string name="search_no_results_hint">Enter vyhledá na webu. Text odešle vyhledávači váš prohlížeč, ne DastLauncher.</string>
   <string name="search_store_row">Hledat „%1$s“ v %2$s</string>
@@ -65,13 +65,13 @@
   <string name="search_boolean_true">pravda</string>
   <string name="search_boolean_false">nepravda</string>
 
-  <string name="search_auto_launch">Otevírám %1$s</string>
+  <string name="search_auto_launch">Otevírání %1$s</string>
 
   <string name="search_message_app_unavailable">Aplikace %1$s už není dostupná</string>
-  <string name="search_message_nothing_can_open">Tohle žádná aplikace neotevře</string>
+  <string name="search_message_nothing_can_open">Toto nelze otevřít v žádné aplikaci</string>
   <string name="search_message_copied">Zkopírováno</string>
 
-  <string name="search_banner_shortcuts">Zkratky aplikací vyžadují, aby DastLauncher byl vaše domovská aplikace.</string>
+  <string name="search_banner_shortcuts">Zkratky aplikací vyžadují, aby byl DastLauncher vaší domovskou aplikací.</string>
   <string name="search_banner_contacts">Povolte DastLauncheru číst kontakty, aby šly najít podle jména.</string>
   <string name="search_banner_calendar">Povolte DastLauncheru číst kalendář, aby šly najít události.</string>
   <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvuky, aby šly najít podle názvu.</string>
@@ -92,7 +92,7 @@
   <string name="search_engine_system">Systémové hledání na webu</string>
   <string name="search_menu_engine_note">Text odešle tomuto vyhledávači váš prohlížeč, ne DastLauncher.</string>
   <string name="search_privacy_title">Hledat na webu</string>
-  <string name="search_privacy_message">Napsaný text opustí toto zařízení. Váš prohlížeč ho odešle službě %1$s, ne DastLauncher.</string>
+  <string name="search_privacy_message">Napsaný text opustí toto zařízení. Váš prohlížeč ho odešle službě %1$s, nikoli DastLauncheru.</string>
   <string name="search_privacy_confirm">Hledat</string>
   <string name="search_privacy_cancel">Zrušit</string>
 

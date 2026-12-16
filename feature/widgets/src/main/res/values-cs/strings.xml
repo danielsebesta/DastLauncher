@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Vyberte widget</string>
-  <string name="widgets_picker_subtitle">Vyberte widget pro přidání na plochu</string>
+  <string name="widgets_picker_subtitle">Vyberte widget, který chcete přidat na plochu</string>
   <string name="widgets_picker_suggestions">Doporučené</string>
   <string name="widgets_picker_expanded">Rozbaleno</string>
   <string name="widgets_picker_collapsed">Sbaleno</string>
@@ -13,25 +13,25 @@
   </plurals>
   <string name="widgets_picker_search">Hledat widgety</string>
   <string name="widgets_picker_empty">Žádný widget neodpovídá</string>
-  <string name="widgets_picker_group_work">%1$s, práce</string>
+  <string name="widgets_picker_group_work">%1$s, pracovní</string>
   <string name="widgets_picker_size_cells">Buňky: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Náhled: %1$s</string>
-  <string name="widgets_picker_rail_name">Písmenkový pruh widgetů</string>
+  <string name="widgets_picker_rail_name">Abecední lišta widgetů</string>
   <string name="widgets_picker_rail_state">%1$s, sekce %2$d z %3$d</string>
   <string name="widgets_picker_rail_symbols">Čísla a symboly</string>
   <string name="widgets_picker_rail_action_previous">Předchozí sekce</string>
   <string name="widgets_picker_rail_action_next">Další sekce</string>
   <string name="widgets_picker_rail_action_first">První sekce</string>
   <string name="widgets_picker_rail_action_last">Poslední sekce</string>
-  <string name="widgets_not_added">Widget se nepřidal</string>
+  <string name="widgets_not_added">Widget nebyl přidán</string>
   <string name="widgets_options">Možnosti widgetu</string>
   <string name="widgets_action_settings">Nastavení widgetu</string>
   <string name="widgets_action_replace_clock">Nahradit hodiny</string>
   <string name="widgets_action_replace_clock_summary">Zobrazí tento widget místo hodin</string>
   <string name="widgets_action_show_clock">Zobrazit hodiny</string>
   <string name="widgets_action_fill_screen">Vyplnit obrazovku</string>
-  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, dokud neodejdete</string>
+  <string name="widgets_action_fill_screen_summary">Zakryje obrazovku, dokud ji neopustíte</string>
   <string name="widgets_fill_screen_close">Zavřít</string>
   <string name="widgets_action_full_width">Plná šířka</string>
   <string name="widgets_action_full_width_summary">Přes celou šířku obrazovky bez okrajů</string>
@@ -52,10 +52,10 @@
   <string name="widgets_action_remove_from_stack">Odebrat ze zásobníku</string>
   <string name="widgets_action_replace">Nahradit widget</string>
   <string name="widgets_action_remove">Odebrat</string>
-  <string name="widgets_label_work">%1$s, práce</string>
+  <string name="widgets_label_work">%1$s, pracovní</string>
   <string name="widgets_unavailable">Widget není dostupný</string>
   <string name="widgets_unavailable_replace">Nahradit</string>
-  <string name="widgets_could_not_load">Widget se nenačetl</string>
+  <string name="widgets_could_not_load">Widget se nepodařilo načíst</string>
   <string name="widgets_reload">Načíst znovu</string>
   <string name="widgets_stack_previous">Předchozí widget</string>
   <string name="widgets_stack_next">Další widget</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_rail_name">Písmenkový pruh</string>
+  <string name="home_rail_name">Abecední lišta</string>
   <string name="home_rail_state">%1$s, sekce %2$d z %3$d</string>
   <string name="home_rail_favourites">Oblíbené</string>
   <string name="home_rail_symbols">Čísla a symboly</string>
@@ -15,17 +15,17 @@
   <string name="home_action_notifications">Oznámení</string>
   <string name="home_action_lock_screen">Zamknout obrazovku</string>
   <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku DastLauncher, která je vypnutá. Zapněte ji v Nastavení v části Gesta.</string>
-  <string name="home_notification_shade_unavailable">Android na tomto telefonu nedovoluje DastLauncheru otevřít panel oznámení. Přetáhněte místo toho prst dolů od horní hrany.</string>
-  <string name="home_quick_settings_unavailable">Android na tomto telefonu nedovoluje DastLauncheru otevřít rychlé nastavení. Přetáhněte místo toho prst dolů od horní hrany.</string>
+  <string name="home_notification_shade_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít panel oznámení. Přejeďte prstem dolů od horního okraje.</string>
+  <string name="home_quick_settings_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít rychlé nastavení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_action_add_widget">Přidat widget</string>
   <string name="home_corner_actions">Rychlé akce</string>
   <string name="home_block_reset">Obnovit polohu</string>
   <string name="home_block_handle">Posunout hodiny a oblíbené</string>
   <string name="home_block_done">Ukončit přesouvání</string>
-  <string name="home_menu_title">Domovská nabídka</string>
+  <string name="home_menu_title">Nabídka plochy</string>
   <string name="home_menu_widgets">Widgety</string>
   <string name="home_menu_edit_favourites">Upravit oblíbené</string>
-  <string name="home_menu_edit_favourites_summary">Podržte prst na oblíbené a přesuňte ji</string>
+  <string name="home_menu_edit_favourites_summary">Podržením změníte pořadí oblíbených</string>
   <string name="home_menu_wallpaper">Tapeta</string>
   <string name="home_settings_row">Nastavení</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -45,9 +45,9 @@
     <item quantity="other">%1$d aplikací</item>
   </plurals>
   <string name="home_empty_favourites">Zatím žádné oblíbené. Podržte prst na aplikaci v seznamu a přidejte ji.</string>
-  <string name="home_error_title">Aplikace teď nejde načíst</string>
+  <string name="home_error_title">Aplikace teď nelze načíst</string>
   <string name="home_error_retry">Zkusit znovu</string>
-  <string name="home_app_unavailable">%1$s už není dostupná</string>
+  <string name="home_app_unavailable">%1$s už není k dispozici</string>
   <string name="home_options_action_failed">Nepodařilo se to otevřít. Zkuste to znovu.</string>
   <string name="home_loading">Načítání aplikací</string>
   <string name="home_section_heading">Sekce %1$s</string>
@@ -58,7 +58,7 @@
   <string name="home_tag_new">Nové</string>
   <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Pracovní aplikace</string>
-  <string name="home_work_apps_needs_home_app">Pozastavení pracovních aplikací potřebuje DastLauncher jako domovskou aplikaci.</string>
+  <string name="home_work_apps_needs_home_app">Pozastavení pracovních aplikací vyžaduje DastLauncher jako domovskou aplikaci.</string>
   <string name="home_private_title">Soukromý prostor</string>
   <string name="home_private_lock">Zamknout</string>
   <string name="home_private_unlock">Odemknout</string>
@@ -67,7 +67,7 @@
   <string name="home_private_expand">Zobrazit soukromé aplikace</string>
   <string name="home_private_collapse">Skrýt soukromé aplikace</string>
   <string name="home_paused_title">Pracovní aplikace jsou pozastavené</string>
-  <string name="home_paused_message">Zapněte pracovní aplikace, aby se %1$s otevřela.</string>
+  <string name="home_paused_message">Chcete-li otevřít %1$s, zapněte pracovní aplikace.</string>
   <string name="home_paused_turn_on">Zapnout</string>
   <string name="home_paused_cancel">Zrušit</string>
   <string name="home_not_home_message">DastLauncher zatím není vaše domovská obrazovka.</string>
@@ -75,7 +75,7 @@
   <string name="home_not_home_not_now">Teď ne</string>
   <string name="home_action_camera">Fotoaparát</string>
   <string name="home_action_button_choose">Vybrat, co tlačítko dělá</string>
-  <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže fotit</string>
+  <string name="home_camera_unavailable">Žádná aplikace fotoaparátu teď nemůže pořídit fotku</string>
   <string name="home_flashlight_unavailable">Svítilna teď není k dispozici. Fotoaparát možná používá jiná aplikace.</string>
   <string name="home_system_app_unavailable">Žádná aplikace v telefonu to nedokáže otevřít</string>
   <string name="home_dast_notification_summary">Souhrn oznámení</string>

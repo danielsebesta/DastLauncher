@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Obre el clock</string>
+  <string name="glance_action_open_calendar">Obre el calendar</string>
+  <string name="glance_action_open_alarm">Obre el alarm</string>
+  <string name="glance_action_open_battery">Obre battery settings</string>
+  <string name="glance_action_open_event">Obre el event</string>
+  <string name="glance_action_allow_calendar">Permet calendar access</string>
+  <string name="glance_action_hide_media">Amaga media controls</string>
+  <string name="glance_action_show_media">Mostra media controls</string>
+  <string name="glance_action_open_menu">Obre home menu</string>
+  <string name="glance_action_open_search">Obre search</string>
+  <string name="glance_action_lock_screen">Bloqueja el pantalla</string>
+  <string name="glance_action_open_app">Obre el aplicació</string>
+  <string name="glance_menu_title">Inici menu</string>
+  <string name="glance_menu_clock_style">Rellotge style</string>
+  <string name="glance_menu_clock_style_default">Per defecte</string>
+  <string name="glance_menu_clock_style_bold">Bold two-line</string>
+  <string name="glance_clock_style_compact">Compact</string>
+  <string name="glance_clock_style_tonal_two_line">Tonal two-line</string>
+  <string name="glance_clock_style_weight_contrast">Bold i light</string>
+  <string name="glance_clock_style_spaced_thin">Spaced thin</string>
+  <string name="glance_clock_style_spelled_out">Spelled out</string>
+  <string name="glance_clock_style_divider">Divided</string>
+  <string name="glance_clock_minutes_zero">o\'clock</string>
+  <string name="glance_clock_minutes_single">oh %1$s</string>
+  <string name="glance_menu_calendar">Calendari</string>
+  <string name="glance_menu_calendar_summary">Mostra el next event a el header</string>
+  <string name="glance_menu_add_widget">Afegeix custom widget</string>
+  <string name="glance_menu_move_resize_widget">Move / resize widget</string>
+  <string name="glance_menu_show_media">Mostra media player</string>
+  <string name="glance_menu_battery_percentage">Mostra battery percentage</string>
+  <string name="glance_menu_battery_percentage_summary">Always show battery a el header</string>
+  <string name="glance_menu_move_block">Move clock &amp; favourites</string>
+  <string name="glance_menu_go_to_favourites">Go a favourites</string>
+  <string name="glance_menu_go_to_favourites_summary">Long-press a preferit a reorder</string>
+  <string name="glance_menu_settings">DastLauncher settings</string>
+  <string name="glance_slot_alarm">Alarm %1$s</string>
+  <string name="glance_slot_charging">Charging · %1$d%%</string>
+  <string name="glance_slot_low_battery">Low battery · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Battery saver · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Battery · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Mostra next event</string>
+  <string name="glance_do_not_disturb_on">Do Not Disturb on</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">starting now</string>
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">a %1$d minuts</item>
+    <item quantity="many">a %1$d minuts</item>
+    <item quantity="other">a %1$d minuts</item>
+  </plurals>
+  <string name="glance_menu_notification_summary">Resum de notificacions</string>
+  <string name="glance_menu_notification_summary_summary">What és waiting, aplicació by aplicació</string>
+  <string name="glance_summary_title">Resum de notificacions</string>
+  <string name="glance_summary_open">Obre</string>
+  <string name="glance_summary_work">Feina</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Contents hidden</string>
+  <string name="glance_summary_open_failed">Can\'t obrir notification</string>
+  <string name="glance_summary_empty_title">Cap notificació</string>
+  <string name="glance_summary_empty_message">You\'re all caught up.</string>
+  <string name="glance_summary_access_message">Turn on notification access a see a summary of el teu notifications here</string>
+  <string name="glance_summary_access_allow">Permet</string>
+  <string name="glance_summary_access_not_now">Not now</string>
+  <string name="glance_summary_open_app">Obre aplicació</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Dismiss notification de %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Mostra %1$d more</item>
+    <item quantity="many">Mostra %1$d more</item>
+    <item quantity="other">Mostra %1$d more</item>
+  </plurals>
+  <string name="glance_summary_show_less">Mostra less</string>
+  <string name="glance_summary_close">Tanca summary</string>
+  <string name="glance_summary_close_and_schedule">Tanca &amp; schedule next</string>
+  <string name="glance_summary_next_at">Següent summary at %1$s</string>
+  <string name="glance_summary_schedule_hint">Get one quiet notification amb just el counts, at times you choose.</string>
+  <string name="glance_summary_channel_name">Resum de notificacions</string>
+  <string name="glance_summary_channel_description">A quiet note of how many notifications són waiting.</string>
+  <string name="glance_schedule_title">Daily summary</string>
+  <string name="glance_schedule_explanation">At el times below, DastLauncher posts one quiet notification that says how many notifications són waiting, i nothing about what they say. Tapping it opens aquest summary.</string>
+  <string name="glance_schedule_turn_on">Turn on</string>
+  <string name="glance_schedule_cancel">Cancel·la</string>
+  <string name="glance_schedule_permission_denied">Notificacions són blocked per a DastLauncher, so el summary can\'t be posted. Permet them a el system settings, then try again.</string>
+  <string name="glance_schedule_add_time">Afegeix a time</string>
+  <string name="glance_schedule_remove_time">Elimina %1$s</string>
+  <string name="glance_schedule_time_title">Summary time</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d notifications</item>
+    <item quantity="many">%1$d notifications</item>
+    <item quantity="other">%1$d notifications</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s de %2$d aplicacions</item>
+    <item quantity="many">%1$s de %2$d aplicacions</item>
+    <item quantity="other">%1$s de %2$d aplicacions</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>zero</item>
+    <item>one</item>
+    <item>two</item>
+    <item>three</item>
+    <item>four</item>
+    <item>five</item>
+    <item>six</item>
+    <item>seven</item>
+    <item>eight</item>
+    <item>nine</item>
+    <item>ten</item>
+    <item>eleven</item>
+    <item>twelve</item>
+    <item>thirteen</item>
+    <item>fourteen</item>
+    <item>fifteen</item>
+    <item>sixteen</item>
+    <item>seventeen</item>
+    <item>eighteen</item>
+    <item>nineteen</item>
+    <item>twenty</item>
+    <item>twenty-one</item>
+    <item>twenty-two</item>
+    <item>twenty-three</item>
+    <item>twenty-four</item>
+    <item>twenty-five</item>
+    <item>twenty-six</item>
+    <item>twenty-seven</item>
+    <item>twenty-eight</item>
+    <item>twenty-nine</item>
+    <item>thirty</item>
+    <item>thirty-one</item>
+    <item>thirty-two</item>
+    <item>thirty-three</item>
+    <item>thirty-four</item>
+    <item>thirty-five</item>
+    <item>thirty-six</item>
+    <item>thirty-seven</item>
+    <item>thirty-eight</item>
+    <item>thirty-nine</item>
+    <item>forty</item>
+    <item>forty-one</item>
+    <item>forty-two</item>
+    <item>forty-three</item>
+    <item>forty-four</item>
+    <item>forty-five</item>
+    <item>forty-six</item>
+    <item>forty-seven</item>
+    <item>forty-eight</item>
+    <item>forty-nine</item>
+    <item>fifty</item>
+    <item>fifty-one</item>
+    <item>fifty-two</item>
+    <item>fifty-three</item>
+    <item>fifty-four</item>
+    <item>fifty-five</item>
+    <item>fifty-six</item>
+    <item>fifty-seven</item>
+    <item>fifty-eight</item>
+    <item>fifty-nine</item>
+  </string-array>
+</resources>

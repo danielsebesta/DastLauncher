@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -39,6 +40,7 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.shape.chosenIconShapeOrNull
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -76,17 +78,17 @@ internal fun DastButton(
     val swipes = state.swipeUp != DastButtonAction.Nothing
     var swipeProgress by remember { mutableFloatStateOf(0f) }
     ExpressiveMotion {
-        val corner by animateDpAsState(
-            targetValue = if (pressed) HomeTokens.ActionButtonPressedCorner else HomeTokens.ActionButtonCorner,
-            animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-            label = "dast button corner",
-        )
+        val look = rememberDastButtonLook(pressed)
         val lift = easedLift(swipeProgress)
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
                 .dastButtonFocus(onChoose)
-                .clip(roundedCornerShape(corner))
+                .graphicsLayer {
+                    scaleX = look.pressScale
+                    scaleY = look.pressScale
+                }
+                .clip(look.shape)
                 .background(dastButtonContainer())
                 .combinedClickable(
                     interactionSource = interactions,
@@ -122,6 +124,29 @@ internal fun DastButton(
             DastButtonGlyph(state, Modifier.graphicsLayer { translationY = -lift * SwipeLiftDistance.toPx() })
         }
     }
+}
+
+/** The button's outline and how far it is squeezed by a press. */
+private class DastButtonLook(val shape: Shape, val pressScale: Float)
+
+/**
+ * Under a chosen icon shape the outline stays that shape and the press squeezes the whole button; under the system
+ * shape the corners tighten as before.
+ */
+@Composable
+private fun rememberDastButtonLook(pressed: Boolean): DastButtonLook {
+    val iconShape = chosenIconShapeOrNull()
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed && iconShape != null) PRESSED_SCALE else 1f,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "dast button press",
+    )
+    val corner by animateDpAsState(
+        targetValue = if (pressed) HomeTokens.ActionButtonPressedCorner else HomeTokens.ActionButtonCorner,
+        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "dast button corner",
+    )
+    return DastButtonLook(iconShape ?: roundedCornerShape(corner), pressScale)
 }
 
 /** Keyboard and gamepad on the button: the focus ring, and the context key that opens the chooser (spec rules 1, 6). */
@@ -212,3 +237,6 @@ private fun DastButtonFlashlightOnPreview() {
         )
     }
 }
+
+// Deep enough to feel under the thumb, shallow enough that the shape still reads while pressed.
+private const val PRESSED_SCALE = 0.9f

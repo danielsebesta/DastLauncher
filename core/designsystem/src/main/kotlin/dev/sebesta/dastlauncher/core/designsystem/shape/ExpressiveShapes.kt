@@ -87,9 +87,19 @@ private fun rememberSystemIconShape(): Shape {
     return remember(configuration) { SystemIconMask.shape() }
 }
 
-/** The rail's letter bubble: a scalloped shape, one of the expressive moments. */
+/**
+ * The icon shape the user chose, for the home controls that wear it beside the icons (the Dast Button and the rail's
+ * letter bubble), or null under [AppIconShape.System], where those controls keep their own expressive shapes.
+ */
 @Composable
-fun letterBubbleShape(): Shape = MaterialShapes.Cookie9Sided.toShape()
+fun chosenIconShapeOrNull(): Shape? {
+    val chosen = LocalAppIconShape.current
+    return if (chosen == AppIconShape.System) null else chosen.toShape()
+}
+
+/** The rail's letter bubble: the chosen icon shape, or a scalloped one, one of the expressive moments. */
+@Composable
+fun letterBubbleShape(): Shape = chosenIconShapeOrNull() ?: MaterialShapes.Cookie9Sided.toShape()
 
 /**
  * A rounded-corner shape of [corner] radius, for a corner that moves continuously between token values (the home

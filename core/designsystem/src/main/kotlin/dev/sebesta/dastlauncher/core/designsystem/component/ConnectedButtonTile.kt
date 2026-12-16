@@ -6,6 +6,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.heightIn
@@ -48,6 +49,7 @@ internal fun RowScope.ConnectedButtonTile(
     corners: TileCorners,
     onClick: () -> Unit,
     icon: (@Composable () -> Unit)?,
+    compact: Boolean = false,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
@@ -55,10 +57,16 @@ internal fun RowScope.ConnectedButtonTile(
     val tileModifier = Modifier
         .weight(1f)
         .fillMaxHeight()
-        .heightIn(min = Sizes.ConnectedButtonMinHeight)
+        .heightIn(min = if (compact) Sizes.MinTouchTarget else Sizes.ConnectedButtonMinHeight)
         .semantics { role = kind.role() }
     val shape = morphingShape(corners = corners, active = isSelected || pressed)
-    val content: @Composable () -> Unit = { TileContent(optionLabel = optionLabel, icon = icon) }
+    val content: @Composable () -> Unit = {
+        if (compact) {
+            CompactTileContent(optionLabel = optionLabel, icon = icon)
+        } else {
+            TileContent(optionLabel = optionLabel, icon = icon)
+        }
+    }
     when (kind) {
         ConnectedButtonKind.Choice -> Surface(
             selected = isSelected,
@@ -125,6 +133,32 @@ private fun TileContent(optionLabel: String, icon: (@Composable () -> Unit)?) {
         Text(
             text = optionLabel,
             style = MaterialTheme.typography.labelMedium,
+            textAlign = TextAlign.Center,
+            maxLines = LABEL_MAX_LINES,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+/** One line: the icon beside the label, centred, for a compact switch. */
+@Composable
+private fun CompactTileContent(optionLabel: String, icon: (@Composable () -> Unit)?) {
+    Row(
+        modifier = Modifier.padding(horizontal = Spacing.Medium, vertical = Spacing.Small),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Small, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (icon != null) {
+            Box(
+                modifier = Modifier.sizeIn(maxWidth = Sizes.SmallIcon, maxHeight = Sizes.SmallIcon),
+                contentAlignment = Alignment.Center,
+            ) {
+                icon()
+            }
+        }
+        Text(
+            text = optionLabel,
+            style = MaterialTheme.typography.labelLarge,
             textAlign = TextAlign.Center,
             maxLines = LABEL_MAX_LINES,
             overflow = TextOverflow.Ellipsis,

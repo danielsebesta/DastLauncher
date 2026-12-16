@@ -11,13 +11,16 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
+import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -75,12 +79,15 @@ internal fun FavouritePickerScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            OutlinedTextField(
+            TextField(
                 value = state.query,
                 onValueChange = { onEvent(FavouritePickerEvent.QueryChanged(it)) },
                 modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text(stringResource(R.string.onboarding_picker_search)) },
+                leadingIcon = { Icon(imageVector = Icons.Outlined.Search, contentDescription = null) },
                 singleLine = true,
+                shape = FilledSearchFieldDefaults.shape,
+                colors = FilledSearchFieldDefaults.colors(),
             )
             PickerList(state, onEvent, Modifier.weight(1f))
             Row(

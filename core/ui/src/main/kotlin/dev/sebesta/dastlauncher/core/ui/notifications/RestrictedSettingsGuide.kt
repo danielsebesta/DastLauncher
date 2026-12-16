@@ -5,9 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -95,12 +99,17 @@ private fun GuideStep(
     done: Boolean,
     onAction: () -> Unit,
 ) {
+    // The marker is centred on the button's 48 dp line, and the description starts where the button's label does
+    // (after the button's own start padding), so number, action and description read as one step.
+    val labelInset = ButtonDefaults.TextButtonContentPadding.calculateStartPadding(LocalLayoutDirection.current)
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
         verticalAlignment = Alignment.Top,
     ) {
-        StepMarker(index = index, done = done)
+        Box(Modifier.heightIn(min = Sizes.MinTouchTarget), contentAlignment = Alignment.Center) {
+            StepMarker(index = index, done = done)
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
             // The button carries the step's name, so the same words are not read twice.
             TextButton(onClick = onAction, modifier = Modifier.heightIn(min = Sizes.MinTouchTarget)) {
@@ -108,6 +117,7 @@ private fun GuideStep(
             }
             Text(
                 text = body,
+                modifier = Modifier.padding(start = labelInset),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

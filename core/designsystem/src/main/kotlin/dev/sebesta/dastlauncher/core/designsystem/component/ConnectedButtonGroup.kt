@@ -35,6 +35,10 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  *
  * From a font scale of [TWO_COLUMN_FONT_SCALE] the tiles wrap to rows of two, each row its own connected pair,
  * because a word such as "Favourite" no longer fits one of four columns.
+ *
+ * @param compact a switch between a few modes (the Dast Button's Tap and Swipe up) rather than a row of actions: each
+ *   tile is one 48 dp line with the icon beside a `labelLarge` label, so the switch does not outweigh the list it
+ *   controls, and the selected stadium leaves no deep wedge beside its neighbour's inner corner.
  */
 @Composable
 fun <T> ConnectedButtonGroup(
@@ -46,6 +50,7 @@ fun <T> ConnectedButtonGroup(
     icon: (@Composable (option: T, selected: Boolean) -> Unit)? = null,
     enabled: Boolean = true,
     kind: (T) -> ConnectedButtonKind = { ConnectedButtonKind.Choice },
+    compact: Boolean = false,
 ) {
     val columns = if (LocalDensity.current.fontScale >= TWO_COLUMN_FONT_SCALE) {
         options.size.coerceIn(1, 2)
@@ -76,6 +81,7 @@ fun <T> ConnectedButtonGroup(
                         corners = connectedButtonCorners(segmentedPositionFor(index = index, count = line.size)),
                         onClick = { onSelect(option) },
                         icon = icon?.let { slot -> { slot(option, isSelected) } },
+                        compact = compact,
                     )
                 }
                 repeat(columns - line.size) { Spacer(Modifier.weight(1f)) }
@@ -103,6 +109,26 @@ private fun ConnectedButtonGroupPreview() {
                     contentDescription = null,
                 )
             },
+        )
+    }
+}
+
+@Preview(widthDp = 360)
+@Composable
+private fun CompactConnectedButtonGroupPreview() {
+    DastLauncherTheme {
+        ConnectedButtonGroup(
+            options = listOf("Tap", "Swipe up"),
+            selected = "Tap",
+            onSelect = {},
+            label = { it },
+            icon = { _, _ ->
+                Icon(
+                    painter = painterResource(R.drawable.designsystem_ic_work),
+                    contentDescription = null,
+                )
+            },
+            compact = true,
         )
     }
 }

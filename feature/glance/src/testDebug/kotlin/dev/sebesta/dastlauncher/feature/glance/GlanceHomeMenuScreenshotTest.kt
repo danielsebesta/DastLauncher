@@ -4,6 +4,8 @@ import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
@@ -50,7 +52,6 @@ internal class GlanceHomeMenuScreenshotTest(
 
     @Test
     fun matchesGolden() {
-        val backdrop = if (variant.darkTheme) Color(0xFF1C1B1F) else Color(0xFFF5F5F5)
         composeRule.setContent {
             val hostComposeView = LocalView.current
             SideEffect { hostView = hostComposeView }
@@ -67,7 +68,11 @@ internal class GlanceHomeMenuScreenshotTest(
                     ),
                     reducedMotion = false,
                 ) {
-                    Box(modifier = Modifier.fillMaxSize().background(backdrop).testTag(SCREEN_TAG)) {
+                    // The sheet's own container, which also gives the body the sheet's content colour.
+                    Surface(
+                        modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ) {
                         GlanceHomeMenuContent(
                             state = scene.state,
                             onEvent = {},

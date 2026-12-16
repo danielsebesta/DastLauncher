@@ -7,10 +7,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -20,12 +23,15 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,6 +58,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
+import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
 import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -104,7 +111,6 @@ internal fun WidgetPickerSheet(
             onToggleGroup = onToggleGroup,
             loadPreview = loadPreview,
             onSelect = onSelect,
-            modifier = Modifier.navigationBarsPadding(),
         )
     }
 }
@@ -192,12 +198,15 @@ private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = Spacing.Small),
         )
-        OutlinedTextField(
+        TextField(
             value = query,
             onValueChange = onQueryChange,
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
-            label = { Text(stringResource(R.string.widgets_picker_search)) },
+            placeholder = { Text(stringResource(R.string.widgets_picker_search)) },
+            leadingIcon = { Icon(imageVector = Icons.Outlined.Search, contentDescription = null) },
+            shape = FilledSearchFieldDefaults.shape,
+            colors = FilledSearchFieldDefaults.colors(),
         )
     }
 }
@@ -221,9 +230,11 @@ private fun PickerList(
         return
     }
     val symbolsDescription = stringResource(R.string.widgets_picker_rail_symbols)
+    // The navigation bar inset pads the list's content, so its last row scrolls clear of the bar.
     LazyColumn(
         state = listState,
         modifier = modifier.testTag(WidgetPickerTestTags.LIST),
+        contentPadding = WindowInsets.navigationBars.asPaddingValues(),
     ) {
         itemsIndexed(
             items = model.entries,

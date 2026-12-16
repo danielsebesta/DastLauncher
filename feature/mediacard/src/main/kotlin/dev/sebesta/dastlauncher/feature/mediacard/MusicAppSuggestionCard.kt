@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -32,6 +33,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -91,7 +94,7 @@ private fun SuggestionBody(
 ) {
     val onWallpaperColors = DastTheme.onWallpaperColors
     Card(
-        shape = MaterialTheme.shapes.medium,
+        shape = roundedCornerShape(CornerRadius.SegmentedOuter),
         colors =
         CardDefaults.cardColors(
             containerColor = onWallpaperColors.scrim,
@@ -179,8 +182,10 @@ private fun SuggestionActions(
         ) {
             Text(text = stringResource(R.string.music_suggestion_open, suggestion.appLabel))
         }
+        // The card is the wallpaper scrim, not a surface, so the theme's primary would fall to 1.1:1 on it.
         TextButton(
             onClick = { onEvent(MusicAppSuggestionEvent.Dismiss) },
+            colors = ButtonDefaults.textButtonColors(contentColor = DastTheme.onWallpaperColors.onWallpaper),
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = Sizes.MinTouchTarget),

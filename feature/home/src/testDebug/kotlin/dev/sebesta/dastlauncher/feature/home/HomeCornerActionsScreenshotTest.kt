@@ -3,6 +3,8 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -58,7 +60,11 @@ internal class HomeCornerActionsScreenshotTest(
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
-                    Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
+                    // The sheet's own container, which also gives the body the sheet's content colour.
+                    Surface(
+                        modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ) {
                         CornerActionsContent(onEvent = {}, onDismiss = {})
                     }
                 }

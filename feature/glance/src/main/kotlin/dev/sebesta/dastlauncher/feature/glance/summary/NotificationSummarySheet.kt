@@ -38,7 +38,6 @@ internal fun NotificationSummarySheet(
         NotificationSummaryContent(
             state = state,
             onEvent = onEvent,
-            modifier = Modifier.navigationBarsPadding(),
             onOpenAccessSettings = { context.startOrSettings(NotificationAccessPages.access(context)) },
             onOpenAppInfo = { context.startOrSettings(NotificationAccessPages.appInfo(context)) },
         )

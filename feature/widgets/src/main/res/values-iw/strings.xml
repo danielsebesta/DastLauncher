@@ -44,8 +44,6 @@
   <string name="widgets_resize_increase">הגדל גובה</string>
   <string name="widgets_resize_decrease">הקטן גובה</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
-  <string name="widgets_resize_increase_symbol">+</string>
-  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">הוסף וידג׳ט נוסף</string>
   <string name="widgets_action_add_to_stack">הוסף למקבץ</string>
   <string name="widgets_action_remove_from_stack">הסר מהמקבץ</string>

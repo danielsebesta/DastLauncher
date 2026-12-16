@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.glance.summary
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -48,6 +49,8 @@ internal fun NotificationSummaryContent(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
+            // Inside the scroll, so the last group scrolls clear of the navigation bar instead of being cut at it.
+            .navigationBarsPadding()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {

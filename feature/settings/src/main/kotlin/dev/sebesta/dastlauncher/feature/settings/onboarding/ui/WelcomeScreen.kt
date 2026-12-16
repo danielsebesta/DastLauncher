@@ -42,41 +42,33 @@ internal fun WelcomeScreen(
     onEvent: (OnboardingEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Surface(modifier = modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .safeDrawingPadding()
-                .padding(Spacing.ExtraLarge),
-            verticalArrangement = Arrangement.spacedBy(Spacing.Large),
-        ) {
-            WelcomeIntroduction()
-            Spacer(Modifier.height(Spacing.Small))
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_welcome_name),
+        modifier = modifier,
+        actions = {
+            // The outcome of what was just tried sits with the actions, in view, not below the fold of the text.
             // Rule 4: the dialog came back without the role, so the screen says where to find it later.
             if (state.roleWasDeclined) {
                 Text(
                     text = stringResource(R.string.onboarding_welcome_later),
+                    modifier = Modifier.padding(bottom = Spacing.Small),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             if (state.restoreStopped) {
-                RestoreStoppedLine()
+                RestoreStoppedLine(Modifier.padding(bottom = Spacing.Small))
             }
             WelcomeActions(state = state, onEvent = onEvent)
-        }
+        },
+    ) {
+        WelcomeIntroduction()
     }
 }
 
 @Composable
 private fun WelcomeIntroduction() {
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.Large)) {
-        DastLogo()
-        Text(
-            text = stringResource(R.string.onboarding_welcome_name),
-            modifier = Modifier.semantics { heading() },
-            style = MaterialTheme.typography.headlineLarge,
-        )
         Text(
             text = stringResource(R.string.onboarding_welcome_tagline),
             style = MaterialTheme.typography.bodyLarge,
@@ -101,7 +93,7 @@ private fun WelcomeIntroduction() {
 
 @Composable
 private fun WelcomeActions(state: OnboardingUiState.Welcome, onEvent: (OnboardingEvent) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(Spacing.Large)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         Button(
             onClick = { onEvent(OnboardingEvent.HomeRoleRequested) },
             modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),

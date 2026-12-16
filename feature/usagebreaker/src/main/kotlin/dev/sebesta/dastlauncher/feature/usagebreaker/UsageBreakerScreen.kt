@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -103,6 +104,8 @@ fun UsageBreakerScreen(
                     modifier = Modifier.padding(top = Spacing.Small),
                 )
                 Spacer(modifier = Modifier.weight(1f))
+                // The weighted spacer is zero once a large font makes the column scroll; this keeps the actions apart.
+                Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
                 PauseActions(state, onEvent)
             }
         }

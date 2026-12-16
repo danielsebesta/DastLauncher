@@ -74,7 +74,7 @@ internal fun PopupSheet(
         content = {
             CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
                 ApplyDialogLayoutDirection(layoutDirection)
-                Box(Modifier.fillMaxWidth().navigationBarsPadding()) {
+                Box(Modifier.fillMaxWidth()) {
                     Column(
                         Modifier
                             .heightIn(max = window.height * PopupMetrics.MAX_HEIGHT_FRACTION)
@@ -84,6 +84,8 @@ internal fun PopupSheet(
                             Modifier
                                 .weight(1f, fill = false)
                                 .verticalScroll(scroll)
+                                // Inside the scroll, so the last row scrolls clear of the navigation bar.
+                                .navigationBarsPadding()
                                 .fillMaxWidth(),
                         ) {
                             content()
@@ -94,6 +96,7 @@ internal fun PopupSheet(
                         onEvent = onEvent,
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
                             .padding(Spacing.Large),
                     )
                 }

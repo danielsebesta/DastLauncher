@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
@@ -25,3 +26,16 @@ internal fun calmListItemShapes(): ListItemShapes = ListItemDefaults.shapes(
 internal fun calmListItemColors(): ListItemColors = ListItemDefaults.colors(
     containerColor = Color.Transparent,
 )
+
+/** The row in use among choices: `secondaryContainer` with its own content colour, as a selected connected button. */
+@Composable
+internal fun highlightedListItemColors(): ListItemColors {
+    val scheme = MaterialTheme.colorScheme
+    return ListItemDefaults.colors(
+        containerColor = scheme.secondaryContainer,
+        headlineColor = scheme.onSecondaryContainer,
+        supportingColor = scheme.onSecondaryContainer,
+        leadingIconColor = scheme.onSecondaryContainer,
+        trailingIconColor = scheme.onSecondaryContainer,
+    )
+}

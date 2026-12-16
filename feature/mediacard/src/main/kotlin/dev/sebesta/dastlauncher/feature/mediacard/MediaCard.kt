@@ -27,6 +27,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
+import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
@@ -91,7 +93,7 @@ private fun MediaCardBody(
     // One contained unit (components.md): the resolver's scrim is the container colour, so on a low-contrast
     // wallpaper it wraps the whole player; when it is transparent the on-wallpaper roles already reach 4.5:1.
     Card(
-        shape = MaterialTheme.shapes.medium,
+        shape = roundedCornerShape(CornerRadius.SegmentedOuter),
         colors =
         CardDefaults.cardColors(
             containerColor = onWallpaperColors.scrim,

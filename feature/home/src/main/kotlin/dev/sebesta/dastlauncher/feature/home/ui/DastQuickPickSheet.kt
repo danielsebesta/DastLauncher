@@ -11,6 +11,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.SwipeUp
+import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -25,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -95,21 +98,25 @@ internal fun DastQuickPickContent(
     Column(
         modifier
             .fillMaxWidth()
-            .navigationBarsPadding()
-            .padding(horizontal = Spacing.Large, vertical = Spacing.Medium)
+            .testTag(HomeTestTags.DAST_CHOOSER)
+            // The navigation bar inset is inside the scroll, so the list runs to the sheet's edge and its last row
+            // scrolls clear of the bar instead of being cut at the bar's top edge.
             .verticalScroll(rememberScrollState())
-            .testTag(HomeTestTags.DAST_CHOOSER),
+            .navigationBarsPadding()
+            .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),
     ) {
         Text(
             text = stringResource(R.string.home_dast_chooser_title),
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.titleLarge,
         )
         ConnectedButtonGroup(
             options = DastButtonSlot.entries,
             selected = slot,
             onSelect = { slot = it },
             label = { stringResource(it.nameRes()) },
+            icon = { option, _ -> Icon(imageVector = option.icon(), contentDescription = null) },
+            compact = true,
         )
         SegmentedCardGroup {
             quickPickRows(state, pick) { onPick(slot, it) }
@@ -141,6 +148,7 @@ private fun SegmentedCardGroupScope.quickPickRows(
                 modifier = Modifier.semantics { if (inUse) stateDescription = inUseText },
                 summary = inUseText.takeIf { inUse },
                 showChevron = false,
+                highlighted = inUse,
                 leadingContent = {
                     DastActionIcon(action = action, app = state.appNamedBy(action), torchOn = null)
                 },
@@ -149,7 +157,7 @@ private fun SegmentedCardGroupScope.quickPickRows(
                         Icon(
                             imageVector = Icons.Filled.Check,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(Sizes.RowIcon),
                         )
                     }
@@ -159,6 +167,11 @@ private fun SegmentedCardGroupScope.quickPickRows(
             )
         }
     }
+}
+
+private fun DastButtonSlot.icon(): ImageVector = when (this) {
+    DastButtonSlot.Tap -> Icons.Outlined.TouchApp
+    DastButtonSlot.SwipeUp -> Icons.Outlined.SwipeUp
 }
 
 private fun DastButtonSlot.nameRes(): Int = when (this) {

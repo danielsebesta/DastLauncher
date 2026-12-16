@@ -138,6 +138,15 @@ internal class HomeScreenshotTest(
         /** A folder after the plain favourites: stacked icons, its name and how many apps it holds. */
         FolderRow(ready().copy(favouriteItems = PreviewData.favouriteItemsWithFolder)),
 
+        /** A folder holding one app: its icon fills the grid's square instead of a quarter of it. */
+        FolderRowSingle(
+            ready().copy(
+                favouriteItems = PreviewData.favouriteItemsWithFolder.map { item ->
+                    if (item is HomeFavourite.Folder) item.copy(members = item.members.take(1)) else item
+                },
+            ),
+        ),
+
         /** The most-used apps filling the end of the favourites block, each with its dismiss button (parity H5). */
         SuggestedApps(
             ready().copy(
@@ -174,7 +183,8 @@ internal class HomeScreenshotTest(
             ScreenshotVariant.Rtl,
         )
 
-        private val CORE_VARIANT_SCREENS = setOf(ScreenState.MovingBlock, ScreenState.TallHeader)
+        private val CORE_VARIANT_SCREENS =
+            setOf(ScreenState.MovingBlock, ScreenState.TallHeader, ScreenState.FolderRowSingle)
 
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} {1}")

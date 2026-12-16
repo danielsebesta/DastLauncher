@@ -110,7 +110,8 @@ private fun MiniHome(appearance: AppearanceSettings) {
             Column {
                 Text(
                     text = stringResource(R.string.settings_themes_preview_time),
-                    style = ink.shadowed(MaterialTheme.typography.headlineSmall),
+                    // A miniature of the glance clock, so it takes the clock's emphasised face.
+                    style = ink.shadowed(MaterialTheme.typography.headlineSmallEmphasized),
                     color = ink.onWallpaper,
                     maxLines = 1,
                 )

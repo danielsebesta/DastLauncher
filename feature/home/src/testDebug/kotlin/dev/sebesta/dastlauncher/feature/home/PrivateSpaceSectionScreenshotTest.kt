@@ -75,11 +75,12 @@ internal class PrivateSpaceSectionScreenshotTest(private val variant: Screenshot
                     colorSource = ColorSource.Seed(
                         variant.seedColorArgb?.let { Color(it.toInt()) } ?: DefaultSeedColor,
                     ),
-                    wallpaper = WallpaperHint.NoColors,
+                    wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
                     Column(
-                        modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)
+                        // Home draws the section on the wallpaper, so the stand-in wallpaper and its hint go behind it.
+                        modifier = Modifier.fillMaxWidth().background(variant.wallpaperPaint)
                             .padding(Spacing.Medium)
                             .testTag(SCREEN_TAG),
                     ) {

@@ -11,9 +11,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -22,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -121,7 +129,7 @@ private fun ResizeControls(
     ) {
         StepperButton(
             label = stringResource(R.string.widgets_resize_decrease),
-            glyph = stringResource(R.string.widgets_resize_decrease_symbol),
+            icon = Icons.Outlined.Remove,
             enabled = previewHeightDp > bounds.minDp,
         ) {
             onHeightChange(WidgetHeightResize.step(previewHeightDp, -1, bounds))
@@ -135,24 +143,13 @@ private fun ResizeControls(
         )
         StepperButton(
             label = stringResource(R.string.widgets_resize_increase),
-            glyph = stringResource(R.string.widgets_resize_increase_symbol),
+            icon = Icons.Outlined.Add,
             enabled = previewHeightDp < bounds.maxDp,
         ) {
             onHeightChange(WidgetHeightResize.step(previewHeightDp, 1, bounds))
         }
-        Box(
-            modifier = Modifier
-                .heightIn(min = Sizes.MinTouchTarget)
-                .widthIn(min = Sizes.MinTouchTarget)
-                .clickable(role = Role.Button, onClick = onDone)
-                .padding(horizontal = Spacing.Small),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(R.string.widgets_resize_done),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
+        TextButton(onClick = onDone, modifier = Modifier.heightIn(min = Sizes.MinTouchTarget)) {
+            Text(text = stringResource(R.string.widgets_resize_done))
         }
     }
 }
@@ -192,27 +189,9 @@ private fun ResizeHandle(
 }
 
 @Composable
-private fun StepperButton(label: String, glyph: String, enabled: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .heightIn(min = Sizes.MinTouchTarget)
-            .widthIn(min = Sizes.MinTouchTarget)
-            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
-            .semantics { contentDescription = label }
-            .padding(horizontal = Spacing.Small),
-        contentAlignment = Alignment.Center,
-    ) {
-        // The glyph is a bare minus or plus; the button's name is what TalkBack reads.
-        Text(
-            text = glyph,
-            modifier = Modifier.clearAndSetSemantics {},
-            style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) {
-                MaterialTheme.colorScheme.onSurface
-            } else {
-                MaterialTheme.colorScheme.onSurfaceVariant
-            },
-        )
+private fun StepperButton(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(Sizes.MinTouchTarget)) {
+        Icon(imageVector = icon, contentDescription = label)
     }
 }
 

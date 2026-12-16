@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -85,11 +86,10 @@ internal class DastButtonScreenshotTest(
                 reducedMotion = false,
             ) {
                 if (scene == Scene.Chooser || scene == Scene.ChooserSwipeUp) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                            .testTag(SCREEN_TAG),
+                    // The sheet's own container, which also gives the body the sheet's content colour.
+                    Surface(
+                        modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
                     ) {
                         DastQuickPickContent(
                             state = scene.state,

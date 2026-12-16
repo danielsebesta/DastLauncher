@@ -44,8 +44,6 @@
   <string name="widgets_resize_increase">Aumentar altura</string>
   <string name="widgets_resize_decrease">Diminuir altura</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
-  <string name="widgets_resize_increase_symbol">+</string>
-  <string name="widgets_resize_decrease_symbol">−</string>
   <string name="widgets_action_add_another">Adicionar outro widget</string>
   <string name="widgets_action_add_to_stack">Adicionar à pilha</string>
   <string name="widgets_action_remove_from_stack">Remover da pilha</string>

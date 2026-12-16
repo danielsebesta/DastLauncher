@@ -18,6 +18,8 @@ import dev.sebesta.dastlauncher.core.designsystem.R
  *
  * @param leadingContent a leading element of the caller's own, such as a settings group badge; it replaces [icon].
  * @param trailingContent a trailing element of the caller's own, such as a check mark; it replaces the chevron.
+ * @param highlighted whether the row is the one in use among choices: it fills with `secondaryContainer`, the tone of
+ *   a selected connected button, so the choice reads at a glance and not only from its check and summary.
  */
 @Composable
 fun SettingsNavigationRow(
@@ -30,6 +32,7 @@ fun SettingsNavigationRow(
     showChevron: Boolean = true,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
+    highlighted: Boolean = false,
 ) {
     ListItem(
         onClick = onClick,
@@ -43,7 +46,7 @@ fun SettingsNavigationRow(
         },
         supportingContent = summary?.let { { Text(text = it) } },
         verticalAlignment = Alignment.CenterVertically,
-        colors = calmListItemColors(),
+        colors = if (highlighted) highlightedListItemColors() else calmListItemColors(),
         shapes = calmListItemShapes(),
     ) {
         Text(text = title)

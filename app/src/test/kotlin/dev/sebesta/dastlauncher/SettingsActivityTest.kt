@@ -7,7 +7,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.SharedPreferencesOnboardingPreferences
 import org.junit.Assert.assertEquals
@@ -81,7 +80,7 @@ class SettingsActivityTest {
         open().use { controller ->
             composeRule.onNodeWithText(
                 context.getString(SettingsR.string.onboarding_welcome_look_around),
-            ).performScrollTo().performClick()
+            ).performClick()
 
             val started = shadowOf(controller.get()).nextStartedActivity
             assertEquals(HomeActivity::class.java.name, started.component?.className)

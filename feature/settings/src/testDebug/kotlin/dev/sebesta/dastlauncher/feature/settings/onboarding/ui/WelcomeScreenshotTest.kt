@@ -13,11 +13,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
@@ -82,9 +82,8 @@ internal class WelcomeScreenshotTest(
                 }
             }
         }
-        if (variant.fontScale > 1f) {
-            composeRule.onNodeWithText(lookAroundLabel()).performScrollTo()
-        }
+        // The actions are pinned to the bottom, so even at 200 % the last one shows without scrolling.
+        composeRule.onNodeWithText(lookAroundLabel()).assertIsDisplayed()
         awaitFirstFrame(
             waitForIdle = composeRule::waitForIdle,
             capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
@@ -97,7 +96,7 @@ internal class WelcomeScreenshotTest(
         )
     }
 
-    /** The last button of the screen, so scrolling to it shows the whole button block at 200 % font scale. */
+    /** The last button of the screen: on screen means the whole pinned button block is. */
     private fun lookAroundLabel(): String =
         ApplicationProvider.getApplicationContext<Context>().getString(R.string.onboarding_welcome_look_around)
 

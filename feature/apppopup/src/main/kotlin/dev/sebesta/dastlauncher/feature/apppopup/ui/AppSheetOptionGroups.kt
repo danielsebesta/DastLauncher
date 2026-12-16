@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,6 +13,7 @@ import androidx.compose.material.icons.outlined.NotInterested
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material.icons.outlined.Widgets
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -22,10 +24,13 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
@@ -130,46 +135,74 @@ private fun PopupContentRow(onOverlay: (AppOverlay) -> Unit) {
  * usage minutes when access is granted. Without access the row offers "Grant usage access" instead of the
  * minutes; the row itself is left out entirely when the host has no system screen to open.
  *
- * The label has priority over that button: from the large font scale on, the button moves under the row instead of
- * squeezing "Screen time" into a column of single letters.
+ * The label has priority over that button: from the large font scale on, or whenever a translation makes the two too
+ * long for one line, the button moves under the row instead of squeezing "Screen time" onto several lines.
  */
 @Composable
 private fun ScreenTimeRow(
     info: ScreenTimeInfo,
     onEvent: (AppPopupEvent) -> Unit,
 ) {
-    val minutes = info.minutesToday
+    val label = stringResource(R.string.apppopup_screen_time)
+    val grantLabel = stringResource(R.string.apppopup_grant_usage_access)
     val grant = @Composable {
         TextButton(
             onClick = { onEvent(AppPopupEvent.GrantUsageAccess) },
             contentPadding = PaddingValues(horizontal = Spacing.Small),
         ) {
-            Text(text = stringResource(R.string.apppopup_grant_usage_access))
+            Text(text = grantLabel)
         }
     }
-    val stacked = !info.usageAccessGranted && useActionList(LocalDensity.current.fontScale)
-    val row = @Composable {
-        SheetOptionRow(
-            label = stringResource(R.string.apppopup_screen_time),
-            icon = Icons.Outlined.Timer,
-            onClick = { onEvent(AppPopupEvent.OpenScreenTime) },
-            summary = if (info.usageAccessGranted && minutes != null) {
-                pluralStringResource(R.plurals.apppopup_screen_time_minutes, minutes, minutes)
-            } else {
-                null
-            },
-            trailing = if (info.usageAccessGranted || stacked) null else grant,
-        )
-    }
-    if (stacked) {
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val besideFits = labelAndActionFit(label = label, action = grantLabel, rowWidth = maxWidth)
+        val stacked = !info.usageAccessGranted && (useActionList(LocalDensity.current.fontScale) || !besideFits)
+        val minutes = info.minutesToday
+        val row = @Composable {
+            SheetOptionRow(
+                label = label,
+                icon = Icons.Outlined.Timer,
+                onClick = { onEvent(AppPopupEvent.OpenScreenTime) },
+                summary = if (info.usageAccessGranted && minutes != null) {
+                    pluralStringResource(R.plurals.apppopup_screen_time_minutes, minutes, minutes)
+                } else {
+                    null
+                },
+                trailing = if (info.usageAccessGranted || stacked) null else grant,
+            )
+        }
+        if (stacked) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
+                row()
+                Box(Modifier.padding(end = Spacing.Small, bottom = Spacing.Small)) { grant() }
+            }
+        } else {
             row()
-            Box(Modifier.padding(end = Spacing.Small, bottom = Spacing.Small)) { grant() }
         }
-    } else {
-        row()
     }
 }
+
+/**
+ * Whether [label] and the [action] button fit side by side on one line of a sheet row, measured in the row's own
+ * styles. A long translation ("Надати доступ до використання") would otherwise squeeze the label onto two lines.
+ */
+@Composable
+private fun labelAndActionFit(label: String, action: String, rowWidth: Dp): Boolean {
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.bodyLarge
+    val actionStyle = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    // The row's chrome: its start and end padding, the leading icon and its gap, the gap before the button and the
+    // button's own padding on both sides.
+    val chrome = Spacing.Large * ROW_CHROME_GAPS + Sizes.RowIcon + Spacing.Small * 2
+    val needed = with(density) {
+        measurer.measure(label, labelStyle, maxLines = 1).size.width.toDp() +
+            measurer.measure(action, actionStyle, maxLines = 1).size.width.toDp()
+    }
+    return needed + chrome <= rowWidth
+}
+
+/** Start padding, the icon's gap, the gap before the trailing button and the end padding of a sheet row. */
+private const val ROW_CHROME_GAPS = 4
 
 /**
  * A suggested app leaves the Suggested apps rows for good from here, the non-gesture way to the row's swipe and

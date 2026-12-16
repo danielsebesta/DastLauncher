@@ -45,8 +45,6 @@
   <string name="widgets_resize_increase">Збільшити висоту</string>
   <string name="widgets_resize_decrease">Зменшити висоту</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
-  <string name="widgets_resize_increase_symbol">+</string>
-  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">Додати ще віджет</string>
   <string name="widgets_action_add_to_stack">Додати до стеку</string>
   <string name="widgets_action_remove_from_stack">Вилучити зі стеку</string>

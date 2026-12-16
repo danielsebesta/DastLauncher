@@ -42,6 +42,9 @@ object Sizes {
     /** The app icon tile where the app introduces itself: the welcome screen and the About page. */
     val BrandLogo = 96.dp
     val RowIcon = 24.dp
+
+    /** An icon beside a label inside a button, as Material's small buttons draw it. */
+    val SmallIcon = 18.dp
     val Stroke = 1.dp
     val StrokeThick = 1.5.dp
     val ProfileBadgePadding = 2.dp

@@ -45,8 +45,6 @@
   <string name="widgets_resize_increase">Zwiększ wysokość</string>
   <string name="widgets_resize_decrease">Zmniejsz wysokość</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
-  <string name="widgets_resize_increase_symbol">+</string>
-  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">Dodaj kolejny widget</string>
   <string name="widgets_action_add_to_stack">Dodaj do stosu</string>
   <string name="widgets_action_remove_from_stack">Usuń ze stosu</string>

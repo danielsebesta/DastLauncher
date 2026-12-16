@@ -47,8 +47,6 @@
   <string name="widgets_resize_increase">زيادة الارتفاع</string>
   <string name="widgets_resize_decrease">تقليل الارتفاع</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
-  <string name="widgets_resize_increase_symbol">+</string>
-  <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">إضافة أداة أخرى</string>
   <string name="widgets_action_add_to_stack">إضافة إلى المجموعة</string>
   <string name="widgets_action_remove_from_stack">إزالة من المجموعة</string>

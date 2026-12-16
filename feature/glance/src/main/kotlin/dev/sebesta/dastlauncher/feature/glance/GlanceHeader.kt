@@ -122,13 +122,15 @@ private fun MediaVisibilityToggle(hidden: Boolean, onClick: () -> Unit, modifier
         stringResource(if (hidden) R.string.glance_action_show_media else R.string.glance_action_hide_media)
     IconButton(
         onClick = onClick,
-        modifier = modifier.padding(horizontal = Spacing.Small).size(Sizes.MinTouchTarget),
+        modifier = modifier.size(Sizes.MinTouchTarget),
     ) {
         Icon(
             imageVector = Icons.Outlined.MusicNote,
             contentDescription = label,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-            modifier = Modifier.size(Sizes.RowIcon),
+            // The end gap shifts the centred glyph to 8 dp from the target's start, the slot icons' axis, while the
+            // 48 dp target stays inside the header.
+            modifier = Modifier.padding(end = Spacing.Small).size(Sizes.RowIcon),
         )
     }
 }
@@ -257,8 +259,10 @@ private fun SlotItem(
             painter = painterResource(slotIcon(slot)),
             contentDescription = null,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-            modifier = Modifier.size(Sizes.RowIcon)
-                .then(if (doNotDisturbOn) Modifier.padding(start = Spacing.Small) else Modifier),
+            // The gap goes before the size, or it eats into the 24 dp icon and squashes it next to the moon.
+            modifier = Modifier
+                .then(if (doNotDisturbOn) Modifier.padding(start = Spacing.Small) else Modifier)
+                .size(Sizes.RowIcon),
         )
         Text(
             text = slotText(slot),

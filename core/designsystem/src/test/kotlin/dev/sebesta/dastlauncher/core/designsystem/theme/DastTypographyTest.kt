@@ -39,7 +39,10 @@ class DastTypographyTest {
             val typography = dastTypography(font)
 
             assertEquals(FontWeight.SemiBold, typography.displayLarge.fontWeight)
-            assertEquals(FontWeight.SemiBold, typography.headlineSmall.fontWeight)
+            assertEquals(FontWeight.SemiBold, typography.headlineLarge.fontWeight)
+            // A dialog title takes the page title's calm face, not the display face (design audit pass 2).
+            assertEquals(FontWeight.Medium, typography.headlineSmall.fontWeight)
+            assertEquals(typography.titleLarge.fontFamily, typography.headlineSmall.fontFamily)
             assertEquals(FontWeight.Medium, typography.titleMedium.fontWeight)
             assertEquals(FontWeight.Medium, typography.labelLarge.fontWeight)
             assertEquals(FontWeight.Normal, typography.bodyMedium.fontWeight)

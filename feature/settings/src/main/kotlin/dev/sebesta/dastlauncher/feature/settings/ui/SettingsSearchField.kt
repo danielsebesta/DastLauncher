@@ -12,17 +12,15 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.FilledSearchFieldDefaults
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
@@ -31,7 +29,6 @@ import dev.sebesta.dastlauncher.feature.settings.R
 @Composable
 internal fun SettingsSearchField(state: TextFieldState, modifier: Modifier = Modifier) {
     val keyboard = LocalSoftwareKeyboardController.current
-    val container = MaterialTheme.colorScheme.surfaceContainerHigh
     TextField(
         state = state,
         modifier = modifier.fillMaxWidth().padding(horizontal = Spacing.Large),
@@ -52,13 +49,8 @@ internal fun SettingsSearchField(state: TextFieldState, modifier: Modifier = Mod
         lineLimits = TextFieldLineLimits.SingleLine,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         onKeyboardAction = { keyboard?.hide() },
-        shape = MaterialTheme.shapes.extraLarge,
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = container,
-            unfocusedContainerColor = container,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent,
-        ),
+        shape = FilledSearchFieldDefaults.shape,
+        colors = FilledSearchFieldDefaults.colors(),
     )
 }
 

@@ -91,6 +91,12 @@ private fun FolderCount(count: String) {
  */
 @Composable
 private fun FolderIcons(members: List<AppEntry>) {
+    // One app alone fills the grid's square, so the plate does not look empty around a quarter-size icon.
+    val iconSize = if (members.size == 1) {
+        HomeTokens.FolderIconSize * ICONS_PER_ROW + HomeTokens.FolderIconGap
+    } else {
+        HomeTokens.FolderIconSize
+    }
     AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
         Column(verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
             members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW).forEach { rowMembers ->
@@ -100,7 +106,7 @@ private fun FolderIcons(members: List<AppEntry>) {
                             id = member.id,
                             label = member.label,
                             shape = AppIconShape.System,
-                            size = HomeTokens.FolderIconSize,
+                            size = iconSize,
                         )
                     }
                 }

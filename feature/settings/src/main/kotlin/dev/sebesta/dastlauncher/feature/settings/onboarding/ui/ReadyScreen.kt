@@ -35,33 +35,10 @@ import dev.sebesta.dastlauncher.feature.settings.R
  */
 @Composable
 internal fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier = Modifier) {
-    Surface(modifier = modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .verticalScroll(rememberScrollState())
-                .safeDrawingPadding()
-                .padding(Spacing.ExtraLarge),
-            verticalArrangement = Arrangement.spacedBy(Spacing.Large),
-        ) {
-            Text(
-                text = stringResource(R.string.onboarding_ready_title),
-                modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineLarge,
-            )
-            Text(
-                text = stringResource(R.string.onboarding_ready_message),
-                style = MaterialTheme.typography.bodyLarge,
-            )
-            Text(
-                text = stringResource(R.string.onboarding_ready_pressing_home),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            Text(
-                text = stringResource(R.string.onboarding_ready_later),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.height(Spacing.Small))
+    OnboardingPage(
+        title = stringResource(R.string.onboarding_ready_title),
+        modifier = modifier,
+        actions = {
             Button(
                 onClick = { onEvent(OnboardingEvent.PickFavouritesRequested) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
@@ -74,7 +51,21 @@ internal fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier 
             ) {
                 Text(stringResource(R.string.onboarding_ready_start_empty))
             }
-        }
+        },
+    ) {
+        Text(
+            text = stringResource(R.string.onboarding_ready_message),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            text = stringResource(R.string.onboarding_ready_pressing_home),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Text(
+            text = stringResource(R.string.onboarding_ready_later),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }
 

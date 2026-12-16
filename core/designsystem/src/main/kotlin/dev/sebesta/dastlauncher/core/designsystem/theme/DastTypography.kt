@@ -24,6 +24,8 @@ import java.io.File
  * - `labelSmall`: status tags on rows ("Paused", "New").
  * - `displaySmall`: the rail's letter bubble.
  * - `titleMedium`, `bodyMedium`: inline banners and empty states.
+ * - `headlineSmall`: dialog titles and routine page headings, in the label face like the page titles.
+ * - `headlineLarge`: the onboarding headings, in the display face.
  * - The emphasized styles: the glance header only.
  *
  * Display and headline styles also carry `fontFeatureSettings = "tnum"` (tabular figures), which the clock and
@@ -58,7 +60,9 @@ internal fun dastTypography(
         displaySmallEmphasized = base.displaySmallEmphasized.role(roles.display, FontWeight.SemiBold, true),
         headlineLarge = base.headlineLarge.role(roles.display, FontWeight.SemiBold, tabular = true),
         headlineMedium = base.headlineMedium.role(roles.display, FontWeight.SemiBold, tabular = true),
-        headlineSmall = base.headlineSmall.role(roles.display, FontWeight.SemiBold, tabular = true),
+        // A dialog's title (the component default) and a routine page's heading: the page title's calm face, so a
+        // dialog never reads louder than the screen it opens from. The larger headlines stay the onboarding's moment.
+        headlineSmall = base.headlineSmall.role(roles.label, FontWeight.Medium, tabular = true),
         headlineLargeEmphasized = base.headlineLargeEmphasized.role(roles.display, FontWeight.SemiBold, true),
         headlineMediumEmphasized = base.headlineMediumEmphasized.role(roles.display, FontWeight.SemiBold, true),
         headlineSmallEmphasized = base.headlineSmallEmphasized.role(roles.display, FontWeight.SemiBold, true),

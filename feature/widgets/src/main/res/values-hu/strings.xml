@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widgets_picker_title">Válasszon ki egy widgetet</string>
+  <string name="widgets_picker_title">Widget kiválasztása</string>
   <string name="widgets_picker_subtitle">Válassz widgetet a kezdőképernyőhöz</string>
   <string name="widgets_picker_suggestions">Javaslatok</string>
   <string name="widgets_picker_expanded">Kibontva</string>
@@ -10,7 +10,7 @@
     <item quantity="other">%1$d widget</item>
   </plurals>
   <string name="widgets_picker_search">Widgetek keresése</string>
-  <string name="widgets_picker_empty">Nincs találat a widgetek között</string>
+  <string name="widgets_picker_empty">Nincs találat</string>
   <string name="widgets_picker_group_work">%1$s, munka</string>
   <string name="widgets_picker_size_cells">Cellák: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
@@ -26,10 +26,10 @@
   <string name="widgets_options">Widgetbeállítások</string>
   <string name="widgets_action_settings">Widgetbeállítások</string>
   <string name="widgets_action_replace_clock">Óra cseréje</string>
-  <string name="widgets_action_replace_clock_summary">Ezt a widgetet jelenítse meg az óra helyett</string>
+  <string name="widgets_action_replace_clock_summary">A widget jelenjen meg az óra helyett</string>
   <string name="widgets_action_show_clock">Óra megjelenítése</string>
   <string name="widgets_action_fill_screen">Képernyő kitöltése</string>
-  <string name="widgets_action_fill_screen_summary">Kitölti a képernyőt, amíg be nem zárod</string>
+  <string name="widgets_action_fill_screen_summary">A widget a bezárásig kitölti a képernyőt</string>
   <string name="widgets_fill_screen_close">Bezárás</string>
   <string name="widgets_action_full_width">Teljes szélességben</string>
   <string name="widgets_action_full_width_summary">Széltől szélig ér, oldalsó margók nélkül</string>
@@ -40,14 +40,14 @@
   <string name="widgets_action_reconfigure">Újrakonfigurálás</string>
   <string name="widgets_action_fixed_height">Rögzített magasság</string>
   <string name="widgets_resize_done">Kész</string>
-  <string name="widgets_resize_increase">Növelje a magasságot</string>
-  <string name="widgets_resize_decrease">Csökkentse a magasságot</string>
+  <string name="widgets_resize_increase">Magasság növelése</string>
+  <string name="widgets_resize_decrease">Magasság csökkentése</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_resize_increase_symbol">+</string>
   <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">Újabb widget hozzáadása</string>
-  <string name="widgets_action_add_to_stack">Hozzáadás a widgetveremhez</string>
-  <string name="widgets_action_remove_from_stack">Eltávolítás a widgetveremből</string>
+  <string name="widgets_action_add_to_stack">Hozzáadás a widgetekhez</string>
+  <string name="widgets_action_remove_from_stack">Eltávolítás a widgetek közül</string>
   <string name="widgets_action_replace">Widget cseréje</string>
   <string name="widgets_action_remove">Eltávolítás</string>
   <string name="widgets_label_work">%1$s, munka</string>

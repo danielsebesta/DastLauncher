@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">Хвилинка перед %1$s</string>
+  <string name="usagebreaker_message">Ви просили зробити паузу перед відкриттям цього додатка. Зробіть вдих.</string>
+  <string name="usagebreaker_breathe_in">Вдих</string>
+  <string name="usagebreaker_breathe_out">Видих</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">Пауза перед %1$s</string>
+  <string name="usagebreaker_open_anyway">Все одно відкрити</string>
+  <string name="usagebreaker_open_anyway_waiting">Доступно через %1$d с</string>
+  <string name="usagebreaker_skip_pause">Пропустити паузу</string>
+  <string name="usagebreaker_not_now">Не зараз</string>
+</resources>

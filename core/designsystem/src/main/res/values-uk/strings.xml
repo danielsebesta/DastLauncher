@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Непрочитане сповіщення: %1$s</string>
+  <string name="designsystem_notification">Сповіщення: %1$s</string>
+  <string name="designsystem_action_back">Назад</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d сповіщення</item>
+    <item quantity="few">%1$d сповіщення</item>
+    <item quantity="many">%1$d сповіщень</item>
+    <item quantity="other">%1$d сповіщення</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Понад %1$s сповіщення</item>
+    <item quantity="few">Понад %1$s сповіщення</item>
+    <item quantity="many">Понад %1$s сповіщень</item>
+    <item quantity="other">Понад %1$s сповіщення</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

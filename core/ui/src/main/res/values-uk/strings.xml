@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Увімкніть доступ до сповіщень, щоб бачити їх тут</string>
+  <string name="ui_notification_access_allow">Дозволити</string>
+  <string name="ui_notification_access_not_now">Не зараз</string>
+  <string name="ui_notification_access_title">Доступ до сповіщень</string>
+  <string name="ui_notification_access_why">DastLauncher читає сповіщення, щоб показати найновіше з них під рядком додатка та порахувати їх на значку.</string>
+  <string name="ui_notification_access_private">Текст сповіщень зберігається в пам\'яті цього телефона, поки працює лаунчер. Він ніколи не зберігається, не залишає пристрій, а DastLauncher не має доступу до інтернету.</string>
+  <string name="ui_notification_access_continue">Продовжити</string>
+  <string name="ui_notification_access_restricted_link">Блокує «Обмежені налаштування»?</string>
+  <string name="ui_notification_access_restricted_title">Дозволити обмежені налаштування</string>
+  <string name="ui_notification_access_step_open">Відкрийте налаштування</string>
+  <string name="ui_notification_access_step_open_body">Android покаже там повідомлення «Обмежені налаштування».</string>
+  <string name="ui_notification_access_step_info">Відкрийте «Про додаток»</string>
+  <string name="ui_notification_access_step_info_body">У «Про додаток» відкрийте меню, виберіть «Дозволити обмежені налаштування» і підтвердьте блокуванням екрана.</string>
+  <string name="ui_notification_access_step_try">Спробуйте ще раз</string>
+  <string name="ui_notification_access_step_try_body">Відкрийте налаштування знову й дозвольте сповіщення.</string>
+  <string name="ui_notification_access_restricted_note">Android робить це для додатків, установлених поза магазином додатків. DastLauncher не може це оминути.</string>
+  <string name="ui_notification_access_step_done">Готово</string>
+</resources>

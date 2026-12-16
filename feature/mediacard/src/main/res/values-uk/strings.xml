@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">Відкрити %1$s</string>
+  <string name="media_card_hide">Сховати</string>
+  <string name="media_card_show">Показати</string>
+  <string name="media_card_more_actions">Більше дій</string>
+  <string name="media_card_switch_session">Змінити програвач, %1$s</string>
+  <string name="media_card_previous">Попередній трек</string>
+  <string name="media_card_next">Наступний трек</string>
+  <string name="media_card_play">Відтворити</string>
+  <string name="media_card_pause">Призупинити</string>
+  <string name="media_card_stop">Зупинити</string>
+  <string name="media_card_progress">Прогрес відтворення</string>
+  <string name="media_card_progress_position">%1$s з %2$s</string>
+  <string name="music_suggestion_title_wired">Навушники підключено</string>
+  <string name="music_suggestion_title_bluetooth">Навушники Bluetooth підключено</string>
+  <string name="music_suggestion_message">Почати слухати в %1$s?</string>
+  <string name="music_suggestion_open">Відкрити %1$s</string>
+  <string name="music_suggestion_not_now">Не зараз</string>
+  <string name="music_suggestion_dismiss_icon">Закрити рекомендацію</string>
+  <string name="music_suggestion_headphones_icon">Навушники</string>
+</resources>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Пошук</string>
+  <string name="search_action_close">Закрити пошук</string>
+  <string name="search_action_clear">Очистити текст</string>
+  <string name="search_best_match">Найкращий збіг. Натисніть Enter, щоб відкрити.</string>
+  <string name="search_hint_empty">Введіть текст, щоб знайти додаток, обчислити або перевести одиниці.</string>
+  <string name="search_suggestions_heading">Рекомендовані додатки</string>
+  <string name="search_loading_apps">Завантаження додатків</string>
+  <string name="search_no_results">Немає результатів для «%1$s»</string>
+  <string name="search_no_results_hint">Натисніть Enter, щоб шукати в інтернеті. Текст надсилає пошуковій системі ваш браузер, а не DastLauncher.</string>
+  <string name="search_store_row">Шукати «%1$s» у %2$s</string>
+  <string name="search_store_generic">магазині додатків</string>
+  <string name="search_show_all">Показати все (%1$d)</string>
+
+  <string name="search_source_commands">Команди</string>
+  <string name="search_source_apps">Додатки</string>
+  <string name="search_source_tools">Калькулятор, одиниці й час</string>
+  <string name="search_source_shortcuts">Ярлики</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Контакти</string>
+  <string name="search_source_calendar">Календар</string>
+  <string name="search_source_files">Файли</string>
+  <string name="search_filter_all">Усі</string>
+  <string name="search_filters_name">Фільтр результатів</string>
+
+  <string name="search_chip_call">Подзвонити</string>
+  <string name="search_chip_message">Написати</string>
+  <string name="search_chip_add_contact">Додати контакт</string>
+  <string name="search_chip_email">Пошта</string>
+  <string name="search_chip_open">Відкрити</string>
+  <string name="search_chip_web_description">Шукати в інтернеті через %1$s</string>
+
+  <string name="search_profile_work">Робочий</string>
+  <string name="search_profile_private">Приватний</string>
+  <string name="search_tag_paused">Призупинено</string>
+  <string name="search_tag_hidden">Приховано</string>
+  <string name="search_action_keyboard">Показати клавіатуру</string>
+
+  <string name="search_action_copy">Копіювати</string>
+  <string name="search_action_copy_number">Копіювати %1$s</string>
+  <string name="search_calculation_description">%1$s дорівнює %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s дорівнює %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s — це %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d день</item>
+    <item quantity="few">+%d дні</item>
+    <item quantity="many">+%d днів</item>
+    <item quantity="other">+%d дня</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d день</item>
+    <item quantity="few">\u2212%d дні</item>
+    <item quantity="many">\u2212%d днів</item>
+    <item quantity="other">\u2212%d дня</item>
+  </plurals>
+  <string name="search_error_division_by_zero">На нуль ділити не можна</string>
+  <string name="search_error_too_large">Результат завеликий</string>
+  <string name="search_error_outside_domain">Не визначено для цього значення</string>
+  <string name="search_error_invalid_arguments">Недійсні аргументи для цієї операції</string>
+  <string name="search_boolean_true">істина</string>
+  <string name="search_boolean_false">хибність</string>
+
+  <string name="search_auto_launch">Відкриваю %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s більше недоступний</string>
+  <string name="search_message_nothing_can_open">Жоден додаток не може це відкрити</string>
+  <string name="search_message_copied">Скопійовано</string>
+
+  <string name="search_banner_shortcuts">Ярлики додатків потребують DastLauncher як головного додатка.</string>
+  <string name="search_banner_contacts">Дозвольте DastLauncher читати контакти, щоб знаходити людей за іменем.</string>
+  <string name="search_banner_calendar">Дозвольте DastLauncher читати календар, щоб знаходити події.</string>
+  <string name="search_banner_files">Дозвольте DastLauncher читати фото, відео й аудіо, щоб знаходити їх за назвою.</string>
+  <string name="search_banner_contacts_blocked">Android більше не запитує дозвіл на контакти. Увімкніть його для DastLauncher у налаштуваннях.</string>
+  <string name="search_banner_open_settings">Відкрити налаштування</string>
+  <string name="search_banner_allow">Дозволити</string>
+  <string name="search_banner_set_home">Зробити головним додатком</string>
+  <string name="search_banner_turn_off">Вимкнути</string>
+
+  <string name="search_action_options">Параметри пошуку</string>
+  <string name="search_menu_engine">Пошукова система</string>
+  <string name="search_menu_contacts">Контакти</string>
+  <string name="search_menu_suggestions">Рекомендовані додатки</string>
+  <string name="search_menu_calculator">Калькулятор</string>
+  <string name="search_menu_swipe_up">Проведення вгору відкриває пошук</string>
+  <string name="search_engine_none">Немає</string>
+  <string name="search_engine_none_summary">В інтернет нічого не надсилається</string>
+  <string name="search_engine_system">Системний пошук в інтернеті</string>
+  <string name="search_menu_engine_note">Текст надсилає цій системі ваш браузер, а не DastLauncher.</string>
+  <string name="search_privacy_title">Пошук в інтернеті</string>
+  <string name="search_privacy_message">Введений текст залишає цей пристрій. Ваш браузер надсилає його %1$s, а не DastLauncher.</string>
+  <string name="search_privacy_confirm">Шукати</string>
+  <string name="search_privacy_cancel">Скасувати</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Відкрити налаштування DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Показати або сховати літерну смугу</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Перемкнути на наступну тему</string>
+  <string name="search_command_dialog_title">Запустити %1$s?</string>
+  <string name="search_command_run">Запустити</string>
+  <string name="search_command_cancel">Скасувати</string>
+</resources>

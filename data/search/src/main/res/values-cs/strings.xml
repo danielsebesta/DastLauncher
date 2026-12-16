@@ -35,7 +35,7 @@
   <string name="search_setting_security_keywords">zabezpečení, zámek obrazovky, otisk prstu, pin, šifrování, security, screen lock, fingerprint</string>
   <string name="search_setting_privacy">Soukromí</string>
   <string name="search_setting_privacy_keywords">soukromí, ochrana soukromí, oprávnění, reklamy, osobní údaje, privacy, permissions</string>
-  <string name="search_setting_accessibility">Přístupnost</string>
+  <string name="search_setting_accessibility">Usnadnění</string>
   <string name="search_setting_accessibility_keywords">přístupnost, usnadnění, talkback, velikost písma, zvětšení, accessibility, font size</string>
   <string name="search_setting_date_time">Datum a čas</string>
   <string name="search_setting_date_time_keywords">datum a čas, časové pásmo, hodiny, 24hodinový formát, dvacetičtyřhodinový formát, date and time, time zone</string>

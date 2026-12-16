@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Ενεργοποιήστε την πρόσβαση στις ειδοποιήσεις για να τις βλέπετε εδώ</string>
+  <string name="ui_notification_access_allow">Να επιτρέπεται</string>
+  <string name="ui_notification_access_not_now">Όχι τώρα</string>
+  <string name="ui_notification_access_title">Πρόσβαση στις ειδοποιήσεις</string>
+  <string name="ui_notification_access_why">Το DastLauncher διαβάζει τις ειδοποιήσεις για να εμφανίζει την πιο πρόσφατη κάτω από τη σειρά μιας εφαρμογής και να τις μετρά στο εικονίδιό της.</string>
+  <string name="ui_notification_access_private">Το κείμενο των ειδοποιήσεων παραμένει στη μνήμη του τηλεφώνου όσο εκτελείται η εφαρμογή εκκίνησης. Δεν αποθηκεύεται ποτέ, δεν φεύγει από τη συσκευή και το DastLauncher δεν έχει πρόσβαση στο διαδίκτυο.</string>
+  <string name="ui_notification_access_continue">Συνέχεια</string>
+  <string name="ui_notification_access_restricted_link">Αποκλείστηκε από «Περιορισμένη ρύθμιση»;</string>
+  <string name="ui_notification_access_restricted_title">Να επιτρέπονται οι περιορισμένες ρυθμίσεις</string>
+  <string name="ui_notification_access_step_open">Ανοίξτε τη ρύθμιση</string>
+  <string name="ui_notification_access_step_open_body">Εκεί το Android εμφανίζει το μήνυμα «Περιορισμένη ρύθμιση».</string>
+  <string name="ui_notification_access_step_info">Ανοίξτε τις Πληροφορίες εφαρμογής</string>
+  <string name="ui_notification_access_step_info_body">Ανοίξτε το μενού στις Πληροφορίες εφαρμογής, επιλέξτε «Να επιτρέπονται οι περιορισμένες ρυθμίσεις» και επιβεβαιώστε με το κλείδωμα οθόνης.</string>
+  <string name="ui_notification_access_step_try">Δοκιμάστε ξανά</string>
+  <string name="ui_notification_access_step_try_body">Ανοίξτε ξανά τη ρύθμιση και επιτρέψτε τις ειδοποιήσεις.</string>
+  <string name="ui_notification_access_restricted_note">Το Android το εφαρμόζει σε εφαρμογές που εγκαταστάθηκαν εκτός καταστήματος εφαρμογών. Το DastLauncher δεν μπορεί να το παρακάμψει.</string>
+  <string name="ui_notification_access_step_done">Τέλος</string>
+</resources>

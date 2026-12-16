@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="media_card_open_session">Άνοιγμα %1$s</string>
+  <string name="media_card_hide">Απόκρυψη</string>
+  <string name="media_card_show">Εμφάνιση</string>
+  <string name="media_card_more_actions">Περισσότερες ενέργειες</string>
+  <string name="media_card_switch_session">Αλλαγή αναπαραγωγέα, %1$s</string>
+  <string name="media_card_previous">Προηγούμενο κομμάτι</string>
+  <string name="media_card_next">Επόμενο κομμάτι</string>
+  <string name="media_card_play">Αναπαραγωγή</string>
+  <string name="media_card_pause">Παύση</string>
+  <string name="media_card_stop">Διακοπή</string>
+  <string name="media_card_progress">Πρόοδος αναπαραγωγής</string>
+  <string name="media_card_progress_position">%1$s από %2$s</string>
+  <string name="music_suggestion_title_wired">Συνδέθηκαν ακουστικά</string>
+  <string name="music_suggestion_title_bluetooth">Συνδέθηκαν ακουστικά Bluetooth</string>
+  <string name="music_suggestion_message">Έναρξη ακρόασης στο %1$s;</string>
+  <string name="music_suggestion_open">Άνοιγμα %1$s</string>
+  <string name="music_suggestion_not_now">Όχι τώρα</string>
+  <string name="music_suggestion_dismiss_icon">Απόρριψη πρότασης</string>
+  <string name="music_suggestion_headphones_icon">Ακουστικά</string>
+</resources>

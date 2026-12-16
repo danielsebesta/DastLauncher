@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Αναζήτηση</string>
+  <string name="search_action_close">Κλείσιμο αναζήτησης</string>
+  <string name="search_action_clear">Εκκαθάριση κειμένου</string>
+  <string name="search_best_match">Καλύτερη αντιστοιχία. Πατήστε Enter για άνοιγμα.</string>
+  <string name="search_hint_empty">Πληκτρολογήστε για εύρεση εφαρμογής, υπολογισμό ή μετατροπή μονάδων.</string>
+  <string name="search_suggestions_heading">Προτεινόμενες εφαρμογές</string>
+  <string name="search_loading_apps">Φόρτωση εφαρμογών</string>
+  <string name="search_no_results">Κανένα αποτέλεσμα για «%1$s»</string>
+  <string name="search_no_results_hint">Πατήστε Enter για αναζήτηση στον ιστό. Το πρόγραμμα περιήγησής σας στέλνει το κείμενο στη μηχανή αναζήτησης, όχι το DastLauncher.</string>
+  <string name="search_store_row">Αναζήτηση «%1$s» στο %2$s</string>
+  <string name="search_store_generic">κατάστημα εφαρμογών</string>
+  <string name="search_show_all">Εμφάνιση όλων (%1$d)</string>
+
+  <string name="search_source_commands">Εντολές</string>
+  <string name="search_source_apps">Εφαρμογές</string>
+  <string name="search_source_tools">Αριθμομηχανή, μονάδες και ώρα</string>
+  <string name="search_source_shortcuts">Συντομεύσεις</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Επαφές</string>
+  <string name="search_source_calendar">Ημερολόγιο</string>
+  <string name="search_source_files">Αρχεία</string>
+  <string name="search_filter_all">Όλα</string>
+  <string name="search_filters_name">Φιλτράρισμα αποτελεσμάτων</string>
+
+  <string name="search_chip_call">Κλήση</string>
+  <string name="search_chip_message">Μήνυμα</string>
+  <string name="search_chip_add_contact">Προσθήκη επαφής</string>
+  <string name="search_chip_email">Email</string>
+  <string name="search_chip_open">Άνοιγμα</string>
+  <string name="search_chip_web_description">Αναζήτηση στον ιστό με %1$s</string>
+
+  <string name="search_profile_work">Εργασία</string>
+  <string name="search_profile_private">Ιδιωτικό</string>
+  <string name="search_tag_paused">Σε παύση</string>
+  <string name="search_tag_hidden">Κρυφή</string>
+  <string name="search_action_keyboard">Εμφάνιση πληκτρολογίου</string>
+
+  <string name="search_action_copy">Αντιγραφή</string>
+  <string name="search_action_copy_number">Αντιγραφή %1$s</string>
+  <string name="search_calculation_description">%1$s ισούται με %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s ισούται με %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s είναι %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d ημέρα</item>
+    <item quantity="other">+%d ημέρες</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">\u2212%d ημέρα</item>
+    <item quantity="other">\u2212%d ημέρες</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Δεν επιτρέπεται η διαίρεση με το μηδέν</string>
+  <string name="search_error_too_large">Το αποτέλεσμα είναι πολύ μεγάλο</string>
+  <string name="search_error_outside_domain">Δεν ορίζεται για αυτή την τιμή</string>
+  <string name="search_error_invalid_arguments">Μη έγκυρα ορίσματα για αυτή τη λειτουργία</string>
+  <string name="search_boolean_true">αληθές</string>
+  <string name="search_boolean_false">ψευδές</string>
+
+  <string name="search_auto_launch">Άνοιγμα %1$s</string>
+
+  <string name="search_message_app_unavailable">Η εφαρμογή %1$s δεν είναι πλέον διαθέσιμη</string>
+  <string name="search_message_nothing_can_open">Καμία εφαρμογή δεν μπορεί να το ανοίξει</string>
+  <string name="search_message_copied">Αντιγράφηκε</string>
+
+  <string name="search_banner_shortcuts">Οι συντομεύσεις εφαρμογών απαιτούν το DastLauncher ως αρχική εφαρμογή.</string>
+  <string name="search_banner_contacts">Επιτρέψτε στο DastLauncher να διαβάζει τις επαφές σας για αναζήτηση ατόμων.</string>
+  <string name="search_banner_calendar">Επιτρέψτε στο DastLauncher να διαβάζει το ημερολόγιό σας για αναζήτηση συμβάντων.</string>
+  <string name="search_banner_files">Επιτρέψτε στο DastLauncher να διαβάζει φωτογραφίες, βίντεο και ήχο για αναζήτηση.</string>
+  <string name="search_banner_contacts_blocked">Το Android δεν ζητά πλέον την άδεια επαφών. Ενεργοποιήστε την για το DastLauncher στις ρυθμίσεις.</string>
+  <string name="search_banner_open_settings">Άνοιγμα ρυθμίσεων</string>
+  <string name="search_banner_allow">Να επιτρέπεται</string>
+  <string name="search_banner_set_home">Ορισμός ως αρχική</string>
+  <string name="search_banner_turn_off">Απενεργοποίηση</string>
+
+  <string name="search_action_options">Επιλογές αναζήτησης</string>
+  <string name="search_menu_engine">Μηχανή αναζήτησης</string>
+  <string name="search_menu_contacts">Επαφές</string>
+  <string name="search_menu_suggestions">Προτεινόμενες εφαρμογές</string>
+  <string name="search_menu_calculator">Αριθμομηχανή</string>
+  <string name="search_menu_swipe_up">Σύρσιμο πάνω για αναζήτηση</string>
+  <string name="search_engine_none">Καμία</string>
+  <string name="search_engine_none_summary">Δεν αποστέλλεται τίποτα στον ιστό</string>
+  <string name="search_engine_system">Αναζήτηση ιστού συστήματος</string>
+  <string name="search_menu_engine_note">Το πρόγραμμα περιήγησής σας στέλνει το κείμενο σε αυτή τη μηχανή, όχι το DastLauncher.</string>
+  <string name="search_privacy_title">Αναζήτηση στον ιστό</string>
+  <string name="search_privacy_message">Το κείμενο που πληκτρολογήσατε φεύγει από τη συσκευή. Το πρόγραμμα περιήγησής σας το στέλνει στο %1$s, όχι το DastLauncher.</string>
+  <string name="search_privacy_confirm">Αναζήτηση</string>
+  <string name="search_privacy_cancel">Ακύρωση</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Άνοιγμα ρυθμίσεων DastLauncher</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Εμφάνιση ή απόκρυψη της αλφαβητικής μπάρας</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Εναλλαγή στο επόμενο στυλ θέματος</string>
+  <string name="search_command_dialog_title">Εκτέλεση %1$s;</string>
+  <string name="search_command_run">Εκτέλεση</string>
+  <string name="search_command_cancel">Ακύρωση</string>
+</resources>

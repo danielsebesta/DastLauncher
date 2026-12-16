@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">شاشة قفل DastLauncher</string>
-  <string name="lock_service_description">يقفل الشاشة عندما تطلب ذلك إيماءة ضبطتها. لا يقرأ الشاشة أو ما تكتبه أو تطبيقاتك مطلقًا.</string>
+  <string name="lock_service_label">قفل الشاشة في DastLauncher</string>
+  <string name="lock_service_description">يقفل الشاشة عند تنفيذ إيماءة تحددها، ولا يقرأ الشاشة أو ما تكتبه أو تطبيقاتك مطلقًا.</string>
   <string name="pin_request_title">إضافة إلى المفضلة؟</string>
   <string name="pin_request_from_app">من %1$s</string>
   <string name="pin_request_add">إضافة</string>

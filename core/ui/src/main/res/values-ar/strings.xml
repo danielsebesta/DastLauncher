@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">فعّل الوصول إلى الإشعارات لرؤيتها هنا</string>
+  <string name="ui_notification_access_card">فعّل الوصول إلى الإشعارات لعرضها هنا</string>
   <string name="ui_notification_access_allow">السماح</string>
   <string name="ui_notification_access_not_now">ليس الآن</string>
   <string name="ui_notification_access_title">الوصول إلى الإشعارات</string>
-  <string name="ui_notification_access_why">يقرأ DastLauncher الإشعارات لعرض أحدث إشعار لكل تطبيق أسفل صفه وعدّها على أيقونته.</string>
-  <string name="ui_notification_access_private">يبقى نص الإشعارات في ذاكرة هذا الهاتف أثناء تشغيل المشغّل. لا يُحفظ أبدًا ولا يغادر الجهاز مطلقًا، ولا يمتلك DastLauncher أي إمكانية للوصول إلى الإنترنت.</string>
+  <string name="ui_notification_access_why">يقرأ DastLauncher الإشعارات لعرض أحدث إشعار أسفل صف كل تطبيق وعرض عددها على أيقونته.</string>
+  <string name="ui_notification_access_private">يبقى نص الإشعارات في ذاكرة الهاتف أثناء تشغيل المشغّل؛ فلا يُحفظ أبدًا ولا يغادر الجهاز، وليس لدى DastLauncher أي اتصال بالإنترنت.</string>
   <string name="ui_notification_access_continue">متابعة</string>
   <string name="ui_notification_access_restricted_link">هل حجبه \"الإعداد المقيد\"؟</string>
   <string name="ui_notification_access_restricted_title">السماح بالإعدادات المقيدة</string>
   <string name="ui_notification_access_step_open">افتح الإعداد</string>
   <string name="ui_notification_access_step_open_body">يعرض Android رسالة \"الإعداد المقيد\" هناك.</string>
   <string name="ui_notification_access_step_info">افتح معلومات التطبيق</string>
-  <string name="ui_notification_access_step_info_body">افتح القائمة في معلومات التطبيق، واختر \"السماح بالإعدادات المقيدة\"، ثم أكّد باستخدام قفل شاشتك.</string>
+  <string name="ui_notification_access_step_info_body">افتح القائمة في معلومات التطبيق، واختر \"السماح بالإعدادات المقيدة\"، ثم أكّد باستخدام قفل الشاشة.</string>
   <string name="ui_notification_access_step_try">أعد المحاولة</string>
   <string name="ui_notification_access_step_try_body">افتح الإعداد مجددًا واسمح بالإشعارات.</string>
-  <string name="ui_notification_access_restricted_note">يفعل Android ذلك مع التطبيقات المثبتة من خارج متجر التطبيقات، ولا يمكن لـ DastLauncher تخطيه.</string>
+  <string name="ui_notification_access_restricted_note">يطبّق Android هذا الإجراء على التطبيقات المثبّتة من خارج متجر التطبيقات، ولا يمكن لـ DastLauncher تخطيه.</string>
   <string name="ui_notification_access_step_done">تم</string>
 </resources>

@@ -2,18 +2,18 @@
 <resources>
   <string name="search_field_label">البحث</string>
   <string name="search_action_close">إغلاق البحث</string>
-  <string name="search_action_clear">مسح النص</string>
-  <string name="search_best_match">أفضل تطابق. اضغط Enter لفتحه.</string>
-  <string name="search_hint_empty">اكتب للعثور على تطبيق أو إجراء عملية حسابية أو تحويل الوحدات.</string>
+  <string name="search_action_clear">محو النص</string>
+  <string name="search_best_match">أفضل نتيجة. اضغط على Enter لفتحها.</string>
+  <string name="search_hint_empty">ابحث عن تطبيق أو احسب أو حوّل الوحدات.</string>
   <string name="search_suggestions_heading">تطبيقات مقترحة</string>
   <string name="search_loading_apps">جارٍ تحميل التطبيقات</string>
-  <string name="search_no_results">لا نتائج عن «%1$s»</string>
-  <string name="search_no_results_hint">اضغط Enter للبحث في الويب. يرسل متصفحك النص إلى محرك البحث، لا DastLauncher.</string>
+  <string name="search_no_results">لا توجد نتائج عن «%1$s»</string>
+  <string name="search_no_results_hint">اضغط على Enter للبحث في الويب. يرسل متصفحك النص إلى محرك البحث، وليس DastLauncher.</string>
   <string name="search_store_row">البحث عن «%1$s» في %2$s</string>
   <string name="search_store_generic">متجر تطبيقات</string>
   <string name="search_show_all">عرض الكل (%1$d)</string>
 
-  <string name="search_source_commands">أوامر</string>
+  <string name="search_source_commands">الأوامر</string>
   <string name="search_source_apps">التطبيقات</string>
   <string name="search_source_tools">الحاسبة والوحدات والوقت</string>
   <string name="search_source_shortcuts">الاختصارات</string>
@@ -43,7 +43,7 @@
   <string name="search_calculation_result">= %1$s</string>
   <string name="search_conversion_description">%1$s يساوي %2$s</string>
   <string name="search_conversion_result">= %1$s</string>
-  <string name="search_timezone_description">%1$s هي %2$s</string>
+  <string name="search_timezone_description">الوقت في %1$s هو %2$s</string>
   <string name="search_timezone_result">= %1$s</string>
   <string name="search_timezone_value">%1$s (%2$s)</string>
   <plurals name="search_timezone_days_ahead">
@@ -65,28 +65,28 @@
   <string name="search_error_division_by_zero">لا يمكن القسمة على صفر</string>
   <string name="search_error_too_large">النتيجة كبيرة جدًا</string>
   <string name="search_error_outside_domain">غير معرّف لهذه القيمة</string>
-  <string name="search_error_invalid_arguments">وسائط غير صالحة لهذه العملية</string>
+  <string name="search_error_invalid_arguments">قيم غير صالحة لهذه العملية</string>
   <string name="search_boolean_true">صحيح</string>
   <string name="search_boolean_false">خطأ</string>
 
   <string name="search_auto_launch">جارٍ فتح %1$s</string>
 
-  <string name="search_message_app_unavailable">%1$s لم يعد متاحًا</string>
-  <string name="search_message_nothing_can_open">لا يمكن لأي تطبيق فتح هذا</string>
+  <string name="search_message_app_unavailable">لم يعد %1$s متاحًا</string>
+  <string name="search_message_nothing_can_open">لا يتوفر تطبيق لفتح هذا العنصر</string>
   <string name="search_message_copied">تم النسخ</string>
 
-  <string name="search_banner_shortcuts">تحتاج اختصارات التطبيقات إلى أن يكون DastLauncher تطبيق شاشتك الرئيسية.</string>
-  <string name="search_banner_contacts">اسمح لـ DastLauncher بقراءة جهات الاتصال للعثور على الأشخاص بالاسم.</string>
-  <string name="search_banner_calendar">اسمح لـ DastLauncher بقراءة تقويمك للعثور على الأحداث.</string>
-  <string name="search_banner_files">اسمح لـ DastLauncher بقراءة صورك ومقاطع الفيديو والصوتيات للعثور عليها بالاسم.</string>
-  <string name="search_banner_contacts_blocked">لم يعد Android يطلب إذن جهات الاتصال. فعّله لـ DastLauncher في الإعدادات.</string>
+  <string name="search_banner_shortcuts">تتطلب اختصارات التطبيقات تعيين DastLauncher كتطبيق الشاشة الرئيسية.</string>
+  <string name="search_banner_contacts">اسمح لـ DastLauncher بقراءة جهات الاتصال للبحث عن الأشخاص بالاسم.</string>
+  <string name="search_banner_calendar">اسمح لـ DastLauncher بقراءة تقويمك للبحث عن الأحداث.</string>
+  <string name="search_banner_files">اسمح لـ DastLauncher بقراءة الصور والفيديوهات والملفات الصوتية للبحث عنها بالاسم.</string>
+  <string name="search_banner_contacts_blocked">لم يعد Android يطلب إذن جهات الاتصال. فعّله لـ DastLauncher من الإعدادات.</string>
   <string name="search_banner_open_settings">فتح الإعدادات</string>
   <string name="search_banner_allow">السماح</string>
   <string name="search_banner_set_home">تعيين كتطبيق الشاشة الرئيسية</string>
   <string name="search_banner_turn_off">إيقاف</string>
 
   <string name="search_action_options">خيارات البحث</string>
-  <string name="search_menu_engine">محرك البحث في الويب</string>
+  <string name="search_menu_engine">محرك البحث على الويب</string>
   <string name="search_menu_contacts">جهات الاتصال</string>
   <string name="search_menu_suggestions">تطبيقات مقترحة</string>
   <string name="search_menu_calculator">الحاسبة</string>
@@ -94,10 +94,10 @@
   <string name="search_engine_none">بدون</string>
   <string name="search_engine_none_summary">لا يُرسل شيء إلى الويب</string>
   <string name="search_engine_system">بحث الويب من النظام</string>
-  <string name="search_menu_engine_note">يرسل متصفحك النص إلى هذا المحرك، لا DastLauncher.</string>
-  <string name="search_privacy_title">البحث في الويب</string>
-  <string name="search_privacy_message">النص الذي كتبته سيغادر هذا الجهاز. يرسله متصفحك إلى %1$s، لا DastLauncher.</string>
-  <string name="search_privacy_confirm">البحث</string>
+  <string name="search_menu_engine_note">يرسل متصفحك النص إلى هذا المحرك، وليس DastLauncher.</string>
+  <string name="search_privacy_title">البحث على الويب</string>
+  <string name="search_privacy_message">سيغادر النص الذي كتبته هذا الجهاز؛ إذ يرسله متصفحك إلى %1$s، وليس DastLauncher.</string>
+  <string name="search_privacy_confirm">بحث</string>
   <string name="search_privacy_cancel">إلغاء</string>
 
   <string name="search_command_settings">/settings</string>

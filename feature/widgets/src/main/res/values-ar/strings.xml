@@ -14,7 +14,7 @@
     <item quantity="other">%1$d أداة</item>
   </plurals>
   <string name="widgets_picker_search">البحث في الأدوات</string>
-  <string name="widgets_picker_empty">لا أدوات مطابقة</string>
+  <string name="widgets_picker_empty">لا توجد أدوات مطابقة</string>
   <string name="widgets_picker_group_work">%1$s، العمل</string>
   <string name="widgets_picker_size_cells">الخلايا: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
@@ -26,17 +26,17 @@
   <string name="widgets_picker_rail_action_next">القسم التالي</string>
   <string name="widgets_picker_rail_action_first">القسم الأول</string>
   <string name="widgets_picker_rail_action_last">القسم الأخير</string>
-  <string name="widgets_not_added">لم تُضَف الأداة</string>
+  <string name="widgets_not_added">لم تتم إضافة الأداة</string>
   <string name="widgets_options">خيارات الأداة</string>
   <string name="widgets_action_settings">إعدادات الأداة</string>
   <string name="widgets_action_replace_clock">استبدال الساعة</string>
   <string name="widgets_action_replace_clock_summary">إظهار هذه الأداة بدلًا من الساعة</string>
   <string name="widgets_action_show_clock">إظهار الساعة</string>
   <string name="widgets_action_fill_screen">ملء الشاشة</string>
-  <string name="widgets_action_fill_screen_summary">تغطية الشاشة حتى تخرج منها</string>
+  <string name="widgets_action_fill_screen_summary">تغطية الشاشة حتى تغادرها</string>
   <string name="widgets_fill_screen_close">إغلاق</string>
   <string name="widgets_action_full_width">كامل العرض</string>
-  <string name="widgets_action_full_width_summary">الامتداد من حافة إلى حافة دون حواشٍ جانبية</string>
+  <string name="widgets_action_full_width_summary">الامتداد من الحافة إلى الحافة بدون هوامش جانبية</string>
   <string name="widgets_action_move">نقل</string>
   <string name="widgets_action_move_up">تحريك لأعلى</string>
   <string name="widgets_action_move_down">تحريك لأسفل</string>
@@ -50,8 +50,8 @@
   <string name="widgets_resize_increase_symbol">+</string>
   <string name="widgets_resize_decrease_symbol">-</string>
   <string name="widgets_action_add_another">إضافة أداة أخرى</string>
-  <string name="widgets_action_add_to_stack">إضافة إلى المكدّس</string>
-  <string name="widgets_action_remove_from_stack">إزالة من المكدّس</string>
+  <string name="widgets_action_add_to_stack">إضافة إلى المجموعة</string>
+  <string name="widgets_action_remove_from_stack">إزالة من المجموعة</string>
   <string name="widgets_action_replace">استبدال الأداة</string>
   <string name="widgets_action_remove">إزالة</string>
   <string name="widgets_label_work">%1$s، العمل</string>

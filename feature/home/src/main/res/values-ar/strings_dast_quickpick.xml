@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_quickpick_slot_tap">نقرة</string>
+  <string name="home_quickpick_slot_tap">النقر</string>
   <string name="home_quickpick_slot_swipe_up">السحب لأعلى</string>
-  <string name="home_quickpick_flashlight">المصباح اليدوي</string>
+  <string name="home_quickpick_flashlight">المصباح</string>
   <string name="home_quickpick_state_on">مفعّل</string>
   <string name="home_quickpick_state_off">متوقف</string>
 </resources>

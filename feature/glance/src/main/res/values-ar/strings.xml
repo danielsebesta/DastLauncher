@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="glance_action_open_clock">افتح الساعة</string>
-  <string name="glance_action_open_calendar">افتح التقويم</string>
-  <string name="glance_action_open_alarm">افتح المنبّه</string>
-  <string name="glance_action_open_battery">افتح إعدادات البطارية</string>
-  <string name="glance_action_open_event">افتح الحدث</string>
+  <string name="glance_action_open_clock">فتح الساعة</string>
+  <string name="glance_action_open_calendar">فتح التقويم</string>
+  <string name="glance_action_open_alarm">فتح المنبّه</string>
+  <string name="glance_action_open_battery">فتح إعدادات البطارية</string>
+  <string name="glance_action_open_event">فتح الحدث</string>
   <string name="glance_action_allow_calendar">السماح بالوصول إلى التقويم</string>
   <string name="glance_action_hide_media">إخفاء أدوات التحكم في الوسائط</string>
   <string name="glance_action_show_media">إظهار أدوات التحكم في الوسائط</string>
-  <string name="glance_action_open_menu">افتح قائمة الشاشة الرئيسية</string>
-  <string name="glance_action_open_search">افتح البحث</string>
-  <string name="glance_action_lock_screen">اقفل الشاشة</string>
-  <string name="glance_action_open_app">افتح التطبيق</string>
+  <string name="glance_action_open_menu">فتح قائمة الشاشة الرئيسية</string>
+  <string name="glance_action_open_search">فتح البحث</string>
+  <string name="glance_action_lock_screen">قفل الشاشة</string>
+  <string name="glance_action_open_app">فتح التطبيق</string>
 
   <string name="glance_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="glance_menu_clock_style">نمط الساعة</string>
@@ -24,11 +24,11 @@
   <string name="glance_clock_style_spelled_out">بالكلمات</string>
   <string name="glance_clock_style_divider">مقسّم</string>
   <string name="glance_clock_minutes_zero">تمامًا</string>
-  <string name="glance_clock_minutes_single">%1$s دقائق</string>
+  <string name="glance_clock_minutes_single">و%1$s</string>
   <string name="glance_menu_calendar">التقويم</string>
   <string name="glance_menu_calendar_summary">إظهار الحدث التالي في الترويسة</string>
   <string name="glance_menu_add_widget">إضافة أداة مخصصة</string>
-  <string name="glance_menu_move_resize_widget">نقل الأداة / تغيير حجمها</string>
+  <string name="glance_menu_move_resize_widget">نقل الأداة أو تغيير حجمها</string>
   <string name="glance_menu_show_media">إظهار مشغّل الوسائط</string>
   <string name="glance_menu_battery_percentage">إظهار نسبة البطارية</string>
   <string name="glance_menu_battery_percentage_summary">إظهار البطارية في الترويسة دائمًا</string>
@@ -37,9 +37,9 @@
   <string name="glance_menu_go_to_favourites_summary">اضغط مطولًا على عنصر مفضل لإعادة الترتيب</string>
   <string name="glance_menu_settings">إعدادات DastLauncher</string>
 
-  <string name="glance_slot_alarm">منبّه %1$s</string>
-  <string name="glance_slot_charging">يشحن · %1$d%%</string>
-  <string name="glance_slot_low_battery">بطارية منخفضة · %1$d%%</string>
+  <string name="glance_slot_alarm">المنبّه %1$s</string>
+  <string name="glance_slot_charging">جارٍ الشحن · %1$d%%</string>
+  <string name="glance_slot_low_battery">البطارية منخفضة · %1$d%%</string>
   <string name="glance_slot_battery_saver">موفر البطارية · %1$d%%</string>
   <string name="glance_slot_battery_percent">البطارية · %1$d%%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
@@ -58,42 +58,42 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">ملخص الإشعارات</string>
-  <string name="glance_menu_notification_summary_summary">ما ينتظرك، تطبيقًا بتطبيق</string>
+  <string name="glance_menu_notification_summary_summary">الإشعارات المنتظرة حسب التطبيق</string>
 
   <string name="glance_summary_title">ملخص الإشعارات</string>
   <string name="glance_summary_open">فتح</string>
   <string name="glance_summary_work">العمل</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
   <string name="glance_summary_contents_hidden">المحتوى مخفي</string>
-  <string name="glance_summary_open_failed">لا يمكن فتح الإشعار</string>
-  <string name="glance_summary_empty_title">لا إشعارات</string>
-  <string name="glance_summary_empty_message">لقد اطلعت على كل شيء.</string>
-  <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لرؤية ملخصها هنا</string>
+  <string name="glance_summary_open_failed">تعذّر فتح الإشعار</string>
+  <string name="glance_summary_empty_title">لا توجد إشعارات</string>
+  <string name="glance_summary_empty_message">لا توجد إشعارات جديدة.</string>
+  <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لعرض ملخصها هنا</string>
   <string name="glance_summary_access_allow">السماح</string>
   <string name="glance_summary_access_not_now">ليس الآن</string>
   <string name="glance_summary_open_app">فتح التطبيق</string>
   <string name="glance_summary_group_header">%1$s · %2$d</string>
   <string name="glance_summary_dismiss_notification">تجاهل إشعار %1$s</string>
   <plurals name="glance_summary_show_more">
-    <item quantity="zero">عرض المزيد</item>
-    <item quantity="one">عرض عنصر آخر</item>
-    <item quantity="two">عرض عنصرين إضافيين</item>
-    <item quantity="few">عرض %1$d عناصر إضافية</item>
-    <item quantity="many">عرض %1$d عنصرًا إضافيًا</item>
-    <item quantity="other">عرض %1$d عنصر إضافي</item>
-  </plurals>
+  <item quantity="zero">عرض المزيد</item>
+  <item quantity="one">عرض إشعار واحد إضافي</item>
+  <item quantity="two">عرض إشعارين إضافيين</item>
+  <item quantity="few">عرض %1$d إشعارات إضافية</item>
+  <item quantity="many">عرض %1$d إشعارًا إضافيًا</item>
+  <item quantity="other">عرض %1$d إشعار إضافي</item>
+</plurals>
   <string name="glance_summary_show_less">عرض أقل</string>
   <string name="glance_summary_close">إغلاق الملخص</string>
   <string name="glance_summary_close_and_schedule">إغلاق وجدولة التالي</string>
-  <string name="glance_summary_next_at">الملخص التالي عند %1$s</string>
-  <string name="glance_summary_schedule_hint">إشعار واحد هادئ يحمل الأعداد فقط، في الأوقات التي تختارها.</string>
+  <string name="glance_summary_next_at">الملخص التالي في %1$s</string>
+  <string name="glance_summary_schedule_hint">إشعار واحد هادئ يعرض عدد الإشعارات فقط، في الأوقات التي تختارها.</string>
   <string name="glance_summary_channel_name">ملخص الإشعارات</string>
   <string name="glance_summary_channel_description">تنبيه هادئ بعدد الإشعارات المنتظرة.</string>
   <string name="glance_schedule_title">الملخص اليومي</string>
-  <string name="glance_schedule_explanation">في الأوقات أدناه، ينشر DastLauncher إشعارًا هادئًا واحدًا يذكر عدد الإشعارات المنتظرة ولا يذكر شيئًا عن محتواها. وفتحه يفتح هذا الملخص.</string>
+  <string name="glance_schedule_explanation">في الأوقات أدناه، يعرض DastLauncher إشعارًا هادئًا واحدًا يوضح عدد الإشعارات المنتظرة دون أي تفاصيل عن محتواها، والنقر عليه يفتح هذا الملخص.</string>
   <string name="glance_schedule_turn_on">تفعيل</string>
   <string name="glance_schedule_cancel">إلغاء</string>
-  <string name="glance_schedule_permission_denied">الإشعارات محجوبة لـ DastLauncher، فلا يمكن نشر الملخص. اسمح بها في إعدادات النظام ثم أعد المحاولة.</string>
+  <string name="glance_schedule_permission_denied">إشعارات DastLauncher محظورة، لذا يتعذّر عرض الملخص. اسمح بالإشعارات في إعدادات النظام ثم أعد المحاولة.</string>
   <string name="glance_schedule_add_time">إضافة وقت</string>
   <string name="glance_schedule_remove_time">إزالة %1$s</string>
   <string name="glance_schedule_time_title">وقت الملخص</string>

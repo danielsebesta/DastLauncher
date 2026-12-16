@@ -4,7 +4,7 @@
   <string name="media_card_hide">Ausblenden</string>
   <string name="media_card_show">Anzeigen</string>
   <string name="media_card_more_actions">Weitere Aktionen</string>
-  <string name="media_card_switch_session">Wiedergabe wechseln, %1$s</string>
+  <string name="media_card_switch_session">Player wechseln, %1$s</string>
   <string name="media_card_previous">Vorheriger Titel</string>
   <string name="media_card_next">Nächster Titel</string>
   <string name="media_card_play">Wiedergeben</string>

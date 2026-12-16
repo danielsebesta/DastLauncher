@@ -8,7 +8,7 @@
   <string name="search_suggestions_heading">Vorgeschlagene Apps</string>
   <string name="search_loading_apps">Apps werden geladen</string>
   <string name="search_no_results">Keine Ergebnisse für „%1$s“</string>
-  <string name="search_no_results_hint">Drücke die Eingabetaste, um im Web zu suchen. Dein Browser sendet den Text an die Suchmaschine, nicht an DastLauncher.</string>
+  <string name="search_no_results_hint">Drücke die Eingabetaste, um im Web zu suchen. Dein Browser sendet den Text an die Suchmaschine – nicht DastLauncher.</string>
   <string name="search_store_row">„%1$s“ in %2$s suchen</string>
   <string name="search_store_generic">einem App-Store</string>
   <string name="search_show_all">Alle anzeigen (%1$d)</string>
@@ -86,9 +86,9 @@
   <string name="search_engine_none">Keine</string>
   <string name="search_engine_none_summary">Es wird nichts ans Web gesendet</string>
   <string name="search_engine_system">System-Websuche</string>
-  <string name="search_menu_engine_note">Dein Browser sendet den Text an diese Suchmaschine, nicht an DastLauncher.</string>
+  <string name="search_menu_engine_note">Dein Browser sendet den Text an diese Suchmaschine – nicht DastLauncher.</string>
   <string name="search_privacy_title">Im Web suchen</string>
-  <string name="search_privacy_message">Der eingegebene Text verlässt dieses Gerät. Dein Browser sendet ihn an %1$s, nicht an DastLauncher.</string>
+  <string name="search_privacy_message">Der eingegebene Text verlässt dieses Gerät. Dein Browser sendet ihn an %1$s – nicht DastLauncher.</string>
   <string name="search_privacy_confirm">Suchen</string>
   <string name="search_privacy_cancel">Abbrechen</string>
 

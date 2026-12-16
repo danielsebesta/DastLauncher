@@ -14,9 +14,9 @@
   <string name="home_action_search">Suchen</string>
   <string name="home_action_notifications">Benachrichtigungen</string>
   <string name="home_action_lock_screen">Bildschirm sperren</string>
-  <string name="home_screen_lock_unavailable">Zum Sperren muss der DastLauncher-Sperrdienst aktiviert sein. Aktiviere ihn in den Einstellungen unter Gesten.</string>
-  <string name="home_notification_shade_unavailable">Android lässt DastLauncher auf diesem Smartphone die Benachrichtigungsleiste nicht öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
-  <string name="home_quick_settings_unavailable">Android lässt DastLauncher auf diesem Smartphone die Schnelleinstellungen nicht öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
+  <string name="home_screen_lock_unavailable">Zum Sperren ist der DastLauncher-Sperrdienst erforderlich. Aktiviere ihn in den Einstellungen unter „Gesten“.</string>
+  <string name="home_notification_shade_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Benachrichtigungsleiste zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
+  <string name="home_quick_settings_unavailable">Android erlaubt DastLauncher auf diesem Smartphone nicht, die Schnelleinstellungen zu öffnen. Wische stattdessen vom oberen Rand nach unten.</string>
   <string name="home_action_add_widget">Widget hinzufügen</string>
   <string name="home_corner_actions">Schnellaktionen</string>
   <string name="home_block_reset">Position zurücksetzen</string>
@@ -39,11 +39,11 @@
   <string name="home_app_action_move_down">Nach unten</string>
   <string name="home_folder_action_open">Ordner öffnen</string>
   <plurals name="home_folder_app_count">
-    <item quantity="one">%1 App</item>
-    <item quantity="other">%1 Apps</item>
-  </plurals>
+  <item quantity="one">%1$d App</item>
+  <item quantity="other">%1$d Apps</item>
+</plurals>
   <string name="home_empty_favourites">Noch keine Favoriten. Halte eine App in der Liste gedrückt, um sie hinzuzufügen.</string>
-  <string name="home_error_title">Deine Apps können gerade nicht gelesen werden</string>
+  <string name="home_error_title">Apps konnten gerade nicht geladen werden</string>
   <string name="home_error_retry">Erneut versuchen</string>
   <string name="home_app_unavailable">%1$s ist nicht mehr verfügbar</string>
   <string name="home_options_action_failed">Das ließ sich nicht öffnen. Versuche es erneut.</string>

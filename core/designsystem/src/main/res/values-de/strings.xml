@@ -4,12 +4,12 @@
   <string name="designsystem_notification">Benachrichtigung: %1$s</string>
   <string name="designsystem_action_back">Zurück</string>
   <plurals name="designsystem_notification_count">
-    <item quantity="one">%1 Benachrichtigung</item>
-    <item quantity="other">%1 Benachrichtigungen</item>
-  </plurals>
+  <item quantity="one">%1$d Benachrichtigung</item>
+  <item quantity="other">%1$d Benachrichtigungen</item>
+</plurals>
   <plurals name="designsystem_notification_count_over_cap">
-    <item quantity="one">Mehr als %1 Benachrichtigung</item>
-    <item quantity="other">Mehr als %1 Benachrichtigungen</item>
-  </plurals>
+  <item quantity="one">Mehr als %1$s Benachrichtigung</item>
+  <item quantity="other">Mehr als %1$s Benachrichtigungen</item>
+</plurals>
   <string name="designsystem_notification_count_capped">%1$s+</string>
 </resources>

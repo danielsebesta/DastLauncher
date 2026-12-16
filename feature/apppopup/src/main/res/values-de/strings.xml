@@ -18,7 +18,7 @@
   <string name="apppopup_tag_work">Arbeit</string>
   <string name="apppopup_tag_private">Privat</string>
   <string name="apppopup_tag_paused">Pausiert</string>
-  <string name="apppopup_tag_suspended">Deaktiviert</string>
+  <string name="apppopup_tag_suspended">Ausgesetzt</string>
   <string name="apppopup_tag_archived">Archiviert</string>
   <string name="apppopup_tag_hidden">Ausgeblendet</string>
   <string name="apppopup_tag_new">Neu</string>
@@ -42,18 +42,18 @@
   <string name="apppopup_create">Erstellen</string>
   <string name="apppopup_cancel">Abbrechen</string>
   <string name="apppopup_rename">Umbenennen</string>
-  <string name="apppopup_edit_members">Mitglieder bearbeiten</string>
+  <string name="apppopup_edit_members">Apps bearbeiten</string>
   <string name="apppopup_delete_folder">Ordner löschen</string>
   <string name="apppopup_delete_folder_body">Die Apps bleiben installiert und in der App-Liste.</string>
   <string name="apppopup_delete">Löschen</string>
   <string name="apppopup_move_up">Nach oben</string>
   <string name="apppopup_move_down">Nach unten</string>
-  <string name="apppopup_reorder">Sortieren</string>
+  <string name="apppopup_reorder">Neu anordnen</string>
   <string name="apppopup_remove">Entfernen</string>
   <string name="apppopup_add_apps">Apps hinzufügen</string>
   <string name="apppopup_open_app_sheet">Menü für %1$s öffnen</string>
   <string name="apppopup_app_options">App-Optionen</string>
-  <string name="apppopup_shortcut_options">Optionen für Verknüpfung</string>
+  <string name="apppopup_shortcut_options">Verknüpfungsoptionen</string>
   <string name="apppopup_undo">Rückgängig</string>
   <string name="apppopup_notice_search_only">Nur in der Suche</string>
   <string name="apppopup_notice_never">Nie</string>
@@ -64,7 +64,7 @@
   <string name="apppopup_notice_shortcut_unavailable">Diese Verknüpfung ist nicht mehr verfügbar</string>
   <string name="apppopup_row_popup_title">Benachrichtigungen und Verknüpfungen für %1$s</string>
   <string name="apppopup_more_options">Weitere Optionen</string>
-  <string name="apppopup_nothing_to_show">Für diese App gibt es nichts anzuzeigen</string>
+  <string name="apppopup_nothing_to_show">Keine Inhalte für diese App</string>
   <string name="apppopup_heading_silent">Lautlos</string>
   <string name="apppopup_dismiss_notification">Schließen</string>
   <string name="apppopup_clear_all">Alle löschen</string>
@@ -78,11 +78,11 @@
   <string name="apppopup_screen_time">Bildschirmzeit</string>
   <string name="apppopup_grant_usage_access">Nutzungszugriff erlauben</string>
   <string name="apppopup_music_app">Musik-App</string>
-  <string name="apppopup_music_app_summary">Mit Kopfhörern vorschlagen</string>
+  <string name="apppopup_music_app_summary">Bei verbundenen Kopfhörern vorschlagen</string>
   <string name="apppopup_pause_before_opening">Vor dem Öffnen pausieren</string>
   <string name="apppopup_pause_before_opening_summary">Fügt eine kurze Wartezeit hinzu</string>
   <string name="apppopup_dont_suggest">Diese App nicht vorschlagen</string>
-  <string name="apppopup_popup_content">Inhalt des Pop-ups</string>
+  <string name="apppopup_popup_content">Inhalt des App-Menüs</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Für diese App hinzugefügtes Widget</string>
   <string name="apppopup_popup_notifications">Benachrichtigungen</string>
@@ -90,11 +90,11 @@
   <string name="apppopup_popup_shortcuts">Verknüpfungen</string>
   <string name="apppopup_popup_shortcuts_summary">Verknüpfungen der App</string>
   <string name="apppopup_popup_content_reset">Auf Standard zurücksetzen</string>
-  <string name="apppopup_pin_failed">Anheften nicht möglich</string>
+  <string name="apppopup_pin_failed">Anheften konnte nicht geändert werden</string>
   <plurals name="apppopup_screen_time_minutes">
-    <item quantity="one">%1 Min. heute</item>
-    <item quantity="other">%1 Min. heute</item>
-  </plurals>
+  <item quantity="one">%1$d Min. heute</item>
+  <item quantity="other">%1$d Min. heute</item>
+</plurals>
   <string name="apppopup_tile_favourite">Favorit</string>
   <string name="apppopup_tile_icon">Symbol</string>
   <string name="apppopup_icon_system">Systemstandard</string>
@@ -111,7 +111,7 @@
   <string name="apppopup_notification_dismissed">Benachrichtigung geschlossen</string>
   <string name="apppopup_cant_dismiss">Kann nicht geschlossen werden</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1 Mitglied</item>
-    <item quantity="other">%1 Mitglieder</item>
-  </plurals>
+  <item quantity="one">%1$d App</item>
+  <item quantity="other">%1$d Apps</item>
+</plurals>
 </resources>

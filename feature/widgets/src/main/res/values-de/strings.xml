@@ -6,9 +6,9 @@
   <string name="widgets_picker_expanded">Ausgeklappt</string>
   <string name="widgets_picker_collapsed">Eingeklappt</string>
   <plurals name="widgets_picker_widget_count">
-    <item quantity="one">%1 Widget</item>
-    <item quantity="other">%1 Widgets</item>
-  </plurals>
+  <item quantity="one">%1$d Widget</item>
+  <item quantity="other">%1$d Widgets</item>
+</plurals>
   <string name="widgets_picker_search">Widgets suchen</string>
   <string name="widgets_picker_empty">Keine passenden Widgets</string>
   <string name="widgets_picker_group_work">%1$s, Arbeit</string>

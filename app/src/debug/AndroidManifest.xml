@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- A literal label: the translated app_name entries in every locale would win over a debug-only string
+         resource, and the two installs must stay tell-apart-able in the system settings. -->
+    <application
+        android:label="DastLauncher (debug)"
+        tools:replace="android:label"
+        tools:ignore="HardcodedText" />
+</manifest>

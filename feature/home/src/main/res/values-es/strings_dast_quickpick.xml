@@ -3,6 +3,6 @@
   <string name="home_quickpick_slot_tap">Toque</string>
   <string name="home_quickpick_slot_swipe_up">Deslizar hacia arriba</string>
   <string name="home_quickpick_flashlight">Linterna</string>
-  <string name="home_quickpick_state_on">Activado</string>
-  <string name="home_quickpick_state_off">Desactivado</string>
+  <string name="home_quickpick_state_on">Activada</string>
+  <string name="home_quickpick_state_off">Desactivada</string>
 </resources>

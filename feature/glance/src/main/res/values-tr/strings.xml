@@ -22,7 +22,7 @@
     <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
     <string name="glance_clock_style_spelled_out">Yazıyla</string>
     <string name="glance_clock_style_divider">Bölünmüş</string>
-    <string name="glance_clock_minutes_zero">tam saat</string>
+    <string name="glance_clock_minutes_zero">sıfır sıfır</string>
     <string name="glance_clock_minutes_single">%1$s</string>
     <string name="glance_menu_calendar">Takvim</string>
     <string name="glance_menu_calendar_summary">Başlıkta sıradaki etkinliği göster</string>

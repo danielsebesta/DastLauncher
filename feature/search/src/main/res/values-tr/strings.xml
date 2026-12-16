@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="search_field_label">Ara</string>
+    <string name="search_field_label">Arama</string>
     <string name="search_action_close">Aramayı kapat</string>
     <string name="search_action_clear">Metni temizle</string>
     <string name="search_best_match">En iyi eşleşme. Açmak için Enter’a basın.</string>

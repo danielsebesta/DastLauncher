@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Verknüpfungen</string>
   <string name="apppopup_popup_shortcuts_summary">Verknüpfungen der App</string>
   <string name="apppopup_popup_content_reset">Auf Standard zurücksetzen</string>
-  <string name="apppopup_pin_failed">Anheften konnte nicht geändert werden</string>
+  <string name="apppopup_pin_failed">Favorit konnte nicht geändert werden</string>
   <plurals name="apppopup_screen_time_minutes">
   <item quantity="one">%1$d Min. heute</item>
   <item quantity="other">%1$d Min. heute</item>

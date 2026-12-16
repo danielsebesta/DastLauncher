@@ -90,7 +90,7 @@
   <string name="apppopup_popup_shortcuts">Atajos</string>
   <string name="apppopup_popup_shortcuts_summary">Los atajos de la app</string>
   <string name="apppopup_popup_content_reset">Restablecer valor predeterminado</string>
-  <string name="apppopup_pin_failed">No se pudo cambiar el anclaje</string>
+  <string name="apppopup_pin_failed">No se pudo cambiar el favorito</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min hoy</item>
     <item quantity="many">%1$d min hoy</item>

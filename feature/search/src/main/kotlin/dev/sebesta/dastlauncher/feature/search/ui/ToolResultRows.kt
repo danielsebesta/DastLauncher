@@ -97,13 +97,13 @@ internal fun ConversionResultRow(
 internal fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
     // Numbers and expressions read left to right in a right-to-left layout too (section 5).
     val numbers = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
-    // A plain row rather than a ListItem, so the numbers sit on the same content axis as the icons of the other rows.
+    // A plain row rather than a ListItem, so the padding is ours: the answer pill needs more room than an app row.
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = Sizes.AppRowMinHeight)
             .highlightedIf(highlighted)
-            .padding(SearchLayout.RowContentPadding),
+            .padding(SearchLayout.ToolContentPadding),
         horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {

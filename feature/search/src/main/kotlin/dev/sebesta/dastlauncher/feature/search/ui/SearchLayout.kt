@@ -21,6 +21,12 @@ internal object SearchLayout {
     /** Inside a result row, which the list has already inset by [Margin]. */
     val RowContentPadding = PaddingValues(horizontal = RowInset, vertical = Spacing.Small)
 
+    /**
+     * Inside a calculator, converter or time-zone answer. Its two lines of large numbers sit in a pill whose round
+     * ends would crowd them at [RowContentPadding], so the answer keeps a full [Margin] from the pill's edge.
+     */
+    val ToolContentPadding = PaddingValues(horizontal = Margin, vertical = Spacing.Medium)
+
     /** A block heading's text, on the rows' content axis. */
     val HeadingPadding = PaddingValues(start = ContentStart, end = ContentStart, top = Spacing.Small)
 }

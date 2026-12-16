@@ -205,6 +205,7 @@
   <string name="settings_action_quick_settings">Quick settings</string>
   <string name="settings_action_lock_screen">Lock screen</string>
   <string name="settings_action_open_settings">Open settings</string>
+  <!-- Opens the app menu (notifications, shortcuts, widget and actions) for an app row. -->
   <string name="settings_action_open_app_sheet">Open row popup</string>
   <string name="settings_action_open_app_info">Open app info</string>
   <string name="settings_action_open_app">Open an app</string>
@@ -390,7 +391,7 @@
   <string name="settings_search_synonyms_export">export, backup, save</string>
   <string name="settings_search_synonyms_import">import, restore, backup</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset</string>
-  <string name="settings_search_synonyms_changelog">release notes, what’s new, update</string>
+  <string name="settings_search_synonyms_changelog">release notes, what\'s new, update</string>
   <string name="settings_search_synonyms_licence">license, legal, open source</string>
   <string name="settings_search_synonyms_source">github, open source, code</string>
   <string name="settings_dast_button_group">Dast Button</string>

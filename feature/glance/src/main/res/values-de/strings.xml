@@ -24,7 +24,7 @@
   <string name="glance_clock_style_spelled_out">Ausgeschrieben</string>
   <string name="glance_clock_style_divider">Geteilt</string>
   <string name="glance_clock_minutes_zero">Uhr</string>
-  <string name="glance_clock_minutes_single">%1$s</string>
+  <string name="glance_clock_minutes_single">Uhr %1$s</string>
   <string name="glance_menu_calendar">Kalender</string>
   <string name="glance_menu_calendar_summary">Nächsten Termin in der Kopfzeile anzeigen</string>
   <string name="glance_menu_add_widget">Eigenes Widget hinzufügen</string>

@@ -15,8 +15,8 @@
   <string name="home_action_notifications">Notifications</string>
   <string name="home_action_lock_screen">Lock screen</string>
   <string name="home_screen_lock_unavailable">Locking needs the DastLauncher lock service, and it is off. Turn it on in Settings, under Gestures.</string>
-  <string name="home_notification_shade_unavailable">Android doesn’t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
-  <string name="home_quick_settings_unavailable">Android doesn’t let DastLauncher open quick settings on this phone. Swipe down from the top edge instead.</string>
+  <string name="home_notification_shade_unavailable">Android doesn\'t let DastLauncher open the notification shade on this phone. Swipe down from the top edge instead.</string>
+  <string name="home_quick_settings_unavailable">Android doesn\'t let DastLauncher open quick settings on this phone. Swipe down from the top edge instead.</string>
   <string name="home_action_add_widget">Add widget</string>
   <string name="home_corner_actions">Quick actions</string>
   <string name="home_block_reset">Reset position</string>
@@ -43,7 +43,7 @@
     <item quantity="other">%1$d apps</item>
   </plurals>
   <string name="home_empty_favourites">No favourites yet. Long-press an app in the list to add one.</string>
-  <string name="home_error_title">Can’t read your apps right now</string>
+  <string name="home_error_title">Can\'t read your apps right now</string>
   <string name="home_error_retry">Retry</string>
   <string name="home_app_unavailable">%1$s is no longer available</string>
   <string name="home_options_action_failed">That did not open. Try again.</string>

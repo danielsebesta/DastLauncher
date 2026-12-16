@@ -19,9 +19,9 @@
   <string name="settings_pitch_black_summary">Чисто чорний колір під усім, поки ввімкнено темну тему</string>
   <string name="settings_accent_source_title">Джерело акценту</string>
   <string name="settings_accent_source_wallpaper">Кольори шпалер</string>
-  <string name="settings_accent_source_preset">Попередньо встановлене</string>
+  <string name="settings_accent_source_preset">Готовий</string>
   <string name="settings_accent_source_custom">Власний</string>
-  <string name="settings_accent_preset_title">Попередньо встановлений акцент</string>
+  <string name="settings_accent_preset_title">Готовий акцент</string>
   <string name="settings_accent_preset_blue">Синій</string>
   <string name="settings_accent_preset_teal">Бірюзовий</string>
   <string name="settings_accent_preset_green">Зелений</string>
@@ -31,7 +31,7 @@
   <string name="settings_accent_preset_rose">Рожевий</string>
   <string name="settings_accent_preset_violet">Фіолетовий</string>
   <string name="settings_accent_custom_title">Власний акцент</string>
-  <string name="settings_accent_picker_presets">Передустановки</string>
+  <string name="settings_accent_picker_presets">Готові кольори</string>
   <string name="settings_accent_wallpaper_colour">Колір шпалер %1$d</string>
   <string name="settings_accent_hue">Відтінок</string>
   <string name="settings_accent_chroma">Насиченість</string>
@@ -41,7 +41,7 @@
   <string name="settings_wallpaper_dim_title">Затемнення шпалер</string>
   <string name="settings_wallpaper_dim_value">%1$d %%</string>
   <string name="settings_themes_title">Теми</string>
-  <string name="settings_themes_summary">Перегляньте й застосуйте готовий вигляд</string>
+  <string name="settings_themes_summary">Перегляд і застосування готового оформлення</string>
   <string name="settings_themes_apply">Застосувати</string>
   <string name="settings_themes_apply_theme">Застосувати %1$s</string>
   <string name="settings_themes_applied">Тему застосовано: %1$s</string>
@@ -78,7 +78,7 @@
   <string name="settings_font_size_large">Великий</string>
   <string name="settings_font_size_larger">Більший</string>
   <string name="settings_themed_icons_title">Тематичні значки</string>
-  <string name="settings_themed_icons_summary">Забарвити монохромний шар додатка кольором акценту</string>
+  <string name="settings_themed_icons_summary">Забарвлювати монохромний шар значка кольором акценту</string>
   <string name="settings_themed_icons_summary_before_api33">Потрібен пакет тематичних значків для цієї версії Android</string>
   <string name="settings_icon_shape_title">Форма значків</string>
   <string name="settings_icon_shape_system">Системна</string>
@@ -112,9 +112,9 @@
   <string name="settings_favourite_labels_title">Показувати назви в обраному</string>
   <string name="settings_favourite_labels_summary">Вимкнено — в обраному лише значки</string>
   <string name="settings_rail_title">Показувати літерну смугу</string>
-  <string name="settings_rail_summary">Літерна смуга на краю екрана. Вимкнено — гортайте список або використайте дію «Відкрити список додатків»</string>
+  <string name="settings_rail_summary">Літерна смуга на краю екрана. Якщо вимкнено — гортайте список або скористайтеся дією «Відкрити список додатків»</string>
   <string name="settings_tick_title">Вібрація на кожній літері</string>
-  <string name="settings_tick_summary">Легка вібрація під час проведення по смузі, якщо система дозволяє тактильний відгук</string>
+  <string name="settings_tick_summary">Вібрувати під час переходу між літерами, якщо система дозволяє тактильний відгук.</string>
   <string name="settings_suggestions_title">Рекомендовані додатки</string>
   <string name="settings_suggestions_summary">Найуживаніші додатки заповнюють кінець обраного. Відхилена рекомендація залишається прихованою</string>
   <string name="settings_sort_by_usage_title">Сортувати кожну літеру за вживаністю</string>
@@ -131,7 +131,7 @@
   <string name="settings_notifications_dnd_summary">Ховати лічильники й перегляди, коли система приглушує сповіщення</string>
   <string name="settings_summary_group_title">Підсумок сповіщень</string>
   <string name="settings_summary_enabled_title">Запланований підсумок</string>
-  <string name="settings_summary_enabled_summary">Одне тихе сповіщення лише з кількістю, у вказані нижче часи</string>
+  <string name="settings_summary_enabled_summary">Одне тихе сповіщення лише з кількістю у вказаний нижче час</string>
   <string name="settings_summary_times_title">Час підсумків</string>
   <string name="settings_summary_permission_title">Дозволити сповіщення?</string>
   <string name="settings_summary_permission_message">Щоб показувати підсумок, DastLauncher потрібен дозвіл на сповіщення. Підсумок показує лише, скільки сповіщень чекає, і ніколи не передає їхній вміст.</string>
@@ -163,11 +163,11 @@
   <string name="onboarding_ready_title">Готово</string>
   <string name="onboarding_ready_message">DastLauncher тепер ваш головний екран.</string>
   <string name="onboarding_ready_pressing_home">Відтепер кнопка «Головна» відкриває DastLauncher. Щоб повернутися, виберіть інший головний екран у системних налаштуваннях або видаліть DastLauncher.</string>
-  <string name="onboarding_ready_later">Виберіть обране зараз або почніть з порожнього — і те, і те можна змінити пізніше в налаштуваннях, у розділі «Головний екран». Під час налаштування дозволи не запитуються; кожна функція попросить їх, коли ви вперше нею скористаєтеся.</string>
+  <string name="onboarding_ready_later">Виберіть обране зараз або почніть з порожнього — і те, і те можна змінити пізніше в налаштуваннях, у розділі «Головний екран». Під час налаштування дозволи не запитуються; кожна функція запитає їх, коли ви вперше нею скористаєтеся.</string>
   <string name="onboarding_ready_pick_favourites">Вибрати обране</string>
-  <string name="onboarding_ready_start_empty">Почати з порожнього</string>
+  <string name="onboarding_ready_start_empty">Почати без обраного</string>
   <string name="onboarding_picker_title">Вибрати обране</string>
-  <string name="onboarding_picker_message">Найпотрібніші додатки вже позначені в розділі «Рекомендовані». Позначте або зніміть позначку будь-якого додатка — пізніше це можна змінити в налаштуваннях.</string>
+  <string name="onboarding_picker_message">Найпотрібніші додатки вже вибрано в розділі «Рекомендовані». Виберіть або скасуйте вибір будь-якого додатка — пізніше це можна змінити в налаштуваннях.</string>
   <string name="onboarding_picker_suggestions">Рекомендовані</string>
   <string name="onboarding_picker_search">Пошук додатків</string>
   <string name="onboarding_picker_back">Назад</string>
@@ -180,7 +180,7 @@
   <string name="onboarding_setup_card_accessibility_message">DastLauncher використовує службу спеціальних можливостей лише для необов\'язкового жесту «Заблокувати екран». Вона нічого не читає на екрані й вимкнена, доки ви її не ввімкнете.</string>
   <string name="onboarding_setup_card_open_settings">Відкрити налаштування</string>
   <string name="onboarding_setup_card_dismiss">Відхилити</string>
-  <string name="onboarding_picker_loading">Читаю ваші додатки</string>
+  <string name="onboarding_picker_loading">Зчитування додатків</string>
   <string name="onboarding_picker_no_match">Немає відповідних додатків</string>
   <plurals name="onboarding_picker_selected">
     <item quantity="one">%d додаток вибрано</item>
@@ -206,7 +206,7 @@
   <string name="settings_action_quick_settings">Швидкі налаштування</string>
   <string name="settings_action_lock_screen">Заблокувати екран</string>
   <string name="settings_action_open_settings">Відкрити налаштування</string>
-  <string name="settings_action_open_app_sheet">Відкрити вікно рядка</string>
+  <string name="settings_action_open_app_sheet">Відкрити меню рядка</string>
   <string name="settings_action_open_app_info">Відкрити «Про додаток»</string>
   <string name="settings_action_open_app">Відкрити додаток</string>
   <string name="settings_gesture_needs_lock_service">Потрібна служба блокування</string>
@@ -241,7 +241,7 @@
   <string name="backup_import_summary">Замінює позначені розділи; нічого не об\'єднується</string>
   <string name="backup_reset_title">Скинути всі налаштування</string>
   <string name="backup_reset_summary">Повертає всі типові значення. Обране, папки, перейменування, приховані додатки, вибір значків, віджети й історія використання залишаються</string>
-  <string name="backup_reset_body">Обране, папки, перейменування, приховані додатки, вибір значків, віджети й історія використання залишаються. Решта повертається до типових значень. Скасувати можна до кінця цього сеансу.</string>
+  <string name="backup_reset_body">Обране, папки, перейменування, приховані додатки, вибір значків, віджети й історія використання залишаються. Решта повертається до типових значень. Дію можна повернути до кінця цього сеансу.</string>
   <string name="backup_reset_confirm">Скинути</string>
   <string name="backup_reset_cancel">Скасувати</string>
   <string name="backup_reset_done">Налаштування скинуто до типових</string>
@@ -250,9 +250,9 @@
   <string name="backup_file_name">Резервна копія DastLauncher %1$s</string>
   <string name="backup_export_failed">Не вдалося записати резервну копію</string>
   <string name="backup_picker_missing">На цьому телефоні немає вибору файлів</string>
-  <string name="backup_progress_exporting">Записую файл</string>
-  <string name="backup_progress_reading">Читаю файл</string>
-  <string name="backup_progress_applying">Відновлюю</string>
+  <string name="backup_progress_exporting">Запис файлу</string>
+  <string name="backup_progress_reading">Читання файлу</string>
+  <string name="backup_progress_applying">Відновлення</string>
   <string name="backup_refusal_title">Нічого не змінено</string>
   <string name="backup_refusal_choose_another">Вибрати інший файл</string>
   <string name="backup_refusal_close">Закрити</string>
@@ -275,7 +275,7 @@
   <string name="backup_password_import_body">Цей файл зашифровано. Введіть пароль, з яким його експортовано.</string>
   <string name="backup_password_wrong">Неправильний пароль. Спробуйте ще раз.</string>
   <string name="backup_password_import_confirm">Продовжити</string>
-  <string name="backup_confirm_title">Замінити те, що містить файл?</string>
+  <string name="backup_confirm_title">Замінити вибрані розділи?</string>
   <string name="backup_confirm_written">Записано %1$s, DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Тема: %1$s</string>
   <string name="backup_confirm_dim">Затемнення шпалер: %1$d%%</string>
@@ -331,7 +331,7 @@
   <string name="backup_section_favourites">Обране й папки</string>
   <string name="backup_section_renames">Перейменування</string>
   <string name="backup_section_hidden">Приховані додатки</string>
-  <string name="backup_section_popup_content">Вміст вікна</string>
+  <string name="backup_section_popup_content">Вміст меню додатка</string>
   <string name="backup_section_icons">Вибір значків</string>
   <string name="backup_section_widgets">Віджети</string>
   <string name="backup_section_usage">Історія використання</string>
@@ -406,7 +406,7 @@
   <string name="settings_dast_button_group">Кнопка Dast</string>
   <string name="settings_dast_button_title">Показувати кнопку Dast</string>
   <string name="settings_dast_button_logo_title">Використовувати логотип Dast</string>
-  <string name="settings_dast_button_logo_summary">Малювати знак Dast на кнопці замість значка її дії. Кнопка все одно повідомляє, що робить натискання.</string>
+  <string name="settings_dast_button_logo_summary">Показувати логотип Dast на кнопці замість значка її дії. Кнопка все одно повідомляє, що робить натискання.</string>
   <string name="settings_dast_button_summary">Одна кнопка в нижньому куті з боку великого пальця. Натисніть її, проведіть з неї вгору або утримуйте для її меню, де також можна вибрати ярлик додатка.</string>
   <string name="settings_dast_button_tap_title">Натискання</string>
   <string name="settings_dast_button_swipe_title">Проведення вгору</string>

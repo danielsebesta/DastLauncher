@@ -10,7 +10,7 @@
   <string name="search_setting_mobile_network">Мобільна мережа</string>
   <string name="search_setting_mobile_network_keywords">мобільна мережа, оператор, sim, роумінг, стільниковий зв\'язок</string>
   <string name="search_setting_data_usage">Використання даних</string>
-  <string name="search_setting_data_usage_keywords">використання даних, мобільні дані, трафік, витрати</string>
+  <string name="search_setting_data_usage_keywords">використання даних, мобільні дані, трафік, споживання</string>
   <string name="search_setting_airplane_mode">Режим польоту</string>
   <string name="search_setting_airplane_mode_keywords">режим польоту, літак, офлайн, автономний режим</string>
   <string name="search_setting_nfc">NFC</string>

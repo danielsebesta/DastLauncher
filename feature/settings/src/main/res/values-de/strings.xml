@@ -114,7 +114,7 @@
   <string name="settings_rail_title">Buchstabenleiste anzeigen</string>
   <string name="settings_rail_summary">Buchstabenleiste am Rand. Bei ausgeschalteter Leiste Liste scrollen oder „App-Liste öffnen“ verwenden</string>
   <string name="settings_tick_title">Bei jedem Buchstaben vibrieren</string>
-  <string name="settings_tick_summary">Leichte Vibration beim Wischen an der Buchstabenleiste, sofern das System Berührungsfeedback erlaubt</string>
+  <string name="settings_tick_summary">Bei jedem Buchstabenwechsel vibrieren, sofern das System Berührungsfeedback erlaubt.</string>
   <string name="settings_suggestions_title">Vorgeschlagene Apps</string>
   <string name="settings_suggestions_summary">Deine meistgenutzten Apps erscheinen am Ende der Favoriten. Geschlossene Vorschläge bleiben ausgeblendet</string>
   <string name="settings_sort_by_usage_title">Buchstaben nach Nutzung sortieren</string>
@@ -167,7 +167,7 @@
   <string name="onboarding_ready_pick_favourites">Favoriten auswählen</string>
   <string name="onboarding_ready_start_empty">Ohne Favoriten starten</string>
   <string name="onboarding_picker_title">Favoriten auswählen</string>
-  <string name="onboarding_picker_message">Unter „Vorgeschlagen“ sind bereits häufig genutzte Apps ausgewählt. Wähle Apps aus oder ab. Du kannst die Auswahl später ändern.</string>
+  <string name="onboarding_picker_message">Unter „Vorgeschlagen“ sind bereits häufig genutzte Apps ausgewählt. Wähle Apps aus oder ab. Du kannst die Auswahl später in den Einstellungen ändern.</string>
   <string name="onboarding_picker_suggestions">Vorgeschlagen</string>
   <string name="onboarding_picker_search">Apps suchen</string>
   <string name="onboarding_picker_back">Zurück</string>
@@ -273,7 +273,7 @@
   <string name="backup_password_import_body">Diese Datei ist verschlüsselt. Gib das Passwort ein, das beim Export verwendet wurde.</string>
   <string name="backup_password_wrong">Falsches Passwort. Versuche es erneut.</string>
   <string name="backup_password_import_confirm">Weiter</string>
-  <string name="backup_confirm_title">Durch den Inhalt dieser Datei ersetzen?</string>
+  <string name="backup_confirm_title">Ausgewählte Bereiche ersetzen?</string>
   <string name="backup_confirm_written">Gespeichert am %1$s mit DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Design: %1$s</string>
   <string name="backup_confirm_dim">Hintergrundabdunklung: %1$d%%</string>
@@ -303,7 +303,7 @@
     <item quantity="other">%d Arbeitsprofil-Einträge haben hier kein Arbeitsprofil</item>
   </plurals>
   <string name="backup_note_newer_version">Einige Einstellungen aus einer neueren Version werden übersprungen</string>
-  <string name="backup_note_apps_may_be_installing">Einige Apps werden möglicherweise noch installiert. Du kannst die Datei später erneut importieren.</string>
+  <string name="backup_note_apps_may_be_installing">Einige Apps werden möglicherweise noch installiert. Du kannst die Datei später problemlos erneut importieren.</string>
   <string name="backup_note_search_button_repaired">Die Suchschaltfläche in der Überblicksleiste wurde aktiviert, damit die Einstellungen erreichbar bleiben</string>
   <string name="backup_note_labels_repaired">App-Namen wurden aktiviert, damit alle Apps einen Namen haben</string>
   <string name="backup_report_title">Wiederhergestellt</string>
@@ -394,7 +394,7 @@
   <string name="settings_dast_button_group">Dast Button</string>
   <string name="settings_dast_button_title">Dast Button anzeigen</string>
   <string name="settings_dast_button_logo_title">Dast-Logo verwenden</string>
-  <string name="settings_dast_button_logo_summary">Dast-Symbol statt des Symbols der Tipp-Aktion auf der Schaltfläche anzeigen. Beim Tippen wird die Aktion weiterhin angesagt.</string>
+  <string name="settings_dast_button_logo_summary">Dast-Symbol statt des Symbols der Tipp-Aktion auf der Schaltfläche anzeigen. Die Schaltfläche sagt weiterhin an, was beim Tippen passiert.</string>
   <string name="settings_dast_button_summary">Eine Schaltfläche unten in der Ecke auf der Daumenseite. Tippe darauf, wische nach oben oder halte sie gedrückt, um das Menü zu öffnen, in dem du auch eine App-Verknüpfung auswählen kannst.</string>
   <string name="settings_dast_button_tap_title">Tippen</string>
   <string name="settings_dast_button_swipe_title">Nach oben wischen</string>

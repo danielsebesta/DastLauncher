@@ -14,9 +14,9 @@
   <string name="home_action_search">Keresés</string>
   <string name="home_action_notifications">Értesítések</string>
   <string name="home_action_lock_screen">Képernyő lezárása</string>
-  <string name="home_screen_lock_unavailable">A zároláshoz a DastLauncher zárszolgáltatás szükséges, és ki van kapcsolva. Kapcsolja be a Beállításokban, a Gesztusok alatt.</string>
-  <string name="home_notification_shade_unavailable">Az Android nem engedi, hogy a DastLauncher megnyitja az értesítési felületet ezen a telefonon. Ehelyett csúsztassa lefelé a felső szélétől.</string>
-  <string name="home_quick_settings_unavailable">Az Android nem engedi, hogy a DastLauncher megnyissa a gyorsbeállításokat ezen a telefonon. Ehelyett csúsztassa lefelé a felső szélétől.</string>
+  <string name="home_screen_lock_unavailable">A zároláshoz a DastLauncher képernyőzár-szolgáltatása szükséges, amely ki van kapcsolva. Kapcsolja be a Beállítások Gesztusok részében.</string>
+  <string name="home_notification_shade_unavailable">Az Android nem engedi, hogy a DastLauncher megnyissa az értesítési panelt ezen a telefonon. Húzza le az ujját a felső szélről.</string>
+  <string name="home_quick_settings_unavailable">Az Android nem engedi, hogy a DastLauncher megnyissa a gyorsbeállításokat ezen a telefonon. Húzza le az ujját a felső szélről.</string>
   <string name="home_action_add_widget">Widget hozzáadása</string>
   <string name="home_corner_actions">Gyorsműveletek</string>
   <string name="home_block_reset">Pozíció visszaállítása</string>
@@ -25,7 +25,7 @@
   <string name="home_menu_title">Kezdőképernyő menüje</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek szerkesztése</string>
-  <string name="home_menu_edit_favourites_summary">Az átrendezéshez tartsd hosszan lenyomva az alkalmazást.</string>
+  <string name="home_menu_edit_favourites_summary">Az átrendezéshez tartsa hosszan lenyomva a kedvencet</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -33,20 +33,20 @@
   <string name="home_app_action_open">Megnyitás</string>
   <string name="home_app_action_options">Alkalmazásbeállítások</string>
   <string name="home_app_action_row_popup">Értesítések és parancsikonok</string>
-  <string name="home_app_action_open_notification">Nyissa meg az értesítést</string>
+  <string name="home_app_action_open_notification">Értesítés megnyitása</string>
   <string name="home_app_action_dismiss_preview">Előnézet elvetése</string>
   <string name="home_app_action_move_up">Mozgatás felfelé</string>
   <string name="home_app_action_move_down">Mozgatás lefelé</string>
-  <string name="home_folder_action_open">Nyissa meg a mappát</string>
+  <string name="home_folder_action_open">Mappa megnyitása</string>
   <plurals name="home_folder_app_count">
     <item quantity="one">%1$d alkalmazás</item>
     <item quantity="other">%1$d alkalmazás</item>
   </plurals>
   <string name="home_empty_favourites">Még nincs kedvenc. Egy alkalmazás hozzáadásához nyomja meg hosszan a listában.</string>
-  <string name="home_error_title">Jelenleg nem lehet olvasni az alkalmazásait</string>
-  <string name="home_error_retry">Próbálja újra</string>
-  <string name="home_app_unavailable">A %1$s már nem elérhető</string>
-  <string name="home_options_action_failed">Nem sikerült megnyitni. Próbáld újra.</string>
+  <string name="home_error_title">Az alkalmazások jelenleg nem olvashatók</string>
+  <string name="home_error_retry">Újra</string>
+  <string name="home_app_unavailable">%1$s már nem elérhető</string>
+  <string name="home_options_action_failed">Nem sikerült megnyitni. Próbálja újra.</string>
   <string name="home_loading">Alkalmazások betöltése</string>
   <string name="home_section_heading">%1$s szakasz</string>
   <string name="home_profile_work">Munka</string>
@@ -54,7 +54,7 @@
   <string name="home_tag_paused">Szüneteltetve</string>
   <string name="home_tag_archived">Archiválva</string>
   <string name="home_tag_new">Új</string>
-  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Munkahelyi alkalmazások</string>
   <string name="home_work_apps_needs_home_app">A munkahelyi alkalmazások szüneteltetéséhez kezdőképernyő-alkalmazásként a DastLauncher szükséges.</string>
   <string name="home_private_title">Privát tér</string>

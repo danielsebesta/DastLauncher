@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="home_quickpick_slot_tap">Торкніться</string>
-  <string name="home_quickpick_slot_swipe_up">Проведіть угору</string>
+  <string name="home_quickpick_slot_tap">Натискання</string>
+  <string name="home_quickpick_slot_swipe_up">Проведення вгору</string>
   <string name="home_quickpick_flashlight">Ліхтарик</string>
   <string name="home_quickpick_state_on">Увімкнено</string>
   <string name="home_quickpick_state_off">Вимкнено</string>

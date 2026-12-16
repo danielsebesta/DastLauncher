@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Widget kiválasztása</string>
-  <string name="widgets_picker_subtitle">Válassz widgetet a kezdőképernyőhöz</string>
+  <string name="widgets_picker_subtitle">Válasszon widgetet a kezdőképernyőhöz</string>
   <string name="widgets_picker_suggestions">Javaslatok</string>
   <string name="widgets_picker_expanded">Kibontva</string>
   <string name="widgets_picker_collapsed">Összecsukva</string>

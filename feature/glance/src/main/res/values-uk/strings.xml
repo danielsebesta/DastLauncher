@@ -34,7 +34,7 @@
   <string name="glance_menu_battery_percentage_summary">Завжди показувати заряд у заголовку</string>
   <string name="glance_menu_move_block">Перемістити годинник і обране</string>
   <string name="glance_menu_go_to_favourites">Перейти до обраного</string>
-  <string name="glance_menu_go_to_favourites_summary">Утримайте додаток у обраному, щоб змінити порядок</string>
+  <string name="glance_menu_go_to_favourites_summary">Утримайте додаток в обраному, щоб змінити порядок</string>
   <string name="glance_menu_settings">Налаштування DastLauncher</string>
 
   <string name="glance_slot_alarm">Будильник %1$s</string>
@@ -86,7 +86,7 @@
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
   <string name="glance_summary_channel_description">Тихе повідомлення про те, скільки сповіщень чекає.</string>
   <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">У вказані нижче часи DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити цей підсумок.</string>
+  <string name="glance_schedule_explanation">У вказаний нижче час DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити цей підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
   <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher заблоковані, тому підсумок не надіслати. Дозвольте їх у системних налаштуваннях і спробуйте ще раз.</string>

@@ -11,5 +11,5 @@
     <item quantity="one">Több mint %1$s értesítés</item>
     <item quantity="other">Több mint %1$s értesítés</item>
   </plurals>
-  <string name="designsystem_notification_count_capped">%1$s +</string>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
 </resources>

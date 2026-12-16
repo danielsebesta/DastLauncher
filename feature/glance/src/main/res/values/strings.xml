@@ -23,7 +23,9 @@
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
   <string name="glance_clock_style_spelled_out">Spelled out</string>
   <string name="glance_clock_style_divider">Divided</string>
+  <!-- Second line of the spelled-out clock when minutes are :00 (below the hour from glance_clock_numbers). -->
   <string name="glance_clock_minutes_zero">o\'clock</string>
+  <!-- Second line of the spelled-out clock for minutes :01–:09; %1$s is a word from glance_clock_numbers. -->
   <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show the next event in the header</string>
@@ -98,6 +100,7 @@
     <item quantity="one">%1$s from %2$d app</item>
     <item quantity="other">%1$s from %2$d apps</item>
   </plurals>
+  <!-- Spoken numbers 0–59 used by the spelled-out clock for both hours (0–23) and minutes (1–59). -->
   <string-array name="glance_clock_numbers">
     <item>zero</item>
     <item>one</item>

@@ -13,7 +13,7 @@
   <string name="media_card_progress">Lejátszás állása</string>
   <string name="media_card_progress_position">%1$s/%2$s</string>
   <string name="music_suggestion_title_wired">Fejhallgató csatlakoztatva</string>
-  <string name="music_suggestion_title_bluetooth">Bluetooth fejhallgató csatlakoztatva</string>
+  <string name="music_suggestion_title_bluetooth">Bluetooth-fejhallgató csatlakoztatva</string>
   <string name="music_suggestion_message">Elindítja a lejátszást ebben: %1$s?</string>
   <string name="music_suggestion_open">%1$s megnyitása</string>
   <string name="music_suggestion_not_now">Most nem</string>

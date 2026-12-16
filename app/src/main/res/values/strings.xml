@@ -9,10 +9,10 @@
   <string name="pin_request_cancel">Cancel</string>
   <string name="pin_request_close">Close</string>
   <string name="pin_request_already_pinned">Already in your favourites</string>
-  <string name="pin_request_cannot_add">This shortcut can\'t be added anymore</string>
+  <string name="pin_request_cannot_add">This shortcut can\'t be added any more</string>
   <string name="pin_request_private_space">Shortcuts from Private Space can\'t be added</string>
   <string name="pin_request_work_profile">Work</string>
   <string name="pin_request_widget_title">Add this widget to your home screen?</string>
   <string name="pin_request_add_widget">Add widget</string>
-  <string name="pin_request_widget_cannot_add">This widget can\'t be added anymore</string>
+  <string name="pin_request_widget_cannot_add">This widget can\'t be added any more</string>
 </resources>

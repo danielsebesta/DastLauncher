@@ -17,6 +17,7 @@
   <string name="apppopup_create_shortcut">Create shortcut</string>
   <string name="apppopup_tag_work">Work</string>
   <string name="apppopup_tag_private">Private</string>
+  <!-- Paused is set by the user or Digital Wellbeing / Work profile; Suspended is enforced by the system. -->
   <string name="apppopup_tag_paused">Paused</string>
   <string name="apppopup_tag_suspended">Suspended</string>
   <string name="apppopup_tag_archived">Archived</string>
@@ -42,6 +43,7 @@
   <string name="apppopup_create">Create</string>
   <string name="apppopup_cancel">Cancel</string>
   <string name="apppopup_rename">Rename</string>
+  <!-- Folder members are the apps inside a folder, not people. -->
   <string name="apppopup_edit_members">Edit members</string>
   <string name="apppopup_delete_folder">Delete folder</string>
   <string name="apppopup_delete_folder_body">The apps stay installed and stay in the app list.</string>
@@ -113,6 +115,7 @@
   <string name="apppopup_notification_access_not_now">Not now</string>
   <string name="apppopup_notification_dismissed">Notification dismissed</string>
   <string name="apppopup_cant_dismiss">Can\'t be dismissed</string>
+  <!-- Folder members are the apps inside a folder, not people. -->
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d member</item>
     <item quantity="other">%1$d members</item>

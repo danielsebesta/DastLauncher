@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="designsystem_unread_notification">Ulæst notifikation: %1$s</string>
+  <string name="designsystem_notification">Notifikation: %1$s</string>
+  <string name="designsystem_action_back">Tilbage</string>
+  <plurals name="designsystem_notification_count">
+    <item quantity="one">%1$d notifikation</item>
+    <item quantity="other">%1$d notifikationer</item>
+  </plurals>
+  <plurals name="designsystem_notification_count_over_cap">
+    <item quantity="one">Mere end %1$s notifikation</item>
+    <item quantity="other">Mere end %1$s notifikationer</item>
+  </plurals>
+  <string name="designsystem_notification_count_capped">%1$s+</string>
+</resources>

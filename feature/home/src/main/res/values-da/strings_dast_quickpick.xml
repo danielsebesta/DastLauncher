@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">Tryk</string>
+  <string name="home_quickpick_slot_swipe_up">Stryg op</string>
+  <string name="home_quickpick_flashlight">Lommelygte</string>
+  <string name="home_quickpick_state_on">Til</string>
+  <string name="home_quickpick_state_off">Fra</string>
+</resources>

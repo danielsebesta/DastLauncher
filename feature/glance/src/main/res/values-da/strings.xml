@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="glance_action_open_clock">Åbn uret</string>
+  <string name="glance_action_open_calendar">Åbn kalenderen</string>
+  <string name="glance_action_open_alarm">Åbn alarmen</string>
+  <string name="glance_action_open_battery">Åbn batteriindstillinger</string>
+  <string name="glance_action_open_event">Åbn begivenheden</string>
+  <string name="glance_action_allow_calendar">Tillad kalenderadgang</string>
+  <string name="glance_action_hide_media">Skjul medieknapper</string>
+  <string name="glance_action_show_media">Vis medieknapper</string>
+  <string name="glance_action_open_menu">Åbn startmenuen</string>
+  <string name="glance_action_open_search">Åbn søgning</string>
+  <string name="glance_action_lock_screen">Lås skærmen</string>
+  <string name="glance_action_open_app">Åbn appen</string>
+  <string name="glance_menu_title">Startmenu</string>
+  <string name="glance_menu_clock_style">Urstil</string>
+  <string name="glance_menu_clock_style_default">Standard</string>
+  <string name="glance_menu_clock_style_bold">Fed, to linjer</string>
+  <string name="glance_clock_style_compact">Kompakt</string>
+  <string name="glance_clock_style_tonal_two_line">To linjer, tonet</string>
+  <string name="glance_clock_style_weight_contrast">Fed og tynd</string>
+  <string name="glance_clock_style_spaced_thin">Tynd med afstand</string>
+  <string name="glance_clock_style_spelled_out">Skrevet med ord</string>
+  <string name="glance_clock_style_divider">Opdelt</string>
+  <string name="glance_clock_minutes_zero">klokken</string>
+  <string name="glance_clock_minutes_single">nul %1$s</string>
+  <string name="glance_menu_calendar">Kalender</string>
+  <string name="glance_menu_calendar_summary">Vis næste begivenhed i overskriften</string>
+  <string name="glance_menu_add_widget">Tilføj tilpasset widget</string>
+  <string name="glance_menu_move_resize_widget">Flyt widget, eller tilpas størrelsen</string>
+  <string name="glance_menu_show_media">Vis medieafspiller</string>
+  <string name="glance_menu_battery_percentage">Vis batteriprocent</string>
+  <string name="glance_menu_battery_percentage_summary">Vis altid batteriet i overskriften</string>
+  <string name="glance_menu_move_block">Flyt ur og favoritter</string>
+  <string name="glance_menu_go_to_favourites">Gå til favoritter</string>
+  <string name="glance_menu_go_to_favourites_summary">Hold en favorit nede for at ændre rækkefølgen</string>
+  <string name="glance_menu_settings">DastLauncher-indstillinger</string>
+  <string name="glance_slot_alarm">Alarm %1$s</string>
+  <string name="glance_slot_charging">Oplader · %1$d%%</string>
+  <string name="glance_slot_low_battery">Lavt batteri · %1$d%%</string>
+  <string name="glance_slot_battery_saver">Batterisparetilstand · %1$d%%</string>
+  <string name="glance_slot_battery_percent">Batteri · %1$d%%</string>
+  <string name="glance_slot_calendar_event">%1$s · %2$s</string>
+  <string name="glance_slot_calendar_prompt">Vis næste begivenhed</string>
+  <string name="glance_do_not_disturb_on">Forstyr ikke er slået til</string>
+  <string name="glance_slot_event_range">%1$s–%2$s</string>
+  <string name="glance_slot_event_starting_now">starter nu</string>
+  <plurals name="glance_slot_event_in_minutes">
+    <item quantity="one">om %1$d minut</item>
+    <item quantity="other">om %1$d minutter</item>
+  </plurals>
+  <string name="glance_menu_notification_summary">Notifikationsoversigt</string>
+  <string name="glance_menu_notification_summary_summary">Ventende notifikationer, sorteret efter app</string>
+  <string name="glance_summary_title">Notifikationsoversigt</string>
+  <string name="glance_summary_open">Åbn</string>
+  <string name="glance_summary_work">Arbejde</string>
+  <string name="glance_summary_age_suffix">" · %1$s"</string>
+  <string name="glance_summary_contents_hidden">Indhold skjult</string>
+  <string name="glance_summary_open_failed">Kan ikke åbne notifikationen</string>
+  <string name="glance_summary_empty_title">Ingen notifikationer</string>
+  <string name="glance_summary_empty_message">Du er helt opdateret.</string>
+  <string name="glance_summary_access_message">Aktivér notifikationsadgang for at se en oversigt over dine notifikationer her</string>
+  <string name="glance_summary_access_allow">Tillad</string>
+  <string name="glance_summary_access_not_now">Ikke nu</string>
+  <string name="glance_summary_open_app">Åbn app</string>
+  <string name="glance_summary_group_header">%1$s · %2$d</string>
+  <string name="glance_summary_dismiss_notification">Afvis notifikation fra %1$s</string>
+  <plurals name="glance_summary_show_more">
+    <item quantity="one">Vis %1$d mere</item>
+    <item quantity="other">Vis %1$d mere</item>
+  </plurals>
+  <string name="glance_summary_show_less">Vis færre</string>
+  <string name="glance_summary_close">Luk oversigt</string>
+  <string name="glance_summary_close_and_schedule">Luk, og planlæg næste</string>
+  <string name="glance_summary_next_at">Næste oversigt kl. %1$s</string>
+  <string name="glance_summary_schedule_hint">Få en stille notifikation med antal på de tidspunkter, du vælger.</string>
+  <string name="glance_summary_channel_name">Notifikationsoversigt</string>
+  <string name="glance_summary_channel_description">En diskret besked om, hvor mange notifikationer der venter.</string>
+  <string name="glance_schedule_title">Daglig oversigt</string>
+  <string name="glance_schedule_explanation">På tidspunkterne nedenfor sender DastLauncher én stille notifikation med antallet af ventende notifikationer, uden at vise deres indhold. Tryk på den for at åbne oversigten.</string>
+  <string name="glance_schedule_turn_on">Aktivér</string>
+  <string name="glance_schedule_cancel">Annuller</string>
+  <string name="glance_schedule_permission_denied">Notifikationer for DastLauncher er blokeret, så oversigten kan ikke vises. Tillad dem i systemindstillingerne, og prøv igen.</string>
+  <string name="glance_schedule_add_time">Tilføj et tidspunkt</string>
+  <string name="glance_schedule_remove_time">Fjern %1$s</string>
+  <string name="glance_schedule_time_title">Tidspunkt for oversigt</string>
+  <string name="glance_schedule_time_confirm">OK</string>
+  <plurals name="glance_summary_notifications">
+    <item quantity="one">%1$d notifikation</item>
+    <item quantity="other">%1$d notifikationer</item>
+  </plurals>
+  <plurals name="glance_summary_apps">
+    <item quantity="one">%1$s fra %2$d app</item>
+    <item quantity="other">%1$s fra %2$d apps</item>
+  </plurals>
+  <string-array name="glance_clock_numbers">
+    <item>nul</item><item>et</item><item>to</item><item>tre</item><item>fire</item><item>fem</item><item>seks</item><item>syv</item><item>otte</item><item>ni</item>
+    <item>ti</item><item>elleve</item><item>tolv</item><item>tretten</item><item>fjorten</item><item>femten</item><item>seksten</item><item>sytten</item><item>atten</item><item>nitten</item>
+    <item>tyve</item><item>enogtyve</item><item>toogtyve</item><item>treogtyve</item><item>fireogtyve</item><item>femogtyve</item><item>seksogtyve</item><item>syvogtyve</item><item>otteogtyve</item><item>niogtyve</item>
+    <item>tredive</item><item>enogtredive</item><item>toogtredive</item><item>treogtredive</item><item>fireogtredive</item><item>femogtredive</item><item>seksogtredive</item><item>syvogtredive</item><item>otteogtredive</item><item>niogtredive</item>
+    <item>fyrre</item><item>enogfyrre</item><item>toogfyrre</item><item>treogfyrre</item><item>fireogfyrre</item><item>femogfyrre</item><item>seksogfyrre</item><item>syvogfyrre</item><item>otteogfyrre</item><item>niogfyrre</item>
+    <item>halvtreds</item><item>enoghalvtreds</item><item>tooghalvtreds</item><item>treoghalvtreds</item><item>fireoghalvtreds</item><item>femoghalvtreds</item><item>seksoghalvtreds</item><item>syvoghalvtreds</item><item>otteoghalvtreds</item><item>nioghalvtreds</item>
+  </string-array>
+</resources>

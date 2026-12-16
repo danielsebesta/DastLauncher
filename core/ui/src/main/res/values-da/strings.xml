@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ui_notification_access_card">Aktivér notifikationsadgang for at se notifikationer her</string>
+  <string name="ui_notification_access_allow">Tillad</string>
+  <string name="ui_notification_access_not_now">Ikke nu</string>
+  <string name="ui_notification_access_title">Notifikationsadgang</string>
+  <string name="ui_notification_access_why">DastLauncher læser notifikationer for at vise appens nyeste under dens række og tælle dem på ikonet.</string>
+  <string name="ui_notification_access_private">Notifikationstekst bliver i telefonens hukommelse, mens launcheren kører. Den gemmes aldrig, forlader aldrig enheden, og DastLauncher har ikke internetadgang.</string>
+  <string name="ui_notification_access_continue">Fortsæt</string>
+  <string name="ui_notification_access_restricted_link">Blokeret af "Begrænset indstilling"?</string>
+  <string name="ui_notification_access_restricted_title">Tillad begrænsede indstillinger</string>
+  <string name="ui_notification_access_step_open">Åbn indstillingen</string>
+  <string name="ui_notification_access_step_open_body">Android viser beskeden "Begrænset indstilling" der.</string>
+  <string name="ui_notification_access_step_info">Åbn appoplysninger</string>
+  <string name="ui_notification_access_step_info_body">Åbn menuen i appoplysninger, vælg "Tillad begrænsede indstillinger", og bekræft med din skærmlås.</string>
+  <string name="ui_notification_access_step_try">Prøv igen</string>
+  <string name="ui_notification_access_step_try_body">Åbn indstillingen igen, og tillad notifikationer.</string>
+  <string name="ui_notification_access_restricted_note">Android gør dette for apps, der er installeret uden for en appbutik. DastLauncher kan ikke springe det over.</string>
+  <string name="ui_notification_access_step_done">Færdig</string>
+</resources>

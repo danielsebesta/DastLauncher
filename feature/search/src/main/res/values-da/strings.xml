@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">Søg</string>
+  <string name="search_action_close">Luk søgning</string>
+  <string name="search_action_clear">Ryd tekst</string>
+  <string name="search_best_match">Bedste match. Tryk på Enter for at åbne.</string>
+  <string name="search_hint_empty">Skriv for at finde en app, beregne eller omregne enheder.</string>
+  <string name="search_suggestions_heading">Foreslåede apps</string>
+  <string name="search_loading_apps">Indlæser apps</string>
+  <string name="search_no_results">Ingen resultater for “%1$s”</string>
+  <string name="search_no_results_hint">Tryk på Enter for at søge på nettet. Din browser sender teksten til søgemaskinen, ikke DastLauncher.</string>
+  <string name="search_store_row">Søg efter “%1$s” i %2$s</string>
+  <string name="search_store_generic">en appbutik</string>
+  <string name="search_show_all">Vis alle (%1$d)</string>
+  <string name="search_source_commands">Kommandoer</string>
+  <string name="search_source_apps">Apps</string>
+  <string name="search_source_tools">Lommeregner, enheder og tid</string>
+  <string name="search_source_shortcuts">Genveje</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">Kontakter</string>
+  <string name="search_source_calendar">Kalender</string>
+  <string name="search_source_files">Filer</string>
+  <string name="search_filter_all">Alle</string>
+  <string name="search_filters_name">Filtrer resultater</string>
+  <string name="search_chip_call">Ring op</string>
+  <string name="search_chip_message">Besked</string>
+  <string name="search_chip_add_contact">Tilføj kontakt</string>
+  <string name="search_chip_email">Mail</string>
+  <string name="search_chip_open">Åbn</string>
+  <string name="search_chip_web_description">Søg på nettet med %1$s</string>
+  <string name="search_profile_work">Arbejde</string>
+  <string name="search_profile_private">Privat</string>
+  <string name="search_tag_paused">Sat på pause</string>
+  <string name="search_tag_hidden">Skjult</string>
+  <string name="search_action_keyboard">Vis tastatur</string>
+  <string name="search_action_copy">Kopiér</string>
+  <string name="search_action_copy_number">Kopiér %1$s</string>
+  <string name="search_calculation_description">%1$s er lig med %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s er lig med %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s er %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s (%2$s)</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="one">+%d dag</item>
+    <item quantity="other">+%d dage</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="one">−%d dag</item>
+    <item quantity="other">−%d dage</item>
+  </plurals>
+  <string name="search_error_division_by_zero">Kan ikke dividere med nul</string>
+  <string name="search_error_too_large">Resultatet er for stort</string>
+  <string name="search_error_outside_domain">Ikke defineret for denne værdi</string>
+  <string name="search_error_invalid_arguments">Ugyldige argumenter til denne handling</string>
+  <string name="search_boolean_true">sand</string>
+  <string name="search_boolean_false">falsk</string>
+  <string name="search_auto_launch">Åbner %1$s</string>
+  <string name="search_message_app_unavailable">%1$s er ikke længere tilgængelig</string>
+  <string name="search_message_nothing_can_open">Ingen app kan åbne dette</string>
+  <string name="search_message_copied">Kopieret</string>
+  <string name="search_banner_shortcuts">Appgenveje kræver, at DastLauncher er din startapp.</string>
+  <string name="search_banner_contacts">Giv DastLauncher adgang til dine kontakter for at finde personer ved navn.</string>
+  <string name="search_banner_calendar">Giv DastLauncher adgang til din kalender for at finde begivenheder.</string>
+  <string name="search_banner_files">Giv DastLauncher adgang til dine billeder, videoer og lydfiler for at finde dem ved navn.</string>
+  <string name="search_banner_contacts_blocked">Android spørger ikke længere om kontaktadgang. Aktivér den for DastLauncher i indstillingerne.</string>
+  <string name="search_banner_open_settings">Åbn indstillinger</string>
+  <string name="search_banner_allow">Tillad</string>
+  <string name="search_banner_set_home">Vælg som startapp</string>
+  <string name="search_banner_turn_off">Deaktiver</string>
+  <!-- What TalkBack reads for a permission card shrunk to its title: the source, then the reason. Punctuation only, so it is not translated. -->
+  <string name="search_banner_brief_description" translatable="false">%1$s. %2$s</string>
+  <string name="search_action_options">Søgeindstillinger</string>
+  <string name="search_menu_engine">Søgemaskine</string>
+  <string name="search_menu_contacts">Kontakter</string>
+  <string name="search_menu_suggestions">Foreslåede apps</string>
+  <string name="search_menu_calculator">Lommeregner</string>
+  <string name="search_menu_swipe_up">Stryg op for at søge</string>
+  <string name="search_engine_none">Ingen</string>
+  <string name="search_engine_none_summary">Intet sendes til nettet</string>
+  <string name="search_engine_system">Systemets websøgning</string>
+  <string name="search_menu_engine_note">Din browser sender teksten til denne søgemaskine, ikke DastLauncher.</string>
+  <string name="search_privacy_title">Søg på nettet</string>
+  <string name="search_privacy_message">Den tekst, du skrev, forlader denne enhed. Din browser sender den til %1$s, ikke DastLauncher.</string>
+  <string name="search_privacy_confirm">Søg</string>
+  <string name="search_privacy_cancel">Annuller</string>
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">Åbn DastLauncher-indstillinger</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">Vis eller skjul bogstavslinjen</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">Skift til næste temastil</string>
+  <string name="search_command_dialog_title">Kør %1$s?</string>
+  <string name="search_command_run">Kør</string>
+  <string name="search_command_cancel">Annuller</string>
+</resources>

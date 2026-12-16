@@ -31,7 +31,7 @@
   <string name="widgets_action_replace_clock_summary">Pokaż ten widget zamiast zegara</string>
   <string name="widgets_action_show_clock">Pokaż zegar</string>
   <string name="widgets_action_fill_screen">Wypełnij ekran</string>
-  <string name="widgets_action_fill_screen_summary">Zakryje ekran, dopóki nie odejdziesz</string>
+  <string name="widgets_action_fill_screen_summary">Zajmuje cały ekran do momentu wyjścia</string>
   <string name="widgets_fill_screen_close">Zamknij</string>
   <string name="widgets_action_full_width">Pełna szerokość</string>
   <string name="widgets_action_full_width_summary">Od krawędzi do krawędzi, bez bocznych marginesów</string>

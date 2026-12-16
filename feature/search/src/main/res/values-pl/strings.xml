@@ -8,7 +8,7 @@
   <string name="search_suggestions_heading">Sugerowane aplikacje</string>
   <string name="search_loading_apps">Wczytywanie aplikacji</string>
   <string name="search_no_results">Brak wyników dla „%1$s”</string>
-  <string name="search_no_results_hint">Enter wyszuka w internecie. Tekst wyśle do wyszukiwarki Twoja przeglądarka, nie DastLauncher.</string>
+  <string name="search_no_results_hint">Naciśnij Enter, żeby wyszukać w internecie. Tekst wyśle do wyszukiwarki Twoja przeglądarka, nie DastLauncher.</string>
   <string name="search_store_row">Szukaj „%1$s” w %2$s</string>
   <string name="search_store_generic">sklepie z aplikacjami</string>
   <string name="search_show_all">Pokaż wszystkie (%1$d)</string>
@@ -34,7 +34,7 @@
   <string name="search_profile_work">Służbowy</string>
   <string name="search_profile_private">Prywatny</string>
   <string name="search_tag_paused">Wstrzymany</string>
-  <string name="search_tag_hidden">Ukryta</string>
+  <string name="search_tag_hidden">Ukryty</string>
   <string name="search_action_keyboard">Pokaż klawiaturę</string>
 
   <string name="search_action_copy">Kopiuj</string>
@@ -65,20 +65,20 @@
   <string name="search_boolean_true">prawda</string>
   <string name="search_boolean_false">fałsz</string>
 
-  <string name="search_auto_launch">Otwieram %1$s</string>
+  <string name="search_auto_launch">Otwieranie %1$s</string>
 
   <string name="search_message_app_unavailable">%1$s nie jest już dostępna</string>
   <string name="search_message_nothing_can_open">Żadna aplikacja tego nie otworzy</string>
   <string name="search_message_copied">Skopiowano</string>
 
-  <string name="search_banner_shortcuts">Skróty aplikacji wymagają, żeby DastLauncher był Twoją aplikacją główną.</string>
-  <string name="search_banner_contacts">Zezwól DastLauncherowi na odczyt kontaktów, żeby znajdować osoby po nazwisku.</string>
+  <string name="search_banner_shortcuts">Skróty aplikacji wymagają, żeby DastLauncher był aplikacją ekranu głównego.</string>
+  <string name="search_banner_contacts">Zezwól DastLauncherowi na odczyt kontaktów, żeby znajdować osoby po nazwie.</string>
   <string name="search_banner_calendar">Zezwól DastLauncherowi na odczyt kalendarza, żeby znajdować wydarzenia.</string>
   <string name="search_banner_files">Zezwól DastLauncherowi na odczyt zdjęć, filmów i dźwięków, żeby znajdować je po nazwie.</string>
   <string name="search_banner_contacts_blocked">Android już nie pyta o uprawnienie do kontaktów. Włącz je dla DastLaunchera w ustawieniach.</string>
   <string name="search_banner_open_settings">Otwórz ustawienia</string>
   <string name="search_banner_allow">Zezwól</string>
-  <string name="search_banner_set_home">Ustaw jako aplikację główną</string>
+  <string name="search_banner_set_home">Ustaw jako ekran główny</string>
   <string name="search_banner_turn_off">Wyłącz</string>
 
   <string name="search_action_options">Opcje wyszukiwania</string>

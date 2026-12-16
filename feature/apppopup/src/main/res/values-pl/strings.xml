@@ -25,9 +25,9 @@
   <string name="apppopup_work_paused">Aplikacje służbowe są wstrzymane</string>
   <string name="apppopup_turn_on">Włącz</string>
   <string name="apppopup_app_paused">Ta aplikacja jest wstrzymana</string>
-  <string name="apppopup_paused_by">Wstrzymane przez %1$s</string>
+  <string name="apppopup_paused_by">Wstrzymana przez %1$s</string>
   <string name="apppopup_open">Otwórz</string>
-  <string name="apppopup_archived_line">Zarchiwizowane. Otwórz, żeby przywrócić.</string>
+  <string name="apppopup_archived_line">Zarchiwizowana. Otwórz, żeby przywrócić.</string>
   <string name="apppopup_restore">Przywróć</string>
   <string name="apppopup_name">Nazwa</string>
   <string name="apppopup_reset_name">Resetuj nazwę</string>
@@ -44,14 +44,14 @@
   <string name="apppopup_rename">Zmień nazwę</string>
   <string name="apppopup_edit_members">Edytuj elementy</string>
   <string name="apppopup_delete_folder">Usuń folder</string>
-  <string name="apppopup_delete_folder_body">Aplikacje zostają zainstalowane i zostają na liście aplikacji.</string>
+  <string name="apppopup_delete_folder_body">Aplikacje pozostaną zainstalowane i nadal będą na liście.</string>
   <string name="apppopup_delete">Usuń</string>
   <string name="apppopup_move_up">Przesuń w górę</string>
   <string name="apppopup_move_down">Przesuń w dół</string>
   <string name="apppopup_reorder">Zmień kolejność</string>
   <string name="apppopup_remove">Usuń</string>
   <string name="apppopup_add_apps">Dodaj aplikacje</string>
-  <string name="apppopup_open_app_sheet">Otwórz okno aplikacji %1$s</string>
+  <string name="apppopup_open_app_sheet">Otwórz menu aplikacji %1$s</string>
   <string name="apppopup_app_options">Opcje aplikacji</string>
   <string name="apppopup_shortcut_options">Opcje skrótu</string>
   <string name="apppopup_undo">Cofnij</string>
@@ -62,9 +62,9 @@
   <string name="apppopup_notice_folder_deleted">Folder usunięty</string>
   <string name="apppopup_notice_unavailable">%1$s nie jest już dostępna</string>
   <string name="apppopup_notice_shortcut_unavailable">Ten skrót jest już niedostępny</string>
-  <string name="apppopup_row_popup_title">Powiadomienia i skróty dla %1$s</string>
+  <string name="apppopup_row_popup_title">Powiadomienia i skróty aplikacji %1$s</string>
   <string name="apppopup_more_options">Więcej opcji</string>
-  <string name="apppopup_nothing_to_show">Brak czegoś do pokazania dla tej aplikacji</string>
+  <string name="apppopup_nothing_to_show">Nic do wyświetlenia dla tej aplikacji</string>
   <string name="apppopup_heading_silent">Ciche</string>
   <string name="apppopup_dismiss_notification">Odrzuć</string>
   <string name="apppopup_clear_all">Wyczyść wszystko</string>
@@ -80,13 +80,13 @@
   <string name="apppopup_music_app">Aplikacja muzyczna</string>
   <string name="apppopup_music_app_summary">Sugeruj po podłączeniu słuchawek</string>
   <string name="apppopup_pause_before_opening">Wstrzymaj przed otwarciem</string>
-  <string name="apppopup_pause_before_opening_summary">Dodaje krótkie oczekiwanie</string>
+  <string name="apppopup_pause_before_opening_summary">Dodaje krótką przerwę</string>
   <string name="apppopup_dont_suggest">Nie sugeruj tej aplikacji</string>
-  <string name="apppopup_popup_content">Zawartość okna popup</string>
+  <string name="apppopup_popup_content">Zawartość menu wiersza</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget dodany dla tej aplikacji</string>
   <string name="apppopup_popup_notifications">Powiadomienia</string>
-  <string name="apppopup_popup_notifications_summary">Alerty wysyłane przez tę aplikację</string>
+  <string name="apppopup_popup_notifications_summary">Powiadomienia z tej aplikacji</string>
   <string name="apppopup_popup_shortcuts">Skróty</string>
   <string name="apppopup_popup_shortcuts_summary">Skróty aplikacji</string>
   <string name="apppopup_popup_content_reset">Przywróć domyślne</string>
@@ -100,9 +100,9 @@
   <string name="apppopup_tile_favourite">Ulubione</string>
   <string name="apppopup_tile_icon">Ikona</string>
   <string name="apppopup_icon_system">Domyślna systemowa</string>
-  <string name="apppopup_icon_system_summary">Zgodnie z pakietami ikon i ikoną platformy</string>
+  <string name="apppopup_icon_system_summary">Zgodnie z pakietem ikon i ikoną systemową</string>
   <string name="apppopup_heading_icon_packs">Pakiety ikon</string>
-  <string name="apppopup_icon_themed">Pakiet tematyczny</string>
+  <string name="apppopup_icon_themed">Pakiet ikon z motywem</string>
   <string name="apppopup_heading_symbols">Symbole</string>
   <string name="apppopup_heading_monogram">Monogram</string>
   <string name="apppopup_monogram_hint">Jedna lub dwie litery</string>
@@ -113,9 +113,9 @@
   <string name="apppopup_notification_dismissed">Powiadomienie odrzucone</string>
   <string name="apppopup_cant_dismiss">Nie można odrzucić</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d członek</item>
-    <item quantity="few">%1$d członkowie</item>
-    <item quantity="many">%1$d członków</item>
-    <item quantity="other">%1$d członków</item>
-  </plurals>
+    <item quantity="one">%1$d element</item>
+    <item quantity="few">%1$d elementy</item>
+    <item quantity="many">%1$d elementów</item>
+    <item quantity="other">%1$d elementu</item>
+</plurals>
 </resources>

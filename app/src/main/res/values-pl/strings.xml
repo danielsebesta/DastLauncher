@@ -2,7 +2,7 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Ekran blokady DastLauncher</string>
-  <string name="lock_service_description">Blokuje ekran, gdy poprosi o to wybrany przez Ciebie gest. Nigdy nie czyta ekranu, tego, co piszesz, ani Twoich aplikacji.</string>
+  <string name="lock_service_description">Blokuje ekran po wykonaniu wybranego gestu. Nigdy nie odczytuje zawartości ekranu, wpisywanego tekstu ani Twoich aplikacji.</string>
   <string name="pin_request_title">Dodać do ulubionych?</string>
   <string name="pin_request_from_app">Z aplikacji %1$s</string>
   <string name="pin_request_add">Dodaj</string>
@@ -10,7 +10,7 @@
   <string name="pin_request_close">Zamknij</string>
   <string name="pin_request_already_pinned">Już jest w ulubionych</string>
   <string name="pin_request_cannot_add">Tego skrótu nie można już dodać</string>
-  <string name="pin_request_private_space">Skrótów z Przestrzeni prywatnej nie można dodać</string>
+  <string name="pin_request_private_space">Nie można dodać skrótów z Przestrzeni prywatnej</string>
   <string name="pin_request_work_profile">Służbowy</string>
   <string name="pin_request_widget_title">Dodać ten widget do ekranu głównego?</string>
   <string name="pin_request_add_widget">Dodaj widget</string>

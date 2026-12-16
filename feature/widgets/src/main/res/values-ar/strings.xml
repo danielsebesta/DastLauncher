@@ -41,7 +41,7 @@
   <string name="widgets_action_move_up">تحريك لأعلى</string>
   <string name="widgets_action_move_down">تحريك لأسفل</string>
   <string name="widgets_action_resize">تغيير الحجم</string>
-  <string name="widgets_action_reconfigure">إعادة الضبط</string>
+  <string name="widgets_action_reconfigure">إعادة الإعداد</string>
   <string name="widgets_action_fixed_height">ارتفاع ثابت</string>
   <string name="widgets_resize_done">تم</string>
   <string name="widgets_resize_increase">زيادة الارتفاع</string>

@@ -102,7 +102,7 @@
   <string name="settings_clock_style_title">Styl hodin</string>
   <string name="settings_clock_tap_title">Klepnutí na hodiny</string>
   <string name="settings_date_tap_title">Klepnutí na datum</string>
-  <string name="settings_tap_clock_app">Aplikaci Hodiny</string>
+  <string name="settings_tap_clock_app">Aplikace hodin</string>
   <string name="settings_tap_calendar_app">Aplikaci Kalendář</string>
   <string name="settings_hide_status_bar_title">Skrýt stavový řádek</string>
   <string name="settings_hide_status_bar_summary">Přejetím od horního okraje jej na okamžik zobrazíte</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">Chwila przed otwarciem %1$s</string>
-  <string name="usagebreaker_message">Włączono przerwę przed otwarciem tej aplikacji. Weź głęboki oddech.</string>
+  <string name="usagebreaker_message">Masz włączoną przerwę przed otwarciem tej aplikacji. Weź głęboki oddech.</string>
   <string name="usagebreaker_breathe_in">Wdech</string>
   <string name="usagebreaker_breathe_out">Wydech</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>

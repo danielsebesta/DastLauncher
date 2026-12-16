@@ -126,4 +126,51 @@ class IconPackSourceTest {
         assertFalse(catalog.readable)
         assertTrue(catalog.items.isEmpty())
     }
+
+    @Test
+    fun `a package scan failure keeps the last catalog and does not escape refresh`() {
+        platform.packs = listOf(high)
+        platform.appFilters["pack.high"] = appFilter()
+        source.setActivePacks(listOf("pack.high"))
+        source.refreshNow()
+        val previous = source.activeCatalogs.value
+
+        platform.installedPacksFailure = SecurityException("package access revoked")
+
+        source.refreshNow()
+
+        assertEquals(previous, source.activeCatalogs.value)
+    }
+
+    @Test
+    fun `a pack removed while appfilter opens is isolated from other packs`() {
+        val broken = high.copy(packageName = "pack.removed")
+        platform.packs = listOf(broken, themed)
+        platform.appFilterFailures[broken.packageName] =
+            android.content.pm.PackageManager.NameNotFoundException(broken.packageName)
+        platform.appFilters[themed.packageName] = appFilter("themed_icon")
+        source.setActivePacks(listOf(broken.packageName, themed.packageName))
+
+        source.refreshNow()
+
+        val catalogs = source.activeCatalogs.value
+        assertEquals(false, catalogs.first().readable)
+        assertEquals(true, catalogs.last().readable)
+        assertEquals(themed.packageName, catalogs.last().packageName)
+    }
+
+    @Test
+    fun `package access security failure while appfilter opens marks only that pack unreadable`() {
+        val broken = high.copy(packageName = "pack.denied")
+        platform.packs = listOf(broken, themed)
+        platform.appFilterFailures[broken.packageName] = SecurityException("resource access denied")
+        platform.appFilters[themed.packageName] = appFilter("themed_icon")
+        source.setActivePacks(listOf(broken.packageName, themed.packageName))
+
+        source.refreshNow()
+
+        val catalogs = source.activeCatalogs.value
+        assertEquals(false, catalogs.first().readable)
+        assertEquals(true, catalogs.last().readable)
+    }
 }

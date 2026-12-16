@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.IconPickerModel
 import dev.sebesta.dastlauncher.feature.apppopup.IconSelection
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.asMonogram
+import kotlin.coroutines.cancellation.CancellationException
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
 private const val SYMBOL_COLUMNS = 4
@@ -154,13 +155,21 @@ private fun ChoiceRow(
     }
 }
 
+@Suppress("TooGenericExceptionCaught")
 @Composable
 private fun PackGlyph(
     packageName: String,
     loadPreview: (suspend (String) -> Drawable?)?,
 ) {
     val preview by produceState<Drawable?>(initialValue = null, packageName, loadPreview) {
-        value = loadPreview?.invoke(packageName)
+        // A pack that fails while its preview loads keeps the empty plate; cancellation still propagates.
+        value = try {
+            loadPreview?.invoke(packageName)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: RuntimeException) {
+            null
+        }
     }
     Crossfade(
         targetState = preview,

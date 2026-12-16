@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +34,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -49,6 +51,7 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.pickerSummaryRes
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
+import kotlin.coroutines.cancellation.CancellationException
 
 internal const val ICON_PACK_PICKER_LIST_TEST_TAG = "icon-pack-picker-list"
 
@@ -147,12 +150,19 @@ private fun InstalledPackIcon(
     onLoadPreview: (suspend (String) -> Drawable?)?,
 ) {
     val context = LocalContext.current
-    val packPreview by produceState<Drawable?>(null, packageName) { value = onLoadPreview?.invoke(packageName) }
+    val loadPreview by rememberUpdatedState(onLoadPreview)
+    val packPreview by produceState<Drawable?>(null, packageName) {
+        value = loadPreviewSafely(loadPreview, packageName)
+    }
     val appIcon = remember(packageName) {
         runCatching { context.packageManager.getApplicationIcon(packageName) }.getOrNull()
     }
-    val painter = remember(packPreview, appIcon) {
-        (packPreview ?: appIcon)?.let { BitmapPainter(it.toBitmap().asImageBitmap()) }
+    val iconSizePx = with(LocalDensity.current) { Sizes.AppIconSmall.roundToPx() }
+    val painter = remember(packPreview, appIcon, iconSizePx) {
+        // Another app's drawable: one with no intrinsic size or too large to draw must not end the launcher.
+        (packPreview ?: appIcon)?.let { icon ->
+            runCatching { BitmapPainter(icon.toBitmap(iconSizePx, iconSizePx).asImageBitmap()) }.getOrNull()
+        }
     }
     Crossfade(
         targetState = painter,
@@ -165,6 +175,16 @@ private fun InstalledPackIcon(
             Icon(imageVector = Icons.Outlined.Extension, contentDescription = null)
         }
     }
+}
+
+/** A pack that fails while its preview loads shows the plain pack glyph instead; cancellation still propagates. */
+@Suppress("TooGenericExceptionCaught")
+private suspend fun loadPreviewSafely(load: (suspend (String) -> Drawable?)?, packageName: String): Drawable? = try {
+    load?.invoke(packageName)
+} catch (cancelled: CancellationException) {
+    throw cancelled
+} catch (_: RuntimeException) {
+    null
 }
 
 @Preview(widthDp = 360, heightDp = 640)

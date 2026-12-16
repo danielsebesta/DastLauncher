@@ -200,6 +200,23 @@ internal class IconPipeline @Inject constructor(
         else -> IconRenderer.renderPackArt(drawable, request.sizePx)
     }
 
+    /**
+     * Draws a pack's drawable, or null when drawing it fails: a pack's vector or bitmap can be broken or too large
+     * to draw, and that must fall through to the next source instead of taking the launcher down.
+     */
+    @Suppress("TooGenericExceptionCaught")
+    private fun renderPackSafely(
+        drawable: Drawable,
+        resolved: ResolvedIcon.PackDrawable,
+        request: IconRequest,
+    ): RenderedIcon? = try {
+        renderPack(drawable, resolved, request)
+    } catch (_: RuntimeException) {
+        null
+    } catch (_: OutOfMemoryError) {
+        null
+    }
+
     private fun packKind(drawable: Drawable, resolved: ResolvedIcon.PackDrawable, themed: Boolean): AppIconKind = when {
         resolved.themed && themed -> AppIconKind.Monochrome
         drawable is AdaptiveIconDrawable -> AppIconKind.Adaptive
@@ -309,7 +326,7 @@ internal class IconPipeline @Inject constructor(
 
         private fun packRenderStep(resolved: ResolvedIcon.PackDrawable, request: IconRequest): RenderStep {
             val drawable = packDrawable(resolved) ?: return RenderStep.Retry(resolved.packPackage)
-            val rendered = renderPack(drawable, resolved, request)
+            val rendered = renderPackSafely(drawable, resolved, request)
             return if (rendered != null) RenderStep.Done(rendered) else RenderStep.Retry(resolved.packPackage)
         }
 

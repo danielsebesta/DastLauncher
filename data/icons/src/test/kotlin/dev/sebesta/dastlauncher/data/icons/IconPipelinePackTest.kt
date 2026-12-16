@@ -1,7 +1,10 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.PixelFormat
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertEquals
@@ -78,6 +81,45 @@ class IconPipelinePackTest {
     }
 
     @Test
+    fun `a pack removed while its drawable is loaded falls through to the platform icon`() {
+        pack("pack.high", "high_icon")
+        packPlatform.drawableFailures["pack.high" to "high_icon"] = SecurityException("pack removed")
+        platform.icons[entry] = { ColorDrawable(Color.RED) }
+        usePacks("pack.high")
+
+        val rendered = checkNotNull(pipeline.render(request()))
+
+        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(AppIconKind.Legacy, rendered.kind)
+    }
+
+    @Test
+    fun `an out of memory error from a pack drawable falls through to the platform icon`() {
+        pack("pack.high", "high_icon")
+        packPlatform.drawables["pack.high" to "high_icon"] = { FailingDrawable(OutOfMemoryError("simulated decode")) }
+        platform.icons[entry] = { ColorDrawable(Color.RED) }
+        usePacks("pack.high")
+
+        val rendered = checkNotNull(pipeline.render(request()))
+
+        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(AppIconKind.Legacy, rendered.kind)
+    }
+
+    @Test
+    fun `a non fatal draw failure from a pack falls through to the platform icon`() {
+        pack("pack.high", "high_icon")
+        packPlatform.drawables["pack.high" to "high_icon"] = { FailingDrawable(IllegalStateException("bad vector")) }
+        platform.icons[entry] = { ColorDrawable(Color.RED) }
+        usePacks("pack.high")
+
+        val rendered = checkNotNull(pipeline.render(request()))
+
+        assertEquals(Color.RED, rendered.bitmap.getPixel(0, 0))
+        assertEquals(AppIconKind.Legacy, rendered.kind)
+    }
+
+    @Test
     fun `an app no pack covers keeps its platform icon`() {
         pack("pack.high", "high_icon")
         platform.icons[entry] = { ColorDrawable(Color.RED) }
@@ -142,5 +184,15 @@ class IconPipelinePackTest {
         val solid = checkNotNull(plain.render(request(IconStyle.Monochrome)))
         assertEquals(AppIconKind.Legacy, solid.kind)
         assertEquals(Color.RED, solid.bitmap.getPixel(0, 0))
+    }
+
+    private class FailingDrawable(private val failure: Throwable) : Drawable() {
+        override fun draw(canvas: Canvas): Unit = throw failure
+
+        override fun setAlpha(alpha: Int) = Unit
+
+        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) = Unit
+
+        override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
     }
 }

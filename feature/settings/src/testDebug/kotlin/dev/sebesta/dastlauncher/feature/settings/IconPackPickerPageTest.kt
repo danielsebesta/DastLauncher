@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import dev.sebesta.dastlauncher.data.icons.InstalledIconPackOption
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -79,6 +80,28 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Themed icons").performClick()
 
         assertEquals(SettingsEvent.IconPackSelected("org.example.themed"), events.single())
+    }
+
+    @Test
+    fun failingExternalPackPreviewDoesNotCrashPickerComposition() {
+        val state = SettingsPreviewData.iconPacks.copy(
+            installedIconPacks = listOf(
+                InstalledIconPackOption("org.example.broken", "Broken preview", themed = false),
+            ),
+        )
+        composeRule.setContent {
+            SettingsPreviewTheme {
+                IconPackPickerPage(
+                    state = state,
+                    onEvent = {},
+                    onLoadPreview = { throw SecurityException("pack was removed during preview") },
+                )
+            }
+        }
+
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithText("Broken preview").assertIsDisplayed()
     }
 
     @Test

@@ -1,7 +1,11 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.content.pm.PackageManager
 import android.content.res.Resources
+import android.graphics.Canvas
 import android.graphics.drawable.Drawable
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
@@ -19,6 +23,7 @@ import org.xmlpull.v1.XmlPullParserException
 import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.math.roundToInt
 
 /**
  * The installed icon packs, their parsed mappings and their drawables, kept in memory only.
@@ -60,9 +65,16 @@ internal class IconPackSource @Inject constructor(
         representativeDrawable(packageName)
     }
 
+    /**
+     * The pack's representative icon, already drawn into a small bitmap here, off the main thread. Handing the pack's
+     * own drawable to a view would let a huge or broken pack bitmap fail while the screen draws, where nothing can
+     * catch it; a preview that cannot be drawn is simply missing.
+     */
     override suspend fun previewIcon(packageName: String): Drawable? = withContext(dispatcher) {
         val drawableName = representativeDrawable(packageName) ?: return@withContext null
-        drawable(packageName, drawableName, Resources.getSystem().displayMetrics.densityDpi)
+        val metrics = Resources.getSystem().displayMetrics
+        val drawable = drawable(packageName, drawableName, metrics.densityDpi) ?: return@withContext null
+        drawnPreview(drawable, (PREVIEW_SIZE_DP * metrics.density).roundToInt().coerceAtLeast(1))
     }
 
     /** The first mapped drawable that actually exists in the pack, which is what the preview draws. */
@@ -100,9 +112,20 @@ internal class IconPackSource @Inject constructor(
     /** Reads the packs now, on the caller's thread. Callers run this off the main thread; tests call it directly. */
     fun refreshNow() = doRefresh()
 
-    /** The pack's named drawable at the launcher density. Missing drawables do not compose legacy iconback layers. */
-    fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? =
+    /**
+     * The pack's named drawable at the launcher density, or null when the pack cannot give it. A pack is another
+     * app's resources: it can be removed mid-read, name a resource that is broken, or hold a bitmap too large to
+     * decode, and none of that may take the launcher down, so every failure reads as a missing drawable and the
+     * pipeline falls through to the next source. Missing drawables do not compose legacy iconback layers.
+     */
+    @Suppress("TooGenericExceptionCaught")
+    fun drawable(packPackage: String, drawableName: String, densityDpi: Int): Drawable? = try {
         platform.loadDrawable(packPackage, drawableName, densityDpi)
+    } catch (_: RuntimeException) {
+        null
+    } catch (_: OutOfMemoryError) {
+        null
+    }
 
     /**
      * Revision stamp of the active installed and readable packs in priority order, or
@@ -121,8 +144,15 @@ internal class IconPackSource @Inject constructor(
         }
     }
 
+    @Suppress("TooGenericExceptionCaught")
     private fun doRefresh() {
-        val installed = platform.installedPacks()
+        // The package manager can refuse or fail mid-scan, for example while a pack is being installed; the last
+        // finished snapshot stays in use and the next install, update or settings visit scans again.
+        val installed = try {
+            platform.installedPacks()
+        } catch (_: RuntimeException) {
+            return
+        }
         val activeSnapshot = synchronized(lock) { activePacks }
         val entries = installed.map { pack ->
             val cached = synchronized(lock) { cache[pack.packageName] }
@@ -156,8 +186,16 @@ internal class IconPackSource @Inject constructor(
             parsed = null
         } catch (_: IOException) {
             parsed = null
+        } catch (_: PackageManager.NameNotFoundException) {
+            // The pack was uninstalled between the scan and the read.
+            parsed = null
         } catch (_: RuntimeException) {
             // A pack whose resources cannot be read at all counts as unreadable, like a broken mapping file.
+            parsed = null
+        } catch (_: OutOfMemoryError) {
+            // A mapping file too large to hold is as unusable as a broken one.
+            parsed = null
+        } catch (_: StackOverflowError) {
             parsed = null
         }
         val drawableNames = drawableListOf(pack.packageName)
@@ -183,7 +221,13 @@ internal class IconPackSource @Inject constructor(
         null
     } catch (_: IOException) {
         null
+    } catch (_: PackageManager.NameNotFoundException) {
+        null
     } catch (_: RuntimeException) {
+        null
+    } catch (_: OutOfMemoryError) {
+        null
+    } catch (_: StackOverflowError) {
         null
     }
 
@@ -193,6 +237,21 @@ internal class IconPackSource @Inject constructor(
     )
 
     private fun InstalledIconPack.stamp(): String = "$versionCode:$lastUpdateTime"
+}
+
+private const val PREVIEW_SIZE_DP = 48
+
+@Suppress("TooGenericExceptionCaught")
+private fun drawnPreview(drawable: Drawable, sizePx: Int): Drawable? = try {
+    val bitmap = createBitmap(sizePx, sizePx)
+    val copy = drawable.constantState?.newDrawable()?.mutate() ?: drawable
+    copy.setBounds(0, 0, sizePx, sizePx)
+    copy.draw(Canvas(bitmap))
+    bitmap.toDrawable(Resources.getSystem())
+} catch (_: RuntimeException) {
+    null
+} catch (_: OutOfMemoryError) {
+    null
 }
 
 private fun knownDrawableNames(

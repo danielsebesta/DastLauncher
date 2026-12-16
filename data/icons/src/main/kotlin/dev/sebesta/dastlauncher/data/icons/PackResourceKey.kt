@@ -9,6 +9,7 @@ internal data class PackResourceKey(
     val uiModeNight: Int,
 )
 
+@Suppress("TooGenericExceptionCaught")
 internal fun loadPackResources(
     packageManager: PackageManager,
     packPackage: String,
@@ -18,5 +19,8 @@ internal fun loadPackResources(
     val pack = Configuration(host)
     Resources(base.assets, base.displayMetrics, pack)
 } catch (_: PackageManager.NameNotFoundException) {
+    null
+} catch (_: RuntimeException) {
+    // A pack being replaced can hand out an asset path that no longer opens; it reads as not installed.
     null
 }

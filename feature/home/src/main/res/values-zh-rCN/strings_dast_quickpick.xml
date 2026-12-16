@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_quickpick_slot_tap">点按</string>
+  <string name="home_quickpick_slot_swipe_up">上滑</string>
+  <string name="home_quickpick_flashlight">手电筒</string>
+  <string name="home_quickpick_state_on">开</string>
+  <string name="home_quickpick_state_off">关</string>
+</resources>

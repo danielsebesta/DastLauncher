@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="usagebreaker_title">打开 %1$s 之前，先等一下</string>
+  <string name="usagebreaker_message">您希望打开此应用前先暂停一下。深呼吸。</string>
+  <string name="usagebreaker_breathe_in">吸气</string>
+  <string name="usagebreaker_breathe_out">呼气</string>
+  <string name="usagebreaker_seconds_remaining">%1$d</string>
+  <string name="usagebreaker_progress">正在暂停，稍后打开 %1$s</string>
+  <string name="usagebreaker_open_anyway">仍然打开</string>
+  <string name="usagebreaker_open_anyway_waiting">%1$d 秒后可用</string>
+  <string name="usagebreaker_skip_pause">跳过暂停</string>
+  <string name="usagebreaker_not_now">以后再说</string>
+</resources>

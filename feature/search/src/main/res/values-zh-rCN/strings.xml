@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="search_field_label">搜索</string>
+  <string name="search_action_close">关闭搜索</string>
+  <string name="search_action_clear">清除文字</string>
+  <string name="search_best_match">最佳匹配。按回车键即可打开。</string>
+  <string name="search_hint_empty">输入文字即可查找应用、进行计算或换算单位。</string>
+  <string name="search_suggestions_heading">推荐应用</string>
+  <string name="search_loading_apps">正在加载应用</string>
+  <string name="search_no_results">未找到“%1$s”的结果</string>
+  <string name="search_no_results_hint">按回车键可在网上搜索。把文字发送给搜索引擎的是您的浏览器，而不是 DastLauncher。</string>
+  <string name="search_store_row">在 %2$s 中搜索“%1$s”</string>
+  <string name="search_store_generic">应用商店</string>
+  <string name="search_show_all">显示全部 (%1$d)</string>
+
+  <string name="search_source_commands">命令</string>
+  <string name="search_source_apps">应用</string>
+  <string name="search_source_tools">计算器、单位和时间</string>
+  <string name="search_source_shortcuts">快捷方式</string>
+  <string name="search_source_settings">DastLauncher</string>
+  <string name="search_source_contacts">联系人</string>
+  <string name="search_source_calendar">日历</string>
+  <string name="search_source_files">文件</string>
+  <string name="search_filter_all">全部</string>
+  <string name="search_filters_name">筛选结果</string>
+
+  <string name="search_chip_call">通话</string>
+  <string name="search_chip_message">发消息</string>
+  <string name="search_chip_add_contact">添加联系人</string>
+  <string name="search_chip_email">邮件</string>
+  <string name="search_chip_open">打开</string>
+  <string name="search_chip_web_description">使用 %1$s 在网上搜索</string>
+
+  <string name="search_profile_work">工作</string>
+  <string name="search_profile_private">私密</string>
+  <string name="search_tag_paused">已暂停</string>
+  <string name="search_tag_hidden">已隐藏</string>
+  <string name="search_action_keyboard">显示键盘</string>
+
+  <string name="search_action_copy">复制</string>
+  <string name="search_action_copy_number">复制 %1$s</string>
+  <string name="search_calculation_description">%1$s 等于 %2$s</string>
+  <string name="search_calculation_result">= %1$s</string>
+  <string name="search_conversion_description">%1$s 等于 %2$s</string>
+  <string name="search_conversion_result">= %1$s</string>
+  <string name="search_timezone_description">%1$s 是 %2$s</string>
+  <string name="search_timezone_result">= %1$s</string>
+  <string name="search_timezone_value">%1$s（%2$s）</string>
+  <plurals name="search_timezone_days_ahead">
+    <item quantity="other">+%d 天</item>
+  </plurals>
+  <plurals name="search_timezone_days_behind">
+    <item quantity="other">\u2212%d 天</item>
+  </plurals>
+  <string name="search_error_division_by_zero">不能除以零</string>
+  <string name="search_error_too_large">结果过大</string>
+  <string name="search_error_outside_domain">此值无定义</string>
+  <string name="search_error_invalid_arguments">此操作的参数无效</string>
+  <string name="search_boolean_true">真</string>
+  <string name="search_boolean_false">假</string>
+
+  <string name="search_auto_launch">正在打开 %1$s</string>
+
+  <string name="search_message_app_unavailable">%1$s 已无法使用</string>
+  <string name="search_message_nothing_can_open">没有可以打开该内容的应用</string>
+  <string name="search_message_copied">已复制</string>
+
+  <string name="search_banner_shortcuts">应用快捷方式需要将 DastLauncher 设为主屏幕应用。</string>
+  <string name="search_banner_contacts">允许 DastLauncher 读取您的联系人，以便按姓名查找联系人。</string>
+  <string name="search_banner_calendar">允许 DastLauncher 读取您的日历，以便查找日程。</string>
+  <string name="search_banner_files">允许 DastLauncher 读取您的照片、视频和音频，以便按名称查找。</string>
+  <string name="search_banner_contacts_blocked">Android 不再询问联系人权限。请在设置中为 DastLauncher 开启该权限。</string>
+  <string name="search_banner_open_settings">打开设置</string>
+  <string name="search_banner_allow">允许</string>
+  <string name="search_banner_set_home">设为主屏幕应用</string>
+  <string name="search_banner_turn_off">关闭</string>
+
+  <string name="search_action_options">搜索选项</string>
+  <string name="search_menu_engine">网络搜索引擎</string>
+  <string name="search_menu_contacts">联系人</string>
+  <string name="search_menu_suggestions">推荐应用</string>
+  <string name="search_menu_calculator">计算器</string>
+  <string name="search_menu_swipe_up">上滑以搜索</string>
+  <string name="search_engine_none">无</string>
+  <string name="search_engine_none_summary">不会向网络发送任何内容</string>
+  <string name="search_engine_system">系统网络搜索</string>
+  <string name="search_menu_engine_note">把文字发送给该搜索引擎的是您的浏览器，而不是 DastLauncher。</string>
+  <string name="search_privacy_title">在网上搜索</string>
+  <string name="search_privacy_message">您输入的文字会离开此设备。把它发送给 %1$s 的是您的浏览器，而不是 DastLauncher。</string>
+  <string name="search_privacy_confirm">搜索</string>
+  <string name="search_privacy_cancel">取消</string>
+
+  <string name="search_command_settings">/settings</string>
+  <string name="search_command_settings_desc">打开 DastLauncher 设置</string>
+  <string name="search_command_rail">/rail</string>
+  <string name="search_command_rail_desc">显示或隐藏字母栏</string>
+  <string name="search_command_theme">/theme</string>
+  <string name="search_command_theme_desc">切换到下一个主题样式</string>
+  <string name="search_command_dialog_title">要运行 %1$s 吗？</string>
+  <string name="search_command_run">运行</string>
+  <string name="search_command_cancel">取消</string>
+</resources>

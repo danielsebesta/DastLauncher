@@ -2,17 +2,17 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Blocco schermo DastLauncher</string>
-  <string name="lock_service_description">Blocca lo schermo quando richiesto dal gesto che hai impostato. Non legge mai lo schermo, ciò che digiti o le tue app.</string>
+  <string name="lock_service_description">Blocca lo schermo con i gesti. Non legge mai lo schermo, ciò che digiti o le tue app.</string>
   <string name="pin_request_title">Aggiungere ai preferiti?</string>
   <string name="pin_request_from_app">Da %1$s</string>
   <string name="pin_request_add">Aggiungi</string>
   <string name="pin_request_cancel">Annulla</string>
   <string name="pin_request_close">Chiudi</string>
   <string name="pin_request_already_pinned">Già nei preferiti</string>
-  <string name="pin_request_cannot_add">Questa scorciatoia non può più essere aggiunta</string>
+  <string name="pin_request_cannot_add">Impossibile aggiungere questa scorciatoia</string>
   <string name="pin_request_private_space">Non è possibile aggiungere scorciatoie dallo Spazio privato</string>
   <string name="pin_request_work_profile">Lavoro</string>
   <string name="pin_request_widget_title">Aggiungere questo widget alla schermata Home?</string>
   <string name="pin_request_add_widget">Aggiungi widget</string>
-  <string name="pin_request_widget_cannot_add">Questo widget non può più essere aggiunto</string>
+  <string name="pin_request_widget_cannot_add">Impossibile aggiungere questo widget</string>
 </resources>

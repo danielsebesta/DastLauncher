@@ -29,7 +29,7 @@
   </plurals>
   <string name="glance_clock_minutes_single">e %1$s</string>
   <string name="glance_menu_calendar">Calendario</string>
-  <string name="glance_menu_calendar_summary">Mostra il prossimo evento nell’intestazione</string>
+  <string name="glance_menu_calendar_summary">Mostra il prossimo evento</string>
   <string name="glance_menu_add_widget">Aggiungi widget personalizzato</string>
   <string name="glance_menu_move_resize_widget">Sposta o ridimensiona widget</string>
   <string name="glance_menu_show_media">Mostra lettore multimediale</string>
@@ -55,7 +55,7 @@
     <item quantity="many">tra %1$d minuti</item>
   </plurals>
   <string name="glance_menu_notification_summary">Riepilogo notifiche</string>
-  <string name="glance_menu_notification_summary_summary">Notifiche in attesa, per app</string>
+  <string name="glance_menu_notification_summary_summary">Notifiche non lette per app</string>
   <string name="glance_summary_title">Riepilogo notifiche</string>
   <string name="glance_summary_open">Apri</string>
   <string name="glance_summary_work">Lavoro</string>
@@ -77,16 +77,16 @@
   </plurals>
   <string name="glance_summary_show_less">Mostra meno</string>
   <string name="glance_summary_close">Chiudi riepilogo</string>
-  <string name="glance_summary_close_and_schedule">Chiudi e programma il prossimo</string>
+  <string name="glance_summary_close_and_schedule">Chiudi e programma il prossimo riepilogo</string>
   <string name="glance_summary_next_at">Prossimo riepilogo alle %1$s</string>
-  <string name="glance_summary_schedule_hint">Ricevi una notifica discreta con il solo conteggio agli orari scelti.</string>
+  <string name="glance_summary_schedule_hint">Ricevi una notifica silenziosa con il conteggio dei non letti agli orari programmati.</string>
   <string name="glance_summary_channel_name">Riepilogo notifiche</string>
-  <string name="glance_summary_channel_description">Una notifica discreta indica quante notifiche sono in attesa.</string>
+  <string name="glance_summary_channel_description">Notifica silenziosa con il conteggio dei non letti</string>
   <string name="glance_schedule_title">Riepilogo giornaliero</string>
-  <string name="glance_schedule_explanation">Agli orari indicati, DastLauncher invia una notifica discreta che riporta solo quante notifiche sono in attesa, senza mostrarne il contenuto. Toccala per aprire il riepilogo.</string>
+  <string name="glance_schedule_explanation">Invia una notifica silenziosa con il solo conteggio dei non letti. Toccala per aprire il riepilogo.</string>
   <string name="glance_schedule_turn_on">Attiva</string>
   <string name="glance_schedule_cancel">Annulla</string>
-  <string name="glance_schedule_permission_denied">Le notifiche per DastLauncher sono bloccate e non è possibile inviare il riepilogo. Consentile nelle impostazioni di sistema e riprova.</string>
+  <string name="glance_schedule_permission_denied">Le notifiche di DastLauncher sono disattivate. Attivale nelle Impostazioni per usare i riepiloghi.</string>
   <string name="glance_schedule_add_time">Aggiungi un orario</string>
   <string name="glance_schedule_remove_time">Rimuovi %1$s</string>
   <string name="glance_schedule_time_title">Orario del riepilogo</string>

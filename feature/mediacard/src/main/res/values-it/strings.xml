@@ -14,7 +14,7 @@
   <string name="media_card_progress_position">%1$s di %2$s</string>
   <string name="music_suggestion_title_wired">Cuffie collegate</string>
   <string name="music_suggestion_title_bluetooth">Cuffie Bluetooth collegate</string>
-  <string name="music_suggestion_message">Iniziare ad ascoltare con %1$s?</string>
+  <string name="music_suggestion_message">Vuoi iniziare ad ascoltare con %1$s?</string>
   <string name="music_suggestion_open">Apri %1$s</string>
   <string name="music_suggestion_not_now">Non ora</string>
   <string name="music_suggestion_dismiss_icon">Ignora suggerimento</string>

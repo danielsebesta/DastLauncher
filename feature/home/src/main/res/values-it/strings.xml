@@ -14,9 +14,9 @@
   <string name="home_action_search">Cerca</string>
   <string name="home_action_notifications">Notifiche</string>
   <string name="home_action_lock_screen">Blocca schermo</string>
-  <string name="home_screen_lock_unavailable">Per bloccare lo schermo serve il servizio di blocco schermo di DastLauncher, che è disattivato. Attivalo in Impostazioni, nella sezione Gesti.</string>
-  <string name="home_notification_shade_unavailable">Android non consente a DastLauncher di aprire il pannello notifiche su questo telefono. Scorri verso il basso dal bordo superiore.</string>
-  <string name="home_quick_settings_unavailable">Android non consente a DastLauncher di aprire le impostazioni rapide su questo telefono. Scorri verso il basso dal bordo superiore.</string>
+  <string name="home_screen_lock_unavailable">Attiva il servizio Blocca schermo in Impostazioni › Gesti.</string>
+  <string name="home_notification_shade_unavailable">Non supportato su questo dispositivo. Scorri verso il basso dall’alto.</string>
+  <string name="home_quick_settings_unavailable">Non supportato su questo dispositivo. Scorri verso il basso dall’alto.</string>
   <string name="home_action_add_widget">Aggiungi widget</string>
   <string name="home_corner_actions">Azioni rapide</string>
   <string name="home_block_reset">Ripristina posizione</string>
@@ -43,18 +43,18 @@
     <item quantity="many">%1$d app</item>
   </plurals>
   <string name="home_empty_favourites">Non hai ancora preferiti. Tieni premuta un’app nell’elenco per aggiungerla.</string>
-  <string name="home_error_title">Impossibile leggere le app</string>
+  <string name="home_error_title">Impossibile caricare le app</string>
   <string name="home_error_retry">Riprova</string>
   <string name="home_app_unavailable">%1$s non è più disponibile</string>
   <string name="home_options_action_failed">Impossibile aprire. Riprova.</string>
-  <string name="home_loading">Caricamento app in corso</string>
+  <string name="home_loading">Caricamento delle app in corso</string>
   <string name="home_section_heading">Sezione %1$s</string>
   <string name="home_profile_work">Lavoro</string>
   <string name="home_profile_private">Privato</string>
   <string name="home_tag_paused">In pausa</string>
   <string name="home_tag_archived">Archiviata</string>
   <string name="home_tag_new">Nuova</string>
-  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">App di lavoro</string>
   <string name="home_work_apps_needs_home_app">Per mettere in pausa le app di lavoro, DastLauncher deve essere l’app Home.</string>
   <string name="home_private_title">Spazio privato</string>
@@ -68,14 +68,14 @@
   <string name="home_paused_message">Attiva le app di lavoro per aprire %1$s.</string>
   <string name="home_paused_turn_on">Attiva</string>
   <string name="home_paused_cancel">Annulla</string>
-  <string name="home_not_home_message">DastLauncher non è ancora la schermata Home.</string>
+  <string name="home_not_home_message">DastLauncher non è ancora la tua app Home.</string>
   <string name="home_not_home_set">Imposta come Home</string>
   <string name="home_not_home_not_now">Non ora</string>
   <string name="home_action_camera">Fotocamera</string>
   <string name="home_action_button_choose">Scegli l’azione del pulsante</string>
-  <string name="home_camera_unavailable">Al momento nessuna app Fotocamera può scattare foto</string>
-  <string name="home_flashlight_unavailable">La torcia non è disponibile. Un’altra app potrebbe usare la fotocamera.</string>
-  <string name="home_system_app_unavailable">Nessuna app su questo telefono può aprirlo</string>
+  <string name="home_camera_unavailable">Nessuna app Fotocamera disponibile</string>
+  <string name="home_flashlight_unavailable">Torcia non disponibile. La fotocamera potrebbe essere in uso.</string>
+  <string name="home_system_app_unavailable">Nessuna app disponibile per aprirlo</string>
   <string name="home_dast_notification_summary">Riepilogo notifiche</string>
   <string name="home_dast_notification_shade">Pannello notifiche</string>
   <string name="home_dast_settings">Impostazioni di DastLauncher</string>
@@ -98,6 +98,6 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Ignora suggerimento</string>
   <string name="home_suggestions_heading">App suggerite</string>
-  <string name="home_rail_teach_hint">Scorri lungo il bordo per passare da una lettera all’altra</string>
+  <string name="home_rail_teach_hint">Scorri lungo il bordo per andare a una lettera</string>
   <string name="home_edit_favourites_done">Fine</string>
 </resources>

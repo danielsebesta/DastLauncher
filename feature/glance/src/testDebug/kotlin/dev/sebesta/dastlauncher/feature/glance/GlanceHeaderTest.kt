@@ -195,36 +195,26 @@ internal class GlanceHeaderTest {
             .assertDoesNotExist()
     }
 
-    @Test
-    fun aShownMediaCardOffersToHideItFromTheHeader() {
-        show(GlancePreviewData.mediaShown)
-
-        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_hide_media))
-            .assertIsDisplayed()
-            .performClick()
-
-        assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
-    }
-
-    @Test
-    fun aHiddenMediaCardOffersToShowItFromTheHeader() {
-        show(GlancePreviewData.mediaHidden)
-
-        compose.onNodeWithContentDescription(context.getString(R.string.glance_action_show_media))
-            .assertIsDisplayed()
-            .performClick()
-
-        assertEquals(listOf<GlanceEvent>(GlanceEvent.MediaVisibilityToggled), events)
-    }
-
-    @Test
-    fun withoutMediaThereIsNoToggle() {
-        show(GlancePreviewData.idle)
+    private fun assertNoMediaToggle(state: GlanceUiState) {
+        show(state)
 
         compose.onNodeWithContentDescription(context.getString(R.string.glance_action_hide_media))
             .assertDoesNotExist()
         compose.onNodeWithContentDescription(context.getString(R.string.glance_action_show_media))
             .assertDoesNotExist()
+    }
+
+    @Test
+    fun aShownMediaCardAddsNoToggleToTheHeader() = assertNoMediaToggle(GlancePreviewData.mediaShown)
+
+    @Test
+    fun aHiddenMediaCardAddsNoToggleToTheHeader() = assertNoMediaToggle(GlancePreviewData.mediaHidden)
+
+    @Test
+    fun theBatteryPercentFollowsTheDateWhenAnotherItemHoldsTheSlot() {
+        show(GlancePreviewData.idle.copy(date = "Thu 17 Dec", batteryPercentOnDateLine = 97))
+
+        compose.onNodeWithText("Thu 17 Dec · 97%").assertIsDisplayed()
     }
 
     @Test

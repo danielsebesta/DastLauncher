@@ -29,6 +29,8 @@ data class GlanceUiState(
     val menuOpen: Boolean = false,
     val nextEvent: Boolean = false,
     val batteryPercentage: Boolean = false,
+    /** The charge to write after the date, or null when the slot shows the battery or the user did not ask. */
+    val batteryPercentOnDateLine: Int? = null,
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     /** What the clock tap runs; the header names it for TalkBack and the route decides who carries it out. */
     val clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,

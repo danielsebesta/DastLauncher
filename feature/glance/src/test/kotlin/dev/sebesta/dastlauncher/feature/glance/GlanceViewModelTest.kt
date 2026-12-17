@@ -33,6 +33,7 @@ internal class GlanceViewModelTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val clock = FakeGlanceClock(GlanceTimeText(context))
     private val slots = FakeGlanceSlots()
+    private val battery = FakeBatterySource()
     private val launcher = FakeGlanceLauncher()
     private val calendarAccess = FakeCalendarAccess()
     private val doNotDisturb = FakeDoNotDisturbSource()
@@ -55,6 +56,7 @@ internal class GlanceViewModelTest {
             mediaVisibility,
             preferences,
             FakeNextCalendarSource(),
+            battery,
         )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
@@ -250,6 +252,7 @@ internal class GlanceViewModelTest {
             mediaVisibility,
             preferences,
             FakeNextCalendarSource(),
+            battery,
         )
 
         viewModel.onEvent(GlanceEvent.ClockTapped)

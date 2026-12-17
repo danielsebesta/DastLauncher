@@ -29,6 +29,7 @@ class GlanceViewModel @Inject internal constructor(
     private val mediaVisibility: GlanceMediaVisibility,
     private val preferences: MutableGlancePreferences,
     private val nextCalendar: NextCalendarSource,
+    private val battery: BatterySource,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
@@ -141,19 +142,29 @@ class GlanceViewModel @Inject internal constructor(
 
     private fun read(): GlanceUiState {
         val now = clock.nowMillis()
+        val slot = slots.slotAt(now)
         return GlanceUiState(
             clock = clock.clockText(now),
             date = clock.dateText(now),
-            slot = slots.slotAt(now),
+            slot = slot,
             doNotDisturbOn = doNotDisturbOn,
             mediaControlsAvailable = mediaCardShown || mediaHiddenByHeader,
             mediaControlsHidden = mediaHiddenByHeader && !mediaCardShown,
             menuOpen = menuOpen,
             nextEvent = preferences.nextEvent,
             batteryPercentage = preferences.batteryMode == BatteryMode.Always,
+            batteryPercentOnDateLine = batteryPercentOnDateLine(slot),
             clockStyle = preferences.clockStyle,
             clockTapAction = preferences.clockTapAction,
             dateTapAction = preferences.dateTapAction,
         )
     }
+
+    /** With "always show" on, the percent joins the date when another item holds the slot, so it is never hidden. */
+    private fun batteryPercentOnDateLine(slot: GlanceSlot?): Int? =
+        if (preferences.batteryMode == BatteryMode.Always && slot !is GlanceSlot.Battery) {
+            battery.snapshot()?.percent
+        } else {
+            null
+        }
 }

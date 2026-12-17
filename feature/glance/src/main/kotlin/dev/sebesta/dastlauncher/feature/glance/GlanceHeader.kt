@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.DarkMode
-import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,13 +69,16 @@ fun GlanceHeader(
         } else {
             Clock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
         }
+        val dateText =
+            state.batteryPercentOnDateLine?.let { stringResource(R.string.glance_date_with_battery, state.date, it) }
+                ?: state.date
         val inlineBattery = state.clockStyle.stacked && state.slot is GlanceSlot.Battery
         if (inlineBattery) {
             // Flows rather than sits in a row: at a 200 % font the date alone can fill the line, and the battery then
             // moves under it instead of being pushed off the screen.
             FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
                 Date(
-                    date = state.date,
+                    date = dateText,
                     action = state.dateTapAction,
                     onClick = { onEvent(GlanceEvent.DateTapped) },
                     onLongClick = onLongPress,
@@ -90,7 +92,7 @@ fun GlanceHeader(
             }
         } else {
             Date(
-                date = state.date,
+                date = dateText,
                 action = state.dateTapAction,
                 onClick = { onEvent(GlanceEvent.DateTapped) },
                 onLongClick = onLongPress,
@@ -103,35 +105,6 @@ fun GlanceHeader(
             onLongClick = onLongPress,
         )
         if (state.slot == null && state.doNotDisturbOn) DoNotDisturbMoonRow()
-        if (state.mediaControlsAvailable) {
-            MediaVisibilityToggle(
-                hidden = state.mediaControlsHidden,
-                onClick = { onEvent(GlanceEvent.MediaVisibilityToggled) },
-            )
-        }
-    }
-}
-
-/**
- * The header's media switch: hides the playing card without pausing it, and brings it back. It is there only
- * while a session qualifies, shown or hidden by the user, and its label says which way it switches.
- */
-@Composable
-private fun MediaVisibilityToggle(hidden: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val label =
-        stringResource(if (hidden) R.string.glance_action_show_media else R.string.glance_action_hide_media)
-    IconButton(
-        onClick = onClick,
-        modifier = modifier.size(Sizes.MinTouchTarget),
-    ) {
-        Icon(
-            imageVector = Icons.Outlined.MusicNote,
-            contentDescription = label,
-            tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-            // The end gap shifts the centred glyph to 8 dp from the target's start, the slot icons' axis, while the
-            // 48 dp target stays inside the header.
-            modifier = Modifier.padding(end = Spacing.Small).size(Sizes.RowIcon),
-        )
     }
 }
 

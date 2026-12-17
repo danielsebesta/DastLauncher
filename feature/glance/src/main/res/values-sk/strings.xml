@@ -43,10 +43,10 @@
   <string name="glance_menu_settings">Nastavenia DastLauncher</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
-  <string name="glance_slot_charging">Nabíja sa · %1$d%%</string>
-  <string name="glance_slot_low_battery">Slabá batéria · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Šetrič batérie · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Batéria · %1$d%%</string>
+  <string name="glance_slot_charging">Nabíja sa · %1$d %%</string>
+  <string name="glance_slot_low_battery">Slabá batéria · %1$d %%</string>
+  <string name="glance_slot_battery_saver">Šetrič batérie · %1$d %%</string>
+  <string name="glance_slot_battery_percent">Batéria · %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Zobraziť ďalšiu udalosť</string>
   <string name="glance_do_not_disturb_on">Režim Nerušiť je zapnutý</string>
@@ -89,7 +89,7 @@
   <string name="glance_summary_next_at">Ďalší súhrn o %1$s</string>
   <string name="glance_summary_schedule_hint">Jedno tiché oznámenie iba s počtami vo vami zvolených časoch.</string>
   <string name="glance_summary_channel_name">Súhrn oznámení</string>
-  <string name="glance_summary_channel_description">Tiché upozornenie s počtom čakajúcich oznámení.</string>
+  <string name="glance_summary_channel_description">Tiché oznámenie s počtom čakajúcich oznámení.</string>
   <string name="glance_schedule_title">Denný súhrn</string>
   <string name="glance_schedule_explanation">Vo vami zvolených časoch zobrazí DastLauncher jedno tiché oznámenie len s počtom čakajúcich oznámení, bez ich obsahu. Klepnutím otvoríte tento súhrn.</string>
   <string name="glance_schedule_turn_on">Zapnúť</string>
@@ -133,7 +133,7 @@
     <item>osemnásť</item>
     <item>devätnásť</item>
     <item>dvadsať</item>
-    <item>dvadsaťjeden</item>
+    <item>dvadsaťjedna</item>
     <item>dvadsaťdve</item>
     <item>dvadsaťtri</item>
     <item>dvadsaťštyri</item>
@@ -143,7 +143,7 @@
     <item>dvadsaťosem</item>
     <item>dvadsaťdeväť</item>
     <item>tridsať</item>
-    <item>tridsaťjeden</item>
+    <item>tridsaťjedna</item>
     <item>tridsaťdve</item>
     <item>tridsaťtri</item>
     <item>tridsaťštyri</item>
@@ -153,7 +153,7 @@
     <item>tridsaťosem</item>
     <item>tridsaťdeväť</item>
     <item>štyridsať</item>
-    <item>štyridsaťjeden</item>
+    <item>štyridsaťjedna</item>
     <item>štyridsaťdve</item>
     <item>štyridsaťtri</item>
     <item>štyridsaťštyri</item>
@@ -163,7 +163,7 @@
     <item>štyridsaťosem</item>
     <item>štyridsaťdeväť</item>
     <item>päťdesiat</item>
-    <item>päťdesiatjeden</item>
+    <item>päťdesiatjedna</item>
     <item>päťdesiatdve</item>
     <item>päťdesiattri</item>
     <item>päťdesiatštyri</item>

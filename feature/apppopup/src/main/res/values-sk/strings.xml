@@ -69,7 +69,7 @@
   <string name="apppopup_dismiss_notification">Zahodiť oznámenie</string>
   <string name="apppopup_clear_all">Vymazať všetko</string>
   <string name="apppopup_show_all">Zobraziť všetko (%1$d)</string>
-  <string name="apppopup_notifications_only">Zobraziť len upozornenia</string>
+  <string name="apppopup_notifications_only">Zobraziť len oznámenia</string>
   <string name="apppopup_notifications_with_shortcuts">Zobraziť aj skratky</string>
   <string name="apppopup_show_fewer">Zobraziť menej</string>
   <string name="apppopup_reply">Odpovedať</string>
@@ -88,7 +88,7 @@
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Widget pridaný pre túto aplikáciu</string>
   <string name="apppopup_popup_notifications">Oznámenia</string>
-  <string name="apppopup_popup_notifications_summary">Upozornenia, ktoré aplikácia posiela</string>
+  <string name="apppopup_popup_notifications_summary">Oznámenia, ktoré aplikácia posiela</string>
   <string name="apppopup_popup_shortcuts">Skratky</string>
   <string name="apppopup_popup_shortcuts_summary">Skratky aplikácie</string>
   <string name="apppopup_popup_content_reset">Obnoviť predvolené</string>
@@ -115,9 +115,9 @@
   <string name="apppopup_notification_dismissed">Oznámenie zahodené</string>
   <string name="apppopup_cant_dismiss">Nedá sa zahodiť</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d položka</item>
-    <item quantity="few">%1$d položky</item>
-    <item quantity="many">%1$d položky</item>
-    <item quantity="other">%1$d položiek</item>
+    <item quantity="one">%1$d aplikácia</item>
+    <item quantity="few">%1$d aplikácie</item>
+    <item quantity="many">%1$d aplikácie</item>
+    <item quantity="other">%1$d aplikácií</item>
   </plurals>
 </resources>

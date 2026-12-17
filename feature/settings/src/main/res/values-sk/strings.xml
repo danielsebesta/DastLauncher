@@ -60,9 +60,9 @@
   <string name="settings_font_title">Písmo</string>
   <string name="settings_font_preview">Kŕdeľ šťastných ďatľov učí pri ústí Váhu mĺkveho koňa obhrýzať kôru</string>
   <string name="settings_font_bundled">Allo</string>
-  <string name="settings_font_bundled_summary">Zabudované v DastLauncher</string>
+  <string name="settings_font_bundled_summary">Zabudované písmo DastLauncher</string>
   <string name="settings_font_plus_jakarta_sans">Plus Jakarta Sans</string>
-  <string name="settings_font_plus_jakarta_sans_summary">Zabudované v DastLauncher, širšie a geometrické</string>
+  <string name="settings_font_plus_jakarta_sans_summary">Zabudované písmo, širšie a geometrické</string>
   <string name="settings_font_custom_fallback">Vlastné písmo</string>
   <string name="settings_font_add_file">Pridať súbor písma</string>
   <string name="settings_font_remove_file">Odobrať súbor písma</string>
@@ -283,7 +283,7 @@
   <string name="backup_confirm_title">Nahradiť vybrané časti?</string>
   <string name="backup_confirm_written">Zapísané %1$s, DastLauncher %2$s</string>
   <string name="backup_confirm_theme">Motív: %1$s</string>
-  <string name="backup_confirm_dim">Stmavenie tapety: %1$d%%</string>
+  <string name="backup_confirm_dim">Stmavenie tapety: %1$d %%</string>
   <string name="backup_confirm_sections">Časti</string>
   <string name="backup_confirm_invalid">Neobnoví sa: %1$s</string>
   <string name="backup_confirm_replace">Nahradiť</string>

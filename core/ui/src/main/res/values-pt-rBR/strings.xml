@@ -4,17 +4,17 @@
   <string name="ui_notification_access_allow">Permitir</string>
   <string name="ui_notification_access_not_now">Agora não</string>
   <string name="ui_notification_access_title">Acesso às notificações</string>
-  <string name="ui_notification_access_why">O DastLauncher lê notificações para mostrar a mais recente de cada app abaixo do nome e contá-las no ícone.</string>
-  <string name="ui_notification_access_private">O texto das notificações fica na memória deste telefone enquanto o launcher está em execução. Ele nunca é salvo nem sai do dispositivo, e o DastLauncher não tem acesso à internet.</string>
+  <string name="ui_notification_access_why">Mostra prévias de notificações, indicadores de não lidas e controles de mídia.</string>
+  <string name="ui_notification_access_private">As notificações ficam só na memória. Nada é salvo nem enviado: o DastLauncher não tem acesso à internet.</string>
   <string name="ui_notification_access_continue">Continuar</string>
   <string name="ui_notification_access_restricted_link">Bloqueado por “Configuração restrita”?</string>
   <string name="ui_notification_access_restricted_title">Permitir configurações restritas</string>
-  <string name="ui_notification_access_step_open">Abrir a configuração</string>
-  <string name="ui_notification_access_step_open_body">O Android mostra a mensagem “Configuração restrita” nessa tela.</string>
+  <string name="ui_notification_access_step_open">Abrir Acesso às notificações</string>
+  <string name="ui_notification_access_step_open_body">O Android mostrará uma mensagem de “Configuração restrita”.</string>
   <string name="ui_notification_access_step_info">Abrir informações do app</string>
-  <string name="ui_notification_access_step_info_body">Abra o menu em Informações do app, escolha “Permitir configurações restritas” e confirme com o bloqueio de tela.</string>
+  <string name="ui_notification_access_step_info_body">Abra o menu no canto superior direito, toque em “Permitir configurações restritas” e confirme.</string>
   <string name="ui_notification_access_step_try">Tentar novamente</string>
-  <string name="ui_notification_access_step_try_body">Abra a configuração novamente e permita as notificações.</string>
-  <string name="ui_notification_access_restricted_note">O Android faz isso com apps instalados fora de uma loja de apps. O DastLauncher não pode ignorar essa restrição.</string>
+  <string name="ui_notification_access_step_try_body">Volte e ative o Acesso às notificações.</string>
+  <string name="ui_notification_access_restricted_note">Exigido pelo Android para apps instalados fora de uma loja de apps.</string>
   <string name="ui_notification_access_step_done">Concluído</string>
 </resources>

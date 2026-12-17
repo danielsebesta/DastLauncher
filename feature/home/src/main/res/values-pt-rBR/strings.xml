@@ -14,14 +14,14 @@
   <string name="home_action_search">Pesquisar</string>
   <string name="home_action_notifications">Notificações</string>
   <string name="home_action_lock_screen">Bloquear tela</string>
-  <string name="home_screen_lock_unavailable">O bloqueio precisa do serviço de bloqueio do DastLauncher, que está desativado. Ative-o em Configurações, em Gestos.</string>
-  <string name="home_notification_shade_unavailable">O Android não permite que o DastLauncher abra o painel de notificações neste telefone. Deslize para baixo a partir da borda superior.</string>
-  <string name="home_quick_settings_unavailable">O Android não permite que o DastLauncher abra as configurações rápidas neste telefone. Deslize para baixo a partir da borda superior.</string>
+  <string name="home_screen_lock_unavailable">Ative o serviço de bloqueio de tela em Configurações › Gestos.</string>
+  <string name="home_notification_shade_unavailable">Não é compatível com este dispositivo. Deslize para baixo a partir do topo.</string>
+  <string name="home_quick_settings_unavailable">Não é compatível com este dispositivo. Deslize para baixo a partir do topo.</string>
   <string name="home_action_add_widget">Adicionar widget</string>
   <string name="home_corner_actions">Ações rápidas</string>
   <string name="home_block_reset">Redefinir posição</string>
   <string name="home_block_handle">Mover relógio e favoritos</string>
-  <string name="home_block_done">Concluir movimentação</string>
+  <string name="home_block_done">Concluído</string>
   <string name="home_menu_title">Menu inicial</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Editar favoritos</string>
@@ -42,8 +42,8 @@
     <item quantity="many">%1$d apps</item>
     <item quantity="other">%1$d apps</item>
   </plurals>
-  <string name="home_empty_favourites">Você ainda não tem favoritos. Mantenha um app da lista pressionado para adicionar.</string>
-  <string name="home_error_title">Não foi possível carregar seus apps agora</string>
+  <string name="home_empty_favourites">Nenhum favorito ainda. Mantenha um app pressionado para adicionar.</string>
+  <string name="home_error_title">Não foi possível carregar os apps</string>
   <string name="home_error_retry">Tentar novamente</string>
   <string name="home_app_unavailable">%1$s não está mais disponível</string>
   <string name="home_options_action_failed">Não foi possível abrir. Tente novamente.</string>
@@ -56,7 +56,7 @@
   <string name="home_tag_new">Novo</string>
   <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Apps de trabalho</string>
-  <string name="home_work_apps_needs_home_app">Para pausar os apps de trabalho, o DastLauncher precisa ser o app da tela inicial.</string>
+  <string name="home_work_apps_needs_home_app">Defina o DastLauncher como app da tela inicial para pausar os apps de trabalho.</string>
   <string name="home_private_title">Espaço privado</string>
   <string name="home_private_lock">Bloquear</string>
   <string name="home_private_unlock">Desbloquear</string>
@@ -68,14 +68,14 @@
   <string name="home_paused_message">Ative os apps de trabalho para abrir %1$s.</string>
   <string name="home_paused_turn_on">Ativar</string>
   <string name="home_paused_cancel">Cancelar</string>
-  <string name="home_not_home_message">O DastLauncher ainda não é sua tela inicial.</string>
+  <string name="home_not_home_message">O DastLauncher ainda não é seu app da tela inicial.</string>
   <string name="home_not_home_set">Definir como tela inicial</string>
   <string name="home_not_home_not_now">Agora não</string>
   <string name="home_action_camera">Câmera</string>
   <string name="home_action_button_choose">Escolher a ação do botão</string>
-  <string name="home_camera_unavailable">Nenhum app de câmera pode tirar uma foto agora</string>
-  <string name="home_flashlight_unavailable">A lanterna não está disponível agora. Outro app pode estar usando a câmera.</string>
-  <string name="home_system_app_unavailable">Nenhum app neste telefone pode abrir isso</string>
+  <string name="home_camera_unavailable">Nenhum app de Câmera disponível</string>
+  <string name="home_flashlight_unavailable">Lanterna indisponível. A câmera pode estar em uso.</string>
+  <string name="home_system_app_unavailable">Nenhum app disponível para abrir isso</string>
   <string name="home_dast_notification_summary">Resumo de notificações</string>
   <string name="home_dast_notification_shade">Painel de notificações</string>
   <string name="home_dast_settings">Configurações do DastLauncher</string>
@@ -98,6 +98,6 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Dispensar sugestão</string>
   <string name="home_suggestions_heading">Apps sugeridos</string>
-  <string name="home_rail_teach_hint">Deslize pela borda para pular entre as letras</string>
+  <string name="home_rail_teach_hint">Deslize pela borda para ir a uma letra</string>
   <string name="home_edit_favourites_done">Concluir</string>
 </resources>

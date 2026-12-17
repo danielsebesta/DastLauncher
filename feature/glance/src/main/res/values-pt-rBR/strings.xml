@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <string name="glance_action_open_clock">Abrir relógio</string>
-  <string name="glance_action_open_calendar">Abrir agenda</string>
-  <string name="glance_action_open_alarm">Abrir o alarme</string>
+  <string name="glance_action_open_calendar">Abrir Agenda</string>
+  <string name="glance_action_open_alarm">Abrir alarme</string>
   <string name="glance_action_open_battery">Abrir configurações da bateria</string>
   <string name="glance_action_open_event">Abrir evento</string>
-  <string name="glance_action_allow_calendar">Permitir acesso à agenda</string>
+  <string name="glance_action_allow_calendar">Permitir acesso à Agenda</string>
   <string name="glance_action_hide_media">Ocultar controles de mídia</string>
   <string name="glance_action_show_media">Mostrar controles de mídia</string>
   <string name="glance_action_open_menu">Abrir menu inicial</string>
@@ -31,12 +31,12 @@
   </plurals>
   <string name="glance_clock_minutes_single">e %1$s</string>
   <string name="glance_menu_calendar">Agenda</string>
-  <string name="glance_menu_calendar_summary">Mostrar o próximo evento no cabeçalho</string>
+  <string name="glance_menu_calendar_summary">Mostrar o próximo evento</string>
   <string name="glance_menu_add_widget">Adicionar widget personalizado</string>
   <string name="glance_menu_move_resize_widget">Mover/redimensionar widget</string>
   <string name="glance_menu_show_media">Mostrar player de mídia</string>
   <string name="glance_menu_battery_percentage">Mostrar porcentagem da bateria</string>
-  <string name="glance_menu_battery_percentage_summary">Sempre mostrar a bateria no cabeçalho</string>
+  <string name="glance_menu_battery_percentage_summary">Mostrar sempre a bateria no cabeçalho</string>
   <string name="glance_menu_move_block">Mover relógio e favoritos</string>
   <string name="glance_menu_go_to_favourites">Ir para favoritos</string>
   <string name="glance_menu_go_to_favourites_summary">Mantenha um favorito pressionado para reordenar</string>
@@ -57,7 +57,7 @@
     <item quantity="other">em %1$d minutos</item>
   </plurals>
   <string name="glance_menu_notification_summary">Resumo de notificações</string>
-  <string name="glance_menu_notification_summary_summary">O que está pendente, app por app</string>
+  <string name="glance_menu_notification_summary_summary">Notificações não lidas por app</string>
   <string name="glance_summary_title">Resumo de notificações</string>
   <string name="glance_summary_open">Abrir</string>
   <string name="glance_summary_work">Trabalho</string>
@@ -79,16 +79,16 @@
   </plurals>
   <string name="glance_summary_show_less">Mostrar menos</string>
   <string name="glance_summary_close">Fechar resumo</string>
-  <string name="glance_summary_close_and_schedule">Fechar e agendar próximo</string>
+  <string name="glance_summary_close_and_schedule">Fechar e agendar o próximo resumo</string>
   <string name="glance_summary_next_at">Próximo resumo às %1$s</string>
-  <string name="glance_summary_schedule_hint">Receba uma notificação discreta apenas com a quantidade, nos horários que você escolher.</string>
+  <string name="glance_summary_schedule_hint">Receba uma notificação silenciosa com a contagem de não lidas nos horários programados.</string>
   <string name="glance_summary_channel_name">Resumo de notificações</string>
-  <string name="glance_summary_channel_description">Aviso discreto de quantas notificações estão pendentes.</string>
+  <string name="glance_summary_channel_description">Notificação silenciosa com a contagem de não lidas</string>
   <string name="glance_schedule_title">Resumo diário</string>
-  <string name="glance_schedule_explanation">Nos horários abaixo, o DastLauncher envia uma notificação discreta com a quantidade de notificações pendentes, sem mostrar o conteúdo. Toque nela para abrir este resumo.</string>
+  <string name="glance_schedule_explanation">Envia uma notificação silenciosa só com a contagem de não lidas. Toque nela para abrir o resumo.</string>
   <string name="glance_schedule_turn_on">Ativar</string>
   <string name="glance_schedule_cancel">Cancelar</string>
-  <string name="glance_schedule_permission_denied">As notificações estão bloqueadas para o DastLauncher, então não é possível enviar o resumo. Ative a permissão nas configurações do sistema e tente novamente.</string>
+  <string name="glance_schedule_permission_denied">As notificações do DastLauncher estão desativadas. Ative-as nas Configurações para usar os resumos.</string>
   <string name="glance_schedule_add_time">Adicionar horário</string>
   <string name="glance_schedule_remove_time">Remover %1$s</string>
   <string name="glance_schedule_time_title">Horário do resumo</string>

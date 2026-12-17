@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Selecionar um widget</string>
-  <string name="widgets_picker_subtitle">Escolha um widget para adicionar à tela inicial</string>
+  <string name="widgets_picker_subtitle">Toque em um widget para adicioná-lo</string>
   <string name="widgets_picker_suggestions">Sugestões</string>
   <string name="widgets_picker_expanded">Expandido</string>
   <string name="widgets_picker_collapsed">Recolhido</string>
@@ -27,13 +27,13 @@
   <string name="widgets_options">Opções do widget</string>
   <string name="widgets_action_settings">Configurações do widget</string>
   <string name="widgets_action_replace_clock">Substituir relógio</string>
-  <string name="widgets_action_replace_clock_summary">Mostrar este widget no lugar do relógio</string>
+  <string name="widgets_action_replace_clock_summary">Mostrar em vez do relógio</string>
   <string name="widgets_action_show_clock">Mostrar relógio</string>
   <string name="widgets_action_fill_screen">Preencher tela</string>
-  <string name="widgets_action_fill_screen_summary">Cobrir a tela até você sair</string>
+  <string name="widgets_action_fill_screen_summary">Expandir para tela cheia</string>
   <string name="widgets_fill_screen_close">Fechar</string>
   <string name="widgets_action_full_width">Largura total</string>
-  <string name="widgets_action_full_width_summary">Ocupar toda a largura, sem margens laterais</string>
+  <string name="widgets_action_full_width_summary">Remover as margens laterais</string>
   <string name="widgets_action_move">Mover</string>
   <string name="widgets_action_move_up">Mover para cima</string>
   <string name="widgets_action_move_down">Mover para baixo</string>
@@ -45,8 +45,8 @@
   <string name="widgets_resize_decrease">Diminuir altura</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Adicionar outro widget</string>
-  <string name="widgets_action_add_to_stack">Adicionar à pilha</string>
-  <string name="widgets_action_remove_from_stack">Remover da pilha</string>
+  <string name="widgets_action_add_to_stack">Adicionar à pilha de widgets</string>
+  <string name="widgets_action_remove_from_stack">Remover da pilha de widgets</string>
   <string name="widgets_action_replace">Substituir widget</string>
   <string name="widgets_action_remove">Remover</string>
   <string name="widgets_label_work">%1$s, trabalho</string>

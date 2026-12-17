@@ -380,7 +380,7 @@ private fun leadingCard(
 
 /**
  * The glance header's place: status-bar inset + 32 dp from the top, its text on the rows' 24 dp axis, straight on the
- * wallpaper (design brief section 1). It moves up and fades out with the first favourites when the column scrolls
+ * wallpaper (design brief section 1). It moves up with the column when it scrolls, as one list with the rows
  * (spec rule 3), and goes under the scrim while the list is open.
  */
 @Composable
@@ -388,14 +388,13 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     val density = LocalDensity.current
     val preferences = scene.state.preferences
     val metrics = scene.metrics
-    val alpha = scene.headerAlpha()
     val direction = LocalLayoutDirection.current
     val railOnStart = railOnStart(preferences.thumbSide, direction)
     val coordinates = remember { mutableStateOf<LayoutCoordinates?>(null) }
     val drag = remember { MutableInteractionSource() }
     val dragging by drag.collectIsDraggedAsState()
     scene.gestures.headerBounds = {
-        coordinates.value?.takeIf { it.isAttached && alpha() > 0f }?.boundsInWindow() ?: Rect.Zero
+        coordinates.value?.takeIf { it.isAttached && scene.headerAlpha() > 0f }?.boundsInWindow() ?: Rect.Zero
     }
     Box(
         Modifier
@@ -410,16 +409,16 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
-            // Once faded out the header must not take the touches or TalkBack focus of the rows scrolled under it,
-            // unless the drag that faded it is still going: unplacing it then would cut that drag short.
-            .placedWhile { alpha() > 0f || dragging }
+            // Once scrolled off the header must not take the touches or TalkBack focus of the rows, unless the drag
+            // that scrolled it is still going: unplacing it then would cut that drag short.
+            .placedWhile { scene.headerAlpha() > 0f || dragging }
             // The header sits over the column and takes its touches, so a drag that starts on it scrolls the column
             // too: in a short landscape window the header is much of the screen. Outside the layer below, so the
             // header moving up with the column does not shrink the drag. Taps and long-presses stay the header's.
             .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
             .graphicsLayer {
                 translationY = -scene.headerShift()
-                this.alpha = alpha()
+                this.alpha = scene.headerAlpha()
             },
         contentAlignment = Alignment.TopStart,
     ) {
@@ -434,7 +433,6 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
 /** The shades under everything on the surface: the header scrim over the wallpaper, then the list scrim over both. */
 @Composable
 private fun SurfaceShades(scene: HomeScene) {
-    HeaderScrim(scene)
     ListScrimLayer(scene.scrim)
 }
 

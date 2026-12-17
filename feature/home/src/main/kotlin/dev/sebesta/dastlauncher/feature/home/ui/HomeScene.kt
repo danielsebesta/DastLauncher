@@ -1,8 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalDensity
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 
@@ -19,9 +16,8 @@ internal class HomeScene(
 /** How far the header has moved up with the column. */
 internal fun HomeScene.headerShift(): Float = column.scrolledFromRest.coerceAtMost(metrics.topLine)
 
-/** The header's opacity: it fades out over a row's height as the column scrolls, and under the list scrim. */
-@Composable
-internal fun HomeScene.headerAlpha(): () -> Float {
-    val fadeDistance = with(LocalDensity.current) { Sizes.HomeRowMinHeight.toPx() }
-    return { (1f - column.scrolledFromRest / fadeDistance).coerceIn(0f, 1f) * (1f - scrim.visible) }
-}
+/** Whether the header is still on screen: it scrolls away with the column and is gone once it has left. */
+internal fun HomeScene.headerOnScreen(): Boolean = column.scrolledFromRest < metrics.topLine
+
+/** The header's opacity: full while it scrolls, and gone under the list scrim. */
+internal fun HomeScene.headerAlpha(): Float = if (headerOnScreen()) 1f - scrim.visible else 0f

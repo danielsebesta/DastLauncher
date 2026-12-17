@@ -59,6 +59,9 @@ internal object HomeTokens {
     val GlyphShadowDy = 1.dp
 
     const val GLYPH_SHADOW_ALPHA = 0.35f
+
+    /** How long the scroll letter stays after the list stops, in milliseconds. */
+    const val SCROLL_LETTER_LINGER_MS = 700L
     val BubbleGlyphSize = 24.dp
     val DotRadius = 2.dp
 

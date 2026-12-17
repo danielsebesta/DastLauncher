@@ -86,7 +86,6 @@ internal class DastLauncherSectionScreenshotTest(private val variant: Screenshot
                             dastLauncherSectionItems(
                                 section = PreviewData.dastLauncherSection,
                                 environment = previewEnvironment(scope, ThumbSide.Right),
-                                onOpenSettings = {},
                                 mask = ColumnMask.None,
                             )
                         }
@@ -94,7 +93,6 @@ internal class DastLauncherSectionScreenshotTest(private val variant: Screenshot
                             dastLauncherSectionItems(
                                 section = DastLauncherSection(emptyList()),
                                 environment = previewEnvironment(scope, ThumbSide.Right),
-                                onOpenSettings = {},
                                 mask = ColumnMask.None,
                             )
                         }

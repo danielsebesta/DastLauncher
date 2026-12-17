@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import dev.sebesta.dastlauncher.core.designsystem.systembars.RequestSystemBarBackdrop
 import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarBackdrop
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
@@ -31,7 +30,7 @@ internal fun ApplyHomeSystemBars(dim: Float, statusBarScrim: Boolean, cover: Col
         SystemBarBackdrop.overWallpaper(
             hint = hint,
             dim = effectiveWallpaperDim(hint, dim),
-            statusScrim = topScrim.compositeOver(colors.headerScrim),
+            statusScrim = topScrim,
         )
     }
     RequestSystemBarBackdrop(backdrop)

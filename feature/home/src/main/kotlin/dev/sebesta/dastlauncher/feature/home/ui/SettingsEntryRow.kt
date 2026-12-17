@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow
 import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.core.designsystem.component.SectionHeader
-import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -28,27 +27,24 @@ import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 /**
  * A synthetic settings row that looks like a normal app row (icon tile + label). It is assembled only in home,
  * never in the app index, and stays reachable whatever the settings say (settings spec rule 13). The terminal
- * Settings section uses the short "Settings" / "Nastavení" label, which also matches the rail; the "DastLauncher"
- * section at the end of the list uses the longer [R.string.home_dastlauncher_settings_row] label so the two rows
- * stay distinct, while search keeps the same longer name so hits stay distinct among other results.
+ * Settings section uses the short "Settings" / "Nastavení" label, which also matches the rail; search keeps the
+ * longer name so hits stay distinct among other results. The tile follows the icon shape the user chose.
  */
 @Composable
 internal fun SettingsEntryRow(
     alpha: () -> Float,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    labelRes: Int = R.string.home_settings_row,
     thumbSide: ThumbSide = ThumbSide.Right,
 ) {
     val bleed = RowPlateBleed.of(thumbSide, LocalLayoutDirection.current)
-    val label = stringResource(labelRes)
+    val label = stringResource(R.string.home_settings_row)
     val iconColor = MaterialTheme.colorScheme.onSurface
     AppRow(
         label = label,
         onClick = onClick,
         icon = {
             AppIconContainer(
-                shape = AppIconShape.Circle,
                 size = Sizes.HomeRowIcon,
                 plate = true,
             ) {

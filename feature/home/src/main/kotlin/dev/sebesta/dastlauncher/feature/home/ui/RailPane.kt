@@ -63,6 +63,7 @@ internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEv
     ExpressiveMotion {
         CommittedRail(scene)
         SelectedEntryBubble(scene)
+        ScrollLetter(scene)
         val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
         AnimatedVisibility(
@@ -96,6 +97,19 @@ private fun CommittedRail(scene: HomeScene) {
         } else {
             { scene.scrim.visible }
         },
+    )
+}
+
+/** The letter the list is at while it scrolls; in its own scope so a scroll recomposes it alone. */
+@Composable
+private fun ScrollLetter(scene: HomeScene) {
+    val column = scene.column
+    ScrollLetterIndicator(
+        entry = scene.entries.getOrNull(column.shownEntry),
+        scrolling = column.listState.isScrollInProgress,
+        scrubbing = scene.gestures.controller.hasBubble.value,
+        thumbSide = scene.state.preferences.thumbSide,
+        stripWidthDp = scene.state.preferences.stripWidthDp,
     )
 }
 
@@ -165,17 +179,7 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
                 measured[0] = it.width
                 measured[1] = it.height
             },
-            glyph = when (currentEntry.kind) {
-                RailEntryKind.Favourites -> {
-                    { StarGlyph(glyphColor) }
-                }
-
-                RailEntryKind.Settings -> {
-                    { GearGlyph(glyphColor) }
-                }
-
-                else -> null
-            },
+            glyph = railEntryGlyph(currentEntry.kind, glyphColor),
         )
     }
 }

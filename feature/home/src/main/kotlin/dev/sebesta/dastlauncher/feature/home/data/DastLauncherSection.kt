@@ -11,23 +11,20 @@ internal const val DASTLAUNCHER_SECTION_RECENT_MAX = 5
 
 /**
  * The synthetic "DastLauncher" section at the very end of the app list, after the last letter section (after "#"
- * when there is one): a compact second entry point to the recently installed apps plus a "DastLauncher settings"
- * row that opens DastLauncher's own Settings through the same event the terminal Settings section uses. Assembled
- * only in home, like that section; never an app-index entry, so it stays out of search, backup and favourites.
+ * when there is one): a compact second entry point to the recently installed apps. It is not drawn while there are
+ * none. Assembled only in home, like the terminal Settings section; never an app-index entry, so it stays out of
+ * search, backup and favourites.
  *
  * @property recentApps the recently installed apps shown as rows, newest first, at most
- *   [DASTLAUNCHER_SECTION_RECENT_MAX]. DastLauncher's own entry never qualifies, so Settings never appears here.
+ *   [DASTLAUNCHER_SECTION_RECENT_MAX]. DastLauncher's own entry never qualifies.
  */
 @Immutable
 data class DastLauncherSection(
     val recentApps: List<AppEntry>,
 ) {
-    /**
-     * How many lazy-column items the section takes: its header, an optional caption with the recent rows, and the
-     * settings row, which is always present.
-     */
+    /** How many lazy-column items the section takes: none without recent rows, else header, caption and the rows. */
     val itemCount: Int
-        get() = 1 + (if (recentApps.isEmpty()) 0 else 1 + recentApps.size) + 1
+        get() = if (recentApps.isEmpty()) 0 else 2 + recentApps.size
 }
 
 /**

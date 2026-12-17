@@ -26,10 +26,8 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
 /**
  * The synthetic "DastLauncher" section at the very end of the app list, after the last letter section: its header,
- * a compact second entry point to the recently installed apps (a caption plus plain app rows, newest first, max 5)
- * and a "DastLauncher settings" row that opens DastLauncher's own Settings through the same
- * [dev.sebesta.dastlauncher.feature.home.HomeEvent.OpenSettingsRequested] event the terminal Settings section
- * uses, so the intent plumbing is not duplicated.
+ * a compact second entry point to the recently installed apps (a caption plus plain app rows, newest first, max 5).
+ * It is left out while there are none; the one Settings row is the terminal Settings section's.
  *
  * The rail design (home and rail spec rule 18) has entries only for the favourites, the letter sections, "#" and the
  * Settings gear, so this section deliberately has no rail entry: it is reached by scrolling and by TalkBack heading
@@ -39,10 +37,10 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 internal fun LazyListScope.dastLauncherSectionItems(
     section: DastLauncherSection,
     environment: RowEnvironment,
-    onOpenSettings: () -> Unit,
     mask: ColumnMask,
     horizontalPadding: PaddingValues = PaddingValues(),
 ) {
+    if (section.recentApps.isEmpty()) return
     // No rail entry can ever select this section, so it always takes the "others" alpha while scrubbing.
     val alpha = { mask.alphaOf(rowEntry = DASTLAUNCHER_MASK_ENTRY) }
     item(key = "section:$DASTLAUNCHER_SECTION_KEY", contentType = "section-header") {
@@ -57,40 +55,28 @@ internal fun LazyListScope.dastLauncherSectionItems(
             )
         }
     }
-    if (section.recentApps.isNotEmpty()) {
-        item(key = "$DASTLAUNCHER_SECTION_KEY:recent-heading", contentType = "recent-heading") {
-            Box(Modifier.padding(horizontalPadding)) {
-                Text(
-                    text = stringResource(R.string.home_recently_installed_title),
-                    modifier = Modifier
-                        .graphicsLayer { this.alpha = alpha() }
-                        .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
-                    style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
-                    color = DastTheme.onWallpaperColors.onWallpaperVariant,
-                )
-            }
-        }
-        items(section.recentApps, key = {
-            "$DASTLAUNCHER_SECTION_KEY:${rowId(it.id)}"
-        }, contentType = { "app-row" }) { app ->
-            Box(Modifier.padding(horizontalPadding)) {
-                AppRow(
-                    app = app,
-                    layer = RowLayer.AppList,
-                    environment = environment,
-                    alpha = alpha,
-                    idPrefix = "$DASTLAUNCHER_SECTION_KEY:",
-                )
-            }
+    item(key = "$DASTLAUNCHER_SECTION_KEY:recent-heading", contentType = "recent-heading") {
+        Box(Modifier.padding(horizontalPadding)) {
+            Text(
+                text = stringResource(R.string.home_recently_installed_title),
+                modifier = Modifier
+                    .graphicsLayer { this.alpha = alpha() }
+                    .padding(horizontal = Spacing.ExtraSmall, vertical = Spacing.ExtraSmall),
+                style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.labelMedium),
+                color = DastTheme.onWallpaperColors.onWallpaperVariant,
+            )
         }
     }
-    item(key = "$DASTLAUNCHER_SECTION_KEY:settings", contentType = "settings-row") {
+    items(section.recentApps, key = {
+        "$DASTLAUNCHER_SECTION_KEY:${rowId(it.id)}"
+    }, contentType = { "app-row" }) { app ->
         Box(Modifier.padding(horizontalPadding)) {
-            SettingsEntryRow(
+            AppRow(
+                app = app,
+                layer = RowLayer.AppList,
+                environment = environment,
                 alpha = alpha,
-                onClick = onOpenSettings,
-                labelRes = R.string.home_dastlauncher_settings_row,
-                thumbSide = environment.thumbSide,
+                idPrefix = "$DASTLAUNCHER_SECTION_KEY:",
             )
         }
     }
@@ -108,7 +94,6 @@ private fun DastLauncherSectionItemsPreview() {
             dastLauncherSectionItems(
                 section = PreviewData.dastLauncherSection,
                 environment = previewEnvironment(scope, ThumbSide.Right),
-                onOpenSettings = {},
                 mask = ColumnMask.None,
             )
         }
@@ -124,7 +109,6 @@ private fun DastLauncherSectionEmptyPreview() {
             dastLauncherSectionItems(
                 section = DastLauncherSection(emptyList()),
                 environment = previewEnvironment(scope, ThumbSide.Right),
-                onOpenSettings = {},
                 mask = ColumnMask.None,
             )
         }

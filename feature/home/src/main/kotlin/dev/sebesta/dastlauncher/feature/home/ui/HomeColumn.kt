@@ -143,7 +143,6 @@ internal fun HomeColumn(
             dastLauncherSectionItems(
                 section = content.dastLauncherSection,
                 environment = environment,
-                onOpenSettings = content.onOpenSettings,
                 mask = mask,
                 horizontalPadding = horizontalPadding,
             )

@@ -5,7 +5,7 @@ import kotlin.math.exp
 /** The bow the glyphs make around the finger. Glyphs move; they are never scaled. */
 internal object RailWave {
     const val SIGMA_IN_PITCHES = 1.5f
-    const val REST_OPACITY = 0.72f
+    const val REST_OPACITY = 0.5f
 
     /** 1 at the finger, falling to under 1 % at five slots away. */
     fun weight(distance: Float, pitch: Float): Float {

@@ -49,6 +49,7 @@ interface SettingsRepository {
         setFont(next.font)
         setFontSize(next.fontSize)
         setThemedIcons(next.themedIcons)
+        setIconTweaks(next.iconTweaks)
         setMaterialSymbolsDefault(next.materialSymbolsDefault)
         setUnknownAppIconFallback(next.unknownAppIconFallback)
         setCustomFont(next.customFont)
@@ -94,6 +95,9 @@ interface SettingsRepository {
 
     /** True draws monochrome layers as themed glyphs where an app offers one; false (the default) is colour. */
     suspend fun setThemedIcons(on: Boolean)
+
+    /** Stores how icons are reworked: derived glyphs, contrast and inversion. */
+    suspend fun setIconTweaks(tweaks: IconTweaks) = Unit
 
     /** Whether automatic entries use the bundled Material Symbols defaults after pack lookup. */
     suspend fun setMaterialSymbolsDefault(on: Boolean) = Unit

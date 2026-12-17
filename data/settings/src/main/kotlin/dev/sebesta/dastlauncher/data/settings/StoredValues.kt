@@ -52,3 +52,9 @@ internal fun Int.toDimPercent(): Int {
     val clamped = coerceIn(0, AppearanceSettings.MAX_HOME_DIM_PERCENT)
     return (clamped + step / 2) / step * step
 }
+
+internal fun Preferences.iconTweaks(): IconTweaks = IconTweaks(
+    deriveGlyph = get(StoredKeys.IconDeriveGlyph) ?: false,
+    contrastPercent = (get(StoredKeys.IconContrast) ?: 0).coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT),
+    invert = get(StoredKeys.IconInvert) ?: false,
+)

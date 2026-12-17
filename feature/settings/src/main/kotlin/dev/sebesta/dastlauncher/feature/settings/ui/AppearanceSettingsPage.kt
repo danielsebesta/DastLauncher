@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LocalWallpaperHint
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
@@ -158,6 +159,7 @@ private fun AppearanceTextIconsGroup(
                 enabled = enabled,
             )
         }
+        iconTweakRows(appearance, enabled, onEvent)
         setting(SearchableSetting.IconShape) {
             SettingsValueRow(
                 title = stringResource(R.string.settings_icon_shape_title),
@@ -187,6 +189,48 @@ private fun AppearanceTextIconsGroup(
         setting(SearchableSetting.Language) {
             AppearanceLanguageRow(enabled)
         }
+    }
+}
+
+private fun SettingsCardGroupScope.iconTweakRows(
+    appearance: AppearanceSettings,
+    enabled: Boolean,
+    onEvent: (SettingsEvent) -> Unit,
+) {
+    setting(SearchableSetting.IconDeriveGlyph) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_icon_derive_title),
+            summary = stringResource(R.string.settings_icon_derive_summary),
+            checked = appearance.iconTweaks.deriveGlyph,
+            onCheckedChange = {
+                onEvent(SettingsEvent.IconTweaksChanged(appearance.iconTweaks.copy(deriveGlyph = it)))
+            },
+            enabled = enabled && appearance.themedIcons,
+        )
+    }
+    setting(SearchableSetting.IconContrast) {
+        SettingsSliderRow(
+            title = stringResource(R.string.settings_icon_contrast_title),
+            value = appearance.iconTweaks.contrastPercent,
+            valueRange = 0..IconTweaks.MAX_CONTRAST_PERCENT,
+            step = IconTweaks.CONTRAST_STEP_PERCENT,
+            valueLabel = { stringResource(R.string.settings_wallpaper_dim_value, it) },
+            onValueChangeFinished = {
+                onEvent(SettingsEvent.IconTweaksChanged(appearance.iconTweaks.copy(contrastPercent = it)))
+            },
+            enabled = enabled,
+        )
+    }
+    setting(SearchableSetting.IconInvert) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_icon_invert_title),
+            summary = stringResource(R.string.settings_icon_invert_summary),
+            checked = appearance.iconTweaks.invert,
+            onCheckedChange = {
+                onEvent(SettingsEvent.IconTweaksChanged(appearance.iconTweaks.copy(invert = it)))
+            },
+            enabled = enabled,
+        )
     }
 }
 

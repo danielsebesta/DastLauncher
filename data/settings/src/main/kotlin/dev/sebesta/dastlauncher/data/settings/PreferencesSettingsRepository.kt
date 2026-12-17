@@ -79,6 +79,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
             accent = preferences.accent(),
             homeDimPercent = stored.homeDimPercent,
             themedIcons = preferences[StoredKeys.ThemedIcons] ?: false,
+            iconTweaks = preferences.iconTweaks(),
             fontSize = preferences[StoredKeys.FontSize].toFontSize(),
             customFont = preferences.customFont()
                 ?.takeIf { reference -> customFonts.file(reference) != null },
@@ -208,6 +209,14 @@ internal class PreferencesSettingsRepository @Inject constructor(
 
     override suspend fun setThemedIcons(on: Boolean) {
         dataStore.edit { it[StoredKeys.ThemedIcons] = on }
+    }
+
+    override suspend fun setIconTweaks(tweaks: IconTweaks) {
+        dataStore.edit {
+            it[StoredKeys.IconDeriveGlyph] = tweaks.deriveGlyph
+            it[StoredKeys.IconContrast] = tweaks.contrastPercent.coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT)
+            it[StoredKeys.IconInvert] = tweaks.invert
+        }
     }
 
     override suspend fun setMaterialSymbolsDefault(on: Boolean) = launcherSettings.setMaterialSymbolsDefault(on)

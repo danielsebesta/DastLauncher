@@ -446,4 +446,12 @@
   <string name="settings_language_system_summary">DastLauncher volgt de systeemtaal</string>
   <string name="settings_language_unavailable">Taalinstellingen zijn niet beschikbaar op dit apparaat.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, systeemtaal, app-taal, vertaling, taal</string>
+  <string name="settings_icon_derive_title">Thema-uiterlijk voor elke app</string>
+  <string name="settings_icon_derive_summary">Snijdt een gekleurd glyph uit pictogrammen zonder themalaag. Vereist themapictogrammen.</string>
+  <string name="settings_icon_contrast_title">Pictogramcontrast</string>
+  <string name="settings_icon_invert_title">Pictogramkleuren omkeren</string>
+  <string name="settings_icon_invert_summary">Wisselt licht en donker in kleurpictogrammen.</string>
+  <string name="settings_search_synonyms_icon_derive">pictogramcontour, silhouet, vectoriseren</string>
+  <string name="settings_search_synonyms_icon_contrast">contrast, versterken, scherpte pictogrammen</string>
+  <string name="settings_search_synonyms_icon_invert">omkeren, negatief, donkere pictogrammen</string>
 </resources>

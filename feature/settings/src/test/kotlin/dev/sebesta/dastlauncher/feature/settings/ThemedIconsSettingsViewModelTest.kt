@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.settings
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeCustomFontStore
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeGlancePreferences
@@ -56,6 +57,19 @@ class ThemedIconsSettingsViewModelTest {
 
             assertEquals(true, awaitItem().appearance.themedIcons)
             assertEquals(true, settings.appearance.value.themedIcons)
+        }
+    }
+
+    @Test
+    fun theIconTweaksComeStraightBackInTheReadModel() = runTest {
+        val viewModel = viewModel()
+        val tweaks = IconTweaks(deriveGlyph = true, contrastPercent = 30, invert = true)
+        viewModel.uiState.test {
+            assertEquals(IconTweaks(), awaitItem().appearance.iconTweaks)
+
+            viewModel.onEvent(SettingsEvent.IconTweaksChanged(tweaks))
+
+            assertEquals(tweaks, awaitItem().appearance.iconTweaks)
         }
     }
 }

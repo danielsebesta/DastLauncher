@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -68,6 +69,10 @@ class FakeSettingsRepository : SettingsRepository {
 
     override suspend fun setThemedIcons(on: Boolean) {
         appearanceState.value = appearanceState.value.copy(themedIcons = on)
+    }
+
+    override suspend fun setIconTweaks(tweaks: IconTweaks) {
+        appearanceState.value = appearanceState.value.copy(iconTweaks = tweaks)
     }
 
     override suspend fun setMaterialSymbolsDefault(on: Boolean) {

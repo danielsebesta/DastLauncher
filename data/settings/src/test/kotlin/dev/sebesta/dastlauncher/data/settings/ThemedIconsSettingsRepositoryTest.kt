@@ -78,6 +78,37 @@ class ThemedIconsSettingsRepositoryTest {
         assertEquals(true, repository.appearance.first().themedIcons)
     }
 
+    @Test
+    fun theIconTweaksAreStoredAndReadBackThroughTheAppearance() = runTest {
+        val repository =
+            PreferencesSettingsRepository(
+                store(),
+                FakeLauncherSettingsStore(),
+                FakeHomeSettingsStore(),
+                NoCustomFonts(),
+            )
+        val tweaks = IconTweaks(deriveGlyph = true, contrastPercent = 40, invert = true)
+
+        repository.setIconTweaks(tweaks)
+
+        assertEquals(tweaks, repository.appearance.first().iconTweaks)
+    }
+
+    @Test
+    fun aContrastOutsideTheRangeIsClampedWhenStored() = runTest {
+        val repository =
+            PreferencesSettingsRepository(
+                store(),
+                FakeLauncherSettingsStore(),
+                FakeHomeSettingsStore(),
+                NoCustomFonts(),
+            )
+
+        repository.setIconTweaks(IconTweaks(contrastPercent = 500))
+
+        assertEquals(IconTweaks.MAX_CONTRAST_PERCENT, repository.appearance.first().iconTweaks.contrastPercent)
+    }
+
     private fun store(): DataStore<Preferences> {
         val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         scopes += scope

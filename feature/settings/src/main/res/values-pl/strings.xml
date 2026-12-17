@@ -503,4 +503,12 @@
   <string name="settings_language_system_summary">DastLauncher używa języka systemu</string>
   <string name="settings_language_unavailable">Ustawienia języka są niedostępne na tym urządzeniu.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, język systemu, język aplikacji, tłumaczenie, język</string>
+  <string name="settings_icon_derive_title">Motyw dla każdej aplikacji</string>
+  <string name="settings_icon_derive_summary">Wycina barwiony glif z ikon bez warstwy motywu. Wymaga ikon motywu.</string>
+  <string name="settings_icon_contrast_title">Kontrast ikon</string>
+  <string name="settings_icon_invert_title">Odwróć kolory ikon</string>
+  <string name="settings_icon_invert_summary">Zamienia jasne i ciemne w kolorowych ikonach.</string>
+  <string name="settings_search_synonyms_icon_derive">kontur ikony, sylwetka, wektoryzacja</string>
+  <string name="settings_search_synonyms_icon_contrast">kontrast, wzmocnienie, ostrość ikon</string>
+  <string name="settings_search_synonyms_icon_invert">odwróć, negatyw, ciemne ikony</string>
 </resources>

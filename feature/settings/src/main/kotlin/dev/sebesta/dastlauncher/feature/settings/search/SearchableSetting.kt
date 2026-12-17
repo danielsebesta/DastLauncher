@@ -109,6 +109,23 @@ enum class SearchableSetting(
         listOf(R.string.settings_themed_icons_summary),
         R.string.settings_search_synonyms_themed_icons,
     ),
+    IconDeriveGlyph(
+        SettingsPage.Appearance,
+        R.string.settings_icon_derive_title,
+        listOf(R.string.settings_icon_derive_summary),
+        R.string.settings_search_synonyms_icon_derive,
+    ),
+    IconContrast(
+        SettingsPage.Appearance,
+        R.string.settings_icon_contrast_title,
+        synonyms = R.string.settings_search_synonyms_icon_contrast,
+    ),
+    IconInvert(
+        SettingsPage.Appearance,
+        R.string.settings_icon_invert_title,
+        listOf(R.string.settings_icon_invert_summary),
+        R.string.settings_search_synonyms_icon_invert,
+    ),
     IconShape(
         SettingsPage.Appearance,
         R.string.settings_icon_shape_title,

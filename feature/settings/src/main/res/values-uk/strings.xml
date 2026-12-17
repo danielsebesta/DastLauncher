@@ -458,4 +458,12 @@
   <string name="settings_language_system_summary">DastLauncher використовує мову системи</string>
   <string name="settings_language_unavailable">Налаштування мови недоступні на цьому пристрої.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, мова системи, мова застосунку, переклад, мова</string>
+  <string name="settings_icon_derive_title">Тематичний вигляд для кожного застосунку</string>
+  <string name="settings_icon_derive_summary">Вирізає забарвлений гліф зі значків без тематичного шару. Потрібні тематичні значки.</string>
+  <string name="settings_icon_contrast_title">Контраст значків</string>
+  <string name="settings_icon_invert_title">Інвертувати кольори значків</string>
+  <string name="settings_icon_invert_summary">Міняє світле й темне у кольорових значках.</string>
+  <string name="settings_search_synonyms_icon_derive">контур значка, силует, векторизація</string>
+  <string name="settings_search_synonyms_icon_contrast">контраст, посилення, різкість значків</string>
+  <string name="settings_search_synonyms_icon_invert">інвертувати, негатив, темні значки</string>
 </resources>

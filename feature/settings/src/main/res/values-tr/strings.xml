@@ -446,4 +446,12 @@
   <string name="settings_language_system_summary">DastLauncher sistem dilini kullanır</string>
   <string name="settings_language_unavailable">Dil ayarları bu cihazda kullanılamıyor.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, sistem dili, uygulama dili, çeviri, dil</string>
+  <string name="settings_icon_derive_title">Her uygulama için temalı görünüm</string>
+  <string name="settings_icon_derive_summary">Tema katmanı olmayan simgelerden renklendirilmiş bir glif keser. Temalı simgeler gerekir.</string>
+  <string name="settings_icon_contrast_title">Simge kontrastı</string>
+  <string name="settings_icon_invert_title">Simge renklerini ters çevir</string>
+  <string name="settings_icon_invert_summary">Renkli simgelerde açık ile koyuyu değiştirir.</string>
+  <string name="settings_search_synonyms_icon_derive">simge ana hat, siluet, vektörleştir</string>
+  <string name="settings_search_synonyms_icon_contrast">kontrast, güçlendir, simge keskinliği</string>
+  <string name="settings_search_synonyms_icon_invert">ters çevir, negatif, koyu simgeler</string>
 </resources>

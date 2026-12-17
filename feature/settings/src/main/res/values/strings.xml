@@ -449,5 +449,13 @@
   <string name="settings_language_system_summary">DastLauncher follows the system language</string>
   <string name="settings_language_unavailable">Language settings are not available on this device.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, system language, app language, translation</string>
+  <string name="settings_icon_derive_title">Themed look for every app</string>
+  <string name="settings_icon_derive_summary">Cuts a tinted glyph out of icons that have no themed layer. Needs themed icons.</string>
+  <string name="settings_icon_contrast_title">Icon contrast</string>
+  <string name="settings_icon_invert_title">Invert icon colours</string>
+  <string name="settings_icon_invert_summary">Swaps light and dark in colour icons.</string>
+  <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorise</string>
+  <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness</string>
+  <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons</string>
 </resources>
 

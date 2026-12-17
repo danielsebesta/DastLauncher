@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -87,6 +88,8 @@ internal object BackupSettingsMapping {
                 SettingKey.SHOW_LABELS to home.showFavouriteLabels,
                 SettingKey.RAIL_HAPTIC_TICK to home.tickPerLetter,
                 SettingKey.THEMED_ICONS to appearance.themedIcons,
+                SettingKey.ICON_DERIVE_GLYPH to appearance.iconTweaks.deriveGlyph,
+                SettingKey.ICON_INVERT to appearance.iconTweaks.invert,
                 SettingKey.MATERIAL_SYMBOLS_DEFAULT to appearance.materialSymbolsDefault,
                 SettingKey.NOTIFICATION_RESPECT_DND to respectDoNotDisturb,
                 SettingKey.NOTIFICATION_SUMMARY_ENABLED to summarySchedule.enabled,
@@ -99,6 +102,7 @@ internal object BackupSettingsMapping {
             ),
             numbers = mapOf(
                 SettingKey.HOME_DIM_PERCENT to appearance.homeDimPercent,
+                SettingKey.ICON_CONTRAST to appearance.iconTweaks.contrastPercent,
                 SettingKey.HOME_BLOCK_OFFSET_DP to home.blockOffsetDp,
                 SettingKey.USAGE_BREAKER_PAUSE_SECONDS to usageBreakerPauseSeconds,
             ),
@@ -183,6 +187,16 @@ internal object BackupSettingsMapping {
     fun summaryScheduleOf(settings: BackupSettings): SummarySchedule = SummarySchedule.fromStored(
         enabled = settings.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED],
         times = settings.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES],
+    )
+
+    /** The icon rework [settings] asks for; a file without it holds the neutral default. */
+    fun iconTweaksOf(settings: BackupSettings): IconTweaks = IconTweaks(
+        deriveGlyph = settings.flags[SettingKey.ICON_DERIVE_GLYPH] ?: false,
+        contrastPercent = (settings.numbers[SettingKey.ICON_CONTRAST] ?: 0).coerceIn(
+            0,
+            IconTweaks.MAX_CONTRAST_PERCENT,
+        ),
+        invert = settings.flags[SettingKey.ICON_INVERT] ?: false,
     )
 
     /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */

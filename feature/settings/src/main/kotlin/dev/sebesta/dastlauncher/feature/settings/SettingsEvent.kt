@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
@@ -45,6 +46,9 @@ sealed interface SettingsEvent {
     data class PitchBlackChanged(val on: Boolean) : SettingsEvent
 
     data class WallpaperDimChanged(val percent: Int) : SettingsEvent
+
+    /** The icon rework: derived themed glyphs, contrast boost and inversion. */
+    data class IconTweaksChanged(val tweaks: IconTweaks) : SettingsEvent
 
     data class IconShapeSelected(val shape: AppIconShape) : SettingsEvent
 

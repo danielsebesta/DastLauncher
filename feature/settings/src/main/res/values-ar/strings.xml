@@ -470,4 +470,12 @@
   <string name="settings_language_system_summary">يتبع DastLauncher لغة النظام</string>
   <string name="settings_language_unavailable">إعدادات اللغة غير متاحة على هذا الجهاز.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, system language, app language, translation, لغة, اللغة, إعدادات اللغة</string>
+  <string name="settings_icon_derive_title">مظهر متناسق لكل تطبيق</string>
+  <string name="settings_icon_derive_summary">يقتطع رمزًا ملونًا من الأيقونات التي لا تملك طبقة موضوع. يتطلب أيقونات متناسقة.</string>
+  <string name="settings_icon_contrast_title">تباين الأيقونات</string>
+  <string name="settings_icon_invert_title">عكس ألوان الأيقونات</string>
+  <string name="settings_icon_invert_summary">يبدّل الفاتح والداكن في الأيقونات الملونة.</string>
+  <string name="settings_search_synonyms_icon_derive">حدود الأيقونة، ظل، تحويل متجهي</string>
+  <string name="settings_search_synonyms_icon_contrast">تباين، تعزيز، حدة الأيقونات</string>
+  <string name="settings_search_synonyms_icon_invert">عكس، سلبي، أيقونات داكنة</string>
 </resources>

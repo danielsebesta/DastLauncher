@@ -172,6 +172,9 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     ),
     ListDef(SettingKey.ICON_PACK_PACKAGES),
     FlagDef(SettingKey.THEMED_ICONS, false),
+    FlagDef(SettingKey.ICON_DERIVE_GLYPH, false),
+    NumberDef(SettingKey.ICON_CONTRAST, 0, 0..ICON_CONTRAST_MAX),
+    FlagDef(SettingKey.ICON_INVERT, false),
     FlagDef(SettingKey.MATERIAL_SYMBOLS_DEFAULT, false),
     TextDef(SettingKey.ICON_SHAPE, "system"),
     ChoiceDef(
@@ -269,6 +272,7 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
 ) + gesturePayloadDefinitions()
 
 private const val HOME_DIM_MAX: Int = 80
+private const val ICON_CONTRAST_MAX: Int = 100
 private const val HOME_BLOCK_OFFSET_MIN: Int = -32
 private const val HOME_BLOCK_OFFSET_MAX: Int = 600
 private const val TOUCH_STRIP_DEFAULT: Int = 48

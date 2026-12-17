@@ -298,6 +298,11 @@ class SettingsViewModel @Inject internal constructor(
             true
         }
 
+        is SettingsEvent.IconTweaksChanged -> {
+            save { setIconTweaks(event.tweaks) }
+            true
+        }
+
         is SettingsEvent.ThemedIconsChanged -> {
             save { setThemedIcons(event.on) }
             true

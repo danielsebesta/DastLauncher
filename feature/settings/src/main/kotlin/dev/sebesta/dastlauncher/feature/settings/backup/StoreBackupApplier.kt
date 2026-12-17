@@ -153,6 +153,7 @@ internal class StoreBackupApplier @Inject constructor(
         applyFontChoice(backupSettings)
         settings.setFontSize(BackupSettingsMapping.fontSizeOf(backupSettings))
         settings.setThemedIcons(BackupSettingsMapping.themedIconsOf(backupSettings))
+        settings.setIconTweaks(BackupSettingsMapping.iconTweaksOf(backupSettings))
         settings.setMaterialSymbolsDefault(backupSettings.materialSymbolsDefault())
         settings.setUnknownAppIconFallback(BackupSettingsMapping.unknownAppIconFallbackOf(backupSettings))
         applyHomeChoices(backupSettings)

@@ -446,4 +446,12 @@
   <string name="settings_language_system_summary">DastLauncher verwendet die Systemsprache</string>
   <string name="settings_language_unavailable">Spracheinstellungen sind auf diesem Gerät nicht verfügbar.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, systemsprache, app-sprache, übersetzung, sprache</string>
+  <string name="settings_icon_derive_title">Themenlook für jede App</string>
+  <string name="settings_icon_derive_summary">Schneidet aus Symbolen ohne Themenebene ein eingefärbtes Glyph aus. Benötigt Themensymbole.</string>
+  <string name="settings_icon_contrast_title">Symbolkontrast</string>
+  <string name="settings_icon_invert_title">Symbolfarben invertieren</string>
+  <string name="settings_icon_invert_summary">Vertauscht Hell und Dunkel in farbigen Symbolen.</string>
+  <string name="settings_search_synonyms_icon_derive">symbolumriss, silhouette, vektorisieren</string>
+  <string name="settings_search_synonyms_icon_contrast">kontrast, verstärken, symbolschärfe</string>
+  <string name="settings_search_synonyms_icon_invert">invertieren, negativ, dunkle symbole</string>
 </resources>

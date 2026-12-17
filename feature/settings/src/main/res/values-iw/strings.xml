@@ -452,4 +452,12 @@
   <string name="settings_language_system_summary">DastLauncher משתמש בשפת המערכת</string>
   <string name="settings_language_unavailable">הגדרות השפה אינן זמינות במכשיר הזה.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, שפה, שפת מערכת, שפת האפליקציה, תרגום</string>
+  <string name="settings_icon_derive_title">מראה נושא לכל אפליקציה</string>
+  <string name="settings_icon_derive_summary">חותך סמל צבוע מסמלים ללא שכבת נושא. דורש סמלי נושא.</string>
+  <string name="settings_icon_contrast_title">ניגודיות סמלים</string>
+  <string name="settings_icon_invert_title">היפוך צבעי סמלים</string>
+  <string name="settings_icon_invert_summary">מחליף בהיר וכהה בסמלים צבעוניים.</string>
+  <string name="settings_search_synonyms_icon_derive">מתאר סמל, צללית, וקטור</string>
+  <string name="settings_search_synonyms_icon_contrast">ניגודיות, חיזוק, חדות סמלים</string>
+  <string name="settings_search_synonyms_icon_invert">היפוך, נגטיב, סמלים כהים</string>
 </resources>

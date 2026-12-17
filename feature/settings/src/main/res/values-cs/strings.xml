@@ -458,5 +458,13 @@
   <string name="settings_language_system_summary">DastLauncher používá jazyk systému</string>
   <string name="settings_language_unavailable">Nastavení jazyka nejsou v tomto zařízení dostupná.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, jazyk systému, jazyk aplikace, překlad</string>
+  <string name="settings_icon_derive_title">Tematický vzhled pro všechny aplikace</string>
+  <string name="settings_icon_derive_summary">Z ikon bez tematické vrstvy vyřízne obarvený obrys. Vyžaduje tematické ikony.</string>
+  <string name="settings_icon_contrast_title">Kontrast ikon</string>
+  <string name="settings_icon_invert_title">Invertovat barvy ikon</string>
+  <string name="settings_icon_invert_summary">Prohodí světlé a tmavé v barevných ikonách.</string>
+  <string name="settings_search_synonyms_icon_derive">obrys ikony, silueta, vektorizace</string>
+  <string name="settings_search_synonyms_icon_contrast">kontrast, zvýraznění, ostrost ikon</string>
+  <string name="settings_search_synonyms_icon_invert">invertovat, negativ, tmavé ikony</string>
 </resources>
 

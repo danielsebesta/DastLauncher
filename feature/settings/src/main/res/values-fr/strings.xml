@@ -452,4 +452,12 @@
   <string name="settings_language_system_summary">DastLauncher suit la langue du système</string>
   <string name="settings_language_unavailable">Les paramètres de langue ne sont pas disponibles sur cet appareil.</string>
   <string name="settings_search_synonyms_language">language, jazyk, locale, langue du système, langue de l’application, traduction, langue</string>
+  <string name="settings_icon_derive_title">Look thématique pour toutes les applis</string>
+  <string name="settings_icon_derive_summary">Découpe un glyphe teinté dans les icônes sans couche thématique. Nécessite les icônes thématiques.</string>
+  <string name="settings_icon_contrast_title">Contraste des icônes</string>
+  <string name="settings_icon_invert_title">Inverser les couleurs des icônes</string>
+  <string name="settings_icon_invert_summary">Échange clair et sombre dans les icônes en couleur.</string>
+  <string name="settings_search_synonyms_icon_derive">contour d\'icône, silhouette, vectoriser</string>
+  <string name="settings_search_synonyms_icon_contrast">contraste, renforcer, netteté des icônes</string>
+  <string name="settings_search_synonyms_icon_invert">inverser, négatif, icônes sombres</string>
 </resources>

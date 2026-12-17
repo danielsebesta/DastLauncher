@@ -27,7 +27,8 @@ internal object IconThemeConfiguration {
         }
         val iconSourcePart = APPEARANCE_HASH_SEED * appearance.themedIcons.hashCode() +
             appearance.materialSymbolsDefault.hashCode() +
-            appearance.unknownAppIconFallback.hashCode()
+            appearance.unknownAppIconFallback.hashCode() +
+            appearance.iconTweaks.hashCode()
         return APPEARANCE_HASH_SEED * APPEARANCE_HASH_SEED * accentPart + iconSourcePart
     }
 }

@@ -17,6 +17,7 @@ import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
+import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import java.util.Calendar
 import javax.inject.Inject
@@ -45,6 +46,9 @@ internal class IconPipeline @Inject constructor(
 
     @Volatile
     private var unknownAppIconFallback = UnknownAppIconFallback.Default
+
+    @Volatile
+    private var tweaks = IconTweaks()
     private val kinds = LruCache<String, AppIconKind>(KIND_CACHE_ENTRIES)
     private val badges = HashMap<Long, Bitmap?>()
 
@@ -77,6 +81,12 @@ internal class IconPipeline @Inject constructor(
                 append(":choice=")
                 append(stored)
             }
+            if (!tweaks.isNeutral) {
+                append(":tweaks=")
+                append(tweaks.deriveGlyph)
+                append(tweaks.contrastPercent)
+                append(tweaks.invert)
+            }
             if (materialSymbolsDefault) {
                 append(":symbols=1:")
                 append(unknownAppIconFallback.name)
@@ -105,8 +115,9 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        rendered?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
-        return rendered
+        val tweaked = rendered?.let { recoloured(it) }
+        tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
+        return tweaked
     }
 
     fun kindOf(
@@ -163,6 +174,24 @@ internal class IconPipeline @Inject constructor(
         forgetAllKinds()
     }
 
+    fun setTweaks(next: IconTweaks) {
+        if (tweaks == next) return
+        tweaks = next
+        forgetAllKinds()
+    }
+
+    private fun recoloured(icon: RenderedIcon): RenderedIcon = when {
+        !IconTweakRenderer.changesColour(tweaks) -> icon
+
+        icon.kind == AppIconKind.Adaptive || icon.kind == AppIconKind.Legacy || icon.kind == AppIconKind.PackArt ->
+            RenderedIcon(IconTweakRenderer.recolour(icon.bitmap, tweaks), icon.kind)
+
+        else -> icon
+    }
+
+    private fun derivedGlyph(source: RenderedIcon): RenderedIcon =
+        RenderedIcon(IconTweakRenderer.glyphOf(source.bitmap, tweaks.contrastPercent), AppIconKind.Monochrome)
+
     fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
         if (unknownAppIconFallback == fallback) return
         unknownAppIconFallback = fallback
@@ -197,7 +226,9 @@ internal class IconPipeline @Inject constructor(
         drawable is AdaptiveIconDrawable ->
             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
-        else -> IconRenderer.renderPackArt(drawable, request.sizePx)
+        else -> IconRenderer.renderPackArt(drawable, request.sizePx).let {
+            if (request.style == IconStyle.Monochrome && tweaks.deriveGlyph) derivedGlyph(it) else it
+        }
     }
 
     /**
@@ -220,6 +251,7 @@ internal class IconPipeline @Inject constructor(
     private fun packKind(drawable: Drawable, resolved: ResolvedIcon.PackDrawable, themed: Boolean): AppIconKind = when {
         resolved.themed && themed -> AppIconKind.Monochrome
         drawable is AdaptiveIconDrawable -> AppIconKind.Adaptive
+        themed && tweaks.deriveGlyph -> AppIconKind.Monochrome
         else -> AppIconKind.PackArt
     }
 
@@ -319,7 +351,12 @@ internal class IconPipeline @Inject constructor(
 
                 else -> RenderStep.Done(
                     platformDrawable()?.let { drawable ->
-                        IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+                        if (themed && tweaks.deriveGlyph) {
+                            IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, request.sizePx)
+                                ?.let(::derivedGlyph)
+                        } else {
+                            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+                        }
                     },
                 )
             }
@@ -349,7 +386,17 @@ internal class IconPipeline @Inject constructor(
                     platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) },
                 )
 
-                else -> KindStep.Done(platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Colour) })
+                else -> KindStep.Done(
+                    platformDrawable()?.let {
+                        if (themed &&
+                            tweaks.deriveGlyph
+                        ) {
+                            AppIconKind.Monochrome
+                        } else {
+                            IconRenderer.kindOf(it, IconStyle.Colour)
+                        }
+                    },
+                )
             }
 
         private fun resolveWith(

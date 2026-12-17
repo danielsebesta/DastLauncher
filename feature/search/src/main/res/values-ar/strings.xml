@@ -5,11 +5,11 @@
   <string name="search_action_close">إغلاق البحث</string>
   <string name="search_action_clear">محو النص</string>
   <string name="search_best_match">أفضل نتيجة. اضغط على Enter لفتحها.</string>
-  <string name="search_hint_empty">ابحث عن تطبيق أو احسب أو حوّل الوحدات.</string>
+  <string name="search_hint_empty">ابحث عن تطبيق أو احسب أو حوّل الوحدات</string>
   <string name="search_suggestions_heading">تطبيقات مقترحة</string>
   <string name="search_loading_apps">جارٍ تحميل التطبيقات</string>
   <string name="search_no_results">لا توجد نتائج عن «%1$s»</string>
-  <string name="search_no_results_hint">اضغط على Enter للبحث في الويب. يرسل متصفحك النص إلى محرك البحث، وليس DastLauncher.</string>
+  <string name="search_no_results_hint">اضغط على Enter للبحث على الويب في متصفحك.</string>
   <string name="search_store_row">البحث عن «%1$s» في %2$s</string>
   <string name="search_store_generic">متجر تطبيقات</string>
   <string name="search_show_all">عرض الكل (%1$d)</string>
@@ -65,22 +65,22 @@
   </plurals>
   <string name="search_error_division_by_zero">لا يمكن القسمة على صفر</string>
   <string name="search_error_too_large">النتيجة كبيرة جدًا</string>
-  <string name="search_error_outside_domain">غير معرّف لهذه القيمة</string>
-  <string name="search_error_invalid_arguments">قيم غير صالحة لهذه العملية</string>
+  <string name="search_error_outside_domain">غير معرّف</string>
+  <string name="search_error_invalid_arguments">إدخال غير صالح</string>
   <string name="search_boolean_true">صحيح</string>
   <string name="search_boolean_false">خطأ</string>
 
   <string name="search_auto_launch">جارٍ فتح %1$s</string>
 
   <string name="search_message_app_unavailable">لم يعد %1$s متاحًا</string>
-  <string name="search_message_nothing_can_open">لا يتوفر تطبيق لفتح هذا العنصر</string>
+  <string name="search_message_nothing_can_open">لا يمكن لأي تطبيق فتح هذا</string>
   <string name="search_message_copied">تم النسخ</string>
 
-  <string name="search_banner_shortcuts">تتطلب اختصارات التطبيقات تعيين DastLauncher كتطبيق الشاشة الرئيسية.</string>
-  <string name="search_banner_contacts">اسمح لـ DastLauncher بقراءة جهات الاتصال للبحث عن الأشخاص بالاسم.</string>
-  <string name="search_banner_calendar">اسمح لـ DastLauncher بقراءة تقويمك للبحث عن الأحداث.</string>
-  <string name="search_banner_files">اسمح لـ DastLauncher بقراءة الصور والفيديوهات والملفات الصوتية للبحث عنها بالاسم.</string>
-  <string name="search_banner_contacts_blocked">لم يعد Android يطلب إذن جهات الاتصال. فعّله لـ DastLauncher من الإعدادات.</string>
+  <string name="search_banner_shortcuts">عيّن DastLauncher كتطبيق الشاشة الرئيسية للبحث في الاختصارات.</string>
+  <string name="search_banner_contacts">اسمح بالوصول إلى جهات الاتصال للبحث عن الأشخاص.</string>
+  <string name="search_banner_calendar">اسمح بالوصول إلى التقويم للبحث عن الأحداث.</string>
+  <string name="search_banner_files">اسمح بالوصول إلى الوسائط للبحث عن الملفات.</string>
+  <string name="search_banner_contacts_blocked">إذن جهات الاتصال متوقف. فعّله في الإعدادات.</string>
   <string name="search_banner_open_settings">فتح الإعدادات</string>
   <string name="search_banner_allow">السماح</string>
   <string name="search_banner_set_home">تعيين كتطبيق الشاشة الرئيسية</string>
@@ -93,11 +93,11 @@
   <string name="search_menu_calculator">الحاسبة</string>
   <string name="search_menu_swipe_up">السحب لأعلى للبحث</string>
   <string name="search_engine_none">بدون</string>
-  <string name="search_engine_none_summary">لا يُرسل شيء إلى الويب</string>
+  <string name="search_engine_none_summary">إيقاف البحث على الويب</string>
   <string name="search_engine_system">بحث الويب من النظام</string>
-  <string name="search_menu_engine_note">يرسل متصفحك النص إلى هذا المحرك، وليس DastLauncher.</string>
+  <string name="search_menu_engine_note">تُفتح عمليات البحث في متصفحك.</string>
   <string name="search_privacy_title">البحث على الويب</string>
-  <string name="search_privacy_message">سيغادر النص الذي كتبته هذا الجهاز؛ إذ يرسله متصفحك إلى %1$s، وليس DastLauncher.</string>
+  <string name="search_privacy_message">يفتح بحثك في %1$s باستخدام متصفحك.</string>
   <string name="search_privacy_confirm">بحث</string>
   <string name="search_privacy_cancel">إلغاء</string>
 

@@ -10,7 +10,7 @@
   <string name="media_card_play">تشغيل</string>
   <string name="media_card_pause">إيقاف مؤقت</string>
   <string name="media_card_stop">إيقاف</string>
-  <string name="media_card_progress">تقدم التشغيل</string>
+  <string name="media_card_progress">تقدّم التشغيل</string>
   <string name="media_card_progress_position">%1$s من %2$s</string>
   <string name="music_suggestion_title_wired">سماعات الرأس متصلة</string>
   <string name="music_suggestion_title_bluetooth">سماعات Bluetooth متصلة</string>

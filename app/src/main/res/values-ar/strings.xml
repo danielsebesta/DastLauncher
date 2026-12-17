@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">قفل الشاشة في DastLauncher</string>
-  <string name="lock_service_description">يقفل الشاشة عند تنفيذ إيماءة تحددها، ولا يقرأ الشاشة أو ما تكتبه أو تطبيقاتك مطلقًا.</string>
+  <string name="lock_service_label">قفل شاشة DastLauncher</string>
+  <string name="lock_service_description">يقفل الشاشة بالإيماءات. لا يقرأ شاشتك أو كتابتك أو تطبيقاتك أبدًا.</string>
   <string name="pin_request_title">إضافة إلى المفضلة؟</string>
   <string name="pin_request_from_app">من %1$s</string>
   <string name="pin_request_add">إضافة</string>
   <string name="pin_request_cancel">إلغاء</string>
   <string name="pin_request_close">إغلاق</string>
-  <string name="pin_request_already_pinned">موجود بالفعل في المفضلة</string>
-  <string name="pin_request_cannot_add">لم يعد بإمكانك إضافة هذا الاختصار</string>
+  <string name="pin_request_already_pinned">في المفضلة بالفعل</string>
+  <string name="pin_request_cannot_add">تعذّرت إضافة هذا الاختصار</string>
   <string name="pin_request_private_space">لا يمكن إضافة اختصارات من المساحة الخاصة</string>
   <string name="pin_request_work_profile">العمل</string>
-  <string name="pin_request_widget_title">إضافة هذه الأداة إلى شاشتك الرئيسية؟</string>
+  <string name="pin_request_widget_title">إضافة أداة إلى الشاشة الرئيسية؟</string>
   <string name="pin_request_add_widget">إضافة أداة</string>
-  <string name="pin_request_widget_cannot_add">لم يعد بإمكانك إضافة هذه الأداة</string>
+  <string name="pin_request_widget_cannot_add">تعذّرت إضافة هذه الأداة</string>
 </resources>

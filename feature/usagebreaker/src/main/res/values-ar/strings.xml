@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">لحظة قبل %1$s</string>
-  <string name="usagebreaker_message">طلبت التوقف قبل فتح هذا التطبيق. خذ نفسًا.</string>
+  <string name="usagebreaker_message">خذ نفسًا قبل الفتح.</string>
   <string name="usagebreaker_breathe_in">شهيق</string>
   <string name="usagebreaker_breathe_out">زفير</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>

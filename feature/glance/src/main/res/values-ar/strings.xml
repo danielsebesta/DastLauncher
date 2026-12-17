@@ -33,7 +33,7 @@
   </plurals>
   <string name="glance_clock_minutes_single">و%1$s</string>
   <string name="glance_menu_calendar">التقويم</string>
-  <string name="glance_menu_calendar_summary">إظهار الحدث التالي في الترويسة</string>
+  <string name="glance_menu_calendar_summary">إظهار الحدث التالي</string>
   <string name="glance_menu_add_widget">إضافة أداة مخصصة</string>
   <string name="glance_menu_move_resize_widget">نقل الأداة أو تغيير حجمها</string>
   <string name="glance_menu_show_media">إظهار مشغّل الوسائط</string>
@@ -74,7 +74,7 @@
   <string name="glance_summary_contents_hidden">المحتوى مخفي</string>
   <string name="glance_summary_open_failed">تعذّر فتح الإشعار</string>
   <string name="glance_summary_empty_title">لا توجد إشعارات</string>
-  <string name="glance_summary_empty_message">لا توجد إشعارات جديدة.</string>
+  <string name="glance_summary_empty_message">لقد اطّلعت على كل شيء.</string>
   <string name="glance_summary_access_message">فعّل الوصول إلى الإشعارات لعرض ملخصها هنا</string>
   <string name="glance_summary_access_allow">السماح</string>
   <string name="glance_summary_access_not_now">ليس الآن</string>
@@ -93,14 +93,14 @@
   <string name="glance_summary_close">إغلاق الملخص</string>
   <string name="glance_summary_close_and_schedule">إغلاق وجدولة التالي</string>
   <string name="glance_summary_next_at">الملخص التالي في %1$s</string>
-  <string name="glance_summary_schedule_hint">إشعار واحد هادئ يعرض عدد الإشعارات فقط، في الأوقات التي تختارها.</string>
+  <string name="glance_summary_schedule_hint">احصل على إشعار صامت واحد بعدد غير المقروءة في الأوقات المجدولة.</string>
   <string name="glance_summary_channel_name">ملخص الإشعارات</string>
-  <string name="glance_summary_channel_description">تنبيه هادئ بعدد الإشعارات المنتظرة.</string>
+  <string name="glance_summary_channel_description">إشعار صامت بعدد غير المقروءة</string>
   <string name="glance_schedule_title">الملخص اليومي</string>
-  <string name="glance_schedule_explanation">في الأوقات أدناه، يعرض DastLauncher إشعارًا هادئًا واحدًا يوضح عدد الإشعارات المنتظرة دون أي تفاصيل عن محتواها، والنقر عليه يفتح هذا الملخص.</string>
+  <string name="glance_schedule_explanation">ينشر إشعارًا صامتًا واحدًا بعدد غير المقروءة فقط. انقر عليه لفتح الملخص.</string>
   <string name="glance_schedule_turn_on">تفعيل</string>
   <string name="glance_schedule_cancel">إلغاء</string>
-  <string name="glance_schedule_permission_denied">إشعارات DastLauncher محظورة، لذا يتعذّر عرض الملخص. اسمح بالإشعارات في إعدادات النظام ثم أعد المحاولة.</string>
+  <string name="glance_schedule_permission_denied">إشعارات DastLauncher متوقفة. فعّلها في الإعدادات لاستخدام الملخصات.</string>
   <string name="glance_schedule_add_time">إضافة وقت</string>
   <string name="glance_schedule_remove_time">إزالة %1$s</string>
   <string name="glance_schedule_time_title">وقت الملخص</string>
@@ -114,12 +114,12 @@
     <item quantity="other">%1$d إشعار</item>
   </plurals>
   <plurals name="glance_summary_apps">
-    <item quantity="zero">%1$s من %2$d تطبيق</item>
+    <item quantity="zero">%1$s من دون تطبيقات</item>
     <item quantity="one">%1$s من تطبيق واحد</item>
     <item quantity="two">%1$s من تطبيقين</item>
     <item quantity="few">%1$s من %2$d تطبيقات</item>
     <item quantity="many">%1$s من %2$d تطبيقًا</item>
-    <item quantity="other">%1$s من %2$d تطبيق</item>
+    <item quantity="other">%1$s من دون تطبيقات</item>
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>صفر</item>

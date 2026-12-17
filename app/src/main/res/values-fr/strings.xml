@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">Écran de verrouillage DastLauncher</string>
-  <string name="lock_service_description">Verrouille l\'écran quand un geste que vous avez défini le demande. Il ne lit jamais l\'écran, votre saisie ni vos applis.</string>
+  <string name="lock_service_label">Verrouillage d\'écran DastLauncher</string>
+  <string name="lock_service_description">Verrouille l\'écran au moyen des gestes que vous avez définis. Il ne lit jamais l\'écran, vos saisies ni vos applis.</string>
   <string name="pin_request_title">Ajouter à vos favoris\u00A0?</string>
   <string name="pin_request_from_app">De %1$s</string>
   <string name="pin_request_add">Ajouter</string>
   <string name="pin_request_cancel">Annuler</string>
   <string name="pin_request_close">Fermer</string>
   <string name="pin_request_already_pinned">Déjà dans vos favoris</string>
-  <string name="pin_request_cannot_add">Ce raccourci ne peut plus être ajouté</string>
-  <string name="pin_request_private_space">Les raccourcis de l\'espace privé ne peuvent pas être ajoutés</string>
+  <string name="pin_request_cannot_add">Impossible d\'ajouter ce raccourci</string>
+  <string name="pin_request_private_space">Impossible d\'ajouter les raccourcis de l\'espace privé</string>
   <string name="pin_request_work_profile">Travail</string>
   <string name="pin_request_widget_title">Ajouter ce widget à votre écran d\'accueil\u00A0?</string>
   <string name="pin_request_add_widget">Ajouter le widget</string>
-  <string name="pin_request_widget_cannot_add">Ce widget ne peut plus être ajouté</string>
+  <string name="pin_request_widget_cannot_add">Impossible d\'ajouter ce widget</string>
 </resources>

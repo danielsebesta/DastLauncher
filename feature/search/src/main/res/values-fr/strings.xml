@@ -5,7 +5,7 @@
   <string name="search_action_close">Fermer la recherche</string>
   <string name="search_action_clear">Effacer le texte</string>
   <string name="search_best_match">Meilleur résultat. Appuyez sur Entrée pour l\'ouvrir.</string>
-  <string name="search_hint_empty">Tapez pour trouver une appli, calculer ou convertir des unités.</string>
+  <string name="search_hint_empty">Rechercher des applis, calculer ou convertir des unités</string>
   <string name="search_suggestions_heading">Applications suggérées</string>
   <string name="search_loading_apps">Chargement des applis</string>
   <string name="search_no_results">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
@@ -22,7 +22,7 @@
   <string name="search_source_contacts">Contacts</string>
   <string name="search_source_calendar">Agenda</string>
   <string name="search_source_files">Fichiers</string>
-  <string name="search_filter_all">Tout</string>
+  <string name="search_filter_all">Tous</string>
   <string name="search_filters_name">Filtrer les résultats</string>
 
   <string name="search_chip_call">Appeler</string>
@@ -58,23 +58,23 @@
     <item quantity="other">\u2212%d jours</item>
   </plurals>
   <string name="search_error_division_by_zero">Impossible de diviser par zéro</string>
-  <string name="search_error_too_large">Le résultat est trop grand</string>
+  <string name="search_error_too_large">Résultat trop élevé</string>
   <string name="search_error_outside_domain">Non défini pour cette valeur</string>
-  <string name="search_error_invalid_arguments">Arguments non valides pour cette opération</string>
+  <string name="search_error_invalid_arguments">Saisie non valide</string>
   <string name="search_boolean_true">vrai</string>
   <string name="search_boolean_false">faux</string>
 
   <string name="search_auto_launch">Ouverture de %1$s</string>
 
   <string name="search_message_app_unavailable">%1$s n\'est plus disponible</string>
-  <string name="search_message_nothing_can_open">Aucune appli ne peut ouvrir cela</string>
+  <string name="search_message_nothing_can_open">Aucune appli ne peut ouvrir cet élément</string>
   <string name="search_message_copied">Copié</string>
 
-  <string name="search_banner_shortcuts">Les raccourcis d\'applis nécessitent DastLauncher comme appli d\'accueil.</string>
-  <string name="search_banner_contacts">Autorisez DastLauncher à lire vos contacts pour trouver des personnes par leur nom.</string>
-  <string name="search_banner_calendar">Autorisez DastLauncher à lire votre agenda pour trouver des événements.</string>
-  <string name="search_banner_files">Autorisez DastLauncher à lire vos photos, vidéos et fichiers audio pour les trouver par leur nom.</string>
-  <string name="search_banner_contacts_blocked">Android ne demande plus l\'autorisation Contacts. Activez-la pour DastLauncher dans les paramètres.</string>
+  <string name="search_banner_shortcuts">Pour rechercher des raccourcis, définissez DastLauncher comme appli d\'accueil.</string>
+  <string name="search_banner_contacts">Autorisez DastLauncher à accéder à vos contacts pour rechercher des personnes.</string>
+  <string name="search_banner_calendar">Autorisez DastLauncher à accéder à votre agenda pour rechercher des événements.</string>
+  <string name="search_banner_files">Autorisez DastLauncher à accéder à vos photos, vidéos et fichiers audio pour les rechercher par leur nom.</string>
+  <string name="search_banner_contacts_blocked">Android ne demande plus l\'autorisation Contacts. Accordez-la à DastLauncher dans Paramètres.</string>
   <string name="search_banner_open_settings">Ouvrir les paramètres</string>
   <string name="search_banner_allow">Autoriser</string>
   <string name="search_banner_set_home">Définir comme appli d\'accueil</string>

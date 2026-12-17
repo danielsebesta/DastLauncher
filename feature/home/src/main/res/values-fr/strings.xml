@@ -14,15 +14,15 @@
   <string name="home_action_search">Rechercher</string>
   <string name="home_action_notifications">Notifications</string>
   <string name="home_action_lock_screen">Verrouiller l\'écran</string>
-  <string name="home_screen_lock_unavailable">Le verrouillage nécessite le service de verrouillage DastLauncher, qui est désactivé. Activez-le dans Paramètres, sous Gestes.</string>
-  <string name="home_notification_shade_unavailable">Android ne permet pas à DastLauncher d\'ouvrir le panneau de notifications sur ce téléphone. Balayez plutôt vers le bas depuis le bord supérieur.</string>
-  <string name="home_quick_settings_unavailable">Android ne permet pas à DastLauncher d\'ouvrir les réglages rapides sur ce téléphone. Balayez plutôt vers le bas depuis le bord supérieur.</string>
+  <string name="home_screen_lock_unavailable">Activez le service de verrouillage d\'écran dans Paramètres › Gestes.</string>
+  <string name="home_notification_shade_unavailable">Android ne permet pas à DastLauncher d\'ouvrir le panneau de notifications sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
+  <string name="home_quick_settings_unavailable">Android ne permet pas à DastLauncher d\'ouvrir les réglages rapides sur cet appareil. Balayez plutôt vers le bas depuis le haut de l\'écran.</string>
   <string name="home_action_add_widget">Ajouter un widget</string>
   <string name="home_corner_actions">Actions rapides</string>
   <string name="home_block_reset">Réinitialiser la position</string>
   <string name="home_block_handle">Déplacer l\'horloge et les favoris</string>
-  <string name="home_block_done">Fin du déplacement</string>
-  <string name="home_menu_title">Menu de l\'accueil</string>
+  <string name="home_block_done">Terminer le déplacement</string>
+  <string name="home_menu_title">Menu Accueil</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Modifier les favoris</string>
   <string name="home_menu_edit_favourites_summary">Réorganiser avec les flèches</string>
@@ -42,8 +42,8 @@
     <item quantity="many">%1$d applis</item>
     <item quantity="other">%1$d applis</item>
   </plurals>
-  <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez longuement sur une appli de la liste pour en ajouter un.</string>
-  <string name="home_error_title">Impossible de lire vos applis pour l\'instant</string>
+  <string name="home_empty_favourites">Aucun favori pour l\'instant. Appuyez de manière prolongée sur une appli de la liste pour l\'ajouter aux favoris.</string>
+  <string name="home_error_title">Impossible de charger les applis</string>
   <string name="home_error_retry">Réessayer</string>
   <string name="home_app_unavailable">%1$s n\'est plus disponible</string>
   <string name="home_options_action_failed">L\'ouverture a échoué. Réessayez.</string>
@@ -56,7 +56,7 @@
   <string name="home_tag_new">Nouvelle</string>
   <string name="home_tag_loading">%1$d\u00A0%%</string>
   <string name="home_work_apps_title">Applis professionnelles</string>
-  <string name="home_work_apps_needs_home_app">La mise en pause des applis professionnelles nécessite DastLauncher comme appli d\'accueil.</string>
+  <string name="home_work_apps_needs_home_app">Pour mettre en pause les applis professionnelles, définissez DastLauncher comme appli d\'accueil.</string>
   <string name="home_private_title">Espace privé</string>
   <string name="home_private_lock">Verrouiller</string>
   <string name="home_private_unlock">Déverrouiller</string>
@@ -68,14 +68,14 @@
   <string name="home_paused_message">Activez les applis professionnelles pour ouvrir %1$s.</string>
   <string name="home_paused_turn_on">Activer</string>
   <string name="home_paused_cancel">Annuler</string>
-  <string name="home_not_home_message">DastLauncher n\'est pas encore votre écran d\'accueil.</string>
+  <string name="home_not_home_message">DastLauncher n\'est pas encore votre appli d\'accueil.</string>
   <string name="home_not_home_set">Définir comme accueil</string>
   <string name="home_not_home_not_now">Plus tard</string>
   <string name="home_action_camera">Appareil photo</string>
-  <string name="home_action_button_choose">Choisir ce que fait le bouton</string>
-  <string name="home_camera_unavailable">Aucune appli ne peut prendre de photo pour l\'instant</string>
+  <string name="home_action_button_choose">Choisir l\'action du bouton</string>
+  <string name="home_camera_unavailable">Aucune appli appareil photo disponible</string>
   <string name="home_flashlight_unavailable">La lampe torche n\'est pas disponible pour l\'instant. Une autre appli utilise peut-être l\'appareil photo.</string>
-  <string name="home_system_app_unavailable">Aucune appli sur ce téléphone ne peut ouvrir cela</string>
+  <string name="home_system_app_unavailable">Aucune appli ne peut ouvrir cet élément</string>
   <string name="home_dast_notification_summary">Résumé des notifications</string>
   <string name="home_dast_notification_shade">Panneau de notifications</string>
   <string name="home_dast_settings">Paramètres DastLauncher</string>
@@ -89,7 +89,7 @@
   <string name="home_dast_shortcut_of">Ouvrir un raccourci de %1$s</string>
   <string name="home_dast_voice_assistant">Assistant vocal</string>
   <string name="home_dast_swipe_up">Balayer vers le haut\u00A0: %1$s</string>
-  <string name="home_dast_chooser_title">Ce que fait le bouton</string>
+  <string name="home_dast_chooser_title">Action du bouton</string>
   <string name="home_dast_chooser_current">Utilisé</string>
   <string name="home_dast_chooser_more">Plus de choix dans Paramètres</string>
   <string name="home_recently_installed_title">Installées récemment</string>
@@ -98,6 +98,6 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Ignorer la suggestion</string>
   <string name="home_suggestions_heading">Applications suggérées</string>
-  <string name="home_rail_teach_hint">Glissez le long du bord pour passer d\'une lettre à l\'autre</string>
+  <string name="home_rail_teach_hint">Glissez le long du bord pour atteindre directement une lettre</string>
   <string name="home_edit_favourites_done">Terminé</string>
 </resources>

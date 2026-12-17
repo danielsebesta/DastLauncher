@@ -6,7 +6,7 @@
   <string name="search_setting_wifi">Wi-Fi</string>
   <string name="search_setting_wifi_keywords">wifi, wi-fi, wireless network, internet, network, réseau sans fil, réseau</string>
   <string name="search_setting_bluetooth">Bluetooth</string>
-  <string name="search_setting_bluetooth_keywords">bluetooth, bt, pairing, headphones, appairage, casque</string>
+  <string name="search_setting_bluetooth_keywords">bluetooth, bt, pairing, headphones, appairage, casque, écouteurs</string>
   <string name="search_setting_mobile_network">Réseau mobile</string>
   <string name="search_setting_mobile_network_keywords">mobile network, carrier, sim, roaming, cellular, réseau mobile, opérateur, itinérance, données mobiles</string>
   <string name="search_setting_data_usage">Utilisation des données</string>
@@ -40,7 +40,7 @@
   <string name="search_setting_date_time">Date et heure</string>
   <string name="search_setting_date_time_keywords">date and time, time zone, clock, 24 hour format, date et heure, fuseau horaire, horloge, format 24 heures</string>
   <string name="search_setting_languages">Langues</string>
-  <string name="search_setting_languages_keywords">languages, language, region, czech, langues, langue, région, français, tchèque</string>
+  <string name="search_setting_languages_keywords">languages, language, region, locale, langues, langue, région, français</string>
   <string name="search_setting_keyboard">Clavier</string>
   <string name="search_setting_keyboard_keywords">keyboard, input method, gboard, spell check, clavier, méthode de saisie, correcteur orthographique</string>
   <string name="search_setting_developer_options">Options pour les développeurs</string>

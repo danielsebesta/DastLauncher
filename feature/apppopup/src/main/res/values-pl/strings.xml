@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">Zmień kolejność</string>
   <string name="apppopup_remove">Usuń</string>
   <string name="apppopup_add_apps">Dodaj aplikacje</string>
-  <string name="apppopup_open_app_sheet">Otwórz menu wiersza: %1$s</string>
+  <string name="apppopup_open_app_sheet">Otwórz menu aplikacji: %1$s</string>
   <string name="apppopup_app_options">Opcje aplikacji</string>
   <string name="apppopup_shortcut_options">Opcje skrótu</string>
   <string name="apppopup_undo">Cofnij</string>
@@ -91,7 +91,7 @@
   <string name="apppopup_popup_notifications_summary">Powiadomienia z tej aplikacji</string>
   <string name="apppopup_popup_shortcuts">Skróty</string>
   <string name="apppopup_popup_shortcuts_summary">Skróty aplikacji</string>
-  <string name="apppopup_popup_content_reset">Przywróć domyślne</string>
+  <string name="apppopup_popup_content_reset">Przywróć ustawienia domyślne</string>
   <string name="apppopup_pin_failed">Nie udało się przypiąć ani odpiąć skrótu</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d minuta dziś</item>
@@ -102,7 +102,7 @@
   <string name="apppopup_tile_favourite">Ulubione</string>
   <string name="apppopup_tile_icon">Ikona</string>
   <string name="apppopup_icon_system">Domyślna systemowa</string>
-  <string name="apppopup_icon_system_summary">Zgodnie z pakietem ikon i ikoną systemową</string>
+  <string name="apppopup_icon_system_summary">Używa pakietu ikon lub domyślnej ikony aplikacji</string>
   <string name="apppopup_heading_icon_packs">Pakiety ikon</string>
   <string name="apppopup_icon_themed">Pakiet ikon z motywem</string>
   <string name="apppopup_heading_symbols">Symbole</string>

@@ -87,11 +87,11 @@
   <string name="glance_summary_close">Zamknij podsumowanie</string>
   <string name="glance_summary_close_and_schedule">Zamknij i zaplanuj następne</string>
   <string name="glance_summary_next_at">Następne podsumowanie o %1$s</string>
-  <string name="glance_summary_schedule_hint">Jedno ciche powiadomienie tylko z liczbą powiadomień, o wybranych porach.</string>
+  <string name="glance_summary_schedule_hint">Jedno ciche powiadomienie tylko z liczbą powiadomień o wybranych porach.</string>
   <string name="glance_summary_channel_name">Podsumowanie powiadomień</string>
   <string name="glance_summary_channel_description">Ciche powiadomienie z liczbą oczekujących powiadomień.</string>
   <string name="glance_schedule_title">Dzienne podsumowanie</string>
-  <string name="glance_schedule_explanation">O wybranych porach DastLauncher wyświetli jedno ciche powiadomienie tylko z liczbą oczekujących powiadomień, bez ich treści. Dotknięcie go otworzy to podsumowanie.</string>
+  <string name="glance_schedule_explanation">O wybranych porach DastLauncher wyświetli jedno ciche powiadomienie tylko z liczbą oczekujących powiadomień, bez ich treści. Dotknięcie go otworzy podsumowanie.</string>
   <string name="glance_schedule_turn_on">Włącz</string>
   <string name="glance_schedule_cancel">Anuluj</string>
   <string name="glance_schedule_permission_denied">Powiadomienia dla DastLaunchera są zablokowane, więc nie można wyświetlić podsumowania. Zezwól na nie w ustawieniach systemu i spróbuj ponownie.</string>

@@ -4,7 +4,7 @@
   <string name="ui_notification_access_allow">Zezwól</string>
   <string name="ui_notification_access_not_now">Nie teraz</string>
   <string name="ui_notification_access_title">Dostęp do powiadomień</string>
-  <string name="ui_notification_access_why">DastLauncher odczytuje powiadomienia, żeby pokazać najnowsze pod wierszem aplikacji i wyświetlać ich liczbę na jej ikonie.</string>
+  <string name="ui_notification_access_why">DastLauncher odczytuje powiadomienia, żeby pokazać najnowsze pod wierszem aplikacji, wyświetlać ich liczbę na jej ikonie i pokazywać sterowanie multimediami.</string>
   <string name="ui_notification_access_private">Treść powiadomień zostaje w pamięci telefonu tylko podczas działania launchera. Nigdy nie jest zapisywana, nie opuszcza urządzenia, a DastLauncher nie ma dostępu do internetu.</string>
   <string name="ui_notification_access_continue">Kontynuuj</string>
   <string name="ui_notification_access_restricted_link">Blokada „Ustawienie ograniczone”?</string>

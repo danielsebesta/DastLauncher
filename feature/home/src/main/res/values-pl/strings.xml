@@ -55,7 +55,7 @@
   <string name="home_tag_paused">Wstrzymany</string>
   <string name="home_tag_archived">Zarchiwizowany</string>
   <string name="home_tag_new">Nowy</string>
-  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Aplikacje służbowe</string>
   <string name="home_work_apps_needs_home_app">Wstrzymywanie aplikacji służbowych wymaga, żeby DastLauncher był aplikacją ekranu głównego.</string>
   <string name="home_private_title">Przestrzeń prywatna</string>

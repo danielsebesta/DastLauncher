@@ -26,7 +26,7 @@
   <string name="search_filters_name">Filtruj wyniki</string>
 
   <string name="search_chip_call">Zadzwoń</string>
-  <string name="search_chip_message">Wiadomość</string>
+  <string name="search_chip_message">Wyślij wiadomość</string>
   <string name="search_chip_add_contact">Dodaj kontakt</string>
   <string name="search_chip_email">E-mail</string>
   <string name="search_chip_open">Otwórz</string>
@@ -75,7 +75,7 @@
   <string name="search_banner_shortcuts">Skróty aplikacji wymagają, żeby DastLauncher był aplikacją ekranu głównego.</string>
   <string name="search_banner_contacts">Zezwól DastLauncherowi na odczyt kontaktów, żeby znajdować osoby po nazwie.</string>
   <string name="search_banner_calendar">Zezwól DastLauncherowi na odczyt kalendarza, żeby znajdować wydarzenia.</string>
-  <string name="search_banner_files">Zezwól DastLauncherowi na odczyt zdjęć, filmów i dźwięków, żeby znajdować je po nazwie.</string>
+  <string name="search_banner_files">Zezwól DastLauncherowi na odczyt zdjęć, filmów i plików audio, żeby znajdować je po nazwie.</string>
   <string name="search_banner_contacts_blocked">Android już nie pyta o uprawnienie do kontaktów. Włącz je dla DastLaunchera w ustawieniach.</string>
   <string name="search_banner_open_settings">Otwórz ustawienia</string>
   <string name="search_banner_allow">Zezwól</string>
@@ -93,7 +93,7 @@
   <string name="search_engine_system">Systemowa wyszukiwarka internetowa</string>
   <string name="search_menu_engine_note">Tekst wyśle do tej wyszukiwarki Twoja przeglądarka, nie DastLauncher.</string>
   <string name="search_privacy_title">Szukaj w internecie</string>
-  <string name="search_privacy_message">Wpisany tekst opuszcza to urządzenie. Twoja przeglądarka wyśle go do %1$s, nie do DastLaunchera.</string>
+  <string name="search_privacy_message">Wpisany tekst opuszcza to urządzenie. Twoja przeglądarka wyśle go do %1$s; DastLauncher go nie wysyła.</string>
   <string name="search_privacy_confirm">Szukaj</string>
   <string name="search_privacy_cancel">Anuluj</string>
 

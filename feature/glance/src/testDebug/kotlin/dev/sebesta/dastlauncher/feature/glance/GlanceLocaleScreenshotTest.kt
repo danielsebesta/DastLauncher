@@ -32,7 +32,8 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.util.Calendar
+import java.time.ZoneId
+import java.time.ZonedDateTime
 
 /**
  * Records the clock header with its time and date written by [GlanceTimeText] in the app's language (German and
@@ -54,10 +55,11 @@ internal class GlanceLocaleScreenshotTest(private val locale: ScreenshotLocale) 
     fun matchesGolden() {
         RuntimeEnvironment.setQualifiers("+${locale.qualifiers}")
         val text = GlanceTimeText(ApplicationProvider.getApplicationContext<Context>())
-        val now = Calendar.getInstance().apply {
-            clear()
-            set(YEAR, Calendar.DECEMBER, DAY, HOUR, MINUTE)
-        }.timeInMillis
+        // A fixed moment in the device's own zone, which is the zone the header formats in: no wall clock is read,
+        // and the recorded text is the same on any day.
+        val now = ZonedDateTime.of(YEAR, MONTH, DAY, HOUR, MINUTE, 0, 0, ZoneId.systemDefault())
+            .toInstant()
+            .toEpochMilli()
         val state = GlanceUiState(
             clock = text.clockText(now),
             date = text.dateText(now),
@@ -93,6 +95,7 @@ internal class GlanceLocaleScreenshotTest(private val locale: ScreenshotLocale) 
     companion object {
         private const val HEADER_TAG = "glance header"
         private const val YEAR = 2026
+        private const val MONTH = 12
         private const val DAY = 12
         private const val HOUR = 14
         private const val MINUTE = 30

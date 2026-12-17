@@ -1,16 +1,22 @@
 package dev.sebesta.dastlauncher.feature.apppopup
 
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import org.junit.Rule
 import org.junit.Test
@@ -32,9 +38,13 @@ internal class RowPopupLandscapeScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
+    private var hostView: View? = null
+
     @Test
     fun matchesGolden() {
         composeRule.setContent {
+            val hostComposeView = LocalView.current
+            SideEffect { hostView = hostComposeView }
             DastLauncherTheme(wallpaper = WallpaperHint.NoColors) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag(SCREEN_TAG)) {
                     RowPopup(
@@ -47,10 +57,15 @@ internal class RowPopupLandscapeScreenshotTest {
                 }
             }
         }
-        composeRule.waitForIdle()
-        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImage(
+        awaitFirstFrame(
+            waitForIdle = composeRule::waitForIdle,
+            capture = { composeRule.onNodeWithTag(SCREEN_TAG).captureToImage().asAndroidBitmap() },
+            redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
+        composeRule.onNodeWithTag(SCREEN_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/RowPopup_Full_Landscape.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 

@@ -1,21 +1,24 @@
 package dev.sebesta.dastlauncher.core.ui
 
+import android.view.View
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
-import com.github.takahirom.roborazzi.captureRoboImage
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
@@ -23,6 +26,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.testing.awaitFirstFrame
+import dev.sebesta.dastlauncher.core.testing.captureRoboImageWhenSettled
 import dev.sebesta.dastlauncher.core.testing.screenshotOptions
 import dev.sebesta.dastlauncher.data.icons.PreviewAppIconLoader
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
@@ -51,10 +56,13 @@ internal class ThemedAppIconScreenshotTest {
 
     private var plateColour = Color.Unspecified
     private var glyphColour = Color.Unspecified
+    private var hostView: View? = null
 
     @Test
     fun theThemedGlyphIsTintedOnItsPlateAndTheColourIconIsNot() {
         composeRule.setContent {
+            val hostComposeView = LocalView.current
+            SideEffect { hostView = hostComposeView }
             DastLauncherTheme(
                 darkTheme = false,
                 colorSource = ColorSource.Seed(DefaultSeedColor),
@@ -88,11 +96,17 @@ internal class ThemedAppIconScreenshotTest {
                 }
             }
         }
+        awaitFirstFrame(
+            waitForIdle = composeRule::waitForIdle,
+            capture = { composeRule.onNodeWithTag(SCENE_TAG).captureToImage().asAndroidBitmap() },
+            redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
+        )
         waitForThemedGlyph()
         assertThemedGlyphAndColourIcon()
-        composeRule.onNodeWithTag(SCENE_TAG).captureRoboImage(
+        composeRule.onNodeWithTag(SCENE_TAG).captureRoboImageWhenSettled(
             filePath = "src/test/screenshots/ThemedAppIcon.png",
             roborazziOptions = screenshotOptions(),
+            waitForIdle = composeRule::waitForIdle,
         )
     }
 
@@ -111,11 +125,10 @@ internal class ThemedAppIconScreenshotTest {
         assertEquals(glyphColour.toArgb(), themed[themed.width / 2, themed.height / 2].toArgb())
         assertEquals(plateColour.toArgb(), themed[themed.width / NEAR_EDGE_DIVISOR, themed.height / 2].toArgb())
 
+        // The colour icon is drawn as it is: its white foreground is white exactly, with no blended placeholder under
+        // it and no tolerance on the channels.
         val colour = composeRule.onNodeWithTag(COLOUR_ICON_TAG).captureToImage().toPixelMap()
-        val colourCentre = colour[colour.width / 2, colour.height / 2]
-        assertEquals(1f, colourCentre.red, CHANNEL_TOLERANCE)
-        assertEquals(1f, colourCentre.green, CHANNEL_TOLERANCE)
-        assertEquals(1f, colourCentre.blue, CHANNEL_TOLERANCE)
+        assertEquals(Color.White.toArgb(), colour[colour.width / 2, colour.height / 2].toArgb())
     }
 
     private companion object {
@@ -126,7 +139,6 @@ internal class ThemedAppIconScreenshotTest {
 
         // One tenth of the icon's width: inside the glyph's plate, outside the shrunk glyph.
         const val NEAR_EDGE_DIVISOR = 10
-        const val CHANNEL_TOLERANCE = 0.01f
         val MapsId = AppEntryId("preview.maps", "Main", profileSerial = 0)
     }
 }

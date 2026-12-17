@@ -5,12 +5,12 @@
   <string name="designsystem_action_back">חזרה</string>
   <plurals name="designsystem_notification_count">
     <item quantity="one">התראה אחת</item>
-    <item quantity="two">%1$d התראות</item>
+    <item quantity="two">שתי התראות</item>
     <item quantity="other">%1$d התראות</item>
   </plurals>
   <plurals name="designsystem_notification_count_over_cap">
     <item quantity="one">יותר מהתראה אחת</item>
-    <item quantity="two">יותר מ-%1$s התראות</item>
+    <item quantity="two">יותר משתי התראות</item>
     <item quantity="other">יותר מ-%1$s התראות</item>
   </plurals>
   <string name="designsystem_notification_count_capped">%1$s+</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="usagebreaker_title">רגע לפני %1$s</string>
-  <string name="usagebreaker_message">הוגדרה השהיה לפני פתיחת האפליקציה הזו. אפשר לקחת נשימה.</string>
+  <string name="usagebreaker_message">אפשר לקחת נשימה לפני הפתיחה.</string>
   <string name="usagebreaker_breathe_in">שאיפה</string>
   <string name="usagebreaker_breathe_out">נשיפה</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>

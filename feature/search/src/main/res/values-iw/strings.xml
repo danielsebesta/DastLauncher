@@ -5,11 +5,11 @@
   <string name="search_action_close">סגירת החיפוש</string>
   <string name="search_action_clear">ניקוי הטקסט</string>
   <string name="search_best_match">ההתאמה הטובה ביותר. לחיצה על Enter תפתח אותה.</string>
-  <string name="search_hint_empty">הקלדה למציאת אפליקציה, חישוב או המרת יחידות.</string>
+  <string name="search_hint_empty">חיפוש אפליקציות, חישוב או המרת יחידות</string>
   <string name="search_suggestions_heading">אפליקציות מוצעות</string>
   <string name="search_loading_apps">טוען אפליקציות</string>
   <string name="search_no_results">אין תוצאות עבור „%1$s”</string>
-  <string name="search_no_results_hint">לחיצה על Enter תחפש באינטרנט. הדפדפן שלך שולח את הטקסט למנוע החיפוש, לא DastLauncher.</string>
+  <string name="search_no_results_hint">לחיצה על Enter תחפש באינטרנט בדפדפן.</string>
   <string name="search_store_row">חיפוש „%1$s” ב-%2$s</string>
   <string name="search_store_generic">חנות אפליקציות</string>
   <string name="search_show_all">הצגת הכל (%1$d)</string>
@@ -59,8 +59,8 @@
   </plurals>
   <string name="search_error_division_by_zero">לא ניתן לחלק באפס</string>
   <string name="search_error_too_large">התוצאה גדולה מדי</string>
-  <string name="search_error_outside_domain">לא מוגדר לערך הזה</string>
-  <string name="search_error_invalid_arguments">ארגומנטים לא תקינים לפעולה הזו</string>
+  <string name="search_error_outside_domain">לא מוגדר</string>
+  <string name="search_error_invalid_arguments">קלט לא תקין</string>
   <string name="search_boolean_true">אמת</string>
   <string name="search_boolean_false">שקר</string>
 
@@ -70,11 +70,11 @@
   <string name="search_message_nothing_can_open">אין אפליקציה שיכולה לפתוח את זה</string>
   <string name="search_message_copied">הועתק</string>
 
-  <string name="search_banner_shortcuts">קיצורי דרך של אפליקציות דורשים ש-DastLauncher יהיה אפליקציית הבית.</string>
-  <string name="search_banner_contacts">יש לאפשר ל-DastLauncher לקרוא את אנשי הקשר כדי למצוא אנשים לפי שם.</string>
-  <string name="search_banner_calendar">יש לאפשר ל-DastLauncher לקרוא את היומן כדי למצוא אירועים.</string>
-  <string name="search_banner_files">יש לאפשר ל-DastLauncher לקרוא את התמונות, הסרטונים וקובצי השמע כדי למצוא אותם לפי שם.</string>
-  <string name="search_banner_contacts_blocked">אנדרואיד לא מבקש יותר הרשאת אנשי קשר. יש להפעיל אותה עבור DastLauncher בהגדרות.</string>
+  <string name="search_banner_shortcuts">יש להגדיר את DastLauncher כאפליקציית הבית כדי לחפש קיצורי דרך.</string>
+  <string name="search_banner_contacts">יש לאפשר גישה לאנשי קשר כדי לחפש אנשים.</string>
+  <string name="search_banner_calendar">יש לאפשר גישה ליומן כדי לחפש אירועים.</string>
+  <string name="search_banner_files">יש לאפשר גישה למדיה כדי לחפש קבצים.</string>
+  <string name="search_banner_contacts_blocked">הרשאת אנשי הקשר כבויה. יש להפעיל אותה בהגדרות.</string>
   <string name="search_banner_open_settings">פתיחת הגדרות</string>
   <string name="search_banner_allow">לאפשר</string>
   <string name="search_banner_set_home">הגדרה כאפליקציית הבית</string>
@@ -87,11 +87,11 @@
   <string name="search_menu_calculator">מחשבון</string>
   <string name="search_menu_swipe_up">החלקה למעלה לחיפוש</string>
   <string name="search_engine_none">ללא</string>
-  <string name="search_engine_none_summary">שום דבר לא נשלח לאינטרנט</string>
+  <string name="search_engine_none_summary">חיפוש באינטרנט כבוי</string>
   <string name="search_engine_system">חיפוש האינטרנט של המערכת</string>
-  <string name="search_menu_engine_note">הדפדפן שלך שולח את הטקסט למנוע הזה, לא DastLauncher.</string>
+  <string name="search_menu_engine_note">החיפושים נפתחים בדפדפן.</string>
   <string name="search_privacy_title">חיפוש באינטרנט</string>
-  <string name="search_privacy_message">הטקסט שהוקלד יוצא מהמכשיר הזה. הדפדפן שלך שולח אותו ל-%1$s, לא DastLauncher.</string>
+  <string name="search_privacy_message">פותח את החיפוש ב-%1$s באמצעות הדפדפן.</string>
   <string name="search_privacy_confirm">חיפוש</string>
   <string name="search_privacy_cancel">ביטול</string>
 

@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">בחירת וידג׳ט</string>
-  <string name="widgets_picker_subtitle">יש לבחור וידג׳ט להוספה למסך הבית</string>
+  <string name="widgets_picker_subtitle">הקשה על וידג׳ט מוסיפה אותו</string>
   <string name="widgets_picker_suggestions">הצעות</string>
   <string name="widgets_picker_expanded">מורחב</string>
   <string name="widgets_picker_collapsed">מכווץ</string>
   <plurals name="widgets_picker_widget_count">
     <item quantity="one">וידג׳ט אחד</item>
-    <item quantity="two">%1$d וידג׳טים</item>
+    <item quantity="two">שני וידג׳טים</item>
     <item quantity="other">%1$d וידג׳טים</item>
   </plurals>
   <string name="widgets_picker_search">חיפוש וידג׳טים</string>
@@ -27,13 +27,13 @@
   <string name="widgets_options">אפשרויות וידג׳ט</string>
   <string name="widgets_action_settings">הגדרות וידג׳ט</string>
   <string name="widgets_action_replace_clock">החלפת השעון</string>
-  <string name="widgets_action_replace_clock_summary">הצגת הווידג׳ט הזה במקום השעון</string>
+  <string name="widgets_action_replace_clock_summary">הצגה במקום השעון</string>
   <string name="widgets_action_show_clock">הצגת שעון</string>
   <string name="widgets_action_fill_screen">מילוי המסך</string>
-  <string name="widgets_action_fill_screen_summary">כיסוי המסך עד ליציאה</string>
+  <string name="widgets_action_fill_screen_summary">הרחבה למסך מלא</string>
   <string name="widgets_fill_screen_close">סגירה</string>
   <string name="widgets_action_full_width">רוחב מלא</string>
-  <string name="widgets_action_full_width_summary">מקצה לקצה בלי שוליים בצדדים</string>
+  <string name="widgets_action_full_width_summary">הסרת שולי הצד</string>
   <string name="widgets_action_move">הזזה</string>
   <string name="widgets_action_move_up">הזזה למעלה</string>
   <string name="widgets_action_move_down">הזזה למטה</string>

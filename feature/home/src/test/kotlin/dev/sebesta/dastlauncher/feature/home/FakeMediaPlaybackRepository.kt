@@ -36,6 +36,10 @@ internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
         commands += "stop"
     }
 
+    override fun dismissCard() {
+        commands += "dismissCard"
+    }
+
     override fun hideCard() {
         commands += "hideCard"
     }

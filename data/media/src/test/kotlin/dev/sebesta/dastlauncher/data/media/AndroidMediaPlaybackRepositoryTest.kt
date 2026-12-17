@@ -203,6 +203,35 @@ class AndroidMediaPlaybackRepositoryTest {
     }
 
     @Test
+    fun aPlayerThatPausesAndDropsItsSessionTogetherKeepsTheCard() = runTest {
+        val controller = playing("video.app", "Clip")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+        assertNotNull(repository.card.value)
+
+        // The pause lands on the controller, but the session leaves the active set before the callback runs.
+        controller.playback = playbackState(PlaybackState.STATE_PAUSED)
+        gateway.controllers = emptyList()
+        repository.refresh()
+
+        assertEquals("Clip", repository.card.value?.title)
+    }
+
+    @Test
+    fun dismissingPausesStopsAndHidesTheCard() = runTest {
+        val controller = playing("music.app", "Song")
+        gateway.controllers = listOf(controller)
+        val repository = repository(backgroundScope)
+        repository.refresh()
+
+        repository.dismissCard()
+
+        assertEquals(listOf("pause", "stop"), controller.transport.calls)
+        assertNull(repository.card.value)
+    }
+
+    @Test
     fun losingAccessHidesTheCard() = runTest {
         val controller = playing("music.app", "Song")
         gateway.controllers = listOf(controller)

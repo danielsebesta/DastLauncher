@@ -19,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeLeft
 import androidx.test.core.app.ApplicationProvider
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.mediacard.preview.MediaCardPreviewData
@@ -167,6 +168,15 @@ class MediaCardTest {
         compose.onNodeWithContentDescription(string(R.string.media_card_progress)).performTouchInput { click(center) }
 
         assertTrue(events.none { it is MediaCardEvent.SeekTo })
+    }
+
+    @Test
+    fun swipingTheCardAwayDismissesTheMusic() {
+        show()
+        compose.onNodeWithText("Midnight City").performTouchInput { swipeLeft() }
+        compose.waitForIdle()
+
+        assertTrue(events.contains(MediaCardEvent.Dismiss))
     }
 
     @Test

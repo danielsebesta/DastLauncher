@@ -44,10 +44,13 @@ internal class SessionTracker(
      * that leaves goes at once, so Stop keeps hiding the card.
      */
     private fun releaseOrKeepPaused(key: String) {
-        val state = sessions[key] ?: return
-        val pausedAt = state.pausedAt
+        val last = sessions[key] ?: return
+        // A player may drop its session in the same breath as the pause, before the callback ran: read it once more.
+        val reread = readSession(last, last.controller, last.listOrder, last.profileKind)
+        val paused = listOf(reread, last).firstOrNull { it.pausedAt != null }
+        val pausedAt = paused?.pausedAt
         val keep = pausedAt != null && clock().isBefore(pausedAt.plus(MediaCardSelector.pausedVisibleDuration))
-        if (keep) sessions[key] = state.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
+        if (keep) sessions[key] = paused.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
     }
 
     /** Re-reads one session after its controller reported a change, then notifies [onChanged]. */

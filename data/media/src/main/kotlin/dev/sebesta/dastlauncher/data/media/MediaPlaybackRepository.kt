@@ -28,6 +28,9 @@ interface MediaPlaybackRepository {
     /** Hides the card for the visible session without pausing playback (spec 2.6 rule 28). */
     fun hideCard()
 
+    /** Pauses and stops the visible session and hides its card: the swipe that sends the music away. */
+    fun dismissCard()
+
     /** Shows the card again after [hideCard], for the session playing now (parity M2 header toggle). */
     fun showCard()
 

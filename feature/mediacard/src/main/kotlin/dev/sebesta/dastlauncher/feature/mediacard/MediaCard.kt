@@ -52,7 +52,7 @@ fun MediaCard(
         val dismissState = rememberSwipeToDismissBoxState(
             confirmValueChange = { value ->
                 if (value != SwipeToDismissBoxValue.Settled) {
-                    onEvent(MediaCardEvent.Hide)
+                    onEvent(MediaCardEvent.Dismiss)
                 }
                 true
             },

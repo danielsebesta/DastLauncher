@@ -11,6 +11,7 @@ internal fun MediaPlaybackRepository.onCardEvent(action: MediaCardEvent) {
         MediaCardEvent.Next -> next()
         MediaCardEvent.Stop -> stop()
         is MediaCardEvent.SeekTo -> seekTo(action.positionMs)
+        MediaCardEvent.Dismiss -> dismissCard()
         MediaCardEvent.Hide -> hideCard()
         MediaCardEvent.Show -> showCard()
         MediaCardEvent.OpenSession -> openSession()

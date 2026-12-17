@@ -124,7 +124,7 @@ The summary answers "what is waiting for me?" in one calm list, on request. It i
 | Silent notifications only | Hidden on Home by default; Row popup shows them under `"Silent"` | Open Row popup, or turn on `"Show silent notifications on home"` |
 | System-redacted sensitive notification (Android 15+) | Row popup shows system placeholder text; Home Preview omits body | Grant `ROLE_HOME`, or open the notification directly |
 | Non-clearable notification | Dismiss button absent in Row popup; swipe snaps back with `"Can't be dismissed"` | Handle in owning app |
-| Media paused | Card stays for 15 minutes (when `"Keep paused player briefly"` is On) | Tap Play, dismiss locally, or wait 15 minutes |
+| Media paused | Card stays for 15 minutes (when `"Keep paused player briefly"` is On) | Tap Play, swipe it away (stops the music), or wait 15 minutes |
 | Media session ended | Card collapses and space is freed | Normal state |
 | Work paused / Private Space locked | Work and private notifications and sessions purged from memory within 1 second | Turn work profile on / unlock Private Space |
 | Summary without access | Summary sheet shows the access banner, no rows | `"Allow"` -> explanation -> system page, or `"Not now"` |
@@ -188,7 +188,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 10. Submitting an inline reply via `RemoteInput` inside the Row popup delivers the typed text to the test receiver's `PendingIntent` and clears the input field; a failing `PendingIntent` preserves the draft and shows a snackbar.
 11. Swiping or tapping Dismiss on a clearable card removes it via `cancelNotification(key)`; attempting to swipe a non-clearable card springs it back with `"Can't be dismissed"`.
 12. Progress notifications (`EXTRA_PROGRESS_MAX = 100`) render a progress ring around the app icon and update live as progress advances.
-13. Media card appears when a test `MediaSession` enters `STATE_PLAYING`, updates on track metadata change, survives swipe-hide locally without pausing playback, stays 15 minutes when `STATE_PAUSED` (or hides immediately if setting is Off), and collapses immediately on `STATE_STOPPED` or session release.
+13. Media card appears when a test `MediaSession` enters `STATE_PLAYING`, updates on track metadata change, is hidden by the overflow menu's Hide without pausing playback, is paused, stopped and hidden by a swipe either way (maintainer decision, 2026-12-17), stays 15 minutes when `STATE_PAUSED` (or hides immediately if setting is Off), and collapses immediately on `STATE_STOPPED` or session release.
 14. Locking Private Space or pausing the work profile clears all notifications and media sessions for that `UserHandle` from memory within 1 second.
 15. After a scripted session receiving notifications with distinctive sentinel strings and playing media with album art, inspecting the app's data directory (`Room`, `DataStore`, `cache/`, `files/`, `logcat`) finds zero occurrences of any notification text, sender, package notification key, or media title.
 16. `toString()` of every type in rule 36 contains none of its sentinel strings (one unit test each), and no image file exists in the cache or files directory after a session with avatars and album art (rule 35).

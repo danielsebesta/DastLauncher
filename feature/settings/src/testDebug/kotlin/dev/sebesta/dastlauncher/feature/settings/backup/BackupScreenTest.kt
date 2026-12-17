@@ -39,7 +39,7 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("Backups are unencrypted unless you set a password.")
             .assertIsDisplayed()
         composeRule.onNodeWithText("Export backup").performClick()
-        composeRule.onNodeWithText("Import from a file").performClick()
+        composeRule.onNodeWithText("Import backup").performClick()
         composeRule.onNodeWithText("Reset all settings").performClick()
 
         assertEquals(
@@ -56,32 +56,32 @@ internal class BackupScreenTest {
     fun anExportAnswersWithALineNamingTheFile() {
         show(BackupPreviewData.exported)
 
-        composeRule.onNodeWithText("Backup written to DastLauncher backup 2026-12-13.json").assertIsDisplayed()
+        composeRule.onNodeWithText("Backup saved to DastLauncher backup 2026-12-13.json").assertIsDisplayed()
     }
 
     @Test
     fun aBusyPageSaysWhatItIsDoing() {
         show(BackupPreviewData.reading)
 
-        composeRule.onNodeWithText("Reading the file").assertIsDisplayed()
+        composeRule.onNodeWithText("Reading backup…").assertIsDisplayed()
     }
 
     @Test
     fun theConfirmationCarriesTheFileAndAnswersItsBoxes() {
         show(BackupPreviewData.confirm)
 
-        composeRule.onNodeWithText("Replace the selected sections?").assertIsDisplayed()
+        composeRule.onNodeWithText("Replace selected sections?").assertIsDisplayed()
         composeRule.onNodeWithText("Theme: Dark").assertIsDisplayed()
         composeRule.onNodeWithText("Wallpaper dim: 30%").assertIsDisplayed()
         composeRule.onNodeWithText("Some settings from a newer version will be skipped").assertIsDisplayed()
-        composeRule.onNodeWithText("Some apps may still be installing. Importing this file again later is safe.")
+        composeRule.onNodeWithText("Some apps may still be installing. You can import again later.")
             .assertIsDisplayed()
-        composeRule.onNodeWithText("Not restored: Icon choices").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("2 apps in the file are not installed", substring = true).performScrollTo()
+        composeRule.onNodeWithText("Not restored: Icons").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("2 apps not installed", substring = true).performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("1 icon pack is not installed", substring = true).performScrollTo()
+        composeRule.onNodeWithText("1 icon pack not installed", substring = true).performScrollTo()
             .assertIsDisplayed()
-        composeRule.onNodeWithText("3 items are skipped").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("3 items skipped").performScrollTo().assertIsDisplayed()
 
         composeRule.onNodeWithText("Usage history").performScrollTo().performClick()
         composeRule.onNodeWithText("Replace").performClick()
@@ -101,8 +101,8 @@ internal class BackupScreenTest {
     fun aRefusalNamesItsReasonAndOffersAnotherFile() {
         show(BackupPreviewData.refused)
 
-        composeRule.onNodeWithText("Nothing was changed").assertIsDisplayed()
-        composeRule.onNodeWithText("The file is not a DastLauncher backup.").assertIsDisplayed()
+        composeRule.onNodeWithText("Couldn't restore").assertIsDisplayed()
+        composeRule.onNodeWithText("Not a DastLauncher backup.").assertIsDisplayed()
 
         composeRule.onNodeWithText("Choose another file").performClick()
         composeRule.onNodeWithText("Close").performClick()
@@ -120,7 +120,7 @@ internal class BackupScreenTest {
         composeRule.onNodeWithText("Restored").assertIsDisplayed()
         composeRule.onNodeWithText("Settings · 12 changes").assertIsDisplayed()
         composeRule.onNodeWithText("com.example.maps · app not installed").assertIsDisplayed()
-        composeRule.onNodeWithText("The glance search button was turned on so settings stay reachable")
+        composeRule.onNodeWithText("Search button enabled so Settings stays reachable")
             .assertIsDisplayed()
 
         composeRule.onNodeWithText("Close").performClick()

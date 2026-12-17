@@ -40,7 +40,7 @@ class SettingsSearchViewModelTest {
             R.string.settings_search_synonyms_private_space to "soukromý prostor",
             R.string.settings_language_title to "Language",
             R.string.settings_search_synonyms_language to
-                "language, jazyk, locale, system language, app language, translation",
+                "language, locale, system language, app language, translation",
         ),
     )
 
@@ -72,10 +72,10 @@ class SettingsSearchViewModelTest {
     }
 
     @Test
-    fun languageIsFindableByEnglishAndCzechTerms() = withViewModel { viewModel ->
+    fun languageIsFindableByItsEnglishTerms() = withViewModel { viewModel ->
         viewModel.onEvent(SettingsEvent.SearchQueryChanged("language"))
         assertEquals(listOf(SearchableSetting.Language), settled().searchResults)
-        viewModel.onEvent(SettingsEvent.SearchQueryChanged("jazyk"))
+        viewModel.onEvent(SettingsEvent.SearchQueryChanged("locale"))
         assertEquals(listOf(SearchableSetting.Language), settled().searchResults)
     }
 

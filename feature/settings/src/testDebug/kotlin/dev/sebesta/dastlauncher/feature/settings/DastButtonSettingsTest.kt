@@ -28,7 +28,7 @@ internal class DastButtonSettingsTest : SettingsScreenTestBase() {
     fun theSwitchTurnsTheButtonOffWithItsActionsKept() {
         show(state)
 
-        composeRule.onNodeWithText("Show the Dast Button").performScrollTo().performClick()
+        composeRule.onNodeWithText("Show Dast Button").performScrollTo().performClick()
 
         assertEquals(listOf(SettingsEvent.DastButtonChanged(DastButtonSettings(enabled = false))), events)
     }
@@ -65,7 +65,7 @@ internal class DastButtonSettingsTest : SettingsScreenTestBase() {
 
         composeRule.onNodeWithText("Tap").performScrollTo().performClick()
         composeRule.onAllNodes(hasScrollAction()).onLast()
-            .performScrollToNode(hasText("Turn on the lock service in Gestures to use this"))
+            .performScrollToNode(hasText("Turn on Lock screen service in Gestures"))
 
         composeRule.onAllNodesWithText("Lock screen").onFirst().assertIsNotEnabled()
     }

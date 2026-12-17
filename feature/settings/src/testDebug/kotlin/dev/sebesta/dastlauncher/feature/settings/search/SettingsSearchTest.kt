@@ -71,9 +71,9 @@ internal class SettingsSearchTest {
     }
 
     @Test
-    fun privateSpaceIsFoundInEnglishAndCzech() {
+    fun privateSpaceIsFoundByItsEnglishTerms() {
         assertTrue(SearchableSetting.PrivateSpace in search("private space"))
-        assertTrue(SearchableSetting.PrivateSpace in search("soukromý prostor"))
+        assertTrue(SearchableSetting.PrivateSpace in search("secret apps"))
         assertTrue(SearchableSetting.PrivateSpaceHideWhenLocked in search("hide when locked"))
     }
 

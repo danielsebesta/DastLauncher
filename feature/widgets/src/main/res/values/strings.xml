@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="widgets_picker_title">Select a widget</string>
-  <string name="widgets_picker_subtitle">Pick a widget to add to Home</string>
+  <string name="widgets_picker_title">Select widget</string>
+  <string name="widgets_picker_subtitle">Tap a widget to add it</string>
   <string name="widgets_picker_suggestions">Suggestions</string>
   <string name="widgets_picker_expanded">Expanded</string>
   <string name="widgets_picker_collapsed">Collapsed</string>
@@ -26,18 +26,18 @@
   <string name="widgets_options">Widget options</string>
   <string name="widgets_action_settings">Widget settings</string>
   <string name="widgets_action_replace_clock">Replace clock</string>
-  <string name="widgets_action_replace_clock_summary">Show this widget instead of the clock</string>
+  <string name="widgets_action_replace_clock_summary">Show instead of the clock</string>
   <string name="widgets_action_show_clock">Show clock</string>
   <string name="widgets_action_fill_screen">Fill screen</string>
-  <string name="widgets_action_fill_screen_summary">Cover the screen until you leave</string>
+  <string name="widgets_action_fill_screen_summary">Expand to full screen</string>
   <string name="widgets_fill_screen_close">Close</string>
   <string name="widgets_action_full_width">Full width</string>
-  <string name="widgets_action_full_width_summary">Span edge to edge without side padding</string>
+  <string name="widgets_action_full_width_summary">Remove side margins</string>
   <string name="widgets_action_move">Move</string>
   <string name="widgets_action_move_up">Move up</string>
   <string name="widgets_action_move_down">Move down</string>
   <string name="widgets_action_resize">Resize</string>
-  <string name="widgets_action_reconfigure">Reconfigure</string>
+  <string name="widgets_action_reconfigure">Configure</string>
   <string name="widgets_action_fixed_height">Fixed height</string>
   <string name="widgets_resize_done">Done</string>
   <string name="widgets_resize_increase">Increase height</string>

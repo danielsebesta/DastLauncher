@@ -19,10 +19,10 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theHomeSwitchesToggleAtOnce() {
         show(SettingsPreviewData.home)
-        composeRule.onNodeWithText("Show favourite names").performScrollTo()
-        composeRule.onNodeWithText("Show favourite names").performClick()
-        composeRule.onNodeWithText("Show the rail").performScrollTo()
-        composeRule.onNodeWithText("Show the rail").performClick()
+        composeRule.onNodeWithText("Show favorite names").performScrollTo()
+        composeRule.onNodeWithText("Show favorite names").performClick()
+        composeRule.onNodeWithText("Alphabet rail").performScrollTo()
+        composeRule.onNodeWithText("Alphabet rail").performClick()
         composeRule.onNodeWithText("Vibrate on each letter").performScrollTo()
         composeRule.onNodeWithText("Vibrate on each letter").performClick()
 
@@ -58,7 +58,7 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
     fun theHomePageStatesTheRoleAndOffersTheThumbSide() {
         show(SettingsPreviewData.home)
 
-        composeRule.onNodeWithText("DastLauncher is not your home screen").assertIsDisplayed()
+        composeRule.onNodeWithText("Not set as default").assertIsDisplayed()
         composeRule.onNodeWithText("Thumb side").performClick()
         composeRule.onAllNodesWithText("Right").onFirst().performClick()
 
@@ -91,8 +91,8 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
     fun theHideStatusBarSwitchTogglesAtOnce() {
         show(SettingsPreviewData.home)
 
-        composeRule.onNodeWithText("Hide the status bar").performScrollTo()
-        composeRule.onNodeWithText("Hide the status bar").performClick()
+        composeRule.onNodeWithText("Hide status bar").performScrollTo()
+        composeRule.onNodeWithText("Hide status bar").performClick()
 
         assertEquals(listOf(SettingsEvent.HideStatusBarChanged(on = true)), events)
     }
@@ -100,7 +100,7 @@ internal class HomeSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theHomeScreenAppRowAsksTheHostForTheSystemPage() {
         show(SettingsPreviewData.home)
-        composeRule.onNodeWithText("Home screen app").performClick()
+        composeRule.onNodeWithText("Default home app").performClick()
 
         assertEquals(SettingsEvent.OpenHomeSettingsRequested, events.single())
     }

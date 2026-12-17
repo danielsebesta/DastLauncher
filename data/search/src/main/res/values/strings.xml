@@ -40,7 +40,7 @@
   <string name="search_setting_date_time">Date and time</string>
   <string name="search_setting_date_time_keywords">date and time, time zone, clock, 24 hour format</string>
   <string name="search_setting_languages">Languages</string>
-  <string name="search_setting_languages_keywords">languages, language, region, czech</string>
+  <string name="search_setting_languages_keywords">languages, language, region, locale</string>
   <string name="search_setting_keyboard">Keyboard</string>
   <string name="search_setting_keyboard_keywords">keyboard, input method, gboard, spell check</string>
   <string name="search_setting_developer_options">Developer options</string>

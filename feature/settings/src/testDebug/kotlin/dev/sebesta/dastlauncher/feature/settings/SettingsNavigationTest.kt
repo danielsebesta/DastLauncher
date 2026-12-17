@@ -106,7 +106,7 @@ internal class SettingsNavigationTest {
 
         composeRule.onNode(hasSetTextAction()).performTextInput("thumb")
         composeRule.onNodeWithText("Thumb side").performClick()
-        composeRule.onNodeWithText("Show the rail").assertExists()
+        composeRule.onNodeWithText("Alphabet rail").assertExists()
         composeRule.onNodeWithContentDescription("Back").performClick()
 
         composeRule.onNodeWithText("Thumb side").assertIsDisplayed()
@@ -119,8 +119,8 @@ internal class SettingsNavigationTest {
         show()
 
         composeRule.onNodeWithText("Home").performClick()
-        composeRule.onNodeWithText("Show the rail").performScrollTo()
-        composeRule.onNodeWithText("Show the rail").performClick()
+        composeRule.onNodeWithText("Alphabet rail").performScrollTo()
+        composeRule.onNodeWithText("Alphabet rail").performClick()
 
         composeRule.waitForIdle()
         assertEquals(false, settings.home.value.showRail)
@@ -147,8 +147,8 @@ internal class SettingsNavigationTest {
         composeRule.onNodeWithText("Notifications and media").performClick()
         composeRule.onNodeWithText("Notification access").performClick()
 
-        composeRule.onNodeWithText("DastLauncher reads notifications", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("Shows notification previews", substring = true).assertIsDisplayed()
         composeRule.onNodeWithText("Not now").performClick()
-        composeRule.onNodeWithText("DastLauncher reads notifications", substring = true).assertDoesNotExist()
+        composeRule.onNodeWithText("Shows notification previews", substring = true).assertDoesNotExist()
     }
 }

@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="glance_action_open_clock">Open the clock</string>
-  <string name="glance_action_open_calendar">Open the calendar</string>
-  <string name="glance_action_open_alarm">Open the alarm</string>
+  <string name="glance_action_open_clock">Open clock</string>
+  <string name="glance_action_open_calendar">Open calendar</string>
+  <string name="glance_action_open_alarm">Open alarm</string>
   <string name="glance_action_open_battery">Open battery settings</string>
-  <string name="glance_action_open_event">Open the event</string>
+  <string name="glance_action_open_event">Open event</string>
   <string name="glance_action_allow_calendar">Allow calendar access</string>
   <string name="glance_action_hide_media">Hide media controls</string>
   <string name="glance_action_show_media">Show media controls</string>
   <string name="glance_action_open_menu">Open home menu</string>
   <string name="glance_action_open_search">Open search</string>
-  <string name="glance_action_lock_screen">Lock the screen</string>
-  <string name="glance_action_open_app">Open the app</string>
+  <string name="glance_action_lock_screen">Lock screen</string>
+  <string name="glance_action_open_app">Open app</string>
 
   <string name="glance_menu_title">Home menu</string>
   <string name="glance_menu_clock_style">Clock style</string>
@@ -32,15 +32,15 @@
   <!-- Second line of the spelled-out clock for minutes :01–:09; %1$s is a word from glance_clock_numbers. -->
   <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>
-  <string name="glance_menu_calendar_summary">Show the next event in the header</string>
+  <string name="glance_menu_calendar_summary">Show next event</string>
   <string name="glance_menu_add_widget">Add custom widget</string>
   <string name="glance_menu_move_resize_widget">Move / resize widget</string>
   <string name="glance_menu_show_media">Show media player</string>
   <string name="glance_menu_battery_percentage">Show battery percentage</string>
   <string name="glance_menu_battery_percentage_summary">Always show battery in the header</string>
-  <string name="glance_menu_move_block">Move clock &amp; favourites</string>
-  <string name="glance_menu_go_to_favourites">Go to favourites</string>
-  <string name="glance_menu_go_to_favourites_summary">Long-press a favourite to reorder</string>
+  <string name="glance_menu_move_block">Move clock &amp; favorites</string>
+  <string name="glance_menu_go_to_favourites">Go to favorites</string>
+  <string name="glance_menu_go_to_favourites_summary">Touch &amp; hold a favorite to reorder</string>
   <string name="glance_menu_settings">DastLauncher settings</string>
 
   <string name="glance_slot_alarm">Alarm %1$s</string>
@@ -60,7 +60,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Notification summary</string>
-  <string name="glance_menu_notification_summary_summary">What is waiting, app by app</string>
+  <string name="glance_menu_notification_summary_summary">Unread notifications by app</string>
 
   <string name="glance_summary_title">Notification summary</string>
   <string name="glance_summary_open">Open</string>
@@ -70,7 +70,7 @@
   <string name="glance_summary_open_failed">Can\'t open notification</string>
   <string name="glance_summary_empty_title">No notifications</string>
   <string name="glance_summary_empty_message">You\'re all caught up.</string>
-  <string name="glance_summary_access_message">Turn on notification access to see a summary of your notifications here</string>
+  <string name="glance_summary_access_message">Turn on notification access to see your summary here</string>
   <string name="glance_summary_access_allow">Allow</string>
   <string name="glance_summary_access_not_now">Not now</string>
   <string name="glance_summary_open_app">Open app</string>
@@ -84,15 +84,15 @@
   <string name="glance_summary_close">Close summary</string>
   <string name="glance_summary_close_and_schedule">Close &amp; schedule next</string>
   <string name="glance_summary_next_at">Next summary at %1$s</string>
-  <string name="glance_summary_schedule_hint">Get one quiet notification with just the counts, at times you choose.</string>
+  <string name="glance_summary_schedule_hint">Get one silent notification with unread counts at scheduled times.</string>
   <string name="glance_summary_channel_name">Notification summary</string>
-  <string name="glance_summary_channel_description">A quiet note of how many notifications are waiting.</string>
+  <string name="glance_summary_channel_description">Silent notification with unread counts</string>
   <string name="glance_schedule_title">Daily summary</string>
-  <string name="glance_schedule_explanation">At the times below, DastLauncher posts one quiet notification that says how many notifications are waiting, and nothing about what they say. Tapping it opens this summary.</string>
+  <string name="glance_schedule_explanation">Posts one silent notification with unread counts only. Tap it to open the summary.</string>
   <string name="glance_schedule_turn_on">Turn on</string>
   <string name="glance_schedule_cancel">Cancel</string>
-  <string name="glance_schedule_permission_denied">Notifications are blocked for DastLauncher, so the summary can\'t be posted. Allow them in the system settings, then try again.</string>
-  <string name="glance_schedule_add_time">Add a time</string>
+  <string name="glance_schedule_permission_denied">Notifications are turned off for DastLauncher. Turn them on in Settings to use summaries.</string>
+  <string name="glance_schedule_add_time">Add time</string>
   <string name="glance_schedule_remove_time">Remove %1$s</string>
   <string name="glance_schedule_time_title">Summary time</string>
   <string name="glance_schedule_time_confirm">OK</string>

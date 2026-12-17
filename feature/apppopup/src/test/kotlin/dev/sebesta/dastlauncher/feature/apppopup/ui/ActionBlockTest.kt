@@ -138,7 +138,7 @@ class ActionBlockTest {
 
     @Test
     fun aLongCzechLabelWrapsInTheGridInsteadOfEllipsising() {
-        // Czech for "Remove from favourites": its longest word is as wide as the English one at 1x font scale.
+        // Czech for "Remove from favorites": its longest word is as wide as the English one at 1x font scale.
         compose.setContent { DastLauncherTheme { Block(firstLabel = "Odebrat z oblíbených") } }
 
         assertWrapsOnTwoLinesWithoutEllipsis("Odebrat z oblíbených")
@@ -157,9 +157,12 @@ class ActionBlockTest {
 
     @Test
     fun at200PercentFontScaleTheListRowsWrapAndCarryTheirLabel() {
-        compose.setContent { DastLauncherTheme { Block(fontScale = PopupMetrics.LARGE_FONT_SCALE) } }
+        // A label long enough to wrap on any width: the US "Remove from favorites" just fits on one line at 200 %.
+        val label = string(R.string.apppopup_shortcuts_need_home)
+        compose.setContent {
+            DastLauncherTheme { Block(fontScale = PopupMetrics.LARGE_FONT_SCALE, firstLabel = label) }
+        }
 
-        val label = string(R.string.apppopup_remove_favourite)
         compose.onNodeWithText(label).assertIsDisplayed()
         assertEquals(label, onClickLabelOf(label))
         val twoLines = heightOf(label)

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="apppopup_close">Close</string>
-  <string name="apppopup_add_favourite">Add to favourites</string>
-  <string name="apppopup_remove_favourite">Remove from favourites</string>
+  <string name="apppopup_add_favourite">Add to favorites</string>
+  <string name="apppopup_remove_favourite">Remove from favorites</string>
   <string name="apppopup_folder">Folder</string>
   <string name="apppopup_edit">Edit</string>
   <string name="apppopup_hide">Hide</string>
@@ -12,8 +12,8 @@
   <string name="apppopup_heading_notifications">Notifications</string>
   <string name="apppopup_heading_shortcuts">Shortcuts</string>
   <string name="apppopup_heading_actions">Actions</string>
-  <string name="apppopup_shortcuts_need_home">Shortcuts appear when DastLauncher is your home screen</string>
-  <string name="apppopup_set_as_home">Set as home</string>
+  <string name="apppopup_shortcuts_need_home">Set DastLauncher as your home app to see shortcuts</string>
+  <string name="apppopup_set_as_home">Set as home app</string>
   <string name="apppopup_create_shortcut">Create shortcut</string>
   <string name="apppopup_tag_work">Work</string>
   <string name="apppopup_tag_private">Private</string>
@@ -28,7 +28,7 @@
   <string name="apppopup_app_paused">This app is paused</string>
   <string name="apppopup_paused_by">Paused by %1$s</string>
   <string name="apppopup_open">Open</string>
-  <string name="apppopup_archived_line">Archived. Open it to restore.</string>
+  <string name="apppopup_archived_line">Archived. Tap to restore.</string>
   <string name="apppopup_restore">Restore</string>
   <string name="apppopup_name">Name</string>
   <string name="apppopup_reset_name">Reset name</string>
@@ -44,9 +44,9 @@
   <string name="apppopup_cancel">Cancel</string>
   <string name="apppopup_rename">Rename</string>
   <!-- Folder members are the apps inside a folder, not people. -->
-  <string name="apppopup_edit_members">Edit members</string>
+  <string name="apppopup_edit_members">Edit apps</string>
   <string name="apppopup_delete_folder">Delete folder</string>
-  <string name="apppopup_delete_folder_body">The apps stay installed and stay in the app list.</string>
+  <string name="apppopup_delete_folder_body">Apps inside won\'t be uninstalled.</string>
   <string name="apppopup_delete">Delete</string>
   <string name="apppopup_move_up">Move up</string>
   <string name="apppopup_move_down">Move down</string>
@@ -54,29 +54,29 @@
   <string name="apppopup_remove">Remove</string>
   <string name="apppopup_add_apps">Add apps</string>
   <!-- In this launcher, the app menu is the panel with actions for one app row. -->
-  <string name="apppopup_open_app_sheet">Open the menu for %1$s</string>
+  <string name="apppopup_open_app_sheet">Open menu for %1$s</string>
   <string name="apppopup_app_options">App options</string>
   <string name="apppopup_shortcut_options">Shortcut options</string>
   <string name="apppopup_undo">Undo</string>
   <string name="apppopup_notice_search_only">Search only</string>
   <string name="apppopup_notice_never">Never</string>
   <string name="apppopup_notice_shown">Shown everywhere</string>
-  <string name="apppopup_notice_removed_favourite">Removed from favourites</string>
+  <string name="apppopup_notice_removed_favourite">Removed from favorites</string>
   <string name="apppopup_notice_folder_deleted">Folder deleted</string>
   <string name="apppopup_notice_unavailable">%1$s is no longer available</string>
   <string name="apppopup_notice_shortcut_unavailable">This shortcut is no longer available</string>
   <string name="apppopup_row_popup_title">Notifications and shortcuts for %1$s</string>
   <string name="apppopup_more_options">More options</string>
-  <string name="apppopup_nothing_to_show">Nothing to show for this app</string>
+  <string name="apppopup_nothing_to_show">Nothing to show</string>
   <string name="apppopup_heading_silent">Silent</string>
   <string name="apppopup_dismiss_notification">Dismiss</string>
   <string name="apppopup_clear_all">Clear all</string>
   <string name="apppopup_show_all">Show all (%1$d)</string>
-  <string name="apppopup_notifications_only">Show only notifications</string>
-  <string name="apppopup_notifications_with_shortcuts">Show shortcuts too</string>
+  <string name="apppopup_notifications_only">Notifications only</string>
+  <string name="apppopup_notifications_with_shortcuts">Show shortcuts</string>
   <string name="apppopup_show_fewer">Show fewer</string>
   <string name="apppopup_reply">Reply</string>
-  <string name="apppopup_reply_hint">Type a reply</string>
+  <string name="apppopup_reply_hint">Reply</string>
   <string name="apppopup_send_reply">Send reply</string>
   <string name="apppopup_reply_failed">Couldn\'t send reply</string>
   <string name="apppopup_sending_reply">Sending…</string>
@@ -85,41 +85,41 @@
   <string name="apppopup_music_app">Music app</string>
   <string name="apppopup_music_app_summary">Suggest with headphones</string>
   <string name="apppopup_pause_before_opening">Pause before opening</string>
-  <string name="apppopup_pause_before_opening_summary">Adds a short wait</string>
+  <string name="apppopup_pause_before_opening_summary">Adds a short delay</string>
   <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
   <!-- These are the items shown in the app menu: widgets, notifications and shortcuts. -->
-  <string name="apppopup_popup_content">App menu contents</string>
+  <string name="apppopup_popup_content">App menu items</string>
   <string name="apppopup_popup_widget">Widget</string>
-  <string name="apppopup_popup_widget_summary">The widget added for this app</string>
+  <string name="apppopup_popup_widget_summary">Pinned widget for this app</string>
   <string name="apppopup_popup_notifications">Notifications</string>
-  <string name="apppopup_popup_notifications_summary">Alerts this app posts</string>
+  <string name="apppopup_popup_notifications_summary">Active notifications</string>
   <string name="apppopup_popup_shortcuts">Shortcuts</string>
-  <string name="apppopup_popup_shortcuts_summary">The app\'s shortcuts</string>
+  <string name="apppopup_popup_shortcuts_summary">App shortcuts</string>
   <string name="apppopup_popup_content_reset">Reset to default</string>
   <!-- Pinning here means pinning or unpinning an app shortcut. -->
-  <string name="apppopup_pin_failed">Couldn\'t pin or unpin the shortcut</string>
+  <string name="apppopup_pin_failed">Couldn\'t update shortcut</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min today</item>
     <item quantity="other">%1$d min today</item>
   </plurals>
-  <string name="apppopup_tile_favourite">Favourite</string>
+  <string name="apppopup_tile_favourite">Favorite</string>
   <string name="apppopup_tile_icon">Icon</string>
   <string name="apppopup_icon_system">System default</string>
-  <string name="apppopup_icon_system_summary">Follow icon packs and the platform icon</string>
+  <string name="apppopup_icon_system_summary">Use icon pack or app\'s default icon</string>
   <string name="apppopup_heading_icon_packs">Icon packs</string>
   <string name="apppopup_icon_themed">Themed pack</string>
   <string name="apppopup_heading_symbols">Symbols</string>
   <string name="apppopup_heading_monogram">Monogram</string>
-  <string name="apppopup_monogram_hint">One or two letters</string>
+  <string name="apppopup_monogram_hint">1–2 letters</string>
   <string name="apppopup_monogram_apply">Use monogram</string>
   <string name="apppopup_notification_access">Turn on notification access to see notifications here</string>
   <string name="apppopup_notification_access_allow">Allow</string>
   <string name="apppopup_notification_access_not_now">Not now</string>
   <string name="apppopup_notification_dismissed">Notification dismissed</string>
-  <string name="apppopup_cant_dismiss">Can\'t be dismissed</string>
+  <string name="apppopup_cant_dismiss">Can\'t dismiss</string>
   <!-- Folder members are the apps inside a folder, not people. -->
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d member</item>
-    <item quantity="other">%1$d members</item>
+    <item quantity="one">%1$d app</item>
+    <item quantity="other">%1$d apps</item>
   </plurals>
 </resources>

@@ -91,7 +91,7 @@ internal class SearchScreenTest {
     @Test
     fun anAppRowOpensItsAppAndOnlyTheBestMatchCarriesTheEnterMark() {
         show(SearchPreviewData.results)
-        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open it.", useUnmergedTree = true)
+        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open.", useUnmergedTree = true)
             .assertCountEquals(1)
         composeRule.onNodeWithText("Mail").performClick()
 
@@ -139,7 +139,7 @@ internal class SearchScreenTest {
     @Test
     fun theSettingsRowOpensSettingsAndCarriesTheEnterMarkAsBestMatch() {
         show(SearchPreviewData.launcherSettings)
-        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open it.", useUnmergedTree = true)
+        composeRule.onAllNodesWithContentDescription("Best match. Press Enter to open.", useUnmergedTree = true)
             .assertCountEquals(1)
         composeRule.onNodeWithText("DastLauncher settings").assertIsDisplayed().performClick()
 
@@ -221,7 +221,7 @@ internal class SearchScreenTest {
                 }
             }
         }
-        val reason = "Let DastLauncher read your contacts to find people by name."
+        val reason = "Allow contacts access to search people."
 
         composeRule.onNodeWithText(reason).assertDoesNotExist()
         composeRule.onNodeWithContentDescription("Contacts. $reason").assertExists()
@@ -240,7 +240,7 @@ internal class SearchScreenTest {
             }
         }
 
-        composeRule.onNodeWithText("Let DastLauncher read your contacts to find people by name.").assertExists()
+        composeRule.onNodeWithText("Allow contacts access to search people.").assertExists()
     }
 
     @Test

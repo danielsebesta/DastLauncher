@@ -38,10 +38,10 @@ internal class SearchAndAboutSettingsPageTest : SettingsScreenTestBase() {
 
         composeRule.onNodeWithText("0.1.0").assertIsDisplayed()
         composeRule.onNodeWithText("App info").performClick()
-        composeRule.onNodeWithText("Change default launcher").performClick()
+        composeRule.onNodeWithText("Default home app").performClick()
         composeRule.onNodeWithText("Changelog").performClick()
-        composeRule.onNodeWithText("Licence").performScrollTo()
-        composeRule.onNodeWithText("Licence").performClick()
+        composeRule.onNodeWithText("License").performScrollTo()
+        composeRule.onNodeWithText("License").performClick()
         composeRule.onNodeWithText("Source code").performScrollTo()
         composeRule.onNodeWithText("Source code").performClick()
 

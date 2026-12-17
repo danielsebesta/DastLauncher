@@ -3,12 +3,12 @@
   <string name="search_field_label">Search</string>
   <string name="search_action_close">Close search</string>
   <string name="search_action_clear">Clear text</string>
-  <string name="search_best_match">Best match. Press Enter to open it.</string>
-  <string name="search_hint_empty">Type to find an app, calculate or convert units.</string>
+  <string name="search_best_match">Best match. Press Enter to open.</string>
+  <string name="search_hint_empty">Search apps, calculate, or convert units</string>
   <string name="search_suggestions_heading">Suggested apps</string>
   <string name="search_loading_apps">Loading apps</string>
   <string name="search_no_results">No results for “%1$s”</string>
-  <string name="search_no_results_hint">Press Enter to search the web. Your browser sends the text to the search engine, not DastLauncher.</string>
+  <string name="search_no_results_hint">Press Enter to search the web in your browser.</string>
   <string name="search_store_row">Search “%1$s” in %2$s</string>
   <string name="search_store_generic">an app store</string>
   <string name="search_show_all">Show all (%1$d)</string>
@@ -55,10 +55,10 @@
     <item quantity="one">\u2212%d day</item>
     <item quantity="other">\u2212%d days</item>
   </plurals>
-  <string name="search_error_division_by_zero">Cannot divide by zero</string>
-  <string name="search_error_too_large">The result is too large</string>
-  <string name="search_error_outside_domain">Not defined for this value</string>
-  <string name="search_error_invalid_arguments">Invalid arguments for this operation</string>
+  <string name="search_error_division_by_zero">Can\'t divide by zero</string>
+  <string name="search_error_too_large">Result too large</string>
+  <string name="search_error_outside_domain">Undefined</string>
+  <string name="search_error_invalid_arguments">Invalid input</string>
   <string name="search_boolean_true">true</string>
   <string name="search_boolean_false">false</string>
 
@@ -68,11 +68,11 @@
   <string name="search_message_nothing_can_open">No app can open this</string>
   <string name="search_message_copied">Copied</string>
 
-  <string name="search_banner_shortcuts">App shortcuts need DastLauncher to be your home app.</string>
-  <string name="search_banner_contacts">Let DastLauncher read your contacts to find people by name.</string>
-  <string name="search_banner_calendar">Let DastLauncher read your calendar to find events.</string>
-  <string name="search_banner_files">Let DastLauncher read your photos, videos and audio to find them by name.</string>
-  <string name="search_banner_contacts_blocked">Android no longer asks for the contacts permission. Turn it on for DastLauncher in settings.</string>
+  <string name="search_banner_shortcuts">Set DastLauncher as your home app to search shortcuts.</string>
+  <string name="search_banner_contacts">Allow contacts access to search people.</string>
+  <string name="search_banner_calendar">Allow calendar access to search events.</string>
+  <string name="search_banner_files">Allow media access to search files.</string>
+  <string name="search_banner_contacts_blocked">Contacts permission is off. Turn it on in Settings.</string>
   <string name="search_banner_open_settings">Open settings</string>
   <string name="search_banner_allow">Allow</string>
   <string name="search_banner_set_home">Set as home app</string>
@@ -87,11 +87,11 @@
   <string name="search_menu_calculator">Calculator</string>
   <string name="search_menu_swipe_up">Swipe up to search</string>
   <string name="search_engine_none">None</string>
-  <string name="search_engine_none_summary">Nothing is sent to the web</string>
+  <string name="search_engine_none_summary">Web search off</string>
   <string name="search_engine_system">System web search</string>
-  <string name="search_menu_engine_note">Your browser sends the text to this engine, not DastLauncher.</string>
+  <string name="search_menu_engine_note">Searches open in your browser.</string>
   <string name="search_privacy_title">Search the web</string>
-  <string name="search_privacy_message">The text you typed leaves this device. Your browser sends it to %1$s, not DastLauncher.</string>
+  <string name="search_privacy_message">Opens your search in %1$s using your browser.</string>
   <string name="search_privacy_confirm">Search</string>
   <string name="search_privacy_cancel">Cancel</string>
 

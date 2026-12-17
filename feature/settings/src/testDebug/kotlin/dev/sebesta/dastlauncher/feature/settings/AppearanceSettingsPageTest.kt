@@ -37,7 +37,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     @Test
     fun theBlackBackgroundRowTogglesAtOnce() {
         show(SettingsPreviewData.appearance)
-        composeRule.onNodeWithText("Black background in dark theme").performClick()
+        composeRule.onNodeWithText("Pure black dark theme").performClick()
 
         assertEquals(SettingsEvent.PitchBlackChanged(on = false), events.single())
     }
@@ -79,7 +79,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNode(hasSetTextAction()).performTextReplacement("12345")
         composeRule.onNodeWithText("Save").performClick()
 
-        composeRule.onNodeWithText("Enter six hex digits, for example 1E88E5").assertIsDisplayed()
+        composeRule.onNodeWithText("Enter 6 hex digits (e.g., 1E88E5)").assertIsDisplayed()
         assertEquals(emptyList<SettingsEvent>(), events)
     }
 
@@ -128,7 +128,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Font").performScrollTo()
         composeRule.onNodeWithText("Font").performClick()
 
-        composeRule.onNodeWithText("Add a font file").performClick()
+        composeRule.onNodeWithText("Add font file").performClick()
 
         assertEquals(SettingsEvent.FontFilePickRequested, events.single())
     }
@@ -202,7 +202,7 @@ internal class AppearanceSettingsPageTest : SettingsScreenTestBase() {
     fun theWallpaperDimSliderShowsItsValue() {
         show(SettingsPreviewData.appearance)
 
-        composeRule.onNodeWithText("30 %").assertIsDisplayed()
+        composeRule.onNodeWithText("30%").assertIsDisplayed()
     }
 
     private companion object {

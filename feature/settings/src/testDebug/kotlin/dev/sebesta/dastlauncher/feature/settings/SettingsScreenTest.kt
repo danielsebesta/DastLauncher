@@ -57,7 +57,7 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
     fun rootHeadersAreHeadingsAndSectionBadgesAreDecorative() {
         show()
 
-        var node = composeRule.onNodeWithText("Personalisation", useUnmergedTree = true)
+        var node = composeRule.onNodeWithText("Personalization", useUnmergedTree = true)
             .fetchSemanticsNode()
         var isHeading = false
         repeat(6) {
@@ -116,10 +116,10 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.mainClock.advanceTimeByFrame()
         composeRule.onNodeWithText("About").assertExists()
-        composeRule.onNodeWithText("Personalisation").assertExists()
+        composeRule.onNodeWithText("Personalization").assertExists()
 
         composeRule.mainClock.autoAdvance = true
         composeRule.waitForIdle()
-        composeRule.onNodeWithText("Personalisation").assertIsDisplayed()
+        composeRule.onNodeWithText("Personalization").assertIsDisplayed()
     }
 }

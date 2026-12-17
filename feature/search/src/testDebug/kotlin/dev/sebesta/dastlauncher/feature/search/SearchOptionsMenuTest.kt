@@ -55,7 +55,7 @@ internal class SearchOptionsMenuTest {
 
         composeRule.onNodeWithContentDescription("Search options").performClick()
         composeRule.onNodeWithText("Web search engine").performClick()
-        composeRule.onNodeWithText("Your browser sends the text to this engine, not DastLauncher.").assertIsDisplayed()
+        composeRule.onNodeWithText("Searches open in your browser.").assertIsDisplayed()
         composeRule.onNodeWithText("None").performClick()
 
         assertEquals(listOf(SearchEvent.MenuChange.Engine("none")), events.filterIsInstance<SearchEvent.MenuChange>())
@@ -73,7 +73,7 @@ internal class SearchOptionsMenuTest {
         }
 
         composeRule.onNodeWithText(
-            "The text you typed leaves this device. Your browser sends it to DuckDuckGo, not DastLauncher.",
+            "Opens your search in DuckDuckGo using your browser.",
         ).assertIsDisplayed()
         composeRule.onNodeWithText("Cancel").performClick()
 

@@ -4,17 +4,17 @@
   <string name="ui_notification_access_allow">Toestaan</string>
   <string name="ui_notification_access_not_now">Niet nu</string>
   <string name="ui_notification_access_title">Toegang tot meldingen</string>
-  <string name="ui_notification_access_why">DastLauncher leest meldingen om de nieuwste melding van een app onder de rij te tonen en ze op het pictogram te tellen.</string>
+  <string name="ui_notification_access_why">Toont meldingsvoorbeelden, aantallen ongelezen meldingen en mediabediening.</string>
   <string name="ui_notification_access_private">Meldingstekst blijft in het geheugen van deze telefoon zolang de launcher draait. Wordt nooit opgeslagen, verlaat het apparaat nooit, en DastLauncher heeft geen internettoegang.</string>
   <string name="ui_notification_access_continue">Doorgaan</string>
-  <string name="ui_notification_access_restricted_link">Geblokkeerd door \"Beperkte instelling\"?</string>
+  <string name="ui_notification_access_restricted_link">Geblokkeerd door ‘Beperkte instelling’?</string>
   <string name="ui_notification_access_restricted_title">Beperkte instellingen toestaan</string>
-  <string name="ui_notification_access_step_open">Open de instelling</string>
-  <string name="ui_notification_access_step_open_body">Android toont daar het bericht \"Beperkte instelling\".</string>
+  <string name="ui_notification_access_step_open">Open Toegang tot meldingen</string>
+  <string name="ui_notification_access_step_open_body">Android toont daar het bericht ‘Beperkte instelling’.</string>
   <string name="ui_notification_access_step_info">Open App-info</string>
-  <string name="ui_notification_access_step_info_body">Open het menu in App-info, kies \"Beperkte instellingen toestaan\" en bevestig met je schermvergrendeling.</string>
+  <string name="ui_notification_access_step_info_body">Open het menu in App-info, kies ‘Beperkte instellingen toestaan’ en bevestig met je schermvergrendeling.</string>
   <string name="ui_notification_access_step_try">Probeer opnieuw</string>
-  <string name="ui_notification_access_step_try_body">Open de instelling opnieuw en sta meldingen toe.</string>
+  <string name="ui_notification_access_step_try_body">Open de instelling opnieuw en zet Toegang tot meldingen aan.</string>
   <string name="ui_notification_access_restricted_note">Android doet dit bij apps die buiten een appwinkel om zijn geïnstalleerd. DastLauncher kan dit niet overslaan.</string>
   <string name="ui_notification_access_step_done">Gereed</string>
 </resources>

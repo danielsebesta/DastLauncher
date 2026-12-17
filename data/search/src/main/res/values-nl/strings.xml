@@ -28,7 +28,7 @@
   <string name="search_setting_default_apps">Standaardapps</string>
   <string name="search_setting_default_apps_keywords">standaardapps, standaardbrowser, startapp, launcher</string>
   <string name="search_setting_notifications">Meldingen</string>
-  <string name="search_setting_notifications_keywords">meldingen, waarschuwingen, meldingengeschiedenis</string>
+  <string name="search_setting_notifications_keywords">meldingen, waarschuwingen, meldingsgeschiedenis</string>
   <string name="search_setting_location">Locatie</string>
   <string name="search_setting_location_keywords">locatie, gps, positie</string>
   <string name="search_setting_security">Beveiliging</string>

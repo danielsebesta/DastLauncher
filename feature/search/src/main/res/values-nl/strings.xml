@@ -8,9 +8,9 @@
   <string name="search_hint_empty">Typ om een app te vinden, te rekenen of eenheden om te rekenen.</string>
   <string name="search_suggestions_heading">Voorgestelde apps</string>
   <string name="search_loading_apps">Apps laden</string>
-  <string name="search_no_results">Geen resultaten voor „%1$s”</string>
+  <string name="search_no_results">Geen resultaten voor ‘%1$s’</string>
   <string name="search_no_results_hint">Druk op Enter om op internet te zoeken. Je browser stuurt de tekst naar de zoekmachine, niet DastLauncher.</string>
-  <string name="search_store_row">Zoek „%1$s” in %2$s</string>
+  <string name="search_store_row">Zoek ‘%1$s’ in %2$s</string>
   <string name="search_store_generic">een appwinkel</string>
   <string name="search_show_all">Alles tonen (%1$d)</string>
 
@@ -26,7 +26,7 @@
   <string name="search_filters_name">Resultaten filteren</string>
 
   <string name="search_chip_call">Bellen</string>
-  <string name="search_chip_message">Bericht</string>
+  <string name="search_chip_message">Bericht sturen</string>
   <string name="search_chip_add_contact">Contact toevoegen</string>
   <string name="search_chip_email">E-mail</string>
   <string name="search_chip_open">Openen</string>
@@ -55,10 +55,10 @@
     <item quantity="one">\u2212%d dag</item>
     <item quantity="other">\u2212%d dagen</item>
   </plurals>
-  <string name="search_error_division_by_zero">Kan niet delen door nul</string>
+  <string name="search_error_division_by_zero">Delen door nul kan niet</string>
   <string name="search_error_too_large">Het resultaat is te groot</string>
   <string name="search_error_outside_domain">Niet gedefinieerd voor deze waarde</string>
-  <string name="search_error_invalid_arguments">Ongeldige argumenten voor deze bewerking</string>
+  <string name="search_error_invalid_arguments">Ongeldige invoer</string>
   <string name="search_boolean_true">waar</string>
   <string name="search_boolean_false">onwaar</string>
 
@@ -68,14 +68,14 @@
   <string name="search_message_nothing_can_open">Geen app kan dit openen</string>
   <string name="search_message_copied">Gekopieerd</string>
 
-  <string name="search_banner_shortcuts">Appsnelkoppelingen vereisen dat DastLauncher je startapp is.</string>
-  <string name="search_banner_contacts">Laat DastLauncher je contacten lezen om mensen op naam te vinden.</string>
-  <string name="search_banner_calendar">Laat DastLauncher je agenda lezen om evenementen te vinden.</string>
-  <string name="search_banner_files">Laat DastLauncher je foto\'s, video\'s en audio lezen om ze op naam te vinden.</string>
+  <string name="search_banner_shortcuts">Snelkoppelingen zoeken kan alleen als DastLauncher je startapp is.</string>
+  <string name="search_banner_contacts">Sta toegang tot contacten toe om mensen te zoeken.</string>
+  <string name="search_banner_calendar">Sta toegang tot je agenda toe om evenementen te zoeken.</string>
+  <string name="search_banner_files">Sta toegang tot media toe om bestanden te zoeken.</string>
   <string name="search_banner_contacts_blocked">Android vraagt niet meer om de machtiging voor contacten. Zet die voor DastLauncher aan in de instellingen.</string>
   <string name="search_banner_open_settings">Instellingen openen</string>
   <string name="search_banner_allow">Toestaan</string>
-  <string name="search_banner_set_home">Instellen als startapp</string>
+  <string name="search_banner_set_home">Instellen als startscherm</string>
   <string name="search_banner_turn_off">Uitzetten</string>
 
   <string name="search_action_options">Zoekopties</string>

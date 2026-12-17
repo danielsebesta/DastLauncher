@@ -20,7 +20,7 @@
   <string name="glance_clock_style_compact">Compact</string>
   <string name="glance_clock_style_tonal_two_line">Tonaal in twee regels</string>
   <string name="glance_clock_style_weight_contrast">Vet en licht</string>
-  <string name="glance_clock_style_spaced_thin">Wijd en dun</string>
+  <string name="glance_clock_style_spaced_thin">Gespatieerd en dun</string>
   <string name="glance_clock_style_spelled_out">Uitgeschreven</string>
   <string name="glance_clock_style_divider">Gesplitst</string>
   <plurals name="glance_clock_hours_zero">
@@ -37,14 +37,14 @@
   <string name="glance_menu_battery_percentage_summary">Toont de accu altijd in de kop</string>
   <string name="glance_menu_move_block">Klok &amp; favorieten verplaatsen</string>
   <string name="glance_menu_go_to_favourites">Naar favorieten gaan</string>
-  <string name="glance_menu_go_to_favourites_summary">Houd een favoriet lang ingedrukt om de volgorde te wijzigen</string>
+  <string name="glance_menu_go_to_favourites_summary">Houd een favoriete app lang ingedrukt om de volgorde te wijzigen</string>
   <string name="glance_menu_settings">DastLauncher-instellingen</string>
 
-  <string name="glance_slot_alarm">Alarm %1$s</string>
-  <string name="glance_slot_charging">Opladen · %1$d%%</string>
-  <string name="glance_slot_low_battery">Accu bijna leeg · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Accubesparing · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Accu · %1$d%%</string>
+  <string name="glance_slot_alarm">Wekker %1$s</string>
+  <string name="glance_slot_charging">Opladen · %1$d %%</string>
+  <string name="glance_slot_low_battery">Accu bijna leeg · %1$d %%</string>
+  <string name="glance_slot_battery_saver">Accubesparing · %1$d %%</string>
+  <string name="glance_slot_battery_percent">Accu · %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Volgend evenement tonen</string>
   <string name="glance_do_not_disturb_on">Niet storen aan</string>
@@ -74,24 +74,24 @@
   <string name="glance_summary_group_header">%1$s · %2$d</string>
   <string name="glance_summary_dismiss_notification">Melding van %1$s wissen</string>
   <plurals name="glance_summary_show_more">
-    <item quantity="one">%1$d meer tonen</item>
-    <item quantity="other">%1$d meer tonen</item>
+    <item quantity="one">Nog %1$d tonen</item>
+    <item quantity="other">Nog %1$d tonen</item>
   </plurals>
   <string name="glance_summary_show_less">Minder tonen</string>
   <string name="glance_summary_close">Overzicht sluiten</string>
-  <string name="glance_summary_close_and_schedule">Sluiten &amp; volgende inplannen</string>
+  <string name="glance_summary_close_and_schedule">Sluiten &amp; volgend overzicht inplannen</string>
   <string name="glance_summary_next_at">Volgend overzicht om %1$s</string>
-  <string name="glance_summary_schedule_hint">Krijg één stille melding met alleen de aantallen, op tijden die jij kiest.</string>
+  <string name="glance_summary_schedule_hint">Je krijgt één stille melding met alleen de aantallen, op tijden die je kiest.</string>
   <string name="glance_summary_channel_name">Meldingsoverzicht</string>
-  <string name="glance_summary_channel_description">Een stille notitie over hoeveel meldingen er wachten.</string>
+  <string name="glance_summary_channel_description">Stille melding met aantallen ongelezen meldingen</string>
   <string name="glance_schedule_title">Dagelijks overzicht</string>
-  <string name="glance_schedule_explanation">Op de tijden hieronder plaatst DastLauncher één stille melding die zegt hoeveel meldingen er wachten, en niets over wat ze zeggen. Tikken opent dit overzicht.</string>
+  <string name="glance_schedule_explanation">Op de tijden hieronder plaatst DastLauncher één stille melding die alleen zegt hoeveel meldingen er wachten, niets over de inhoud. Tik erop om dit overzicht te openen.</string>
   <string name="glance_schedule_turn_on">Aanzetten</string>
   <string name="glance_schedule_cancel">Annuleren</string>
   <string name="glance_schedule_permission_denied">Meldingen zijn geblokkeerd voor DastLauncher, dus het overzicht kan niet worden geplaatst. Sta ze toe in de systeeminstellingen en probeer het opnieuw.</string>
   <string name="glance_schedule_add_time">Tijd toevoegen</string>
   <string name="glance_schedule_remove_time">%1$s verwijderen</string>
-  <string name="glance_schedule_time_title">Overzichttijd</string>
+  <string name="glance_schedule_time_title">Tijdstip van het overzicht</string>
   <string name="glance_schedule_time_confirm">OK</string>
   <plurals name="glance_summary_notifications">
     <item quantity="one">%1$d melding</item>
@@ -103,7 +103,7 @@
   </plurals>
   <string-array name="glance_clock_numbers">
     <item>nul</item>
-    <item>een</item>
+    <item>één</item>
     <item>twee</item>
     <item>drie</item>
     <item>vier</item>

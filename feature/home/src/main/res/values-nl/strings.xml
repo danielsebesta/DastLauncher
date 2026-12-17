@@ -41,11 +41,11 @@
     <item quantity="one">%1$d app</item>
     <item quantity="other">%1$d apps</item>
   </plurals>
-  <string name="home_empty_favourites">Nog geen favorieten. Houd een app in de lijst lang ingedrukt om er een toe te voegen.</string>
-  <string name="home_error_title">Kan je apps nu niet lezen</string>
+  <string name="home_empty_favourites">Nog geen favorieten. Houd een app in de lijst lang ingedrukt om deze aan je favorieten toe te voegen.</string>
+  <string name="home_error_title">Kan apps niet laden</string>
   <string name="home_error_retry">Opnieuw proberen</string>
   <string name="home_app_unavailable">%1$s is niet meer beschikbaar</string>
-  <string name="home_options_action_failed">Dat is niet geopend. Probeer het opnieuw.</string>
+  <string name="home_options_action_failed">Openen is mislukt. Probeer het opnieuw.</string>
   <string name="home_loading">Apps laden</string>
   <string name="home_section_heading">Sectie %1$s</string>
   <string name="home_profile_work">Werk</string>
@@ -67,12 +67,12 @@
   <string name="home_paused_message">Zet werkapps aan om %1$s te openen.</string>
   <string name="home_paused_turn_on">Aanzetten</string>
   <string name="home_paused_cancel">Annuleren</string>
-  <string name="home_not_home_message">DastLauncher is nog niet je startscherm.</string>
+  <string name="home_not_home_message">DastLauncher is nog niet je startapp.</string>
   <string name="home_not_home_set">Instellen als startscherm</string>
   <string name="home_not_home_not_now">Niet nu</string>
   <string name="home_action_camera">Camera</string>
   <string name="home_action_button_choose">Kies wat de knop doet</string>
-  <string name="home_camera_unavailable">Geen camera-app kan nu een foto nemen</string>
+  <string name="home_camera_unavailable">Geen camera-app beschikbaar</string>
   <string name="home_flashlight_unavailable">De zaklamp is nu niet beschikbaar. Misschien gebruikt een andere app de camera.</string>
   <string name="home_system_app_unavailable">Geen app op deze telefoon kan dat openen</string>
   <string name="home_dast_notification_summary">Meldingsoverzicht</string>
@@ -90,13 +90,13 @@
   <string name="home_dast_swipe_up">Omhoogvegen: %1$s</string>
   <string name="home_dast_chooser_title">Wat de knop doet</string>
   <string name="home_dast_chooser_current">In gebruik</string>
-  <string name="home_dast_chooser_more">Meer keuze in Instellingen</string>
+  <string name="home_dast_chooser_more">Meer opties in Instellingen</string>
   <string name="home_recently_installed_title">Recent geïnstalleerd</string>
   <string name="home_recently_installed_dismiss">Afwijzen</string>
   <string name="home_recently_installed_add_favourite">Toevoegen aan favorieten</string>
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Suggestie afwijzen</string>
   <string name="home_suggestions_heading">Voorgestelde apps</string>
-  <string name="home_rail_teach_hint">Schuif langs de rand om tussen letters te springen</string>
+  <string name="home_rail_teach_hint">Schuif langs de rand om naar een letter te springen</string>
   <string name="home_edit_favourites_done">Klaar</string>
 </resources>

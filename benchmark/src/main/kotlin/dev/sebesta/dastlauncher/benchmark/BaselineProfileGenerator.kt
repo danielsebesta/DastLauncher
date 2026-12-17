@@ -22,6 +22,7 @@ class BaselineProfileGenerator {
         includeInStartupProfile = true,
     ) {
         startActivityAndWait()
+        finishOnboardingIfShown()
         openAppListSection()
         scrollAppList()
         scrubRail()

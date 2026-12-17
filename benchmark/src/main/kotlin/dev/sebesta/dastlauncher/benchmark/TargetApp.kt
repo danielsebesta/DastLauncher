@@ -11,8 +11,11 @@ internal object TargetApp {
     const val APP_LIST = "home_app_list"
     const val RAIL = "home_rail"
 
+    /** The setup's "Start empty" button in the English locale the profile is recorded in. */
+    const val ONBOARDING_START_EMPTY = "Start empty"
+
     /** Enough runs to see a regression, few enough to keep one benchmark under a minute. */
     const val ITERATIONS = 10
 
-    const val WAIT_TIMEOUT_MILLIS = 5_000L
+    const val WAIT_TIMEOUT_MILLIS = 15_000L
 }

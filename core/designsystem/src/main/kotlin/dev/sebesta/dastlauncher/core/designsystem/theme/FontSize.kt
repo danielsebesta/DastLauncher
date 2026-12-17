@@ -29,9 +29,9 @@ enum class FontSize(val key: String, internal val scale: Float) {
  */
 internal fun Typography.scaled(scale: Float): Typography {
     if (scale == 1f) return this
-    fun TextStyle.at(scale: Float) = copy(
-        fontSize = fontSize * scale,
-        lineHeight = if (lineHeight.isSp) lineHeight * scale else lineHeight,
+    fun TextStyle.at(factor: Float) = copy(
+        fontSize = fontSize * factor,
+        lineHeight = if (lineHeight.isSp) lineHeight * factor else lineHeight,
     )
     return copy(
         displayLarge = displayLarge.at(scale),

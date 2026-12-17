@@ -9,7 +9,6 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,10 +37,8 @@ fun <T : Any> RetainedAnimatedVisibility(
     if (value != null) retained = value
     val visibleState = remember { MutableTransitionState(value != null) }
     SideEffect { visibleState.targetState = value != null }
-    LaunchedEffect(visibleState.isIdle, visibleState.currentState, value) {
-        if (value == null && visibleState.isIdle && !visibleState.currentState) {
-            retained = null
-        }
+    if (value == null && visibleState.isIdle && !visibleState.currentState) {
+        SideEffect { retained = null }
     }
     val active = retained ?: return
     AnimatedVisibility(
@@ -76,10 +73,8 @@ fun <K : Any, S> AnimatedStateContent(
     val retained = remember { HashMap<K, S>() }
     SideEffect { retained[targetKey] = state }
     val transition = updateTransition(targetState = targetKey, label = label)
-    LaunchedEffect(transition.isRunning, transition.currentState, transition.targetState) {
-        if (!transition.isRunning && transition.currentState == transition.targetState) {
-            retained.keys.retainAll(setOf(transition.targetState))
-        }
+    if (!transition.isRunning && transition.currentState == transition.targetState) {
+        SideEffect { retained.keys.retainAll(setOf(transition.targetState)) }
     }
     transition.AnimatedContent(
         modifier = modifier,

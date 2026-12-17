@@ -8,6 +8,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -23,7 +24,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 object FilledSearchFieldDefaults {
     /** The pill: Material's `extraLarge` step, the search bar's own corner. */
     val shape: Shape
-        @Composable get() = MaterialTheme.shapes.extraLarge
+        @Composable
+        @ReadOnlyComposable
+        get() = MaterialTheme.shapes.extraLarge
 
     /** `surfaceContainerHigh` in every state, no indicator line. */
     @Composable

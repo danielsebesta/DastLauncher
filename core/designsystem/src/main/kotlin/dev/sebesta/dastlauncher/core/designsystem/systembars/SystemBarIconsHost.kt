@@ -33,7 +33,7 @@ class SystemBarIconsHost {
         val top = requests.lastOrNull { it.layer == SystemBarLayer.Overlay } ?: requests.lastOrNull() ?: return null
         return overlays
             .filter { it !== skip && it.layer == top.layer }
-            .fold(top.backdrop) { backdrop, overlay -> backdrop.under(overlay.overlay) }
+            .fold(top.backdrop) { backdrop, overlay -> backdrop.under(overlay.shown) }
     }
 
     internal fun add(request: Request) {
@@ -56,8 +56,8 @@ class SystemBarIconsHost {
         var backdrop by mutableStateOf(backdrop)
     }
 
-    internal class Overlay(val layer: SystemBarLayer, overlay: SystemBarOverlay) {
-        var overlay by mutableStateOf(overlay)
+    internal class Overlay(val layer: SystemBarLayer, shown: SystemBarOverlay) {
+        var shown by mutableStateOf(shown)
     }
 }
 
@@ -92,7 +92,7 @@ fun registerSystemBarOverlay(
         host.add(registration)
         onDispose { host.remove(registration) }
     }
-    SideEffect { registration.overlay = overlay }
+    SideEffect { registration.shown = overlay }
     // Counted once whether or not the registration has landed yet, so the first frame already has the right tone.
     return host.composited(skip = registration)?.under(overlay)?.icons()
 }

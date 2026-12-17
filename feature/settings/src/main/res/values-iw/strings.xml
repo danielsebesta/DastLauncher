@@ -399,7 +399,7 @@
   <string name="settings_search_synonyms_export">export, backup, save, ייצוא, גיבוי, שמירה</string>
   <string name="settings_search_synonyms_import">import, restore, backup, ייבוא, שחזור, גיבוי</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset, שחזור ברירות מחדל, איפוס</string>
-  <string name="settings_search_synonyms_changelog">release notes, what\\'s new, update, הערות גרסה, מה חדש, עדכון</string>
+  <string name="settings_search_synonyms_changelog">release notes, what\'s new, update, הערות גרסה, מה חדש, עדכון</string>
   <string name="settings_search_synonyms_licence">license, legal, open source, רישיון, משפטי, קוד פתוח</string>
   <string name="settings_search_synonyms_source">github, open source, code, קוד פתוח, קוד, גיטהאב</string>
   <string name="settings_dast_button_group">כפתור Dast</string>

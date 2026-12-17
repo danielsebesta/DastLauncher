@@ -399,7 +399,7 @@
   <string name="settings_search_synonyms_export">export, backup, save, exportar, salvar</string>
   <string name="settings_search_synonyms_import">import, restore, backup, importar, restaurar</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset, restaurar padrão, redefinição de fábrica</string>
-  <string name="settings_search_synonyms_changelog">release notes, what's new, update, notas da versão, novidades, atualização</string>
+  <string name="settings_search_synonyms_changelog">release notes, what\'s new, update, notas da versão, novidades, atualização</string>
   <string name="settings_search_synonyms_licence">license, legal, open source, licença, jurídico, código aberto</string>
   <string name="settings_search_synonyms_source">github, open source, code, código aberto, código</string>
   <string name="settings_dast_button_group">Dast Button</string>

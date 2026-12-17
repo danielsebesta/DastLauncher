@@ -417,7 +417,7 @@
   <string name="settings_search_synonyms_export">export, backup, save, تصدير, نسخة احتياطية, حفظ</string>
   <string name="settings_search_synonyms_import">import, restore, backup, استيراد, استعادة, نسخة احتياطية</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset, الإعدادات الافتراضية, إعادة تعيين, إعادة ضبط المصنع</string>
-  <string name="settings_search_synonyms_changelog">release notes, what\\'s new, update, ملاحظات الإصدار, ما الجديد, تحديث</string>
+  <string name="settings_search_synonyms_changelog">release notes, what\'s new, update, ملاحظات الإصدار, ما الجديد, تحديث</string>
   <string name="settings_search_synonyms_licence">license, legal, open source, ترخيص, قانوني, مفتوح المصدر</string>
   <string name="settings_search_synonyms_source">github, open source, code, الرمز المصدري, الكود المصدري, شفرة المصدر, مفتوح المصدر</string>
   <string name="settings_dast_button_group">زر Dast</string>

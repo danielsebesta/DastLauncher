@@ -393,7 +393,7 @@
   <string name="settings_search_synonyms_export">export, backup, save, exportálás, biztonsági mentés, mentés</string>
   <string name="settings_search_synonyms_import">import, restore, backup, importálás, visszaállítás, biztonsági mentés</string>
   <string name="settings_search_synonyms_reset">restore defaults, factory reset, alapértékek visszaállítása, gyári visszaállítás, alaphelyzet</string>
-  <string name="settings_search_synonyms_changelog">release notes, what's new, update, kiadási megjegyzések, újdonságok, frissítés</string>
+  <string name="settings_search_synonyms_changelog">release notes, what\'s new, update, kiadási megjegyzések, újdonságok, frissítés</string>
   <string name="settings_search_synonyms_licence">license, legal, open source, licenc, jogi, nyílt forráskódú</string>
   <string name="settings_search_synonyms_source">github, open source, code, nyílt forráskódú, kód, forráskód</string>
   <string name="settings_dast_button_group">Dast gomb</string>

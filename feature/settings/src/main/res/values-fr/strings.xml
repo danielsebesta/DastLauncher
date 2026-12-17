@@ -314,7 +314,7 @@
     <item quantity="other">%d éléments Travail ignorés (aucun profil professionnel)</item>
   </plurals>
   <string name="backup_note_newer_version">Certains paramètres d\'une version plus récente seront ignorés</string>
-  <string name="backup_note_apps_may_be_installing">Certaines applis sont peut-être encore en cours d'installation. Vous pourrez réimporter ce fichier plus tard.</string>
+  <string name="backup_note_apps_may_be_installing">Certaines applis sont peut-être encore en cours d\'installation. Vous pourrez réimporter ce fichier plus tard.</string>
   <string name="backup_note_search_button_repaired">Le bouton de recherche de l\'en-tête a été activé pour que les paramètres restent accessibles</string>
   <string name="backup_note_labels_repaired">Les noms d\'applis ont été activés pour que chaque appli ait un nom</string>
   <string name="backup_report_title">Restauré</string>

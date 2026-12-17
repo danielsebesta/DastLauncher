@@ -30,7 +30,7 @@
   </plurals>
   <string name="glance_clock_minutes_single">cero %1$s</string>
   <string name="glance_menu_calendar">Calendario</string>
-  <string name="glance_menu_calendar_summary">Mostrar el próximo evento en el encabezado</string>
+  <string name="glance_menu_calendar_summary">Mostrar el próximo evento</string>
   <string name="glance_menu_add_widget">Añadir widget personalizado</string>
   <string name="glance_menu_move_resize_widget">Mover o redimensionar widget</string>
   <string name="glance_menu_show_media">Mostrar reproductor multimedia</string>
@@ -59,7 +59,7 @@
   </plurals>
 
   <string name="glance_menu_notification_summary">Resumen de notificaciones</string>
-  <string name="glance_menu_notification_summary_summary">Notificaciones pendientes, app por app</string>
+  <string name="glance_menu_notification_summary_summary">Notificaciones no leídas por app</string>
 
   <string name="glance_summary_title">Resumen de notificaciones</string>
   <string name="glance_summary_open">Abrir</string>
@@ -69,7 +69,7 @@
   <string name="glance_summary_open_failed">No se puede abrir la notificación</string>
   <string name="glance_summary_empty_title">No hay notificaciones</string>
   <string name="glance_summary_empty_message">Estás al día.</string>
-  <string name="glance_summary_access_message">Activa el acceso a notificaciones para ver aquí un resumen</string>
+  <string name="glance_summary_access_message">Activa el acceso a notificaciones para ver tu resumen aquí</string>
   <string name="glance_summary_access_allow">Permitir</string>
   <string name="glance_summary_access_not_now">Ahora no</string>
   <string name="glance_summary_open_app">Abrir app</string>
@@ -84,14 +84,14 @@
   <string name="glance_summary_close">Cerrar el resumen</string>
   <string name="glance_summary_close_and_schedule">Cerrar y programar siguiente</string>
   <string name="glance_summary_next_at">Próximo resumen a las %1$s</string>
-  <string name="glance_summary_schedule_hint">Recibe una notificación silenciosa solo con el recuento, a las horas que elijas.</string>
+  <string name="glance_summary_schedule_hint">Recibe una notificación silenciosa con el recuento de no leídas a las horas programadas.</string>
   <string name="glance_summary_channel_name">Resumen de notificaciones</string>
-  <string name="glance_summary_channel_description">Un aviso silencioso con el número de notificaciones pendientes.</string>
+  <string name="glance_summary_channel_description">Notificación silenciosa con el recuento de no leídas</string>
   <string name="glance_schedule_title">Resumen diario</string>
-  <string name="glance_schedule_explanation">A las horas indicadas, DastLauncher muestra una notificación silenciosa que indica cuántas notificaciones hay pendientes, sin mostrar su contenido. Tócala para abrir este resumen.</string>
+  <string name="glance_schedule_explanation">Muestra una notificación silenciosa solo con el recuento de no leídas. Tócala para abrir el resumen.</string>
   <string name="glance_schedule_turn_on">Activar</string>
   <string name="glance_schedule_cancel">Cancelar</string>
-  <string name="glance_schedule_permission_denied">Las notificaciones de DastLauncher están bloqueadas, por lo que no se puede mostrar el resumen. Permítelas en los ajustes del sistema e inténtalo de nuevo.</string>
+  <string name="glance_schedule_permission_denied">Las notificaciones de DastLauncher están desactivadas. Actívalas en Ajustes para usar los resúmenes.</string>
   <string name="glance_schedule_add_time">Añadir hora</string>
   <string name="glance_schedule_remove_time">Quitar %1$s</string>
   <string name="glance_schedule_time_title">Hora del resumen</string>

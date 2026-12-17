@@ -5,14 +5,14 @@
   <string name="search_action_close">Cerrar búsqueda</string>
   <string name="search_action_clear">Borrar texto</string>
   <string name="search_best_match">Mejor coincidencia. Pulsa Intro para abrirla.</string>
-  <string name="search_hint_empty">Escribe para buscar una app, calcular o convertir unidades.</string>
+  <string name="search_hint_empty">Busca apps, calcula o convierte unidades</string>
   <string name="search_suggestions_heading">Apps sugeridas</string>
   <string name="search_loading_apps">Cargando apps</string>
   <string name="search_no_results">No hay resultados para “%1$s”</string>
-  <string name="search_no_results_hint">Pulsa Intro para buscar en la web. Tu navegador envía el texto al buscador, no DastLauncher.</string>
+  <string name="search_no_results_hint">Pulsa Intro para buscar en la web en tu navegador.</string>
   <string name="search_store_row">Buscar “%1$s” en %2$s</string>
   <string name="search_store_generic">una tienda de apps</string>
-  <string name="search_show_all">Mostrar todo (%1$d)</string>
+  <string name="search_show_all">Mostrar todos (%1$d)</string>
 
   <string name="search_source_commands">Comandos</string>
   <string name="search_source_apps">Apps</string>
@@ -59,8 +59,8 @@
   </plurals>
   <string name="search_error_division_by_zero">No se puede dividir entre cero</string>
   <string name="search_error_too_large">El resultado es demasiado grande</string>
-  <string name="search_error_outside_domain">No definido para este valor</string>
-  <string name="search_error_invalid_arguments">Argumentos no válidos para esta operación</string>
+  <string name="search_error_outside_domain">No definido</string>
+  <string name="search_error_invalid_arguments">Entrada no válida</string>
   <string name="search_boolean_true">verdadero</string>
   <string name="search_boolean_false">falso</string>
 
@@ -70,11 +70,11 @@
   <string name="search_message_nothing_can_open">Ninguna app puede abrir esto</string>
   <string name="search_message_copied">Copiado</string>
 
-  <string name="search_banner_shortcuts">Para usar los atajos de apps, DastLauncher debe ser tu app de pantalla principal.</string>
-  <string name="search_banner_contacts">Permite que DastLauncher lea tus contactos para buscar personas por nombre.</string>
-  <string name="search_banner_calendar">Permite que DastLauncher lea tu calendario para buscar eventos.</string>
-  <string name="search_banner_files">Permite que DastLauncher lea tus fotos, vídeos y audios para buscarlos por nombre.</string>
-  <string name="search_banner_contacts_blocked">Android ya no solicita el permiso de contactos. Actívalo para DastLauncher en los ajustes.</string>
+  <string name="search_banner_shortcuts">Establece DastLauncher como app de pantalla principal para buscar atajos.</string>
+  <string name="search_banner_contacts">Permite el acceso a contactos para buscar personas.</string>
+  <string name="search_banner_calendar">Permite el acceso al calendario para buscar eventos.</string>
+  <string name="search_banner_files">Permite el acceso multimedia para buscar archivos.</string>
+  <string name="search_banner_contacts_blocked">El permiso de contactos está desactivado. Actívalo en Ajustes.</string>
   <string name="search_banner_open_settings">Abrir ajustes</string>
   <string name="search_banner_allow">Permitir</string>
   <string name="search_banner_set_home">Establecer como app de pantalla principal</string>
@@ -87,11 +87,11 @@
   <string name="search_menu_calculator">Calculadora</string>
   <string name="search_menu_swipe_up">Deslizar hacia arriba para buscar</string>
   <string name="search_engine_none">Ninguno</string>
-  <string name="search_engine_none_summary">No se envía nada a la web</string>
+  <string name="search_engine_none_summary">Búsqueda web desactivada</string>
   <string name="search_engine_system">Búsqueda web del sistema</string>
-  <string name="search_menu_engine_note">Tu navegador envía el texto a este buscador, no DastLauncher.</string>
+  <string name="search_menu_engine_note">Las búsquedas se abren en tu navegador.</string>
   <string name="search_privacy_title">Buscar en la web</string>
-  <string name="search_privacy_message">El texto que has escrito saldrá de este dispositivo. Tu navegador lo enviará a %1$s, no DastLauncher.</string>
+  <string name="search_privacy_message">Abre tu búsqueda en %1$s con tu navegador.</string>
   <string name="search_privacy_confirm">Buscar</string>
   <string name="search_privacy_cancel">Cancelar</string>
 

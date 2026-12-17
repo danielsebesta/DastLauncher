@@ -2,17 +2,17 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Bloqueo de pantalla de DastLauncher</string>
-  <string name="lock_service_description">Bloquea la pantalla al usar un gesto que hayas configurado. Nunca lee la pantalla, lo que escribes ni tus apps.</string>
+  <string name="lock_service_description">Bloquea la pantalla con gestos. Nunca lee tu pantalla, lo que escribes ni tus apps.</string>
   <string name="pin_request_title">¿Añadir a tus favoritos?</string>
   <string name="pin_request_from_app">De %1$s</string>
   <string name="pin_request_add">Añadir</string>
   <string name="pin_request_cancel">Cancelar</string>
   <string name="pin_request_close">Cerrar</string>
   <string name="pin_request_already_pinned">Ya está en tus favoritos</string>
-  <string name="pin_request_cannot_add">Este atajo ya no se puede añadir</string>
+  <string name="pin_request_cannot_add">No se puede añadir este atajo</string>
   <string name="pin_request_private_space">Los atajos del Espacio privado no se pueden añadir</string>
   <string name="pin_request_work_profile">Trabajo</string>
   <string name="pin_request_widget_title">¿Añadir este widget a tu pantalla principal?</string>
   <string name="pin_request_add_widget">Añadir widget</string>
-  <string name="pin_request_widget_cannot_add">Este widget ya no se puede añadir</string>
+  <string name="pin_request_widget_cannot_add">No se puede añadir este widget</string>
 </resources>

@@ -4,17 +4,17 @@
   <string name="ui_notification_access_allow">Permitir</string>
   <string name="ui_notification_access_not_now">Ahora no</string>
   <string name="ui_notification_access_title">Acceso a notificaciones</string>
-  <string name="ui_notification_access_why">DastLauncher lee las notificaciones para mostrar la más reciente de cada app bajo su fila y contarlas en su icono.</string>
-  <string name="ui_notification_access_private">El texto de las notificaciones permanece en la memoria de este teléfono mientras la app está en uso. Nunca se guarda, nunca sale del dispositivo y DastLauncher no tiene acceso a internet.</string>
+  <string name="ui_notification_access_why">Muestra vistas previas de notificaciones, puntos de notificación y controles multimedia.</string>
+  <string name="ui_notification_access_private">Las notificaciones permanecen solo en memoria. Nada se guarda ni se envía: DastLauncher no tiene acceso a internet.</string>
   <string name="ui_notification_access_continue">Continuar</string>
-  <string name="ui_notification_access_restricted_link">¿Bloqueado por \"Ajuste restringido\"?</string>
+  <string name="ui_notification_access_restricted_link">¿Bloqueado por «Ajuste restringido»?</string>
   <string name="ui_notification_access_restricted_title">Permitir ajustes restringidos</string>
-  <string name="ui_notification_access_step_open">Abre el ajuste</string>
-  <string name="ui_notification_access_step_open_body">Android muestra allí el mensaje \"Ajuste restringido\".</string>
+  <string name="ui_notification_access_step_open">Abre Acceso a notificaciones</string>
+  <string name="ui_notification_access_step_open_body">Android mostrará el mensaje «Ajuste restringido».</string>
   <string name="ui_notification_access_step_info">Abre Información de la app</string>
-  <string name="ui_notification_access_step_info_body">Abre el menú en Información de la app, elige \"Permitir ajustes restringidos\" y confirma con tu bloqueo de pantalla.</string>
+  <string name="ui_notification_access_step_info_body">Abre el menú superior derecho, toca «Permitir ajustes restringidos» y confirma.</string>
   <string name="ui_notification_access_step_try">Inténtalo de nuevo</string>
-  <string name="ui_notification_access_step_try_body">Abre el ajuste de nuevo y permite las notificaciones.</string>
-  <string name="ui_notification_access_restricted_note">Android hace esto con las apps instaladas fuera de una tienda de apps. DastLauncher no puede omitirlo.</string>
+  <string name="ui_notification_access_step_try_body">Vuelve y activa el acceso a notificaciones.</string>
+  <string name="ui_notification_access_restricted_note">Requerido por Android para apps instaladas fuera de una tienda de apps.</string>
   <string name="ui_notification_access_step_done">Listo</string>
 </resources>

@@ -25,7 +25,7 @@
   <string name="home_menu_title">Startmenü</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Favoriten bearbeiten</string>
-  <string name="home_menu_edit_favourites_summary">Favorit gedrückt halten, um ihn neu anzuordnen</string>
+  <string name="home_menu_edit_favourites_summary">Mit den Pfeilen umsortieren</string>
   <string name="home_menu_wallpaper">Hintergrund</string>
   <string name="home_settings_row">Einstellungen</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -98,4 +98,5 @@
   <string name="home_suggestion_dismiss">Vorschlag schließen</string>
   <string name="home_suggestions_heading">Vorgeschlagene Apps</string>
   <string name="home_rail_teach_hint">Am Rand entlangwischen, um zwischen Buchstaben zu wechseln</string>
+  <string name="home_edit_favourites_done">Fertig</string>
 </resources>

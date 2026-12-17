@@ -49,6 +49,12 @@ internal class HomeColumnState(
     var reducedMotion = false
     var maskWhileScrubbing = true
 
+    /**
+     * How far past the top line a jumped-to section is scrolled, in pixels, so that in a short window it lands in the
+     * upper part of the screen instead of under the tall header's old place (spec rule 31).
+     */
+    var landingLift = 0
+
     /** 1 while the others are masked, back to 0 as they fade in after a scrub (spec rule 31). */
     val mask = Animatable(0f)
 
@@ -172,7 +178,10 @@ internal class HomeColumnState(
             ColumnEffect.RememberPosition ->
                 remembered = ScrollPosition(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
 
-            is ColumnEffect.ShowEntry -> showItem(entryItemIndexes.getOrElse(effect.entry) { entryItemIndexes.last() })
+            is ColumnEffect.ShowEntry -> showItem(
+                entryItemIndexes.getOrElse(effect.entry) { entryItemIndexes.last() },
+                offset = if (effect.entry > 0) landingLift else 0,
+            )
 
             ColumnEffect.RestorePosition -> listState.requestScrollToItem(remembered.item, remembered.offset)
 
@@ -186,15 +195,15 @@ internal class HomeColumnState(
      * Moves the column to [item] in the next frame. The list may have opened in this same touch, so its rows only
      * join the column at the next measure; until then the move waits, and a newer move replaces a waiting one.
      */
-    fun showItem(item: Int) {
+    fun showItem(item: Int, offset: Int = 0) {
         val ticket = ++showTicket
         if (item < listState.layoutInfo.totalItemsCount) {
-            listState.requestScrollToItem(item)
+            listState.requestScrollToItem(item, offset)
             return
         }
         scope.launch {
             snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > item }
-            if (ticket == showTicket) listState.requestScrollToItem(item)
+            if (ticket == showTicket) listState.requestScrollToItem(item, offset)
         }
     }
 

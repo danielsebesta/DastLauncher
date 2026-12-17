@@ -25,7 +25,7 @@
   <string name="home_menu_title">قائمة الشاشة الرئيسية</string>
   <string name="home_menu_widgets">الأدوات</string>
   <string name="home_menu_edit_favourites">تعديل المفضلة</string>
-  <string name="home_menu_edit_favourites_summary">اضغط مطولًا على عنصر مفضل لإعادة الترتيب</string>
+  <string name="home_menu_edit_favourites_summary">أعد الترتيب بالأسهم</string>
   <string name="home_menu_wallpaper">الخلفية</string>
   <string name="home_settings_row">الإعدادات</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -102,4 +102,5 @@
   <string name="home_suggestion_dismiss">تجاهل الاقتراح</string>
   <string name="home_suggestions_heading">تطبيقات مقترحة</string>
   <string name="home_rail_teach_hint">مرّر إصبعك على الحافة للتنقل بين الحروف</string>
+  <string name="home_edit_favourites_done">تم</string>
 </resources>

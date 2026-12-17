@@ -670,6 +670,7 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.HomeMenuDismissed,
             HomeEvent.OpenAppListRequested,
             HomeEvent.EditFavouritesRequested,
+            HomeEvent.EditFavouritesDismissed,
             -> onHomeMenuEvent(event)
 
             HomeEvent.CornerActionsRequested,
@@ -731,9 +732,18 @@ class HomeViewModel @Inject internal constructor(
             }
 
             // Column actions: dismiss the menu; HomeContent jumps / returns to favourites.
-            HomeEvent.OpenAppListRequested,
-            HomeEvent.EditFavouritesRequested,
-            -> local.update { it.copy(homeMenuOpen = false) }
+            HomeEvent.OpenAppListRequested -> local.update { it.copy(homeMenuOpen = false) }
+
+            HomeEvent.EditFavouritesRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update { it.copy(editingFavourites = true, homeMenuOpen = false, folderSheet = null) }
+            }
+
+            HomeEvent.EditFavouritesDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(editingFavourites = false) }
+            }
 
             else -> Unit
         }
@@ -888,6 +898,7 @@ class HomeViewModel @Inject internal constructor(
             dastButton = dastButtonOf(index.entries, preferences, local),
             dastChooserOpen = local.dast.chooserOpen && preferences.dastButton.enabled,
             movingBlock = local.movingBlock,
+            editingFavourites = local.editingFavourites,
             folderSheet = local.folderSheet?.let { id ->
                 rows.library.folders.firstOrNull { it.id == id }
                     ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
@@ -1097,6 +1108,7 @@ class HomeViewModel @Inject internal constructor(
                         folderSheet = null,
                         pausedPrompt = null,
                         movingBlock = false,
+                        editingFavourites = false,
                         restRequests = it.restRequests + 1,
                     )
                 }
@@ -1134,6 +1146,8 @@ class HomeViewModel @Inject internal constructor(
         val dast: DastLocal = DastLocal(),
         /** The clock and favourites are being moved. */
         val movingBlock: Boolean = false,
+        /** The Edit favourites sheet is open. */
+        val editingFavourites: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
         val folderSheet: Long? = null,
         val rowPopup: RowPopupSession? = null,
@@ -1171,6 +1185,7 @@ class HomeViewModel @Inject internal constructor(
                 cornerActionsOpen ||
                 dast.coversHome ||
                 movingBlock ||
+                editingFavourites ||
                 folderSheet != null ||
                 rowPopup != null ||
                 pausedPrompt != null ||

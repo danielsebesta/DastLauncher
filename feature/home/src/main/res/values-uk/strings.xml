@@ -25,7 +25,7 @@
   <string name="home_menu_title">Меню головного екрана</string>
   <string name="home_menu_widgets">Віджети</string>
   <string name="home_menu_edit_favourites">Редагувати обране</string>
-  <string name="home_menu_edit_favourites_summary">Утримайте додаток в обраному, щоб змінити порядок</string>
+  <string name="home_menu_edit_favourites_summary">Змінюйте порядок стрілками</string>
   <string name="home_menu_wallpaper">Шпалери</string>
   <string name="home_settings_row">Налаштування</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -100,4 +100,5 @@
   <string name="home_suggestion_dismiss">Відхилити рекомендацію</string>
   <string name="home_suggestions_heading">Рекомендовані додатки</string>
   <string name="home_rail_teach_hint">Проводьте пальцем уздовж краю, щоб переходити між літерами</string>
+  <string name="home_edit_favourites_done">Готово</string>
 </resources>

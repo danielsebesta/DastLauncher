@@ -56,7 +56,7 @@ Words used in this spec: a **binding** is the action assigned to a gesture. **Ho
 
 ### 2.4 The home menu
 
-17. This spec owns the home menu. It is a modal bottom sheet of one-line list items, in this order, each shown only when it applies: "Search"; "App list"; "Widgets" (when the widget page is on); "Add widget" ([widgets.md](widgets.md) rule 9); "Edit favourites" ([home-and-rail.md](home-and-rail.md)); "Wallpaper"; "Settings"; then one item for every action that is bound to a gesture and not already listed above (for example "Notifications", "Quick settings", "Lock screen", or the name of a bound app).
+17. This spec owns the home menu. It is a modal bottom sheet of one-line list items, in this order, each shown only when it applies: "Search"; "App list"; "Widgets" (when the widget page is on); "Add widget" ([widgets.md](widgets.md) rule 9); "Edit favourites" (opens a sheet listing the favourites block with an up and a down button on each row; every tap reorders at once, and Done or Back leaves the mode); "Wallpaper"; "Settings"; then one item for every action that is bound to a gesture and not already listed above (for example "Notifications", "Quick settings", "Lock screen", or the name of a bound app).
 18. "Wallpaper" opens the system's wallpaper chooser. If no app handles it, the item is left out.
 19. Every action a gesture can run therefore has a visible, non-gesture entry, and the menu itself can be opened with the "Home menu" accessibility action, the context-menu key or Shift+F10 on home, and the "Home menu" row at the end of the app list ([open question 1](#10-open-questions)).
 20. The sheet closes on Back, a tap on the scrim, Home, and any item chosen.

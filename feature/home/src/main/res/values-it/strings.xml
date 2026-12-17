@@ -25,7 +25,7 @@
   <string name="home_menu_title">Menu Home</string>
   <string name="home_menu_widgets">Widget</string>
   <string name="home_menu_edit_favourites">Modifica preferiti</string>
-  <string name="home_menu_edit_favourites_summary">Tieni premuto un preferito per riordinarlo</string>
+  <string name="home_menu_edit_favourites_summary">Riordina con le frecce</string>
   <string name="home_menu_wallpaper">Sfondo</string>
   <string name="home_settings_row">Impostazioni</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -99,4 +99,5 @@
   <string name="home_suggestion_dismiss">Ignora suggerimento</string>
   <string name="home_suggestions_heading">App suggerite</string>
   <string name="home_rail_teach_hint">Scorri lungo il bordo per passare da una lettera all’altra</string>
+  <string name="home_edit_favourites_done">Fine</string>
 </resources>

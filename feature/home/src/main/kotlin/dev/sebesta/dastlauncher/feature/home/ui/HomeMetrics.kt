@@ -74,6 +74,16 @@ internal class HomeMetrics(
     val columnStart: Float get() = topInset
 
     val columnHeight: Float get() = (windowHeight - topLine).coerceAtLeast(0f)
+
+    /**
+     * How far past the top line a jumped-to section is scrolled so that, in a short window, it lands in the upper
+     * part of the screen and not at the tall header's old place; zero in a tall window.
+     */
+    fun landingLift(): Int = if (compactHeight) {
+        (topLine - columnStart - windowHeight * HomeTokens.LANDING_WINDOW_FRACTION).coerceAtLeast(0f).toInt()
+    } else {
+        0
+    }
 }
 
 @Composable

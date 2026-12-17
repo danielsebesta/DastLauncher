@@ -218,11 +218,15 @@ private fun ColumnPane(
     val profileRows = rememberProfileRows(state, onEvent)
     // Spare room after the last row, so that the last section can also reach the top line (spec rule 15). At rest
     // the list is not in the column at all, so there is nothing to spare room for.
-    val spare = if (column.listOpen) with(density) { metrics.columnHeight.toDp() } else 0.dp
+    val topPadding = metrics.topLine - metrics.columnStart
+    column.landingLift = metrics.landingLift()
+    val spare = if (column.listOpen) with(density) { (metrics.columnHeight + column.landingLift).toDp() } else 0.dp
     // One mask for the column's whole life: the scrubbed entry and the fade are read inside the rows' draw
     // scopes, so crossing a letter while scrubbing never rebuilds the item provider.
     val mask = remember(column) {
-        ColumnMask(entry = { column.lastScrubbedEntry }) { 1f - column.mask.value }
+        ColumnMask(entry = {
+            column.lastScrubbedEntry
+        }) { 1f - column.mask.value * (1f - HomeTokens.SCRUB_DIMMED_ALPHA) }
     }
     // The rows read in the language's direction; the strip, the swipe and the plate's reach toward it stay physical.
     InDirection(contentDirection) {
@@ -242,7 +246,7 @@ private fun ColumnPane(
             listState = column.listState,
             environment = environment,
             contentPadding = PaddingValues(
-                top = with(density) { (metrics.topLine - metrics.columnStart).toDp() },
+                top = with(density) { topPadding.toDp() },
                 bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
             ),
             horizontalPadding = railPadding(

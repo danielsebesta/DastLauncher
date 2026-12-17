@@ -62,6 +62,12 @@ internal object HomeTokens {
 
     /** How long the scroll letter stays after the list stops, in milliseconds. */
     const val SCROLL_LETTER_LINGER_MS = 700L
+
+    /** Where a jumped-to section lands in a short window, as a fraction of its height below the status bar. */
+    const val LANDING_WINDOW_FRACTION = 0.15f
+
+    /** How visible the rest of the list stays while a letter is scrubbed: dimmed, not gone. */
+    const val SCRUB_DIMMED_ALPHA = 0.3f
     val BubbleGlyphSize = 24.dp
     val DotRadius = 2.dp
 

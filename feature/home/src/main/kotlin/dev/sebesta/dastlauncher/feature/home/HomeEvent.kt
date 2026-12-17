@@ -171,6 +171,9 @@ sealed interface HomeEvent {
      */
     data class ChangeAppIcon(val app: AppEntry, val choice: PerAppIconChoice) : HomeEvent
 
+    /** "Done" or a dismissal of the Edit favourites sheet. */
+    data object EditFavouritesDismissed : HomeEvent
+
     /** A moved favourite row, counted over the whole favourites block: the two positions the user moved between. */
     data class Reorder(val fromIndex: Int, val toIndex: Int) : HomeEvent
 

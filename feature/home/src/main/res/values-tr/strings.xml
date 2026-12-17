@@ -25,7 +25,7 @@
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
     <string name="home_menu_edit_favourites">Favorileri düzenle</string>
-    <string name="home_menu_edit_favourites_summary">Yeniden sıralamak için bir favoriye uzun basın</string>
+    <string name="home_menu_edit_favourites_summary">Oklarla yeniden sırala</string>
     <string name="home_menu_wallpaper">Duvar kâğıdı</string>
     <string name="home_settings_row">Ayarlar</string>
     <string name="home_dastlauncher_section">DastLauncher</string>
@@ -98,4 +98,5 @@
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
     <string name="home_rail_teach_hint">Harfler arasında geçmek için kenar boyunca kaydırın</string>
+  <string name="home_edit_favourites_done">Bitti</string>
 </resources>

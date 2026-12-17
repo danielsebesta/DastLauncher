@@ -70,8 +70,8 @@ internal data class ColumnContent(
 
 /**
  * How much of the column is hidden while the rail scrubs: every row except those of [entry] has the opacity
- * [othersAlpha], which is 0 while scrubbing and rises back to 1 after the finger lifts (spec rule 31). Hidden rows keep
- * their height.
+ * [othersAlpha], which is dimmed while scrubbing and rises back to 1 after the finger lifts (spec rule 31). Dimmed
+ * rows keep their height.
  *
  * [entry] is read through a provider, not a value: the mask is shared by every row and resolved inside the rows'
  * draw scopes, so a scrub step invalidates draw only — never the column's item provider.

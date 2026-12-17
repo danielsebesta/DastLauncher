@@ -25,7 +25,7 @@
   <string name="home_menu_title">תפריט הבית</string>
   <string name="home_menu_widgets">וידג׳טים</string>
   <string name="home_menu_edit_favourites">עריכת מועדפים</string>
-  <string name="home_menu_edit_favourites_summary">לחיצה ארוכה על מועדף מאפשרת לשנות את הסדר</string>
+  <string name="home_menu_edit_favourites_summary">סידור מחדש עם החצים</string>
   <string name="home_menu_wallpaper">טפט</string>
   <string name="home_settings_row">הגדרות</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -99,4 +99,5 @@
   <string name="home_suggestion_dismiss">התעלמות מההצעה</string>
   <string name="home_suggestions_heading">אפליקציות מוצעות</string>
   <string name="home_rail_teach_hint">החלקה לאורך הקצה מאפשרת לעבור בין אותיות</string>
+  <string name="home_edit_favourites_done">סיום</string>
 </resources>

@@ -25,7 +25,7 @@
   <string name="home_menu_title">Startschermmenu</string>
   <string name="home_menu_widgets">Widgets</string>
   <string name="home_menu_edit_favourites">Favorieten bewerken</string>
-  <string name="home_menu_edit_favourites_summary">Houd een favoriet lang ingedrukt om de volgorde te wijzigen</string>
+  <string name="home_menu_edit_favourites_summary">Herschik met de pijlen</string>
   <string name="home_menu_wallpaper">Achtergrond</string>
   <string name="home_settings_row">Instellingen</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -98,4 +98,5 @@
   <string name="home_suggestion_dismiss">Suggestie afwijzen</string>
   <string name="home_suggestions_heading">Voorgestelde apps</string>
   <string name="home_rail_teach_hint">Schuif langs de rand om tussen letters te springen</string>
+  <string name="home_edit_favourites_done">Klaar</string>
 </resources>

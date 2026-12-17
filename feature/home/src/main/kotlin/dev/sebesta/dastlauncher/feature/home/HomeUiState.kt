@@ -63,6 +63,8 @@ sealed interface HomeUiState {
         val dastChooserOpen: Boolean = false,
         /** The clock and favourites are being moved: a handle shows and the rest of home takes no touches. */
         val movingBlock: Boolean = false,
+        /** The Edit favourites sheet is open: the block is reordered with arrows (parity H4). */
+        val editingFavourites: Boolean = false,
         /** The Folder sheet's content while it is open, or null. It sits under an App sheet opened from a member. */
         val folderSheet: FolderSheetContent? = null,
         val rowPopup: HomeRowPopup? = null,

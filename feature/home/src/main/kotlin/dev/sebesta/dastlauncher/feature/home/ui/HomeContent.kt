@@ -251,6 +251,15 @@ private fun HomeOverlaySheets(
             )
         }
     }
+    if (state.editingFavourites) {
+        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            EditFavouritesSheet(
+                favourites = state.favouriteItems,
+                onMove = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
+                onDismiss = { onEvent(HomeEvent.EditFavouritesDismissed) },
+            )
+        }
+    }
     if (state.cornerActionsOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             CornerActionsSheet(
@@ -277,7 +286,7 @@ private fun forwardingEvents(
         // Same jump as the TalkBack "Open app list" action on the column.
         HomeEvent.OpenAppListRequested -> column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
 
-        // Same as the glance menu's go-to-favourites: favourites at the top line (H4 drag is the edit path).
+        // Favourites at the top line behind the Edit favourites sheet, or the block-move handle.
         HomeEvent.EditFavouritesRequested, HomeBlockEvent.MoveRequested -> column.returnToRest()
 
         else -> Unit

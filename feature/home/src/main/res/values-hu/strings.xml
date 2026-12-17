@@ -25,7 +25,7 @@
   <string name="home_menu_title">Kezdőképernyő menüje</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek szerkesztése</string>
-  <string name="home_menu_edit_favourites_summary">Az átrendezéshez tartsa hosszan lenyomva a kedvencet</string>
+  <string name="home_menu_edit_favourites_summary">Átrendezés nyilakkal</string>
   <string name="home_menu_wallpaper">Háttérkép</string>
   <string name="home_settings_row">Beállítások</string>
   <string name="home_dastlauncher_section">DastLauncher</string>
@@ -98,4 +98,5 @@
   <string name="home_suggestion_dismiss">Javaslat elvetése</string>
   <string name="home_suggestions_heading">Javasolt alkalmazások</string>
   <string name="home_rail_teach_hint">A betűk közötti ugráshoz csúsztassa végig a szélét</string>
+  <string name="home_edit_favourites_done">Kész</string>
 </resources>

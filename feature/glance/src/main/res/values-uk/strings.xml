@@ -89,11 +89,11 @@
   <string name="glance_summary_close">Закрити підсумок</string>
   <string name="glance_summary_close_and_schedule">Закрити й запланувати наступний</string>
   <string name="glance_summary_next_at">Наступний підсумок о %1$s</string>
-  <string name="glance_summary_schedule_hint">Одне тихе сповіщення лише з кількістю, у вибраний вами час.</string>
+  <string name="glance_summary_schedule_hint">Одне тихе сповіщення лише з кількістю непрочитаних у запланований час.</string>
   <string name="glance_summary_channel_name">Підсумок сповіщень</string>
-  <string name="glance_summary_channel_description">Тихе повідомлення про те, скільки сповіщень чекає.</string>
+  <string name="glance_summary_channel_description">Тихе сповіщення лише з кількістю непрочитаних</string>
   <string name="glance_schedule_title">Щоденний підсумок</string>
-  <string name="glance_schedule_explanation">У вказаний нижче час DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити цей підсумок.</string>
+  <string name="glance_schedule_explanation">У вказаний нижче час DastLauncher надсилає одне тихе сповіщення про те, скільки сповіщень чекає, і нічого про те, що в них написано. Торкніться його, щоб відкрити підсумок.</string>
   <string name="glance_schedule_turn_on">Увімкнути</string>
   <string name="glance_schedule_cancel">Скасувати</string>
   <string name="glance_schedule_permission_denied">Сповіщення для DastLauncher заблоковані, тому підсумок не надіслати. Дозвольте їх у системних налаштуваннях і спробуйте ще раз.</string>

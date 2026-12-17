@@ -44,7 +44,7 @@
     <item quantity="other">%1$d додатка</item>
   </plurals>
   <string name="home_empty_favourites">Поки що в обраному нічого немає. Утримайте додаток у списку, щоб додати його.</string>
-  <string name="home_error_title">Зараз не вдається прочитати ваші додатки</string>
+  <string name="home_error_title">Не вдалося завантажити додатки</string>
   <string name="home_error_retry">Повторити</string>
   <string name="home_app_unavailable">%1$s більше недоступний</string>
   <string name="home_options_action_failed">Не вдалося відкрити. Спробуйте ще раз.</string>
@@ -55,7 +55,7 @@
   <string name="home_tag_paused">Призупинено</string>
   <string name="home_tag_archived">Архівовано</string>
   <string name="home_tag_new">Нове</string>
-  <string name="home_tag_loading">%1$d %%</string>
+  <string name="home_tag_loading">%1$d%%</string>
   <string name="home_work_apps_title">Робочі додатки</string>
   <string name="home_work_apps_needs_home_app">Щоб призупиняти робочі додатки, зробіть DastLauncher головним додатком.</string>
   <string name="home_private_title">Приватний простір</string>
@@ -74,7 +74,7 @@
   <string name="home_not_home_not_now">Не зараз</string>
   <string name="home_action_camera">Камера</string>
   <string name="home_action_button_choose">Вибрати, що робить кнопка</string>
-  <string name="home_camera_unavailable">Зараз жоден додаток камери не може зробити фото</string>
+  <string name="home_camera_unavailable">Немає доступного додатка камери</string>
   <string name="home_flashlight_unavailable">Ліхтарик зараз недоступний. Можливо, камеру використовує інший додаток.</string>
   <string name="home_system_app_unavailable">Жоден додаток на телефоні не може це відкрити</string>
   <string name="home_dast_notification_summary">Підсумок сповіщень</string>

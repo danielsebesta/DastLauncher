@@ -27,7 +27,7 @@
   <string name="apppopup_app_paused">Цей додаток призупинено</string>
   <string name="apppopup_paused_by">Призупинено: %1$s</string>
   <string name="apppopup_open">Відкрити</string>
-  <string name="apppopup_archived_line">Архівовано. Відкрийте, щоб відновити.</string>
+  <string name="apppopup_archived_line">Архівовано. Торкніться, щоб відновити.</string>
   <string name="apppopup_restore">Відновити</string>
   <string name="apppopup_name">Назва</string>
   <string name="apppopup_reset_name">Скинути назву</string>
@@ -51,7 +51,7 @@
   <string name="apppopup_reorder">Змінити порядок</string>
   <string name="apppopup_remove">Вилучити</string>
   <string name="apppopup_add_apps">Додати додатки</string>
-  <string name="apppopup_open_app_sheet">Відкрити меню для %1$s</string>
+  <string name="apppopup_open_app_sheet">Відкрити меню додатка: %1$s</string>
   <string name="apppopup_app_options">Параметри додатка</string>
   <string name="apppopup_shortcut_options">Параметри ярлика</string>
   <string name="apppopup_undo">Повернути</string>
@@ -86,12 +86,12 @@
   <string name="apppopup_dont_suggest">Не рекомендувати цей додаток</string>
   <string name="apppopup_popup_content">Вміст меню додатка</string>
   <string name="apppopup_popup_widget">Віджет</string>
-  <string name="apppopup_popup_widget_summary">Віджет, доданий для цього додатка</string>
+  <string name="apppopup_popup_widget_summary">Закріплений віджет для цього додатка</string>
   <string name="apppopup_popup_notifications">Сповіщення</string>
-  <string name="apppopup_popup_notifications_summary">Сповіщення, які надсилає цей додаток</string>
+  <string name="apppopup_popup_notifications_summary">Активні сповіщення</string>
   <string name="apppopup_popup_shortcuts">Ярлики</string>
   <string name="apppopup_popup_shortcuts_summary">Ярлики додатка</string>
-  <string name="apppopup_popup_content_reset">Скинути до типового</string>
+  <string name="apppopup_popup_content_reset">Скинути до типових значень</string>
   <string name="apppopup_pin_failed">Не вдалося закріпити або відкріпити ярлик</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d хв сьогодні</item>
@@ -101,13 +101,13 @@
   </plurals>
   <string name="apppopup_tile_favourite">Обране</string>
   <string name="apppopup_tile_icon">Значок</string>
-  <string name="apppopup_icon_system">Як у системі</string>
-  <string name="apppopup_icon_system_summary">Використовувати пакети значків і системний значок</string>
+  <string name="apppopup_icon_system">Системний</string>
+  <string name="apppopup_icon_system_summary">Використовувати пакет значків або стандартний значок додатка</string>
   <string name="apppopup_heading_icon_packs">Пакети значків</string>
   <string name="apppopup_icon_themed">Тематичний пакет</string>
   <string name="apppopup_heading_symbols">Символи</string>
   <string name="apppopup_heading_monogram">Монограма</string>
-  <string name="apppopup_monogram_hint">Одна-дві літери</string>
+  <string name="apppopup_monogram_hint">1–2 літери</string>
   <string name="apppopup_monogram_apply">Використати монограму</string>
   <string name="apppopup_notification_access">Увімкніть доступ до сповіщень, щоб бачити їх тут</string>
   <string name="apppopup_notification_access_allow">Дозволити</string>
@@ -115,9 +115,9 @@
   <string name="apppopup_notification_dismissed">Сповіщення відхилено</string>
   <string name="apppopup_cant_dismiss">Не можна відхилити</string>
   <plurals name="apppopup_member_count">
-    <item quantity="one">%1$d елемент</item>
-    <item quantity="few">%1$d елементи</item>
-    <item quantity="many">%1$d елементів</item>
-    <item quantity="other">%1$d елемента</item>
+    <item quantity="one">%1$d додаток</item>
+    <item quantity="few">%1$d додатки</item>
+    <item quantity="many">%1$d додатків</item>
+    <item quantity="other">%1$d додатка</item>
   </plurals>
 </resources>

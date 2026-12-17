@@ -6,7 +6,7 @@
   <string name="usagebreaker_breathe_out">Видих</string>
   <string name="usagebreaker_seconds_remaining">%1$d</string>
   <string name="usagebreaker_progress">Пауза перед %1$s</string>
-  <string name="usagebreaker_open_anyway">Все одно відкрити</string>
+  <string name="usagebreaker_open_anyway">Усе одно відкрити</string>
   <string name="usagebreaker_open_anyway_waiting">Доступно через %1$d с</string>
   <string name="usagebreaker_skip_pause">Пропустити паузу</string>
   <string name="usagebreaker_not_now">Не зараз</string>

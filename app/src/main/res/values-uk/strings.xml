@@ -2,17 +2,17 @@
 <resources>
   <string name="app_name">DastLauncher</string>
   <string name="lock_service_label">Блокування екрана DastLauncher</string>
-  <string name="lock_service_description">Блокує екран за налаштованим вами жестом. Ніколи не зчитує вміст екрана, введений текст чи ваші додатки.</string>
+  <string name="lock_service_description">Блокує екран жестами. Ніколи не читає вміст екрана, текст, який ви вводите, чи ваші додатки.</string>
   <string name="pin_request_title">Додати до обраного?</string>
   <string name="pin_request_from_app">З додатка %1$s</string>
   <string name="pin_request_add">Додати</string>
   <string name="pin_request_cancel">Скасувати</string>
   <string name="pin_request_close">Закрити</string>
   <string name="pin_request_already_pinned">Уже в обраному</string>
-  <string name="pin_request_cannot_add">Цей ярлик більше не можна додати</string>
+  <string name="pin_request_cannot_add">Цей ярлик не можна додати</string>
   <string name="pin_request_private_space">Ярлики з Приватного простору додати не можна</string>
   <string name="pin_request_work_profile">Робочий</string>
   <string name="pin_request_widget_title">Додати цей віджет на головний екран?</string>
   <string name="pin_request_add_widget">Додати віджет</string>
-  <string name="pin_request_widget_cannot_add">Цей віджет більше не можна додати</string>
+  <string name="pin_request_widget_cannot_add">Цей віджет не можна додати</string>
 </resources>

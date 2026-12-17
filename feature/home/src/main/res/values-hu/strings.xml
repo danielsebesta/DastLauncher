@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="home_rail_name">Betűsáv</string>
-  <string name="home_rail_state">%1$s, a %2$d. szakasz a(z) %3$d közül</string>
+  <string name="home_rail_state">%1$s – %2$d. szakasz, összesen %3$d</string>
   <string name="home_rail_favourites">Kedvencek</string>
   <string name="home_rail_symbols">Számok és jelek</string>
   <string name="home_rail_settings">Beállítások</string>
@@ -14,15 +14,15 @@
   <string name="home_action_search">Keresés</string>
   <string name="home_action_notifications">Értesítések</string>
   <string name="home_action_lock_screen">Képernyő lezárása</string>
-  <string name="home_screen_lock_unavailable">A zároláshoz a DastLauncher képernyőzár-szolgáltatása szükséges, amely ki van kapcsolva. Kapcsolja be a Beállítások Gesztusok részében.</string>
-  <string name="home_notification_shade_unavailable">Az Android nem engedi, hogy a DastLauncher megnyissa az értesítési panelt ezen a telefonon. Húzza le az ujját a felső szélről.</string>
-  <string name="home_quick_settings_unavailable">Az Android nem engedi, hogy a DastLauncher megnyissa a gyorsbeállításokat ezen a telefonon. Húzza le az ujját a felső szélről.</string>
+  <string name="home_screen_lock_unavailable">Kapcsolja be a Képernyőzár szolgáltatást a Beállítások › Kézmozdulatok menüben.</string>
+  <string name="home_notification_shade_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>
+  <string name="home_quick_settings_unavailable">Ezen az eszközön nem támogatott. Húzza lefelé a képernyő tetejéről.</string>
   <string name="home_action_add_widget">Widget hozzáadása</string>
   <string name="home_corner_actions">Gyorsműveletek</string>
   <string name="home_block_reset">Pozíció visszaállítása</string>
   <string name="home_block_handle">Óra és kedvencek áthelyezése</string>
-  <string name="home_block_done">Áthelyezés kész</string>
-  <string name="home_menu_title">Kezdőképernyő menüje</string>
+  <string name="home_block_done">Kész</string>
+  <string name="home_menu_title">Főmenü</string>
   <string name="home_menu_widgets">Widgetek</string>
   <string name="home_menu_edit_favourites">Kedvencek szerkesztése</string>
   <string name="home_menu_edit_favourites_summary">Átrendezés nyilakkal</string>
@@ -41,21 +41,21 @@
     <item quantity="one">%1$d alkalmazás</item>
     <item quantity="other">%1$d alkalmazás</item>
   </plurals>
-  <string name="home_empty_favourites">Még nincs kedvenc. Egy alkalmazás hozzáadásához nyomja meg hosszan a listában.</string>
-  <string name="home_error_title">Az alkalmazások jelenleg nem olvashatók</string>
+  <string name="home_empty_favourites">Még nincsenek kedvencek. Hozzáadáshoz tartsa lenyomva egy alkalmazást.</string>
+  <string name="home_error_title">Nem sikerült betölteni az alkalmazásokat</string>
   <string name="home_error_retry">Újra</string>
   <string name="home_app_unavailable">%1$s már nem elérhető</string>
   <string name="home_options_action_failed">Nem sikerült megnyitni. Próbálja újra.</string>
   <string name="home_loading">Alkalmazások betöltése</string>
   <string name="home_section_heading">%1$s szakasz</string>
-  <string name="home_profile_work">Munka</string>
+  <string name="home_profile_work">Munkahelyi</string>
   <string name="home_profile_private">Privát</string>
   <string name="home_tag_paused">Szüneteltetve</string>
   <string name="home_tag_archived">Archiválva</string>
   <string name="home_tag_new">Új</string>
-  <string name="home_tag_loading">%1$d%%</string>
+  <string name="home_tag_loading">%1$d %%</string>
   <string name="home_work_apps_title">Munkahelyi alkalmazások</string>
-  <string name="home_work_apps_needs_home_app">A munkahelyi alkalmazások szüneteltetéséhez kezdőképernyő-alkalmazásként a DastLauncher szükséges.</string>
+  <string name="home_work_apps_needs_home_app">Állítsa be a DastLaunchert kezdőképernyő-alkalmazásnak a munkahelyi alkalmazások szüneteltetéséhez.</string>
   <string name="home_private_title">Privát tér</string>
   <string name="home_private_lock">Zárolás</string>
   <string name="home_private_unlock">Feloldás</string>
@@ -64,20 +64,20 @@
   <string name="home_private_expand">Privát alkalmazások megjelenítése</string>
   <string name="home_private_collapse">Privát alkalmazások elrejtése</string>
   <string name="home_paused_title">A munkahelyi alkalmazások szünetelnek</string>
-  <string name="home_paused_message">Kapcsolja be a munkahelyi alkalmazásokat a %1$s megnyitásához.</string>
+  <string name="home_paused_message">Kapcsolja be a munkahelyi alkalmazásokat a(z) %1$s megnyitásához.</string>
   <string name="home_paused_turn_on">Bekapcsolás</string>
   <string name="home_paused_cancel">Mégse</string>
-  <string name="home_not_home_message">A DastLauncher még nem a kezdőképernyője.</string>
-  <string name="home_not_home_set">Beállítás kezdőképernyőként</string>
+  <string name="home_not_home_message">A DastLauncher még nem a kezdőképernyő-alkalmazása.</string>
+  <string name="home_not_home_set">Beállítás kezdőképernyő-alkalmazásként</string>
   <string name="home_not_home_not_now">Most nem</string>
   <string name="home_action_camera">Kamera</string>
   <string name="home_action_button_choose">Válassza ki a gomb működését</string>
-  <string name="home_camera_unavailable">Jelenleg egyetlen kameraalkalmazás sem tud fényképet készíteni</string>
-  <string name="home_flashlight_unavailable">A zseblámpa jelenleg nem elérhető. Lehet, hogy egy másik alkalmazás használja a kamerát.</string>
-  <string name="home_system_app_unavailable">Ezen a telefonon nincs alkalmazás, amely ezt meg tudná nyitni</string>
+  <string name="home_camera_unavailable">Nincs elérhető kameraalkalmazás</string>
+  <string name="home_flashlight_unavailable">A zseblámpa nem elérhető. Lehet, hogy a kamera használatban van.</string>
+  <string name="home_system_app_unavailable">Egyetlen alkalmazás sem tudja megnyitni</string>
   <string name="home_dast_notification_summary">Értesítési összefoglaló</string>
   <string name="home_dast_notification_shade">Értesítési panel</string>
-  <string name="home_dast_settings">DastLauncher beállítások</string>
+  <string name="home_dast_settings">A DastLauncher beállításai</string>
   <string name="home_dast_calculator">Számológép</string>
   <string name="home_dast_alarms">Ébresztők</string>
   <string name="home_dast_calendar">Naptár</string>
@@ -97,6 +97,6 @@
   <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Javaslat elvetése</string>
   <string name="home_suggestions_heading">Javasolt alkalmazások</string>
-  <string name="home_rail_teach_hint">A betűk közötti ugráshoz csúsztassa végig a szélét</string>
+  <string name="home_rail_teach_hint">Csúsztassa végig az ujját a szélén, hogy betűhöz ugorjon</string>
   <string name="home_edit_favourites_done">Kész</string>
 </resources>

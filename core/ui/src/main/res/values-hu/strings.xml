@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="ui_notification_access_card">Az értesítések itteni megjelenítéséhez engedélyezze az értesítési hozzáférést.</string>
+  <string name="ui_notification_access_card">Kapcsolja be az értesítési hozzáférést az értesítések megjelenítéséhez</string>
   <string name="ui_notification_access_allow">Engedélyezés</string>
   <string name="ui_notification_access_not_now">Most nem</string>
   <string name="ui_notification_access_title">Értesítési hozzáférés</string>
-  <string name="ui_notification_access_why">A DastLauncher az értesítések előnézetét az alkalmazássor alatt jeleníti meg, számukat pedig az ikonon.</string>
-  <string name="ui_notification_access_private">Az értesítések szövege csak addig marad a telefon memóriájában, amíg az indító fut. Nem menti el, és nem hagyja el az eszközt. A DastLauncher nem fér hozzá az internethez.</string>
+  <string name="ui_notification_access_why">Értesítési előnézeteket, olvasatlanjelvényeket és médiavezérlőket jelenít meg.</string>
+  <string name="ui_notification_access_private">Az értesítések csak a memóriában maradnak. Semmi nem mentődik vagy küldődik el — a DastLaunchernek nincs internet-hozzáférése.</string>
   <string name="ui_notification_access_continue">Folytatás</string>
-  <string name="ui_notification_access_restricted_link">A „Korlátozott beállítások” blokkolja?</string>
+  <string name="ui_notification_access_restricted_link">Blokkolja a „Korlátozott beállítás”?</string>
   <string name="ui_notification_access_restricted_title">Korlátozott beállítások engedélyezése</string>
-  <string name="ui_notification_access_step_open">A beállítás megnyitása</string>
-  <string name="ui_notification_access_step_open_body">Az Android itt jeleníti meg a „Korlátozott beállítás” üzenetet.</string>
+  <string name="ui_notification_access_step_open">Értesítési hozzáférés megnyitása</string>
+  <string name="ui_notification_access_step_open_body">Az Android megjeleníti a „Korlátozott beállítás” üzenetet.</string>
   <string name="ui_notification_access_step_info">Alkalmazásinformációk megnyitása</string>
-  <string name="ui_notification_access_step_info_body">Az Alkalmazásinformációk menüjében válassza a „Korlátozott beállítások engedélyezése” lehetőséget, majd erősítse meg a képernyőzárral.</string>
+  <string name="ui_notification_access_step_info_body">Nyissa meg a jobb felső menüt, koppintson a „Korlátozott beállítások engedélyezése” elemre, majd erősítse meg.</string>
   <string name="ui_notification_access_step_try">Próbálja újra</string>
-  <string name="ui_notification_access_step_try_body">Nyissa meg újra a beállítást, és engedélyezze az értesítési hozzáférést.</string>
-  <string name="ui_notification_access_restricted_note">Az Android ezt az alkalmazásbolton kívül telepített alkalmazásoknál teszi. A DastLauncher ezt nem tudja megkerülni.</string>
+  <string name="ui_notification_access_step_try_body">Lépjen vissza, és kapcsolja be az értesítési hozzáférést.</string>
+  <string name="ui_notification_access_restricted_note">Az Android megköveteli az alkalmazásbolton kívül telepített alkalmazásoknál.</string>
   <string name="ui_notification_access_step_done">Kész</string>
 </resources>

@@ -7,8 +7,8 @@
   <string name="media_card_switch_session">Player wechseln, %1$s</string>
   <string name="media_card_previous">Vorheriger Titel</string>
   <string name="media_card_next">Nächster Titel</string>
-  <string name="media_card_play">Wiedergeben</string>
-  <string name="media_card_pause">Pausieren</string>
+  <string name="media_card_play">Abspielen</string>
+  <string name="media_card_pause">Pause</string>
   <string name="media_card_stop">Stopp</string>
   <string name="media_card_progress">Wiedergabefortschritt</string>
   <string name="media_card_progress_position">%1$s von %2$s</string>

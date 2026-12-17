@@ -58,14 +58,14 @@
   <string name="search_error_division_by_zero">Division durch null nicht möglich</string>
   <string name="search_error_too_large">Das Ergebnis ist zu groß</string>
   <string name="search_error_outside_domain">Für diesen Wert nicht definiert</string>
-  <string name="search_error_invalid_arguments">Ungültige Argumente für diesen Vorgang</string>
+  <string name="search_error_invalid_arguments">Ungültige Eingabe</string>
   <string name="search_boolean_true">wahr</string>
   <string name="search_boolean_false">falsch</string>
 
   <string name="search_auto_launch">%1$s wird geöffnet</string>
 
   <string name="search_message_app_unavailable">%1$s ist nicht mehr verfügbar</string>
-  <string name="search_message_nothing_can_open">Keine App kann das öffnen</string>
+  <string name="search_message_nothing_can_open">Für diese Aktion ist keine App verfügbar</string>
   <string name="search_message_copied">Kopiert</string>
 
   <string name="search_banner_shortcuts">Für App-Verknüpfungen muss DastLauncher als Startbildschirm-App festgelegt sein.</string>

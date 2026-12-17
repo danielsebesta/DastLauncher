@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="widgets_picker_title">Widget auswählen</string>
-  <string name="widgets_picker_subtitle">Widget für die Startseite auswählen</string>
+  <string name="widgets_picker_subtitle">Tippe auf ein Widget, um es hinzuzufügen</string>
   <string name="widgets_picker_suggestions">Vorschläge</string>
   <string name="widgets_picker_expanded">Ausgeklappt</string>
   <string name="widgets_picker_collapsed">Eingeklappt</string>
@@ -12,7 +12,7 @@
   <string name="widgets_picker_search">Widgets suchen</string>
   <string name="widgets_picker_empty">Keine passenden Widgets</string>
   <string name="widgets_picker_group_work">%1$s, Arbeit</string>
-  <string name="widgets_picker_size_cells">Raster: %1$d × %2$d</string>
+  <string name="widgets_picker_size_cells">Zellen: %1$d × %2$d</string>
   <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
   <string name="widgets_picker_preview">Vorschau für %1$s</string>
   <string name="widgets_picker_rail_name">Widget-Buchstabenleiste</string>
@@ -37,7 +37,7 @@
   <string name="widgets_action_move_up">Nach oben</string>
   <string name="widgets_action_move_down">Nach unten</string>
   <string name="widgets_action_resize">Größe ändern</string>
-  <string name="widgets_action_reconfigure">Neu konfigurieren</string>
+  <string name="widgets_action_reconfigure">Konfigurieren</string>
   <string name="widgets_action_fixed_height">Feste Höhe</string>
   <string name="widgets_resize_done">Fertig</string>
   <string name="widgets_resize_increase">Höhe vergrößern</string>
@@ -45,7 +45,7 @@
   <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Weiteres Widget hinzufügen</string>
   <string name="widgets_action_add_to_stack">Zum Stapel hinzufügen</string>
-  <string name="widgets_action_remove_from_stack">Aus Stapel entfernen</string>
+  <string name="widgets_action_remove_from_stack">Aus dem Stapel entfernen</string>
   <string name="widgets_action_replace">Widget ersetzen</string>
   <string name="widgets_action_remove">Entfernen</string>
   <string name="widgets_label_work">%1$s, Arbeit</string>

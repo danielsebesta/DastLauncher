@@ -29,22 +29,22 @@
   </plurals>
   <string name="glance_clock_minutes_single">Uhr %1$s</string>
   <string name="glance_menu_calendar">Kalender</string>
-  <string name="glance_menu_calendar_summary">Nächsten Termin in der Kopfzeile anzeigen</string>
-  <string name="glance_menu_add_widget">Eigenes Widget hinzufügen</string>
+  <string name="glance_menu_calendar_summary">Nächsten Termin in der Überblicksleiste anzeigen</string>
+  <string name="glance_menu_add_widget">Widget hinzufügen</string>
   <string name="glance_menu_move_resize_widget">Widget verschieben oder Größe ändern</string>
   <string name="glance_menu_show_media">Medienplayer anzeigen</string>
   <string name="glance_menu_battery_percentage">Akkustand in Prozent anzeigen</string>
-  <string name="glance_menu_battery_percentage_summary">Akku immer in der Kopfzeile anzeigen</string>
+  <string name="glance_menu_battery_percentage_summary">Akku immer in der Überblicksleiste anzeigen</string>
   <string name="glance_menu_move_block">Uhr und Favoriten verschieben</string>
   <string name="glance_menu_go_to_favourites">Zu Favoriten wechseln</string>
   <string name="glance_menu_go_to_favourites_summary">Favorit gedrückt halten, um ihn neu anzuordnen</string>
   <string name="glance_menu_settings">DastLauncher-Einstellungen</string>
 
   <string name="glance_slot_alarm">Wecker: %1$s</string>
-  <string name="glance_slot_charging">Wird geladen · %1$d%%</string>
-  <string name="glance_slot_low_battery">Akku fast leer · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Energiesparmodus · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Akku · %1$d%%</string>
+  <string name="glance_slot_charging">Wird geladen · %1$d %%</string>
+  <string name="glance_slot_low_battery">Akku fast leer · %1$d %%</string>
+  <string name="glance_slot_battery_saver">Energiesparmodus · %1$d %%</string>
+  <string name="glance_slot_battery_percent">Akku · %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Nächsten Termin anzeigen</string>
   <string name="glance_do_not_disturb_on">Bitte nicht stören aktiviert</string>
@@ -57,7 +57,7 @@
 </plurals>
 
   <string name="glance_menu_notification_summary">Benachrichtigungsübersicht</string>
-  <string name="glance_menu_notification_summary_summary">Was ansteht, nach App geordnet</string>
+  <string name="glance_menu_notification_summary_summary">Ungelesene Benachrichtigungen nach App</string>
 
   <string name="glance_summary_title">Benachrichtigungsübersicht</string>
   <string name="glance_summary_open">Öffnen</string>
@@ -66,13 +66,13 @@
   <string name="glance_summary_contents_hidden">Inhalte ausgeblendet</string>
   <string name="glance_summary_open_failed">Benachrichtigung kann nicht geöffnet werden</string>
   <string name="glance_summary_empty_title">Keine Benachrichtigungen</string>
-  <string name="glance_summary_empty_message">Du bist auf dem neuesten Stand.</string>
+  <string name="glance_summary_empty_message">Du bist auf dem Laufenden.</string>
   <string name="glance_summary_access_message">Aktiviere den Benachrichtigungszugriff, um hier eine Übersicht zu sehen</string>
   <string name="glance_summary_access_allow">Zulassen</string>
   <string name="glance_summary_access_not_now">Jetzt nicht</string>
   <string name="glance_summary_open_app">App öffnen</string>
   <string name="glance_summary_group_header">%1$s · %2$d</string>
-  <string name="glance_summary_dismiss_notification">Benachrichtigung von %1$s schließen</string>
+  <string name="glance_summary_dismiss_notification">Benachrichtigung von %1$s verwerfen</string>
   <plurals name="glance_summary_show_more">
   <item quantity="one">%1$d weitere anzeigen</item>
   <item quantity="other">%1$d weitere anzeigen</item>
@@ -81,14 +81,14 @@
   <string name="glance_summary_close">Übersicht schließen</string>
   <string name="glance_summary_close_and_schedule">Schließen und nächste planen</string>
   <string name="glance_summary_next_at">Nächste Übersicht um %1$s</string>
-  <string name="glance_summary_schedule_hint">Erhalte zu festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl.</string>
+  <string name="glance_summary_schedule_hint">Erhalte zu festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ungelesener Benachrichtigungen.</string>
   <string name="glance_summary_channel_name">Benachrichtigungsübersicht</string>
   <string name="glance_summary_channel_description">Unaufdringlicher Hinweis zur Anzahl ausstehender Benachrichtigungen.</string>
   <string name="glance_schedule_title">Tägliche Übersicht</string>
-  <string name="glance_schedule_explanation">DastLauncher sendet zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ausstehender Benachrichtigungen. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
+  <string name="glance_schedule_explanation">DastLauncher zeigt zu den unten festgelegten Zeiten eine unaufdringliche Benachrichtigung mit der Anzahl ausstehender Benachrichtigungen an. Inhalte werden nicht angezeigt. Tippe darauf, um diese Übersicht zu öffnen.</string>
   <string name="glance_schedule_turn_on">Aktivieren</string>
   <string name="glance_schedule_cancel">Abbrechen</string>
-  <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind blockiert. Erlaube sie in den Systemeinstellungen und versuche es erneut.</string>
+  <string name="glance_schedule_permission_denied">Benachrichtigungen für DastLauncher sind deaktiviert. Erlaube sie in den Systemeinstellungen und versuche es erneut.</string>
   <string name="glance_schedule_add_time">Zeit hinzufügen</string>
   <string name="glance_schedule_remove_time">%1$s entfernen</string>
   <string name="glance_schedule_time_title">Zeitpunkt der Übersicht</string>

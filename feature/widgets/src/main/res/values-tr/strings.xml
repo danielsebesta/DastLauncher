@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="widgets_picker_title">Widget seçin</string>
-    <string name="widgets_picker_subtitle">Ana ekrana eklemek için widget seçin</string>
+    <string name="widgets_picker_subtitle">Eklemek için bir widget’a dokunun</string>
     <string name="widgets_picker_suggestions">Öneriler</string>
     <string name="widgets_picker_expanded">Genişletildi</string>
     <string name="widgets_picker_collapsed">Daraltıldı</string>
@@ -12,7 +12,7 @@
     <string name="widgets_picker_search">Widget’larda ara</string>
     <string name="widgets_picker_empty">Eşleşen widget yok</string>
     <string name="widgets_picker_group_work">%1$s, iş</string>
-    <string name="widgets_picker_size_cells">Hücre: %1$d × %2$d</string>
+    <string name="widgets_picker_size_cells">Hücreler: %1$d × %2$d</string>
     <string name="widgets_picker_size_dp">%1$d × %2$d dp</string>
     <string name="widgets_picker_preview">%1$s önizlemesi</string>
     <string name="widgets_picker_rail_name">Widget alfabe çubuğu</string>
@@ -29,15 +29,15 @@
     <string name="widgets_action_replace_clock_summary">Saat yerine bu widget’ı göster</string>
     <string name="widgets_action_show_clock">Saati göster</string>
     <string name="widgets_action_fill_screen">Ekranı kapla</string>
-    <string name="widgets_action_fill_screen_summary">Ayrılana kadar ekranı kapla</string>
+    <string name="widgets_action_fill_screen_summary">Tam ekrana genişlet</string>
     <string name="widgets_fill_screen_close">Kapat</string>
     <string name="widgets_action_full_width">Tam genişlik</string>
-    <string name="widgets_action_full_width_summary">Yan boşluk bırakmadan kenardan kenara uzat</string>
+    <string name="widgets_action_full_width_summary">Yan boşlukları kaldır</string>
     <string name="widgets_action_move">Taşı</string>
     <string name="widgets_action_move_up">Yukarı taşı</string>
     <string name="widgets_action_move_down">Aşağı taşı</string>
     <string name="widgets_action_resize">Boyutlandır</string>
-    <string name="widgets_action_reconfigure">Yeniden yapılandır</string>
+    <string name="widgets_action_reconfigure">Yapılandır</string>
     <string name="widgets_action_fixed_height">Sabit yükseklik</string>
     <string name="widgets_resize_done">Bitti</string>
     <string name="widgets_resize_increase">Yüksekliği artır</string>

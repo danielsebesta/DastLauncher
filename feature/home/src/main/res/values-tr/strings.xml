@@ -14,14 +14,14 @@
     <string name="home_action_search">Ara</string>
     <string name="home_action_notifications">Bildirimler</string>
     <string name="home_action_lock_screen">Ekranı kilitle</string>
-    <string name="home_screen_lock_unavailable">Ekranı kilitlemek için DastLauncher kilit hizmeti gerekir; şu anda kapalı. Ayarlar’daki Hareketler bölümünden açın.</string>
-    <string name="home_notification_shade_unavailable">Android, DastLauncher’ın bu telefonda bildirim panelini açmasına izin vermiyor. Bunun yerine üst kenardan aşağı kaydırın.</string>
-    <string name="home_quick_settings_unavailable">Android, DastLauncher’ın bu telefonda hızlı ayarları açmasına izin vermiyor. Bunun yerine üst kenardan aşağı kaydırın.</string>
+    <string name="home_screen_lock_unavailable">Ayarlar › Hareketler’den Ekran kilidi hizmetini açın.</string>
+    <string name="home_notification_shade_unavailable">Bu cihazda desteklenmiyor. Bunun yerine üstten aşağı kaydırın.</string>
+    <string name="home_quick_settings_unavailable">Bu cihazda desteklenmiyor. Bunun yerine üstten aşağı kaydırın.</string>
     <string name="home_action_add_widget">Widget ekle</string>
     <string name="home_corner_actions">Hızlı işlemler</string>
     <string name="home_block_reset">Konumu sıfırla</string>
     <string name="home_block_handle">Saati ve favorileri taşı</string>
-    <string name="home_block_done">Taşıma tamamlandı</string>
+    <string name="home_block_done">Bitti</string>
     <string name="home_menu_title">Ana ekran menüsü</string>
     <string name="home_menu_widgets">Widget’lar</string>
     <string name="home_menu_edit_favourites">Favorileri düzenle</string>
@@ -41,8 +41,8 @@
         <item quantity="one">%1$d uygulama</item>
         <item quantity="other">%1$d uygulama</item>
     </plurals>
-    <string name="home_empty_favourites">Henüz favori yok. Listede bir uygulamaya uzun basarak favori ekleyebilirsiniz.</string>
-    <string name="home_error_title">Uygulamalarınız şu anda okunamıyor</string>
+    <string name="home_empty_favourites">Henüz favori yok. Eklemek için bir uygulamaya basılı tutun.</string>
+    <string name="home_error_title">Uygulamalar yüklenemedi</string>
     <string name="home_error_retry">Yeniden dene</string>
     <string name="home_app_unavailable">%1$s artık kullanılamıyor</string>
     <string name="home_options_action_failed">Açılmadı. Yeniden deneyin.</string>
@@ -53,9 +53,9 @@
     <string name="home_tag_paused">Duraklatıldı</string>
     <string name="home_tag_archived">Arşivlendi</string>
     <string name="home_tag_new">Yeni</string>
-    <string name="home_tag_loading">%1$d %%</string>
+    <string name="home_tag_loading">%%%1$d</string>
     <string name="home_work_apps_title">İş uygulamaları</string>
-    <string name="home_work_apps_needs_home_app">İş uygulamalarını duraklatmak için DastLauncher ana ekran uygulaması olmalıdır.</string>
+    <string name="home_work_apps_needs_home_app">İş uygulamalarını duraklatmak için DastLauncher’ı ana ekran uygulaması yapın.</string>
     <string name="home_private_title">Özel Alan</string>
     <string name="home_private_lock">Kilitle</string>
     <string name="home_private_unlock">Kilidi aç</string>
@@ -72,9 +72,9 @@
     <string name="home_not_home_not_now">Şimdi değil</string>
     <string name="home_action_camera">Kamera</string>
     <string name="home_action_button_choose">Düğmenin ne yapacağını seçin</string>
-    <string name="home_camera_unavailable">Şu anda fotoğraf çekebilecek bir kamera uygulaması yok</string>
-    <string name="home_flashlight_unavailable">El feneri şu anda kullanılamıyor. Kamerayı başka bir uygulama kullanıyor olabilir.</string>
-    <string name="home_system_app_unavailable">Bu telefonda bunu açabilecek bir uygulama yok</string>
+    <string name="home_camera_unavailable">Kullanılabilir kamera uygulaması yok</string>
+    <string name="home_flashlight_unavailable">El feneri kullanılamıyor. Kamera kullanımda olabilir.</string>
+    <string name="home_system_app_unavailable">Bunu açacak uygulama yok</string>
     <string name="home_dast_notification_summary">Bildirim özeti</string>
     <string name="home_dast_notification_shade">Bildirim paneli</string>
     <string name="home_dast_settings">DastLauncher ayarları</string>
@@ -90,13 +90,13 @@
     <string name="home_dast_swipe_up">Yukarı kaydır: %1$s</string>
     <string name="home_dast_chooser_title">Düğmenin işlevi</string>
     <string name="home_dast_chooser_current">Kullanılıyor</string>
-    <string name="home_dast_chooser_more">Ayarlar’da daha fazla seçenek</string>
+    <string name="home_dast_chooser_more">Ayarlar’da daha fazlası</string>
     <string name="home_recently_installed_title">Son yüklenenler</string>
     <string name="home_recently_installed_dismiss">Kapat</string>
     <string name="home_recently_installed_add_favourite">Favorilere ekle</string>
     <string name="home_media_session_position">%1$d/%2$d</string>
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
-    <string name="home_rail_teach_hint">Harfler arasında geçmek için kenar boyunca kaydırın</string>
+    <string name="home_rail_teach_hint">Harfe atlamak için kenar boyunca kaydırın</string>
   <string name="home_edit_favourites_done">Bitti</string>
 </resources>

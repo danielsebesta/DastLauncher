@@ -8,8 +8,8 @@
         <item quantity="other">%1$d bildirim</item>
     </plurals>
     <plurals name="designsystem_notification_count_over_cap">
-        <item quantity="one">%1$s üzerinde bildirim</item>
-        <item quantity="other">%1$s üzerinde bildirim</item>
+        <item quantity="one">%1$s+ bildirim</item>
+        <item quantity="other">%1$s+ bildirim</item>
     </plurals>
     <string name="designsystem_notification_count_capped">%1$s+</string>
 </resources>

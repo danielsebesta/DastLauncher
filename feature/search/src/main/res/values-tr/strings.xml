@@ -5,12 +5,12 @@
     <string name="search_action_close">Aramayı kapat</string>
     <string name="search_action_clear">Metni temizle</string>
     <string name="search_best_match">En iyi eşleşme. Açmak için Enter’a basın.</string>
-    <string name="search_hint_empty">Uygulama bulmak, hesaplama yapmak veya birimleri dönüştürmek için yazın.</string>
+    <string name="search_hint_empty">Uygulama arayın, hesaplayın veya birim dönüştürün</string>
     <string name="search_suggestions_heading">Önerilen uygulamalar</string>
     <string name="search_loading_apps">Uygulamalar yükleniyor</string>
     <string name="search_no_results">“%1$s” için sonuç yok</string>
-    <string name="search_no_results_hint">Web’de aramak için Enter’a basın. Metni DastLauncher değil, tarayıcınız arama motoruna gönderir.</string>
-    <string name="search_store_row">%2$s içinde “%1$s” ara</string>
+    <string name="search_no_results_hint">Web’de aramak için Enter’a basın.</string>
+    <string name="search_store_row">%2$s içinde ara: “%1$s”</string>
     <string name="search_store_generic">bir uygulama mağazası</string>
     <string name="search_show_all">Tümünü göster (%1$d)</string>
     <string name="search_source_commands">Komutlar</string>
@@ -40,7 +40,7 @@
     <string name="search_calculation_result">= %1$s</string>
     <string name="search_conversion_description">%1$s, %2$s eder</string>
     <string name="search_conversion_result">= %1$s</string>
-    <string name="search_timezone_description">%1$s, %2$s anlamına gelir</string>
+    <string name="search_timezone_description">%1$s: %2$s</string>
     <string name="search_timezone_result">= %1$s</string>
     <string name="search_timezone_value">%1$s (%2$s)</string>
     <plurals name="search_timezone_days_ahead">
@@ -53,19 +53,19 @@
     </plurals>
     <string name="search_error_division_by_zero">Sıfıra bölünemez</string>
     <string name="search_error_too_large">Sonuç çok büyük</string>
-    <string name="search_error_outside_domain">Bu değer için tanımlı değil</string>
-    <string name="search_error_invalid_arguments">Bu işlem için geçersiz bağımsız değişkenler</string>
+    <string name="search_error_outside_domain">Tanımsız</string>
+    <string name="search_error_invalid_arguments">Geçersiz giriş</string>
     <string name="search_boolean_true">doğru</string>
     <string name="search_boolean_false">yanlış</string>
     <string name="search_auto_launch">%1$s açılıyor</string>
     <string name="search_message_app_unavailable">%1$s artık kullanılamıyor</string>
     <string name="search_message_nothing_can_open">Bunu açabilecek bir uygulama yok</string>
     <string name="search_message_copied">Kopyalandı</string>
-    <string name="search_banner_shortcuts">Uygulama kısayolları için DastLauncher ana ekran uygulamanız olmalıdır.</string>
-    <string name="search_banner_contacts">Kişileri ada göre bulmak için DastLauncher’ın kişilerinizi okumasına izin verin.</string>
-    <string name="search_banner_calendar">Etkinlikleri bulmak için DastLauncher’ın takviminizi okumasına izin verin.</string>
-    <string name="search_banner_files">Fotoğraf, video ve ses dosyalarını ada göre bulmak için DastLauncher’ın bunları okumasına izin verin.</string>
-    <string name="search_banner_contacts_blocked">Android artık kişiler iznini sormuyor. Ayarlar’dan DastLauncher için bu izni açın.</string>
+    <string name="search_banner_shortcuts">Kısayolları aramak için DastLauncher’ı ana ekran uygulaması yapın.</string>
+    <string name="search_banner_contacts">Kişileri aramak için kişi erişimine izin verin.</string>
+    <string name="search_banner_calendar">Etkinlikleri aramak için takvim erişimine izin verin.</string>
+    <string name="search_banner_files">Dosyaları aramak için medya erişimine izin verin.</string>
+    <string name="search_banner_contacts_blocked">Kişiler izni kapalı. Ayarlar’dan açın.</string>
     <string name="search_banner_open_settings">Ayarları aç</string>
     <string name="search_banner_allow">İzin ver</string>
     <string name="search_banner_set_home">Ana ekran uygulaması olarak ayarla</string>
@@ -77,20 +77,20 @@
     <string name="search_menu_calculator">Hesap makinesi</string>
     <string name="search_menu_swipe_up">Aramak için yukarı kaydır</string>
     <string name="search_engine_none">Yok</string>
-    <string name="search_engine_none_summary">Web’e hiçbir şey gönderilmez</string>
+    <string name="search_engine_none_summary">Web araması kapalı</string>
     <string name="search_engine_system">Sistem web araması</string>
-    <string name="search_menu_engine_note">Metni DastLauncher değil, tarayıcınız bu motora gönderir.</string>
+    <string name="search_menu_engine_note">Aramalar tarayıcınızda açılır.</string>
     <string name="search_privacy_title">Web’de ara</string>
-    <string name="search_privacy_message">Yazdığınız metin bu cihazdan çıkar. Metni DastLauncher değil, tarayıcınız %1$s hizmetine gönderir.</string>
+    <string name="search_privacy_message">Aramanız tarayıcınız kullanılarak %1$s içinde açılır.</string>
     <string name="search_privacy_confirm">Ara</string>
     <string name="search_privacy_cancel">İptal</string>
-    <string name="search_command_settings">/ayarlar</string>
+    <string name="search_command_settings">/settings</string>
     <string name="search_command_settings_desc">DastLauncher ayarlarını aç</string>
-    <string name="search_command_rail">/çubuk</string>
-    <string name="search_command_rail_desc">Alfabe çubuğunu göster veya gizle</string>
-    <string name="search_command_theme">/tema</string>
+    <string name="search_command_rail">/rail</string>
+    <string name="search_command_rail_desc">Alfabe çubuğu veya gizle</string>
+    <string name="search_command_theme">/theme</string>
     <string name="search_command_theme_desc">Sonraki tema stiline geç</string>
-    <string name="search_command_dialog_title">%1$s çalıştırılsın mı?</string>
+    <string name="search_command_dialog_title">Çalıştırılsın mı: %1$s</string>
     <string name="search_command_run">Çalıştır</string>
     <string name="search_command_cancel">İptal</string>
 </resources>

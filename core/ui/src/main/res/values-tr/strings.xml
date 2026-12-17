@@ -1,20 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="ui_notification_access_card">Bildirimleri burada görmek için bildirim erişimini açın</string>
+    <string name="ui_notification_access_card">Bildirimleri görmek için bildirim erişimini açın</string>
     <string name="ui_notification_access_allow">İzin ver</string>
     <string name="ui_notification_access_not_now">Şimdi değil</string>
     <string name="ui_notification_access_title">Bildirim erişimi</string>
-    <string name="ui_notification_access_why">DastLauncher, bildirimleri okuyarak bir uygulamanın en yeni bildirimini satırının altında ve simgesindeki sayısını gösterir.</string>
-    <string name="ui_notification_access_private">Başlatıcı çalışırken bildirim metni bu telefonun belleğinde kalır. Asla kaydedilmez veya cihazdan çıkmaz; DastLauncher internet erişimine sahip değildir.</string>
+    <string name="ui_notification_access_why">Bildirim önizlemelerini, okunmamış rozetlerini ve medya denetimlerini gösterir.</string>
+    <string name="ui_notification_access_private">Bildirimler yalnızca bellekte kalır. Hiçbir şey kaydedilmez veya gönderilmez — DastLauncher’ın internet erişimi yoktur.</string>
     <string name="ui_notification_access_continue">Devam</string>
-    <string name="ui_notification_access_restricted_link">“Kısıtlanmış ayar” nedeniyle engellendi mi?</string>
+    <string name="ui_notification_access_restricted_link">“Kısıtlanmış ayar” mı engelliyor?</string>
     <string name="ui_notification_access_restricted_title">Kısıtlanmış ayarlara izin ver</string>
-    <string name="ui_notification_access_step_open">Ayarı aç</string>
-    <string name="ui_notification_access_step_open_body">Android burada “Kısıtlanmış ayar” mesajını gösterir.</string>
+    <string name="ui_notification_access_step_open">Bildirim erişimini aç</string>
+    <string name="ui_notification_access_step_open_body">Android, “Kısıtlanmış ayar” mesajını gösterir.</string>
     <string name="ui_notification_access_step_info">Uygulama bilgilerini aç</string>
-    <string name="ui_notification_access_step_info_body">Uygulama bilgileri menüsünü açın, “Kısıtlanmış ayarlara izin ver”i seçin ve ekran kilidinizle onaylayın.</string>
+    <string name="ui_notification_access_step_info_body">Sağ üstteki menüyü açın, “Kısıtlanmış ayarlara izin ver”e dokunun ve onaylayın.</string>
     <string name="ui_notification_access_step_try">Yeniden dene</string>
-    <string name="ui_notification_access_step_try_body">Ayarı yeniden açıp bildirimlere izin verin.</string>
-    <string name="ui_notification_access_restricted_note">Android bunu uygulama mağazası dışından yüklenen uygulamalar için yapar. DastLauncher bu adımı atlayamaz.</string>
+    <string name="ui_notification_access_step_try_body">Geri dönüp bildirim erişimini açın.</string>
+    <string name="ui_notification_access_restricted_note">Uygulama mağazası dışından yüklenen uygulamalar için Android bunu zorunlu kılar.</string>
     <string name="ui_notification_access_step_done">Bitti</string>
 </resources>

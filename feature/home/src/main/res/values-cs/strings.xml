@@ -14,7 +14,7 @@
   <string name="home_action_search">Hledat</string>
   <string name="home_action_notifications">Oznámení</string>
   <string name="home_action_lock_screen">Zamknout obrazovku</string>
-  <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku DastLauncher, která je vypnutá. Zapněte ji v Nastavení v části Gesta.</string>
+  <string name="home_screen_lock_unavailable">Zamknutí vyžaduje službu zámku DastLauncheru, která je vypnutá. Zapněte ji v Nastavení v části Gesta.</string>
   <string name="home_notification_shade_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít panel oznámení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_quick_settings_unavailable">Android na tomto telefonu neumožňuje DastLauncheru otevřít rychlé nastavení. Přejeďte prstem dolů od horního okraje.</string>
   <string name="home_action_add_widget">Přidat widget</string>
@@ -97,7 +97,7 @@
   <string name="home_recently_installed_dismiss">Skrýt</string>
   <string name="home_recently_installed_add_favourite">Přidat do oblíbených</string>
   <string name="home_media_session_position">%1$d/%2$d</string>
-  <string name="home_suggestion_dismiss">Zamítnout návrh</string>
+  <string name="home_suggestion_dismiss">Skrýt návrh</string>
   <string name="home_suggestions_heading">Navrhované aplikace</string>
   <string name="home_rail_teach_hint">Přejetím po okraji přeskakujete mezi písmeny</string>
   <string name="home_edit_favourites_done">Hotovo</string>

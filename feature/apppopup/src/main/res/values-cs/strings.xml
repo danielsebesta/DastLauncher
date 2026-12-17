@@ -17,8 +17,8 @@
   <string name="apppopup_create_shortcut">Vytvořit zkratku</string>
   <string name="apppopup_tag_work">Pracovní</string>
   <string name="apppopup_tag_private">Soukromé</string>
-  <string name="apppopup_tag_paused">Pauza</string>
-  <string name="apppopup_tag_suspended">Pozastaveno</string>
+  <string name="apppopup_tag_paused">Pozastaveno</string>
+  <string name="apppopup_tag_suspended">Pozastaveno systémem</string>
   <string name="apppopup_tag_archived">Archivováno</string>
   <string name="apppopup_tag_hidden">Skryto</string>
   <string name="apppopup_tag_new">Nové</string>
@@ -54,7 +54,7 @@
   <string name="apppopup_open_app_sheet">Otevřít nabídku pro %1$s</string>
   <string name="apppopup_app_options">Možnosti aplikace</string>
   <string name="apppopup_shortcut_options">Možnosti zkratky</string>
-  <string name="apppopup_undo">Zpět</string>
+  <string name="apppopup_undo">Vrátit zpět</string>
   <string name="apppopup_notice_search_only">Pouze ve vyhledávání</string>
   <string name="apppopup_notice_never">Nikdy</string>
   <string name="apppopup_notice_shown">Zobrazeno všude</string>
@@ -65,8 +65,8 @@
   <string name="apppopup_row_popup_title">Oznámení a zkratky pro %1$s</string>
   <string name="apppopup_more_options">Další možnosti</string>
   <string name="apppopup_nothing_to_show">Pro tuto aplikaci není co zobrazit</string>
-  <string name="apppopup_heading_silent">Tichá</string>
-  <string name="apppopup_dismiss_notification">Zahodit oznámení</string>
+  <string name="apppopup_heading_silent">Tichá oznámení</string>
+  <string name="apppopup_dismiss_notification">Zrušit oznámení</string>
   <string name="apppopup_clear_all">Vymazat vše</string>
   <string name="apppopup_show_all">Zobrazit vše (%1$d)</string>
   <string name="apppopup_notifications_only">Zobrazit jen oznámení</string>
@@ -77,8 +77,8 @@
   <string name="apppopup_send_reply">Odeslat odpověď</string>
   <string name="apppopup_reply_failed">Odpověď se nepodařilo odeslat</string>
   <string name="apppopup_sending_reply">Odesílání…</string>
-  <string name="apppopup_screen_time">Čas na obrazovce</string>
-  <string name="apppopup_grant_usage_access">Udělit přístup k používání</string>
+  <string name="apppopup_screen_time">Čas u obrazovky</string>
+  <string name="apppopup_grant_usage_access">Udělit přístup k údajům o používání</string>
   <string name="apppopup_music_app">Hudební aplikace</string>
   <string name="apppopup_music_app_summary">Navrhnout po připojení sluchátek</string>
   <string name="apppopup_pause_before_opening">Pauza před otevřením</string>
@@ -96,7 +96,7 @@
   <plurals name="apppopup_screen_time_minutes">
   <item quantity="one">%1$d minuta dnes</item>
   <item quantity="few">%1$d minuty dnes</item>
-  <item quantity="many">%1$d minut dnes</item>
+  <item quantity="many">%1$d minuty dnes</item>
   <item quantity="other">%1$d minut dnes</item>
 </plurals>
   <string name="apppopup_tile_favourite">Oblíbené</string>
@@ -112,12 +112,12 @@
   <string name="apppopup_notification_access">Chcete-li zde vidět oznámení, zapněte přístup k oznámením.</string>
   <string name="apppopup_notification_access_allow">Povolit</string>
   <string name="apppopup_notification_access_not_now">Teď ne</string>
-  <string name="apppopup_notification_dismissed">Oznámení zahozeno</string>
-  <string name="apppopup_cant_dismiss">Nelze zahodit</string>
+  <string name="apppopup_notification_dismissed">Oznámení zrušeno</string>
+  <string name="apppopup_cant_dismiss">Nelze zrušit</string>
   <plurals name="apppopup_member_count">
   <item quantity="one">%1$d položka</item>
   <item quantity="few">%1$d položky</item>
-  <item quantity="many">%1$d položek</item>
+  <item quantity="many">%1$d položky</item>
   <item quantity="other">%1$d položek</item>
 </plurals>
 </resources>

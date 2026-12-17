@@ -2,7 +2,7 @@
 <resources>
   <string name="widgets_picker_title">Vyberte widget</string>
   <string name="widgets_picker_subtitle">Vyberte widget, který chcete přidat na plochu</string>
-  <string name="widgets_picker_suggestions">Doporučené</string>
+  <string name="widgets_picker_suggestions">Navrhované</string>
   <string name="widgets_picker_expanded">Rozbaleno</string>
   <string name="widgets_picker_collapsed">Sbaleno</string>
   <plurals name="widgets_picker_widget_count">
@@ -46,8 +46,8 @@
   <string name="widgets_resize_decrease">Zmenšit výšku</string>
   <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Přidat další widget</string>
-  <string name="widgets_action_add_to_stack">Přidat do zásobníku</string>
-  <string name="widgets_action_remove_from_stack">Odebrat ze zásobníku</string>
+  <string name="widgets_action_add_to_stack">Přidat do stohu widgetů</string>
+  <string name="widgets_action_remove_from_stack">Odebrat ze stohu widgetů</string>
   <string name="widgets_action_replace">Nahradit widget</string>
   <string name="widgets_action_remove">Odebrat</string>
   <string name="widgets_label_work">%1$s, pracovní</string>

@@ -43,10 +43,10 @@
   <string name="glance_menu_settings">Nastavení DastLauncheru</string>
 
   <string name="glance_slot_alarm">Budík %1$s</string>
-  <string name="glance_slot_charging">Nabíjí se · %1$d%%</string>
-  <string name="glance_slot_low_battery">Slabá baterie · %1$d%%</string>
-  <string name="glance_slot_battery_saver">Spořič baterie · %1$d%%</string>
-  <string name="glance_slot_battery_percent">Baterie · %1$d%%</string>
+  <string name="glance_slot_charging">Nabíjí se · %1$d %%</string>
+  <string name="glance_slot_low_battery">Slabá baterie · %1$d %%</string>
+  <string name="glance_slot_battery_saver">Spořič baterie · %1$d %%</string>
+  <string name="glance_slot_battery_percent">Baterie · %1$d %%</string>
   <string name="glance_slot_calendar_event">%1$s · %2$s</string>
   <string name="glance_slot_calendar_prompt">Zobrazit další událost</string>
   <string name="glance_do_not_disturb_on">Režim Nerušit je zapnutý</string>
@@ -56,7 +56,7 @@
   <plurals name="glance_slot_event_in_minutes">
     <item quantity="one">za %1$d minutu</item>
     <item quantity="few">za %1$d minuty</item>
-    <item quantity="many">za %1$d minut</item>
+    <item quantity="many">za %1$d minuty</item>
     <item quantity="other">za %1$d minut</item>
   </plurals>
 
@@ -67,7 +67,7 @@
   <string name="glance_summary_open">Otevřít</string>
   <string name="glance_summary_work">Pracovní</string>
   <string name="glance_summary_age_suffix">" · %1$s"</string>
-  <string name="glance_summary_contents_hidden">Obsah skryt</string>
+  <string name="glance_summary_contents_hidden">Obsah je skrytý</string>
   <string name="glance_summary_open_failed">Oznámení nelze otevřít</string>
   <string name="glance_summary_empty_title">Žádná oznámení</string>
   <string name="glance_summary_empty_message">Máte vše vyřízeno.</string>
@@ -76,7 +76,7 @@
   <string name="glance_summary_access_not_now">Teď ne</string>
   <string name="glance_summary_open_app">Otevřít aplikaci</string>
   <string name="glance_summary_group_header">%1$s · %2$d</string>
-  <string name="glance_summary_dismiss_notification">Zahodit oznámení z aplikace %1$s</string>
+  <string name="glance_summary_dismiss_notification">Zrušit oznámení z aplikace %1$s</string>
   <plurals name="glance_summary_show_more">
     <item quantity="one">Zobrazit další (%1$d)</item>
     <item quantity="few">Zobrazit další (%1$d)</item>
@@ -134,7 +134,7 @@
     <item>devatenáct</item>
     <item>dvacet</item>
     <item>dvacet jedna</item>
-    <item>dvacet dva</item>
+    <item>dvacet dvě</item>
     <item>dvacet tři</item>
     <item>dvacet čtyři</item>
     <item>dvacet pět</item>
@@ -144,7 +144,7 @@
     <item>dvacet devět</item>
     <item>třicet</item>
     <item>třicet jedna</item>
-    <item>třicet dva</item>
+    <item>třicet dvě</item>
     <item>třicet tři</item>
     <item>třicet čtyři</item>
     <item>třicet pět</item>
@@ -154,7 +154,7 @@
     <item>třicet devět</item>
     <item>čtyřicet</item>
     <item>čtyřicet jedna</item>
-    <item>čtyřicet dva</item>
+    <item>čtyřicet dvě</item>
     <item>čtyřicet tři</item>
     <item>čtyřicet čtyři</item>
     <item>čtyřicet pět</item>
@@ -164,7 +164,7 @@
     <item>čtyřicet devět</item>
     <item>padesát</item>
     <item>padesát jedna</item>
-    <item>padesát dva</item>
+    <item>padesát dvě</item>
     <item>padesát tři</item>
     <item>padesát čtyři</item>
     <item>padesát pět</item>

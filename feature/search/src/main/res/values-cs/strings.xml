@@ -3,11 +3,11 @@
   <string name="search_field_label">Hledat</string>
   <string name="search_action_close">Zavřít hledání</string>
   <string name="search_action_clear">Vymazat text</string>
-  <string name="search_best_match">Nejlepší shoda. Otevřete ji klávesou Enter.</string>
-  <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky</string>
+  <string name="search_best_match">Nejlepší výsledek. Otevřete ji klávesou Enter.</string>
+  <string name="search_hint_empty">Hledejte aplikace, počítejte nebo převádějte jednotky.</string>
   <string name="search_suggestions_heading">Navrhované aplikace</string>
   <string name="search_loading_apps">Načítání aplikací</string>
-  <string name="search_no_results">Nic nenalezeno pro „%1$s“</string>
+  <string name="search_no_results">Žádné výsledky pro „%1$s“</string>
   <string name="search_no_results_hint">Enter vyhledá na webu. Text odešle vyhledávači váš prohlížeč, ne DastLauncher.</string>
   <string name="search_store_row">Hledat „%1$s“ v %2$s</string>
   <string name="search_store_generic">obchodě s aplikacemi</string>
@@ -50,13 +50,13 @@
   <plurals name="search_timezone_days_ahead">
     <item quantity="one">+%d den</item>
     <item quantity="few">+%d dny</item>
-    <item quantity="many">+%d dní</item>
+    <item quantity="many">+%d dne</item>
     <item quantity="other">+%d dní</item>
   </plurals>
   <plurals name="search_timezone_days_behind">
     <item quantity="one">\u2212%d den</item>
     <item quantity="few">\u2212%d dny</item>
-    <item quantity="many">\u2212%d dní</item>
+    <item quantity="many">\u2212%d dne</item>
     <item quantity="other">\u2212%d dní</item>
   </plurals>
   <string name="search_error_division_by_zero">Nelze dělit nulou</string>
@@ -75,7 +75,7 @@
   <string name="search_banner_shortcuts">Zkratky aplikací vyžadují, aby byl DastLauncher vaší domovskou aplikací.</string>
   <string name="search_banner_contacts">Povolte DastLauncheru číst kontakty, aby šly najít podle jména.</string>
   <string name="search_banner_calendar">Povolte DastLauncheru číst kalendář, aby šly najít události.</string>
-  <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvuky, aby šly najít podle názvu.</string>
+  <string name="search_banner_files">Povolte DastLauncheru číst fotky, videa a zvukové soubory, aby šly najít podle názvu.</string>
   <string name="search_banner_contacts_blocked">Android se už na oprávnění ke kontaktům nezeptá. Povolte ho DastLauncheru v nastavení aplikace.</string>
   <string name="search_banner_open_settings">Otevřít nastavení</string>
   <string name="search_banner_allow">Povolit</string>

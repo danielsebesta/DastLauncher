@@ -40,7 +40,7 @@
   <string name="search_setting_date_time">Datum a čas</string>
   <string name="search_setting_date_time_keywords">datum a čas, časové pásmo, hodiny, 24hodinový formát, dvacetičtyřhodinový formát, date and time, time zone</string>
   <string name="search_setting_languages">Jazyky</string>
-  <string name="search_setting_languages_keywords">jazyky, jazyk, oblast, region, čeština, angličtina, languages, language, region, czech</string>
+  <string name="search_setting_languages_keywords">jazyky, jazyk, oblast, region, čeština, angličtina, languages, language, czech</string>
   <string name="search_setting_keyboard">Klávesnice</string>
   <string name="search_setting_keyboard_keywords">klávesnice, metoda zadávání, gboard, kontrola pravopisu, keyboard, input method</string>
   <string name="search_setting_developer_options">Možnosti pro vývojáře</string>

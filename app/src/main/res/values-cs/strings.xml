@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="app_name">DastLauncher</string>
-  <string name="lock_service_label">Zámek obrazovky DastLauncher</string>
+  <string name="lock_service_label">Zámek obrazovky DastLauncheru</string>
   <string name="lock_service_description">Zamkne obrazovku pomocí nastaveného gesta. Nikdy nečte obsah obrazovky, psaný text ani vaše aplikace.</string>
   <string name="pin_request_title">Přidat do oblíbených?</string>
   <string name="pin_request_from_app">Od aplikace %1$s</string>

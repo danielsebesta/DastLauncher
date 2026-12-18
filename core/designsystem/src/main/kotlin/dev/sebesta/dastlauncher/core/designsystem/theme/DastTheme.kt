@@ -28,6 +28,20 @@ object DastTheme {
         @Composable @ReadOnlyComposable
         get() = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = WALLPAPER_CARD_CONTAINER_ALPHA)
 
+    /**
+     * True while the launcher's own haptic patterns may play (see
+     * [dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic]). The system's touch-haptics setting
+     * still applies on top of this; turning this off silences only DastLauncher's ticks, never the platform's.
+     */
+    val hapticsEnabled: Boolean
+        @Composable @ReadOnlyComposable
+        get() = LocalHapticsEnabled.current
+
+    /** The list density preset the rows are drawn at; [ListDensity.Normal] is the long-standing pitch. */
+    val listDensity: ListDensity
+        @Composable @ReadOnlyComposable
+        get() = LocalListDensity.current
+
     /** True when the system's animations are off; custom physics must settle at once. */
     val reducedMotion: Boolean
         @Composable @ReadOnlyComposable
@@ -52,6 +66,10 @@ internal val LocalOnWallpaperColors = staticCompositionLocalOf {
 }
 
 val LocalWallpaperHint = staticCompositionLocalOf { WallpaperHint.NoColors }
+
+internal val LocalHapticsEnabled = staticCompositionLocalOf { true }
+
+internal val LocalListDensity = staticCompositionLocalOf { ListDensity.Normal }
 
 internal val LocalReducedMotion = staticCompositionLocalOf { false }
 

@@ -849,9 +849,10 @@ class AppSheetViewModelTest {
         val cleared = mutableListOf<AppEntryId>()
         override val choices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
 
-        override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice) {
+        override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice): Boolean {
             set += id to choice
             choices.value = choices.value + (id to choice)
+            return true
         }
 
         override suspend fun clearChoice(id: AppEntryId) {

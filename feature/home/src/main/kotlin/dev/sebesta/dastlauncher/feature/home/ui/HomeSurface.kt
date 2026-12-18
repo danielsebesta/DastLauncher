@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.absolutePadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -40,7 +39,6 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
@@ -56,20 +54,11 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
-import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
-import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
-import dev.sebesta.dastlauncher.feature.home.rail.BubbleLayout
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
-import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
-import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
-import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 /**
  * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb

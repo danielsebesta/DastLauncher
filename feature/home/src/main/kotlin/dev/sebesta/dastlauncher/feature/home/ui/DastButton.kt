@@ -24,8 +24,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.takeOrElse
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -39,6 +37,8 @@ import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.shape.chosenIconShapeOrNull
 import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
@@ -205,12 +205,12 @@ private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifie
 /** The swipe up from the button: the finger drags the glyph, and the threshold gives a tick. */
 @Composable
 private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit, onSwipe: () -> Unit): Modifier {
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberDastHaptics()
     return if (enabled) {
         dastSwipeUp(
             threshold = HomeTokens.ActionButtonSize * HomeTokens.ACTION_SWIPE_SHARE,
             onProgress = onProgress,
-            onThreshold = { haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate) },
+            onThreshold = { haptics.perform(DastHaptic.GestureThreshold) },
             onSwipe = onSwipe,
         )
     } else {

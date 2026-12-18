@@ -1,6 +1,9 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector2D
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -18,8 +21,13 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -55,6 +63,7 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
+import kotlinx.coroutines.flow.collectLatest
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -159,6 +168,11 @@ private fun RailLetterBubble(
     val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
     val shownEntry = if (controller.hasBubble.value) entry else null
+    val motion = remember(controller, layout, gap, lift, reach, fallbackDiameter) {
+        BubbleMotion(controller, layout, gap, lift, reach, fallbackDiameter)
+    }
+    val bubbleOffset = remember { Animatable(Offset.Zero, Offset.VectorConverter) }
+    AnimateBubbleOffset(motion, measured, bubbleOffset)
 
     RetainedAnimatedVisibility(
         value = shownEntry,
@@ -176,21 +190,8 @@ private fun RailLetterBubble(
             transformOrigin = thumbEdgeOrigin(thumbSideIsRight),
         ),
         modifier = Modifier.graphicsLayer {
-            val diameter = if (measured[0] == 0 && measured[1] == 0) {
-                fallbackDiameter
-            } else {
-                max(measured[0], measured[1]).toFloat()
-            }
-            val placement = BubbleLayout.place(
-                fingerY = controller.fingerY.floatValue,
-                diameter = diameter,
-                gap = gap,
-                lift = lift,
-                waveReach = reach.at(controller.edgeDistance.floatValue),
-                layout = layout,
-            )
-            translationX = (placement.centerX - diameter / 2f).roundToInt().toFloat()
-            translationY = (placement.centerY - diameter / 2f).roundToInt().toFloat()
+            translationX = bubbleOffset.value.x
+            translationY = bubbleOffset.value.y
         },
         label = "rail letter bubble",
     ) { currentEntry ->
@@ -202,6 +203,65 @@ private fun RailLetterBubble(
             },
             glyph = railEntryGlyph(currentEntry.kind, glyphColor),
         )
+    }
+}
+
+private data class BubbleMotion(
+    val controller: RailController,
+    val layout: RailLayout,
+    val gap: Float,
+    val lift: Float,
+    val reach: WaveReach,
+    val fallbackDiameter: Float,
+)
+
+@Composable
+private fun AnimateBubbleOffset(
+    motion: BubbleMotion,
+    measured: IntArray,
+    bubbleOffset: Animatable<Offset, AnimationVector2D>,
+) {
+    val currentSpatialOffset by rememberUpdatedState(
+        MaterialTheme.motionScheme.fastSpatialSpec<Offset>(),
+    )
+
+    LaunchedEffect(motion) {
+        var wasShown = false
+        snapshotFlow {
+            Triple(
+                motion.controller.hasBubble.value,
+                motion.controller.fingerY.floatValue,
+                motion.controller.edgeDistance.floatValue,
+            )
+        }.collectLatest { (shown, fingerY, edgeDistance) ->
+            if (!shown) {
+                wasShown = false
+                return@collectLatest
+            }
+            val diameter = if (measured[0] == 0 && measured[1] == 0) {
+                motion.fallbackDiameter
+            } else {
+                max(measured[0], measured[1]).toFloat()
+            }
+            val placement = BubbleLayout.place(
+                fingerY = fingerY,
+                diameter = diameter,
+                gap = motion.gap,
+                lift = motion.lift,
+                waveReach = motion.reach.at(edgeDistance),
+                layout = motion.layout,
+            )
+            val target = Offset(
+                x = (placement.centerX - diameter / 2f).roundToInt().toFloat(),
+                y = (placement.centerY - diameter / 2f).roundToInt().toFloat(),
+            )
+            if (wasShown) {
+                bubbleOffset.animateTo(target, currentSpatialOffset)
+            } else {
+                bubbleOffset.snapTo(target)
+                wasShown = true
+            }
+        }
     }
 }
 

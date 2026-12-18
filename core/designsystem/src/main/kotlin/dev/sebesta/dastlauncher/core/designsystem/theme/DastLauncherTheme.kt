@@ -31,6 +31,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.withAccents
  * @param font the family to draw in (parity C7): the default bundled Allo, the alternative bundled Plus Jakarta
  *   Sans, or the platform font.
  * @param fontSize the launcher's own text size, multiplied into the type scale (parity C7).
+ * @param hapticsEnabled false silences the launcher's own haptic patterns; see [DastTheme.hapticsEnabled].
+ * @param listDensity the row pitch preset; see [ListDensity].
  *
  * A font file the user picked in settings wins over [font]; the settings store publishes it through
  * [CustomFontState].
@@ -46,6 +48,8 @@ fun DastLauncherTheme(
     wallpaperDim: Float = 0f,
     reducedMotion: Boolean = rememberReducedMotion(),
     reducedEffects: Boolean = false,
+    hapticsEnabled: Boolean = true,
+    listDensity: ListDensity = ListDensity.Normal,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = rememberDastColorScheme(
@@ -72,6 +76,8 @@ fun DastLauncherTheme(
         LocalWallpaperHint provides wallpaper,
         LocalReducedMotion provides reducedMotion,
         LocalReducedEffects provides reducedEffects,
+        LocalHapticsEnabled provides hapticsEnabled,
+        LocalListDensity provides listDensity,
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
@@ -96,6 +102,8 @@ fun DastLauncherTheme(
     colorSource: ColorSource = ColorSource.Wallpaper,
     wallpaper: WallpaperHint = rememberWallpaperHint(),
     wallpaperDim: Float = 0f,
+    hapticsEnabled: Boolean = true,
+    listDensity: ListDensity = ListDensity.Normal,
     content: @Composable () -> Unit,
 ) {
     val powerSave by rememberPowerSaveMode()
@@ -109,6 +117,8 @@ fun DastLauncherTheme(
         wallpaper = wallpaper,
         wallpaperDim = wallpaperDim,
         reducedEffects = resolved.reducedEffects,
+        hapticsEnabled = hapticsEnabled,
+        listDensity = listDensity,
         content = content,
     )
 }

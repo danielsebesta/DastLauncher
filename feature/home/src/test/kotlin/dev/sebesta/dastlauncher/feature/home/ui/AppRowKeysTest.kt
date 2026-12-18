@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
@@ -52,8 +54,8 @@ class AppRowKeysTest {
                 thumbSide = ThumbSide.Right,
                 bounds = RowBoundsRegistry(),
                 swipe = RowSwipeState(androidx.compose.runtime.rememberCoroutineScope()),
-                highlighted = null,
-                notifications = RowNotifications.None,
+                highlighted = remember { mutableStateOf(null) },
+                notifications = remember { mutableStateOf(RowNotifications.None) },
                 onLaunch = { app, _ -> launched += app },
                 onPreviewOpen = { _, _, _ -> },
                 onPreviewDismiss = {},

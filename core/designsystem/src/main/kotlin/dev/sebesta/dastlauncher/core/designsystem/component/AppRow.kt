@@ -30,7 +30,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContainer
 
@@ -56,7 +55,8 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperRowContaine
  *   rows; [label] is still the row's accessible name.
  * @param notificationCountExceedsCap true when [notificationCount] was capped, so the badge reads and shows as
  *   over the cap ("99+").
- * @param minHeight the row's minimum height; home rows use the taller home pitch.
+ * @param minHeight the row's minimum height; by default the [dev.sebesta.dastlauncher.core.designsystem.theme.ListDensity]
+ *   preset's pitch.
  * @param contentPadding inset inside the row's click and highlight area: the plate a wallpaper row wears while in
  *   use reaches this far past the icon and the label.
  * @param active shows that plate for a use the row's own click does not see, such as a drag, a swipe or a rail
@@ -82,7 +82,7 @@ fun AppRow(
     onClickLabel: String? = null,
     showLabel: Boolean = true,
     notificationCountExceedsCap: Boolean = false,
-    minHeight: Dp = Sizes.AppRowMinHeight,
+    minHeight: Dp = DastTheme.listDensity.rowMinHeight,
     contentPadding: PaddingValues = PaddingValues(horizontal = Spacing.Large, vertical = Spacing.Small),
     active: Boolean = false,
 ) {

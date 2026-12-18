@@ -23,11 +23,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
+import dev.sebesta.dastlauncher.core.designsystem.haptics.DastHaptic
+import dev.sebesta.dastlauncher.core.designsystem.haptics.rememberDastHaptics
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
 import dev.sebesta.dastlauncher.core.designsystem.motion.SPATIAL_OVERLAY_SCALE
@@ -196,6 +199,7 @@ private enum class HomePhase {
 @Composable
 private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismiss: () -> Unit) {
     val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val currentHaptics by rememberUpdatedState(rememberDastHaptics())
     val text = when (message) {
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
         HomeMessage.NotificationShadeUnavailable -> stringResource(R.string.home_notification_shade_unavailable)
@@ -208,6 +212,9 @@ private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismis
     }
     LaunchedEffect(message) {
         if (text != null) {
+            // Every message here is the platform refusing an action, so it takes the error pattern: the
+            // refusal is felt even when the snackbar lands outside the user's gaze.
+            currentHaptics.perform(DastHaptic.Error)
             host.showSnackbar(text)
             currentOnDismiss()
         }
@@ -232,6 +239,7 @@ private fun UnavailableContent(onRetry: () -> Unit) {
             title = stringResource(R.string.home_error_title),
             actionLabel = stringResource(R.string.home_error_retry),
             onAction = onRetry,
+            announce = true,
         )
     }
 }

@@ -90,7 +90,7 @@ internal data class ListedPacks(
 internal object IdleIconChoices : PerAppIconChoiceRepository {
     override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = flowOf(emptyMap())
 
-    override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice) = Unit
+    override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice) = false
 
     override suspend fun clearChoice(id: AppEntryId) = Unit
 }

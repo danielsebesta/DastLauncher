@@ -2,11 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
@@ -30,7 +27,6 @@ import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
-import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -75,12 +71,7 @@ internal fun AppRow(
     val id = idPrefix + rowId(app.id)
     val bounds = environment.bounds
     val openNotificationLabel = stringResource(R.string.home_app_action_open_notification)
-    val openRowPopup = remember(bounds, layer, id, app, environment) {
-        {
-            bounds.boundsOf(layer, id)?.let { environment.onRowPopup(app, it.toSourceBounds()) }
-            Unit
-        }
-    }
+    val openRowPopup = rememberRowPopup(app, layer, id, environment)
     val openPreview = remember(bounds, layer, id, app, environment) {
         { key: String ->
             environment.onPreviewOpen(app, key, bounds.boundsOf(layer, id)?.toSourceBounds())

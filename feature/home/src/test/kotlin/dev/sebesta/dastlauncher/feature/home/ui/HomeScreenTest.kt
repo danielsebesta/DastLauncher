@@ -825,9 +825,9 @@ class HomeScreenTest {
     @Test
     fun theMediaCardAppearsAboveTheFavouritesWhileSomethingPlays() {
         show(ready().copy(mediaCard = mediaCard()))
+        compose.waitForIdle()
 
-        compose.onNodeWithText("Song").assertIsDisplayed()
-        compose.onNodeWithText("Artist").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Song, Artist").assertIsDisplayed()
         compose.onNodeWithText("Phone").assertIsDisplayed()
     }
 
@@ -841,10 +841,11 @@ class HomeScreenTest {
     @Test
     fun theMediaCardTransportAsksHomeForPlaybackActions() {
         show(ready().copy(mediaCard = mediaCard()))
+        compose.waitForIdle()
 
-        compose.onNodeWithContentDescription(
+        compose.onAllNodesWithContentDescription(
             context.getString(MediaCardR.string.media_card_pause),
-        ).performClick()
+        ).onLast().performClick()
         compose.onNodeWithContentDescription(
             context.getString(MediaCardR.string.media_card_next),
         ).performClick()

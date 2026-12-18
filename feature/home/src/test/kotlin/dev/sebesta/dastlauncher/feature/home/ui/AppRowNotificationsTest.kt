@@ -1,6 +1,8 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import android.content.Context
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.click
@@ -122,8 +124,8 @@ class AppRowNotificationsTest {
                         thumbSide = ThumbSide.Right,
                         bounds = RowBoundsRegistry(),
                         swipe = RowSwipeState(rememberCoroutineScope()),
-                        highlighted = null,
-                        notifications = notifications,
+                        highlighted = remember { mutableStateOf(null) },
+                        notifications = remember { mutableStateOf(notifications) },
                         onLaunch = { app, _ -> launched += app },
                         onPreviewOpen = { _, key, _ -> previewOpened += key },
                         onPreviewDismiss = { key -> previewDismissed += key },

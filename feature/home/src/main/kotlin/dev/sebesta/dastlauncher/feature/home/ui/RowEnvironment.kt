@@ -58,41 +58,29 @@ internal data class RowEnvironment(
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
     highlighted.value == RowRef(layer, id) || drag.isHeld(id) || swipe.isSwiped(id)
 
+@Immutable
+private data class RowEventHandlers(
+    val onLaunch: (AppEntry, SourceBounds?) -> Unit,
+    val onPreviewOpen: (AppEntry, String, SourceBounds?) -> Unit,
+    val onPreviewDismiss: (String) -> Unit,
+    val onOptions: (AppEntry) -> Unit,
+    val onFolder: (Long) -> Unit,
+    val onRowPopup: (AppEntry, SourceBounds) -> Unit,
+    val onReorderFavourite: (Int, Int) -> Unit,
+    val onDismissSuggestion: (AppEntry) -> Unit,
+)
+
 /** Everything a row needs from the screen around it, wired to home events. */
 @Composable
 internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): RowEnvironment {
     val gestures = scene.gestures
-    val currentOnEvent by rememberUpdatedState(onEvent)
+    val handlers = rememberRowEventHandlers(onEvent)
     val thumbSide = scene.state.preferences.thumbSide
     val showFavouriteLabels = scene.state.preferences.showFavouriteLabels
     // Wrapped once per map and handed over as state: the environment itself stays the same instance when
     // only notifications change, so rows keep their remembered lambdas and actions.
     val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
     val notifications = rememberUpdatedState(wrappedNotifications)
-    val onLaunch = remember<(AppEntry, SourceBounds?) -> Unit> {
-        { app, source -> currentOnEvent(HomeEvent.AppLaunchRequested(app, source)) }
-    }
-    val onPreviewOpen = remember<(AppEntry, String, SourceBounds?) -> Unit> {
-        { app, key, source -> currentOnEvent(HomeEvent.NotificationPreviewTapped(app, key, source)) }
-    }
-    val onPreviewDismiss = remember<(String) -> Unit> {
-        { key -> currentOnEvent(HomeEvent.NotificationPreviewDismissed(key)) }
-    }
-    val onOptions = remember<(AppEntry) -> Unit> {
-        { app -> currentOnEvent(HomeEvent.AppOptionsRequested(app)) }
-    }
-    val onFolder = remember<(Long) -> Unit> {
-        { folderId -> currentOnEvent(HomeFolderEvent.Opened(folderId)) }
-    }
-    val onRowPopup = remember<(AppEntry, SourceBounds) -> Unit> {
-        { app, source -> currentOnEvent(HomeEvent.RowPopupRequested(app, source)) }
-    }
-    val onReorderFavourite = remember<(Int, Int) -> Unit> {
-        { from, to -> currentOnEvent(HomeEvent.Reorder(from, to)) }
-    }
-    val onDismissSuggestion = remember<(AppEntry) -> Unit> {
-        { app -> currentOnEvent(HomeEvent.SuggestionDismissed(app)) }
-    }
     return remember(
         thumbSide,
         gestures.bounds,
@@ -102,6 +90,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         showFavouriteLabels,
         gestures.drag,
         scene.column.reducedMotion,
+        handlers,
     ) {
         RowEnvironment(
             thumbSide = thumbSide,
@@ -111,17 +100,36 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             // on every scrub step and hand every row a new environment.
             highlighted = gestures.highlightedState,
             notifications = notifications,
-            onLaunch = onLaunch,
-            onPreviewOpen = onPreviewOpen,
-            onPreviewDismiss = onPreviewDismiss,
-            onOptions = onOptions,
-            onFolder = onFolder,
-            onRowPopup = onRowPopup,
+            onLaunch = handlers.onLaunch,
+            onPreviewOpen = handlers.onPreviewOpen,
+            onPreviewDismiss = handlers.onPreviewDismiss,
+            onOptions = handlers.onOptions,
+            onFolder = handlers.onFolder,
+            onRowPopup = handlers.onRowPopup,
             showFavouriteLabels = showFavouriteLabels,
             drag = gestures.drag,
             reducedMotion = scene.column.reducedMotion,
-            onReorderFavourite = onReorderFavourite,
-            onDismissSuggestion = onDismissSuggestion,
+            onReorderFavourite = handlers.onReorderFavourite,
+            onDismissSuggestion = handlers.onDismissSuggestion,
+        )
+    }
+}
+
+@Composable
+private fun rememberRowEventHandlers(onEvent: (HomeEvent) -> Unit): RowEventHandlers {
+    val currentOnEvent by rememberUpdatedState(onEvent)
+    return remember {
+        RowEventHandlers(
+            onLaunch = { app, source -> currentOnEvent(HomeEvent.AppLaunchRequested(app, source)) },
+            onPreviewOpen = { app, key, source ->
+                currentOnEvent(HomeEvent.NotificationPreviewTapped(app, key, source))
+            },
+            onPreviewDismiss = { key -> currentOnEvent(HomeEvent.NotificationPreviewDismissed(key)) },
+            onOptions = { app -> currentOnEvent(HomeEvent.AppOptionsRequested(app)) },
+            onFolder = { folderId -> currentOnEvent(HomeFolderEvent.Opened(folderId)) },
+            onRowPopup = { app, source -> currentOnEvent(HomeEvent.RowPopupRequested(app, source)) },
+            onReorderFavourite = { from, to -> currentOnEvent(HomeEvent.Reorder(from, to)) },
+            onDismissSuggestion = { app -> currentOnEvent(HomeEvent.SuggestionDismissed(app)) },
         )
     }
 }

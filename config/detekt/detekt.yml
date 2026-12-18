@@ -112,6 +112,9 @@ Compose:
       - LocalWallpaperHint
       - LocalReducedMotion
       - LocalReducedEffects
+      # User-selected theme behavior used across design-system components and feature trees.
+      - LocalHapticsEnabled
+      - LocalListDensity
       - LocalSampleWallpaper
       - LocalPreviewDarkTheme
       - LocalAppIconLoader

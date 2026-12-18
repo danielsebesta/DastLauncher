@@ -28,11 +28,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -45,10 +50,11 @@ import dev.sebesta.dastlauncher.feature.widgets.R
 import kotlin.math.roundToInt
 
 /**
- * The resize outline around the widget (widgets spec rule 17): top and bottom handles drag the height, clamped to
- * [bounds] while dragging and committed when the drag settles; the stepper buttons do the same in 16 dp steps for
- * anyone who cannot drag. [content] draws the widget at the preview height, so the provider is told the new size
- * through the host view's own size reporting when the drag ends and on each stepper tap.
+ * The resize outline around the widget (widgets spec rule 17): top and bottom handles drag the height with immediate
+ * preview, snapped to the stepper grid with a haptic tick per step and clamped to [bounds], committed when the drag
+ * settles; the stepper buttons do the same in 16 dp steps for anyone who cannot drag. [content] draws the widget at
+ * the preview height, so the provider is told the new size through the host view's own size reporting when the drag
+ * ends and on each stepper tap.
  */
 @Composable
 internal fun WidgetResizeFrame(
@@ -64,48 +70,76 @@ internal fun WidgetResizeFrame(
     }
     var dragBaseDp by remember { mutableIntStateOf(previewHeightDp) }
     var dragAccumPx by remember { mutableFloatStateOf(0f) }
+    var activeSign by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current.density
+    val haptics = LocalHapticFeedback.current
+    val increaseLabel = stringResource(R.string.widgets_resize_increase)
+    val decreaseLabel = stringResource(R.string.widgets_resize_decrease)
 
     fun settle() {
+        activeSign = 0
         if (previewHeightDp != currentHeightDp) onHeightChange(previewHeightDp)
     }
-    val onDragStart: () -> Unit = {
+    fun onDragStart(sign: Int) {
+        activeSign = sign
         dragBaseDp = previewHeightDp
         dragAccumPx = 0f
     }
     val onDragDelta: (Float) -> Unit = { deltaPx ->
         dragAccumPx += deltaPx
-        previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
+        val raw = dragBaseDp + (dragAccumPx / density).roundToInt()
+        val snapped = WidgetHeightResize.snap(raw, bounds)
+        if (snapped != previewHeightDp) {
+            previewHeightDp = snapped
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        }
     }
-    val onDragCancel: () -> Unit = { previewHeightDp = bounds.clamp(currentHeightDp) }
+    val onDragCancel: () -> Unit = {
+        activeSign = 0
+        previewHeightDp = bounds.clamp(currentHeightDp)
+    }
+    fun commit(next: Int) {
+        previewHeightDp = next
+        onHeightChange(next)
+    }
+    fun stepBy(deltaSteps: Int): Boolean {
+        val next = WidgetHeightResize.step(previewHeightDp, deltaSteps, bounds)
+        if (next == previewHeightDp) return false
+        commit(next)
+        return true
+    }
+    val handle: @Composable (Int) -> Unit = { sign ->
+        ResizeHandle(
+            sign = sign,
+            active = activeSign == sign,
+            onDragStart = { onDragStart(sign) },
+            onDragDelta = onDragDelta,
+            onDragEnd = ::settle,
+            onDragCancel = onDragCancel,
+        )
+    }
 
     Column(modifier) {
-        Box(Modifier.border(Sizes.StrokeThick, MaterialTheme.colorScheme.primary)) {
+        Box(
+            Modifier
+                .border(Sizes.StrokeThick, MaterialTheme.colorScheme.primary)
+                .semantics {
+                    customActions = listOf(
+                        CustomAccessibilityAction(increaseLabel) { stepBy(1) },
+                        CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
+                    )
+                },
+        ) {
             Column {
-                ResizeHandle(
-                    sign = TOP_HANDLE_SIGN,
-                    onDragStart = onDragStart,
-                    onDragDelta = onDragDelta,
-                    onDragEnd = ::settle,
-                    onDragCancel = onDragCancel,
-                )
+                handle(TOP_HANDLE_SIGN)
                 content(previewHeightDp)
-                ResizeHandle(
-                    sign = BOTTOM_HANDLE_SIGN,
-                    onDragStart = onDragStart,
-                    onDragDelta = onDragDelta,
-                    onDragEnd = ::settle,
-                    onDragCancel = onDragCancel,
-                )
+                handle(BOTTOM_HANDLE_SIGN)
             }
         }
         ResizeControls(
             previewHeightDp = previewHeightDp,
             bounds = bounds,
-            onHeightChange = { next ->
-                previewHeightDp = next
-                onHeightChange(next)
-            },
+            onHeightChange = ::commit,
             onDone = onDone,
         )
     }
@@ -153,6 +187,7 @@ private fun ResizeControls(
 @Composable
 private fun ResizeHandle(
     sign: Int,
+    active: Boolean,
     onDragStart: () -> Unit,
     onDragDelta: (Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -177,9 +212,11 @@ private fun ResizeHandle(
     ) {
         Box(
             Modifier
-                .fillMaxWidth(HANDLE_BAR_FRACTION)
-                .height(Sizes.StrokeThick)
-                .background(MaterialTheme.colorScheme.primary),
+                .fillMaxWidth(if (active) HANDLE_BAR_ACTIVE_FRACTION else HANDLE_BAR_FRACTION)
+                .height(if (active) Sizes.StrokeThick * 2 else Sizes.StrokeThick)
+                .background(
+                    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
+                ),
         )
     }
 }
@@ -194,6 +231,7 @@ private fun StepperButton(label: String, icon: ImageVector, enabled: Boolean, on
 private const val TOP_HANDLE_SIGN = -1
 private const val BOTTOM_HANDLE_SIGN = 1
 private const val HANDLE_BAR_FRACTION = 0.35f
+private const val HANDLE_BAR_ACTIVE_FRACTION = 0.5f
 
 @Preview(widthDp = 360)
 @Composable

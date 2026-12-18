@@ -53,8 +53,11 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
         if (app.profileKind == ProfileKind.Private) return emptySet()
         val packageName = app.id.packageName
         val profile = app.profileKind.storedProfile()
+        // Listed shortcuts join the union: the platform report replaces the package's whole pinned set (rule 51),
+        // so leaving a listed PWA out would unpin it on the platform while it stays in the alphabetical list.
         val keys = store.favourites.first().filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
-            store.folders.first().flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key }
+            store.folders.first().flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key } +
+            store.listedShortcuts.first()
         return pinnedIdsIn(keys, packageName, profile)
     }
 }

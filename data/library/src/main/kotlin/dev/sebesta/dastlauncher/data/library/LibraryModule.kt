@@ -20,7 +20,7 @@ internal object LibraryModule {
     @Singleton
     fun libraryDatabase(@ApplicationContext context: Context): LibraryDatabase =
         Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME)
-            .addMigrations(LibraryDatabase.MIGRATION_1_2)
+            .addMigrations(LibraryDatabase.MIGRATION_1_2, LibraryDatabase.MIGRATION_2_3)
             .fallbackToDestructiveMigrationOnDowngrade()
             .setDriver(RecreateOnCorruptionDriver())
             .build()

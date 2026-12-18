@@ -33,7 +33,15 @@ internal class RoomLibraryStore(
             rows.map(PopupContentEntity::toPopupContentOverride).filterNot { it.key.packageName == ownPackageName }
         }
 
+    override val listedShortcuts: Flow<List<ShortcutKey>> =
+        database.listedShortcutDao().observe().map { rows -> rows.map(ListedShortcutEntity::toKey) }
+
     override suspend fun addFavourite(target: LibraryTarget): Boolean = database.addFavourite(target)
+
+    override suspend fun addListedShortcutFavourite(key: ShortcutKey): Boolean =
+        database.addListedShortcutFavourite(key)
+
+    override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = database.removeListedShortcut(key)
 
     override suspend fun removeFavourite(target: LibraryTarget): Boolean = database.removeFavourite(target)
 

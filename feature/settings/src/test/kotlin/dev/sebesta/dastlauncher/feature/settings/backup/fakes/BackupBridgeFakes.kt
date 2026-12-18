@@ -55,6 +55,7 @@ internal class InMemoryBackupLibraryStore(
     val labelsState = MutableStateFlow(labels)
     val hiddenState = MutableStateFlow(hidden)
     val popupContentState = MutableStateFlow<List<PopupContentOverride>>(emptyList())
+    val listedShortcutsState = MutableStateFlow<List<ShortcutKey>>(emptyList())
 
     /** The next [addFavourite] answers false once, like a store refusing a write mid-restore. */
     var failNextAddFavourite: Boolean = false
@@ -64,6 +65,7 @@ internal class InMemoryBackupLibraryStore(
     override val customLabels: Flow<List<CustomLabel>> = labelsState
     override val hiddenApps: Flow<List<HiddenApp>> = hiddenState
     override val popupContent: Flow<List<PopupContentOverride>> = popupContentState
+    override val listedShortcuts: Flow<List<ShortcutKey>> = listedShortcutsState
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean {
         if (failNextAddFavourite) {
@@ -81,6 +83,22 @@ internal class InMemoryBackupLibraryStore(
         if (item !in favouritesState.value && !inAnyFolder(target)) return false
         favouritesState.update { current -> current.filterNot { it == item } }
         removeFromFolders(target)
+        return true
+    }
+
+    override suspend fun addListedShortcutFavourite(key: ShortcutKey): Boolean {
+        if (key !in listedShortcutsState.value) listedShortcutsState.update { it + key }
+        val item = FavouriteItem.Shortcut(key)
+        if (item in favouritesState.value) return false
+        favouritesState.update { it + item }
+        return true
+    }
+
+    override suspend fun removeListedShortcut(key: ShortcutKey): Boolean {
+        if (key !in listedShortcutsState.value) return false
+        listedShortcutsState.update { current -> current.filterNot { it == key } }
+        favouritesState.update { current -> current.filterNot { it == FavouriteItem.Shortcut(key) } }
+        removeFromFolders(LibraryTarget.Shortcut(key))
         return true
     }
 

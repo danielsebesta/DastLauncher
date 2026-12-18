@@ -8,7 +8,7 @@ Every app row has two second layers. A long-press opens the **App sheet**: the a
 
 ## 2. Behaviour
 
-Words used in this spec: the **App sheet** is the bottom sheet for one app entry that a long-press opens (an entry is one launchable activity in one profile, as [app-index-and-profiles.md](app-index-and-profiles.md) rule 1 defines). The **Row popup** is the popup that grows out of an app row when the row swipe is armed and released (section 2.10). The **Shortcut sheet** is the sheet for one pinned shortcut. The **Folder sheet** is the centred popup a folder opens; it shares the Row popup's card (rule 54). A **pinned shortcut** is an app shortcut that DastLauncher holds as a favourite or folder member. The **row swipe** is the horizontal swipe on an app row that [gestures.md](gestures.md) binds; the touch-ownership arbiter in [home-and-rail.md](home-and-rail.md) decides when a touch is a row swipe.
+Words used in this spec: the **App sheet** is the bottom sheet for one app entry that a long-press opens (an entry is one launchable activity in one profile, as [app-index-and-profiles.md](app-index-and-profiles.md) rule 1 defines). The **Row popup** is the popup that grows out of an app row when the row swipe is armed and released (section 2.10). The **Shortcut sheet** is the sheet for one pinned shortcut. The **Folder sheet** is the centred popup a folder opens; it shares the Row popup's card (rule 54). A **pinned shortcut** is an app shortcut that DastLauncher holds as a favourite or folder member. A **listed shortcut** is one another app asked DastLauncher to pin (a PWA from a browser, for example); it belongs to the alphabetical list whether or not it is also a favourite. The **row swipe** is the horizontal swipe on an app row that [gestures.md](gestures.md) binds; the touch-ownership arbiter in [home-and-rail.md](home-and-rail.md) decides when a touch is a row swipe.
 
 ### 2.1 Opening and closing the App sheet
 
@@ -81,7 +81,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 ### 2.5 Shortcut sheet
 
 27. Long-pressing a pinned shortcut, its row swipe toward the thumb side, or its "Shortcut options" accessibility action opens the Shortcut sheet: header (shortcut icon, shown name, the owning app's name and badge; tapping it starts the shortcut), then actions: Rename (same rules as 22, reset returns to the shortcut's label), Folder, "Open {app} sheet" (opens the owning app's App sheet in place), and "Remove from favourites" (unpins it, with Undo).
-28. A pinned shortcut can be a favourite or a folder member, and can be renamed. It is never hidden: it is not in the app list, so hiding has no meaning.
+28. A pinned shortcut can be a favourite or a folder member, and can be renamed. It is never hidden. A listed shortcut also appears in the alphabetical list under its shown name, beside the apps, and starts as a favourite when the pin is accepted; removing it from favourites leaves it in the list, its folders and its custom name, and only "Remove from list" in its Shortcut sheet takes it out completely. A shortcut pinned from the App sheet is not listed and stays out of the app list, so hiding has no meaning for it.
 
 ### 2.6 States inside the App sheet
 
@@ -121,7 +121,7 @@ The app's widget and its notifications are not in the App sheet; the Row popup s
 48. Cancel stores nothing and tells the requesting app nothing; the platform sends no answer for a refusal.
 49. Pin-widget requests use the same entry point and are specified in [widgets.md](widgets.md) section 2.5.
 50. **Without the home role** the system does not send requests to DastLauncher, and apps that ask whether pinning is supported are told by the system whether the current home app supports it. Nothing shows and nothing is stored. Shortcuts the user pinned while DastLauncher was home stay in favourites; whether they still start is checked on the device (section 6). If one cannot start, tapping it shows a snackbar "Set DastLauncher as your home screen to open shortcuts" with "Set as home".
-51. DastLauncher tells the system the complete set of its pinned shortcuts for a package and profile every time that set changes, because the platform call replaces the whole set. The set is the union of pinned shortcuts in favourites and folders.
+51. DastLauncher tells the system the complete set of its pinned shortcuts for a package and profile every time that set changes, because the platform call replaces the whole set. The set is the union of pinned shortcuts in favourites, folders and the alphabetical list; leaving a listed shortcut out would unpin it on the platform while it stays in the list.
 52. Shortcuts pinned in another launcher are not imported: no public API exposes them to a different launcher.
 
 ### 2.9 Choices made
@@ -210,7 +210,7 @@ Checked against developer.android.com on 2026-12-12.
 
 ## 7. Data
 
-- **Database:** pinned shortcuts as favourites or folder members, keyed by package, shortcut ID and profile serial, with an optional custom name and custom icon reference; folders (ID, name, order of members, place on home); folder membership. Personal and work only. Entry customisations (rename, visibility, custom icon) are stored as [app-index-and-profiles.md](app-index-and-profiles.md) section 7 says.
+- **Database:** pinned shortcuts as favourites or folder members and listed shortcuts from external pin requests, keyed by package, shortcut ID and profile kind, with an optional custom name; folders (ID, name, order of members, place on home); folder membership. Personal and work only; Private Space shortcuts are never stored. Entry customisations (rename, visibility, custom icon) are stored as [app-index-and-profiles.md](app-index-and-profiles.md) section 7 says.
 - **Memory only:** the shortcut cache, the open sheet's state, pending pin requests, and everything about Private Space entries and their shortcuts.
 - **Backup export:** folders with names and members, and pinned shortcuts by package, shortcut ID and profile kind, as [settings-backup-onboarding.md](settings-backup-onboarding.md) rule 50 requires. On import a pinned shortcut is re-pinned only if its app is installed, DastLauncher holds the home role, and the app still publishes that shortcut ID; otherwise it is skipped and listed in the report. Shortcuts created through a creation screen cannot be restored on another phone when the app does not republish them; the report says so.
 

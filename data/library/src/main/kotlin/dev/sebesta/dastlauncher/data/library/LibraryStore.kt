@@ -27,14 +27,30 @@ interface LibraryStore {
     /** Row popup overrides. Apps without a row show every block. */
     val popupContent: Flow<List<PopupContentOverride>>
 
+    /**
+     * Shortcuts another app asked DastLauncher to pin. They belong to the alphabetical list independently of
+     * favourites and folders (app-popup rule 28).
+     */
+    val listedShortcuts: Flow<List<ShortcutKey>>
+
     /** Appends [target]. Returns false when it is already a favourite, or when it is private or blank. */
     suspend fun addFavourite(target: LibraryTarget): Boolean
 
     /**
-     * Removes an app from favourites and leaves its folder membership alone. A shortcut is unpinned from favourites
-     * and every folder; a folder that loses its last member is deleted.
+     * Removes an app from favourites and leaves its folder membership alone. A listed shortcut loses only its
+     * favourite row and stays in the alphabetical list, its folders and its custom label. Any other shortcut is
+     * unpinned from favourites and every folder; a folder that loses its last member is deleted.
      */
     suspend fun removeFavourite(target: LibraryTarget): Boolean
+
+    /**
+     * Lists [key] in the alphabetical list and appends it to favourites, atomically. False when [key] is private
+     * or blank. Listing an already listed shortcut only restores its favourite row.
+     */
+    suspend fun addListedShortcutFavourite(key: ShortcutKey): Boolean
+
+    /** Removes [key] from the list, favourites and every folder, with its custom label. */
+    suspend fun removeListedShortcut(key: ShortcutKey): Boolean
 
     /** Moves the favourite at [fromIndex] to [toIndex]. Both indexes are positions in the current list. */
     suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean
@@ -63,7 +79,10 @@ interface LibraryStore {
      */
     suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean
 
-    /** Sets a custom label. Empty or blank text clears it. A shortcut can be renamed only while it is pinned. */
+    /**
+     * Sets a custom label. Empty or blank text clears it. A shortcut can be renamed only while it is pinned
+     * or listed.
+     */
     suspend fun rename(target: LibraryTarget, text: String): Boolean
 
     /** Sets the hidden level of an app. [HiddenLevel.Shown] clears the stored level. */

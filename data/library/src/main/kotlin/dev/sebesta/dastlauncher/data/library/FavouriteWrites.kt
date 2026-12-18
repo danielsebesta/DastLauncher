@@ -20,7 +20,13 @@ internal suspend fun LibraryDatabase.removeFavourite(target: LibraryTarget): Boo
     return withWriteTransaction {
         when (target) {
             is LibraryTarget.App -> removeAppFavourite(identity)
-            is LibraryTarget.Shortcut -> removePinnedShortcut(identity)
+
+            is LibraryTarget.Shortcut ->
+                if (listedShortcutDao().list().any { it.identity == identity }) {
+                    removeAppFavourite(identity)
+                } else {
+                    removePinnedShortcut(identity)
+                }
         }
     }
 }
@@ -53,7 +59,7 @@ private suspend fun LibraryDatabase.removeAppFavourite(identity: String): Boolea
     return true
 }
 
-private suspend fun LibraryDatabase.removePinnedShortcut(identity: String): Boolean {
+internal suspend fun LibraryDatabase.removePinnedShortcut(identity: String): Boolean {
     val slots = favouriteDao().list()
     val folderIds = folderDao().listMembers().filter { it.identity == identity }.map { it.folderId }.distinct()
     if (slots.none { it.identity == identity } && folderIds.isEmpty()) return false

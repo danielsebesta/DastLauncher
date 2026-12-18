@@ -18,8 +18,9 @@ import androidx.sqlite.execSQL
         CustomLabelEntity::class,
         HiddenLevelEntity::class,
         PopupContentEntity::class,
+        ListedShortcutEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 internal abstract class LibraryDatabase : RoomDatabase() {
@@ -29,7 +30,25 @@ internal abstract class LibraryDatabase : RoomDatabase() {
 
     abstract fun customisationDao(): CustomisationDao
 
+    abstract fun listedShortcutDao(): ListedShortcutDao
+
     companion object {
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `listed_shortcut` (
+                        `identity` TEXT NOT NULL,
+                        `packageName` TEXT NOT NULL,
+                        `shortcutId` TEXT NOT NULL,
+                        `profile` TEXT NOT NULL,
+                        PRIMARY KEY(`identity`)
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL(

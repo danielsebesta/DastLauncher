@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -27,6 +28,7 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
     override val customLabels: Flow<List<CustomLabel>> = flowOf(emptyList())
     override val hiddenApps: Flow<List<HiddenApp>> = flowOf(emptyList())
     override val popupContent: Flow<List<PopupContentOverride>> = flowOf(emptyList())
+    override val listedShortcuts: Flow<List<ShortcutKey>> = flowOf(emptyList())
 
     override suspend fun addFavourite(target: LibraryTarget): Boolean {
         writes += true to target
@@ -50,6 +52,10 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
         }
         return true
     }
+
+    override suspend fun addListedShortcutFavourite(key: ShortcutKey): Boolean = false
+
+    override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = false
 
     override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean = false
 

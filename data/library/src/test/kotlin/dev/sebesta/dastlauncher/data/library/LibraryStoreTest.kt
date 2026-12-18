@@ -208,6 +208,53 @@ class LibraryStoreTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `a listed shortcut survives leaving favourites`() = runStore {
+        val pwa = shortcut("pwa")
+        val folderId = checkNotNull(createFolder("Web", app("Browser")))
+
+        assertTrue(addListedShortcutFavourite(pwa.key))
+        assertEquals(listOf(pwa.key), listedShortcuts.first())
+        assertTrue(addFolderMember(folderId, pwa))
+        assertTrue(rename(pwa, "Example"))
+
+        assertTrue(removeFavourite(pwa))
+        assertEquals(listOf(pwa.key), listedShortcuts.first())
+        assertEquals(
+            listOf(FolderMember.Shortcut(pwa.key)),
+            folders.first().single().members.filterIsInstance<FolderMember.Shortcut>(),
+        )
+        assertEquals(listOf("Example"), customLabels.first().map { it.label })
+
+        // Pinning it again restores only the favourite row; the listed record is not duplicated.
+        assertTrue(addListedShortcutFavourite(pwa.key))
+        assertEquals(listOf(pwa.key), listedShortcuts.first())
+        assertTrue(favourites.first().contains(pwa.asShortcut()))
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `removing a listed shortcut removes it everywhere`() = runStore {
+        val pwa = shortcut("pwa")
+        val folderId = checkNotNull(createFolder("Web", app("Browser")))
+        assertTrue(addListedShortcutFavourite(pwa.key))
+        assertTrue(addFolderMember(folderId, pwa))
+        assertTrue(rename(pwa, "Example"))
+
+        assertTrue(removeListedShortcut(pwa.key))
+        assertEquals(emptyList<ShortcutKey>(), listedShortcuts.first())
+        assertFalse(favourites.first().contains(pwa.asShortcut()))
+        assertEquals(emptyList<CustomLabel>(), customLabels.first())
+        assertFalse(removeListedShortcut(pwa.key))
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `private listed shortcuts are never written`() = runStore {
+        val secret = shortcut("secret", ProfileKind.Private)
+        assertFalse(addListedShortcutFavourite(secret.key))
+        assertEquals(emptyList<ShortcutKey>(), listedShortcuts.first())
+        assertEquals(emptyList<FavouriteItem>(), favourites.first())
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
     fun `the own entry can never get a popup content override`() = runStore {
         val own = app("DastLauncher", packageName = OWN_PACKAGE)
 

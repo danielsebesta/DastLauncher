@@ -87,9 +87,27 @@ class RoomRecoveryTest {
         }
     }
 
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `the 2 to 3 migration adds the listed shortcut table`() = runTest {
+        val connection = AndroidSQLiteDriver().open(":memory:")
+        try {
+            LibraryDatabase.MIGRATION_2_3.migrate(connection)
+            connection.execSQL(
+                "INSERT INTO listed_shortcut (identity, packageName, shortcutId, profile) " +
+                    "VALUES ('listed-1', 'org.example', 'pwa', 'personal')",
+            )
+            val row = connection.prepare("SELECT shortcutId FROM listed_shortcut WHERE identity = 'listed-1'")
+            assertTrue(row.step())
+            assertEquals("pwa", row.getText(0))
+            row.close()
+        } finally {
+            connection.close()
+        }
+    }
+
     private fun open(file: File): LibraryDatabase =
         Room.databaseBuilder<LibraryDatabase>(context, file.absolutePath)
-            .addMigrations(LibraryDatabase.MIGRATION_1_2)
+            .addMigrations(LibraryDatabase.MIGRATION_1_2, LibraryDatabase.MIGRATION_2_3)
             .fallbackToDestructiveMigrationOnDowngrade()
             .setDriver(RecreateOnCorruptionDriver())
             .build()
@@ -114,7 +132,7 @@ class RoomRecoveryTest {
     )
 
     private companion object {
-        const val CURRENT_VERSION = 2
+        const val CURRENT_VERSION = 3
         const val TEST_TIMEOUT_MILLIS = 20_000L
     }
 }

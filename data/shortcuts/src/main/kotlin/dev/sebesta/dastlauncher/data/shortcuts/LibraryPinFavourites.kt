@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.data.shortcuts
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryStore
-import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.first
@@ -20,8 +19,10 @@ internal class LibraryPinFavourites @Inject constructor(
         }
     }
 
+    // An accepted external pin is listed in the alphabetical list and starts as a favourite (rule 28). A listed
+    // shortcut the user took out of favourites is not "already pinned" above, so pinning it again restores the row.
     override suspend fun add(request: PinRequest): Boolean =
-        request.shortcutKey()?.let { store.addFavourite(LibraryTarget.Shortcut(it)) } ?: false
+        request.shortcutKey()?.let { store.addListedShortcutFavourite(it) } ?: false
 }
 
 /** Null for a widget and for Private Space, so no write for them ever reaches the store. */

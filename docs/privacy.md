@@ -1,0 +1,96 @@
+# Privacy statement
+
+DastLauncher is designed to collect nothing.
+
+- **No network access.** The app declares no `INTERNET` permission,
+  so Android itself prevents it from opening network connections.
+  There is no server, no account, no sign-in, and no cloud sync.
+- **No telemetry or analytics.** No usage statistics, crash reports,
+  advertising identifiers, or diagnostics are sent anywhere, because
+  there is nowhere for them to be sent.
+- **No third-party trackers.** The app does not embed advertising or
+  analytics SDKs.
+
+If a future version ever changed any of the above, this document and
+the permission list would have to change with it, in the open, before
+that version shipped.
+
+## What stays on the device
+
+Everything the launcher knows stays in the app's private storage on
+your phone unless you explicitly export it:
+
+- **Launcher settings and layout** — your configuration, folders,
+  icon choices, and similar preferences.
+- **App usage information** — if you grant usage access (see below),
+  the launcher can read how recently and how often apps were used in
+  order to order and surface them. This is read from Android on the
+  device and is not transmitted anywhere.
+- **Notification content** — notification features operate on
+  notifications delivered to the device. Notification text is
+  sensitive: it is handled on-device only and must never be written
+  into backups or logs.
+- **Contacts matched in search** — if you grant the contacts
+  permission, search can match contact names in memory so you can
+  find people alongside apps. Contacts are not copied into the
+  launcher's storage and are not transmitted anywhere.
+- **Private Space / private profile** — where Android provides a
+  private profile, the launcher must not surface its apps, icons, or
+  content outside the places Android itself exposes them, and must
+  respect the profile being locked or hidden. The launcher does not
+  copy private-profile data into its own storage, backups, or logs.
+  This is discretion in the UI, not a security boundary against
+  someone who can unlock the device.
+
+## Backups are user-controlled
+
+Backup and restore work with files you choose: you decide whether to
+create a backup, what password protects it, and where the file goes
+(local storage, a computer, a cloud drive you pick). The launcher
+does not upload backups anywhere by itself. Anyone who obtains a
+backup file and its password can read what is in it, so store it
+like you would any other personal file. Notification content and
+Private Space data do not belong in backups.
+
+## Permissions and why they exist
+
+Permissions are requested only for the feature that needs them, and
+features degrade gracefully if you decline:
+
+- **Usage access (`PACKAGE_USAGE_STATS`)** — an app-op you grant in
+  Android system settings, not a runtime prompt. Lets the launcher
+  order apps by recent/frequent use and show screen-time style
+  information. Without it, ordering falls back to non-usage signals.
+- **Contacts (`READ_CONTACTS`)** — lets search match contact names
+  in memory. Nothing is written to disk from your contacts. Without
+  it, search simply does not return people.
+- **Access hidden profiles (`ACCESS_HIDDEN_PROFILES`)** — lets the
+  private profile appear through Android's launcher APIs on versions
+  that require it, together with the home role. It does not grant
+  access to the contents of private-profile apps.
+- **Home role** — being the default home app is what makes a
+  launcher a launcher; Android asks you to confirm this.
+
+Notably absent, by design: `INTERNET`, and the broad
+`QUERY_ALL_PACKAGES` package-visibility permission. The launcher
+discovers launchable apps and icon packs through narrow intent
+queries instead.
+
+<!-- Maintainer: before first release, re-check this list line by
+     line against the merged release manifest. This draft is grounded
+     in the module manifests available offline at writing time; the
+     app module manifest was not part of that snapshot. -->
+
+## Data deletion
+
+Uninstalling the app removes its private storage from the device.
+Backup files you exported are yours and remain wherever you put
+them until you delete them. There is no account to close and no
+server-side data to request deletion of, because none exists.
+
+## Changes to this statement
+
+This statement describes the app as designed at the time of writing,
+before any public release. The maintainer should review it against
+the exact release build — manifest, features, and backup contents —
+before publishing it anywhere a store or user will rely on it.

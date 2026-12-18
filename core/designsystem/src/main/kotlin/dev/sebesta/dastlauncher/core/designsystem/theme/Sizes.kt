@@ -37,6 +37,15 @@ object Sizes {
     /** The media card's play and pause button: a wide pill the thumb finds without looking, as the system player's. */
     val MediaPlayButtonWidth = 72.dp
     val MediaPlayButtonHeight = 56.dp
+
+    /** The media card's cover thumbnail, at the card's right edge. */
+    val MediaCoverSize = 64.dp
+
+    /** Height reserved for the media progress wave, so its amplitude is never clipped. */
+    val MediaProgressHeight = 20.dp
+
+    /** Horizontal travel that turns a media-card swipe into a track skip. */
+    val MediaSwipeThreshold = 72.dp
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp

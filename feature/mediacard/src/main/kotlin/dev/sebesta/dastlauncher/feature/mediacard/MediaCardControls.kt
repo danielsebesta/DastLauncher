@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -147,10 +150,17 @@ private fun TransportIconButton(
 }
 
 /**
- * The squiggly line: waves while the track plays and moves on between the player's own position updates. On a player
- * that can seek, a tap or a drag along it moves the track; the line holds the chosen point until the player reports
- * the new position.
+ * The squiggly line: the played part always carries the wave, animated while the track plays and still while
+ * paused, and it moves on between the player's own position updates. On a player that can seek, a tap or a
+ * drag along it moves the track; the line holds the chosen point until the player reports the new position.
+ * The seek drag consumes its touches, so it never turns into the card's swipe-to-skip.
+ *
+ * The drawn fraction springs to the reported one on the spatial scheme, so a new track's reset to the start
+ * (and a seek landing) glides back with the cover and text instead of jumping, while ordinary playback is
+ * smoothed between reports. Scrubbing snaps, so the line stays under the finger, and reduced motion snaps
+ * through the scheme. The spring retargets on every report, so fast skipping never queues resets.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun MediaProgressLine(
     progress: MediaCardProgress,
@@ -190,12 +200,22 @@ private fun MediaProgressLine(
             },
         contentAlignment = Alignment.Center,
     ) {
+        val reportedFraction = progress.copy(positionMs = position).fraction
+        val drawnFraction by animateFloatAsState(
+            targetValue = chosen ?: reportedFraction,
+            animationSpec = if (chosen != null) {
+                snap()
+            } else {
+                MaterialTheme.motionScheme.defaultSpatialSpec()
+            },
+            label = "mediaProgressFraction",
+        )
         WavyProgressBar(
-            progress = { chosen ?: progress.copy(positionMs = position).fraction },
+            progress = { drawnFraction.coerceIn(0f, 1f) },
             waving = playing && chosen == null,
             color = color,
             trackColor = color.copy(alpha = PROGRESS_TRACK_ALPHA),
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().height(Sizes.MediaProgressHeight),
         )
     }
 }

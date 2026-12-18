@@ -5,19 +5,21 @@ package dev.sebesta.dastlauncher.core.designsystem.component
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 // LinearWavyProgressIndicator is still experimental in Material 3 1.5.0; this file is the only place that opts in.
 
 /**
- * A determinate progress line that waves while [waving] and lies flat otherwise, as the system media player's does:
- * the wave says "playing" at a glance, and a paused track reads as a still line. With reduced motion it never waves.
+ * A determinate progress line with the system media player's squiggle on the played part. The wave is always
+ * drawn at full amplitude so it reads at a glance; [waving] only animates its phase while playing, a paused
+ * track keeps a still squiggle, and reduced motion never animates it. The caller reserves enough height
+ * (Sizes.MediaProgressHeight) that the amplitude is not clipped by the container.
  */
 @Composable
 fun WavyProgressBar(
@@ -27,14 +29,15 @@ fun WavyProgressBar(
     trackColor: Color,
     modifier: Modifier = Modifier,
 ) {
-    val wave = waving && !DastTheme.reducedMotion
-    val defaultAmplitude = WavyProgressIndicatorDefaults.indicatorAmplitude
+    val animate = waving && !DastTheme.reducedMotion
     LinearWavyProgressIndicator(
         progress = progress,
         modifier = modifier,
         color = color,
         trackColor = trackColor,
-        amplitude = { fraction -> if (wave) defaultAmplitude(fraction) else 0f },
+        amplitude = { 1f },
+        wavelength = WAVELENGTH,
+        waveSpeed = if (animate) WAVE_SPEED else 0.dp,
     )
 }
 
@@ -53,3 +56,7 @@ private fun WavyProgressBarPreview() {
 }
 
 private const val PREVIEW_PROGRESS = 0.4f
+
+// Shorter and taller than the Material defaults, matching the system player's clearly visible squiggle.
+private val WAVELENGTH = 28.dp
+private val WAVE_SPEED = 28.dp

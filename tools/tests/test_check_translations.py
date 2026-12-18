@@ -232,6 +232,126 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(checked, 1)
 
 
+BACKSLASH = chr(92)
+
+
+class EscapingTest(unittest.TestCase):
+    """aapt2 rejects an apostrophe that is neither escaped nor inside a quoted span."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self.tmp.name, "strings.xml")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def escape_errors(self, body):
+        write(self.path, body)
+        return checker.escaping_errors(self.path)
+
+    def test_bare_apostrophe_is_reported(self):
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release">release notes, what's new</string>
+            </resources>
+            """
+        )
+        self.assertEqual(len(errors), 1)
+        self.assertIn("unescaped apostrophe in demo_release", errors[0])
+
+    def test_doubled_backslash_apostrophe_is_reported(self):
+        # what\\'s reads as an escaped backslash followed by a live apostrophe.
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release">what{BACKSLASH}{BACKSLASH}'s new</string>
+            </resources>
+            """
+        )
+        self.assertEqual(len(errors), 1)
+        self.assertIn("demo_release", errors[0])
+
+    def test_escaped_apostrophe_passes(self):
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release">what{BACKSLASH}'s new</string>
+            </resources>
+            """
+        )
+        self.assertEqual(errors, [])
+
+    def test_apostrophe_inside_quotes_passes(self):
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release">"what's new"</string>
+            </resources>
+            """
+        )
+        self.assertEqual(errors, [])
+
+    def test_apostrophe_in_cdata_passes(self):
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release"><![CDATA[what's new]]></string>
+            </resources>
+            """
+        )
+        self.assertEqual(errors, [])
+
+    def test_doubled_backslash_without_apostrophe_passes(self):
+        # A path like C:\\Temp is legal; only an unescaped apostrophe is the problem.
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_path">C:{BACKSLASH}{BACKSLASH}Temp</string>
+            </resources>
+            """
+        )
+        self.assertEqual(errors, [])
+
+    def test_plurals_item_apostrophe_is_reported(self):
+        errors = self.escape_errors(
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <plurals name="demo_count">
+                <item quantity="one">%1$d widget's here</item>
+                <item quantity="other">%1$d widgets</item>
+              </plurals>
+            </resources>
+            """
+        )
+        self.assertEqual(len(errors), 1)
+        self.assertIn("demo_count", errors[0])
+
+    def test_scan_reports_escapes_in_a_default_file(self):
+        res = os.path.join(self.tmp.name, "feature", "demo", "src", "main", "res")
+        write(
+            os.path.join(res, "values", "strings.xml"),
+            f"""
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+              <string name="demo_release">what's new</string>
+            </resources>
+            """,
+        )
+        with WorkingDirectory(self.tmp.name):
+            errors, checked = checker.scan()
+        self.assertEqual(checked, 0)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("unescaped apostrophe", errors[0])
+
+
 class RepositoryQuickPickTest(unittest.TestCase):
     """The Dast Quick Pick file of feature/home must stay translated in every locale."""
 

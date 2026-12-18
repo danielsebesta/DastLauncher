@@ -95,6 +95,60 @@ def lang_of(folder):
     return code.split("-")[0].lower() if not code.startswith("b+") else code[2:].split("+")[0].lower()
 
 
+# aapt2 refuses to flatten a string whose apostrophe is neither backslash-escaped nor
+# inside a double-quoted span, failing the whole Android build with
+# "Invalid unicode escape sequence in string". XML itself is happy with all of these,
+# and ElementTree parses them, so the checker has to look at the raw source text.
+BODY = re.compile(r"<(string|item)\b([^>]*)>(.*?)</\1>", re.S)
+NAME_ATTRIBUTE = re.compile(r'name="([^"]+)"')
+CDATA = re.compile(r"<!\[CDATA\[.*?\]\]>", re.S)
+CONTAINER = re.compile(r"<(plurals|string-array)\b([^>]*)>")
+
+
+def _container_name(text, position):
+    """The name of the nearest element opened before position, for <item> tags that carry none."""
+    name = None
+    for container in CONTAINER.finditer(text):
+        if container.start() >= position:
+            break
+        found = NAME_ATTRIBUTE.search(container.group(2))
+        if found:
+            name = found.group(1)
+    return name
+
+
+def _escaped(text, index):
+    """True when the character at index is preceded by an odd number of backslashes."""
+    count, position = 0, index - 1
+    while position >= 0 and text[position] == "\\":
+        count += 1
+        position -= 1
+    return count % 2 == 1
+
+
+def escaping_errors(path):
+    """Report apostrophes aapt2 will reject, so a translation cannot merge and break the build."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+    except OSError as error:
+        return [f"{path}: cannot read ({error})"]
+    problems = []
+    for body in BODY.finditer(text):
+        name = NAME_ATTRIBUTE.search(body.group(2))
+        label = name.group(1) if name else _container_name(text, body.start()) or "?"
+        content = CDATA.sub("", body.group(3))
+        quoted = False
+        for index, char in enumerate(content):
+            if char == '"' and not _escaped(content, index):
+                quoted = not quoted
+            elif char == "'" and not quoted and not _escaped(content, index):
+                problems.append(
+                    f"{path}: unescaped apostrophe in {label}; write \\' instead of '"
+                )
+    return problems
+
+
 def check(default_path, lang_dir, lang):
     errors = []
     default = load(default_path)
@@ -139,6 +193,7 @@ def check(default_path, lang_dir, lang):
 
 def scan(wanted=()):
     errors, checked = [], 0
+    escaped = set()
     wanted = set(wanted) | {ALIASES.get(code) for code in wanted} - {None}
     for default_dir in sorted(glob.glob(os.path.join("**", "src", "main", "res", "values"), recursive=True)):
         if "/build/" in default_dir.replace("\\", "/"):
@@ -147,6 +202,11 @@ def scan(wanted=()):
         defaults = sorted(os.path.basename(path) for path in glob.glob(os.path.join(default_dir, "strings*.xml")))
         if not defaults:
             continue
+        for name in defaults:
+            path = os.path.join(default_dir, name)
+            if path not in escaped:
+                escaped.add(path)
+                errors += escaping_errors(path)
         for lang_dir in sorted(glob.glob(os.path.join(res, "values-*"))):
             base = os.path.basename(lang_dir)
             if base in ("values-night",) or re.match(r"values-(v\d+|sw\d+dp|w\d+dp|h\d+dp|land|port|ldrtl|ldltr|night|notnight|[a-z]*dpi|large|xlarge|small|normal)", base):
@@ -160,6 +220,9 @@ def scan(wanted=()):
             for path in sorted(glob.glob(os.path.join(lang_dir, "strings*.xml"))):
                 if os.path.basename(path) not in defaults:
                     errors.append(f"{path}: no default file {os.path.join(default_dir, os.path.basename(path))}")
+                if path not in escaped:
+                    escaped.add(path)
+                    errors += escaping_errors(path)
     return errors, checked
 
 

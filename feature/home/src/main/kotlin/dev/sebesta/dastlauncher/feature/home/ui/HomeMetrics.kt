@@ -178,11 +178,13 @@ internal fun homeMetrics(
     val thumbSideClearance = if (compact && hasActionButton) HomeTokens.ActionButtonSideZone.toPx() else 0f
     val blockRange = blockRange(window.height, window.topInset, headerMargin, topLine, bottomClearance)
     val blockOffset = blockRange.clamp(requestedOffset)
-    // The header, the column's top line and the rail that starts on it move as one (spec rule 3).
+    // The header and the column's top line move as one (spec rule 3). The rail does not: it is a shorter strip
+    // anchored above the Dast Button, so a taller clock or glance never stretches or shrinks it, and the app
+    // list keeps the full window height behind the header (maintainer, 2026-12-17).
     val movedTopLine = topLine + blockOffset
     val layout = railLayout(
         window = window,
-        top = movedTopLine,
+        top = railSpanTop(railBottom = railBottom, usableHeight = usableHeight),
         bottom = railBottom,
         entryCount = entryCount,
         stripWidth = stripWidth,
@@ -206,6 +208,14 @@ internal fun homeMetrics(
         blockRange = blockRange,
     )
 }
+
+/**
+ * Where the rail's span starts: [HomeTokens.RAIL_SPAN_FRACTION] of the usable height above [railBottom], whatever
+ * the header, clock or glance above it measures. On a short window the minimum pitch grows the rail upward from
+ * [railBottom] instead of squeezing the letters together (RailLayout.compute).
+ */
+internal fun railSpanTop(railBottom: Float, usableHeight: Float): Float =
+    railBottom - usableHeight.coerceAtLeast(0f) * HomeTokens.RAIL_SPAN_FRACTION
 
 private fun Density.blockRange(
     windowHeight: Float,

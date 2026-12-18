@@ -43,6 +43,13 @@ internal object HomeTokens {
     /** Rows that scroll toward the navigation bar or the gesture bar fade out over this height. */
     val BottomFade = 24.dp
 
+    /**
+     * The rail's span as a share of the usable height, anchored above the Dast Button: a shorter strip in thumb
+     * reach, starting around the middle of the window, whose size never follows the header or clock height
+     * (maintainer, 2026-12-17). The app list itself still fills the whole window behind the header.
+     */
+    const val RAIL_SPAN_FRACTION = 0.52f
+
     val MinPitch = 14.dp
 
     /** The widest slot: tighter than the old 40 dp so a sparse alphabet reads as one strip (maintainer, 2026-12-13). */

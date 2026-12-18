@@ -98,8 +98,11 @@ class HomeMetricsTest {
         assertTrue(compact.compactHeight)
         assertEquals(NAV, compact.bottomClearance, 0f)
         assertEquals(SIDE_ZONE, compact.thumbSideClearance, 0f)
-        // The rail still ends above the button that shares its corner.
-        assertEquals(HEIGHT - NAV - BUTTON_ZONE, compact.layout.geometry.bottom, 0f)
+        // The rail still ends above the button that shares its corner; a pitch tighter than the glyph lifts it by
+        // at most half a glyph so the last glyph stays clear of the button.
+        val buttonTop = HEIGHT - NAV - BUTTON_ZONE
+        assertTrue(compact.layout.geometry.bottom <= buttonTop)
+        assertTrue(buttonTop - compact.layout.geometry.bottom < compact.layout.geometry.pitch)
     }
 
     @Test

@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.core.designsystem.motion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
 /**
@@ -15,8 +16,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
  */
 @Composable
 fun ExpressiveMotion(content: @Composable () -> Unit) {
+    val reducedMotion = DastTheme.reducedMotion
+    // A fresh MotionScheme per recomposition invalidates every MaterialTheme reader below; keep one instance
+    // per reduced-motion state so an unrelated recomposition never restarts or re-reads animations.
+    val scheme = remember(reducedMotion) { motionSchemeFor(expressive = true, reducedMotion = reducedMotion) }
     MaterialTheme(
-        motionScheme = motionSchemeFor(expressive = true, reducedMotion = DastTheme.reducedMotion),
+        motionScheme = scheme,
         content = content,
     )
 }

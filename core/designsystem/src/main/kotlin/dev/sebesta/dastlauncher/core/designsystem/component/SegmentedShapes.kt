@@ -33,6 +33,24 @@ fun segmentedCardShape(index: Int, count: Int): RoundedCornerShape =
 internal data class TileCorners(val topStart: Dp, val topEnd: Dp, val bottomEnd: Dp, val bottomStart: Dp) {
     fun toShape(): RoundedCornerShape = RoundedCornerShape(topStart, topEnd, bottomEnd, bottomStart)
 
+    /**
+     * The selected or pressed morph of these corners: outer corners round to a stadium, inner seams only soften,
+     * so the group keeps one continuous silhouette in every state and in RTL, where start and end mirror.
+     */
+    fun active(): TileCorners = TileCorners(
+        topStart = activeRadius(topStart),
+        topEnd = activeRadius(topEnd),
+        bottomEnd = activeRadius(bottomEnd),
+        bottomStart = activeRadius(bottomStart),
+    )
+
+    private fun activeRadius(radius: Dp): Dp =
+        if (radius >= CornerRadius.SegmentedOuter) {
+            CornerRadius.ConnectedButtonActive
+        } else {
+            CornerRadius.ConnectedButtonActiveInner
+        }
+
     companion object {
         fun all(radius: Dp) = TileCorners(radius, radius, radius, radius)
     }

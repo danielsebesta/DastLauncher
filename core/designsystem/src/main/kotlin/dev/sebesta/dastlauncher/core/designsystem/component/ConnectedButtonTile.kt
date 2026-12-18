@@ -37,8 +37,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  * and `surfaceContainerHigh` otherwise. Its semantics follow [kind]: radio button with `selected` for a choice,
  * checkbox with `checked` for a toggle, plain button for an action.
  *
- * While the tile is selected or pressed its corners morph from [corners] to [CornerRadius.ConnectedButtonActive]
- * with the theme's spatial spring, which is a snap under reduced motion.
+ * While the tile is selected or pressed its corners morph with the theme's spatial spring, which is a snap under
+ * reduced motion: outer corners round to a stadium, inner seams only soften, so the group silhouette stays whole.
  */
 @Composable
 internal fun RowScope.ConnectedButtonTile(
@@ -175,7 +175,7 @@ private fun ConnectedButtonKind.role(): Role = when (this) {
 @Composable
 private fun morphingShape(corners: TileCorners, active: Boolean): RoundedCornerShape {
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
-    val target = if (active) TileCorners.all(CornerRadius.ConnectedButtonActive) else corners
+    val target = if (active) corners.active() else corners
     val topStart by animateDpAsState(target.topStart, spec, label = "topStart")
     val topEnd by animateDpAsState(target.topEnd, spec, label = "topEnd")
     val bottomEnd by animateDpAsState(target.bottomEnd, spec, label = "bottomEnd")

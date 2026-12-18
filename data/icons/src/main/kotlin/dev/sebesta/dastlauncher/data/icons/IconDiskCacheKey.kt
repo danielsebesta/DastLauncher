@@ -10,6 +10,7 @@ private const val HIGH_NIBBLE_SHIFT = 4
 private const val LOW_NIBBLE_MASK = 0x0F
 private const val KEY_FIELD_SEPARATOR = '\u0000'
 private const val ICON_FILE_EXTENSION = ".icon"
+private const val PIPELINE_VERSION = "glyph-v2"
 
 /**
  * Deterministic disk-cache key for one rendered icon bitmap.
@@ -51,6 +52,8 @@ internal data class IconDiskCacheKey(
                 append(request.mask.name)
                 append(KEY_FIELD_SEPARATOR)
                 append(request.appIconShape.key)
+                append(KEY_FIELD_SEPARATOR)
+                append(PIPELINE_VERSION)
             }
             return IconDiskCacheKey(
                 profileSerial = request.id.profileSerial,

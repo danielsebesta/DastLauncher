@@ -162,6 +162,14 @@ internal class IconPipeline @Inject constructor(
     @Synchronized
     fun profileBadge(profileSerial: Long): Bitmap? = badges.getOrPut(profileSerial) { drawBadge(profileSerial) }
 
+    /**
+     * One entry's icon choice changed: forget only its remembered kind, so the next draw resolves the new
+     * choice. The disk cache needs no eviction, its key already carries the choice.
+     */
+    fun forgetEntry(id: AppEntryId) {
+        kinds.snapshot().keys.filter { it.isKeyOfEntry(id) }.forEach(kinds::remove)
+    }
+
     fun forgetPackage(packageName: String) {
         platform.forgetPackage(packageName)
         kinds.snapshot().keys.filter { it.isKeyOfPackage(packageName) }.forEach(kinds::remove)
@@ -191,6 +199,19 @@ internal class IconPipeline @Inject constructor(
 
     private fun derivedGlyph(source: RenderedIcon): RenderedIcon =
         RenderedIcon(IconTweakRenderer.glyphOf(source.bitmap, tweaks.contrastPercent), AppIconKind.Monochrome)
+
+    /**
+     * Derived glyph for a platform icon without a monochrome layer: the adaptive foreground
+     * alone when it is a separated logo, otherwise the composed icon through legacy extraction.
+     */
+    private fun derivedPlatformGlyph(drawable: Drawable, sizePx: Int): RenderedIcon? {
+        IconRenderer.renderForeground(drawable, sizePx)?.let { foreground ->
+            IconTweakRenderer.glyphFromForeground(foreground)?.let { glyph ->
+                return RenderedIcon(glyph, AppIconKind.Monochrome)
+            }
+        }
+        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)?.let(::derivedGlyph)
+    }
 
     fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
         if (unknownAppIconFallback == fallback) return
@@ -352,8 +373,7 @@ internal class IconPipeline @Inject constructor(
                 else -> RenderStep.Done(
                     platformDrawable()?.let { drawable ->
                         if (themed && tweaks.deriveGlyph) {
-                            IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, request.sizePx)
-                                ?.let(::derivedGlyph)
+                            derivedPlatformGlyph(drawable, request.sizePx)
                         } else {
                             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
                         }

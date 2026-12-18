@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -43,6 +44,7 @@ internal class PlatformAppIconLoader @Inject constructor(
     private val hostConfiguration: IconHostConfiguration,
     private val wallpaperAccentStamp: WallpaperAccentStamp,
     private val settingsStore: LauncherSettingsStore,
+    private val iconChoices: PerAppIconChoiceRepository,
     settingsRepository: SettingsRepository,
     @IconsScope scope: CoroutineScope,
     @DefaultDispatcher private val prefetchDispatcher: CoroutineDispatcher = Dispatchers.Default,
@@ -81,6 +83,24 @@ internal class PlatformAppIconLoader @Inject constructor(
                 pipeline.setMaterialSymbolsDefault(appearance.materialSymbolsDefault)
                 pipeline.setTweaks(appearance.iconTweaks)
                 pipeline.setUnknownAppIconFallback(appearance.unknownAppIconFallback)
+            }
+        }
+        // A per-app icon choice changes one icon: forget only that entry's finished bitmaps and kind, then
+        // bump the revision so rows on screen ask again. Without this the memory cache kept serving the old
+        // icon and a tap in the picker looked like it saved nothing.
+        scope.launch {
+            var previous: Map<AppEntryId, dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice>? = null
+            iconChoices.choices.collect { choices ->
+                val before = previous
+                previous = choices
+                if (before == null) return@collect
+                val changed = (before.keys + choices.keys).filter { before[it] != choices[it] }
+                if (changed.isEmpty()) return@collect
+                for (id in changed) {
+                    pipeline.forgetEntry(id)
+                    imageLoader.removeFromMemoryCache { it.isKeyOfEntry(id) }
+                }
+                forgotten.update { it + 1 }
             }
         }
         scope.launch {

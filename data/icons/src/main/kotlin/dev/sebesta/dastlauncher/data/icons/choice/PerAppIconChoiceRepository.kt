@@ -8,7 +8,11 @@ import kotlinx.coroutines.flow.Flow
 interface PerAppIconChoiceRepository {
     val choices: Flow<Map<AppEntryId, PerAppIconChoice>>
 
-    suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice)
+    /**
+     * Stores [choice] for [id]. Answers false when the choice cannot be stored (a symbol outside the bundled
+     * catalogue, an unusable monogram), so the picker can say so instead of silently keeping the old icon.
+     */
+    suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice): Boolean
 
     suspend fun clearChoice(id: AppEntryId)
 }

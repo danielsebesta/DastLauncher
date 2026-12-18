@@ -23,6 +23,8 @@ private fun IconGlyphTintPalette.cacheSegment(): String =
 
 internal fun kindCacheKey(id: AppEntryId, style: IconStyle): String = entryKeyPrefix(id) + style
 
+internal fun String.isKeyOfEntry(id: AppEntryId): Boolean = startsWith(entryKeyPrefix(id))
+
 internal fun String.isKeyOfProfile(profileSerial: Long): Boolean = startsWith(profileKeyPrefix(profileSerial))
 
 internal fun String.isKeyOfPackage(packageName: String): Boolean =

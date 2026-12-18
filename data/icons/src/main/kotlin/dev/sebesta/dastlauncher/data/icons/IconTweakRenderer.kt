@@ -8,21 +8,11 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
-import kotlin.math.abs
-import kotlin.math.max
 
 private const val CHANNEL_MAX = 255
 private const val MID_GREY = 128f
 private const val MAX_CONTRAST_GAIN = 0.8f
-private const val EDGE_LOW_START = 0.2f
-private const val EDGE_LOW_SPAN = 0.2f
-private const val EDGE_HIGH_START = 0.55f
-private const val EDGE_HIGH_SPAN = 0.15f
-private const val MIN_EDGE_WIDTH = 0.04f
-private const val OPAQUE_CORNER_ALPHA = 200
-private const val CORNER_COUNT = 4
-private const val SMOOTHSTEP_LINEAR = 3f
-private const val SMOOTHSTEP_CUBIC = 2f
+private const val WORKING_SIZE = 96
 
 /** Reworks a drawn icon: a tinted glyph cut out of a colour icon, a contrast boost and inverted colours. */
 internal object IconTweakRenderer {
@@ -65,57 +55,53 @@ internal object IconTweakRenderer {
     }
 
     /**
-     * A white glyph whose alpha is how far each pixel stands out from the icon's background, which the screen tints.
-     * A transparent background means the icon's own alpha is the glyph; an opaque one is estimated from the corners.
-     * [contrastPercent] narrows the soft edge, so a higher value gives a bolder, harder cut.
+     * A white glyph extracted from a colour icon, which the screen tints. Extraction runs on a
+     * 96x96 working bitmap in [DerivedGlyphExtractor]; [contrastPercent] tightens the soft edge.
      */
     fun glyphOf(source: Bitmap, contrastPercent: Int): Bitmap {
-        val width = source.width
-        val height = source.height
-        val pixels = IntArray(width * height)
-        source.getPixels(pixels, 0, width, 0, 0, width, height)
-        val background = cornerBackground(pixels, width, height)
-        val boost = contrastPercent.coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT).toFloat() /
-            IconTweaks.MAX_CONTRAST_PERCENT
-        val low = EDGE_LOW_START + EDGE_LOW_SPAN * boost
-        val high = max(low + MIN_EDGE_WIDTH, EDGE_HIGH_START - EDGE_HIGH_SPAN * boost)
-        for (index in pixels.indices) {
-            val signal = signalOf(pixels[index], background)
-            val alpha = (smoothstep(low, high, signal) * CHANNEL_MAX).toInt()
-            pixels[index] = Color.argb(alpha, CHANNEL_MAX, CHANNEL_MAX, CHANNEL_MAX)
+        val working = workingBitmap(source)
+        val alpha = DerivedGlyphExtractor.fromLegacy(
+            pixelsOf(working),
+            working.width,
+            working.height,
+            contrast = contrastPercent.coerceIn(0, IconTweaks.MAX_CONTRAST_PERCENT).toFloat() /
+                IconTweaks.MAX_CONTRAST_PERCENT,
+        )
+        return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
+    }
+
+    /**
+     * A white glyph from an adaptive foreground alone, or null when the foreground is opaque
+     * to its border and the composed icon must go through [glyphOf] instead.
+     */
+    fun glyphFromForeground(source: Bitmap): Bitmap? {
+        val working = workingBitmap(source)
+        val alpha = DerivedGlyphExtractor.fromForeground(pixelsOf(working), working.width, working.height)
+            ?: return null
+        return scaledGlyph(alpha, working.width, working.height, source.width, source.height)
+    }
+
+    private fun workingBitmap(source: Bitmap): Bitmap =
+        if (source.width <= WORKING_SIZE && source.height <= WORKING_SIZE) {
+            source
+        } else {
+            Bitmap.createScaledBitmap(source, WORKING_SIZE, WORKING_SIZE, true)
         }
-        val output = createBitmap(width, height)
-        output.setPixels(pixels, 0, width, 0, 0, width, height)
-        return output
+
+    private fun pixelsOf(bitmap: Bitmap): IntArray {
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        return pixels
     }
 
-    private fun cornerBackground(pixels: IntArray, width: Int, height: Int): Int? {
-        val corners = intArrayOf(
-            pixels[0],
-            pixels[width - 1],
-            pixels[(height - 1) * width],
-            pixels[height * width - 1],
-        )
-        if (corners.count { Color.alpha(it) >= OPAQUE_CORNER_ALPHA } < CORNER_COUNT) return null
-        return Color.rgb(
-            corners.sumOf { Color.red(it) } / CORNER_COUNT,
-            corners.sumOf { Color.green(it) } / CORNER_COUNT,
-            corners.sumOf { Color.blue(it) } / CORNER_COUNT,
-        )
-    }
-
-    private fun signalOf(pixel: Int, background: Int?): Float {
-        val alpha = Color.alpha(pixel) / CHANNEL_MAX.toFloat()
-        if (background == null) return alpha
-        val distance = max(
-            abs(Color.red(pixel) - Color.red(background)),
-            max(abs(Color.green(pixel) - Color.green(background)), abs(Color.blue(pixel) - Color.blue(background))),
-        )
-        return alpha * distance / CHANNEL_MAX
-    }
-
-    private fun smoothstep(low: Float, high: Float, value: Float): Float {
-        val t = ((value - low) / (high - low)).coerceIn(0f, 1f)
-        return t * t * (SMOOTHSTEP_LINEAR - SMOOTHSTEP_CUBIC * t)
+    private fun scaledGlyph(alpha: FloatArray, width: Int, height: Int, outWidth: Int, outHeight: Int): Bitmap {
+        val glyph = createBitmap(width, height)
+        val pixels = DerivedGlyphExtractor.toWhitePixels(alpha)
+        glyph.setPixels(pixels, 0, width, 0, 0, width, height)
+        return if (width == outWidth && height == outHeight) {
+            glyph
+        } else {
+            Bitmap.createScaledBitmap(glyph, outWidth, outHeight, true)
+        }
     }
 }

@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.icons
 
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
@@ -54,6 +55,14 @@ internal object IconRenderer {
         val bitmap = createBitmap(sizePx, sizePx)
         drawFitted(Canvas(bitmap), drawable, sizePx)
         return RenderedIcon(bitmap, AppIconKind.PackArt)
+    }
+
+    /** An adaptive icon's foreground alone on transparency, for derived-glyph extraction. */
+    fun renderForeground(drawable: Drawable, sizePx: Int): Bitmap? {
+        val adaptive = drawable as? AdaptiveIconDrawable ?: return null
+        val bitmap = createBitmap(sizePx, sizePx)
+        drawLayers(Canvas(bitmap), sizePx, adaptive.foreground)
+        return bitmap
     }
 
     /** A themed pack's glyph, fitted into the box; the screen tints it. */

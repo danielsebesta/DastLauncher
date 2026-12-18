@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -245,7 +246,11 @@ private fun IconImage(
         mutableStateOf(if (cachedBitmap == null) IconLoadPhase.Loading else IconLoadPhase.LoadedFromMemory)
     }
     if (cachedBitmap != null) SideEffect { onShow(ShownIcon(cachedBitmap, legacy, themed)) }
+    // A provider, not a value: the fade is read in the icon's graphics layer (draw phase), so a fade frame
+    // redraws the icon instead of recomposing this whole subtree.
     val iconAlpha = rememberIconAlpha(request, loadPhase)
+    // The placeholder only cares whether the fade is still running; derived state flips once, at the end.
+    val fadeRunning by remember(iconAlpha) { derivedStateOf { iconAlpha() < 1f } }
     PlainAppIcon(
         label = label,
         modifier = modifier,
@@ -263,7 +268,7 @@ private fun IconImage(
             // exact size until the bitmap finishes fading in.
             if (stale != null && loadPhase == IconLoadPhase.Loading) {
                 Image(bitmap = stale.bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
-            } else if (!themed && loadPhase != IconLoadPhase.Failed && iconAlpha < 1f) {
+            } else if (!themed && loadPhase != IconLoadPhase.Failed && fadeRunning) {
                 TonalMonogramPlaceholder(label = label, shape = shape)
             }
             IconBitmapContent(
@@ -290,7 +295,7 @@ private fun IconBitmapContent(
     cachedBitmap: ImageBitmap?,
     request: ImageRequest,
     imageLoader: ImageLoader,
-    alpha: Float,
+    alpha: () -> Float,
     onSuccess: (DataSource, ImageBitmap?) -> Unit,
     onError: () -> Unit,
 ) {
@@ -301,7 +306,7 @@ private fun IconBitmapContent(
             model = request,
             contentDescription = null,
             imageLoader = imageLoader,
-            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha },
+            modifier = Modifier.fillMaxSize().graphicsLayer { this.alpha = alpha() },
             onSuccess = { success ->
                 val bitmap = (success.result.image as? BitmapImage)?.bitmap?.asImageBitmap()
                 onSuccess(success.result.dataSource, bitmap)
@@ -311,8 +316,12 @@ private fun IconBitmapContent(
     }
 }
 
+/**
+ * The icon's fade-in opacity as a provider to read while drawing. Returning the value would read the
+ * animatable in composition and recompose the icon on every fade frame.
+ */
 @Composable
-private fun rememberIconAlpha(request: Any, loadPhase: IconLoadPhase): Float {
+private fun rememberIconAlpha(request: Any, loadPhase: IconLoadPhase): () -> Float {
     val reducedMotion = DastTheme.reducedMotion
     val fadeSpec = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val fadeAlpha = remember(request) { Animatable(0f) }
@@ -325,10 +334,14 @@ private fun rememberIconAlpha(request: Any, loadPhase: IconLoadPhase): Float {
             }
         }
     }
-    return when (loadPhase) {
-        IconLoadPhase.Loading, IconLoadPhase.Failed -> 0f
-        IconLoadPhase.LoadedFromMemory -> 1f
-        IconLoadPhase.LoadedFromAsync -> if (reducedMotion) 1f else fadeAlpha.value
+    return remember(loadPhase, reducedMotion, fadeAlpha) {
+        {
+            when (loadPhase) {
+                IconLoadPhase.Loading, IconLoadPhase.Failed -> 0f
+                IconLoadPhase.LoadedFromMemory -> 1f
+                IconLoadPhase.LoadedFromAsync -> if (reducedMotion) 1f else fadeAlpha.value
+            }
+        }
     }
 }
 

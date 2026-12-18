@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -18,6 +19,10 @@ import kotlin.math.roundToInt
 /**
  * What every row of the column needs from the screen around it.
  *
+ * @property highlighted the rail-chosen row as state, read per row through `derivedStateOf`: the surface
+ *   never reads its value, so a scrub step recomposes only the rows whose highlight actually flips.
+ * @property notifications each row's notifications as state, for the same reason: one app's new
+ *   notification recomposes that app's rows, not the whole column.
  * @property showFavouriteLabels favourite rows draw their name; their icon is always drawn (settings spec rule 37).
  * @property drag the favourites drag preview; idle at rest, so rows draw exactly as they always have.
  * @property reducedMotion true when placement changes must be immediate rather than animated.
@@ -30,8 +35,8 @@ internal data class RowEnvironment(
     val thumbSide: ThumbSide,
     val bounds: RowBoundsRegistry,
     val swipe: RowSwipeState,
-    val highlighted: RowRef?,
-    val notifications: RowNotifications,
+    val highlighted: State<RowRef?>,
+    val notifications: State<RowNotifications>,
     val onLaunch: (AppEntry, SourceBounds?) -> Unit,
     val onPreviewOpen: (AppEntry, String, SourceBounds?) -> Unit,
     val onPreviewDismiss: (String) -> Unit,
@@ -47,10 +52,11 @@ internal data class RowEnvironment(
 
 /**
  * Whether row [id] is in use in a way its own click does not see: chosen by the rail, held or dragged as a
- * favourite, or swiped. The row then wears the same plate a press gives it.
+ * favourite, or swiped. The row then wears the same plate a press gives it. Reads snapshot state, so call
+ * it inside a per-row `derivedStateOf`: every row subscribes, but only a row whose answer flips recomposes.
  */
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
-    highlighted == RowRef(layer, id) || drag.isHeld(id) || swipe.isSwiped(id)
+    highlighted.value == RowRef(layer, id) || drag.isHeld(id) || swipe.isSwiped(id)
 
 /** Everything a row needs from the screen around it, wired to home events. */
 @Composable
@@ -59,7 +65,10 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
     val currentOnEvent by rememberUpdatedState(onEvent)
     val thumbSide = scene.state.preferences.thumbSide
     val showFavouriteLabels = scene.state.preferences.showFavouriteLabels
-    val notifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
+    // Wrapped once per map and handed over as state: the environment itself stays the same instance when
+    // only notifications change, so rows keep their remembered lambdas and actions.
+    val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
+    val notifications = rememberUpdatedState(wrappedNotifications)
     val onLaunch = remember<(AppEntry, SourceBounds?) -> Unit> {
         { app, source -> currentOnEvent(HomeEvent.AppLaunchRequested(app, source)) }
     }
@@ -88,7 +97,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         thumbSide,
         gestures.bounds,
         gestures.swipe,
-        gestures.highlighted,
+        gestures.highlightedState,
         notifications,
         showFavouriteLabels,
         gestures.drag,
@@ -98,7 +107,9 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             thumbSide = thumbSide,
             bounds = gestures.bounds,
             swipe = gestures.swipe,
-            highlighted = gestures.highlighted,
+            // The state itself, never its value: reading it here would recompose the whole surface
+            // on every scrub step and hand every row a new environment.
+            highlighted = gestures.highlightedState,
             notifications = notifications,
             onLaunch = onLaunch,
             onPreviewOpen = onPreviewOpen,

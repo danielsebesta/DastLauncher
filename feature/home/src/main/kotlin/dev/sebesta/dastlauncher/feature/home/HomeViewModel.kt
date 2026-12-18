@@ -137,6 +137,10 @@ class HomeViewModel @Inject internal constructor(
     private val listedPacks = MutableStateFlow(ListedPacks())
     private val mediaPresenter = MediaCardPresenter()
 
+    /** The last stable derivation and the exact inputs it was derived from; see [stableContent]. */
+    private var stableCache: StableContent? = null
+    private val stableCacheLock = Any()
+
     private val rowPopups = RowPopupModel(
         data = rowPopupData,
         scope = viewModelScope,
@@ -160,6 +164,8 @@ class HomeViewModel @Inject internal constructor(
                 rowPopupData.notifications.notifications(entry.packageName, entry.profileSerial)
             }
         }
+        // The same cards again must not re-derive the whole home state through [notices] below.
+        .distinctUntilChanged()
 
     /** Local pending state, row notifications and listener access travel together to the screen. */
     private val notices = combine(
@@ -174,6 +180,7 @@ class HomeViewModel @Inject internal constructor(
         },
         sheetNotificationCards,
     ) { state, cards -> state.copy(sheetNotifications = cards) }
+        .distinctUntilChanged()
 
     // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
     // a Home press may run its binding (decision D3). The bindings are the stored ones, followed live.
@@ -329,6 +336,7 @@ class HomeViewModel @Inject internal constructor(
     )
 
     private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
+        .distinctUntilChanged()
 
     /**
      * The app sheet's switches and the popup-content overrides, read live so a toggle flips its row without a
@@ -339,6 +347,7 @@ class HomeViewModel @Inject internal constructor(
         usageBreakerRepository.flaggedApps,
         library.popupContent,
     ) { marked, flagged, popup -> SheetSwitches(marked, flagged, popup) }
+        .distinctUntilChanged()
 
     private val contentRows = combine(libraryRows, sheetSwitches, ::ContentRows)
 
@@ -356,10 +365,16 @@ class HomeViewModel @Inject internal constructor(
         }
     }.flowOn(derivationDispatcher)
 
+    // WhileSubscribed like uiState itself: eagerly, the playback stream (and its position ticks) stayed
+    // collected for the view model's whole life, even with home long gone from the screen.
     private val mediaCard =
         mediaPlayback.card
             .map { mediaPresenter.present(it) }
-            .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+                initialValue = null,
+            )
 
     val uiState: StateFlow<HomeUiState> =
         combine(content, mediaCard, currentGestures, musicApps.suggestion, pauseSettings.pauseLength) {
@@ -375,11 +390,15 @@ class HomeViewModel @Inject internal constructor(
                 musicSuggestion = suggestion,
                 breakerPauseLength = pauseLength,
             ) ?: state
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
-            initialValue = HomeUiState.Loading,
-        )
+        }
+            // The copy above and the StateFlow equality check over the whole Ready state run here, not on
+            // the main thread, on every media position tick.
+            .flowOn(derivationDispatcher)
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+                initialValue = HomeUiState.Loading,
+            )
 
     fun onEvent(event: HomeEvent) {
         if (onForegroundEvent(event)) return
@@ -862,40 +881,35 @@ class HomeViewModel @Inject internal constructor(
         notice: NoticeState,
     ): HomeUiState.Ready {
         val local = notice.local
-        val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
-        val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
-        val recentApps = recentApps(index, favourites, local)
-        val suggestions = suggestionsOf(index, favouriteItems, local, preferences)
+        // The expensive half (favourites, sections over every entry, suggestions, recents) depends only on
+        // the index, the library and a few stored lists. A notification, a sheet, a message or a counter
+        // changing must not re-derive it: the combine above emits for all of those alike.
+        val stable = stableContent(index, rows, preferences, local)
         return HomeUiState.Ready(
-            favouriteItems = favouriteItems,
-            sections = index.homeSections(
-                sortByUsage = preferences.sortWithinSectionByUsage,
-                scores = launchScores(local.launchHistory),
-            ),
-            suggestedApps = suggestions,
-            workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
-            privateSpace = index.privateSpace?.takeUnless { space ->
-                space.isLocked && space.hiddenWhenLocked(preferences.privateSpaceHideWhenLocked)
-            },
+            favouriteItems = stable.favouriteItems,
+            sections = stable.sections,
+            suggestedApps = stable.suggestedApps,
+            workApps = stable.workApps,
+            privateSpace = stable.privateSpace,
             privateSection = PrivateSectionState(local.privateExpanded, privateSpaceActions.offersSettings),
             preferences = preferences,
             notifications = if (notice.accessGranted) notice.notifications else emptyMap(),
             notificationAccessGranted = notice.accessGranted,
             showNotHomeCard = !isHomeApp && !local.notHomeCardDismissed,
-            recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
-            dastLauncherSection = dastLauncherSection(recentApps),
+            recentlyInstalled = stable.recentlyInstalled,
+            dastLauncherSection = stable.dastLauncherSection,
             optionsFor = openOptions(
                 index = index,
-                favourites = favourites,
+                favourites = stable.favourites,
                 isHomeApp = isHomeApp,
                 local = local,
                 rows = rows,
                 notice = notice,
-                suggestedIds = suggestions.mapTo(mutableSetOf()) { it.id },
+                suggestedIds = stable.suggestedIds,
             ),
             homeMenuOpen = local.homeMenuOpen,
             cornerActionsOpen = local.cornerActionsOpen,
-            dastButton = dastButtonOf(index.entries, preferences, local),
+            dastButton = dastButtonOf(stable.entries, preferences, local),
             dastChooserOpen = local.dast.chooserOpen && preferences.dastButton.enabled,
             movingBlock = local.movingBlock,
             editingFavourites = local.editingFavourites,
@@ -920,16 +934,121 @@ class HomeViewModel @Inject internal constructor(
     }
 
     /**
+     * The part of [ready] that only the index, the library rows, three preference switches and the stored
+     * history/dismissal lists can change, memoised on those inputs' identity. The flows above hand the same
+     * instances back until their own value changes (`LocalState.copy` shares the lists it does not touch),
+     * so an emission caused by a notification, a sheet or a counter reuses the derivation — and, just as
+     * importantly, the very same list instances, so the rows below can skip recomposing. A genuinely new
+     * instance of any input simply derives again, exactly as before.
+     */
+    private fun stableContent(
+        index: AppIndex,
+        rows: ContentRows,
+        preferences: HomePreferences,
+        local: LocalState,
+    ): StableContent = synchronized(stableCacheLock) {
+        val firstRunAtMillis = appIndex.firstRunAtMillis
+        stableCache?.takeIf { it.matches(index, rows.library, preferences, local, firstRunAtMillis) }
+            ?: deriveStableContent(index, rows, preferences, local, firstRunAtMillis)
+                .also { stableCache = it }
+    }
+
+    private fun deriveStableContent(
+        index: AppIndex,
+        rows: ContentRows,
+        preferences: HomePreferences,
+        local: LocalState,
+        firstRunAtMillis: Long,
+    ): StableContent {
+        // AppIndex.entries flat-maps every section on each read; read it once for all four consumers.
+        val entries = index.entries
+        val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
+        val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
+        val recentApps = recentApps(entries, favourites, local, firstRunAtMillis)
+        val suggestions = suggestionsOf(entries, favouriteItems, local, preferences)
+        return StableContent(
+            index = index,
+            library = rows.library,
+            sortWithinSectionByUsage = preferences.sortWithinSectionByUsage,
+            showSuggestions = preferences.showSuggestions,
+            privateSpaceHideWhenLocked = preferences.privateSpaceHideWhenLocked,
+            launchHistory = local.launchHistory,
+            dismissedSuggestions = local.dismissedSuggestions,
+            dismissedRecentlyInstalled = local.dismissedRecentlyInstalled,
+            firstRunAtMillis = firstRunAtMillis,
+            entries = entries,
+            favouriteItems = favouriteItems,
+            favourites = favourites,
+            sections = index.homeSections(
+                sortByUsage = preferences.sortWithinSectionByUsage,
+                // Only read when the usage sort is on; building the score map otherwise is pure waste.
+                scores = if (preferences.sortWithinSectionByUsage) {
+                    launchScores(local.launchHistory)
+                } else {
+                    emptyMap()
+                },
+            ),
+            suggestedApps = suggestions,
+            suggestedIds = suggestions.mapTo(mutableSetOf()) { it.id },
+            recentlyInstalled = recentApps.take(RECENTLY_INSTALLED_MAX_SHOWN),
+            dastLauncherSection = dastLauncherSection(recentApps),
+            workApps = index.workProfile()?.let { WorkApps(it.isPaused, canPause = index.canPauseProfiles) },
+            privateSpace = index.privateSpace?.takeUnless { space ->
+                space.isLocked && space.hiddenWhenLocked(preferences.privateSpaceHideWhenLocked)
+            },
+        )
+    }
+
+    /** One [deriveStableContent] result with the inputs it came from, compared by identity. */
+    private class StableContent(
+        val index: AppIndex,
+        val library: LibraryRows,
+        val sortWithinSectionByUsage: Boolean,
+        val showSuggestions: Boolean,
+        val privateSpaceHideWhenLocked: Boolean,
+        val launchHistory: List<LaunchHistoryEntry>,
+        val dismissedSuggestions: Set<AppKey>,
+        val dismissedRecentlyInstalled: Set<RecentlyInstalledKey>,
+        val firstRunAtMillis: Long,
+        val entries: List<AppEntry>,
+        val favouriteItems: List<HomeFavourite>,
+        val favourites: List<AppEntry>,
+        val sections: List<AppSection>,
+        val suggestedApps: List<AppEntry>,
+        val suggestedIds: Set<AppEntryId>,
+        val recentlyInstalled: List<AppEntry>,
+        val dastLauncherSection: DastLauncherSection,
+        val workApps: WorkApps?,
+        val privateSpace: PrivateSpace?,
+    ) {
+        fun matches(
+            index: AppIndex,
+            library: LibraryRows,
+            preferences: HomePreferences,
+            local: LocalState,
+            firstRunAtMillis: Long,
+        ): Boolean = this.index === index &&
+            this.library === library &&
+            sortWithinSectionByUsage == preferences.sortWithinSectionByUsage &&
+            showSuggestions == preferences.showSuggestions &&
+            privateSpaceHideWhenLocked == preferences.privateSpaceHideWhenLocked &&
+            launchHistory === local.launchHistory &&
+            dismissedSuggestions === local.dismissedSuggestions &&
+            dismissedRecentlyInstalled === local.dismissedRecentlyInstalled &&
+            this.firstRunAtMillis == firstRunAtMillis
+    }
+
+    /**
      * Read once: the suggested rows themselves and the App sheet's "Don't suggest this app" row must agree on what
      * is a suggestion right now (parity H5).
      */
     private fun suggestionsOf(
-        index: AppIndex,
+        entries: List<AppEntry>,
         favouriteItems: List<HomeFavourite>,
         local: LocalState,
         preferences: HomePreferences,
     ) = suggestedApps(
-        entries = index.entries,
+        entries = entries,
         history = local.launchHistory,
         favouriteItems = favouriteItems,
         dismissedKeys = local.dismissedSuggestions,
@@ -955,14 +1074,18 @@ class HomeViewModel @Inject internal constructor(
     }
 
     /** One read feeds both the card (its own cap) and the wider "DastLauncher" section rows. */
-    private fun recentApps(index: AppIndex, favourites: List<AppEntry>, local: LocalState) =
-        recentlyInstalledHolder.visibleApps(
-            entries = index.entries,
-            favouriteIds = favourites.map { it.id }.toSet(),
-            dismissedKeys = local.dismissedRecentlyInstalled,
-            firstRunAtMillis = appIndex.firstRunAtMillis,
-            maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
-        )
+    private fun recentApps(
+        entries: List<AppEntry>,
+        favourites: List<AppEntry>,
+        local: LocalState,
+        firstRunAtMillis: Long,
+    ) = recentlyInstalledHolder.visibleApps(
+        entries = entries,
+        favouriteIds = favourites.map { it.id }.toSet(),
+        dismissedKeys = local.dismissedRecentlyInstalled,
+        firstRunAtMillis = firstRunAtMillis,
+        maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
+    )
 
     /** The Dast Button as this device can run it now (parity L7, X5); null while the user turned it off. */
     private fun dastButtonOf(

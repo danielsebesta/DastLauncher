@@ -23,6 +23,9 @@ internal class FavouriteDragState {
         private set
 
     private var translationY by mutableFloatStateOf(0f)
+
+    /** [dragging] as snapshot state, so a row can derive its own dragged-ness instead of polling the machine. */
+    private var draggingState by mutableStateOf(false)
     private var machine: FavouriteDragMachine? = null
     private var originalKeys: List<String> = emptyList()
 
@@ -30,12 +33,13 @@ internal class FavouriteDragState {
     val armed: Boolean get() = draggedKey != null
 
     /** True once the finger has moved far enough to count as a drag rather than a hold. */
-    val dragging: Boolean get() = machine?.dragging == true
+    val dragging: Boolean get() = draggingState
 
     fun arm(key: String, keys: List<String>, heights: List<Float>, armThreshold: Float): Boolean {
         val fromIndex = keys.indexOf(key)
         if (fromIndex < 0 || keys.size != heights.size) return false
         machine = FavouriteDragMachine(keys.size, fromIndex, heights, armThreshold)
+        draggingState = false
         originalKeys = keys
         draggedKey = key
         previewKeys = keys
@@ -48,6 +52,7 @@ internal class FavouriteDragState {
         val active = machine ?: return false
         val wasDragging = active.dragging
         val target = active.onDrag(totalDisplacementY)
+        draggingState = active.dragging
         translationY = active.draggedTranslationY()
         previewKeys = previewOf(target)
         return active.dragging && !wasDragging
@@ -81,6 +86,7 @@ internal class FavouriteDragState {
 
     private fun clear() {
         machine = null
+        draggingState = false
         draggedKey = null
         previewKeys = null
         translationY = 0f

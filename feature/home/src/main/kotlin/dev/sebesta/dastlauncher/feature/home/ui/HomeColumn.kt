@@ -80,7 +80,14 @@ internal data class ColumnContent(
  */
 @Immutable
 internal class ColumnMask(val entry: () -> Int?, val othersAlpha: () -> Float) {
+    // One lambda per entry for the mask's whole life: a fresh lambda per item-provider pass would make
+    // every row's alpha parameter unequal and recompose rows that nothing else changed.
+    private val alphaLambdas = mutableMapOf<Int, () -> Float>()
+
     fun alphaOf(rowEntry: Int): Float = if (rowEntry == entry()) 1f else othersAlpha()
+
+    /** [alphaOf] as a stable provider for [rowEntry], to read inside a row's draw scope. */
+    fun alphaLambda(rowEntry: Int): () -> Float = alphaLambdas.getOrPut(rowEntry) { { alphaOf(rowEntry) } }
 
     companion object {
         val None = ColumnMask(entry = { null }, othersAlpha = { 1f })
@@ -148,7 +155,7 @@ internal fun HomeColumn(
             )
             // Profile rows sit after the "DastLauncher" section and before Settings; not rail entries, so they fade
             // with any scrub.
-            val profileAlpha = { mask.alphaOf(rowEntry = PROFILE_MASK_ENTRY) }
+            val profileAlpha = mask.alphaLambda(rowEntry = PROFILE_MASK_ENTRY)
             profileItems(
                 rows = content.profileRows,
                 environment = environment,
@@ -179,7 +186,7 @@ private fun LazyListScope.favouriteItems(
     effectsSpec: FiniteAnimationSpec<Float>?,
     placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
-    val alpha = { mask.alphaOf(rowEntry = 0) }
+    val alpha = mask.alphaLambda(rowEntry = 0)
     if (favourites.isEmpty()) {
         item(key = "no-favourites", contentType = "favourites-empty") {
             Box(itemPadding.animateItem(fadeInSpec = effectsSpec, placementSpec = null, fadeOutSpec = effectsSpec)) {
@@ -240,7 +247,7 @@ private fun LazyListScope.suggestionItems(
     itemPadding: Modifier,
     fadeOut: androidx.compose.animation.core.FiniteAnimationSpec<Float>?,
 ) {
-    val alpha = { mask.alphaOf(rowEntry = 0) }
+    val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
         // A quiet caption sets the suggested rows apart from the favourites above them (maintainer polish).
         item(key = "suggestions-heading", contentType = "suggestions-heading") {
@@ -278,7 +285,7 @@ private fun LazyListScope.sectionItems(
     itemPadding: Modifier,
 ) {
     sections.forEachIndexed { index, section ->
-        val alpha = { mask.alphaOf(rowEntry = index + 1) }
+        val alpha = mask.alphaLambda(rowEntry = index + 1)
         item(key = "section:${section.label}", contentType = "section-header") {
             val description = if (section.label == AppSection.OTHER) {
                 stringResource(R.string.home_rail_symbols)

@@ -53,7 +53,13 @@ internal class HomeGestures(
     /** The glance header's widget slot: where a clock-replacing widget reports its bounds and long-press. */
     val clockWidgetSlot = WidgetSlotState()
 
-    var highlighted by mutableStateOf<RowRef?>(null)
+    /**
+     * The rail-chosen row. Rows read this state through their own `derivedStateOf`; the surface must not
+     * read [highlighted] in composition, or every scrub step recomposes the whole column.
+     */
+    val highlightedState = mutableStateOf<RowRef?>(null)
+
+    var highlighted: RowRef? by highlightedState
         private set
 
     var thumbSide = ThumbSide.Right

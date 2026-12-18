@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.glance.summary
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
@@ -14,16 +15,22 @@ import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.GlanceClock
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduler
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import kotlin.time.Duration.Companion.seconds
+
+private val StopSharingAfterLastSubscriber = 5.seconds
 
 /**
  * The notification summary (notifications spec §2.9): the in-memory notifications grouped per app, read only while
@@ -41,6 +48,8 @@ class NotificationSummaryViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
     private val scheduler: SummaryScheduler,
     private val openRequests: SummaryOpenRequests,
+    /** Runs the grouping below, so notifications are not re-grouped and re-sorted on the main thread. */
+    @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val sheet = MutableStateFlow(SheetFlags())
 
@@ -69,7 +78,16 @@ class NotificationSummaryViewModel @Inject internal constructor(
             pickerOpen = flags.pickerOpen,
             permissionDenied = flags.permissionDenied,
         )
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, NotificationSummaryUiState())
+    }
+        // Only while the sheet's route is collecting (plus a short grace for a rotation or a brief stop):
+        // eagerly, every notification or index change re-grouped the summary even with the sheet closed.
+        // The event handlers read uiState.value, which stays fresh while that collector is subscribed.
+        .flowOn(derivationDispatcher)
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber),
+            initialValue = NotificationSummaryUiState(),
+        )
 
     init {
         viewModelScope.launch {

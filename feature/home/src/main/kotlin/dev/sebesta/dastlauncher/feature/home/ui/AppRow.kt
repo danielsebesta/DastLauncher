@@ -9,6 +9,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -87,7 +90,14 @@ internal fun AppRow(
         { environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds()) }
     }
     val states = rememberAppRowStates(app)
-    val notifications = environment.notifications.of(app.id)
+    // Per row through derived state: another app's notification, highlight, swipe or drag changes the
+    // shared state but not this row's answer, so this row does not recompose for it.
+    val notifications by remember(environment, app.id) {
+        derivedStateOf { environment.notifications.value.of(app.id) }
+    }
+    val inUse by remember(environment, layer, id) {
+        derivedStateOf { environment.rowInUse(layer, id) }
+    }
     // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
     val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
@@ -127,7 +137,7 @@ internal fun AppRow(
         notificationCountExceedsCap = notifications?.exceedsCap ?: false,
         minHeight = Sizes.HomeRowMinHeight,
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
-        active = environment.rowInUse(layer, id),
+        active = inUse,
     )
 }
 
@@ -228,16 +238,22 @@ private fun Modifier.rowChrome(
     id: String,
     alpha: () -> Float,
     openRowPopup: () -> Unit,
-): Modifier =
-    graphicsLayer {
+): Modifier {
+    // The offsets and alpha are read in the layer (draw phase); only the z-index is a composition value,
+    // and derived state keeps it from recomposing every row when another row starts or ends its drag.
+    val dragged by remember(environment, id) {
+        derivedStateOf { environment.drag.isDragged(id) }
+    }
+    return graphicsLayer {
         this.alpha = alpha()
         translationX = environment.swipe.offsetOf(id)
         translationY = environment.drag.translationOf(id)
     }
-        .zIndex(if (environment.drag.isDragged(id)) 1f else 0f)
+        .zIndex(if (dragged) 1f else 0f)
         .onPlaced { environment.bounds.update(layer, id, it) }
         .onContextMenuKey(openRowPopup)
         .onSecondaryClick(openRowPopup)
+}
 
 @Composable
 private fun RowIcon(app: AppEntry, states: AppRowStates) {
@@ -345,8 +361,8 @@ internal fun previewEnvironment(scope: CoroutineScope, thumbSide: ThumbSide) = R
     thumbSide = thumbSide,
     bounds = RowBoundsRegistry(),
     swipe = RowSwipeState(scope),
-    highlighted = null,
-    notifications = RowNotifications.None,
+    highlighted = mutableStateOf(null),
+    notifications = mutableStateOf(RowNotifications.None),
     onLaunch = { _, _ -> },
     onPreviewOpen = { _, _, _ -> },
     onPreviewDismiss = {},

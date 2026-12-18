@@ -8,6 +8,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -53,6 +55,13 @@ internal fun FolderRow(
     val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val onClick = remember(environment, folder.id) { { environment.onFolder(folder.id) } }
+    // Per row through derived state, as in AppRow: only this folder's own flip recomposes it.
+    val inUse by remember(environment, key) {
+        derivedStateOf { environment.rowInUse(RowLayer.Favourites, key) }
+    }
+    val dragged by remember(environment, key) {
+        derivedStateOf { environment.drag.isDragged(key) }
+    }
     val customActions = favouriteMoveActions(environment, favouriteIndex, favouriteCount)
     DisposableEffect(key) { onDispose { bounds.remove(RowLayer.Favourites, key) } }
 
@@ -67,7 +76,7 @@ internal fun FolderRow(
                 translationX = environment.swipe.offsetOf(key)
                 translationY = environment.drag.translationOf(key)
             }
-            .zIndex(if (environment.drag.isDragged(key)) 1f else 0f)
+            .zIndex(if (dragged) 1f else 0f)
             .onPlaced { bounds.update(RowLayer.Favourites, key, it) }
             .testTag(HomeTestTags.folderRow(folder.id)),
         preview = { FolderCount(count) },
@@ -76,7 +85,7 @@ internal fun FolderRow(
         onClickLabel = stringResource(R.string.home_folder_action_open),
         minHeight = Sizes.HomeRowMinHeight,
         contentPadding = bleed.contentPadding(vertical = HomeTokens.RowVerticalPadding),
-        active = environment.rowInUse(RowLayer.Favourites, key),
+        active = inUse,
     )
 }
 

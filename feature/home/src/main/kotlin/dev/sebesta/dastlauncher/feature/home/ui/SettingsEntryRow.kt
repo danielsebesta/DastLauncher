@@ -82,7 +82,7 @@ internal fun LazyListScope.settingsSection(
     thumbSide: ThumbSide = ThumbSide.Right,
 ) {
     val settingsEntry = sectionCount + 1
-    val alpha = { mask.alphaOf(rowEntry = settingsEntry) }
+    val alpha = mask.alphaLambda(rowEntry = settingsEntry)
     item(key = "section:$SETTINGS_RAIL_KEY", contentType = "section-header") {
         val label = stringResource(R.string.home_settings_row)
         Box(Modifier.padding(horizontalPadding)) {

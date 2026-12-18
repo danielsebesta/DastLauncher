@@ -84,25 +84,4 @@ class SegmentedShapesTest {
         assertEquals(bottomEnd, shape.bottomEnd.toPx(boxSize, density), 0.001f)
         assertEquals(bottomStart, shape.bottomStart.toPx(boxSize, density), 0.001f)
     }
-
-    @Test
-    fun `active favourite tile keeps the group silhouette at the seams`() {
-        val first = connectedButtonCorners(SegmentedPosition.First).active()
-        assertEquals(CornerRadius.ConnectedButtonActive, first.topStart)
-        assertEquals(CornerRadius.ConnectedButtonActive, first.bottomStart)
-        assertEquals(CornerRadius.ConnectedButtonActiveInner, first.topEnd)
-        assertEquals(CornerRadius.ConnectedButtonActiveInner, first.bottomEnd)
-
-        val middle = connectedButtonCorners(SegmentedPosition.Middle).active()
-        assertEquals(TileCorners.all(CornerRadius.ConnectedButtonActiveInner), middle)
-
-        val last = connectedButtonCorners(SegmentedPosition.Last).active()
-        assertEquals(CornerRadius.ConnectedButtonActiveInner, last.topStart)
-        assertEquals(CornerRadius.ConnectedButtonActive, last.topEnd)
-        assertEquals(CornerRadius.ConnectedButtonActive, last.bottomEnd)
-        assertEquals(CornerRadius.ConnectedButtonActiveInner, last.bottomStart)
-
-        val single = connectedButtonCorners(SegmentedPosition.Single).active()
-        assertEquals(TileCorners.all(CornerRadius.ConnectedButtonActive), single)
-    }
 }

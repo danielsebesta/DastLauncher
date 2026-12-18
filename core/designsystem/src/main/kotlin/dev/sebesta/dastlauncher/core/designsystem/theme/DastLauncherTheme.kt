@@ -67,9 +67,6 @@ fun DastLauncherTheme(
         resolveOnWallpaperColors(wallpaper, wallpaperDim, density)
             .withAccents(onLight = lightScheme.wallpaperAccents(), onDark = darkScheme.wallpaperAccents())
     }
-    val motionScheme = remember(reducedMotion) {
-        motionSchemeFor(expressive = false, reducedMotion = reducedMotion)
-    }
     CompositionLocalProvider(
         LocalOnWallpaperColors provides onWallpaperColors,
         LocalWallpaperHint provides wallpaper,
@@ -78,7 +75,7 @@ fun DastLauncherTheme(
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
-            motionScheme = motionScheme,
+            motionScheme = motionSchemeFor(expressive = false, reducedMotion = reducedMotion),
             shapes = DastShapes,
             typography = typography,
         ) {

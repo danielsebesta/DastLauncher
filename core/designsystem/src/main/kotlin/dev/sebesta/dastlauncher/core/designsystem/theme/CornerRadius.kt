@@ -14,16 +14,8 @@ object CornerRadius {
     val SegmentedInner = 4.dp
 
     /**
-     * Outer corners of a connected button tile while it is selected or pressed: more than half the
-     * tile's height, so the group's ends round to a stadium. Inner seams use
-     * [ConnectedButtonActiveInner] instead, so a selected tile never tears the group's silhouette
-     * open at the seams.
+     * Every corner of a connected button tile while it is selected or pressed: more than half the tile's height,
+     * so the tile rounds to a stadium and the corners morph from [SegmentedOuter] and [SegmentedInner].
      */
     val ConnectedButtonActive = 32.dp
-
-    /**
-     * Inner seams of a connected button tile while selected or pressed: rounder than
-     * [SegmentedInner], still a seam.
-     */
-    val ConnectedButtonActiveInner = 12.dp
 }

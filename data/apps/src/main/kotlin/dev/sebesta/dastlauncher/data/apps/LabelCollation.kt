@@ -43,6 +43,9 @@ internal class LabelCollation(
         buildImmutableIndex()
     }
 
+    // Folds a letter to its ASCII base ("Č" to "C", "Ł" to "L"); missing on some devices, then only the index applies.
+    private val toAscii: Transliterator? = runCatching { Transliterator.getInstance(LATIN_TO_ASCII) }.getOrNull()
+
     private val keys = HashMap<String, SortKey>()
 
     fun sortKey(label: String): SortKey = keys.getOrPut(label) { computeSortKey(label) }
@@ -61,25 +64,33 @@ internal class LabelCollation(
         val bucketIndex = index.getBucketIndex(text)
         val bucket = index.getBucket(bucketIndex)
         if (bucket.labelType != AlphabeticIndex.Bucket.LabelType.NORMAL) return otherKey(text)
-        return SortKey(sectionName(bucket.label), bucketIndex, collator.getCollationKey(text))
+        val letterIndex = basicLatinBucket(bucket.label) ?: bucketIndex
+        return SortKey(index.getBucket(letterIndex).label, letterIndex, collator.getCollationKey(text))
+    }
+
+    /**
+     * The rail shows the basic A to Z only, so a Latin section the language adds on top of it (Czech "Č" and "Ch",
+     * Polish "Ł", Spanish "Ñ") files under its base letter. The collation key keeps the language's own order inside
+     * that section. Sections of other scripts are left alone.
+     */
+    private fun basicLatinBucket(label: String): Int? {
+        val first = label.substring(0, label.offsetByCodePoints(0, 1))
+        if (UScript.getScript(first.codePointAt(0)) != UScript.LATIN) return null
+        val base = (toAscii?.transliterate(first) ?: first).take(1).uppercase(Locale.ROOT)
+        if (base == label || base.length != 1 || base[0] !in 'A'..'Z') return null
+        val baseIndex = index.getBucketIndex(base)
+        return baseIndex.takeIf { index.getBucket(it).labelType == AlphabeticIndex.Bucket.LabelType.NORMAL }
     }
 
     private fun isListedScript(text: String): Boolean = UScript.getScript(text.codePointAt(0)) in scripts
 
     private fun otherKey(text: String) = SortKey(AppSection.OTHER, Int.MAX_VALUE, collator.getCollationKey(text))
 
-    // The index labels digraphs in capitals ("CH"); a section reads like a letter ("Ch").
-    private fun sectionName(label: String): String =
-        if (label.codePointCount(0, label.length) <= 1) {
-            label
-        } else {
-            label.lowercase(primary).replaceFirstChar { it.titlecase(primary) }
-        }
-
     private fun scriptsOf(locale: Locale): List<Int> = UScript.getCode(locale)?.asList().orEmpty()
 
     companion object {
         private const val ANY_TO_LATIN = "Any-Latin"
+        private const val LATIN_TO_ASCII = "Latin-ASCII"
 
         fun systemTransliterator(): Transliterator? =
             runCatching { Transliterator.getInstance(ANY_TO_LATIN) }.getOrNull()

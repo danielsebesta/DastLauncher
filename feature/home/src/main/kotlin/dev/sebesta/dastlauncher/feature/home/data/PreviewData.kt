@@ -10,7 +10,7 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 
 /**
- * Sample apps for previews and tests. Czech letters are included so the rail's widest case can be seen, and Arabic
+ * Sample apps for previews and tests. Czech names file under the basic A to Z letters as the app index does, and Arabic
  * and mixed-direction labels so the right-to-left variants render real right-to-left text. The Arabic label files
  * under the Latin letter its transliteration gives, as the app index does for a script the list does not carry.
  */
@@ -22,9 +22,7 @@ internal object PreviewData {
     private val sectionLabels = linkedMapOf(
         "A" to listOf("Alarm", "Aplikace"),
         "B" to listOf("Banka", "بريد", "Browser"),
-        "C" to listOf("Calculator حاسبة 2", "Calendar", "Camera", "Clock"),
-        "Č" to listOf("Čtečka"),
-        "Ch" to listOf("Chat"),
+        "C" to listOf("Calculator حاسبة 2", "Calendar", "Camera", "Chat", "Clock", "Čtečka"),
         "D" to listOf("Docs", "Drive"),
         "E" to listOf("Email"),
         "F" to listOf("Files", "Fotky"),
@@ -33,14 +31,12 @@ internal object PreviewData {
         "M" to listOf("Maps", "Messages", "Music"),
         "N" to listOf("News", "Notes"),
         "P" to listOf("Phone", "Photos"),
-        "Ř" to listOf("Řidič"),
-        "S" to listOf("Settings", "Spotify"),
-        "Š" to listOf("Šachy"),
+        "R" to listOf("Řidič"),
+        "S" to listOf("Settings", "Spotify", "Šachy"),
         "T" to listOf("Tasks", "Teams", "Translate"),
         "V" to listOf("Videos"),
         "W" to listOf("Weather"),
-        "Z" to listOf("Zprávy"),
-        "Ž" to listOf("Žabka"),
+        "Z" to listOf("Zprávy", "Žabka"),
         AppSection.OTHER to listOf("1Password"),
     )
 

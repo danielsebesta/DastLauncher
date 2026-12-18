@@ -4,7 +4,7 @@ Milestones: M3 (index, sorting, hiding, work profile) and M8 (Private Space). Re
 
 ## 1. Purpose
 
-The app index is the single list of everything the user can launch, across the personal, work and private profiles. It decides which entries exist, what each one is called, how it sorts, which letter it files under and what state it is in. Every surface (favourites, the app list, the rail, search and the app sheet) reads from it, so an app that is installed, removed, paused or locked looks the same on all of them at the same moment. Czech users get Czech alphabetical order, with Č, Ch, Ř, Š and Ž as letters in their own right, and names in other scripts file where a reader would look for them.
+The app index is the single list of everything the user can launch, across the personal, work and private profiles. It decides which entries exist, what each one is called, how it sorts, which letter it files under and what state it is in. Every surface (favourites, the app list, the rail, search and the app sheet) reads from it, so an app that is installed, removed, paused or locked looks the same on all of them at the same moment. Czech users get Czech alphabetical order, filed under the basic A to Z letters, and names in other scripts file where a reader would look for them.
 
 ## 2. Behaviour
 
@@ -56,9 +56,9 @@ The app index is the single list of everything the user can launch, across the p
 
 20. **Choice:** sorting and sections follow the system language list, not DastLauncher's own UI language. Reason: app labels arrive in the system language, so the sort rules should match them.
 21. Order comes from the platform collator for the first system language. Case and accents only break ties. Digits compare by value, so "Mail 2" comes before "Mail 10".
-22. Each entry files under the section that the platform's alphabetic index assigns to its first character in that language. In Czech, Č, Ch, Ř, Š and Ž are sections of their own, placed after C, H, R, S and Z. Á, É, Ě, Í, Ó, Ú, Ů, Ý, Ď, Ň and Ť file under their base letter and sort right next to it.
+22. **Choice:** Latin sections are the basic A to Z only. Each entry files under the section that the platform's alphabetic index assigns to its first character in that language; a Latin section the language adds on top of A to Z (Czech Č, Ch, Ř, Š and Ž, Polish Ł, Spanish Ñ) folds into its base letter. Inside a section the language's own order still applies, so in Czech "Čtečka" follows every other C name and "Chat" follows "Čtečka". Sections of other scripts (Cyrillic, Greek) are unchanged. Reason: the maintainer wants a rail with the plain English alphabet.
 23. A name whose first letter belongs to the script of any language in the system language list keeps that script's sections. The Latin alphabet is always present. In a Latin-first language, Latin sections come first. In a language whose own script comes first (Russian, for example), that script's sections come first and Latin follows.
-24. A name in any other script is transliterated to Latin with the platform transliterator, then sorted and filed by the rules above. Cyrillic transliterates in ISO 9 style (Ч becomes Č, Я becomes Â), so on a Czech phone "Чат" files under Č.
+24. A name in any other script is transliterated to Latin with the platform transliterator, then sorted and filed by the rules above. Cyrillic transliterates in ISO 9 style (Ч becomes Č, Я becomes Â), so on a Czech phone "Чат" sorts as "Čat" and files under C.
 25. **Choice:** names that start with a digit, emoji, symbol or punctuation, and names whose transliteration produces no letter, go to "#", which is the last section. Reason: lists elsewhere on Android, such as Contacts, start at A, and such names are rare.
 26. When two labels are identical, personal comes before work, then the system label, the package name and the activity name break the tie, so the order is stable from run to run.
 27. A language change rebuilds labels, order and sections, even while the app list is open. The rebuilt list replaces the old one in a single step and is never shown half-built. **Guarantee:** this takes under 2 s with 300 apps on the reference emulator. Custom names, favourite order and visibility do not change.
@@ -67,27 +67,27 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 
 | # | System languages | App name | Section | Why |
 |---|---|---|---|---|
-| 1 | Czech | Calendar | C | |
+| 1 | Czech | Calendar | C |  |
 | 2 | Czech | Cvičení | C | Accents only break ties |
-| 3 | Czech | Чат | Č | Key "Čat"; Cyrillic is not in the language list |
-| 4 | Czech | Čtečka | Č | Č is a letter of its own, after C |
-| 5 | Czech | Ďumbier | D | Ď files under D |
-| 6 | Czech | Hry | H | |
-| 7 | Czech | Chat | Ch | The digraph sorts after every H |
-| 8 | Czech | Instagram | I | |
+| 3 | Czech | Чат | C | Key "Čat"; Cyrillic is not in the language list |
+| 4 | Czech | Čtečka | C | Č folds into C and sorts after every other C |
+| 5 | Czech | Chat | C | The digraph folds into C and sorts after Č |
+| 6 | Czech | Ďumbier | D | Ď files under D |
+| 7 | Czech | Hry | H |  |
+| 8 | Czech | Instagram | I |  |
 | 9 | Czech | Mail 2 | M | Digits compare by value |
-| 10 | Czech | Mail 10 | M | |
-| 11 | Czech | Řidič | Ř | |
-| 12 | Czech | Spotify | S | |
-| 13 | Czech | Šachy | Š | |
+| 10 | Czech | Mail 10 | M |  |
+| 11 | Czech | Řidič | R | Ř folds into R |
+| 12 | Czech | Spotify | S |  |
+| 13 | Czech | Šachy | S | Š folds into S, after every other S |
 | 14 | Czech | Úložiště | U | Ú files under U; "uložiš" comes before "uložt" |
-| 15 | Czech | Uložto | U | |
+| 15 | Czech | Uložto | U |  |
 | 16 | Czech | ВКонтакте | V | Key "VKontakte" |
-| 17 | Czech | Zprávy | Z | |
-| 18 | Czech | Žabka | Ž | |
+| 17 | Czech | Zprávy | Z |  |
+| 18 | Czech | Žabka | Z | Ž folds into Z |
 | 19 | Czech | 😀 Emoji | # | Symbols sort before digits |
 | 20 | Czech | 1Password | # | |
-| 21 | Czech, Russian | Чат | Ч | Cyrillic is in the list: own sections after Ž, before # |
+| 21 | Czech, Russian | Чат | Ч | Cyrillic is in the list: own sections after Z, before # |
 | 22 | English | Яндекс | A | Key "Ândeks" (ISO 9; see Open questions) |
 | 23 | English | Calendar | C | |
 | 24 | English | Chat | C | No digraph in English |
@@ -187,7 +187,7 @@ Examples. Rows run in the expected order within each language. "Key" is the tran
 ## 5. Accessibility
 
 - TalkBack reads each row as its label followed by its states: "Gmail, work, paused", "Maps, archived", "Signal, new", "Bank, restoring 45 percent". State is never shown by colour alone: every state has a glyph or a text tag.
-- Section headers are headings, so heading navigation moves letter by letter without the rail. "#" is read as "Numbers and symbols", and "Ch" is read as the letter name.
+- Section headers are headings, so heading navigation moves letter by letter without the rail. "#" is read as "Numbers and symbols".
 - Every row exposes custom actions: Open, App options and, for a paused work app, "Turn on work apps". These cover Switch Access as well.
 - When the focused row disappears, focus moves to the next row. Adding or removing entries makes no announcement.
 - At 200 % font scale, tags wrap below the label and no text is cut off. With reduced motion, entries appear and disappear without animation. RTL: rows mirror, and section labels of RTL scripts display in their own direction. Keyboard: arrow keys move between rows, Enter opens, and the context-menu key or Shift+F10 opens the app sheet (Shift+Enter opens the row popup).
@@ -243,7 +243,7 @@ Android 15's launcher requirements are confirmed in the behaviour-changes page: 
 5. A fake that drops one removal callback leaves the entry until the next resume, then removes it.
 6. Installing and uninstalling the same app within 200 ms leaves no entry.
 7. A fake returning an empty personal snapshot changes no favourites, creates no tombstones and shows the loading state, then the error state.
-8. Runtime language change from English to Czech with the list open: within 2 s, "Čtečka" moves from C to Č and "Chat" to Ch; labels are in Czech; custom names, favourite order and visibility are unchanged. Switching back restores the English sections.
+8. Runtime language change from English to Czech with the list open: within 2 s, "Chat" moves after "Čtečka" inside C (Czech order), and no Č or Ch section appears; labels are in Czech; custom names, favourite order and visibility are unchanged. Switching back restores the English sections.
 9. The 36 examples above pass as table-driven tests on API 29 and API 37.
 10. Renaming "Spotify" to "Hudba" files it under H; searching "spot" still finds it; "Reset name" returns it to S.
 11. Search only: absent from the list and the rail, present in search. Never: absent from all three, shown with the "Hidden" chip; a hidden favourite stays on home.
@@ -266,7 +266,7 @@ Placeholder rows for first-time installs; filing CJK names by the app's English 
 
 ## 10. Open questions
 
-1. **Czech letters on the rail.** CLDR gives Czech 31 letters plus "#", which makes the rail denser than in English. Recommended: keep Č, Ch, Ř, Š and Ž as their own sections, as Czech dictionaries and the system Contacts app do, and revisit only if the rail spec cannot fit them.
+1. **Czech letters on the rail.** Decided 2026-12-18: the rail shows the basic A to Z; Č, Ch, Ř, Š and Ž fold into C, C, R, S and Z (rule 22).
 2. **Readable Cyrillic romanisation.** ICU's ISO 9 style files "Яндекс" under A (Â). A readable scheme (Я becomes Ya) would need our own tables. Recommended: ship ICU's output in 1.0.
 3. **`QUERY_ALL_PACKAGES` in the F-Droid build**, only to show first-time installs. Recommended: no; one manifest for every channel.
 4. **Retention.** 30 days for tombstones and 3 days for the "New" tag. Recommended: as written.

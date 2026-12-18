@@ -446,7 +446,7 @@ class AppIndexRepositoryTest {
         platform.locales = listOf(Locale.forLanguageTag("cs"))
         platform.send(PlatformEvent.LocaleChanged)
         advanceUntilIdle()
-        assertEquals(listOf("C", "Č", "Ch"), repository.index.value.sections.map { it.label })
+        assertEquals(listOf("C"), repository.index.value.sections.map { it.label })
         assertEquals(listOf("Calendar", "Čtečka", "Chat"), repository.index.value.labels)
 
         platform.locales = listOf(Locale.ENGLISH)

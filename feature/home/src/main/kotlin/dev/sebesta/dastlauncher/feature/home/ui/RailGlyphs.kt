@@ -24,10 +24,10 @@ import kotlin.math.sin
 private const val STAR_POINTS = 5
 private const val STAR_INNER_SHARE = 0.42f
 private const val OUTLINE_SHARE = 0.11f
-private const val GEAR_TEETH = 6
+private const val GEAR_TEETH = 8
 private const val GEAR_TOOTH_OUT = 1f
-private const val GEAR_TOOTH_IN = 0.72f
-private const val GEAR_HOLE = 0.28f
+private const val GEAR_TOOTH_IN = 0.8f
+private const val GEAR_HOLE = 0.3f
 
 /** The favourites glyph: a star, outlined at rest and filled while selected, so selection is not colour alone. */
 internal fun DrawScope.drawStarGlyph(
@@ -75,12 +75,18 @@ internal fun DrawScope.drawGearGlyph(
     val hole = outer * GEAR_HOLE
     path.reset()
     path.fillType = PathFillType.EvenOdd
-    repeat(GEAR_TEETH * 2) { step ->
+    // Rounded teeth: each tooth tip and valley is a quadratic curve through the midpoint between
+    // neighbouring points, so the gear reads soft like the rounded symbols instead of a sharp star.
+    val points = List(GEAR_TEETH * 2) { step ->
         val radius = if (step % 2 == 0) tooth else valley
         val angle = -PI / 2 + step * PI / GEAR_TEETH
-        val pointX = center.x + radius * cos(angle).toFloat()
-        val pointY = center.y + radius * sin(angle).toFloat()
-        if (step == 0) path.moveTo(pointX, pointY) else path.lineTo(pointX, pointY)
+        Offset(center.x + radius * cos(angle).toFloat(), center.y + radius * sin(angle).toFloat())
+    }
+    points.forEachIndexed { step, point ->
+        val next = points[(step + 1) % points.size]
+        val mid = Offset((point.x + next.x) / 2f, (point.y + next.y) / 2f)
+        if (step == 0) path.moveTo(mid.x, mid.y)
+        path.quadraticBezierTo(point.x, point.y, mid.x, mid.y)
     }
     path.close()
     path.addOval(Rect(center.x - hole, center.y - hole, center.x + hole, center.y + hole))

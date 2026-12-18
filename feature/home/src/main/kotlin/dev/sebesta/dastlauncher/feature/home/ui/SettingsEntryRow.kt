@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,16 +40,16 @@ internal fun SettingsEntryRow(
 ) {
     val bleed = RowPlateBleed.of(thumbSide, LocalLayoutDirection.current)
     val label = stringResource(R.string.home_settings_row)
-    val iconColor = MaterialTheme.colorScheme.onSurface
+    val iconColor = MaterialTheme.colorScheme.onSecondaryContainer
+    val plateColor = MaterialTheme.colorScheme.secondaryContainer
     AppRow(
         label = label,
         onClick = onClick,
         icon = {
             AppIconContainer(
                 size = Sizes.HomeRowIcon,
-                plate = true,
             ) {
-                Canvas(Modifier.fillMaxSize()) {
+                Canvas(Modifier.fillMaxSize().background(plateColor)) {
                     drawGearGlyph(
                         center = Offset(size.width / 2f, size.height / 2f),
                         size = size.minDimension * SETTINGS_ICON_GEAR_SHARE,
@@ -67,7 +68,7 @@ internal fun SettingsEntryRow(
     )
 }
 
-private const val SETTINGS_ICON_GEAR_SHARE = 0.55f
+private const val SETTINGS_ICON_GEAR_SHARE = 0.62f
 
 /**
  * Terminal Settings section after the letter sections and after "#": a plain Settings heading (Niagara-style; not

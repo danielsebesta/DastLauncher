@@ -76,4 +76,17 @@ internal class RoomLibraryStore(
 
     override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean =
         if (key.packageName == ownPackageName) false else database.setPopupContent(key, hidden)
+
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean =
+        database.insertFavouriteAt(target, index)
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean =
+        database.insertFolderMemberAt(folderId, member, index)
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean = database.restoreFolder(folderId, name, members, favouriteIndex)
 }

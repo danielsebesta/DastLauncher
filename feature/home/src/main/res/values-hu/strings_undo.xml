@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Visszavonás</string>
+  <string name="home_undo_folder_deleted">A(z) %1$s mappa törölve</string>
+  <string name="home_undo_app_hidden">%1$s elrejtve</string>
+  <string name="home_undo_favourite_removed">%1$s eltávolítva a kedvencek közül</string>
+  <string name="home_undo_folder_restored">A(z) %1$s mappa visszaállítva</string>
+  <string name="home_undo_hidden_restored">%1$s újra látható</string>
+  <string name="home_undo_favourite_restored">%1$s újra a kedvencek között</string>
+  <string name="home_undo_restore_failed">A visszavonás nem sikerült. Semmi sem változott.</string>
+</resources>

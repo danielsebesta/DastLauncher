@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Undo announcements (EN first; the 14 existing languages follow through the localisation queue).
+  Kept in their own values file so this patch never overwrites strings.xml. The offered strings are
+  the snackbar text and its TalkBack live-region announcement; the restored strings confirm the
+  undo landed. %1$s is the app or folder name, safe to speak because a Private Space entry can
+  never be in an undo snapshot. Short on purpose: the whole snackbar, action included, must stay
+  readable and reachable at 200% font.
+-->
+<resources>
+  <string name="home_undo_action">Undo</string>
+  <string name="home_undo_folder_deleted">Folder %1$s deleted</string>
+  <string name="home_undo_app_hidden">%1$s hidden</string>
+  <string name="home_undo_favourite_removed">%1$s removed from favorites</string>
+  <string name="home_undo_folder_restored">Folder %1$s restored</string>
+  <string name="home_undo_hidden_restored">%1$s shown again</string>
+  <string name="home_undo_favourite_restored">%1$s back in favorites</string>
+  <string name="home_undo_restore_failed">Couldn\'t undo. Nothing was changed back.</string>
+</resources>

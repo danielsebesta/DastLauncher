@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">ביטול</string>
+  <string name="home_undo_folder_deleted">התיקייה %1$s נמחקה</string>
+  <string name="home_undo_app_hidden">%1$s הוסתר</string>
+  <string name="home_undo_favourite_removed">%1$s הוסר מהמועדפים</string>
+  <string name="home_undo_folder_restored">התיקייה %1$s שוחזרה</string>
+  <string name="home_undo_hidden_restored">%1$s מוצג שוב</string>
+  <string name="home_undo_favourite_restored">%1$s חזר למועדפים</string>
+  <string name="home_undo_restore_failed">לא ניתן לבטל. דבר לא שונה.</string>
+</resources>

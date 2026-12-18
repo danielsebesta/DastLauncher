@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Annulla</string>
+  <string name="home_undo_folder_deleted">Cartella %1$s eliminata</string>
+  <string name="home_undo_app_hidden">%1$s nascosta</string>
+  <string name="home_undo_favourite_removed">%1$s rimossa dai preferiti</string>
+  <string name="home_undo_folder_restored">Cartella %1$s ripristinata</string>
+  <string name="home_undo_hidden_restored">%1$s di nuovo visibile</string>
+  <string name="home_undo_favourite_restored">%1$s di nuovo tra i preferiti</string>
+  <string name="home_undo_restore_failed">Impossibile annullare. Non è stato modificato nulla.</string>
+</resources>

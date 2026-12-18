@@ -90,4 +90,36 @@ interface LibraryStore {
 
     /** Sets the blocks an app's Row popup hides. An empty set restores the default. Private entries are refused. */
     suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean
+
+    /**
+     * Inserts [target] as a favourite at [index], clamped to the current list, pushing rows below it
+     * down. For undo: the row returns to its old slot, not the end. True when the target is a
+     * favourite afterwards — already being one (pinned again while the snackbar showed) is left
+     * where it is and also true. False when [target] is private or blank. The default refuses, so a
+     * store without undo support fails closed instead of appending.
+     */
+    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    /**
+     * Inserts [member] into the folder at [index], clamped to its current members. For undo of a
+     * favourite removal that unpinned a shortcut from its folders. True when the member is in the
+     * folder afterwards; false when the folder does not exist (the caller recreates it with
+     * [restoreFolder] first) or [member] is private or blank.
+     */
+    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    /**
+     * Recreates a deleted folder under its old [folderId], with [name], [members] in order and its
+     * favourite row at [favouriteIndex] (clamped; null for no row), in one transaction. For undo of
+     * a folder delete, so anything still holding the id finds the same folder. All-or-nothing:
+     * false, writing nothing, when the id is not positive, the name is blank or too long, [members]
+     * is empty, duplicated, or holds a private or blank entry, or a folder with this id already
+     * exists — an existing folder is never clobbered or merged into.
+     */
+    suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean = false
 }

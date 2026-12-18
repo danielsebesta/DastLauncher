@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Ongedaan maken</string>
+  <string name="home_undo_folder_deleted">Map %1$s verwijderd</string>
+  <string name="home_undo_app_hidden">%1$s verborgen</string>
+  <string name="home_undo_favourite_removed">%1$s verwijderd uit favorieten</string>
+  <string name="home_undo_folder_restored">Map %1$s hersteld</string>
+  <string name="home_undo_hidden_restored">%1$s weer zichtbaar</string>
+  <string name="home_undo_favourite_restored">%1$s weer bij favorieten</string>
+  <string name="home_undo_restore_failed">Ongedaan maken is mislukt. Er is niets gewijzigd.</string>
+</resources>

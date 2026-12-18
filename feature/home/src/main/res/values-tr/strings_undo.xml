@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Geri al</string>
+  <string name="home_undo_folder_deleted">%1$s klasörü silindi</string>
+  <string name="home_undo_app_hidden">%1$s gizlendi</string>
+  <string name="home_undo_favourite_removed">%1$s favorilerden kaldırıldı</string>
+  <string name="home_undo_folder_restored">%1$s klasörü geri yüklendi</string>
+  <string name="home_undo_hidden_restored">%1$s yeniden gösteriliyor</string>
+  <string name="home_undo_favourite_restored">%1$s yeniden favorilerde</string>
+  <string name="home_undo_restore_failed">Geri alınamadı. Hiçbir şey değiştirilmedi.</string>
+</resources>

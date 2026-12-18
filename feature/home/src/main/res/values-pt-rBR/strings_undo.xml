@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Desfazer</string>
+  <string name="home_undo_folder_deleted">Pasta %1$s excluída</string>
+  <string name="home_undo_app_hidden">%1$s oculto</string>
+  <string name="home_undo_favourite_removed">%1$s removido dos favoritos</string>
+  <string name="home_undo_folder_restored">Pasta %1$s restaurada</string>
+  <string name="home_undo_hidden_restored">%1$s visível novamente</string>
+  <string name="home_undo_favourite_restored">%1$s de volta aos favoritos</string>
+  <string name="home_undo_restore_failed">Não foi possível desfazer. Nada foi alterado.</string>
+</resources>

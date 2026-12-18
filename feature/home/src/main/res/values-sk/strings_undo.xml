@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_undo_action">Späť</string>
+  <string name="home_undo_folder_deleted">Priečinok %1$s bol odstránený</string>
+  <string name="home_undo_app_hidden">Aplikácia %1$s bola skrytá</string>
+  <string name="home_undo_favourite_removed">Aplikácia %1$s bola odstránená z obľúbených</string>
+  <string name="home_undo_folder_restored">Priečinok %1$s bol obnovený</string>
+  <string name="home_undo_hidden_restored">Aplikácia %1$s je opäť viditeľná</string>
+  <string name="home_undo_favourite_restored">Aplikácia %1$s je späť v obľúbených</string>
+  <string name="home_undo_restore_failed">Vrátenie sa nepodarilo. Nič sa nezmenilo.</string>
+</resources>

@@ -190,6 +190,9 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setCustomFont(font: CustomFont?) {
+        // Fail closed: a reference that is not a plain stored name is never persisted, and the current choice
+        // (and its file) is left exactly as it was. Import only ever produces `font-<uuid>` names.
+        if (font != null && !font.fileName.isStoredCustomFontFileName()) return
         val previous = values.first().customFont()
         dataStore.edit { preferences ->
             if (font == null) {

@@ -39,9 +39,13 @@ internal fun String?.toFontSize(): FontSize = FontSize.fromKey(this?.lowercase()
 internal fun Preferences.launcherFont(systemFont: Boolean): LauncherFont =
     if (systemFont) LauncherFont.System else LauncherFont.fromKey(get(StoredKeys.FontFamily))
 
-/** The stored custom-font reference; either key missing or blank means no custom font is chosen. */
+/**
+ * The stored custom-font reference; either key missing or blank means no custom font is chosen. A file name that
+ * is not a plain stored name (a path, a dot segment) also reads as no custom font, so a planted or
+ * backup-restored reference can never name a file outside the fonts directory.
+ */
 internal fun Preferences.customFont(): CustomFont? {
-    val fileName = get(StoredKeys.CustomFontFile)?.takeIf { it.isNotBlank() } ?: return null
+    val fileName = get(StoredKeys.CustomFontFile)?.takeIf { it.isStoredCustomFontFileName() } ?: return null
     val displayName = get(StoredKeys.CustomFontName)?.takeIf { it.isNotBlank() }
     return CustomFont(fileName = fileName, displayName = displayName)
 }

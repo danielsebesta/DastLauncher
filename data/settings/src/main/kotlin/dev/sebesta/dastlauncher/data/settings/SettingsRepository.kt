@@ -40,6 +40,13 @@ interface SettingsRepository {
     /**
      * Writes a whole [AppearanceSettings] at once, for a ready-made theme (parity C13). It is the same fields the
      * single writers cover, in one call so a preset cannot half-apply.
+     *
+     * One exception: a null [AppearanceSettings.customFont] preserves the picked font instead of removing it.
+     * Every [ThemePreset] carries no custom font, and removing the choice deletes the stored file, so applying a
+     * preset must not destroy a font the user picked; the preset's bundled/system family takes effect once the
+     * custom font is removed explicitly through [setCustomFont]. A non-null custom font is written (and replaces
+     * the previous file) as before. The icon tweaks still apply: they are part of the preset's look and, unlike
+     * the font file, resetting them loses nothing that cannot be set again.
      */
     suspend fun setAppearance(next: AppearanceSettings) {
         setTheme(next.theme)
@@ -52,7 +59,7 @@ interface SettingsRepository {
         setIconTweaks(next.iconTweaks)
         setMaterialSymbolsDefault(next.materialSymbolsDefault)
         setUnknownAppIconFallback(next.unknownAppIconFallback)
-        setCustomFont(next.customFont)
+        next.customFont?.let { setCustomFont(it) }
     }
 
     /** Stores [schedule] in canonical form; the alarm that fires it follows the stored value, not this call. */

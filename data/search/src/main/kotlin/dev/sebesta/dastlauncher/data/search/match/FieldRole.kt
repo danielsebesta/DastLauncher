@@ -10,4 +10,10 @@ enum class FieldRole {
 
     /** The package name; only its last dot-separated part is matched. */
     Package,
+
+    /** A name the user wrote for this one item; matched like a synonym, shown as the user's own word. */
+    Alias,
+
+    /** A label the user put on this and possibly other items; one query finds everything carrying it. */
+    Tag,
 }

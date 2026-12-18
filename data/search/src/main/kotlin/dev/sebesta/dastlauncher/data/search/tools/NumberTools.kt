@@ -4,10 +4,11 @@ import android.content.Context
 import dev.sebesta.dastlauncher.data.search.settings.LocaleKeyed
 import java.util.Locale
 
-/** The calculator and the unit converter for one language: both read and write numbers the way it does. */
+/** The calculator, the unit converter and percent phrases for one language: all read numbers the way it does. */
 internal class NumberTools(locale: Locale) {
     val calculator = Calculator(locale)
     val converter = UnitConverter(locale)
+    val percentPhrase = PercentPhrase(locale)
 }
 
 /**

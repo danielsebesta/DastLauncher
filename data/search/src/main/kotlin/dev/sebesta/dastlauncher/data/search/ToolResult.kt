@@ -2,6 +2,8 @@ package dev.sebesta.dastlauncher.data.search
 
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.DateOffsetResult
+import dev.sebesta.dastlauncher.data.search.tools.TimeZoneDifferenceResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 
 /** The calculator's or the unit converter's answer. Enter copies it. */
@@ -18,5 +20,13 @@ sealed interface ToolResult : SearchResult {
 
     data class TimeZone(val result: TimeZoneResult) : ToolResult {
         override val id: String get() = "timezone"
+    }
+
+    data class DateOffset(val result: DateOffsetResult) : ToolResult {
+        override val id: String get() = "date-offset"
+    }
+
+    data class TimeZoneDifference(val result: TimeZoneDifferenceResult) : ToolResult {
+        override val id: String get() = "timezone-difference"
     }
 }

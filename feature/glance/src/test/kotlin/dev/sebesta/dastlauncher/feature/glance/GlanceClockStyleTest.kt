@@ -17,14 +17,15 @@ internal class GlanceClockStyleTest {
                 "spaced_thin",
                 "spelled_out",
                 "divider",
+                "dot_matrix",
             ),
             GlanceClockStyle.entries.map { it.id },
         )
     }
 
     @Test
-    fun eightStylesExistSoTheGridHasNoOrphanTile() {
-        assertEquals(8, GlanceClockStyle.entries.size)
+    fun nineStylesExistAndTheGridPadsItsLastRow() {
+        assertEquals(9, GlanceClockStyle.entries.size)
     }
 
     @Test

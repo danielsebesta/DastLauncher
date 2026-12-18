@@ -49,6 +49,7 @@ import dev.sebesta.dastlauncher.feature.glance.clock.quietMarker
  *
  * @param onEvent called for a tap on the clock, on the date and on the slot.
  * @param clockReplacement drawn in the clock's place while a widget replaces it (parity W3); the date stays below.
+ * @param dotMatrixSecondOverride fixed seconds for deterministic visual captures; null follows the system clock.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -57,50 +58,20 @@ fun GlanceHeader(
     onEvent: (GlanceEvent) -> Unit,
     modifier: Modifier = Modifier,
     clockReplacement: (@Composable () -> Unit)? = null,
+    dotMatrixSecondOverride: Int? = null,
 ) {
     Column(
         modifier = modifier.padding(vertical = Spacing.ExtraSmall),
         horizontalAlignment = Alignment.Start,
     ) {
         val onLongPress = { onEvent(GlanceEvent.HeaderLongPressed) }
-        if (clockReplacement != null) {
-            ClockReplacementBox(onLongPress = onLongPress) { clockReplacement() }
-        } else if (state.clockStyle != GlanceClockStyle.Default) {
-            StyledClock(state.clock, state.clockStyle, state.clockTapAction, {
-                onEvent(GlanceEvent.ClockTapped)
-            }, onLongPress)
-        } else {
-            Clock(state.clock, state.clockTapAction, { onEvent(GlanceEvent.ClockTapped) }, onLongPress)
-        }
-        val dateText =
-            state.batteryPercentOnDateLine?.let { stringResource(R.string.glance_date_with_battery, state.date, it) }
-                ?: state.date
-        val inlineBattery = state.clockStyle.stacked && state.slot is GlanceSlot.Battery
-        if (inlineBattery) {
-            // Flows rather than sits in a row: at a 200 % font the date alone can fill the line, and the battery then
-            // moves under it instead of being pushed off the screen.
-            FlowRow(itemVerticalAlignment = Alignment.CenterVertically) {
-                Date(
-                    date = dateText,
-                    action = state.dateTapAction,
-                    onClick = { onEvent(GlanceEvent.DateTapped) },
-                    onLongClick = onLongPress,
-                )
-                SlotItem(
-                    slot = state.slot,
-                    doNotDisturbOn = false,
-                    onClick = { onEvent(GlanceEvent.SlotTapped) },
-                    onLongClick = onLongPress,
-                )
-            }
-        } else {
-            Date(
-                date = dateText,
-                action = state.dateTapAction,
-                onClick = { onEvent(GlanceEvent.DateTapped) },
-                onLongClick = onLongPress,
-            )
-        }
+        val inlineBattery = glanceClockAndDate(
+            state,
+            onEvent,
+            onLongPress,
+            clockReplacement,
+            dotMatrixSecondOverride,
+        )
         Slot(
             slot = if (inlineBattery) null else state.slot,
             doNotDisturbOn = state.doNotDisturbOn,
@@ -121,7 +92,7 @@ fun GlanceHeader(
  * wrap it. A time keeps its left-to-right digit order in a right-to-left layout, as formatted text already does.
  */
 @Composable
-private fun Clock(
+internal fun Clock(
     clock: String,
     action: GlanceTapAction,
     onClick: () -> Unit,
@@ -151,7 +122,7 @@ private fun Clock(
 
 /** The date: baseline type, one phrase, and a second line rather than a clipped one at a large font scale. */
 @Composable
-private fun Date(
+internal fun Date(
     date: String,
     action: GlanceTapAction,
     onClick: () -> Unit,
@@ -220,7 +191,7 @@ private fun Slot(
 }
 
 @Composable
-private fun SlotItem(
+internal fun SlotItem(
     slot: GlanceSlot,
     doNotDisturbOn: Boolean,
     onClick: () -> Unit,

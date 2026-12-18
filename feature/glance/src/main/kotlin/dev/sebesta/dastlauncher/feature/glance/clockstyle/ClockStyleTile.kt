@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockFace
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockSize
@@ -45,6 +46,7 @@ internal fun ClockStyleTile(
     selected: Boolean,
     onSelect: () -> Unit,
     modifier: Modifier = Modifier,
+    dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
 ) {
     val shape = MaterialTheme.shapes.large
     val colors = MaterialTheme.colorScheme
@@ -70,7 +72,15 @@ internal fun ClockStyleTile(
             modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.LetterBubble),
             contentAlignment = Alignment.Center,
         ) {
-            ClockFace(style = style, clock = clock, ink = surfaceInk(), size = ClockSize.Tile)
+            // The tile previews the dots at the user's brightness and size, but never ticks seconds or carries
+            // the date: it is a still choice among styles, and the header is where those two live.
+            ClockFace(
+                style = style,
+                clock = clock,
+                ink = surfaceInk(),
+                size = ClockSize.Tile,
+                dotMatrix = dotMatrix.copy(showSeconds = false, showDate = false),
+            )
         }
         Row(
             // The check icon is taller than the label line; every tile reserves its height so the selected one is

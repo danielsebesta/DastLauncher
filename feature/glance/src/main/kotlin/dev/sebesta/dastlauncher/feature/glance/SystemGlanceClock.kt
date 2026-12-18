@@ -73,6 +73,8 @@ internal class SystemGlanceClock @Inject constructor(
 
     override fun dateText(millis: Long): String = text.dateText(millis)
 
+    override fun dateDotsText(millis: Long): String = text.dateDotsText(millis)
+
     override fun timeText(millis: Long): String = text.clockText(millis)
 
     private fun register(receiver: BroadcastReceiver) {

@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -64,6 +65,8 @@ internal class DataStoreGlancePreferences internal constructor(
 
     override val clockStyle: GlanceClockStyle get() = snapshot.value.clockStyle
 
+    override val dotMatrix: DotMatrixClockOptions get() = snapshot.value.dotMatrix
+
     override suspend fun setNextEvent(on: Boolean) {
         store.edit { preferences -> preferences[NEXT_EVENT] = on }
     }
@@ -96,6 +99,16 @@ internal class DataStoreGlancePreferences internal constructor(
         store.edit { preferences -> preferences[CLOCK_STYLE] = style.id }
     }
 
+    override suspend fun setDotMatrixOptions(options: DotMatrixClockOptions) {
+        val shown = options.normalized()
+        store.edit { preferences ->
+            preferences[DOT_MATRIX_BRIGHTNESS] = shown.brightnessPercent
+            preferences[DOT_MATRIX_DOT_SIZE] = shown.dotSizePercent
+            preferences[DOT_MATRIX_SECONDS] = shown.showSeconds
+            preferences[DOT_MATRIX_DATE] = shown.showDate
+        }
+    }
+
     override suspend fun setClockTapAction(action: GlanceTapAction) {
         store.edit { preferences -> preferences[CLOCK_TAP_ACTION] = GlanceTapActionCodec.encode(action) }
     }
@@ -111,6 +124,10 @@ internal class DataStoreGlancePreferences internal constructor(
         val WEATHER = booleanPreferencesKey("weather")
         val BATTERY_MODE = stringPreferencesKey("battery_mode")
         val CLOCK_STYLE = stringPreferencesKey("clock_style")
+        val DOT_MATRIX_BRIGHTNESS = intPreferencesKey("dot_matrix_brightness_percent")
+        val DOT_MATRIX_DOT_SIZE = intPreferencesKey("dot_matrix_dot_size_percent")
+        val DOT_MATRIX_SECONDS = booleanPreferencesKey("dot_matrix_show_seconds")
+        val DOT_MATRIX_DATE = booleanPreferencesKey("dot_matrix_show_date")
         val CLOCK_TAP_ACTION = stringPreferencesKey("clock_tap_action")
         val DATE_TAP_ACTION = stringPreferencesKey("date_tap_action")
 
@@ -131,6 +148,14 @@ internal class DataStoreGlancePreferences internal constructor(
                 BatteryMode.entries.firstOrNull { it.name == name }
             } ?: BatteryMode.Smart,
             clockStyle = GlanceClockStyle.fromStored(preferences[CLOCK_STYLE]),
+            dotMatrix = DotMatrixClockOptions(
+                brightnessPercent = preferences[DOT_MATRIX_BRIGHTNESS]
+                    ?: DotMatrixClockOptions.DEFAULT_BRIGHTNESS_PERCENT,
+                dotSizePercent = preferences[DOT_MATRIX_DOT_SIZE]
+                    ?: DotMatrixClockOptions.DEFAULT_DOT_SIZE_PERCENT,
+                showSeconds = preferences[DOT_MATRIX_SECONDS] ?: false,
+                showDate = preferences[DOT_MATRIX_DATE] ?: false,
+            ).normalized(),
         )
     }
 }

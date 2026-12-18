@@ -23,6 +23,12 @@ internal class GlanceTimeText @Inject constructor(
     /** Short weekday, day and month, in whichever order the locale writes them. */
     fun dateText(millis: Long): String = formatted(DATE, millis)
 
+    /**
+     * Day, month and year in digits and the locale's own separators and order ("17.12.2026", "12/17/2026"), the
+     * only date a dot matrix can draw without an alphabet for every script the weekday and month names use.
+     */
+    fun dateDotsText(millis: Long): String = formatted(DATE_DOTS, millis)
+
     private fun formatted(skeleton: String, millis: Long): String {
         val locale = locale()
         return SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, skeleton), locale).format(Date(millis))
@@ -37,5 +43,6 @@ internal class GlanceTimeText @Inject constructor(
         const val CLOCK_24 = "Hm"
         const val CLOCK_12 = "hm"
         const val DATE = "EEE d MMM"
+        const val DATE_DOTS = "yMd"
     }
 }

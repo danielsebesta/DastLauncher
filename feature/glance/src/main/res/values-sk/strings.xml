@@ -23,6 +23,14 @@
   <string name="glance_clock_style_spaced_thin">Roztiahnuté a tenké</string>
   <string name="glance_clock_style_spelled_out">Vypísané slovom</string>
   <string name="glance_clock_style_divider">S oddeľovacou čiarou</string>
+  <string name="glance_clock_style_dot_matrix">Bodová matica</string>
+  <string name="glance_dot_matrix_brightness">Jas bodov</string>
+  <string name="glance_dot_matrix_dot_size">Veľkosť bodov</string>
+  <string name="glance_dot_matrix_seconds">Zobraziť sekundy</string>
+  <string name="glance_dot_matrix_seconds_summary">Sekundy menšími bodmi za minútami</string>
+  <string name="glance_dot_matrix_date">Dátum v bodoch</string>
+  <string name="glance_dot_matrix_date_summary">Dátum pod časom namiesto textového dátumu</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">presne</item>
     <item quantity="few">presne</item>

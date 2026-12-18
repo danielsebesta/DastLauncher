@@ -31,4 +31,7 @@ interface GlancePreferences {
     val weather: Boolean
 
     val clockStyle: GlanceClockStyle
+
+    /** How the dot-matrix style draws its dots; kept while another style shows, read by that style alone. */
+    val dotMatrix: DotMatrixClockOptions
 }

@@ -33,6 +33,9 @@ sealed interface GlanceEvent {
 
     data class ClockStyleChanged(val style: GlanceClockStyle) : GlanceEvent
 
+    /** A dot-matrix control in the clock-style sheet: persists [GlancePreferences.dotMatrix]. */
+    data class DotMatrixOptionsChanged(val options: DotMatrixClockOptions) : GlanceEvent
+
     /**
      * The system dialog that tapping the calendar prompt opened has closed. Granting it shows the next event;
      * denying it hides the prompt.

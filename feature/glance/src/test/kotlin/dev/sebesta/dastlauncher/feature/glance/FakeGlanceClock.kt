@@ -23,6 +23,8 @@ internal class FakeGlanceClock(private val text: GlanceTimeText) : GlanceClock {
 
     override fun dateText(millis: Long): String = text.dateText(millis)
 
+    override fun dateDotsText(millis: Long): String = text.dateDotsText(millis)
+
     override fun timeText(millis: Long): String = text.clockText(millis)
 
     fun tick() {

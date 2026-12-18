@@ -23,6 +23,14 @@
   <string name="glance_clock_style_spaced_thin">Розріджений тонкий</string>
   <string name="glance_clock_style_spelled_out">Словами</string>
   <string name="glance_clock_style_divider">З розділювачем</string>
+  <string name="glance_clock_style_dot_matrix">Точкова матриця</string>
+  <string name="glance_dot_matrix_brightness">Яскравість точок</string>
+  <string name="glance_dot_matrix_dot_size">Розмір точок</string>
+  <string name="glance_dot_matrix_seconds">Показувати секунди</string>
+  <string name="glance_dot_matrix_seconds_summary">Секунди меншими точками після хвилин</string>
+  <string name="glance_dot_matrix_date">Дата точками</string>
+  <string name="glance_dot_matrix_date_summary">Дата під часом замість текстової дати</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
   <!-- The hour sits on the line above, so the unit carries no number of its own; lint ImpliedQuantity
        expects one. -->
   <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">

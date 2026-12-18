@@ -121,6 +121,8 @@ internal class FakeSummaryClock(var moment: Long = 0L) : GlanceClock {
 
     override fun dateText(millis: Long): String = ""
 
+    override fun dateDotsText(millis: Long): String = ""
+
     override fun timeText(millis: Long): String = ""
 
     fun tick() {

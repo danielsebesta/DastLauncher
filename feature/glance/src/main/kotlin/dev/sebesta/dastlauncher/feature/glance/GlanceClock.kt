@@ -22,6 +22,9 @@ internal interface GlanceClock {
     /** The date as the user's locale writes it, for the date line. */
     fun dateText(millis: Long): String
 
+    /** The date in digits alone, in the locale's own order, for the dot matrix's date line. */
+    fun dateDotsText(millis: Long): String
+
     /** A time of day written as the clock line writes it, for the alarm in the slot. */
     fun timeText(millis: Long): String
 }

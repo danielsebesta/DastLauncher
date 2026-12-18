@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.feature.settings.fakes
 
+import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlancePreferences
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
@@ -30,6 +31,7 @@ class FakeGlancePreferences(
     override val showRunningTimer: Boolean get() = state.value.showRunningTimer
     override val weather: Boolean get() = state.value.weather
     override val clockStyle: GlanceClockStyle get() = state.value.clockStyle
+    override val dotMatrix: DotMatrixClockOptions get() = state.value.dotMatrix
 
     override suspend fun setNextEvent(on: Boolean) {
         state.value = state.value.copy(nextEvent = on)
@@ -59,6 +61,10 @@ class FakeGlancePreferences(
         state.value = state.value.copy(clockStyle = style)
     }
 
+    override suspend fun setDotMatrixOptions(options: DotMatrixClockOptions) {
+        state.value = state.value.copy(dotMatrix = options.normalized())
+    }
+
     override suspend fun setClockTapAction(action: GlanceTapAction) {
         state.value = state.value.copy(clockTapAction = action)
     }
@@ -76,5 +82,6 @@ class FakeGlancePreferences(
         override val showRunningTimer: Boolean = true,
         override val weather: Boolean = false,
         override val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+        override val dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
     ) : GlancePreferences
 }

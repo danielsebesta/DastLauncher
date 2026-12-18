@@ -12,6 +12,8 @@ data class GlanceHomeMenuState(
     val mediaControlsAvailable: Boolean,
     val mediaControlsHidden: Boolean,
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    /** How the dot-matrix style draws its dots, for its controls in the clock-style sheet. */
+    val dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
     /** The device's clock text now, which each style in the clock-style picker draws as its live preview. */
     val clock: String = "",
     val bluetoothEnabled: Boolean = false,

@@ -21,6 +21,8 @@ interface MutableGlancePreferences : GlancePreferences {
 
     suspend fun setClockStyle(style: GlanceClockStyle)
 
+    suspend fun setDotMatrixOptions(options: DotMatrixClockOptions)
+
     suspend fun setClockTapAction(action: GlanceTapAction)
 
     suspend fun setDateTapAction(action: GlanceTapAction)

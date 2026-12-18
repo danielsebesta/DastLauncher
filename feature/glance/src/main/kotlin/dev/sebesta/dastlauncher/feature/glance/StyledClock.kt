@@ -30,6 +30,10 @@ internal fun StyledClock(
     action: GlanceTapAction,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
+    dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
+    dateDots: String = "",
+    date: String = "",
+    dotMatrixSecondOverride: Int? = null,
 ) {
     val actionLabel = tapActionLabel(action)
     val menuLabel = stringResource(R.string.glance_action_open_menu)
@@ -42,12 +46,26 @@ internal fun StyledClock(
                 onLongClick = onLongClick,
             )
             .semantics(mergeDescendants = true) {
-                contentDescription = clock
+                // The dot matrix can carry the date in dots; TalkBack hears it with the time, in words.
+                val dotDate = style == GlanceClockStyle.DotMatrix && dotMatrix.showDate && date.isNotEmpty()
+                contentDescription = if (dotDate) {
+                    "$clock, $date"
+                } else {
+                    clock
+                }
                 customActions = menuActions(menuLabel, onLongClick)
             }
             .padding(horizontal = Spacing.Small, vertical = Spacing.ExtraSmall)
             .defaultMinSize(minHeight = Sizes.MinTouchTarget),
     ) {
-        ClockFace(style = style, clock = clock, ink = wallpaperInk(), size = ClockSize.Header)
+        ClockFace(
+            style = style,
+            clock = clock,
+            ink = wallpaperInk(),
+            size = ClockSize.Header,
+            dotMatrix = dotMatrix,
+            dateDots = dateDots,
+            dotMatrixSecondOverride = dotMatrixSecondOverride,
+        )
     }
 }

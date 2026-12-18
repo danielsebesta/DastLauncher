@@ -14,6 +14,7 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 2. **Typography and contrast:** the clock uses Material 3's emphasised display/headline typography roles, which are reserved exclusively for the Glance header (`PLAN.md` §4). Text and icons use `onWallpaper` and `onWallpaperVariant`, backed by an adaptive contrast scrim whenever wallpaper luminance contrast falls below 4.5:1 (or a fixed scrim when the wallpaper reports no colour hints).
 3. **Three lines at rest:**
    - **Line 1 (Clock):** current local time in the device's 12-hour or 24-hour format (`DateFormat.is24HourFormat`), without seconds. Updates immediately on `ACTION_TIME_TICK`, `ACTION_TIME_CHANGED`, and `ACTION_TIMEZONE_CHANGED`.
+   - **Clock styles:** the time can be drawn in the typographic styles or as a **dot matrix** — a grid of lit dots whose glyphs are written in code, with no font or asset. The dots use the same monochrome ink as the text clock styles, with no background, outline or glow: no container, card, wash or unlit grid, only solid dots straight on the wallpaper. Brightness adjusts dot opacity and dot size is adjustable. It can optionally show seconds in smaller dots after the minutes and the numeric date in dots under the time in place of the text date line (the text line returns while a battery percent rides on it). A minute change springs the dots that differ on the expressive effects spring, never linearly; reduced motion swaps at once. The dots are drawn in the draw phase: without seconds nothing updates between minutes, and with them only the face redraws, never the header around it. At a 200 % font or on a narrow display the cells shrink to the width given instead of clipping. TalkBack reads the time (and the date, when it is in dots) in words, whatever the dots show.
    - **Line 2 (Date, optional weather, Search button):** formatted date in the user's locale (short weekday, day, month, e.g. `"Sat 12 Dec"` / `"so 12. 12."`), followed by an inline weather summary (`"· 8 °C"` with condition icon) when weather sharing is active and fresh, and the Search icon button (`>= 48 dp` target) at the trailing edge of the header.
    - **Line 3 (Adaptive slot):** shows at most **one** contextual item at a time (2.3), or collapses to zero height when nothing qualifies.
 
@@ -121,6 +122,9 @@ All settings live in **Settings > Home > Glance header** (with quick toggles in 
 | Battery status | Connected button group: Smart (charging / low / saver), Always, Off | Smart |
 | Show running timer | Switch (active when notification access is on) | On |
 | Weather from an installed app | Switch + compatible app picker | Off |
+| Clock style | Style grid in the long-press sheet; list picker in Settings | Default |
+| Dot-matrix brightness and dot size | Sliders in the clock-style sheet, shown for that style | 100 % / 75 % |
+| Dot-matrix seconds and date | Switches in the clock-style sheet, shown for that style | Off / Off |
 | Clock tap opens | App picker | System Clock (alarms) |
 | Date tap opens | App picker | Default Calendar app |
 

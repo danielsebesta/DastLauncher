@@ -47,6 +47,8 @@ internal class FakeMutableGlancePreferences(
 
     override val clockStyle: GlanceClockStyle get() = state.value.clockStyle
 
+    override val dotMatrix: DotMatrixClockOptions get() = state.value.dotMatrix
+
     override suspend fun setNextEvent(on: Boolean) {
         state.value = state.value.copy(nextEvent = on)
     }
@@ -73,6 +75,10 @@ internal class FakeMutableGlancePreferences(
 
     override suspend fun setClockStyle(style: GlanceClockStyle) {
         state.value = state.value.copy(clockStyle = style)
+    }
+
+    override suspend fun setDotMatrixOptions(options: DotMatrixClockOptions) {
+        state.value = state.value.copy(dotMatrix = options.normalized())
     }
 
     override suspend fun setClockTapAction(action: GlanceTapAction) {

@@ -148,9 +148,12 @@ internal fun GlanceHomeMenuContent(
             clock = state.clock,
             onSelect = {
                 onEvent(GlanceEvent.ClockStyleChanged(it))
-                choosingClockStyle = false
+                // The dot matrix keeps the sheet open: its controls appear under the grid once it is selected.
+                if (it != GlanceClockStyle.DotMatrix) choosingClockStyle = false
             },
             onDismiss = { choosingClockStyle = false },
+            dotMatrix = state.dotMatrix,
+            onDotMatrixChange = { onEvent(GlanceEvent.DotMatrixOptionsChanged(it)) },
         )
     }
 }

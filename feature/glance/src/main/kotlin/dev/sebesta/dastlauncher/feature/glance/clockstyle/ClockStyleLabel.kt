@@ -15,4 +15,5 @@ fun GlanceClockStyle.labelRes(): Int = when (this) {
     GlanceClockStyle.SpacedThin -> R.string.glance_clock_style_spaced_thin
     GlanceClockStyle.SpelledOut -> R.string.glance_clock_style_spelled_out
     GlanceClockStyle.Divider -> R.string.glance_clock_style_divider
+    GlanceClockStyle.DotMatrix -> R.string.glance_clock_style_dot_matrix
 }

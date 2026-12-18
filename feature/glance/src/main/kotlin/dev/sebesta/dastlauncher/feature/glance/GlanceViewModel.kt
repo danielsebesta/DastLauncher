@@ -174,6 +174,10 @@ class GlanceViewModel @Inject internal constructor(
                 mutableState.value = read()
             }
 
+            is GlanceEvent.DotMatrixOptionsChanged -> viewModelScope.launch {
+                preferences.setDotMatrixOptions(event.options)
+            }
+
             GlanceEvent.Resumed -> {
                 calendarAccess.refresh()
                 // A grant made in system settings, or a device connected while away, lands on return.
@@ -233,6 +237,14 @@ class GlanceViewModel @Inject internal constructor(
             batteryPercentage = preferences.batteryMode == BatteryMode.Always,
             batteryPercentOnDateLine = batteryPercentOnDateLine(slot),
             clockStyle = preferences.clockStyle,
+            dotMatrix = preferences.dotMatrix,
+            dateDots = if (
+                preferences.clockStyle == GlanceClockStyle.DotMatrix && preferences.dotMatrix.showDate
+            ) {
+                clock.dateDotsText(now)
+            } else {
+                ""
+            },
             clockTapAction = preferences.clockTapAction,
             dateTapAction = preferences.dateTapAction,
             bluetoothDevice = bluetoothGlanceDevice(

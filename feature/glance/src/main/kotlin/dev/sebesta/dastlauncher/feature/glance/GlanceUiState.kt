@@ -33,6 +33,10 @@ data class GlanceUiState(
     /** The charge to write after the date, or null when the slot shows the battery or the user did not ask. */
     val batteryPercentOnDateLine: Int? = null,
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    /** How the dot-matrix style draws its dots; read by that style alone. */
+    val dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
+    /** The numeric date for the dot matrix's date line, or empty when that line is off or another style shows. */
+    val dateDots: String = "",
     /** What the clock tap runs; the header names it for TalkBack and the route decides who carries it out. */
     val clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     /** What the date tap runs; see [clockTapAction]. */
@@ -53,6 +57,7 @@ data class GlanceUiState(
             nextEvent = nextEvent,
             batteryPercentage = batteryPercentage,
             clockStyle = clockStyle,
+            dotMatrix = dotMatrix,
             clock = clock,
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,

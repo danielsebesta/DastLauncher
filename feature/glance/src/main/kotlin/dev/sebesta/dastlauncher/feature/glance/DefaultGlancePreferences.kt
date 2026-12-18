@@ -16,4 +16,5 @@ internal data class DefaultGlancePreferences(
     override val showRunningTimer: Boolean = true,
     override val weather: Boolean = false,
     override val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
+    override val dotMatrix: DotMatrixClockOptions = DotMatrixClockOptions(),
 ) : GlancePreferences

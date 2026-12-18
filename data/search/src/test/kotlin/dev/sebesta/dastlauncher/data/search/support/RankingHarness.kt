@@ -78,7 +78,7 @@ fun rankEntries(
     val query = SearchQuery(text, normalizer)
     if (!query.isMatchable) return emptyList()
     val matches = entries.filter { it.hidden != HiddenLevel.Never }.map { IndexedEntry(it, normalizer) }
-        .mapNotNull { indexed -> EntryMatcher.match(query.name, indexed)?.let { indexed to it } }
+        .mapNotNull { indexed -> EntryMatcher.match(query, indexed)?.let { indexed to it } }
     return EntryRanker(Collator.getInstance(locale)::compare).rank(matches, usage)
 }
 

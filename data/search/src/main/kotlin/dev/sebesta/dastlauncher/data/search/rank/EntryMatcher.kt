@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.rank
 
+import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.match.FieldRole
@@ -9,6 +10,19 @@ import dev.sebesta.dastlauncher.data.search.normalize.IndexedName
 
 /** An item takes the best tier that any of its texts reaches (rule 19 and 2.4). */
 internal object EntryMatcher {
+    fun match(query: SearchQuery, entry: IndexedEntry): FieldMatch? {
+        val glob = query.glob
+        if (glob != null) {
+            var best = NameMatcher.matchGlob(glob, entry.title, FieldRole.Shown, fieldIndex = 0)
+            for ((index, field) in entry.fields.withIndex()) {
+                val found = NameMatcher.matchGlob(glob, field.name, field.role, index + 1) ?: continue
+                if (best == null || found.isBetterThan(best)) best = found
+            }
+            return best
+        }
+        return match(query.name, entry)
+    }
+
     fun match(query: IndexedName, entry: IndexedEntry): FieldMatch? {
         val isApp = entry.entry.source == SearchSource.Apps
         var best = NameMatcher.match(query, entry.title, FieldRole.Shown, fieldIndex = 0, isApp = isApp)

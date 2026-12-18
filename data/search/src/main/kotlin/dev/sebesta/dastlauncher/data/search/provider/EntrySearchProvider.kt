@@ -47,11 +47,20 @@ internal class EntrySearchProvider(
     @Synchronized
     private fun indexOnce(list: List<SearchEntry>): List<IndexedEntry> {
         if (list !== indexedFrom) {
-            indexed = list.filter { it.hidden != HiddenLevel.Never }.map { IndexedEntry(it, normalizer) }
+            // Incremental: an entry whose searchable texts are unchanged keeps its normalised forms, so a
+            // one-app change no longer re-normalises hundreds of names. The entry itself is always the new
+            // instance, so boosted, hidden and availability stay current.
+            val previous = indexed.associateBy { fingerprint(it.entry) }
+            indexed = list.filter { it.hidden != HiddenLevel.Never }.map { entry ->
+                previous[fingerprint(entry)]?.let { IndexedEntry(entry, it) } ?: IndexedEntry(entry, normalizer)
+            }
             indexedFrom = list
         }
         return indexed
     }
+
+    private fun fingerprint(entry: SearchEntry): List<Any?> =
+        listOf(entry.source, entry.id, entry.profile, entry.title, entry.fields)
 
     override fun search(query: SearchQuery): Flow<List<SearchResult>> = flow {
         if (!query.isMatchable) {
@@ -62,7 +71,7 @@ internal class EntrySearchProvider(
         // caller's thread; taking it inside the flow keeps it there.
         emitAll(
             flow {
-                val snapshot = usage.snapshot()
+                val snapshot = query.usageSnapshot(usage)
                 emitAll(
                     combine(index, profileAccess.accessibleProfiles()) { entries, accessible ->
                         val context = currentCoroutineContext()
@@ -71,7 +80,7 @@ internal class EntrySearchProvider(
                             // A superseded keystroke stops scanning instead of competing with the new one.
                             if (position % CANCELLATION_CHECK_EVERY == 0) context.ensureActive()
                             if (entry.entry.profile !in accessible) continue
-                            EntryMatcher.match(query.name, entry)?.let { matches += entry to it }
+                            EntryMatcher.match(query, entry)?.let { matches += entry to it }
                         }
                         ranker.rank(matches, snapshot)
                     },

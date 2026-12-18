@@ -36,10 +36,23 @@ internal object NameMatcher {
             for ((formIndex, form) in name.forms.withIndex()) {
                 val hit = if (role == FieldRole.Package) packageName(text, form) else bestTier(text, form, isApp)
                 if (hit == null) continue
-                val ranges = if (formIndex == 0) rangesOf(form, hit.spans) else emptyList()
+                val ranges = if (formIndex == 0) form.rangesOf(hit.spans) else emptyList()
                 val found = FieldMatch(hit.tier, role, fieldIndex, hit.word, hit.character, ranges, hit.distance)
                 if (best == null || found.isBetterThan(best)) best = found
             }
+        }
+        return best
+    }
+
+    /** An explicit glob anchors on the whole compact name of every form, package names included. */
+    fun matchGlob(glob: GlobPattern, name: IndexedName, role: FieldRole, fieldIndex: Int): FieldMatch? {
+        var best: FieldMatch? = null
+        for ((formIndex, form) in name.forms.withIndex()) {
+            val spans = glob.match(form.compact) ?: continue
+            val ranges = if (formIndex == 0) form.rangesOf(spans) else emptyList()
+            val first = spans.firstOrNull()?.first ?: 0
+            val found = FieldMatch(MatchTier.Glob, role, fieldIndex, form.wordIndexAt(first), first, ranges)
+            if (best == null || found.isBetterThan(best)) best = found
         }
         return best
     }
@@ -158,28 +171,5 @@ internal object NameMatcher {
         }
         if (last + 1 > LETTERS_IN_ORDER_SPAN_FACTOR * text.length) return null
         return Hit(MatchTier.LettersInOrder, 0, 0, spans)
-    }
-
-    private fun rangesOf(form: NameForm, spans: List<IntRange>): List<MatchRange> {
-        if (!form.hasSourceOffsets) return emptyList()
-        val ranges = ArrayList<MatchRange>(spans.size)
-        for (span in spans) {
-            if (span.isEmpty()) continue
-            val range = MatchRange(form.sourceStartAt(span.first), form.sourceEndAt(span.last))
-            val previous = ranges.lastOrNull()
-            if (previous != null && previous.end >= range.start) {
-                ranges[ranges.lastIndex] = MatchRange(previous.start, maxOf(previous.end, range.end))
-            } else {
-                ranges += range
-            }
-        }
-        return ranges
-    }
-
-    private fun FieldMatch.isBetterThan(other: FieldMatch): Boolean = when {
-        tier != other.tier -> tier < other.tier
-        distance != other.distance -> distance < other.distance
-        word != other.word -> word < other.word
-        else -> character < other.character
     }
 }

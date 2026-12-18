@@ -12,6 +12,9 @@ enum class MatchTier(val isStrong: Boolean, val rankStep: Int) {
     Prefix(isStrong = true, rankStep = 0),
     WordStart(isStrong = true, rankStep = 1),
     Initials(isStrong = true, rankStep = 2),
+
+    /** An explicit glob the user typed (`g*il`): deliberate, so strong, but below a plainly spelled name. */
+    Glob(isStrong = true, rankStep = 2),
     Substring(isStrong = false, rankStep = 0),
     LettersInOrder(isStrong = false, rankStep = 1),
     PackageName(isStrong = false, rankStep = 2),

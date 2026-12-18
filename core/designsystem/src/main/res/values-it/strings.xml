@@ -14,4 +14,7 @@
     <item quantity="many">Più di %1$s notifiche</item>
   </plurals>
   <string name="designsystem_notification_count_capped">%1$s+</string>
+  <string name="designsystem_state_expanded">Espanso</string>
+  <string name="designsystem_state_collapsed">Compresso</string>
+  <string name="designsystem_refreshing">Aggiornamento in corso</string>
 </resources>

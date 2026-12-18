@@ -3,6 +3,9 @@
   <string name="designsystem_unread_notification">Unread notification: %1$s</string>
   <string name="designsystem_notification">Notification: %1$s</string>
   <string name="designsystem_action_back">Back</string>
+  <string name="designsystem_state_expanded">Expanded</string>
+  <string name="designsystem_state_collapsed">Collapsed</string>
+  <string name="designsystem_refreshing">Refreshing</string>
   <plurals name="designsystem_notification_count">
     <item quantity="one">%1$d notification</item>
     <item quantity="other">%1$d notifications</item>

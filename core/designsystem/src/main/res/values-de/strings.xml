@@ -12,4 +12,7 @@
   <item quantity="other">Mehr als %1$s Benachrichtigungen</item>
 </plurals>
   <string name="designsystem_notification_count_capped">%1$s+</string>
+  <string name="designsystem_state_expanded">Erweitert</string>
+  <string name="designsystem_state_collapsed">Eingeklappt</string>
+  <string name="designsystem_refreshing">Wird aktualisiert</string>
 </resources>

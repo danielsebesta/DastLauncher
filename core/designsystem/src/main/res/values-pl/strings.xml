@@ -16,4 +16,7 @@
     <item quantity="other">Ponad %1$s powiadomienia</item>
   </plurals>
   <string name="designsystem_notification_count_capped">%1$s+</string>
+  <string name="designsystem_state_expanded">Rozwinięto</string>
+  <string name="designsystem_state_collapsed">Zwinięto</string>
+  <string name="designsystem_refreshing">Odświeżanie</string>
 </resources>

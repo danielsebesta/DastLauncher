@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import android.appwidget.AppWidgetHostView
-import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

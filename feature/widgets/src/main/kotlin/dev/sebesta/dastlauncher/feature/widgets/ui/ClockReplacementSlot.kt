@@ -27,7 +27,6 @@ import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import kotlinx.coroutines.flow.StateFlow
-import kotlin.math.max
 
 /**
  * The widget standing in for the glance clock (parity W3): the placement flagged `replacesClock`, drawn at its

@@ -69,10 +69,10 @@ internal class AndroidDastButtonDevice @Inject constructor(
         return DastButtonCapabilities(missing)
     }
 
-    private fun resolves(action: DastButtonAction): Boolean {
-        val intent = SystemAppIntents.forQuery(action) ?: return true
-        return context.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
-    }
+    private fun resolves(action: DastButtonAction): Boolean =
+        SystemAppIntents.forQuery(action).any { intent ->
+            context.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
+        }
 
     /** The back camera's flash when there is one, else any camera with a flash unit. */
     private fun findTorch(manager: CameraManager): String? = try {

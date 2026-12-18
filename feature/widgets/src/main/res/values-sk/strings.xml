@@ -41,10 +41,8 @@
   <string name="widgets_action_resize">Zmeniť veľkosť</string>
   <string name="widgets_action_reconfigure">Znova nastaviť</string>
   <string name="widgets_action_fixed_height">Pevná výška</string>
-  <string name="widgets_resize_done">Hotovo</string>
   <string name="widgets_resize_increase">Zväčšiť výšku</string>
   <string name="widgets_resize_decrease">Zmenšiť výšku</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Pridať ďalší widget</string>
   <string name="widgets_action_add_to_stack">Pridať do zásobníka</string>
   <string name="widgets_action_remove_from_stack">Odobrať zo zásobníka</string>

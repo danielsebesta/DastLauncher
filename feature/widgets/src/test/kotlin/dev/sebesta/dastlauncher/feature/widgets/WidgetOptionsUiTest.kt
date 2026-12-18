@@ -6,19 +6,27 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
+import dev.sebesta.dastlauncher.feature.widgets.ui.BOTTOM_HANDLE_TAG
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetOptionsContent
 import dev.sebesta.dastlauncher.feature.widgets.ui.WidgetResizeFrame
 import org.junit.Assert.assertEquals
@@ -142,17 +150,18 @@ class WidgetOptionsUiTest {
         compose.onNodeWithContentDescription("Move down").assertIsEnabled()
     }
 
-    @Test
-    fun `the resize steppers change the height in steps and report the settled height`() {
-        val heights = mutableListOf<Int>()
-        var done = false
+    private fun setResizeFrame(
+        currentDp: Int = CURRENT_DP,
+        heights: MutableList<Int>,
+        onDone: () -> Unit = {},
+    ) {
         compose.setContent {
             DastLauncherTheme {
                 WidgetResizeFrame(
-                    currentHeightDp = CURRENT_DP,
+                    currentHeightDp = currentDp,
                     bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
                     onHeightChange = { heights += it },
-                    onDone = { done = true },
+                    onDone = onDone,
                 ) { heightDp ->
                     Box(
                         Modifier
@@ -163,56 +172,108 @@ class WidgetOptionsUiTest {
                 }
             }
         }
+    }
 
-        compose.onNodeWithContentDescription("Increase height").performClick()
-        compose.onNodeWithContentDescription("Decrease height").performClick()
-        assertEquals(listOf(CURRENT_DP + STEP_DP, CURRENT_DP), heights)
+    private fun dragBottomEdge(dy: Float) {
+        compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput {
+            down(center)
+            moveBy(Offset(0f, dy))
+            up()
+        }
+        // The test clock is stopped, so hand the gesture's state writes to the recomposer ourselves.
+        Snapshot.sendApplyNotifications()
+    }
 
-        compose.onNodeWithText("Done").performClick()
+    private fun resizeActions() = compose
+        .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions))
+        .onFirst()
+        .fetchSemanticsNode()
+        .config[SemanticsActions.CustomActions]
+
+    @Test
+    fun `dragging the bottom edge resizes with no steppers, number or done button and saves itself when idle`() {
+        val heights = mutableListOf<Int>()
+        var done = false
+        setResizeFrame(heights = heights, onDone = { done = true })
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
+
+        val dragPx = with(compose.density) { STEP_DP.dp.toPx() }
+        dragBottomEdge(dragPx)
+        compose.mainClock.advanceTimeBy(HALF_A_SECOND_MS)
+        assertEquals(emptyList<Int>(), heights)
+        assertEquals(false, done)
+
+        compose.mainClock.advanceTimeBy(ONE_SECOND_MS + HALF_A_SECOND_MS)
+        assertEquals(listOf(DRAGGED_DP), heights)
         assertEquals(true, done)
     }
 
     @Test
-    fun `a stepper is named by its action and its bare glyph is not read`() {
-        compose.setContent {
-            DastLauncherTheme {
-                WidgetResizeFrame(
-                    currentHeightDp = CURRENT_DP,
-                    bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
-                    onHeightChange = {},
-                    onDone = {},
-                ) { heightDp -> Box(Modifier.height(heightDp.dp)) }
-            }
-        }
+    fun `the outline has no steppers, no height number and no done button`() {
+        setResizeFrame(heights = mutableListOf())
 
-        compose.onNodeWithContentDescription("Increase height").assertIsDisplayed()
+        compose.onNodeWithText("Done").assertDoesNotExist()
+        compose.onNodeWithText("120 dp").assertDoesNotExist()
         compose.onNodeWithText("+").assertDoesNotExist()
         compose.onNodeWithText("-").assertDoesNotExist()
     }
 
     @Test
-    fun `the decrease stepper does nothing at the minimum height`() {
+    fun `touching an edge again keeps the outline open and only the last height is saved`() {
         val heights = mutableListOf<Int>()
-        compose.setContent {
-            DastLauncherTheme {
-                WidgetResizeFrame(
-                    currentHeightDp = MIN_DP,
-                    bounds = WidgetHeightBounds(minDp = MIN_DP, maxDp = MAX_DP),
-                    onHeightChange = { heights += it },
-                    onDone = {},
-                ) { heightDp ->
-                    Box(
-                        Modifier
-                            .fillMaxWidth()
-                            .height(heightDp.dp)
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
-                    )
-                }
-            }
+        var done = false
+        setResizeFrame(heights = heights, onDone = { done = true })
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
+        val dragPx = with(compose.density) { STEP_DP.dp.toPx() }
+
+        repeat(2) {
+            dragBottomEdge(dragPx)
+            compose.mainClock.advanceTimeBy(HALF_A_SECOND_MS)
         }
+        assertEquals(false, done)
 
-        compose.onNodeWithContentDescription("Decrease height").assertIsNotEnabled()
+        compose.mainClock.advanceTimeBy(ONE_SECOND_MS)
+        assertEquals(listOf(TWICE_DRAGGED_DP), heights)
+        assertEquals(true, done)
+    }
 
+    @Test
+    fun `an outline nobody touches closes without saving anything`() {
+        val heights = mutableListOf<Int>()
+        var done = false
+        setResizeFrame(heights = heights, onDone = { done = true })
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
+
+        compose.mainClock.advanceTimeBy(ONE_SECOND_MS)
+        assertEquals(false, done)
+        compose.mainClock.advanceTimeBy(UNTOUCHED_WAIT_MS)
+        assertEquals(true, done)
+        assertEquals(emptyList<Int>(), heights)
+    }
+
+    @Test
+    fun `the accessibility actions step the height and save at once`() {
+        val heights = mutableListOf<Int>()
+        setResizeFrame(heights = heights)
+
+        val actions = resizeActions()
+        actions.first { it.label == "Increase height" }.action()
+        actions.first { it.label == "Decrease height" }.action()
+
+        assertEquals(listOf(CURRENT_DP + STEP_DP, CURRENT_DP), heights)
+    }
+
+    @Test
+    fun `the decrease action does nothing at the minimum height`() {
+        val heights = mutableListOf<Int>()
+        setResizeFrame(currentDp = MIN_DP, heights = heights)
+
+        val actions = resizeActions()
+
+        assertEquals(false, actions.first { it.label == "Decrease height" }.action())
         assertEquals(emptyList<Int>(), heights)
     }
 
@@ -221,5 +282,13 @@ class WidgetOptionsUiTest {
         const val MAX_DP = 200
         const val CURRENT_DP = 120
         const val STEP_DP = 16
+
+        // 120 dp is off the 16 dp grid that starts at 64 dp, so a settled drag lands on the next grid height.
+        const val DRAGGED_DP = 144
+        const val TWICE_DRAGGED_DP = 160
+        const val FIRST_FRAMES_MS = 100L
+        const val HALF_A_SECOND_MS = 500L
+        const val ONE_SECOND_MS = 1000L
+        const val UNTOUCHED_WAIT_MS = 4000L
     }
 }

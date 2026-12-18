@@ -39,10 +39,8 @@
   <string name="widgets_action_resize">Resize</string>
   <string name="widgets_action_reconfigure">Configure</string>
   <string name="widgets_action_fixed_height">Fixed height</string>
-  <string name="widgets_resize_done">Done</string>
   <string name="widgets_resize_increase">Increase height</string>
   <string name="widgets_resize_decrease">Decrease height</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Add another widget</string>
   <string name="widgets_action_add_to_stack">Add to stack</string>
   <string name="widgets_action_remove_from_stack">Remove from stack</string>

@@ -40,10 +40,8 @@
   <string name="widgets_action_resize">Redimensionar</string>
   <string name="widgets_action_reconfigure">Reconfigurar</string>
   <string name="widgets_action_fixed_height">Altura fixa</string>
-  <string name="widgets_resize_done">Concluído</string>
   <string name="widgets_resize_increase">Aumentar altura</string>
   <string name="widgets_resize_decrease">Diminuir altura</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Adicionar outro widget</string>
   <string name="widgets_action_add_to_stack">Adicionar à pilha de widgets</string>
   <string name="widgets_action_remove_from_stack">Remover da pilha de widgets</string>

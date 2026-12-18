@@ -2,59 +2,58 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightResize
 import dev.sebesta.dastlauncher.feature.widgets.R
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /**
- * The resize outline around the widget (widgets spec rule 17): top and bottom handles drag the height with immediate
- * preview, snapped to the stepper grid with a haptic tick per step and clamped to [bounds], committed when the drag
- * settles; the stepper buttons do the same in 16 dp steps for anyone who cannot drag. [content] draws the widget at
- * the preview height, so the provider is told the new size through the host view's own size reporting when the drag
- * ends and on each stepper tap.
+ * The resize outline around the widget (widgets spec rule 17), a rounded frame with a round grip on the top and bottom
+ * edges as the system draws it. The edges follow the finger with no
+ * slop and no snapping, so the widget grows and shrinks under it like a system widget. When the finger lifts the
+ * height settles on the resize grid with one haptic tick, and after a short idle the height is saved and resizing
+ * ends by itself; touching an edge again keeps it open. For anyone who cannot drag, the outline offers the custom
+ * accessibility actions "Increase height" and "Decrease height", each saved at once. [content] draws the widget at
+ * the preview height, so the provider is told the new size through the host view's own size reporting when it is
+ * saved.
  */
 @Composable
 internal fun WidgetResizeFrame(
@@ -71,14 +70,27 @@ internal fun WidgetResizeFrame(
     var dragBaseDp by remember { mutableIntStateOf(previewHeightDp) }
     var dragAccumPx by remember { mutableFloatStateOf(0f) }
     var activeSign by remember { mutableIntStateOf(0) }
+    var interactions by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current.density
     val haptics = LocalHapticFeedback.current
     val increaseLabel = stringResource(R.string.widgets_resize_increase)
     val decreaseLabel = stringResource(R.string.widgets_resize_decrease)
 
+    val saveHeight by rememberUpdatedState(onHeightChange)
+    val finish by rememberUpdatedState(onDone)
+    LaunchedEffect(interactions, activeSign) {
+        if (activeSign != 0) return@LaunchedEffect
+        delay(if (interactions == 0) IDLE_BEFORE_TOUCH_MS else IDLE_AFTER_RELEASE_MS)
+        if (previewHeightDp != currentHeightDp) saveHeight(previewHeightDp)
+        finish()
+    }
+
     fun settle() {
+        val snapped = WidgetHeightResize.snap(previewHeightDp, bounds)
+        if (snapped != previewHeightDp) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
+        previewHeightDp = snapped
         activeSign = 0
-        if (previewHeightDp != currentHeightDp) onHeightChange(previewHeightDp)
+        interactions++
     }
     fun onDragStart(sign: Int) {
         activeSign = sign
@@ -87,103 +99,45 @@ internal fun WidgetResizeFrame(
     }
     val onDragDelta: (Float) -> Unit = { deltaPx ->
         dragAccumPx += deltaPx
-        val raw = dragBaseDp + (dragAccumPx / density).roundToInt()
-        val snapped = WidgetHeightResize.snap(raw, bounds)
-        if (snapped != previewHeightDp) {
-            previewHeightDp = snapped
-            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-        }
-    }
-    val onDragCancel: () -> Unit = {
-        activeSign = 0
-        previewHeightDp = bounds.clamp(currentHeightDp)
-    }
-    fun commit(next: Int) {
-        previewHeightDp = next
-        onHeightChange(next)
+        previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
     }
     fun stepBy(deltaSteps: Int): Boolean {
         val next = WidgetHeightResize.step(previewHeightDp, deltaSteps, bounds)
         if (next == previewHeightDp) return false
-        commit(next)
+        previewHeightDp = next
+        saveHeight(next)
+        interactions++
         return true
     }
-    val handle: @Composable (Int) -> Unit = { sign ->
+    val handle: @Composable BoxScope.(Int, Modifier) -> Unit = { sign, handleModifier ->
         ResizeHandle(
+            modifier = handleModifier,
             sign = sign,
             active = activeSign == sign,
             onDragStart = { onDragStart(sign) },
             onDragDelta = onDragDelta,
             onDragEnd = ::settle,
-            onDragCancel = onDragCancel,
         )
     }
 
-    Column(modifier) {
-        Box(
-            Modifier
-                .border(Sizes.StrokeThick, MaterialTheme.colorScheme.primary)
-                .semantics {
-                    customActions = listOf(
-                        CustomAccessibilityAction(increaseLabel) { stepBy(1) },
-                        CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
-                    )
-                },
-        ) {
-            Column {
-                handle(TOP_HANDLE_SIGN)
-                content(previewHeightDp)
-                handle(BOTTOM_HANDLE_SIGN)
-            }
-        }
-        ResizeControls(
-            previewHeightDp = previewHeightDp,
-            bounds = bounds,
-            onHeightChange = ::commit,
-            onDone = onDone,
-        )
-    }
-}
-
-/** The stepper buttons and the current height: the non-drag way to resize, in 16 dp steps. */
-@Composable
-private fun ResizeControls(
-    previewHeightDp: Int,
-    bounds: WidgetHeightBounds,
-    onHeightChange: (Int) -> Unit,
-    onDone: () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.Small),
-        verticalAlignment = Alignment.CenterVertically,
+    Box(
+        modifier.padding(vertical = Sizes.MinTouchTarget / 2).semantics {
+            customActions = listOf(
+                CustomAccessibilityAction(increaseLabel) { stepBy(1) },
+                CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
+            )
+        },
     ) {
-        StepperButton(
-            label = stringResource(R.string.widgets_resize_decrease),
-            icon = Icons.Outlined.Remove,
-            enabled = previewHeightDp > bounds.minDp,
-        ) {
-            onHeightChange(WidgetHeightResize.step(previewHeightDp, -1, bounds))
+        val outline = MaterialTheme.shapes.large
+        Box(Modifier.clip(outline).border(Sizes.StrokeThick * 2, MaterialTheme.colorScheme.primary, outline)) {
+            content(previewHeightDp)
         }
-        Text(
-            text = stringResource(R.string.widgets_resize_height_dp, previewHeightDp),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f),
-        )
-        StepperButton(
-            label = stringResource(R.string.widgets_resize_increase),
-            icon = Icons.Outlined.Add,
-            enabled = previewHeightDp < bounds.maxDp,
-        ) {
-            onHeightChange(WidgetHeightResize.step(previewHeightDp, 1, bounds))
-        }
-        TextButton(onClick = onDone, modifier = Modifier.heightIn(min = Sizes.MinTouchTarget)) {
-            Text(text = stringResource(R.string.widgets_resize_done))
-        }
+        handle(TOP_HANDLE_SIGN, Modifier.align(Alignment.TopCenter).offset(y = -Sizes.MinTouchTarget / 2))
+        handle(BOTTOM_HANDLE_SIGN, Modifier.align(Alignment.BottomCenter).offset(y = Sizes.MinTouchTarget / 2))
     }
 }
 
+/** A round grip centred on an edge, like the system's: a 48 dp target that is wider than the dot it shows. */
 @Composable
 private fun ResizeHandle(
     sign: Int,
@@ -191,47 +145,46 @@ private fun ResizeHandle(
     onDragStart: () -> Unit,
     onDragDelta: (Float) -> Unit,
     onDragEnd: () -> Unit,
-    onDragCancel: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = Sizes.MinTouchTarget)
-            .clearAndSetSemantics {}
+        modifier = modifier
+            .size(width = Sizes.MinTouchTarget * 2, height = Sizes.MinTouchTarget)
+            .clearAndSetSemantics { testTag = if (sign == TOP_HANDLE_SIGN) TOP_HANDLE_TAG else BOTTOM_HANDLE_TAG }
             .pointerInput(sign) {
-                detectVerticalDragGestures(
-                    onDragStart = { onDragStart() },
-                    onDragEnd = onDragEnd,
-                    onDragCancel = onDragCancel,
-                ) { change, dragAmount ->
-                    change.consume()
-                    onDragDelta(sign * dragAmount)
+                awaitEachGesture {
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    onDragStart()
+                    while (true) {
+                        val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
+                        if (change == null || !change.pressed) break
+                        val dy = change.positionChange().y
+                        if (dy != 0f) {
+                            change.consume()
+                            onDragDelta(sign * dy)
+                        }
+                    }
+                    onDragEnd()
                 }
             },
         contentAlignment = Alignment.Center,
     ) {
         Box(
             Modifier
-                .fillMaxWidth(if (active) HANDLE_BAR_ACTIVE_FRACTION else HANDLE_BAR_FRACTION)
-                .height(if (active) Sizes.StrokeThick * 2 else Sizes.StrokeThick)
-                .background(
-                    if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
-                ),
+                .size(if (active) Sizes.RowIcon else Sizes.ProfileBadge)
+                .background(MaterialTheme.colorScheme.primary, CircleShape),
         )
     }
 }
 
-@Composable
-private fun StepperButton(label: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit) {
-    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(Sizes.MinTouchTarget)) {
-        Icon(imageVector = icon, contentDescription = label)
-    }
-}
-
+internal const val TOP_HANDLE_TAG = "widget-resize-top"
+internal const val BOTTOM_HANDLE_TAG = "widget-resize-bottom"
 private const val TOP_HANDLE_SIGN = -1
 private const val BOTTOM_HANDLE_SIGN = 1
-private const val HANDLE_BAR_FRACTION = 0.35f
-private const val HANDLE_BAR_ACTIVE_FRACTION = 0.5f
+
+/** How long the outline waits for a first touch, and then for the next one, before it saves and closes. */
+private const val IDLE_BEFORE_TOUCH_MS = 4000L
+private const val IDLE_AFTER_RELEASE_MS = 1000L
 
 @Preview(widthDp = 360)
 @Composable

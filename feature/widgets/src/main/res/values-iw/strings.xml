@@ -40,10 +40,8 @@
   <string name="widgets_action_resize">שינוי גודל</string>
   <string name="widgets_action_reconfigure">הגדרה מחדש</string>
   <string name="widgets_action_fixed_height">גובה קבוע</string>
-  <string name="widgets_resize_done">סיום</string>
   <string name="widgets_resize_increase">הגדלת גובה</string>
   <string name="widgets_resize_decrease">הקטנת גובה</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">הוספת וידג׳ט נוסף</string>
   <string name="widgets_action_add_to_stack">הוספה למקבץ</string>
   <string name="widgets_action_remove_from_stack">הסרה מהמקבץ</string>

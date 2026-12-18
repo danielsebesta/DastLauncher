@@ -41,10 +41,8 @@
   <string name="widgets_action_resize">Змінити розмір</string>
   <string name="widgets_action_reconfigure">Налаштувати</string>
   <string name="widgets_action_fixed_height">Фіксована висота</string>
-  <string name="widgets_resize_done">Готово</string>
   <string name="widgets_resize_increase">Збільшити висоту</string>
   <string name="widgets_resize_decrease">Зменшити висоту</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Додати ще віджет</string>
   <string name="widgets_action_add_to_stack">Додати до стека</string>
   <string name="widgets_action_remove_from_stack">Вилучити зі стека</string>

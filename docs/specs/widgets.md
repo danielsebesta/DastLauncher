@@ -55,9 +55,9 @@ The user hosts real Android app widgets on a list-first, one-handed launcher tha
     - Below API 31, pass the `minWidth`, `minHeight`, `maxWidth`, `maxHeight` bounds.
 17. **Resizing:**
     - Entered by tapping `"Resize"` in the widget's edit toolbar or entering Edit mode on the Widget page.
-    - Draws an outline around the widget with top/bottom drag handles and explicit `-` / `+` height stepper buttons (`16 dp` steps).
+    - Draws an outline around the widget with top and bottom drag handles. The edges follow the finger with no touch slop and no snapping; there are no stepper buttons, no height number and no Done button. When the finger lifts, the height settles on the `16 dp` grid with one haptic tick. The height is saved and resizing ends by itself after 1 s without a touch (4 s if the user never touches an edge); touching an edge again keeps it open.
     - Respects `providerInfo.resizeMode`: if `RESIZE_VERTICAL` is absent (`RESIZE_NONE` or `RESIZE_HORIZONTAL` only), resizing is disabled with `"Fixed height"` shown. Horizontal resizing is absent in 1.0 because DastLauncher uses a single-column layout.
-    - Clamps height between `effectiveMinHeight` and `effectiveMaxHeight`. Calls `updateAppWidgetSize` once the drag settles (or on each stepper tap) and persists `heightDp` in Room.
+    - Clamps height between `effectiveMinHeight` and `effectiveMaxHeight`. Calls `updateAppWidgetSize` when the height is saved (at idle, or at once for an accessibility action) and persists `heightDp` in Room.
 18. **Rounded corners on API 31+:**
     - On Android 12 (API 31) and later, DastLauncher reads `@android:dimen/system_app_widget_background_radius` (clamped to the host's corner cap) and clips each `AppWidgetHostView` container with `clipToOutline = true` to that corner radius (`PLAN.md` §5). Providers using `system_app_widget_background_radius` and `system_app_widget_inner_radius` align naturally, and legacy rectangular widgets gain clean rounded corners without overlapping edges.
 
@@ -125,8 +125,8 @@ All settings live in **Settings > Widgets**.
 ## 5. Accessibility
 
 - **TalkBack:** each widget container announces its widget label and profile (`"Weather, work"`), plus custom accessibility actions: `"Resize"`, `"Reconfigure"` (if supported), `"Move up"` / `"Move down"` (on Widget page), `"Next widget"` / `"Previous widget"` (in stacks), and `"Remove"`. Placeholder cards announce their state and expose `"Set up"`, `"Reload"`, `"Replace"`, and `"Remove"` buttons in reading order.
-- **Switch Access:** resizing uses focusable `+` / `-` height stepper buttons (`>= 48 dp` targets); reordering uses `"Move up"` / `"Move down"`; stack paging uses focusable `"Previous"` / `"Next"` controls in Edit/focus mode. Zero drag-only or swipe-only widget operations exist (`PLAN.md` §4).
-- **Large text (200 %):** picker rows, stack indicators, edit toolbars, and placeholder cards grow and wrap without clipping. Users can increase widget height via steppers if provider `RemoteViews` wrap onto more lines.
+- **Switch Access:** resizing uses the custom accessibility actions "Increase height" and "Decrease height" on the resize outline (`16 dp` per action, saved at once); reordering uses `"Move up"` / `"Move down"`; stack paging uses focusable `"Previous"` / `"Next"` controls in Edit/focus mode. Zero drag-only or swipe-only widget operations exist (`PLAN.md` §4).
+- **Large text (200 %):** picker rows, stack indicators, edit toolbars, and placeholder cards grow and wrap without clipping. Users can increase widget height by dragging an edge, or with the "Increase height" action, if provider `RemoteViews` wrap onto more lines.
 - **Reduced motion:** stack paging, edit outlines, and resize adjustments snap or crossfade without spring bounce.
 - **RTL:** picker, edit toolbars, and stack paging mirror for RTL. Home inline horizontal exclusion margin follows `Thumb side` so the Rail always stays clear.
 - **Keyboard:** Tab/arrow keys navigate between widgets and controls; Shift+F10 or context-menu key opens the widget's edit menu.
@@ -158,7 +158,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 2. Adding a widget whose provider requires configuration launches configure via `startAppWidgetConfigureActivityForResult` (including on API 34–37 without BAL block); cancelling `RESULT_CANCELED` deletes the `appWidgetId` and adds no slot.
 3. Adding a widget with `WIDGET_FEATURE_CONFIGURATION_OPTIONAL` on API 31+ places it immediately without forcing configuration, while `"Reconfigure"` remains available in its edit menu.
 4. Process death simulation: start configuration, kill the DastLauncher process (`am kill`), return `RESULT_OK` from configure — the widget finishes binding and appears; repeat and return `RESULT_CANCELED` — no slot appears and the ID is deleted; force-stop without finishing — cold start sweeps the orphan ID.
-5. Resizing updates `heightDp` in 16 dp steps clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
+5. Resizing updates `heightDp`, snapped to the 16 dp grid on release and clamped to `minResizeHeight` / `maxResizeHeight`, calls `updateAppWidgetSize` with `OPTION_APPWIDGET_SIZES` on API 31+, and survives configuration change and process restart.
 6. A stack holds up to 4 widgets, maintains uniform height across pages without shifting Favourites below it, lets scrollable inner `RemoteViews` scroll vertically, and unstacks cleanly when reduced to 1 item.
 7. On API 31+, a widget without its own rounded background is clipped cleanly to `system_app_widget_background_radius`.
 8. Sending `ACTION_CONFIRM_PIN_APPWIDGET` while DastLauncher holds `ROLE_HOME` shows the confirmation sheet with preview; accepting binds and places the widget, declining cleans up the ID.
@@ -167,7 +167,7 @@ Checked against `developer.android.com` for API 29–37 on 2026-12-12.
 11. Injecting a throwing `RemoteViews` / view inflation failure shows `"Widget couldn't load"` with `"Reload"` and `"Remove"` without crashing Home.
 12. Exporting a backup contains zero `appWidgetId` or `profileSerial` integers; importing it onto a fresh emulator creates `"Set up"` placeholders (or `"App not installed"` when absent), and tapping `"Set up"` binds and configures one widget at a time.
 13. Pausing the work profile overlays work widgets with `"Work apps paused"` and blocks touches to them; Private Space exposes zero providers in the picker and accepts zero widgets.
-14. Switch Access can add, page a stack, resize height via `+` / `-` steppers, reorder on the Widget page, and remove a widget without dragging or swiping.
+14. Switch Access can add, page a stack, resize height via the "Increase height" / "Decrease height" actions, reorder on the Widget page, and remove a widget without dragging or swiping.
 15. The host view subclass (rules 30–31): a vertical drag on a scrollable test widget scrolls the widget and not Home; a horizontal drag on a stack pages it; a long-press on a widget opens its edit menu even when the child consumes touches; a system back-gesture cancel reaches the child as a cancel. Tested with a fake child view in Robolectric and once on a device with a real collection widget.
 16. `startListening` is not called while the settings activity is in front (rule 32), checked with a fake host.
 

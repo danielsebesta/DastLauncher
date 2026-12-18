@@ -39,10 +39,8 @@
     <string name="widgets_action_resize">Boyutlandır</string>
     <string name="widgets_action_reconfigure">Yapılandır</string>
     <string name="widgets_action_fixed_height">Sabit yükseklik</string>
-    <string name="widgets_resize_done">Bitti</string>
     <string name="widgets_resize_increase">Yüksekliği artır</string>
     <string name="widgets_resize_decrease">Yüksekliği azalt</string>
-    <string name="widgets_resize_height_dp">%1$d dp</string>
     <string name="widgets_action_add_another">Başka widget ekle</string>
     <string name="widgets_action_add_to_stack">Yığına ekle</string>
     <string name="widgets_action_remove_from_stack">Yığından kaldır</string>

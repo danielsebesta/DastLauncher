@@ -39,10 +39,8 @@
   <string name="widgets_action_resize">Formaat wijzigen</string>
   <string name="widgets_action_reconfigure">Widget instellen</string>
   <string name="widgets_action_fixed_height">Vaste hoogte</string>
-  <string name="widgets_resize_done">Gereed</string>
   <string name="widgets_resize_increase">Hoogte vergroten</string>
   <string name="widgets_resize_decrease">Hoogte verkleinen</string>
-  <string name="widgets_resize_height_dp">%1$d dp</string>
   <string name="widgets_action_add_another">Nog een widget toevoegen</string>
   <string name="widgets_action_add_to_stack">Aan de stapel toevoegen</string>
   <string name="widgets_action_remove_from_stack">Uit de stapel verwijderen</string>

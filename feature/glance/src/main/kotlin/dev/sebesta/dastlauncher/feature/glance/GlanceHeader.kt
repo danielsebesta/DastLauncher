@@ -3,8 +3,6 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -23,13 +21,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
+import dev.sebesta.dastlauncher.core.designsystem.motion.topStartOrigin
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -184,12 +187,17 @@ private fun Slot(
 ) {
     ExpressiveMotion {
         val spatial: FiniteAnimationSpec<IntSize> = MaterialTheme.motionScheme.defaultSpatialSpec()
+        val spatialScale: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
         val effects: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultEffectsSpec()
+        // The slot grows from the top of its start edge, under the date line it belongs to, while its bounds
+        // settle on the size spring below; a centre origin made the text drift sideways as it arrived.
+        val origin = topStartOrigin(isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
         AnimatedContent(
             targetState = slot,
             modifier = modifier,
             transitionSpec = {
-                val fade = fadeIn(effects) togetherWith fadeOut(effects)
+                val fade = spatialFadeIn(effects, spatialScale, transformOrigin = origin) togetherWith
+                    spatialFadeOut(effects, spatialScale, transformOrigin = origin)
                 fade.using(SizeTransform(clip = false) { _, _ -> spatial })
             },
             label = "glance slot",

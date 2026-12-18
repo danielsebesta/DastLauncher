@@ -1,10 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -27,11 +23,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
+import dev.sebesta.dastlauncher.core.designsystem.motion.thumbEdgeOrigin
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
@@ -64,11 +67,21 @@ internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEv
         CommittedRail(scene)
         SelectedEntryBubble(scene)
         val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+        val spatial = MaterialTheme.motionScheme.fastSpatialSpec<IntOffset>()
+        // The coach mark travels in from the rail edge it teaches and back out the same way. The home surface
+        // pins its layout direction, so the thumb side is the physical side here in RTL too.
+        val teachTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
         // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
         AnimatedVisibility(
             visible = showTeachHint,
-            enter = fadeIn(effects),
-            exit = fadeOut(effects),
+            enter = spatialSlideInHorizontally(effects, spatial) { fullWidth ->
+                teachTravel * fullWidth /
+                    TEACH_SLIDE_DIVISOR
+            },
+            exit = spatialSlideOutHorizontally(effects, spatial) { fullWidth ->
+                teachTravel * fullWidth /
+                    TEACH_SLIDE_DIVISOR
+            },
             label = "rail teach hint",
         ) {
             RailTeachHint(
@@ -107,7 +120,21 @@ private fun SelectedEntryBubble(scene: HomeScene) {
         entry = scene.entries.getOrNull(controller.selectedEntry.intValue),
         layout = scene.metrics.layout,
         controller = controller,
+        thumbSideIsRight = scene.state.preferences.thumbSide == ThumbSide.Right,
     )
+}
+
+@Composable
+private fun rememberWaveReach(density: Density): WaveReach {
+    val reducedEffects = DastTheme.reducedEffects
+    return remember(density, reducedEffects) {
+        WaveReach(
+            base = with(density) { HomeTokens.WaveBase.toPx() },
+            deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
+            cap = with(density) { HomeTokens.WaveCap.toPx() },
+            share = waveShare(reducedEffects),
+        )
+    }
 }
 
 /**
@@ -116,19 +143,16 @@ private fun SelectedEntryBubble(scene: HomeScene) {
  * placement clamps hold for the expressive bubble at every font scale.
  */
 @Composable
-private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: RailController) {
+private fun RailLetterBubble(
+    entry: RailEntry?,
+    layout: RailLayout,
+    controller: RailController,
+    thumbSideIsRight: Boolean,
+) {
     val density = LocalDensity.current
     val gap = with(density) { HomeTokens.BubbleGap.toPx() }
     val lift = with(density) { HomeTokens.BubbleLift.toPx() }
-    val reducedEffects = DastTheme.reducedEffects
-    val reach = remember(density, reducedEffects) {
-        WaveReach(
-            base = with(density) { HomeTokens.WaveBase.toPx() },
-            deadZone = with(density) { HomeTokens.WaveDeadZone.toPx() },
-            cap = with(density) { HomeTokens.WaveCap.toPx() },
-            share = waveShare(reducedEffects),
-        )
-    }
+    val reach = rememberWaveReach(density)
     val measured = remember { intArrayOf(0, 0) }
     val fallbackDiameter = with(density) { Sizes.LetterBubble.toPx() }
     val glyphColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -138,8 +162,19 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
 
     RetainedAnimatedVisibility(
         value = shownEntry,
-        enter = fadeIn(effects) + scaleIn(spatial, initialScale = BUBBLE_HIDDEN_SCALE),
-        exit = fadeOut(effects) + scaleOut(spatial, targetScale = BUBBLE_HIDDEN_SCALE),
+        // The bubble grows from the rail edge at the finger's height, where the scrub put it, not from its centre.
+        enter = spatialFadeIn(
+            effects,
+            spatial,
+            initialScale = BUBBLE_HIDDEN_SCALE,
+            transformOrigin = thumbEdgeOrigin(thumbSideIsRight),
+        ),
+        exit = spatialFadeOut(
+            effects,
+            spatial,
+            targetScale = BUBBLE_HIDDEN_SCALE,
+            transformOrigin = thumbEdgeOrigin(thumbSideIsRight),
+        ),
         modifier = Modifier.graphicsLayer {
             val diameter = if (measured[0] == 0 && measured[1] == 0) {
                 fallbackDiameter
@@ -169,3 +204,5 @@ private fun RailLetterBubble(entry: RailEntry?, layout: RailLayout, controller: 
         )
     }
 }
+
+private const val TEACH_SLIDE_DIVISOR = 4

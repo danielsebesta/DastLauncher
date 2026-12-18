@@ -1,8 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,16 +31,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroup
 import dev.sebesta.dastlauncher.core.designsystem.component.SegmentedCardGroupScope
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsNavigationRow
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
@@ -124,9 +127,21 @@ internal fun DastQuickPickContent(
             compact = true,
         )
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+        // The rows travel the way the switch moved: towards the end for the swipe-up slot, back towards the
+        // start for the tap slot, mirrored in RTL so the travel always matches the switch under the finger.
+        val towardsEnd = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
         AnimatedContent(
             targetState = slot,
-            transitionSpec = { fadeIn(effects) togetherWith fadeOut(effects) },
+            transitionSpec = {
+                val direction = if (targetState == DastButtonSlot.SwipeUp) towardsEnd else -towardsEnd
+                spatialSlideInHorizontally(effects, spatial) { fullWidth ->
+                    direction * fullWidth / SLIDE_DIVISOR
+                } togetherWith
+                    spatialSlideOutHorizontally(effects, spatial) { fullWidth ->
+                        -direction * fullWidth / SLIDE_DIVISOR
+                    }
+            },
             label = "dast quick pick slot",
         ) { selectedSlot ->
             SegmentedCardGroup {
@@ -211,3 +226,5 @@ private fun DastQuickPickSwipeUpPreview() {
         )
     }
 }
+
+private const val SLIDE_DIVISOR = 6

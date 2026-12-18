@@ -1,8 +1,6 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Box
@@ -47,11 +45,14 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.component.LetterBubble
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideInHorizontally
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialSlideOutHorizontally
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.ProvideScrimContentColors
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
+import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.core.ui.input.onWheelScroll
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
@@ -446,13 +447,26 @@ private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (Hom
     ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
         BottomCornerPanes(scene, onEvent)
         val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        val railSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+        // The rail travels in from the thumb edge it lives on and back out when a sheet takes the screen. The
+        // surface pins its layout direction, so the thumb side is the physical side here in RTL too. The travel
+        // is a share of the pane, which spans the surface, so it stays a short settle rather than a crossing.
+        val railTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
         AnimatedVisibility(
             visible = !scene.state.sheetOpen && scene.state.preferences.showRail,
-            enter = fadeIn(railEffects),
-            exit = fadeOut(railEffects),
+            enter = spatialSlideInHorizontally(railEffects, railSpatial) { fullWidth ->
+                railTravel * fullWidth /
+                    RAIL_SLIDE_DIVISOR
+            },
+            exit = spatialSlideOutHorizontally(railEffects, railSpatial) { fullWidth ->
+                railTravel * fullWidth /
+                    RAIL_SLIDE_DIVISOR
+            },
             label = "rail pane",
         ) {
             RailPane(scene, showTeachHint = scene.state.railTeach && atRest, onEvent = onEvent)
         }
     }
 }
+
+private const val RAIL_SLIDE_DIVISOR = 12

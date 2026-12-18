@@ -13,14 +13,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -36,6 +35,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.component.DastMark
 import dev.sebesta.dastlauncher.core.designsystem.focus.focusRing
 import dev.sebesta.dastlauncher.core.designsystem.focus.rememberFocusRingColors
@@ -67,7 +67,9 @@ internal fun DastButton(
     modifier: Modifier = Modifier,
 ) {
     val interactions = remember { MutableInteractionSource() }
-    val pressed by interactions.collectIsPressedAsState()
+    // Kept as state, never read here: the press animation below reads it in its own scope and the moving values
+    // are only read in the graphics layer, so a press frame redraws the button instead of recomposing it.
+    val pressed = interactions.collectIsPressedAsState()
     val currentOnAction by rememberUpdatedState(onAction)
     val currentOnChoose by rememberUpdatedState(onChoose)
     val currentSwipeUp by rememberUpdatedState(state.swipeUp)
@@ -76,19 +78,23 @@ internal fun DastButton(
     val swipeLabel = stringResource(R.string.home_dast_swipe_up, state.swipeUp.label(state.swipeApp))
     val chooseLabel = stringResource(R.string.home_action_button_choose)
     val swipes = state.swipeUp != DastButtonAction.Nothing
-    var swipeProgress by remember { mutableFloatStateOf(0f) }
+    val swipeProgress = remember { mutableFloatStateOf(0f) }
     ExpressiveMotion {
-        val look = rememberDastButtonLook(pressed)
-        val lift = easedLift(swipeProgress)
+        val look = rememberDastButtonLook { pressed.value }
+        val lift = easedLift { swipeProgress.floatValue }
         Box(
             modifier = modifier
                 .size(HomeTokens.ActionButtonSize)
                 .dastButtonFocus(onChoose)
                 .graphicsLayer {
-                    scaleX = look.pressScale
-                    scaleY = look.pressScale
+                    // Draw phase: the animated scale and corner are read here, so each spring frame only
+                    // invalidates this layer. The clip rides the same layer, over the background and ripple
+                    // inside it, exactly where the old clip modifier sat.
+                    scaleX = look.pressScale.value
+                    scaleY = look.pressScale.value
+                    clip = true
+                    shape = look.shape()
                 }
-                .clip(look.shape)
                 .background(dastButtonContainer())
                 .combinedClickable(
                     interactionSource = interactions,
@@ -101,52 +107,62 @@ internal fun DastButton(
                 )
                 .swipeUpToRun(
                     enabled = swipes,
-                    onProgress = { swipeProgress = it },
+                    onProgress = { swipeProgress.floatValue = it },
                     onSwipe = { currentOnAction(currentSwipeUp) },
                 )
-                .semantics {
-                    contentDescription = name
-                    tapState?.let { stateDescription = it }
-                    customActions = listOfNotNull(
-                        CustomAccessibilityAction(swipeLabel) {
-                            currentOnAction(currentSwipeUp)
-                            true
-                        }.takeIf { swipes },
-                        CustomAccessibilityAction(chooseLabel) {
-                            currentOnChoose()
-                            true
-                        },
-                    )
-                }
+                .dastButtonSemantics(
+                    name,
+                    tapState,
+                    swipeLabel,
+                    chooseLabel,
+                    swipes,
+                    currentOnAction,
+                    currentSwipeUp,
+                    currentOnChoose,
+                )
                 .testTag(HomeTestTags.ACTION_BUTTON),
             contentAlignment = Alignment.Center,
         ) {
-            DastButtonGlyph(state, Modifier.graphicsLayer { translationY = -lift * SwipeLiftDistance.toPx() })
+            DastButtonGlyph(
+                state,
+                Modifier.graphicsLayer { translationY = -lift.value * SwipeLiftDistance.toPx() },
+            )
         }
     }
 }
 
-/** The button's outline and how far it is squeezed by a press. */
-private class DastButtonLook(val shape: Shape, val pressScale: Float)
+/**
+ * The button's outline and how far it is squeezed by a press, as state the draw phase reads. [shape] builds the
+ * outline from the corner state, so it must only be called inside a graphics-layer or draw block.
+ */
+private class DastButtonLook(
+    val pressScale: State<Float>,
+    private val corner: State<Dp>,
+    private val iconShape: Shape?,
+) {
+    fun shape(): Shape = iconShape ?: roundedCornerShape(corner.value)
+}
 
 /**
  * Under a chosen icon shape the outline stays that shape and the press squeezes the whole button; under the system
- * shape the corners tighten as before.
+ * shape the corners tighten as before. The pressed state is read in this scope alone, and the animated values are
+ * handed out as state, so no spring frame recomposes the button or rebuilds its shape in composition.
  */
 @Composable
-private fun rememberDastButtonLook(pressed: Boolean): DastButtonLook {
+private fun rememberDastButtonLook(isPressed: () -> Boolean): DastButtonLook {
     val iconShape = chosenIconShapeOrNull()
-    val pressScale by animateFloatAsState(
+    val pressed = isPressed()
+    val pressScale = animateFloatAsState(
         targetValue = if (pressed && iconShape != null) PRESSED_SCALE else 1f,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "dast button press",
     )
-    val corner by animateDpAsState(
+    val corner = animateDpAsState(
         targetValue = if (pressed) HomeTokens.ActionButtonPressedCorner else HomeTokens.ActionButtonCorner,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "dast button corner",
     )
-    return DastButtonLook(iconShape ?: roundedCornerShape(corner), pressScale)
+    return remember(pressScale, corner, iconShape) { DastButtonLook(pressScale, corner, iconShape) }
 }
 
 /** Keyboard and gamepad on the button: the focus ring, and the context key that opens the chooser (spec rules 1, 6). */
@@ -202,13 +218,20 @@ private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit,
     }
 }
 
-/** The glyph follows the finger exactly while it drags, then springs back with the motion scheme. */
+/**
+ * The glyph follows the finger exactly while it drags, then springs back with the motion scheme. The progress is
+ * read in this scope alone and the eased value is handed out as state for the glyph's graphics layer, so a drag
+ * frame redraws the glyph instead of recomposing the button.
+ */
 @Composable
-private fun easedLift(progress: Float): Float = animateFloatAsState(
-    targetValue = progress,
-    animationSpec = if (progress == 0f) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
-    label = "dast button lift",
-).value
+private fun easedLift(progress: () -> Float): State<Float> {
+    val current = progress()
+    return animateFloatAsState(
+        targetValue = current,
+        animationSpec = if (current == 0f) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
+        label = "dast button lift",
+    )
+}
 
 @Preview
 @Composable

@@ -4,8 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +30,10 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastLoadingIndicator
 import dev.sebesta.dastlauncher.core.designsystem.component.EmptyState
 import dev.sebesta.dastlauncher.core.designsystem.motion.AnimatedStateContent
 import dev.sebesta.dastlauncher.core.designsystem.motion.RetainedAnimatedVisibility
+import dev.sebesta.dastlauncher.core.designsystem.motion.SPATIAL_OVERLAY_SCALE
+import dev.sebesta.dastlauncher.core.designsystem.motion.SPATIAL_PHASE_SCALE
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeIn
+import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
@@ -62,6 +64,7 @@ fun HomeScreen(
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     Box(modifier.fillMaxSize()) {
         AnimatedStateContent(
             state = state,
@@ -77,7 +80,9 @@ fun HomeScreen(
                 if (initialState == HomePhase.Loading && targetState == HomePhase.Ready) {
                     EnterTransition.None togetherWith ExitTransition.None
                 } else {
-                    fadeIn(effects) togetherWith fadeOut(effects)
+                    // Every other phase change settles spatially as well as fading, so it never reads as a cut.
+                    spatialFadeIn(effects, spatial, initialScale = SPATIAL_PHASE_SCALE) togetherWith
+                        spatialFadeOut(effects, spatial, targetScale = SPATIAL_PHASE_SCALE)
                 }
             },
             label = "home screen phase",
@@ -128,6 +133,7 @@ private fun HomeReadyOverlays(
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     CompositionLocalProvider(LocalLayoutDirection provides overlayDirection) {
         RowPopupHost(
             popup = readyState.rowPopup,
@@ -161,8 +167,8 @@ private fun HomeReadyOverlays(
         }
         RetainedAnimatedVisibility(
             value = readyState.breakerPause,
-            enter = fadeIn(effects),
-            exit = fadeOut(effects),
+            enter = spatialFadeIn(effects, spatial, initialScale = SPATIAL_OVERLAY_SCALE),
+            exit = spatialFadeOut(effects, spatial, targetScale = SPATIAL_OVERLAY_SCALE),
             label = "usage breaker pause",
         ) { pause ->
             UsageBreakerPause(

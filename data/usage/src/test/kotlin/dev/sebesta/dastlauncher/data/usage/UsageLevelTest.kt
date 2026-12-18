@@ -21,4 +21,22 @@ class UsageLevelTest {
         assertEquals(0, snapshot.level(key))
         assertEquals(3, snapshot.level(UsageKey(UsageKind.App, "c/d"), floor = UsageLevel.FAVOURITE_FLOOR))
     }
+
+    @Test
+    fun `scores far above the top bound stay at the maximum level`() {
+        assertEquals(UsageLevel.MAX, UsageLevel.fromScore(1_000_000.0))
+        assertEquals(UsageLevel.MAX, UsageLevel.fromScore(Double.POSITIVE_INFINITY))
+    }
+
+    @Test
+    fun `negative and NaN scores are level zero`() {
+        assertEquals(0, UsageLevel.fromScore(-1.0))
+        assertEquals(0, UsageLevel.fromScore(Double.NaN))
+    }
+
+    @Test
+    fun `the favourite floor is the first level above zero and the maximum is five`() {
+        assertEquals(1, UsageLevel.FAVOURITE_FLOOR)
+        assertEquals(5, UsageLevel.MAX)
+    }
 }

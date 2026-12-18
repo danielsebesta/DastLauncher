@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.usage
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.sqrt
 
@@ -45,5 +46,38 @@ class UsageDecayTest {
     private companion object {
         const val MILLIS_PER_DAY = 86_400_000.0
         const val EPSILON = 1e-9
+    }
+
+    @Test
+    fun `a zero score stays zero however old it is`() {
+        val zero = UsageRecord(score = 0.0, lastUsedMillis = lastUsed)
+        val now = lastUsed + 365 * MILLIS_PER_DAY.toLong()
+        assertEquals(0.0, UsageDecay.decayed(zero, now, halfLifeDays = 4), EPSILON)
+    }
+
+    @Test
+    fun `very old scores decay towards zero without going negative`() {
+        val now = lastUsed + 3650 * MILLIS_PER_DAY.toLong()
+        val decayed = UsageDecay.decayed(record, now, halfLifeDays = 4)
+        assertTrue(decayed >= 0.0)
+        assertTrue(decayed < 1e-200)
+    }
+
+    @Test
+    fun `quicker ranking speeds decay the same record further`() {
+        val now = lastUsed + 14 * MILLIS_PER_DAY.toLong()
+        val slowly = UsageDecay.decayed(record, now, checkNotNull(RankingSpeed.Slowly.halfLifeDays))
+        val normal = UsageDecay.decayed(record, now, checkNotNull(RankingSpeed.Normal.halfLifeDays))
+        val quickly = UsageDecay.decayed(record, now, checkNotNull(RankingSpeed.Quickly.halfLifeDays))
+        assertTrue(slowly > normal)
+        assertTrue(normal > quickly)
+    }
+
+    @Test
+    fun `ranking speeds carry their half lives and Off records nothing`() {
+        assertEquals(null, RankingSpeed.Off.halfLifeDays)
+        assertEquals(30, RankingSpeed.Slowly.halfLifeDays)
+        assertEquals(14, RankingSpeed.Normal.halfLifeDays)
+        assertEquals(4, RankingSpeed.Quickly.halfLifeDays)
     }
 }

@@ -93,4 +93,45 @@ class InMemoryUsageStoreTest {
         open(3)
         assertEquals(0, store.snapshot().level(key.copy(profile = ProfileKind.Work)))
     }
+
+    @Test
+    fun `a first open scores one and stamps the moment`() = runTest {
+        now = 1_000L
+        store.recordOpen(key)
+        val snapshot = store.snapshot()
+        assertEquals(1, snapshot.level(key))
+        assertEquals(1_000L, snapshot.lastUsedMillis(key))
+    }
+
+    @Test
+    fun `an open after one half life adds one to the decayed score and moves the stamp`() = runTest {
+        open(2)
+        now = days(14)
+        store.recordOpen(key)
+        // Decayed 2 -> 1, plus the new open -> 2: level 1, and the stamp moves to now.
+        val snapshot = store.snapshot()
+        assertEquals(1, snapshot.level(key))
+        assertEquals(now, snapshot.lastUsedMillis(key))
+    }
+
+    @Test
+    fun `snapshot decays to now without consuming the stored score`() = runTest {
+        open(3)
+        now = days(14)
+        assertEquals(1, store.snapshot().level(key))
+        assertEquals(1, store.snapshot().level(key))
+        now = 0L
+        assertEquals(2, store.snapshot().level(key))
+    }
+
+    @Test
+    fun `clear deletes records of every kind`() = runTest {
+        val setting = UsageKey(UsageKind.Setting, "theme")
+        open(3)
+        store.recordOpen(setting)
+        store.clear()
+        val snapshot = store.snapshot()
+        assertEquals(0, snapshot.level(key))
+        assertNull(snapshot.lastUsedMillis(setting))
+    }
 }

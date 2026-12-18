@@ -8,16 +8,20 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.io.IOException
 import java.util.Base64
 import java.util.UUID
 
@@ -203,5 +207,38 @@ class DataStoreUsageStoreTest {
     private fun encodedPrefixed(raw: String): String {
         val encoded = Base64.getUrlEncoder().withoutPadding().encodeToString(raw.toByteArray(Charsets.UTF_8))
         return "usage_$encoded"
+    }
+
+    @Test
+    fun `an unreadable file reads as empty instead of failing`() = runBlocking {
+        val failing = DataStoreUsageStore(
+            FailingDataStore(IOException("unreadable")),
+            clock = { now },
+            speed = { speed },
+        )
+        assertEquals(0, failing.snapshot().level(key))
+    }
+
+    @Test
+    fun `a non-IO read failure still propagates`() = runBlocking {
+        val failing = DataStoreUsageStore(
+            FailingDataStore(IllegalStateException("broken")),
+            clock = { now },
+            speed = { speed },
+        )
+        try {
+            failing.snapshot()
+            fail("expected the read failure to propagate")
+        } catch (expected: IllegalStateException) {
+            assertEquals("broken", expected.message)
+        }
+    }
+
+    private class FailingDataStore(private val failure: Exception) : DataStore<Preferences> {
+        override val data: Flow<Preferences> = flow { throw failure }
+
+        override suspend fun updateData(
+            transform: suspend (Preferences) -> Preferences,
+        ): Preferences = throw failure
     }
 }

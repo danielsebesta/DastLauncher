@@ -71,90 +71,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-@OptIn(ExperimentalCoroutinesApi::class)
-class SearchViewModelTest {
-    private companion object {
-        const val NANOS_PER_MILLI = 1_000_000L
-    }
-
-    @get:Rule
-    val mainDispatcherRule = MainDispatcherRule()
-
-    private val maps = app("Maps")
-    private val workMail = app("Mail", ProfileKind.Work)
-    private val engine = FakeSearchEngine()
-    private val index = FakeAppIndexRepository(indexOf(maps, workMail))
-
-    // Frozen clock: wall-clock decay could push a fixture score just below its usage-level bound mid-test.
-    private val usage = RecordingUsageStore(InMemoryUsageStore(clock = { 0L }))
-    private val launcher = FakeAppLauncher()
-    private val contactOpener = FakeContactOpener()
-    private val shortcutLauncher = FakeShortcutLauncher()
-    private val launcherSettingsOpener = FakeLauncherSettingsOpener()
-    private val appSettingsOpener = FakeAppSettingsOpener()
-    private val copier = FakeResultCopier()
-    private val chips = FakeChipRunner()
-    private val banners = FakeBannerSource()
-    private val store = FakeStoreSearch()
-    private val preferences = FakeSearchPreferences()
-    private val options = FakeSearchOptionPreferences()
-    private val engines = FakeMenuEngines()
-    private val privacy = FakeWebPrivacy()
-    private val swipeUp = FakeSwipeUpSearch()
-    private var now = 0L
-    private val memory = SearchTextMemory { now }
-
-    private fun TestScope.viewModel(): SearchViewModel {
-        val opener = SearchOpener(
-            index,
-            launcher,
-            contactOpener,
-            shortcutLauncher,
-            copier,
-            chips,
-            store,
-            launcherSettingsOpener,
-            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
-            FakeSystemSettingsOpener(),
-        )
-        val menu = SearchMenuHost(preferences, options, engines, privacy, swipeUp)
-        val viewModel = SearchViewModel(
-            engine,
-            index,
-            usage,
-            opener,
-            banners,
-            store,
-            memory,
-            menu,
-            PrivateSpaceSearchOpener(index, FakePrivateSpaceSettingsOpener(), backgroundScope),
-            appSettingsOpener,
-            SavedStateHandle(),
-        )
-        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
-        return viewModel
-    }
-
-    private val SearchViewModel.state get() = uiState.value
-
-    private fun SearchViewModel.type(text: String) = onEvent(SearchEvent.TextChanged(text))
-
-    private fun SearchViewModel.enter() = onEvent(SearchEvent.EnterPressed)
-
-    private fun SearchViewModel.appRows(): List<SearchRow> =
-        (state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>().single().rows
-
-    private fun SearchViewModel.rowsOf(source: SearchSource): List<SearchRow> =
-        (state.body as SearchBody.Results).blocks.filterIsInstance<SearchBlock.Rows>()
-            .first { it.source == source }
-            .rows
-
-    private suspend fun answer(
-        text: String,
-        source: SearchSource,
-        vararg results: SearchResult,
-        best: SearchResult? = null,
-    ) = engine.run(text).emit(response(text, mapOf(source to results.toList()), bestMatch = best))
+class SearchViewModelTest : SearchViewModelFixture() {
 
     @Test
     fun `empty text shows the hint and Enter does nothing`() = runTest {
@@ -210,6 +127,31 @@ class SearchViewModelTest {
         answer("ma", SearchSource.Apps, fresh, best = fresh)
 
         assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
+    }
+
+    @Test
+    fun `results of the previous text are not shown under the new text`() = runTest {
+        val viewModel = viewModel()
+        viewModel.type("ma")
+        val hit = appResult(maps)
+        answer("ma", SearchSource.Apps, hit, best = hit)
+        assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
+
+        // The new run has not answered yet: no rows, chips or best match of "ma" may show or be tapped.
+        viewModel.type("mai")
+        assertEquals("mai", viewModel.state.text)
+        assertTrue(viewModel.state.chips.isEmpty())
+        assertNull(viewModel.state.bestMatchKey)
+        val blocks = (viewModel.state.body as SearchBody.Results).blocks
+        assertTrue(blocks.filterIsInstance<SearchBlock.Rows>().all { it.rows.isEmpty() })
+    }
+
+    @Test
+    fun `the typed text is never put in saved state`() = runTest {
+        val savedState = SavedStateHandle()
+        val viewModel = viewModel(savedState)
+        viewModel.type("secret query")
+        assertFalse(savedState.keys().any { savedState.get<Any>(it) == "secret query" })
     }
 
     @Test
@@ -595,197 +537,5 @@ class SearchViewModelTest {
 
         assertEquals(SearchBody.NoResults, viewModel.state.body)
         assertEquals(0, launcherSettingsOpener.opened)
-    }
-
-    @Test
-    fun `a card's Allow asks the screen for the permission its source needs`() = runTest {
-        banners.banners.value = listOf(SearchBanner.Contacts)
-        val viewModel = viewModel()
-
-        viewModel.onEvent(SearchEvent.BannerConfirmed(SearchBanner.Contacts))
-        assertEquals(ContactsPermission.PERMISSION, viewModel.state.permissionToAsk)
-
-        viewModel.onEvent(SearchEvent.PermissionAnswered)
-        assertNull(viewModel.state.permissionToAsk)
-        assertEquals(1, banners.refreshed)
-    }
-
-    @Test
-    fun `coming back to the front reads the sources again`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.onEvent(SearchEvent.Resumed)
-
-        assertEquals(1, banners.refreshed)
-    }
-
-    @Test
-    fun `closing keeps the text, and the screen confirms the close`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("ma")
-        viewModel.onEvent(SearchEvent.CloseRequested)
-        assertTrue(viewModel.state.closeRequested)
-        assertEquals("ma", viewModel.state.text)
-
-        viewModel.onEvent(SearchEvent.CloseHandled)
-        assertFalse(viewModel.state.closeRequested)
-    }
-
-    @Test
-    fun `the store row shows for typed text and hides without text`() = runTest {
-        val viewModel = viewModel()
-        assertNull(viewModel.state.store)
-        viewModel.type("maps")
-        assertEquals(StoreApp("Play Store"), viewModel.state.store)
-    }
-
-    @Test
-    fun `the store row is hidden when no store resolves and returns when one appears`() = runTest {
-        store.store = null
-        val viewModel = viewModel()
-        viewModel.type("maps")
-        assertNull(viewModel.state.store)
-        store.store = StoreApp(null)
-        viewModel.onEvent(SearchEvent.Resumed)
-        assertEquals(StoreApp(null), viewModel.state.store)
-    }
-
-    @Test
-    fun `tapping the store row opens the store with the text and closes search`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("maps")
-        viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
-        assertEquals(listOf("maps"), store.opened)
-        assertTrue(viewModel.state.closeRequested)
-    }
-
-    @Test
-    fun `a store that cannot open keeps search open and says so`() = runTest {
-        store.succeeds = false
-        val viewModel = viewModel()
-        viewModel.type("maps")
-        viewModel.onEvent(SearchEvent.StoreSearchClicked("maps"))
-        assertFalse(viewModel.state.closeRequested)
-        assertEquals(SearchMessage.NothingCanOpen, viewModel.state.message)
-    }
-
-    @Test
-    fun `search opens with the character a hardware key typed`() = runTest {
-        val viewModel = viewModel()
-
-        viewModel.onEvent(SearchEvent.Opened("k"))
-
-        assertEquals("k", viewModel.state.text)
-        assertEquals(FieldTextRequest("k"), viewModel.state.fieldText)
-        assertEquals(listOf("k"), engine.started.filter { it.isNotEmpty() })
-    }
-
-    @Test
-    fun `closing without opening keeps the text for the next open within thirty seconds`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("ma")
-        viewModel.onEvent(SearchEvent.CloseRequested)
-        now += NANOS_PER_MILLI * 29_000
-
-        val reopened = viewModel()
-        reopened.onEvent(SearchEvent.Opened(""))
-
-        assertEquals("ma", reopened.state.text)
-        assertEquals(FieldTextRequest("ma", selectAll = true), reopened.state.fieldText)
-    }
-
-    @Test
-    fun `thirty seconds after closing, search opens empty`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("ma")
-        viewModel.onEvent(SearchEvent.CloseRequested)
-        now += NANOS_PER_MILLI * 30_000
-
-        val reopened = viewModel()
-        reopened.onEvent(SearchEvent.Opened(""))
-
-        assertEquals("", reopened.state.text)
-        assertNull(reopened.state.fieldText)
-    }
-
-    @Test
-    fun `a text that search opened with is not kept for the next open`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("mai")
-        val hit = appResult(workMail)
-        answer("mai", SearchSource.Apps, hit, best = hit)
-        viewModel.enter()
-
-        val reopened = viewModel()
-        reopened.onEvent(SearchEvent.Opened(""))
-
-        assertEquals("", reopened.state.text)
-        assertNull(reopened.state.fieldText)
-    }
-
-    @Test
-    fun `with auto-launch on, the only matching app opens without Enter`() = runTest {
-        preferences.autoLaunch.value = true
-        val viewModel = viewModel()
-        viewModel.type("m")
-        viewModel.type("ma")
-        val hit = appResult(maps)
-
-        answer("ma", SearchSource.Apps, hit, best = hit)
-
-        assertEquals(listOf(maps.id), launcher.started)
-        assertEquals(listOf(maps.usageKey()!!), usage.opened)
-        assertEquals("Maps", viewModel.state.opening)
-        assertTrue(viewModel.state.closeRequested)
-    }
-
-    @Test
-    fun `auto-launch is off until the user turns it on`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("m")
-        viewModel.type("ma")
-        val hit = appResult(maps)
-
-        answer("ma", SearchSource.Apps, hit, best = hit)
-
-        assertTrue(launcher.started.isEmpty())
-        assertFalse(viewModel.state.closeRequested)
-    }
-
-    @Test
-    fun `auto-launch waits when two apps match`() = runTest {
-        preferences.autoLaunch.value = true
-        val viewModel = viewModel()
-        viewModel.type("m")
-        viewModel.type("ma")
-
-        answer("ma", SearchSource.Apps, appResult(maps), appResult(workMail))
-
-        assertTrue(launcher.started.isEmpty())
-    }
-
-    @Test
-    fun `restored text never auto-launches`() = runTest {
-        preferences.autoLaunch.value = true
-        memory.remember("ma")
-        val viewModel = viewModel()
-        viewModel.onEvent(SearchEvent.Opened(""))
-
-        answer("ma", SearchSource.Apps, appResult(maps), best = appResult(maps))
-
-        assertEquals("ma", viewModel.state.text)
-        assertTrue(launcher.started.isEmpty())
-    }
-
-    @Test
-    fun `Enter on a web result hands the text to the browser at once`() = runTest {
-        val viewModel = viewModel()
-        viewModel.type("abc")
-        engine.run("abc").emit(response("abc", bestMatch = webResult("abc")))
-
-        viewModel.enter()
-
-        assertEquals(1, chips.run.size)
-        assertTrue(viewModel.state.closeRequested)
     }
 }

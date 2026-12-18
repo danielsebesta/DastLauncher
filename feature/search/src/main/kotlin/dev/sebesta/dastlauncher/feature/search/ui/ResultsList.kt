@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -78,6 +79,7 @@ internal fun ResultsList(
     state: SearchUiState,
     onEvent: (SearchEvent) -> Unit,
     modifier: Modifier = Modifier,
+    entries: List<ResultEntry>? = null,
     listState: LazyListState = rememberLazyListState(),
     compactBanners: Boolean = false,
     contactPhotoLoader: ContactPhotoLoader? = null,
@@ -95,7 +97,12 @@ internal fun ResultsList(
         label = "search results phase",
     ) { phase, shownState ->
         val reverse = shownState.fieldPosition == FieldPosition.Bottom
-        val entries = shownState.resultEntries(reverse)
+        // The caller's entries belong to the current state; a retained phase state computes its own.
+        val shownEntries = if (shownState === state && entries != null) {
+            entries
+        } else {
+            remember(shownState) { shownState.resultEntries(reverse) }
+        }
         val phaseListState = if (phase == SearchBodyPhase.Results) listState else rememberLazyListState()
         LazyColumn(
             modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true },
@@ -103,7 +110,7 @@ internal fun ResultsList(
             contentPadding = PaddingValues(vertical = Spacing.Small),
             reverseLayout = reverse,
         ) {
-            items(entries, key = { it.item.key }) { entry ->
+            items(shownEntries, key = { it.item.key }, contentType = { it.item::class }) { entry ->
                 Box(
                     modifier = Modifier
                         .animateItem(

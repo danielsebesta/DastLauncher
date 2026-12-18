@@ -1,6 +1,6 @@
 package dev.sebesta.dastlauncher.data.search.provider
 
-import dev.sebesta.dastlauncher.core.common.IoDispatcher
+import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchSource
@@ -16,7 +16,8 @@ import javax.inject.Inject
 internal class EntryProviderFactory @Inject constructor(
     private val usage: UsageStore,
     private val normalizer: TextNormalizer,
-    @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    // Scanning and ranking are CPU work; the IO pool would let stale keystrokes run beside new ones.
+    @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
     private val collation: CurrentCollation = CurrentCollation.of(Locale.getDefault()),
 ) {
     fun create(

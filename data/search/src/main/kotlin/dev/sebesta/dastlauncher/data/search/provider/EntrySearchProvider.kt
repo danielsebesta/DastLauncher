@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.search.SearchProvider
 import dev.sebesta.dastlauncher.data.search.SearchQuery
 import dev.sebesta.dastlauncher.data.search.SearchResult
 import dev.sebesta.dastlauncher.data.search.SearchSource
+import dev.sebesta.dastlauncher.data.search.match.FieldMatch
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import dev.sebesta.dastlauncher.data.search.rank.EntryMatcher
 import dev.sebesta.dastlauncher.data.search.rank.EntryRanker
@@ -13,6 +14,8 @@ import dev.sebesta.dastlauncher.data.search.rank.IndexedEntry
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
@@ -55,15 +58,29 @@ internal class EntrySearchProvider(
             emit(emptyList())
             return@flow
         }
-        val snapshot = usage.snapshot()
+        // The usage snapshot (decode and decay) belongs on the scanning dispatcher too, not on the
+        // caller's thread; taking it inside the flow keeps it there.
         emitAll(
-            combine(index, profileAccess.accessibleProfiles()) { entries, accessible ->
-                val matches = entries.mapNotNull { entry ->
-                    if (entry.entry.profile !in accessible) return@mapNotNull null
-                    EntryMatcher.match(query.name, entry)?.let { entry to it }
-                }
-                ranker.rank(matches, snapshot)
+            flow {
+                val snapshot = usage.snapshot()
+                emitAll(
+                    combine(index, profileAccess.accessibleProfiles()) { entries, accessible ->
+                        val context = currentCoroutineContext()
+                        val matches = ArrayList<Pair<IndexedEntry, FieldMatch>>()
+                        for ((position, entry) in entries.withIndex()) {
+                            // A superseded keystroke stops scanning instead of competing with the new one.
+                            if (position % CANCELLATION_CHECK_EVERY == 0) context.ensureActive()
+                            if (entry.entry.profile !in accessible) continue
+                            EntryMatcher.match(query.name, entry)?.let { matches += entry to it }
+                        }
+                        ranker.rank(matches, snapshot)
+                    },
+                )
             }.flowOn(dispatcher),
         )
+    }
+
+    private companion object {
+        const val CANCELLATION_CHECK_EVERY = 128
     }
 }

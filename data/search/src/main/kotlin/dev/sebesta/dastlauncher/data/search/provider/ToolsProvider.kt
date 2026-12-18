@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flowOf
  * The calculator, or when the text is not a calculation the unit converter, or else a time-zone question.
  * A phone number is never any of them. [calculatorOn] is the field menu's calculator option; off leaves the
  * converter and the time zones alone. [tools] gives the calculator and the converter for the current language.
+ * The engine calls providers off the main thread, so the parsing here never holds up a frame.
  */
 internal class ToolsProvider(
     private val tools: () -> NumberTools,

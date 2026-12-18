@@ -18,6 +18,8 @@ class Calculator(
 
     /** Null for text that is not a complete expression: nothing is shown for it. */
     fun evaluate(text: String): CalculatorResult? {
+        // A pasted wall of text is not a calculation; bounding the length also bounds parser/evaluator recursion.
+        if (text.length > MAX_LENGTH) return null
         val trimmed = text.trim()
         val tokens = tokenizer.tokenize(trimmed)?.takeIf { it.isNotEmpty() } ?: return null
         val parsed = ExpressionParser(tokens).parse()?.takeIf { it.isCalculation } ?: return null
@@ -109,5 +111,6 @@ class Calculator(
 
     private companion object {
         const val SIGNIFICANT_DIGITS = 12
+        const val MAX_LENGTH = 512
     }
 }

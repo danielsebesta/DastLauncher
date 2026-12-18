@@ -33,19 +33,20 @@ internal class EntryRanker(private val collation: Comparator<String>) {
         }
     }
 
-    private fun compare(a: Candidate, b: Candidate): Int {
-        val keys = listOf(
-            (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact),
-            b.match.tier.isStrong.compareTo(a.match.tier.isStrong),
-            compareByTypo(a, b),
-            if (a.entry.entry.source.ranksByUsage) {
-                compareByUsage(a, b)
-            } else {
-                a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
-            },
-            compareByName(a, b),
-        )
-        return keys.firstOrNull { it != 0 } ?: 0
+    // Decided step by step: no key list per comparison, and the collation only runs on a tie.
+    private fun compare(a: Candidate, b: Candidate): Int =
+        (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact)
+            .takeIf { it != 0 }
+            ?: b.match.tier.isStrong.compareTo(a.match.tier.isStrong).takeIf { it != 0 }
+            ?: compareByTypo(a, b).takeIf { it != 0 }
+            ?: compareBySource(a, b).takeIf { it != 0 }
+            ?: compareByName(a, b)
+
+    /** Apps that stand on their own rank by use; the rest keep the order the index gave them. */
+    private fun compareBySource(a: Candidate, b: Candidate): Int = if (a.entry.entry.source.ranksByUsage) {
+        compareByUsage(a, b)
+    } else {
+        a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
     }
 
     /**

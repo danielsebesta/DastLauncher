@@ -16,6 +16,7 @@ internal class ExpressionParser(private val tokens: List<Token>) {
 
     private var position = 0
     private var hasOperator = false
+    private var depth = 0
 
     /** Null when the text is not a complete expression. */
     fun parse(): Parsed? = try {
@@ -27,6 +28,17 @@ internal class ExpressionParser(private val tokens: List<Token>) {
     }
 
     private fun expression(minimumBinding: Int): Node {
+        // Deep nesting (brackets, prefix chains, long operator runs) must fail as "not a calculation",
+        // never as a stack overflow in the parser or, later, the evaluator.
+        if (++depth > MAX_DEPTH) throw Failure()
+        try {
+            return expressionInner(minimumBinding)
+        } finally {
+            depth--
+        }
+    }
+
+    private fun expressionInner(minimumBinding: Int): Node {
         var left = prefix()
         var active = true
         while (active) {
@@ -137,13 +149,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         }
     }
 
-    private fun combine(symbol: String, left: Node, right: Node): Node = when (symbol) {
-        "or" -> Node.Or(left, right)
-        "and" -> Node.And(left, right)
-        "<", "<=", ">", ">=", "==", "!=" -> Node.Comparison(symbol, left, right)
-        else -> Node.Binary(symbol.first(), left, right)
-    }
-
     private fun isImplicit(token: Token?): Boolean {
         val starts = token is Token.Open || token is Token.Function || token is Token.Constant
         val previous = tokens.getOrNull(position - 1)
@@ -165,5 +170,14 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         const val MULTIPLICATIVE_BINDING = 50
         const val UNARY_MINUS_BINDING = 51
         const val POWER_BINDING = 60
+        const val MAX_DEPTH = 64
     }
+}
+
+/** The node a binary operator builds; word and comparison operators have their own nodes. */
+private fun combine(symbol: String, left: Node, right: Node): Node = when (symbol) {
+    "or" -> Node.Or(left, right)
+    "and" -> Node.And(left, right)
+    "<", "<=", ">", ">=", "==", "!=" -> Node.Comparison(symbol, left, right)
+    else -> Node.Binary(symbol.first(), left, right)
 }

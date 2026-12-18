@@ -1,11 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 
 /** An item and its place in the reading order, which is the same whichever way the list is drawn. */
-internal class ResultEntry(val order: Int, val item: ResultItem)
+@Immutable
+internal data class ResultEntry(val order: Int, val item: ResultItem)
 
 /**
  * The list's items, nearest the field first. The reading order is field, chips, results best first and then the filters

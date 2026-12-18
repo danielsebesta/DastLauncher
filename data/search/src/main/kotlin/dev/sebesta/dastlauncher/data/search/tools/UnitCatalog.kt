@@ -223,7 +223,8 @@ internal object UnitCatalog {
         linear("wk", Dimension.Time, neutral, 604_800.0, "w,week,weeks,týden,týdny,týdnů,týdnu"),
         linear("bit", Dimension.Data, neutral, 0.125, "bits"),
         linear("B", Dimension.Data, neutral, 1.0, "byte,bytes,bajt,bajty,bajtů"),
-        linear("kB", Dimension.Data, neutral, 1e3, "kb,kilobyte,kilobytes,kilobajt,kilobajty"),
+        linear("kbit", Dimension.Data, neutral, 125.0, "kb,kilobit,kilobits", listed = false),
+        linear("kB", Dimension.Data, neutral, 1e3, "kilobyte,kilobytes,kilobajt,kilobajty"),
         linear("MB", Dimension.Data, neutral, 1e6, "mb,megabyte,megabytes,megabajt,megabajty"),
         linear("GB", Dimension.Data, neutral, 1e9, "gb,gigabyte,gigabytes,gigabajt,gigabajty"),
         linear("TB", Dimension.Data, neutral, 1e12, "tb,terabyte,terabytes,terabajt,terabajty"),
@@ -244,11 +245,16 @@ internal object UnitCatalog {
     /** The unit a text names. Data units are the exception to ignoring case: "b" is a bit and "B" a byte. */
     fun find(text: String): UnitDef? {
         val trimmed = text.trim()
-        when (trimmed) {
-            "b" -> return bySymbol.getValue("bit")
-            "B" -> return bySymbol.getValue("B")
-        }
-        return byFoldedName[fold(trimmed)]
+        val exact = bySymbol[trimmed] ?: dataUnit(trimmed)
+        // An exact symbol wins over the folded names: "kB" is a kilobyte even though "kb" folds alike.
+        return exact ?: byFoldedName[fold(trimmed)]
+    }
+
+    /** The two symbols the fold would merge: "B" is a byte and "b" a bit, and both fold to "b". */
+    private fun dataUnit(trimmed: String): UnitDef? = when (trimmed) {
+        "b" -> bySymbol.getValue("bit")
+        "B" -> bySymbol.getValue("B")
+        else -> null
     }
 
     private fun fold(text: String): String {

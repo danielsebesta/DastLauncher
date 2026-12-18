@@ -1,11 +1,13 @@
 package dev.sebesta.dastlauncher.feature.search.ui
 
+import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 
-/** One entry of the results list. */
+/** One entry of the results list. Immutable, so unchanged rows can skip recomposition. */
+@Immutable
 internal sealed interface ResultItem {
     val key: String
 

@@ -28,9 +28,9 @@ internal class FunctionEvaluator(
 
             "abs" -> argument.abs()
 
-            "ln" -> fromDouble(Math.log(positive(argument)))
+            "ln" -> logarithm(argument, base10 = false)
 
-            "log" -> fromDouble(Math.log10(positive(argument)))
+            "log" -> logarithm(argument, base10 = true)
 
             "sin" -> trigonometric(Math.sin(toRadians(argument)))
 
@@ -101,15 +101,28 @@ internal class FunctionEvaluator(
 /** `BigDecimal.sqrt` needs API 33; Newton iterations from a double guess reach 34 digits in a few steps. */
 private fun squareRoot(value: BigDecimal): BigDecimal {
     if (value.signum() == 0) return BigDecimal.ZERO
-    var root = value.toDouble().let(Math::sqrt).takeIf { it.isFinite() }?.let { BigDecimal(it) }
-        ?: BigDecimal.ONE.scaleByPowerOfTen((value.precision() - value.scale()) / 2)
+    // The double guess underflows to zero for tiny values (1e-400) and overflows for huge ones;
+    // both fall back to a guess scaled by the decimal exponent, which Newton refines the same way.
+    var root = value.toDouble().let(Math::sqrt).takeIf { it.isFinite() && it > 0.0 }?.let { BigDecimal(it) }
+        ?: BigDecimal.ONE.scaleByPowerOfTen(Math.floorDiv(value.precision() - value.scale() - 1, 2))
     repeat(NEWTON_STEPS) { root = root.add(value.divide(root, PRECISION)).divide(TWO, PRECISION) }
     return root.round(PRECISION)
 }
 
-private fun positive(value: BigDecimal): Double {
+/**
+ * ln/log without losing tiny or huge arguments to double under/overflow: split the value into a
+ * mantissa in [1, 10) and a power of ten, and add the exponent's share back.
+ */
+private fun logarithm(value: BigDecimal, base10: Boolean): BigDecimal {
     if (value.signum() <= 0) throw CalculationException(CalculationError.OutsideDomain)
-    return value.toDouble()
+    val exponent = value.precision() - value.scale() - 1
+    val mantissa = value.scaleByPowerOfTen(-exponent).toDouble()
+    val result = if (base10) {
+        Math.log10(mantissa) + exponent
+    } else {
+        Math.log(mantissa) + exponent * Math.log(10.0)
+    }
+    return fromDouble(result)
 }
 
 private fun unit(value: BigDecimal): Double {

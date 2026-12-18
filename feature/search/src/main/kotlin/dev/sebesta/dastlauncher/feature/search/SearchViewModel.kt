@@ -58,12 +58,17 @@ class SearchViewModel @Inject internal constructor(
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
-            text = savedState[KEY_TEXT] ?: "",
+            // Rule 66: the typed text itself is never put in saved state, which the system may
+            // persist; only the edited flag survives process death, and the field reopens empty.
+            text = "",
             editedSinceOpened = savedState[KEY_EDITED] ?: false,
             store = storeSearch.find(),
         ),
     )
     private val response = MutableStateFlow<SearchResponse?>(null)
+
+    /** The mapper for the current index, kept so its app map is not rebuilt on every emission. */
+    private val mappers = MapperCache()
 
     /** Slash commands the user confirmed; the host runs each one (parity S12). */
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
@@ -212,7 +217,10 @@ class SearchViewModel @Inject internal constructor(
                 pendingCommand = local.pendingCommand,
             )
         }
-        val mapped = SearchResponseMapper(index).map(response, banners, local.selectedFilter)
+        // A response for an older text is never shown under the new one: its rows and chips would
+        // still open (or send) the previous query. The new run's first answer replaces it.
+        val current = response?.takeIf { it.text == local.text }
+        val mapped = mappers.of(index).map(current, banners, local.selectedFilter)
         return SearchUiState(
             text = local.text,
             body = mapped.body,
@@ -252,14 +260,10 @@ class SearchViewModel @Inject internal constructor(
         if (text.isEmpty()) {
             // The text of the last search is older than thirty seconds or was discarded: the field opens empty.
             if (local.value.text.isNotEmpty() || local.value.fieldText != null) {
-                savedState[KEY_TEXT] = ""
                 local.update { it.copy(text = "", fieldText = FieldTextRequest(""), selectedFilter = null) }
             }
             return
         }
-        // Kept across process death, so a relaunch shows what the user was looking at. Only the saved state holds it;
-        // nothing is written to disk by us (rule 66).
-        savedState[KEY_TEXT] = text
         savedState[KEY_EDITED] = true
         local.update {
             it.copy(
@@ -277,7 +281,6 @@ class SearchViewModel @Inject internal constructor(
         if (text != local.value.text) {
             previousText = local.value.text
             typed = true
-            savedState[KEY_TEXT] = text
             savedState[KEY_EDITED] = true
         }
         local.update {
@@ -358,7 +361,8 @@ class SearchViewModel @Inject internal constructor(
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
         // Rule 5 takes over again: the next open brings the text back selected, so edits no longer outrank it.
-        savedState[KEY_TEXT] = text
+        // The old response goes too, so its rows cannot flash on the next open.
+        response.value = null
         savedState[KEY_EDITED] = false
         local.update {
             it.copy(
@@ -372,8 +376,22 @@ class SearchViewModel @Inject internal constructor(
         }
     }
 
+    /** Keeps one mapper alive while the index instance is the same one. */
+    private class MapperCache {
+        private var index: AppIndex? = null
+        private var mapper: SearchResponseMapper? = null
+
+        fun of(index: AppIndex): SearchResponseMapper {
+            val cached = mapper
+            if (cached != null && this.index === index) return cached
+            return SearchResponseMapper(index).also {
+                this.index = index
+                mapper = it
+            }
+        }
+    }
+
     private companion object {
-        const val KEY_TEXT = "searchText"
         const val KEY_EDITED = "searchTextEdited"
     }
 

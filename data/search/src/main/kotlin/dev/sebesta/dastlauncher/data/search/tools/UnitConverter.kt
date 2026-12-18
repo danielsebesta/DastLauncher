@@ -14,7 +14,15 @@ class UnitConverter(locale: Locale) {
 
     /** Null for text that is not a quantity: a number, a unit, and optionally a target after "to", "in" and so on. */
     fun convert(text: String): ConversionResult? {
+        if (text.length > MAX_LENGTH) return null
         val quantity = parseQuantity(text.trim()) ?: return null
+        // Below absolute zero there is nothing to convert; a non-finite value has no readable lines.
+        if (!quantity.value.isFinite()) return null
+        if (quantity.source.dimension == Dimension.Temperature &&
+            quantity.source.toBase(quantity.value) < -ABSOLUTE_ZERO_TOLERANCE
+        ) {
+            return null
+        }
         val targets = quantity.target?.let { listOf(it) } ?: defaultTargets(quantity)
         if (targets.isEmpty()) return null
         val base = quantity.source.toBase(quantity.value)
@@ -97,12 +105,14 @@ class UnitConverter(locale: Locale) {
     }
 
     private fun format(value: Double): String {
-        if (value == 0.0) return "0"
+        if (value == 0.0 || !value.isFinite()) return "0"
         return formatter.format(BigDecimal(value.toString()), SIGNIFICANT_DIGITS)
     }
 
     private companion object {
         const val MAX_LINES = 4
+        const val MAX_LENGTH = 512
+        const val ABSOLUTE_ZERO_TOLERANCE = 1e-9
         const val SIGNIFICANT_DIGITS = 6
         const val READABLE_DIGITS = 3
         val SEPARATOR_WORDS = Regex("(?<=\\s)(?:to|in|na|do)(?=\\s)", RegexOption.IGNORE_CASE)

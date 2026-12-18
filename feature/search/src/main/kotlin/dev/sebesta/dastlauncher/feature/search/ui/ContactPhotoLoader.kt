@@ -139,9 +139,23 @@ private class ContactPhotoFetcher(
     }
 
     private fun readBytes(): ByteArray? = try {
-        photoOpener.open(data.photoUri)?.use { it.readBytes() }
+        // Bounded: a full-size contact photo is read only up to the cap, never whole into memory.
+        photoOpener.open(data.photoUri)?.use { stream ->
+            val buffer = ByteArray(MAX_PHOTO_BYTES + 1)
+            var read = 0
+            while (read < buffer.size) {
+                val count = stream.read(buffer, read, buffer.size - read)
+                if (count < 0) break
+                read += count
+            }
+            if (read > MAX_PHOTO_BYTES) null else buffer.copyOf(read)
+        }
     } catch (_: IOException) {
         null
+    }
+
+    private companion object {
+        const val MAX_PHOTO_BYTES = 2 * 1024 * 1024
     }
 }
 

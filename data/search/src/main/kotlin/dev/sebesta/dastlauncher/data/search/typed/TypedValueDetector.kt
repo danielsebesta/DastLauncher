@@ -5,6 +5,7 @@ object TypedValueDetector {
     private const val MIN_PHONE_DIGITS = 3
     private const val MAX_PHONE_DIGITS = 15
     private const val LONG_PHONE_DIGITS = 7
+    private const val MAX_LENGTH = 1024
 
     private val phoneShape = Regex("""^\+?[0-9 \u00A0()\-]+$""")
     private const val LABEL = """[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?"""
@@ -15,6 +16,8 @@ object TypedValueDetector {
 
     fun detect(text: String): TypedValue? {
         val token = text.trim()
+        // The host pattern backtracks over every label; a pasted wall of dots must not reach it.
+        if (token.length > MAX_LENGTH) return null
         return when {
             isPhoneNumber(token) -> TypedValue.PhoneNumber(token)
             email.matches(token) -> TypedValue.EmailAddress(token)
@@ -31,6 +34,7 @@ object TypedValueDetector {
      */
     fun isPhoneNumber(text: String): Boolean {
         val token = text.trim()
+        if (token.length > MAX_LENGTH) return false
         if (!phoneShape.matches(token)) return false
         val digits = token.count { it in '0'..'9' }
         if (digits !in MIN_PHONE_DIGITS..MAX_PHONE_DIGITS) return false

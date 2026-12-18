@@ -355,4 +355,25 @@ class CalculatorTest {
         assertEquals("max(1,5;2,25)", Calculator(cs).evaluate("max(1,5;2,25)")?.expression)
         assertEquals("round(1,5;1)", Calculator(cs).evaluate("round(1.5;1)")?.expression)
     }
+
+    @Test
+    fun `a long pasted text is not a calculation and does not crash`() {
+        assertNull(Calculator(en).evaluate("(".repeat(10_000) + "1" + ")".repeat(10_000)))
+        assertNull(Calculator(en).evaluate("1" + "+1".repeat(5_000)))
+        assertNull(Calculator(en).evaluate("(".repeat(100) + "1+1" + ")".repeat(100)))
+    }
+
+    @Test
+    fun `extremely small values keep their roots and logarithms`() {
+        assertEquals("1e-200", value("sqrt(10^-400)"))
+        assertEquals("-921.034037198", value("ln(10^-400)"))
+        assertEquals("-400", value("log(10^-400)"))
+    }
+
+    /** The magnitude guard refuses anything past 309 digits before it can become infinite, both ways round. */
+    @Test
+    fun `the huge side of the same range stays refused, not infinite`() {
+        assertEquals(CalculationError.TooLarge, failure("10^400"))
+        assertEquals(CalculationError.TooLarge, failure("log(10^400)"))
+    }
 }

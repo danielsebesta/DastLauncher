@@ -114,7 +114,7 @@ class SearchViewModelStateTest {
     }
 
     @Test
-    fun `a new view model restores the typed text from the saved state`() = runTest {
+    fun `a new view model opens empty because the typed text is never saved`() = runTest {
         val savedState = SavedStateHandle()
         val viewModel = viewModel(savedState)
         viewModel.type("maps")
@@ -122,7 +122,10 @@ class SearchViewModelStateTest {
         val recreated = viewModel(savedState)
         recreated.onEvent(SearchEvent.Opened(""))
 
-        assertEquals("maps", recreated.state.text)
+        // Rule 66: the saved state carries no copy of the typed text, so only the in-memory window (rule 5) can
+        // bring it back, and a recreation with a fresh memory has nothing to bring back.
+        assertEquals("", recreated.state.text)
+        assertEquals(true, savedState.get<Boolean>("searchTextEdited"))
     }
 
     @Test

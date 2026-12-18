@@ -137,4 +137,18 @@ class UnitConverterTest {
     fun `a conversion to the same unit is allowed`() {
         assertEquals(listOf("5 km"), lines(en, "5 km to km"))
     }
+
+    @Test
+    fun `impossible quantities convert to nothing`() {
+        assertNull(en.convert("9".repeat(400) + " km"))
+        assertNull(en.convert("-500 °C"))
+        assertNull(en.convert("-1 K"))
+        assertEquals(listOf("0 K"), lines(en, "-273.15 °C to K"))
+    }
+
+    @Test
+    fun `kb is a kilobit, kB a kilobyte`() {
+        assertEquals(listOf("125 B"), lines(en, "1 kb to B"))
+        assertEquals(listOf("1000 B"), lines(en, "1 kB to B"))
+    }
 }

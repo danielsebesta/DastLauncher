@@ -9,6 +9,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
+import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
@@ -28,6 +29,7 @@ import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
 import dev.sebesta.dastlauncher.data.search.provider.WebSearchProvider
+import dev.sebesta.dastlauncher.data.search.provider.shareWhileSearching
 import dev.sebesta.dastlauncher.data.search.settings.LocaleKeyed
 import dev.sebesta.dastlauncher.data.search.settings.settingPageShortcuts
 import dev.sebesta.dastlauncher.data.search.settings.settingsEntriesFlow
@@ -93,7 +95,8 @@ internal interface SearchModule {
         fun searchEngine(
             providers: Set<@JvmSuppressWildcards SearchProvider>,
             normalizer: TextNormalizer,
-        ): SearchEngine = DefaultSearchEngine(providers, normalizer)
+            @DefaultDispatcher dispatcher: CoroutineDispatcher,
+        ): SearchEngine = DefaultSearchEngine(providers, normalizer, dispatcher = dispatcher)
 
         @Provides
         @IntoSet
@@ -101,12 +104,15 @@ internal interface SearchModule {
             @ApplicationContext context: Context,
             index: AppIndexRepository,
             factory: EntryProviderFactory,
+            @SearchScope scope: CoroutineScope,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
+            // Shared like contacts and shortcuts: without this every keystroke re-collects the index,
+            // rebuilds the entry list and re-normalises every app name and package.
             index.index.map { appIndex ->
                 appIndex.toSearchEntries() +
                     listOfNotNull(appIndex.privateSpaceSearchEntry(context))
-            },
+            }.shareWhileSearching(scope),
         )
 
         @Provides

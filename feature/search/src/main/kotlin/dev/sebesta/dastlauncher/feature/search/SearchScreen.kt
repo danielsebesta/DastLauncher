@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.input.TextFieldState
-import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
@@ -48,6 +47,7 @@ import dev.sebesta.dastlauncher.feature.search.model.FieldPosition
 import dev.sebesta.dastlauncher.feature.search.ui.ActionChipsRow
 import dev.sebesta.dastlauncher.feature.search.ui.CommandConfirmDialog
 import dev.sebesta.dastlauncher.feature.search.ui.ContactPhotoLoader
+import dev.sebesta.dastlauncher.feature.search.ui.ResultEntry
 import dev.sebesta.dastlauncher.feature.search.ui.ResultsList
 import dev.sebesta.dastlauncher.feature.search.ui.SearchField
 import dev.sebesta.dastlauncher.feature.search.ui.SearchKeyboardButton
@@ -82,7 +82,9 @@ internal fun SearchScreen(
     blurred: Boolean = false,
     scrimProgress: () -> Float = { 1f },
 ) {
-    val fieldState = rememberTextFieldState(state.text)
+    // Not rememberTextFieldState: that saves the text in instance state, which the system may
+    // persist, and rule 66 keeps the typed text in memory only. The view model re-supplies it.
+    val fieldState = remember { TextFieldState(state.text) }
     val latestOnEvent by rememberUpdatedState(onEvent)
     LaunchedEffect(fieldState) {
         snapshotFlow { fieldState.text.toString() to (fieldState.composition != null) }
@@ -97,9 +99,9 @@ internal fun SearchScreen(
     AnnounceOpening(state.opening)
     ApplySearchSystemBars()
     val listState = rememberLazyListState()
-    val leadKey = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom).firstOrNull() }
-        ?.item
-        ?.key
+    // Computed once per state and handed to the list, instead of once here and again there.
+    val entries = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom) }
+    val leadKey = entries.firstOrNull()?.item?.key
     KeepResultsAtStart(listState = listState, text = state.text, leadKey = leadKey)
     HideKeyboardWhenListIsDragged(listState)
     val snackbarHost = rememberSnackbarHost(state, onEvent)
@@ -127,6 +129,7 @@ internal fun SearchScreen(
         )
         SearchColumn(
             state = state,
+            entries = entries,
             onEvent = onEvent,
             fieldState = fieldState,
             focusRequester = focusRequester,
@@ -143,6 +146,7 @@ internal fun SearchScreen(
 @Composable
 private fun SearchColumn(
     state: SearchUiState,
+    entries: List<ResultEntry>,
     onEvent: (SearchEvent) -> Unit,
     fieldState: TextFieldState,
     focusRequester: FocusRequester?,
@@ -189,6 +193,7 @@ private fun SearchColumn(
         }
         SearchResults(
             state = state,
+            entries = entries,
             onEvent = onEvent,
             listState = listState,
             imeVisible = imeVisible,
@@ -263,6 +268,7 @@ private fun rememberSnackbarHost(state: SearchUiState, onEvent: (SearchEvent) ->
 @Composable
 private fun SearchResults(
     state: SearchUiState,
+    entries: List<ResultEntry>,
     onEvent: (SearchEvent) -> Unit,
     listState: LazyListState,
     imeVisible: Boolean,
@@ -279,6 +285,7 @@ private fun SearchResults(
         }
         ResultsList(
             state = state,
+            entries = entries,
             onEvent = onEvent,
             modifier = listModifier.semantics { traversalIndex = RESULTS_ORDER },
             listState = listState,

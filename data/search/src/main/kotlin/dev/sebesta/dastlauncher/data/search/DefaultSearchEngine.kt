@@ -2,8 +2,10 @@ package dev.sebesta.dastlauncher.data.search
 
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.ProducerScope
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -18,6 +20,9 @@ internal class DefaultSearchEngine(
     private val providers: Collection<SearchProvider>,
     private val normalizer: TextNormalizer,
     private val config: SearchConfig = SearchConfig(),
+    // Providers are called and collected here, off the caller's thread: the calculator, the
+    // converter and the usage snapshot must not run on the main thread per keystroke.
+    private val dispatcher: CoroutineDispatcher? = null,
 ) : SearchEngine {
     override fun search(text: String): Flow<SearchResponse> = channelFlow {
         val query = SearchQuery(text, normalizer)
@@ -27,8 +32,9 @@ internal class DefaultSearchEngine(
             run.publishFirst()
             return@channelFlow
         }
-        for (provider in active) launch { run.collect(provider, query) }
-        launch {
+        val context = dispatcher ?: currentCoroutineContext()
+        for (provider in active) launch(context) { run.collect(provider, query) }
+        launch(context) {
             delay(config.bestMatchDeadlineMillis)
             run.onDeadline()
         }
@@ -41,17 +47,20 @@ internal class DefaultSearchEngine(
         private val out: ProducerScope<SearchResponse>,
     ) {
         private val mutex = Mutex()
+        private val sendMutex = Mutex()
+        private var sequence = 0L
+        private var lastSent = 0L
         private val rows = HashMap<SearchProvider, List<SearchResult>>()
         private val settled = HashSet<SearchProvider>()
         private var deadlinePassed = false
         private var decided = false
         private var bestMatch: SearchResult? = null
 
-        suspend fun publishFirst() = mutex.withLock { publish() }
+        suspend fun publishFirst() = publish { true }
 
-        suspend fun onDeadline() = mutex.withLock {
+        suspend fun onDeadline() = publish {
             deadlinePassed = true
-            publish()
+            true
         }
 
         /** Rule 35: a provider that throws, or has no answer in time, contributes nothing and breaks nothing. */
@@ -60,10 +69,10 @@ internal class DefaultSearchEngine(
                 flow { emitAll(provider.search(query)) }
                     .catch { if (it !is Exception) throw it }
                     .collect { answer ->
-                        mutex.withLock {
+                        publish {
                             rows[provider] = answer
                             settled += provider
-                            publish()
+                            true
                         }
                     }
             }
@@ -73,12 +82,26 @@ internal class DefaultSearchEngine(
             }
             collector.join()
             watchdog.cancel()
-            mutex.withLock { if (settled.add(provider)) publish() }
+            publish { settled.add(provider) }
         }
 
-        private suspend fun publish() {
-            decideBestMatch()
-            out.send(response())
+        /**
+         * Applies [update] and publishes the resulting response. The send happens outside the state
+         * mutex, so a slow collector cannot block the other providers or the timeout watchdog; a
+         * sequence number keeps a delayed send from overwriting a newer response.
+         */
+        private suspend fun publish(update: () -> Boolean) {
+            val (number, next) = mutex.withLock {
+                if (!update()) return
+                decideBestMatch()
+                ++sequence to response()
+            }
+            sendMutex.withLock {
+                if (number > lastSent) {
+                    lastSent = number
+                    out.send(next)
+                }
+            }
         }
 
         private fun decideBestMatch() {

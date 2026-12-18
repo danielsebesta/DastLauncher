@@ -81,4 +81,10 @@ class TypedValueDetectorTest {
         assertNull(kind("-ahoj.cz"))
         assertNull(kind(""))
     }
+
+    @Test
+    fun `a long pasted text is no typed value and does not crash`() {
+        assertNull(TypedValueDetector.detect("a.".repeat(5_000) + "1"))
+        assertNull(TypedValueDetector.detect("https://" + "a.".repeat(5_000) + "com"))
+    }
 }

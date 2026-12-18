@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.home
 
 import android.content.Intent
 import android.os.Build
+import android.view.Window
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -16,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.HomeActivity
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 import androidx.core.util.Consumer as IntentConsumer
 import java.util.function.Consumer as BlurStateConsumer
@@ -58,7 +61,8 @@ internal fun HomeWithSearch(
     modifier: Modifier = Modifier,
 ) {
     var searchOpen by rememberSaveable { mutableStateOf(false) }
-    var searchText by rememberSaveable { mutableStateOf("") }
+    // Not saveable: the opening text is typed text, and rule 66 keeps it in memory only.
+    var searchText by remember { mutableStateOf("") }
     var crossWindowBlurEnabled by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val activity = LocalActivity.current
@@ -73,26 +77,17 @@ internal fun HomeWithSearch(
     CloseOnHomeButton(enabled = searchOpen) { searchOpen = false }
     OpenOnSearchKey(openSearch)
 
-    DisposableEffect(window, windowManager, searchOpen, blurRadiusPx) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || window == null || windowManager == null) {
+    val blurAvailable = rememberBlurAvailable(window, windowManager)
+    LaunchedEffect(searchOpen, blurAvailable, blurRadiusPx) {
+        if (window == null) return@LaunchedEffect
+        if (searchOpen) {
+            crossWindowBlurEnabled = blurAvailable
+            window.setSearchBlur(if (blurAvailable) blurRadiusPx else 0)
+        } else if (crossWindowBlurEnabled) {
+            // Keep the blur through the exit fade, then drop it; reopening cancels the wait.
+            delay(BLUR_EXIT_MILLIS)
             crossWindowBlurEnabled = false
-            onDispose { }
-        } else if (!searchOpen) {
-            crossWindowBlurEnabled = false
-            window.setBackgroundBlurRadius(0)
-            onDispose { }
-        } else {
-            val listener = BlurStateConsumer<Boolean> { enabled ->
-                crossWindowBlurEnabled = enabled
-                window.setBackgroundBlurRadius(if (enabled) blurRadiusPx else 0)
-            }
-            window.setBackgroundBlurRadius(0)
-            windowManager.addCrossWindowBlurEnabledListener(listener)
-            onDispose {
-                windowManager.removeCrossWindowBlurEnabledListener(listener)
-                window.setBackgroundBlurRadius(0)
-                crossWindowBlurEnabled = false
-            }
+            window.setSearchBlur(0)
         }
     }
 
@@ -119,6 +114,29 @@ internal fun HomeWithSearch(
             search(searchText, { searchOpen = false }, crossWindowBlurEnabled) { overlayProgress.value }
         }
     }
+}
+
+/**
+ * Whether the window can blur behind search. The listener lives as long as the window does, not as long as search is
+ * open: keying it on the open flag dropped the blur (and jumped the scrim alpha) at the start of the exit fade.
+ */
+@Composable
+private fun rememberBlurAvailable(window: Window?, windowManager: WindowManager?): Boolean {
+    var available by remember { mutableStateOf(false) }
+    DisposableEffect(window, windowManager) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || window == null || windowManager == null) {
+            available = false
+            onDispose { }
+        } else {
+            val listener = BlurStateConsumer<Boolean> { enabled -> available = enabled }
+            windowManager.addCrossWindowBlurEnabledListener(listener)
+            onDispose {
+                windowManager.removeCrossWindowBlurEnabledListener(listener)
+                window.setSearchBlur(0)
+            }
+        }
+    }
+    return available
 }
 
 /** Search rule 1: on home, a printable key, the Search key or Ctrl+F opens search and the key keeps its character. */
@@ -156,3 +174,14 @@ private fun HomeWithSearchPreview() {
         )
     }
 }
+
+/**
+ * Blurs behind the window on Android S and later, where the effect exists at all: on earlier releases the call is
+ * absent from the platform, so it must not run there even though the listener is only wired from S onwards.
+ */
+private fun Window.setSearchBlur(radius: Int) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setBackgroundBlurRadius(radius)
+}
+
+/** How long the background blur outlives closing search, covering the exit fade. */
+private const val BLUR_EXIT_MILLIS = 400L

@@ -40,18 +40,20 @@ internal interface NotificationIntentHandler {
  * unregister a newer one.
  */
 internal class NotificationIntentHandlerRegistration {
-    @Volatile
+    private val lock = Any()
     private var handler: NotificationIntentHandler? = null
 
-    fun register(handler: NotificationIntentHandler) {
+    fun register(handler: NotificationIntentHandler) = synchronized(lock) {
         this.handler = handler
     }
 
-    fun unregister(handler: NotificationIntentHandler) {
+    // The identity check and the clear are one step: a dying service must not wipe a newer registration that
+    // landed between them.
+    fun unregister(handler: NotificationIntentHandler) = synchronized(lock) {
         if (this.handler === handler) this.handler = null
     }
 
-    fun current(): NotificationIntentHandler? = handler
+    fun current(): NotificationIntentHandler? = synchronized(lock) { handler }
 }
 
 /** The production handler: fires through [firePendingIntent] and cancels through the listener service. */
@@ -63,13 +65,24 @@ internal class ListenerNotificationIntentHandler(
     override fun fireReply(intent: PendingIntent, remoteInput: RemoteInput, text: CharSequence): Boolean =
         firePendingIntentReply(service, intent, remoteInput, text)
 
+    // Cancelling through a listener the system has just unbound can be refused; the local record is dropped by
+    // the caller either way, and the next snapshot reconciles what is really still posted.
     override fun cancel(key: String) {
-        service.cancelNotification(key)
+        try {
+            service.cancelNotification(key)
+        } catch (_: SecurityException) {
+            // Access went away meanwhile; nothing to cancel through.
+        }
     }
 
     /** Only the given keys of one app go away; cancelling every notification would clear other apps too. */
     override fun cancelAll(keys: List<String>) {
-        if (keys.isNotEmpty()) service.cancelNotifications(keys.toTypedArray())
+        if (keys.isEmpty()) return
+        try {
+            service.cancelNotifications(keys.toTypedArray())
+        } catch (_: SecurityException) {
+            // Access went away meanwhile; nothing to cancel through.
+        }
     }
 }
 

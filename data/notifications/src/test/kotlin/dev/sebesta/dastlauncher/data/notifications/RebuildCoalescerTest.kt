@@ -23,6 +23,19 @@ internal class RebuildCoalescerTest {
     }
 
     @Test
+    fun `a drain with nothing folded into it owes no second pass`() {
+        val coalescer = RebuildCoalescer()
+
+        assertTrue(coalescer.offer())
+        assertFalse(coalescer.passDone())
+
+        assertTrue(coalescer.offer())
+        assertFalse(coalescer.offer())
+        assertTrue(coalescer.passDone())
+        assertFalse(coalescer.passDone())
+    }
+
+    @Test
     fun `reset drops the queued pass so the next offer drains again`() {
         val coalescer = RebuildCoalescer()
 

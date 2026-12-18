@@ -65,8 +65,15 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     private val rebuilds = RebuildCoalescer()
 
+    /**
+     * Guards [accepting] together with publishing a snapshot, so a rebuild that was already reading when access
+     * was revoked (or the service destroyed) cannot put the cleared rows back afterwards.
+     */
+    private val lifecycleLock = Any()
+    private var accepting = false
+
     /** A locked Private Space or paused profile must lose its rows at once, not on the next removal callback. */
-    private val profileUnavailable = object : BroadcastReceiver() {
+    private inner class ProfileUnavailableReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val user = userOf(intent)
             val serial = user?.let { runCatching { userManager().getSerialNumberForUser(it) }.getOrNull() }
@@ -76,7 +83,19 @@ class DastNotificationListenerService : NotificationListenerService() {
                 resync()
             }
         }
+
+        private fun userManager(): UserManager = getSystemService(UserManager::class.java)
+
+        private fun userOf(intent: Intent): UserHandle? =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                intent.getParcelableExtra(Intent.EXTRA_USER, UserHandle::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                intent.getParcelableExtra(Intent.EXTRA_USER) as? UserHandle
+            }
     }
+
+    private val profileUnavailable = ProfileUnavailableReceiver()
 
     override fun onCreate() {
         super.onCreate()
@@ -96,9 +115,20 @@ class DastNotificationListenerService : NotificationListenerService() {
     }
 
     /** A full snapshot replaces whatever was in memory, so a missed callback cannot leave a stale record (rule 6). */
-    override fun onListenerConnected() = resync()
+    override fun onListenerConnected() {
+        synchronized(lifecycleLock) { accepting = true }
+        resync()
+    }
 
-    override fun onListenerDisconnected() = notifications.clear()
+    override fun onListenerDisconnected() {
+        synchronized(lifecycleLock) {
+            accepting = false
+            notifications.clear()
+        }
+    }
+
+    /** Do Not Disturb starting or ending changes which rows may show, even when nothing is posted or removed. */
+    override fun onInterruptionFilterChanged(interruptionFilter: Int) = resync()
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) = resync()
 
@@ -108,27 +138,25 @@ class DastNotificationListenerService : NotificationListenerService() {
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = resync()
 
     override fun onDestroy() {
+        synchronized(lifecycleLock) {
+            accepting = false
+            notifications.clear()
+        }
         intentHandler?.let { notifications.intentHandlers.unregister(it) }
         try {
             unregisterReceiver(profileUnavailable)
         } catch (_: IllegalArgumentException) {
             // Already unregistered; the service is going away either way.
         }
-        worker.shutdown()
+        worker.shutdownNow()
         super.onDestroy()
-    }
-
-    private fun userManager(): UserManager = getSystemService(UserManager::class.java)
-
-    private fun userOf(intent: Intent): UserHandle? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        intent.getParcelableExtra(Intent.EXTRA_USER, UserHandle::class.java)
-    } else {
-        @Suppress("DEPRECATION")
-        intent.getParcelableExtra(Intent.EXTRA_USER) as? UserHandle
     }
 
     /** Queues a rebuild; callbacks during a pass fold into at most one more, and the worker only refuses a drained
      * queue while the service is tearing down. */
+    // The catch rethrows, so nothing is swallowed: [readActive] already absorbs the read failures, and this only
+    // releases the queue when something like an Error escapes, so a later callback can still drain.
+    @Suppress("TooGenericExceptionCaught")
     private fun resync() {
         if (!rebuilds.offer()) return
         try {
@@ -137,8 +165,11 @@ class DastNotificationListenerService : NotificationListenerService() {
                     do {
                         readActive()
                     } while (rebuilds.passDone())
-                } finally {
+                    // No reset here: passDone already released the queue, and a callback that arrived in between
+                    // owns the next drain; resetting would clear its state and defeat the coalescing.
+                } catch (failure: Throwable) {
                     rebuilds.reset()
+                    throw failure
                 }
             }
         } catch (_: RejectedExecutionException) {
@@ -162,7 +193,9 @@ class DastNotificationListenerService : NotificationListenerService() {
                     matchesInterruptionFilter = !ranked || scratch.matchesInterruptionFilter(),
                 )
             }
-            notifications.replaceAll(records, filter)
+            synchronized(lifecycleLock) {
+                if (accepting) notifications.replaceAll(records, filter)
+            }
         } catch (_: Exception) {
             // The last good snapshot stays; the next callback tries the read again.
         }

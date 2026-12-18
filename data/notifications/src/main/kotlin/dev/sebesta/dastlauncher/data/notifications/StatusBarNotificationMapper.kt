@@ -12,7 +12,6 @@ import android.os.UserManager
 import android.service.notification.StatusBarNotification
 import androidx.annotation.RequiresApi
 import dagger.hilt.android.qualifiers.ApplicationContext
-import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.notifications.inbox.AppTarget
 import dev.sebesta.dastlauncher.data.notifications.inbox.ConversationLine
@@ -27,8 +26,6 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.NotificationRanking
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.ProgressReport
-import dev.sebesta.dastlauncher.data.notifications.notices.NotificationPrivateFacts
-import dev.sebesta.dastlauncher.data.notifications.notices.dropsAsLockedPrivate
 import dev.sebesta.dastlauncher.data.notifications.notices.notificationPrivateFacts
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -174,7 +171,8 @@ internal class StatusBarNotificationMapper @Inject constructor(
             clearable = notification.isClearable,
             secret = posted.visibility == Notification.VISIBILITY_SECRET,
             privateVisibility = posted.visibility == Notification.VISIBILITY_PRIVATE,
-            mediaSession = posted.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) == true,
+            mediaSession =
+            runCatching { posted.extras?.containsKey(Notification.EXTRA_MEDIA_SESSION) }.getOrNull() == true,
             autoCancel = flags and Notification.FLAG_AUTO_CANCEL != 0,
         )
     }
@@ -231,10 +229,3 @@ internal fun profileKindForUserType(userType: String?): ProfileKind = when (user
     null -> ProfileKind.PRIVATE
     else -> ProfileKind.CLONE
 }
-
-/**
- * Whether the poster's label must not be resolved: a locked private profile (known from the index, or unknown
- * with a ready index), or a profile typed private while the index is still loading.
- */
-internal fun NotificationPrivateFacts?.skipLabelLookup(kind: ProfileKind, status: AppIndexStatus): Boolean =
-    this?.let { it.dropsAsLockedPrivate(status) || (kind == ProfileKind.PRIVATE && it.isPrivateSpaceLocked) } == true

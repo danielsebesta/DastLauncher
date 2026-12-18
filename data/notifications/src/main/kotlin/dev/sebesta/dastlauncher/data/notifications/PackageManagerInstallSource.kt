@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.data.notifications
 
 import android.content.Context
+import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.annotation.RequiresApi
@@ -26,9 +27,16 @@ internal class PackageManagerInstallSource @Inject constructor(
         false
     }
 
-    // A store install names the store that installed it; a file install names no installer at all.
+    // Android 13+ records where the package came from; see isOutsideStoreSource below.
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun hasNoPackageSource(): Boolean = hasNoInstaller()
+    private fun hasNoPackageSource(): Boolean {
+        val info = installSourceInfo()
+        return isOutsideStoreSource(
+            packageSource = info.packageSource,
+            installingPackageName = info.installingPackageName,
+            initiatingPackageName = info.initiatingPackageName,
+        )
+    }
 
     @RequiresApi(Build.VERSION_CODES.R)
     private fun hasNoInstaller(): Boolean {
@@ -41,4 +49,23 @@ internal class PackageManagerInstallSource @Inject constructor(
 
     @Suppress("DEPRECATION")
     private fun installerPackageName(): String? = context.packageManager.getInstallerPackageName(context.packageName)
+}
+
+/**
+ * Whether an Android 13+ install source is the local/downloaded-file case behind "Allow restricted settings".
+ * A file install still names the system package installer (and often the browser or file manager that started
+ * it), so the package source decides; only an unspecified source falls back to the installer names.
+ */
+internal fun isOutsideStoreSource(
+    packageSource: Int,
+    installingPackageName: String?,
+    initiatingPackageName: String?,
+): Boolean = when (packageSource) {
+    PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE,
+    PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE,
+    -> true
+
+    PackageInstaller.PACKAGE_SOURCE_STORE -> false
+
+    else -> installingPackageName == null && initiatingPackageName == null
 }

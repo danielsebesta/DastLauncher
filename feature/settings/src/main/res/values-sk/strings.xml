@@ -275,6 +275,7 @@
   <string name="backup_password_field">Heslo</string>
   <string name="backup_password_confirm_field">Heslo znova</string>
   <string name="backup_password_mismatch">Heslá sa nezhodujú</string>
+  <string name="backup_password_too_short">Použite aspoň %1$d znakov</string>
   <string name="backup_password_export_confirm">Exportovať</string>
   <string name="backup_password_import_title">Záloha chránená heslom</string>
   <string name="backup_password_import_body">Tento súbor je zašifrovaný. Zadajte heslo, s ktorým bol exportovaný.</string>

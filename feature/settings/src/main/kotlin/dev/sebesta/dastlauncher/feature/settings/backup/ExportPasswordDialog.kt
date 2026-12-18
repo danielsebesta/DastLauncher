@@ -32,6 +32,7 @@ internal fun ExportPasswordDialog(onConfirm: (CharArray?) -> Unit, onDismiss: ()
     var confirmation by remember { mutableStateOf("") }
     val filled = password.isNotEmpty() || confirmation.isNotEmpty()
     val matches = password == confirmation
+    val longEnough = password.length >= MIN_PASSWORD_LENGTH
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.backup_password_export_title)) },
@@ -46,6 +47,12 @@ internal fun ExportPasswordDialog(onConfirm: (CharArray?) -> Unit, onDismiss: ()
                     onValueChange = { password = it },
                     label = stringResource(R.string.backup_password_field),
                     modifier = Modifier.padding(top = Spacing.Medium),
+                    isError = filled && !longEnough,
+                    errorText = if (filled && !longEnough) {
+                        stringResource(R.string.backup_password_too_short, MIN_PASSWORD_LENGTH)
+                    } else {
+                        null
+                    },
                 )
                 PasswordField(
                     value = confirmation,
@@ -63,7 +70,7 @@ internal fun ExportPasswordDialog(onConfirm: (CharArray?) -> Unit, onDismiss: ()
         },
         confirmButton = {
             TextButton(
-                enabled = !filled || matches,
+                enabled = !filled || (matches && longEnough),
                 onClick = {
                     onConfirm(if (filled) password.toCharArray() else null)
                 },
@@ -101,6 +108,8 @@ private fun PasswordField(
         singleLine = true,
     )
 }
+
+private const val MIN_PASSWORD_LENGTH: Int = 8
 
 @Preview(widthDp = 360)
 @Composable

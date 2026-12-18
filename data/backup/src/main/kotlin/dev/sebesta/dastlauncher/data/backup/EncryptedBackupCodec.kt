@@ -20,7 +20,7 @@ import dev.sebesta.dastlauncher.data.backup.internal.isEncryptedBackup
  */
 object EncryptedBackupCodec {
     const val FORMAT_VERSION: Int = 1
-    const val DEFAULT_ITERATIONS: Int = 210_000
+    const val DEFAULT_ITERATIONS: Int = 600_000
     const val HEADER_BYTES: Int = 41
 
     fun encrypt(plaintext: ByteArray, password: CharArray): ByteArray =

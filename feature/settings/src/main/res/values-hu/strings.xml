@@ -273,6 +273,7 @@
   <string name="backup_password_field">Jelszó</string>
   <string name="backup_password_confirm_field">Jelszó megerősítése</string>
   <string name="backup_password_mismatch">A jelszavak nem egyeznek</string>
+  <string name="backup_password_too_short">Használjon legalább %1$d karaktert</string>
   <string name="backup_password_export_confirm">Exportálás</string>
   <string name="backup_password_import_title">Titkosított biztonsági mentés</string>
   <string name="backup_password_import_body">Adja meg a jelszót a biztonsági mentés visszafejtéséhez.</string>

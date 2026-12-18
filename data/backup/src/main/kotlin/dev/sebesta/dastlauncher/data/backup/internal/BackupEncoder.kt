@@ -14,7 +14,14 @@ import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
-internal fun encodeBackup(document: BackupDocument): String = writeJson(documentNode(document))
+internal fun encodeBackup(document: BackupDocument): String {
+    // Writing a newer document back out would silently drop its unknown fields and
+    // pretend the result is the current format version.
+    require(document.formatVersion == BackupCodec.FORMAT_VERSION) {
+        "Only format version ${BackupCodec.FORMAT_VERSION} can be written"
+    }
+    return writeJson(documentNode(document))
+}
 
 private fun documentNode(document: BackupDocument): JsonValue.Obj {
     val fields = linkedMapOf<String, JsonValue>()

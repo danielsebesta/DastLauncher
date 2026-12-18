@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.net.Uri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
+import dev.sebesta.dastlauncher.data.backup.EncryptedBackupCodec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -78,9 +79,13 @@ internal class ResolverBackupDocuments @Inject constructor(
         }
 }
 
-/** [this] up to [BackupCodec.MAX_DOCUMENT_BYTES] + 1 bytes: one byte over the ceiling is enough to refuse the file. */
+/**
+ * [this] up to the document ceiling plus the encrypted form's header and GCM tag, plus one byte:
+ * one byte over is enough to refuse the file, and a backup whose plaintext sits exactly on the
+ * ceiling still reads back once encrypted. The plaintext ceiling itself is enforced by the parser.
+ */
 private fun InputStream.readAtMost(): ByteArray {
-    val ceiling = BackupCodec.MAX_DOCUMENT_BYTES
+    val ceiling = DOCUMENT_READ_CEILING_BYTES
     val buffer = ByteArray(READ_CHUNK_BYTES)
     val out = ByteArrayOutputStream()
     while (out.size() <= ceiling) {
@@ -91,6 +96,16 @@ private fun InputStream.readAtMost(): ByteArray {
     }
     return out.toByteArray()
 }
+
+private const val GCM_TAG_BYTES: Int = 16
+
+/**
+ * The most this reader returns: the plaintext ceiling plus the encrypted form's header and GCM tag,
+ * so a backup whose plaintext sits exactly on the ceiling still reads back once encrypted. Callers
+ * treat anything above it as oversized.
+ */
+internal const val DOCUMENT_READ_CEILING_BYTES: Int =
+    BackupCodec.MAX_DOCUMENT_BYTES + EncryptedBackupCodec.HEADER_BYTES + GCM_TAG_BYTES
 
 private const val TRUNCATE_MODE: String = "wt"
 private const val READ_CHUNK_BYTES: Int = 64 * 1024

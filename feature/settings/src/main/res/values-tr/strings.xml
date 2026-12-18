@@ -273,6 +273,7 @@
     <string name="backup_password_field">Parola</string>
     <string name="backup_password_confirm_field">Parolayı onayla</string>
     <string name="backup_password_mismatch">Parolalar eşleşmiyor</string>
+  <string name="backup_password_too_short">En az %1$d karakter kullanın</string>
     <string name="backup_password_export_confirm">Dışa aktar</string>
     <string name="backup_password_import_title">Şifreli yedek</string>
     <string name="backup_password_import_body">Bu yedeğin şifresini çözmek için parolayı girin.</string>

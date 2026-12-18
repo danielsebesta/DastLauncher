@@ -273,6 +273,7 @@
   <string name="backup_password_field">Wachtwoord</string>
   <string name="backup_password_confirm_field">Wachtwoord herhalen</string>
   <string name="backup_password_mismatch">De wachtwoorden komen niet overeen</string>
+  <string name="backup_password_too_short">Gebruik ten minste %1$d tekens</string>
   <string name="backup_password_export_confirm">Exporteren</string>
   <string name="backup_password_import_title">Met wachtwoord beveiligde back-up</string>
   <string name="backup_password_import_body">Dit bestand is versleuteld. Voer het wachtwoord in waarmee het is geëxporteerd.</string>

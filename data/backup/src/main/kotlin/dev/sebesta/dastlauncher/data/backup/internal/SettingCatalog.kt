@@ -43,10 +43,15 @@ internal fun BackupSettings.resolved(): BackupSettings {
     for (definition in SettingCatalog.definitions) {
         when (definition) {
             is FlagDef -> flags[definition.key] = this.flags[definition.key] ?: definition.default
+
             is NumberDef -> numbers[definition.key] = wholeOrDefault(definition)
+
             is TextDef -> texts[definition.key] = this.texts[definition.key] ?: definition.default
+
             is ChoiceDef -> choices[definition.key] = choiceOrDefault(definition)
-            is ListDef -> lists[definition.key] = this.lists[definition.key].orEmpty().filter { it.isNotBlank() }
+
+            is ListDef -> lists[definition.key] = this.lists[definition.key].orEmpty()
+                .filter { it.isNotBlank() }.distinct().take(MAX_LIST_ENTRIES)
         }
     }
     migrateLegacyDim(numbers)
@@ -271,6 +276,7 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     ),
 ) + gesturePayloadDefinitions()
 
+private const val MAX_LIST_ENTRIES: Int = 1_000
 private const val HOME_DIM_MAX: Int = 80
 private const val ICON_CONTRAST_MAX: Int = 100
 private const val HOME_BLOCK_OFFSET_MIN: Int = -32

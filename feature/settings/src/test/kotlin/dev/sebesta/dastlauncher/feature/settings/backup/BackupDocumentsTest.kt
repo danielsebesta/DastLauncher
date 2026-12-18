@@ -56,9 +56,9 @@ class BackupDocumentsTest {
 
     @Test
     fun anOversizedReadIsCutOneByteOverTheCeiling() = runTest {
-        val huge = ByteArray(BackupCodec.MAX_DOCUMENT_BYTES + 10) { it.toByte() }
+        val huge = ByteArray(DOCUMENT_READ_CEILING_BYTES + 10) { it.toByte() }
         shadowOf(resolver).registerInputStream(uri, ByteArrayInputStream(huge))
 
-        assertEquals(BackupCodec.MAX_DOCUMENT_BYTES + 1, documents.read(uri).size)
+        assertEquals(DOCUMENT_READ_CEILING_BYTES + 1, documents.read(uri).size)
     }
 }

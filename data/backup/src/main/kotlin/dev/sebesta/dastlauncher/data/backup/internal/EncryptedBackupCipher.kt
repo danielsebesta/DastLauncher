@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
+import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.DecryptedBackup
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRead
 import dev.sebesta.dastlauncher.data.backup.EncryptedBackupRefusal
@@ -15,8 +16,12 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 internal const val ENCRYPTED_FORMAT_VERSION: Int = 1
-internal const val DEFAULT_KDF_ITERATIONS: Int = 210_000
-internal const val MAX_KDF_ITERATIONS: Int = 10_000_000
+internal const val DEFAULT_KDF_ITERATIONS: Int = 600_000
+
+// A crafted header must not turn one password attempt into minutes of CPU, and a file written with a
+// trivial iteration count must not be accepted as if it were protected.
+internal const val MIN_KDF_ITERATIONS: Int = 100_000
+internal const val MAX_KDF_ITERATIONS: Int = 2_000_000
 internal const val SALT_BYTES: Int = 16
 internal const val NONCE_BYTES: Int = 12
 internal const val KEY_BITS: Int = 256
@@ -41,7 +46,7 @@ private val RANDOM: SecureRandom = SecureRandom()
 
 internal fun encryptBackup(plaintext: ByteArray, password: CharArray, iterations: Int): ByteArray {
     require(password.isNotEmpty()) { "A backup password must not be empty" }
-    require(iterations in 1..MAX_KDF_ITERATIONS) { "KDF iterations out of range" }
+    require(iterations in MIN_KDF_ITERATIONS..MAX_KDF_ITERATIONS) { "KDF iterations out of range" }
     val salt = ByteArray(SALT_BYTES).also(RANDOM::nextBytes)
     val nonce = ByteArray(NONCE_BYTES).also(RANDOM::nextBytes)
     val header = headerBytes(iterations, salt, nonce)
@@ -59,6 +64,7 @@ internal fun encryptBackup(plaintext: ByteArray, password: CharArray, iterations
 @Suppress("SwallowedException")
 internal fun decryptBackup(bytes: ByteArray, password: CharArray): EncryptedBackupRead {
     if (!isEncryptedBackup(bytes)) return UnencryptedBackup(bytes)
+    if (password.isEmpty()) return EncryptedBackupRefused(EncryptedBackupRefusal.DECRYPTION_FAILED)
     val refusal = headerRefusal(bytes)
     if (refusal != null) return EncryptedBackupRefused(refusal)
     val header = bytes.copyOfRange(0, ENCRYPTED_HEADER_BYTES)
@@ -85,9 +91,17 @@ internal fun isEncryptedBackup(bytes: ByteArray): Boolean {
 
 private fun headerRefusal(bytes: ByteArray): EncryptedBackupRefusal? = when {
     bytes.size < ENCRYPTED_HEADER_BYTES -> EncryptedBackupRefusal.MALFORMED
+
     versionOf(bytes) != ENCRYPTED_FORMAT_VERSION -> EncryptedBackupRefusal.UNSUPPORTED_VERSION
-    iterationsOf(bytes) !in 1..MAX_KDF_ITERATIONS -> EncryptedBackupRefusal.MALFORMED
+
+    iterationsOf(bytes) !in MIN_KDF_ITERATIONS..MAX_KDF_ITERATIONS -> EncryptedBackupRefusal.MALFORMED
+
     bytes.size - ENCRYPTED_HEADER_BYTES < GCM_TAG_BYTES -> EncryptedBackupRefusal.MALFORMED
+
+    // Refuse before the KDF runs: no plaintext over the document ceiling can be a valid backup.
+    bytes.size > BackupCodec.MAX_DOCUMENT_BYTES + ENCRYPTED_HEADER_BYTES + GCM_TAG_BYTES ->
+        EncryptedBackupRefusal.MALFORMED
+
     else -> null
 }
 
@@ -111,7 +125,12 @@ private fun deriveKey(password: CharArray, salt: ByteArray, iterations: Int): By
     return try {
         val spec = PBEKeySpec(passwordCopy, salt, iterations, KEY_BITS)
         try {
-            SecretKeyFactory.getInstance(KDF_ALGORITHM).generateSecret(spec).encoded.copyOf()
+            val encoded = SecretKeyFactory.getInstance(KDF_ALGORITHM).generateSecret(spec).encoded
+            try {
+                encoded.copyOf()
+            } finally {
+                encoded.fill(ZERO)
+            }
         } finally {
             spec.clearPassword()
         }

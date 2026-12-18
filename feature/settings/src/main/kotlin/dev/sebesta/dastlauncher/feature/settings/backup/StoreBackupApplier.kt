@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
@@ -39,7 +40,11 @@ import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.util.UUID
 import javax.inject.Inject
@@ -100,14 +105,22 @@ internal class StoreBackupApplier @Inject constructor(
     private val musicAppPackages: MusicAppPackageWriter,
     private val usageBreakerPause: UsageBreakerPauseSettings,
 ) : BackupApplier {
+    // One restore at a time: two confirmed plans interleaving their clear-then-add writes could
+    // leave a mix of both, and one rollback could overwrite the other restore.
+    private val applyMutex = Mutex()
+
     @Suppress("TooGenericExceptionCaught")
-    override suspend fun apply(plan: ImportPlan) {
+    override suspend fun apply(plan: ImportPlan): Unit = applyMutex.withLock {
         val before = capture()
         undoCopy.save(undoBytes(before))
         val attempted = mutableSetOf<BackupSection>()
         try {
             applySectionsOf(plan, attempted)
         } catch (cancelled: CancellationException) {
+            // Cancellation is a write failure like any other: the sections already attempted are
+            // rolled back before the cancellation propagates, or the page would report that
+            // nothing changed over a half-applied restore.
+            withContext(NonCancellable) { rollback(before, attempted, cancelled) }
             throw cancelled
         } catch (failure: Exception) {
             rollback(before, attempted, failure)
@@ -210,12 +223,19 @@ internal class StoreBackupApplier @Inject constructor(
 
     /** Replaces favourites and folders together: clear the rows, then add the planned rows in their order. */
     private suspend fun applyFavouritesAndFolders(favourites: List<Favourite>, folders: List<BackupFolder>) {
+        // Only rows the backup format can carry are replaced. A folder holding a pinned shortcut
+        // (or a Private Space member) and a shortcut favourite are not in any backup, so deleting
+        // them here would lose them for good: neither the rollback snapshot nor the undo copy
+        // contains them.
         for (folder in library.folders.first()) {
-            requireWritten(library.deleteFolder(folder.id))
+            if (folder.members.all { member -> member.inBackupScope() }) {
+                requireWritten(library.deleteFolder(folder.id))
+            }
         }
         for (target in currentFavouriteTargets()) {
             requireWritten(library.removeFavourite(target))
         }
+        // Shortcut favourites stay: currentFavouriteTargets only names app rows in backup scope.
         for (row in mergedRows(favourites, folders)) {
             when (row) {
                 is Row.AppRow -> requireWritten(library.addFavourite(LibraryTarget.App(row.app.toLibraryKey())))
@@ -236,7 +256,10 @@ internal class StoreBackupApplier @Inject constructor(
     /** Replaces the custom labels: clear every current one, then set the planned ones. */
     private suspend fun applyRenames(renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>) {
         for (label in library.customLabels.first()) {
-            requireWritten(library.rename(label.target, ""))
+            val target = label.target
+            if (target is LibraryTarget.App && target.key.inBackupScope()) {
+                requireWritten(library.rename(target, ""))
+            }
         }
         for (rename in renames) {
             requireWritten(library.rename(LibraryTarget.App(rename.app.toLibraryKey()), rename.label))
@@ -246,7 +269,9 @@ internal class StoreBackupApplier @Inject constructor(
     /** Replaces the hidden apps: show every currently hidden app, then hide the planned ones. */
     private suspend fun applyHidden(hiddenApps: List<BackupHiddenApp>) {
         for (hidden in library.hiddenApps.first()) {
-            requireWritten(library.setHiddenLevel(hidden.key, HiddenLevel.Shown))
+            if (hidden.key.inBackupScope()) {
+                requireWritten(library.setHiddenLevel(hidden.key, HiddenLevel.Shown))
+            }
         }
         for (hidden in hiddenApps) {
             requireWritten(library.setHiddenLevel(hidden.app.toLibraryKey(), hidden.level.toLibraryLevel()))
@@ -256,7 +281,9 @@ internal class StoreBackupApplier @Inject constructor(
     /** Replaces the popup content overrides: clear every current one, then set the planned ones. */
     private suspend fun applyPopupContent(overrides: List<BackupPopupContentOverride>) {
         for (current in library.popupContent.first()) {
-            requireWritten(library.setPopupContent(current.key, emptySet()))
+            if (current.key.inBackupScope()) {
+                requireWritten(library.setPopupContent(current.key, emptySet()))
+            }
         }
         for (choice in overrides) {
             val hidden = choice.hidden.map { it.toLibraryBlock() }.toSet()
@@ -274,7 +301,11 @@ internal class StoreBackupApplier @Inject constructor(
      */
     private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
         for (placement in widgetPlacements.list()) {
-            widgetPlacements.delete(placement.uuid)
+            // Pending placements are mid-bind and Private Space placements are never in a backup;
+            // neither is this restore's to delete.
+            if (!placement.isPendingConfig && placement.profileKind != WidgetProfileKind.PrivateSpace) {
+                widgetPlacements.delete(placement.uuid)
+            }
         }
         val profiles = appIndex.index.value.profiles
         widgets.groupBy { it.layout.surface to it.restoredHostAppKey() }.values.forEach { onSurface ->
@@ -341,8 +372,11 @@ internal class StoreBackupApplier @Inject constructor(
     private suspend fun currentFavouriteTargets(): List<LibraryTarget> =
         library.favourites.first().mapNotNull { item ->
             when (item) {
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.App -> LibraryTarget.App(item.key)
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut -> LibraryTarget.Shortcut(item.key)
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.App ->
+                    if (item.key.inBackupScope()) LibraryTarget.App(item.key) else null
+
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut -> null
+
                 is dev.sebesta.dastlauncher.data.library.FavouriteItem.Folder -> null
             }
         }
@@ -450,12 +484,11 @@ internal class StoreBackupApplier @Inject constructor(
 private const val WRITE_REFUSED: String = "A library write was refused while restoring a backup"
 private const val MIN_STACK_MEMBERS = 2
 
-private data class WidgetRestoreGroup(
-    val sortKey: Int,
-    val firstIndex: Int,
-    val stackId: String?,
-    val members: List<IndexedValue<BackupWidgetPlacement>>,
-)
+/** Personal and work app rows are what a backup carries; Private Space rows are never its to touch. */
+private fun AppKey.inBackupScope(): Boolean = profile != LibraryProfileKind.Private
+
+private fun FolderMember.inBackupScope(): Boolean =
+    this is FolderMember.App && key.inBackupScope()
 
 private fun requireWritten(written: Boolean) {
     if (!written) throw IllegalStateException(WRITE_REFUSED)
@@ -481,48 +514,12 @@ private fun BackupHiddenLevel.toLibraryLevel(): HiddenLevel = when (this) {
     BackupHiddenLevel.NEVER -> HiddenLevel.Never
 }
 
-private fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (this) {
-    BackupProfileKind.PERSONAL -> WidgetProfileKind.Personal
-    BackupProfileKind.WORK -> WidgetProfileKind.Work
-}
-
-/** The popup owner a restored placement keeps; only an app-sheet widget can sit inside a popup. */
-private fun BackupWidgetPlacement.restoredHostAppKey(): String? =
-    layout.hostAppKey?.takeIf { layout.surface == BackupWidgetSurface.APP_SHEET && it.isNotBlank() }
-
-private fun BackupWidgetPlacement.restoredStackId(): String? {
-    if (layout.surface == BackupWidgetSurface.APP_SHEET || layout.fillsScreen || layout.replacesClock) return null
-    return layout.stackId?.takeIf { it.isNotBlank() }
-}
-
-/** The placeholder a restored placement starts as: committed, unstacked, at [sortOrder] on its surface. */
-private fun BackupWidgetPlacement.toPlaceholder(
-    sortOrder: Int,
-    profileSerial: Long?,
-): WidgetPlacement = WidgetPlacement(
-    uuid = UUID.randomUUID().toString(),
-    appWidgetId = null,
-    provider = WidgetProviderIdentity(providerPackage, providerClass),
-    profileKind = profileKind.toWidgetProfileKind(),
-    profileSerial = profileSerial,
-    surface = layout.surface.toWidgetSurface(),
-    heightDp = layout.heightDp,
-    savedLabel = layout.savedLabel,
-    isPendingConfig = false,
-    fullWidth = layout.fullWidth,
-    sortOrder = sortOrder,
-    fillsScreen = layout.fillsScreen,
-    replacesClock = layout.replacesClock,
-    stackId = null,
-    stackOrder = 0,
-    hostAppKey = restoredHostAppKey(),
+private data class WidgetRestoreGroup(
+    val sortKey: Int,
+    val firstIndex: Int,
+    val stackId: String?,
+    val members: List<IndexedValue<BackupWidgetPlacement>>,
 )
-
-private fun BackupWidgetSurface.toWidgetSurface(): WidgetSurface = when (this) {
-    BackupWidgetSurface.HOME_INLINE -> WidgetSurface.HomeInline
-    BackupWidgetSurface.WIDGET_PAGE -> WidgetSurface.WidgetPage
-    BackupWidgetSurface.APP_SHEET -> WidgetSurface.AppSheet
-}
 
 private fun profileSerialOf(
     kind: BackupProfileKind,
@@ -532,5 +529,8 @@ private fun profileSerialOf(
         BackupProfileKind.PERSONAL -> listOf(ModelProfileKind.Personal)
         BackupProfileKind.WORK -> listOf(ModelProfileKind.Work, ModelProfileKind.Clone)
     }
-    return profiles.firstOrNull { profile -> profile.kind in wanted }?.serial
+    // A real work Profile wins over a clone whatever order the index lists them in.
+    return wanted.firstNotNullOfOrNull { wantedKind ->
+        profiles.firstOrNull { profile -> profile.kind == wantedKind }?.serial
+    }
 }

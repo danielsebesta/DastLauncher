@@ -55,7 +55,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
         PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage),
     )
     return ImportPlan(
-        warnings = warnings(document, request.device, index),
+        warnings = warnings(document, request.device, index, request.ready.missingSections),
         counts = ImportCounts(draft.missingApps, draft.missingIconPacks, draft.missingWorkProfiles),
         skipped = draft.skipped,
         invalidSections = invalid,
@@ -101,7 +101,7 @@ private fun appliedFavourites(
     draft: ImportDraft,
 ): List<Favourite>? {
     if (!sectionOpen(BackupSection.FAVOURITES_AND_FOLDERS, selected, invalid)) return null
-    return document.layout.favourites.filter { favourite ->
+    return document.layout.favourites.distinctBy { it.app }.filter { favourite ->
         keepApp(favourite.app, BackupSection.FAVOURITES_AND_FOLDERS, device, index, draft, packageOnly = false)
     }
 }
@@ -115,9 +115,9 @@ private fun appliedFolders(
     draft: ImportDraft,
 ): List<BackupFolder>? {
     if (!sectionOpen(BackupSection.FAVOURITES_AND_FOLDERS, selected, invalid)) return null
-    return document.layout.folders.map { folder ->
+    return document.layout.folders.distinctBy { it.name to it.order }.map { folder ->
         folder.copy(
-            items = folder.items.filter { item ->
+            items = folder.items.distinct().filter { item ->
                 keepApp(item, BackupSection.FAVOURITES_AND_FOLDERS, device, index, draft, packageOnly = false)
             },
         )
@@ -133,7 +133,7 @@ private fun appliedRenames(
     draft: ImportDraft,
 ): List<dev.sebesta.dastlauncher.data.backup.AppRename>? {
     if (!sectionOpen(BackupSection.RENAMES, selected, invalid)) return null
-    return document.layout.renames.filter { rename ->
+    return document.layout.renames.distinctBy { it.app }.filter { rename ->
         keepApp(rename.app, BackupSection.RENAMES, device, index, draft, packageOnly = false)
     }
 }
@@ -147,7 +147,7 @@ private fun appliedHidden(
     draft: ImportDraft,
 ): List<dev.sebesta.dastlauncher.data.backup.HiddenApp>? {
     if (!sectionOpen(BackupSection.HIDDEN_APPS, selected, invalid)) return null
-    return document.layout.hiddenApps.filter { hidden ->
+    return document.layout.hiddenApps.distinctBy { it.app }.filter { hidden ->
         keepApp(hidden.app, BackupSection.HIDDEN_APPS, device, index, draft, packageOnly = false)
     }
 }
@@ -161,7 +161,8 @@ private fun appliedIcons(
     draft: ImportDraft,
 ): List<IconChoice>? {
     if (!sectionOpen(BackupSection.ICON_CHOICES, selected, invalid)) return null
-    return document.layout.iconChoices.mapNotNull { choice -> keptIcon(choice, device, index, draft) }
+    return document.layout.iconChoices.distinctBy { it.app }
+        .mapNotNull { choice -> keptIcon(choice, device, index, draft) }
 }
 
 private fun appliedWidgets(
@@ -173,7 +174,7 @@ private fun appliedWidgets(
     draft: ImportDraft,
 ): List<WidgetPlacement>? {
     if (!sectionOpen(BackupSection.WIDGETS, selected, invalid)) return null
-    return document.layout.widgets.filter { widget ->
+    return document.layout.widgets.distinct().filter { widget ->
         val app = AppReference(widget.providerPackage, widget.providerClass, widget.profileKind)
         keepApp(app, BackupSection.WIDGETS, device, index, draft, packageOnly = true)
     }
@@ -189,5 +190,10 @@ private fun appliedUsage(
 ): List<UsageRecord>? {
     val records = document.usageHistory
     val open = sectionOpen(BackupSection.USAGE_HISTORY, selected, invalid)
-    return if (records == null || !open) null else records.filter { keepUsage(it, device, index, draft) }
+    return if (records == null || !open) {
+        null
+    } else {
+        records.distinctBy { Triple(it.kind, it.key, it.profileKind) }
+            .filter { keepUsage(it, device, index, draft) }
+    }
 }

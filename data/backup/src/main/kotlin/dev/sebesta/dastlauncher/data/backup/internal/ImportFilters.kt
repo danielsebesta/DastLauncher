@@ -38,9 +38,13 @@ internal fun keptIcon(
     draft: ImportDraft,
 ): IconChoice? {
     val packInstalled = choice.packPackage in device.installedIconPacks
-    if (!packInstalled) draft.skip(BackupSection.ICON_CHOICES, SkipReason.MISSING_ICON_PACK, choice.packPackage)
+    if (!packInstalled) {
+        draft.skip(BackupSection.ICON_CHOICES, SkipReason.MISSING_ICON_PACK, choice.packPackage)
+        // One skip per choice: a missing pack must not also count as a missing app.
+        return null
+    }
     val appKept = keepApp(choice.app, BackupSection.ICON_CHOICES, device, index, draft, packageOnly = false)
-    return if (appKept && packInstalled) choice else null
+    return if (appKept) choice else null
 }
 
 internal fun keepUsage(
@@ -66,7 +70,7 @@ internal fun appliedPopupContent(
     draft: ImportDraft,
 ): List<PopupContentOverride>? {
     if (!sectionOpen(BackupSection.POPUP_CONTENT, selected, invalid)) return null
-    return document.layout.popupContent.filter { choice ->
+    return document.layout.popupContent.distinctBy { it.app }.filter { choice ->
         keepApp(choice.app, BackupSection.POPUP_CONTENT, device, index, draft, packageOnly = false)
     }
 }
@@ -85,10 +89,46 @@ internal fun adjustSettings(
         installed
     }
     val texts = resolved.texts.toMutableMap()
+    val choices = resolved.choices.toMutableMap()
     clearTarget(texts, SettingKey.CLOCK_TAP_PACKAGE, SettingKey.CLOCK_TAP_ACTIVITY, device, index, draft)
     clearTarget(texts, SettingKey.DATE_TAP_PACKAGE, SettingKey.DATE_TAP_ACTIVITY, device, index, draft)
     clearPackage(texts, SettingKey.GLANCE_WEATHER_PACKAGE, device, index, draft)
-    return resolved.copy(lists = lists, texts = texts)
+    clearGestureTargets(choices, texts, device, index, draft)
+    return resolved.copy(lists = lists, texts = texts, choices = choices)
+}
+
+/**
+ * A gesture bound to an app that is not on this phone (or to a work app with no work Profile) is
+ * unbound, the same way a missing clock-tap target is cleared, instead of restoring a dead binding.
+ */
+private fun clearGestureTargets(
+    choices: MutableMap<String, String>,
+    texts: MutableMap<String, String>,
+    device: DeviceSnapshot,
+    index: InstalledIndex,
+    draft: ImportDraft,
+) {
+    for (wireKey in GESTURE_WIRE_KEYS) {
+        if (choices[wireKey] != SettingKey.OPEN_APP) continue
+        val (packageKey, activityKey, profileKey) = gesturePayloadKeys(wireKey)
+        val packageName = texts[packageKey].orEmpty()
+        val profile = when (texts[profileKey]) {
+            ProfileKind.WORK.wire -> ProfileKind.WORK
+            else -> ProfileKind.PERSONAL
+        }
+        val installed = packageName.isNotBlank() &&
+            (profile != ProfileKind.WORK || device.workProfilePresent) &&
+            index.hasActivity(AppReference(packageName, texts[activityKey].orEmpty(), profile))
+        if (!installed) {
+            choices[wireKey] = SettingKey.NOTHING
+            texts[packageKey] = ""
+            texts[activityKey] = ""
+            texts[profileKey] = ""
+            if (packageName.isNotBlank()) {
+                draft.skip(BackupSection.SETTINGS, SkipReason.MISSING_APP, packageName)
+            }
+        }
+    }
 }
 
 private fun keepUntargeted(record: UsageRecord, device: DeviceSnapshot, draft: ImportDraft): Boolean {

@@ -78,7 +78,7 @@ class BackupViewModelTest {
         advanceUntilIdle()
 
         val read = BackupCodec.parse(documents.written.getValue(documentUri))
-        assertTrue(read is BackupReady)
+        assertTrue("parse returned $read", read is BackupReady)
         val document = (read as BackupReady).document
         assertEquals(SettingKey.THEME_DARK, document.settings.choices[SettingKey.THEME])
         assertEquals(40, document.settings.numbers[SettingKey.HOME_DIM_PERCENT])

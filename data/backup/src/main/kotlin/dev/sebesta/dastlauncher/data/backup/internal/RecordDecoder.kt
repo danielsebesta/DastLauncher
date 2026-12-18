@@ -4,8 +4,6 @@ import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.Favourite
-import dev.sebesta.dastlauncher.data.backup.HiddenApp
-import dev.sebesta.dastlauncher.data.backup.HiddenLevel
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.UsageKind
@@ -33,7 +31,13 @@ internal fun <T> readSection(
     val array = if (missing) null else obj.fields[key] as? JsonValue.Arr
     return when {
         missing -> ParsedList(valid = true, values = emptyList())
+
         array == null -> ParsedList(valid = false, values = emptyList())
+
+        // The 5 MB ceiling alone allows hundreds of thousands of records; no real layout comes
+        // close to this, and applying one would stall the import and the stores behind it.
+        array.values.size > MAX_SECTION_ITEMS -> ParsedList(valid = false, values = emptyList())
+
         else -> collectSection(array, readItem)
     }
 }
@@ -50,7 +54,7 @@ private fun <T> collectSection(array: JsonValue.Arr, readItem: (JsonValue) -> It
         }
         index += 1
     }
-    val kept = if (valid) values else emptyList()
+    val kept = if (valid) values.distinct() else emptyList()
     return ParsedList(valid, kept)
 }
 
@@ -90,42 +94,30 @@ internal fun readFavourite(value: JsonValue): ItemRead<Favourite> {
     return when {
         obj == null || app is AppRead.Bad || order == null -> ItemRead.Invalid
         app is AppRead.Private -> ItemRead.Drop
-        app is AppRead.Public -> ItemRead.Keep(Favourite(app.reference, order))
+        app is AppRead.Public -> ItemRead.Keep(Favourite(app.reference, order.coerceAtLeast(0)))
         else -> ItemRead.Invalid
     }
 }
 
 internal fun readFolder(value: JsonValue): ItemRead<BackupFolder> {
     val obj = value as? JsonValue.Obj
-    val name = obj?.string("name")?.takeIf { it.isNotBlank() }
+    val name = obj?.string("name")?.takeIf { it.isSafeLabel() }
     val order = obj?.int("order")
     val items = folderItems(obj)
     return when {
         obj == null || name == null || order == null || items == null -> ItemRead.Invalid
-        else -> ItemRead.Keep(BackupFolder(name, order, items))
+        else -> ItemRead.Keep(BackupFolder(name.take(MAX_NAME_LENGTH), order.coerceAtLeast(0), items))
     }
 }
 
 internal fun readRename(value: JsonValue): ItemRead<AppRename> {
     val obj = value as? JsonValue.Obj
     val app = if (obj == null) AppRead.Bad else readApp(obj)
-    val label = obj?.string("label")?.takeIf { it.isNotBlank() }
+    val label = obj?.string("label")?.takeIf { it.isSafeLabel() }
     return when {
         obj == null || app is AppRead.Bad || label == null -> ItemRead.Invalid
         app is AppRead.Private -> ItemRead.Drop
-        app is AppRead.Public -> ItemRead.Keep(AppRename(app.reference, label))
-        else -> ItemRead.Invalid
-    }
-}
-
-internal fun readHidden(value: JsonValue): ItemRead<HiddenApp> {
-    val obj = value as? JsonValue.Obj
-    val app = if (obj == null) AppRead.Bad else readApp(obj)
-    val level = hiddenLevel(obj)
-    return when {
-        obj == null || app is AppRead.Bad || level is HiddenRead.Bad -> ItemRead.Invalid
-        app is AppRead.Private || level is HiddenRead.Unknown -> ItemRead.Drop
-        app is AppRead.Public && level is HiddenRead.Known -> ItemRead.Keep(HiddenApp(app.reference, level.level))
+        app is AppRead.Public -> ItemRead.Keep(AppRename(app.reference, label.take(MAX_NAME_LENGTH)))
         else -> ItemRead.Invalid
     }
 }
@@ -159,23 +151,21 @@ private fun readAppItem(value: JsonValue): ItemRead<AppReference> {
     }
 }
 
-private sealed interface HiddenRead {
-    data class Known(val level: HiddenLevel) : HiddenRead
-
-    data object Unknown : HiddenRead
-
-    data object Bad : HiddenRead
-}
-
-private fun hiddenLevel(obj: JsonValue.Obj?): HiddenRead {
-    val raw = if (obj != null && "level" in obj.fields) obj.string("level") else null
-    val missing = obj == null || "level" !in obj.fields || raw == null
-    return when {
-        missing -> HiddenRead.Bad
-        raw == HiddenLevel.SEARCH_ONLY.wire -> HiddenRead.Known(HiddenLevel.SEARCH_ONLY)
-        raw == HiddenLevel.NEVER.wire -> HiddenRead.Known(HiddenLevel.NEVER)
-        else -> HiddenRead.Unknown
-    }
-}
-
 private const val PRIVATE_PROFILE: String = "private"
+internal const val MAX_SECTION_ITEMS: Int = 10_000
+internal const val MAX_NAME_LENGTH: Int = 200
+
+/**
+ * Labels are shown as app names, so bidi-override and control characters (name spoofing) are
+ * refused. Tab and newline stay allowed: an exported label may carry them, and refusing them
+ * would make the app's own backup unreadable. Length is handled by truncation at the call site.
+ */
+private fun String.isSafeLabel(): Boolean =
+    isNotBlank() && none { char ->
+        char in BIDI_CONTROLS || (char.isISOControl() && char != '\t' && char != '\n')
+    }
+
+private val BIDI_CONTROLS: Set<Char> = setOf(
+    '\u202A', '\u202B', '\u202C', '\u202D', '\u202E',
+    '\u2066', '\u2067', '\u2068', '\u2069', '\u200E', '\u200F',
+)

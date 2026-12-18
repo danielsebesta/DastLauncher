@@ -57,16 +57,16 @@ private fun favouritesFrom(entries: List<VisibleEntry>): List<Favourite> = entri
 }.sortedBy { it.order }
 
 private fun foldersFrom(entries: List<VisibleEntry>): List<BackupFolder> {
-    val grouped = linkedMapOf<String, MutableList<AppReference>>()
-    val orders = linkedMapOf<String, Int>()
+    // Folder identity is name + order: two distinct folders may share a name.
+    val grouped = linkedMapOf<Pair<String, Int>, MutableList<AppReference>>()
     for (visible in entries) {
         val folder = visible.entry.folder
         if (folder != null && folder.name.isNotBlank()) {
-            grouped.getOrPut(folder.name) { mutableListOf() }.add(visible.entry.identity.toApp(visible.kind))
-            if (folder.name !in orders) orders[folder.name] = folder.order
+            grouped.getOrPut(folder.name to folder.order) { mutableListOf() }
+                .add(visible.entry.identity.toApp(visible.kind))
         }
     }
-    return orders.map { (name, order) -> BackupFolder(name, order, grouped.getValue(name)) }
+    return grouped.map { (identity, items) -> BackupFolder(identity.first, identity.second, items) }
 }
 
 private fun renamesFrom(entries: List<VisibleEntry>): List<AppRename> = entries.mapNotNull { visible ->

@@ -74,6 +74,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
             ),
             usageHistory = if (usage.valid) usage.values else null,
         ),
+        missingSections = missingSections(obj),
         invalidSections = invalidSections(
             mapOf(
                 BackupSection.SETTINGS to settingsInvalid,
@@ -91,6 +92,24 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
 
 private fun invalidSections(flags: Map<BackupSection, Boolean>): Set<BackupSection> =
     flags.filterValues { invalid -> invalid }.keys
+
+/**
+ * Sections the file does not carry. Usage history is absent by design when it was not exported and an
+ * import keeps the current history then, so it never counts as missing here.
+ */
+private fun missingSections(obj: JsonValue.Obj): Set<BackupSection> {
+    val missing = linkedSetOf<BackupSection>()
+    if ("settings" !in obj.fields && "webSearch" !in obj.fields) missing += BackupSection.SETTINGS
+    if ("favourites" !in obj.fields || "folders" !in obj.fields) {
+        missing += BackupSection.FAVOURITES_AND_FOLDERS
+    }
+    if ("renames" !in obj.fields) missing += BackupSection.RENAMES
+    if ("hiddenApps" !in obj.fields) missing += BackupSection.HIDDEN_APPS
+    if ("popupContent" !in obj.fields) missing += BackupSection.POPUP_CONTENT
+    if ("iconChoices" !in obj.fields) missing += BackupSection.ICON_CHOICES
+    if ("widgets" !in obj.fields) missing += BackupSection.WIDGETS
+    return missing
+}
 
 private fun readUsageSection(obj: JsonValue.Obj): UsageSection {
     val parsed = if ("usageHistory" in obj.fields) readSection(obj, "usageHistory", ::readUsage) else null

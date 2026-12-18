@@ -274,6 +274,7 @@
   <string name="backup_password_field">Contraseña</string>
   <string name="backup_password_confirm_field">Repetir contraseña</string>
   <string name="backup_password_mismatch">Las contraseñas no coinciden</string>
+  <string name="backup_password_too_short">Use al menos %1$d caracteres</string>
   <string name="backup_password_export_confirm">Exportar</string>
   <string name="backup_password_import_title">Copia protegida con contraseña</string>
   <string name="backup_password_import_body">Este archivo está cifrado. Introduce la contraseña con la que se exportó.</string>

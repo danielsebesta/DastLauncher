@@ -4,6 +4,10 @@ import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.backup.WebSearchId
 
+private const val MAX_ENGINES: Int = 50
+private const val MAX_ENGINE_NAME_LENGTH: Int = 100
+private const val MAX_ENGINE_ADDRESS_LENGTH: Int = 2_000
+
 private val builtinIds: Set<String> = setOf(
     WebSearchId.DUCKDUCKGO,
     WebSearchId.STARTPAGE,
@@ -20,7 +24,7 @@ internal fun standardWebSearch(): WebSearchChoice = WebSearchChoice(
 )
 
 internal fun WebSearchChoice.sanitised(): WebSearchChoice {
-    val cleaned = engines.mapNotNull { it.accepted() }.distinctBy { it.id }
+    val cleaned = engines.mapNotNull { it.accepted() }.distinctBy { it.id }.take(MAX_ENGINES)
     val listed = if (cleaned.isEmpty()) standardEngines() else cleaned
     val requested = listed.firstOrNull { it.id == defaultEngineId && it.enabled }?.id ?: WebSearchId.DUCKDUCKGO
     val enabledDefault = listed.map { engine ->
@@ -52,7 +56,8 @@ private fun WebSearchEngine.accepted(): WebSearchEngine? = when {
 }
 
 private fun validCustom(name: String?, address: String?): Boolean {
-    val named = !name.isNullOrBlank() && address != null
+    val named = !name.isNullOrBlank() && name.length <= MAX_ENGINE_NAME_LENGTH &&
+        address != null && address.length <= MAX_ENGINE_ADDRESS_LENGTH
     val schemeOk = address != null && hasWebScheme(address)
     val placeholderOk = address != null && countOf(address, WebSearchId.PLACEHOLDER) == 1
     return named && schemeOk && placeholderOk

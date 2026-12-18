@@ -3,8 +3,6 @@ package dev.sebesta.dastlauncher.data.backup.internal
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
-import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
-import dev.sebesta.dastlauncher.data.backup.WebSearchId
 
 internal data class SettingsRead(val settings: BackupSettings, val valid: Boolean)
 
@@ -12,37 +10,58 @@ internal data class WebRead(val choice: WebSearchChoice, val valid: Boolean)
 
 internal fun readSettings(value: JsonValue?): SettingsRead {
     val obj = value as? JsonValue.Obj
-    val valid = value == null || obj != null
-    val parsed = if (obj == null) BackupSettings() else settingsFrom(obj)
-    return SettingsRead(parsed.resolved(), valid)
+    if (obj == null) return SettingsRead(BackupSettings().resolved(), value == null)
+    val parsed = settingsFrom(obj)
+    return SettingsRead(parsed.settings.resolved(), parsed.valid)
 }
 
-internal fun readWeb(value: JsonValue?): WebRead {
-    val obj = value as? JsonValue.Obj
-    val parsed = if (obj != null && webShape(obj)) choiceFrom(obj) else null
-    val valid = value == null || parsed != null
-    val choice = parsed ?: standardWebSearch()
-    return WebRead(choice.sanitised(), valid)
+/**
+ * Unknown keys are ignored and an unknown choice value falls back to its default, as the spec's
+ * best-effort reading requires. A known key carrying the wrong JSON type is different: the file is
+ * damaged or hand-edited wrongly, so the whole section is invalid and an import skips it instead of
+ * silently resetting that one value to its default.
+ */
+private fun settingsFrom(obj: JsonValue.Obj): SettingsRead {
+    val accumulator = SettingsAccumulator()
+    for ((key, json) in obj.fields) {
+        accumulator.accept(key, json)
+    }
+    legacyDim(obj)?.let { accumulator.numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] = it }
+    return SettingsRead(accumulator.snapshot(), accumulator.valid)
 }
 
-private fun settingsFrom(obj: JsonValue.Obj): BackupSettings {
+/**
+ * Files each key into the map its catalog definition asks for. A known key whose JSON type is wrong
+ * invalidates the whole section; a key the catalog does not know is ignored.
+ *
+ * The maps stay public so [settingsFrom] can carry the legacy dim value through, which resolved()
+ * migrates onto the canonical key later.
+ */
+private class SettingsAccumulator {
     val flags = linkedMapOf<String, Boolean>()
     val numbers = linkedMapOf<String, Int>()
-    val texts = linkedMapOf<String, String>()
-    val choices = linkedMapOf<String, String>()
-    val lists = linkedMapOf<String, List<String>>()
-    for ((key, json) in obj.fields) {
-        when (val definition = SettingCatalog.definition(key)) {
-            is FlagDef -> json.asBool()?.let { flags[key] = it }
-            is NumberDef -> json.asInt()?.let { numbers[key] = it }
-            is TextDef -> json.asText()?.let { texts[key] = it }
-            is ChoiceDef -> json.asText()?.let { choices[key] = it }
-            is ListDef -> json.asTextList()?.let { lists[key] = it }
+    private val texts = linkedMapOf<String, String>()
+    private val choices = linkedMapOf<String, String>()
+    private val lists = linkedMapOf<String, List<String>>()
+    var valid = true
+        private set
+
+    fun accept(key: String, json: JsonValue) {
+        when (SettingCatalog.definition(key)) {
+            is FlagDef -> put(flags, key, json.asBool())
+            is NumberDef -> put(numbers, key, json.asInt())
+            is TextDef -> put(texts, key, json.asText())
+            is ChoiceDef -> put(choices, key, json.asText())
+            is ListDef -> put(lists, key, json.asTextList())
             null -> Unit
         }
     }
-    legacyDim(obj)?.let { numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] = it }
-    return BackupSettings(flags, numbers, texts, choices, lists)
+
+    fun snapshot(): BackupSettings = BackupSettings(flags, numbers, texts, choices, lists)
+
+    private fun <T> put(target: MutableMap<String, T>, key: String, value: T?) {
+        if (value == null) valid = false else target[key] = value
+    }
 }
 
 /**
@@ -52,39 +71,6 @@ private fun settingsFrom(obj: JsonValue.Obj): BackupSettings {
  */
 private fun legacyDim(obj: JsonValue.Obj): Int? =
     obj.fields[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT]?.asInt()
-
-private fun webShape(obj: JsonValue.Obj): Boolean {
-    val enginesOk = when (val engines = obj.fields["engines"]) {
-        null, is JsonValue.Null -> true
-        is JsonValue.Arr -> engines.values.all { it is JsonValue.Obj }
-        else -> false
-    }
-    val defaultOk = when (val defaultId = obj.fields["defaultEngineId"]) {
-        null, is JsonValue.Null, is JsonValue.Str -> true
-        else -> false
-    }
-    return enginesOk && defaultOk
-}
-
-private fun choiceFrom(obj: JsonValue.Obj): WebSearchChoice {
-    val defaultId = (obj.fields["defaultEngineId"] as? JsonValue.Str)?.value ?: WebSearchId.DUCKDUCKGO
-    val engines = (obj.fields["engines"] as? JsonValue.Arr)?.values.orEmpty().mapNotNull { readEngine(it) }
-    return WebSearchChoice(defaultId, engines)
-}
-
-private fun readEngine(value: JsonValue): WebSearchEngine? {
-    val obj = value as? JsonValue.Obj
-    val id = obj?.string("id")?.takeIf { it.isNotBlank() }
-    val nameField = obj?.fields?.get("name")
-    val addressField = obj?.fields?.get("address")
-    val nameOk = nameField == null || nameField is JsonValue.Str
-    val addressOk = addressField == null || addressField is JsonValue.Str
-    return when {
-        obj == null || id == null -> null
-        !nameOk || !addressOk -> null
-        else -> WebSearchEngine(id, obj.bool("enabled") ?: false, obj.string("name"), obj.string("address"))
-    }
-}
 
 private fun JsonValue.asBool(): Boolean? = (this as? JsonValue.Bool)?.value
 

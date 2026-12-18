@@ -16,7 +16,18 @@ internal class FileBackupUndoCopyStore @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : BackupUndoCopyStore {
     override suspend fun save(bytes: ByteArray): Unit = withContext(Dispatchers.IO) {
-        file(context).writeBytes(bytes)
+        // Write beside the copy and rename over it, so a process death mid-write leaves the
+        // previous undo copy intact instead of a truncated one.
+        val target = file(context)
+        val temp = File(target.parentFile, "$FILE_NAME.tmp")
+        try {
+            temp.writeBytes(bytes)
+            if (!temp.renameTo(target)) {
+                target.writeBytes(bytes)
+            }
+        } finally {
+            temp.delete()
+        }
     }
 
     internal companion object {

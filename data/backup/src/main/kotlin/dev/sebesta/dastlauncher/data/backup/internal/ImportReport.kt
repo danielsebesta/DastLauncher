@@ -12,9 +12,15 @@ import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.backup.WebSearchChoice
 
-internal fun warnings(document: BackupDocument, device: DeviceSnapshot, index: InstalledIndex): List<String> {
+internal fun warnings(
+    document: BackupDocument,
+    device: DeviceSnapshot,
+    index: InstalledIndex,
+    missingSections: Set<BackupSection> = emptySet(),
+): List<String> {
     val found = mutableListOf<String>()
     if (document.formatVersion > BackupCodec.FORMAT_VERSION) found += BackupCodec.NEWER_VERSION_WARNING
+    if (missingSections.isNotEmpty()) found += BackupCodec.MISSING_SECTIONS_WARNING
     val mentions = mentionsIn(document)
     val installed = mentions.count { (packageName, profile) -> mentionInstalled(packageName, profile, device, index) }
     if (mentions.isNotEmpty() && installed.toLong() * 2 < mentions.size.toLong()) {

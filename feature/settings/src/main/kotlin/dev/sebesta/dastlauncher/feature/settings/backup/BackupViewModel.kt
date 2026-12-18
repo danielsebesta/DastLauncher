@@ -188,12 +188,24 @@ internal class BackupViewModel @Inject constructor(
                     val plaintext = BackupCodec
                         .serialise(BackupCodec.export(exportRequests.exportRequest(writtenOn)))
                         .encodeToByteArray()
-                    val bytes = if (password == null || password.isEmpty()) {
-                        plaintext
-                    } else {
-                        EncryptedBackupCodec.encrypt(plaintext, password)
+                    // An unencrypted export *is* the plaintext buffer, so only the buffer we
+                    // encrypted is ours to erase: zeroing a plain export would write a file of
+                    // zeros, because the writer may still hold that array.
+                    val secret = password?.takeIf { it.isNotEmpty() }
+                    try {
+                        // Never write a file the importer would refuse for its size.
+                        require(plaintext.size <= BackupCodec.MAX_DOCUMENT_BYTES) {
+                            "Backup document is over the import size ceiling"
+                        }
+                        val bytes = if (secret == null) {
+                            plaintext
+                        } else {
+                            EncryptedBackupCodec.encrypt(plaintext, secret)
+                        }
+                        documents.write(uri, bytes)
+                    } finally {
+                        if (secret != null) plaintext.fill(0)
                     }
-                    documents.write(uri, bytes)
                 }
                 val notice = if (written.isSuccess) {
                     // A provider's own path segment is an opaque document id, so the notice names the offered file.
@@ -242,10 +254,19 @@ internal class BackupViewModel @Inject constructor(
         }
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Reading, notice = null) }
-            val read = guarded { EncryptedBackupCodec.decrypt(bytes, password) }
-            password.fill(NULL_CHAR)
+            val read = try {
+                guarded { EncryptedBackupCodec.decrypt(bytes, password) }
+            } finally {
+                password.fill(NULL_CHAR)
+            }
             when (val opened = read.getOrNull()) {
-                is DecryptedBackup -> machine.update { it.copy(step = parseStep(opened.bytes)) }
+                is DecryptedBackup -> {
+                    val step = parseStep(opened.bytes)
+                    opened.bytes.fill(0)
+                    bytes.fill(0)
+                    pendingImportBytes = null
+                    machine.update { it.copy(step = step) }
+                }
 
                 is UnencryptedBackup -> machine.update { it.copy(step = parseStep(opened.bytes)) }
 
@@ -286,6 +307,7 @@ internal class BackupViewModel @Inject constructor(
     }
 
     private fun toggle(section: BackupSection) {
+        if (machine.value.step !is BackupStep.Confirm) return
         val ready = ready ?: return
         val updated = if (section in selected) selected - section else selected + section
         // A restore with nothing ticked writes nothing, so the last box does not clear (rule 56).
@@ -297,6 +319,8 @@ internal class BackupViewModel @Inject constructor(
     }
 
     private fun restore() {
+        // A second Replace tap while the first restore runs must not start another one.
+        if (machine.value.step !is BackupStep.Confirm) return
         val plan = plan ?: return
         viewModelScope.launch {
             machine.update { it.copy(step = BackupStep.Applying) }
@@ -357,6 +381,7 @@ internal class BackupViewModel @Inject constructor(
         plan = null
         selected = BackupSection.entries.toSet()
         pendingExportUri = null
+        pendingImportBytes?.fill(0)
         pendingImportBytes = null
         machine.update { it.copy(step = BackupStep.Idle) }
     }

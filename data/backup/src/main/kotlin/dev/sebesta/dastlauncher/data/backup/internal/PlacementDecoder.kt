@@ -1,15 +1,11 @@
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
-import dev.sebesta.dastlauncher.data.backup.UsageKind
-import dev.sebesta.dastlauncher.data.backup.UsageRecord
 import dev.sebesta.dastlauncher.data.backup.WidgetLayout
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface
 
 internal fun readWidget(value: JsonValue): ItemRead<WidgetPlacement> = widgetItem(value as? JsonValue.Obj)
-
-internal fun readUsage(value: JsonValue): ItemRead<UsageRecord> = usageItem(value as? JsonValue.Obj)
 
 internal fun widgetItem(obj: JsonValue.Obj?): ItemRead<WidgetPlacement> {
     val profile = if (obj == null) ProfileRead.Bad else readProfile(obj)
@@ -17,52 +13,30 @@ internal fun widgetItem(obj: JsonValue.Obj?): ItemRead<WidgetPlacement> {
     val privateShape = obj != null && buildWidget(obj, ProfileKind.PERSONAL) != null
     return when {
         profile is ProfileRead.Private && placement == null && privateShape -> ItemRead.Drop
+
         profile is ProfileRead.Public && placement != null -> ItemRead.Keep(placement)
+
+        // A surface this version does not know (a newer file) drops the one widget, like an unknown
+        // hidden level, instead of silently landing it on the widget page.
+        dropsUnknownSurface(profile, obj) -> ItemRead.Drop
+
         else -> ItemRead.Invalid
     }
 }
 
-internal fun usageItem(obj: JsonValue.Obj?): ItemRead<UsageRecord> {
-    val kind = usageKind(obj)
-    val key = obj?.string("key")?.takeIf { it.isNotBlank() }
-    val profile = if (obj == null) ProfileRead.Bad else readProfile(obj)
-    val score = obj?.long("score")
-    val lastUsed = obj?.long("lastUsedEpochMillis")
-    val numbers = key != null && score != null && lastUsed != null
-    val droppable = numbers && kind !is UsageRead.Bad
-    val record = keptUsage(profile, kind, key, score, lastUsed)
-    return when {
-        profile is ProfileRead.Private && droppable -> ItemRead.Drop
-        kind is UsageRead.Unknown && droppable -> ItemRead.Drop
-        record != null -> ItemRead.Keep(record)
-        else -> ItemRead.Invalid
-    }
-}
+/**
+ * A file from a newer version that names a surface this build does not know drops that one widget
+ * rather than landing it somewhere else. Split out of [widgetItem] to keep the decision chain flat.
+ */
+private fun dropsUnknownSurface(profile: ProfileRead, obj: JsonValue.Obj?): Boolean =
+    profile is ProfileRead.Public && obj != null && unknownSurface(obj) &&
+        buildWidget(obj, ProfileKind.PERSONAL, WidgetSurface.WIDGET_PAGE) != null
 
-private fun keptUsage(
-    profile: ProfileRead,
-    kind: UsageRead,
-    key: String?,
-    score: Long?,
-    lastUsed: Long?,
-): UsageRecord? {
-    val publicProfile = profile as? ProfileRead.Public
-    val knownKind = kind as? UsageRead.Known
-    val values = usageValues(key, score, lastUsed)
-    return if (publicProfile != null && knownKind != null && values != null) {
-        UsageRecord(knownKind.kind, values.key, publicProfile.kind, values.score, values.lastUsed)
-    } else {
-        null
-    }
+private fun unknownSurface(obj: JsonValue.Obj): Boolean {
+    val raw = obj.string("surface") ?: return false
+    return raw != WidgetSurface.HOME_INLINE.wire && raw != WidgetSurface.APP_SHEET.wire &&
+        raw != WidgetSurface.WIDGET_PAGE.wire
 }
-
-private fun usageValues(key: String?, score: Long?, lastUsed: Long?): UsageValues? = when {
-    key == null || score == null -> null
-    lastUsed == null -> null
-    else -> UsageValues(key, score, lastUsed)
-}
-
-private data class UsageValues(val key: String, val score: Long, val lastUsed: Long)
 
 internal sealed interface ProfileRead {
     data class Public(val kind: ProfileKind) : ProfileRead
@@ -79,10 +53,14 @@ internal fun readProfile(obj: JsonValue.Obj): ProfileRead = when (obj.string("pr
     else -> ProfileRead.Bad
 }
 
-private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlacement? {
+private fun buildWidget(
+    obj: JsonValue.Obj,
+    profile: ProfileKind,
+    surfaceOverride: WidgetSurface? = null,
+): WidgetPlacement? {
     val providerPackage = obj.string("providerPackage")?.takeIf { it.isNotBlank() }
     val providerClass = obj.string("providerClass")?.takeIf { it.isNotBlank() }
-    val surface = readSurface(obj)
+    val surface = surfaceOverride ?: readSurface(obj)
     val host = optionalText(obj, "hostAppKey")
     val stack = optionalText(obj, "stackId")
     val stackOrder = obj.int("stackOrder")
@@ -100,9 +78,9 @@ private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlaceme
                 surface = surface,
                 hostAppKey = host.textOrNull(),
                 stackId = stack.textOrNull(),
-                stackOrder = stackOrder,
-                heightDp = height,
-                savedLabel = label,
+                stackOrder = stackOrder.coerceAtLeast(0),
+                heightDp = height.coerceIn(0, MAX_WIDGET_HEIGHT_DP),
+                savedLabel = label.take(MAX_NAME_LENGTH),
                 fullWidth = obj.bool("fullWidth") ?: false,
                 sortOrder = obj.int("sortOrder")?.coerceAtLeast(0) ?: 0,
                 fillsScreen = fillsScreen,
@@ -118,12 +96,14 @@ private fun buildWidget(obj: JsonValue.Obj, profile: ProfileKind): WidgetPlaceme
 private fun readSurface(obj: JsonValue.Obj): WidgetSurface? {
     val raw = if ("surface" in obj.fields) obj.string("surface") else null
     return when (raw) {
-        null -> null
         WidgetSurface.HOME_INLINE.wire -> WidgetSurface.HOME_INLINE
         WidgetSurface.APP_SHEET.wire -> WidgetSurface.APP_SHEET
-        else -> WidgetSurface.WIDGET_PAGE
+        WidgetSurface.WIDGET_PAGE.wire -> WidgetSurface.WIDGET_PAGE
+        else -> null
     }
 }
+
+private const val MAX_WIDGET_HEIGHT_DP: Int = 2_000
 
 private sealed interface OptionalText {
     data object Missing : OptionalText
@@ -145,24 +125,5 @@ private fun optionalText(obj: JsonValue.Obj, name: String): OptionalText {
         value == null || value is JsonValue.Null -> OptionalText.Missing
         value is JsonValue.Str -> OptionalText.Value(value.value)
         else -> OptionalText.Bad
-    }
-}
-
-private sealed interface UsageRead {
-    data class Known(val kind: UsageKind) : UsageRead
-
-    data object Unknown : UsageRead
-
-    data object Bad : UsageRead
-}
-
-private fun usageKind(obj: JsonValue.Obj?): UsageRead {
-    val raw = if (obj != null && "kind" in obj.fields) obj.string("kind") else null
-    val known = UsageKind.entries.firstOrNull { it.wire == raw }
-    val missing = obj == null || "kind" !in obj.fields || raw == null
-    return when {
-        missing -> UsageRead.Bad
-        known == null -> UsageRead.Unknown
-        else -> UsageRead.Known(known)
     }
 }

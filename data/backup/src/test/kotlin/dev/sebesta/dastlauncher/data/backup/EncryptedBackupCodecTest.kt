@@ -127,6 +127,29 @@ class EncryptedBackupCodecTest {
     }
 
     @Test
+    fun emptyPasswordDecryptIsARefusalNotACrash() {
+        assertEquals(
+            EncryptedBackupRefusal.DECRYPTION_FAILED,
+            refusalOf(EncryptedBackupCodec.decrypt(encryptFast(), CharArray(0))),
+        )
+    }
+
+    @Test
+    fun absurdIterationCountsAreRefusedBeforeDeriving() {
+        val forged = encryptFast()
+        // Header layout: magic(8) version(1) iterations(4, big-endian) salt(16) nonce(12).
+        forged[9] = 0x7F
+        forged[10] = 0xFF.toByte()
+        forged[11] = 0xFF.toByte()
+        forged[12] = 0xFF.toByte()
+
+        assertEquals(
+            EncryptedBackupRefusal.MALFORMED,
+            refusalOf(EncryptedBackupCodec.decrypt(forged, password)),
+        )
+    }
+
+    @Test
     fun emptyPasswordIsRejected() {
         assertThrows(IllegalArgumentException::class.java) {
             EncryptedBackupCodec.encrypt(plaintext, CharArray(0))
@@ -142,7 +165,7 @@ class EncryptedBackupCodecTest {
         (read as? EncryptedBackupRefused)?.reason
 
     private companion object {
-        const val FAST_ITERATIONS: Int = 1_000
+        const val FAST_ITERATIONS: Int = 100_000
         const val HEADER_ONLY_LENGTH: Int = ENCRYPTED_HEADER_BYTES / 2
         const val TAG_BYTES_SHORT: Int = 8
         const val SALT_OFFSET_IN_TEST: Int = 20

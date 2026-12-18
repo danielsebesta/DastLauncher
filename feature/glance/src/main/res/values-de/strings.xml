@@ -102,4 +102,32 @@
   <item quantity="other">%1$s aus %2$d Apps</item>
 </plurals>
   <string-array name="glance_clock_numbers"><item>null</item><item>eins</item><item>zwei</item><item>drei</item><item>vier</item><item>fünf</item><item>sechs</item><item>sieben</item><item>acht</item><item>neun</item><item>zehn</item><item>elf</item><item>zwölf</item><item>dreizehn</item><item>vierzehn</item><item>fünfzehn</item><item>sechzehn</item><item>siebzehn</item><item>achtzehn</item><item>neunzehn</item><item>zwanzig</item><item>einundzwanzig</item><item>zweiundzwanzig</item><item>dreiundzwanzig</item><item>vierundzwanzig</item><item>fünfundzwanzig</item><item>sechsundzwanzig</item><item>siebenundzwanzig</item><item>achtundzwanzig</item><item>neunundzwanzig</item><item>dreißig</item><item>einunddreißig</item><item>zweiunddreißig</item><item>dreiunddreißig</item><item>vierunddreißig</item><item>fünfunddreißig</item><item>sechsunddreißig</item><item>siebenunddreißig</item><item>achtunddreißig</item><item>neununddreißig</item><item>vierzig</item><item>einundvierzig</item><item>zweiundvierzig</item><item>dreiundvierzig</item><item>vierundvierzig</item><item>fünfundvierzig</item><item>sechsundvierzig</item><item>siebenundvierzig</item><item>achtundvierzig</item><item>neunundvierzig</item><item>fünfzig</item><item>einundfünfzig</item><item>zweiundfünfzig</item><item>dreiundfünfzig</item><item>vierundfünfzig</item><item>fünfundfünfzig</item><item>sechsundfünfzig</item><item>siebenundfünfzig</item><item>achtundfünfzig</item><item>neunundfünfzig</item></string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>null</item>
+    <item>ein</item>
+    <item>zwei</item>
+    <item>drei</item>
+    <item>vier</item>
+    <item>fünf</item>
+    <item>sechs</item>
+    <item>sieben</item>
+    <item>acht</item>
+    <item>neun</item>
+    <item>zehn</item>
+    <item>elf</item>
+    <item>zwölf</item>
+    <item>dreizehn</item>
+    <item>vierzehn</item>
+    <item>fünfzehn</item>
+    <item>sechzehn</item>
+    <item>siebzehn</item>
+    <item>achtzehn</item>
+    <item>neunzehn</item>
+    <item>zwanzig</item>
+    <item>einundzwanzig</item>
+    <item>zweiundzwanzig</item>
+    <item>dreiundzwanzig</item>
+  </string-array>
 </resources>

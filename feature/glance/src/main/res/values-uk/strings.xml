@@ -175,4 +175,32 @@
     <item>п\'ятдесят вісім</item>
     <item>п\'ятдесят дев\'ять</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>нуль</item>
+    <item>перша</item>
+    <item>друга</item>
+    <item>третя</item>
+    <item>четверта</item>
+    <item>п\'ята</item>
+    <item>шоста</item>
+    <item>сьома</item>
+    <item>восьма</item>
+    <item>дев\'ята</item>
+    <item>десята</item>
+    <item>одинадцята</item>
+    <item>дванадцята</item>
+    <item>тринадцята</item>
+    <item>чотирнадцята</item>
+    <item>п\'ятнадцята</item>
+    <item>шістнадцята</item>
+    <item>сімнадцята</item>
+    <item>вісімнадцята</item>
+    <item>дев\'ятнадцята</item>
+    <item>двадцята</item>
+    <item>двадцять перша</item>
+    <item>двадцять друга</item>
+    <item>двадцять третя</item>
+  </string-array>
 </resources>

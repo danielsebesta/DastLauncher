@@ -168,4 +168,32 @@
     <item>חמישים ושמונה</item>
     <item>חמישים ותשע</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>אפס</item>
+    <item>אחת</item>
+    <item>שתיים</item>
+    <item>שלוש</item>
+    <item>ארבע</item>
+    <item>חמש</item>
+    <item>שש</item>
+    <item>שבע</item>
+    <item>שמונה</item>
+    <item>תשע</item>
+    <item>עשר</item>
+    <item>אחת עשרה</item>
+    <item>שתים עשרה</item>
+    <item>שלוש עשרה</item>
+    <item>ארבע עשרה</item>
+    <item>חמש עשרה</item>
+    <item>שש עשרה</item>
+    <item>שבע עשרה</item>
+    <item>שמונה עשרה</item>
+    <item>תשע עשרה</item>
+    <item>עשרים</item>
+    <item>עשרים ואחת</item>
+    <item>עשרים ושתיים</item>
+    <item>עשרים ושלוש</item>
+  </string-array>
 </resources>

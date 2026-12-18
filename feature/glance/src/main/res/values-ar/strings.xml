@@ -183,4 +183,32 @@
     <item>ثمانية وخمسون</item>
     <item>تسعة وخمسون</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>صفر</item>
+    <item>الواحدة</item>
+    <item>الثانية</item>
+    <item>الثالثة</item>
+    <item>الرابعة</item>
+    <item>الخامسة</item>
+    <item>السادسة</item>
+    <item>السابعة</item>
+    <item>الثامنة</item>
+    <item>التاسعة</item>
+    <item>العاشرة</item>
+    <item>الحادية عشرة</item>
+    <item>الثانية عشرة</item>
+    <item>الثالثة عشرة</item>
+    <item>الرابعة عشرة</item>
+    <item>الخامسة عشرة</item>
+    <item>السادسة عشرة</item>
+    <item>السابعة عشرة</item>
+    <item>الثامنة عشرة</item>
+    <item>التاسعة عشرة</item>
+    <item>العشرون</item>
+    <item>الحادية والعشرون</item>
+    <item>الثانية والعشرون</item>
+    <item>الثالثة والعشرون</item>
+  </string-array>
 </resources>

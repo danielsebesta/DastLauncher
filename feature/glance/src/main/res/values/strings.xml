@@ -23,7 +23,7 @@
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
   <string name="glance_clock_style_spelled_out">Spelled out</string>
   <string name="glance_clock_style_divider">Divided</string>
-  <!-- Second line of the spelled-out clock on the hour (below the hour from glance_clock_numbers); the quantity is
+  <!-- Second line of the spelled-out clock on the hour (below the hour from glance_clock_hours); the quantity is
        the hour so languages can decline the hour word. -->
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">o\'clock</item>
@@ -104,7 +104,7 @@
     <item quantity="one">%1$s from %2$d app</item>
     <item quantity="other">%1$s from %2$d apps</item>
   </plurals>
-  <!-- Spoken numbers 0–59 used by the spelled-out clock for both hours (0–23) and minutes (1–59). -->
+  <!-- Spoken numbers 0–59 used by the spelled-out clock for minutes (1–59); hours have glance_clock_hours. -->
   <string-array name="glance_clock_numbers">
     <item>zero</item>
     <item>one</item>
@@ -166,6 +166,34 @@
     <item>fifty-seven</item>
     <item>fifty-eight</item>
     <item>fifty-nine</item>
+  </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>zero</item>
+    <item>one</item>
+    <item>two</item>
+    <item>three</item>
+    <item>four</item>
+    <item>five</item>
+    <item>six</item>
+    <item>seven</item>
+    <item>eight</item>
+    <item>nine</item>
+    <item>ten</item>
+    <item>eleven</item>
+    <item>twelve</item>
+    <item>thirteen</item>
+    <item>fourteen</item>
+    <item>fifteen</item>
+    <item>sixteen</item>
+    <item>seventeen</item>
+    <item>eighteen</item>
+    <item>nineteen</item>
+    <item>twenty</item>
+    <item>twenty-one</item>
+    <item>twenty-two</item>
+    <item>twenty-three</item>
   </string-array>
   <string name="glance_date_with_battery" translatable="false">%1$s · %2$d%%</string>
 </resources>

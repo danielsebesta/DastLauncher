@@ -163,4 +163,32 @@
     <item>cinquantotto</item>
     <item>cinquantanove</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>zero</item>
+    <item>una</item>
+    <item>due</item>
+    <item>tre</item>
+    <item>quattro</item>
+    <item>cinque</item>
+    <item>sei</item>
+    <item>sette</item>
+    <item>otto</item>
+    <item>nove</item>
+    <item>dieci</item>
+    <item>undici</item>
+    <item>dodici</item>
+    <item>tredici</item>
+    <item>quattordici</item>
+    <item>quindici</item>
+    <item>sedici</item>
+    <item>diciassette</item>
+    <item>diciotto</item>
+    <item>diciannove</item>
+    <item>venti</item>
+    <item>ventuna</item>
+    <item>ventidue</item>
+    <item>ventitré</item>
+  </string-array>
 </resources>

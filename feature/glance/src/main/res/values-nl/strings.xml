@@ -163,4 +163,32 @@
     <item>achtenvijftig</item>
     <item>negenenvijftig</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>nul</item>
+    <item>één</item>
+    <item>twee</item>
+    <item>drie</item>
+    <item>vier</item>
+    <item>vijf</item>
+    <item>zes</item>
+    <item>zeven</item>
+    <item>acht</item>
+    <item>negen</item>
+    <item>tien</item>
+    <item>elf</item>
+    <item>twaalf</item>
+    <item>dertien</item>
+    <item>veertien</item>
+    <item>vijftien</item>
+    <item>zestien</item>
+    <item>zeventien</item>
+    <item>achttien</item>
+    <item>negentien</item>
+    <item>twintig</item>
+    <item>eenentwintig</item>
+    <item>tweeëntwintig</item>
+    <item>drieëntwintig</item>
+  </string-array>
 </resources>

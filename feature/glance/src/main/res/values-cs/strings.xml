@@ -173,4 +173,32 @@
     <item>padesát osm</item>
     <item>padesát devět</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>nula</item>
+    <item>jedna</item>
+    <item>dvě</item>
+    <item>tři</item>
+    <item>čtyři</item>
+    <item>pět</item>
+    <item>šest</item>
+    <item>sedm</item>
+    <item>osm</item>
+    <item>devět</item>
+    <item>deset</item>
+    <item>jedenáct</item>
+    <item>dvanáct</item>
+    <item>třináct</item>
+    <item>čtrnáct</item>
+    <item>patnáct</item>
+    <item>šestnáct</item>
+    <item>sedmnáct</item>
+    <item>osmnáct</item>
+    <item>devatenáct</item>
+    <item>dvacet</item>
+    <item>dvacet jedna</item>
+    <item>dvacet dva</item>
+    <item>dvacet tři</item>
+  </string-array>
 </resources>

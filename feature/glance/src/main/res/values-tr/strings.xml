@@ -160,4 +160,32 @@
         <item>elli sekiz</item>
         <item>elli dokuz</item>
     </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>sıfır</item>
+    <item>bir</item>
+    <item>iki</item>
+    <item>üç</item>
+    <item>dört</item>
+    <item>beş</item>
+    <item>altı</item>
+    <item>yedi</item>
+    <item>sekiz</item>
+    <item>dokuz</item>
+    <item>on</item>
+    <item>on bir</item>
+    <item>on iki</item>
+    <item>on üç</item>
+    <item>on dört</item>
+    <item>on beş</item>
+    <item>on altı</item>
+    <item>on yedi</item>
+    <item>on sekiz</item>
+    <item>on dokuz</item>
+    <item>yirmi</item>
+    <item>yirmi bir</item>
+    <item>yirmi iki</item>
+    <item>yirmi üç</item>
+  </string-array>
 </resources>

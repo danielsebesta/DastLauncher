@@ -173,4 +173,32 @@
     <item>pięćdziesiąt osiem</item>
     <item>pięćdziesiąt dziewięć</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>zero</item>
+    <item>pierwsza</item>
+    <item>druga</item>
+    <item>trzecia</item>
+    <item>czwarta</item>
+    <item>piąta</item>
+    <item>szósta</item>
+    <item>siódma</item>
+    <item>ósma</item>
+    <item>dziewiąta</item>
+    <item>dziesiąta</item>
+    <item>jedenasta</item>
+    <item>dwunasta</item>
+    <item>trzynasta</item>
+    <item>czternasta</item>
+    <item>piętnasta</item>
+    <item>szesnasta</item>
+    <item>siedemnasta</item>
+    <item>osiemnasta</item>
+    <item>dziewiętnasta</item>
+    <item>dwudziesta</item>
+    <item>dwudziesta pierwsza</item>
+    <item>dwudziesta druga</item>
+    <item>dwudziesta trzecia</item>
+  </string-array>
 </resources>

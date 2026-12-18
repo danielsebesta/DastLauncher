@@ -165,4 +165,32 @@
     <item>cinquenta e oito</item>
     <item>cinquenta e nove</item>
   </string-array>
+  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
+       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
+  <string-array name="glance_clock_hours">
+    <item>zero</item>
+    <item>uma</item>
+    <item>duas</item>
+    <item>três</item>
+    <item>quatro</item>
+    <item>cinco</item>
+    <item>seis</item>
+    <item>sete</item>
+    <item>oito</item>
+    <item>nove</item>
+    <item>dez</item>
+    <item>onze</item>
+    <item>doze</item>
+    <item>treze</item>
+    <item>quatorze</item>
+    <item>quinze</item>
+    <item>dezesseis</item>
+    <item>dezessete</item>
+    <item>dezoito</item>
+    <item>dezenove</item>
+    <item>vinte</item>
+    <item>vinte e uma</item>
+    <item>vinte e duas</item>
+    <item>vinte e três</item>
+  </string-array>
 </resources>

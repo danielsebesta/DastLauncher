@@ -31,6 +31,15 @@ internal class DefaultPinRequestSession @Inject constructor(
         return state.sheet != null
     }
 
+    override suspend fun receiveAndConfirm(request: IncomingPinRequest): PinOutcome? {
+        if (!receive(request)) return null
+        val sheet = sheetState.value ?: return null
+        // Only a plain shortcut confirmation is answered silently: the browser already asked. Widgets keep
+        // their sheet, and so do duplicates, lapsed requests and Private Space refusals.
+        if (sheet.kind != PinRequestKind.Shortcut || sheet.variant != PinSheetVariant.Confirm) return null
+        return confirm()
+    }
+
     override suspend fun confirm(): PinOutcome {
         val request = current ?: return PinOutcome.NotAdded
         val accept = apply(PinRequestEvent.ConfirmedAdd(stillValid = request.isValid()))

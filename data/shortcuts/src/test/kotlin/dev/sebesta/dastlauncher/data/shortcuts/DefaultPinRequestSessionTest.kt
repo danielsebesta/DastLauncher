@@ -26,6 +26,43 @@ class DefaultPinRequestSessionTest {
     }
 
     @Test
+    fun aShortcutConfirmedInTheBrowserIsAddedWithoutAskingAgain() = runTest {
+        assertEquals(PinOutcome.ShortcutAdded, session.receiveAndConfirm(request))
+
+        assertTrue(request.accepted)
+        assertEquals(listOf(favourites.key), favourites.added)
+        assertNull(session.sheet.value)
+    }
+
+    @Test
+    fun anAlreadyPinnedShortcutStillShowsItsSheet() = runTest {
+        favourites.pinned = true
+
+        assertNull(session.receiveAndConfirm(request))
+        assertEquals(PinSheetVariant.AlreadyInFavourites, session.sheet.value?.variant)
+        assertFalse(request.accepted)
+    }
+
+    @Test
+    fun aPrivateSpaceShortcutIsNeverAutoAccepted() = runTest {
+        request.profileKind = PinProfileKind.Private
+
+        assertNull(session.receiveAndConfirm(request))
+        assertEquals(PinSheetVariant.PrivateSpaceRefused, session.sheet.value?.variant)
+        assertFalse(request.accepted)
+        assertTrue(favourites.added.isEmpty())
+    }
+
+    @Test
+    fun aWidgetStillAsksBeforeItIsPlaced() = runTest {
+        request.kind = PinRequestKind.AppWidget
+
+        assertNull(session.receiveAndConfirm(request))
+        assertEquals(PinRequestKind.AppWidget, session.sheet.value?.kind)
+        assertFalse(request.accepted)
+    }
+
+    @Test
     fun showsNoSheetWithoutTheHomeRole() = runTest {
         reader.holdsHomeRole = false
 

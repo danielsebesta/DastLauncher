@@ -15,6 +15,15 @@ interface PinRequestSession {
     suspend fun receive(request: IncomingPinRequest): Boolean
 
     /**
+     * Receives [request] and, for a shortcut the user already confirmed in the requesting app (a browser's
+     * "Install app" or "Add to home screen"), accepts it at once and appends it to favourites without asking a
+     * second time in the launcher (maintainer, 2026-12-17). Returns the outcome when nothing is left to ask, or
+     * null when a sheet still has something to say: a widget, a duplicate, a lapsed request or Private Space.
+     * False from [receive] also returns null, with no sheet.
+     */
+    suspend fun receiveAndConfirm(request: IncomingPinRequest): PinOutcome?
+
+    /**
      * The user chose "Add": checks the request is still valid, accepts it, then appends the shortcut to favourites or
      * places the widget where the launcher keeps its widget slot.
      */

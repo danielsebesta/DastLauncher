@@ -42,26 +42,50 @@ class PinRequestViewModel @Inject constructor(
     /** The widget just accepted, when this screen accepted one; it finishes the placement after configuring. */
     private var widget: PinnedWidgetRequest? = null
 
+    /**
+     * Whether the sheet may reach the screen. A shortcut the user already confirmed in the requesting app is
+     * accepted silently, so its confirmation sheet must not even flash over the browser.
+     */
+    private var asking = false
+
     val uiState: StateFlow<PinRequestUiState> = state.asStateFlow()
 
     init {
         viewModelScope.launch {
-            session.sheet.collect { sheet -> state.update { it.copy(sheet = sheet) } }
+            session.sheet.collect { sheet ->
+                if (asking) state.update { it.copy(sheet = sheet) }
+            }
         }
     }
 
     /**
-     * Reads [intent] and asks about it. A request arriving while a confirmation is open replaces it, which the
-     * session treats as cancelled (rule 46); anything neither reader can use closes the screen without a word
-     * (rules 41 and 50, widgets rule 19).
+     * Reads [intent] and answers it. A shortcut is accepted at once, because the requesting app already asked
+     * (a browser's install prompt stays in the browser); only a widget, a duplicate, a lapsed request or a
+     * Private Space refusal shows the sheet. A request arriving while a confirmation is open replaces it, which
+     * the session treats as cancelled (rule 46); anything neither reader can use closes the screen without a
+     * word (rules 41 and 50, widgets rule 19).
      */
     fun open(intent: Intent) {
         viewModelScope.launch {
             widget = null
+            asking = false
             val request = reader.read(intent) ?: readWidget(intent) ?: return@launch finish()
-            state.update { it.copy(isDone = false) }
-            loadIcon(request)
-            if (!session.receive(request)) finish()
+            state.update { it.copy(isDone = false, sheet = null) }
+            when (session.receiveAndConfirm(request)) {
+                PinOutcome.ShortcutAdded -> finish()
+
+                null -> {
+                    if (session.sheet.value == null) {
+                        finish()
+                    } else {
+                        asking = true
+                        state.update { it.copy(sheet = session.sheet.value) }
+                        loadIcon(request)
+                    }
+                }
+
+                else -> finish()
+            }
         }
     }
 

@@ -55,12 +55,17 @@ class PinRequestViewModelTest {
     }
 
     @Test
-    fun aUsableRequestShowsItsSheet() = runTest(mainDispatcherRule.testDispatcher) {
+    fun aShortcutIsAddedWithoutASheet() = runTest(mainDispatcherRule.testDispatcher) {
+        // The browser already asked; the launcher must not ask a second time over it.
         val viewModel = viewModel()
-        ask(viewModel)
+        reader.request = FakeIncomingPinRequest()
+        session.show(PinSheetVariant.Confirm)
 
-        assertEquals(PinSheetVariant.Confirm, viewModel.uiState.first { it.sheet != null }.sheet?.variant)
-        assertFalse(viewModel.uiState.value.isDone)
+        viewModel.open(Intent())
+
+        val state = viewModel.uiState.first { it.isDone }
+        assertNull(state.sheet)
+        assertTrue(session.confirmed)
     }
 
     @Test
@@ -75,7 +80,7 @@ class PinRequestViewModelTest {
     }
 
     @Test
-    fun anAddedShortcutClosesTheScreen() = runTest(mainDispatcherRule.testDispatcher) {
+    fun anAddedWidgetClosesTheScreen() = runTest(mainDispatcherRule.testDispatcher) {
         val viewModel = viewModel()
         ask(viewModel)
 
@@ -190,11 +195,11 @@ class PinRequestViewModelTest {
         assertNull(widget.configured)
     }
 
-    /** Opens a usable request and waits until its sheet is on screen. */
+    /** Opens a widget request, which still asks, and waits until its sheet is on screen. */
     private suspend fun ask(viewModel: PinRequestViewModel) {
-        reader.request = FakeIncomingPinRequest()
-        session.outcome = PinOutcome.ShortcutAdded
-        session.show(PinSheetVariant.Confirm)
+        widgetRequests.request = FakePinnedWidgetRequest()
+        session.outcome = PinOutcome.WidgetAdded
+        session.show(PinSheetVariant.Confirm, PinRequestKind.AppWidget)
         viewModel.open(Intent())
         viewModel.uiState.first { it.sheet != null }
     }
@@ -285,6 +290,18 @@ private class FakePinRequestSession : PinRequestSession {
     }
 
     override suspend fun receive(request: IncomingPinRequest): Boolean = answer
+
+    override suspend fun receiveAndConfirm(request: IncomingPinRequest): PinOutcome? {
+        if (!answer) {
+            sheetState.value = null
+            return null
+        }
+        val sheet = sheetState.value ?: return null
+        if (sheet.kind != PinRequestKind.Shortcut || sheet.variant != PinSheetVariant.Confirm) return null
+        confirmed = true
+        sheetState.value = null
+        return PinOutcome.ShortcutAdded
+    }
 
     override suspend fun confirm(): PinOutcome {
         confirmed = true

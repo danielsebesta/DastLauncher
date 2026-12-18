@@ -12,11 +12,12 @@ internal object MediaCardSelector {
         now: Instant,
         keepPausedPlayerBriefly: Boolean,
         profileAvailability: MediaProfileAvailability = MediaProfileAvailability(),
+        pausedDuration: Duration? = pausedVisibleDuration,
     ): MediaCardSelection {
         val qualifying =
             sessions
                 .filter { it.isProfileAvailable(profileAvailability) }
-                .filter { it.isQualifying(now, keepPausedPlayerBriefly) }
+                .filter { it.isQualifying(now, keepPausedPlayerBriefly, pausedDuration) }
                 .sortedBy { it.listOrder }
 
         val active = qualifying.sortedWith(sessionPriority).firstOrNull { session -> !session.hidesCard() }
@@ -66,13 +67,17 @@ internal object MediaCardSelector {
             ProfileKind.Private -> availability.privateSpaceAvailable
         }
 
-    private fun MediaSessionSnapshot.isQualifying(now: Instant, keepPausedPlayerBriefly: Boolean): Boolean =
+    private fun MediaSessionSnapshot.isQualifying(
+        now: Instant,
+        keepPausedPlayerBriefly: Boolean,
+        pausedDuration: Duration?,
+    ): Boolean =
         when (playbackState) {
             MediaPlaybackState.Playing,
             MediaPlaybackState.Buffering,
             -> true
 
-            MediaPlaybackState.Paused -> isPausedWithinKeepWindow(now, keepPausedPlayerBriefly)
+            MediaPlaybackState.Paused -> isPausedWithinKeepWindow(now, keepPausedPlayerBriefly, pausedDuration)
 
             MediaPlaybackState.None,
             MediaPlaybackState.Stopped,
@@ -80,12 +85,24 @@ internal object MediaCardSelector {
             -> false
         }
 
-    private fun MediaSessionSnapshot.isPausedWithinKeepWindow(now: Instant, keepPausedPlayerBriefly: Boolean): Boolean {
+    /**
+     * A paused card stays for [pausedDuration] after the pause (Daniel: pausing must not make the player
+     * vanish at once), then collapses. A null duration keeps it until the session goes or the user hides it;
+     * [Duration.ZERO] collapses it immediately, which is the setting's off position.
+     */
+    private fun MediaSessionSnapshot.isPausedWithinKeepWindow(
+        now: Instant,
+        keepPausedPlayerBriefly: Boolean,
+        pausedDuration: Duration?,
+    ): Boolean {
         if (!keepPausedPlayerBriefly) {
             return false
         }
         val pausedInstant = pausedAt ?: return false
-        return now.isBefore(pausedInstant.plus(pausedVisibleDuration))
+        if (pausedDuration == null) {
+            return true
+        }
+        return now.isBefore(pausedInstant.plus(pausedDuration))
     }
 
     private fun MediaPlaybackState.preferenceRank(): Int =

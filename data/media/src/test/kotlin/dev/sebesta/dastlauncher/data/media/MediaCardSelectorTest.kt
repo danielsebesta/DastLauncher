@@ -6,6 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Duration
 import java.time.Instant
 
 class MediaCardSelectorTest {
@@ -47,12 +48,14 @@ class MediaCardSelectorTest {
         vararg sessions: MediaSessionSnapshot,
         keepPaused: Boolean = true,
         availability: MediaProfileAvailability = MediaProfileAvailability(),
+        pausedDuration: Duration? = MediaCardSelector.pausedVisibleDuration,
     ): MediaCardSelection =
         MediaCardSelector.select(
             sessions = sessions.toList(),
             now = now,
             keepPausedPlayerBriefly = keepPaused,
             profileAvailability = availability,
+            pausedDuration = pausedDuration,
         )
 
     @Test
@@ -155,6 +158,35 @@ class MediaCardSelectorTest {
                 pausedAt = now,
             )
         assertNull(select(paused, keepPaused = false).visibleSession)
+    }
+
+    @Test
+    fun `configured pause linger replaces the fifteen minute default`() {
+        val paused =
+            session(
+                "paused.app",
+                listOrder = 0,
+                state = MediaPlaybackState.Paused,
+                pausedAt = now.minus(Duration.ofMinutes(2)),
+            )
+        assertNull(select(paused, pausedDuration = Duration.ofMinutes(1)).visibleSession)
+        assertEquals(
+            "paused.app",
+            select(paused, pausedDuration = Duration.ofMinutes(5)).visibleSession?.packageName,
+        )
+    }
+
+    @Test
+    fun `zero pause linger collapses at once and no expiry keeps the card`() {
+        val paused =
+            session(
+                "paused.app",
+                listOrder = 0,
+                state = MediaPlaybackState.Paused,
+                pausedAt = now.minus(Duration.ofDays(1)),
+            )
+        assertNull(select(paused, pausedDuration = Duration.ZERO).visibleSession)
+        assertEquals("paused.app", select(paused, pausedDuration = null).visibleSession?.packageName)
     }
 
     @Test

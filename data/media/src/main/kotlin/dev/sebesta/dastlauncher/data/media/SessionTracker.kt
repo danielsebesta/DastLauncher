@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.media
 
 import android.media.session.MediaController
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import java.time.Duration
 import java.time.Instant
 
 /**
@@ -10,6 +11,7 @@ import java.time.Instant
  */
 internal class SessionTracker(
     private val clock: () -> Instant,
+    private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
 ) {
     private val sessions = LinkedHashMap<String, SessionState>()
     private val callbacks = mutableMapOf<String, MediaController.Callback>()
@@ -49,7 +51,9 @@ internal class SessionTracker(
         val reread = readSession(last, last.controller, last.listOrder, last.profileKind)
         val paused = listOf(reread, last).firstOrNull { it.pausedAt != null }
         val pausedAt = paused?.pausedAt
-        val keep = pausedAt != null && clock().isBefore(pausedAt.plus(MediaCardSelector.pausedVisibleDuration))
+        val duration = pausedDuration()
+        val keep =
+            pausedAt != null && (duration == null || clock().isBefore(pausedAt.plus(duration)))
         if (keep) sessions[key] = paused.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
     }
 

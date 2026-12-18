@@ -13,6 +13,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.time.Duration
 import java.time.Instant
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -38,8 +39,9 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private val gateway: MediaSessionGateway,
     @MediaScope private val scope: CoroutineScope,
     private val clock: () -> Instant = Instant::now,
+    private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
 ) : MediaPlaybackRepository {
-    private val tracker = SessionTracker(clock)
+    private val tracker = SessionTracker(clock, pausedDuration)
     private val profiles = MediaProfileResolver(context)
     private val builder =
         MediaCardBuilder(
@@ -47,6 +49,7 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
             snapshots = { tracker.values().map { it.toSnapshot() } },
             appLabelOf = profiles::appLabelOf,
             clock = clock,
+            pausedDuration = pausedDuration,
         )
 
     private var watch: AutoCloseable? = null
@@ -184,10 +187,11 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
     private fun scheduleExpiry() {
         expiryJob?.cancel()
         val now = clock()
+        val duration = pausedDuration() ?: return
         val next =
             tracker.values()
                 .mapNotNull { it.pausedAt }
-                .map { it.plus(MediaCardSelector.pausedVisibleDuration) }
+                .map { it.plus(duration) }
                 .filter { it.isAfter(now) }
                 .minOrNull() ?: return
         expiryJob = scope.launch {

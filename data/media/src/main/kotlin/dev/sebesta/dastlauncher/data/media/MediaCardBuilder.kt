@@ -1,5 +1,6 @@
 package dev.sebesta.dastlauncher.data.media
 
+import java.time.Duration
 import java.time.Instant
 
 /**
@@ -11,6 +12,7 @@ internal class MediaCardBuilder(
     private val snapshots: () -> List<MediaSessionSnapshot>,
     private val appLabelOf: (String) -> String,
     private val clock: () -> Instant,
+    private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
 ) {
     private var lastSelection = emptySelection()
     private var pinnedKey: String? = null
@@ -40,6 +42,7 @@ internal class MediaCardBuilder(
                 now = now,
                 keepPausedPlayerBriefly = true,
                 profileAvailability = availability,
+                pausedDuration = pausedDuration(),
             )
         lastSelection = selection
         return cardContent(selection, all, now, availability)
@@ -110,6 +113,7 @@ internal class MediaCardBuilder(
             now = now,
             keepPausedPlayerBriefly = true,
             profileAvailability = availability,
+            pausedDuration = pausedDuration(),
         )
     }
 

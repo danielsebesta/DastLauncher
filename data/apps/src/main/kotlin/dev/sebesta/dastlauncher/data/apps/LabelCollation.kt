@@ -24,7 +24,7 @@ internal class LabelCollation(
     // Missing on some devices for some scripts; then those names go to the last section.
     private val toLatin: Transliterator? = systemTransliterator(),
 ) {
-    private val primary = locales.firstOrNull() ?: Locale.ROOT
+    private val primary = locales.firstOrNull() ?: Locale.ENGLISH
 
     private val collator: Collator = Collator.getInstance(primary).apply {
         (this as? RuleBasedCollator)?.numericCollation = true

@@ -9,6 +9,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BatteryStd
+import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.MusicNote
@@ -45,6 +46,8 @@ import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOverScreen
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSheet
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 
@@ -94,6 +97,7 @@ internal fun GlanceHomeMenuContent(
     onOpenNotificationSummary: () -> Unit = {},
 ) {
     var choosingClockStyle by remember { mutableStateOf(false) }
+    var choosingBluetoothDevice by remember { mutableStateOf(false) }
     Column(
         modifier
             .fillMaxWidth()
@@ -114,11 +118,28 @@ internal fun GlanceHomeMenuContent(
             host = host,
             onDismiss = onDismiss,
             onChooseClockStyle = { choosingClockStyle = true },
+            onChooseBluetoothDevice = { choosingBluetoothDevice = true },
         )
         QuickActionsGroup(
             host = host,
             onDismiss = onDismiss,
             onOpenNotificationSummary = onOpenNotificationSummary,
+        )
+    }
+    if (choosingBluetoothDevice) {
+        BluetoothDeviceSheet(
+            devices = state.bluetoothDevices,
+            pinnedAddress = state.bluetoothPinnedAddress,
+            permissionGranted = state.bluetoothPermissionGranted,
+            onEvent = { event ->
+                when (event) {
+                    is BluetoothPickerEvent.Pinned -> onEvent(GlanceEvent.BluetoothDevicePinned(event.address))
+
+                    is BluetoothPickerEvent.OverrideSaved ->
+                        onEvent(GlanceEvent.BluetoothOverrideSaved(event.address, event.override))
+                }
+            },
+            onDismiss = { choosingBluetoothDevice = false },
         )
     }
     if (choosingClockStyle) {
@@ -141,6 +162,7 @@ private fun GlanceAndWidgetsGroup(
     host: GlanceHomeMenuHost,
     onDismiss: () -> Unit,
     onChooseClockStyle: () -> Unit,
+    onChooseBluetoothDevice: () -> Unit,
 ) {
     SegmentedCardGroup {
         item {
@@ -161,7 +183,7 @@ private fun GlanceAndWidgetsGroup(
             )
         }
         widgetRows(host = host, onDismiss = onDismiss)
-        mediaAndBatteryRows(state = state, onEvent = onEvent)
+        mediaAndBatteryRows(state = state, onEvent = onEvent, onChooseBluetoothDevice = onChooseBluetoothDevice)
     }
 }
 
@@ -195,6 +217,7 @@ private fun SegmentedCardGroupScope.widgetRows(host: GlanceHomeMenuHost, onDismi
 private fun SegmentedCardGroupScope.mediaAndBatteryRows(
     state: GlanceHomeMenuState,
     onEvent: (GlanceEvent) -> Unit,
+    onChooseBluetoothDevice: () -> Unit,
 ) {
     if (state.mediaControlsAvailable) {
         item {
@@ -203,6 +226,25 @@ private fun SegmentedCardGroupScope.mediaAndBatteryRows(
                 checked = !state.mediaControlsHidden,
                 onCheckedChange = { onEvent(GlanceEvent.MediaVisibilityToggled) },
                 icon = menuIcon(Icons.Outlined.MusicNote),
+            )
+        }
+    }
+    item {
+        SettingsSwitchRow(
+            title = stringResource(R.string.glance_menu_bluetooth),
+            summary = stringResource(R.string.glance_menu_bluetooth_summary),
+            checked = state.bluetoothEnabled,
+            onCheckedChange = { onEvent(GlanceEvent.BluetoothEnabledChanged(it)) },
+            icon = menuIcon(Icons.Outlined.Bluetooth),
+        )
+    }
+    if (state.bluetoothEnabled) {
+        item {
+            SettingsNavigationRow(
+                title = stringResource(R.string.glance_menu_bluetooth_choose),
+                onClick = onChooseBluetoothDevice,
+                icon = menuIcon(Icons.Outlined.Bluetooth),
+                showChevron = false,
             )
         }
     }

@@ -1,37 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- Asked for only when the user taps the header's "Show next event" prompt, never at startup. -->
-  <uses-permission android:name="android.permission.READ_CALENDAR" />
-
-  <!-- The header's tap targets start other apps; these queries let the system tell us whether one exists. No
-       permission, and nothing here is read from another app. -->
-  <queries>
-    <intent>
-      <action android:name="android.intent.action.SHOW_ALARMS" />
-    </intent>
-
-    <intent>
-      <action android:name="android.intent.action.SHOW_TIMERS" />
-    </intent>
-
-    <intent>
-      <action android:name="android.intent.action.VIEW" />
-
-      <data android:scheme="content" />
-
-      <data android:host="com.android.calendar" />
-    </intent>
-
-    <intent>
-      <action android:name="android.intent.action.MAIN" />
-
-      <category android:name="android.intent.category.APP_CALENDAR" />
-    </intent>
-
-    <intent>
-      <action android:name="android.intent.action.POWER_USAGE_SUMMARY" />
-    </intent>
-  </queries>
+  <!-- Bluetooth glance row (queue item 24): the connected device's name, class and battery, read from
+       system broadcasts only, and only after the user turns the row on. BLUETOOTH_CONNECT is the runtime
+       permission Android 12+ asks for; below that the normal BLUETOOTH permission covers reading the
+       adapter, so it is capped at API 30. No INTERNET, no scanning, no location: nothing is discovered,
+       only already-connected devices are named. -->
+  <uses-permission
+    android:name="android.permission.BLUETOOTH"
+    android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
 </manifest>

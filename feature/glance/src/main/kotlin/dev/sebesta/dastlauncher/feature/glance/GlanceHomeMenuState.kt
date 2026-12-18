@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
 
 /** Everything the glance / home menu sheet needs to draw its rows. */
 @Immutable
@@ -13,4 +14,8 @@ data class GlanceHomeMenuState(
     val clockStyle: GlanceClockStyle = GlanceClockStyle.Default,
     /** The device's clock text now, which each style in the clock-style picker draws as its live preview. */
     val clock: String = "",
+    val bluetoothEnabled: Boolean = false,
+    val bluetoothDevices: List<BluetoothGlanceDevice> = emptyList(),
+    val bluetoothPinnedAddress: String? = null,
+    val bluetoothPermissionGranted: Boolean = false,
 )

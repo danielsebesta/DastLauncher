@@ -1,5 +1,11 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceOverride
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceSnapshot
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlancePreferences
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceSource
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.DefaultBluetoothGlancePreferences
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.MutableBluetoothGlancePreferences
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -183,5 +189,69 @@ internal class FakeCalendarAccess(var grantedState: Boolean = false) : CalendarA
 
     override fun dismissPrompt() {
         dismissed = true
+    }
+}
+
+/** The connected Bluetooth devices as the test sets them; [starts] and [stops] count receiver arming. */
+internal class FakeBluetoothGlanceSource(
+    var granted: Boolean = true,
+) : BluetoothGlanceSource {
+    private val state = MutableStateFlow<Map<String, BluetoothDeviceSnapshot>>(emptyMap())
+
+    override val devices: StateFlow<Map<String, BluetoothDeviceSnapshot>> = state
+
+    var starts: Int = 0
+    var stops: Int = 0
+
+    fun setDevices(devices: List<BluetoothDeviceSnapshot>) {
+        state.value = devices.associateBy { it.address }
+    }
+
+    override fun permissionGranted(): Boolean = granted
+
+    override fun start() {
+        starts += 1
+    }
+
+    override fun stop() {
+        stops += 1
+        state.value = emptyMap()
+    }
+}
+
+/** The Bluetooth glance settings in memory, mirroring the DataStore one's cleaning. */
+internal class FakeMutableBluetoothGlancePreferences(
+    enabled: Boolean = false,
+) : MutableBluetoothGlancePreferences {
+    private val state = MutableStateFlow(DefaultBluetoothGlancePreferences(enabled = enabled))
+
+    override val changes: StateFlow<BluetoothGlancePreferences> = state.asStateFlow()
+
+    override val enabled: Boolean get() = state.value.enabled
+
+    override val pinnedAddress: String? get() = state.value.pinnedAddress
+
+    override val overrides: Map<String, BluetoothDeviceOverride> get() = state.value.overrides
+
+    override suspend fun setEnabled(on: Boolean) {
+        state.value = state.value.copy(enabled = on)
+    }
+
+    override suspend fun setPinnedAddress(address: String?) {
+        state.value = state.value.copy(pinnedAddress = address)
+    }
+
+    override suspend fun setOverride(address: String, override: BluetoothDeviceOverride) {
+        val cleaned = BluetoothDeviceOverride(
+            alias = override.alias?.trim()?.takeIf { it.isNotEmpty() },
+            icon = override.icon,
+        )
+        state.value = state.value.copy(
+            overrides = if (cleaned.isEmpty) {
+                state.value.overrides - address
+            } else {
+                state.value.overrides + (address to cleaned)
+            },
+        )
     }
 }

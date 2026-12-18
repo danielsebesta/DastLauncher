@@ -5,8 +5,14 @@ import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryOpenRequests
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduler
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -17,6 +23,7 @@ import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
 /** The summary sheet's state, its taps and the footer that schedules the next one (notifications spec §2.9). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class NotificationSummaryViewModelTest {
     @get:Rule
     val dispatcher = MainDispatcherRule()
@@ -33,18 +40,25 @@ class NotificationSummaryViewModelTest {
     private val digestClock = FakeDigestClock(ZonedDateTime.of(2026, 12, 12, 7, 0, 0, 0, ZoneOffset.UTC))
     private val scheduler = SummaryScheduler(alarms, digestClock)
     private val openRequests = SummaryOpenRequests()
+    private val stateCollectorScope = CoroutineScope(dispatcher.testDispatcher)
 
     private fun viewModel() = NotificationSummaryViewModel(
-        access,
-        notifications,
-        appIndex,
-        launcher,
-        installSource,
-        clock,
-        settings,
-        scheduler,
-        openRequests,
-    )
+        access = access,
+        notifications = notifications,
+        appIndex = appIndex,
+        appLauncher = launcher,
+        installSource = installSource,
+        clock = clock,
+        settings = settings,
+        scheduler = scheduler,
+        openRequests = openRequests,
+        derivationDispatcher = dispatcher.testDispatcher,
+    ).also { viewModel -> stateCollectorScope.launch { viewModel.uiState.collect {} } }
+
+    @After
+    fun cancelStateCollectors() {
+        stateCollectorScope.cancel()
+    }
 
     @Test
     fun `the sheet stays closed until the menu asks for it`() {

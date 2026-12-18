@@ -30,4 +30,22 @@ class QuietMarkerTest {
         assertTrue(text.spanStyles.none { it.end > it.start })
         assertEquals("14:30", text.text)
     }
+
+    @Test
+    fun `a clock with no digits is returned whole and unstyled`() {
+        val quiet = quietMarker("noon")
+
+        assertEquals("noon", quiet.text)
+        assertTrue(quiet.spanStyles.isEmpty())
+    }
+
+    @Test
+    fun `digits of another script bound the time`() {
+        val quiet = quietMarker("٨:٥٠ م")
+
+        assertEquals("٨:٥٠ م", quiet.text)
+        val marker = quiet.spanStyles.single { it.end > it.start }
+        assertEquals(4, marker.start)
+        assertEquals(0.5.em, marker.item.fontSize)
+    }
 }

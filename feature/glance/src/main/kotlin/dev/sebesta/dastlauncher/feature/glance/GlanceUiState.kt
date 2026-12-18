@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
 import androidx.compose.runtime.Immutable
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceDevice
 
 /**
  * Everything the glance header shows at one moment (glance spec 2.1 and 2.3).
@@ -36,6 +37,16 @@ data class GlanceUiState(
     val clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     /** What the date tap runs; see [clockTapAction]. */
     val dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
+    /** The connected Bluetooth device to show under the slot, or null when the row collapses. */
+    val bluetoothDevice: BluetoothGlanceDevice? = null,
+    /** Every connected device, for the picker sheet. */
+    val bluetoothDevices: List<BluetoothGlanceDevice> = emptyList(),
+    val bluetoothEnabled: Boolean = false,
+    val bluetoothPinnedAddress: String? = null,
+    val bluetoothPermissionGranted: Boolean = false,
+    /** True once, when the row was turned on and the screen should ask for `BLUETOOTH_CONNECT`. */
+    val bluetoothPermissionToAsk: Boolean = false,
+    val bluetoothSheetOpen: Boolean = false,
 ) {
     val menu: GlanceHomeMenuState
         get() = GlanceHomeMenuState(
@@ -45,5 +56,9 @@ data class GlanceUiState(
             clock = clock,
             mediaControlsAvailable = mediaControlsAvailable,
             mediaControlsHidden = mediaControlsHidden,
+            bluetoothEnabled = bluetoothEnabled,
+            bluetoothDevices = bluetoothDevices,
+            bluetoothPinnedAddress = bluetoothPinnedAddress,
+            bluetoothPermissionGranted = bluetoothPermissionGranted,
         )
 }

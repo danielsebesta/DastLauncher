@@ -3,6 +3,10 @@ package dev.sebesta.dastlauncher.feature.glance
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceSource
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.MutableBluetoothGlancePreferences
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.bluetoothGlanceDevice
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.bluetoothGlanceDevices
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +34,8 @@ class GlanceViewModel @Inject internal constructor(
     private val preferences: MutableGlancePreferences,
     private val nextCalendar: NextCalendarSource,
     private val battery: BatterySource,
+    private val bluetooth: BluetoothGlanceSource,
+    private val bluetoothPreferences: MutableBluetoothGlancePreferences,
 ) : ViewModel() {
     @Volatile private var doNotDisturbOn = false
 
@@ -38,6 +44,10 @@ class GlanceViewModel @Inject internal constructor(
     @Volatile private var mediaHiddenByHeader = false
 
     private var menuOpen = false
+
+    private var bluetoothSheetOpen = false
+
+    private var bluetoothPermissionToAsk = false
 
     private val mutableState = MutableStateFlow(read())
 
@@ -68,48 +78,116 @@ class GlanceViewModel @Inject internal constructor(
             // Calendar answers are fetched off the main thread; each landed list can change the slot.
             nextCalendar.changes.collect { mutableState.value = read() }
         }
+        viewModelScope.launch {
+            bluetoothPreferences.changes.collect { preferences ->
+                // The receiver is armed only while the row is on: off means no broadcasts are heard at all.
+                if (preferences.enabled) bluetooth.start() else bluetooth.stop()
+                mutableState.value = read()
+            }
+        }
+        viewModelScope.launch {
+            bluetooth.devices.collect { mutableState.value = read() }
+        }
     }
 
     fun onEvent(event: GlanceEvent) {
         when (event) {
             GlanceEvent.ClockTapped -> launcher.openTap(preferences.clockTapAction, clock.nowMillis())
-
             GlanceEvent.DateTapped -> launcher.openTap(preferences.dateTapAction, clock.nowMillis())
-
             GlanceEvent.SlotTapped -> openSlot()
-
             GlanceEvent.MediaVisibilityToggled -> toggleMediaCard()
+            GlanceEvent.HeaderLongPressed -> setMenuOpen(true)
+            GlanceEvent.MenuDismissed -> setMenuOpen(false)
+            else -> handleOtherEvent(event)
+        }
+    }
 
-            GlanceEvent.HeaderLongPressed -> {
-                menuOpen = true
-                mutableState.value = read()
-            }
+    private fun handleOtherEvent(event: GlanceEvent) {
+        if (handlePreferenceEvent(event)) return
+        if (handleBluetoothSettingsEvent(event)) return
+        handleLifecycleEvent(event)
+    }
 
-            GlanceEvent.MenuDismissed -> {
-                menuOpen = false
-                mutableState.value = read()
-            }
-
-            is GlanceEvent.NextEventChanged -> viewModelScope.launch {
+    private fun handlePreferenceEvent(event: GlanceEvent): Boolean = when (event) {
+        is GlanceEvent.NextEventChanged -> {
+            viewModelScope.launch {
                 preferences.setNextEvent(event.enabled)
                 if (!event.enabled) calendarAccess.dismissPrompt()
             }
+            true
+        }
 
-            is GlanceEvent.BatteryPercentageChanged -> viewModelScope.launch {
-                preferences.setBatteryPercentage(event.enabled)
+        is GlanceEvent.BatteryPercentageChanged -> {
+            viewModelScope.launch { preferences.setBatteryPercentage(event.enabled) }
+            true
+        }
+
+        is GlanceEvent.ClockStyleChanged -> {
+            viewModelScope.launch { preferences.setClockStyle(event.style) }
+            true
+        }
+
+        is GlanceEvent.CalendarPermissionAnswered -> {
+            answerCalendarPermission(event.granted)
+            true
+        }
+
+        else -> false
+    }
+
+    private fun handleBluetoothSettingsEvent(event: GlanceEvent): Boolean = when (event) {
+        is GlanceEvent.BluetoothEnabledChanged -> {
+            viewModelScope.launch {
+                bluetoothPreferences.setEnabled(event.enabled)
+                if (event.enabled && !bluetooth.permissionGranted()) {
+                    bluetoothPermissionToAsk = true
+                    mutableState.value = read()
+                }
             }
+            true
+        }
 
-            is GlanceEvent.ClockStyleChanged -> viewModelScope.launch {
-                preferences.setClockStyle(event.style)
+        GlanceEvent.BluetoothSheetOpened, GlanceEvent.BluetoothSheetClosed -> {
+            bluetoothSheetOpen = event == GlanceEvent.BluetoothSheetOpened
+            mutableState.value = read()
+            true
+        }
+
+        is GlanceEvent.BluetoothDevicePinned -> {
+            viewModelScope.launch { bluetoothPreferences.setPinnedAddress(event.address) }
+            true
+        }
+
+        is GlanceEvent.BluetoothOverrideSaved -> {
+            viewModelScope.launch { bluetoothPreferences.setOverride(event.address, event.override) }
+            true
+        }
+
+        else -> false
+    }
+
+    private fun handleLifecycleEvent(event: GlanceEvent) {
+        when (event) {
+            is GlanceEvent.BluetoothPermissionAnswered -> {
+                bluetoothPermissionToAsk = false
+                if (event.granted && bluetoothPreferences.enabled) bluetooth.start()
+                mutableState.value = read()
             }
-
-            is GlanceEvent.CalendarPermissionAnswered -> answerCalendarPermission(event.granted)
 
             GlanceEvent.Resumed -> {
                 calendarAccess.refresh()
+                // A grant made in system settings, or a device connected while away, lands on return.
+                if (bluetoothPreferences.enabled) bluetooth.start()
                 mutableState.value = read()
             }
+
+            else -> Unit
         }
+    }
+
+    private fun setMenuOpen(open: Boolean) {
+        menuOpen = open
+        mutableState.value = read()
     }
 
     private fun toggleMediaCard() {
@@ -157,6 +235,22 @@ class GlanceViewModel @Inject internal constructor(
             clockStyle = preferences.clockStyle,
             clockTapAction = preferences.clockTapAction,
             dateTapAction = preferences.dateTapAction,
+            bluetoothDevice = bluetoothGlanceDevice(
+                enabled = bluetoothPreferences.enabled,
+                connected = bluetooth.devices.value.values,
+                overrides = bluetoothPreferences.overrides,
+                pinnedAddress = bluetoothPreferences.pinnedAddress,
+            ),
+            bluetoothDevices = bluetoothGlanceDevices(
+                connected = bluetooth.devices.value.values,
+                overrides = bluetoothPreferences.overrides,
+                pinnedAddress = bluetoothPreferences.pinnedAddress,
+            ),
+            bluetoothEnabled = bluetoothPreferences.enabled,
+            bluetoothPinnedAddress = bluetoothPreferences.pinnedAddress,
+            bluetoothPermissionGranted = bluetooth.permissionGranted(),
+            bluetoothPermissionToAsk = bluetoothPermissionToAsk,
+            bluetoothSheetOpen = bluetoothSheetOpen,
         )
     }
 

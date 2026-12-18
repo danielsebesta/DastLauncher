@@ -57,6 +57,8 @@ internal class GlanceViewModelTest {
             preferences,
             FakeNextCalendarSource(),
             battery,
+            FakeBluetoothGlanceSource(),
+            FakeMutableBluetoothGlancePreferences(),
         )
 
     private fun moment(year: Int, month: Int, day: Int, hour: Int, minute: Int): Long =
@@ -253,6 +255,8 @@ internal class GlanceViewModelTest {
             preferences,
             FakeNextCalendarSource(),
             battery,
+            FakeBluetoothGlanceSource(),
+            FakeMutableBluetoothGlancePreferences(),
         )
 
         viewModel.onEvent(GlanceEvent.ClockTapped)

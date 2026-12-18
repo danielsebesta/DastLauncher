@@ -60,7 +60,37 @@ At the top of Home, the Glance header gives the time, the date, and one adaptive
 21. Weather reads: current temperature (formatted in the system/provider unit), condition icon mapped to a local Material vector icon, and `updatedAt` timestamp. Location coordinates are never stored on disk.
 22. Data older than 6 hours is treated as stale: it is omitted from Line 2 on Home (so Home never displays misleading old weather) and marked `"Weather data outdated — open app to refresh"` in Glance settings.
 
-### 2.6 Inline permission handling (not a top banner)
+### 2.6 Bluetooth device line (queue item 24)
+
+- **Off by default.** The home menu sheet carries a "Bluetooth device" switch; turning it on asks for
+  `BLUETOOTH_CONNECT` on Android 12+ (below that the normal `BLUETOOTH` permission, capped at API 30,
+  needs no prompt). No scanning, no location, no `INTERNET`: only already-connected devices are named.
+- **Line 4** under the adaptive slot shows one connected device: its icon, its name (the user's alias
+  when set, otherwise the advertised name shortened), and the battery percent only when known. It
+  collapses when the switch is off, nothing is connected, or the pinned device is not connected.
+  Tapping it, or the menu's "Choose device" row, opens the picker sheet; long-press opens the home menu.
+- **Source:** broadcasts only, no polling. `ACTION_ACL_CONNECTED` / `ACTION_ACL_DISCONNECTED` track the
+  connected set, the hidden battery broadcast
+  (`android.bluetooth.device.action.BATTERY_LEVEL_CHANGED`, level extra
+  `android.bluetooth.device.extra.BATTERY_LEVEL`) carries the charge, and a level of -1 means unknown
+  and hides the percent, never 0 %. Devices connected before the receiver was armed are seeded once
+  from the profile connection lists on start/resume; their percent stays hidden until a battery
+  broadcast arrives, because the public API has no per-device level to read. The receiver is dynamic
+  and non-exported, armed only while the switch is on.
+- **Icon:** from the Bluetooth device class (earbuds and headphones apart when the name says so), with
+  a manual per-device choice from the full picker (earbuds, headphones, headset, speaker, watch,
+  smartwatch, phone, computer, keyboard, mouse, gamepad, car, generic) always winning over automatic.
+- **Choice:** automatic (first connected device in a stable order) or one pinned device; a pinned
+  device that disconnects hides the line instead of silently swapping in another device.
+- **Privacy:** the advertised name and the device address are personal data. They live in memory and,
+  for the alias/icon keys, in an on-device store that backup never reads; a backup may carry alias and
+  icon only, never the address or advertised name, so they are not exported today (without the address
+  they could not be reattached on another phone). Nothing Bluetooth is logged.
+- **Accessibility:** the line is one TalkBack stop ("Headphones connected, battery 80 percent"),
+  wraps to two lines at 200 % font, and appears/disappears on the expressive spring; reduced motion
+  snaps. The picker chips wrap at large font scales.
+
+### 2.7 Inline permission handling (not a top banner)
 
 23. **Fresh install:** Next event defaults to **Off** (this spec owns the default, overriding the draft table in `settings-backup-onboarding.md` §4 so a fresh install never shows a permission prompt on Home). Alarm and Battery default to **On** and need no runtime permission.
 24. **Missing calendar permission when Next event is On** (for example, after revoking `READ_CALENDAR` in system settings or importing a backup with Next event On):

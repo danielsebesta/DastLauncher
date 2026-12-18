@@ -11,6 +11,8 @@ import dagger.multibindings.IntoSet
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BLUETOOTH_GLANCE_STORE
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.bluetoothGlanceStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -69,6 +71,13 @@ internal interface GlanceModule {
         @Singleton
         fun glancePreferencesResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(GLANCE_PREFERENCES_STORE, context.glancePreferencesStore)
+
+        /** The Bluetooth store holds device addresses as keys, so reset clears it and backup never reads it. */
+        @Provides
+        @IntoSet
+        @Singleton
+        fun bluetoothGlanceResettableStore(@ApplicationContext context: Context): ResettableStore =
+            ResettableStores.dataStore(BLUETOOTH_GLANCE_STORE, context.bluetoothGlanceStore)
 
         /**
          * The slot's priority order (glance spec 2.3): an imminent calendar event, the alarm, the battery, a later

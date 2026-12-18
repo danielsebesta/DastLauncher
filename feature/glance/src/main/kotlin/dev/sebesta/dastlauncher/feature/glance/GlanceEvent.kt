@@ -1,5 +1,7 @@
 package dev.sebesta.dastlauncher.feature.glance
 
+import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothDeviceOverride
+
 /** What a tap or long-press on the header asks for, one per line it can land on (glance spec 2.2). */
 sealed interface GlanceEvent {
     /** Runs the configured "Clock tap opens" action. */
@@ -39,4 +41,24 @@ sealed interface GlanceEvent {
 
     /** The header came back to the foreground, so the calendar permission is read again. */
     data object Resumed : GlanceEvent
+
+    /** Bluetooth row in the menu sheet: persists the switch and asks for the permission when turning on. */
+    data class BluetoothEnabledChanged(val enabled: Boolean) : GlanceEvent
+
+    /** The Bluetooth line, or the menu's choose row, was tapped: open the device picker sheet. */
+    data object BluetoothSheetOpened : GlanceEvent
+
+    data object BluetoothSheetClosed : GlanceEvent
+
+    /** Pin one connected device for the Bluetooth line, or null back to automatic choice. */
+    data class BluetoothDevicePinned(val address: String?) : GlanceEvent
+
+    /** Save the alias and manual icon for one device; an empty override clears both. */
+    data class BluetoothOverrideSaved(
+        val address: String,
+        val override: BluetoothDeviceOverride,
+    ) : GlanceEvent
+
+    /** The system dialog for `BLUETOOTH_CONNECT` closed; granting it arms the receiver at once. */
+    data class BluetoothPermissionAnswered(val granted: Boolean) : GlanceEvent
 }

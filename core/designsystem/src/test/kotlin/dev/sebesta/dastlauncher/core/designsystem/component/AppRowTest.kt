@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertCountEquals
@@ -172,6 +175,44 @@ class AppRowTest {
         composeRule.onNodeWithText("Phone").performTouchInput { up() }
 
         assertNotEquals(atRest, pressed)
+    }
+
+    @Test
+    fun thePlateClearsWhenAParentClaimsTheTouchAndConsumesTheUp() {
+        // Home's arbiter claims a long-press or a row swipe by consuming the move and the up in the initial
+        // pass, so the row's click never sees the up. The plate must still clear, not stay lit in the list
+        // after the menu closes (maintainer, 2026-12-17).
+        composeRule.setContent {
+            DastLauncherTheme {
+                Box(
+                    Modifier.fillMaxSize().background(WALLPAPER).pointerInput(Unit) {
+                        awaitPointerEventScope {
+                            while (true) {
+                                val event = awaitPointerEvent(PointerEventPass.Initial)
+                                if (event.type == PointerEventType.Release) {
+                                    event.changes.forEach { it.consume() }
+                                }
+                            }
+                        }
+                    },
+                ) {
+                    AppRow(label = "Phone", onClick = {}, icon = { Box(Modifier.size(Sizes.RowIcon)) })
+                }
+            }
+        }
+        val row = composeRule.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
+        val x = (row.right - 8f).toInt()
+        val y = row.center.y.toInt()
+
+        composeRule.onNodeWithText("Phone").performTouchInput { down(center) }
+        composeRule.waitForIdle()
+        val pressed = composeRule.onRoot().captureToImage().toPixelMap()[x, y]
+        assertNotEquals(WALLPAPER, pressed)
+
+        composeRule.onNodeWithText("Phone").performTouchInput { up() }
+        composeRule.waitForIdle()
+        val after = composeRule.onRoot().captureToImage().toPixelMap()[x, y]
+        assertEquals(WALLPAPER, after)
     }
 
     private companion object {

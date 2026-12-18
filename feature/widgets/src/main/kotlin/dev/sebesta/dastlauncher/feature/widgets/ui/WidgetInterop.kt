@@ -128,7 +128,12 @@ private fun MutableList<CustomAccessibilityAction>.addAction(label: String, onAc
 @Composable
 internal fun GeneratedWidgetPreview(views: RemoteViews, modifier: Modifier = Modifier) {
     AndroidView(
-        factory = { context -> FrameLayout(context).also { it.addView(views.apply(context, it)) } },
+        factory = { context ->
+            // A malformed generated preview from another app must not crash the picker.
+            FrameLayout(context).also { parent ->
+                runCatching { parent.addView(views.apply(context, parent)) }
+            }
+        },
         modifier = modifier,
     )
 }

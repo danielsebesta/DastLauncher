@@ -36,9 +36,14 @@ internal class AndroidWidgetCatalog @Inject constructor(
         fun facts(packageName: String, profile: UserHandle): AppFacts =
             factsCache.getOrPut(packageName to profile) { loadAppFacts(packageName, profile) }
 
-        return profiles.hostable()
+        // One broken profile or provider must not crash the picker or hide every other widget.
+        return runCatching { profiles.hostable() }.getOrDefault(emptyList())
             .flatMap { profile ->
-                manager.getInstalledProvidersForProfile(profile).map { item(it, profile, safeWindowHeightDp) }
+                runCatching { manager.getInstalledProvidersForProfile(profile) }
+                    .getOrDefault(emptyList())
+                    .mapNotNull { info ->
+                        runCatching { item(info, profile, safeWindowHeightDp) }.getOrNull()
+                    }
             }
             .filter { item ->
                 val packageName = item.selection.info.provider.packageName
@@ -87,9 +92,14 @@ internal class AndroidWidgetCatalog @Inject constructor(
         }
     }
 
-    override fun publishingOwnerKeys(): Set<String> = profiles.hostable()
+    override fun publishingOwnerKeys(): Set<String> = runCatching { profiles.hostable() }
+        .getOrDefault(emptyList())
         .flatMap { profile ->
-            manager.getInstalledProvidersForProfile(profile).map { it.provider.packageName to profile }
+            runCatching { manager.getInstalledProvidersForProfile(profile) }
+                .getOrDefault(emptyList())
+                .mapNotNull { info ->
+                    runCatching { info.provider.packageName to profile }.getOrNull()
+                }
         }
         .mapNotNull { (packageName, profile) ->
             profiles.serialOf(profile)?.let { PopupWidgetOwner.App(packageName, it).key }
@@ -100,7 +110,10 @@ internal class AndroidWidgetCatalog @Inject constructor(
 
     private fun item(info: AppWidgetProviderInfo, profile: UserHandle, safeWindowHeightDp: Int): WidgetProviderItem {
         val height = WidgetResizePolicy.initialHeightDp(info, safeWindowHeightDp, density)
-        val label = info.loadLabel(context.packageManager).orEmpty()
+        val label = runCatching { info.loadLabel(context.packageManager) }
+            .getOrNull()
+            .orEmpty()
+            .ifEmpty { info.provider.packageName }
         return WidgetProviderItem(ProviderSelection(info, profile, label, height), sizeHint(info))
     }
 

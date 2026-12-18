@@ -17,6 +17,7 @@ internal object WidgetSizeReport {
     }
 
     fun send(view: AppWidgetHostView, widthDp: Float, heightDp: Float) {
+        if (!widthDp.isFinite() || !heightDp.isFinite()) return
         val options = options(widthDp, heightDp)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             view.updateAppWidgetSize(options, listOf(SizeF(widthDp, heightDp)))
@@ -26,5 +27,10 @@ internal object WidgetSizeReport {
             @Suppress("DEPRECATION")
             view.updateAppWidgetSize(options, width, height, width, height)
         }
+    }
+
+    /** [send] from layout: a provider that died between bind and layout must not crash home. */
+    fun sendSafely(view: AppWidgetHostView, widthDp: Float, heightDp: Float) {
+        runCatching { send(view, widthDp, heightDp) }
     }
 }

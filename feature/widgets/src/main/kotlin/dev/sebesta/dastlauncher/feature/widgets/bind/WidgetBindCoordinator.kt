@@ -11,12 +11,14 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
 import android.content.Intent
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetSizeReport
+import kotlinx.coroutines.CancellationException
 import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -27,6 +29,7 @@ import javax.inject.Singleton
  * result can finish the job after the process died, and a row nobody finishes is swept on the next cold start.
  */
 @Singleton
+@Suppress("TooManyFunctions")
 internal class WidgetBindCoordinator @Inject constructor(
     private val host: WidgetHostGateway,
     private val manager: WidgetManagerGateway,
@@ -39,12 +42,31 @@ internal class WidgetBindCoordinator @Inject constructor(
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
         owner: PopupWidgetOwner? = null,
     ): WidgetBindStep {
-        val appWidgetId = host.allocateAppWidgetId()
+        // Defence in depth for spec rule 29: the picker already filters Private Space out, but a stale
+        // selection must never allocate, bind or save one (saving would also trip the entity require).
+        if (profiles.kindOf(selection.profile) == WidgetProfileKind.PrivateSpace) {
+            return WidgetBindStep.Cancelled(CancelReason.BindDenied)
+        }
+        val appWidgetId = runCatching { host.allocateAppWidgetId() }.getOrNull()
+            ?: return WidgetBindStep.Cancelled(CancelReason.BindDenied)
         val pending = pendingPlacement(appWidgetId, selection, owner)
-        store.save(pending)
+        try {
+            store.save(pending)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: RuntimeException) {
+            deleteIdBestEffort(appWidgetId)
+            return WidgetBindStep.Cancelled(CancelReason.BindDenied)
+        }
         val provider = selection.info.provider
         val options = WidgetSizeReport.options(widthDp.toFloat(), selection.heightDp.toFloat())
-        return if (manager.bindAppWidgetIdIfAllowed(appWidgetId, selection.profile, provider, options)) {
+        val bound = runCatching {
+            manager.bindAppWidgetIdIfAllowed(appWidgetId, selection.profile, provider, options)
+        }.getOrElse {
+            // The provider or profile vanished after the picker listed it; consent cannot fix that.
+            return discard(pending, CancelReason.BindDenied)
+        }
+        return if (bound) {
             afterBind(pending, selection.info, mode)
         } else {
             WidgetBindStep.AskBindConsent(
@@ -64,7 +86,9 @@ internal class WidgetBindCoordinator @Inject constructor(
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
     ): WidgetBindStep {
         val pending = pendingRow(uuid) ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
-        val info = pending.appWidgetId?.let(manager::getAppWidgetInfo)
+        val info = pending.appWidgetId?.let { appWidgetId ->
+            runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull()
+        }
         return if (resultCode == Activity.RESULT_OK && info != null) {
             afterBind(pending, info, mode)
         } else {
@@ -89,13 +113,28 @@ internal class WidgetBindCoordinator @Inject constructor(
 
     /** Cold start with no result on its way: whatever was left half-added is abandoned (widgets spec rule 13). */
     suspend fun sweepAbandoned() {
-        store.list().filter { it.isPendingConfig }.forEach { discard(it, CancelReason.Unknown) }
+        store.list().filter { it.isPendingConfig }.forEach { pending ->
+            try {
+                discard(pending, CancelReason.Unknown)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                // One stuck row must not crash cold start or stop the rest of the sweep.
+            }
+        }
+    }
+
+    /** The bind or configure screen could not even open: undo the half-added widget. */
+    suspend fun cancelPending(uuid: String) {
+        pendingRow(uuid)?.let { discard(it, CancelReason.Unknown) }
     }
 
     suspend fun remove(uuid: String) {
         val placement = store.get(uuid) ?: return
-        placement.appWidgetId?.let(host::deleteAppWidgetId)
+        // Row first: if freeing the id then fails, the orphan sweep retries it. The other order can
+        // leave a visible placement pointing at a deleted id.
         store.delete(uuid)
+        placement.appWidgetId?.let(::deleteIdBestEffort)
     }
 
     private suspend fun afterBind(
@@ -114,14 +153,21 @@ internal class WidgetBindCoordinator @Inject constructor(
             WidgetPlacementMode.Append -> store.commitIncremental(pending.uuid, replaceTargetUuid = null)
             is WidgetPlacementMode.Replace -> store.commitIncremental(pending.uuid, replaceTargetUuid = mode.targetUuid)
         } ?: return WidgetBindStep.Cancelled(CancelReason.Unknown)
-        commit.replaced.forEach { old -> old.appWidgetId?.let(host::deleteAppWidgetId) }
+        commit.replaced.forEach { old -> old.appWidgetId?.let(::deleteIdBestEffort) }
         return WidgetBindStep.Placed(commit)
     }
 
     private suspend fun discard(pending: WidgetPlacement, reason: CancelReason): WidgetBindStep {
-        pending.appWidgetId?.let(host::deleteAppWidgetId)
-        store.delete(pending.uuid)
+        try {
+            store.delete(pending.uuid)
+        } finally {
+            pending.appWidgetId?.let(::deleteIdBestEffort)
+        }
         return WidgetBindStep.Cancelled(reason)
+    }
+
+    private fun deleteIdBestEffort(appWidgetId: Int) {
+        runCatching { host.deleteAppWidgetId(appWidgetId) }
     }
 
     private suspend fun pendingRow(uuid: String): WidgetPlacement? = store.get(uuid)?.takeIf { it.isPendingConfig }

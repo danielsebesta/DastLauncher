@@ -43,7 +43,10 @@ internal fun widgetPickerListModel(
         return WidgetPickerListModel(entries = emptyList(), letters = emptyList(), letterFirstIndexes = emptyMap())
     }
     val collator = widgetLabelCollator(locale)
-    val sorted = groups.sortedWith(
+    // Collation interleaves accented and plain first letters ("Abc", "Ábc", "Apple"), so a letter can
+    // recur after another section. Headers, rail letters and groups must still be unique: the picker
+    // list keys rows by them, and a duplicate key crashes the LazyColumn.
+    val sorted = groups.distinctBy { it.pickerGroupKey() }.sortedWith(
         compareBy<WidgetProviderGroup> { group ->
             if (sectionLetter(group.appLabel, locale) == AppSection.OTHER) 1 else 0
         }.thenBy { collator.getCollationKey(it.appLabel) }
@@ -56,13 +59,13 @@ internal fun widgetPickerListModel(
         letterFirstIndexes[SUGGESTIONS_RAIL_LETTER] = 0
         letters += SUGGESTIONS_RAIL_LETTER
         entries += WidgetPickerListEntry.SuggestionsHeader
-        suggestions.forEach { group -> appendGroup(entries, group, suggested = true, expandedKeys) }
+        suggestions.distinctBy { it.pickerGroupKey() }
+            .forEach { group -> appendGroup(entries, group, suggested = true, expandedKeys) }
     }
-    var currentLetter: String? = null
+    val seenLetters = letters.toMutableSet()
     for (group in sorted) {
         val letter = sectionLetter(group.appLabel, locale)
-        if (letter != currentLetter) {
-            currentLetter = letter
+        if (seenLetters.add(letter)) {
             letterFirstIndexes[letter] = entries.size
             letters += letter
             entries += WidgetPickerListEntry.LetterHeader(letter)
@@ -84,7 +87,9 @@ private fun appendGroup(
 ) {
     entries += WidgetPickerListEntry.AppHeader(group, suggested)
     if (group.pickerGroupKey() in expandedKeys) {
-        group.providers.forEach { entries += WidgetPickerListEntry.Provider(group, it, suggested) }
+        group.providers
+            .distinctBy { it.selection.info.provider.flattenToString() }
+            .forEach { entries += WidgetPickerListEntry.Provider(group, it, suggested) }
     }
 }
 

@@ -45,7 +45,7 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
     private var lastY = 0f
 
     /** Where the size goes; replaced in tests, which have no provider to tell. */
-    internal var sizeReporter: (AppWidgetHostView, Float, Float) -> Unit = WidgetSizeReport::send
+    internal var sizeReporter: (AppWidgetHostView, Float, Float) -> Unit = WidgetSizeReport::sendSafely
 
     /** Called on ACTION_DOWN so the multi-widget slot remembers which widget a long-press started on. */
     internal var onTouchDown: (() -> Unit)? = null

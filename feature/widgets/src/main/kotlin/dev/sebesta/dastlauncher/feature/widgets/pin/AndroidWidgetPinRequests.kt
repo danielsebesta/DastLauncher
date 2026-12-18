@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.os.Bundle
-import android.os.Process
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetProfiles
@@ -36,18 +35,21 @@ internal class AndroidWidgetPinRequests @Inject constructor(
         } catch (_: RuntimeException) {
             null
         } ?: return null
-        val profile = runCatching { info.profile }.getOrNull() ?: Process.myUserHandle()
-        // A Private Space profile hosts no widget and nothing about it is stored (widgets spec rule 29).
+        // Fail closed: an unreadable profile is not the personal profile. Guessing personal here could
+        // show and bind a Private Space widget under the wrong profile (spec rule 29).
+        val profile = runCatching { info.profile }.getOrNull() ?: return null
         if (profiles.kindOf(profile) == WidgetProfileKind.PrivateSpace) return null
-        return PlatformPinnedWidgetRequest(
-            info = info,
-            profile = profile,
-            acceptor = AndroidWidgetPinAcceptor(request),
-            profiles = profiles,
-            host = host,
-            store = store,
-            context = context,
-        )
+        return runCatching {
+            PlatformPinnedWidgetRequest(
+                info = info,
+                profile = profile,
+                acceptor = AndroidWidgetPinAcceptor(request),
+                profiles = profiles,
+                host = host,
+                store = store,
+                context = context,
+            )
+        }.getOrNull()
     }
 }
 

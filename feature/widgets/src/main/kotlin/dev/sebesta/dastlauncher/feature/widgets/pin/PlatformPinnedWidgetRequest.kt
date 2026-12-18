@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostGateway
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+import kotlinx.coroutines.CancellationException
 import java.util.UUID
 
 /**
@@ -29,6 +30,7 @@ import java.util.UUID
  * placement as pending and starts the provider's configure screen; the placement becomes visible only once that
  * screen returns (widgets spec rules 20 and 21). A refused or abandoned request leaves nothing behind.
  */
+@Suppress("TooManyFunctions")
 internal class PlatformPinnedWidgetRequest(
     private val info: AppWidgetProviderInfo,
     private val profile: UserHandle,
@@ -62,13 +64,24 @@ internal class PlatformPinnedWidgetRequest(
     override suspend fun accept(destination: WidgetPinDestination?): PinAccept {
         // The widget page is refused on purpose (parity conflict 12), so home is the only destination.
         if (destination != null && destination != WidgetPinDestination.HomeInline) return PinAccept.Refused
-        val appWidgetId = host.allocateAppWidgetId()
+        // Re-check at accept time (spec rule 29): classification at read time is not enough, and saving
+        // a Private Space placement would trip the entity require and crash the confirmation screen.
+        if (profiles.kindOf(profile) == WidgetProfileKind.PrivateSpace) return PinAccept.Refused
+        val appWidgetId = runCatching { host.allocateAppWidgetId() }.getOrNull()
+            ?: return PinAccept.Refused
         if (!acceptor.accept(appWidgetId)) {
-            host.deleteAppWidgetId(appWidgetId)
+            deleteIdBestEffort(appWidgetId)
             return PinAccept.Refused
         }
         val row = placement(appWidgetId)
-        store.save(row)
+        try {
+            store.save(row)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: RuntimeException) {
+            deleteIdBestEffort(appWidgetId)
+            return PinAccept.Refused
+        }
         pending = row
         return if (WidgetConfigurePolicy.requiresConfiguration(info)) {
             PinAccept.Configure(appWidgetId)
@@ -82,13 +95,16 @@ internal class PlatformPinnedWidgetRequest(
 
     override fun startConfigure(activity: Activity): Boolean {
         val appWidgetId = pending?.appWidgetId ?: return false
-        host.startConfigureActivity(
-            activity = activity,
-            appWidgetId = appWidgetId,
-            requestCode = WidgetHostIds.REQUEST_CONFIGURE,
-            options = BackgroundActivityOptions.forConfigureLaunch(),
-        )
-        return true
+        // The configure activity can vanish or its profile lock between accept and launch; that is a
+        // refused pin, not a crash. The pending row is swept on the next cold start.
+        return runCatching {
+            host.startConfigureActivity(
+                activity = activity,
+                appWidgetId = appWidgetId,
+                requestCode = WidgetHostIds.REQUEST_CONFIGURE,
+                options = BackgroundActivityOptions.forConfigureLaunch(),
+            )
+        }.isSuccess
     }
 
     override suspend fun finishConfigure(configured: Boolean): Boolean {
@@ -109,14 +125,21 @@ internal class PlatformPinnedWidgetRequest(
             store.commit(row.uuid)
         } ?: return false
         pending = null
-        commit.replaced.forEach { replaced -> replaced.appWidgetId?.let(host::deleteAppWidgetId) }
+        commit.replaced.forEach { replaced -> replaced.appWidgetId?.let(::deleteIdBestEffort) }
         return true
     }
 
     private suspend fun discard(row: WidgetPlacement) {
-        row.appWidgetId?.let(host::deleteAppWidgetId)
-        store.delete(row.uuid)
-        pending = null
+        try {
+            store.delete(row.uuid)
+        } finally {
+            row.appWidgetId?.let(::deleteIdBestEffort)
+            pending = null
+        }
+    }
+
+    private fun deleteIdBestEffort(appWidgetId: Int) {
+        runCatching { host.deleteAppWidgetId(appWidgetId) }
     }
 
     private fun placement(appWidgetId: Int): WidgetPlacement {
@@ -141,6 +164,8 @@ internal class PlatformPinnedWidgetRequest(
         val manager = context.packageManager
         manager.getApplicationLabel(manager.getApplicationInfo(packageName, 0)).toString()
     } catch (_: PackageManager.NameNotFoundException) {
+        label
+    } catch (_: RuntimeException) {
         label
     }
 

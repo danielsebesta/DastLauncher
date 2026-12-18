@@ -138,7 +138,10 @@ fun rememberHomeWidgets(
         HostHooks(onReplaceClock, onFillScreen, onAddAnother, onRemove)
     }
     LaunchedEffect(viewModel, activity) {
-        viewModel.effects.collect { activity?.let { host -> open(host, viewModel, it) } }
+        // With no activity yet, do not collect: consuming an effect here would drop the bind or
+        // configure screen and strand its pending placement with no result ever arriving.
+        val host = activity ?: return@LaunchedEffect
+        viewModel.effects.collect { open(host, viewModel, it) }
     }
     LaunchedEffect(viewModel, hooks) {
         viewModel.hostSignals.collect { deliverHostSignal(it, hooks) }
@@ -335,14 +338,20 @@ private fun placedActions(
 
 @Suppress("DEPRECATION") // The host starts the configure screen, so only onActivityResult hears its answer.
 private fun open(activity: Activity, viewModel: WidgetsViewModel, effect: WidgetsEffect) {
-    when (effect) {
-        is WidgetsEffect.OpenBindConsent -> activity.startActivityForResult(effect.intent, WidgetHostIds.REQUEST_BIND)
+    // The other app's screen can vanish or its profile lock between picking and launching. That is a
+    // widget that was not added, never a home-screen crash.
+    val launched = runCatching {
+        when (effect) {
+            is WidgetsEffect.OpenBindConsent ->
+                activity.startActivityForResult(effect.intent, WidgetHostIds.REQUEST_BIND)
 
-        is WidgetsEffect.OpenConfigure -> viewModel.session.startConfigure(
-            activity = activity,
-            appWidgetId = effect.appWidgetId,
-            requestCode = WidgetHostIds.REQUEST_CONFIGURE,
-            options = BackgroundActivityOptions.forConfigureLaunch(),
-        )
-    }
+            is WidgetsEffect.OpenConfigure -> viewModel.session.startConfigure(
+                activity = activity,
+                appWidgetId = effect.appWidgetId,
+                requestCode = WidgetHostIds.REQUEST_CONFIGURE,
+                options = BackgroundActivityOptions.forConfigureLaunch(),
+            )
+        }
+    }.isSuccess
+    if (!launched) viewModel.onEffectLaunchFailed(effect)
 }

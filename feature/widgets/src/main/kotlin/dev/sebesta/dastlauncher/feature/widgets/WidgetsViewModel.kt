@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
+import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.feature.widgets.bind.CancelReason
 import dev.sebesta.dastlauncher.feature.widgets.bind.PlacedWidgetActions
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
@@ -21,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetCatalog
 import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetPreview
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -37,7 +39,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-/** Public only so the app can ask Hilt for it; everything it exposes is internal to the widgets module. */
+/**
+ * Public only so the app can ask Hilt for it; everything it exposes is internal to the widgets module.
+ *
+ * One flat command surface: the host, picker and Private Space checks each need their own small
+ * entry point, and grouping them into sub-objects would only move the call sites around.
+ */
+@Suppress("TooManyFunctions")
 @HiltViewModel
 class WidgetsViewModel @Inject internal constructor(
     private val store: WidgetPlacementStore,
@@ -64,6 +72,12 @@ class WidgetsViewModel @Inject internal constructor(
     private var windowDensity = DEFAULT_DENSITY
     private var pickerMode: WidgetPlacementMode = WidgetPlacementMode.Append
     private var pickerOwner: PopupWidgetOwner? = null
+
+    /** One add at a time: a double tap or a second pick must not allocate two widgets for one result. */
+    private var addInFlight = false
+
+    /** Bumped whenever the picker target changes, so a slow catalog load cannot overwrite a newer one. */
+    private var pickerGeneration = 0
 
     @Suppress("TooManyFunctions")
     private val placementTarget = object : WidgetsPlacementTarget {
@@ -175,6 +189,7 @@ class WidgetsViewModel @Inject internal constructor(
         }
 
         override fun openPicker(mode: WidgetPlacementMode, owner: PopupWidgetOwner?) {
+            pickerGeneration++
             pickerMode = mode
             pickerOwner = owner ?: ownerOf(mode)
             state.update {
@@ -184,6 +199,7 @@ class WidgetsViewModel @Inject internal constructor(
         }
 
         override fun closePicker() {
+            pickerGeneration++
             pickerOwner = null
             state.update { it.copy(picker = null) }
         }
@@ -218,16 +234,33 @@ class WidgetsViewModel @Inject internal constructor(
         }
         viewModelScope.launch {
             store.observePopupWidgets().collect { widgets ->
-                state.update { it.copy(popupWidgets = widgets) }
+                state.update {
+                    it.copy(
+                        popupWidgets = widgets.filterNot { placement ->
+                            placement.profileKind == WidgetProfileKind.PrivateSpace
+                        },
+                    )
+                }
             }
         }
         viewModelScope.launch {
             // A half-added widget is abandoned unless its result is on the way: [KEY_PENDING] survives process
             // death with the activity's saved state, and the activity result is held until this screen takes it
             // (widgets spec rule 13).
-            val resuming = pendingState.hasActiveResult() || results.pending.value != null
-            if (!resuming) coordinator.sweepAbandoned()
-            session.sweepOrphans(store.list())
+            try {
+                // Rows that map to Private Space should never exist (spec rule 29); remove them and
+                // their ids instead of hosting or labelling them.
+                store.list()
+                    .filter { it.profileKind == WidgetProfileKind.PrivateSpace }
+                    .forEach { coordinator.remove(it.uuid) }
+                val resuming = pendingState.hasActiveResult() || results.pending.value != null
+                if (!resuming) coordinator.sweepAbandoned()
+                session.sweepOrphans(store.list())
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                // A failed sweep must not crash cold start; it retries on the next one.
+            }
         }
         viewModelScope.launch { results.pending.filterNotNull().collect(::finishWithResult) }
     }
@@ -242,7 +275,8 @@ class WidgetsViewModel @Inject internal constructor(
         catalog.preview(selection)
     }
 
-    private fun onHomeWidgetsChanged(widgets: List<WidgetPlacement>) {
+    private fun onHomeWidgetsChanged(allWidgets: List<WidgetPlacement>) {
+        val widgets = allWidgets.filterNot { it.profileKind == WidgetProfileKind.PrivateSpace }
         state.update { current ->
             val currentOptions = current.options?.let { open ->
                 widgets.firstOrNull { it.uuid == open.uuid }?.let { placement ->
@@ -287,13 +321,24 @@ class WidgetsViewModel @Inject internal constructor(
     }
 
     private fun add(selection: ProviderSelection) {
+        if (addInFlight) return
+        addInFlight = true
         val mode = pickerMode
         val owner = pickerOwner
         pendingState.saveMode(mode)
         pickerOwner = null
         state.update { it.copy(picker = null) }
         val widthDp = (windowWidthDp - DEFAULT_INSET_HORIZONTAL_DP).coerceAtLeast(1)
-        viewModelScope.launch { handle(coordinator.begin(selection, widthDp, mode, owner)) }
+        viewModelScope.launch {
+            try {
+                handle(coordinator.begin(selection, widthDp, mode, owner))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                addInFlight = false
+                state.update { it.copy(message = WidgetsMessage.NotAdded) }
+            }
+        }
     }
 
     /** The popup a replace targets, so its picker stays filtered to that popup's providers. */
@@ -306,15 +351,25 @@ class WidgetsViewModel @Inject internal constructor(
 
     private fun refreshPicker(query: String) {
         state.update { current -> current.picker?.let { current.copy(picker = it.copy(query = query)) } ?: current }
+        val generation = pickerGeneration
         viewModelScope.launch {
             val owner = pickerOwner
-            val groups = withContext(dispatcher) {
-                if (owner == null) {
-                    catalog.groups(windowHeightDp, query)
-                } else {
-                    catalog.popupGroups(owner, windowHeightDp, query)
+            val groups = try {
+                withContext(dispatcher) {
+                    if (owner == null) {
+                        catalog.groups(windowHeightDp, query)
+                    } else {
+                        catalog.popupGroups(owner, windowHeightDp, query)
+                    }
                 }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                emptyList()
             }
+            // Query alone is not enough: reopening the picker for another popup reuses the same query,
+            // and a stale load would offer that popup another app's providers.
+            if (generation != pickerGeneration) return@launch
             state.update { current ->
                 current.picker?.takeIf { it.query == query }?.let { current.copy(picker = it.copy(groups = groups)) }
                     ?: current
@@ -324,7 +379,13 @@ class WidgetsViewModel @Inject internal constructor(
 
     private fun refreshProviderOwners() {
         viewModelScope.launch {
-            val owners = withContext(dispatcher) { catalog.publishingOwnerKeys() }
+            val owners = try {
+                withContext(dispatcher) { catalog.publishingOwnerKeys() }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: RuntimeException) {
+                return@launch
+            }
             state.update { it.copy(providerOwners = owners) }
         }
     }
@@ -352,26 +413,64 @@ class WidgetsViewModel @Inject internal constructor(
         when (step) {
             is WidgetBindStep.AskBindConsent -> {
                 pendingState.setPendingUuid(step.uuid)
-                effectChannel.send(WidgetsEffect.OpenBindConsent(step.intent))
+                effectChannel.send(WidgetsEffect.OpenBindConsent(step.intent, step.uuid))
             }
 
             is WidgetBindStep.Configure -> {
                 pendingState.setPendingUuid(step.uuid)
-                effectChannel.send(WidgetsEffect.OpenConfigure(step.appWidgetId))
+                effectChannel.send(WidgetsEffect.OpenConfigure(step.appWidgetId, step.uuid))
             }
 
             is WidgetBindStep.Reconfigure -> {
                 pendingState.setReconfiguringUuid(step.uuid)
-                effectChannel.send(WidgetsEffect.OpenConfigure(step.appWidgetId))
+                effectChannel.send(
+                    WidgetsEffect.OpenConfigure(step.appWidgetId, step.uuid, reconfiguring = true),
+                )
             }
 
-            is WidgetBindStep.Placed -> pendingState.clearPending()
+            is WidgetBindStep.Placed -> {
+                addInFlight = false
+                pendingState.clearPending()
+            }
 
             is WidgetBindStep.Cancelled -> {
+                addInFlight = false
                 pendingState.clearPending()
                 if (step.reason != CancelReason.Unknown) state.update { it.copy(message = WidgetsMessage.NotAdded) }
             }
         }
+    }
+
+    /** The bind or configure screen could not open; undo that placement instead of stranding it. */
+    internal fun onEffectLaunchFailed(effect: WidgetsEffect) {
+        viewModelScope.launch {
+            when (effect) {
+                is WidgetsEffect.OpenBindConsent -> cancelPendingAdd(effect.uuid)
+
+                is WidgetsEffect.OpenConfigure -> {
+                    if (effect.reconfiguring) {
+                        if (pendingState.reconfiguringUuid() == effect.uuid) {
+                            pendingState.clearReconfiguringUuid()
+                        }
+                    } else {
+                        cancelPendingAdd(effect.uuid)
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun cancelPendingAdd(uuid: String) {
+        if (pendingState.pendingUuid() == uuid) pendingState.clearPending()
+        addInFlight = false
+        try {
+            coordinator.cancelPending(uuid)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: RuntimeException) {
+            // The pending row is swept on the next cold start.
+        }
+        state.update { it.copy(message = WidgetsMessage.NotAdded) }
     }
 
     internal companion object {

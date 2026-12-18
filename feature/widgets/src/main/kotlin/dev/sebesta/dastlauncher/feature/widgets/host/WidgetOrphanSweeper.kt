@@ -15,7 +15,9 @@ internal class WidgetOrphanSweeper @Inject constructor(private val host: WidgetH
             persistedIds = placements.filterNot { it.isPendingConfig }.mapNotNull { it.appWidgetId }.toSet(),
             activePendingConfigIds = placements.filter { it.isPendingConfig }.mapNotNull { it.appWidgetId }.toSet(),
         )
-        orphans.forEach(host::deleteAppWidgetId)
-        return orphans
+        // Best effort per id: one refusal must not crash cold start or stop the rest of the sweep.
+        return orphans.filterTo(mutableSetOf()) { appWidgetId ->
+            runCatching { host.deleteAppWidgetId(appWidgetId) }.isSuccess
+        }
     }
 }

@@ -13,13 +13,13 @@ internal class WidgetHostLifecycle @Inject constructor(private val host: WidgetH
 
     fun onStart() {
         if (listening) return
-        host.startListening()
-        listening = true
+        // A host that refuses to listen leaves widgets stale; it must not crash the home screen.
+        listening = runCatching { host.startListening() }.isSuccess
     }
 
     fun onStop() {
         if (!listening) return
-        host.stopListening()
+        runCatching { host.stopListening() }
         listening = false
     }
 }

@@ -39,12 +39,12 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         if (pending == null) {
             null
         } else {
-            val replaced = dao.committed(pending.surface, pending.hostAppKey)
-            replaced.forEach { dao.delete(it.uuid) }
+            val distinctReplaced = dao.committed(pending.surface, pending.hostAppKey).distinctBy { it.uuid }
+            distinctReplaced.forEach { dao.delete(it.uuid) }
             if (pending.hostAppKey == null) stackDao.deleteSurface(pending.surface)
             val committed = pending.copy(isPendingConfig = false, sortOrder = 0, stackId = null, stackOrder = 0)
             dao.upsert(committed)
-            WidgetCommit(committed.toPlacement(), replaced.map { it.toPlacement() })
+            WidgetCommit(committed.toPlacement(), distinctReplaced.map { it.toPlacement() })
         }
     }
 
@@ -84,12 +84,16 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                     stackOrder = 0,
                 )
             }
-            // A popup holds at most one widget per owner, whatever mode the bind asked for.
-            if (pending.hostAppKey != null) existing.forEach { dao.delete(it.uuid) }
-            if (target != null) dao.delete(target.uuid)
+            // A popup holds at most one widget per owner, whatever mode the bind asked for. Every row
+            // deleted here is reported as replaced, so the caller frees each one's host widget id
+            // instead of leaving it bound until the next orphan sweep.
+            val replaced = (if (pending.hostAppKey != null) existing else emptyList()) +
+                listOfNotNull(target)
+            val distinctReplaced = replaced.distinctBy { it.uuid }
+            distinctReplaced.forEach { dao.delete(it.uuid) }
             dao.upsert(committed)
             normalizeSurface(pending.surface, pending.hostAppKey)
-            WidgetCommit(committed.toPlacement(), listOfNotNull(target?.toPlacement()))
+            WidgetCommit(committed.toPlacement(), distinctReplaced.map { it.toPlacement() })
         }
 
     override suspend fun addToStack(uuid: String): Boolean = database.withWriteTransaction {

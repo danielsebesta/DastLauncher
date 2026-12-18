@@ -34,7 +34,7 @@ internal class PlacedWidgetActions @Inject constructor(
     ): WidgetBindStep.Reconfigure? {
         val placement = committedRow(uuid) ?: return null
         val appWidgetId = placement.appWidgetId ?: return null
-        val info = manager.getAppWidgetInfo(appWidgetId) ?: return null
+        val info = runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull() ?: return null
         if (!allowed(info)) return null
         return WidgetBindStep.Reconfigure(uuid, appWidgetId)
     }
@@ -57,7 +57,9 @@ internal class PlacedWidgetActions @Inject constructor(
         density: Float,
     ): Int? {
         val placement = committedRow(uuid) ?: return null
-        val info = placement.appWidgetId?.let(manager::getAppWidgetInfo) ?: return null
+        val info = placement.appWidgetId?.let { appWidgetId ->
+            runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull()
+        } ?: return null
         if (!WidgetResizePolicy.isVerticallyResizable(info)) return null
         val heightDp = WidgetResizePolicy.bounds(info, windowHeightDp, density).clamp(requestedHeightDp)
         store.resize(uuid, heightDp)

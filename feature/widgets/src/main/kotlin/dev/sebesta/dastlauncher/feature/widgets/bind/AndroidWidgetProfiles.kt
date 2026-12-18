@@ -18,21 +18,25 @@ internal class AndroidWidgetProfiles @Inject constructor(
     private val launcherApps = checkNotNull(context.getSystemService(LauncherApps::class.java))
     private val userManager = checkNotNull(context.getSystemService(UserManager::class.java))
 
-    override fun hostable(): List<UserHandle> = launcherApps.profiles.filter {
-        kindOf(it) !=
+    override fun hostable(): List<UserHandle> =
+        runCatching { launcherApps.profiles }.getOrDefault(emptyList()).filter {
+            kindOf(it) !=
+                WidgetProfileKind.PrivateSpace
+        }
+
+    override fun kindOf(profile: UserHandle): WidgetProfileKind {
+        if (profile == Process.myUserHandle()) return WidgetProfileKind.Personal
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return WidgetProfileKind.Work
+        // Fail closed (spec rule 29): a non-personal profile the platform will not identify is treated
+        // as Private Space, never as work, so its apps and widgets stay out of the picker.
+        val userType = runCatching { launcherApps.getLauncherUserInfo(profile)?.userType }.getOrNull()
+        return if (userType == null || userType == UserManager.USER_TYPE_PROFILE_PRIVATE) {
             WidgetProfileKind.PrivateSpace
+        } else {
+            WidgetProfileKind.Work
+        }
     }
 
-    override fun kindOf(profile: UserHandle): WidgetProfileKind = when {
-        isPrivateSpace(profile) -> WidgetProfileKind.PrivateSpace
-        profile == Process.myUserHandle() -> WidgetProfileKind.Personal
-        else -> WidgetProfileKind.Work
-    }
-
-    override fun serialOf(profile: UserHandle): Long? = userManager.getSerialNumberForUser(profile).takeIf { it >= 0 }
-
-    private fun isPrivateSpace(profile: UserHandle): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
-        return launcherApps.getLauncherUserInfo(profile)?.userType == UserManager.USER_TYPE_PROFILE_PRIVATE
-    }
+    override fun serialOf(profile: UserHandle): Long? =
+        runCatching { userManager.getSerialNumberForUser(profile) }.getOrNull()?.takeIf { it >= 0 }
 }

@@ -26,7 +26,10 @@ internal class WidgetHostSession @Inject constructor(
     /** The provider behind a placed widget, or null when its app is gone or the id no longer binds. */
     fun infoFor(
         placement: WidgetPlacement,
-    ): AppWidgetProviderInfo? = placement.appWidgetId?.let(manager::getAppWidgetInfo)
+    ): AppWidgetProviderInfo? = placement.appWidgetId?.let { appWidgetId ->
+        // Called during composition; a provider that vanished mid-bind must read as "gone", not crash home.
+        runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull()
+    }
 
     fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView = host.createView(
         appWidgetId,

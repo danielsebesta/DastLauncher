@@ -32,7 +32,14 @@ internal fun WidgetPlacementEntity.toPlacement(): WidgetPlacement = WidgetPlacem
     uuid = uuid,
     appWidgetId = appWidgetId,
     provider = WidgetProviderIdentity(providerPackage, providerClass),
-    profileKind = if (profileKind == PROFILE_WORK) WidgetProfileKind.Work else WidgetProfileKind.Personal,
+    // Fail closed: only the two kinds this module writes are trusted. A stored "private" or unknown
+    // kind (corrupt row, restore, future format) maps to PrivateSpace so it is never hosted or labelled
+    // as personal; the view model removes such rows on cold start.
+    profileKind = when (profileKind) {
+        PROFILE_PERSONAL -> WidgetProfileKind.Personal
+        PROFILE_WORK -> WidgetProfileKind.Work
+        else -> WidgetProfileKind.PrivateSpace
+    },
     profileSerial = profileSerial,
     surface = surface.toSurface(),
     heightDp = heightDp,

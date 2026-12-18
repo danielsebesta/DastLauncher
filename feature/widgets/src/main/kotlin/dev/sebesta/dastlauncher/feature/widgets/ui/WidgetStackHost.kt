@@ -172,8 +172,11 @@ private fun StackPager(
                 .fillMaxWidth()
                 .weight(1f),
         ) { page ->
+            // Members can shrink under a settled pager (a page removed while it was showing); composing
+            // an out-of-range page must not crash home before the scroll correction runs.
+            val placement = members.getOrNull(page) ?: return@HorizontalPager
             StackedWidgetPage(
-                placement = members[page],
+                placement = placement,
                 pageIndex = page,
                 pageCount = members.size,
                 session = session,

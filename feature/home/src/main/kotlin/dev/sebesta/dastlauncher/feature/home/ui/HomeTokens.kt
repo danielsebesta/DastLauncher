@@ -60,9 +60,6 @@ internal object HomeTokens {
 
     const val GLYPH_SHADOW_ALPHA = 0.35f
 
-    /** How long the scroll letter stays after the list stops, in milliseconds. */
-    const val SCROLL_LETTER_LINGER_MS = 700L
-
     /** Where a jumped-to section lands in a short window, as a fraction of its height below the status bar. */
     const val LANDING_WINDOW_FRACTION = 0.15f
 

@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    labels: [dependencies]
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      kotlin:
+        patterns: ["org.jetbrains.kotlin*", "com.google.devtools.ksp*"]
+      compose:
+        patterns: ["androidx.compose*"]
+      android-gradle-plugin:
+        patterns: ["com.android.tools.build*", "com.android.application", "com.android.library", "com.android.test"]
+      hilt:
+        patterns: ["com.google.dagger*", "androidx.hilt*"]
+      androidx:
+        patterns: ["androidx.*"]
+        exclude-patterns: ["androidx.compose*", "androidx.hilt*"]
+      test:
+        patterns: ["junit*", "org.robolectric*", "io.github.takahirom.roborazzi*", "app.cash.turbine*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    labels: [dependencies, ci]
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]

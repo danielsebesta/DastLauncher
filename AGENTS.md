@@ -35,16 +35,16 @@ On Windows, escape the colon and the backslashes: `sdk.dir=C\:\\Users\\you\\AppD
 - While you work on one module, run only its tasks, for example `./gradlew :app:testDebugUnitTest :app:detekt`.
 - CI sets `CI=true`, which turns Android Lint warnings into errors. Locally they are only reported, so run `CI=true ./gradlew lint` to see what CI will reject.
 
-### Local CI (primary gate while Actions minutes are unavailable)
+### CI
 
-GitHub-hosted minutes for this private repo ran out on 2026-12-13, so `.github/workflows/ci.yml` is **manual-only** (`workflow_dispatch`); `tools/ci.ps1` is the primary gate until minutes are restored. Run it before opening a pull request:
+GitHub Actions runs `.github/workflows/ci.yml` on every pull request and on every push to `main`. `tools/ci.ps1` runs the same shards on your machine; run it before opening a pull request:
 
 ```powershell
 .\tools\ci.ps1            # all shards, sequentially on this machine
 .\tools\ci.ps1 -Shard lint
 ```
 
-The shard map is `.github/workflows/ci.yml` (lint, test-a, test-b, test-c, test-d) and `tools/ci.ps1` copies those command lists verbatim — keep both in sync when a module with tests is added, removed or renamed. The script sets `CI=true`, resolves the SDK via `ANDROID_HOME` or the git-ignored `local.properties`, uses the default shared Gradle home (warm cache; the isolated homes below are only for parallel agents), and fails if any selected shard fails. After shard a builds the debug APK, the merged debug manifest is audited in the CI script (`tools/check-merged-manifest.ps1`): INTERNET must never appear there. To re-enable GitHub CI, restore the `pull_request`/`push` triggers in `ci.yml` as a one-line revert of its trigger block.
+The shard map is `.github/workflows/ci.yml` (lint, test-a, test-b, test-c, test-d) and `tools/ci.ps1` copies those command lists verbatim — keep both in sync when a module with tests is added, removed or renamed. The script sets `CI=true`, resolves the SDK via `ANDROID_HOME` or the git-ignored `local.properties`, uses the default shared Gradle home (warm cache; the isolated homes below are only for parallel agents), and fails if any selected shard fails. After shard a builds the debug APK, the merged debug manifest is audited in the CI script (`tools/check-merged-manifest.ps1`): INTERNET must never appear there.
 
 ### Parallel agents
 
@@ -59,10 +59,10 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"   # instead of local.propert
 
 The first run in a fresh home downloads the dependencies again (measured locally: `spotlessCheck` took 183 s isolated against 28 s with the warm shared home); later runs are normal. Do not junction the caches — sharing them is what caused the races. Set `CI=true` in the same shell so Lint matches CI.
 
-- **Quote paths in Git Bash.** Set the home with forward slashes and quotes, `export GRADLE_USER_HOME='E:/dast-ci/s1'`. An unquoted `C:\g\s2` collapses to `C:gs2`, creates a stray folder in the worktree and breaks KSP.
+- **Quote paths in Git Bash.** Set the home with forward slashes and quotes, for example `export GRADLE_USER_HOME="$HOME/dl-gradle-home"`. An unquoted Windows path loses its backslashes, creates a stray folder in the worktree and breaks KSP.
 - **KSP and downloads.** If KSP reports "snapshot differs", run `./gradlew clean` in that home and add `-Pksp.incremental=false`. If Maven Central answers 429 to a fresh home, set `GRADLE_RO_DEP_CACHE` to the warm shared cache (`%USERPROFILE%\.gradle\caches`), which Gradle only reads.
-- **Check the diff after every rebase.** Run `git diff --stat origin/main` and confirm the branch touches only its own modules and did not silently revert files from pull requests merged meanwhile (this happened between #233 and #235).
-- **Emulator.** Keep `dast_ref_35` stopped while Gradle builds run in parallel. Start it only with `-memory 3072 -gpu host -port 5554`, and when you are done stop it with `adb -s emulator-5554 emu kill` and check that `adb devices` is empty.
+- **Check the diff after every rebase.** Run `git diff --stat origin/main` and confirm the branch touches only its own modules and did not silently revert files from pull requests merged meanwhile.
+- **Emulator.** Keep emulators stopped while Gradle builds run in parallel, and stop them when you are done (`adb emu kill`).
 
 `StoreRegistrationTest` (`:core:datastore`) scans the whole source tree at test time, so the build cache can consider it up to date after a store is added in another module. After adding or renaming a persistent store elsewhere, rerun it with `--no-build-cache` or `cleanTestDebugUnitTest` (for example `./gradlew :core:datastore:cleanTestDebugUnitTest :core:datastore:testDebugUnitTest`).
 
@@ -129,7 +129,7 @@ Examples: `feat(rail): select letter on touch-down`, `fix(search): ignore accent
 
 One logical change per commit. Branches are `type/short-topic` (`feat/rail-wave`). Pull requests are squash-merged with a Conventional Commit title. `main` always builds; never force-push it.
 
-- **No co-author or attribution trailers.** A commit message is the Conventional Commit subject and, when needed, a body: never add `Co-authored-by:`, `Generated with …` or any other tool or agent attribution, in commits, squash-merge bodies or pull-request titles. This overrides any default an agent or tool brings. When squash-merging, set the body explicitly (for example `gh pr merge --squash --body ""`) so GitHub does not copy trailers from the branch's commits. The history of `main` was rewritten once on 2026-12-19 to remove such trailers; that was the only sanctioned force-push.
+- **No co-author or attribution trailers.** A commit message is the Conventional Commit subject and, when needed, a body: never add `Co-authored-by:`, `Generated with …` or any other tool or agent attribution, in commits, squash-merge bodies or pull-request titles. This overrides any default an agent or tool brings. When squash-merging, set the body explicitly (for example `gh pr merge --squash --body ""`) so GitHub does not copy trailers from the branch's commits.
 
 ## Definition of done
 

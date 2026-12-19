@@ -1,6 +1,6 @@
 # App popup: App sheet, Row popup, folders and pin requests
 
-Functional spec for milestone M3, with the notification part in M5 and the widget part in M6. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Niagara, Pixel Launcher, Grace, Kvaesitso, Victoria, openLauncher, Olauncher and ARK in [research/](../research/), the specs [app-index-and-profiles.md](app-index-and-profiles.md), [search.md](search.md), [notifications-and-media.md](notifications-and-media.md), [widgets.md](widgets.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed).
+Functional spec for milestone M3, with the notification part in M5 and the widget part in M6. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Niagara, Pixel Launcher, Grace, Kvaesitso, Victoria, openLauncher, Olauncher and ARK in research/, the specs [app-index-and-profiles.md](app-index-and-profiles.md), [search.md](search.md), [notifications-and-media.md](notifications-and-media.md), [widgets.md](widgets.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed).
 
 ## 1. Purpose
 

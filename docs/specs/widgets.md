@@ -1,6 +1,6 @@
 # Widgets
 
-Functional spec for milestone M6. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Grace, ARK, Niagara, Kvaesitso and Victoria in [research/](../research/), [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 and Platform references).
+Functional spec for milestone M6. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Grace, ARK, Niagara, Kvaesitso and Victoria in research/, [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 

@@ -22,13 +22,6 @@ and do not include other people's personal data (notification text,
 contact details, screenshots of a Private Space) in a report — a
 minimal reproduction with dummy data is enough.
 
-There is intentionally no security contact email address in this
-document: none has been designated. If private vulnerability
-reporting is not enabled on the repository when you read this, that
-is a maintainer setup step still to do, not a reason to disclose
-publicly — please wait for it or ask the maintainer through a
-non-sensitive channel how to report.
-
 Useful reports include: the app version or commit, the Android
 version and device, the exact steps to reproduce, and what data or
 boundary you believe is exposed. Reports about the absence of
@@ -37,15 +30,8 @@ network access, or about features working as documented in
 
 ## Supported versions
 
-No public release has been made yet, so there is currently no
-supported-version table to publish honestly. Until the maintainer
-designates a first release and a support policy, assume only the
-latest code on the default branch receives security fixes, and older
-or internal builds do not.
-
-<!-- Maintainer: replace this section at first release with the real
-     supported versions and end-of-support terms. Do not invent them
-     before that decision exists. -->
+There is no public release yet. Until there is, only the latest code
+on the default branch receives security fixes.
 
 ## Scope notes
 

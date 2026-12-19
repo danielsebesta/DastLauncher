@@ -2,7 +2,7 @@
 
 Status: planned for **1.1**, deliberately not in 1.0. The 1.0 release ships a clean `main`; reverse engineering
 foreign formats and their edge cases would put the release at risk for no gain before the first phone test.
-Sources: [the plan](../PLAN.md), [settings, backup and onboarding](settings-backup-onboarding.md),
+Sources: the plan, [settings, backup and onboarding](settings-backup-onboarding.md),
 [icon packs](icon-packs.md).
 
 ## 1. Purpose

@@ -1,6 +1,6 @@
 # Search
 
-Functional spec for milestone M4. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Kvaesitso, openLauncher, Olauncher, Victoria and ARK in [research/](../research/), and official Android documentation (section 6 says what was confirmed).
+Functional spec for milestone M4. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Kvaesitso, openLauncher, Olauncher, Victoria and ARK in research/, and official Android documentation (section 6 says what was confirmed).
 
 ## 1. Purpose
 

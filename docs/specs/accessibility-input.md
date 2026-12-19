@@ -1,7 +1,7 @@
 # Keyboard, gamepad and assistive input
 
 Status: rules 1 to 10 are implemented on `feat/input-keyboard-gamepad`; rules 11 to 14 are the target the audit in
-[../research/input-and-assistive-audit.md](../research/input-and-assistive-audit.md) still owes. Every gesture already has a
+../research/input-and-assistive-audit.md still owes. Every gesture already has a
 non-gesture alternative (AGENTS.md); this spec adds the input paths that are not a finger.
 
 ## Rules

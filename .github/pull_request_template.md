@@ -1,7 +1,5 @@
 ## What and why
 
-<!-- One or two sentences. Link the spec in docs/specs/ or the issue. -->
-
 ## How it was checked
 
 - [ ] `./gradlew check` passes
@@ -11,5 +9,4 @@
 
 ## Clean room
 
-- [ ] No code, assets or strings were taken from another launcher.
-      Reused permissively licensed code is listed in `NOTICE`.
+- [ ] No code, assets or strings were taken from another launcher. Reused permissively licensed code is listed in `NOTICE`.

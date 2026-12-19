@@ -1,6 +1,6 @@
 # Icon packs, themed icons and icon shape
 
-Functional spec for milestone M7. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Grace, Kvaesitso, Victoria, Ark and Pixel Launcher in [research/](../research/), behaviour checked in reference launchers under [CLEAN_ROOM.md](../CLEAN_ROOM.md), the specs [customisation.md](customisation.md), [app-index-and-profiles.md](app-index-and-profiles.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed). Everything here is free.
+Functional spec for milestone M7. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Grace, Kvaesitso, Victoria, Ark and Pixel Launcher in research/, behaviour checked in reference launchers under [CLEAN_ROOM.md](../CLEAN_ROOM.md), the specs [customisation.md](customisation.md), [app-index-and-profiles.md](app-index-and-profiles.md) and [settings-backup-onboarding.md](settings-backup-onboarding.md), and official Android documentation (section 6 says what was confirmed). Everything here is free.
 
 ## 1. Purpose
 

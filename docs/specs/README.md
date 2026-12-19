@@ -2,7 +2,7 @@
 
 Functional specs for DastLauncher, one file per area. A spec says what the user sees and does and how we know it works. It contains no code.
 
-Sources a spec may draw on: [the plan](../PLAN.md), the notes in [research/](../research/), and official Android and Material 3 documentation. See [CLEAN_ROOM.md](../CLEAN_ROOM.md).
+Sources a spec may draw on: the plan, the notes in research/, and official Android and Material 3 documentation. See [CLEAN_ROOM.md](../CLEAN_ROOM.md).
 
 ## Template
 
@@ -43,5 +43,5 @@ Use these words the same way in every spec.
 
 ## Conventions
 
-- **Post-1.0 layouts.** Wherever a spec describes expanded width (840 dp and up), a supporting pane, list-detail settings or hinge avoidance, that behaviour is post-1.0 ([PLAN.md](../PLAN.md) section 3). 1.0 builds the one-column layout at every width. The rules stay in the specs so the layout can be added later; they are not 1.0 acceptance criteria.
+- **Post-1.0 layouts.** Wherever a spec describes expanded width (840 dp and up), a supporting pane, list-detail settings or hinge avoidance, that behaviour is post-1.0 (PLAN.md section 3). 1.0 builds the one-column layout at every width. The rules stay in the specs so the layout can be added later; they are not 1.0 acceptance criteria.
 - **Rule numbers are stable.** A new rule goes at the end of its section with the next free number, even when it belongs next to an older rule; say so in the rule.

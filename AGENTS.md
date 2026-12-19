@@ -6,11 +6,11 @@ Instructions for coding agents (and humans) working in this repository. `CLAUDE.
 
 DastLauncher is a list-first, one-handed Android launcher written in Kotlin and Jetpack Compose with Material 3 Expressive. Licence: Apache-2.0.
 
-**Status: pre-1.0 active development (about 95 % Niagara parity, M0–M8 largely implemented in code).** The full launcher is live on `main`: favourites, folders, alphabet rail, Dast Button, 8 clock styles, notification previews, summary and digest, a wired media card, connected typo-tolerant search, widget stacks and popup widgets, themes, Work Profile, Private Space and optional AES-256-GCM encrypted backup. Always search the existing modules before you add a type or a feature. Remaining work is physical-device verification, UI polish, performance and R8 hardening and M9 release preparation; see [docs/PLAN.md](docs/PLAN.md) and [docs/parity.md](docs/parity.md).
+Always search the existing modules before you add a type or a feature: most of the launcher already exists.
 
 Read before you start:
 
-- [docs/PLAN.md](docs/PLAN.md): decisions, architecture, milestones. The decisions in section 2 are locked. Do not swap a framework or library on your own; raise it with the maintainer.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the settled decisions and the module map. Do not swap a framework or library on your own; raise it with the maintainer.
 - [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md): what you may and may not take from other launchers.
 - `docs/specs/`: the functional spec for the area you are working on. Build what the spec says.
 
@@ -62,7 +62,6 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 - **Quote paths in Git Bash.** Set the home with forward slashes and quotes, `export GRADLE_USER_HOME='E:/dast-ci/s1'`. An unquoted `C:\g\s2` collapses to `C:gs2`, creates a stray folder in the worktree and breaks KSP.
 - **KSP and downloads.** If KSP reports "snapshot differs", run `./gradlew clean` in that home and add `-Pksp.incremental=false`. If Maven Central answers 429 to a fresh home, set `GRADLE_RO_DEP_CACHE` to the warm shared cache (`%USERPROFILE%\.gradle\caches`), which Gradle only reads.
-- **No `docs/parity.md` in feature pull requests.** Parallel branches that edit it conflict and drift; only a dedicated recount pull request changes it.
 - **Check the diff after every rebase.** Run `git diff --stat origin/main` and confirm the branch touches only its own modules and did not silently revert files from pull requests merged meanwhile (this happened between #233 and #235).
 - **Emulator.** Keep `dast_ref_35` stopped while Gradle builds run in parallel. Start it only with `-memory 3072 -gpu host -port 5554`, and when you are done stop it with `adb -s emulator-5554 emu kill` and check that `adb devices` is empty.
 
@@ -70,7 +69,7 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 ## Hard rules
 
-1. **Clean room.** Never copy or translate code, assets, strings, colour palettes or identifiers from another launcher. Do not open GPL sources or decompiled apps while writing code. The only exception is permissively licensed code (Apache-2.0, MIT, BSD) recorded in `NOTICE`, and it is narrowed to the maintainer-approved **donor whitelist** below (kept outside this repository under `reference/src-permissive/`): before writing complex new logic or UI (favourite reorder, gesture bindings, backup picker, permission dialogs), check the matching whitelist repo first and adapt its algorithm or state machine to our modules — preserve the original copyright header and record repo + pinned commit + licence in `NOTICE`. Whitelist: `ark-launcher` (Apache-2.0), `index-launcher` (MIT), `slate-braniik` (MIT), `minimo-launcher` (MIT), `lumen` (Apache-2.0), `mu-launcher` (MIT; credit both Finn Glas and Josia Pietsch), plus established references `vulcan-launcher` (MIT), `aosp-launcher3` (Apache-2.0 per file), `lib-materialkolor` (MIT, used as a dependency) and `lib-haze` (Apache-2.0, optional dependency if blur is adopted). Everything outside the whitelist stays behaviour-only; the GPL (`reference/src-gpl/`), mixed-licence (`reference/src-mixed/`) and unlicensed (`reference/src-unlicensed/`) reference trees must never be opened while writing code. See `docs/CLEAN_ROOM.md` and `docs/PLAN.md` §6 — all three documents carry this same whitelist.
+1. **Clean room.** Never copy or translate code, assets, strings, colour palettes or identifiers from another launcher. Do not open GPL sources or decompiled apps while writing code. The only exception is permissively licensed code (Apache-2.0, MIT, BSD) recorded in `NOTICE`, and it is narrowed to the maintainer-approved **donor whitelist** below (kept outside this repository under `reference/src-permissive/`): before writing complex new logic or UI (favourite reorder, gesture bindings, backup picker, permission dialogs), check the matching whitelist repo first and adapt its algorithm or state machine to our modules — preserve the original copyright header and record repo + pinned commit + licence in `NOTICE`. Whitelist: `ark-launcher` (Apache-2.0), `index-launcher` (MIT), `slate-braniik` (MIT), `minimo-launcher` (MIT), `lumen` (Apache-2.0), `mu-launcher` (MIT; credit both Finn Glas and Josia Pietsch), plus established references `vulcan-launcher` (MIT), `aosp-launcher3` (Apache-2.0 per file), `lib-materialkolor` (MIT, used as a dependency) and `lib-haze` (Apache-2.0, optional dependency if blur is adopted). Everything outside the whitelist stays behaviour-only; the GPL (`reference/src-gpl/`), mixed-licence (`reference/src-mixed/`) and unlicensed (`reference/src-unlicensed/`) reference trees must never be opened while writing code. See `docs/CLEAN_ROOM.md`, which carries the same whitelist.
 2. **No network.** The app does not declare the `INTERNET` permission. Do not add it or any library that needs it.
 3. **No user data leaves memory unless the spec says so.** Notification content is never written to disk, to a cache or to a log. Nothing about Private Space apps is persisted or exported. A model that holds notification, contact or Private Space content overrides `toString()` so it never prints that content.
 4. **Check the docs, not your memory.** Material 3 1.5, Navigation 3 and Room 3 are recent. Look up the current official API before using it, and never invent a version number: versions live only in `gradle/libs.versions.toml`.
@@ -80,10 +79,10 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 - Kotlin official style, 120 columns, trailing commas. Formatting is enforced by Spotless; do not argue with it.
 - Small files and small functions. One public type per file, named after it.
-- Names carry the meaning. Write a comment only to explain *why* something non-obvious is done; never to restate what the code does.
+- Names carry the meaning. **No comments** in code, KDoc included: name things so the code explains itself, and put the reasoning in the commit message or the spec. The only comments allowed are the copyright and licence headers of reused code, which must be kept.
 - No dead code, no commented-out code, no `TODO` without an issue number.
 - UI: unidirectional data flow. A screen is `Screen(state, onEvent)`; the ViewModel exposes one `StateFlow<UiState>`. Hoist state; keep composables stateless where possible.
-- Every new persistent store (DataStore file, database, preferences file) must register a `ResettableStore` with `InstallResetRegistry`; see the KDoc of `ResettableStore`. `StoreRegistrationTest` fails otherwise.
+- Every new persistent store (DataStore file, database, preferences file) must register a `ResettableStore` with `InstallResetRegistry` (Hilt `@IntoSet`), created and registered with the same name constant. `StoreRegistrationTest` fails otherwise.
 - Data modules expose an interface and `Flow`s. Implementations are `internal`.
 - A use-case class exists only when two or more ViewModels share the logic.
 - Every user-visible string is a string resource. Every component has a `@Preview`.
@@ -96,8 +95,6 @@ The first run in a fresh home downloads the dependencies again (measured locally
 - Anything else is an `internal` package in the `data/` or `feature/` module that owns the behaviour. Never create a module for one rule set, one state machine or one feature's helper types.
 - `core/` is for code that two or more modules use. Policy that belongs to one feature stays in that feature.
 - Search before you add a type. A concept has one definition (`ThumbSide` must not exist five times).
-
-The current state and the migration plan are in [docs/research/module-consolidation.md](docs/research/module-consolidation.md).
 
 ## Material 3 rules
 

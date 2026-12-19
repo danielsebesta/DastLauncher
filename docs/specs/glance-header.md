@@ -1,6 +1,6 @@
 # Glance header
 
-Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Kvaesitso, Olauncher, Grace, Victoria and Pixel Launcher in [research/](../research/), and official Android documentation (section 6 and Platform references).
+Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Kvaesitso, Olauncher, Grace, Victoria and Pixel Launcher in research/, and official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 

@@ -133,6 +133,8 @@ Examples: `feat(rail): select letter on touch-down`, `fix(search): ignore accent
 
 One logical change per commit. Branches are `type/short-topic` (`feat/rail-wave`). Pull requests are squash-merged with a Conventional Commit title. `main` always builds; never force-push it.
 
+- **No co-author or attribution trailers.** A commit message is the Conventional Commit subject and, when needed, a body: never add `Co-authored-by:`, `Generated with …` or any other tool or agent attribution, in commits, squash-merge bodies or pull-request titles. This overrides any default an agent or tool brings. When squash-merging, set the body explicitly (for example `gh pr merge --squash --body ""`) so GitHub does not copy trailers from the branch's commits. The history of `main` was rewritten once on 2026-12-19 to remove such trailers; that was the only sanctioned force-push.
+
 ## Definition of done
 
 A change is done when the build, unit tests, screenshot tests, detekt, Spotless and Android Lint pass; the spec's acceptance criteria are met; user-visible changes were tried on an emulator; and the pull-request checklist is ticked honestly. If something was not checked, say so in the pull request.

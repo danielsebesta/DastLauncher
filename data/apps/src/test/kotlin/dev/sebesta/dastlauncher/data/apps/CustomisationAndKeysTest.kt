@@ -17,7 +17,6 @@ import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/** Custom names and hidden levels, and the keys the library stores them under. Private entries never reach either. */
 class CustomisationAndKeysTest {
     private fun appLabel(
         label: String,
@@ -80,7 +79,6 @@ class CustomisationAndKeysTest {
             HiddenLevel.Shown,
             customisation.hiddenLevelOf("example.alpha", "example.Main", ProfileKind.Private),
         )
-        // Even a directly built value holding a private key cannot rename or hide a private entry.
         val planted = AppCustomisation(
             labels = mapOf(EntryKey("example.alpha", "example.Main", StoredProfileKind.Private) to "Secret name"),
             hidden = mapOf(EntryKey("example.alpha", "example.Main", StoredProfileKind.Private) to HiddenLevel.Never),

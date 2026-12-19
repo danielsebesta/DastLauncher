@@ -21,15 +21,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.popupWidth
 import dev.sebesta.dastlauncher.feature.apppopup.logic.thumbSpan
 import kotlin.math.roundToInt
 
-/**
- * Measures the one child card at its natural height, places it where [popupFrame] says, and shows only the part of it
- * that [reveal] has grown out of its [anchor] row, or out of its own centre when it has no row. The layout fills the
- * window, so the anchor's window pixels are its own pixels.
- *
- * The card is centred between equal [PopupSizes.EdgeMargin] gaps and is at most [PopupSizes.MaxWidth] wide; it stays
- * [PopupSizes.VerticalMargin] clear of the system bars and the keyboard, and at most [maxHeightFraction] of the window
- * high, or [PopupSizes.ComfortableHeight] where that is more and fits.
- */
 @Composable
 internal fun PopupLayout(
     anchor: RowAnchor?,

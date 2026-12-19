@@ -36,7 +36,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import dev.sebesta.dastlauncher.feature.apppopup.R as SheetR
 
-/** The long-press on the screen: the row asks for the sheet, the sheet draws and reports what the user did. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeAppSheetTest {
@@ -51,7 +50,6 @@ class HomeAppSheetTest {
 
     private fun string(id: Int) = context.getString(id)
 
-    /** Stands in for the view model: it answers a request for options the way the real one does. */
     private fun show(shortcuts: List<AppShortcut> = emptyList(), isOwn: Boolean = false) {
         val base = HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.homeSections)
         state = base

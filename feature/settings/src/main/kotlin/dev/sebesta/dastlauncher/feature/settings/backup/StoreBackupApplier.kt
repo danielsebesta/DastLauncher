@@ -67,41 +67,6 @@ import dev.sebesta.dastlauncher.data.backup.WidgetPlacement as BackupWidgetPlace
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/**
- * Writes a confirmed [ImportPlan] into the live stores, section by section, and nothing else (rules 56 and 58).
- *
- * Before anything is written it keeps the rule-59 copy of the current state (in the undo copy store, for "Undo
- * last import"; the page has no Undo action yet, so the copy is kept and not consumed here) and captures the same
- * state in memory. A write that fails re-applies the captured sections that were attempted and then rethrows, so
- * the page reports that nothing changed. That rollback is best-effort, not a transaction across the settings
- * store, the library and the widget store, and it is the most these stores' APIs can promise.
- *
- * What has no live store is not written, and is not silently counted as written by this applier:
- * - Icon choices: no persistent per-app icon choice store exists, so the section has nowhere to go.
- * - Usage history: the launch history can be cleared and appended to, but cannot restore a score and a last-used
- *   moment, and the search usage store exposes neither enumeration nor a setter. Fabricating records would
- *   corrupt the ranking the history exists for.
- * - Settings keys with no live setter (the glance search button and weather package, the calendar and weather
- *   targets, the search-source and notification values, the included-usage switch, onboarding finished): the
- *   codec has already resolved them, and they are ignored here.
- * - Custom web engines: the web engine repository keeps only the chosen built-in engine, so only its id is
- *   selected.
- * - Widget host fields: only an app-sheet placement can sit inside a popup, so a host app key on any other
- *   surface reads as none. A restored placement keeps its provider, profile, surface, height, label, stack
- *   membership, the full-width, fill-screen and replace-clock flags, the popup owner and order, and starts as a
- *   placeholder (rule 60) with no device widget id. Stack membership becomes a real stack row again, with the same
- *   members in the same page order.
- * - Empty folders: the library never holds an empty folder, so a folder whose apps were all skipped is not
- *   created.
- *
- * A library write the store refuses (an `false` answer, for example for an app already present) fails the section
- * like a thrown error, so nothing is half-applied without the rollback above seeing it.
- *
- * Modes are replace-all like the listed registry, applied last. The file's modes carry no wallpaper
- * reference, no NFC tag id and no manual pin, so a restored phone starts automatic; the rollback
- * snapshot is the one place the exact previous modes (wallpaper and tag bindings included) and pin
- * are kept, in memory only, never serialised into the undo copy.
- */
 @Suppress("TooManyFunctions")
 internal class StoreBackupApplier @Inject constructor(
     private val settings: SettingsRepository,
@@ -121,14 +86,11 @@ internal class StoreBackupApplier @Inject constructor(
     private val modesStore: ModesStore,
     private val modesOverride: ModesOverrideStore,
 ) : BackupApplier {
-    /** Counts of the last modes replace, for the report and tests; counts only, never names. */
     internal var lastModesImportReport: ModesImportReport? = null
         private set
 
     private val listedShortcuts = ListedShortcutBackupApplier(library, ::reportPinnedSet)
 
-    // One restore at a time: two confirmed plans interleaving their clear-then-add writes could
-    // leave a mix of both, and one rollback could overwrite the other restore.
     private val applyMutex = Mutex()
 
     @Suppress("TooGenericExceptionCaught")
@@ -139,9 +101,6 @@ internal class StoreBackupApplier @Inject constructor(
         try {
             applySectionsOf(plan, attempted)
         } catch (cancelled: CancellationException) {
-            // Cancellation is a write failure like any other: the sections already attempted are
-            // rolled back before the cancellation propagates, or the page would report that
-            // nothing changed over a half-applied restore.
             withContext(NonCancellable) { rollback(before, attempted, cancelled) }
             throw cancelled
         } catch (failure: Exception) {
@@ -157,8 +116,6 @@ internal class StoreBackupApplier @Inject constructor(
         }
         if (plan.applied.favourites != null || plan.applied.folders != null) {
             attempted += BackupSection.FAVOURITES_AND_FOLDERS
-            // Clearing listed placements here is part of the listed section's replacement, so a
-            // failure before that section runs still rolls the registry placements back.
             if (plan.applied.listedShortcuts != null) attempted += BackupSection.LISTED_SHORTCUTS
             applyFavouritesAndFolders(
                 plan.applied.favourites.orEmpty(),
@@ -182,33 +139,21 @@ internal class StoreBackupApplier @Inject constructor(
             attempted += BackupSection.WIDGETS
             applyWidgets(plan.extras.widgets.orEmpty())
         }
-        // Last: favourites/folders clear listed placements with the app rows they replace, and
-        // this section is what puts the file's listed placements back.
         if (plan.applied.listedShortcuts != null) {
             attempted += BackupSection.LISTED_SHORTCUTS
             listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
         }
-        // Last, after listed: modes name favourites/hidden overlays, not rows, so nothing above
-        // depends on them, and a failure above leaves the phone's modes (and pin) untouched.
         if (plan.applied.modes != null) {
             attempted += BackupSection.MODES
             applyModes(plan)
         }
     }
 
-    /**
-     * Replace-all through the bridge: private entries were dropped at decode and are dropped again
-     * by the storage codec, entries for uninstalled apps are kept and counted, and the manual pin
-     * is cleared because a pin is never imported (a restored phone starts automatic).
-     */
     private suspend fun applyModes(plan: ImportPlan) {
         val installed = appIndex.index.value.entries.mapNotNull { entry ->
             val profile = when (entry.profileKind) {
                 ModelProfileKind.Personal -> "personal"
-
                 ModelProfileKind.Work, ModelProfileKind.Clone -> "work"
-
-                // Fail-closed: a private entry is never an installed key a mode can match.
                 ModelProfileKind.Private -> return@mapNotNull null
             }
             "${entry.id.packageName}/${entry.id.activityName}/$profile"
@@ -219,11 +164,6 @@ internal class StoreBackupApplier @Inject constructor(
         lastModesImportReport = report
     }
 
-    /**
-     * Reports the complete pinned set of [key]'s package and profile to the platform (app-popup
-     * rule 51). The owning entry may be gone, so the profile is found by kind, a real work
-     * profile before a clone; a profile this phone does not have needs no report.
-     */
     private suspend fun reportPinnedSet(key: ShortcutKey, pinnedIds: Set<String>) {
         val wanted = when (key.profile) {
             LibraryProfileKind.Personal -> listOf(ModelProfileKind.Personal)
@@ -271,17 +211,11 @@ internal class StoreBackupApplier @Inject constructor(
         plan.applied.webSearch?.let { webEngines.select(it.defaultEngineId) }
     }
 
-    /**
-     * The font file itself never travels in a backup (parity C8): a file that says "custom" keeps the reference
-     * this install already stores, and only while its file is still there — a restore without the font reads as
-     * the bundled or system default. Every other font choice drops the reference and its file.
-     */
     private suspend fun applyFontChoice(backupSettings: BackupSettings) {
         val keep = BackupSettingsMapping.fontIsCustom(backupSettings)
         settings.setCustomFont(if (keep) settings.appearance.first().customFont else null)
     }
 
-    /** The home-page choices: thumb side, the rail tick, favourite labels, status bar, the Dast Button, rotation. */
     private suspend fun applyHomeChoices(backupSettings: BackupSettings) {
         settings.setThumbSide(
             when (backupSettings.choices[SettingKey.THUMB_SIDE]) {
@@ -303,16 +237,11 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /** Replaces favourites and folders together: clear the rows, then add the planned rows in their order. */
     private suspend fun applyFavouritesAndFolders(
         favourites: List<Favourite>,
         folders: List<BackupFolder>,
         replaceListed: Boolean = false,
     ) {
-        // Only rows this restore carries are replaced. Private Space rows and pinned shortcuts
-        // that are not listed are never in a backup, so deleting them would lose them for good.
-        // Listed placements are cleared only when the listed section itself is being replaced;
-        // that section, applied last, puts the file's placements back.
         val listed = if (replaceListed) library.listedShortcuts.first().toSet() else emptySet()
         for (folder in library.folders.first()) {
             if (folder.members.all { member -> member.inBackupScope(listed) }) {
@@ -322,7 +251,6 @@ internal class StoreBackupApplier @Inject constructor(
         for (target in currentFavouriteTargets(listed)) {
             requireWritten(library.removeFavourite(target))
         }
-        // Shortcut favourites stay: currentFavouriteTargets only names app rows in backup scope.
         for (row in mergedRows(favourites, folders)) {
             when (row) {
                 is Row.AppRow -> requireWritten(library.addFavourite(LibraryTarget.App(row.app.toLibraryKey())))
@@ -340,7 +268,6 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /** Replaces the custom labels: clear every current one, then set the planned ones. */
     private suspend fun applyRenames(renames: List<dev.sebesta.dastlauncher.data.backup.AppRename>) {
         for (label in library.customLabels.first()) {
             val target = label.target
@@ -353,7 +280,6 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /** Replaces the hidden apps: show every currently hidden app, then hide the planned ones. */
     private suspend fun applyHidden(hiddenApps: List<BackupHiddenApp>) {
         for (hidden in library.hiddenApps.first()) {
             if (hidden.key.inBackupScope()) {
@@ -365,7 +291,6 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /** Replaces the popup content overrides: clear every current one, then set the planned ones. */
     private suspend fun applyPopupContent(overrides: List<BackupPopupContentOverride>) {
         for (current in library.popupContent.first()) {
             if (current.key.inBackupScope()) {
@@ -378,18 +303,8 @@ internal class StoreBackupApplier @Inject constructor(
         }
     }
 
-    /**
-     * Replaces the placements with committed placeholders without a device widget id (rule 60, widgets spec rule 27).
-     * They are saved directly, never through `commit`, which keeps one placement per surface. A pending row would be
-     * hidden and swept on the next cold start, so these are not pending. Each surface is renumbered 0, 1, 2... in
-     * the order of the file's `sortOrder` (ties keep file order), so the stored order is dense and stable. A stack
-     * keeps one outer position shared by its members, is dissolved when fewer than two widgets claim it, and is
-     * rebuilt as a stack row by the store, which alone can write one.
-     */
     private suspend fun applyWidgets(widgets: List<BackupWidgetPlacement>) {
         for (placement in widgetPlacements.list()) {
-            // Pending placements are mid-bind and Private Space placements are never in a backup;
-            // neither is this restore's to delete.
             if (!placement.isPendingConfig && placement.profileKind != WidgetProfileKind.PrivateSpace) {
                 widgetPlacements.delete(placement.uuid)
             }
@@ -450,8 +365,6 @@ internal class StoreBackupApplier @Inject constructor(
                     widgetPlacements.save(placeholder)
                     placeholder.uuid
                 }
-                // The file names a stack but no stack row travels with it, so the store builds the row from the
-                // members it just restored, in their page order.
                 if (group.stackId != null) widgetPlacements.createStack(restored)
             }
     }
@@ -474,13 +387,10 @@ internal class StoreBackupApplier @Inject constructor(
         settings = reader.backupSettings(),
         webSearch = reader.webSearch(),
         layout = reader.layout(),
-        // Exact previous modes and pin, in memory only: the backup shape in [Snapshot.layout]
-        // has no wallpaper/NFC field, so rolling back from it would silently unbind both.
         modes = modesStore.modes.first(),
         manualModeId = modesOverride.manualModeId.first(),
     )
 
-    /** The rule-59 copy of [before], as one backup document of the current state (usage excluded, as on export). */
     private fun undoBytes(before: Snapshot): ByteArray {
         val request = ExportRequest(
             appVersion = appVersion.versionName(),
@@ -493,14 +403,9 @@ internal class StoreBackupApplier @Inject constructor(
         return BackupCodec.serialise(BackupCodec.export(request)).encodeToByteArray()
     }
 
-    /**
-     * Best-effort restore of the attempted sections from [before]; every other failure is suppressed onto [failure].
-     */
     @Suppress("TooGenericExceptionCaught")
     private suspend fun rollback(before: Snapshot, attempted: Set<BackupSection>, failure: Exception) {
         val restore = restorePlanOf(before)
-        // Listed placements are restored after favourites/folders, as in the forward apply;
-        // modes last, with the exact snapshot (bindings and pin), not the backup shape.
         val order = { section: BackupSection ->
             when (section) {
                 BackupSection.LISTED_SHORTCUTS -> 1
@@ -542,8 +447,6 @@ internal class StoreBackupApplier @Inject constructor(
 
             BackupSection.LISTED_SHORTCUTS -> listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
 
-            // Rollback handles MODES from the exact snapshot; this branch is only for completeness
-            // if a future caller routes a plan through here.
             BackupSection.MODES -> applyModes(plan)
 
             BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
@@ -580,7 +483,6 @@ internal class StoreBackupApplier @Inject constructor(
         val settings: BackupSettings,
         val webSearch: WebSearchChoice,
         val layout: BackupLayout,
-        /** Exact modes before the restore, bindings included; memory only, never serialised. */
         val modes: List<LauncherMode>,
         val manualModeId: String?,
     )
@@ -594,7 +496,6 @@ internal class StoreBackupApplier @Inject constructor(
     }
 
     private companion object {
-        /** The favourite rows and folder rows of a section merged by their orders, the order they are written in. */
         fun mergedRows(favourites: List<Favourite>, folders: List<BackupFolder>): List<Row> =
             (favourites.map { Row.AppRow(it.app, it.order) } + folders.map { Row.FolderRow(it, it.order) })
                 .sortedBy { it.order }
@@ -604,7 +505,6 @@ internal class StoreBackupApplier @Inject constructor(
 private const val WRITE_REFUSED: String = "A library write was refused while restoring a backup"
 private const val MIN_STACK_MEMBERS = 2
 
-/** Personal and work app rows are what a backup carries; Private Space rows are never its to touch. */
 private fun AppKey.inBackupScope(): Boolean = profile != LibraryProfileKind.Private
 
 private fun FolderMember.inBackupScope(listed: Set<ShortcutKey> = emptySet()): Boolean = when (this) {
@@ -651,7 +551,6 @@ private fun profileSerialOf(
         BackupProfileKind.PERSONAL -> listOf(ModelProfileKind.Personal)
         BackupProfileKind.WORK -> listOf(ModelProfileKind.Work, ModelProfileKind.Clone)
     }
-    // A real work Profile wins over a clone whatever order the index lists them in.
     return wanted.firstNotNullOfOrNull { wantedKind ->
         profiles.firstOrNull { profile -> profile.kind == wantedKind }?.serial
     }

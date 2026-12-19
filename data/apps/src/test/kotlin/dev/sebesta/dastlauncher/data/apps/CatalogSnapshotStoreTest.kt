@@ -11,7 +11,6 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** The cold-start catalog snapshot: what it restores, what it refuses, and what icon warming may read from it. */
 class CatalogSnapshotStoreTest {
     @get:Rule
     val folder = TemporaryFolder()
@@ -62,7 +61,6 @@ class CatalogSnapshotStoreTest {
         assertEquals(listOf("Alfa", "Alpha", "Bravo", "Charlie"), restored.entries.map { it.label })
         assertTrue(restored.canPauseProfiles)
         assertTrue(restored.isPrivateSpaceEntryAvailable)
-        // A snapshot never carries a private space, however it is restored.
         assertNull(restored.privateSpace)
     }
 

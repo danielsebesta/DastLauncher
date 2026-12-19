@@ -20,7 +20,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.R
 
-/** The round App info and Uninstall buttons beside the app name; Uninstall is a soft tonal error container. */
 @Composable
 internal fun HeaderActions(onAppInfo: () -> Unit, onUninstall: (() -> Unit)?) {
     Row(horizontalArrangement = Arrangement.spacedBy(AppSheetTokens.HeaderActionGap)) {

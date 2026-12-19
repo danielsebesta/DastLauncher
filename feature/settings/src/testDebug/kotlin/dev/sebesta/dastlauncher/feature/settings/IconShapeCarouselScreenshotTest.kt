@@ -30,11 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The icon shape picker's body at rest: the large preview, the shape's name and the arrows around the page dots.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug --tests "*IconShapeCarouselScreenshotTest*"`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

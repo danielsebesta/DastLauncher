@@ -40,9 +40,6 @@ class ModeAppMatchingTest {
             listOf(game, mail, gone),
             mode(listOf(entry("Game"), entry("Mail"), entry("Gone"))),
         )
-        // Mail is search-only: still in search, so the mode hiding it is
-        // extra. Gone is already never, so it is not extra and stays hidden
-        // by the user's own level, mode or no mode.
         assertEquals(listOf(entry("Game"), entry("Mail")), extra)
         assertTrue(game.isModeHidden(extra))
         assertTrue(mail.isModeHidden(extra))
@@ -85,8 +82,6 @@ class ModeAppMatchingTest {
         assertNull(secret.toModeEntryOrNull())
         val poisoned = mode(listOf(entry("Vault", ProfileKind.Private), entry("Vault", ProfileKind.Personal)))
         val extra = modeHiddenExtra(listOf(app("Maps"), secret), poisoned)
-        // The private mode entry is dropped by sanitised(); the personal one
-        // names a personal app that does not exist here, never the private one.
         assertEquals(listOf(entry("Vault", ProfileKind.Personal)), extra)
         assertFalse(secret.isModeHidden(extra))
         assertFalse(secret.matchesModeEntry(entry("Vault", ProfileKind.Private)))

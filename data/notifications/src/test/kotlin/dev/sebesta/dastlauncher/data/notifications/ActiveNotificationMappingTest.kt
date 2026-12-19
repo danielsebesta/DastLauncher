@@ -19,11 +19,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The rebuild reads every active notification on a worker with no handler, so a notification whose content cannot be
- * read (a `Parcelable` extra of a class this build cannot load, a profile the system refuses to describe) must cost
- * its own row only instead of killing the process and every other row with it.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class ActiveNotificationMappingTest {

@@ -58,12 +58,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.DastQuickPick
 import dev.sebesta.dastlauncher.feature.home.dastbutton.appNamedBy
 import dev.sebesta.dastlauncher.feature.home.dastbutton.quickPick
 
-/**
- * The Dast Button's quick pick, opened by a long-press on the button or by its TalkBack action: a switch between the
- * tap and the swipe up, then every action that slot can take with the one in use marked. A pick is reported at once
- * through [onPick] and the host closes the sheet; the full picker, with every app and any app's shortcuts, stays in
- * Settings behind [onMoreInSettings].
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DastQuickPickSheet(
@@ -92,7 +86,6 @@ internal fun DastQuickPickSheet(
     }
 }
 
-/** Sheet body without the modal wrapper, for previews, tests and goldens. */
 @Composable
 internal fun DastQuickPickContent(
     state: DastButtonState,
@@ -106,8 +99,6 @@ internal fun DastQuickPickContent(
         modifier
             .fillMaxWidth()
             .testTag(HomeTestTags.DAST_CHOOSER)
-            // The navigation bar inset is inside the scroll, so the list runs to the sheet's edge and its last row
-            // scrolls clear of the bar instead of being cut at the bar's top edge.
             .verticalScroll(rememberScrollState())
             .navigationBarsPadding()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
@@ -128,8 +119,6 @@ internal fun DastQuickPickContent(
         )
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-        // The rows travel the way the switch moved: towards the end for the swipe-up slot, back towards the
-        // start for the tap slot, mirrored in RTL so the travel always matches the switch under the finger.
         val towardsEnd = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
         AnimatedContent(
             targetState = slot,

@@ -11,16 +11,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 
-/**
- * Asks to make DastLauncher the home app: the system's home-role dialog, or the system's default-home-app screen when
- * this device cannot show the dialog (onboarding spec rule 3). The same screen is where a system that has stopped
- * showing the dialog sends the user (rule 4).
- *
- * Neither screen reports an answer, so the role is read again on the next start and resume (rule 11). Callers that
- * count declined requests need [onReturn], which runs when the dialog closes.
- *
- * @param onReturn called after the system's dialog returns, whatever the answer was.
- */
 @Composable
 fun rememberHomeRoleRequest(onReturn: () -> Unit = {}): () -> Unit {
     val context = LocalContext.current
@@ -39,7 +29,6 @@ fun rememberHomeRoleRequest(onReturn: () -> Unit = {}): () -> Unit {
     }
 }
 
-/** Opens the system's default-home-app screen, where the user picks the home app. */
 fun Context.openHomeAppSettings() {
     startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
 }

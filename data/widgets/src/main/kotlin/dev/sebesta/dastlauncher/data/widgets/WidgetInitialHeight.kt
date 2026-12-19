@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/**
- * Initial height from provider size hints, clamped to [bounds].
- * Uses `targetCellHeight × 72 dp` when that cell count is non-zero, otherwise `minHeight` dp.
- */
 object WidgetInitialHeight {
     fun of(
         targetCellHeight: Int,

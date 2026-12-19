@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.data.icons.symbols
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 
-/**
- * Theme colours for bundled glyphs, mirroring how a themed monochrome icon uses
- * `primaryContainer` / `onPrimaryContainer` and the other container pairs (customisation spec rule 21).
- */
 data class IconGlyphTintPalette(
     val onPrimaryContainer: Int,
     val onSecondaryContainer: Int,
@@ -21,7 +17,6 @@ data class IconGlyphTintPalette(
     }
 
     companion object {
-        /** Black glyph when no palette is wired yet (Lane 17 passes the live scheme). */
         val Untinted = IconGlyphTintPalette(
             onPrimaryContainer = 0xFF000000.toInt(),
             onSecondaryContainer = 0xFF000000.toInt(),

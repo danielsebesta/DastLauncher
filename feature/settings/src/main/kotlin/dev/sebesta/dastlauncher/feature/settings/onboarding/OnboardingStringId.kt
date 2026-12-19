@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding
 
-/** Resource ids for copy the spec names. The host maps these to string resources. */
 internal enum class OnboardingStringId {
     WelcomeName,
     WelcomePurpose,

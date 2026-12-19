@@ -37,15 +37,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the Row popup over a plain page: the full popup in light, dark, 200 % font scale, right to left, in dark
- * at 200 % font scale, in a seeded colour scheme and with reduced motion; the popups without notifications
- * (shortcuts only, and nothing at all) in light, dark, 200 % font scale and right to left; the other states in
- * light.
- *
- * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -106,7 +97,6 @@ internal class RowPopupScreenshotTest(private val case: Case) {
         )
     }
 
-    /** A stand-in photo for the first shortcut; the second has none, so its letter shows. */
     private fun sampleIcon(shortcutId: String, sizePx: Int): ImageBitmap? {
         if (shortcutId != "navigate") return null
         val bitmap = ImageBitmap(sizePx, sizePx)

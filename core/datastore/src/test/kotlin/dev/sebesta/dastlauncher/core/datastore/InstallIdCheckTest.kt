@@ -17,10 +17,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.util.UUID
 
-/**
- * The matrix of settings rule 67, over a temporary directory laid out like the app's data directory and a settings
- * store that is a file.
- */
 class InstallIdCheckTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
@@ -47,7 +43,6 @@ class InstallIdCheckTest {
     private val pickedIcon: File
         get() = File(filesDir, "icons/picked/com.example.png")
 
-    // Outside every directory the guard sweeps, so only the registry reaches it.
     private val onboardingPrefs: File
         get() = File(sharedPrefsDir, "onboarding.xml")
 
@@ -122,7 +117,6 @@ class InstallIdCheckTest {
 
     @Test
     fun missingNoBackupCopyDiscardsStoredData() {
-        // A transfer that copies the data directory but leaves the no-backup one out (acceptance criterion 26).
         val settingsCopy = oldInstallId()
         storeData(installId = null, settingsId = settingsCopy)
 
@@ -152,8 +146,6 @@ class InstallIdCheckTest {
 
     @Test
     fun bothMissingIsAFreshInstall() {
-        // Rule 67 names both missing as a fresh install. Registered stores are reset, so data that no install ID
-        // vouches for is not read; files nobody registered are left alone.
         storeData(installId = null, settingsId = null)
 
         assertEquals(InstallState.FreshInstall, check())
@@ -186,7 +178,6 @@ class InstallIdCheckTest {
             runBlocking { newCheck(broken).run() }
         }
 
-        // The discard removed the reference copy first, so the next start resets the registered stores again.
         check()
         assertFalse(databaseFile.exists())
         assertFalse(onboardingPrefs.exists())
@@ -212,7 +203,6 @@ class InstallIdCheckTest {
         registry = InstallResetRegistry(setOf(settingsReset, databaseReset, prefsReset, *extraStores)),
     )
 
-    /** Writes what a previous start left behind: stored data and either copy of the install ID. */
     private fun storeData(installId: String?, settingsId: String?) {
         databaseFile.plant()
         onboardingPrefs.plant()

@@ -5,13 +5,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.minutes
 
-/**
- * Writes when the next event happens, next to its title: a start within half an hour reads relatively ("in 25
- * minutes"), an event already running reads as its time range, and anything later reads as its start time.
- *
- * The words come from string resources, so the Czech plurals ("za 1 minutu", "za 2 minuty", "za 5 minut") follow
- * the locale; the times themselves come from [GlanceTimeText], which follows the device's 12- or 24-hour setting.
- */
 internal class CalendarEventText @Inject constructor(
     @ApplicationContext private val context: Context,
     private val timeText: GlanceTimeText,

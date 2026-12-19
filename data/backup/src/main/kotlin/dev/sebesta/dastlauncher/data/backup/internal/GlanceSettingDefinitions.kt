@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 
-/** The glance header's switches and its tap targets, plus the onboarding flag that travels with them. */
 internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.GLANCE_NEXT_EVENT, false),
     FlagDef(SettingKey.GLANCE_NEXT_ALARM, true),
@@ -11,7 +10,6 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
         SettingKey.BATTERY_SMART,
         setOf(SettingKey.BATTERY_SMART, SettingKey.BATTERY_ALWAYS, SettingKey.BATTERY_OFF),
     ),
-    // Calendar id lists are device-specific, so the only stored value is the portable default.
     ChoiceDef(
         SettingKey.GLANCE_CALENDARS,
         SettingKey.CALENDARS_FOLLOW_SYSTEM,
@@ -20,9 +18,6 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.GLANCE_SHOW_TIMER, true),
     FlagDef(SettingKey.GLANCE_WEATHER, false),
     TextDef(SettingKey.GLANCE_WEATHER_PACKAGE, ""),
-    // The glance tap targets (glance spec section 4): the named actions travel as one choice each, an app
-    // binding as the "open_app" choice plus its package/activity payload texts. A file without them reads as
-    // the spec defaults, the clock's alarms and the calendar's today.
     ChoiceDef(
         SettingKey.CLOCK_TAP_ACTION,
         SettingKey.TAP_CLOCK_APP,
@@ -56,9 +51,6 @@ internal fun glanceSettingDefinitions(): List<SettingDef> = listOf(
     FlagDef(SettingKey.ONBOARDING_FINISHED, false),
 )
 
-// The glance clock's typographic style (parity C6); a file without it reads as the default face. The ids are the
-// styles' own stable ids, so a style added in a newer build, or one retired since the file was written, is refused
-// here and reads as the default without costing the file its other settings.
 private fun clockStyleDefinition(): ChoiceDef = ChoiceDef(
     SettingKey.GLANCE_CLOCK_STYLE,
     SettingKey.CLOCK_STYLE_DEFAULT,

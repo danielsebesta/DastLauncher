@@ -51,15 +51,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * The title and the artist, changing as one piece: on a track change both slide a little in the direction
- * of the skip, crossfade and settle on the expressive springs, never jumping. A tap toggles play/pause, a
- * long press opens the player.
- *
- * The node is a polite live region named by [announcedLabel], which the caller only moves once a track has
- * stayed put, so TalkBack hears the track the user lands on and not every one skipped past. The drawn
- * lines stay out of semantics, so a leaving track is never read as a second one.
- */
 @Composable
 internal fun TrackIdentity(
     snapshot: TrackSnapshot,
@@ -96,8 +87,6 @@ internal fun TrackIdentity(
                 liveRegion = LiveRegionMode.Polite
             },
     ) { track ->
-        // The container above carries the name and the live region; the drawn lines themselves stay out
-        // of semantics, so a leaving track is never read as a second one beside the arriving track.
         Column(
             modifier = Modifier.fillMaxWidth().clearAndSetSemantics { },
             verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
@@ -108,11 +97,6 @@ internal fun TrackIdentity(
     }
 }
 
-/**
- * One track as the transition sees it: the identity the card animates between, and the artwork that belongs
- * to it. [art] is null both when the session has none and while it has not arrived yet; the cover slot shows
- * its glyph then, so the card never flashes an empty hole or changes width between tracks.
- */
 internal data class TrackSnapshot(
     val key: String,
     val title: String,
@@ -120,10 +104,6 @@ internal data class TrackSnapshot(
     val art: ImageBitmap?,
 )
 
-/**
- * The `"1/2"` player switcher: steps the card to the next player. It sits at the end of the transport row, so a long
- * title keeps the card's width.
- */
 @Composable
 internal fun SessionSwitcherChip(
     label: String,
@@ -131,7 +111,6 @@ internal fun SessionSwitcherChip(
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.media_card_switch_session, label)
-    // A 48 dp target and no chip padding, so "1/2" stays whole beside the transport on a narrow phone.
     IconButton(
         onClick = onClick,
         modifier = modifier
@@ -142,13 +121,6 @@ internal fun SessionSwitcherChip(
     }
 }
 
-/**
- * The cover as a rounded thumbnail at the card's trailing edge, or the headphone glyph on a quiet plate when
- * the track has no artwork. Both travel through the same spring as the text, in the same direction and at
- * the same time, so a missing cover morphs into the glyph instead of blinking out. A tap toggles
- * play/pause, a long press opens the player. It is hidden from accessibility services: the title beside it
- * carries the same actions.
- */
 @Composable
 internal fun CoverThumbnail(
     snapshot: TrackSnapshot,
@@ -160,7 +132,6 @@ internal fun CoverThumbnail(
     val transition = rememberTrackTransition(direction, COVER_ENTER_SCALE, COVER_EXIT_SCALE)
     AnimatedContent(
         targetState = snapshot,
-        // The same track gaining or losing its artwork animates too; a refreshed bitmap for it does not.
         contentKey = { it.key to (it.art != null) },
         transitionSpec = { transition },
         label = "mediaTrackCover",
@@ -201,13 +172,6 @@ internal fun CoverThumbnail(
     }
 }
 
-/**
- * The one track-change transition, shared by the text and the cover so they move together: a gentle slide
- * in the skip's direction on the spatial spring, a crossfade on the effects spring, and a small scale.
- * Nothing here is linear and nothing queues: [AnimatedContent] retargets mid-flight, so fast skipping
- * bends the running spring to the last track instead of stacking transitions. Under reduced motion the
- * scheme's specs already snap, and the transitions are dropped outright so the swap is instant and still.
- */
 @Composable
 private fun rememberTrackTransition(
     direction: TrackChangeDirection,
@@ -243,15 +207,9 @@ private fun trackTransition(
         (width * trackExitOffsetFraction(direction)).toInt()
     } + fadeOut(animationSpec = effectsSpec) +
         scaleOut(animationSpec = spatialFloatSpec, targetScale = exitScale)
-    // The cover keeps its slot; only a title that wraps at a large font changes the text's height.
     return enter togetherWith exit
 }
 
-/**
- * Title and artist keep one line count whatever the track, so a long title ellipsises instead of growing the card and
- * moving the favourites under it when the track changes. From the large font scale on there are two lines, reserved
- * even for a short name, so the height still holds steady.
- */
 @Composable
 private fun trackTextLines(): Int = if (LocalDensity.current.fontScale >= LARGE_FONT_SCALE) 2 else 1
 

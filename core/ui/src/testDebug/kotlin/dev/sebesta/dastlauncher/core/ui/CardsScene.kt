@@ -25,12 +25,6 @@ internal const val LOADED_LEGACY_TAG = "loaded legacy icon"
 private val MapsId = AppEntryId("preview.maps", "Main", profileSerial = 0)
 private val NotesId = AppEntryId("preview.notes", "Odd", profileSerial = 0)
 
-/**
- * The card and explanation surfaces of this module, on fake entries only. The loaded icon scene is recorded in light,
- * dark and a seeded scheme only: the picture is fixed-size and text-free, so 200 % (also in dark) and RTL would only
- * repeat it, while the seeded scheme still tints the plate and surface behind it. Every other scene is recorded in
- * the variants [CardsScreenshotTest] lists for it.
- */
 internal enum class CardsScene(val render: @Composable () -> Unit) {
     AppIconLetter({
         Row(
@@ -49,7 +43,6 @@ internal enum class CardsScene(val render: @Composable () -> Unit) {
                 modifier = Modifier.padding(Spacing.Large),
                 horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
             ) {
-                // An even-length activity name is an adaptive icon in the preview loader, an odd one legacy.
                 LoadedAppIcon(
                     id = MapsId,
                     label = "Maps",

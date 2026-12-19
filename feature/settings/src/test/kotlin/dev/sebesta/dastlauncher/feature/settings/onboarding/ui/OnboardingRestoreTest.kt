@@ -28,12 +28,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/**
- * The welcome screen's restore without a system picker: the fakes answer the document provider, the stores and the
- * install-ID check, and the test watches which events the first run is told about.
- *
- * The import itself is [BackupViewModel]'s, so these tests only cover what the first run does with each ending.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 class OnboardingRestoreTest {
@@ -67,10 +61,8 @@ class OnboardingRestoreTest {
         )
     }
 
-    /** The step the route's effect reads off the state machine before it hands it to the first run. */
     private fun step(): BackupStep = backup.uiState.value.step
 
-    /** The bytes a working export writes, the same document a working import reads back. */
     private fun exportedBytes(): ByteArray =
         BackupCodec.serialise(BackupCodec.export(BackupFixtures.exportRequest(BackupFixtures.writtenOn)))
             .encodeToByteArray()
@@ -98,7 +90,6 @@ class OnboardingRestoreTest {
             listOf(OnboardingEvent.RestoreRequested, OnboardingEvent.RestoreFinished),
             events,
         )
-        // The report is the backup page's, so the state machine is left at rest for a later visit.
         assertEquals(BackupStep.Idle, step())
     }
 

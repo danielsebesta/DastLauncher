@@ -7,15 +7,6 @@ import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetSettingsPolicy
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 
-/**
- * Which actions the widget options sheet offers for one placed widget (W4 and W5).
- *
- * - "Widget settings" appears only when the provider declares a configure activity.
- * - "Move" (up/down) appears only when there is at least one other placed home widget to reorder against.
- * - "Resize" appears when the provider is vertically resizable; otherwise "Fixed height" is shown.
- * - "Reconfigure" appears when the provider supports reconfiguration.
- * - "Replace clock", "Fill screen", "Full width", "Add another widget", "Replace widget", and "Remove" always appear.
- */
 internal data class WidgetOptionsState(
     val uuid: String,
     val label: String,
@@ -30,7 +21,6 @@ internal data class WidgetOptionsState(
     val inStack: Boolean = false,
     val canAddToStack: Boolean = false,
     val canRemoveFromStack: Boolean = false,
-    /** The widget lives inside a popup: no clock, fill, width, move, stack or add-another rows apply. */
     val popup: Boolean = false,
 ) {
     val canMove: Boolean get() = canMoveUp || canMoveDown
@@ -49,7 +39,6 @@ internal data class WidgetOptionsState(
             return WidgetOptionsState(
                 uuid = placement.uuid,
                 label = placement.savedLabel,
-                // A popup widget is capped by its popup and never resizes, moves, stacks or fills (W7 and W8).
                 canResize = !popup && WidgetResizePolicy.isVerticallyResizable(info),
                 canReconfigure = WidgetReconfigurePolicy.canReconfigure(info),
                 canOpenSettings = WidgetSettingsPolicy.hasSettings(info),

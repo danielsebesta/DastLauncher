@@ -18,19 +18,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import java.text.NumberFormat
 import java.util.Locale
 
-/** Formats [count] as an integer in [locale] without grouping, so native digits are shown cleanly. */
 internal fun formatNotificationCount(count: Int, locale: Locale): String =
     NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = false }.format(count)
 
-/**
- * How many notifications an app has. TalkBack reads the sentence rather than the digits, so the marker is the same
- * information whether or not the user sees it.
- *
- * @param count the eligible notifications, already capped at 99.
- * @param exceedsCap true when the app has more than 99, which the marker shows as "99+".
- * @param containerColor a calm tonal pill by default: a count is information, not an error, so it never takes the
- *   alarm red a badge has by default.
- */
 @Composable
 fun NotificationCountBadge(
     count: Int,

@@ -8,11 +8,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.ZoneId
 import javax.inject.Inject
 
-/**
- * Reads [UsageStatsManager] behind the appop check. Usage access is granted in system settings
- * ([Settings.ACTION_USAGE_ACCESS_SETTINGS]), never requested at run time, so a missing grant simply reads as
- * "no minutes".
- */
 internal class AndroidUsageStatsReader @Inject constructor(
     @ApplicationContext context: Context,
     private val clock: () -> Long = System::currentTimeMillis,
@@ -37,7 +32,6 @@ internal class AndroidUsageStatsReader @Inject constructor(
                 .filter { it.packageName == packageName }
                 .sumOf { it.totalTimeInForeground }
         } catch (_: SecurityException) {
-            // Access revoked between the check and the query.
             null
         }
     }

@@ -22,7 +22,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The clock-style grid: a named radio choice per style, a live preview in each, and a tap that selects. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h2400dp-xhdpi")
 internal class ClockStyleGridTest {

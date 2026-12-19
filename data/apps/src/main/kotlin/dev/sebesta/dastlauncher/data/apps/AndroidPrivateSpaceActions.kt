@@ -10,10 +10,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The platform calls behind the private-space header. [host] is the activity that is showing home, because an
- * [IntentSender] only starts from one.
- */
 @Singleton
 internal class AndroidPrivateSpaceActions @Inject constructor(
     @ApplicationContext context: Context,

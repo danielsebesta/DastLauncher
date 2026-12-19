@@ -72,37 +72,22 @@ import dev.sebesta.dastlauncher.core.model.BluetoothDeviceIcon
 import dev.sebesta.dastlauncher.feature.glance.R
 import androidx.compose.material.icons.filled.Watch as FilledWatch
 
-/** The Material glyph for one picker icon; earbuds and headphones stay apart, as do watch and smartwatch. */
 internal fun BluetoothDeviceIcon.imageVector(): ImageVector = when (this) {
     BluetoothDeviceIcon.Earbuds -> Icons.Outlined.Earbuds
-
     BluetoothDeviceIcon.Headphones -> Icons.Outlined.Headphones
-
     BluetoothDeviceIcon.Headset -> Icons.Outlined.Headset
-
     BluetoothDeviceIcon.Speaker -> Icons.Outlined.Speaker
-
     BluetoothDeviceIcon.Watch -> Icons.Outlined.Watch
-
-    // material-icons-extended has no Smartwatch glyph; the filled watch reads as the smart one beside the outlined.
     BluetoothDeviceIcon.Smartwatch -> Icons.Filled.FilledWatch
-
     BluetoothDeviceIcon.Phone -> Icons.Outlined.Smartphone
-
     BluetoothDeviceIcon.Computer -> Icons.Outlined.Computer
-
     BluetoothDeviceIcon.Keyboard -> Icons.Outlined.Keyboard
-
     BluetoothDeviceIcon.Mouse -> Icons.Outlined.Mouse
-
     BluetoothDeviceIcon.Gamepad -> Icons.Outlined.SportsEsports
-
     BluetoothDeviceIcon.Car -> Icons.Outlined.DirectionsCar
-
     BluetoothDeviceIcon.Generic -> Icons.Outlined.Bluetooth
 }
 
-/** The spoken and written name of one picker icon, for TalkBack and the chip label. */
 @Composable
 internal fun BluetoothDeviceIcon.label(): String = stringResource(
     when (this) {
@@ -122,13 +107,6 @@ internal fun BluetoothDeviceIcon.label(): String = stringResource(
     },
 )
 
-/**
- * The Bluetooth line under the adaptive slot: device icon, name and, only when known, the battery
- * percent. It collapses to nothing when no device qualifies and changes on the expressive spatial
- * spring with an effects crossfade, like the slot; with animations off the scheme snaps (reduced motion).
- * A tap opens the device picker, a long-press the home menu, and TalkBack reads the whole line as one
- * stop: "Headphones, 80 percent" rather than a glyph, a name and a number apart.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun BluetoothGlanceRow(
@@ -189,20 +167,12 @@ internal fun BluetoothGlanceRow(
     }
 }
 
-/** What the device picker can ask for; the view model persists each one. */
 internal sealed interface BluetoothPickerEvent {
-    /** Pin [address] for the glance row, or null back to automatic choice. */
     data class Pinned(val address: String?) : BluetoothPickerEvent
 
-    /** Save the alias and manual icon for [address]; an empty override clears both. */
     data class OverrideSaved(val address: String, val override: BluetoothDeviceOverride) : BluetoothPickerEvent
 }
 
-/**
- * The device picker sheet: automatic or pinned choice among the connected devices, then the selected
- * device's alias and icon. Reached from the glance row and from the home menu, so neither depends on
- * a gesture alone.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun BluetoothDeviceSheet(
@@ -231,7 +201,6 @@ internal fun BluetoothDeviceSheet(
     }
 }
 
-/** The sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun BluetoothDeviceSheetContent(
     devices: List<BluetoothGlanceDevice>,
@@ -341,10 +310,6 @@ private fun BluetoothDeviceRows(
     }
 }
 
-/**
- * Alias and icon for one device. The alias is the user's own name for it and replaces the advertised
- * name in the glance; clearing it and choosing Automatic icon removes the override entirely.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun BluetoothOverrideEditor(
@@ -374,8 +339,6 @@ private fun BluetoothOverrideEditor(
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        // Chips flow instead of sitting in one row: at a 200 % font each label is wide, and the picker
-        // must wrap rather than push the last icons off the sheet.
         BluetoothIconPicker(icon, onSelect = { icon = it })
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
             Button(onClick = { onSave(BluetoothDeviceOverride(alias = alias, icon = icon)) }) {

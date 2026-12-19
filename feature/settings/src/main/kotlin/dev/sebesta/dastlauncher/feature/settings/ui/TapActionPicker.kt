@@ -7,11 +7,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The picker behind "Clock tap opens" and "Date tap opens" (glance spec section 4): the two system apps, any app
- * from the index, the home's search, the lock screen while its service is on, and nothing. "Lock screen" is only
- * offered when the accessibility lock service is enabled; picking "Open an app" continues into the app picker.
- */
 @Composable
 internal fun TapActionPickerDialog(
     title: String,

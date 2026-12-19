@@ -9,8 +9,6 @@ android {
     namespace = "dev.sebesta.dastlauncher.feature.glance"
 }
 
-// Spotless pins the root .editorconfig; LocalGlanceHomeMenuHost is allowlisted there in a follow-up. Suppress here
-// so home can provide widget/settings actions to GlanceRoute without a circular glance→home dependency.
 spotless {
     kotlin {
         suppressLintsFor {

@@ -7,7 +7,6 @@ import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/** Opens a contact in whatever app handles contacts, which needs no permission of ours. */
 internal class ViewIntentContactOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ContactOpener {

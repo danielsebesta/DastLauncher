@@ -34,14 +34,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.R
 
-/**
- * The three-step guide for Android 13+ restricted settings (settings spec rules 21 to 23). Android blocks notification
- * access for apps installed from a file until the user allows it in App info, and DastLauncher cannot skip that.
- *
- * Each step ticks once it has been done, and the host closes the guide when access arrives.
- *
- * @param accessGranted whether the listener is enabled now, which ticks the last step.
- */
 @Composable
 fun RestrictedSettingsGuide(
     onOpenAccess: () -> Unit,
@@ -99,8 +91,6 @@ private fun GuideStep(
     done: Boolean,
     onAction: () -> Unit,
 ) {
-    // The marker is centred on the button's 48 dp line, and the description starts where the button's label does
-    // (after the button's own start padding), so number, action and description read as one step.
     val labelInset = ButtonDefaults.TextButtonContentPadding.calculateStartPadding(LocalLayoutDirection.current)
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -111,7 +101,6 @@ private fun GuideStep(
             StepMarker(index = index, done = done)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall)) {
-            // The button carries the step's name, so the same words are not read twice.
             TextButton(onClick = onAction, modifier = Modifier.heightIn(min = Sizes.MinTouchTarget)) {
                 Text(text = title, style = MaterialTheme.typography.titleSmall)
             }
@@ -125,7 +114,6 @@ private fun GuideStep(
     }
 }
 
-/** The step's number, or a drawn tick once it is done, so the state never depends on colour alone. */
 @Composable
 private fun StepMarker(index: Int, done: Boolean) {
     val accent = MaterialTheme.colorScheme.primary

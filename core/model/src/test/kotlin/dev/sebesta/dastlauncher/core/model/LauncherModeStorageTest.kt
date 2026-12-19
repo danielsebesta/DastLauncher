@@ -46,7 +46,6 @@ class LauncherModeStorageTest {
         assertFalse(stored.entries.any { it.packageName == "com.secret" })
         assertFalse(stored.toString().contains("com.mail"))
 
-        // A foreign or stale record naming a private profile is dropped on read.
         val foreign = stored.copy(
             entries = stored.entries + ModeEntryRecord(
                 modeId = "work",

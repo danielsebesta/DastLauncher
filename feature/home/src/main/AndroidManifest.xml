@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- Makes every app with a launcher activity visible to LauncherApps without QUERY_ALL_PACKAGES. -->
   <queries>
     <intent>
       <action android:name="android.intent.action.MAIN" />
@@ -9,7 +8,6 @@
       <category android:name="android.intent.category.LAUNCHER" />
     </intent>
 
-    <!-- The Dast Button's system-app actions: an action shows only while an app answers its intent. -->
     <intent>
       <action android:name="android.intent.action.MAIN" />
 
@@ -31,13 +29,6 @@
     </intent>
   </queries>
 
-  <!-- Mode boundary alarm: exported=false, reachable only through our own
-       AlarmManager PendingIntent (explicit component, no extras). No
-       BOOT_COMPLETED receiver and no exact-alarm permission: the alarm is
-       inexact and everything is re-derived from pin + schedule + clock on
-       the next home start. NFC and SET_WALLPAPER permissions are declared
-       by the modes settings manifest (#472); they merge, they are not
-       repeated here. -->
   <application>
     <receiver
         android:name=".modes.ModeBoundaryReceiver"

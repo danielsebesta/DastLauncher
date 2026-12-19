@@ -32,10 +32,6 @@ import kotlinx.coroutines.flow.first
 
 internal val SearchableSetting.testTag: String get() = "setting:$name"
 
-/**
- * Marks a row as [entry]. When a search result asks for it, the page scrolls to the row and tints it for a moment;
- * with reduced motion both happen at once, without a fade.
- */
 @Composable
 internal fun SettingAnchor(entry: SearchableSetting, content: @Composable () -> Unit) {
     val highlight = LocalSettingHighlight.current

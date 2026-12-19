@@ -24,7 +24,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** A mode-hidden app's shortcuts name the app in their row, so they leave search with the app. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ModeHiddenShortcutsTest {
     private val game = app("Game", "com.example.game")
@@ -83,8 +82,6 @@ class ModeHiddenShortcutsTest {
         )
         assertTrue(provider.titles("play").isEmpty())
         activeMode.value = null
-        // Search collects continuously, so it sees the re-emitted entries;
-        // the shared flow first replays the previous list to a new collector.
         val back = provider.search(SearchQuery("play", withTransliteration))
             .first { it.isNotEmpty() }
             .map { (it as EntryResult).entry.title }

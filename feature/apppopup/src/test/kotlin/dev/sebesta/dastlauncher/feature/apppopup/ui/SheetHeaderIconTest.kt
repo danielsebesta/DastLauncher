@@ -29,10 +29,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Folder members draw the host's real icon (app-popup rule 36), and headers that are not about one app or shortcut
- * carry no letter avatar: a picker titled "Folder" must not show an "F".
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w700dp-h900dp-mdpi")
 class SheetHeaderIconTest {

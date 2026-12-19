@@ -30,15 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records every catalogue specimen in light, dark, 200 % font scale and right to left.
- *
- * The pilot specimens below are additionally recorded in dark at 200 % font scale and in a seeded
- * scheme from a different seed colour, to prove those shared variants before the rollout reaches every specimen.
- *
- * Record with `./gradlew :core:designsystem:recordRoborazziDebug`; any other test run compares against the
- * goldens in `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1600dp-xhdpi")
@@ -86,11 +77,6 @@ internal class ComponentScreenshotTest(
     companion object {
         private const val SPECIMEN_TAG = "specimen"
 
-        /**
-         * Text-bearing specimens chosen for the variant-expansion pilot: a row on the wallpaper, a heading on
-         * both backdrops, an empty state with a message and an action, and a banner with buttons. Together they
-         * cover wrapping at 200 % in the dark and a visible seed shift on surfaces and primary actions.
-         */
         private val PILOT_SPECIMENS = setOf("AppRow", "SectionHeader", "EmptyState", "InlineBanner")
 
         private val BASE_VARIANTS = listOf(

@@ -15,12 +15,6 @@ internal fun readSettings(value: JsonValue?): SettingsRead {
     return SettingsRead(parsed.settings.resolved(), parsed.valid)
 }
 
-/**
- * Unknown keys are ignored and an unknown choice value falls back to its default, as the spec's
- * best-effort reading requires. A known key carrying the wrong JSON type is different: the file is
- * damaged or hand-edited wrongly, so the whole section is invalid and an import skips it instead of
- * silently resetting that one value to its default.
- */
 private fun settingsFrom(obj: JsonValue.Obj): SettingsRead {
     val accumulator = SettingsAccumulator()
     for ((key, json) in obj.fields) {
@@ -30,13 +24,6 @@ private fun settingsFrom(obj: JsonValue.Obj): SettingsRead {
     return SettingsRead(accumulator.snapshot(), accumulator.valid)
 }
 
-/**
- * Files each key into the map its catalog definition asks for. A known key whose JSON type is wrong
- * invalidates the whole section; a key the catalog does not know is ignored.
- *
- * The maps stay public so [settingsFrom] can carry the legacy dim value through, which resolved()
- * migrates onto the canonical key later.
- */
 private class SettingsAccumulator {
     val flags = linkedMapOf<String, Boolean>()
     val numbers = linkedMapOf<String, Int>()
@@ -64,11 +51,6 @@ private class SettingsAccumulator {
     }
 }
 
-/**
- * The legacy dim value, if the file carries one: unknown keys are otherwise ignored, but this one is carried
- * through so resolved() can migrate it onto the canonical key. It has no definition, so the encoder never writes
- * it back out.
- */
 private fun legacyDim(obj: JsonValue.Obj): Int? =
     obj.fields[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT]?.asInt()
 

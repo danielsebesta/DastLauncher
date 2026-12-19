@@ -225,7 +225,6 @@ class LibraryStoreTest {
         )
         assertEquals(listOf("Example"), customLabels.first().map { it.label })
 
-        // Pinning it again restores only the favourite row; the listed record is not duplicated.
         assertTrue(addListedShortcutFavourite(pwa.key))
         assertEquals(listOf(pwa.key), listedShortcuts.first())
         assertTrue(favourites.first().contains(pwa.asShortcut()))
@@ -264,7 +263,6 @@ class LibraryStoreTest {
 
         assertTrue(replaceListedShortcuts(listOf(other.key, other.key)))
         assertEquals(listOf(other.key), listedShortcuts.first())
-        // The favourite row and label stay for the caller to reconcile; only the registry changed.
         assertTrue(favourites.first().contains(pwa.asShortcut()))
         assertEquals(listOf("Example"), customLabels.first().map { it.label })
 

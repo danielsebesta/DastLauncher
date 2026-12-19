@@ -48,10 +48,6 @@ private const val PREVIEW_APP_ROWS = 3
 private const val RAIL_LETTERS = 3
 private const val SELECTED_RAIL_LETTER = 2
 
-/**
- * The miniature home a theme card shows: the preset's own scheme, font and icon shape, its wallpaper dim, a clock,
- * three app rows and the rail. It is a picture, not a control, so it carries no semantics of its own.
- */
 @Composable
 internal fun ThemePresetPreview(
     appearance: AppearanceSettings,
@@ -69,8 +65,6 @@ internal fun ThemePresetPreview(
         colorSource = ColorSource.Seed(seed),
         wallpaper = wallpaper,
     ) {
-        // A picture of home, not text to read: kept at font scale 1 so the miniature keeps home's proportions at any
-        // system font size instead of overflowing its icons and rows.
         val density = LocalDensity.current
         ProvideAppIconShape(appearance.iconShape) {
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
@@ -110,7 +104,6 @@ private fun MiniHome(appearance: AppearanceSettings) {
             Column {
                 Text(
                     text = stringResource(R.string.settings_themes_preview_time),
-                    // A miniature of the glance clock, so it takes the clock's emphasised face.
                     style = ink.shadowed(MaterialTheme.typography.headlineSmallEmphasized),
                     color = ink.onWallpaper,
                     maxLines = 1,
@@ -130,7 +123,6 @@ private fun MiniHome(appearance: AppearanceSettings) {
     }
 }
 
-/** A home row in miniature: icon and name straight on the wallpaper, as home draws them, with no card behind. */
 @Composable
 private fun PreviewAppRow(label: String, shape: AppIconShape) {
     val ink = DastTheme.onWallpaperColors
@@ -150,7 +142,6 @@ private fun PreviewAppRow(label: String, shape: AppIconShape) {
     }
 }
 
-/** The rail in miniature: bare letters on the wallpaper, the touched one in the wallpaper's accent. */
 @Composable
 private fun PreviewRail(letters: String) {
     val ink = DastTheme.onWallpaperColors

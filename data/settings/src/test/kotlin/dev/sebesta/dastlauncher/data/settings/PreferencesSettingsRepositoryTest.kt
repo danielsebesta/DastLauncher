@@ -41,14 +41,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
-/**
- * The stored settings, read and written through a DataStore file of their own in a temporary directory. The theme
- * choice and the dim are delegated to fakes, whose own storage `:core:datastore` tests.
- *
- * Each test writes at most once to the file. DataStore replaces its file by renaming a temporary file over it, which
- * the JVM on Windows refuses while the target exists; a second write in one file therefore fails there and nowhere
- * else. Writes through the fake are not file writes and are not covered by that limit.
- */
 class PreferencesSettingsRepositoryTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()

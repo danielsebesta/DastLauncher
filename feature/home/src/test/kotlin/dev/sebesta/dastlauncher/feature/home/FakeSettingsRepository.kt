@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The stored settings in memory, for the home tests that follow the gesture bindings and the block offset. */
 internal class FakeSettingsRepository : SettingsRepository {
     val gesturesState = MutableStateFlow(GestureBindings.Defaults)
 

@@ -15,7 +15,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
-/** An app index a test controls, in the shape the picker reads it. */
 internal class FakeAppIndexRepository(initial: AppIndex = readyIndex()) : AppIndexRepository {
     val current = MutableStateFlow(initial)
 
@@ -46,7 +45,6 @@ internal fun entry(
     isSuspended = isSuspended,
 )
 
-/** Every entry in one section, so a test does not have to spell the sections out. */
 internal fun readyIndex(vararg entries: AppEntry, profiles: List<AppProfile> = personalProfile()): AppIndex = AppIndex(
     status = AppIndexStatus.Ready,
     sections = if (entries.isEmpty()) emptyList() else listOf(AppSection(label = "A", entries = entries.toList())),

@@ -25,7 +25,6 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 
-/** The Themes page's apply -> reveal hand-off (parity C14). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SettingsThemeRevealTest {
     @get:Rule
@@ -60,7 +59,6 @@ class SettingsThemeRevealTest {
             awaitItem()
             viewModel.onEvent(SettingsEvent.ThemePresetSelected(ThemePreset.Midnight))
 
-            // The request can lead the appearance flow by an emission or two; wait for the settled pair.
             var state = awaitItem()
             while (state.themeReveal == null || state.appearance != ThemePreset.Midnight.appearance) {
                 state = awaitItem()
@@ -90,7 +88,6 @@ class SettingsThemeRevealTest {
             while (first.themeReveal == null) first = awaitItem()
             val firstSequence = first.themeReveal?.sequence
 
-            // The finish and the second apply can land in either order across emissions; find both requests.
             var second = awaitItem()
             while (second.themeReveal == null || second.themeReveal?.sequence == firstSequence) {
                 second = awaitItem()

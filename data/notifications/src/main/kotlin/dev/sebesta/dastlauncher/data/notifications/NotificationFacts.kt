@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 import dev.sebesta.dastlauncher.data.notifications.notices.NotificationPrivateFacts
 import dev.sebesta.dastlauncher.data.notifications.notices.dropsAsLockedPrivate
 
-/** Ranking importance as the inbox compares it, defaulting to the system's own default when it is unknown. */
 internal fun notificationImportanceOf(importance: Int?): NotificationImportance = when (importance) {
     null -> NotificationImportance.DEFAULT
 
@@ -25,7 +24,6 @@ internal fun notificationImportanceOf(importance: Int?): NotificationImportance 
 
     NotificationManager.IMPORTANCE_HIGH -> NotificationImportance.HIGH
 
-    // IMPORTANCE_MAX and anything above it; a value below the known range is unknown, not maximally important.
     else -> if (importance >= NotificationManager.IMPORTANCE_MAX) {
         NotificationImportance.MAX
     } else {
@@ -33,7 +31,6 @@ internal fun notificationImportanceOf(importance: Int?): NotificationImportance 
     }
 }
 
-/** The system's interruption filter as the inbox reads it. */
 internal fun interruptionFilterOf(filter: Int): InterruptionFilter = when (filter) {
     NotificationListenerService.INTERRUPTION_FILTER_PRIORITY -> InterruptionFilter.PRIORITY
     NotificationListenerService.INTERRUPTION_FILTER_ALARMS -> InterruptionFilter.ALARMS
@@ -41,11 +38,6 @@ internal fun interruptionFilterOf(filter: Int): InterruptionFilter = when (filte
     else -> InterruptionFilter.ALL
 }
 
-/**
- * Whether the poster's label must not be resolved: a locked private profile (known from the index, or unknown
- * with a ready index), or a profile typed private while the index is still loading. A private profile the index
- * knows nothing about yet is the loading case, so missing facts must not fall through to a label lookup.
- */
 internal fun NotificationPrivateFacts?.skipLabelLookup(kind: ProfileKind, status: AppIndexStatus): Boolean =
     if (this == null) {
         kind == ProfileKind.PRIVATE

@@ -29,7 +29,6 @@ class WithinSectionSortTest {
             labelComparator = czech,
         )
 
-        // In Czech "Ch" is a letter after "H", so Hry comes before Chat (in English Chat would come first).
         assertEquals(listOf(hry, chat), sorted)
     }
 

@@ -74,7 +74,6 @@ class RailDoubleTapMachineTest {
             .clearEffects()
             .down(y = 510f, timeMs = 150L)
 
-        // Second touch-down must not forward a second jump while within double-tap window and slop.
         assertTrue(run.effects.isEmpty())
 
         run.up(timeMs = 210L)

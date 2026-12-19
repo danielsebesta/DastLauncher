@@ -106,7 +106,6 @@ class RecentlyInstalledHolderTest {
         val system = app("Settings", NOW - 1_000, isSystemApp = true)
         val beforeFirstRun = app("Photos", FIRST_RUN - 1)
         val atFirstRun = app("YouTube", FIRST_RUN)
-        // Still inside the 72-hour window, but after the launcher's first run.
         val afterFirstRun = app("Fresh", NOW - TimeUnit.HOURS.toMillis(1))
 
         assertEquals(listOf(afterFirstRun), visible(system, beforeFirstRun, atFirstRun, afterFirstRun))
@@ -142,6 +141,6 @@ class RecentlyInstalledHolderTest {
 
     private companion object {
         const val NOW = 1_700_000_000_000L
-        const val FIRST_RUN = NOW - 2_592_000_000L // 30 days
+        const val FIRST_RUN = NOW - 2_592_000_000L
     }
 }

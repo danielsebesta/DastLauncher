@@ -24,11 +24,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/**
- * "Close & schedule next" with no schedule set up: says in one paragraph what the scheduled summary is, lets the user
- * adjust its times, and turns it on once the notification permission is in hand. A refused permission keeps it off
- * and says so.
- */
 @Composable
 internal fun SummarySchedulePickerDialog(
     initial: SummarySchedule,

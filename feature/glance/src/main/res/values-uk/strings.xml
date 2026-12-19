@@ -31,8 +31,6 @@
   <string name="glance_dot_matrix_date">Дата точками</string>
   <string name="glance_dot_matrix_date_summary">Дата під часом замість текстової дати</string>
   <string name="glance_dot_matrix_percent">%1$d%%</string>
-  <!-- The hour sits on the line above, so the unit carries no number of its own; lint ImpliedQuantity
-       expects one. -->
   <plurals name="glance_clock_hours_zero" tools:ignore="ImpliedQuantity">
     <item quantity="one">рівно</item>
     <item quantity="few">рівно</item>
@@ -183,8 +181,6 @@
     <item>п\'ятдесят вісім</item>
     <item>п\'ятдесят дев\'ять</item>
   </string-array>
-  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
-       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
   <string-array name="glance_clock_hours">
     <item>нуль</item>
     <item>перша</item>

@@ -9,10 +9,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The note shown the first time typed text would leave for one engine (rules 59a and 65). Confirm sends it; cancel
- * keeps it on the device. No expressive motion: this is a setting-like decision.
- */
 @Composable
 internal fun WebPrivacyDialog(
     engineName: String,

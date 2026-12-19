@@ -5,7 +5,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Regression tests for the backup security/reliability audit fixes. */
 class BackupHardeningTest {
     @Test
     fun missingSectionsAreNamedAndWarnedAbout() {

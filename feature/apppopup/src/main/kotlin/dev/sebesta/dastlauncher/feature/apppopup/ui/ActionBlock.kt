@@ -43,10 +43,8 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.actionsPerRow
 import dev.sebesta.dastlauncher.feature.apppopup.logic.isDestructive
 import dev.sebesta.dastlauncher.feature.apppopup.logic.useActionList
 
-/** A grid label may wrap onto two lines; a single longest word must still fit the cell (no ellipsis). */
 private const val ACTION_LABEL_MAX_LINES = 2
 
-/** Below this many columns a grid cell is narrower than its icon plus label, so the actions become a list. */
 private const val ACTION_GRID_MIN_COLUMNS = 2
 
 @Composable
@@ -113,11 +111,6 @@ private fun ActionGrid(
     }
 }
 
-/**
- * The largest column count, up to [maxColumns], in which every label fits [ACTION_LABEL_MAX_LINES] lines at the
- * cell width [availableWidthPx] allows; `null` when even [ACTION_GRID_MIN_COLUMNS] columns would ellipsise a
- * label, so the caller shows a list instead. An unbounded width keeps [maxColumns], as before measurement existed.
- */
 @Composable
 private fun rememberGridColumns(items: List<ActionItem>, maxColumns: Int, availableWidthPx: Int): Int? {
     val measurer = rememberTextMeasurer()
@@ -136,10 +129,6 @@ private fun rememberGridColumns(items: List<ActionItem>, maxColumns: Int, availa
     }
 }
 
-/**
- * True when [label] fits [ACTION_LABEL_MAX_LINES] lines at [textWidthPx] and no single word needs breaking:
- * a too-long word otherwise wraps mid-word instead of ellipsising, which reads just as badly.
- */
 private fun TextMeasurer.fitsCell(label: String, style: TextStyle, textWidthPx: Int): Boolean {
     val fitsTwoLines = !measure(
         text = label,

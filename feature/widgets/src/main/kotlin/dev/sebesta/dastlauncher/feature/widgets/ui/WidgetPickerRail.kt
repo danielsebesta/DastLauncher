@@ -43,10 +43,6 @@ import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.picker.SUGGESTIONS_RAIL_LETTER
 import kotlin.math.roundToInt
 
-/**
- * Picker-side letter rail: glyphs stay visible at rest; tap or scrub jumps to a letter section. Built in
- * `feature/widgets` with design-system tokens because home's alphabet rail is internal to that module.
- */
 @Composable
 internal fun WidgetPickerRail(
     letters: List<String>,
@@ -129,13 +125,8 @@ private fun Modifier.railPointers(letters: List<String>, onJump: (Int) -> Unit):
         )
     }
 
-/** The letters laid out once, at rest and selected weight, so scrubbing never measures text while it draws. */
 private class RailGlyphs(val rest: List<TextLayoutResult>, val selected: List<TextLayoutResult>)
 
-/**
- * Measures every letter when the letters, the style or the density change. The font scale is capped so a glyph
- * stays inside the narrow strip at the system's largest setting.
- */
 @Composable
 private fun rememberRailGlyphs(letters: List<String>): RailGlyphs {
     val measurer = rememberTextMeasurer()

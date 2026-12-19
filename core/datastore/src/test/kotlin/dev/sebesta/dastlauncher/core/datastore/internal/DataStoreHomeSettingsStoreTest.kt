@@ -15,7 +15,6 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Defaults, dim clamping and unknown-action fallback of the home settings store. */
 class DataStoreHomeSettingsStoreTest {
     private class FakeStore : DataStore<Preferences> {
         private val state = MutableStateFlow<Preferences>(emptyPreferences())

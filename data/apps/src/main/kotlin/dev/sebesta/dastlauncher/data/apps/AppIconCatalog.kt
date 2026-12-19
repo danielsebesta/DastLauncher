@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.apps
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
-/** Supplies only the shared, privacy-safe entry IDs needed for startup icon warming. */
 interface AppIconCatalog {
     fun readWarmupIds(limit: Int): List<AppEntryId>
 }

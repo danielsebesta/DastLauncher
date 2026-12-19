@@ -9,7 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 import java.time.Duration
 
-/** Stored-value decoding: unknown or damaged values fall back, never break the others. */
 class StoredValuesDefaultsTest {
     @Test
     fun `accent reads wallpaper preset and custom from the stored keys`() {
@@ -214,7 +213,6 @@ class StoredValuesDefaultsTest {
         ).map { it.name }
 
         assertEquals(names.size, names.distinct().size)
-        // The Private Space switch keeps its own key, outside the backup names.
         assertEquals("private_space_hide_when_locked", StoredKeys.PrivateSpaceHideWhenLocked.name)
     }
 }

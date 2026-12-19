@@ -7,6 +7,5 @@ data class StoredEntry(
     val customLabel: String?,
     val hiddenLevel: HiddenLevel?,
     val icon: StoredIcon?,
-    /** The popup blocks this app hides; null when it follows the default. */
     val popupContent: Set<PopupContentBlock>? = null,
 )

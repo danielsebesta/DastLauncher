@@ -61,12 +61,10 @@ class IconRendererTest {
     fun `the system mask cuts exactly the shape the device gives adaptive icons`() {
         val drawable = adaptive()
         val icon = checkNotNull(IconRenderer.render(drawable, IconMask.System, IconStyle.Colour, SIZE))
-        // Once drawn, the drawable's mask is in the pixels of the bounds it was drawn into.
         val region = Region().apply { setPath(drawable.iconMask, Region(0, 0, SIZE, SIZE)) }
 
         val disagreements = (2 until SIZE - 2 step 4).sumOf { x ->
             (2 until SIZE - 2 step 4).count { y ->
-                // Pixels within one step of the edge may go either way; the test is about the shape as a whole.
                 val inMask = region.contains(x, y)
                 val drawn = Color.alpha(icon.bitmap.getPixel(x, y)) > 0
                 inMask != drawn && !nearEdge(region, x, y)
@@ -84,7 +82,6 @@ class IconRendererTest {
     fun `a legacy icon keeps all its artwork and its proportions`() {
         val icon = checkNotNull(IconRenderer.render(legacy(40, 20), IconMask.System, IconStyle.Colour, SIZE))
         assertEquals(AppIconKind.Legacy, icon.kind)
-        // 40 x 20 fits a 60 square as 60 x 30, centred: the bands above and below stay empty.
         assertEquals(Color.GREEN, icon.bitmap.getPixel(0, SIZE / 2))
         assertEquals(Color.GREEN, icon.bitmap.getPixel(SIZE - 1, SIZE / 2))
         assertEquals(0, Color.alpha(icon.bitmap.getPixel(SIZE / 2, 2)))

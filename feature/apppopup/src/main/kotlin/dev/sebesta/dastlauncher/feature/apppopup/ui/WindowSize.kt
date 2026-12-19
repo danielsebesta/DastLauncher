@@ -5,7 +5,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.DpSize
 
-/** The current window, in dp, from the window container rather than the configuration screen size. */
 @Composable
 internal fun windowSize(): DpSize {
     val container = LocalWindowInfo.current.containerSize

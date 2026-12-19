@@ -1,4 +1,4 @@
-@file:Suppress("MagicNumber") // Sample artwork pixels, not tokens. Test-only.
+@file:Suppress("MagicNumber")
 
 package dev.sebesta.dastlauncher.feature.mediacard
 
@@ -41,11 +41,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The stand-in wallpaper the shared variant is recorded on: busy for [ScreenshotVariant.LowContrast], dark for the
- * dark variants (including [ScreenshotVariant.DarkFontScale200], whose dark theme would otherwise fall through to
- * the light wallpaper).
- */
 private val ScreenshotVariant.wallpaper: MediaCardTestWallpaper
     get() = when (this) {
         ScreenshotVariant.Dark, ScreenshotVariant.DarkFontScale200 -> MediaCardTestWallpaper.Dark
@@ -53,14 +48,6 @@ private val ScreenshotVariant.wallpaper: MediaCardTestWallpaper
         else -> MediaCardTestWallpaper.Light
     }
 
-/**
- * Records the media card in playing, paused, no-art and long-title/multi-session states across light, dark,
- * 200 % font scale, RTL (with Arabic sample strings), in dark at 200 % font scale, a seeded colour scheme and a
- * low-contrast wallpaper that triggers the container scrim.
- *
- * Record with `./gradlew :feature:mediacard:recordRoborazziDebug`; any other test run compares against the
- * goldens in `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

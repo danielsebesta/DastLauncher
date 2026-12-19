@@ -11,7 +11,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowApplication
 
-/** The calendar permission as the header itself reads it, grant by grant and denial by denial. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class AndroidCalendarAccessTest {

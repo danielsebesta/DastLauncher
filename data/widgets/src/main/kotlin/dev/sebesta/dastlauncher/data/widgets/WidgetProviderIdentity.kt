@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/** The provider component a placement remembers. Device widget ids are not part of this identity. */
 data class WidgetProviderIdentity(
     val packageName: String,
     val className: String,

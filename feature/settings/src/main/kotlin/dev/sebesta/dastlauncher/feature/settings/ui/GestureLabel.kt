@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** What each binding row is called (gestures spec rule 27): the gesture in words, on home or on a row. */
 @StringRes
 internal fun ConfigurableGesture.label(): Int = when (this) {
     ConfigurableGesture.SwipeUp -> R.string.settings_gesture_swipe_up

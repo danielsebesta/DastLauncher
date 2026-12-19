@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.data.backup.internal.resolved
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The hide-status-bar flag and the rotation choice: absent in older files, so they must resolve to defaults. */
 class BackupHomeWindowTest {
     @Test
     fun missingValuesResolveToTheDefaults() {

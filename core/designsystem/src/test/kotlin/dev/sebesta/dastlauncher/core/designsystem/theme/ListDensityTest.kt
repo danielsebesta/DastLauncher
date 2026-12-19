@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The density preset: Normal is today's pitch, Compact never breaks the touch target, keys round-trip. */
 class ListDensityTest {
     @Test
     fun normalIsThePitchTheLauncherAlreadyDraws() {

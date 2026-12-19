@@ -24,20 +24,8 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.settings.ui.AccentHex
 
-/**
- * The one translation between the live settings stores and the settings of a backup.
- *
- * Only the values a live store holds are written here; the codec resolves the rest of its catalog to defaults on
- * export, so a value this version has no store for (the glance search button and weather package, the search
- * sources, the included-usage switch, ...) reads back as its default instead of travelling. Reversing the
- * translation writes only the values
- * with a setter; the rest of a file's settings are ignored on import. The theme travels as the legacy-consistent
- * pair [BackupTheme] defines, and the dim under its canonical key [SettingKey.HOME_DIM_PERCENT], the one the live
- * appearance settings expose.
- */
 @Suppress("TooManyFunctions")
 internal object BackupSettingsMapping {
-    /** The backup settings holding the live values, before the codec resolves them. */
     fun fromLive(
         appearance: AppearanceSettings,
         home: HomeSettings,
@@ -69,10 +57,7 @@ internal object BackupSettingsMapping {
         }
         texts[SettingKey.ICON_SHAPE] = appearance.iconShape.key
         texts[SettingKey.FONT] = when {
-            // The file itself never travels; "custom" only marks that this install has one (parity C8).
             appearance.customFont != null -> FONT_CUSTOM
-
-            // The family's stable key is the backup name: "bundled" for Allo, "plus_jakarta_sans", "system".
             else -> appearance.font.key
         }
         choices[SettingKey.FONT_SIZE] = appearance.fontSize.key
@@ -117,7 +102,6 @@ internal object BackupSettingsMapping {
         return BackupTheme.withChoice(base, themeWire(appearance.theme))
     }
 
-    /** The live theme [settings] effectively holds, read back through the codec's one theme mapping. */
     fun themeOf(settings: BackupSettings): ThemeMode = when (BackupTheme.effectiveChoice(settings)) {
         SettingKey.THEME_LIGHT -> ThemeMode.Light
         SettingKey.THEME_DARK -> ThemeMode.Dark
@@ -125,7 +109,6 @@ internal object BackupSettingsMapping {
         else -> ThemeMode.System
     }
 
-    /** The live accent [settings] holds; an unreadable custom colour falls back to the wallpaper accent. */
     fun accentOf(settings: BackupSettings): AccentSource = when (settings.choices[SettingKey.ACCENT_SOURCE]) {
         SettingKey.ACCENT_PRESET ->
             AccentSource.Preset(
@@ -142,7 +125,6 @@ internal object BackupSettingsMapping {
         else -> AccentSource.Wallpaper
     }
 
-    /** The seven live bindings [settings] holds, gesture by gesture. */
     fun gesturesOf(settings: BackupSettings): GestureBindings {
         val defaults = GestureBindings.Defaults
         return GestureBindings(
@@ -158,38 +140,20 @@ internal object BackupSettingsMapping {
         )
     }
 
-    /**
-     * The font family [settings] holds; a name this version does not know reads as the bundled default, and "custom"
-     * reads as the default too because the file it marks is applied apart from this.
-     */
     fun fontOf(settings: BackupSettings): LauncherFont = LauncherFont.fromKey(settings.texts[SettingKey.FONT])
 
-    /**
-     * Whether [settings] asks for the picked font file. The file itself is never in a backup, so this only says
-     * the choice should stay custom while this install still has its file.
-     */
     fun fontIsCustom(settings: BackupSettings): Boolean = settings.texts[SettingKey.FONT] == FONT_CUSTOM
 
-    /**
-     * The launcher's own text size [settings] holds; a file without it, or with a value this version does not
-     * know, reads as the default.
-     */
     fun fontSizeOf(settings: BackupSettings): FontSize = FontSize.fromKey(settings.choices[SettingKey.FONT_SIZE])
 
-    /** The unknown-app icon [settings] holds; a missing or unrecognised value reads as the default. */
     fun unknownAppIconFallbackOf(settings: BackupSettings): UnknownAppIconFallback =
         UnknownAppIconFallback.fromStorageKey(settings.choices[SettingKey.UNKNOWN_APP_ICON_FALLBACK])
 
-    /**
-     * The scheduled summary [settings] holds; a time that does not read is dropped and a file with none falls back
-     * to the default times, so a damaged list never switches the schedule off or breaks it.
-     */
     fun summaryScheduleOf(settings: BackupSettings): SummarySchedule = SummarySchedule.fromStored(
         enabled = settings.flags[SettingKey.NOTIFICATION_SUMMARY_ENABLED],
         times = settings.lists[SettingKey.NOTIFICATION_SUMMARY_TIMES],
     )
 
-    /** The icon rework [settings] asks for; a file without it holds the neutral default. */
     fun iconTweaksOf(settings: BackupSettings): IconTweaks = IconTweaks(
         deriveGlyph = settings.flags[SettingKey.ICON_DERIVE_GLYPH] ?: false,
         contrastPercent = (settings.numbers[SettingKey.ICON_CONTRAST] ?: 0).coerceIn(
@@ -199,7 +163,6 @@ internal object BackupSettingsMapping {
         invert = settings.flags[SettingKey.ICON_INVERT] ?: false,
     )
 
-    /** Whether [settings] asks for themed icons; a file without the flag holds the off default. */
     fun themedIconsOf(settings: BackupSettings): Boolean = settings.flags[SettingKey.THEMED_ICONS] ?: false
 
     private fun accentAndGestureEntries(

@@ -4,7 +4,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 
-/** Vertical segmented card shape for [position] (20 dp outer corners, 4 dp inner seams). */
 fun segmentedCardShape(position: SegmentedPosition): RoundedCornerShape = when (position) {
     SegmentedPosition.Single -> RoundedCornerShape(CornerRadius.SegmentedOuter)
 
@@ -25,11 +24,9 @@ fun segmentedCardShape(position: SegmentedPosition): RoundedCornerShape = when (
     )
 }
 
-/** Vertical segmented card shape for item [index] in a group of [count] items. */
 fun segmentedCardShape(index: Int, count: Int): RoundedCornerShape =
     segmentedCardShape(segmentedPositionFor(index = index, count = count))
 
-/** Corner radii of one tile, in layout-direction order, so a tile can morph between two sets. */
 internal data class TileCorners(val topStart: Dp, val topEnd: Dp, val bottomEnd: Dp, val bottomStart: Dp) {
     fun toShape(): RoundedCornerShape = RoundedCornerShape(topStart, topEnd, bottomEnd, bottomStart)
 
@@ -38,7 +35,6 @@ internal data class TileCorners(val topStart: Dp, val topEnd: Dp, val bottomEnd:
     }
 }
 
-/** Resting corners of a connected button tile at [position]: outer at the group's ends, inner at the seams. */
 internal fun connectedButtonCorners(position: SegmentedPosition): TileCorners = when (position) {
     SegmentedPosition.Single -> TileCorners.all(CornerRadius.SegmentedOuter)
 
@@ -59,10 +55,8 @@ internal fun connectedButtonCorners(position: SegmentedPosition): TileCorners = 
     )
 }
 
-/** Horizontal connected button shape for [position]: the segmented card 20 dp / 4 dp corners; RTL-aware. */
 fun connectedButtonShape(position: SegmentedPosition): RoundedCornerShape =
     connectedButtonCorners(position).toShape()
 
-/** Horizontal connected button shape for tile [index] in a group of [count] tiles. */
 fun connectedButtonShape(index: Int, count: Int): RoundedCornerShape =
     connectedButtonShape(segmentedPositionFor(index = index, count = count))

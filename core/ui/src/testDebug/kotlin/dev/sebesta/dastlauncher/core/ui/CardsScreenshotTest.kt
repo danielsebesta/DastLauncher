@@ -33,15 +33,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records this module's cards and explanations in light, dark, 200 % font scale and right to left, in dark at
- * 200 % font scale and in a seeded colour scheme. The loaded icon is recorded only in light, dark and the seeded
- * scheme: its fixed-size, text-free picture does not change with font scale or direction, so its dark 200 % capture
- * was byte-identical to its dark capture and is not recorded.
- *
- * Record with `./gradlew :core:ui:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1600dp-xhdpi")
@@ -70,7 +61,6 @@ internal class CardsScreenshotTest(private val case: Case) {
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
-                    // A surface, as in production: it provides the content colour the uncoloured text takes.
                     Surface(
                         modifier = Modifier.fillMaxWidth().testTag(CARD_TAG),
                         color = MaterialTheme.colorScheme.background,
@@ -92,11 +82,6 @@ internal class CardsScreenshotTest(private val case: Case) {
         )
     }
 
-    /**
-     * Draws the first frame before anything captures this scene. Without it the blank surface also starves
-     * `waitForLoadedIcons` of pixels to recognise, which surfaces as a `ComposeTimeoutException` instead of a
-     * blank golden.
-     */
     private fun awaitFirstFrameBeforeCapture() =
         awaitFirstFrame(
             waitForIdle = composeRule::waitForIdle,
@@ -104,11 +89,6 @@ internal class CardsScreenshotTest(private val case: Case) {
             redraw = { composeRule.runOnUiThread { hostView?.rootView?.invalidate() } },
         )
 
-    /**
-     * The preview loader answers on a background dispatcher, so the golden waits for both pictures: the adaptive
-     * icon's white foreground at its centre, and the legacy icon's saturated colour over its plate. Alpha alone is
-     * not enough, as the plate is already opaque while its icon is still being asked for.
-     */
     private fun waitForLoadedIcons() {
         composeRule.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
             val adaptive = composeRule.onNodeWithTag(LOADED_ICON_TAG).captureToImage().toPixelMap()

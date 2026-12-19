@@ -10,7 +10,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** What the activity adds: gamepad A as a click, the stick as the D-pad, and the launcher keys nobody else took. */
 @RunWith(RobolectricTestRunner::class)
 class LauncherInputBridgeTest {
     private val host = LauncherKeyHost()

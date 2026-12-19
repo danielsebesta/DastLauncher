@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** Behaves like the real repository: a change on the device shows only after [refresh]. */
 class FakeHomeRoleRepository(var isHomeAppOnDevice: Boolean) : HomeRoleRepository {
     private val lastReadIsHomeApp = MutableStateFlow(isHomeAppOnDevice)
 

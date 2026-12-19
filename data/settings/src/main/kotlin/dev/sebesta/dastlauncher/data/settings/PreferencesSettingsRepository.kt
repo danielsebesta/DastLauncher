@@ -27,15 +27,6 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The settings in one Preferences DataStore file. The theme, icon shape and font choices are delegated to
- * [LauncherSettingsStore], which keeps them in the same file, and the wallpaper dim to [HomeSettingsStore], which has
- * kept that one value for home since before the slider existed; the values here are stored under stable names that
- * survive storage changes, so an export can carry them (settings spec rule 50); the names are the ones of the backup
- * format.
- *
- * A damaged file is treated as empty, which leaves every value at its default (settings spec section 3).
- */
 @Suppress("TooManyFunctions")
 @Singleton
 internal class PreferencesSettingsRepository @Inject constructor(
@@ -62,7 +53,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
         )
     }
 
-    /** The font the two stores hold together: the platform choice, or the bundled family this module stores. */
     private val launcherFont: Flow<LauncherFont> =
         combine(values, launcherSettings.useSystemFont) { preferences, system ->
             preferences.launcherFont(systemFont = system)
@@ -85,10 +75,7 @@ internal class PreferencesSettingsRepository @Inject constructor(
                 ?.takeIf { reference -> customFonts.file(reference) != null },
         )
     }.onEach { appearance ->
-        // The theme cannot take AppearanceSettings (the app module wires it), so the resolved file is
-        // published for the design system to pick up; a missing file publishes null and the default returns.
         CustomFontState.file = appearance.customFont?.let(customFonts::file)
-        // The glance clock's heavy face is read outside the type scale, so the family is published too.
         LauncherFontState.font = appearance.font
     }
 
@@ -190,8 +177,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 
     override suspend fun setCustomFont(font: CustomFont?) {
-        // Fail closed: a reference that is not a plain stored name is never persisted, and the current choice
-        // (and its file) is left exactly as it was. Import only ever produces `font-<uuid>` names.
         if (font != null && !font.fileName.isStoredCustomFontFileName()) return
         val previous = values.first().customFont()
         dataStore.edit { preferences ->
@@ -285,12 +270,6 @@ internal class PreferencesSettingsRepository @Inject constructor(
     }
 }
 
-/**
- * The Dast Button as stored. Before it was first written, an install that had the corner quick actions (parity X5)
- * on reads Quick actions as its tap, so that button keeps doing what it did; otherwise the search button's own
- * stored actions carry over, and the defaults rule when there are none. The tap never reads as
- * [DastButtonAction.Nothing]: the switch turns the button off instead.
- */
 internal fun Preferences.dastButton(): DastButtonSettings {
     val defaults = DastButtonSettings()
     val legacyTap = if (this[StoredKeys.LegacyCornerActionEnabled] == true) {

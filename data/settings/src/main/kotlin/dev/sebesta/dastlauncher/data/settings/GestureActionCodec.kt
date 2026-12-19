@@ -3,16 +3,6 @@ package dev.sebesta.dastlauncher.data.settings
 import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 
-/**
- * The stored form of a bound action: a stable name, with an "Open an app" payload as
- * `open_app|<package>|<activity>|<profile>` (package and activity names never contain `|`).
- *
- * Reading accepts the wire names written here and the names of the deleted payload-less enum in
- * `data/settings` ("OpenSearch" and friends), so a value written by that model still reads. Its
- * `OpenAnApp` entry named no app, so it has no valid sealed equivalent: it reads as
- * [GestureAction.Nothing] (unbound) rather than inventing a package. An unknown or damaged value
- * falls back to the gesture's default, like every other stored setting.
- */
 internal object GestureActionCodec {
     fun encode(action: GestureAction): String = when (action) {
         GestureAction.Nothing -> "nothing"
@@ -83,7 +73,6 @@ internal object GestureActionCodec {
         "open_app_info" to GestureAction.OpenAppInfo,
         "openappinfo" to GestureAction.OpenAppInfo,
 
-        // The deleted payload-less enum entry: no app was ever stored with it, so it is unbound.
         "open_an_app" to GestureAction.Nothing,
         "openanapp" to GestureAction.Nothing,
     )

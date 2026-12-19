@@ -37,13 +37,6 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
-/**
- * A folder among the favourites, drawn like an app row by the design system's [DesignSystemAppRow]: the first
- * apps' icons in a small grid in the icon's place, the name and how many apps it holds. No card, no border
- * (home design brief 1). A tap, a long-press or a swipe toward the thumb opens its Folder sheet, which is where
- * its apps are (folders spec rule 2). Like [AppRow], this adapter only wires the swipe offset, the scrub alpha
- * and highlight, and the row's window bounds.
- */
 @Composable
 internal fun FolderRow(
     folder: HomeFavourite.Folder,
@@ -58,7 +51,6 @@ internal fun FolderRow(
     val count = pluralStringResource(R.plurals.home_folder_item_count, folder.members.size, folder.members.size)
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val onClick = remember(environment, folder.id) { { environment.onFolder(folder.id) } }
-    // Per row through derived state, as in AppRow: only this folder's own flip recomposes it.
     val inUse by remember(environment, key) {
         derivedStateOf { environment.rowInUse(RowLayer.Favourites, key) }
     }
@@ -92,7 +84,6 @@ internal fun FolderRow(
     )
 }
 
-/** How many apps the folder holds, under its name; the row's state description speaks the same count. */
 @Composable
 private fun FolderCount(count: String) {
     Text(
@@ -102,11 +93,6 @@ private fun FolderCount(count: String) {
     )
 }
 
-/**
- * The first four apps' icons in two rows of two on a tonal plate in the user's icon shape, the size of an app icon,
- * so the folder carries the same visual weight as the app rows around it (night lane, bug 2). The grid is centred on
- * the plate and filled from the start.
- */
 @Composable
 private fun FolderIcons(members: List<HomeFolderMember>) {
     val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }

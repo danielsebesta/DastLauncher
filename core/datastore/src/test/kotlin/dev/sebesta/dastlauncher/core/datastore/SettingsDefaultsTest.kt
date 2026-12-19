@@ -10,9 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The interface-level defaults a store that does not override them inherits, and the install states. */
 class SettingsDefaultsTest {
-    /** Only the abstract members; everything with a default is inherited. */
     private class MinimalStore : LauncherSettingsStore {
         override val iconPacks: Flow<List<String>> = flowOf(emptyList())
         override val respectDoNotDisturb: Flow<Boolean> = flowOf(true)
@@ -38,7 +36,6 @@ class SettingsDefaultsTest {
         assertFalse(store.materialSymbolsDefault.first())
         assertEquals("app_icon", store.unknownAppIconFallbackKey.first())
         assertEquals(0, store.homeBlockOffsetDp.first())
-        // The inherited setters accept and ignore.
         store.setMaterialSymbolsDefault(true)
         store.setUnknownAppIconFallbackKey("ring")
         store.setHomeBlockOffsetDp(120)

@@ -6,10 +6,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The clock's ink and its muted tone keep 3:1 (large text) over every colour a wallpaper reports, at the dim home
- * actually draws, for wallpapers from black to white, alone and beside a dark colour as on the stock wallpaper.
- */
 class EffectiveWallpaperDimTest {
     private val greys = (0..255 step GREY_STEP).map { Color(it, it, it) }
     private val navy = Color(0xFF10101C)
@@ -51,7 +47,6 @@ class EffectiveWallpaperDimTest {
         val colors = resolveOnWallpaperColors(hint, dim)
         val cloud = Color.Black.copy(alpha = dim).compositeOver(stockCloud)
 
-        // On the device the 25 % dim left white ink at 2.35:1 and the muted line at 1.87:1 over the cloud.
         assertEquals(0.39f, dim, 0.011f)
         assertTrue(contrast(colors.onWallpaper, cloud) >= 3.4f)
         assertTrue(contrast(colors.onWallpaperMuted, cloud) >= MIN_LARGE_TEXT_CONTRAST)

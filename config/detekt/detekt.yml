@@ -1,26 +1,15 @@
-# Applied on top of detekt's default configuration (buildUponDefaultConfig), so only deviations are listed here.
-
 naming:
   FunctionNaming:
-    # Composable functions are named like types. Full analysis resolves annotations
-    # to their FQCN (AnnotationExcluder, AnalysisMode.Full), so both names are listed.
     ignoreAnnotated:
       - Composable
       - androidx.compose.runtime.Composable
 
 complexity:
   LongParameterList:
-    # detekt 2.0.0-alpha.8 has one cap (allowedFunctionParameters: 5, fires when the
-    # count is greater) and no second cap for @Composable. ignoreDefaultParameters
-    # would still flag SettingsSliderRow, which has 6 parameters without defaults.
-    # The annotation suppressor is the composable-specific control. Ordinary
-    # functions and constructors stay at 5.
     ignoreAnnotated:
       - Composable
       - androidx.compose.runtime.Composable
   TooManyFunctions:
-    # The default test-folder excludes, plus this repo's testDebug source set (Robolectric tests for the debug
-    # variant), which the default `**/test/**` glob does not match.
     excludes: ['**/test/**', '**/testDebug/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/androidHostTest/**', '**/jsTest/**', '**/webTest/**', '**/iosTest/**']
 
 style:
@@ -28,15 +17,10 @@ style:
     max: 3
     excludeGuardClauses: true
   MagicNumber:
-    # The default test-folder excludes, plus testDebug as above.
     excludes: ['**/test/**', '**/testDebug/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/androidUnitTest/**', '**/androidInstrumentedTest/**', '**/androidHostTest/**', '**/jsTest/**', '**/webTest/**', '**/iosTest/**', '**/*.kts']
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
   UnusedPrivateFunction:
-    # Previews are private and only called by the tooling. The suppressor matches the
-    # annotation on the function, not meta-annotations, so a multi-preview annotation
-    # that is itself marked @Preview needs its own entry. Full analysis matches the
-    # resolved FQCN; the simple name stays for light analysis.
     ignoreAnnotated:
       - Preview
       - androidx.compose.ui.tooling.preview.Preview
@@ -50,10 +34,6 @@ style:
       - dev.sebesta.dastlauncher.feature.mediacard.preview.PreviewMediaCardConditions
       - PreviewGlanceConditions
       - dev.sebesta.dastlauncher.feature.glance.preview.PreviewGlanceConditions
-  # Token discipline (F-20, WP-1): feature code reads colours, shapes and motion from the theme in
-  # core/designsystem, never from raw literals. Constructor calls are matched by their <init> signature.
-  # Color.Transparent and Color.Black mask/indicator values are property accesses, not calls, so they stay
-  # legal. Raw values stay legal where they belong: inside core/designsystem and in preview/test code.
   ForbiddenMethodCall:
     active: true
     excludes:
@@ -75,10 +55,6 @@ style:
         value: 'androidx.compose.animation.core.tween'
       - reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
         value: 'androidx.compose.animation.core.keyframes'
-  # ForbiddenMethodCall needs type resolution; this import ban is the always-on layer for the shape and
-  # duration factories. The Color import stays legal: Color.Transparent/Black mask and indicator values
-  # are property accesses, not raw colours (F-20 calls them acceptable), and their constructors are
-  # covered by ForbiddenMethodCall above.
   ForbiddenImport:
     active: true
     excludes:
@@ -95,7 +71,6 @@ style:
       - value: 'androidx.compose.animation.core.keyframes'
         reason: 'Durations belong to the theme motion scheme; use MaterialTheme.motionScheme in feature code.'
 
-# Compose rules (io.nlopez.compose.rules:detekt) are off until enabled here. Opt-in rules stay off unless noted.
 Compose:
   ComposableAnnotationNaming:
     active: true
@@ -112,7 +87,6 @@ Compose:
       - LocalWallpaperHint
       - LocalReducedMotion
       - LocalReducedEffects
-      # User-selected theme behavior used across design-system components and feature trees.
       - LocalHapticsEnabled
       - LocalListDensity
       - LocalSampleWallpaper
@@ -120,11 +94,8 @@ Compose:
       - LocalAppIconLoader
       - LocalAppIconShape
       - LocalInsideWallpaperCard
-      # Settings search: the row to point at and the page that scrolls to it reach any row without threading
-      # both through every page composable.
       - LocalSettingHighlight
       - LocalSettingsPageScroll
-      # The window's one owner of the system-bar icon tone: home and search ask it from deep inside their trees.
       - LocalSystemBarIconsHost
   CompositionLocalNaming:
     active: true

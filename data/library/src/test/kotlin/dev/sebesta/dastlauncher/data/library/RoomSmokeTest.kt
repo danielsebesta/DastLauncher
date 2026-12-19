@@ -10,7 +10,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** Proves that KSP generates a working Room 3 database with the current toolchain. */
 @RunWith(RobolectricTestRunner::class)
 class RoomSmokeTest {
     private val database = Room

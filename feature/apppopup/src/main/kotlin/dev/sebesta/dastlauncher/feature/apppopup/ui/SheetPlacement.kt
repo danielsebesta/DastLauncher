@@ -5,10 +5,6 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetFrame
 
-/**
- * The material sheet is centred. Thumb side is a physical edge, so the sheet is measured at its
- * frame width and placed from the left of the window.
- */
 internal fun Modifier.thumbSideSheet(frame: SheetFrame): Modifier = layout { measurable, constraints ->
     if (constraints.maxWidth == Constraints.Infinity) {
         val placeable = measurable.measure(constraints)

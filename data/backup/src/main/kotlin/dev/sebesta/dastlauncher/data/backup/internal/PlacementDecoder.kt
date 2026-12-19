@@ -13,21 +13,12 @@ internal fun widgetItem(obj: JsonValue.Obj?): ItemRead<WidgetPlacement> {
     val privateShape = obj != null && buildWidget(obj, ProfileKind.PERSONAL) != null
     return when {
         profile is ProfileRead.Private && placement == null && privateShape -> ItemRead.Drop
-
         profile is ProfileRead.Public && placement != null -> ItemRead.Keep(placement)
-
-        // A surface this version does not know (a newer file) drops the one widget, like an unknown
-        // hidden level, instead of silently landing it on the widget page.
         dropsUnknownSurface(profile, obj) -> ItemRead.Drop
-
         else -> ItemRead.Invalid
     }
 }
 
-/**
- * A file from a newer version that names a surface this build does not know drops that one widget
- * rather than landing it somewhere else. Split out of [widgetItem] to keep the decision chain flat.
- */
 private fun dropsUnknownSurface(profile: ProfileRead, obj: JsonValue.Obj?): Boolean =
     profile is ProfileRead.Public && obj != null && unknownSurface(obj) &&
         buildWidget(obj, ProfileKind.PERSONAL, WidgetSurface.WIDGET_PAGE) != null
@@ -84,7 +75,6 @@ private fun buildWidget(
                 fullWidth = obj.bool("fullWidth") ?: false,
                 sortOrder = obj.int("sortOrder")?.coerceAtLeast(0) ?: 0,
                 fillsScreen = fillsScreen,
-                // The flags are mutually exclusive; a file setting both keeps the stronger one.
                 replacesClock = obj.replacesClockFlag() && !fillsScreen,
             ),
         )

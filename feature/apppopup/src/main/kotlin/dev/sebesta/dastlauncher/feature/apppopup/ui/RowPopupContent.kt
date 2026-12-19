@@ -37,11 +37,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.RowPopupBlocks
 import dev.sebesta.dastlauncher.feature.apppopup.logic.blocks
 
-/**
- * The card's content, top to bottom as rule 55 orders it. Each block is present only when it has something to show;
- * an app with no notifications has no Notifications heading and no empty line. The card around it and the "More
- * options" footer under it are [RowPopup]'s.
- */
 @Composable
 internal fun RowPopupContent(
     state: RowPopupUiState,
@@ -150,7 +145,6 @@ private fun RowPopupAccessPrompt(
     }
 }
 
-/** The shortcut block, or the "Nothing to show" line when no block above it had anything either. */
 @Composable
 private fun ShortcutsOrNothing(
     blocks: RowPopupBlocks,

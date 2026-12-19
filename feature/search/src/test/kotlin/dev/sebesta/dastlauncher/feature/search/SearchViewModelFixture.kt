@@ -71,7 +71,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The fakes, the ViewModel factory and the reading helpers the search ViewModel tests share. */
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class SearchViewModelFixture {
     internal companion object {
@@ -86,7 +85,6 @@ abstract class SearchViewModelFixture {
     internal val engine = FakeSearchEngine()
     internal val index = FakeAppIndexRepository(indexOf(maps, workMail))
 
-    // Frozen clock: wall-clock decay could push a fixture score just below its usage-level bound mid-test.
     internal val usage = RecordingUsageStore(InMemoryUsageStore(clock = { 0L }))
     internal val launcher = FakeAppLauncher()
     internal val contactOpener = FakeContactOpener()

@@ -16,7 +16,6 @@ internal val Context.perAppIconChoiceStore by preferencesDataStore(
 
 internal typealias IconChoicePreferences = Preferences
 
-/** The per-app icon choice store, distinct from other modules' qualified stores. */
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class IconChoiceDataStore

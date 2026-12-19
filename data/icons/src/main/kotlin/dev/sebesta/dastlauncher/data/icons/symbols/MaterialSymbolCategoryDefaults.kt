@@ -2,16 +2,6 @@ package dev.sebesta.dastlauncher.data.icons.symbols
 
 import android.content.pm.ApplicationInfo
 
-/**
- * Category→glyph table: Game→sports_esports, Audio→music_note, Video→movie, Image→photo_library,
- * Social→chat, News→newspaper, Maps→map, Productivity→checklist, which any standard-intent glyph overrides because
- * calendars, mail and file managers all file themselves under Productivity. The intent classifier maps
- * dial→phone, SMS→chat, web→public, camera→photo_camera, image content→photo_library,
- * audio content→music_note and video content→movie. A package in the curated table below wins over
- * the category, which wins over the intent: a store category is often wrong for a famous app (Chrome files itself
- * under Productivity), and a contacts app also answers the dial intent. Every returned name is checked against the
- * bundled catalog. Returns null when there is no confident match, and the app then keeps its own icon.
- */
 object MaterialSymbolCategoryDefaults {
     fun symbolFor(category: Int?, intentSymbol: String?, packageName: String): String? =
         if (packageName in KEEP_OWN_ICON) {
@@ -26,7 +16,6 @@ object MaterialSymbolCategoryDefaults {
 
     fun symbolFor(category: Int?, packageName: String): String? = symbolFor(category, null, packageName)
 
-    // The catalog has no person glyph, and the intent classifier would call these apps phones.
     private val KEEP_OWN_ICON = setOf(
         "com.android.contacts",
         "com.google.android.contacts",

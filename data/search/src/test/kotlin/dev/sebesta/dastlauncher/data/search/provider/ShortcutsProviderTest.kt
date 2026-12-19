@@ -24,19 +24,18 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
-import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/** App shortcuts in search: the home role they need, both labels, and the app each row belongs to. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShortcutsProviderTest {
     private val calendar = app("Calendar", "com.example.calendar")
@@ -91,7 +90,6 @@ class ShortcutsProviderTest {
         index.value = index.value.copy(profiles = profiles.toList())
     }
 
-    /** The device-settings rows this device offers: Wi-Fi, Bluetooth and Display, with their Czech names. */
     private fun offeredPages() = SettingPageShortcuts(
         settingsPackage = SETTINGS_PACKAGE,
         pages = listOf(
@@ -114,7 +112,6 @@ class ShortcutsProviderTest {
         index.value = indexOf(listOf(calendar, mail, settingsApp))
         shortcuts.put(
             settingsApp,
-            // The Settings app writes its label with a non-breaking hyphen.
             ShortcutRecord("wifi", "Wi\u2011Fi", null),
             ShortcutRecord("bluetooth", "bluetooth", "Bluetooth"),
             ShortcutRecord("battery", "Battery", null),
@@ -137,7 +134,6 @@ class ShortcutsProviderTest {
         val provider = provider(offeredPages())
 
         assertEquals(listOf("Battery"), provider.titles("battery"))
-        // A synonym of a page is not its name, so a shortcut called by it is a different screen.
         assertEquals(listOf("Wireless debugging"), provider.titles("wireless"))
     }
 
@@ -214,8 +210,6 @@ class ShortcutsProviderTest {
         val rows = provider.rows("morning")
         assertEquals(listOf("Morning paper"), rows.map { it.entry.title })
         assertEquals("Browser", rows.single().entry.subtitle)
-        // The pinned read of the browser package gives the same shortcut; it is not found twice,
-        // and its own label still finds the one row.
         assertEquals(listOf("Morning paper"), provider.titles("example"))
     }
 
@@ -278,13 +272,11 @@ class ShortcutsProviderTest {
     )
 }
 
-/** The rows a provider answers with, matched and ranked as search ranks them. */
 private suspend fun ShortcutsProvider.rows(text: String): List<EntryResult> =
     search(SearchQuery(text, withTransliteration)).first().map { it as EntryResult }
 
 private suspend fun ShortcutsProvider.titles(text: String): List<String> = rows(text).map { it.entry.title }
 
-/** Shortcuts a test scripts per package, and which packages refuse. */
 private class FakeShortcutSource(var host: Boolean) : ShortcutSource {
     private val byPackage = HashMap<String, List<ShortcutRecord>>()
     private val byPackageSerial = HashMap<Pair<String, Long>, List<ShortcutRecord>>()

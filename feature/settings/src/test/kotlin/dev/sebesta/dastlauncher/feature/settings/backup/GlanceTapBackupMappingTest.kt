@@ -9,10 +9,6 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * The glance tap actions in a backup (glance spec section 4): each target travels as one choice, an app binding
- * adds its package and activity texts, and a file without them reads as the spec defaults.
- */
 class GlanceTapBackupMappingTest {
     @Test
     fun everyNamedActionRoundTrips() {

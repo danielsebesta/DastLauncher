@@ -11,7 +11,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** Why the picked font file was refused, with the way out (parity C8). */
 @Composable
 internal fun FontImportErrorDialog(reason: FontImportResult.Rejection, onDismiss: () -> Unit) {
     AlertDialog(

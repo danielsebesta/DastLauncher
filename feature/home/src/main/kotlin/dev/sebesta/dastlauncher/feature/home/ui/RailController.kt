@@ -20,10 +20,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * Runs the rail's scrub gesture and holds what the rail draws. Per-move values live in snapshot state that is read
- * only while drawing, so scrubbing never recomposes home.
- */
 @Stable
 internal class RailController(
     private val scope: CoroutineScope,
@@ -55,22 +51,12 @@ internal class RailController(
     val edgeDistance = mutableFloatStateOf(0f)
     val choosing = mutableStateOf(false)
 
-    /** True while the finger is scrubbing or a preview places a bubble on the rail. */
     val hasBubble = mutableStateOf(initialStrength > 0f)
 
-    /**
-     * The wave's reveal: 0 at rest, 1 while the finger is down. The only animated value of a scrub; the glyphs and the
-     * bubble follow the finger in the same frame (see [frame]).
-     */
     val strength = Animatable(initialStrength)
 
-    /** The bubble's measured diameter, 0 until it has been laid out; it caps the wave so the bubble fits. */
     val bubbleDiameter = mutableFloatStateOf(0f)
 
-    /**
-     * The wave for this frame, from the finger's position and the reveal. Read it only while drawing or in a graphics
-     * layer: it reads the per-move state, and reading that in composition would recompose home on every move.
-     */
     fun frame(fallbackBubbleDiameter: Float): RailWaveFrame {
         val measured = bubbleDiameter.floatValue
         return RailWaveFrame(

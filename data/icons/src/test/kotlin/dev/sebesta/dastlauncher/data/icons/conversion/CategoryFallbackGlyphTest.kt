@@ -39,7 +39,6 @@ class CategoryFallbackGlyphTest {
 
     @Test
     fun `intent and known package refine the category as the symbols default does`() {
-        // A calendar files itself under productivity; the intent glyph wins there.
         val calendar = CategoryFallbackGlyph.forCategory(
             ApplicationInfo.CATEGORY_PRODUCTIVITY,
             intentSymbol = "calendar_today",
@@ -49,7 +48,6 @@ class CategoryFallbackGlyphTest {
             CategoryFallbackGlyph.Symbol("calendar_today", ApplicationInfo.CATEGORY_PRODUCTIVITY),
             calendar,
         )
-        // Contacts keep their own icon under the symbols default, but a fallback still needs a glyph.
         val contacts = CategoryFallbackGlyph.forCategory(
             ApplicationInfo.CATEGORY_SOCIAL,
             packageName = "com.google.android.contacts",

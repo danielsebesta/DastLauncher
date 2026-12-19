@@ -8,7 +8,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.search.ShortcutLauncher
 import javax.inject.Inject
 
-/** Starts shortcuts through [LauncherApps], in the profile the row belongs to. */
 internal class LauncherAppsShortcutLauncher @Inject constructor(
     @ApplicationContext context: Context,
 ) : ShortcutLauncher {

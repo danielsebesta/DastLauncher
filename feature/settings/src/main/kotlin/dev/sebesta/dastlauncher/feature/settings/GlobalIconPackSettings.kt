@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** Settings-facing access to the existing global pack order and the installed pack catalog. */
 internal interface GlobalIconPackSettings {
     val selectedPackages: Flow<List<String>>
     val installedPacks: Flow<List<InstalledIconPackOption>>

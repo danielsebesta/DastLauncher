@@ -32,15 +32,9 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/** From this font scale on, the age moves to its own line so the title keeps room. */
 private const val STACKED_FONT_SCALE = 1.5f
 private const val PREVIEW_MINUTES_AGO = 5L
 
-/**
- * One notification of an app: its lock-screen title with its age, and one line of its lock-screen text; a
- * notification a lock screen would hide says only that its contents are hidden. A tap opens it. The end button,
- * also offered as an accessibility action, dismisses just this one while the system lets it go.
- */
 @Composable
 internal fun NotificationSummaryItemRow(
     appLabel: String,
@@ -95,7 +89,6 @@ internal fun NotificationSummaryItemRow(
                 Icon(imageVector = Icons.Outlined.Close, contentDescription = dismissLabel)
             }
         } else {
-            // Keeps the text in the same column as on the rows that have the button.
             Spacer(modifier = Modifier.size(Sizes.MinTouchTarget))
         }
     }
@@ -114,7 +107,6 @@ private fun TitleAndAge(lead: String?, age: String) {
         }
 
         else -> Row {
-            // The age is not weighted, so it is measured first and only the title gives way.
             Text(
                 text = lead,
                 modifier = Modifier.weight(1f, fill = false),

@@ -5,16 +5,11 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.apppopup.FoldSpan
 
-/** Where the sheet sits: [width] wide, [x] from the physical left. */
 internal data class SheetFrame(
     val width: Dp,
     val x: Dp,
 )
 
-/**
- * On a wide window the sheet is at most [PopupMetrics.MaxSheetWidth] and sits on the thumb side.
- * A fold keeps it entirely on that side. Narrow windows use the full width.
- */
 internal fun sheetFrame(windowWidth: Dp, thumbSide: ThumbSide, fold: FoldSpan?): SheetFrame {
     if (windowWidth <= 0.dp) return SheetFrame(width = 0.dp, x = 0.dp)
     val pane = thumbPane(windowWidth, thumbSide, fold)

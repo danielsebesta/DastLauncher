@@ -5,10 +5,6 @@ import android.media.MediaMetadata
 import android.media.session.MediaController.Callback
 import android.media.session.PlaybackState
 
-/**
- * The slice of `MediaController` the repository reads, behind an interface so playback can be tested with a fake.
- * [key] must stay stable while the underlying session lives.
- */
 internal interface SessionController {
     val packageName: String
 

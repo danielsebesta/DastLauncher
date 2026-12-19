@@ -29,11 +29,6 @@ fun rememberDastTopAppBarScroll(): DastTopAppBarScroll {
     return remember(behavior) { DastTopAppBarScroll(behavior) }
 }
 
-/**
- * A page's title bar: Material's small top app bar with the title as a heading and, when [onBack] is set, the back
- * button leading. It takes the top inset itself, so its scrolled colour reaches under the status bar; the page
- * around it keeps clear of the other sides only.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DastTopAppBar(

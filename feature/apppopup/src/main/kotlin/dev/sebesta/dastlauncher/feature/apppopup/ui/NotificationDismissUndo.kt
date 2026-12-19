@@ -4,10 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/**
- * Pending swipe or tap dismissals. [commit] hides the card and reports it; [undo] before that restores it.
- * [hidden] stays set after commit so the card does not flash back before the host drops it from the list.
- */
 internal class NotificationDismissUndo(
     private val onCommit: (String) -> Unit,
 ) {

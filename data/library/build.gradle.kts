@@ -10,7 +10,6 @@ android {
 
 dependencies {
     implementation(project(":core:datastore"))
-    // ModesStore exposes LauncherMode/RestoredModes, so callers need the model on their compile classpath.
     api(project(":core:model"))
     api(libs.kotlinx.coroutines.core)
 

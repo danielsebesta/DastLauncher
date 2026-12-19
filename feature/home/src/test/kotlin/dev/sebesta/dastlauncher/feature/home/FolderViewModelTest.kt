@@ -43,7 +43,6 @@ import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
-/** Folders on home: the rows, the Folder sheet and the App sheet's folder picker (folders spec). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class FolderViewModelTest {
     @get:Rule

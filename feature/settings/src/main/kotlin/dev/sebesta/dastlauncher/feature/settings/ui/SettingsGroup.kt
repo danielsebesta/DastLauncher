@@ -13,10 +13,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * A heading over its card group, the one shape every settings page and the root use. The heading hugs its group:
- * the page's own spacing separates one group from the next, so the eye reads heading and cards as a unit.
- */
 @Composable
 internal fun SettingsGroup(
     heading: String,

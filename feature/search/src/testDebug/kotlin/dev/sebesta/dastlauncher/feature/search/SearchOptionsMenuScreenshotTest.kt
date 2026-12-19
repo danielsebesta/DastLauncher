@@ -19,11 +19,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the open search-field options menu in light and dark.
- *
- * Record with `./gradlew :feature:search:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -46,9 +41,6 @@ internal class SearchOptionsMenuScreenshotTest(
             }
         }
         composeRule.onNodeWithContentDescription("Search options").performClick()
-        // The menu lives in its own popup window, whose surface a screen capture can read mid-frame; the node
-        // capture draws the view itself, so the golden does not depend on that swap, and the shared poll hands back
-        // that same verified node image rather than a fresh window read.
         composeRule.onNodeWithTag(SEARCH_OPTIONS_MENU_TAG)
             .captureNodeImageWhenSettled(composeRule::waitForIdle)
             .captureRoboImage(

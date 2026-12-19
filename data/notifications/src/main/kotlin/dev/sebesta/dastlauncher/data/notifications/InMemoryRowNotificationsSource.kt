@@ -22,16 +22,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The one in-memory copy of what the system delivered, and what every surface reads from.
- *
- * The listener hands over a whole snapshot at a time rather than single events: a key can change importance, a group
- * can lose its summary, and Do Not Disturb can start while the launcher sits open, and a rebuild sees all three. The
- * records live in [NotificationStore]; this class publishes the row indicators derived from them and drops the keys
- * that are no longer there.
- */
 @Singleton
-// One small function per surface operation reads better than fewer large ones.
 @Suppress("TooManyFunctions")
 internal class InMemoryRowNotificationsSource @Inject constructor(
     private val store: NotificationStore,
@@ -46,7 +37,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private val rowsState = MutableStateFlow<Map<NotificationAppKey, AppNotifications>>(emptyMap())
     private val sheetsState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
 
-    /** Filled by the listener service, the only component that can cancel a notification in the system. */
     internal val intentHandlers = NotificationIntentHandlerRegistration()
 
     override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = rowsState.asStateFlow()
@@ -57,7 +47,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         val intent = store.find(key)?.contentIntent ?: return@synchronized false
         val handler = intentHandlers.current() ?: return@synchronized false
         if (!handler.fire(intent)) return@synchronized false
-        // An auto-cancel notification is gone the moment its intent fired, not when the system confirms (rule 17).
         if (store.onOpened(key)) {
             storedKeys = storedKeys - key
             publish()
@@ -76,7 +65,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
             ?: return@synchronized false
         val handler = intentHandlers.current() ?: return@synchronized false
         if (!handler.fireReply(replyAction.intent, replyAction.remoteInput, text)) return@synchronized false
-        // A sent reply is the delivery the owning app asked for; an auto-cancel one is gone at once, as on open.
         if (store.onOpened(key)) {
             storedKeys = storedKeys - key
             publish()
@@ -103,14 +91,10 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 
     init {
-        // The choice is watched here, not only at snapshot time, so flipping it re-draws the rows at once.
         scope.launch { settingsStore.respectDoNotDisturb.collect(::setRespectDoNotDisturb) }
-        // The index is the production source of the visibility facts: locking the private space, pausing a
-        // profile or losing the space purges its rows here too, not only on the system's broadcast (spec §2.7).
         scope.launch { appIndex.index.collect(::applyIndex) }
     }
 
-    /** Mirrors every ready index into the store's profile availability; a lock purges that profile at once. */
     internal fun applyIndex(index: AppIndex) = synchronized(lock) {
         if (index.status != AppIndexStatus.Ready) return@synchronized
         index.profiles.forEach { profile ->
@@ -128,7 +112,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         publish()
     }
 
-    /** Applies the Do Not Disturb choice; with it off, suppressed notifications badge and preview as before. */
     internal fun setRespectDoNotDisturb(respect: Boolean) = synchronized(lock) {
         if (settings.respectDoNotDisturb == respect) return@synchronized
         settings = settings.copy(respectDoNotDisturb = respect)
@@ -136,13 +119,8 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         publish()
     }
 
-    /** Replaces the stored set with one snapshot read from the system (spec §2.1 rule 6). */
     fun replaceAll(notifications: List<IncomingNotification>, filter: InterruptionFilter) = synchronized(lock) {
         store.setInterruptionFilter(filter)
-        // The classifier's input is built here, from the record and the index: locked-private records — a known
-        // locked space, or a serial no profile of a ready index knows — classify as dropped (spec rule 8), so
-        // they reach neither a preview nor a badge nor a sheet. An unlocked private record is kept: the
-        // projection gives it a badge and a sheet in the private section only, never a home preview.
         val index = appIndex.index.value
         val groupChildren = notifications
             .filter { it.flags.group?.summary == false }
@@ -164,23 +142,17 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
         publish()
     }
 
-    /** One notification went away; the rest stay as they were. */
     fun remove(key: String) = synchronized(lock) {
         store.remove(key)
         storedKeys = storedKeys - key
         publish()
     }
 
-    /**
-     * A profile became unavailable (Private Space locked, a profile paused): drop its records now instead of waiting
-     * for their removal callbacks (spec section 2.7).
-     */
     fun setProfileAvailable(profileSerial: Long, available: Boolean) = synchronized(lock) {
         store.setProfileAvailable(profileSerial.toString(), available)
         publish()
     }
 
-    /** Access was revoked or the listener went away: nothing may stay behind (spec section 2.1 rule 7). */
     fun clear() = synchronized(lock) {
         store.revokeAccess()
         storedKeys = emptySet()
@@ -190,7 +162,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     private fun publish() {
         val snapshot = store.snapshot()
         val previews = snapshot.homePreviews.associateByApp { it.packageName to it.profile }
-        // Private Space rows carry their own badge and sheet, never a home preview (spec 2.7).
         val counts = (snapshot.badges + snapshot.privateSpaceBadges).associateByApp { it.packageName to it.profile }
         val sheets = (snapshot.sheets + snapshot.privateSpaceSheets).associateByApp { it.packageName to it.profile }
         val keys = previews.keys + counts.keys
@@ -207,7 +178,6 @@ internal class InMemoryRowNotificationsSource @Inject constructor(
     }
 }
 
-/** The newest notification of an app, as the row under it reads it. */
 internal fun HomePreview.toRowPreview() = RowNotificationPreview(
     key = key,
     text = text,
@@ -221,7 +191,6 @@ private inline fun <T> List<T>.associateByApp(identity: (T) -> Pair<String, Prof
         profile.serialOrNull()?.let { NotificationAppKey(packageName, it) to item }
     }.toMap()
 
-/** The inbox keeps a profile as text; the number it was built from is the profile's own serial. */
 private fun ProfileRef.serialOrNull(): Long? = id.toLongOrNull()
 
 private fun IncomingNotification.groupIdentity(): String =

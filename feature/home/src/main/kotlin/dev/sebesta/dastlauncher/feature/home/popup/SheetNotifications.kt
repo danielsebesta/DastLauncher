@@ -11,10 +11,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource as NotificationStoreSource
 
-/**
- * The Row popup's cards for one app, read from the in-memory notification store. The card buttons go back to the
- * same store: opening fires the notification's own intent there, dismissing cancels it through the listener.
- */
 internal class SheetNotifications(private val store: NotificationStoreSource) : RowNotificationsSource {
     override fun notifications(packageName: String, profileSerial: Long): Flow<List<RowNotification>> =
         store.sheets.map { sheets ->

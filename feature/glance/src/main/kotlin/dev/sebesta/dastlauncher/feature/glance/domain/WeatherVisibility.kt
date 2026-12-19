@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.glance.domain
 
-/** Whether the inline weather chip is shown. Stale and missing readings are omitted from the header. */
 internal sealed interface WeatherVisibility {
     data object Off : WeatherVisibility
 

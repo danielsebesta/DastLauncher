@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.library
 
-/** One favourites row, in the user's order. The first item is the top row. */
 sealed interface FavouriteItem {
     data class App(val key: AppKey) : FavouriteItem
 

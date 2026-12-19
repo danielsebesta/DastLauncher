@@ -11,10 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.offset
 
-/**
- * Pads the search surface by the raw system bar, cutout and IME insets directly in layout, bypassing Compose's
- * consumed-insets chain (`ModifierLocalConsumedWindowInsets`) so parent layers in Home's window cannot zero them out.
- */
 @Composable
 internal fun Modifier.searchWindowInsetsPadding(
     statusBars: WindowInsets = WindowInsets.statusBars,

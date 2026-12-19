@@ -36,10 +36,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The home settings the settings screen writes: the Settings row and its accessibility action at the end of the app
- * list, the hidden rail, and hidden favourite labels (settings spec rules 13, 37 and 39).
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeSettingsTest {
@@ -58,8 +54,6 @@ class HomeSettingsTest {
             preferences = preferences ?: HomePreferences(thumbSide = thumbSide),
         )
 
-    // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
-    // actions, and the settle itself is covered by HomePressDeciderTest.
     private fun record(event: HomeEvent) {
         val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
             event is HomeEvent.AppListOpenChanged
@@ -98,11 +92,9 @@ class HomeSettingsTest {
     fun theEndOfTheAppListHoldsTheSettingsRow() {
         show(ready())
 
-        // At rest the list is not in the column; touching the rail opens it (design brief section 1).
         setRailProgress(3f)
         assertTrue(headingNodes("C").isNotEmpty())
 
-        // The preview apps include one named "Settings", so the terminal row is the last node with that text.
         val list = compose.onNode(hasScrollAction())
         val lastIndex = list.fetchSemanticsNode().config[SemanticsProperties.CollectionInfo].rowCount - 1
         list.performSemanticsAction(SemanticsActions.ScrollToIndex) { it(lastIndex) }

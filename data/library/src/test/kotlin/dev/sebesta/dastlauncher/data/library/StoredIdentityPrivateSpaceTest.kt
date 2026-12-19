@@ -6,11 +6,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
-/**
- * The stored identity is a primary key and part of every backup/restore of this
- * module, so its exact shape is pinned here: changing the separator, the kind
- * strings or the profile strings would orphan every existing row.
- */
 class StoredIdentityPrivateSpaceTest {
     @Test
     fun `app identity is the persisted kind package activity profile tuple`() {
@@ -43,7 +38,6 @@ class StoredIdentityPrivateSpaceTest {
 
         val identities = listOf(main.identity(), otherActivity.identity(), work.identity(), shortcut.identity())
         assertEquals(identities.size, identities.toSet().size)
-        // The same key always mints the same identity, whichever wrapper asks.
         assertEquals(main.identity(), LibraryTarget.App(main).identity())
         assertEquals(shortcut.identity(), LibraryTarget.Shortcut(shortcut).identity())
     }
@@ -83,9 +77,6 @@ class StoredIdentityPrivateSpaceTest {
 
     @Test
     fun `a stored private or unknown profile is refused rather than surfaced`() {
-        // Fail-closed: a planted or future "private" row must never be read back
-        // as a listable profile. It currently fails by throwing; see the batch
-        // README finding on unknown stored values crashing flow collection.
         for (stored in listOf("private", "clone", "", "Personal", "PERSONAL", " personal")) {
             assertThrows(IllegalStateException::class.java) { parseProfile(stored) }
         }
@@ -102,8 +93,6 @@ class StoredIdentityPrivateSpaceTest {
 
     @Test
     fun `enum order that stored text and tie breaks rely on is stable`() {
-        // PopupContentEntity joins hidden blocks in enum order, and launch
-        // history breaks score ties by profile, so both orders are observable.
         assertEquals(
             listOf(PopupContentBlock.Widget, PopupContentBlock.Notifications, PopupContentBlock.Shortcuts),
             PopupContentBlock.entries,

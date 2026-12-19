@@ -16,15 +16,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * How far a predictive back gesture has gone over a surface that previews it, from 0 (not started) to 1.
- *
- * Read [progress] while drawing, in a `graphicsLayer` block, so the gesture's frames redraw the surface without
- * recomposing it. A cancelled gesture settles back to 0 on the theme's effects spec instead of jumping (at once when
- * the system's animator scale is 0), and a new gesture takes over from wherever that settle is. A committed gesture
- * keeps its progress, so the surface's exit continues from the frame the finger left it on; [reset] clears it once
- * the surface is gone.
- */
 @Stable
 class BackPreview internal constructor(
     private val scope: CoroutineScope,
@@ -39,7 +30,6 @@ class BackPreview internal constructor(
         animatable.snapTo(progress.coerceIn(0f, 1f))
     }
 
-    // The gesture's own coroutine is cancelled by the time this runs, so the settle needs a scope of its own.
     internal fun settle() {
         scope.launch {
             if (coroutineContext.motionDurationScale() <= 0f) {
@@ -50,7 +40,6 @@ class BackPreview internal constructor(
         }
     }
 
-    /** Back to 0 at once, for a surface that stays on screen after the gesture committed, such as a settings root. */
     fun reset() {
         scope.launch { animatable.snapTo(0f) }
     }
@@ -63,10 +52,6 @@ fun rememberBackPreview(): BackPreview {
     return remember(scope) { BackPreview(scope) { settleSpec } }
 }
 
-/**
- * A predictive back handler that drives [preview] and runs [onBack] when the gesture commits. With reduced motion,
- * or on a system that delivers only the completed back, there is no preview and the commit runs at once.
- */
 @Composable
 fun BackPreviewHandler(preview: BackPreview, enabled: Boolean = true, onBack: () -> Unit) {
     val reducedMotion = DastTheme.reducedMotion

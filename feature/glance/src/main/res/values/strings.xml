@@ -23,7 +23,6 @@
   <string name="glance_clock_style_spaced_thin">Spaced thin</string>
   <string name="glance_clock_style_spelled_out">Spelled out</string>
   <string name="glance_clock_style_divider">Divided</string>
-  <!-- Existing Czech, Polish, Slovak and Ukrainian translations stay active; remaining locales are queued. -->
   <string name="glance_clock_style_dot_matrix" tools:ignore="MissingTranslation">Dot matrix</string>
   <string name="glance_dot_matrix_brightness" tools:ignore="MissingTranslation">Dot brightness</string>
   <string name="glance_dot_matrix_dot_size" tools:ignore="MissingTranslation">Dot size</string>
@@ -32,13 +31,10 @@
   <string name="glance_dot_matrix_date" tools:ignore="MissingTranslation">Show date in dots</string>
   <string name="glance_dot_matrix_date_summary" tools:ignore="MissingTranslation">The date under the time, instead of the text date</string>
   <string name="glance_dot_matrix_percent" tools:ignore="MissingTranslation">%1$d%%</string>
-  <!-- Second line of the spelled-out clock on the hour (below the hour from glance_clock_hours); the quantity is
-       the hour so languages can decline the hour word. -->
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">o\'clock</item>
     <item quantity="other">o\'clock</item>
   </plurals>
-  <!-- Second line of the spelled-out clock for minutes :01–:09; %1$s is a word from glance_clock_numbers. -->
   <string name="glance_clock_minutes_single">oh %1$s</string>
   <string name="glance_menu_calendar">Calendar</string>
   <string name="glance_menu_calendar_summary">Show next event</string>
@@ -113,7 +109,6 @@
     <item quantity="one">%1$s from %2$d app</item>
     <item quantity="other">%1$s from %2$d apps</item>
   </plurals>
-  <!-- Spoken numbers 0–59 used by the spelled-out clock for minutes (1–59); hours have glance_clock_hours. -->
   <string-array name="glance_clock_numbers">
     <item>zero</item>
     <item>one</item>
@@ -176,8 +171,6 @@
     <item>fifty-eight</item>
     <item>fifty-nine</item>
   </string-array>
-  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
-       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
   <string-array name="glance_clock_hours">
     <item>zero</item>
     <item>one</item>
@@ -205,7 +198,6 @@
     <item>twenty-three</item>
   </string-array>
   <string name="glance_date_with_battery" translatable="false">%1$s · %2$d%%</string>
-  <!-- Bluetooth glance row (queue item 24). Other languages: localisation queue, do not guess. -->
   <string name="glance_bluetooth_device" translatable="false">Bluetooth device</string>
   <string name="glance_bluetooth_with_battery" translatable="false">%1$s · %2$d%%</string>
   <string name="glance_bluetooth_spoken" translatable="false">%1$s connected</string>

@@ -7,10 +7,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import dev.sebesta.dastlauncher.core.model.AppEntry
 
-/**
- * Binds [load] to one entry, in the form the sheet and the popup take. It is remembered per entry, so a recomposition
- * does not start the icon reads again.
- */
 @Composable
 internal fun rememberShortcutIcons(
     app: AppEntry,

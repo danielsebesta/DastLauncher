@@ -5,10 +5,6 @@ import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/**
- * Notifications spec rule 36: every type that holds notification or contact content prints a type name and
- * counts, never the content, so nothing of it reaches a log line, an exception message or a test-failure message.
- */
 class NotificationTextTest {
     private val privateProfile = sampleProfile(id = "private", kind = ProfileKind.PRIVATE)
     private val secretApp = sampleApp(packageName = "com.$SENTINEL", label = SENTINEL, profile = privateProfile)

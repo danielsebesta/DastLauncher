@@ -18,7 +18,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import javax.inject.Singleton
 
-/** The one place that decides how search opens contacts, copies results and hands chips to other apps. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface SearchDataModule {
@@ -53,12 +52,10 @@ internal interface SearchDataModule {
     fun swipeUpSearch(search: SettingsSwipeUpSearch): SwipeUpSearch
 
     companion object {
-        /** Rule 5: the text kept for the next open lives in memory, so every search shares this one instance. */
         @Provides
         @Singleton
         fun searchTextMemory(): SearchTextMemory = SearchTextMemory()
 
-        /** The opener's own scope for work that outlives the tap, such as the Private Space unlock. */
         @Provides
         @Singleton
         @SearchOpenerScope

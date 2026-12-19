@@ -27,18 +27,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The app index. Snapshots and events pass through one queue that a single coroutine works off, so an event that
- * arrives during a snapshot is applied after it, and the state below is only ever touched by that coroutine.
- *
- * A snapshot reads every profile. It fails when the system cannot be asked or lists nothing for the personal
- * profile; then the previous index stays as it is and the snapshot is retried. Between snapshots, package events read
- * the affected packages again. Shared entries (personal, work, clone) are cached in a cold-start snapshot so the first
- * frame renders before `PackageManager` finishes; Private Space entries are never written to disk, and the only other
- * writes are launch history, through [LaunchHistory].
- */
 @Singleton
-// One small function per queue command reads better than fewer large ones.
 @Suppress("TooManyFunctions", "LongParameterList")
 internal class PlatformAppIndexRepository(
     private val platform: AppPlatform,
@@ -114,7 +103,6 @@ internal class PlatformAppIndexRepository(
     private var isLoaded = false
     private var privateUnlockedSerial: Long? = null
 
-    /** Android 15's own hide-when-locked setting. Ignored when the system reports its own flag. */
     @Volatile
     private var hidePrivateWhenLocked: Boolean = false
     private var coldStartTimedOut = false
@@ -171,8 +159,6 @@ internal class PlatformAppIndexRepository(
         } catch (ignored: Exception) {
             return ProfilePauseResult.Failed
         }
-        // Locking empties the profile through the queue at once; the snapshot it queues then reconciles with
-        // what the system confirms. For a work profile the eviction handler only queues that snapshot.
         if (paused) commands.trySend(Command.ProfileUnavailable(profileSerial))
         return ProfilePauseResult.Requested
     }
@@ -191,7 +177,6 @@ internal class PlatformAppIndexRepository(
         }
     }
 
-    // Snapshots that pile up while one is waiting in the queue would all read the same state.
     private fun requestSnapshot() {
         if (snapshotQueued.compareAndSet(false, true)) commands.trySend(Command.Snapshot)
     }
@@ -262,8 +247,6 @@ internal class PlatformAppIndexRepository(
             known = read.state
             cachedIndex = null
             isLoaded = true
-            // A successful snapshot is authoritative: history of apps it no longer lists (uninstalled while the
-            // process was dead, a removed profile) is forgotten. A failed snapshot never reaches this.
             launchHistory.pruneTo(presentKeys(read.state))
             val published = publish()
             persistSnapshot(published, read.collation)
@@ -273,7 +256,6 @@ internal class PlatformAppIndexRepository(
     private suspend fun readPackages(profileSerial: Long, packageNames: List<String>) {
         val profile = known.profile(profileSerial)
         if (profile == null) {
-            // An event for a profile the last snapshot did not know: the profile list itself has changed.
             attempt { withContext(io) { snapshotStore.invalidate() } }
             requestSnapshot()
             return
@@ -299,8 +281,6 @@ internal class PlatformAppIndexRepository(
         attempt { withContext(io) { snapshotStore.write(snapshot) } }
     }
 
-    // The single launch path: LaunchCoordinator (home) and SearchOpener both call markLaunched after a successful
-    // AppLauncher.launch, so recording here counts every launch from every surface exactly once.
     private suspend fun recordLaunch(id: AppEntryId) {
         val kind = known.profile(id.profileSerial)?.kind ?: return
         if (kind == ProfileKind.Private) return
@@ -309,7 +289,6 @@ internal class PlatformAppIndexRepository(
         launchHistoryKey(id, kind)?.let { launchHistory.recordLaunch(it) }
     }
 
-    /** A package the system no longer lists in this profile (uninstalled, disabled) loses its launch history. */
     private suspend fun forgetRemovedPackages(profile: PlatformProfile, packageNames: List<String>) {
         val libraryProfile = profile.kind.toLibraryProfileKind() ?: return
         val listed = known.activitiesOf(profile.serial).mapTo(mutableSetOf()) { it.packageName }
@@ -328,11 +307,6 @@ internal class PlatformAppIndexRepository(
                 }
             }
 
-    /**
-     * App index spec rule 64: when the private space locks or stops, its entries, its icon state and the icon loader's
-     * keys for it go at once, before a snapshot can confirm anything, because the snapshot may be slow or fail while
-     * the space is locked. A work profile pausing is left to the snapshot, which reads its quiet mode.
-     */
     private fun evictUnavailableProfile(serial: Long?) {
         val profile = serial?.let(known::profile) ?: known.profiles.firstOrNull { it.kind == ProfileKind.Private }
         if (profile?.kind == ProfileKind.Private) {
@@ -343,7 +317,6 @@ internal class PlatformAppIndexRepository(
     }
 
     private fun publish(): AppIndex {
-        // Pre-API-35 and a lost home role keep no private activities in memory (rule 48).
         if (!isHomeApp || !platform.supportsPrivateSpace) {
             known = known.withoutPrivateProfile()
         }
@@ -364,23 +337,18 @@ internal class PlatformAppIndexRepository(
                 platform.supportsPrivateSpace,
             ).build(known.profiles, known.activities, isHomeApp, customisation, hidePrivateWhenLocked)
         }
-        // Every path that locks, hides or removes the private space (the unavailable broadcast, a snapshot that
-        // finds it locked or gone, losing the home role) republishes without its unlocked entries. Forgetting
-        // the icons here, on that transition only, covers all of them exactly once.
         val unlockedSerial = index.privateSpace?.takeUnless { it.isLocked }?.serial
         val forgottenSerial = privateUnlockedSerial
         if (forgottenSerial != null && forgottenSerial != unlockedSerial) {
             iconLoader.invalidateProfile(forgottenSerial)
         }
         privateUnlockedSerial = unlockedSerial
-        // App index spec rule 63: the loader asks for the private space's icons with its memory cache off.
         iconLoader.setPrivateProfileSerial(index.privateSpace?.serial)
         state.value = index
         scheduleNewTagExpiry()
         return index
     }
 
-    // Several snapshots can fail at once (start-up, a refresh); they share one retry, so the back-off is not skipped.
     private fun scheduleRetry() {
         if (retry?.isActive == true) return
         val wait = RETRY_DELAYS_MS.getOrElse(failedSnapshots) { RETRY_INTERVAL_MS }
@@ -397,7 +365,6 @@ internal class PlatformAppIndexRepository(
         newTagExpiry?.cancel()
         newTagExpiry = expiry?.let {
             scope.launch {
-                // The wall clock can move between the read and this delay; never schedule a negative one.
                 delay((it - now).coerceAtLeast(0))
                 commands.send(Command.Publish)
             }

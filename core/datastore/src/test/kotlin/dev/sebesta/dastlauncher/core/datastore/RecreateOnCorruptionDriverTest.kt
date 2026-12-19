@@ -16,10 +16,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/**
- * Corruption classification and the single delete-and-retry of [RecreateOnCorruptionDriver], over a fake delegate.
- * Robolectric only because the Android SQLite exception types are stubs in plain unit tests.
- */
 @RunWith(RobolectricTestRunner::class)
 class RecreateOnCorruptionDriverTest {
     @get:Rule

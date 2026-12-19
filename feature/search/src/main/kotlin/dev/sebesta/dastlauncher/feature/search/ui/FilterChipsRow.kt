@@ -21,7 +21,6 @@ import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** "All" and one chip per block that has results; choosing one shows only that block, uncapped (rule 10). */
 @Composable
 internal fun FilterChipsRow(
     sources: List<SearchSource>,

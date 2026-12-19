@@ -33,14 +33,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the app, folder and overlay sheet pages over a plain page: the full app sheet in light, dark,
- * 200 % font scale, right to left, in dark at 200 % font scale, in a seeded colour scheme and with reduced motion,
- * and the other pages and states in light; the Screen time rows without usage access also at 200 % font scale.
- *
- * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the
- * goldens in `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -114,7 +106,6 @@ internal class AppSheetScreenshotTest(private val case: Case) {
             AppSheetScene.entries.filter { it != AppSheetScene.AppFull }.forEach {
                 add(arrayOf(Case(it, ScreenshotVariant.Light)))
             }
-            // The label must keep its line with the grant button under it (final emulator pass, BUG-6).
             add(arrayOf(Case(AppSheetScene.ScreenTimeRows, ScreenshotVariant.FontScale200)))
         }
     }

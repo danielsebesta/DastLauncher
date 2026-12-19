@@ -15,10 +15,6 @@ import java.util.Calendar
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
-/**
- * The next calendar event in the adaptive slot (glance spec 2.3 and 2.4): its window, its place between the alarm
- * and the battery, all-day and declined handling, and the permission states that keep it hidden or show its prompt.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class NextCalendarSlotRuleTest {

@@ -20,10 +20,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 
-/**
- * Every theme by name with its accent as a swatch: the direct way to any card of the carousel, and the non-gesture
- * alternative to swiping through them. The row of the card in view is marked selected.
- */
 @Composable
 internal fun ThemePresetList(
     selected: ThemePreset,

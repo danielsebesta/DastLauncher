@@ -40,13 +40,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 import dev.sebesta.dastlauncher.feature.apppopup.logic.showsAppSwitches
 import dev.sebesta.dastlauncher.feature.apppopup.logic.useActionList
 
-/**
- * The rows below the Actions tiles, each group a [SegmentedCardGroup] so none sits flat on the sheet: Add widget,
- * Change icon, Screen time and Popup content; then the per-app switches; then "Don't suggest" for a suggested app.
- * Every row is one list item with the same 24 dp outlined icon in `onSurfaceVariant`, so the texts share one
- * vertical line; the rows that open another page (Change icon, Popup content) end in a chevron. Groups a given
- * entry does not have are left out, with their gap.
- */
 @Composable
 internal fun AppSheetOptionGroups(
     content: AppSheetContent,
@@ -130,14 +123,6 @@ private fun PopupContentRow(onOverlay: (AppOverlay) -> Unit) {
     )
 }
 
-/**
- * The Screen time row (parity P8): opens the system's per-app usage screen for the package, and shows today's
- * usage minutes when access is granted. Without access the row offers "Grant usage access" instead of the
- * minutes; the row itself is left out entirely when the host has no system screen to open.
- *
- * The label has priority over that button: from the large font scale on, or whenever a translation makes the two too
- * long for one line, the button moves under the row instead of squeezing "Screen time" onto several lines.
- */
 @Composable
 private fun ScreenTimeRow(
     info: ScreenTimeInfo,
@@ -181,18 +166,12 @@ private fun ScreenTimeRow(
     }
 }
 
-/**
- * Whether [label] and the [action] button fit side by side on one line of a sheet row, measured in the row's own
- * styles. A long translation ("Надати доступ до використання") would otherwise squeeze the label onto two lines.
- */
 @Composable
 private fun labelAndActionFit(label: String, action: String, rowWidth: Dp): Boolean {
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.bodyLarge
     val actionStyle = MaterialTheme.typography.labelLarge
     val density = LocalDensity.current
-    // The row's chrome: its start and end padding, the leading icon and its gap, the gap before the button and the
-    // button's own padding on both sides.
     val chrome = Spacing.Large * ROW_CHROME_GAPS + Sizes.RowIcon + Spacing.Small * 2
     val needed = with(density) {
         measurer.measure(label, labelStyle, maxLines = 1).size.width.toDp() +
@@ -201,13 +180,8 @@ private fun labelAndActionFit(label: String, action: String, rowWidth: Dp): Bool
     return needed + chrome <= rowWidth
 }
 
-/** Start padding, the icon's gap, the gap before the trailing button and the end padding of a sheet row. */
 private const val ROW_CHROME_GAPS = 4
 
-/**
- * A suggested app leaves the Suggested apps rows for good from here, the non-gesture way to the row's swipe and
- * its TalkBack action (parity H5).
- */
 @Composable
 private fun DontSuggestRow(onEvent: (AppPopupEvent) -> Unit) {
     SheetOptionRow(

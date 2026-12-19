@@ -30,15 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The dot matrix in the scenes its options make: plain, with seconds and the date in dots, dim with small dots,
- * and at a 200 % font on a narrow width, where the cells must shrink rather than clip. The plain style in light,
- * dark, 200 % and right to left is already recorded by [GlanceClockStyleScreenshotTest], which walks every style.
- *
- * The seconds scene pins the clock to keep its golden stable between runs.
- *
- * Record with `./gradlew :feature:glance:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1000dp-xhdpi")

@@ -8,7 +8,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
-/** The shade call's failure paths (gestures spec rule 41 and criterion 15): a refusal is reported, never thrown. */
 @RunWith(RobolectricTestRunner::class)
 class NotificationShadeOpenerTest {
     private val context: Context = RuntimeEnvironment.getApplication()

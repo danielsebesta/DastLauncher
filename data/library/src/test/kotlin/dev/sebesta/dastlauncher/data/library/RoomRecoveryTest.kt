@@ -15,7 +15,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
 
-/** The file-level fallbacks the production builders in [LibraryModule] rely on: downgrade and corruption. */
 @RunWith(RobolectricTestRunner::class)
 class RoomRecoveryTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

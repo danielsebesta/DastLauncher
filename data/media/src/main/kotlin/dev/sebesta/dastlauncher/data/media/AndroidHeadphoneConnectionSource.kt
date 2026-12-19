@@ -9,11 +9,6 @@ import android.os.Looper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/**
- * Reads headphone connections from [AudioManager.registerAudioDeviceCallback]. The callback needs no permission
- * (in particular not `BLUETOOTH_CONNECT`), so both wired and Bluetooth A2DP devices arrive here without any new
- * dangerous permission. All callbacks run on the main-thread handler.
- */
 internal class AndroidHeadphoneConnectionSource @Inject constructor(
     @ApplicationContext context: Context,
 ) : HeadphoneConnectionSource {
@@ -49,7 +44,6 @@ internal class AndroidHeadphoneConnectionSource @Inject constructor(
     }
 }
 
-/** Maps an [AudioDeviceInfo] type onto a [HeadphoneKind]; null for anything that is not headphones (speaker, mic…). */
 internal fun headphoneKindOf(deviceType: Int): HeadphoneKind? =
     when (deviceType) {
         AudioDeviceInfo.TYPE_WIRED_HEADPHONES,

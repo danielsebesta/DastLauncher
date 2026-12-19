@@ -1,22 +1,10 @@
 package dev.sebesta.dastlauncher.core.model
 
-/*
- * Wallpaper dimming by time of day (eight-proposals batch f, the part that
- * does not exist yet: icon shape choice and custom font already ship).
- * Pure curve only — the Android layer applies the factor to its scrim and
- * recomputes on minute ticks or wallpaper change, never per frame.
- *
- * The curve eases with smoothstep at both edges of the night window, so the
- * wallpaper never steps and nothing moves linearly. Disabled, or outside
- * the window, the factor is exactly 0.
- */
 data class WallpaperTimeDim(
     val enabled: Boolean = false,
-    /** Strongest dimming, 0 = none to 1 = fully dimmed scrim. */
     val maxDim: Float = DEFAULT_MAX_DIM,
     val nightStartMinute: Int = DEFAULT_NIGHT_START,
     val nightEndMinute: Int = DEFAULT_NIGHT_END,
-    /** Minutes over which dimming eases in and out at each edge. */
     val fadeMinutes: Int = DEFAULT_FADE_MINUTES,
 ) {
     init {
@@ -26,7 +14,6 @@ data class WallpaperTimeDim(
         require(fadeMinutes in 0..MAX_FADE_MINUTES) { "fadeMinutes out of range" }
     }
 
-    /** Dimming factor at [minute] of the local day, 0f to [maxDim]. */
     fun dimAt(minute: Int): Float {
         if (!enabled || minute !in 0 until ModeSchedule.MINUTES_PER_DAY) return 0f
         val depth = nightDepth(minute)
@@ -39,14 +26,12 @@ data class WallpaperTimeDim(
         return maxDim * eased
     }
 
-    /** Minutes into the night window, 0 outside it. Windows may cross midnight. */
     private fun nightDepth(minute: Int): Int {
         val length = windowLength()
         if (length == 0) return 0
         val offset = (minute - nightStartMinute + ModeSchedule.MINUTES_PER_DAY) %
             ModeSchedule.MINUTES_PER_DAY
         if (offset >= length) return 0
-        // Depth from the nearer edge, so both edges fade symmetrically.
         return minOf(offset, length - offset)
     }
 

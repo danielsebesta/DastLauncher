@@ -67,7 +67,6 @@ class SearchViewModelPrivateSpaceTest {
         val privateSpaceOpener = PrivateSpaceSearchOpener(
             index,
             privateSpaceSettings,
-            // Unconfined so the unlock's profile pause is recorded before the assertions run.
             CoroutineScope(UnconfinedTestDispatcher(testScheduler)),
         )
         val opener = SearchOpener(

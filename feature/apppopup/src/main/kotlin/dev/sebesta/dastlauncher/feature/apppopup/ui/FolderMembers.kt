@@ -249,8 +249,6 @@ private fun MemberDragHandle(
 }
 
 private fun moveKeyHandler(index: Int, last: Boolean, move: (Boolean) -> Unit): (KeyEvent) -> Boolean = { event ->
-    // Swallow a direction key's down so focus navigation does not move
-    // focus away before its up (which does the move) arrives here.
     val swallowedDown = event.type == KeyEventType.KeyDown &&
         (event.key == Key.DirectionUp || event.key == Key.DirectionDown)
     if (swallowedDown) {

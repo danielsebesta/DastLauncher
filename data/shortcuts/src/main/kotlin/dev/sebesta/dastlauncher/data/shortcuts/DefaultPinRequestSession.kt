@@ -34,8 +34,6 @@ internal class DefaultPinRequestSession @Inject constructor(
     override suspend fun receiveAndConfirm(request: IncomingPinRequest): PinOutcome? {
         if (!receive(request)) return null
         val sheet = sheetState.value ?: return null
-        // Only a plain shortcut confirmation is answered silently: the browser already asked. Widgets keep
-        // their sheet, and so do duplicates, lapsed requests and Private Space refusals.
         if (sheet.kind != PinRequestKind.Shortcut || sheet.variant != PinSheetVariant.Confirm) return null
         return confirm()
     }
@@ -68,7 +66,6 @@ internal class DefaultPinRequestSession @Inject constructor(
             apply(PinRequestEvent.AcceptRefused(facts))
             return PinOutcome.NotAdded
         }
-        // The system pinned it already. A favourite that is there by now is as good as one added here.
         if (!favourites.add(facts) && !favourites.isPinned(facts)) {
             apply(PinRequestEvent.AcceptRefused(facts))
             return PinOutcome.NotAdded
@@ -77,7 +74,6 @@ internal class DefaultPinRequestSession @Inject constructor(
         return PinOutcome.ShortcutAdded
     }
 
-    /** The request saves and places the widget itself; this only reports what the system answered. */
     private suspend fun acceptWidget(
         request: IncomingPinRequest,
         facts: PinRequest,
@@ -107,10 +103,6 @@ internal class DefaultPinRequestSession @Inject constructor(
     }
 }
 
-/**
- * Where a widget the user accepts is placed. The widget page is refused on purpose (parity conflict 12), so home is
- * the only destination and the sheet offers no choice.
- */
 private val PinRequestKind.defaultDestination: WidgetPinDestination?
     get() = when (this) {
         PinRequestKind.Shortcut -> null

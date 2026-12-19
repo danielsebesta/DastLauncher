@@ -30,7 +30,6 @@ class AppLockTest {
         session.recordUnlock(bank, monotonicSeconds = 100)
         assertEquals(LaunchGate.Allow, session.gateFor(bank, monotonicSeconds = 160))
         assertEquals(LaunchGate.RequireBiometric, session.gateFor(bank, monotonicSeconds = 161))
-        // A clock reading before the unlock never counts as inside grace.
         assertEquals(LaunchGate.RequireBiometric, session.gateFor(bank, monotonicSeconds = 50))
     }
 

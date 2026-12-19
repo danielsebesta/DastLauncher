@@ -115,7 +115,6 @@
   <string name="settings_favourite_labels_summary">Turn off to show icons only</string>
   <string name="settings_rail_title">Alphabet rail</string>
   <string name="settings_rail_summary">Quick-scroll letters along the screen edge</string>
-  <!-- Tick means haptic vibration as the alphabet rail moves between letters. -->
   <string name="settings_tick_title">Vibrate on each letter</string>
   <string name="settings_tick_summary">Light vibration when scrubbing the alphabet rail</string>
   <string name="settings_suggestions_title">Suggested apps</string>
@@ -208,7 +207,6 @@
   <string name="settings_action_quick_settings">Quick settings</string>
   <string name="settings_action_lock_screen">Lock screen</string>
   <string name="settings_action_open_settings">Open settings</string>
-  <!-- Opens the app menu (notifications, shortcuts, widget and actions) for an app row. -->
   <string name="settings_action_open_app_sheet">Open app menu</string>
   <string name="settings_action_open_app_info">Open app info</string>
   <string name="settings_action_open_app">Open an app</string>
@@ -331,7 +329,6 @@
   <string name="backup_section_favourites">Favorites and folders</string>
   <string name="backup_section_renames">Renames</string>
   <string name="backup_section_hidden">Hidden apps</string>
-  <!-- These are the items shown in the app menu: widgets, notifications and shortcuts. -->
   <string name="backup_section_popup_content">App menu contents</string>
   <string name="backup_section_icons">Icon choices</string>
   <string name="backup_section_widgets">Widgets</string>

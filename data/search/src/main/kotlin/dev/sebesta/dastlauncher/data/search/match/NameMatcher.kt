@@ -3,22 +3,15 @@ package dev.sebesta.dastlauncher.data.search.match
 import dev.sebesta.dastlauncher.data.search.normalize.IndexedName
 import dev.sebesta.dastlauncher.data.search.normalize.NameForm
 
-/**
- * Assigns the best tier that text reaches in a name. Tiers T1 to T7 are exact in their letters; [MatchTier.Typo] is
- * the last resort for a name the user half-remembers, and it never ranks above a cleaner match.
- */
 internal object NameMatcher {
     private const val MIN_INITIALS_LENGTH = 2
     private const val MIN_WEAK_LENGTH = 3
     private const val LETTERS_IN_ORDER_SPAN_FACTOR = 2
 
-    /** Below this length a typo tolerance finds more wrong names than right ones. */
     private const val MIN_TYPO_LENGTH = 4
 
-    /** From this length one more edit is allowed: a long word carries more letters that can go wrong. */
     private const val TYPO_LENGTH_FOR_TWO_EDITS = 8
 
-    /** A match inside one reading of a name; [spans] are compact indices. */
     private class Hit(
         val tier: MatchTier,
         val word: Int,
@@ -27,7 +20,6 @@ internal object NameMatcher {
         val distance: Int = 0,
     )
 
-    /** @param isApp whether the item is an app, the only kind that can reach the letters-in-order tier. */
     fun match(query: IndexedName, name: IndexedName, role: FieldRole, fieldIndex: Int, isApp: Boolean): FieldMatch? {
         var best: FieldMatch? = null
         for (queryForm in query.forms) {
@@ -44,7 +36,6 @@ internal object NameMatcher {
         return best
     }
 
-    /** An explicit glob anchors on the whole compact name of every form, package names included. */
     fun matchGlob(glob: GlobPattern, name: IndexedName, role: FieldRole, fieldIndex: Int): FieldMatch? {
         var best: FieldMatch? = null
         for ((formIndex, form) in name.forms.withIndex()) {
@@ -80,10 +71,6 @@ internal object NameMatcher {
         }
     }
 
-    /**
-     * A name that the text nearly spells: within one edit from four letters, two from eight. The whole name and each
-     * word are compared, so "blutooth" finds Bluetooth and "nvak" finds Novák.
-     */
     private fun typo(text: String, form: NameForm): Hit? {
         val tolerance = when {
             text.length < MIN_TYPO_LENGTH -> return null

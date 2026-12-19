@@ -29,11 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The question before anything is written: what the file carries, what changes per section, and a box for each
- * section, all ticked (settings spec rules 54-56). "Replace" is the only way on, and it waits while no section is
- * ticked because there would be nothing to write.
- */
 @Composable
 internal fun RestoreConfirmDialog(
     summary: RestoreSummary,
@@ -97,7 +92,6 @@ internal fun RestoreConfirmDialog(
     )
 }
 
-/** One section of the confirmation: its box, its name and what it would change. */
 @Composable
 internal fun RestoreSectionRow(
     section: RestoreSection,

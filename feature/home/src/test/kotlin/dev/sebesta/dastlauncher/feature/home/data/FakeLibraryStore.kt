@@ -17,11 +17,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 
-/** The favourites store without a database, holding only what the test put there. */
 internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : LibraryStore {
     val items = MutableStateFlow(initial)
 
-    /** Every write the source asked for, in order. */
     val writes = mutableListOf<Pair<Boolean, LibraryTarget>>()
 
     override val favourites: Flow<List<FavouriteItem>> = items

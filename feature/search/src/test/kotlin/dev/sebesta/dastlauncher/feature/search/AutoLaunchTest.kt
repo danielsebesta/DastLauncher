@@ -12,7 +12,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Rule 40: what opens without Enter when auto-launch is on, and how it keeps out of the way. */
 class AutoLaunchTest {
     private fun app(
         title: String,

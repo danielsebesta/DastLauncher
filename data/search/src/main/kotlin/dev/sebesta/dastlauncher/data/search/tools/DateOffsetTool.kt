@@ -7,22 +7,12 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 
-/**
- * Date questions answered from the device clock only: "za 30 dní", "datum za 2 týdny", "před 3 měsíci",
- * "in 30 days", "2 weeks ago", "30 days from now", and the distance to a named day, "kolik dní do
- * 24. 12. 2026", "days until 2026-12-24", "kolik dní od 1. 1. 2026".
- *
- * A bare "zítra" / "tomorrow" is deliberately not answered: it is as likely the start of an alarm or a
- * calendar entry as a date question, and the action parser owns it there. Offsets are capped at
- * [MAX_YEARS] years so a typed wall of digits cannot overflow the calendar.
- */
 class DateOffsetTool(
     private val clock: Clock = Clock.systemDefaultZone(),
     private val deviceZone: ZoneId = clock.zone,
 ) {
     private val normalizer = TextNormalizer()
 
-    /** Null when [text] is not a date question. */
     fun answer(text: String): DateOffsetResult? {
         val echo = text.trim()
         if (echo.isEmpty() || echo.length > MAX_LENGTH) return null
@@ -35,24 +25,26 @@ class DateOffsetTool(
         val match = OFFSET.matchEntire(folded) ?: return null
         val amount = match.groupValues[AMOUNT].toLongOrNull()?.takeIf { it in 0..MAX_AMOUNT } ?: return null
         val unit = unitOf(match.groupValues[UNIT]) ?: return null
-        val ahead = when {
-            match.groupValues[DIRECTION] in AHEAD_WORDS || match.groupValues[SUFFIX] == "from now" -> true
-            match.groupValues[DIRECTION] in BEHIND_WORDS || match.groupValues[SUFFIX] == "ago" -> false
-            // A bare "30 dní" is a quantity for the converter, not a date question.
-            else -> return null
-        }
-        val signed = if (ahead) amount else -amount
-        val date = try {
-            when (unit) {
-                Unit.Days -> today.plusDays(signed)
-                Unit.Weeks -> today.plusWeeks(signed)
-                Unit.Months -> today.plusMonths(signed)
-                Unit.Years -> today.plusYears(signed)
-            }
-        } catch (_: DateTimeException) {
-            return null
-        }
+        val ahead = isAhead(match.groupValues[DIRECTION], match.groupValues[SUFFIX]) ?: return null
+        val date = shift(today, unit, if (ahead) amount else -amount) ?: return null
         return DateOffsetResult(echo, date, ChronoUnit.DAYS.between(today, date))
+    }
+
+    private fun shift(today: LocalDate, unit: Unit, amount: Long): LocalDate? = try {
+        when (unit) {
+            Unit.Days -> today.plusDays(amount)
+            Unit.Weeks -> today.plusWeeks(amount)
+            Unit.Months -> today.plusMonths(amount)
+            Unit.Years -> today.plusYears(amount)
+        }
+    } catch (_: DateTimeException) {
+        null
+    }
+
+    private fun isAhead(direction: String, suffix: String): Boolean? = when {
+        direction in AHEAD_WORDS || suffix == "from now" -> true
+        direction in BEHIND_WORDS || suffix == "ago" -> false
+        else -> null
     }
 
     private fun distance(folded: String, echo: String, today: LocalDate): DateOffsetResult? {
@@ -61,15 +53,10 @@ class DateOffsetTool(
         return DateOffsetResult(echo, date, ChronoUnit.DAYS.between(today, date))
     }
 
-    /** `2026-12-24` or the Czech `24. 12. 2026` / `24.12.2026`; a yearless date is not guessed. */
     private fun parseDate(text: String): LocalDate? {
-        val iso = ISO_DATE.matchEntire(text)
-        val czech = CZECH_DATE.matchEntire(text)
-        val (year, month, day) = when {
-            iso != null -> Triple(iso.groupValues[1], iso.groupValues[2], iso.groupValues[3])
-            czech != null -> Triple(czech.groupValues[3], czech.groupValues[2], czech.groupValues[1])
-            else -> return null
-        }
+        val (year, month, day) = ISO_DATE.matchEntire(text)?.destructured?.let { (y, m, d) -> Triple(y, m, d) }
+            ?: CZECH_DATE.matchEntire(text)?.destructured?.let { (d, m, y) -> Triple(y, m, d) }
+            ?: return null
         return try {
             LocalDate.of(year.toInt(), month.toInt(), day.toInt())
         } catch (_: DateTimeException) {

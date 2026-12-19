@@ -18,12 +18,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import kotlin.math.roundToInt
 
-/**
- * The edit mode of "Move clock & favourites": the bar with its handle between the header and the favourites, over a
- * layer that takes every other touch. A tap on that layer or Back closes it.
- *
- * @param offsetDp the offset on screen now; [onOffsetChange] moves it, and only a finished move is stored.
- */
 @Composable
 internal fun BlockMoveOverlay(
     metrics: HomeMetrics,
@@ -36,7 +30,6 @@ internal fun BlockMoveOverlay(
     val density = LocalDensity.current
     val currentOnEvent by rememberUpdatedState(onEvent)
     val moveBy = { pixels: Float ->
-        // Read at call time: several drag deltas can arrive before the next composition refreshes the metrics.
         val from = metrics.blockRange.clamp(offsetDp() * density.density)
         onOffsetChange(metrics.blockRange.clamp(from + pixels) / density.density)
     }

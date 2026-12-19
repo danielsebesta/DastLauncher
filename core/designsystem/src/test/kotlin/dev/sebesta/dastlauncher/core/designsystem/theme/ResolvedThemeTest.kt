@@ -5,7 +5,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The choice, the platform's night mode and battery saver, in every combination (design brief, section 11). */
 class ResolvedThemeTest {
     private val booleans = listOf(false, true)
 

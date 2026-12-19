@@ -17,7 +17,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The Edit favourites mode: the menu row opens it, Done closes it, and a Home press closes it too. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeEditFavouritesViewModelTest {
     @get:Rule

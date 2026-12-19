@@ -5,12 +5,6 @@ import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.ui.rowId
 
-/**
- * What the Folder sheet and the App sheet's folder picker do. Which folder the sheet is open for lives in the view
- * model's state: [openFolder] reads it and [show] sets it.
- *
- * A folder deleted from under the sheet closes it (folders spec rule 3).
- */
 internal class FolderCoordinator(
     private val appIndex: AppIndexRepository,
     private val writes: FolderController,
@@ -21,7 +15,6 @@ internal class FolderCoordinator(
     private val shortcutMember: (String) -> HomeShortcut? = { null },
     private val launchShortcut: (HomeShortcut) -> Unit = {},
     private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
-    /** Deleting a folder goes through the view model, which captures the undo snapshot first. */
     private val onDeleteFolder: ((Long) -> Unit)? = null,
 ) {
     fun onEvent(event: HomeFolderEvent) {
@@ -41,10 +34,8 @@ internal class FolderCoordinator(
 
     fun close() = show(null)
 
-    /** The delete write itself, for the view model's capture → write → offer sequence. */
     suspend fun deleteNow(folderId: Long): Boolean = writes.deleteNow(folderId)
 
-    /** The folder the write deleted, when it is the one the sheet shows. */
     fun gone(folderId: Long) {
         if (openFolder() == folderId) close()
     }

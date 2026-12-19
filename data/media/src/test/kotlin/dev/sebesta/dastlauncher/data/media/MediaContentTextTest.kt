@@ -4,10 +4,6 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/**
- * Notifications spec rule 36: a media session's track and app print a type name and lengths, never the content, so
- * nothing of it reaches a log line, an exception message or a test-failure message.
- */
 class MediaContentTextTest {
     @Test
     fun mediaTrackIdentityPrintsNoTitleOrArtist() {

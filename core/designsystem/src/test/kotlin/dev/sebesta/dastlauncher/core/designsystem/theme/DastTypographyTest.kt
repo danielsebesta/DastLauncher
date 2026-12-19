@@ -28,7 +28,6 @@ class DastTypographyTest {
         assertNotEquals(allo.displayLarge.fontFamily, jakarta.displayLarge.fontFamily)
         assertNotEquals(allo.bodyLarge.fontFamily, jakarta.bodyLarge.fontFamily)
         assertNotEquals(allo.labelLarge.fontFamily, jakarta.labelLarge.fontFamily)
-        // One face serves a whole role: the title, label and body styles share theirs.
         assertEquals(jakarta.titleMedium.fontFamily, jakarta.labelLarge.fontFamily)
         assertEquals(jakarta.bodyMedium.fontFamily, jakarta.bodyLarge.fontFamily)
     }
@@ -40,7 +39,6 @@ class DastTypographyTest {
 
             assertEquals(FontWeight.SemiBold, typography.displayLarge.fontWeight)
             assertEquals(FontWeight.SemiBold, typography.headlineLarge.fontWeight)
-            // A dialog title takes the page title's calm face, not the display face (design audit pass 2).
             assertEquals(FontWeight.Medium, typography.headlineSmall.fontWeight)
             assertEquals(typography.titleLarge.fontFamily, typography.headlineSmall.fontFamily)
             assertEquals(FontWeight.Medium, typography.titleMedium.fontWeight)
@@ -66,7 +64,6 @@ class DastTypographyTest {
             assertEquals(20.sp, bundled.titleLarge.fontSize)
             assertEquals(0.sp, bundled.bodyLarge.letterSpacing)
             assertTrue(bundled.bodyLarge.lineHeight >= bundled.bodyLarge.fontSize)
-            // The clock's and the titles' roles are left as Material sets them.
             assertEquals(base.displayMedium.fontSize, bundled.displayMedium.fontSize)
             assertEquals(base.headlineSmall.fontSize, bundled.headlineSmall.fontSize)
         }

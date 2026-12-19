@@ -6,10 +6,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Reads `READ_CALENDAR` directly and remembers a dismissed prompt. Checking the permission asks for
- * nothing; only the screen's permission request does, and only after the user taps the prompt.
- */
 @Singleton
 internal class AndroidCalendarAccess @Inject constructor(
     @ApplicationContext private val context: Context,

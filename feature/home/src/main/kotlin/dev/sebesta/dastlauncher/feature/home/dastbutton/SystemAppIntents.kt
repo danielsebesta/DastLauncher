@@ -4,15 +4,6 @@ import android.content.Intent
 import android.provider.AlarmClock
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 
-/**
- * The plain system intents behind the Dast Button's system-app actions: the default calculator and calendar by
- * their app category, the clock app's alarm list and the voice assistant. Empty for every other action.
- *
- * [forLaunch] wraps a category in a main selector, which reaches a launcher activity that does not declare the
- * default category; [forQuery] is the bare intent, which `PackageManager` can match against the manifest queries.
- * The assistant tries `ACTION_ASSIST`, the default digital assistant, first and falls back to the older voice
- * command intent on devices whose assistant only answers that.
- */
 internal object SystemAppIntents {
     fun forLaunch(action: DastButtonAction): List<Intent> = when (action) {
         DastButtonAction.Calculator -> listOf(

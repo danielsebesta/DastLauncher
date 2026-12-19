@@ -11,7 +11,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The setup-card dismissal really is kept in the onboarding preferences file, across instances. */
 @RunWith(RobolectricTestRunner::class)
 internal class SharedPreferencesOnboardingPreferencesTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

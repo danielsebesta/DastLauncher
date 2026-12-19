@@ -74,7 +74,6 @@ fun HomeScreen(
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
-    /** A shortcut row's own icon at the given size in pixels, or null for its letter plate. */
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
@@ -91,11 +90,9 @@ fun HomeScreen(
                 }
             },
             transitionSpec = {
-                // Cold start shows the apps the moment they exist; a fade here would only delay them.
                 if (initialState == HomePhase.Loading && targetState == HomePhase.Ready) {
                     EnterTransition.None togetherWith ExitTransition.None
                 } else {
-                    // Every other phase change settles spatially as well as fading, so it never reads as a cut.
                     spatialFadeIn(effects, spatial, initialScale = SPATIAL_PHASE_SCALE) togetherWith
                         spatialFadeOut(effects, spatial, targetScale = SPATIAL_PHASE_SCALE)
                 }
@@ -109,8 +106,6 @@ fun HomeScreen(
 
                 HomePhase.Ready -> {
                     val readyState = currentState as? HomeUiState.Ready ?: return@AnimatedStateContent
-                    // Capture locale/screenshot direction before HomeContent forces LTR for the thumb edge, then
-                    // re-apply it around sheets so Rtl goldens and RTL languages flip the overlays.
                     val overlayDirection = LocalLayoutDirection.current
                     val popupOpen = readyState.rowPopup != null
                     HomeContent(
@@ -171,8 +166,6 @@ private fun HomeReadyOverlays(
             onEvent = onEvent,
             popupWidgets = popupWidgets,
         )
-        // Under an App sheet opened from it ("Open {app} sheet" replaces it in the view model, so the
-        // two are never both open for the same shortcut).
         readyState.shortcutSheet?.let { shortcutSheet ->
             HomeShortcutSheet(
                 state = shortcutSheet,
@@ -226,17 +219,6 @@ private enum class HomePhase {
     Ready,
 }
 
-/**
- * The snackbar host for every home message, undo offers included (wiring A5). An undo offer is
- * shown for exactly the window left until its deadline — [SnackbarDuration.Indefinite] plus this
- * timer, for both plans — so the visible offer and the undoable window can never disagree, and a
- * snackbar rebuilt after rotation gets the remaining window, never a fresh one. The accessibility
- * plan also gets an explicit dismiss action, so leaving the offer is never swipe-only. The
- * snackbar text is the TalkBack live region; there is deliberately no second announcement, which
- * would speak twice. Motion is the host's own, from the theme's expressive spring scheme (reduced
- * motion snaps it); nothing linear is added here, and the text and action wrap at 200% font
- * through the stock snackbar layout.
- */
 @Composable
 @Suppress("CyclomaticComplexMethod", "LongMethod")
 private fun MessageHost(
@@ -316,8 +298,6 @@ private fun MessageHost(
             val remainingMs = (message.deadlineElapsedMs - System.nanoTime() / NANOS_PER_MS)
                 .coerceAtLeast(0)
             if (remainingMs == 0L) {
-                // The window passed while no snackbar was up (rotation, a queued message): the
-                // offer commits through the same dismissal path as a timeout.
                 currentOnDismiss()
                 return@LaunchedEffect
             }
@@ -336,14 +316,10 @@ private fun MessageHost(
                 shown
             }
             when (result) {
-                // No onDismiss after Undo: the view model replaces the message with the restored
-                // or failed announcement, and a dismissal here would commit what was just undone.
                 SnackbarResult.ActionPerformed -> currentOnEvent(HomeEvent.UndoTapped)
-
                 SnackbarResult.Dismissed -> currentOnDismiss()
             }
         } else {
-            // A message with no action is the platform refusing an action: it takes the error pattern.
             if (actionLabel == null) currentHaptics.perform(DastHaptic.Error)
             val result = host.showSnackbar(text, actionLabel = actionLabel)
             if (result == SnackbarResult.ActionPerformed && message == HomeMessage.ShortcutRefused) {
@@ -354,7 +330,6 @@ private fun MessageHost(
     }
 }
 
-/** The offered wording for [kind]; a shortcut keeps the exact list it left. */
 @Composable
 private fun undoOfferText(message: HomeMessage.Undoable): String =
     undoOfferText(message.kind, message.label, message.shortcutRemoval)
@@ -388,8 +363,6 @@ private fun undoOfferText(
         null -> stringResource(R.string.home_shortcut_removed_from_favourites, label)
     }
 
-    // Restored kinds never offer; the wording exists so the when stays exhaustive without a
-    // fallback that could speak the wrong thing.
     UndoAnnouncementKind.FolderRestored,
     UndoAnnouncementKind.HiddenLevelRestored,
     UndoAnnouncementKind.FavouriteRestored,

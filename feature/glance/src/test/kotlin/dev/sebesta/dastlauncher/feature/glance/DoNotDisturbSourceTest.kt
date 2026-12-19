@@ -5,7 +5,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The system filter as the header reads it: every restrictive filter is Do Not Disturb on. */
 class DoNotDisturbSourceTest {
     @Test
     fun theAllFilterIsDoNotDisturbOff() {

@@ -1,39 +1,3 @@
-<#
-.SYNOPSIS
-    Fail if the merged debug manifest declares android.permission.INTERNET,
-    or if it no longer declares android.permission.REQUEST_DELETE_PACKAGES.
-
-.DESCRIPTION
-    AGENTS.md hard rule 2: the app never declares INTERNET. The source
-    manifests declare none, but a library AAR merged later could add one
-    without touching app code, so the FINAL merged manifest is the thing
-    to audit, not app/src/main/AndroidManifest.xml. This check prints
-    every uses-permission found in the merged manifest, then fails if
-    android.permission.INTERNET is among them.
-
-    It also requires android.permission.REQUEST_DELETE_PACKAGES: since
-    API 28 the system UninstallerActivity silently finishes (no dialog)
-    when the caller targets API 28+ without it, which would break the
-    app sheet's Uninstall action (Intent.ACTION_DELETE, user-confirmed
-    by the system dialog; the permission itself is normal, no prompt).
-
-    tools\ci.ps1 runs this check after shard a (:app:assembleDebug).
-    Standalone it costs no Gradle run: point it at an already-built
-    merged manifest (or at any copy, e.g. for a negative test).
-
-    Exit codes: 0 = INTERNET absent and required permissions present,
-    1 = INTERNET present or a required permission missing,
-    2 = manifest not found.
-
-.PARAMETER ManifestPath
-    Merged manifest to audit. Default: the debug merged manifest under
-    app\build\intermediates\merged_manifest\debug\processDebugMainManifest,
-    relative to this script's repository root.
-
-.EXAMPLE
-    .\tools\check-merged-manifest.ps1
-    .\tools\check-merged-manifest.ps1 -ManifestPath .\some\copy\AndroidManifest.xml
-#>
 [CmdletBinding()]
 param(
     [Parameter()]

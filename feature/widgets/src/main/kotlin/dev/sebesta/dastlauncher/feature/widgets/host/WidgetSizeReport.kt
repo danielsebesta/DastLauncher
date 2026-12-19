@@ -7,7 +7,6 @@ import android.os.Bundle
 import android.util.SizeF
 import kotlin.math.roundToInt
 
-/** The size options a provider is told about (widgets spec rule 16). The sizes are the view's full size in dp. */
 internal object WidgetSizeReport {
     fun options(widthDp: Float, heightDp: Float): Bundle = Bundle().apply {
         putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, widthDp.roundToInt())
@@ -29,7 +28,6 @@ internal object WidgetSizeReport {
         }
     }
 
-    /** [send] from layout: a provider that died between bind and layout must not crash home. */
     fun sendSafely(view: AppWidgetHostView, widthDp: Float, heightDp: Float) {
         runCatching { send(view, widthDp, heightDp) }
     }

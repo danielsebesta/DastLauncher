@@ -17,11 +17,6 @@ import java.text.Collator
 import kotlin.random.Random
 import kotlin.system.measureNanoTime
 
-/**
- * Rule 69 asks for 8 ms at the 95th percentile on the reference device for 500 apps and 2,000 shortcuts. A JVM test
- * cannot prove that; it guards against a change that makes a keystroke an order of magnitude slower, with generous
- * margins for a loaded CI machine. Names are indexed once, as in the provider.
- */
 class SearchPerformanceTest {
     private val syllables = listOf(
         "Go", "ogle", "Map", "s", "Chro", "me", "Šach", "y", "Zprá", "vy", "Ca", "mera", "Mail", "Pho", "to", "Pet",
@@ -53,7 +48,6 @@ class SearchPerformanceTest {
         val random = Random(1)
         val apps = entries(random, 500, SearchSource.Apps).map { IndexedEntry(it, withTransliteration) }
         val contacts = entries(random, 2_000, SearchSource.Contacts).map { IndexedEntry(it, withTransliteration) }
-        // The last two are long enough to reach the typo tier, which scans every name.
         val texts = listOf("g", "ch", "map", "novak", "gm", "tgm", "zprav", "camer", "jan d", "777", "gogle", "nvoak")
         repeat(WARM_UP) {
             texts.forEach {

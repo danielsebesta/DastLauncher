@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 
-/** A fact the user can read but not change or open, such as a version. It is one focus stop reading title and value. */
 @Composable
 fun SettingsInfoRow(title: String, value: String, modifier: Modifier = Modifier) {
     ListItem(

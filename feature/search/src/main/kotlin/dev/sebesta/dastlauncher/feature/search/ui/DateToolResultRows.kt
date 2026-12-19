@@ -25,10 +25,6 @@ private const val PREVIEW_DAYS = 30L
 private const val PREVIEW_HOURS = 8
 private const val PREVIEW_MINUTES = PREVIEW_HOURS * MINUTES_PER_HOUR
 
-/**
- * The locale-free text a time-zone difference copies as: a signed `h:mm`, such as `+8:00` or `-3:30`.
- * Shared with the opener so tapping the row and pressing Enter copy the same thing.
- */
 internal fun timeZoneDifferenceCopyText(minutes: Int): String {
     if (minutes == 0) return "0:00"
     val sign = if (minutes < 0) "-" else "+"
@@ -37,10 +33,6 @@ internal fun timeZoneDifferenceCopyText(minutes: Int): String {
     return "$sign${total / MINUTES_PER_HOUR}:${remainder.toString().padStart(2, '0')}"
 }
 
-/**
- * The answer to a date question, with the question echoed above it. Tapping copies the ISO date;
- * long-pressing copies the shown date with its distance from today.
- */
 @Composable
 internal fun DateOffsetResultRow(
     row: SearchRow.DateOffset,
@@ -90,10 +82,6 @@ private fun formatDate(date: LocalDate): String {
     return DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date.from(instant))
 }
 
-/**
- * How far apart two zones are right now. Tapping copies a signed `h:mm`; long-pressing copies the
- * shown hours and minutes.
- */
 @Composable
 internal fun TimeZoneDifferenceResultRow(
     row: SearchRow.TimeZoneDifference,

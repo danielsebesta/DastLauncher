@@ -32,11 +32,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Search with the keyboard up: the window is what a 640 dp phone keeps above a keyboard, and the screen is told the
- * IME is visible. The best match must sit in full view next to the field, and at 200 % font the permission card
- * shrinks to its title and actions (final emulator pass, BUG-7).
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h380dp-xhdpi")

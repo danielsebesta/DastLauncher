@@ -16,8 +16,6 @@ import java.util.Locale
 class WidgetPickerSectionsTest {
     @Test
     fun `accented and plain first letters never repeat a section header`() {
-        // Collation order: Abc (A), Ábc (Á), Apple (A). The picker LazyColumn keys rows by letter,
-        // so a second "A" header crashed it with a duplicate-key IllegalArgumentException.
         val model = widgetPickerListModel(
             groups = listOf(
                 group("Apple", "com.example.apple"),
@@ -60,7 +58,6 @@ class WidgetPickerSectionsTest {
             locale = Locale.GERMAN,
         )
 
-        // One suggested block plus one letter block, each with one app row and one provider row.
         assertEquals(2, model.entries.filterIsInstance<WidgetPickerListEntry.AppHeader>().size)
         assertEquals(2, model.entries.filterIsInstance<WidgetPickerListEntry.Provider>().size)
     }

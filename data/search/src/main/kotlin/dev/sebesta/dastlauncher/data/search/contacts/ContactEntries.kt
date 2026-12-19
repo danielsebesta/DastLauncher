@@ -7,10 +7,6 @@ import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
 
-/**
- * Contacts as search entries. The family-first order is another reading of the same name, so a match on it ranks
- * like a match on the shown name (rules 2.2 and 2.4), and the id is the lookup URI the row opens.
- */
 internal fun List<ContactRecord>.toSearchEntries(): List<SearchEntry> = map { it.toSearchEntry() }
 
 private fun ContactRecord.toSearchEntry() = SearchEntry(

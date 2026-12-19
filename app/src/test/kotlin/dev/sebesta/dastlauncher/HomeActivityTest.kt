@@ -20,7 +20,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import dev.sebesta.dastlauncher.feature.settings.R as SettingsR
 
-/** Home opens for the system's home intent only, and shows no first-run screen of its own. */
 @RunWith(RobolectricTestRunner::class)
 class HomeActivityTest {
     @get:Rule
@@ -82,7 +81,6 @@ class HomeActivityTest {
             val background = activity.window.decorView.background
 
             assertTrue("the window shows the wallpaper", attributes.getBoolean(0, false))
-            // The window background is the one thing Compose cannot repaint: it must be absent or transparent.
             assertTrue(
                 "the window background is opaque",
                 background == null || background.opacity == PixelFormat.TRANSPARENT,

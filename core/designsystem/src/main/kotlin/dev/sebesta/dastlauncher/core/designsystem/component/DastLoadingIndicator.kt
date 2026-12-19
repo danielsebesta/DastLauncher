@@ -21,13 +21,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-// LoadingIndicator is still experimental in Material 3 1.5.0; this file is the only place that opts in.
-
-/**
- * Short, unmeasurable waiting: the Material 3 Expressive shape that morphs through its shapes, in the theme's
- * primary colour. Longer, measurable progress belongs on [WavyProgressBar] instead. With reduced motion the
- * morph stops and one calm shape stands still, so the state still reads without movement.
- */
 @Composable
 fun DastLoadingIndicator(
     contentDescription: String,

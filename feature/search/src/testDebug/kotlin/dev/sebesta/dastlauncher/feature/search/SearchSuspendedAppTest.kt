@@ -21,8 +21,6 @@ internal class SearchSuspendedAppTest {
 
     private val events = mutableListOf<SearchEvent>()
 
-    // A suspended app is spoken as "Paused" (home design brief, section 11), and its tap still opens it:
-    // the system shows its own explanation.
     @Test
     fun aSuspendedAppRowIsReadAsPausedAndStillOpens() {
         composeRule.setContent {

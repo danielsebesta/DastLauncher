@@ -6,7 +6,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 
-/** Keeps only the newest visibility window and cancels work for a scroll position that is already stale. */
 internal class LatestIconPrefetchQueue(
     scope: CoroutineScope,
     prefetch: suspend (List<AppEntryId>, Int) -> Unit,

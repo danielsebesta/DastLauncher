@@ -30,11 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the widget options in their full and fixed-height forms and the resize frame around a stand-in widget,
- * in light, dark, 200 % font scale and RTL. Record with `./gradlew :feature:widgets:recordRoborazziDebug`; any other
- * test run compares against the goldens in `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -54,8 +49,6 @@ internal class WidgetOptionsScreenshotTest(
                 LocalLayoutDirection provides variant.layoutDirection,
             ) {
                 DastLauncherTheme(darkTheme = variant.darkTheme) {
-                    // A Surface, not a plain background: it provides the content colour the sheet and home surface
-                    // provide in the real composition, so dark variants stay readable.
                     Surface(
                         color = MaterialTheme.colorScheme.background,
                         modifier = Modifier.fillMaxWidth().testTag(SCREEN_TAG),

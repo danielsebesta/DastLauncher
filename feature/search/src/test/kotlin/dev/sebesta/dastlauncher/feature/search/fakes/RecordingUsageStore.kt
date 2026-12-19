@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageSnapshot
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 
-/** The real in-memory store, which also remembers what was opened. */
 internal class RecordingUsageStore(private val delegate: UsageStore = InMemoryUsageStore()) : UsageStore {
     val opened = mutableListOf<UsageKey>()
 

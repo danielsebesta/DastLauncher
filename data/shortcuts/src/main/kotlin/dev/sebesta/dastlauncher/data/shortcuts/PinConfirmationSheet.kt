@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.shortcuts
 
 import dev.sebesta.dastlauncher.data.widgets.WidgetPinDestination
 
-/** Presentation for the pin confirmation bottom sheet while a request is pending. */
 internal sealed interface PinConfirmationSheet {
     val request: PinRequest
 

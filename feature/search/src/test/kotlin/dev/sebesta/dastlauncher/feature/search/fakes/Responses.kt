@@ -81,7 +81,6 @@ internal fun shortcutResult(label: String, appLabel: String, id: String = "0|com
 
 internal fun commandResult(command: SearchCommand = SearchCommand.OpenSettings) = CommandResult(command)
 
-/** The synthetic Private Space result (app index rule 55); [id] is `private-space-unlock` or `-setup`. */
 internal fun privateSpaceResult(id: String = PrivateSpaceSearchEntry.ID_UNLOCK) = EntryResult(
     PrivateSpaceSearchEntry.entry(id, "Private space", "Soukromý prostor"),
     FieldMatch(MatchTier.Prefix, FieldRole.Shown, 0, 0, 0, emptyList()),
@@ -116,7 +115,6 @@ internal fun conversion(quantity: String, vararg lines: ConversionLine) =
 
 internal fun typedValue(value: TypedValue) = TypedValueResult(value)
 
-/** What the engine says for [text]. [bestMatch] counts as decided unless [final] is false. */
 internal fun response(
     text: String,
     rows: Map<SearchSource, List<SearchResult>> = emptyMap(),

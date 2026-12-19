@@ -15,7 +15,6 @@ internal sealed interface Node {
 
     data class Binary(val symbol: Char, val left: Node, val right: Node) : Node
 
-    /** One of `<`, `<=`, `>`, `>=`, `==` and `!=`. */
     data class Comparison(val symbol: String, val left: Node, val right: Node) : Node
 
     data class And(val left: Node, val right: Node) : Node

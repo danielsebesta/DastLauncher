@@ -40,10 +40,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.TickStrength
 
-/**
- * Everything the touch arbiter drives: it classifies where a touch began and turns the arbiter's effects into rail
- * movement, row swipes, haptics and events. The fields are refreshed on every composition.
- */
 internal class HomeGestures(
     val controller: RailController,
     val bounds: RowBoundsRegistry,
@@ -53,16 +49,10 @@ internal class HomeGestures(
     val drag: FavouriteDragState = FavouriteDragState(),
     private val clock: () -> Long = { System.nanoTime() / NANOS_PER_MS },
 ) {
-    /** Shared with the widget host: where the widget is, and who to tell about its long-press. */
     val widgetSlot = WidgetSlotState()
 
-    /** The glance header's widget slot: where a clock-replacing widget reports its bounds and long-press. */
     val clockWidgetSlot = WidgetSlotState()
 
-    /**
-     * The rail-chosen row. Rows read this state through their own `derivedStateOf`; the surface must not
-     * read [highlighted] in composition, or every scrub step recomposes the whole column.
-     */
     val highlightedState = mutableStateOf<RowRef?>(null)
 
     var highlighted: RowRef? by highlightedState
@@ -73,10 +63,8 @@ internal class HomeGestures(
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
 
-    /** The shortcut rows by their stable key: a swipe or long-press on one opens its Shortcut sheet. */
     var shortcutsByKey: Map<String, HomeShortcut> = emptyMap()
 
-    /** The suggested rows by row key: a sideways swipe on one dismisses the suggestion (parity H5). */
     var suggestionsByKey: Map<String, AppEntry> = emptyMap()
     var optionsOpen = false
     var swipeUpAction: GestureAction = GestureAction.OpenSearch
@@ -116,13 +104,10 @@ internal class HomeGestures(
             railDoubleTap.config = value
         }
 
-    /** The rail teach hint is up (parity O4); the next rail touch ends its showing. Refreshed per composition. */
     var railTeachActive = false
 
-    /** The favourites block's row keys in order, refreshed on every composition; a drag arms against it. */
     var favouriteKeys: List<String> = emptyList()
 
-    /** The touch slop in pixels: a favourite only counts as dragged once the finger passes it after arming. */
     var dragThreshold = 0f
 
     private var touchedRow: RowRef? = null
@@ -130,19 +115,14 @@ internal class HomeGestures(
     private var longPressMenuKey: String? = null
     var onEvent: (HomeEvent) -> Unit = {}
 
-    /** The Dast Button's bounds in the window; a touch there is the button's own. Zero while it is turned off. */
     var actionButtonBounds: Rect = Rect.Zero
 
-    /** The glance header's bounds; a long-press there opens the glance sheet, not the home menu. */
     var headerBounds: () -> Rect = { Rect.Zero }
 
-    /** The media card as last placed; while attached, touches on it are its own, sideways drags included. */
     var mediaCard: LayoutCoordinates? = null
 
-    /** Where the column starts; a touch above it is in the header zone. */
     var topLine = 0f
 
-    /** The window rows between the status bar and the system gesture area, in pixels. Swipes elsewhere do not count. */
     var usableTop = 0f
     var usableBottom = Float.MAX_VALUE
     private var touchStartedInSystemRegion = false
@@ -157,7 +137,6 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
-        // An open widget editor (the resize frame and its grips) owns every touch on it, over the widget and around it.
         val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
         val inMediaCard = mediaCard.containsInWindow(position)
         touchedRow = bounds.rowAt(position.x, position.y)
@@ -192,13 +171,11 @@ internal class HomeGestures(
         if (!handleRail(effect) && !handleEmptySpace(effect)) handleRow(effect)
     }
 
-    // A swipe that starts under the status bar or in the system gesture area belongs to the system (gestures rule 7).
     private fun handleEmptySpace(effect: ArbiterEffect): Boolean {
         if (effect !is ArbiterEffect.EmptySpaceTapped) emptySpaceDoubleTap.clear()
         when (effect) {
             ArbiterEffect.EmptySpaceLongPressed -> if (!touchStartedInSystemRegion) {
                 haptics.tick(TickStrength.Boundary)
-                // Gestures r17–20: empty-space long-press opens the home menu; the picker stays a menu row.
                 onEvent(HomeEvent.HomeMenuRequested)
             }
 
@@ -242,7 +219,6 @@ internal class HomeGestures(
     private fun handleRail(effect: ArbiterEffect): Boolean {
         if (effect is ArbiterEffect.RailDown) {
             emptySpaceDoubleTap.clear()
-            // A rail touch is the hint's dismissal (parity O4); the touch itself still scrubs as usual.
             if (railTeachActive) onEvent(HomeEvent.RailTeachDismissed)
         }
         return railDoubleTap.handle(effect, eventTimeMs ?: clock())
@@ -250,8 +226,6 @@ internal class HomeGestures(
 
     private fun handleRow(effect: ArbiterEffect) {
         when (effect) {
-            // The row follows the finger even with reduced motion: that is direct manipulation, not animation, and
-            // without it a swipe gives no sign of where it is heading. Only the settle afterwards stays instant.
             is ArbiterEffect.SwipeMoved -> {
                 val edgeSign = if (effect.towardThumb) thumbSide.edgeSign else -thumbSide.edgeSign
                 swipe.pull(effect.key, effect.pull * edgeSign)
@@ -263,7 +237,6 @@ internal class HomeGestures(
 
             is ArbiterEffect.SwipeCommitted -> {
                 swipe.release(animated = !reducedMotion, spec = spatialSpec)
-                // A suggested row's swipe dismisses it, whichever edge it was pulled toward.
                 val suggestion = suggestionsByKey[effect.key]
                 if (suggestion != null) {
                     onEvent(HomeEvent.SuggestionDismissed(suggestion))
@@ -276,7 +249,6 @@ internal class HomeGestures(
             is ArbiterEffect.SwipeCancelled -> swipe.release(animated = !reducedMotion, spec = spatialSpec)
 
             is ArbiterEffect.LongPressed -> {
-                // A favourite can still become a reorder drag; its menu closes when that movement starts.
                 drag.clearArmed(effect.key)
                 haptics.tick(TickStrength.Boundary)
                 requestOptions(effect.key)
@@ -296,14 +268,10 @@ internal class HomeGestures(
     private fun handleDrag(effect: ArbiterEffect) {
         when (effect) {
             is ArbiterEffect.DragArmed -> {
-                // Arm against the heights the bounds registry knows; a favourite scrolled out of view has
-                // no measured height yet, so it borrows the dragged row's. Without even that there is
-                // nothing to drag against, and the sheet opens as it always did.
                 val draggedHeight = bounds.boundsOf(RowLayer.Favourites, effect.key)?.height
                 if (draggedHeight == null) {
                     requestOptions(effect.key)
                 } else {
-                    // Heights follow the order on screen, which is the one the drag works in.
                     val heights = drag.order(favouriteKeys).map {
                         bounds.boundsOf(RowLayer.Favourites, it)?.height ?: draggedHeight
                     }
@@ -314,7 +282,6 @@ internal class HomeGestures(
             }
 
             is ArbiterEffect.DragMoved -> {
-                // A row that could not be armed (a mode shows its own list) keeps its menu.
                 if (longPressMenuKey == effect.key && drag.draggedKey == effect.key) {
                     longPressMenuKey = null
                     when {
@@ -349,11 +316,6 @@ internal class HomeGestures(
         }
     }
 
-    /**
-     * Runs a row-swipe binding (gestures spec rule 22). A folder row has no popup and no app details, so any action
-     * opens its Folder sheet. A shortcut row has no Row popup either, so any action opens its Shortcut sheet
-     * (app-popup rule 27). The Row popup grows from the row the touch started on.
-     */
     private fun runRowSwipe(key: String, action: GestureAction) {
         val app = appsById[key]
         val shortcut = shortcutsByKey[key]
@@ -383,7 +345,6 @@ internal class HomeGestures(
         appsById[key]?.let { onEvent(HomeEvent.AppOptionsRequested(it)) }
     }
 
-    /** A folder row has no Row popup and no App sheet: a swipe, a long-press or a lift all open its Folder sheet. */
     private fun requestFolder(key: String) {
         folderIdOf(key)?.let { onEvent(HomeFolderEvent.Opened(it)) }
     }
@@ -424,7 +385,6 @@ internal class HomeGestures(
     }
 }
 
-/** The non-gesture move: the rows at two positions of the block as it is on screen. */
 internal fun HomeGestures.reorder(fromIndex: Int, toIndex: Int) {
     val shown = drag.order(favouriteKeys)
     onEvent(HomeEvent.Reorder(shown.getOrNull(fromIndex) ?: return, shown.getOrNull(toIndex) ?: return))
@@ -448,7 +408,6 @@ internal fun rememberHomeGestures(
         HomeGestures(controller, RowBoundsRegistry(), RowSwipeState(scope), haptics, column)
     }
     val spatialSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
-    // The rail wave takes the expressive scheme; row swipe releases stay standard with the list and sheets.
     var railSpec = spatialSpec
     ExpressiveMotion { railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>() }
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
@@ -480,7 +439,6 @@ internal fun rememberHomeGestures(
     gestures.shortcutsByKey = shortcutsByKey
     gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
     val favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
-    // Under a mode the block is the mode's own list and a move would be refused, so there is nothing to drag.
     gestures.favouriteKeys = if (state.modeSwitcher.activeModeName == null) favouriteKeys else emptyList()
     SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
     gestures.dragThreshold = viewConfiguration.touchSlop
@@ -544,7 +502,6 @@ private fun touchTargetAt(
 ): TouchTarget = when {
     actionButtonBounds.contains(position) -> TouchTarget.ActionButton
 
-    // The clock widget sits inside the header's bounds, so it is checked before the header zone.
     inClockWidget -> TouchTarget.Widget
 
     headerBounds.contains(position) -> TouchTarget.Header
@@ -564,7 +521,6 @@ private fun touchTargetAt(
     } ?: if (position.y < topLine) TouchTarget.Other else TouchTarget.Gap
 }
 
-/** A row-swipe action other than the popup; one meant for home goes through the same mapping as the home gestures. */
 private fun rowSwipeEvent(action: GestureAction, app: AppEntry): HomeEvent? =
     if (action == GestureAction.OpenAppInfo) HomeEvent.AppInfoRequested(app) else action.toHomeEvent()
 

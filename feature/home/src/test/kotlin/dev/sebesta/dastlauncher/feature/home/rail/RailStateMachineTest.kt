@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RailStateMachineTest {
-    // Ten slots of 20 px starting at y = 100: slot n spans 100 + 20n until 120 + 20n.
     private val geometry = RailGeometry(top = 100f, pitch = 20f, count = 10)
     private val strengths = List(10) { index ->
         if (index == 0 || index == 9) TickStrength.Boundary else TickStrength.Letter
@@ -65,7 +64,6 @@ class RailStateMachineTest {
 
     @Test
     fun crossingABoundaryByLessThanTheHysteresisKeepsTheSelection() {
-        // Slot 2 ends at y = 160. 20 % of 20 px is 4 px.
         val run = run().down(y = 150f).clearEffects().move(163f)
 
         assertEquals(2, (run.state as RailState.Scrubbing).selected)

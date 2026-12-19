@@ -85,7 +85,6 @@ class IconPickerSearchTest {
                 android.content.pm.ApplicationInfo.CATEGORY_AUDIO,
             ),
         )
-        // Same set either way; the audio glyph only moves up.
         assertEquals(names(plain).toSet(), names(boosted).toSet())
         assertTrue(
             names(boosted).indexOf("sym:music_note") <= names(plain).indexOf("sym:music_note"),

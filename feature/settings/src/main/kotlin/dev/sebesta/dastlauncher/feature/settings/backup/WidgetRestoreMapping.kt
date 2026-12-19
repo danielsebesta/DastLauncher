@@ -14,7 +14,6 @@ internal fun BackupProfileKind.toWidgetProfileKind(): WidgetProfileKind = when (
     BackupProfileKind.WORK -> WidgetProfileKind.Work
 }
 
-/** The popup owner a restored placement keeps; only an app-sheet widget can sit inside a popup. */
 internal fun BackupWidgetPlacement.restoredHostAppKey(): String? =
     layout.hostAppKey?.takeIf { layout.surface == BackupWidgetSurface.APP_SHEET && it.isNotBlank() }
 
@@ -23,7 +22,6 @@ internal fun BackupWidgetPlacement.restoredStackId(): String? {
     return layout.stackId?.takeIf { it.isNotBlank() }
 }
 
-/** The placeholder a restored placement starts as: committed, unstacked, at [sortOrder] on its surface. */
 internal fun BackupWidgetPlacement.toPlaceholder(
     sortOrder: Int,
     profileSerial: Long?,

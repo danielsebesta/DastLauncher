@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.settings.search
 import dev.sebesta.dastlauncher.core.gestures.ConfigurableGesture
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 
-/** Which index entry a row is, for the rows that pages build from a list. */
 internal fun ConfigurableGesture.searchEntry(): SearchableSetting = when (this) {
     ConfigurableGesture.SwipeUp -> SearchableSetting.SwipeUp
     ConfigurableGesture.SwipeDown -> SearchableSetting.SwipeDown

@@ -12,7 +12,6 @@ import javax.inject.Singleton
 
 @Singleton
 internal class WidgetPreviewLoader @Inject constructor(@ApplicationContext private val context: Context) {
-    /** Blocking; call it off the main thread. A provider that fails to give a preview gets [WidgetPreview.None]. */
     fun load(selection: ProviderSelection): WidgetPreview = runCatching {
         generated(selection) ?: image(selection.info)
     }.getOrDefault(WidgetPreview.None)

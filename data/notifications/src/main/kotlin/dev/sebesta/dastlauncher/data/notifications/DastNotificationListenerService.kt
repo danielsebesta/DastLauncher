@@ -45,14 +45,6 @@ import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import javax.inject.Inject
 
-/**
- * Reads notifications for the launcher. The system binds it once the user allows notification access.
- *
- * Every callback rebuilds the whole set instead of adding and removing single records: an app can re-post a key on a
- * quieter channel, the user can silence a channel, and Do Not Disturb can start while the launcher is open, and only a
- * rebuild sees those. The rebuild runs off the main thread because the callbacks arrive on it and
- * `getActiveNotifications` is a binder round trip.
- */
 @AndroidEntryPoint
 class DastNotificationListenerService : NotificationListenerService() {
     @Inject internal lateinit var notifications: InMemoryRowNotificationsSource
@@ -65,14 +57,9 @@ class DastNotificationListenerService : NotificationListenerService() {
 
     private val rebuilds = RebuildCoalescer()
 
-    /**
-     * Guards [accepting] together with publishing a snapshot, so a rebuild that was already reading when access
-     * was revoked (or the service destroyed) cannot put the cleared rows back afterwards.
-     */
     private val lifecycleLock = Any()
     private var accepting = false
 
-    /** A locked Private Space or paused profile must lose its rows at once, not on the next removal callback. */
     private inner class ProfileUnavailableReceiver : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val user = userOf(intent)
@@ -108,13 +95,10 @@ class DastNotificationListenerService : NotificationListenerService() {
                 addAction(Intent.ACTION_PROFILE_INACCESSIBLE)
             }
         }
-        // The system reaches protected broadcasts on a not-exported receiver too.
         ContextCompat.registerReceiver(this, profileUnavailable, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-        // Cancelling goes through this service; the store asks the handler instead of holding the service itself.
         intentHandler = ListenerNotificationIntentHandler(this).also { notifications.intentHandlers.register(it) }
     }
 
-    /** A full snapshot replaces whatever was in memory, so a missed callback cannot leave a stale record (rule 6). */
     override fun onListenerConnected() {
         synchronized(lifecycleLock) { accepting = true }
         resync()
@@ -127,14 +111,12 @@ class DastNotificationListenerService : NotificationListenerService() {
         }
     }
 
-    /** Do Not Disturb starting or ending changes which rows may show, even when nothing is posted or removed. */
     override fun onInterruptionFilterChanged(interruptionFilter: Int) = resync()
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) = resync()
 
     override fun onNotificationRemoved(sbn: StatusBarNotification?) = resync()
 
-    /** Ranking changes without a post or a removal: a channel turned silent, or Do Not Disturb starting. */
     override fun onNotificationRankingUpdate(rankingMap: RankingMap?) = resync()
 
     override fun onDestroy() {
@@ -146,16 +128,11 @@ class DastNotificationListenerService : NotificationListenerService() {
         try {
             unregisterReceiver(profileUnavailable)
         } catch (_: IllegalArgumentException) {
-            // Already unregistered; the service is going away either way.
         }
         worker.shutdownNow()
         super.onDestroy()
     }
 
-    /** Queues a rebuild; callbacks during a pass fold into at most one more, and the worker only refuses a drained
-     * queue while the service is tearing down. */
-    // The catch rethrows, so nothing is swallowed: [readActive] already absorbs the read failures, and this only
-    // releases the queue when something like an Error escapes, so a later callback can still drain.
     @Suppress("TooGenericExceptionCaught")
     private fun resync() {
         if (!rebuilds.offer()) return
@@ -165,15 +142,12 @@ class DastNotificationListenerService : NotificationListenerService() {
                     do {
                         readActive()
                     } while (rebuilds.passDone())
-                    // No reset here: passDone already released the queue, and a callback that arrived in between
-                    // owns the next drain; resetting would clear its state and defeat the coalescing.
                 } catch (failure: Throwable) {
                     rebuilds.reset()
                     throw failure
                 }
             }
         } catch (_: RejectedExecutionException) {
-            // The service is going away, and the next start reads a fresh snapshot anyway.
             rebuilds.reset()
         }
     }
@@ -197,16 +171,10 @@ class DastNotificationListenerService : NotificationListenerService() {
                 if (accepting) notifications.replaceAll(records, filter)
             }
         } catch (_: Exception) {
-            // The last good snapshot stays; the next callback tries the read again.
         }
     }
 }
 
-/**
- * Maps every notification the system reported, dropping the ones whose content cannot be read: a `Parcelable` extra of
- * a class this build cannot load, or a profile the system refuses to describe, throws while it is read. The rebuild
- * runs on a worker with no handler, so one such notification would take the process down with every other row.
- */
 internal fun List<StatusBarNotification>.mapActiveOrSkippingFailures(
     map: (StatusBarNotification) -> IncomingNotification,
 ): List<IncomingNotification> = mapNotNull { posted -> runCatching { map(posted) }.getOrNull() }

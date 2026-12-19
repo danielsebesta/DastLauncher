@@ -35,14 +35,6 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingHighlight
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsRootList
 
-/**
- * Settings on their own opaque surface, in the theme the user chose. Back on a page returns to the root, which is
- * where settings always open (settings spec rule 14). The backup page is the one branch that holds its own view
- * model, because its state machine and pickers are not part of the settings state this screen hoists.
- *
- * Sub-pages use a predictive back preview, so a back swipe previews a calm shrink and a cancelled one eases back;
- * reduced motion skips the preview and commits at once. Settings stay calm: no expressive spring.
- */
 @Composable
 fun SettingsScreen(
     state: SettingsUiState,
@@ -54,8 +46,6 @@ fun SettingsScreen(
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,
 ) {
     val reducedMotion = DastTheme.reducedMotion
-    // Read only while the sub-page draws, so the gesture's frames do not recompose settings. A committed gesture
-    // leaves its page shrunk while it fades out; the preview starts over for the page that comes next.
     val backPreview = rememberBackPreview()
     BackPreviewHandler(backPreview, enabled = state.page != SettingsPage.Root) { onEvent(SettingsEvent.PageClosed) }
     LaunchedEffect(state.page) { backPreview.reset() }

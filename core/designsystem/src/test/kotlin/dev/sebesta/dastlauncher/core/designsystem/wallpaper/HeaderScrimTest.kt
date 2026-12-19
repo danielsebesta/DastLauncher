@@ -6,20 +6,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The glance header reads on any wallpaper: wherever its colours do not all read with a wide margin, the header
- * scrim keeps the clock and its muted tone at 3:1 and the date and small text at 4.5:1 over every pixel from black to
- * white, at the dim home draws; a dark wallpaper gets no header scrim at all.
- */
 class HeaderScrimTest {
     private val greys = (0..255 step GREY_STEP).map { Color(it, it, it) }
     private val navy = Color(0xFF10101C)
 
-    // The stock wallpaper's light cloud, as measured behind the clock on the emulator with no dim.
     private val stockCloud = Color(0xFFDDE1EC)
     private val userDims = listOf(0f, 0.25f, 0.5f)
 
-    /** Every pixel the header may sit on, through the dim and the header scrim, keeps the header's inks readable. */
     private fun assertHeaderReadsOverAnyPixel(hint: WallpaperHint, userDim: Float) {
         val dim = effectiveWallpaperDim(hint, userDim)
         val colors = resolveOnWallpaperColors(hint, dim)
@@ -64,7 +57,6 @@ class HeaderScrimTest {
 
     @Test
     fun `the stock wallpaper's cloud gets white ink at 4_5 to 1 and more`() {
-        // On the device the reported colours raised the dim only to 30 %, and the cloud stayed at 2.70:1.
         val hint = WallpaperHint(listOf(navy, Color(0xFF8A95B0)), supportsDarkText = false)
         val dim = effectiveWallpaperDim(hint, DEFAULT_DIM)
         val colors = resolveOnWallpaperColors(hint, dim)

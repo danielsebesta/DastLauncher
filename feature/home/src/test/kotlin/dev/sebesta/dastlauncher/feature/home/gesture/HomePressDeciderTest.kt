@@ -8,10 +8,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The Home-press priority and the 1500 ms settle rule (gestures spec rules 13 and 14, decision D3), in virtual
- * time: the clock only moves when a test advances it.
- */
 class HomePressDeciderTest {
     private var nowMs = 0L
 

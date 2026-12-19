@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.library
 
 import androidx.room3.withWriteTransaction
 
-/** Lists [key] and appends it to favourites in one transaction, so an accepted pin request is never half stored. */
 internal suspend fun LibraryDatabase.addListedShortcutFavourite(key: ShortcutKey): Boolean {
     val identity = key.identity() ?: return false
     return withWriteTransaction {
@@ -15,7 +14,6 @@ internal suspend fun LibraryDatabase.addListedShortcutFavourite(key: ShortcutKey
     }
 }
 
-/** Removes [key] from the list, favourites and every folder, with its custom label. */
 internal suspend fun LibraryDatabase.removeListedShortcut(key: ShortcutKey): Boolean {
     val identity = key.identity() ?: return false
     return withWriteTransaction {
@@ -25,10 +23,6 @@ internal suspend fun LibraryDatabase.removeListedShortcut(key: ShortcutKey): Boo
     }
 }
 
-/**
- * Replaces the registry alone. Every key is checked before anything is written, so a private or blank
- * key refuses the whole replacement instead of half of it landing.
- */
 internal suspend fun LibraryDatabase.replaceListedShortcuts(keys: List<ShortcutKey>): Boolean {
     val rows = keys.distinct().map { key ->
         val identity = key.identity() ?: return false

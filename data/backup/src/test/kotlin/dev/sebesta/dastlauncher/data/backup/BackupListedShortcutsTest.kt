@@ -7,10 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/**
- * The listed-shortcuts section: a PWA's registry record and the placements only it can carry. A file
- * from before the section keeps the registry; a dead shortcut is pruned and reported, not restored.
- */
 class BackupListedShortcutsTest {
     private val browser = ref("com.example.browser", ".Main")
     private val pwa = ListedShortcut(
@@ -156,7 +152,6 @@ class BackupListedShortcutsTest {
 
     @Test
     fun `a shortcut that could not be asked about is kept`() {
-        // liveShortcuts null: no home role or a locked profile. Not knowing must not prune.
         val plan = requirePlan(plan(listedDocument(pwa), installed(browser), liveShortcuts = null))
         assertEquals(listOf(pwa), plan.applied.listedShortcuts)
     }

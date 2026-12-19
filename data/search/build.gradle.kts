@@ -8,7 +8,6 @@ android {
 
     testOptions {
         unitTests {
-            // The settings rows are built from string resources, so the tests read the merged resources.
             isIncludeAndroidResources = true
         }
     }
@@ -20,9 +19,6 @@ dependencies {
     implementation(project(":core:common"))
     implementation(project(":core:datastore"))
     implementation(project(":data:apps"))
-    // The active mode's hidden apps must not appear in search: ModesStore
-    // (data:library) and the manual pin (data:settings) resolve it in
-    // SearchModule. Explicit, not left to data:apps' api re-export.
     implementation(project(":data:library"))
     implementation(project(":data:settings"))
     api(libs.kotlinx.coroutines.core)

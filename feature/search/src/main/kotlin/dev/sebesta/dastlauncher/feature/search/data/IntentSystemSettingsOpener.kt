@@ -7,10 +7,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.data.search.settings.SystemSettingsEntries
 import javax.inject.Inject
 
-/**
- * Starts a device settings screen with the public `Settings.ACTION_*` intent the entry stands for. The start is
- * guarded: a device that does not answer the page any more, or forbids it, leaves search open with its snackbar.
- */
 internal class IntentSystemSettingsOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : SystemSettingsOpener {

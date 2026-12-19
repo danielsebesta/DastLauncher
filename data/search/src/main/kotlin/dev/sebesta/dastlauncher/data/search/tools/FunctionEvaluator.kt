@@ -5,7 +5,6 @@ import java.math.MathContext
 import java.math.RoundingMode
 import kotlin.math.abs
 
-/** The calculator's functions (rule 45). [numeric] reads a node's number, or refuses a boolean. */
 internal class FunctionEvaluator(
     private val angle: AngleUnit,
     private val numeric: (Node) -> BigDecimal,
@@ -48,7 +47,6 @@ internal class FunctionEvaluator(
         }
     }
 
-    /** The one numeric argument of a function; any other count, or a boolean, is invalid (rule 50). */
     private fun single(function: String, arguments: List<Node>): BigDecimal {
         if (arguments.size != 1) throw CalculationException(CalculationError.InvalidArguments)
         return numeric(arguments.single())
@@ -67,7 +65,6 @@ internal class FunctionEvaluator(
         return value.setScale(digits(numeric(arguments[1])), RoundingMode.HALF_UP)
     }
 
-    /** The decimal places of a round: a whole number from −15 to 15. */
     private fun digits(value: BigDecimal): Int {
         val whole = value.stripTrailingZeros()
         val parsed = if (whole.scale() > 0) {
@@ -98,21 +95,14 @@ internal class FunctionEvaluator(
     }
 }
 
-/** `BigDecimal.sqrt` needs API 33; Newton iterations from a double guess reach 34 digits in a few steps. */
 private fun squareRoot(value: BigDecimal): BigDecimal {
     if (value.signum() == 0) return BigDecimal.ZERO
-    // The double guess underflows to zero for tiny values (1e-400) and overflows for huge ones;
-    // both fall back to a guess scaled by the decimal exponent, which Newton refines the same way.
     var root = value.toDouble().let(Math::sqrt).takeIf { it.isFinite() && it > 0.0 }?.let { BigDecimal(it) }
         ?: BigDecimal.ONE.scaleByPowerOfTen(Math.floorDiv(value.precision() - value.scale() - 1, 2))
     repeat(NEWTON_STEPS) { root = root.add(value.divide(root, PRECISION)).divide(TWO, PRECISION) }
     return root.round(PRECISION)
 }
 
-/**
- * ln/log without losing tiny or huge arguments to double under/overflow: split the value into a
- * mantissa in [1, 10) and a power of ten, and add the exponent's share back.
- */
 private fun logarithm(value: BigDecimal, base10: Boolean): BigDecimal {
     if (value.signum() <= 0) throw CalculationException(CalculationError.OutsideDomain)
     val exponent = value.precision() - value.scale() - 1
@@ -135,7 +125,6 @@ private fun tangent(radians: Double): BigDecimal {
     return trigonometric(Math.tan(radians))
 }
 
-/** Rounds away binary noise such as sin(180°) = 1.2e-16, so exact answers read as exact. */
 private fun trigonometric(value: Double): BigDecimal {
     if (abs(value) < NOISE) return BigDecimal.ZERO
     return fromDouble(value).round(TRIGONOMETRIC_PRECISION)

@@ -21,12 +21,6 @@ import dev.sebesta.dastlauncher.data.search.ContactPhotoOpener
 import kotlinx.coroutines.CoroutineDispatcher
 import java.io.IOException
 
-/**
- * Loads contact photos off the main thread into an in-memory-only Coil [ImageLoader] keyed by lookup URI and photo
- * id.
- *
- * Uses [createSharedImageLoader] with disk caching disabled so contact photos never touch storage (search rule 72).
- */
 internal interface ContactPhotoLoader {
     val imageLoader: ImageLoader?
 
@@ -99,7 +93,6 @@ internal data class ContactPhotoRequest(
     val photoUri: String,
     val photoId: String?,
 ) {
-    /** Contact URIs and photo ids never appear in logs or exception messages (search spec rule 72). */
     override fun toString(): String = "ContactPhotoRequest(redacted)"
 }
 
@@ -139,7 +132,6 @@ private class ContactPhotoFetcher(
     }
 
     private fun readBytes(): ByteArray? = try {
-        // Bounded: a full-size contact photo is read only up to the cap, never whole into memory.
         photoOpener.open(data.photoUri)?.use { stream ->
             val buffer = ByteArray(MAX_PHOTO_BYTES + 1)
             var read = 0

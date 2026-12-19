@@ -19,20 +19,6 @@ import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * Home media controls above favourites (spec 2.6). Stateless: the caller binds session data and handles
- * [MediaCardEvent]s; this composable never talks to [android.media.session.MediaSessionManager].
- *
- * The card is one tonal surface, so nothing sits straight on the wallpaper: the player's name, title and artist
- * with the cover at the trailing edge, the progress line, then previous, play or pause and next. See
- * [MediaCardSurface] for the gestures; every gesture keeps a button or a TalkBack action.
- *
- * A track change is one spring transition: cover, title and artist slide a little in the skip's direction
- * (next rightwards, previous leftwards), crossfade and scale on the expressive motion scheme, the progress
- * squiggle springs back instead of jumping, and a track without artwork morphs to the glyph in the same
- * slot. The transition retargets mid-flight, so fast skipping settles on the last track without queueing,
- * and under reduced motion the swap is instant. TalkBack hears the new track once it has stayed put.
- */
 @Composable
 fun MediaCard(
     state: MediaCardState,
@@ -70,8 +56,6 @@ private fun MediaCardBody(
         artist = state.artist,
         art = state.albumArt?.takeIf { state.showAlbumArt },
     )
-    // The direction is noted when a skip is asked for on the card and consumed by the change that follows;
-    // a change from the player itself travels as next. See TrackDirectionTracker.
     val directionTracker = remember { TrackDirectionTracker(snapshot.key) }
     val direction = directionTracker.directionFor(snapshot.key, SystemClock.uptimeMillis())
     val dispatch: (MediaCardEvent) -> Unit = { event ->
@@ -88,19 +72,12 @@ private fun MediaCardBody(
     }
 }
 
-/** The direction an event asked for on the card asks the next track change to travel in, if any. */
 private fun MediaCardEvent.skipDirection(): TrackChangeDirection? = when (this) {
     MediaCardEvent.Next, MediaCardEvent.StepSession -> TrackChangeDirection.Next
     MediaCardEvent.Previous -> TrackChangeDirection.Previous
     else -> null
 }
 
-/**
- * The label TalkBack currently hears for the track. It only moves to a new track once that track has
- * stayed put: rapid skipping restarts the wait, so the queue passed on the way is never read out, and
- * the first track shown is not announced at all. The wait runs on frame time, the same clock as the
- * transition it follows.
- */
 @Composable
 private fun rememberAnnouncedTrackLabel(trackKey: String, label: String): String {
     var announcedLabel by remember { mutableStateOf(label) }

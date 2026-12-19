@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.toPitchBlack
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Checks surface text against worst-case wallpaper colors for every shipped theme seed and overlay mode. */
 class OverlayScrimContrastTest {
     @Test
     fun `surface text keeps 4_5 to 1 over the scrim on any wallpaper`() {

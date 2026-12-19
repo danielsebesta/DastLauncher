@@ -40,7 +40,6 @@ internal fun keptIcon(
     val packInstalled = choice.packPackage in device.installedIconPacks
     if (!packInstalled) {
         draft.skip(BackupSection.ICON_CHOICES, SkipReason.MISSING_ICON_PACK, choice.packPackage)
-        // One skip per choice: a missing pack must not also count as a missing app.
         return null
     }
     val appKept = keepApp(choice.app, BackupSection.ICON_CHOICES, device, index, draft, packageOnly = false)
@@ -97,10 +96,6 @@ internal fun adjustSettings(
     return resolved.copy(lists = lists, texts = texts, choices = choices)
 }
 
-/**
- * A gesture bound to an app that is not on this phone (or to a work app with no work Profile) is
- * unbound, the same way a missing clock-tap target is cleared, instead of restoring a dead binding.
- */
 private fun clearGestureTargets(
     choices: MutableMap<String, String>,
     texts: MutableMap<String, String>,

@@ -33,10 +33,6 @@ import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
 internal const val SEARCH_OPTIONS_MENU_TAG = "searchOptionsMenu"
 
-/**
- * The search-field menu (parity S10): engine, contacts, empty-field suggestions, calculator and swipe-up.
- * A plain menu, with no expressive motion, because these are settings.
- */
 @Composable
 internal fun SearchOptionsMenu(
     menu: SearchMenuState,
@@ -164,7 +160,6 @@ private fun EngineRow(engine: WebEngine, selected: Boolean, onSelect: () -> Unit
     )
 }
 
-/** None first, then the shipped engines, matching the settings list. */
 private fun menuEngines(): List<WebEngine> =
     listOf(WebEngine.None) + WebEngine.Defaults.filter { it != WebEngine.None }
 

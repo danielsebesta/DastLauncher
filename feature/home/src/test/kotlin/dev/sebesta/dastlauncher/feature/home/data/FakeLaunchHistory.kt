@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
-/** A launch history the test seeds directly; only the reads home makes are faithful. */
 internal class FakeLaunchHistory : LaunchHistory {
     val entries = MutableStateFlow<List<LaunchHistoryEntry>>(emptyList())
 

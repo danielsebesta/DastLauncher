@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The one host the widget screens share: its listening, its orphan sweep and the views it creates. */
 @Singleton
 internal class WidgetHostSession @Inject constructor(
     private val host: WidgetHostGateway,
@@ -23,11 +22,9 @@ internal class WidgetHostSession @Inject constructor(
 
     fun sweepOrphans(placements: List<WidgetPlacement>) = sweeper.sweep(placements)
 
-    /** The provider behind a placed widget, or null when its app is gone or the id no longer binds. */
     fun infoFor(
         placement: WidgetPlacement,
     ): AppWidgetProviderInfo? = placement.appWidgetId?.let { appWidgetId ->
-        // Called during composition; a provider that vanished mid-bind must read as "gone", not crash home.
         runCatching { manager.getAppWidgetInfo(appWidgetId) }.getOrNull()
     }
 

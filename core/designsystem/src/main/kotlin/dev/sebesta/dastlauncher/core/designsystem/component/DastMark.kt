@@ -14,10 +14,6 @@ import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-/**
- * The Dast mark in one colour: a thumb that closes into the letter d, with three pills for the list rows. It takes
- * [tint] like any icon, so it follows the colour role of whatever it sits on.
- */
 @Composable
 fun DastMark(
     modifier: Modifier = Modifier,
@@ -33,10 +29,6 @@ fun DastMark(
     )
 }
 
-/**
- * The app icon as a tile in the brand palette. It brings its own dark plate, so it looks the same on light, dark
- * and wallpaper surfaces; use it where the app introduces itself, not as a tinted glyph.
- */
 @Composable
 fun DastLogo(modifier: Modifier = Modifier, size: Dp = Sizes.BrandLogo) {
     Image(

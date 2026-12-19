@@ -27,12 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The one-time screen after DastLauncher becomes the home app (onboarding spec rules 7 and 8).
- *
- * Rule 7 offers "Pick favourites", "Restore from a backup file" and "Start empty". The import flow does not exist
- * yet, so the screen offers the picker and starting empty, and pressing Home counts as starting empty as well.
- */
 @Composable
 internal fun ReadyScreen(onEvent: (OnboardingEvent) -> Unit, modifier: Modifier = Modifier) {
     OnboardingPage(

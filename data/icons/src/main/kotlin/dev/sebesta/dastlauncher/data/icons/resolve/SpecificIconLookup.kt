@@ -1,11 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
-/**
- * Specific icons are tried across every usable pack before the app's own calendar series.
- *
- * Today's calendar drawable replaces the static item when that day exists. A missing day uses
- * the static item. A themed pack is absent from the list while the themed-icons switch is off.
- */
 internal object SpecificIconLookup {
     fun find(request: IconResolveRequest): ResolvedIcon? {
         val packs = request.packs.filter { pack -> pack.installed && pack.readable && pack.counts(request) }

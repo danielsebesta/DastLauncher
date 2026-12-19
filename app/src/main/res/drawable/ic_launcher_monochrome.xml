@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dast mark: thumb and bowl form the letter d, the three pills are the list rows. Every point lies within
-     30.5 dp of the centre, inside the 33 dp adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="108dp"
   android:height="108dp"

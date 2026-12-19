@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/** Undo messages carry a label for the snackbar; it must never reach a log line through toString. */
 class HomeMessageUndoTest {
     @Test
     fun undoMessagesNeverPrintTheLabel() {

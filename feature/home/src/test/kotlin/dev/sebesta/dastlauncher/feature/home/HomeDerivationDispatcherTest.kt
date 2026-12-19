@@ -11,7 +11,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** Audit M9: home's content is derived on the injected dispatcher, never inline on the main thread. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeDerivationDispatcherTest {
     @get:Rule

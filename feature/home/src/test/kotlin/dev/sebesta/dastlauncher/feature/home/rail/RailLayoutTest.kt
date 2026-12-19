@@ -62,8 +62,6 @@ class RailLayoutTest {
 
     @Test
     fun theRailNeverExtendsBelowTheBottomLimitAboveTheActionButton() {
-        // columnBottom is already above the action button zone (HomeMetrics); even the full Czech
-        // alphabet at minimum pitch ends exactly there, never into the button.
         val layout = layout(40)
 
         assertEquals(624f, layout.geometry.bottom, 0.001f)
@@ -99,7 +97,6 @@ class RailLayoutTest {
 
     @Test
     fun theStripIsFlushWithTheSafeThumbEdgeOnBothSides() {
-        // Landscape with a three-button navigation bar: the strip starts at the bar's inner edge, not the window's.
         val right = layout(10, rightInset = 48f)
         val left = layout(10, side = ThumbSide.Left, leftInset = 48f)
 
@@ -122,7 +119,6 @@ class RailLayoutTest {
         val right = layout(10, rightInset = 48f)
         val left = layout(10, side = ThumbSide.Left, leftInset = 48f)
 
-        // 312 is the right safe edge and 48 the left one, so the finger's distance is unchanged by the system bar.
         assertEquals(10f, right.edgeDistance(302f), 0f)
         assertEquals(10f, left.edgeDistance(58f), 0f)
         assertEquals(0f, right.inwardBeyondStrip(264f), 0f)

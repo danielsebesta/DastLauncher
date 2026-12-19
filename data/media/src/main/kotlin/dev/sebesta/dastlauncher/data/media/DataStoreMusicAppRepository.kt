@@ -27,17 +27,11 @@ import javax.inject.Singleton
 
 internal const val MUSIC_APPS_STORE = "music_apps"
 
-/** The marked music-app packages file. A corrupt file becomes an empty one instead of failing every start. */
 internal val Context.musicAppsStore: DataStore<Preferences> by preferencesDataStore(
     name = MUSIC_APPS_STORE,
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-/**
- * The marked music apps in the preferences DataStore, plus the headphone-connection suggestion (parity row M3).
- * The suggestion combines the marked set, the latest connection and the per-connection dismissals, so it appears at
- * most once per connection; the label is resolved from the app index, never persisted.
- */
 @Singleton
 internal class DataStoreMusicAppRepository internal constructor(
     private val dataStore: DataStore<Preferences>,
@@ -84,7 +78,6 @@ internal class DataStoreMusicAppRepository internal constructor(
     }
 
     override suspend fun setMarked(entry: AppEntry, marked: Boolean) {
-        // Nothing about Private Space apps is persisted (app index spec rule 56).
         if (entry.profileKind == ProfileKind.Private) return
         dataStore.edit { preferences ->
             val stored = preferences[MusicAppPackagesKey] ?: emptySet()
@@ -93,10 +86,6 @@ internal class DataStoreMusicAppRepository internal constructor(
         }
     }
 
-    /**
-     * The index never holds Private Space entries, so keeping only indexed packages is also what keeps them out
-     * of the store; a backup from another phone may name apps this one does not have, and those are dropped.
-     */
     override suspend fun replaceMarkedPackages(packages: Set<String>) {
         val installed = appIndex.index.value.entries.mapTo(HashSet()) { it.id.packageName }
         dataStore.edit { preferences ->
@@ -122,7 +111,6 @@ internal class DataStoreMusicAppRepository internal constructor(
     }
 }
 
-/** The label a marked package shows in the suggestion; private entries are never consulted. */
 private fun labelOf(index: AppIndex, packageName: String): String =
     index.entries.firstOrNull { it.id.packageName == packageName && it.profileKind == ProfileKind.Personal }?.label
         ?: index.entries.firstOrNull { it.id.packageName == packageName }?.label

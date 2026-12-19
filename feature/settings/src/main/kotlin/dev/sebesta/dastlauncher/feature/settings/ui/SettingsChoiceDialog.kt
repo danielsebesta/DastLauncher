@@ -32,10 +32,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * One of several exclusive choices, as settings spec rule 27's list picker draws them: a dialog of radio buttons that
- * applies on tap, so a button group whose labels do not fit at 200 % is handled the same way.
- */
 @Composable
 internal fun <T> SettingsChoiceDialog(
     title: String,
@@ -82,7 +78,6 @@ internal fun <T> SettingsChoiceDialog(
     )
 }
 
-/** The colour of a choice that is a colour; its name is read beside it, so the colour is never the only identifier. */
 @Composable
 private fun Swatch(color: Color) {
     Box(Modifier.size(Sizes.RowIcon).clip(CircleShape).background(color))

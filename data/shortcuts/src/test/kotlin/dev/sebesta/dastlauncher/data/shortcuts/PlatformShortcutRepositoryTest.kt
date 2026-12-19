@@ -129,7 +129,6 @@ class PlatformShortcutRepositoryTest {
         assertEquals(emptyList<AppShortcut>(), repository.load(paused))
         assertNull(repository.icon(paused, "a", sizePx = 96))
 
-        // The pause dropped the profile's rows, so an unpaused app reads fresh instead of the stale list.
         platform.shortcuts = listOf(shortcut("b"))
         assertEquals(listOf(shortcut("b")), repository.load(app()))
         assertEquals(2, platform.queries)
@@ -243,7 +242,6 @@ class PlatformShortcutRepositoryTest {
             pinnedSets += app to shortcutIds
         }
 
-        // A plain unit test cannot make a Bitmap, so the fake reports "no icon", which the cache keeps all the same.
         override fun icon(app: AppEntryId, shortcutId: String, sizePx: Int): Bitmap? {
             iconReads += shortcutId to sizePx
             return null

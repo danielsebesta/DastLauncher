@@ -24,7 +24,6 @@ class EntryItemIndexesTest {
     @Test
     fun settingsIsAlwaysTheLastRailLandingAfterSectionsAndTrailingRows() {
         val sections = listOf(section("A", 2), section("#", 1))
-        // favourites(3) + gap(1) + A header+2 + # header+1 + work(1) + settings header
         val indexes = entryItemIndexes(
             leadingItems = 0,
             favouriteCount = 3,
@@ -38,7 +37,6 @@ class EntryItemIndexesTest {
     @Test
     fun thePrivateHeaderSitsAfterTheWorkRow() {
         val sections = listOf(section("A", 2))
-        // favourites(1) + gap + A header+2 + dast(0) + work = header index 6
         assertEquals(
             6,
             privateSpaceHeaderIndex(

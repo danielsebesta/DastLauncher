@@ -2,10 +2,6 @@ package dev.sebesta.dastlauncher.core.gestures
 
 import kotlin.math.abs
 
-/**
- * Recognises home and row gestures from a touch trace in dp.
- * Platform timings and scroll/region facts come from the caller; this class owns no Android types.
- */
 class HomeGestureRecognizer(
     private val timings: PlatformTimings,
 ) {
@@ -50,9 +46,6 @@ class HomeGestureRecognizer(
         }
     }
 
-    /**
-     * Call while the finger is still down so long-press can fire at the system timeout without needing a move.
-     */
     fun onTick(timeMs: Long): GestureFeedback {
         val active = pointer ?: return GestureFeedback.None
         val waiting = !active.consumed && !active.longPressFired && !active.pastSlop &&

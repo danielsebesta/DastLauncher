@@ -12,7 +12,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Model defaults, theme presets, setting catalogue and the import lock-out check. */
 class SettingsModelsDefaultsTest {
     @Test
     fun `appearance defaults are the shipped look`() {
@@ -20,7 +19,6 @@ class SettingsModelsDefaultsTest {
 
         assertEquals(ThemeMode.System, appearance.theme)
         assertEquals(AccentSource.Wallpaper, appearance.accent)
-        // The dim :core:datastore has always kept, not the slider's own 0.
         assertEquals(25, appearance.homeDimPercent)
         assertEquals(AppIconShape.System, appearance.iconShape)
         assertEquals(LauncherFont.Allo, appearance.font)
@@ -54,7 +52,6 @@ class SettingsModelsDefaultsTest {
         assertFalse(home.hideStatusBar)
         assertEquals(HomeRotation.FollowSystem, home.rotation)
         assertEquals(DastButtonSettings(), home.dastButton)
-        // Off by default: the flag says nothing about a space until the user turns it on.
         assertFalse(home.privateSpaceHideWhenLocked)
     }
 
@@ -89,7 +86,6 @@ class SettingsModelsDefaultsTest {
             )
             assertTrue(preset.name, appearance.accent is AccentSource.Preset)
         }
-        // No two presets are the same look.
         assertEquals(
             ThemePreset.entries.size,
             ThemePreset.entries.map { it.appearance }.distinct().size,
@@ -107,7 +103,7 @@ class SettingsModelsDefaultsTest {
 
     @Test
     fun `every setting id belongs to a section and every section has settings`() {
-        assertEquals(10, SettingSection.entries.size)
+        assertEquals(11, SettingSection.entries.size)
         for (section in SettingSection.entries) {
             assertTrue(section.name, SettingId.entries.any { it.section == section })
         }
@@ -138,9 +134,7 @@ class SettingsModelsDefaultsTest {
 
         assertEquals(listOf(LockOut.SearchUnreachable), lockOuts(settings))
         assertEquals(SettingId.GlanceSearchButton, LockOut.SearchUnreachable.wayOut)
-        // The glance button alone keeps search reachable with no binding at all.
         assertEquals(emptyList<LockOut>(), lockOuts(settings.copy(glanceSearchButton = true)))
-        // One open-search binding anywhere is enough.
         assertEquals(
             emptyList<LockOut>(),
             lockOuts(

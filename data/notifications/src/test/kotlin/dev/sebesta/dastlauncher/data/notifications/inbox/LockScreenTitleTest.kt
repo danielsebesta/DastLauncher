@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The title a summary may show is the one a lock screen would show (notifications spec §2.9 rule 41). */
 class LockScreenTitleTest {
     @Test
     fun `a public notification shows its own title`() {

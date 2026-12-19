@@ -6,12 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
-/**
- * Boundary tests for [AndroidCapabilities.from]. Every threshold is checked
- * from both sides so an off-by-one in the model fails loudly.
- */
 public class AndroidCapabilitiesTest {
-
     private fun caps(
         sdkInt: Int,
         smallestWidthDp: Int = 411,
@@ -85,7 +80,6 @@ public class AndroidCapabilitiesTest {
         assertTrue(caps(sdkInt = 35).edgeToEdgeOptOutEffective)
         assertFalse(caps(sdkInt = 36).edgeToEdgeOptOutEffective)
         assertFalse(caps(sdkInt = 37).edgeToEdgeOptOutEffective)
-        // Not enforced at all below 35, so there is nothing to opt out of.
         assertFalse(caps(sdkInt = 34).edgeToEdgeEnforced)
         assertFalse(caps(sdkInt = 34).edgeToEdgeOptOutEffective)
     }
@@ -112,12 +106,10 @@ public class AndroidCapabilitiesTest {
 
     @Test
     public fun `orientation restrictions ignored only on large screen sdk36 target36 plus`() {
-        // Phone width: never ignored, even on the newest SDK/target.
         assertFalse(
             caps(sdkInt = 37, smallestWidthDp = 599)
                 .orientationRestrictionsIgnoredOnLargeScreen,
         )
-        // Large screen but old device or old target: restrictions still apply.
         assertFalse(
             caps(sdkInt = 35, smallestWidthDp = 600)
                 .orientationRestrictionsIgnoredOnLargeScreen,

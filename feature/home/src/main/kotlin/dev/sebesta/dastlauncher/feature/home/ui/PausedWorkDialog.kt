@@ -11,7 +11,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
-/** "Work apps are paused": what a tap on a paused work app asks (app index spec rule 45). */
 @Composable
 internal fun PausedWorkDialog(
     app: AppEntry,

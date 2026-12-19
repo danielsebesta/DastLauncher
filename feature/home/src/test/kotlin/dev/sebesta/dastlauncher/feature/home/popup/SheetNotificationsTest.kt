@@ -20,10 +20,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * What the Row popup shows and sends, through [SheetNotifications]: the store's cards become popup cards with
- * their standard actions, silent ones last, and every button goes back to the store by key.
- */
 class SheetNotificationsTest {
     private val store = RecordingStore()
     private val source = SheetNotifications(store)
@@ -66,7 +62,6 @@ class SheetNotificationsTest {
         store.replyResult = false
         assertEquals(false, source.reply("loud", "1", "Still typing"))
 
-        // The fake records only the text length, never the typed reply itself.
         assertEquals(listOf("reply:loud:1:9", "reply:loud:1:12"), store.calls)
     }
 

@@ -12,7 +12,6 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
-/** The one alarm kept in step with the stored schedule. */
 class SummarySchedulerTest {
     private val alarms = FakeSummaryAlarms()
     private val clock = FakeDigestClock(ZonedDateTime.of(2026, 12, 12, 7, 0, 0, 0, ZoneOffset.UTC))
@@ -67,7 +66,6 @@ class SummarySchedulerTest {
         scheduler.arm(schedule)
         assertEquals(Instant.parse("2026-12-12T08:00:00Z").toEpochMilli(), alarms.armedAtMillis)
 
-        // The same instant, seen from Auckland (UTC+13 in December): 07:00 UTC is 20:00 there.
         clock.at = clock.at.withZoneSameInstant(ZoneId.of("Pacific/Auckland"))
         scheduler.arm(schedule)
 

@@ -46,10 +46,6 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.rememberWallpaperHin
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The custom-accent entry point of the Appearance dialogs: opens the picker seeded with the stored colour, or
- * with the wallpaper's primary colour when the accent source is not custom yet.
- */
 @Composable
 internal fun CustomAccentPicker(
     accent: AccentSource,
@@ -64,12 +60,6 @@ internal fun CustomAccentPicker(
     )
 }
 
-/**
- * The colour picker sheet of the custom accent (customisation spec rule 13 and settings spec rule 27): the
- * wallpaper's own colours, the presets, hue, chroma and tone sliders in the HCT space, and a hex field. The value
- * is one opaque colour; a hex entry that is not six digits shows an inline error and is not saved. The strip on
- * top previews the scheme the colour generates, so a slider move is seen before it is saved.
- */
 @Composable
 internal fun CustomAccentDialog(currentArgb: Int, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
     var argb by remember { mutableIntStateOf(currentArgb) }
@@ -139,7 +129,6 @@ internal fun CustomAccentDialog(currentArgb: Int, onSave: (Int) -> Unit, onDismi
     )
 }
 
-/** A miniature of the surfaces the accent re-tints: its container, a filled button and a text role. */
 @Composable
 private fun AccentSchemePreview(scheme: ColorScheme) {
     Column(

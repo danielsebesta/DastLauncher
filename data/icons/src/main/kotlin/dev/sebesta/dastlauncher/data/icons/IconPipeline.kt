@@ -32,11 +32,6 @@ import javax.inject.Singleton
 private const val KIND_CACHE_ENTRIES = 1024
 private const val FALLBACK_DENSITY_DPI = 320
 
-/**
- * Turns an icon request into a bitmap. Everything here blocks, so callers run it off the main thread. This is the one
- * place an icon source is chosen: an in-use icon pack's drawable when [IconResolver] picks one and it loads, then
- * the platform's own icon. A pack drawable that cannot be loaded falls through to the next pack, then the platform.
- */
 @Singleton
 @Suppress("TooManyFunctions")
 internal class IconPipeline @Inject constructor(
@@ -164,14 +159,9 @@ internal class IconPipeline @Inject constructor(
         return kind
     }
 
-    /** The badge alone, cropped from where the system drew it on a transparent square. Null when it draws none. */
     @Synchronized
     fun profileBadge(profileSerial: Long): Bitmap? = badges.getOrPut(profileSerial) { drawBadge(profileSerial) }
 
-    /**
-     * One entry's icon choice changed: forget only its remembered kind, so the next draw resolves the new
-     * choice. The disk cache needs no eviction, its key already carries the choice.
-     */
     fun forgetEntry(id: AppEntryId) {
         kinds.snapshot().keys.filter { it.isKeyOfEntry(id) }.forEach(kinds::remove)
     }
@@ -219,11 +209,6 @@ internal class IconPipeline @Inject constructor(
         AppIconKind.Monochrome,
     )
 
-    /**
-     * Derived glyph for a platform icon, from the source the conversion names: the adaptive foreground
-     * alone when it is a separated logo, otherwise the composed icon through legacy extraction. A
-     * named source that cannot produce a glyph falls through to the next one rather than failing.
-     */
     private fun derivedPlatformGlyph(
         drawable: Drawable,
         sizePx: Int,
@@ -242,10 +227,6 @@ internal class IconPipeline @Inject constructor(
             ?.let { derivedGlyph(it, conversion, shape) }
     }
 
-    /**
-     * The category fallback glyph for [id], in the same bundled style and plate as a chosen symbol.
-     * Null only when no glyph typefaces are bound, in which case the caller keeps its old answer.
-     */
     private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
         val faces = glyphTypefaces ?: return null
         val category = platform.applicationCategory(id).takeIf { it >= 0 }
@@ -291,7 +272,6 @@ internal class IconPipeline @Inject constructor(
         diskCache?.evictProfile(profileSerial)
     }
 
-    /** Forgets every remembered kind, after the pack order, a pack's contents, or the themed switch changed. */
     fun forgetAllKinds() {
         kinds.evictAll()
     }
@@ -334,10 +314,6 @@ internal class IconPipeline @Inject constructor(
         }
     }
 
-    /**
-     * Draws a pack's drawable, or null when drawing it fails: a pack's vector or bitmap can be broken or too large
-     * to draw, and that must fall through to the next source instead of taking the launcher down.
-     */
     @Suppress("TooGenericExceptionCaught")
     private fun renderPackSafely(
         drawable: Drawable,
@@ -382,7 +358,6 @@ internal class IconPipeline @Inject constructor(
         return Bitmap.createBitmap(canvasBitmap, area.left, area.top, area.width(), area.height())
     }
 
-    /** Resolves one entry against the packs in use, loading the platform icon only when the answer needs it. */
     private fun renderBundled(
         resolved: ResolvedIcon,
         request: IconRequest,
@@ -441,7 +416,6 @@ internal class IconPipeline @Inject constructor(
             val packs = (packSource?.activeCatalogs?.value ?: emptyList()).filter { it.packageName !in excluded }
             val resolved = resolveWith(packs, platformHasMonochrome = hasMonochrome ?: false)
             if (!themed || resolved !is ResolvedIcon.PlatformIcon || hasMonochrome != null) return resolved
-            // A monochrome answer needs the platform icon's layer; check it once, then resolve again.
             hasMonochrome = platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) != null } ?: false
             return if (hasMonochrome == true) resolveWith(packs, platformHasMonochrome = true) else resolved
         }
@@ -458,20 +432,11 @@ internal class IconPipeline @Inject constructor(
                 else -> RenderStep.Done(renderPlatform(request, monochromeLayer = false))
             }
 
-        /**
-         * The platform icon under the global tweaks and this icon's conversion. A converted app icon
-         * names its glyph source; extraction that produces nothing readable falls back to the category
-         * glyph instead of a blank or a solid block. The fallback only replaces a glyph that failed: a
-         * colour icon the person asked for is never swapped, and an entry absent from the profile has
-         * no icon at all.
-         */
         @Suppress("CyclomaticComplexMethod")
         private fun renderPlatform(request: IconRequest, monochromeLayer: Boolean): RenderedIcon? {
             val conversion = stored.conversion
             val converted = stored is PerAppIconChoice.ConvertedAppIcon
             val drawable = platformDrawable()
-            // No drawable means no such entry in this profile: the row must not invent a glyph for it.
-            // The category fallback replaces only a glyph this icon's own extraction failed to produce.
             if (drawable == null) return null
             val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon &&
                 (tweaks.deriveGlyph || converted)

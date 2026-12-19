@@ -27,14 +27,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the rail teach hint (parity O4): the finger mid-sweep and the reduced-motion text line.
- *
- * The finger scene freezes the test clock before composing and advances it a fixed span, so the golden
- * always shows the same frame of the loop; the static scene is the reduced-motion form, which never animates.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug --tests "*RailTeachHintScreenshotTest*"`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")

@@ -3,9 +3,7 @@ package dev.sebesta.dastlauncher.feature.search
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Progress → search opacity mapping; progressive back callbacks are not driven under Robolectric. */
 class SearchBackPreviewTest {
-
     @Test
     fun zeroProgressKeepsSearchOpaque() {
         assertEquals(1f, searchBackAlpha(0f, reducedMotion = false))

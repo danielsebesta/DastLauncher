@@ -30,12 +30,6 @@ import dev.sebesta.dastlauncher.data.notifications.notices.notificationPrivateFa
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Turns one notification the system delivered into the facts the inbox stores.
- *
- * The inbox knows nothing about Android, so everything it needs — text, flags, progress, the profile — is read here and
- * handed over as plain values. Nothing is written anywhere.
- */
 @Singleton
 internal class StatusBarNotificationMapper @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -56,8 +50,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
             key = notification.key,
             app = AppTarget(
                 packageName = notification.packageName,
-                // A locked private profile's label is never resolved: the package name is all a dropped record
-                // may carry, and asking the system for the label of a locked space could leak it into memory.
                 label = if (facts.skipLabelLookup(profile.kind, index.status)) {
                     notification.packageName
                 } else {
@@ -79,10 +71,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
         context.packageManager.getApplicationLabel(context.packageManager.getApplicationInfo(packageName, 0)).toString()
     }.getOrDefault(packageName)
 
-    /**
-     * Profiles are typed the same way the app index types them: the private space and work profiles only look different
-     * to the launcher on Android 15 and newer.
-     */
     private fun profileOf(user: UserHandle): ProfileRef = ProfileRef(
         id = userManager.getSerialNumberForUser(user).toString(),
         kind = kindOf(user),
@@ -113,11 +101,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
         )
     }
 
-    /**
-     * Each messaging line is a bundle with `text` and `sender` entries (and, from the platform, a `sender_person`).
-     * The AndroidX reader for these bundles is package-private, so the two entries the preview needs are read here.
-     * A line whose bundle cannot be read is dropped on its own, not with the rest of the conversation.
-     */
     private fun messagesOf(extras: Bundle?): List<ConversationLine> {
         val bundles = runCatching { extras?.getParcelableArray(Notification.EXTRA_MESSAGES) }.getOrNull()
             ?: return emptyList()
@@ -145,10 +128,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
             getParcelable(key) as? T
         }
 
-    /**
-     * Live updates on Android 16 arrive as `Notification.ProgressStyle`, which has no public reader on a delivered
-     * notification, so only the extras' progress is read here.
-     */
     private fun progressOf(extras: Bundle?): ProgressReport? = runCatching {
         val current = extras?.getInt(Notification.EXTRA_PROGRESS, ABSENT_PROGRESS) ?: ABSENT_PROGRESS
         val max = extras?.getInt(Notification.EXTRA_PROGRESS_MAX, 0) ?: 0
@@ -177,7 +156,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
         )
     }
 
-    /** An extra stored under the wrong type throws on read; the field reads as empty instead of dropping the row. */
     private fun Bundle?.text(key: String): String =
         this?.let { runCatching { it.getCharSequence(key)?.toString() }.getOrNull() }.orEmpty()
 
@@ -186,11 +164,6 @@ internal class StatusBarNotificationMapper @Inject constructor(
     }
 }
 
-/**
- * The notification's own buttons, under the index the system gave them. An action that takes a typed reply is
- * left out here: firing its intent without the reply text would send an empty answer. It is captured separately
- * by [replyActionOf] instead.
- */
 private fun actionsOf(notification: Notification): List<IncomingAction> =
     notification.actions.orEmpty().mapIndexedNotNull { index, action ->
         val label = action.title?.toString().orEmpty()
@@ -202,10 +175,6 @@ private fun actionsOf(notification: Notification): List<IncomingAction> =
         }
     }
 
-/**
- * The first action that takes a typed reply, with its first input that allows free-form text (Lumen's NoticeAction
- * mapping: an input without that allowance has no text field to fill, so the action stays uncaptured).
- */
 private fun replyActionOf(notification: Notification): IncomingReplyAction? =
     notification.actions.orEmpty().mapIndexedNotNull { index, action ->
         val intent = action.actionIntent ?: return@mapIndexedNotNull null
@@ -218,11 +187,6 @@ private fun replyActionOf(notification: Notification): IncomingReplyAction? =
         )
     }.firstOrNull()
 
-/**
- * The kind of a profile the system described (Android 15+). A profile the system does not describe at all may be
- * a private space we were not told of, so it fails safe to [ProfileKind.PRIVATE] instead of clone: a clone is
- * shown on home rows, a private space never is.
- */
 internal fun profileKindForUserType(userType: String?): ProfileKind = when (userType) {
     UserManager.USER_TYPE_PROFILE_MANAGED -> ProfileKind.WORK
     UserManager.USER_TYPE_PROFILE_PRIVATE -> ProfileKind.PRIVATE

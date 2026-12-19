@@ -10,10 +10,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * App index spec rule 53: the system lock, including the one it sends on screen-off, arrives as
- * [Intent.ACTION_PROFILE_UNAVAILABLE]. The index drops private entries on that event.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class ProfileUnavailableBroadcastTest {

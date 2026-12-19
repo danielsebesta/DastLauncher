@@ -7,11 +7,6 @@ import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Home's settings as the stored settings hold them, from both settings stores: the home-at-rest choices, dim
- * included, in `:core:datastore` and the rail choices in `:data:settings`. A change applies while home is on
- * screen.
- */
 @Singleton
 internal class StoredHomePreferencesSource @Inject constructor(
     store: HomeSettingsStore,

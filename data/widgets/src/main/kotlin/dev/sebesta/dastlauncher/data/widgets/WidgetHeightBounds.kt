@@ -1,10 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/**
- * Effective min and max height in dp for a widget or stack.
- * [minDp] is `max(64, minResizeHeight)`. [maxDp] is 70 % of the safe window height,
- * or that value and `maxResizeHeight` when the latter is greater than zero — whichever is smaller.
- */
 data class WidgetHeightBounds(
     val minDp: Int,
     val maxDp: Int,

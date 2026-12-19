@@ -27,11 +27,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
-/**
- * The themed-icons switch in the settings store: off on a fresh install, stored under its backup wire name
- * `themed_icons`, and read back through the one appearance model. The delegated stores are fakes whose own storage
- * `:core:datastore` tests; each test writes at most once to the file, for the reason the repository test documents.
- */
 class ThemedIconsSettingsRepositoryTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()

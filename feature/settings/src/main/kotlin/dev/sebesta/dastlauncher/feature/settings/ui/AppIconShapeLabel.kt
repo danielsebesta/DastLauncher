@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The name of each icon shape choice, which its row and the picker show. */
 @StringRes
 internal fun AppIconShape.label(): Int = when (this) {
     AppIconShape.System -> R.string.settings_icon_shape_system

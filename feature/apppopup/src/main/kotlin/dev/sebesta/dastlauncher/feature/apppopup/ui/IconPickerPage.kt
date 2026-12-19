@@ -54,10 +54,6 @@ import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
 private const val SYMBOL_COLUMNS = 4
 
-/**
- * System default, one row per installed pack (its representative icon), the bundled symbol grid,
- * and a monogram. Choosing saves at once; the host closes this page.
- */
 @Composable
 internal fun IconPickerPage(
     model: IconPickerModel,
@@ -162,7 +158,6 @@ private fun PackGlyph(
     loadPreview: (suspend (String) -> Drawable?)?,
 ) {
     val preview by produceState<Drawable?>(initialValue = null, packageName, loadPreview) {
-        // A pack that fails while its preview loads keeps the empty plate; cancellation still propagates.
         value = try {
             loadPreview?.invoke(packageName)
         } catch (cancelled: CancellationException) {

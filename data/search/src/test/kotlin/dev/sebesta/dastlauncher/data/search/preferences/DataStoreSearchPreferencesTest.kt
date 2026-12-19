@@ -13,7 +13,6 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** The search settings that survive a restart (spec section 4): auto-launch. */
 class DataStoreSearchPreferencesTest {
     @get:Rule
     val folder = TemporaryFolder()

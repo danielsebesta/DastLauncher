@@ -26,7 +26,6 @@ import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 private const val PERSONAL_SERIAL = 0L
 private const val WORK_SERIAL = 10L
 
-/** Made-up results for previews and screenshot tests, one state per situation the screen can be in. */
 internal object SearchPreviewData {
     private fun app(
         label: String,
@@ -181,7 +180,6 @@ internal object SearchPreviewData {
         filters = listOf(SearchSource.Apps),
     )
 
-    /** Typing "ca" with the contacts card still waiting: what the keyboard leaves room for at a large font scale. */
     val keyboardResults = SearchUiState(
         text = "ca",
         body = SearchBody.Results(
@@ -266,7 +264,6 @@ internal object SearchPreviewData {
 
     val commandDialog = command.copy(pendingCommand = SearchCommand.OpenSettings)
 
-    /** A lone "/": every command is listed and none is the best match, so Enter searches the web. */
     val commandList = SearchUiState(
         text = "/",
         body = SearchBody.Results(

@@ -225,7 +225,6 @@ private class FakeLauncherSettingsStore : LauncherSettingsStore {
     }
 }
 
-/** Holds the appearance in memory; the loader under test only follows its themed switch. */
 private class FakeSettingsRepository : SettingsRepository {
     private val appearanceState = MutableStateFlow(AppearanceSettings())
 

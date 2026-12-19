@@ -45,7 +45,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The field menu and the privacy note, as the search screen sees them. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchMenuViewModelTest {
     @get:Rule

@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/** The home settings beside the launcher's other settings. An unknown stored action falls back to the default. */
 internal class DataStoreHomeSettingsStore(
     private val store: DataStore<Preferences>,
 ) : HomeSettingsStore {

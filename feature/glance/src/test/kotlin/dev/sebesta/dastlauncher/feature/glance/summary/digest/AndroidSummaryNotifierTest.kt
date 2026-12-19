@@ -12,7 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 
-/** The scheduled summary's notification: two numbers, a quiet channel, and nothing else. */
 @RunWith(RobolectricTestRunner::class)
 internal class AndroidSummaryNotifierTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

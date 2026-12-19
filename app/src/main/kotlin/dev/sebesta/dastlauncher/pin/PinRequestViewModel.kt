@@ -25,10 +25,6 @@ import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import kotlin.math.roundToInt
 
-/**
- * One incoming pin request from the system's confirm intent to its answer (app-popup rules 41 to 48, widgets rules 19
- * to 21). The session decides what the sheet says and keeps everything in memory; this holds the screen's copy of it.
- */
 @HiltViewModel
 class PinRequestViewModel @Inject constructor(
     private val reader: PinRequestReader,
@@ -39,13 +35,8 @@ class PinRequestViewModel @Inject constructor(
     private val iconSizePx = (Sizes.AppIconLarge.value * context.resources.displayMetrics.density).roundToInt()
     private val state = MutableStateFlow(PinRequestUiState())
 
-    /** The widget just accepted, when this screen accepted one; it finishes the placement after configuring. */
     private var widget: PinnedWidgetRequest? = null
 
-    /**
-     * Whether the sheet may reach the screen. A shortcut the user already confirmed in the requesting app is
-     * accepted silently, so its confirmation sheet must not even flash over the browser.
-     */
     private var asking = false
 
     val uiState: StateFlow<PinRequestUiState> = state.asStateFlow()
@@ -58,13 +49,6 @@ class PinRequestViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Reads [intent] and answers it. A shortcut is accepted at once, because the requesting app already asked
-     * (a browser's install prompt stays in the browser); only a widget, a duplicate, a lapsed request or a
-     * Private Space refusal shows the sheet. A request arriving while a confirmation is open replaces it, which
-     * the session treats as cancelled (rule 46); anything neither reader can use closes the screen without a
-     * word (rules 41 and 50, widgets rule 19).
-     */
     fun open(intent: Intent) {
         viewModelScope.launch {
             widget = null
@@ -116,16 +100,11 @@ class PinRequestViewModel @Inject constructor(
         }
     }
 
-    /**
-     * Opens the provider's configure screen for the widget the user accepted. A screen that outlived the request
-     * (the process died while the provider was configuring) has nothing to open, so it closes instead of hanging.
-     */
     fun startConfigure(activity: Activity) {
         val request = widget
         if (request == null || !request.startConfigure(activity)) finish()
     }
 
-    /** The provider's configure screen returned: [configured] places the widget, anything else drops it. */
     fun onConfigureResult(configured: Boolean) {
         viewModelScope.launch {
             widget?.finishConfigure(configured)

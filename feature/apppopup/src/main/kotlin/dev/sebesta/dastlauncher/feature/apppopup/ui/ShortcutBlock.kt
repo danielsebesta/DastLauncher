@@ -206,7 +206,6 @@ private fun ShortcutRow(
             label = shortcutLabel(shortcut.shortLabel, shortcut.longLabel, longFits),
             click = RowClick(
                 onClick = { onEvent(AppPopupEvent.LaunchShortcut(shortcut.id)) },
-                // The trailing pin button is the non-gesture route to the same action.
                 onLongClick = if (canPin) {
                     { onEvent(AppPopupEvent.PinShortcut(shortcut.id, pinned = !shortcut.pinned)) }
                 } else {

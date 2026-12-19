@@ -17,7 +17,6 @@ private const val PREVIEW_WIDTH_DP = 360
 private const val PREVIEW_HEIGHT_DP = 640
 private const val PREVIEW_RAIL_TOP_DP = 288
 
-/** What a rail or bubble preview needs: sample entries on a phone-sized layout and a controller at rest. */
 internal class RailPreviewState(
     val entries: List<RailEntry>,
     val layout: RailLayout,

@@ -54,14 +54,9 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface SearchModule {
-    /** Providers are contributed with `@IntoSet`; the set may be empty. */
     @Multibinds
     fun providers(): Set<SearchProvider>
 
-    /**
-     * One instance for the whole graph: the search screen's contacts banner and [ContactsProvider] both watch this,
-     * so a grant read by one has to be seen by the other (rule 68).
-     */
     @Binds
     @Singleton
     fun contactsPermission(permission: AndroidContactsPermission): ContactsPermission
@@ -114,10 +109,6 @@ internal interface SearchModule {
             modesOverride: ModesOverrideStore,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
-            // Shared like contacts and shortcuts: without this every keystroke re-collects the index,
-            // rebuilds the entry list and re-normalises every app name and package. The active mode
-            // rides the same flow: its hidden apps enter as hidden-as-never and are dropped before
-            // matching, like user-hidden ones (see activeModeForSearch for the NFC/boundary limits).
             combine(
                 index.index,
                 activeModeForSearch(modesStore.modes, modesOverride.manualModeId),
@@ -150,8 +141,6 @@ internal interface SearchModule {
             modesStore: ModesStore,
             modesOverride: ModesOverrideStore,
         ): SearchProvider {
-            // Read on the first search, off the main thread, and once per language: the pages a device answers do
-            // not change, but their names follow the per-app language the device is set to.
             val settingPages = LocaleKeyed(context) { it.settingPageShortcuts(normalizer) }
             return ShortcutsProvider(
                 index = index.index,
@@ -176,16 +165,10 @@ internal interface SearchModule {
         @IntoSet
         fun typedValueProvider(): SearchProvider = TypedValueProvider()
 
-        // Slash commands (parity S12): a query that names one gets a row that asks before it runs.
         @Provides
         @IntoSet
         fun commandProvider(): SearchProvider = CommandProvider()
 
-        /**
-         * The device settings screens this device answers, and DastLauncher's own settings: the one settings result no
-         * setting can turn off (search spec rule 11, settings spec rule 13). The entries are rebuilt when the
-         * per-app language changes, so the rows are always in the language the device is set to.
-         */
         @Provides
         @IntoSet
         fun settingsProvider(
@@ -193,8 +176,6 @@ internal interface SearchModule {
             factory: EntryProviderFactory,
         ): SearchProvider = factory.create(SearchSource.Settings, context.settingsEntriesFlow())
 
-        // Only the chosen engine is enabled until engines can be enabled one by one (rule 59). Its last value is kept
-        // so the chip is ready in the frame of the keystroke (rule 69).
         @Provides
         @IntoSet
         fun webSearchProvider(engines: WebEngineRepository, @SearchScope scope: CoroutineScope): SearchProvider =

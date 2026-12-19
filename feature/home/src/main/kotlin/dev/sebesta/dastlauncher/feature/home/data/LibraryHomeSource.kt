@@ -22,7 +22,6 @@ import javax.inject.Inject
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/** Home's rows and writes, kept by `:data:library`. */
 @Suppress("TooManyFunctions")
 internal class LibraryHomeSource @Inject constructor(private val store: LibraryStore) : HomeLibrarySource {
     override val favourites: Flow<List<FavouriteItem>> = store.favourites
@@ -104,8 +103,6 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
         if (app.profileKind == ProfileKind.Private) return emptySet()
         val packageName = app.id.packageName
         val profile = app.profileKind.storedProfile()
-        // Listed shortcuts join the union: the platform report replaces the package's whole pinned set (rule 51),
-        // so leaving a listed PWA out would unpin it on the platform while it stays in the alphabetical list.
         val keys = store.favourites.first().filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
             store.folders.first().flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key } +
             store.listedShortcuts.first()
@@ -113,7 +110,6 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
     }
 }
 
-/** Null for a private app or a blank shortcut id, so no write for it ever reaches the store. */
 internal fun AppEntry.shortcutTarget(shortcutId: String): LibraryTarget.Shortcut? {
     if (profileKind == ProfileKind.Private || shortcutId.isBlank()) return null
     return LibraryTarget.Shortcut(
@@ -121,7 +117,6 @@ internal fun AppEntry.shortcutTarget(shortcutId: String): LibraryTarget.Shortcut
     )
 }
 
-/** The ids of [keys] that belong to [packageName] in [profile]; the pinned set is keyed by package, not activity. */
 internal fun pinnedIdsIn(
     keys: List<ShortcutKey>,
     packageName: String,
@@ -131,10 +126,8 @@ internal fun pinnedIdsIn(
     .map { it.shortcutId }
     .toSet()
 
-/** Null for a private app, so no write for it ever reaches the store. */
 internal fun AppEntry.libraryTarget(): LibraryTarget? = libraryAppKey()?.let(LibraryTarget::App)
 
-/** A stored Private Space identity never reaches a restore write, whatever snapshot named it. */
 private fun LibraryTarget.isPrivate(): Boolean = when (this) {
     is LibraryTarget.App -> key.profile == StoredProfileKind.Private
     is LibraryTarget.Shortcut -> key.profile == StoredProfileKind.Private

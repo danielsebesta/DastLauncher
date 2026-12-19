@@ -23,27 +23,6 @@ import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-// The state-based SearchBar, ExpandedFullScreenSearchBar and SearchBarDefaults.InputField are stable in
-// Material 3 1.5.0; the older query/active overloads are deprecated there and are not used. This file needs no
-// experimental opt-in. The wrapper exists for the house rules below, not to hide an annotation.
-
-/**
- * The contained search bar for a page that searches a list of its own (settings, a picker): a filled pill that
- * expands to a full-screen results page when tapped, and collapses back with the same query in place. The
- * home-screen search overlay is its own thing and does not use this.
- *
- * The query lives in the caller's [textFieldState], so filtering, clearing and restoring it stay with the page;
- * [onSearch] fires on the keyboard's search action with the submitted text. [content] is the results list,
- * shown only while expanded. The input field wears [FilledSearchFieldDefaults], the same pill as a search field
- * that filters in place, so the two never look like different controls.
- *
- * TalkBack lands on the field by its [placeholder], which is therefore the field's name ("Search settings"),
- * not a hint that repeats the page title. [leadingIcon] is decorative; a [trailingIcon] that acts (clear,
- * voice) must carry its own content description and be a real button. Expansion and collapse ride the theme's
- * spatial spring and snap under reduced motion. At a 200 % font scale the field grows with its text and the
- * results page scrolls as a list; start and end mirror in RTL, including the back affordance Material draws
- * while expanded.
- */
 @Composable
 fun DastSearchBar(
     textFieldState: TextFieldState,
@@ -77,7 +56,6 @@ fun DastSearchBar(
             colors = FilledSearchFieldDefaults.colors(),
         )
     }
-    // One emitter for the pair: the collapsed pill in place, and the expanded page it opens.
     Box(modifier) {
         SearchBar(
             state = state,

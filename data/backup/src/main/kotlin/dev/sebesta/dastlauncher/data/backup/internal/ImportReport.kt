@@ -56,8 +56,6 @@ internal fun changedCounts(
         BackupSection.LISTED_SHORTCUTS,
         listCount(request.currentLayout.listedShortcuts.orEmpty(), planned.listedShortcuts),
     )
-    // Without this the picker row reads "No change" and the report omits modes entirely, even
-    // though the section is selected by default and replace-all would clear the phone's modes.
     putCount(
         counts,
         BackupSection.MODES,

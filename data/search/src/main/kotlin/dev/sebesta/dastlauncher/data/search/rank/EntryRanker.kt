@@ -8,12 +8,6 @@ import dev.sebesta.dastlauncher.data.usage.ProfileKind
 import dev.sebesta.dastlauncher.data.usage.UsageLevel
 import dev.sebesta.dastlauncher.data.usage.UsageSnapshot
 
-/**
- * The ranking of rows inside a block (section 2.5), a pure function of the matches, the usage levels and the
- * collation. The same input always gives the same order (I9).
- *
- * Usage only reorders: nothing here adds or removes a row (I1).
- */
 internal class EntryRanker(private val collation: Comparator<String>) {
     private class Candidate(val entry: IndexedEntry, val match: FieldMatch, val level: Int) {
         val rankValue: Int get() = level - match.tier.rankStep
@@ -33,7 +27,6 @@ internal class EntryRanker(private val collation: Comparator<String>) {
         }
     }
 
-    // Decided step by step: no key list per comparison, and the collation only runs on a tie.
     private fun compare(a: Candidate, b: Candidate): Int =
         (b.match.tier == MatchTier.Exact).compareTo(a.match.tier == MatchTier.Exact)
             .takeIf { it != 0 }
@@ -42,17 +35,12 @@ internal class EntryRanker(private val collation: Comparator<String>) {
             ?: compareBySource(a, b).takeIf { it != 0 }
             ?: compareByName(a, b)
 
-    /** Apps that stand on their own rank by use; the rest keep the order the index gave them. */
     private fun compareBySource(a: Candidate, b: Candidate): Int = if (a.entry.entry.source.ranksByUsage) {
         compareByUsage(a, b)
     } else {
         a.entry.entry.timeOrder.compareTo(b.entry.entry.timeOrder)
     }
 
-    /**
-     * A typo match is the last resort: no amount of use lifts a half-remembered name over a clean weak one, and
-     * between two typo matches the one with fewer edits comes first.
-     */
     private fun compareByTypo(a: Candidate, b: Candidate): Int {
         val typo = (a.match.tier == MatchTier.Typo).compareTo(b.match.tier == MatchTier.Typo)
         if (typo != 0) return typo

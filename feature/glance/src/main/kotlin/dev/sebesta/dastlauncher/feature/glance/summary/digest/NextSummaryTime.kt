@@ -6,15 +6,7 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** When the scheduled summary fires next. */
 internal object NextSummaryTime {
-    /**
-     * The first moment after [now] that is one of [times] on a clock in [zone], or null when there are none.
-     *
-     * Three days are looked at, not one, because a zone change or a daylight-saving gap can move today's times past
-     * midnight. A time the clock skips fires past the gap, where the clock's own rules put it (02:30 becomes 03:30 on
-     * the night the clocks go forward); a time it repeats fires the first time it occurs.
-     */
     fun after(now: Instant, zone: ZoneId, times: List<SummaryTime>): Instant? {
         val today = now.atZone(zone).toLocalDate()
         return (0L until DAYS_SEARCHED).asSequence()

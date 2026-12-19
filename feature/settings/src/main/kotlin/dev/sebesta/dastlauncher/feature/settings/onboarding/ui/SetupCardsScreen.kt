@@ -12,10 +12,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The first-run setup cards for the home leading slot: customisation, features and the accessibility note.
- * Each card opens settings or dismisses itself for good; dismissed cards are not in [state] at all.
- */
 @Composable
 internal fun SetupCardsScreen(
     state: SetupCardsUiState,

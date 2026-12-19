@@ -9,14 +9,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 
-/**
- * One row container inside a segmented card group, clipped to [segmentedCardShape] for [index] within [count]
- * and filled with [containerColor] (`surfaceContainerHigh` by default).
- *
- * Use [SegmentedCardGroup] when listing a static or conditional group of rows in a column, or use
- * [SegmentedCardRow] directly inside a `LazyColumn` (`itemsIndexed` with
- * `Arrangement.spacedBy(Spacing.SegmentedGap)`) when lazy item virtualization is needed.
- */
 @Composable
 fun SegmentedCardRow(
     index: Int,

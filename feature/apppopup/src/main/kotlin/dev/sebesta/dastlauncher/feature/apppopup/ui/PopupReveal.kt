@@ -21,13 +21,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
 
-/**
- * How far the popup has grown out of its row, from 0 (the row) to 1 (the card). With reduced motion the card does not
- * grow: [growth] stays 1 and the card fades in at its place instead.
- *
- * `Animatable.animateTo` scales with `Settings.Global.ANIMATOR_DURATION_SCALE` through Compose's
- * `MotionDurationScale`, and snaps immediately when the scale is `0` or [DastTheme.reducedMotion] is true.
- */
 @Stable
 internal class PopupReveal(
     initialVisible: Boolean,
@@ -70,7 +63,6 @@ internal class PopupReveal(
         }
     }
 
-    /** Shrinks the card back into its row, then reports [onClose]. Asking again while it shrinks does nothing. */
     fun close() {
         if (closing) return
         closing = true
@@ -87,11 +79,6 @@ internal class PopupReveal(
         shown.snapTo(popupBackGrowth(backProgress, reducedMotion))
     }
 
-    /**
-     * Grows the card back after a cancelled back gesture. It runs in the reveal's own scope: the gesture's coroutine
-     * is already cancelled when this is called, and an animation started there stopped at its first frame, leaving
-     * the card shrunk where the finger let go. A new gesture or [close] interrupts it where it is.
-     */
     fun restore() {
         scope.launch {
             val instant = reducedMotion || coroutineContext.motionDurationScale() <= 0f
@@ -125,7 +112,6 @@ internal fun rememberPopupReveal(
     reveal.growSpec = growSpec
     reveal.fadeSpec = fadeSpec
     LaunchedEffect(reveal, visible) { reveal.syncVisibility(visible) }
-    // Predictive back shrinks the card into its row while the gesture runs, and grows it back if it is cancelled.
     PredictiveBackHandler(enabled = visible && !reveal.isClosing) { backEvents ->
         try {
             backEvents.collect { reveal.follow(it.progress) }

@@ -10,11 +10,6 @@ import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The confirmation a slash command asks for before it runs (parity S12): the command's name as the title and what
- * it does as the message. Confirm hands the command to the host; dismiss leaves everything as it was. No expressive
- * motion: this is a setting-like decision.
- */
 @Composable
 internal fun CommandConfirmDialog(
     command: SearchCommand,

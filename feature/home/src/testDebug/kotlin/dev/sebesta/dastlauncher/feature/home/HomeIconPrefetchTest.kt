@@ -87,7 +87,6 @@ class HomeIconPrefetchTest {
         PreviewData.favouriteItems.filterIsInstance<HomeFavourite.App>().forEach { fav ->
             assertTrue(fav.entry.id in requestedIds)
         }
-        // First 4 icons of section A and section B's icon are prefetched; the 6th entry in section A is not.
         longSectionA.entries.take(4).forEach { entry ->
             assertTrue(entry.id in requestedIds)
         }

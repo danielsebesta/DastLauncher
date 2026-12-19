@@ -10,13 +10,6 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import androidx.core.graphics.createBitmap
 
-/**
- * Draws a shortcut icon as a circle [sizePx] wide, the shape people and conversation shortcuts use.
- *
- * An adaptive icon is drawn from its layers, not through the system mask, so a contact photo fills the whole circle
- * whatever mask the device uses. Its layers are 108 units with the visible 72 in the middle, so they are spread a
- * quarter of the size past each edge.
- */
 internal fun Drawable.toCircleBitmap(sizePx: Int): Bitmap {
     val square = createBitmap(sizePx, sizePx)
     val canvas = Canvas(square)

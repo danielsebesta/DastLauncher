@@ -138,13 +138,11 @@ class MotionScaleTest {
         }
         compose.onNodeWithText("First").assertIsDisplayed()
 
-        // Same-phase updates must replace text without starting a phase transition.
         state = "A" to "Updated"
         compose.waitForIdle()
         compose.onNodeWithText("Updated").assertIsDisplayed()
         assertEquals(0, phaseTransitions)
 
-        // Phase change keeps old content alive mid-transition then settles on new phase.
         compose.mainClock.autoAdvance = false
         Snapshot.withMutableSnapshot { state = "B" to "Second" }
         compose.mainClock.advanceTimeByFrame()

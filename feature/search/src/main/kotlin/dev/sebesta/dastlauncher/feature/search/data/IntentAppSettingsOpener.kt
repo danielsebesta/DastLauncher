@@ -8,10 +8,6 @@ import android.provider.Settings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/**
- * DastLauncher's own page in the system settings, where a permanently denied permission is granted. The start is
- * guarded like every other one: a device that does not answer leaves search open with its snackbar.
- */
 internal class IntentAppSettingsOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : AppSettingsOpener {

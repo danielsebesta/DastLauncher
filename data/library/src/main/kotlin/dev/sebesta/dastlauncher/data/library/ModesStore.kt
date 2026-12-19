@@ -11,20 +11,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
-/**
- * The modes the user made, in their order. The manual override is a scalar
- * and lives in the settings DataStore (`modes_manual_id`, not
- * backup-eligible), so this store carries modes only; callers combine the
- * two and let the codec drop a dangling override.
- *
- * Writes replace the whole set in one transaction through the codec:
- * sanitised, capped, Private Space dropped before a row exists. A crash
- * mid-edit leaves the previous modes, never a half-written list.
- */
 interface ModesStore {
     val modes: Flow<List<LauncherMode>>
 
-    /** Replaces all modes with the codec-sanitised form of [next]; returns what was actually stored. */
     suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode>
 }
 
@@ -56,7 +45,6 @@ internal class RoomModesStore(
     }
 }
 
-/** Modes plus the manual override, resolved together; a dangling override reads as automatic. */
 fun Flow<List<LauncherMode>>.withManualOverride(manualModeId: Flow<String?>): Flow<RestoredModes> =
     combine(manualModeId) { modes, manual ->
         RestoredModes(
@@ -65,12 +53,6 @@ fun Flow<List<LauncherMode>>.withManualOverride(manualModeId: Flow<String?>): Fl
         )
     }
 
-/**
- * An in-memory [ModesStore] with the same codec boundary as the Room one,
- * for previews and tests that must not touch the user's file. It stores
- * codec records, not modes, so its read path drops exactly what Room's
- * would.
- */
 class InMemoryModesStore(initial: List<LauncherMode> = emptyList()) : ModesStore {
     private val stored = MutableStateFlow(LauncherModeStorage.flatten(initial))
 

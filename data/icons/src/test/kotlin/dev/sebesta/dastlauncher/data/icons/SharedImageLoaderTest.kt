@@ -20,10 +20,6 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayOutputStream
 import java.io.File
 
-/**
- * Notifications spec rule 35 and search spec rule 72: the shared loader for avatars, album art and contact photos has
- * no disk cache, so loading through it leaves no picture under the app's cache or files directory.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

@@ -41,12 +41,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records a full-width inline widget on Home across Light, Dark, 200 % font scale, and RTL so edge-to-edge
- * widget rendering and normal row inset stay verified (parity W4).
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")

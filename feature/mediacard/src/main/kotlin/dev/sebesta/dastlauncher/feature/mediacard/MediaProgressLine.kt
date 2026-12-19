@@ -44,7 +44,6 @@ private const val MILLIS_PER_SECOND = 1_000L
 private const val SECONDS_PER_MINUTE = 60L
 private const val SECONDS_PER_HOUR = 3_600L
 
-/** Formats [ms] as `m:ss`, or `h:mm:ss` from one hour up, for the progress state description. */
 internal fun formatMediaTime(ms: Long): String {
     val totalSeconds = ms.coerceAtLeast(0L) / MILLIS_PER_SECOND
     val hours = totalSeconds / SECONDS_PER_HOUR
@@ -57,17 +56,6 @@ internal fun formatMediaTime(ms: Long): String {
     }
 }
 
-/**
- * The progress line: the played part waves while the track plays and lies flat while paused, and it moves on
- * between the player's own position updates. On a player that can seek, a tap or a
- * drag along it moves the track; the line holds the chosen point until the player reports the new position.
- * The seek drag consumes its touches, so it never turns into the card's swipe-to-skip.
- *
- * The drawn fraction springs to the reported one on the spatial scheme, so a new track's reset to the start
- * (and a seek landing) glides back with the cover and text instead of jumping, while ordinary playback is
- * smoothed between reports. Scrubbing snaps, so the line stays under the finger, and reduced motion snaps
- * through the scheme. The spring retargets on every report, so fast skipping never queues resets.
- */
 @Composable
 internal fun MediaProgressLine(
     progress: MediaCardProgress,
@@ -77,7 +65,6 @@ internal fun MediaProgressLine(
 ) {
     val seek = rememberSeekState(progress)
     val seekTo = { fraction: Float -> onSeek((fraction * progress.durationMs).toLong()) }
-    // The gesture outlives a new position report, so it calls through to the current duration.
     val commit by rememberUpdatedState(seekTo)
     val description = stringResource(R.string.media_card_progress)
     val positionText =
@@ -110,7 +97,6 @@ internal fun MediaProgressLine(
     }
 }
 
-/** A short upright bar under the finger, shown only while the line is scrubbed. */
 private fun Modifier.scrubThumb(fraction: () -> Float?, color: Color): Modifier = drawWithContent {
     drawContent()
     val chosen = fraction() ?: return@drawWithContent
@@ -124,7 +110,6 @@ private fun Modifier.scrubThumb(fraction: () -> Float?, color: Color): Modifier 
     )
 }
 
-/** A tap or a horizontal drag picks a point along the line; the row is always laid out left to right. */
 private fun Modifier.seekInput(state: SeekState, onSeek: (Float) -> Unit): Modifier =
     pointerInput(Unit) {
         detectTapGestures { offset ->
@@ -146,17 +131,12 @@ private fun Modifier.seekInput(state: SeekState, onSeek: (Float) -> Unit): Modif
             },
             onDragCancel = { state.scrubbing = false },
         ) { change, _ ->
-            // Consumed here, so the drag moves the track rather than swiping the card away.
             change.consume()
             fraction = (change.position.x / size.width).coerceIn(0f, 1f)
             state.chosen = fraction
         }
     }
 
-/**
- * The player reports its position only when something changes, so a playing track would stand still between
- * reports. The line advances it from the last report by frame time and starts over at every new report.
- */
 @Composable
 private fun rememberLivePosition(progress: MediaCardProgress, playing: Boolean): State<Long> =
     produceState(progress.positionMs, progress, playing) {
@@ -170,16 +150,13 @@ private fun rememberLivePosition(progress: MediaCardProgress, playing: Boolean):
         }
     }
 
-/** The point the user picked along the line, and whether a finger is still on it. */
 private class SeekState {
     var chosen by mutableStateOf<Float?>(null)
     var scrubbing by mutableStateOf(false)
 }
 
-/** A player may ignore a seek and report nothing new, so the picked point gives way after a short wait. */
 @Composable
 private fun rememberSeekState(progress: MediaCardProgress): SeekState {
-    // One instance for the line's life: the drag detector holds on to it across position reports.
     val state = remember { SeekState() }
     LaunchedEffect(progress) {
         if (!state.scrubbing) state.chosen = null

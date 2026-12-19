@@ -15,16 +15,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.Hyphens
 import dev.sebesta.dastlauncher.core.designsystem.R
 
-/**
- * A row that opens another settings page. The chevron belongs only to rows that actually navigate.
- *
- * @param leadingContent a leading element of the caller's own, such as a settings group badge; it replaces [icon].
- * @param trailingContent a trailing element of the caller's own, such as a check mark; it replaces the chevron.
- * @param highlighted whether the row is the one in use among choices: it fills with `secondaryContainer`, the tone of
- *   a selected connected button, so the choice reads at a glance and not only from its check and summary.
- * @param destructive whether the row removes something: title and icon take the `error` role, as the App Sheet's
- *   Uninstall does, so the row is set apart from routine actions by more than its position.
- */
 @Composable
 fun SettingsNavigationRow(
     title: String,
@@ -58,8 +48,6 @@ fun SettingsNavigationRow(
         },
         shapes = calmListItemShapes(),
     ) {
-        // A compound longer than the row (German "Benachrichtigungen" at 200 %) breaks at a syllable with a hyphen
-        // rather than at whichever letter reaches the edge.
         Text(text = title, style = LocalTextStyle.current.copy(hyphens = Hyphens.Auto))
     }
 }

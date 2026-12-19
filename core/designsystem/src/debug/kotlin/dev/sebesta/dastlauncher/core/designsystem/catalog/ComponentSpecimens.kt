@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.core.designsystem.catalog
 
-/** Every component, in the order the catalogue shows them. The screenshot tests record each one. */
 internal val ComponentSpecimens = listOf(
     ComponentSpecimen("AppRow") { AppRowSpecimen() },
     ComponentSpecimen("AppIconContainer") { AppIconContainerSpecimen() },

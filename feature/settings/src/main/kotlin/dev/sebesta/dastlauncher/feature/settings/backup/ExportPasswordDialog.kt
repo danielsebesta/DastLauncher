@@ -21,11 +21,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The optional password step of an export (settings spec section 9): two fields that must match, or both empty
- * for a plain file. The confirmed password leaves as a [CharArray] the view model wipes after the write; it is
- * never kept in this state or logged.
- */
 @Composable
 internal fun ExportPasswordDialog(onConfirm: (CharArray?) -> Unit, onDismiss: () -> Unit) {
     var password by remember { mutableStateOf("") }

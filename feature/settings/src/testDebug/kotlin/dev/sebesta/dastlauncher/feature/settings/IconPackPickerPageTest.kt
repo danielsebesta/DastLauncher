@@ -42,7 +42,6 @@ internal class IconPackPickerPageTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Basic icons").assertIsDisplayed()
         composeRule.onNodeWithText("Themed icons").assertIsDisplayed()
 
-        // Preset System replaces the old standalone System row (one label only).
         assertEquals(1, composeRule.onAllNodesWithText("System icons").fetchSemanticsNodes().size)
         assertEquals(0, composeRule.onAllNodesWithText("System", substring = false).fetchSemanticsNodes().size)
     }

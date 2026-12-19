@@ -13,7 +13,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The store writes undo restores through: slot, folder position and folder under its old id. */
 @RunWith(RobolectricTestRunner::class)
 class UndoRestoreStoreTest {
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -29,7 +28,6 @@ class UndoRestoreStoreTest {
         assertTrue(insertFavouriteAt(beta, index = 1))
         assertEquals(listOf(alpha.asApp(), beta.asApp(), gamma.asApp()), favourites.first())
 
-        // Already back: left where it is, still true. Out-of-range indexes clamp to the ends.
         assertTrue(insertFavouriteAt(beta, index = 0))
         assertEquals(listOf(alpha.asApp(), beta.asApp(), gamma.asApp()), favourites.first())
         assertTrue(removeFavourite(beta))
@@ -65,7 +63,6 @@ class UndoRestoreStoreTest {
             folders.first().single().members,
         )
 
-        // The id is taken now: a second restore refuses and clobbers nothing.
         assertFalse(restoreFolder(folderId, "Other", listOf(alpha), favouriteIndex = 0))
         assertEquals("Trips", folders.first().single().name)
     }

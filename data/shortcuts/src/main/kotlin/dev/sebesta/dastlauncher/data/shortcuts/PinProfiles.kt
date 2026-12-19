@@ -9,7 +9,6 @@ import android.os.UserHandle
 import android.os.UserManager
 import androidx.annotation.RequiresApi
 
-/** What the system says about the profile a pin request comes from, and the name of the app that sent it. */
 internal class PinProfiles(context: Context) {
     private val packageManager = context.packageManager
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
@@ -23,7 +22,6 @@ internal class PinProfiles(context: Context) {
 
     fun serialOf(user: UserHandle): Long = userManager.getSerialNumberForUser(user)
 
-    /** The app's own name, or its package name when the system cannot tell. */
     fun appLabel(packageName: String, user: UserHandle): String = try {
         launcherApps.getApplicationInfo(packageName, 0, user).loadLabel(packageManager).toString()
     } catch (_: PackageManager.NameNotFoundException) {
@@ -32,8 +30,6 @@ internal class PinProfiles(context: Context) {
         packageName
     }
 
-    // A profile the system does not describe may be a private space we were not told of: it is refused. A clone
-    // profile counts as work, which is how the library stores it.
     @RequiresApi(Build.VERSION_CODES.VANILLA_ICE_CREAM)
     private fun typedKindOf(user: UserHandle): PinProfileKind =
         when (runCatching { launcherApps.getLauncherUserInfo(user) }.getOrNull()?.userType) {

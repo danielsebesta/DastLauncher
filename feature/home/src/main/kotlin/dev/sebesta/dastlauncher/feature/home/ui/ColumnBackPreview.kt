@@ -2,13 +2,8 @@ package dev.sebesta.dastlauncher.feature.home.ui
 
 import kotlin.math.roundToInt
 
-/** A column scroll position used while a predictive back gesture previews the return to rest. */
 internal data class ColumnBackPreview(val index: Int, val offset: Int)
 
-/**
- * Maps predictive-back [progress] (0 = untouched, 1 = fully committed) onto a scroll position between the gesture's
- * start and rest (index 0, offset 0). Pure so Robolectric can assert the mapping without driving a real back gesture.
- */
 internal fun columnBackPreviewScroll(
     progress: Float,
     startIndex: Int,
@@ -29,6 +24,5 @@ internal fun columnBackPreviewScroll(
     return ColumnBackPreview(index = index, offset = offset)
 }
 
-/** Scrim coverage while a predictive back gesture runs: full [fraction] at 0 progress, gone at 1. */
 internal fun scrimVisibleDuringBack(fraction: Float, backProgress: Float): Float =
     fraction * (1f - backProgress.coerceIn(0f, 1f))

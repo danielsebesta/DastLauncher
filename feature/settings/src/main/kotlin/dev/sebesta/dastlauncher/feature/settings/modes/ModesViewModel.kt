@@ -19,7 +19,6 @@ import java.time.LocalDateTime
 import java.util.UUID
 import javax.inject.Inject
 
-/** Everything the modes list and editor render. [active] always says why, so a pin is never mysterious. */
 data class ModesUiState(
     val modes: List<LauncherMode> = emptyList(),
     val manualModeId: String? = null,
@@ -29,19 +28,11 @@ data class ModesUiState(
     val canAddMode: Boolean get() = ModeEditorRules.canAddMode(modes.size)
 }
 
-/**
- * Modes settings state. Storage goes through [ModesStore] (codec boundary:
- * Private Space never stored) and the pin through [ModesOverrideStore]
- * (never backed up). The clock is a seam so schedule summaries are
- * testable; home re-evaluates on start and at the boundary alarm, this
- * screen only displays.
- */
 @HiltViewModel
 class ModesViewModel @Inject constructor(
     private val modesStore: ModesStore,
     private val overrideStore: ModesOverrideStore,
 ) : ViewModel() {
-    /** Set by the screen from the platform capability; devices without NFC hide the row entirely. */
     var nfcAvailable: Boolean = false
 
     val state: StateFlow<ModesUiState> = modesStore.modes
@@ -62,20 +53,15 @@ class ModesViewModel @Inject constructor(
             )
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ModesUiState())
 
-    /** Creates a blank mode and returns its id for the editor, or null at the 16-mode cap. */
     fun addMode(onCreated: (String) -> Unit) {
         val current = state.value
         if (!current.canAddMode) return
         val mode = LauncherMode(id = UUID.randomUUID().toString(), name = "")
         viewModelScope.launch {
-            // The editor names it before save; an unnamed mode is dropped by
-            // the codec, so creation only hands the editor a draft id and
-            // saveMode persists it. Nothing is stored yet.
             onCreated(mode.id)
         }
     }
 
-    /** Saves [mode] in place (or appends a new one), through the codec boundary. */
     fun saveMode(mode: LauncherMode) {
         if (!ModeEditorRules.isSaveableName(mode.name)) return
         val current = state.value.modes
@@ -87,11 +73,6 @@ class ModesViewModel @Inject constructor(
         viewModelScope.launch { modesStore.replaceAll(next) }
     }
 
-    /**
-     * Deletes [modeId]. Deleting the pinned mode returns to automatic;
-     * confirmation policy is [ModeEditorRules.deleteNeedsConfirmation],
-     * applied by the screen before calling this.
-     */
     fun deleteMode(modeId: String) {
         val current = state.value
         viewModelScope.launch {
@@ -101,12 +82,10 @@ class ModesViewModel @Inject constructor(
         }
     }
 
-    /** Pins [modeId] until Automatic is chosen (D10), or returns to automatic when null. */
     fun setManualMode(modeId: String?) {
         viewModelScope.launch { overrideStore.setManualModeId(modeId) }
     }
 
-    /** Binds [tagId] to [modeId], unbinding it from any other mode (the codec also enforces one binding). */
     fun bindTag(modeId: String, tagId: String) {
         val next = state.value.modes.map { mode ->
             when {

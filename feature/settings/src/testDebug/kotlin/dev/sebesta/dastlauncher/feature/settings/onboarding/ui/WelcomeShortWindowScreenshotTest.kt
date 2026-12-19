@@ -28,14 +28,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the welcome screen in a short window, a phone held sideways, where the actions would take more than half
- * the height: the page scrolls as one column, and the golden is taken scrolled to the buttons, so nothing is clipped
- * between the text and the actions.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w640dp-h360dp-xhdpi")

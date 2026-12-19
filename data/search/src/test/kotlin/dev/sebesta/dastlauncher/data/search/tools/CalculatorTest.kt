@@ -326,23 +326,19 @@ class CalculatorTest {
             "round(max(1,5;2,25)*2;1)" to "4,5",
         )
         checkBooleans(cs, "1,5<2,5" to true, "max(1,5;2)<3" to true, "max(1,5;2)<2" to false)
-        // A comma stays the decimal separator in Czech, so this number has two of them and is invalid.
         assertNull(Calculator(cs).evaluate("max(1,5,2)"))
     }
 
     @Test
     fun `in a comma separator locale a grouping comma still groups inside a call`() {
         check(en, "max(1,000,2)" to "1000", "min(1,000,2)" to "2", "max(1.5,2)" to "2", "round(1.234,2)" to "1.23")
-        // In this locale the comma separates, so 1, 5 and 2 are three arguments.
         check(en, "max(1,5,2)" to "5")
-        // And the semicolon is not a separator here.
         assertNull(Calculator(en).evaluate("max(1;2)"))
         check(Locale.GERMANY, "max(1,5;2)" to "2")
     }
 
     @Test
     fun `a unit separation is still the converter's, not a comparison`() {
-        // The calculator cannot read "km", so the text falls through to the unit converter (rule 51).
         assertNull(Calculator(en).evaluate("5 km > mi"))
         assertNull(Calculator(en).evaluate("5 km = mi"))
         assertEquals(true, boolean("5>3"))
@@ -370,7 +366,6 @@ class CalculatorTest {
         assertEquals("-400", value("log(10^-400)"))
     }
 
-    /** The magnitude guard refuses anything past 309 digits before it can become infinite, both ways round. */
     @Test
     fun `the huge side of the same range stays refused, not infinite`() {
         assertEquals(CalculationError.TooLarge, failure("10^400"))

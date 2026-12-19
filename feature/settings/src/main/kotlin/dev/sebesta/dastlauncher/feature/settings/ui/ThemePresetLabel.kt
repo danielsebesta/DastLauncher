@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The name of each ready-made theme; the catalogue itself stays free of resources. */
 @StringRes
 internal fun ThemePreset.label(): Int = when (this) {
     ThemePreset.Calm -> R.string.settings_theme_preset_calm

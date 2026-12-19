@@ -2,17 +2,6 @@ package dev.sebesta.dastlauncher.data.icons.picker
 
 import android.content.pm.ApplicationInfo
 
-/**
- * Extra search words for the bundled symbols, beyond the localised label and the glyph's own name.
- *
- * These are language-neutral keywords in the upstream Material Symbols tag style: they make "wallet",
- * "bank" and "money" all find the wallet glyph whichever language the launcher speaks, the same way the
- * search synonym strings keep English terms beside the localised ones. Localised synonyms join them from
- * string resources when the picker UI resolves labels; this table is the floor that always works.
- *
- * Category words are a weak signal only: [categoryTerms] boosts symbols of the app's category in picker
- * search, it never filters anything out, because category coverage depends on the app's developer.
- */
 object MaterialSymbolSynonyms {
     private val bySymbol: Map<String, List<String>> = mapOf(
         "phone" to listOf("call", "dialer", "telephone", "handset"),
@@ -77,14 +66,8 @@ object MaterialSymbolSynonyms {
         "restart_alt" to listOf("restart", "reset", "reload", "refresh", "reboot"),
     )
 
-    /** The keyword synonyms of one symbol, empty when it has none beyond its name and label. */
     fun synonymsOf(symbolName: String): List<String> = bySymbol[symbolName].orEmpty()
 
-    /**
-     * Words that weakly boost picker results for an app of [category]: searching "music" in the picker
-     * for an audio app ranks music glyphs first, but every other glyph stays reachable. Localised
-     * category words join these from resources in the UI; an undefined category boosts nothing.
-     */
     fun categoryTerms(category: Int?): List<String> = when (category) {
         ApplicationInfo.CATEGORY_GAME -> listOf("games", "game", "play", "controller")
         ApplicationInfo.CATEGORY_AUDIO -> listOf("music", "audio", "song", "radio", "podcast")

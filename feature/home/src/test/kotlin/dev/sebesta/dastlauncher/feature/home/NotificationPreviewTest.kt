@@ -33,10 +33,6 @@ import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
-/**
- * A tap on the preview under a favourite row (notifications spec rule 17): the notification's own intent is
- * asked to fire first, and the app opens only when there is nothing to fire or firing failed.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 class NotificationPreviewTest {
     @get:Rule

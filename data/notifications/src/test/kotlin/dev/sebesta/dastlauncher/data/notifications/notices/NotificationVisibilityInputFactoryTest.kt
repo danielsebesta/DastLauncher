@@ -18,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
-/** The production derivation of the classifier input from the app index (spec §2.7). */
 class NotificationVisibilityInputFactoryTest {
     private fun index(
         privateSpace: PrivateSpace? = null,

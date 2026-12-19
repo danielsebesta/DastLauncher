@@ -28,11 +28,6 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import kotlinx.coroutines.flow.StateFlow
 
-/**
- * The widget standing in for the glance clock (parity W3): the placement flagged `replacesClock`, drawn at its
- * natural size in the header's clock position while the date stays below. Its bounds and long-press feed [slot],
- * the same seam the inline widget uses, so home's arbiter treats a touch on it as the widget's.
- */
 @Composable
 internal fun ClockReplacementContent(
     uiState: StateFlow<WidgetsUiState>,

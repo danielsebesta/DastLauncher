@@ -9,19 +9,8 @@ import android.icu.text.Transliterator
 import dev.sebesta.dastlauncher.core.model.AppSection
 import java.util.Locale
 
-/**
- * Sorting and sections for one system language list.
- *
- * Order comes from the collator of the first language, with numbers compared by value. Sections come from the
- * platform's alphabetic index for that language, extended with the letters of every other listed language and always
- * with Latin. A label whose first letter belongs to none of those scripts is transliterated to Latin first. Labels that
- * start with anything but a letter, or whose transliteration has no usable letter, go to [AppSection.OTHER], last.
- *
- * Not thread-safe: the index uses it from its single queue.
- */
 internal class LabelCollation(
     val locales: List<Locale>,
-    // Missing on some devices for some scripts; then those names go to the last section.
     private val toLatin: Transliterator? = systemTransliterator(),
 ) {
     private val primary = locales.firstOrNull() ?: Locale.ENGLISH
@@ -43,14 +32,12 @@ internal class LabelCollation(
         buildImmutableIndex()
     }
 
-    // Folds a letter to its ASCII base ("Č" to "C", "Ł" to "L"); missing on some devices, then only the index applies.
     private val toAscii: Transliterator? = runCatching { Transliterator.getInstance(LATIN_TO_ASCII) }.getOrNull()
 
     private val keys = HashMap<String, SortKey>()
 
     fun sortKey(label: String): SortKey = keys.getOrPut(label) { computeSortKey(label) }
 
-    /** Normalized sort key persisted in the cold-start catalog snapshot. */
     fun normalizedKey(label: String): String {
         if (label.isEmpty()) return ""
         val text = if (isListedScript(label)) label else toLatin?.transliterate(label) ?: label
@@ -68,11 +55,6 @@ internal class LabelCollation(
         return SortKey(index.getBucket(letterIndex).label, letterIndex, collator.getCollationKey(text))
     }
 
-    /**
-     * The rail shows the basic A to Z only, so a Latin section the language adds on top of it (Czech "Č" and "Ch",
-     * Polish "Ł", Spanish "Ñ") files under its base letter. The collation key keeps the language's own order inside
-     * that section. Sections of other scripts are left alone.
-     */
     private fun basicLatinBucket(label: String): Int? {
         val first = label.substring(0, label.offsetByCodePoints(0, 1))
         if (UScript.getScript(first.codePointAt(0)) != UScript.LATIN) return null
@@ -95,7 +77,6 @@ internal class LabelCollation(
         fun systemTransliterator(): Transliterator? =
             runCatching { Transliterator.getInstance(ANY_TO_LATIN) }.getOrNull()
 
-        // CLDR gives Czech 31 letters; a second script roughly doubles that.
         private const val MAX_SECTIONS = 300
     }
 }

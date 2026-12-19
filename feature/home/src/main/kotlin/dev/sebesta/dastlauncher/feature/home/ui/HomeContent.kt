@@ -50,13 +50,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
 import kotlinx.coroutines.flow.drop
 
-/**
- * The ready home: the header zone, the favourites, the action button, the rail, the bubble, the A–Z list behind its
- * scrim, and the touch arbiter that ties them together.
- *
- * @param header the glance header, drawn at the top of the header zone; it takes no height while empty.
- * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
- */
 @Composable
 internal fun HomeContent(
     state: HomeUiState.Ready,
@@ -84,20 +77,15 @@ internal fun HomeContent(
     var privateWasLocked by remember { mutableStateOf(state.privateSpace?.isLocked != false) }
     LaunchedEffect(state.privateSpace?.isLocked, state.privateSpace == null) {
         val locked = state.privateSpace?.isLocked != false
-        // Rule 51: once the profile is available, the open list moves to the section.
         if (privateWasLocked && !locked && column.listOpen) column.showItem(privateHeader)
         privateWasLocked = locked
     }
     val scrim = rememberListScrim(column.listOpen && !column.closeFade.closing, reducedMotion)
-    // Saved, so that coming back to home does not draw the column over the header for a frame.
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)
-    // The view model reads the column's rest state for the Home-press rule and its settle (gestures rule 13).
-    // Collected rather than read here, so the column leaving its start does not recompose all of home.
     LaunchedEffect(column) {
         snapshotFlow { column.atRest }.collect { currentOnEvent(HomeEvent.ColumnAtRestChanged(it)) }
     }
-    // Only changes are reported: home starts with the list closed, which the view model already assumes.
     LaunchedEffect(column) {
         snapshotFlow { column.listOpen }.drop(1).collect { currentOnEvent(HomeEvent.AppListOpenChanged(it)) }
     }
@@ -106,8 +94,6 @@ internal fun HomeContent(
     BoxWithConstraints(
         modifier
             .fillMaxSize()
-            // Exposes the test tags in [HomeTestTags] as resource IDs, which is how UiAutomator reaches the rail
-            // and the app list. Set once, high in the hierarchy, as the interoperability guide asks.
             .semantics { testTagsAsResourceId = true },
     ) {
         ModeAnnouncementLiveRegion(state)
@@ -145,7 +131,6 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     setupCards: (@Composable () -> Unit)?,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
-    // The offset on screen runs ahead of the stored one while the block is dragged.
     var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
         mutableFloatStateOf(state.preferences.blockOffsetDp.toFloat())
     }
@@ -160,37 +145,25 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     )
     val forwardEvent = remember(column, entries, currentOnEvent) { forwardingEvents(column, entries, currentOnEvent) }
     val gestures = rememberHomeGestures(state, metrics, entries, column, reducedMotion, forwardEvent)
-    // The language's direction: the column, the header and the sheets read in it; the surface around them does not.
     val contentDirection = LocalLayoutDirection.current
-    // The host goes through a static composition local, so a new one recomposes everything under it, the glance
-    // header and every visible row included. Rebuilt only when what it carries changes, not on every home state.
     val widgetPlaced = gestures.widgetSlot.bounds != null || gestures.clockWidgetSlot.bounds != null
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
     }
     val scene = HomeScene(state, metrics, entries, gestures, column, scrim, loadShortcutRowIcon)
-    // The thumb side is a physical edge, so the surface (rail, Dast Button, touch arbiter) is laid out left to right
-    // whatever the language is; the column and the header inside it take the language's direction back (home and
-    // rail spec rules 6, 24 and 38).
     CompositionLocalProvider(
         LocalLayoutDirection provides LayoutDirection.Ltr,
         LocalGlanceHomeMenuHost provides menuHost,
     ) {
-        // The home dim keeps text legible on the wallpaper without a box behind each label (design brief 5).
         WallpaperDim(dim = state.preferences.homeDimPercent / PERCENT) {
-            // The opaque list scrim: the bars follow that surface; otherwise the dimmed wallpaper. A popup or a sheet
-            // over home registers its own scrim on top of this.
             ApplyHomeSystemBars(
                 dim = state.preferences.homeDimPercent / PERCENT,
                 statusBarScrim = state.preferences.statusBarVisible,
                 cover = MaterialTheme.colorScheme.surfaceContainerLow.takeIf { scrim.coversWallpaper },
             )
-            // Above the wallpaper and its dim, below the whole surface: the status-bar icons' shade (parity C10).
             StatusBarScrim(visible = state.preferences.statusBarVisible)
             HomeSurface(
                 scene = scene,
-                // The column, the header and the cards read in the language's direction, and so do the header's
-                // sheets (through the menu host).
                 header = header,
                 widget = widget,
                 setupCards = setupCards,
@@ -232,7 +205,6 @@ private fun AnimatedBlockMoveOverlay(
         exit = fadeOut(blockOverlayEffects),
         label = "block move overlay",
     ) {
-        // A sibling over the whole surface, so neither the touch arbiter nor a row sees a touch meanwhile.
         BlockMoveOverlay(
             metrics = metrics,
             preferences = preferences,
@@ -243,13 +215,11 @@ private fun AnimatedBlockMoveOverlay(
     }
 }
 
-/** Lays [content] out in [direction], inside the surface that home pins left to right. */
 @Composable
 internal fun InDirection(direction: LayoutDirection, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalLayoutDirection provides direction, content = content)
 }
 
-/** The sheets over home: the empty-space long-press menu, the quick actions (X5) and the Dast Button's chooser. */
 @Composable
 private fun HomeOverlaySheets(
     state: HomeUiState.Ready,
@@ -259,8 +229,6 @@ private fun HomeOverlaySheets(
 ) {
     if (state.homeMenuOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
-            // Widgets page preference is not yet on HomePreferences; show the row so the picker
-            // stays reachable (gestures r17). Gate on the page switch once home can read it.
             HomeMenuSheet(
                 showWidgetsRow = true,
                 onEvent = onEvent,
@@ -272,8 +240,6 @@ private fun HomeOverlaySheets(
     }
     if (state.editingFavourites) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
-            // The sheet edits the user's own rows under the overlay, with the
-            // honest note naming the mode that shows its own list (D5).
             EditFavouritesSheet(
                 favourites = state.underlyingFavouriteItems,
                 onMove = { from, to ->
@@ -313,13 +279,6 @@ private fun HomeOverlaySheets(
     }
 }
 
-/**
- * The mode announcement live region: visually nothing, spoken once per
- * change ("Work mode on" / "Modes automatic"). Keyed by sequence so the
- * same words announce again after a later change, and polite so it never
- * interrupts the row TalkBack is reading. The snackbar is a separate live
- * region for undo and NFC notices; a mode change itself shows no snackbar.
- */
 @Composable
 private fun ModeAnnouncementLiveRegion(state: HomeUiState.Ready) {
     val announcement = state.modeAnnouncement ?: return
@@ -338,19 +297,14 @@ private fun ModeAnnouncementLiveRegion(state: HomeUiState.Ready) {
     }
 }
 
-/** Carries out on the column what an event asks of it, and passes every event on. */
 private fun forwardingEvents(
     column: HomeColumnState,
     entries: List<RailEntry>,
     onEvent: (HomeEvent) -> Unit,
 ): (HomeEvent) -> Unit = { event ->
     when (event) {
-        // Same jump as the TalkBack "Open app list" action on the column.
         HomeEvent.OpenAppListRequested -> column.jumpTo(entry = 1.coerceAtMost(entries.lastIndex))
-
-        // Favourites at the top line behind the Edit favourites sheet, or the block-move handle.
         HomeEvent.EditFavouritesRequested, HomeBlockEvent.MoveRequested -> column.returnToRest()
-
         else -> Unit
     }
     onEvent(event)
@@ -369,7 +323,6 @@ private fun glanceMenuHost(
     onLockScreen = { onEvent(HomeEvent.LockScreenRequested) },
     onGoToFavourites = { column.returnToRest() },
     onMoveResizeWidget = {
-        // The clock-replacing widget counts as the placed widget when no inline one is showing.
         val slot = gestures.widgetSlot.takeIf { it.bounds != null } ?: gestures.clockWidgetSlot
         slot.onLongPress?.invoke()
     },
@@ -386,7 +339,6 @@ private fun rememberHomeItemIndexes(
     hasSetupCards: Boolean,
 ): List<Int> {
     val hasLeadingCard = state.hasLeadingCard(hasSetupCards)
-    // After the last letter section come the "DastLauncher" section's items, then the profile rows, then Settings.
     val privateItems = state.privateSpace?.let { space ->
         1 + if (state.privateSection.expanded) space.entries.size else 0
     } ?: 0

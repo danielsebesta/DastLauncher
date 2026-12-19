@@ -56,10 +56,6 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import kotlinx.coroutines.launch
 
-/**
- * A swipeable stack of placed widgets: one uniform height, the tallest page, with dots and previous/next
- * buttons as the non-gesture path. The selected page persists so a recreated slot reopens on it.
- */
 @Composable
 internal fun WidgetStackHost(
     stack: WidgetStackRecord,
@@ -129,7 +125,6 @@ internal fun WidgetStackHost(
     }
 }
 
-/** The uniform stack height: the tallest member page, clamped to the provider bounds. */
 private fun resolveStackHeightDp(
     members: List<WidgetPlacement>,
     session: WidgetHostSession,
@@ -173,8 +168,6 @@ private fun StackPager(
                 .fillMaxWidth()
                 .weight(1f),
         ) { page ->
-            // Members can shrink under a settled pager (a page removed while it was showing); composing
-            // an out-of-range page must not crash home before the scroll correction runs.
             val placement = members.getOrNull(page) ?: return@HorizontalPager
             StackedWidgetPage(
                 placement = placement,

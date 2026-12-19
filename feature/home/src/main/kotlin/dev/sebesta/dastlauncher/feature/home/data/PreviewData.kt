@@ -16,11 +16,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/**
- * Sample apps for previews and tests. Czech names file under the basic A to Z letters as the app index does, and Arabic
- * and mixed-direction labels so the right-to-left variants render real right-to-left text. The Arabic label files
- * under the Latin letter its transliteration gives, as the app index does for a script the list does not carry.
- */
 internal object PreviewData {
     const val PERSONAL_SERIAL = 0L
     const val WORK_SERIAL = 10L
@@ -76,7 +71,6 @@ internal object PreviewData {
 
     val apps: List<AppEntry> = sections.flatMap { it.entries }
 
-    /** A listed PWA for previews: filed under its own name, owned by the preview browser. */
     val previewShortcut = HomeShortcut(
         key = ShortcutKey("preview.browser", "preview-pwa", StoredProfileKind.Personal),
         label = "Mastodon",
@@ -88,7 +82,6 @@ internal object PreviewData {
         state = ResolvedShortcut.State.Ready,
     )
 
-    /** The alphabetical list as home shows it now, with the preview shortcut under M. */
     val homeSections: List<HomeSection> = sections.map { section ->
         val rows = section.entries.map { HomeListRow.App(it) as HomeListRow }
         HomeSection(
@@ -104,13 +97,11 @@ internal object PreviewData {
 
     val favouriteItems: List<HomeFavourite> = favourites.map(HomeFavourite::App)
 
-    /** Sample suggestions for previews: most-used apps that are not favourites (parity H5). */
     val suggestedApps: List<AppEntry> =
         listOf("Spotify", "Weather", "Gallery").map { label -> apps.first { it.label == label } }
 
     private const val PREVIEW_NOW = 1_700_000_000_000L
 
-    /** Sample recently installed apps for the "DastLauncher" section, newest first. */
     val recentlyInstalledApps: List<AppEntry> =
         listOf("Camera", "Maps", "News", "Gallery", "Chat").mapIndexed { index, label ->
             entry(label, label.first().toString()).copy(
@@ -119,7 +110,6 @@ internal object PreviewData {
             )
         }
 
-    /** The sample "DastLauncher" section at the very end of the app list. */
     val dastLauncherSection = dastLauncherSection(recentlyInstalledApps)
 
     const val PREVIEW_FOLDER_ID = 1L
@@ -132,7 +122,6 @@ internal object PreviewData {
         },
     )
 
-    /** The favourites with a folder of three other apps second, so it sits inside the first screen of the column. */
     val favouriteItemsWithFolder: List<HomeFavourite> =
         listOf(favouriteItems.first(), previewFolder) + favouriteItems.drop(1)
 

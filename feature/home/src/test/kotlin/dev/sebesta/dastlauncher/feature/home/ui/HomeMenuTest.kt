@@ -27,7 +27,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Empty-space long-press opens the home menu; each row emits the existing HomeEvent path. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeMenuTest {
@@ -52,7 +51,6 @@ class HomeMenuTest {
             event is HomeEvent.AppListOpenChanged
         if (!settleSignal) events += event
         when (event) {
-            // Opening the sheet mid-long-press adds a second root and breaks onRoot() touch-up.
             HomeEvent.HomeMenuDismissed -> state = state.copy(homeMenuOpen = false)
 
             HomeEvent.OpenAppListRequested,

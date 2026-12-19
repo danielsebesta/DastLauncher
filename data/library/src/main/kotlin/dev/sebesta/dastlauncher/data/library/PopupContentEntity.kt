@@ -9,7 +9,6 @@ internal data class PopupContentEntity(
     val packageName: String,
     val activityClass: String,
     val profile: String,
-    /** The hidden blocks, comma-joined in enum order so the stored text is stable. */
     val hidden: String,
 )
 

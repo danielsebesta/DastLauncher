@@ -37,12 +37,6 @@ internal const val THEME_REVEAL_SWEEP_TAG = "theme-reveal-sweep"
 
 private val ThemeAnnouncementMarkerSize = 1.dp
 
-/**
- * The theme-apply reveal (parity C14): while [request] is set, a diagonal light sweep crosses the page
- * and then the content fades in from the top. Reduced motion skips both — the new theme just appears —
- * but TalkBack still hears "Theme applied: <name>" through a polite live region. The sweep is a plain
- * canvas, so input is never blocked.
- */
 @Composable
 internal fun ThemeRevealHost(
     request: ThemeRevealRequest?,
@@ -97,11 +91,6 @@ internal fun ThemeRevealHost(
     }
 }
 
-/**
- * The last applied preset's announcement, kept after the request clears so a skipped (reduced-motion)
- * reveal is still heard. Each apply remounts the marker, so TalkBack announces every time — even the
- * same preset twice.
- */
 @Composable
 private fun BoxScope.ThemeAppliedAnnouncement(request: ThemeRevealRequest?) {
     val presetName = request?.preset?.let { stringResource(it.label()) }

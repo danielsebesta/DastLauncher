@@ -11,7 +11,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Calendar
 
-/** The two-line clock's lines for the text each locale's own formatter writes, so no marker reaches them. */
 @RunWith(RobolectricTestRunner::class)
 internal class TwoLineClockLocaleTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

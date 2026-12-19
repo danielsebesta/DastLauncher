@@ -27,13 +27,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Home in a short landscape window: the glance header takes much of the height, yet every favourite and every
- * suggestion can still be scrolled up above the bottom zone, whether the swipe starts on a row, on the empty-favourites
- * hint, on empty space or on the header, by a drag or a fling. There the column ends, because the A–Z list is not part
- * of it until the rail or a jump opens it (home and rail spec rule 1), so a further swipe up opens search instead of
- * doing nothing; and once the list is open, a drag reaches its very last row.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w780dp-h360dp-land-xxhdpi")
 class HomeLandscapeTest {
@@ -79,14 +72,12 @@ class HomeLandscapeTest {
 
     private fun windowHeight() = compose.onRoot().fetchSemanticsNode().boundsInRoot.bottom
 
-    /** Robolectric reports no system bars, so in a compact window the rows may run to the window's bottom edge. */
     private fun assertFullyAboveTheBottom(label: String) {
         val bottom = bottomOf(label)
         val height = windowHeight()
         assertTrue("$label ends at $bottom in a window $height tall", bottom <= height)
     }
 
-    /** A row the lazy column has not composed yet is below the bottom too. */
     private fun assertBelowTheBottom(label: String) {
         if (compose.onAllNodesWithText(label).fetchSemanticsNodes().isEmpty()) return
         val bottom = bottomOf(label)
@@ -232,7 +223,6 @@ class HomeLandscapeTest {
             compose.waitForIdle()
         }
 
-        // The Settings row is the column's last; its heading says "Settings" too, and sits above it.
         val settings = compose.onAllNodesWithText(context.getString(R.string.home_settings_row))
             .fetchSemanticsNodes()
             .maxBy { it.boundsInRoot.bottom }

@@ -3,16 +3,6 @@ package dev.sebesta.dastlauncher.feature.settings
 import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 
-/**
- * Derives which built-in preset row is selected from global pack, symbols and themed settings.
- *
- * - Empty packs + themed off → [IconSourcePreset.System]
- * - Empty packs + themed on → [IconSourcePreset.MaterialYou]
- * - Any pack package stored → no preset (an installed pack row is selected)
- *
- * Symbols selection is separate from the themed-icons switch: bundled symbols stay monochrome and do not rewrite
- * the platform themed-icons preference.
- */
 internal fun selectedIconSourcePreset(
     selectedPackages: List<String>,
     themedIcons: Boolean,

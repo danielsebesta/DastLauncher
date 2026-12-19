@@ -11,7 +11,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.widgets.R
 
-/** Where a widget would be when it is gone ("Widget unavailable") or failed to build ("Widget couldn't load"). */
 @Composable
 internal fun WidgetStatusCard(
     message: String,

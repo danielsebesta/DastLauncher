@@ -38,14 +38,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 import dev.sebesta.dastlauncher.feature.home.R
 
-/**
- * The first row of the private space at the end of the list, after the work row: "Private space", a lock glyph,
- * and Lock or Unlock (app index spec rule 49). While locked this is all that shows. While unlocked it also offers
- * Install apps, Settings on Android 16+, and collapsing the apps under it (rule 52).
- *
- * @param onLockChange called with the state the user asks for: true locks, false unlocks.
- * @param expanded whether the apps under the header are shown. The section opens expanded after each unlock.
- */
 @Composable
 internal fun PrivateSpaceHeader(
     isLocked: Boolean,
@@ -109,7 +101,6 @@ private fun PrivateSpaceTitleRow(
         )
         Text(
             text = stringResource(R.string.home_private_title),
-            // The title sits bare on the wallpaper; only the glyph plates keep a scrim of their own.
             style = wallpaper.shadowed(MaterialTheme.typography.titleLarge),
             color = wallpaper.onWallpaper,
             textAlign = TextAlign.Start,

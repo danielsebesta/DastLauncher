@@ -11,24 +11,8 @@ import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import java.text.Collator
 import java.util.Locale
 
-/**
- * The favourites block holds at most this many rows in total: the user's pinned favourites and folders first, then
- * suggestions filling the end up to the cap (parity H5). A soft cap on the whole block, so a home with few favourites
- * still gets helpful suggestions while a home that already pins six rows stays exactly as the user arranged it.
- */
 internal const val SUGGESTED_APPS_SOFT_CAP = 6
 
-/**
- * The most-used apps that fill the end of the favourites block (parity H5).
- *
- * Candidates are the index [entries] the launch [history] knows, ranked by decayed score descending, then last
- * launch descending, then label with [labelComparator], then label, profile kind, profile serial, package and
- * activity, so the order is deterministic from run to run. An entry is left out when it is private or DastLauncher's
- * own entry, is hidden at any level, is already a favourite or a folder member under its library key (so a clone
- * copy of a favourite is out too), was dismissed, or has no positive recorded score. Extras of one library key,
- * such as two clones of one app, keep only the highest-ranked entry. At most
- * `softCap - favouriteItems.size` suggestions are returned, so dismissing one lets the next most-used app in.
- */
 internal fun suggestedApps(
     entries: List<AppEntry>,
     history: List<LaunchHistoryEntry>,
@@ -49,8 +33,6 @@ internal fun suggestedApps(
         when (item) {
             is HomeFavourite.App -> listOf(item.entry.libraryKey())
 
-            // A shortcut favourite holds a slot of the block like any other row, but takes no app out
-            // of the candidates: its owning app can still be suggested on its own merits.
             is HomeFavourite.Shortcut -> emptyList()
 
             is HomeFavourite.Folder -> item.members.filterIsInstance<HomeFolderMember.App>()
@@ -67,7 +49,6 @@ internal fun suggestedApps(
     return ranked.filter { seen.add(it.libraryKey()) }.take(slots).toList()
 }
 
-/** The decayed launch score of every recorded app by its library key; an unrecorded app reads 0 through the map. */
 internal fun launchScores(history: List<LaunchHistoryEntry>): Map<AppKey, Double> =
     history.associate { it.key to it.score }
 

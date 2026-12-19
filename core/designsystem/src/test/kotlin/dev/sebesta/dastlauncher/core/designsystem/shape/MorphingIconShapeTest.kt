@@ -33,7 +33,6 @@ class MorphingIconShapeTest {
         val atRest = seen.last()
         val before = seen.size
 
-        // Auto-advancing, the test clock composes every frame of the morph until it settles.
         target = AppIconShape.Cookie7
         composeRule.waitForIdle()
 

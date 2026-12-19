@@ -34,11 +34,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The Bluetooth glance line and the device picker as the user meets them: one TalkBack stop with the
- * percent, no percent when unknown, every picker icon offered, and captures asserted non-blank because
- * the golden PNGs are recorded with the Roborazzi record task, not carried in this snapshot.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h800dp-xhdpi")
@@ -142,7 +137,6 @@ class BluetoothGlanceUiTest {
         compose.onAllNodesWithText("Headphones").onFirst().performClick()
         assertEquals(listOf(BluetoothPickerEvent.Pinned("AA:BB")), events)
 
-        // The editor opens for the tapped device with the whole picker, earbuds apart from headphones.
         for (label in listOf("Earbuds", "Headphones", "Headset", "Speaker", "Watch", "Smartwatch")) {
             val expectedCount = if (label == "Headphones") 2 else 1
             compose.onAllNodesWithText(label).assertCountEquals(expectedCount)

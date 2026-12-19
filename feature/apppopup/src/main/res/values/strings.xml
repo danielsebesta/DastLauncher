@@ -17,7 +17,6 @@
   <string name="apppopup_create_shortcut">Create shortcut</string>
   <string name="apppopup_tag_work">Work</string>
   <string name="apppopup_tag_private">Private</string>
-  <!-- Paused is set by the user or Digital Wellbeing / Work profile; Suspended is enforced by the system. -->
   <string name="apppopup_tag_paused">Paused</string>
   <string name="apppopup_tag_suspended">Suspended</string>
   <string name="apppopup_tag_archived">Archived</string>
@@ -43,7 +42,6 @@
   <string name="apppopup_create">Create</string>
   <string name="apppopup_cancel">Cancel</string>
   <string name="apppopup_rename">Rename</string>
-  <!-- Folder members are the apps inside a folder, not people. -->
   <string name="apppopup_edit_members">Edit apps</string>
   <string name="apppopup_delete_folder">Delete folder</string>
   <string name="apppopup_delete_folder_body">Apps inside won\'t be uninstalled.</string>
@@ -53,7 +51,6 @@
   <string name="apppopup_reorder">Reorder</string>
   <string name="apppopup_remove">Remove</string>
   <string name="apppopup_add_apps">Add apps</string>
-  <!-- In this launcher, the app menu is the panel with actions for one app row. -->
   <string name="apppopup_open_app_sheet">Open menu for %1$s</string>
   <string name="apppopup_app_options">App options</string>
   <string name="apppopup_shortcut_options">Shortcut options</string>
@@ -87,7 +84,6 @@
   <string name="apppopup_pause_before_opening">Pause before opening</string>
   <string name="apppopup_pause_before_opening_summary">Adds a short delay</string>
   <string name="apppopup_dont_suggest">Don\'t suggest this app</string>
-  <!-- These are the items shown in the app menu: widgets, notifications and shortcuts. -->
   <string name="apppopup_popup_content">App menu items</string>
   <string name="apppopup_popup_widget">Widget</string>
   <string name="apppopup_popup_widget_summary">Pinned widget for this app</string>
@@ -96,7 +92,6 @@
   <string name="apppopup_popup_shortcuts">Shortcuts</string>
   <string name="apppopup_popup_shortcuts_summary">App shortcuts</string>
   <string name="apppopup_popup_content_reset">Reset to default</string>
-  <!-- Pinning here means pinning or unpinning an app shortcut. -->
   <string name="apppopup_pin_failed">Couldn\'t update shortcut</string>
   <plurals name="apppopup_screen_time_minutes">
     <item quantity="one">%1$d min today</item>
@@ -117,7 +112,6 @@
   <string name="apppopup_notification_access_not_now">Not now</string>
   <string name="apppopup_notification_dismissed">Notification dismissed</string>
   <string name="apppopup_cant_dismiss">Can\'t dismiss</string>
-  <!-- Folder members are the apps inside a folder, not people. -->
   <plurals name="apppopup_member_count">
     <item quantity="one">%1$d app</item>
     <item quantity="other">%1$d apps</item>

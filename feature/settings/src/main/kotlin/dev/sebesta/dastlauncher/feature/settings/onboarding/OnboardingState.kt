@@ -41,7 +41,6 @@ internal sealed interface OnboardingState {
         override val step: OnboardingStep = OnboardingStep.Settings
     }
 
-    /** A step the host completes, then reports back. [returnStep] is the screen underneath. */
     data class Handoff(
         override val context: OnboardingContext,
         override val step: OnboardingStep,

@@ -148,8 +148,6 @@ private fun FolderPage(
             closeTint = MaterialTheme.colorScheme.onSurfaceVariant,
             icon = { PopupRowIcon(imageVector = Icons.Outlined.Folder, slot = Sizes.AppIcon) },
         )
-        // The folder's one widget sits under the header, capped so the members and actions stay reachable
-        // (parity W8; the same 30 % rule the row popup's widget follows).
         if (content.child == null && content.hasWidget && widget != null) {
             Column(
                 Modifier.fillMaxWidth().heightIn(

@@ -14,13 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-/**
- * The small badge on an app icon that marks a work, clone or private app. Decorative: the row speaks the
- * profile's name instead.
- *
- * @param painter the system's badge for the profile, or `designsystem_ic_work` when it cannot be loaded.
- * @param tint [Color.Unspecified] keeps the system badge's own colours.
- */
 @Composable
 fun ProfileBadge(
     painter: Painter,

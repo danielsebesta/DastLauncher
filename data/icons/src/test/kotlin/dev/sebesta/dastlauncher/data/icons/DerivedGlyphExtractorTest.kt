@@ -8,7 +8,6 @@ import org.junit.Test
 import kotlin.math.abs
 
 class DerivedGlyphExtractorTest {
-
     @Test
     fun `white plate with blue logo loses the plate and keeps healthy coverage`() {
         val pixels = canvas(WHITE)

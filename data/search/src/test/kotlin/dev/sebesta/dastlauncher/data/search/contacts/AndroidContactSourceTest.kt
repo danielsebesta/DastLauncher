@@ -29,11 +29,6 @@ import org.robolectric.shadows.ShadowContentResolver
 import java.io.File
 import java.io.FileNotFoundException
 
-/**
- * Without `READ_CONTACTS` the contacts provider throws `SecurityException` when opened (observed live on a Poco
- * X3 Pro while typing in search). The source must degrade to "no contacts" and ignore photo streams instead of
- * crashing.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class AndroidContactSourceTest {
@@ -119,7 +114,6 @@ internal class AndroidContactSourceTest {
         assertArrayEquals(expectedBytes, opened!!.use { it.readBytes() })
         assertEquals(1, provider.fileOpens)
 
-        // ContactRecord.toString() must redact all contact details including photo URI.
         val printed = records[0].toString()
         assertFalse(printed.contains("Petr"))
         assertFalse(printed.contains(thumbUri))

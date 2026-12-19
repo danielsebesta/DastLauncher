@@ -55,27 +55,6 @@ import java.time.DayOfWeek
 import java.time.format.TextStyle
 import java.util.Locale
 
-/*
- * Modes settings: list, then editor. Registration is one SettingSection.Modes
- * entry after Home with every row in SearchableSetting (fresh settings tree
- * owns that registry; see README). App picking reuses the existing picker in
- * multi-select through the callbacks below: private entries are absent there
- * and work entries badged, as elsewhere, and this screen never sees a
- * private entry to offer.
- *
- * Motion: settings stay calm on the standard scheme; the list/editor swap
- * uses its spatial spring and an effects fade, reduced motion snaps through
- * the same scheme. Nothing linear, no invented tween. Rows are single
- * focus targets with state in the label; summaries wrap at 200% font and
- * the Active marker is check text, never colour alone. The swap slides
- * vertically, so RTL needs no mirrored variant; padding is start/end based.
- *
- * Search: every row here is a [SearchableSetting] on SettingsPage.Modes.
- * [highlight] is the row a search result pointed at (already resolved by
- * [ModesNavigation] so it names a row that is shown); it plates that row in
- * addition to, never instead of, the Active text.
- */
-
 @Composable
 fun ModesSettingsContent(
     state: ModesUiState,
@@ -127,7 +106,6 @@ fun ModesSettingsContent(
             title = stringResource(R.string.settings_modes_add),
             summary = if (state.canAddMode) null else stringResource(R.string.settings_modes_limit),
             enabled = state.canAddMode,
-            // An editor search result with no mode yet points here: adding is the way to that row.
             highlighted = highlight == SearchableSetting.ModeAdd,
             onClick = onAddMode,
         )
@@ -159,7 +137,6 @@ private fun ModeListRow(
     }
 }
 
-/** "Weekdays 09:00–17:00 · NFC tag · Active, schedule" / "Manual only", localised from summary tokens. */
 @Composable
 @Suppress("CyclomaticComplexMethod")
 fun modeSummary(mode: LauncherMode, active: ActiveMode): String {
@@ -206,12 +183,6 @@ fun modeSummary(mode: LauncherMode, active: ActiveMode): String {
 private fun formatMinute(minute: Int): String =
     "%02d:%02d".format(minute / MINUTES_PER_HOUR, minute % MINUTES_PER_HOUR)
 
-/**
- * The mode editor. [onPickFavourites]/[onPickHide] open the existing app
- * picker; [onChooseWallpaper] the system picker; [onBindTag] shows the
- * waiting sheet and foreground-dispatches NFC. All edits are local until
- * Save, so leaving without saving changes nothing.
- */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 @Suppress("CyclomaticComplexMethod", "LongMethod")
@@ -229,9 +200,6 @@ fun ModeEditorContent(
     modifier: Modifier = Modifier,
     highlight: SearchableSetting? = null,
 ) {
-    // The draft is hoisted to the page so a picker result (apps, wallpaper, tag) can write back
-    // into it; every write goes through ModesNavigation.sanitiseDraft, so a picker can never
-    // hand this editor a Private Space entry to save. Nothing is stored until Save.
     fun update(next: LauncherMode) = onDraftChange(ModesNavigation.sanitiseDraft(next))
     var confirmDelete by remember { mutableStateOf(false) }
     var pickingStart by remember { mutableStateOf<Boolean?>(null) }
@@ -304,7 +272,6 @@ fun ModeEditorContent(
                 },
             ) { Text(stringResource(R.string.settings_mode_schedule_add)) }
         } else {
-            // Day chips in locale order, ISO values; they wrap to two rows at 200% font.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 localeDayOrder().forEach { day ->
                     FilterChip(
@@ -451,7 +418,6 @@ fun ModeEditorContent(
     }
 }
 
-/** List/editor swap on the standard scheme's springs; reduced motion snaps via the scheme itself. */
 @Composable
 fun ModesAnimatedContent(
     editing: LauncherMode?,
@@ -472,7 +438,6 @@ fun ModesAnimatedContent(
     }
 }
 
-/** Radio row for the home-menu switcher (D9): Automatic plus modes, state in the label. */
 @Composable
 fun ModeSwitcherRow(
     title: String,
@@ -506,7 +471,6 @@ private const val MINUTES_PER_HOUR: Int = 60
 private const val DAYS_PER_WEEK: Int = 7
 private const val SLIDE_DIVISOR: Int = 8
 
-/** Monday to Friday, 09:00 to 17:00: the one-tap schedule the editor offers. */
 private val WEEKDAY_OFFICE_HOURS = ModeSchedule(
     days = setOf(1, 2, 3, 4, 5),
     startMinute = 9 * MINUTES_PER_HOUR,

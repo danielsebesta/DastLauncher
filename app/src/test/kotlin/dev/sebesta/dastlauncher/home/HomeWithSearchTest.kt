@@ -24,7 +24,6 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.android.controller.ActivityController
 
-/** Home to search and back, with stand-ins for the two screens so that only the host is under test. */
 @RunWith(RobolectricTestRunner::class)
 class HomeWithSearchTest {
     @get:Rule
@@ -46,7 +45,6 @@ class HomeWithSearchTest {
         }
     }
 
-    /** The same two screens, under the activity that turns a hardware key into a search. */
     private fun showOnHomeActivity() {
         homeActivity = Robolectric.buildActivity(HomeActivity::class.java).setup()
         homeActivity.get().setContent {
@@ -75,7 +73,6 @@ class HomeWithSearchTest {
 
     @Composable
     private fun SearchStandIn(initialText: String, onClose: () -> Unit) {
-        // The real SearchRoute registers its own Back callback and closes through its view model.
         BackHandler {
             searchClosedByScreen++
             onClose()
@@ -200,7 +197,6 @@ class HomeWithSearchTest {
     fun aCharacterATypedKeyProducedOpensSearchWithIt() {
         showOnHomeActivity()
 
-        // The character itself comes from the system's keyboard map, which SearchKeyTest covers without a device.
         checkNotNull(homeActivity.get().searchKeyListener).invoke("k")
         composeRule.waitForIdle()
 

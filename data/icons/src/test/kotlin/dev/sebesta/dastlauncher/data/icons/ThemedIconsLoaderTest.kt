@@ -26,10 +26,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The production loader follows the stored themed-icons switch: every shown icon asks again in the other style
- * when it changes, with no forgetting needed because the style is part of each icon's cache key.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -80,7 +76,6 @@ class ThemedIconsLoaderTest {
         assertEquals(true, PreviewAppIconLoader(context, themedOn = true).themedIcons.value)
     }
 
-    /** Holds the appearance in memory, so a test can flip the themed switch the way settings would. */
     private class FakeSettingsRepository : SettingsRepository {
         private val appearanceState = MutableStateFlow(AppearanceSettings())
 

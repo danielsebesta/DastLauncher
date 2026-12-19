@@ -34,14 +34,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 import dev.sebesta.dastlauncher.feature.apppopup.logic.sheetFrame
 
-/**
- * Modal bottom sheet in the standard motion scheme. Material 3 still marks the sheet experimental;
- * the design system does not wrap it, so the opt-in stays on this one composable.
- *
- * Predictive back is owned by [ModalBottomSheet]: progress peeks home behind the sheet, and a completed gesture
- * calls [onDismiss] (the same close path as a scrim tap). With reduced motion Material collapses without a preview.
- * The row popup uses its own [rememberPopupReveal] handler instead; do not register a second one here.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PopupSheet(
@@ -60,8 +52,6 @@ internal fun PopupSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
     val scroll = rememberScrollState()
-    // Capture before the dialog window: under Robolectric / after home's LTR surface, the dialog view can
-    // otherwise ignore LocalLayoutDirection and draw LTR.
     val layoutDirection = LocalLayoutDirection.current
     ModalBottomSheet(
         properties = sheetPropertiesOverScreen(MaterialTheme.colorScheme.surfaceContainer),
@@ -84,7 +74,6 @@ internal fun PopupSheet(
                             Modifier
                                 .weight(1f, fill = false)
                                 .verticalScroll(scroll)
-                                // Inside the scroll, so the last row scrolls clear of the navigation bar.
                                 .navigationBarsPadding()
                                 .fillMaxWidth(),
                         ) {

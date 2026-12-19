@@ -145,7 +145,6 @@ class AndroidMediaPlaybackRepositoryTest {
         assertNull(repository.card.value)
         assertTrue(controller.transport.calls.isEmpty())
 
-        // The same track resuming does not resurrect the card.
         controller.emitPlayback(playbackState(PlaybackState.STATE_PLAYING))
         assertNull(repository.card.value)
 
@@ -210,7 +209,6 @@ class AndroidMediaPlaybackRepositoryTest {
         repository.refresh()
         assertNotNull(repository.card.value)
 
-        // The pause lands on the controller, but the session leaves the active set before the callback runs.
         controller.playback = playbackState(PlaybackState.STATE_PAUSED)
         gateway.controllers = emptyList()
         repository.refresh()

@@ -14,11 +14,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.R
 
-/**
- * The "Popup content" page of the app sheet (parity P9): one switch per block the Row popup can show. A switch on
- * means the block shows; the whole override is written at once and "Reset to default" clears it. The page stays
- * open so the switches keep their place while the popup behind it updates.
- */
 @Composable
 internal fun PopupContentPage(
     choice: PopupContentChoice,

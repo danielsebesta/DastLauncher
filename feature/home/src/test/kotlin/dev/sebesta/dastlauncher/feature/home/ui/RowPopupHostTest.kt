@@ -46,7 +46,6 @@ class RowPopupHostTest {
 
     private val received = mutableListOf<HomeEvent>()
 
-    /** The screen also reports scroll rest on start; only the events a touch caused matter here. */
     private val events get() = received.filterNot { it is HomeEvent.ColumnAtRestChanged }
     private val context: Context = ApplicationProvider.getApplicationContext()
     private val maps = PreviewData.favourites.first { it.label == "Phone" }

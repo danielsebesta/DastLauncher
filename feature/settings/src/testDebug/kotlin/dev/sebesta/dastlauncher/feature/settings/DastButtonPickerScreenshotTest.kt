@@ -30,12 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The Dast Button's action picker body (parity L7, X5): the tap picker with the lock service off, and the swipe-up
- * picker, which adds "Nothing", with it on.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug --tests "*DastButtonPickerScreenshotTest*"`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1500dp-xhdpi")

@@ -24,11 +24,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
-/**
- * The settings entries follow the per-app language (Android 13): the flow search collects re-reads the app's
- * locales, so after a switch the next search answers in the new language, with no process restart. Within one
- * language the built list is reused, so a keystroke never reads the package manager again.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en")
 internal class SettingsEntriesLocaleTest {

@@ -5,10 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/**
- * One owner decides the bar icons: an overlay screen wins over the screen under it, whichever asked last, and a
- * popup's or a sheet's scrim counts over the screen it belongs to.
- */
 class SystemBarIconsHostTest {
     private val darkBackdrop = SystemBarBackdrop.overSurface(Color(0xFF0A0A10))
     private val lightBackdrop = SystemBarBackdrop.overSurface(Color(0xFFFBF8FF))
@@ -57,7 +53,6 @@ class SystemBarIconsHostTest {
     @Test
     fun `a popup's scrim counts over the screen it belongs to and goes with the popup`() {
         val host = SystemBarIconsHost()
-        // A mid-grey home: dark icons read better on it, light ones once a strong scrim lies over it.
         host.add(SystemBarIconsHost.Request(SystemBarLayer.Screen, SystemBarBackdrop.overSurface(Color(0xFFA0A0A0))))
         assertEquals(dark, host.current)
 

@@ -13,15 +13,9 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import javax.inject.Inject
 
-/** Pure reading of a system interruption filter: on unless the filter lets everything through. */
 internal fun interruptionFilterMeansDoNotDisturbOn(filter: Int): Boolean =
     filter != NotificationManager.INTERRUPTION_FILTER_ALL
 
-/**
- * Watches `NotificationManager.currentInterruptionFilter`. The current value is emitted on collection, and each
- * `ACTION_INTERRUPTION_FILTER_CHANGED` broadcast re-reads it, so a mode started from Quick Settings lands here
- * without polling. Reading the filter needs no permission.
- */
 internal class PlatformDoNotDisturbSource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : DoNotDisturbSource {

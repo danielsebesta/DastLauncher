@@ -19,16 +19,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * A heading that starts a section: a letter in the app list, or a group in settings. TalkBack's heading
- * navigation moves from one to the next.
- *
- * @param contentDescription what TalkBack reads instead of [text], for example "Numbers and symbols" for "#".
- * @param contentPadding inset before the heading text; home zeroes it because the column already pads the
- *   headers to the rows' start margin.
- * @param minHeight the least height of the heading; settings pass [Sizes.SectionHeaderCompact] so a heading sits
- *   close to the card group it names. A heading is no touch target, so it needs no 48 dp.
- */
 @Composable
 fun SectionHeader(
     text: String,
@@ -54,9 +44,6 @@ fun SectionHeader(
                 val colors = DastTheme.onWallpaperColors
                 Text(
                     text = text,
-                    // No inset of its own: the letter starts on the rows' icon axis (polish audit, 2026-12-15).
-                    // Full-strength semibold on the wallpaper (maintainer polish): the variant tone read too faint
-                    // while scanning the list fast. Surface headers below already take the primary role.
                     style = colors.shadowed(
                         MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
                     ),

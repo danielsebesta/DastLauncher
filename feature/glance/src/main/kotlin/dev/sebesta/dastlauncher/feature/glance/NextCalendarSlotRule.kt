@@ -3,13 +3,6 @@ package dev.sebesta.dastlauncher.feature.glance
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
-/**
- * The next timed calendar event, in one of its two places in the slot's priority order (glance spec 2.3): an
- * imminent or running event outranks the alarm, a later one does not.
- *
- * All-day, cancelled and declined occurrences never show, and nothing is read while `READ_CALENDAR` is missing, so
- * the slot simply stays hidden until the user grants the permission from the header's prompt.
- */
 internal class NextCalendarSlotRule(
     private val source: NextCalendarSource,
     private val access: CalendarAccess,
@@ -17,12 +10,9 @@ internal class NextCalendarSlotRule(
     private val window: Window,
     private val preferences: GlancePreferences,
 ) : GlanceSlotRule {
-    /** Which slice of the next 24 hours this rule answers for. */
     internal enum class Window {
-        /** Running now, or starting within 30 minutes: the top of the slot's priority order. */
         Imminent,
 
-        /** Starting later today or tomorrow morning, after the alarm and the battery: within 24 hours. */
         Later,
     }
 

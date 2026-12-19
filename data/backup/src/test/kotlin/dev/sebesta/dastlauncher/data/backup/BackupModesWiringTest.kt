@@ -7,10 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/**
- * The backup-UI wiring of the modes section: the exporter field, the picker/report changed
- * count, and the kept-for-missing-apps count. The section itself is [BackupModesTest]'s.
- */
 class BackupModesWiringTest {
     private val work = BackupMode(
         id = "work",
@@ -55,13 +51,11 @@ class BackupModesWiringTest {
     @Test
     fun `the plan counts modes for the picker and the report, selected by default`() {
         val document = document().copy(layout = BackupLayout(modes = listOf(work)))
-        // plan() selects every BackupSection entry, as the confirmation picker does by default.
         val planned = requirePlan(
             plan(document, installed(ref("com.example.mail")), workProfile = true),
         )
         assertEquals(listOf(work), planned.applied.modes)
         assertEquals(1, planned.extras.changedCounts[BackupSection.MODES])
-        // Chat (work) and game are not installed: kept in the mode, counted as kept.
         assertEquals(2, planned.counts.modeEntriesKeptForMissingApps)
     }
 

@@ -18,10 +18,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The synthetic Private Space row (app index rule 55): a lock in place of an app icon. It stands for no app, so it
- * carries no badge; tapping it unlocks the space or opens its setup. [highlighted] marks the best match (rule 31).
- */
 @Composable
 internal fun PrivateSpaceResultRow(
     row: SearchRow.PrivateSpace,

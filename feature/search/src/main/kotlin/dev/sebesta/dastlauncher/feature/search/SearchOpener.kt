@@ -28,11 +28,6 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
 import dev.sebesta.dastlauncher.feature.search.ui.timeZoneDifferenceCopyText
 import javax.inject.Inject
 
-/**
- * Opens what a result row, a chip or the best match stands for: an app in its own profile, a contact in the contacts
- * app, a shortcut, the browser or the dialler. Search only decides what to do with the [SearchOutcome], so a tap and
- * Enter behave alike.
- */
 internal class SearchOpener @Inject constructor(
     private val appIndex: AppIndexRepository,
     private val appLauncher: AppLauncher,
@@ -48,7 +43,6 @@ internal class SearchOpener @Inject constructor(
     fun open(result: SearchResult, text: String): SearchOutcome = when (result) {
         is EntryResult -> openEntry(result)
 
-        // Commands run only through the confirmation dialog, never straight from a result (parity S12).
         is CommandResult -> SearchOutcome.Kept(null)
 
         is ToolResult.Calculation -> when (val answer = result.result) {
@@ -70,7 +64,6 @@ internal class SearchOpener @Inject constructor(
         is WebResult -> run(ActionChip.Web(result.engine.id, result.engine.name, text, result.url))
     }
 
-    /** An app opens through its index entry, which carries the right profile; the row's label is for the message. */
     fun openApp(id: AppEntryId?, label: String): SearchOutcome {
         val app = appIndex.index.value.searchableApps().firstOrNull { it.id == id }
         if (app == null || !appLauncher.launch(app.id)) {
@@ -87,10 +80,6 @@ internal class SearchOpener @Inject constructor(
     fun openShortcut(shortcutId: String, usageKey: UsageKey?): SearchOutcome =
         if (shortcutLauncher.start(shortcutId)) SearchOutcome.Opened(usageKey) else nothingCanOpen()
 
-    /**
-     * A settings row: DastLauncher's own settings in their own activity and task (settings spec rules 13, 14 and 69),
-     * or the device screen the row stands for, through its public `Settings.ACTION_*` intent (search spec rule 11).
-     */
     fun openSettings(id: String, usageKey: UsageKey?): SearchOutcome = when {
         id == LauncherSettingsEntry.ID -> launcherSettingsOpener.open()
         else -> systemSettingsOpener.open(id)
@@ -102,17 +91,12 @@ internal class SearchOpener @Inject constructor(
     fun openStore(query: String): SearchOutcome =
         if (storeSearch.open(query)) SearchOutcome.Opened() else nothingCanOpen()
 
-    /** Copying keeps search open; Android 13 and later show their own confirmation (rule 54). */
     fun copy(text: String?): SearchOutcome =
         if (text != null && copier.copy(text)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
 
     private fun copyBoolean(value: Boolean): SearchOutcome =
         if (copier.copyBoolean(value)) SearchOutcome.Kept(SearchMessage.Copied) else SearchOutcome.Kept(null)
 
-    /**
-     * Routes the synthetic Private Space row (app index rule 55) to its unlock or setup flow, and every
-     * other entry by its source.
-     */
     private fun openEntry(result: EntryResult): SearchOutcome {
         privateSpaceSearchOpener.openIfSynthetic(result)?.let { return it }
         return when (result.source) {

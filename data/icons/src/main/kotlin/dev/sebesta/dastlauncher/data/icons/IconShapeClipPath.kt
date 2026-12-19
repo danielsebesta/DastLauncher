@@ -5,10 +5,6 @@ import android.graphics.Canvas
 import android.graphics.Path
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
-/**
- * Android clip paths for [AppIconShape] when rasterising pack adaptive icons (design-system Compose shapes are not
- * available off the UI thread). Classic shapes match the tokens in `core/designsystem` ExpressiveShapes.kt.
- */
 internal object IconShapeClipPath {
     fun pathFor(shape: AppIconShape, sizePx: Int): Path? = when (shape) {
         AppIconShape.System -> null

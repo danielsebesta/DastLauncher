@@ -78,7 +78,6 @@ import kotlin.time.Duration.Companion.minutes
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
-/** The app sheet: what a long-press opens, and what each of its actions does. */
 @RunWith(RobolectricTestRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class AppSheetViewModelTest {
@@ -488,7 +487,6 @@ class AppSheetViewModelTest {
         ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile()),
     )
 
-    /** The screen-time read runs on a real dispatcher; wait until its answer reached the sheet. */
     private suspend fun TestScope.awaitSheetScreenTime(viewModel: HomeViewModel) {
         repeat(10_000) {
             if ((viewModel.uiState.value as? HomeUiState.Ready)?.optionsFor?.content?.screenTime != null) return
@@ -497,7 +495,6 @@ class AppSheetViewModelTest {
         error("the sheet never got its screen-time row")
     }
 
-    /** Waits until the screen-time read actually ran, so the "no row" assertion is not a race. */
     private suspend fun TestScope.awaitScreenTimeRead(screenTime: FakeScreenTime) {
         repeat(10_000) {
             if (screenTime.screenTimeRequests.isNotEmpty()) {

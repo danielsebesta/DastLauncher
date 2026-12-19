@@ -394,7 +394,6 @@ class RoomWidgetPlacementStoreTest {
         assertEquals(2, stack.selectedPage)
         assertEquals(listOf(0, 1, 2), stack.memberUuids.map { store.get(it)?.stackOrder })
         assertEquals(stackId, store.get("a")?.stackId)
-        // the stack is one item in the surface's own dense order, so its members share one position
         assertEquals(listOf(0, 0, 0), stack.memberUuids.map { store.get(it)?.sortOrder })
         assertNull(store.get("page")?.stackId)
         database.close()

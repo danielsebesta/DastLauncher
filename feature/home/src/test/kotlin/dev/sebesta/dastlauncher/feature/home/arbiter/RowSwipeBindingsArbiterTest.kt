@@ -5,12 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Gestures spec rule 8: each row-swipe direction runs its own binding. A direction bound to something is claimed by
- * the row with the same slop, 1.5:1 bias and arm distance as the other, mirrored; one bound to Nothing is not
- * claimed and falls to the home surface. The thumb edge is physical, so only the thumb side decides which way is
- * which.
- */
 class RowSwipeBindingsArbiterTest {
     private val row = TouchTarget.Row("row")
 
@@ -23,7 +17,6 @@ class RowSwipeBindingsArbiterTest {
             rowSwipeTowardOther = towardOther,
         )
 
-    /** Swipes the row [distance] pixels toward the thumb edge, or toward the other edge, and lifts. */
     private fun swipe(
         config: ArbiterConfig,
         towardThumb: Boolean,

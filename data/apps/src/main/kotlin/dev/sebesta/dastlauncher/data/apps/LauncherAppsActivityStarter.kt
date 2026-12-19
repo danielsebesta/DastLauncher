@@ -13,7 +13,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import javax.inject.Inject
 
-/** Starts by the entry's profile serial, so a work app opens in the work profile and not the personal one. */
 internal class LauncherAppsActivityStarter @Inject constructor(
     @ApplicationContext private val context: Context,
     private val origin: ClipRevealLaunchOrigin,
@@ -44,7 +43,6 @@ internal class LauncherAppsActivityStarter @Inject constructor(
         }
     }
 
-    // A profile that is gone, an app removed a moment ago and a launch the system refuses all mean "cannot open now".
     private inline fun start(id: AppEntryId, start: (UserHandle) -> Unit): Boolean {
         val user = userManager.getUserForSerialNumber(id.profileSerial) ?: return false
         return try {

@@ -25,14 +25,12 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
 
-// The strip along the edge away from the thumb holds no row, no rail and no button below the header.
 private const val EMPTY_EDGE_PX = 6
 private const val EXPECTED_DIM_ALPHA = 0.25f
 private const val DIM_ALPHA_TOLERANCE = 0.02f
 private const val DIM_CAPTURE_ATTEMPTS = 20
 private const val DIM_CAPTURE_RETRY_DELAY_MS = 100L
 
-/** Home is drawn over the wallpaper, so nothing at its root may paint an opaque background. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -40,13 +38,11 @@ class HomeBackgroundTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    /** The test activity has an opaque window background of its own; a launcher window has none. */
     @Before
     fun makeTheWindowTransparent() {
         compose.runOnUiThread { compose.activity.window.setBackgroundDrawable(ColorDrawable(0)) }
     }
 
-    // The home dim is off here: the test is about what home paints on its own, not the dim the user chose.
     private fun readyState(thumbSide: ThumbSide, dimPercent: Int = 0, showRail: Boolean = true) =
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
@@ -54,7 +50,6 @@ class HomeBackgroundTest {
             preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent, showRail = showRail),
         )
 
-    /** Waits for home's first drawn frame, asking the window for a redraw while the copy is still uniform. */
     private fun awaitHomeFirstFrame(redraw: () -> Unit) =
         awaitFirstFrame(
             waitForIdle = compose::waitForIdle,
@@ -91,25 +86,7 @@ class HomeBackgroundTest {
         assertWallpaperShowsAlongTheEmptyEdge(ThumbSide.Left)
     }
 
-    /**
-     * Captures the edge pixel until the sampled alpha is the single 25 % dim, or fails with the last alpha seen.
-     *
-     * Polling is legitimate here only because production drawing the dim once is proven independently of this
-     * capture path: the Roborazzi goldens at the same default 25 % dim (captured through a different path) show a
-     * single dim, and WallpaperDim draws it once in `drawBehind`. What varies per capture is the copy itself:
-     * under Robolectric, `captureToImage` forces no redraw and `PixelCopy` may hand back the window surface before
-     * the native render thread has swapped the dim frame in, while `waitForIdle` only promises Compose idle. A
-     * stale copy samples alpha 0.0; a persistent 0.0, or a persistent double composited 0.44, still fails after
-     * [DIM_CAPTURE_ATTEMPTS] attempts, so the assertion keeps its strength and tolerance. Each retry waits a
-     * little real time, because a burst of captures alone can finish before a loaded render thread has swapped
-     * the new frame in (10 back-to-back captures took 0.3 s). Forcing a redraw instead would be wrong here:
-     * Robolectric does not clear its emulated surface between draws, so each forced frame stacks another 25 %
-     * dim onto the sampled pixel (alpha climbing toward 1.0) — the same stacking behind the 0.44 seen with the
-     * rail composed.
-     */
     private fun captureTheDimEdge(): Color {
-        // One redraw at most, and only while no frame has been copied yet: polling alone never draws a frame
-        // that was not requested, but each further redraw would stack another dim (see the KDoc below).
         var redrawRequested = false
         awaitHomeFirstFrame {
             if (!redrawRequested) {
@@ -136,10 +113,6 @@ class HomeBackgroundTest {
 
     @Test
     fun `the home dim lays a translucent black over the wallpaper`() {
-        // The rail is hidden in this scene: with it composed, Robolectric's captureToImage composites the
-        // translucent dim twice over the whole frame (alpha 0.44 for a 25 % dim) while the screenshot goldens,
-        // captured through Roborazzi at the same 25 % dim, show it once. The dim itself is drawn once either
-        // way; hiding the rail keeps this capture on the production draw path without touching the assertion.
         compose.setContent {
             DastLauncherTheme { HomeScreen(readyState(ThumbSide.Right, dimPercent = 25, showRail = false), {}) }
         }

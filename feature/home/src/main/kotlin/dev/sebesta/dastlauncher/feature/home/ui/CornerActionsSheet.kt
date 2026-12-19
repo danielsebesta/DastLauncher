@@ -36,10 +36,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.R
 
-/**
- * The quick-action sheet (parity X5), the Dast Button's Quick actions action: a few routes, each an existing home
- * event.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun CornerActionsSheet(onEvent: (HomeEvent) -> Unit, onDismiss: () -> Unit) {
@@ -57,7 +53,6 @@ internal fun CornerActionsSheet(onEvent: (HomeEvent) -> Unit, onDismiss: () -> U
     }
 }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun CornerActionsContent(
     onEvent: (HomeEvent) -> Unit,
@@ -68,7 +63,6 @@ internal fun CornerActionsContent(
         onDismiss()
         onEvent(event)
     }
-    // Scrolls when the rows outgrow a short window or a 200 % font, so the last action stays reachable.
     Column(
         modifier
             .fillMaxWidth()

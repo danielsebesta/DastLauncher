@@ -18,10 +18,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * DastLauncher's own settings: a gear in place of an app icon, and the settings name. Tapping opens settings in
- * their own activity (settings spec rules 13 and 69). [highlighted] marks the best match (rule 31).
- */
 @Composable
 internal fun SettingsResultRow(
     row: SearchRow.Settings,

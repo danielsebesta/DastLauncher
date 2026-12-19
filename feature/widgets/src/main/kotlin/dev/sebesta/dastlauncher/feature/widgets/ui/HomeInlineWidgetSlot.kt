@@ -37,9 +37,6 @@ import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Single-widget overload retained for callers and tests that render one slot directly.
- */
 @Composable
 internal fun HomeInlineWidgetSlot(
     placement: WidgetPlacement?,
@@ -73,13 +70,6 @@ internal fun HomeInlineWidgetSlot(
     )
 }
 
-/**
- * The widgets under the header, or nothing at all: with no widgets the slot has no height, so the favourites start
- * where they would without it. A widget whose provider is gone and one that fails to build become cards, never a
- * crash (widgets spec rules 24 and 26). Each widget may span full width or use the default horizontal inset.
- * A widget that fills the screen is drawn by [WidgetFillHost] and one that replaces the clock by the header slot
- * instead, so this slot does not attach a second view.
- */
 @Composable
 internal fun HomeInlineWidgetsSlot(
     placements: List<WidgetPlacement>,
@@ -319,7 +309,6 @@ private fun inlineMoveActions(
     onMoveDown = if (index < totalCount - 1) ({ actions.onMoveDown(uuid) }) else null,
 )
 
-/** The hosted widget itself, inside the resize frame while resizing and plain otherwise. */
 @Composable
 internal fun PlacedWidgetContent(
     placement: WidgetPlacement,
@@ -349,8 +338,6 @@ internal fun PlacedWidgetContent(
     val optionsLabel = stringResource(R.string.widgets_options)
     val (memberHeightDp, memberMaxHeightDp) = widgetHeightLayout(placement, info, windowHeightDp, density)
     val resolvedHeightDp = heightDpOverride ?: memberHeightDp
-    // The height is the user's, exactly (widgets spec rule 18): a widget that fills its space must not spread to the
-    // ceiling, or resizing it would change nothing. Only with enlarged text may wrapping content grow past it.
     val growsWithText = LocalDensity.current.fontScale > 1f
     val maxHeightDp = maxHeightDpOverride ?: if (growsWithText) {
         maxOf(memberMaxHeightDp, resolvedHeightDp)
@@ -387,7 +374,6 @@ internal fun PlacedWidgetContent(
     }
 }
 
-/** Resolved height and the wrap ceiling for one placed widget, shared by single items and stack pages. */
 internal fun widgetHeightLayout(
     placement: WidgetPlacement,
     info: AppWidgetProviderInfo,

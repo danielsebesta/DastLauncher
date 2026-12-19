@@ -10,7 +10,6 @@ import android.icu.text.RelativeDateTimeFormatter.Style
 import android.icu.util.ULocale
 import kotlin.math.max
 
-/** Localized age for a notification; a clock step cannot make a future notification appear. */
 internal fun relativeTime(context: Context, postedAtMillis: Long, nowMillis: Long): String {
     val elapsedMillis = max(0L, nowMillis - postedAtMillis)
     val (quantity, unit) = when {

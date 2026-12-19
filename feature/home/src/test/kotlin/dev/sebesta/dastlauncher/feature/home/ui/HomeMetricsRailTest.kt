@@ -18,8 +18,6 @@ class HomeMetricsRailTest {
 
     @Test
     fun theRailSpanDoesNotFollowTheHeaderHeight() {
-        // railSpanTop takes no header, clock or glance measurement: the same window always gives the same span,
-        // however tall the header above the list is drawn.
         assertEquals(
             railSpanTop(railBottom = 800f, usableHeight = 760f),
             railSpanTop(railBottom = 800f, usableHeight = 760f),

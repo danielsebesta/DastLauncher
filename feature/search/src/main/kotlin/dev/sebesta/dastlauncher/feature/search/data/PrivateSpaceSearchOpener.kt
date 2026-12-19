@@ -10,10 +10,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * The synthetic Private Space row (app index rule 55): a locked space unpauses through the platform, no space
- * opens the system settings where one is set up. Null when [result] is not that row, so the caller decides.
- */
 internal class PrivateSpaceSearchOpener @Inject constructor(
     private val appIndex: AppIndexRepository,
     private val settingsOpener: PrivateSpaceSettingsOpener,
@@ -24,7 +20,6 @@ internal class PrivateSpaceSearchOpener @Inject constructor(
         return open(result.id)
     }
 
-    /** Opens the synthetic row by its entry id; null when the id is not one of the two the row can carry. */
     fun open(id: String): SearchOutcome? = when (id) {
         PrivateSpaceSearchEntry.ID_UNLOCK -> unlock()
 

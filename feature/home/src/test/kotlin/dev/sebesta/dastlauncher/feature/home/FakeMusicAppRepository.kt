@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The marked packages and the suggestion the test controls; dismissals are counted. */
 internal class FakeMusicAppRepository : MusicAppRepository {
     val marked = MutableStateFlow<Set<String>>(emptySet())
     val connectionFlow = MutableStateFlow<HeadphoneConnection?>(null)

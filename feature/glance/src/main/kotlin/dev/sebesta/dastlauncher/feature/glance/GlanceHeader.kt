@@ -40,17 +40,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.glanceClockTextStyle
 import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothGlanceRow
 import dev.sebesta.dastlauncher.feature.glance.clock.quietMarker
 
-/**
- * The glance header: the clock, the date and at most one contextual item, drawn straight on the wallpaper
- * (glance spec 2.1).
- *
- * Stateless: the clock, the date and the slot all arrive in [state], and each tap leaves as a [GlanceEvent], so the
- * same header can be previewed, recorded and driven by a fake.
- *
- * @param onEvent called for a tap on the clock, on the date and on the slot.
- * @param clockReplacement drawn in the clock's place while a widget replaces it (parity W3); the date stays below.
- * @param dotMatrixSecondOverride fixed seconds for deterministic visual captures; null follows the system clock.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GlanceHeader(
@@ -87,10 +76,6 @@ fun GlanceHeader(
     }
 }
 
-/**
- * The clock: emphasised type on one line, stepping down inside the emphasised scale when a large font scale would
- * wrap it. A time keeps its left-to-right digit order in a right-to-left layout, as formatted text already does.
- */
 @Composable
 internal fun Clock(
     clock: String,
@@ -120,7 +105,6 @@ internal fun Clock(
     )
 }
 
-/** The date: baseline type, one phrase, and a second line rather than a clipped one at a large font scale. */
 @Composable
 internal fun Date(
     date: String,
@@ -148,11 +132,6 @@ internal fun Date(
     )
 }
 
-/**
- * The adaptive slot. It collapses to nothing when no rule qualifies, and it changes with the expressive motion
- * scheme: the bounds settle on the expressive spatial spring while the text crossfades on the effects spec, so
- * nothing overshoots. With the system's animations off that scheme snaps and the change is instant (spec 2.3, 5).
- */
 @Composable
 private fun Slot(
     slot: GlanceSlot?,
@@ -165,8 +144,6 @@ private fun Slot(
         val spatial: FiniteAnimationSpec<IntSize> = MaterialTheme.motionScheme.defaultSpatialSpec()
         val spatialScale: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultSpatialSpec()
         val effects: FiniteAnimationSpec<Float> = MaterialTheme.motionScheme.defaultEffectsSpec()
-        // The slot grows from the top of its start edge, under the date line it belongs to, while its bounds
-        // settle on the size spring below; a centre origin made the text drift sideways as it arrived.
         val origin = topStartOrigin(isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
         AnimatedContent(
             targetState = slot,
@@ -216,7 +193,6 @@ internal fun SlotItem(
             painter = painterResource(slotIcon(slot)),
             contentDescription = null,
             tint = DastTheme.onWallpaperColors.onWallpaperVariant,
-            // The gap goes before the size, or it eats into the 24 dp icon and squashes it next to the moon.
             modifier = Modifier
                 .then(if (doNotDisturbOn) Modifier.padding(start = Spacing.Small) else Modifier)
                 .size(Sizes.RowIcon),
@@ -231,7 +207,6 @@ internal fun SlotItem(
     }
 }
 
-/** The moon for Do Not Disturb, drawn ahead of the slot's own icon in the same line. */
 @Composable
 private fun DoNotDisturbMoon(modifier: Modifier = Modifier) {
     Icon(
@@ -242,7 +217,6 @@ private fun DoNotDisturbMoon(modifier: Modifier = Modifier) {
     )
 }
 
-/** The moon alone, when no slot qualifies but Do Not Disturb is on: the context line still shows. */
 @Composable
 private fun DoNotDisturbMoonRow(modifier: Modifier = Modifier) {
     Row(

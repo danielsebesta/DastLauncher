@@ -21,6 +21,5 @@ internal fun loadPackResources(
 } catch (_: PackageManager.NameNotFoundException) {
     null
 } catch (_: RuntimeException) {
-    // A pack being replaced can hand out an asset path that no longer opens; it reads as not installed.
     null
 }

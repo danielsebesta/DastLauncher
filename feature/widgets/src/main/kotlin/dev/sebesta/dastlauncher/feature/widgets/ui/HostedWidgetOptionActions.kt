@@ -5,10 +5,6 @@ import androidx.compose.ui.res.stringResource
 import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 
-/**
- * TalkBack actions for the widget options that are not already a move.
- * Each one is also a visible row in the options sheet, so none of them is gesture-only.
- */
 internal data class HostedWidgetOptionActions(
     val replaceClockLabel: String = "",
     val onReplaceClock: (() -> Unit)? = null,

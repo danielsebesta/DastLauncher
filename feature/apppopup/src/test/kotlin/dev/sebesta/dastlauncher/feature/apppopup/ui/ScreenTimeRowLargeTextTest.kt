@@ -21,10 +21,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * At 200 % font the Screen time label keeps its line and "Grant usage access" moves under it, instead of the label
- * wrapping one or two letters per line beside the button (final emulator pass, BUG-6).
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

@@ -3,12 +3,6 @@ package dev.sebesta.dastlauncher.data.backup.internal
 import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 
-/**
- * One listed shortcut. A private record is dropped, never kept as personal, the same as every other
- * section: Private Space is never stored, so a file naming it was not written by an export. A record
- * whose optional placements are present but misshapen makes the whole section invalid instead of
- * restoring a registry with a placement silently missing.
- */
 internal fun readListedShortcut(value: JsonValue): ItemRead<ListedShortcut> {
     val obj = value as? JsonValue.Obj
     val packageName = obj?.string("packageName")?.takeIf { it.isNotBlank() }

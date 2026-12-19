@@ -24,10 +24,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.apppopup.R
 
-/**
- * Compact filled prompt shown in the app sheet while notification access is off. No outline: the old wireframe
- * card is the outlined banner this replaces.
- */
 @Composable
 internal fun NotificationAccessPrompt(
     onAllow: () -> Unit,

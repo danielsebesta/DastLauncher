@@ -5,12 +5,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 
-/**
- * A ready-made look: one [AppearanceSettings] value the Themes page can preview and apply in one tap (parity C13).
- * The catalogue stores no new setting; applying a preset writes the same fields the Appearance rows write. No
- * preset carries a custom font, and applying one preserves the font file the user picked (see
- * [SettingsRepository.setAppearance]); removing that font stays an explicit Appearance choice.
- */
 enum class ThemePreset(val appearance: AppearanceSettings) {
     Calm(
         appearance = AppearanceSettings(

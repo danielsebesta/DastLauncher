@@ -51,17 +51,6 @@ import dev.sebesta.dastlauncher.feature.widgets.R
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-/**
- * The resize outline around the widget (widgets spec rule 17), a rounded frame with a round grip on the top and bottom
- * edges as the system draws it. The edges follow the finger with no
- * slop and no snapping, so the widget grows and shrinks under it like a system widget. When the finger lifts the
- * height settles on the resize grid with one haptic tick, and after a short idle the height is saved and resizing
- * ends by itself; touching an edge again keeps it open. For anyone who cannot drag, the outline offers the custom
- * accessibility actions "Increase height" and "Decrease height", each saved at once. [content] draws the widget at
- * the preview height, so the provider is told the new size through the host view's own size reporting when it is
- * saved. [onBoundsChange] hears where the frame and its grips are in the window while it is open, and null when it
- * closes, so home can leave every touch on them to the frame.
- */
 @Composable
 internal fun WidgetResizeFrame(
     currentHeightDp: Int,
@@ -105,8 +94,6 @@ internal fun WidgetResizeFrame(
         dragBaseDp = previewHeightDp
         dragAccumPx = 0f
     }
-    // The distance comes in window space from where the finger went down: the grip moves with the edge it drags,
-    // so a distance measured inside the grip would shrink to nothing as the edge followed the finger.
     val onDragTo: (Float) -> Unit = { travelPx ->
         dragAccumPx = travelPx
         previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
@@ -130,8 +117,6 @@ internal fun WidgetResizeFrame(
         )
     }
 
-    // The frame and its grips are the frame's alone while it is open: home's touch arbiter is told where they are,
-    // so a drag on a grip resizes and is never taken for a scroll, a swipe or a long-press on home or the widget.
     val reportBounds by rememberUpdatedState(onBoundsChange)
     DisposableEffect(Unit) { onDispose { reportBounds(null) } }
     Box(
@@ -154,7 +139,6 @@ internal fun WidgetResizeFrame(
     }
 }
 
-/** A round grip centred on an edge, like the system's: a 48 dp target that is wider than the dot it shows. */
 @Composable
 private fun ResizeHandle(
     sign: Int,
@@ -202,7 +186,6 @@ internal const val BOTTOM_HANDLE_TAG = "widget-resize-bottom"
 private const val TOP_HANDLE_SIGN = -1
 private const val BOTTOM_HANDLE_SIGN = 1
 
-/** How long the outline waits for a first touch, and then for the next one, before it saves and closes. */
 private const val IDLE_BEFORE_TOUCH_MS = 8000L
 private const val IDLE_AFTER_RELEASE_MS = 1000L
 

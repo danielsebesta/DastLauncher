@@ -177,17 +177,11 @@ class HomeViewModel @Inject internal constructor(
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     private val railTeachStore: RailTeachStore = IdleRailTeachStore,
     private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
-    /** Resolves listed and pinned shortcuts by package, id and profile (app-popup rule 28). */
     private val shortcutResolver: ShortcutResolver = IdleShortcutResolver,
-    /** The index's own collation, so a listed shortcut files and sorts beside the apps. */
     private val labelSections: LabelSections = IdleLabelSections,
-    /** Runs the content derivation below, so ~500 entries are not re-sorted and re-sectioned on the main thread. */
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
-    /** Read at each undo offer, never cached: TalkBack can start mid-session (wiring A4). */
     private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
-    /** The user's modes (Room, codec boundary: Private Space never stored). */
     private val modesStore: ModesStore = IdleModesStore,
-    /** The manual mode pin; null is Automatic and the pin is never backed up (D10). */
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
@@ -195,43 +189,20 @@ class HomeViewModel @Inject internal constructor(
     private val listedPacks = MutableStateFlow(ListedPacks())
     private val mediaPresenter = MediaCardPresenter()
 
-    /**
-     * Rises when the resolver's cache was dropped for a reason its own change flow does not name (the
-     * home role or the profile set changed), so the shortcut rows re-resolve instead of keeping an
-     * "unavailable" answer the system would no longer give.
-     */
     private val resolverEpoch = MutableStateFlow(0)
 
-    /** The appearance a shortcut icon is drawn under: themed switch, tweaks and icon shape. */
     private val appearance = MutableStateFlow(AppearanceSettings())
 
-    /**
-     * Shortcut row icons already resolved, in memory only: a work shortcut's picture must not
-     * outlive its profile, and nothing here is written to disk. Dropped per package when the
-     * resolver reports its shortcuts changed, and whole when the resolver cache is dropped or the
-     * icon appearance changes, so a row never keeps a picture the system or the settings replaced.
-     */
     private val shortcutIconCache = ConcurrentHashMap<ShortcutIconCacheKey, ShortcutRowIcon>()
 
-    /** The last stable derivation and the exact inputs it was derived from; see [stableContent]. */
     private var stableCache: StableContent? = null
     private val stableCacheLock = Any()
 
-    /*
-     * Modes on home (D5-D10). The resolved snapshot is applied only after the
-     * undo coordinator has committed any pending undo for a mode-id change,
-     * so the overlay never renders over a snapshot whose positions refer to
-     * the pre-mode list. Null until the first resolve: home stays Loading
-     * rather than flashing the un-overlaid favourites and mode-hidden apps.
-     * The NFC-active mode is memory only; a reboot returns to schedule/manual.
-     */
     private val modeSnapshot = MutableStateFlow<ModeSnapshot?>(null)
     private val nfcActiveModeId = MutableStateFlow<String?>(null)
     private val modeTick = MutableStateFlow(0)
     private val modeAnnouncements = ModeAnnouncementTracker()
 
-    // Held-tag guard mirroring the lifecycle machine, plus a tag tapped before the first modes
-    // resolve: both memory-only, the tag id is never stored or logged.
     private var lastModeTagId: String? = null
     private var lastModeTagAtMs: Long = 0L
     private var pendingModeTagId: String? = null
@@ -247,7 +218,6 @@ class HomeViewModel @Inject internal constructor(
         },
     )
 
-    /** The app sheet reads cards only for its current entry and only while notification access is granted. */
     private val sheetNotificationCards = combine(
         local.map { it.sheet.entry },
         notificationAccess.granted,
@@ -260,10 +230,8 @@ class HomeViewModel @Inject internal constructor(
                 rowPopupData.notifications.notifications(entry.packageName, entry.profileSerial)
             }
         }
-        // The same cards again must not re-derive the whole home state through [notices] below.
         .distinctUntilChanged()
 
-    /** Local pending state, row notifications and listener access travel together to the screen. */
     private val notices = combine(
         combine(
             local,
@@ -278,39 +246,21 @@ class HomeViewModel @Inject internal constructor(
     ) { state, cards -> state.copy(sheetNotifications = cards) }
         .distinctUntilChanged()
 
-    // The gestures spec rule 13 settle, on the monotonic clock: home must sit idle and at rest for 1500 ms before
-    // a Home press may run its binding (decision D3). The bindings are the stored ones, followed live.
     private val homePress = HomePressDecider(clock = ::monotonicMs)
 
-    /** The stored bindings home runs; the defaults rule until the first read lands. */
     private val currentGestures = MutableStateFlow(GestureBindings.Defaults)
     private var inForeground = false
     private var columnAtRest = true
     private var appListOpen = false
     private var searchCovered = false
 
-    /**
-     * When the user last opened an app from a row, on the monotonic clock in milliseconds. Home stopping soon after
-     * means that app came to the front, and the column keeps its place for the way back (spec rule 10).
-     */
     private var rowLaunchAtMs: Long? = null
 
-    /** Home stopped behind an app opened from a row and kept the column; the Home press that brings it back must not
-     *  undo that (spec rule 10). Cleared by that press or by the first touch. */
     private var columnKeptForReturn = false
     private var startedAtMs = 0L
 
     private val libraryWrites = LibraryController(library, viewModelScope)
 
-    /*
-     * The one undo slot (queue points 71-72/82, wiring A4): folder delete, hide, favourite remove
-     * and shortcut removal all offer through this coordinator, so no two snapshots can restore
-     * positions into a list the other changed. [pendingUndoKind] mirrors what the slot holds for
-     * the message funnel and the app sheet's Undo button; the coordinator stays the authority on
-     * the deadline and on commit-exactly-once. Shortcut restore and commit both re-report the
-     * complete pinned set (rule 51), which is why a removal no longer reports at write time when
-     * its offer is accepted.
-     */
     private var pendingUndoKind: UndoAnnouncementKind? = null
 
     private val undoCoordinator = UndoCoordinator(
@@ -335,17 +285,11 @@ class HomeViewModel @Inject internal constructor(
         clockMs = ::monotonicMs,
     )
 
-    /**
-     * Every snackbar message goes through here, so a plain message replacing an undo offer
-     * commits that offer instead of silently dropping its snapshot. An [HomeMessage.Undoable]
-     * itself is set by the offer paths, which have already committed whatever it replaced.
-     */
     private fun showMessage(message: HomeMessage, transform: (LocalState) -> LocalState = { it }) {
         if (message !is HomeMessage.Undoable && pendingUndoKind != null) dismissPendingUndo()
         local.update { transform(it).copy(message = message) }
     }
 
-    /** Commits the pending undo now: swipe, timeout, replacement, lock, home-role loss, stop. */
     private fun dismissPendingUndo() {
         if (pendingUndoKind == null) return
         pendingUndoKind = null
@@ -353,16 +297,10 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch { undoCoordinator.dismiss() }
     }
 
-    /** The app sheet's visibility notice announces a hide; it must not outlive that hide's undo. */
     private fun clearVisibilityNotice() {
         if (local.value.sheet.notice is OptionsNotice.VisibilityChanged) sheet.setNotice(null)
     }
 
-    /**
-     * Offers a model action whose write has already landed. True when the snackbar now offers
-     * Undo; false when the offer was refused (Private Space, invalid snapshot), in which case any
-     * earlier pending undo and its message stand untouched and the caller keeps its plain flow.
-     */
     private suspend fun offerUndo(action: PendingUndoAction, label: String): Boolean =
         when (val outcome = undoCoordinator.offer(action, label, undoAccessibility.plan())) {
             is UndoOfferOutcome.Offered -> {
@@ -375,7 +313,6 @@ class HomeViewModel @Inject internal constructor(
             is UndoOfferOutcome.Refused -> false
         }
 
-    /** The shortcut shape of the same slot; [transform] runs with the message either way. */
     private suspend fun offerShortcutUndo(
         key: ShortcutKey,
         snapshot: ShortcutSnapshot,
@@ -404,7 +341,6 @@ class HomeViewModel @Inject internal constructor(
             shortcutRemoval = shortcutRemoval,
         )
 
-    /** Undo tapped, in the snackbar or the app sheet: one restore path for both surfaces. */
     private fun undoTapped() {
         if (pendingUndoKind == null) return
         pendingUndoKind = null
@@ -416,7 +352,6 @@ class HomeViewModel @Inject internal constructor(
 
                 is UndoTapOutcome.RestoreFailed -> showMessage(HomeMessage.UndoFailed)
 
-                // A late tap committed instead of restoring; nothing to announce either way.
                 UndoTapOutcome.Expired, UndoTapOutcome.NothingPending ->
                     local.update {
                         if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
@@ -425,13 +360,11 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** The keys name rows on screen; the store is told which stored rows those are. */
     private fun moveFavourite(movedKey: String, anchorKey: String) {
         val rows = (uiState.value as? HomeUiState.Ready)?.favouriteRows ?: return
         libraryWrites.move(rows[movedKey] ?: return, rows[anchorKey] ?: return)
     }
 
-    /** Capture, write, then offer only on success: a favourite row back at its old slot. */
     private fun removeFavouriteWithUndo(app: AppEntry) {
         viewModelScope.launch {
             val action = favouriteRemovedAction(
@@ -449,11 +382,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /**
-     * Capture, write, then offer only on success. A snapshot the slot would refuse — a private
-     * member, which can only be a stale row — is known before the write, and the confirmation
-     * the user already gave in the sheet stands with no snackbar after it.
-     */
     private fun deleteFolderWithUndo(folderId: Long) {
         viewModelScope.launch {
             val folder = homeFolders.folders.first().firstOrNull { it.id == folderId }
@@ -486,13 +414,11 @@ class HomeViewModel @Inject internal constructor(
                 shortcutIconCache.keys.removeAll { it.key.packageName == packageName }
             }
         }
-        // The dismissals travel through LocalState so the five-way combine below stays as it is.
         viewModelScope.launch {
             recentlyInstalledHolder.dismissed.collect { dismissed ->
                 local.update { it.copy(dismissedRecentlyInstalled = dismissed) }
             }
         }
-        // Launch history and suggestion dismissals travel through LocalState for the same reason (parity H5, L6).
         viewModelScope.launch {
             suggestedAppsHolder.rankedHistory.collect { history ->
                 local.update { it.copy(launchHistory = history) }
@@ -503,7 +429,6 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(dismissedSuggestions = dismissed) }
             }
         }
-        // The hint's count travels through LocalState for the same reason (parity O4).
         viewModelScope.launch {
             railTeachStore.timesShown.collect { shown ->
                 local.update { it.copy(railTeachTimesShown = shown) }
@@ -523,15 +448,12 @@ class HomeViewModel @Inject internal constructor(
             }
         }
         viewModelScope.launch { iconPacks.refreshCatalog() }
-        // A cached "unavailable" must not outlive the home role or the profile set that caused it:
-        // either changing drops the resolver cache and re-resolves the rows (app-popup rule 50).
         viewModelScope.launch {
             var first = true
             homeRoleRepository.isHomeApp.distinctUntilChanged().collect { isHomeApp ->
                 if (first) {
                     first = false
                 } else {
-                    // Losing the home role ends any undo offer with the surface that made it.
                     if (!isHomeApp) dismissPendingUndo()
                     invalidateShortcuts()
                 }
@@ -548,13 +470,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /**
-     * Resolves the active mode whenever modes, the pin, the NFC state or the
-     * clock tick change — home start and the boundary alarm tick, never
-     * polling. Order on a mode-id change is the spec's: undo commits first
-     * (D7, id change only; activation-only moves no row), then the overlay
-     * applies, then TalkBack hears it once.
-     */
     private suspend fun collectModes() {
         combine(
             modesStore.modes,
@@ -575,27 +490,13 @@ class HomeViewModel @Inject internal constructor(
                 val previous = modeSnapshot.value
                 undoCoordinator.onModeChanged(active)
                 if (modeChangeForgetsReturnPosition(previous?.active, active)) {
-                    // The coordinator committed the pending undo; mirror it so
-                    // no stale Undo snackbar or sheet notice outlives the mode.
                     pendingUndoKind = null
                     clearVisibilityNotice()
                     local.update {
                         if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
                     }
-                    // Return-to-position forget (queue item 17) belongs exactly here, after the undo
-                    // commit and before the snapshot below publishes the overlay: the remembered launch
-                    // position refers to the pre-mode rows. The #436 coordinator is not in this base
-                    // yet, so this is the insertion point, not a call - when it lands, add its field
-                    // beside the other coordinators and one line here:
-                    //     returnPositions.invalidate()
-                    // (ReturnPositionCoordinator.invalidate, the same forget search and a profile
-                    // change already use there.) Do not yank the column to rest here: forgetting only
-                    // means a later return restores nothing and home settles as it normally does.
                 }
                 modeSnapshot.value = ModeSnapshot(inputs.modes, inputs.manualModeId, active)
-                // A tag tapped while home was still Loading resolves now that modes exist, exactly as
-                // the lifecycle controller resolved it then; without this the overlay and the
-                // wallpaper would disagree until the next tap, which would then invert them.
                 pendingModeTagId?.let { tagId ->
                     pendingModeTagId = null
                     onModeNfcTap(tagId, heldGuardAlreadyApplied = true)
@@ -611,7 +512,6 @@ class HomeViewModel @Inject internal constructor(
         local.update { it.copy(modeAnnouncement = announcement) }
     }
 
-    /** Switcher, boundary and NFC events (D8-D10, D13). */
     private fun onModeEvent(event: HomeEvent) {
         when (event) {
             HomeEvent.ModeSwitcherRequested -> {
@@ -634,20 +534,13 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ModeChosen -> {
                 val modes = modeSnapshot.value?.modes.orEmpty()
-                // An id naming no mode is ignored, never pinned blindly.
                 if (event.modeId != null && modes.none { it.id == event.modeId }) return
-                // Choosing Automatic or a pin ends any NFC activation, so
-                // unpinning later cannot resurrect a stale tag tap.
                 nfcActiveModeId.value = null
                 local.update { it.copy(modeSwitcherOpen = false, homeMenuOpen = false) }
                 viewModelScope.launch { modesOverride.setManualModeId(event.modeId) }
             }
 
             HomeEvent.ModeBoundaryReached -> {
-                // A boundary (or clock/timezone change, which the host reports the same way) ends any
-                // NFC activation and re-derives from pin + schedule (D13), mirroring the lifecycle
-                // machine that owns the alarm and wallpaper. A manual pin is stored separately and
-                // survives, so re-resolving still honours it.
                 nfcActiveModeId.value = null
                 modeTick.update { it + 1 }
             }
@@ -701,22 +594,11 @@ class HomeViewModel @Inject internal constructor(
         resolverEpoch.update { it + 1 }
     }
 
-    /** The representative icon of an installed pack, for the icon picker's rows. */
     suspend fun loadIconPackPreview(packageName: String) = iconPacks.previewIcon(packageName)
 
-    /** A shortcut's own icon for the Row popup and the App sheet, from the shortcut repository's memory cache. */
     suspend fun loadShortcutIcon(app: AppEntry, shortcutId: String, sizePx: Int) =
         rowPopupData.shortcuts.icon(app, shortcutId, sizePx)
 
-    /**
-     * A shortcut row's own icon at [sizePx], unbadged (the row draws its profile badge), or null for
-     * the letter plate. With themed icons on, the picture is the themed glyph an app row would get:
-     * the monochrome layer when the icon has one, else a glyph cut out of the colour icon when
-     * derived glyphs are on, else the colour icon itself, never tinted as if it were monochrome.
-     * The density asked of the system is the one that makes a row icon [sizePx] across, so the
-     * bitmap is neither upscaled nor needlessly large. Resolved icons are cached in memory; see
-     * [shortcutIconCache] for what drops them.
-     */
     suspend fun loadShortcutRowIcon(shortcut: HomeShortcut, sizePx: Int): ShortcutRowIcon? {
         if (sizePx <= 0) return null
         val current = appearance.value
@@ -818,15 +700,12 @@ class HomeViewModel @Inject internal constructor(
     ).also { it.start() }
 
     init {
-        // A lock drops the open sheet's shortcuts at once (rule 64). An unlock opens the section expanded (rule 52).
         viewModelScope.launch {
             var unlocked = false
             var lockSeen = false
             appIndex.index.collect { index ->
                 val nowUnlocked = index.privateSpace?.isLocked == false
                 if (nowUnlocked && !unlocked) local.update { it.copy(privateExpanded = true) }
-                // Locking Private Space commits any pending undo: its snapshot names rows the
-                // locked surface no longer shows, and must not be restorable from behind the lock.
                 if (lockSeen && index.privateSpace?.isLocked == true && unlocked) dismissPendingUndo()
                 if (index.privateSpace != null) lockSeen = true
                 unlocked = nowUnlocked
@@ -864,7 +743,6 @@ class HomeViewModel @Inject internal constructor(
         },
     )
 
-    /** Last resolved shortcut rows, for folder-sheet members that are in no other row. */
     @Volatile
     private var lastShortcuts: Map<ShortcutKey, HomeShortcut> = emptyMap()
 
@@ -876,13 +754,6 @@ class HomeViewModel @Inject internal constructor(
         ::LibraryRows,
     ).distinctUntilChanged()
 
-    /**
-     * Every stored shortcut that has a row, resolved off the main thread: favourites, folder members
-     * and the listed registry, distinct by stored key. A resolver change for any package, or an epoch
-     * rise after an invalidation, re-resolves the same keys; the cache makes unchanged ones cheap.
-     * While the index is not ready there are no profiles to ask in, so there are no shortcut rows,
-     * exactly as there are no app rows.
-     */
     private val shortcutRows = combine(
         appIndex.index,
         libraryRows,
@@ -910,10 +781,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }.onEach { lastShortcuts = it }.flowOn(derivationDispatcher)
 
-    /**
-     * The app sheet's switches and the popup-content overrides, read live so a toggle flips its row without a
-     * reopen.
-     */
     private val sheetSwitches = combine(
         musicApps.markedPackages,
         usageBreakerRepository.flaggedApps,
@@ -938,20 +805,13 @@ class HomeViewModel @Inject internal constructor(
     ) { index, rows, preferences, isHomeApp, notice ->
         val snapshot = rows.modeSnapshot
         when {
-            // No overlay resolved yet: Loading, never a flash of the
-            // un-overlaid home with mode-hidden apps visible.
             snapshot == null -> HomeUiState.Loading
-
             index.status == AppIndexStatus.Loading -> HomeUiState.Loading
-
             index.status == AppIndexStatus.Unavailable -> HomeUiState.Unavailable
-
             else -> ready(index, rows, snapshot, preferences, isHomeApp, notice)
         }
     }.flowOn(derivationDispatcher)
 
-    // WhileSubscribed like uiState itself: eagerly, the playback stream (and its position ticks) stayed
-    // collected for the view model's whole life, even with home long gone from the screen.
     private val mediaCard =
         mediaPlayback.card
             .map { mediaPresenter.present(it) }
@@ -976,8 +836,6 @@ class HomeViewModel @Inject internal constructor(
                 breakerPauseLength = pauseLength,
             ) ?: state
         }
-            // The copy above and the StateFlow equality check over the whole Ready state run here, not on
-            // the main thread, on every media position tick.
             .flowOn(derivationDispatcher)
             .stateIn(
                 scope = viewModelScope,
@@ -1028,17 +886,11 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** The prompts, the Dast Button, the notices and cards, and last the sheets each get their own events. */
     private fun onRoutedEvent(event: HomeEvent) {
         if (onPromptEvent(event) || dast.onEvent(event) || onNoticeAndCardEvent(event)) return
         onSheetEvent(event)
     }
 
-    /**
-     * The transient notices and the cards above the favourites: a refused shade or camera, the snackbar asking to be
-     * cleared once shown, dismissing the not-home or recently installed card, media transport, and the preview
-     * under a favourite row opening its notification or being dismissed.
-     */
     private fun onNoticeAndCardEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.ScreenLockUnavailable -> {
             showMessage(HomeMessage.ScreenLockUnavailable)
@@ -1061,9 +913,6 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.MessageShown -> {
-            // The snackbar is gone — timed out, swiped or dismissed — so its Undo commits now
-            // instead of the snapshot being silently dropped. An Undo tap never lands here: the
-            // screen reports it as UndoTapped and the restored announcement replaces the message.
             if (local.value.message is HomeMessage.Undoable) dismissPendingUndo()
             local.update { it.copy(message = null) }
             true
@@ -1093,8 +942,6 @@ class HomeViewModel @Inject internal constructor(
         is HomeEvent.MediaCardAction,
         -> onMediaCardEvent(event)
 
-        // The notification's own intent fires first; only without one, or when it refuses, does the app itself
-        // open, exactly as a tap on the row would (notifications spec rule 17).
         is HomeEvent.NotificationPreviewTapped,
         is HomeEvent.NotificationPreviewDismissed,
         -> onNotificationPreview(event)
@@ -1132,28 +979,17 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
-    /**
-     * Whether the rail teach hint may show this start (parity O4): the rail is on, its stored showings are
-     * below the maximum and it was not dismissed yet. The count is null until the store answers, which
-     * counts as spent so a slow read cannot flash the hint.
-     */
     private fun railTeachEligible(showRail: Boolean, local: LocalState): Boolean =
         showRail &&
             !local.railTeachDismissed &&
             (local.railTeachTimesShown ?: Int.MAX_VALUE) < RAIL_TEACH_MAX_SHOWINGS
 
-    /**
-     * One showing of the rail teach hint is over, whether the user touched the rail or the loops ran out
-     * (parity O4): latch it for this start and count it against the stored maximum. The first event of a
-     * start wins, so the gesture path and the loops finishing cannot count twice.
-     */
     private fun onRailTeachDismissed() {
         if (local.value.railTeachDismissed) return
         local.update { it.copy(railTeachDismissed = true) }
         railTeachStore.recordShown()
     }
 
-    /** The paused-profile prompt and the usage-breaker pause: each ends in a confirm or a dismissal. */
     private fun onPromptEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.PausedPromptConfirmed -> {
             homePress.onUnsettled()
@@ -1188,16 +1024,10 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
-    /**
-     * Foreground, touch, rest and list changes only feed the Home-press settle (gestures spec rule 13.3); an open
-     * list counts as an overlay, so a Home press closes it first.
-     */
     private fun onForegroundEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.Started -> {
             inForeground = true
             startedAtMs = monotonicMs()
-            // Re-evaluate the schedule on arrival (no polling), and speak a
-            // mode change that happened while home was hidden, once.
             modeTick.update { it + 1 }
             modeAnnouncements.onForeground()?.let(::announceMode)
             homePress.onUnsettled()
@@ -1206,7 +1036,6 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.Stopped -> {
-            // A snapshot must not outlive the surface that offered it.
             dismissPendingUndo()
             rowPopups.close()
             inForeground = false
@@ -1246,10 +1075,6 @@ class HomeViewModel @Inject internal constructor(
         else -> false
     }
 
-    /**
-     * The events that write to the library. The sheet stays open: it shows the change at once, because the index
-     * carries it back from the store.
-     */
     private fun onLibraryEvent(event: HomeEvent): Boolean {
         when (event) {
             is HomeEvent.AddFavourite -> libraryWrites.addFavourite(event.app)
@@ -1262,9 +1087,6 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
 
-            // A column drag under a mode overlay would move underlying rows
-            // by overlaid positions, so it is refused and springs back; the
-            // Edit favourites sheet is the honest path to the underlying list.
             is HomeEvent.Reorder ->
                 if (modeSnapshot.value?.active?.mode == null) {
                     moveFavourite(event.movedKey, event.anchorKey)
@@ -1273,8 +1095,6 @@ class HomeViewModel @Inject internal constructor(
             is HomeEvent.EditFavouritesMove -> moveFavourite(event.movedKey, event.anchorKey)
 
             HomeEvent.OptionsUndone ->
-                // The sheet's Undo answers only its own hide; anything else pending is the
-                // snackbar's to offer, and an unpin notice has no undo at all.
                 if (pendingUndoKind == UndoAnnouncementKind.AppHidden) undoTapped()
 
             else -> return false
@@ -1371,7 +1191,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** The sheet's per-app actions: launch a shortcut, pin one, mark the music app or the pause gate, uninstall. */
     private fun onSheetAppAction(event: HomeEvent) {
         when (event) {
             is HomeEvent.ShortcutLaunchRequested -> sheet.startShortcut(event.app, event.shortcutId)
@@ -1393,11 +1212,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /**
-     * A tap on a shortcut row (app-popup rules 16, 27 and 50): a paused profile is explained, never
-     * started; a disabled shortcut shows its app's message; a missing one says so; a refusal offers
-     * the home role. Only a start that the system accepted closes the sheets and keeps the column.
-     */
     private fun launchShortcut(shortcut: HomeShortcut, bounds: SourceBounds?) {
         if (shortcut.isProfilePaused) {
             showMessage(HomeMessage.ShortcutPaused(shortcut.label))
@@ -1424,15 +1238,12 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** One Shortcut sheet action (app-popup rule 27). Rename and Folder are pages of the sheet itself. */
     private fun onShortcutSheetAction(action: ShortcutSheetActionName) {
         val open = local.value.shortcutSheet ?: return
         when (action) {
             ShortcutSheetActionName.Rename, ShortcutSheetActionName.Folder -> Unit
 
             ShortcutSheetActionName.OpenOwnerSheet -> {
-                // The row as home last resolved it carries the owning entry; without one the action
-                // was not offered, so there is nothing to open.
                 val owner = currentShortcut(open.key)?.ownerEntry ?: return
                 local.update { it.copy(shortcutSheet = null, folderSheet = null) }
                 sheet.open(owner)
@@ -1466,13 +1277,6 @@ class HomeViewModel @Inject internal constructor(
         data class FromFolder(val folderId: Long) : Removal
     }
 
-    /**
-     * A removal and its Undo (app-popup rules 14, 27 and 28): the snapshot is taken before the
-     * write and offered into the one undo slot, whose restore puts back the listed record, the
-     * favourite and folder positions and the custom label. The complete pinned set is reported
-     * when the slot resolves — restore or commit, exactly once (rule 51) — or at once here when
-     * there is no snapshot to offer or the offer is refused, keeping the plain message.
-     */
     @Suppress("CyclomaticComplexMethod")
     private fun removeShortcut(key: ShortcutKey, removal: Removal) {
         val shortcut = currentShortcut(key)
@@ -1526,12 +1330,10 @@ class HomeViewModel @Inject internal constructor(
             } else {
                 homeFolders.removeMember(event.folderId, open.key)
             }
-            // Folder membership is part of the pinned set, so it is reported whole (rule 51).
             if (changed) reportShortcutPinned(open.key)
         }
     }
 
-    /** Reports the complete pinned set of [key]'s package and profile, when the pins are wired. */
     private suspend fun reportShortcutPinned(key: ShortcutKey) {
         val pins = shortcutPins ?: return
         val profileKind = currentShortcut(key)?.profileKind
@@ -1542,11 +1344,6 @@ class HomeViewModel @Inject internal constructor(
         pins.reportPinnedSet(key, profileKind, appIndex.index.value.profiles)
     }
 
-    /**
-     * The shortcut row as the current state shows it, wherever it sits. The sheet's actions read the
-     * label and the listed flag from here rather than from the tap that opened the sheet, so a rename
-     * or a removal elsewhere cannot leave them stale.
-     */
     private fun currentShortcut(key: ShortcutKey): HomeShortcut? {
         val ready = uiState.value as? HomeUiState.Ready ?: return null
         ready.shortcutSheet?.shortcut?.takeIf { it.key == key }?.let { return it }
@@ -1571,7 +1368,6 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(homeMenuOpen = false) }
             }
 
-            // Column actions: dismiss the menu; HomeContent jumps / returns to favourites.
             HomeEvent.OpenAppListRequested -> local.update { it.copy(homeMenuOpen = false) }
 
             HomeEvent.EditFavouritesRequested -> {
@@ -1665,7 +1461,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** Open launches the suggested app through the usual path; dismiss hides it for this connection (parity M3). */
     private fun onMusicSuggestionEvent(event: MusicAppSuggestionEvent) {
         when (event) {
             is MusicAppSuggestionEvent.Open -> openMusicSuggestion(event.packageName)
@@ -1683,13 +1478,10 @@ class HomeViewModel @Inject internal constructor(
         launches.launch(entry, bounds = null)
     }
 
-    /** The system's per-app usage screen for [app]'s package, or null when the device has none (parity P8). */
     fun screenTimeIntent(app: AppEntry): Intent? = screenTime.screenTimeScreen(app.id.packageName)
 
-    /** The system's usage-access settings page, where the Screen time row's grant affordance lands. */
     fun usageAccessIntent(): Intent = screenTime.usageAccessSettings()
 
-    /** Re-reads notification access and asks the system to rebind the listener (notifications spec rule 7). */
     private fun start() {
         appIndex.refresh()
         notificationAccess.refresh()
@@ -1708,9 +1500,6 @@ class HomeViewModel @Inject internal constructor(
         notice: NoticeState,
     ): HomeUiState.Ready {
         val local = notice.local
-        // The expensive half (favourites, sections over every entry, suggestions, recents) depends only on
-        // the index, the library and a few stored lists. A notification, a sheet, a message or a counter
-        // changing must not re-derive it: the combine above emits for all of those alike.
         val stable = stableContent(index, rows, preferences, local, snapshot.active.mode)
         val activeMode = snapshot.active.mode
         return HomeUiState.Ready(
@@ -1728,8 +1517,6 @@ class HomeViewModel @Inject internal constructor(
             dastLauncherSection = stable.dastLauncherSection,
             optionsFor = openOptions(
                 index = index,
-                // The sheet toggle reads and writes the underlying rows, even
-                // while the block shows the mode's list.
                 favourites = stable.favourites,
                 isHomeApp = isHomeApp,
                 local = local,
@@ -1794,14 +1581,6 @@ class HomeViewModel @Inject internal constructor(
         )
     }
 
-    /**
-     * The part of [ready] that only the index, the library rows, three preference switches and the stored
-     * history/dismissal lists can change, memoised on those inputs' identity. The flows above hand the same
-     * instances back until their own value changes (`LocalState.copy` shares the lists it does not touch),
-     * so an emission caused by a notification, a sheet or a counter reuses the derivation — and, just as
-     * importantly, the very same list instances, so the rows below can skip recomposing. A genuinely new
-     * instance of any input simply derives again, exactly as before.
-     */
     private fun stableContent(
         index: AppIndex,
         rows: ContentRows,
@@ -1825,12 +1604,7 @@ class HomeViewModel @Inject internal constructor(
         firstRunAtMillis: Long,
         mode: LauncherMode?,
     ): StableContent {
-        // AppIndex.entries flat-maps every section on each read; read it once for all four consumers.
         val entries = index.entries
-        // Lossless overlay (D5/D6): stored rows are never rewritten. The block shows the mode's apps
-        // spliced into the user's app slots, folder and shortcut rows stay, and the list hides
-        // mode-hidden apps additively. Suggestions and recents honour the same hidden set, so a
-        // mode-hidden app cannot resurface above the block.
         val shownRows = index.favouriteRows(rows.library.favourites, rows.library.folders, rows.shortcuts)
         val underlyingFavouriteItems = shownRows.map { it.first }
         val favourites = underlyingFavouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
@@ -1864,7 +1638,6 @@ class HomeViewModel @Inject internal constructor(
                 listedShortcuts = rows.library.listedShortcuts.mapNotNull { rows.shortcuts[it] },
                 labelSections = labelSections,
                 sortByUsage = preferences.sortWithinSectionByUsage,
-                // Only read when the usage sort is on; building the score map otherwise is pure waste.
                 scores = if (preferences.sortWithinSectionByUsage) {
                     launchScores(local.launchHistory)
                 } else {
@@ -1883,7 +1656,6 @@ class HomeViewModel @Inject internal constructor(
         )
     }
 
-    /** One [deriveStableContent] result with the inputs it came from, compared by identity. */
     private class StableContent(
         val index: AppIndex,
         val library: LibraryRows,
@@ -1930,10 +1702,6 @@ class HomeViewModel @Inject internal constructor(
             this.mode == mode
     }
 
-    /**
-     * Read once: the suggested rows themselves and the App sheet's "Don't suggest this app" row must agree on what
-     * is a suggestion right now (parity H5).
-     */
     private fun suggestionsOf(
         entries: List<AppEntry>,
         favouriteItems: List<HomeFavourite>,
@@ -1965,7 +1733,6 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** One read feeds both the card (its own cap) and the wider "DastLauncher" section rows. */
     private fun recentApps(
         entries: List<AppEntry>,
         favourites: List<AppEntry>,
@@ -1979,7 +1746,6 @@ class HomeViewModel @Inject internal constructor(
         maxShown = DASTLAUNCHER_SECTION_RECENT_MAX,
     )
 
-    /** The Dast Button as this device can run it now (parity L7, X5); null while the user turned it off. */
     private fun dastButtonOf(
         entries: List<AppEntry>,
         preferences: HomePreferences,
@@ -2010,20 +1776,17 @@ class HomeViewModel @Inject internal constructor(
         viewModelScope.launch { appIndex.setProfilePaused(space.serial, locked) }
     }
 
-    /** "Install apps" on the unlocked header. [host] is the activity showing home: an IntentSender starts from one. */
     fun installPrivateApps(host: Context) {
         val space = appIndex.index.value.privateSpace?.takeUnless { it.isLocked } ?: return
         privateSpaceActions.installApps(host, space.serial)
     }
 
-    /** "Settings" on the unlocked header, Android 16+. */
     fun openPrivateSpaceSettings(host: Context) {
         if (!privateSpaceActions.offersSettings) return
         if (appIndex.index.value.privateSpace?.isLocked != false) return
         privateSpaceActions.openSettings(host)
     }
 
-    /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
     private data class LibraryRows(
         val favourites: List<FavouriteItem>,
         val folders: List<Folder>,
@@ -2031,7 +1794,6 @@ class HomeViewModel @Inject internal constructor(
         val customLabels: List<CustomLabel>,
     )
 
-    /** The marked music packages, the flagged entries and the popup-content overrides the sheet draws from. */
     private data class SheetSwitches(
         val musicPackages: Set<String>,
         val flagged: Set<AppEntryId>,
@@ -2045,7 +1807,6 @@ class HomeViewModel @Inject internal constructor(
         val modeSnapshot: ModeSnapshot?,
     )
 
-    /** Modes, pin and the resolved active mode, applied after the undo commit. */
     private data class ModeSnapshot(
         val modes: List<LauncherMode>,
         val manualModeId: String?,
@@ -2110,20 +1871,12 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
-    /** A flagged launch waiting for its pause; [entry] is resolved again when it opens. */
     private data class PendingBreakerPause(
         val entry: AppEntry,
         val bounds: SourceBounds?,
     )
 
-    /**
-     * Home pressed while home is showing (gestures spec rule 13): a sheet open or the column scrolled away first
-     * returns home to rest and runs no binding; only a settled home at rest runs the binding, which by default
-     * opens search. Coming back from another app never runs it: the start unsettled home, and the press unsettles
-     * it again either way (rule 14).
-     */
     private fun onHomePressed() {
-        // The press that returns from the app opened out of the list arrives just before or just after the start.
         val returningToKeptColumn = columnKeptForReturn &&
             (!inForeground || monotonicMs() - startedAtMs <= RETURN_PRESS_WINDOW_MS)
         columnKeptForReturn = false
@@ -2183,53 +1936,31 @@ class HomeViewModel @Inject internal constructor(
 
     private data class LocalState(
         val sheet: SheetState = SheetState(),
-        /** Empty-space long-press home menu (gestures r17–20). */
         val homeMenuOpen: Boolean = false,
-        /** The quick-action sheet (parity X5). */
         val cornerActionsOpen: Boolean = false,
-        /** The Dast Button's torch, menu and picker (parity L7, X5). */
         val dast: DastLocal = DastLocal(),
-        /** The clock and favourites are being moved. */
         val movingBlock: Boolean = false,
-        /** The Edit favourites sheet is open. */
         val editingFavourites: Boolean = false,
-        /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
         val folderSheet: Long? = null,
-        /** The Shortcut sheet's shortcut and where it was opened from; null while it is closed. */
         val shortcutSheet: OpenShortcutSheet? = null,
         val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
         val message: HomeMessage? = null,
-        /** Rule 5: "Not now" keeps the card away until the next start, not until home is shown again. */
         val notHomeCardDismissed: Boolean = false,
         val restRequests: Int = 0,
         val searchRequests: Int = 0,
-        /** Rises each time a row swipe found nothing for the Row popup and opened the App sheet instead. */
         val popupFallbacks: Int = 0,
-        /** Rises each time a settled Home press runs its Lock screen binding; the route locks or reports. */
         val lockRequests: Int = 0,
-        /** Installs dismissed from the recently installed card, as stored; kept across a stop like the card above. */
         val dismissedRecentlyInstalled: Set<RecentlyInstalledKey> = emptySet(),
-        /** Every recorded launch, decayed, highest first; feeds the suggestions and the usage sort (parity H5, L6). */
         val launchHistory: List<LaunchHistoryEntry> = emptyList(),
-        /** Suggestions dismissed by the user, as stored; kept across a stop like the history above. */
         val dismissedSuggestions: Set<AppKey> = emptySet(),
-        /** The private section's apps. Memory only; a stop or an unlock opens it again. */
         val privateExpanded: Boolean = true,
-        /**
-         * The rail teach hint's finished showings, as stored; kept across a stop like the dismissals
-         * above. Null until the store answers, so a stale zero cannot flash the hint for a spent budget.
-         */
         val railTeachTimesShown: Int? = null,
-        /** The rail teach hint already played or was touched away this start; it may return on the next. */
         val railTeachDismissed: Boolean = false,
-        /** The mode switcher radio sheet is open over home. */
         val modeSwitcherOpen: Boolean = false,
-        /** The last mode announcement for the live region; kept across a stop. */
         val modeAnnouncement: ModeAnnouncement? = null,
     ) {
-        /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
             get() = sheet.entry != null ||
                 homeMenuOpen ||
@@ -2260,11 +1991,6 @@ class HomeViewModel @Inject internal constructor(
     }
 }
 
-/**
- * App index spec rule 54: on Android 16+ the system's own flag decides and DastLauncher's switch is ignored; on
- * Android 15 the index's flag is only the placeholder the settings store was meant to fill, so the stored switch
- * decides here instead.
- */
 private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA) {
         isHiddenWhenLocked == true
@@ -2272,11 +1998,6 @@ private fun PrivateSpace.hiddenWhenLocked(ownSetting: Boolean): Boolean =
         ownSetting || isHiddenWhenLocked == true
     }
 
-/**
- * Runs the binding a settled Home press resolved to, as far as home itself can: search and lock raise
- * their counters for the route to carry out, a bound app launches when it is still installed in its
- * profile, and every other action is left to the surface that owns it.
- */
 private fun runBoundHomeAction(
     action: GestureAction,
     entries: List<AppEntry>,
@@ -2300,24 +2021,17 @@ private fun runBoundHomeAction(
 
 private const val NANOS_PER_MS = 1_000_000L
 
-// An app opened from a row reaches the front well within this; a later stop (screen off, a notification) is not it.
 private const val LAUNCH_STOP_WINDOW_MS = 5_000L
 
-// The Home press that brings home back is delivered around its start; a later one is the user pressing Home again.
 private const val RETURN_PRESS_WINDOW_MS = 1_000L
 
 private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
 
-/** The open Shortcut sheet: which shortcut, and where it was opened from. */
 private data class OpenShortcutSheet(
     val key: ShortcutKey,
     val origin: ShortcutSheetOriginState,
 )
 
-/**
- * No resolver wired (previews and tests that do not exercise shortcuts): every shortcut is
- * unavailable rather than guessed at, and nothing starts.
- */
 private object IdleShortcutResolver : ShortcutResolver {
     override val changes: Flow<String> = emptyFlow()
 
@@ -2351,7 +2065,6 @@ private object IdleShortcutResolver : ShortcutResolver {
     override fun invalidateAll() = Unit
 }
 
-/** No collation wired: labels file under their first letter, "#" last, as the index files symbols. */
 private object IdleLabelSections : LabelSections {
     override fun sectionOf(label: String): String {
         val firstLetter = label.firstOrNull()?.takeIf(Char::isLetter) ?: return "#"
@@ -2369,7 +2082,6 @@ private object IdleLabelSections : LabelSections {
 
 private const val MINUTES_PER_HOUR = 60
 
-/** No modes wired (previews and tests that do not exercise modes): automatic, no rows. */
 private object IdleModesStore : ModesStore {
     override val modes: Flow<List<LauncherMode>> = flowOf(emptyList())
 
@@ -2382,15 +2094,10 @@ private object IdleModesOverrideStore : ModesOverrideStore {
     override suspend fun setManualModeId(modeId: String?) = Unit
 }
 
-// A 40 dp row icon at 160 dpi is 40 px, so the density that renders it at a given pixel size is
-// four times that size.
 private const val DENSITY_DPI_PER_ROW_ICON = 4f
 
-// Listed and pinned shortcuts are a handful of rows; the cap only stops a pathological registry
-// from holding bitmaps without bound. Clearing whole is fine: rows re-ask and the resolver caches.
 private const val MAX_CACHED_SHORTCUT_ICONS = 256
 
-/** What a cached shortcut icon was resolved under; any of it changing is a different picture. */
 private data class ShortcutIconCacheKey(
     val key: ShortcutKey,
     val sizePx: Int,

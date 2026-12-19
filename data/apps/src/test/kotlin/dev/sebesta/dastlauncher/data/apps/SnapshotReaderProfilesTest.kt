@@ -12,10 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.util.Locale
 
-/**
- * Reading profiles and packages from the system, above all that a locked or unentitled private space is not even
- * asked. Robolectric, because a read builds the Android ICU collation for the system languages.
- */
 @RunWith(RobolectricTestRunner::class)
 class SnapshotReaderProfilesTest {
     private class FakePlatform : AppPlatform {

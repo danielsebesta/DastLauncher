@@ -58,7 +58,6 @@ class DataStoreUsageBreakerRepositoryTest {
                     repository.flaggedApps.first { it.isNotEmpty() }
                 },
             )
-            // The encoded entry really reached the preferences file, not just the in-memory flow.
             val stored = withTimeout(STORE_TIMEOUT) { store.data.first() }.asMap().values
             assertTrue(stored.contains(setOf(FlaggedAppsEncoding.encode(entryId))))
         } finally {

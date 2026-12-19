@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 
-/** A library the test controls: the rows it holds, and every write a screen asks for. Private apps are refused. */
 internal class FakeHomeLibrarySource : HomeLibrarySource {
     val rows = MutableStateFlow<List<FavouriteItem>>(emptyList())
     val added = mutableListOf<AppEntry>()

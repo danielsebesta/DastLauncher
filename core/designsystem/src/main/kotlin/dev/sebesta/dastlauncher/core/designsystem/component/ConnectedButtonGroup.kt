@@ -24,27 +24,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * Full-width horizontal group of equal-weight single-choice tiles separated by [Spacing.SegmentedGap] (2 dp),
- * shaped by [connectedButtonShape] (the same 20 dp outer corners and 4 dp inner seams as [SegmentedCardGroup])
- * and at least [Sizes.ConnectedButtonMinHeight] (64 dp) tall.
- *
- * Each tile stacks its optional [icon] (capped at [Sizes.RowIcon], 24 dp) above a centred [label] in `labelMedium`
- * that wraps by word, with [Spacing.Small] of air on each side. The selected tile fills with `secondaryContainer`
- * and rounds to a stadium; a pressed tile morphs the same way (see [ConnectedButtonTile]). Inactive tiles use
- * `surfaceContainerHigh` / `onSurfaceVariant`. Each tile's semantics follow its [ConnectedButtonKind] (default
- * [ConnectedButtonKind.Choice]: `selected` inside a `selectableGroup`; a [ConnectedButtonKind.Action] tile is a
- * plain button and never selected). The optional [icon] slot receives both the option and whether it is currently
- * selected so callers can switch glyphs alongside the active content tint provided via `LocalContentColor`.
- *
- * From a font scale of [TWO_COLUMN_FONT_SCALE] the tiles wrap to rows of two, each row its own connected pair,
- * because a word such as "Favourite" no longer fits one of four columns. They wrap the same way at any scale when a
- * label holds a word wider than its tile (German "Ausblenden"), which would otherwise break between two letters.
- *
- * @param compact a switch between a few modes (the Dast Button's Tap and Swipe up) rather than a row of actions: each
- *   tile is one 48 dp line with the icon beside a `labelLarge` label, so the switch does not outweigh the list it
- *   controls, and the selected stadium leaves no deep wedge beside its neighbour's inner corner.
- */
 @Composable
 fun <T> ConnectedButtonGroup(
     options: List<T>,
@@ -110,10 +89,6 @@ private fun <T> ConnectedButtonRows(
     }
 }
 
-/**
- * One tile per option in a single row, or rows of two from [TWO_COLUMN_FONT_SCALE] or when a word of a label does not
- * fit the narrower tile in one line.
- */
 @Composable
 private fun rememberColumns(
     labels: List<String>,
@@ -148,7 +123,6 @@ private fun rememberColumns(
     }
 }
 
-/** The font scale from which a tile gets half the width instead of a quarter. */
 private const val TWO_COLUMN_FONT_SCALE = 1.3f
 
 @Preview(widthDp = 360)

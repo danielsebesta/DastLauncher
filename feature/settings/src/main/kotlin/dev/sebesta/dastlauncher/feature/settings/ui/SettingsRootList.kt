@@ -40,15 +40,11 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
-/** Every settings section, kept in the order of settings spec rule 25. */
 @Composable
 internal fun SettingsRootList(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
-    // The Modes row's summary (pinned/active/automatic), from ModesNavigation.rootSummary over
-    // ModesViewModel.state. Null until the host collects it: the row then shows no summary, never a
-    // wrong one. A parameter rather than a view model here keeps the previews below Hilt-free.
     modesSummary: ModesRootSummary? = null,
 ) {
     val groups = listOf(
@@ -97,7 +93,6 @@ internal fun SettingsRootList(
     }
 }
 
-/** Sends what is typed to the view model, and lets Back empty the field before it leaves settings. */
 @Composable
 private fun SearchQuerySync(field: TextFieldState, query: String, onEvent: (SettingsEvent) -> Unit) {
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -125,12 +120,8 @@ private fun SettingsSectionGroup(
 ) {
     SettingsGroup(stringResource(heading)) {
         SettingsCardGroup {
-            // A section with no page on this device (Profiles and privacy below Android 15) is left out rather
-            // than shown as a disabled "coming soon" row.
             unindexed(sections.filter { it.pageFor(state) != null }) { section ->
                 val page = section.pageFor(state)
-                // Only Modes carries a live summary today; it wraps like any summary at 200% font and
-                // TalkBack reads it as part of the one row stop, so no extra semantics are needed.
                 val modesText = if (section == SettingsSection.Modes) modesSummary?.summaryText() else null
                 SettingsNavigationRow(
                     title = stringResource(section.title),
@@ -145,17 +136,9 @@ private fun SettingsSectionGroup(
     }
 }
 
-/**
- * The page a section opens today; "Profiles and privacy" has content only on Android 15+, where its Private
- * space rows exist (app index spec rule 48), so below that the section is not listed.
- */
 private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
     page.takeIf { this != SettingsSection.Privacy || state.privateSpaceSupported }
 
-/**
- * A section's symbol as a plain leading icon, no tile: the root then speaks the same row language as the pages it
- * opens, where rows carry no badges.
- */
 @Composable
 private fun SettingsSectionBadge(section: SettingsSection, fontFamily: FontFamily) {
     section.vector?.let { vector ->
@@ -168,7 +151,6 @@ private fun SettingsSectionBadge(section: SettingsSection, fontFamily: FontFamil
         return
     }
     val codepoint = MaterialSymbolCatalog.codepointOf(section.symbol) ?: return
-    // The glyph's line is sized in dp like its box: a font-scaled line height would push it out of the 24 dp slot.
     val iconSize = with(LocalDensity.current) { Sizes.RowIcon.toSp() }
     Box(
         modifier = Modifier

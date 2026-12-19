@@ -9,11 +9,6 @@ import coil3.request.crossfade
 import coil3.serviceLoaderEnabled
 import kotlinx.coroutines.CoroutineDispatcher
 
-/**
- * An image loader that knows only [dev.sebesta.dastlauncher.core.model.AppEntryId]. Icons stay in a size-bounded
- * memory cache; Coil's own disk cache stays disabled so nothing bypasses [IconDiskCache]'s Private Space privacy
- * guard (Private Space icons are never written to disk and keep Coil's memory cache disabled per request).
- */
 internal fun createIconImageLoader(
     context: Context,
     pipeline: IconPipeline,

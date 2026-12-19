@@ -51,7 +51,6 @@ class ModeTriggersTest {
             NfcTapResult.UnknownTag,
             ModeTriggers.onNfcTap(listOf(work), null, null, "tag-other"),
         )
-        // A dangling pin naming no mode does not block NFC.
         assertEquals(
             NfcTapResult.Activate("work"),
             ModeTriggers.onNfcTap(listOf(work), "deleted", null, "tag-work"),
@@ -60,13 +59,9 @@ class ModeTriggersTest {
 
     @Test
     fun `next boundary is the following edge, overnight and week wrap included`() {
-        // Monday 08:00 -> work starts 09:00.
         assertEquals(60, ModeTriggers.minutesUntilNextBoundary(listOf(work), day = 1, minute = 8 * 60))
-        // Monday 09:00 exactly: just evaluated, next edge is 17:00.
         assertEquals(8 * 60, ModeTriggers.minutesUntilNextBoundary(listOf(work), day = 1, minute = 9 * 60))
-        // Friday 23:00, night window ends Saturday 07:00.
         assertEquals(8 * 60, ModeTriggers.minutesUntilNextBoundary(listOf(night), day = 5, minute = 23 * 60))
-        // Sunday noon -> Monday 09:00.
         assertEquals(21 * 60, ModeTriggers.minutesUntilNextBoundary(listOf(work), day = 7, minute = 12 * 60))
         assertNull(ModeTriggers.minutesUntilNextBoundary(listOf(work.copy(schedule = null)), 1, 0))
         assertNull(ModeTriggers.minutesUntilNextBoundary(listOf(work), day = 0, minute = 0))
@@ -82,7 +77,6 @@ class ModeTriggersTest {
         )
         assertEquals(listOf(entry("com.example.mail")), overlayFavourites(mine, poisoned))
         assertTrue(overlayHiddenExtra(emptyList(), poisoned).isEmpty())
-        // Additive hidden: already user-hidden entries are not repeated, nothing is unhidden.
         assertTrue(overlayHiddenExtra(listOf(entry("com.example.game")), work).isEmpty())
         assertEquals(listOf(entry("com.example.game")), overlayHiddenExtra(emptyList(), work))
     }

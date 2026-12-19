@@ -26,19 +26,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchBanner
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The card that stands in for a block whose source needs the user's say: grant it, or turn the source off. Once the
- * system stops showing its own permission dialog, [blocked] turns the card into a pointer to this app's settings page,
- * which is the only place the permission can still be granted (spec section 3).
- *
- * It is a quiet outlined card, one block high, so a missing permission never outweighs the results around it (polish
- * audit S5): the source and the reason on the start side, both actions on the end side. At large font scales the
- * actions move under the text instead of squeezing it. TalkBack reads the card as one group with its two buttons.
- *
- * With [compact] (the keyboard is up) at a large font scale the card drops its reason line, which would otherwise
- * fill the little room left and push the best match out of view; TalkBack still reads the reason with the title,
- * and the full card is back as soon as the keyboard closes.
- */
 @Composable
 internal fun BannerCard(
     banner: SearchBanner,

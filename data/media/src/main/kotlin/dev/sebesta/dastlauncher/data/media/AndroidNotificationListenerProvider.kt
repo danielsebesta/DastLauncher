@@ -9,11 +9,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Finds the app's own `NotificationListenerService` and reports it only while notification access is enabled, so
- * `getActiveSessions` is authorised (spec 2.6 rule 25). Until the listener service lands on main this returns null
- * and the media card stays empty.
- */
 @Singleton
 internal class AndroidNotificationListenerProvider @Inject constructor(
     @ApplicationContext private val context: Context,

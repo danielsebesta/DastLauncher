@@ -55,10 +55,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppSheetTokens
 import dev.sebesta.dastlauncher.feature.apppopup.R
 import dev.sebesta.dastlauncher.feature.apppopup.logic.HeaderTag
 
-/**
- * The header of a sheet or popup page. [icon] is the subject's own icon; a page that is not about one app or shortcut
- * (a picker, a form, a folder) has no avatar, so a title is never shown as a meaningless initial.
- */
 @Composable
 internal fun SheetHeader(
     header: HeaderModel,
@@ -117,12 +113,6 @@ internal fun SheetHeader(
     }
 }
 
-/**
- * App sheet header. The drag handle is [PopupSheet]'s, fixed above the scrolling content, so this row does not
- * draw a second one. Back, the scrim and that handle dismiss the sheet; there is no close button.
- *
- * [onUninstall] is null when the entry cannot be uninstalled. App info is always offered.
- */
 @Composable
 internal fun AppSheetHeader(
     header: HeaderModel,
@@ -139,7 +129,6 @@ internal fun AppSheetHeader(
     val tagTexts = ArrayList<String>(header.tags.size)
     for (tag in header.tags) tagTexts += tag.label()
     val spoken = listOfNotNull(profileText) + tagTexts
-    // The round actions end on the same 16 dp line as the cards below them.
     Row(
         modifier = modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,

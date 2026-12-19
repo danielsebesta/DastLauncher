@@ -68,7 +68,6 @@ internal fun IconPackPickerPage(
         state.appearance.themedIcons,
         state.appearance.materialSymbolsDefault,
     )
-    // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     Surface(modifier = modifier) {
         SettingsPageColumn(modifier = Modifier.fillMaxSize().testTag(ICON_PACK_PICKER_LIST_TEST_TAG)) {
             SettingsGroup(stringResource(R.string.settings_icon_pack_picker_heading)) {
@@ -159,7 +158,6 @@ private fun InstalledPackIcon(
     }
     val iconSizePx = with(LocalDensity.current) { Sizes.AppIconSmall.roundToPx() }
     val painter = remember(packPreview, appIcon, iconSizePx) {
-        // Another app's drawable: one with no intrinsic size or too large to draw must not end the launcher.
         (packPreview ?: appIcon)?.let { icon ->
             runCatching { BitmapPainter(icon.toBitmap(iconSizePx, iconSizePx).asImageBitmap()) }.getOrNull()
         }
@@ -177,7 +175,6 @@ private fun InstalledPackIcon(
     }
 }
 
-/** A pack that fails while its preview loads shows the plain pack glyph instead; cancellation still propagates. */
 @Suppress("TooGenericExceptionCaught")
 private suspend fun loadPreviewSafely(load: (suspend (String) -> Drawable?)?, packageName: String): Drawable? = try {
     load?.invoke(packageName)

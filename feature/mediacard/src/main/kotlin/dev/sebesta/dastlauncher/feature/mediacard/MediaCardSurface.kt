@@ -27,11 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import kotlin.math.abs
 
-/**
- * The card's container and its gestures: a tap on any part without its own control toggles play or pause, a long
- * press opens the player and a horizontal swipe skips. The detectors sit on the parent of [content], so a swipe
- * that starts on the title or the cover counts too, while the seek line consumes its own drag first.
- */
 @Composable
 internal fun MediaCardSurface(
     onEvent: (MediaCardEvent) -> Unit,
@@ -89,7 +84,6 @@ internal fun MediaCardSurface(
     }
 }
 
-/** The skip icon that fades in on the side the swipe is heading to, once the drag is under way. */
 @Composable
 private fun SkipHint(offsetPx: Float, thresholdPx: Float, modifier: Modifier = Modifier) {
     val progress = mediaSwipeProgress(offsetPx, thresholdPx)
@@ -110,5 +104,4 @@ private fun SkipHint(offsetPx: Float, thresholdPx: Float, modifier: Modifier = M
     }
 }
 
-// The content follows the finger at a reduced share, so the skip reads as a nudge rather than a dismissal.
 private const val SWIPE_FOLLOW_SHARE = 0.35f

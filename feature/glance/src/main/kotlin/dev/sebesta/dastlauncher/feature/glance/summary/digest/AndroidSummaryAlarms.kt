@@ -7,10 +7,6 @@ import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/**
- * [AlarmManager.setAndAllowWhileIdle]: an inexact alarm that needs no permission. The system may deliver it some
- * minutes late, which is right for a digest, and it still fires while the device dozes.
- */
 internal class AndroidSummaryAlarms @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : SummaryAlarms {
@@ -26,7 +22,6 @@ internal class AndroidSummaryAlarms @Inject constructor(
         pending.cancel()
     }
 
-    // The same intent every time, so the system treats each call as the one alarm and replaces it.
     private fun pendingIntent(): PendingIntent = PendingIntent.getBroadcast(
         context,
         REQUEST_CODE,

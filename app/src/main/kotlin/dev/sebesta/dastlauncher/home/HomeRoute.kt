@@ -25,10 +25,6 @@ import dev.sebesta.dastlauncher.feature.widgets.rememberHomeWidgets
 import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.feature.home.HomeRoute as FeatureHomeRoute
 
-/**
- * The home surface with the icon loader every row draws with, and search above it. It shows whether or not
- * DastLauncher holds the home role; the role only changes what home offers (onboarding spec rules 5, 9 and 10).
- */
 @Composable
 fun HomeRoute(
     modifier: Modifier = Modifier,
@@ -37,14 +33,12 @@ fun HomeRoute(
 ) {
     val openSettings = rememberOpenSettings()
     ProvideLauncherIcons {
-        // The host signals are advisory mirrors: the placement flags drive the header swap and the fill overlay.
         val widgets = rememberHomeWidgets(
             onReplaceClock = { _, _ -> },
             onFillScreen = { _, _ -> },
             onAddAnother = {},
             onRemove = {},
         )
-        // The widgets inside the app sheet, the row popup and the folder sheet (parity W7 and W8).
         val popupWidgets = remember(widgets) {
             PopupWidgets(
                 placements = widgets.popupWidgetKeys,
@@ -54,7 +48,6 @@ fun HomeRoute(
             )
         }
         val fillingWidget = widgets.fillingWidget()
-        // A Home press while a widget covers the screen leaves it, like it closes search (gestures rule 13).
         CloseOnHomeButton(enabled = fillingWidget != null) { widgets.exitFillScreen() }
         Box(modifier.fillMaxSize()) {
             HomeWithSearch(
@@ -104,7 +97,6 @@ private fun rememberOpenSettings(): () -> Unit {
     return remember(context) { { context.startActivity(settingsIntent(context)) } }
 }
 
-/** Search above home; a confirmed slash command runs through [onCommand] (parity S12). */
 @Composable
 private fun HomeSearchEntry(
     initialText: String,
@@ -132,6 +124,5 @@ private fun homeSearchAppOptions(
     onClose()
 }
 
-/** Settings run in a task of their own, so they stay in Recents and reopen where they were left (spec rule 14). */
 private fun settingsIntent(context: Context) =
     Intent(context, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

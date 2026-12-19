@@ -4,11 +4,6 @@ import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * Decides whether a web hand-off may leave the device. The first time an engine or a bang would receive the text,
- * search asks, and the note names that site. The none engine never sends and never asks. A bang is not that
- * engine: the user typed it, so it asks once and then sends, even while none is selected.
- */
 internal class SearchWebGate(
     private val menu: SearchMenuHost,
     private val acknowledgedIds: () -> Set<String>,
@@ -18,7 +13,6 @@ internal class SearchWebGate(
 ) {
     private var pending: WebPrivacyPrompt? = null
 
-    /** True when [event] was a web hand-off or a field-menu change. */
     fun onEvent(event: SearchEvent): Boolean = when (event) {
         is SearchEvent.ChipClicked -> openChip(event)
 
@@ -40,7 +34,6 @@ internal class SearchWebGate(
         else -> false
     }
 
-    /** Enter on a web result. [sendNow] runs only when this engine is already allowed. */
     fun openResult(engineId: String, text: String, url: String?, sendNow: () -> Unit) {
         when (webHandoff(engineId, acknowledgedIds())) {
             WebHandoff.Never -> Unit

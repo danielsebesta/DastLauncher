@@ -10,10 +10,8 @@ internal const val PROFILE_WORK = "work"
 internal const val HIDDEN_SEARCH_ONLY = "search_only"
 internal const val HIDDEN_NEVER = "never"
 
-/** The app sheet accepts 50 characters. A longer label is refused rather than cut. */
 internal const val MAX_CUSTOM_LABEL_LENGTH = 50
 
-/** A new folder's name field accepts 30 characters and cannot be empty. */
 internal const val MAX_FOLDER_NAME_LENGTH = 30
 
 private const val SEPARATOR = "\u001f"

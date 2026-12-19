@@ -7,10 +7,6 @@ import android.os.Build
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/**
- * Maps the app index onto the media rules that need it: which profiles may show sessions, which profile a package
- * belongs to, and the label used for `"Open …"` and the title fallback (spec 2.6 rules 29–31).
- */
 internal class MediaProfileResolver(
     private val context: Context,
 ) {

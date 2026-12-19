@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.core.gestures
 
-/** Fixed recognition distances and speeds from the gestures spec. Platform timings come from the caller. */
 object GestureThresholds {
     const val VERTICAL_DISTANCE_DP = 72f
     const val VERTICAL_FLING_DISTANCE_DP = 24f

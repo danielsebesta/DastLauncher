@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.glance.domain
 
 import java.time.Instant
 
-/** The one Line 3 item, or [Empty] when the line collapses. */
 internal sealed interface AdaptiveSlot {
     data object Empty : AdaptiveSlot
 

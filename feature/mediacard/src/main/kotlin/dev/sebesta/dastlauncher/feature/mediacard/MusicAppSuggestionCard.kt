@@ -41,15 +41,6 @@ import dev.sebesta.dastlauncher.data.media.HeadphoneKind
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import kotlinx.coroutines.flow.StateFlow
 
-/**
- * The headphone music-app suggestion a home slot hosts (parity row M3): shown when headphones connect and the user
- * marked a music app, dismissible once per connection. Stateless — the caller binds [MusicAppSuggestion] from
- * `data/media` and handles [MusicAppSuggestionEvent]s; the suggested app opens through the caller's launch path.
- *
- * Enter and exit use the expressive motion scheme (media controls are one of its four reserved moments); with reduced
- * motion the card appears and disappears at once. Every action is a visible 48 dp button, so nothing depends on a
- * gesture.
- */
 @Composable
 fun MusicAppSuggestionCard(
     suggestion: MusicAppSuggestion?,
@@ -74,7 +65,6 @@ fun MusicAppSuggestionCard(
     }
 }
 
-/** Collects the repository's suggestion flow, so a home slot can host the card with one call. */
 @Composable
 fun MusicAppSuggestionCard(
     suggestion: StateFlow<MusicAppSuggestion?>,
@@ -180,7 +170,6 @@ private fun SuggestionActions(
         ) {
             Text(text = stringResource(R.string.music_suggestion_open, suggestion.appLabel))
         }
-        // The card is the wallpaper scrim, not a surface, so the theme's primary would fall to 1.1:1 on it.
         TextButton(
             onClick = { onEvent(MusicAppSuggestionEvent.Dismiss) },
             colors = ButtonDefaults.textButtonColors(contentColor = DastTheme.onWallpaperColors.onWallpaper),

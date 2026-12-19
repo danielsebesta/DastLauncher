@@ -19,12 +19,6 @@ private val animationScaleNames = listOf(
     Settings.Global.TRANSITION_ANIMATION_SCALE,
 )
 
-/**
- * True while any of the system's three animation scales is below full speed. "Remove animations" sets them to
- * 0; a fractional scale (0.5 and friends) asks for calmer motion too, and our springs cannot scale, so the
- * snap-only scheme is the honest answer either way. Compose already shortens its own animations by the scale;
- * this tells our custom physics to do the same.
- */
 @Composable
 fun rememberReducedMotion(): Boolean {
     val resolver = LocalContext.current.contentResolver

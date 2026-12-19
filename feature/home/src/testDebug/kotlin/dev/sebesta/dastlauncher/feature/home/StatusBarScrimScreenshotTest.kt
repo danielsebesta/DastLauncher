@@ -33,13 +33,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the top scrim under the status bar over a bright stand-in wallpaper, in light and dark, so the gradient
- * is visible against the light sky it exists for.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -67,7 +60,6 @@ internal class StatusBarScrimScreenshotTest(private val variant: ScreenshotVaria
                     wallpaper = WallpaperHint(listOf(Color(0xFFBFD9F2)), supportsDarkText = true),
                     reducedMotion = false,
                 ) {
-                    // A pale sky stand-in: the case the scrim exists for.
                     Box(
                         modifier = Modifier.fillMaxSize().background(Color(0xFFBFD9F2))
                             .testTag(SCREEN_TAG),

@@ -5,10 +5,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.PopupContentChoice
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotification
 import dev.sebesta.dastlauncher.feature.apppopup.RowPopupUiState
 
-/**
- * Which of the popup's blocks have something to show. Header and "More options" are always there; a block with nothing
- * in it, such as Notifications with no cards, is left out whole, heading included.
- */
 internal data class RowPopupBlocks(
     val stateLine: StateLine?,
     val widget: Boolean,
@@ -16,7 +12,6 @@ internal data class RowPopupBlocks(
     val accessPrompt: Boolean,
     val shortcuts: ShortcutSection,
 ) {
-    /** The "Nothing to show" line stands in for blocks 3 to 5, and a state line already explains an empty card. */
     val isEmpty: Boolean
         get() = stateLine == null && !widget && notifications.isEmpty() && !accessPrompt &&
             shortcuts == ShortcutSection.Hidden
@@ -41,12 +36,9 @@ internal fun RowPopupUiState.blocks(hasWidgetSlot: Boolean): RowPopupBlocks {
     )
 }
 
-/** The notification block and its access prompt as the popup-content choice leaves them (parity P9). */
 private fun RowPopupUiState.notificationCards(choice: PopupContentChoice): NotificationCards {
     val allowed = choice.shows(PopupContentBlock.Notifications)
-    // A Private Space app's popup keeps its notifications (rule 58); only paused work apps lose them.
     val cards = if (content.workPaused || !allowed) emptyList() else notifications
-    // The notification-access card lives here and in Settings only, never in the long-press App sheet.
     val accessPrompt = content.notificationAccessOff && !content.workPaused && allowed
     return NotificationCards(cards, accessPrompt)
 }

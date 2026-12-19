@@ -16,10 +16,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * Brings the keyboard back after it was closed. Hidden while the IME is open. The fade follows the theme's motion
- * scheme, which snaps while reduced motion is on.
- */
 @Composable
 internal fun SearchKeyboardButton(
     visible: Boolean,

@@ -19,10 +19,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import kotlinx.coroutines.launch
 
-/**
- * The ready-made themes page (parity C13): one paging card per preset, each previewed in its own scheme, over the
- * list of every preset, which is the non-gesture way through the carousel.
- */
 @Composable
 internal fun ThemePresetsPage(
     state: SettingsUiState,

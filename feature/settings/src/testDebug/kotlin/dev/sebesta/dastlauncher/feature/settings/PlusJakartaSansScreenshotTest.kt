@@ -34,14 +34,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the alternative bundled family (parity C7) where the choice is made and where the most text is: the Font
- * picker with its dialog open, and a text-heavy page, both drawn in Plus Jakarta Sans at the normal size and at
- * 200 % font scale.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -56,8 +48,6 @@ internal class PlusJakartaSansScreenshotTest(
 
     @Test
     fun matchesGolden() {
-        // The picker dialog is a window of its own and takes its scale from the configuration, not from the
-        // density the page below is composed with, so the scale is set where both windows read it.
         RuntimeEnvironment.setFontScale(variant.fontScale)
         composeRule.setContent {
             val hostComposeView = LocalView.current
@@ -84,7 +74,6 @@ internal class PlusJakartaSansScreenshotTest(
                 composeRule.onNodeWithText("Font").performScrollTo()
                 composeRule.onNodeWithText("Font").performClick()
                 composeRule.onNodeWithText("Plus Jakarta Sans").assertExists()
-                // The dialog is a window of its own, so the picker golden is captured from its root.
                 composeRule.onNode(isDialog()).captureRoboImageWhenSettled(
                     filePath = filePath,
                     roborazziOptions = screenshotOptions(),

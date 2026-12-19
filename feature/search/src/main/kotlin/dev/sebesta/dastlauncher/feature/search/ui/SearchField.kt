@@ -41,17 +41,6 @@ import dev.sebesta.dastlauncher.feature.search.SearchEvent
 import dev.sebesta.dastlauncher.feature.search.SearchMenuState
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The search field: a Material 3 search bar input on its search bar container (F-17, WP-9).
- *
- * The search screen itself is the expanded search surface, so the bar state starts expanded and the container is a
- * plain [Surface] in the search bar container role from `color.md` (`surfaceContainerHigh`) with the search bar
- * input shape. Back and clear are buttons, and Esc clears the text and then closes (section 5). The keyboard is
- * asked for no auto-correction and no auto-capitalisation (rule 41); its action key and Enter open the best match.
- *
- * There is deliberately no `contentDescription` override on the field: the placeholder ("Search") is the empty
- * hint and the typed query stays exposed through the editable text semantics for TalkBack.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SearchField(

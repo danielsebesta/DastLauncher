@@ -3,7 +3,6 @@
   <string name="home_quickpick_slot_tap">Tap</string>
   <string name="home_quickpick_slot_swipe_up">Swipe up</string>
   <string name="home_quickpick_flashlight">Flashlight</string>
-  <!-- State of the flashlight action (used for accessibility stateDescription). -->
   <string name="home_quickpick_state_on">On</string>
   <string name="home_quickpick_state_off">Off</string>
 </resources>

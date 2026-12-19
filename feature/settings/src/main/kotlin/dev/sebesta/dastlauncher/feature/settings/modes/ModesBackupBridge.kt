@@ -11,20 +11,8 @@ import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 
-/*
- * Modes across the backup boundary. Export goes through the storage codec
- * with forBackup = true, so sanitising, caps, Private Space dropping and
- * wallpaper/NFC stripping happen in the one tested place; BackupMode has
- * no field that could carry either reference back. Import rebuilds codec
- * records and unflattens, so a foreign file gets exactly the same
- * fail-closed treatment as a damaged store. The manual pin is never
- * exported and never imported: a restored phone starts automatic.
- */
-
-/** What an import did, for the restore report. Counts only, never names or packages. */
 data class ModesImportReport(
     val modesImported: Int,
-    /** Entries kept although the app is not installed yet; they may install later. */
     val entriesKeptForMissingApps: Int,
 )
 
@@ -44,12 +32,6 @@ object ModesBackupBridge {
         }
     }
 
-    /**
-     * Modes to store for an imported section, plus the report.
-     * [installed] names `packageName/activityName/profile` triples present
-     * on this device; entries outside it are kept and counted, not dropped.
-     * Replace-all within the section: the caller stores exactly this list.
-     */
     fun importModes(
         backupModes: List<BackupMode>,
         installed: Set<String>,

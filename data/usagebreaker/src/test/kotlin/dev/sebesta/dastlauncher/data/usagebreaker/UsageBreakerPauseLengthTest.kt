@@ -132,7 +132,6 @@ class UsageBreakerPauseLengthTest {
         try {
             val repository = repository(scope, file)
             val private = entry(profile = ProfileKind.Private)
-            // The private profile guard keeps the flag off even though the id itself is storable.
             repository.toggleFlagged(private)
             assertFalse(repository.isFlagged(entryId))
             assertTrue(withTimeout(STORE_TIMEOUT) { repository.flaggedApps.first { it.isEmpty() } }.isEmpty())

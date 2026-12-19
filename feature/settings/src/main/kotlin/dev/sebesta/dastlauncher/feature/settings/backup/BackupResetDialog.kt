@@ -9,10 +9,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * Confirmation before "Reset all settings" (settings rule 41): favourites, folders, renames, hidden apps, icon
- * choices, widgets and usage history stay; only section-4 defaults are restored.
- */
 @Composable
 internal fun BackupResetDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(

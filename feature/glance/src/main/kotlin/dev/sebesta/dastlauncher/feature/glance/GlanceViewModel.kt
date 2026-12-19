@@ -15,14 +15,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * The one state the header shows and the taps it handles.
- *
- * It holds no timer of its own: the clock reports each minute and each change the system makes, and the state is read
- * again from it, so nothing drifts when the device is asleep. Tapping the calendar prompt does not ask for the
- * permission here, because only a screen can show the system dialog; it asks the screen instead, and takes the
- * answer back as [GlanceEvent.CalendarPermissionAnswered].
- */
 @HiltViewModel
 class GlanceViewModel @Inject internal constructor(
     private val clock: GlanceClock,
@@ -66,7 +58,6 @@ class GlanceViewModel @Inject internal constructor(
         viewModelScope.launch {
             mediaVisibility.isCardShown.collect { shown ->
                 mediaCardShown = shown
-                // A card that shows again (a new track after a hide) is shown, whatever hid it before.
                 if (shown) mediaHiddenByHeader = false
                 mutableState.value = read()
             }
@@ -75,12 +66,10 @@ class GlanceViewModel @Inject internal constructor(
             preferences.changes.collect { mutableState.value = read() }
         }
         viewModelScope.launch {
-            // Calendar answers are fetched off the main thread; each landed list can change the slot.
             nextCalendar.changes.collect { mutableState.value = read() }
         }
         viewModelScope.launch {
             bluetoothPreferences.changes.collect { preferences ->
-                // The receiver is armed only while the row is on: off means no broadcasts are heard at all.
                 if (preferences.enabled) bluetooth.start() else bluetooth.stop()
                 mutableState.value = read()
             }
@@ -180,7 +169,6 @@ class GlanceViewModel @Inject internal constructor(
 
             GlanceEvent.Resumed -> {
                 calendarAccess.refresh()
-                // A grant made in system settings, or a device connected while away, lands on return.
                 if (bluetoothPreferences.enabled) bluetooth.start()
                 mutableState.value = read()
             }
@@ -266,7 +254,6 @@ class GlanceViewModel @Inject internal constructor(
         )
     }
 
-    /** With "always show" on, the percent joins the date when another item holds the slot, so it is never hidden. */
     private fun batteryPercentOnDateLine(slot: GlanceSlot?): Int? =
         if (preferences.batteryMode == BatteryMode.Always && slot !is GlanceSlot.Battery) {
             battery.snapshot()?.percent

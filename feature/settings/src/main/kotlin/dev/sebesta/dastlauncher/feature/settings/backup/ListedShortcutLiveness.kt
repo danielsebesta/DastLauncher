@@ -9,14 +9,6 @@ import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/**
- * Which of [document]'s listed shortcuts this phone still publishes, for the import plan's pruning:
- * a PWA the browser no longer offers is skipped and reported instead of restored as a dead row.
- *
- * Null when the question could not be answered for every record — no listed section, no home role,
- * or a locked profile. The planner prunes nothing on shortcut grounds then: not knowing must not
- * delete a registry. A disabled shortcut is live; it exists, and its row explains itself on tap.
- */
 internal suspend fun liveListedShortcuts(
     document: BackupDocument,
     resolver: ShortcutResolver,

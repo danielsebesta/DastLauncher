@@ -27,10 +27,6 @@ internal val Context.glancePreferencesStore: DataStore<Preferences> by preferenc
     name = GLANCE_PREFERENCES_STORE,
 )
 
-/**
- * Persisted glance header switches (glance spec §4). Reads stay synchronous for slot rules; writes go through
- * DataStore and refresh the in-memory snapshot.
- */
 @Singleton
 internal class DataStoreGlancePreferences internal constructor(
     private val store: DataStore<Preferences>,
@@ -87,10 +83,6 @@ internal class DataStoreGlancePreferences internal constructor(
         store.edit { preferences -> preferences[BATTERY_MODE] = mode.name }
     }
 
-    /**
-     * Niagara's "Show battery percentage": on forces [BatteryMode.Always], off restores the adaptive
-     * [BatteryMode.Smart] default from the glance spec.
-     */
     override suspend fun setBatteryPercentage(on: Boolean) {
         setBatteryMode(if (on) BatteryMode.Always else BatteryMode.Smart)
     }

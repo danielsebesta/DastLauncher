@@ -6,16 +6,6 @@ import dev.sebesta.dastlauncher.data.icons.resolve.normalizedMonogram
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 
-/**
- * Encodes [PerAppIconChoice] values for DataStore. Version `2` adds bundled symbol and monogram rows.
- * Legacy rows without a version prefix are still read as v1 pack/platform/picked tokens (pre-release #145 clean store).
- *
- * Version `3` adds the per-icon conversion as one trailing `c=...` segment (see [IconConversionCodec])
- * and the `converted` kind for an app icon carrying only a conversion. A neutral conversion writes no
- * segment and the row stays version `2`, so downgrading loses at most the conversion of a converted
- * row, never the choice itself. Decoding accepts every version and ignores trailing segments it does
- * not know.
- */
 @Suppress("CyclomaticComplexMethod", "ReturnCount")
 internal object IconChoiceCodec {
     private const val VERSION = "2"
@@ -35,7 +25,6 @@ internal object IconChoiceCodec {
             PerAppIconChoice.AppIcon -> "$VERSION${SEP}platform"
 
             is PerAppIconChoice.ConvertedAppIcon -> {
-                // A neutral conversion is no choice at all; storing it would pin the app icon forever.
                 if (choice.conversion.isNeutral) return null
                 "$VERSION_WITH_CONVERSION${SEP}converted"
             }
@@ -63,7 +52,6 @@ internal object IconChoiceCodec {
             }
         }
         val segment = IconConversionCodec.encodeSegment(choice.conversion) ?: return row
-        // The conversion segment makes the row version 3, whatever kind it carries.
         val versioned = if (row.startsWith(VERSION_WITH_CONVERSION)) {
             row
         } else {
@@ -84,7 +72,6 @@ internal object IconChoiceCodec {
     private fun decodeV2(tokens: List<String>): PerAppIconChoice? {
         val conversion = IconConversionCodec.decodeSegment(tokens.lastOrNull())
         return when (tokens.getOrNull(KIND)) {
-            // A platform row with a conversion is the converted app icon; without one it stays AppIcon.
             "platform" -> if (conversion.isNeutral) {
                 PerAppIconChoice.AppIcon
             } else {
@@ -125,7 +112,6 @@ internal object IconChoiceCodec {
         }
     }
 
-    /** v1 rows: `platform`, `picked:1`, `pack:pkg:name:loads[:themed]` */
     private fun decodeV1(tokens: List<String>): PerAppIconChoice? = when {
         tokens.size == 1 && tokens[0] == "platform" -> PerAppIconChoice.AppIcon
 

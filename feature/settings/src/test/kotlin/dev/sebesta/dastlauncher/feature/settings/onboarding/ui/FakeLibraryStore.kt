@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 
-/** The favourites store without a database: what the picker wrote, in the order it wrote it. */
 internal class FakeLibraryStore : LibraryStore {
     val items = MutableStateFlow<List<FavouriteItem>>(emptyList())
 

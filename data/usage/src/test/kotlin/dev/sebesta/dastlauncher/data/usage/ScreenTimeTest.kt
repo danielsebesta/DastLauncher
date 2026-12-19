@@ -91,7 +91,6 @@ class ScreenTimeTest {
 
         override fun hasAccess(): Boolean = access
 
-        // Mirrors the real reader: no access means no read at all.
         override fun foregroundMillisToday(packageName: String): Long? = if (access) millis else null
     }
 }

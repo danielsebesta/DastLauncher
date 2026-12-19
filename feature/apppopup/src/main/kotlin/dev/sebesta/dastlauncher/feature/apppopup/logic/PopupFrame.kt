@@ -5,16 +5,11 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import kotlin.math.max
 import kotlin.math.min
 
-/** Where the popup card sits, and whether it opened upward because it did not fit below its row. */
 internal data class PopupFrame(
     val bounds: Rect,
     val growsUp: Boolean,
 )
 
-/**
- * The horizontal range the card may use: [safe] on a flat window, and only the thumb side of a vertical [fold], so
- * the card never crosses a hinge.
- */
 internal fun thumbSpan(
     safe: ClosedFloatingPointRange<Float>,
     thumbSide: ThumbSide,
@@ -29,16 +24,9 @@ internal fun thumbSpan(
     return if (pane.endInclusive > pane.start) pane else safe
 }
 
-/** The card's width: at most [max], and never closer than [margin] to either edge of [span]. */
 internal fun popupWidth(span: ClosedFloatingPointRange<Float>, max: Float, margin: Float): Float =
     min(max, span.endInclusive - span.start - 2 * margin).coerceAtLeast(0f)
 
-/**
- * The card is centred in [span], so the gap to both edges is the same. Vertically it follows its row when it has one:
- * its top edge is the row's top edge and it extends downward, or, when it would not fit below, its bottom edge is the
- * row's bottom edge and it extends upward. Without a row it is centred in [safe]. Either way it moves only as far as
- * needed to stay inside [safe].
- */
 internal fun popupFrame(
     anchor: Rect?,
     safe: Rect,

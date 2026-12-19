@@ -33,11 +33,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSlot
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The picker behind the Dast Button's tap and swipe-up rows: every action with its icon and one line on what it
- * does. Lock screen stays listed while its service is off, but cannot be picked, and says how to turn it on; only
- * the swipe up may run nothing. "An app" continues into the app picker.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DastButtonActionSheet(
@@ -60,7 +55,6 @@ internal fun DastButtonActionSheet(
     }
 }
 
-/** The sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun DastButtonActionContent(
     target: DastButtonSlot,
@@ -134,7 +128,6 @@ private fun DastButtonChoiceRow(
     )
 }
 
-/** Only the look of an app action is read, and it does not depend on which app. */
 private val placeholderApp = GestureAction.OpenApp("", "", BoundAppProfile.Personal)
 
 @Preview(widthDp = 360, heightDp = 1200)

@@ -12,12 +12,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
-/**
- * The player switcher's pin, which [MediaCardSelector] does not own: [MediaCardBuilder.step] moves the card to the
- * next qualifying session, the automatic choice retakes the card once the stepped-to session stops qualifying or is
- * hidden, and [MediaCardBuilder.reset] forgets the pin. Notifications and media spec 2.6: two or more active sessions
- * put a switcher chip on the card so the user can step through the active players.
- */
 class MediaCardBuilderTest {
     private val now = Instant.parse("2026-12-12T12:00:00Z")
     private val track = MediaTrackIdentity(mediaId = "1", title = "Title", artist = "Artist")
@@ -142,7 +136,6 @@ class MediaCardBuilderTest {
         builder.step()
         assertEquals("paused.app", builder.build(MediaProfileAvailability())?.packageName)
 
-        // The paused player left the keep window.
         session("paused.app", MediaPlaybackState.Paused, pausedAt = now.minus(MediaCardSelector.pausedVisibleDuration))
 
         assertEquals("playing.app", builder.build(MediaProfileAvailability())?.packageName)

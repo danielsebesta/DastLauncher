@@ -12,7 +12,6 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
-/** The moment the scheduled summary fires next (notifications spec §2.9, digest). */
 class NextSummaryTimeTest {
     private val utc = ZoneOffset.UTC
 
@@ -89,7 +88,6 @@ class NextSummaryTimeTest {
         val next = NextSummaryTime.after(Instant.parse("2026-03-28T23:00:00Z"), prague, listOf(SummaryTime(2, 30)))
 
         assertNotNull(next)
-        // 02:30 does not exist on 2026-03-29: the clock jumps from 02:00 to 03:00, so the summary follows the clock.
         assertEquals(Instant.parse("2026-03-29T01:30:00Z"), next)
     }
 
@@ -108,7 +106,6 @@ class NextSummaryTimeTest {
     @Test
     fun `the day after the clocks go forward keeps the local time`() {
         val prague = ZoneId.of("Europe/Prague")
-        // 2026-03-29 the clock jumps 02:00 -> 03:00; 08:00 local is then 06:00 UTC, not 07:00.
         val next = NextSummaryTime.after(Instant.parse("2026-03-28T20:00:00Z"), prague, listOf(SummaryTime(8, 0)))
 
         assertEquals(Instant.parse("2026-03-29T06:00:00Z"), next)
@@ -123,7 +120,6 @@ class NextSummaryTimeTest {
         val auckland = NextSummaryTime.after(now, ZoneId.of("Pacific/Auckland"), times)
 
         assertEquals(Instant.parse("2026-12-12T08:00:00Z"), utc)
-        // 05:00 UTC is 18:00 in Auckland (UTC+13), so 08:00 local is tomorrow there.
         assertEquals(Instant.parse("2026-12-12T19:00:00Z"), auckland)
     }
 }

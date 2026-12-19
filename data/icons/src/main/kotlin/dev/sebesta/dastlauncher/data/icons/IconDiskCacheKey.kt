@@ -12,13 +12,6 @@ private const val KEY_FIELD_SEPARATOR = '\u0000'
 private const val ICON_FILE_EXTENSION = ".icon"
 private const val PIPELINE_VERSION = "glyph-v2"
 
-/**
- * Deterministic disk-cache key for one rendered icon bitmap.
- *
- * Keyed by a SHA-256 hash of `(profileSerial, packageName, activityName, packageLastUpdateTime, packRevision,
- * themedMode, sizePx, mask, shape)` so app updates, icon pack switches, theme toggles, size changes and shape changes
- * each miss stale disk entries.
- */
 internal data class IconDiskCacheKey(
     val profileSerial: Long,
     val packageHash: String,

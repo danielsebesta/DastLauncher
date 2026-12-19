@@ -6,12 +6,6 @@ import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
-/**
- * Favourite order, folders, custom labels, hidden level, popup content and
- * launcher modes. Notification text and widget ids are not stored, and a
- * mode row can never name a Private Space entry (the codec drops those
- * before a row exists).
- */
 @Database(
     entities = [
         FavouriteSlotEntity::class,
@@ -39,8 +33,6 @@ internal abstract class LibraryDatabase : RoomDatabase() {
     abstract fun modeDao(): ModeDao
 
     companion object {
-        // Additive only: two new tables, no existing row touched, so a failed
-        // migration or a downgrade loses modes, never favourites.
         val MIGRATION_3_4 = object : Migration(3, 4) {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL(

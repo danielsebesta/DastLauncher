@@ -11,10 +11,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 
-/**
- * A setting with one current value out of several, shown under its title. Tapping opens the choice, usually a
- * dialog or a sheet.
- */
 @Composable
 fun SettingsValueRow(
     title: String,

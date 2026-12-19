@@ -17,10 +17,6 @@ import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.SkippedItem
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * What a finished restore reports: the sections it wrote, the items it skipped, the repairs it made and the sections
- * the file's text did not read (settings spec rules 57-59 and 62).
- */
 @Composable
 internal fun RestoreReportDialog(report: RestoreReport, onClose: () -> Unit) {
     AlertDialog(

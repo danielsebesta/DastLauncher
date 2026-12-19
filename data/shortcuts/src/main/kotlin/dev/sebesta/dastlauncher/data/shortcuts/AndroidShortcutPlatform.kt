@@ -33,7 +33,6 @@ internal class AndroidShortcutPlatform @Inject constructor(
             .setQueryFlags(QUERY_FLAGS)
             .setPackage(app.packageName)
             .setActivity(ComponentName(app.packageName, app.activityName))
-        // A locked profile, a package removed a moment ago and a lost host role all mean "nothing to show now".
         return try {
             launcherApps.getShortcuts(query, user).orEmpty().map(ShortcutInfo::toAppShortcut)
         } catch (_: SecurityException) {
@@ -84,7 +83,6 @@ internal class AndroidShortcutPlatform @Inject constructor(
     override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
         val user = user(app.profileSerial) ?: return
         try {
-            // Not cumulative: this call is the launcher's whole pinned set for the package (app-popup rule 51).
             launcherApps.pinShortcuts(app.packageName, shortcutIds, user)
         } catch (_: SecurityException) {
         } catch (_: IllegalStateException) {
@@ -99,7 +97,6 @@ internal class AndroidShortcutPlatform @Inject constructor(
             .setShortcutIds(listOf(shortcutId))
         return try {
             val info = launcherApps.getShortcuts(query, user)?.firstOrNull() ?: return null
-            // The unbadged call: the row already says which profile the app belongs to.
             launcherApps.getShortcutIconDrawable(info, densityDpi)?.toCircleBitmap(sizePx)
         } catch (_: SecurityException) {
             null
@@ -133,7 +130,6 @@ private fun ShortcutInfo.toAppShortcut() = AppShortcut(
     disabledMessage = disabledMessage?.toString(),
 )
 
-/** Every report that can change an app's shortcuts is "read this package again". */
 private class PackageCallback(private val listener: (packageName: String) -> Unit) : LauncherApps.Callback() {
     override fun onShortcutsChanged(packageName: String, shortcuts: MutableList<ShortcutInfo>, user: UserHandle) =
         listener(packageName)

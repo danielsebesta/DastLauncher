@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.search.tools.DateOffsetResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneDifferenceResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 
-/** The calculator's or the unit converter's answer. Enter copies it. */
 sealed interface ToolResult : SearchResult {
     override val source: SearchSource get() = SearchSource.Tools
 

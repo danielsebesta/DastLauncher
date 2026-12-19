@@ -28,7 +28,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Reads a notification the system delivered into the facts the inbox stores. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class StatusBarNotificationMapperTest {

@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** Holds the settings in memory and answers each write at once, like the stored values do. */
 class FakeSettingsRepository : SettingsRepository {
     private val appearanceState = MutableStateFlow(AppearanceSettings())
     private val homeState = MutableStateFlow(HomeSettings())

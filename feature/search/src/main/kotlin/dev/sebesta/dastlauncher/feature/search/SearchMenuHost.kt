@@ -12,10 +12,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 
-/**
- * The field menu's settings. Each write goes to the store that already owns that option: search options, the web
- * engine, its per-engine privacy acknowledgement, and the swipe-up gesture.
- */
 internal class SearchMenuHost @Inject constructor(
     val preferences: SearchPreferences,
     private val options: SearchOptionPreferences,

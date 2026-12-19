@@ -72,17 +72,12 @@ internal interface GlanceModule {
         fun glancePreferencesResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(GLANCE_PREFERENCES_STORE, context.glancePreferencesStore)
 
-        /** The Bluetooth store holds device addresses as keys, so reset clears it and backup never reads it. */
         @Provides
         @IntoSet
         @Singleton
         fun bluetoothGlanceResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(BLUETOOTH_GLANCE_STORE, context.bluetoothGlanceStore)
 
-        /**
-         * The slot's priority order (glance spec 2.3): an imminent calendar event, the alarm, the battery, a later
-         * calendar event, and last the prompt that asks for `READ_CALENDAR`.
-         */
         @Provides
         fun slotRules(
             source: NextCalendarSource,

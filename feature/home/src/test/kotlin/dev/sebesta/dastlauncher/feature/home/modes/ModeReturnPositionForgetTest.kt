@@ -45,7 +45,6 @@ class ModeReturnPositionForgetTest {
     fun `same mode or no mode keeps the remembered position`() {
         assertFalse(modeChangeForgetsReturnPosition(previous = none, next = none))
         assertFalse(modeChangeForgetsReturnPosition(previous = work, next = work))
-        // Activation-only change: same rows, only the reason moved.
         assertFalse(modeChangeForgetsReturnPosition(previous = work, next = workPinned))
     }
 }

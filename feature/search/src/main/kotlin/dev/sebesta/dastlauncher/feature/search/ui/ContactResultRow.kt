@@ -24,10 +24,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * A contact found by name: its photo (or monogram placeholder/fallback), the name and the number that would be
- * dialled. Tapping opens the contact in the contacts app (section 2.2). [highlighted] marks the best match (rule 31).
- */
 @Composable
 internal fun ContactResultRow(
     row: SearchRow.Contact,

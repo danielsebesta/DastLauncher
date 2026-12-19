@@ -43,19 +43,6 @@ import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
-/**
- * What the column shows besides the favourites and the sections.
- *
- * @property showList whether the A–Z list follows the favourites. Home at rest shows no list (design brief section
- *   1); it is there only while the list is open behind its scrim.
- * @property card drawn below the widget and above the favourites, such as the not-home card (onboarding spec rule 5).
- * @property widget the inline widget, the column's first item under the header (widgets spec rule 2); null when the
- *   host has no widgets.
- * @property onOpenSettings the "Settings" row at the end of the column was tapped.
- * @property suggestions the most-used apps filling the end of the favourites block (parity H5), most-used first.
- * @property dastLauncherSection the synthetic "DastLauncher" section after the last letter section: the recently
- *   installed apps as rows plus a "DastLauncher settings" row.
- */
 @Immutable
 internal data class ColumnContent(
     val favourites: List<HomeFavourite>,
@@ -69,25 +56,12 @@ internal data class ColumnContent(
     val dastLauncherSection: DastLauncherSection = DastLauncherSection(emptyList()),
 )
 
-/**
- * How much of the column is hidden while the rail scrubs: every row except those of [entry] has the opacity
- * [othersAlpha], which is dimmed while scrubbing and rises back to 1 after the finger lifts (spec rule 31). Dimmed
- * rows keep their height.
- *
- * [entry] is read through a provider, not a value: the mask is shared by every row and resolved inside the rows'
- * draw scopes, so a scrub step invalidates draw only — never the column's item provider.
- *
- * @property entry the rail entry that was scrubbed last: 0 is the favourites, 1 and up the sections.
- */
 @Immutable
 internal class ColumnMask(
     val entry: () -> Int?,
     val othersAlpha: () -> Float,
-    /** The A–Z list's own opacity, under the favourites: it fades in with the scrim as the list opens. */
     val listAlpha: () -> Float = { 1f },
 ) {
-    // One lambda per entry for the mask's whole life: a fresh lambda per item-provider pass would make
-    // every row's alpha parameter unequal and recompose rows that nothing else changed.
     private val alphaLambdas = mutableMapOf<Int, () -> Float>()
 
     fun alphaOf(rowEntry: Int): Float {
@@ -95,7 +69,6 @@ internal class ColumnMask(
         return if (rowEntry > 0) masked * listAlpha() else masked
     }
 
-    /** [alphaOf] as a stable provider for [rowEntry], to read inside a row's draw scope. */
     fun alphaLambda(rowEntry: Int): () -> Float = alphaLambdas.getOrPut(rowEntry) { { alphaOf(rowEntry) } }
 
     companion object {
@@ -103,15 +76,6 @@ internal class ColumnMask(
     }
 }
 
-/**
- * The one scrolling column: the favourites first, then, while the list is open, the app list, the synthetic
- * "DastLauncher" section at its end, the "Work apps" row and the private space, and the Settings section last
- * (home and rail spec rules 1, 4 and 18, design brief section 1).
- *
- * @param contentPadding vertical padding for the column's top line and bottom clearance.
- * @param horizontalPadding keeps non-widget items out from under the rail strip while allowing full-width widgets to
- *   span edge to edge (parity W4).
- */
 @Composable
 internal fun HomeColumn(
     content: ColumnContent,
@@ -134,7 +98,6 @@ internal fun HomeColumn(
         contentPadding = contentPadding,
         userScrollEnabled = userScrollEnabled,
     ) {
-        // The widget is the column's first item, under the header and above the card and favourites (spec rule 2).
         content.widget?.let { widget ->
             item(key = "widget", contentType = "widget") {
                 Box(Modifier.graphicsLayer { alpha = mask.alphaOf(0) }) { widget() }
@@ -154,16 +117,12 @@ internal fun HomeColumn(
         if (content.showList) {
             item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
             sectionItems(content.sections, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
-            // The "DastLauncher" section ends the app list, after the last letter section and before the profile
-            // rows; it has no rail entry, so it fades with any scrub.
             dastLauncherSectionItems(
                 section = content.dastLauncherSection,
                 environment = environment,
                 mask = mask,
                 horizontalPadding = horizontalPadding,
             )
-            // Profile rows sit after the "DastLauncher" section and before Settings; not rail entries, so they fade
-            // with any scrub.
             val profileAlpha = mask.alphaLambda(rowEntry = PROFILE_MASK_ENTRY)
             profileItems(
                 rows = content.profileRows,
@@ -184,7 +143,6 @@ internal fun HomeColumn(
     }
 }
 
-/** Profile rows never match a scrubbed rail entry, so they stay masked while scrubbing. */
 private const val PROFILE_MASK_ENTRY = Int.MAX_VALUE
 
 @Suppress("LongMethod")
@@ -205,9 +163,6 @@ private fun LazyListScope.favouriteItems(
         }
         return
     }
-    // While a favourite is dragged, or its drop is being written, the column shows the drag's order, and siblings
-    // take their new slots with the placement animation unless motion is reduced. At rest the drag is idle, the
-    // order is the block's own, and no row carries the animation modifier (rule 43a).
     val drag = environment.drag
     val keys = favourites.map(::favouriteRowKey)
     val order = drag.order(keys)
@@ -229,7 +184,6 @@ private fun LazyListScope.favouriteItems(
             }
         },
     ) { index, favourite ->
-        // The theme's spatial spring, like every other item in the column, rather than a default spring of its own.
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         Box(itemPadding) {
             when (favourite) {
@@ -266,7 +220,6 @@ private fun LazyListScope.favouriteItems(
     }
 }
 
-/** The suggestions at the end of the favourites block: favourite rows with a dismiss action (parity H5). */
 private fun LazyListScope.suggestionItems(
     suggestions: List<AppEntry>,
     environment: RowEnvironment,
@@ -276,7 +229,6 @@ private fun LazyListScope.suggestionItems(
 ) {
     val alpha = mask.alphaLambda(rowEntry = 0)
     if (suggestions.isNotEmpty()) {
-        // A quiet caption sets the suggested rows apart from the favourites above them (maintainer polish).
         item(key = "suggestions-heading", contentType = "suggestions-heading") {
             Box(itemPadding) {
                 Text(
@@ -299,7 +251,6 @@ private fun LazyListScope.suggestionItems(
 
 internal fun favouriteKey(favourite: HomeFavourite): String = "favourite:${favouriteRowKey(favourite)}"
 
-/** The key a favourite row goes by in the bounds registry and the touch arbiter, without the list prefix. */
 internal fun favouriteRowKey(favourite: HomeFavourite): String = when (favourite) {
     is HomeFavourite.App -> rowId(favourite.entry.id)
     is HomeFavourite.Shortcut -> favourite.shortcut.stableKey
@@ -322,7 +273,6 @@ private fun LazyListScope.sectionItems(
             } else {
                 stringResource(R.string.home_section_heading, section.label)
             }
-            // The item wrapper already pads the headers to the rows' start margin, so the header takes no inset.
             Box(itemPadding) {
                 SectionHeader(
                     text = section.label,
@@ -333,9 +283,6 @@ private fun LazyListScope.sectionItems(
                 )
             }
         }
-        // Apps and listed shortcuts share the section. The placement spec is the theme's spatial spring
-        // (snap under reduced motion, where the caller passes null), so a rename that moves a row to
-        // another letter springs there instead of jumping; nothing here is linear.
         items(
             section.rows,
             key = { "row:${it.stableKey}" },
@@ -420,8 +367,6 @@ private fun NoFavouritesLine(alpha: () -> Float) {
     val wallpaperColors = DastTheme.onWallpaperColors
     Text(
         text = stringResource(R.string.home_empty_favourites),
-        // No card behind the hint: the on-wallpaper shadow keeps it readable at rest, and an empty home is
-        // wallpaper rather than a dark box (maintainer, 2026-12-15).
         style = wallpaperColors.shadowed(MaterialTheme.typography.bodyLarge),
         color = wallpaperColors.onWallpaperVariant,
         textAlign = TextAlign.Start,

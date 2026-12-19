@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.column
 
-/**
- * Decides how the rail moves the column (home and rail spec rules 25, 32, 33, 35 and 49). It is a pure function, so
- * the rules are tested without a screen; the screen carries out the effects.
- */
 internal object ColumnPositionMachine {
     fun reduce(position: ColumnPosition, input: ColumnInput): ColumnTransition = when (input) {
         is ColumnInput.Selected -> select(position, input.entry)

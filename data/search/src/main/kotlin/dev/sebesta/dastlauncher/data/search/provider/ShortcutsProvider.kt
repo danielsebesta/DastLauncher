@@ -26,19 +26,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/**
- * The shortcuts of the apps in the index, and the listed shortcuts (PWAs) beside them. Reading them needs the home
- * role, so without it there are no rows and no error: the other sources are unaffected (section 6). A package that
- * refuses, or a profile that is gone, gives nothing. Private Space shortcuts are not searched in 1.0 (rule 62), and
- * a listed shortcut is never private: the store refuses to keep one. A Settings app shortcut to a page the settings
- * block already offers is left out, so the page is not found twice ([SettingPageShortcuts]).
- *
- * A listed shortcut is read by its stored identity, package and id in its profile, not through an owner's entry:
- * its owner may have no launcher row left, and it is in the alphabetical list all the same, so search finds it under
- * the name that list shows, custom label included. Where the pinned read of the owner's package would give the
- * same shortcut, the listed row replaces it, so a PWA is never found twice. A shortcut of an app the active mode
- * hides is left out too: its row names the app, so the app would appear in search.
- */
 internal class ShortcutsProvider(
     index: Flow<AppIndex>,
     private val shortcuts: ShortcutSource,
@@ -124,10 +111,6 @@ internal class ShortcutsProvider(
         }
     }
 
-    /**
-     * The profiles a stored key may live in. The store keeps a clone profile as work, so a work key
-     * is looked for in the work profile first and then in clone profiles, as home resolves it.
-     */
     private fun candidates(key: ShortcutKey, profiles: List<AppProfile>): List<AppProfile> {
         val wanted = when (key.profile) {
             StoredProfileKind.Personal -> listOf(ProfileKind.Personal)

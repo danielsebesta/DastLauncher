@@ -35,13 +35,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the headphone music-app suggestion in its wired and Bluetooth scenes, in light, dark, 200 % font scale,
- * right to left, in dark at 200 % font scale and in a seeded colour scheme.
- *
- * Record with `./gradlew :feature:mediacard:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

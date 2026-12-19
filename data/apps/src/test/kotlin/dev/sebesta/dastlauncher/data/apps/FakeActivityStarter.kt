@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.apps
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
-/** Records every start. A start succeeds unless its profile or package was marked gone. */
 internal class FakeActivityStarter : ActivityStarter {
     val starts = mutableListOf<Start>()
     var goneProfiles = emptySet<Long>()

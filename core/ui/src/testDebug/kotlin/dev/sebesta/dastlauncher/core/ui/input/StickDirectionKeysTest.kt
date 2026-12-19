@@ -4,7 +4,6 @@ import android.view.KeyEvent
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The left stick and the hat as D-pad presses: a dead zone, the stronger axis, and a held direction that repeats. */
 class StickDirectionKeysTest {
     private val stick = StickDirectionKeys(deadZone = 0.5f, firstRepeatMillis = 400, repeatMillis = 100)
 

@@ -102,7 +102,6 @@ class UsageBreakerScreenTest {
         val viewportBottom = scrollable.fetchSemanticsNode().boundsInRoot.bottom
         val notNow = compose.onNodeWithText(notNowText)
 
-        // At 200 % the content is taller than the viewport, so "Not now" starts clipped at its bottom edge.
         assertTrue(notNow.fetchSemanticsNode().boundsInRoot.bottom >= viewportBottom)
 
         scrollable.performScrollToNode(hasText(notNowText))

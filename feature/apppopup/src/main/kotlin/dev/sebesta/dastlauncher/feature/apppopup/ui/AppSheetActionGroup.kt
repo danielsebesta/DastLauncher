@@ -19,14 +19,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.ConnectedButtonKind
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.apppopup.logic.SheetAction
 
-/**
- * Favourite, Folder, Edit and Hide as one connected button group. Favourite is a toggle (checkbox
- * role; `secondaryContainer`, a filled star and rounder corners while the entry is a favourite). Folder, Edit and
- * Hide are plain buttons: they never read as selected, so TalkBack announces them as buttons.
- *
- * TalkBack custom actions keep the full verb ("Add to favourites", "Remove from favourites") while the tile
- * itself stays the short label.
- */
 @Composable
 internal fun AppSheetActionGroup(
     actions: List<SheetAction>,

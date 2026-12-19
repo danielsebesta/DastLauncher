@@ -35,8 +35,6 @@ internal class AndroidWidgetPinRequests @Inject constructor(
         } catch (_: RuntimeException) {
             null
         } ?: return null
-        // Fail closed: an unreadable profile is not the personal profile. Guessing personal here could
-        // show and bind a Private Space widget under the wrong profile (spec rule 29).
         val profile = runCatching { info.profile }.getOrNull() ?: return null
         if (profiles.kindOf(profile) == WidgetProfileKind.PrivateSpace) return null
         return runCatching {

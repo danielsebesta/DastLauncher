@@ -23,7 +23,6 @@ package dev.sebesta.dastlauncher.data.icons
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import org.xmlpull.v1.XmlPullParser
 
-/** Reads an `appfilter` into items, calendar series and the pack's fallback layers. Malformed entries are dropped. */
 internal object AppFilterParser {
     fun parse(parser: XmlPullParser): ParsedAppFilter {
         val items = mutableListOf<IconPackCatalog.Item>()
@@ -67,7 +66,6 @@ internal object AppFilterParser {
         return if (component == null || prefix.isEmpty()) null else IconPackCatalog.Calendar(component, prefix)
     }
 
-    /** The raw component string: exact component, generic `:KEY`, or `ComponentInfo{…}:KEY`. */
     private fun componentName(raw: String?): String? {
         val trimmed = raw?.trim().orEmpty()
         if (trimmed.isEmpty()) return null
@@ -79,13 +77,11 @@ internal object AppFilterParser {
     private val suffixedKey = Regex("""ComponentInfo\{[^/{}]+/[^{}]+\}(:[A-Z][A-Z0-9_]*)$""")
 }
 
-/** One pack's mapping as the file wrote it. */
 internal data class ParsedAppFilter(
     val items: List<IconPackCatalog.Item>,
     val calendars: List<IconPackCatalog.Calendar>,
     val composition: PackComposition? = null,
 )
 
-/** The drawable's resource name, without a file extension the pack may have left on it. */
 internal fun packDrawableName(raw: String?): String? =
     raw?.trim()?.substringBeforeLast('.')?.takeIf { it.isNotEmpty() }

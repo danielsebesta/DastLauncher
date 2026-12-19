@@ -6,7 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** The glance clock style travels as its stable id; an id this build does not know reads as the default face. */
 class BackupClockStyleTest {
     private val allStyles = listOf(
         SettingKey.CLOCK_STYLE_DEFAULT,

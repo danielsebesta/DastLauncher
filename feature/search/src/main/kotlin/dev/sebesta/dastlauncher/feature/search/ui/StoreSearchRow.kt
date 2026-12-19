@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** "Search “text” in the app store": hands the text to the installed store, which shows more apps (rule 66). */
 @Composable
 internal fun StoreSearchRow(text: String, store: StoreApp, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val storeName = store.name ?: stringResource(R.string.search_store_generic)

@@ -9,7 +9,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 class DateOffsetToolTest {
-    // 2026-12-17 in Prague.
     private val tool = DateOffsetTool(
         Clock.fixed(Instant.parse("2026-12-17T12:00:00Z"), ZoneId.of("Europe/Prague")),
         ZoneId.of("Europe/Prague"),

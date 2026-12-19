@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.glance.summary
 import android.text.format.DateUtils
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
-/** Notifications for previews and goldens, with lock-screen titles and texts already applied. */
 internal object NotificationSummaryPreviewData {
     const val NOW_MILLIS: Long = 10 * DateUtils.HOUR_IN_MILLIS
     private const val WORK_SERIAL = 10L

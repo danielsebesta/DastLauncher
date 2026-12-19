@@ -3,34 +3,18 @@ package dev.sebesta.dastlauncher.data.search.history
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import kotlin.math.pow
 
-/**
- * How query history behaves. Off by default: the search spec says the typed text is never stored, so this is
- * an opt-in the user turns on knowingly, on this device only, and turning it off erases what was kept.
- */
 data class QueryHistoryConfig(
     val enabled: Boolean = false,
     val maxEntries: Int = 50,
     val retentionDays: Int = 90,
 )
 
-/** One remembered query: as last typed, how often it led somewhere, and when it last did. */
 data class QueryHistoryEntry(val text: String, val count: Int, val lastUsedMillis: Long)
 
-/**
- * Recent and frequent queries as a pure immutable value. The caller records a query only when it opened a
- * result — never per keystroke — and this type enforces the rest: nothing is kept while disabled, slash
- * commands, e-mail addresses and phone-number-shaped text are refused even when enabled, entries expire after
- * [QueryHistoryConfig.retentionDays], and the book is capped.
- *
- * Suggestions rank by a decayed frequency (half-life [HALF_LIFE_DAYS] days) so a query used often last month
- * still beats one used once yesterday, but not forever. Ties break by recency, then text, so the order is
- * the same on every run for the same inputs.
- */
 class QueryHistory private constructor(
     val config: QueryHistoryConfig,
     val entries: List<QueryHistoryEntry>,
 ) {
-    /** The history with [text] counted once more at [nowMillis]; unchanged while disabled or refused. */
     fun record(text: String, nowMillis: Long): QueryHistory {
         if (!config.enabled) return this
         val cleaned = cleaned(text) ?: return prune(nowMillis)
@@ -50,10 +34,6 @@ class QueryHistory private constructor(
         return QueryHistory(config, updated).prune(nowMillis).capped(nowMillis, keep = key)
     }
 
-    /**
-     * Entries whose folded text starts with the folded [prefix] (empty prefix: all), best first.
-     * Empty while disabled, so a caller can ask unconditionally.
-     */
     fun suggestions(prefix: String, nowMillis: Long, limit: Int = 5): List<QueryHistoryEntry> {
         if (!config.enabled || limit <= 0) return emptyList()
         val key = folded(prefix)
@@ -67,7 +47,6 @@ class QueryHistory private constructor(
             .take(limit)
     }
 
-    /** The most recently used entries, newest first. */
     fun recent(nowMillis: Long, limit: Int = 5): List<QueryHistoryEntry> {
         if (!config.enabled || limit <= 0) return emptyList()
         return prune(nowMillis).entries
@@ -75,23 +54,16 @@ class QueryHistory private constructor(
             .take(limit)
     }
 
-    /** The history without [text] (folded comparison): one row's delete action. */
     fun delete(text: String): QueryHistory {
         val key = folded(text)
         return QueryHistory(config, entries.filterNot { folded(it.text) == key })
     }
 
-    /** The history with every entry gone, keeping the on/off choice: the settings "clear" action. */
     fun clear(): QueryHistory = QueryHistory(config, emptyList())
 
-    /**
-     * The history under [newConfig]. Switching off erases the entries in the same step, so there is no state
-     * where history is off but the old queries still sit on disk waiting to be switched back on.
-     */
     fun withConfig(newConfig: QueryHistoryConfig): QueryHistory =
         if (newConfig.enabled) QueryHistory(newConfig, entries) else QueryHistory(newConfig, emptyList())
 
-    /** One line per entry: count, last use, escaped text. The config is stored separately by the caller. */
     fun encode(): String = entries.joinToString("\n") { entry ->
         "${entry.count}\t${entry.lastUsedMillis}\t${escape(entry.text)}"
     }
@@ -101,7 +73,6 @@ class QueryHistory private constructor(
         return QueryHistory(config, entries.filter { it.lastUsedMillis >= oldest })
     }
 
-    /** Drops the weakest entries over the cap, never the one just recorded ([keep]). */
     private fun capped(nowMillis: Long, keep: String): QueryHistory {
         val cap = config.maxEntries.coerceAtLeast(1)
         if (entries.size <= cap) return this
@@ -125,7 +96,6 @@ class QueryHistory private constructor(
         fun empty(config: QueryHistoryConfig = QueryHistoryConfig()): QueryHistory =
             QueryHistory(config, emptyList())
 
-        /** Reads [encode] output under [config]; damaged lines are skipped, and a disabled config reads empty. */
         fun decode(encoded: String, config: QueryHistoryConfig): QueryHistory {
             if (!config.enabled) return empty(config)
             val entries = encoded.lineSequence().mapNotNull { line ->
@@ -136,18 +106,12 @@ class QueryHistory private constructor(
                 val text = cleaned(unescape(parts[2])) ?: return@mapNotNull null
                 QueryHistoryEntry(text, count, last)
             }.toList()
-            // A hand-edited or damaged store must not resurrect duplicates the recorder would never write.
             val deduped = entries.groupBy { folded(it.text) }.values.map { group ->
                 group.maxBy { it.lastUsedMillis }.copy(count = group.sumOf { it.count })
             }
             return QueryHistory(config, deduped)
         }
 
-        /**
-         * The text worth remembering, or null. Besides blank/overlong/control text this refuses what is
-         * private by shape rather than by topic: a slash command, anything with `@`, and phone-number-shaped
-         * text (digits and phone punctuation only, at least seven digits).
-         */
         fun cleaned(text: String): String? {
             val value = text.trim().replace(whitespace, " ")
             if (value.length < 2 || value.length > MAX_TEXT_LENGTH) return null

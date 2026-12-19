@@ -14,7 +14,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The rail teach hint's showing budget and its per-start latch (parity O4). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeRailTeachViewModelTest {
     @get:Rule
@@ -90,7 +89,6 @@ class HomeRailTeachViewModelTest {
             assertFalse(awaitReadyWhere { !it.railTeach }.railTeach)
             assertEquals(1, store.timesShown.value)
 
-            // A second report in the same start — a rail touch after the loops finished — counts nothing.
             viewModel.onEvent(HomeEvent.RailTeachDismissed)
             assertEquals(1, store.timesShown.value)
         }
@@ -115,7 +113,6 @@ class HomeRailTeachViewModelTest {
                 awaitReadyWhere { it.railTeach == eligible }
             }
 
-            // The budget is spent: further stops and starts never offer it again.
             viewModel.onEvent(HomeEvent.Stopped)
             viewModel.onEvent(HomeEvent.Started)
             assertFalse(awaitReadyWhere { !it.railTeach }.railTeach)

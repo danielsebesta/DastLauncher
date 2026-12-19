@@ -28,11 +28,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the empty-space home menu sheet body.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -59,7 +54,6 @@ internal class HomeMenuScreenshotTest(
                     ),
                     reducedMotion = false,
                 ) {
-                    // The sheet's own container, which also gives the body the sheet's content colour.
                     Surface(
                         modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),
                         color = MaterialTheme.colorScheme.surfaceContainerLow,

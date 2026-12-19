@@ -60,15 +60,11 @@ class SearchViewModel @Inject internal constructor(
     private val appSettingsOpener: AppSettingsOpener,
     private val savedState: SavedStateHandle,
     internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
-    /** The user's modes, so mode-hidden apps stay out of the suggestions; idle in tests that do not exercise modes. */
     private val modesStore: ModesStore = IdleModesStore,
-    /** The manual mode pin; null is Automatic (D10). */
     private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
-            // Rule 66: the typed text itself is never put in saved state, which the system may
-            // persist; only the edited flag survives process death, and the field reopens empty.
             text = "",
             editedSinceOpened = savedState[KEY_EDITED] ?: false,
             store = storeSearch.find(),
@@ -76,25 +72,15 @@ class SearchViewModel @Inject internal constructor(
     )
     private val response = MutableStateFlow<SearchResponse?>(null)
 
-    /** The mapper for the current index, kept so its app map is not rebuilt on every emission. */
     private val mappers = MapperCache()
 
-    /** Slash commands the user confirmed; the host runs each one (parity S12). */
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
     internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
     private val suggestedApps = SuggestedApps(usage)
 
-    /**
-     * The mode whose hidden apps search must not show, for the empty-query
-     * suggestions; typed results are filtered in the data layer. Resolved
-     * from the stores like the providers (manual pin, then schedule), so an
-     * NFC-activated mode and a boundary crossed while search is open are
-     * not seen here either — see activeModeForSearch.
-     */
     private val activeMode = MutableStateFlow<LauncherMode?>(null)
     private var enterPending = false
 
-    /** Whether the setting is on, and what the last edit did (rules 40 and 65). */
     private var autoLaunch = false
     private var previousText = ""
     private var typed = false
@@ -137,7 +123,6 @@ class SearchViewModel @Inject internal constructor(
         }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch {
-            // The engine cancels the previous run whenever the text changes, so a late answer never reaches `response`.
             engine.search(local.map { it.text }.distinctUntilChanged()).collect {
                 response.value = it
                 actOnEnterIfDecided()
@@ -161,7 +146,6 @@ class SearchViewModel @Inject internal constructor(
         }
     }
 
-    /** Slash commands ask before they run: a tap or Enter only raises the dialog (parity S12). */
     private fun onCommandEvent(event: SearchEvent): Boolean = when (event) {
         is SearchEvent.CommandClicked -> {
             local.update { it.copy(pendingCommand = event.command) }
@@ -169,7 +153,6 @@ class SearchViewModel @Inject internal constructor(
         }
 
         is SearchEvent.CommandConfirmed -> {
-            // The dialog's Run: the command goes to the host and search closes like it did for an opened result.
             local.update { it.copy(pendingCommand = null) }
             viewModelScope.launch { commandRequests.emit(event.command) }
             close(discardText = true)
@@ -184,7 +167,6 @@ class SearchViewModel @Inject internal constructor(
         else -> false
     }
 
-    /** Banner cards, their buttons and the permission answers belong to the banner source (section 3). */
     private fun onBannerEvent(event: SearchEvent): Boolean = when (event) {
         is SearchEvent.BannerConfirmed -> {
             confirm(event.banner)
@@ -240,8 +222,6 @@ class SearchViewModel @Inject internal constructor(
                 pendingCommand = local.pendingCommand,
             )
         }
-        // A response for an older text is never shown under the new one: its rows and chips would
-        // still open (or send) the previous query. The new run's first answer replaces it.
         val current = response?.takeIf { it.text == local.text }
         val mapped = mappers.of(index).map(current, banners, local.selectedFilter)
         return SearchUiState(
@@ -264,14 +244,6 @@ class SearchViewModel @Inject internal constructor(
         )
     }
 
-    /**
-     * Rules 1 and 5: a key's character wins over the text of the last search, which only comes back for thirty
-     * seconds.
-     *
-     * A text the user typed is never replaced by the text this event carries: the screen re-sends the text it opened
-     * with after a rotation, a window resize or any recomposition of the route, and the edits have to survive that.
-     * [LocalState.editedSinceOpened] remembers that, and closing search clears it so rule 5 applies again.
-     */
     private fun open(initialText: String) {
         previousText = ""
         typed = false
@@ -281,7 +253,6 @@ class SearchViewModel @Inject internal constructor(
         val restored = if (initialText.isEmpty()) memory.restore() else ""
         val text = initialText.ifEmpty { restored }
         if (text.isEmpty()) {
-            // The text of the last search is older than thirty seconds or was discarded: the field opens empty.
             if (local.value.text.isNotEmpty() || local.value.fieldText != null) {
                 local.update { it.copy(text = "", fieldText = FieldTextRequest(""), selectedFilter = null) }
             }
@@ -309,7 +280,6 @@ class SearchViewModel @Inject internal constructor(
         local.update {
             it.copy(
                 text = text,
-                // The text typed here outranks the text the screen opened with, however often it re-sends it.
                 editedSinceOpened = it.editedSinceOpened || text != it.text,
                 selectedFilter = if (text.isBlank()) null else it.selectedFilter,
             )
@@ -322,7 +292,6 @@ class SearchViewModel @Inject internal constructor(
         actOnEnterIfDecided()
     }
 
-    /** Enter pressed while the best match is still undecided acts once, when the decision is made (rule 30). */
     private fun actOnEnterIfDecided() {
         val current = response.value ?: return
         if (!enterPending || current.text != local.value.text || !current.isBestMatchFinal) return
@@ -338,15 +307,10 @@ class SearchViewModel @Inject internal constructor(
         }
     }
 
-    /**
-     * Rule 40: with auto-launch on, a text that only one app matches strongly opens that app without Enter. It fires
-     * at most once per text and never for text search opened with.
-     */
     private fun launchIfUnambiguous(current: SearchResponse) {
         if (!autoLaunch || !typed || current.text != local.value.text) return
         if (autoLaunchedFor == current.text) return
         val apps = current.blocks.firstOrNull { it.source == SearchSource.Apps }?.results.orEmpty()
-        // The synthetic Private Space row is no app: it opens only on a deliberate tap or Enter (rule 55).
         val candidates = apps.filterIsInstance<EntryResult>().filter { !PrivateSpaceSearchEntry.isSynthetic(it.id) }
         val app = AutoLaunch.appToLaunch(previousText, current.text, candidates, composing)
             ?: return
@@ -355,10 +319,6 @@ class SearchViewModel @Inject internal constructor(
         actor.openBest(app, current.text)
     }
 
-    /**
-     * A card's Allow needs a runtime permission, which only the screen can ask for (section 3). Once Android stops
-     * showing its dialog, the card opens this app's settings page instead, where the permission can still be granted.
-     */
     private fun confirm(banner: SearchBanner) {
         val permission = banner.permission
         if (permission != null && local.value.permissionBlocked) {
@@ -369,22 +329,11 @@ class SearchViewModel @Inject internal constructor(
         permission?.let { value -> local.update { state -> state.copy(permissionToAsk = value) } }
     }
 
-    /**
-     * Rule 5: closing keeps the text for thirty seconds, unless a result opened, which discards it. The kept text
-     * lives in [memory] only; the field's request to show it is dropped, so a later open shows it only through
-     * [open], while the thirty seconds last.
-     *
-     * @param requestClose false when search has already left the screen, as on the Home button, so there is nothing
-     *   left to close and the next open must not close at once. A search left after a close has nothing to keep: its
-     *   thirty seconds already run from that close.
-     */
     private fun close(discardText: Boolean = false, requestClose: Boolean = true) {
         if (!requestClose && !local.value.editedSinceOpened) return
         enterPending = false
         val text = if (discardText) "" else local.value.text
         memory.remember(text)
-        // Rule 5 takes over again: the next open brings the text back selected, so edits no longer outrank it.
-        // The old response goes too, so its rows cannot flash on the next open.
         response.value = null
         savedState[KEY_EDITED] = false
         local.update {
@@ -399,7 +348,6 @@ class SearchViewModel @Inject internal constructor(
         }
     }
 
-    /** Keeps one mapper alive while the index instance is the same one. */
     private class MapperCache {
         private var index: AppIndex? = null
         private var mapper: SearchResponseMapper? = null
@@ -434,7 +382,6 @@ class SearchViewModel @Inject internal constructor(
     )
 }
 
-/** No modes wired (previews and tests that do not exercise modes): automatic, no rows. */
 private object IdleModesStore : ModesStore {
     override val modes = flowOf(emptyList<LauncherMode>())
 

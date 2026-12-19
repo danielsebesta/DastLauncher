@@ -11,19 +11,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Runs the slash commands search hands over after the user confirms them (parity S12). The command set maps to
- * places and switches home already has; nothing here reaches the network, a shell or an arbitrary intent.
- */
 @HiltViewModel
 class SearchCommandsViewModel @Inject constructor(
     private val settings: SettingsRepository,
 ) : ViewModel() {
-
-    /**
-     * @param openSettings shows DastLauncher's own settings. The host owns the activity, so opening it stays a
-     *   callback while the writes go through the settings repository.
-     */
     fun onCommand(command: SearchCommand, openSettings: () -> Unit) {
         when (command) {
             SearchCommand.OpenSettings -> openSettings()
@@ -41,10 +32,6 @@ class SearchCommandsViewModel @Inject constructor(
     }
 }
 
-/**
- * The preset after [current] in catalogue order, wrapping at the end. A look no preset produced starts at the
- * first one.
- */
 internal fun nextThemePreset(current: AppearanceSettings): ThemePreset {
     val entries = ThemePreset.entries
     val index = entries.indexOfFirst { it.appearance == current }

@@ -60,10 +60,6 @@ import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
 import kotlin.math.max
 
-/**
- * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb
- * corner and the rail over the column. The A–Z list opens behind the scrim (design brief sections 1 and 5).
- */
 @Composable
 @Suppress("LongMethod")
 internal fun HomeSurface(
@@ -81,8 +77,6 @@ internal fun HomeSurface(
     val thumbSide = scene.state.preferences.thumbSide
     val swipeArm = with(LocalDensity.current) { HomeTokens.SwipeArm.toPx() }
     val column = scene.column
-    // At rest means no list behind the scrim and no sheet or popup over the column (a folder row's sheet included).
-    // Read through derived state: scroll-offset reads change on every frame, and only a flip may recompose.
     val listClosed by remember(scene.state, column) {
         derivedStateOf { !column.listOpen && !scene.state.sheetOpen && scene.state.pausedPrompt == null }
     }
@@ -136,17 +130,11 @@ internal fun HomeSurface(
         ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
             ColumnPane(scene, environment, onEvent, widget, setupCards, contentDirection)
         }
-        // After the column: the list fills the window, and only the sibling composed last gets a touch and stays in
-        // the accessibility tree where two overlap.
         InDirection(contentDirection) { HeaderZone(scene, header, onHeaderHeight) }
         ScrimPanes(scene, atRest, onEvent)
     }
 }
 
-/**
- * A wheel or trackpad scroll down over home at rest opens the app list, as the swipe up does; once it is open the
- * column scrolls itself (accessibility-input spec rule 9).
- */
 @Composable
 private fun Modifier.openListOnWheel(enabled: Boolean, open: () -> Unit): Modifier = onWheelScroll { delta ->
     val opens = delta > 0f && enabled
@@ -154,7 +142,6 @@ private fun Modifier.openListOnWheel(enabled: Boolean, open: () -> Unit): Modifi
     opens
 }
 
-/** The launcher keys home answers while it is the surface showing (accessibility-input spec rule 5). */
 @Composable
 private fun HomeSurfaceKeys(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
     val state = scene.state
@@ -209,13 +196,10 @@ private fun ColumnPane(
     val actions = columnActions(scene, onEvent)
     val widgetSlot = scene.gestures.widgetSlot
     val profileRows = rememberProfileRows(state, onEvent)
-    // Spare room after the last row, so that the last section can also reach the top line (spec rule 15). At rest
-    // the list is not in the column at all, so there is nothing to spare room for.
     val topPadding = metrics.topLine - metrics.columnStart
     column.landingLift = metrics.landingLift()
     val spare = if (column.listOpen) with(density) { (metrics.columnHeight + column.landingLift).toDp() } else 0.dp
     val mask = rememberColumnMask(scene)
-    // The rows read in the language's direction; the strip, the swipe and the plate's reach toward it stay physical.
     InDirection(contentDirection) {
         HomeColumn(
             content = ColumnContent(
@@ -244,11 +228,8 @@ private fun ColumnPane(
             ),
             userScrollEnabled = !column.masked,
             modifier = Modifier
-                // The whole column dips out and back in while an open list closes; read in the layer phase only.
                 .graphicsLayer { alpha = column.closeFade.alpha.value }
                 .padding(top = with(density) { metrics.columnStart.toDp() })
-                // A landscape navigation bar or a display cutout at a side edge: the rows stay clear of it, as the rail
-                // does, so neither reads over the system bar.
                 .absolutePadding(
                     left = with(density) { metrics.leftInset.toDp() },
                     right = with(density) { metrics.rightInset.toDp() },
@@ -256,8 +237,6 @@ private fun ColumnPane(
                 .columnFades(
                     reducedMotion = column.reducedMotion,
                     bottomInset = metrics.bottomInset,
-                    // Fade only while more list content sits below. Read while drawing, so reaching the end of the
-                    // list does not recompose the column.
                     fadeBottom = { column.listState.canScrollForward },
                 )
                 .semantics { customActions = actions },
@@ -283,7 +262,6 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
             onEvent(HomeEvent.OpenSearchRequested)
             true
         },
-        // The non-gesture route to the shade (gestures spec rule 18).
         CustomAccessibilityAction(notifications) {
             onEvent(HomeEvent.NotificationShadeRequested)
             true
@@ -307,11 +285,6 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
     )
 }
 
-/**
- * The column spans the window from the status bar to the bottom edge; what scrolls up to its top edge fades out, and
- * so does what runs off the bottom while more content remains below, across at least the navigation bar's
- * [bottomInset]. With reduced motion neither edge fades.
- */
 @Composable
 private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fadeBottom: () -> Boolean): Modifier {
     val density = LocalDensity.current
@@ -321,11 +294,6 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fad
         .fadeAtBottomEdge(fadeHeight = bottom, fadeWhile = fadeBottom)
 }
 
-/**
- * The one card slot above the favourites: the media card first while something plays (spec 2.6 rule 27), then the
- * not-home card while another app is home (onboarding spec rule 5), then the recently installed card. Returns null
- * when none applies so the favourites keep the column's top line.
- */
 private fun leadingCard(
     state: HomeUiState.Ready,
     gestures: HomeGestures,
@@ -373,11 +341,6 @@ private fun leadingCard(
     }
 }
 
-/**
- * The glance header's place: status-bar inset + 32 dp from the top, its text on the rows' 24 dp axis, straight on the
- * wallpaper (design brief section 1). It moves up with the column when it scrolls, as one list with the rows
- * (spec rule 3), and goes under the scrim while the list is open.
- */
 @Composable
 private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit, onHeight: (Int) -> Unit) {
     val density = LocalDensity.current
@@ -400,16 +363,10 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
             )
             .padding(
                 top = with(density) { (metrics.headerMargin + metrics.blockOffset).toDp() },
-                // The header pads its own lines by this much, so its text lands on the rows' start edge.
                 start = contentStart(preferences.thumbSide, preferences.stripWidthDp.dp, direction) - Spacing.Small,
                 end = if (railOnStart) 0.dp else preferences.stripWidthDp.dp,
             )
-            // Once scrolled off the header must not take the touches or TalkBack focus of the rows, unless the drag
-            // that scrolled it is still going: unplacing it then would cut that drag short.
             .placedWhile { scene.headerAlpha() > 0f || dragging }
-            // The header sits over the column and takes its touches, so a drag that starts on it scrolls the column
-            // too: in a short landscape window the header is much of the screen. Outside the layer below, so the
-            // header moving up with the column does not shrink the drag. Taps and long-presses stay the header's.
             .dragScrollsColumn(scene.column.listState, enabled = !scene.column.masked, interactionSource = drag)
             .graphicsLayer {
                 translationY = -scene.headerShift()
@@ -425,22 +382,17 @@ private fun BoxScope.HeaderZone(scene: HomeScene, header: @Composable () -> Unit
     }
 }
 
-/** The shades under everything on the surface: the header scrim over the wallpaper, then the list scrim over both. */
 @Composable
 private fun SurfaceShades(scene: HomeScene) {
     ListScrimLayer(scene.scrim)
 }
 
-/** The panes that float over the scrim: the corner actions and the rail with its teach hint (parity O4). */
 @Composable
 private fun BoxScope.ScrimPanes(scene: HomeScene, atRest: Boolean, onEvent: (HomeEvent) -> Unit) {
     ProvideScrimContentColors(onScrim = scene.scrim.coversWallpaper) {
         BottomCornerPanes(scene, onEvent)
         val railEffects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val railSpatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-        // The rail travels in from the thumb edge it lives on and back out when a sheet takes the screen. The
-        // surface pins its layout direction, so the thumb side is the physical side here in RTL too. The travel
-        // is a share of the pane, which spans the surface, so it stays a short settle rather than a crossing.
         val railTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
         AnimatedVisibility(
             visible = !scene.state.sheetOpen && scene.state.preferences.showRail,

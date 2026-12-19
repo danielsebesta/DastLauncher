@@ -38,17 +38,6 @@ import kotlin.math.roundToInt
 import androidx.core.util.Consumer as IntentConsumer
 import java.util.function.Consumer as BlurStateConsumer
 
-/**
- * Home with search on top of it. Search is an overlay, not a destination: home stays composed underneath so Back and
- * the Home button return to it as it was (gestures spec rules 13 and 15). Only overlays register back callbacks; the
- * home root does not.
- *
- * @param home shows home; calling its first argument asks for search, with the character a hardware key typed if
- *   there was one, and its second says whether search is open, so home treats a Home press as one that closes an
- *   overlay rather than as the binding (rule 13).
- * @param search shows search with its opening text, blur availability and draw-phase overlay progress; its close
- *   callback closes it. Search registers the Back callback itself.
- */
 @Composable
 internal fun HomeWithSearch(
     home: @Composable (onOpenSearch: (String) -> Unit, covered: Boolean, modifier: Modifier) -> Unit,
@@ -61,7 +50,6 @@ internal fun HomeWithSearch(
     modifier: Modifier = Modifier,
 ) {
     var searchOpen by rememberSaveable { mutableStateOf(false) }
-    // Not saveable: the opening text is typed text, and rule 66 keeps it in memory only.
     var searchText by remember { mutableStateOf("") }
     var crossWindowBlurEnabled by remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -69,7 +57,6 @@ internal fun HomeWithSearch(
     val window = activity?.window
     val windowManager = remember(context) { context.getSystemService(WindowManager::class.java) }
     val blurRadiusPx = with(LocalDensity.current) { Sizes.SearchBackgroundBlurRadius.toPx().roundToInt() }
-    // A key pressed while search is still opening would otherwise be lost, so it joins the text it opens with (rule 2).
     val openSearch: (String) -> Unit = { text ->
         searchText = if (searchOpen) searchText + text else text
         searchOpen = true
@@ -84,7 +71,6 @@ internal fun HomeWithSearch(
             crossWindowBlurEnabled = blurAvailable
             window.setSearchBlur(if (blurAvailable) blurRadiusPx else 0)
         } else if (crossWindowBlurEnabled) {
-            // Keep the blur through the exit fade, then drop it; reopening cancels the wait.
             delay(BLUR_EXIT_MILLIS)
             crossWindowBlurEnabled = false
             window.setSearchBlur(0)
@@ -98,7 +84,6 @@ internal fun HomeWithSearch(
     ) { open -> if (open) 1f else 0f }
 
     Box(modifier.fillMaxSize()) {
-        // Screen readers must not wander into the home layers behind the search surface.
         home(
             openSearch,
             searchOpen,
@@ -116,10 +101,6 @@ internal fun HomeWithSearch(
     }
 }
 
-/**
- * Whether the window can blur behind search. The listener lives as long as the window does, not as long as search is
- * open: keying it on the open flag dropped the blur (and jumped the scrim alpha) at the start of the exit fade.
- */
 @Composable
 private fun rememberBlurAvailable(window: Window?, windowManager: WindowManager?): Boolean {
     var available by remember { mutableStateOf(false) }
@@ -139,7 +120,6 @@ private fun rememberBlurAvailable(window: Window?, windowManager: WindowManager?
     return available
 }
 
-/** Search rule 1: on home, a printable key, the Search key or Ctrl+F opens search and the key keeps its character. */
 @Composable
 private fun OpenOnSearchKey(onKey: (String) -> Unit) {
     val activity = LocalActivity.current as? HomeActivity
@@ -150,7 +130,6 @@ private fun OpenOnSearchKey(onKey: (String) -> Unit) {
     }
 }
 
-/** Pressing Home while [enabled] runs [onClose] instead of home's binding (gestures spec rule 13). */
 @Composable
 internal fun CloseOnHomeButton(enabled: Boolean, onClose: () -> Unit) {
     val activity = LocalActivity.current as? ComponentActivity
@@ -175,13 +154,8 @@ private fun HomeWithSearchPreview() {
     }
 }
 
-/**
- * Blurs behind the window on Android S and later, where the effect exists at all: on earlier releases the call is
- * absent from the platform, so it must not run there even though the listener is only wired from S onwards.
- */
 private fun Window.setSearchBlur(radius: Int) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setBackgroundBlurRadius(radius)
 }
 
-/** How long the background blur outlives closing search, covering the exit fade. */
 private const val BLUR_EXIT_MILLIS = 400L

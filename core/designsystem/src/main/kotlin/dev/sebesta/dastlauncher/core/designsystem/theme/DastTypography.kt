@@ -10,32 +10,6 @@ import androidx.compose.ui.text.font.FontWeight
 import dev.sebesta.dastlauncher.core.designsystem.R
 import java.io.File
 
-/**
- * The Material 3 type scale, retuned for the bundled faces by [forBundledFont], in one of the two bundled variable
- * fonts (see the Allo and Plus Jakarta Sans entries in the root `NOTICE`, and `core/designsystem/licenses/`). One
- * variable file per font serves every role; the
- * `FontVariation` axes pin each role. Allo's axes: `wght` 100-900, `opsz` 9-32, `ROND` 0-100 (roundness; 90 is the
- * roundest setting used). Plus Jakarta Sans has one axis, `wght` 200-800.
- *
- * Where each style is used:
- * - `titleMedium`: app row labels.
- * - `bodyMedium`: notification preview lines.
- * - `labelLarge`: section headers.
- * - `labelSmall`: status tags on rows ("Paused", "New").
- * - `displaySmall`: the rail's letter bubble.
- * - `titleMedium`, `bodyMedium`: inline banners and empty states.
- * - `headlineSmall`: dialog titles and routine page headings, in the label face like the page titles.
- * - `headlineLarge`: the onboarding headings, in the display face.
- * - The emphasized styles: the glance header only.
- *
- * Display and headline styles also carry `fontFeatureSettings = "tnum"` (tabular figures), which the clock and
- * the letter bubble need so digits do not change width while the time ticks or the rail moves.
- *
- * @param font the family to draw in: a bundled one, or [LauncherFont.System] for the platform type.
- * @param fontSize the launcher's own text size; every style's size is multiplied by its scale (parity C7).
- * @param customFontFile the picked font file (parity C8); while set it wins over both bundled choices and keeps
- *   the role weights the bundled scale assigns.
- */
 internal fun dastTypography(
     font: LauncherFont,
     fontSize: FontSize = FontSize.Default,
@@ -47,8 +21,6 @@ internal fun dastTypography(
     val base = Typography().forBundledFont().scaled(fontSize.scale)
     val roles = when (font) {
         LauncherFont.PlusJakartaSans -> PlusJakartaFamilies
-
-        // The platform font only reaches a bundled scale when a picked file replaced the family.
         LauncherFont.Allo, LauncherFont.System -> AlloFamilies
     }
     val bundled = Typography(
@@ -60,8 +32,6 @@ internal fun dastTypography(
         displaySmallEmphasized = base.displaySmallEmphasized.role(roles.display, FontWeight.SemiBold, true),
         headlineLarge = base.headlineLarge.role(roles.display, FontWeight.SemiBold, tabular = true),
         headlineMedium = base.headlineMedium.role(roles.display, FontWeight.SemiBold, tabular = true),
-        // A dialog's title (the component default) and a routine page's heading: the page title's calm face, so a
-        // dialog never reads louder than the screen it opens from. The larger headlines stay the onboarding's moment.
         headlineSmall = base.headlineSmall.role(roles.label, FontWeight.Medium, tabular = true),
         headlineLargeEmphasized = base.headlineLargeEmphasized.role(roles.display, FontWeight.SemiBold, true),
         headlineMediumEmphasized = base.headlineMediumEmphasized.role(roles.display, FontWeight.SemiBold, true),
@@ -92,7 +62,6 @@ internal fun dastTypography(
     }
 }
 
-/** The four role faces of one bundled font: the display face, the heavy glance clock, the label and the body face. */
 private class RoleFamilies(
     val display: FontFamily,
     val clock: FontFamily,
@@ -114,10 +83,6 @@ private val PlusJakartaFamilies = RoleFamilies(
     body = plusJakartaSansFamily(weight = 400f),
 )
 
-/**
- * The heavy face the two-line glance clock draws in, so the clock follows a font change without a row of its own;
- * the platform choice asks for the default family's, as it has no face of its own here.
- */
 internal val glanceBoldClockFamily: FontFamily
     get() = when (LauncherFontState.font) {
         LauncherFont.PlusJakartaSans -> PlusJakartaFamilies.clock
@@ -150,7 +115,6 @@ private fun TextStyle.role(fontFamily: FontFamily, weight: FontWeight, tabular: 
     fontFeatureSettings = if (tabular) "tnum" else fontFeatureSettings,
 )
 
-/** Every style in [fontFamily]; sizes, weights, letter spacing and the rest of each style are untouched. */
 private fun Typography.withFontFamily(fontFamily: FontFamily): Typography {
     fun TextStyle.inFamily() = copy(fontFamily = fontFamily)
     return copy(

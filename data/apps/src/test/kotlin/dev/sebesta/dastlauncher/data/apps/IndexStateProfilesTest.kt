@@ -7,7 +7,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The in-memory index state: profile eviction, loading progress and the next "New" tag expiry. */
 class IndexStateProfilesTest {
     private fun activity(
         packageName: String,
@@ -65,7 +64,6 @@ class IndexStateProfilesTest {
         assertEquals(true, locked.profile(20)?.isQuietModeEnabled)
         assertEquals(emptyList<PlatformActivity>(), locked.activitiesOf(20))
         assertEquals(listOf("example.alpha"), locked.activitiesOf(0).map { it.packageName })
-        // An unknown serial changes nothing but still drops no other profile.
         assertEquals(state().profiles, state().withLockedProfile(99).profiles)
     }
 

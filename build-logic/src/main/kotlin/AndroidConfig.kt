@@ -15,7 +15,6 @@ internal fun Project.configureAndroid(android: CommonExtension) {
     android.lint.apply {
         abortOnError = true
         lintConfig = rootProject.file("config/lint/lint.xml")
-        // CI fails on any warning; local builds only report them so work in progress is not blocked.
         warningsAsErrors = providers.environmentVariable("CI").isPresent
     }
     configureJavaToolchain()

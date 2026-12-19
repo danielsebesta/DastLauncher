@@ -32,13 +32,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records every page of settings in light, dark, 200 % font scale and right to left, in dark at 200 % font scale
- * and in a seeded colour scheme.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -61,7 +54,6 @@ internal class SettingsScreenshotTest(
                 LocalDensity provides Density(density.density, fontScale = variant.fontScale),
                 LocalLayoutDirection provides variant.layoutDirection,
             ) {
-                // Same theme as SettingsPreviewTheme, spelled out so the seed variant needs no src/main change.
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
                     colorSource = ColorSource.Seed(

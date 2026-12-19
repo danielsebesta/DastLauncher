@@ -3,9 +3,6 @@ package dev.sebesta.dastlauncher.feature.widgets.ui
 import androidx.compose.ui.geometry.Rect
 import dev.sebesta.dastlauncher.data.widgets.WidgetHeightBounds
 
-/**
- * Callbacks and resize state passed to [HomeInlineWidgetsSlot].
- */
 internal class HomeInlineSlotActions(
     val onOptions: (String) -> Unit,
     val onReplace: (String) -> Unit,
@@ -22,6 +19,5 @@ internal class HomeInlineSlotActions(
     val resizeBounds: WidgetHeightBounds? = null,
     val onResizeHeight: (Int) -> Unit = {},
     val onResizeEnd: () -> Unit = {},
-    /** Where the open resize frame is in the window, or null when it closes, so home leaves its touches alone. */
     val onEditorBounds: (Rect?) -> Unit = {},
 )

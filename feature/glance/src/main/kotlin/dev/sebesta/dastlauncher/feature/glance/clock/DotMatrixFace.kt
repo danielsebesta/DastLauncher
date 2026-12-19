@@ -29,25 +29,6 @@ import java.util.Calendar
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/**
- * The time as a matrix of lit dots, drawn from [DotMatrixGlyphs] in the draw phase only.
- *
- * The dots use the same monochrome ink as the text clock styles. There is no background, outline or glow, so the
- * style reads as a font drawn straight on the wallpaper. Brightness scales the dots' opacity.
- *
- * A minute change springs the dots that differ: each dot's alpha (and a little of its radius) runs on the
- * expressive effects spring from the old pattern to the new one, and a change that lands mid-spring retargets from
- * where the dots are instead of queueing. Reduced motion swaps the pattern at once. Nothing here recomposes per
- * frame or per second: the spring and the seconds are state read inside the canvas, so they invalidate the draw
- * alone, and without seconds nothing updates between minutes at all.
- *
- * The matrix is as tall as the large clock step and as wide as that makes it, capped by the width it is given, so
- * a 200 % font or a narrow display shrinks the cells instead of clipping the last digit. Seconds and the date
- * ride in the same dots at a smaller cell, below and beside the minutes rather than stretching the time's width.
- *
- * @param dateDots the numeric date to draw under the time when [DotMatrixClockOptions.showDate] is on, in the
- *   locale's own order; empty draws no date whatever the option says, as in the style tile.
- */
 @Composable
 internal fun DotMatrixFace(
     parts: ClockParts,
@@ -288,12 +269,6 @@ private fun DrawScope.drawDate(
     )
 }
 
-/**
- * One pattern of monochrome dots at [origin] with nothing behind them, and a
- * dot the spring is moving between the two at the alpha and radius its progress gives it. [leaving] is the pattern
- * being left, or null when the spring has settled; a column count that differs (an hour gaining a digit) leaves
- * the extra columns to fade in from nothing.
- */
 private fun DrawScope.drawPattern(
     pattern: List<List<Boolean>>,
     leaving: List<List<Boolean>>?,
@@ -336,7 +311,6 @@ private fun currentSecond(): Int = Calendar.getInstance().get(Calendar.SECOND)
 
 private fun millisToNextSecond(): Long = MILLIS_PER_SECOND - (System.currentTimeMillis() % MILLIS_PER_SECOND) + 1
 
-/** The matrix height against the large clock step's font size, so the dots sit where the digits sat. */
 private const val HEIGHT_SHARE = 1.15f
 
 private const val SECONDS_SCALE = 0.45f

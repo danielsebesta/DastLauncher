@@ -38,7 +38,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The focus ring shows for keyboard focus, on every control that takes the theme's indication, and not for touch. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -105,21 +104,12 @@ class FocusRingTest {
         assertNotEquals(atRest, ringPixel(row))
     }
 
-    /**
-     * The first key press puts a window into keyboard input mode, and only in that mode can a clickable take focus;
-     * [node] then gets the focus a Tab would have given it. The test host does not route a key to the mode switch,
-     * so the switch is made the way the window makes it.
-     */
     private fun focusByKeyboard(node: SemanticsNodeInteraction) {
         composeRule.runOnUiThread { inputMode?.requestInputMode(InputMode.Keyboard) }
         node.performSemanticsAction(SemanticsActions.RequestFocus)
         composeRule.waitForIdle()
     }
 
-    /**
-     * The pixel in the middle of the ring's left edge: half its width outside a control that draws its ring around
-     * itself, inside one whose container clips (the halo and half the ring in from the edge).
-     */
     private fun ringPixel(node: SemanticsNodeInteraction, inside: Boolean = false): Color {
         val bounds = node.fetchSemanticsNode().boundsInRoot
         val density = composeRule.density

@@ -29,12 +29,6 @@ import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 
-/**
- * The Folder popup of `:feature:apppopup`, opened by a folder row: the folder's apps, with Rename, Edit members and
- * Delete folder. It is the centred card the Row popup is too (app-popup rules 35 to 40 and 54): 28 dp corners, equal
- * margins, over the same scrim. With [popupWidgets] it also holds the folder's one widget and an "Add widget" row
- * (parity W8).
- */
 @Composable
 internal fun HomeFolderSheet(
     content: FolderSheetContent?,
@@ -79,7 +73,6 @@ internal fun HomeFolderSheet(
     )
 }
 
-/** A member's own icon at the size and with the badge of its favourite row (app-popup rule 36). */
 @Composable
 private fun FolderMemberIcon(member: FolderMember) {
     val id = entryIdOf(member.id)

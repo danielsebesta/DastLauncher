@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.home.dastbutton
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 
-/**
- * The home event that carries out a Dast Button action: the same event the gesture, the home menu or the corner
- * sheet already raise for it, so the button has no dispatcher of its own. Null for [DastButtonAction.Nothing].
- */
 internal fun DastButtonAction.toHomeEvent(): HomeEvent? = when (this) {
     DastButtonAction.Search -> HomeEvent.OpenSearchRequested
 

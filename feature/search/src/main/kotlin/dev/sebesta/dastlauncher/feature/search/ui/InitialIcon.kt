@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import dev.sebesta.dastlauncher.core.designsystem.component.AppIconContainer
 
-/** A contact's monogram or a shortcut's first letter, shaped like an app icon, until real icons are loaded. */
 @Composable
 internal fun InitialIcon(text: String) {
     AppIconContainer {

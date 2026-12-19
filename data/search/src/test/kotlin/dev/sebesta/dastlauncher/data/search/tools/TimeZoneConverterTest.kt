@@ -8,7 +8,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.ZoneOffset
 
-/** Time-zone questions, with the clock and the device zone fixed so the answer does not depend on the machine. */
 class TimeZoneConverterTest {
     private val prague = ZoneId.of("Europe/Prague")
     private val utc = ZoneOffset.UTC
@@ -71,7 +70,6 @@ class TimeZoneConverterTest {
 
     @Test
     fun `a gap in the spring-forward moves to the later offset`() {
-        // 2026-03-08 is the New York spring-forward: 02:00 becomes 03:00, so 02:30 does not exist.
         val transition = converter("2026-03-08T15:00:00Z", utc)
         val gap = transition.convert("2:30 New York")
         assertEquals("07:30", gap?.time)
@@ -80,7 +78,6 @@ class TimeZoneConverterTest {
 
     @Test
     fun `an overlap in the fall-back keeps the earlier offset`() {
-        // 2026-11-01 is the New York fall-back: 01:30 happens twice. The earlier one is still EDT, 05:30 UTC.
         val transition = converter("2026-11-01T15:00:00Z", utc)
         assertEquals("05:30", transition.convert("1:30 New York")?.time)
         assertEquals("05:30", transition.convert("1:30 America/New_York")?.time)

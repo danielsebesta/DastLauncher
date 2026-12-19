@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.glance
 import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import javax.inject.Inject
 
-/**
- * Battery in the adaptive slot (glance spec 2.3 item 3): Smart shows charging, low, or saver; Always also shows a
- * calm percent when nothing else applies; Off hides the battery entirely.
- */
 internal class BatterySlotRule @Inject constructor(
     private val battery: BatterySource,
     private val preferences: GlancePreferences,

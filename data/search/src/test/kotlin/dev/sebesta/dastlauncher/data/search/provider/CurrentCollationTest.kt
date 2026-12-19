@@ -8,7 +8,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
-/** Equal-ranked results are ordered by the language the app is in now, not the one the process started in. */
 @RunWith(RobolectricTestRunner::class)
 internal class CurrentCollationTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
@@ -17,7 +16,6 @@ internal class CurrentCollationTest {
     fun `the order follows a per-app language switch`() {
         RuntimeEnvironment.setQualifiers("de")
         val collation = CurrentCollation(context)
-        // German files Ä with A; Swedish puts it after Z.
         assertTrue(collation.compare("Äpfel", "Zebra") < 0)
 
         RuntimeEnvironment.setQualifiers("sv")

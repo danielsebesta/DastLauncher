@@ -168,12 +168,10 @@ class AppCatalogSnapshotStoreTest {
             snapshotStore = store,
         )
 
-        // Run queued LoadCachedSnapshot and first blocked Snapshot attempt.
         testScheduler.runCurrent()
         assertEquals(AppIndexStatus.Ready, repository.index.value.status)
         assertEquals(listOf("CachedApp"), repository.index.value.entries.map { it.label })
 
-        // Unblock PackageManager and refresh: live index replaces cached snapshot and persists new snapshot.
         gate.complete(Unit)
         repository.refresh()
         advanceUntilIdle()

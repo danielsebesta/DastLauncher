@@ -11,10 +11,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * Folders a test controls, kept with the favourites rows of [library] the way the store keeps them: a new folder is
- * appended to the rows, and a folder that loses its last member is gone. Private apps are refused.
- */
 internal class FakeHomeFolderSource(private val library: FakeHomeLibrarySource) : HomeFolderSource {
     val stored = MutableStateFlow<List<Folder>>(emptyList())
     private var nextId = 1L

@@ -16,11 +16,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import javax.inject.Inject
 
-/**
- * The torch through `CameraManager.setTorchMode`, which needs no camera permission, followed by a `TorchCallback`;
- * the system-app actions through `PackageManager` against the manifest's queries; the lock through the one
- * accessibility service home already uses.
- */
 internal class AndroidDastButtonDevice @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : DastButtonDevice {
@@ -74,7 +69,6 @@ internal class AndroidDastButtonDevice @Inject constructor(
             context.packageManager.queryIntentActivities(intent, 0).isNotEmpty()
         }
 
-    /** The back camera's flash when there is one, else any camera with a flash unit. */
     private fun findTorch(manager: CameraManager): String? = try {
         val withFlash = manager.cameraIdList.filter { id ->
             manager.getCameraCharacteristics(id).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true

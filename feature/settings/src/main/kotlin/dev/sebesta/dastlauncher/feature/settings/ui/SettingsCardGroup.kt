@@ -12,10 +12,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The card group of every settings page, inset so the cards line up with the section headers. The inset lives here
- * because [SegmentedCardGroup] is also used edge to edge inside bottom sheets.
- */
 @Composable
 internal fun SettingsCardGroup(
     modifier: Modifier = Modifier,

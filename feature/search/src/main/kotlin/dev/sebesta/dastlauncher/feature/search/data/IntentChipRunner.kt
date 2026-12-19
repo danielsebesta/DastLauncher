@@ -14,10 +14,6 @@ import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import javax.inject.Inject
 
-/**
- * Runs chips as intents, so the app needs no permission for them: the dialler only opens with the number filled in
- * and never dials, and the browser gets the address. Search text leaves the app only here (rule 65).
- */
 internal class IntentChipRunner @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ChipRunner {
@@ -32,7 +28,6 @@ internal class IntentChipRunner @Inject constructor(
         false
     }
 
-    /** No app answers the system web search: the text goes to the default engine's address in the browser instead. */
     private fun fallbackFor(chip: ActionChip): Intent? =
         (chip as? ActionChip.Web)?.takeIf { it.url == null }?.let {
             viewIntent(WebEngine.Default.urlFor(it.text).orEmpty())
@@ -70,7 +65,6 @@ internal class IntentChipRunner @Inject constructor(
         }
     }
 
-    /** What the action is applied to. A phone number keeps digits and a leading plus: the rest is how it was typed. */
     private val TypedValue.target: String
         get() = when (this) {
             is TypedValue.PhoneNumber -> number.filterIndexed { index, c -> c.isDigit() || (index == 0 && c == '+') }

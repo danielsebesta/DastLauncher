@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The stored form of a gesture binding: stable wire names, legacy names, damaged values. */
 class GestureActionCodecStoredFormTest {
     private val fallback = GestureAction.OpenSearch
 
@@ -45,8 +44,6 @@ class GestureActionCodecStoredFormTest {
 
     @Test
     fun `a private space profile is never a stored binding`() {
-        // BoundAppProfile has no Private entry, so a planted or newer value naming one
-        // fails closed to the gesture's default instead of binding a private app.
         assertEquals(
             fallback,
             GestureActionCodec.decode("open_app|example.secret|example.Main|Private", fallback),
@@ -68,7 +65,6 @@ class GestureActionCodecStoredFormTest {
 
     @Test
     fun `the legacy open-an-app entry reads as unbound not as the default`() {
-        // It named no app, so there is nothing to bind; the caller's default must not win.
         assertEquals(GestureAction.Nothing, GestureActionCodec.decode("OpenAnApp", fallback))
         assertEquals(GestureAction.Nothing, GestureActionCodec.decode("open_an_app", fallback))
     }

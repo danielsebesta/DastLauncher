@@ -31,14 +31,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the body of the explanation sheet a guarded settings row opens — here the lock service disclosure — in
- * light, dark, 200 % font scale and RTL. The content is captured without the modal wrapper, like the widget options:
- * a dialog composition does not see the test's density and layout direction overrides.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -61,7 +53,6 @@ internal class ExplanationSheetScreenshotTest(
                 LocalLayoutDirection provides variant.layoutDirection,
             ) {
                 DastLauncherTheme(darkTheme = variant.darkTheme) {
-                    // A Surface, not a plain background: it provides the content colour the sheet draws on.
                     Surface(
                         color = MaterialTheme.colorScheme.background,
                         modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),

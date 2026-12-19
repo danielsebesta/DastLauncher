@@ -11,25 +11,6 @@ import kotlinx.coroutines.flow.first
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/**
- * Writes the listed-shortcuts section of a confirmed import plan. The section owns the registry and
- * the placements only it can name, so applying it is a replacement, not a merge:
- *
- * - a shortcut listed on this phone but not in the file is removed from the list, with its favourite
- *   row, folder membership and label, exactly as "Remove from list" does;
- * - the registry becomes the file's, in one store write;
- * - each record's favourite row, folder membership and custom label are put where the file says, or
- *   taken away where the file says there is none. A folder the file names and this phone does not
- *   have (a folder of shortcuts alone has no app section to create it) is created at its place.
- *
- * It runs after the favourites, folders and renames sections, whose clear-then-add writes would
- * otherwise take the shortcut placements with them. Afterwards the complete pinned set of every
- * touched package is reported to the platform (app-popup rule 51): a restored PWA is only pinned on
- * this phone once the platform is told, and a removed one only unpinned the same way. The report is
- * the stored set after the writes, never a delta.
- *
- * A write the store refuses fails the section like a thrown error, so the caller's rollback sees it.
- */
 internal class ListedShortcutBackupApplier(
     private val library: LibraryStore,
     private val reportPinned: suspend (key: ShortcutKey, pinnedIds: Set<String>) -> Unit,
@@ -77,11 +58,6 @@ internal class ListedShortcutBackupApplier(
         }
     }
 
-    /**
-     * The folder a record names: name and favourite position together, as the folders section names
-     * it. Positions shift when the favourites section pruned a row, so a lone folder of that name is
-     * still the folder; with several, the first one this apply has not already claimed.
-     */
     private suspend fun findFolder(name: String, order: Int, claimed: Set<Long>): Folder? {
         val folders = library.folders.first()
         val favourites = library.favourites.first()
@@ -120,7 +96,6 @@ internal class ListedShortcutBackupApplier(
         for (record in records.filter { it.favouriteOrder == null }) {
             val target = LibraryTarget.Shortcut(record.toKey())
             if (library.favourites.first().any { it is FavouriteItem.Shortcut && it.key == record.toKey() }) {
-                // Listed by now, so this takes the row alone and leaves list, folder and label.
                 requireWritten(library.removeFavourite(target))
             }
         }
@@ -137,7 +112,6 @@ internal class ListedShortcutBackupApplier(
         }
     }
 
-    /** The complete stored pinned set of each touched package and profile, after every write. */
     private suspend fun reportTouched(touched: List<ShortcutKey>) {
         val favourites = library.favourites.first()
         val folders = library.folders.first()

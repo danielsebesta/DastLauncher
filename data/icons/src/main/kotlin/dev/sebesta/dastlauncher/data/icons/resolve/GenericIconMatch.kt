@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
-/**
- * Matches a pack's generic `:KEY` items after [StaticIconMatch] finds no exact component.
- * Keys are tried in [PackGenericIconKey.lookupOrder] intersected with [PackGenericIconKeySuggestions].
- */
 internal object GenericIconMatch {
     fun drawable(
         pack: IconPackCatalog,

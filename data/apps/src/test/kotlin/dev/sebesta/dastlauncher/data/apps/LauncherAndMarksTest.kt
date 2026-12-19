@@ -11,7 +11,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
-/** Launch routing, launch marks, the system-read guard and the private-space defaults. */
 class LauncherAndMarksTest {
     private class FakeStarter : ActivityStarter {
         val calls = mutableListOf<String>()
@@ -63,7 +62,6 @@ class LauncherAndMarksTest {
 
         assertTrue(launcher.launch(AppEntryId("example.launcher", "example.Home", 0)))
         assertEquals(emptyList<String>(), starter.calls)
-        // A settings opener that refuses reports the launch as failed.
         val refusing = DefaultAppLauncher(starter, opener { false }, "example.launcher")
         assertFalse(refusing.launch(AppEntryId("example.launcher", "example.Home", 0)))
     }

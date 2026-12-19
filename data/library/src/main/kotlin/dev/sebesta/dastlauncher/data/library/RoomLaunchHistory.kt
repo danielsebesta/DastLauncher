@@ -31,7 +31,6 @@ internal class RoomLaunchHistory(
     }
 
     override suspend fun recordLaunch(app: AppKey): Boolean {
-        // Private apps, blanks and DastLauncher's own entry are refused before anything is written.
         if (app.packageName == ownPackageName) return false
         val identity = app.identity() ?: return false
         val storedProfile = checkNotNull(app.profile.stored())
@@ -91,7 +90,6 @@ internal class RoomLaunchHistory(
     }
 }
 
-/** The default half-life of a launch score: 7 days (parity H5/L6 groundwork). */
 const val LAUNCH_HISTORY_HALF_LIFE_DAYS = 7L
 
 private const val MILLIS_PER_DAY = 86_400_000L

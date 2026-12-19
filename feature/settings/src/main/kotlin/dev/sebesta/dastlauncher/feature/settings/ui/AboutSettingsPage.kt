@@ -24,7 +24,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsLink
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/** Version, app info, the way back to another launcher, changelog, licence and source (settings spec rule 25). */
 @Composable
 internal fun AboutSettingsPage(
     state: SettingsUiState,

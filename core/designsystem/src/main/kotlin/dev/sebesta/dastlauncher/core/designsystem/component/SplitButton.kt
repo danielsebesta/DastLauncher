@@ -30,24 +30,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-// SplitButtonLayout and the SplitButtonDefaults buttons are stable in Material 3 1.5.0, so this file needs no
-// experimental opt-in. The wrapper exists for the house rules below, not to hide an annotation.
-
-/**
- * A primary action with a menu of its variants beside it: "Open" with "Open in work profile" and friends behind
- * the chevron. The wide half runs [onClick] at once; the narrow half only opens the menu, so the common case
- * stays one tap.
- *
- * The menu itself is the caller's, in [menu], anchored to this button's box; [menuExpanded] is hoisted so the
- * caller closes it on selection and on dismiss. TalkBack hears the narrow half as [menuContentDescription]
- * ("More ways to open") with an expanded or collapsed state, never as a bare "on/off" toggle, and the chevron
- * is decorative. The chevron turns to point down while the menu is open, on the theme's spatial spring (a snap
- * under reduced motion); the turn reverses in RTL, where the auto-mirrored chevron starts pointing the other
- * way. At a 200 % font scale the label wraps inside a button that grows past [Sizes.MinTouchTarget] instead of
- * ellipsising, so keep [label] to a word or two.
- *
- * @param icon an optional glyph before the label; it is decorative, so pass a null content description.
- */
 @Composable
 fun DastSplitButton(
     label: String,
@@ -62,8 +44,6 @@ fun DastSplitButton(
 ) {
     val expandedState = stringResource(R.string.designsystem_state_expanded)
     val collapsedState = stringResource(R.string.designsystem_state_collapsed)
-    // The chevron glyph is auto-mirrored: in RTL it points to the start, so the quarter turn to "down" goes the
-    // other way or it would end up pointing up.
     val downTurn = if (LocalLayoutDirection.current == LayoutDirection.Ltr) DOWN_TURN else -DOWN_TURN
     val chevronTurn by animateFloatAsState(
         targetValue = if (menuExpanded) downTurn else 0f,

@@ -5,7 +5,6 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class QueryActionParserTest {
-
     @Test
     fun `alarms, Czech and English, with labels kept as written`() {
         assertEquals(QueryAction.SetAlarm(7, 30), QueryActionParser.parse("budík 7:30"))
@@ -63,8 +62,6 @@ class QueryActionParserTest {
         assertNull(QueryActionParser.parse("banka"))
         assertNull(QueryActionParser.parse("hodiny"))
         assertNull(QueryActionParser.parse("my timer app"))
-        // By shape "call of duty" is a call to "of duty": the host must show the action beside app
-        // matches, never instead of them (see README).
         assertEquals(QueryAction.Call("of duty"), QueryActionParser.parse("call of duty"))
     }
 }

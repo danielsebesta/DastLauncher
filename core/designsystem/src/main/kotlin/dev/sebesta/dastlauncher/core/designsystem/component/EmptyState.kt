@@ -26,18 +26,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.onWallpaperScrim
 
-/**
- * What a list shows when it has nothing to show, with the way out as a button: "All apps are hidden" with
- * "Show hidden apps", "No results", "No favourites yet".
- *
- * Every state that can be acted on carries its action here, in the state itself, rather than leaving the user
- * to find the way out elsewhere on the screen: [actionLabel] is the fix ("Retry", "Show hidden apps") and
- * [secondaryActionLabel] the quieter alternative beside it. A state with no action is a deliberate choice for
- * a state nothing can change (an empty summary whose footer already closes it), not the default.
- *
- * @param announce true for an error state that replaces content the user was looking at: TalkBack speaks the
- *   title and message as they appear instead of leaving the failure silent until the user explores.
- */
 @Composable
 fun EmptyState(
     title: String,
@@ -116,8 +104,6 @@ private fun EmptyStateActions(
         verticalArrangement = Arrangement.spacedBy(Spacing.Small),
     ) {
         if (actionLabel != null) {
-            // The way out is a thumb target, not a caption: keep the minimum touch height even when the button
-            // draws shorter.
             FilledTonalButton(
                 onClick = onAction,
                 modifier = Modifier.heightIn(min = Sizes.MinTouchTarget),

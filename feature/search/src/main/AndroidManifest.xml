@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- Typed-value and web chips start other apps; these let the system tell us whether one exists, an app store included. No permission. -->
   <queries>
     <intent>
       <action android:name="android.intent.action.VIEW" />

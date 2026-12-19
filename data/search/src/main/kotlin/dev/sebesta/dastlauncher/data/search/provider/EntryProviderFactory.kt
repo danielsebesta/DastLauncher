@@ -12,11 +12,9 @@ import kotlinx.coroutines.flow.Flow
 import java.util.Locale
 import javax.inject.Inject
 
-/** Builds providers over lists of [SearchEntry], so that apps, shortcuts, settings and contacts rank alike. */
 internal class EntryProviderFactory @Inject constructor(
     private val usage: UsageStore,
     private val normalizer: TextNormalizer,
-    // Scanning and ranking are CPU work; the IO pool would let stale keystrokes run beside new ones.
     @DefaultDispatcher private val dispatcher: CoroutineDispatcher,
     private val collation: CurrentCollation = CurrentCollation.of(Locale.getDefault()),
 ) {

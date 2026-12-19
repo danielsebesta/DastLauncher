@@ -18,8 +18,6 @@ import javax.crypto.spec.SecretKeySpec
 internal const val ENCRYPTED_FORMAT_VERSION: Int = 1
 internal const val DEFAULT_KDF_ITERATIONS: Int = 600_000
 
-// A crafted header must not turn one password attempt into minutes of CPU, and a file written with a
-// trivial iteration count must not be accepted as if it were protected.
 internal const val MIN_KDF_ITERATIONS: Int = 100_000
 internal const val MAX_KDF_ITERATIONS: Int = 2_000_000
 internal const val SALT_BYTES: Int = 16
@@ -98,7 +96,6 @@ private fun headerRefusal(bytes: ByteArray): EncryptedBackupRefusal? = when {
 
     bytes.size - ENCRYPTED_HEADER_BYTES < GCM_TAG_BYTES -> EncryptedBackupRefusal.MALFORMED
 
-    // Refuse before the KDF runs: no plaintext over the document ceiling can be a valid backup.
     bytes.size > BackupCodec.MAX_DOCUMENT_BYTES + ENCRYPTED_HEADER_BYTES + GCM_TAG_BYTES ->
         EncryptedBackupRefusal.MALFORMED
 

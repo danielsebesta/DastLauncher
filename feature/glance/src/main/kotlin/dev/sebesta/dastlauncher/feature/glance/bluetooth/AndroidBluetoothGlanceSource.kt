@@ -18,30 +18,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The connected Bluetooth devices, from broadcasts only: no polling, no network, and nothing is read
- * until the user turns the glance row on and grants `BLUETOOTH_CONNECT` (API 31+; below that the normal
- * `BLUETOOTH` permission in the manifest is enough and there is no prompt).
- */
 interface BluetoothGlanceSource {
-    /** The connected set by address; empty while off, ungranted or unsupported. */
     val devices: StateFlow<Map<String, BluetoothDeviceSnapshot>>
 
-    /** True when the platform lets us read device names and classes right now. */
     fun permissionGranted(): Boolean
 
-    /** Arms the receiver and seeds the already-connected devices; safe to call again after a grant. */
     fun start()
 
-    /** Disarms the receiver and forgets the connected set, when the user turns the row off. */
     fun stop()
 }
 
-/**
- * Broadcast mapping kept apart from the receiver so it can be tested without the platform: the battery
- * broadcast and its level extra are hidden platform constants (not in the public SDK), spelled out here.
- * A level of -1 means unknown and hides the percent; it is never shown as 0 %.
- */
 internal object BluetoothBroadcasts {
     const val ACTION_BATTERY_LEVEL_CHANGED = "android.bluetooth.device.action.BATTERY_LEVEL_CHANGED"
     const val EXTRA_BATTERY_LEVEL = "android.bluetooth.device.extra.BATTERY_LEVEL"
@@ -108,12 +94,6 @@ internal class AndroidBluetoothGlanceSource @Inject constructor(
         mutableDevices.value = emptyMap()
     }
 
-    /**
-     * Devices connected before the receiver was armed never broadcast to us, so the start reads the
-     * profile connection lists once. This is a one-shot read on start/resume, not polling; after it,
-     * only broadcasts change the set. Battery stays unknown until a battery broadcast arrives, because
-     * the public API has no per-device level to read.
-     */
     private fun seedConnected() {
         val manager = context.getSystemService(BluetoothManager::class.java) ?: return
         if (manager.adapter?.isEnabled != true) {
@@ -147,7 +127,6 @@ internal class AndroidBluetoothGlanceSource @Inject constructor(
             addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            // Only the system sends these; a non-exported receiver still hears it and nobody can spoof a device.
             context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
             context.registerReceiver(receiver, filter)
@@ -162,7 +141,6 @@ internal class AndroidBluetoothGlanceSource @Inject constructor(
             getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) as? BluetoothDevice
         }
 
-    /** Reads name and class under the connect permission; a device that refuses either still counts. */
     private fun BluetoothDevice.snapshot(): BluetoothDeviceSnapshot? {
         val address = try {
             address

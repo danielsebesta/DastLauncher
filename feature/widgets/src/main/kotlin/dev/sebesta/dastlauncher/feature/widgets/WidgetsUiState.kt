@@ -9,9 +9,7 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.WidgetProviderGroup
 internal data class WidgetsUiState(
     val homeWidgets: List<WidgetPlacement> = emptyList(),
     val homeStacks: List<WidgetStackRecord> = emptyList(),
-    /** Committed widgets that live inside a popup, keyed by [WidgetPlacement.hostAppKey] (parity W7 and W8). */
     val popupWidgets: List<WidgetPlacement> = emptyList(),
-    /** [PopupWidgetOwner.key]s of apps that publish at least one widget, for the sheets' "Add widget" rows. */
     val providerOwners: Set<String> = emptySet(),
     val picker: WidgetPickerState? = null,
     val options: WidgetOptionsState? = null,
@@ -30,7 +28,6 @@ internal data class WidgetsUiState(
 internal data class WidgetPickerState(
     val query: String = "",
     val groups: List<WidgetProviderGroup> = emptyList(),
-    /** [dev.sebesta.dastlauncher.feature.widgets.picker.pickerGroupKey] of the open app row, if any. */
     val expandedGroupKey: String? = null,
 )
 

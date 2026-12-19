@@ -15,21 +15,6 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-// SnackbarHost and Snackbar are stable in Material 3 1.5.0, so this file needs no experimental opt-in. The
-// wrapper exists for the house rules below, not to hide an annotation.
-
-/**
- * Where transient messages land ("App hidden", with Undo): one host per page, placed by the caller where the
- * thumb and the eye already are, fed through the caller's [hostState] so showing, queueing and timing stay
- * with the page. A message that must not be missed does not belong here; use
- * [dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner], which waits to be read.
- *
- * Material announces the message politely to TalkBack and keeps the action reachable after it; keep the action
- * label a verb ("Undo") rather than repeating the message. At a 200 % font scale the action drops onto its own
- * line instead of squeezing the message into a column, and the bar stops growing at a readable width on a wide
- * window. It sits clear of the window edges by [Spacing.Large] on both sides, so RTL needs no caller work, and
- * its arrival and dismissal ride the theme's motion scheme, a snap under reduced motion.
- */
 @Composable
 fun DastSnackbarHost(
     hostState: SnackbarHostState,

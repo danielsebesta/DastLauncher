@@ -40,13 +40,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import dev.sebesta.dastlauncher.data.icons.AppIcon as LoadedAppIcon
 
-/**
- * The same adaptive preview icon with themed icons on and off: on, its monochrome oval is tinted in
- * `onSecondaryContainer` on a `secondaryContainer` plate; off, the colour icon is drawn as it is.
- *
- * Record with `./gradlew :core:ui:recordRoborazziDebug`; any other test run compares against the golden in
- * `src/test/screenshots`.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [36], qualifiers = "w360dp-h360dp-xhdpi")
@@ -110,7 +103,6 @@ internal class ThemedAppIconScreenshotTest {
         )
     }
 
-    /** The preview loader answers on a background dispatcher, so the golden waits for the tinted glyph itself. */
     private fun waitForThemedGlyph() {
         composeRule.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
             val themed = composeRule.onNodeWithTag(THEMED_ICON_TAG).captureToImage().toPixelMap()
@@ -125,8 +117,6 @@ internal class ThemedAppIconScreenshotTest {
         assertEquals(glyphColour.toArgb(), themed[themed.width / 2, themed.height / 2].toArgb())
         assertEquals(plateColour.toArgb(), themed[themed.width / NEAR_EDGE_DIVISOR, themed.height / 2].toArgb())
 
-        // The colour icon is drawn as it is: its white foreground is white exactly, with no blended placeholder under
-        // it and no tolerance on the channels.
         val colour = composeRule.onNodeWithTag(COLOUR_ICON_TAG).captureToImage().toPixelMap()
         assertEquals(Color.White.toArgb(), colour[colour.width / 2, colour.height / 2].toArgb())
     }
@@ -137,7 +127,6 @@ internal class ThemedAppIconScreenshotTest {
         const val COLOUR_ICON_TAG = "colour icon"
         const val LOAD_TIMEOUT_MILLIS = 5_000L
 
-        // One tenth of the icon's width: inside the glyph's plate, outside the shrunk glyph.
         const val NEAR_EDGE_DIVISOR = 10
         val MapsId = AppEntryId("preview.maps", "Main", profileSerial = 0)
     }

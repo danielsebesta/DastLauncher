@@ -19,10 +19,6 @@ import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.platform.LocalInputModeManager
 import kotlinx.coroutines.launch
 
-/**
- * Gives every control that reads the theme's indication (buttons, list items, chips, cards, anything `clickable`)
- * the focus ring of [FocusRing] on top of the ripple it already has, so one definition covers all of them.
- */
 @Composable
 internal fun ProvideFocusRingIndication(content: @Composable () -> Unit) {
     val colors = rememberFocusRingColors()

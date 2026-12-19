@@ -14,10 +14,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/**
- * The launcher's settings in the shared preferences store, beside the install ID. One ordered list is stored as one
- * value joined by newlines, which a package name can never contain, so the order survives (a set would lose it).
- */
 internal class DataStoreLauncherSettingsStore(
     private val store: DataStore<Preferences>,
 ) : LauncherSettingsStore {
@@ -71,7 +67,6 @@ internal class DataStoreLauncherSettingsStore(
         store.edit { preferences -> preferences[RESPECT_DO_NOT_DISTURB] = respect }
     }
 
-    /** Stored by name; a name this version does not know, which a newer one may have written, reads as the default. */
     override val themeMode: Flow<ThemeMode> = store.data.map { preferences ->
         ThemeMode.entries.firstOrNull { it.name == preferences[THEME_MODE] } ?: ThemeMode.System
     }

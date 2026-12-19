@@ -34,10 +34,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The real glance header inside home: it takes its own touches and keeps its actions. Robolectric does not reproduce
- * Compose's pruning of covered nodes from the accessibility tree, so the touch tests are what guard the drawing order.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeHeaderTouchTest {

@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.feature.mediacard.MediaCardProgress
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardState
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardTransport
 
-/** Maps the data layer's card content onto what `feature:mediacard` draws. */
 @Composable
 internal fun HomeMediaCard.toCardState(): MediaCardState {
     val content = this.content

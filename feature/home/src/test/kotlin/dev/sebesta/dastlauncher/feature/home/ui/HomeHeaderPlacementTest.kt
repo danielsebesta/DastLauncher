@@ -23,7 +23,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Where the glance header's place sits on home: 32 dp under the status bar, above the favourites block. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeHeaderPlacementTest {
@@ -78,7 +77,6 @@ class HomeHeaderPlacementTest {
     private companion object {
         const val HEADER = "glance header"
 
-        /** 32 dp at 3 px per dp; Robolectric reports no status bar. */
         const val HEADER_TOP_PX = 96f
     }
 }

@@ -12,10 +12,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 
-/**
- * The part of the card that is visible while it grows: [start] is the row, relative to the card's top-left corner,
- * and at [fraction] 1 it is the whole card.
- */
 internal class RevealShape(
     private val start: Rect,
     private val fraction: Float,

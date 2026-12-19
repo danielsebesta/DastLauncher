@@ -45,14 +45,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreathPhase
 
-/**
- * The full-screen pause before a flagged app opens: a breathing circle, the seconds left, and the ways out.
- * "Open anyway" stays disabled until the countdown finishes, while "Skip the pause" opens the app at once (a
- * full-screen gate is never inescapable) and "Not now" cancels the launch; all three are visible 48 dp buttons.
- * The countdown is a polite live region and the progress bar carries its range, so TalkBack follows the pause
- * without a gesture. System Back is "Not now". With reduced motion the circle does not move, but the seconds and
- * the progress bar still count the pause down.
- */
 @Composable
 fun UsageBreakerScreen(
     state: UsageBreakerUiState,
@@ -104,7 +96,6 @@ fun UsageBreakerScreen(
                     modifier = Modifier.padding(top = Spacing.Small),
                 )
                 Spacer(modifier = Modifier.weight(1f))
-                // The weighted spacer is zero once a large font makes the column scroll; this keeps the actions apart.
                 Spacer(modifier = Modifier.height(Spacing.ExtraLarge))
                 PauseActions(state, onEvent)
             }
@@ -149,8 +140,6 @@ private fun PauseActions(state: UsageBreakerUiState, onEvent: (UsageBreakerEvent
         ) {
             Text(text = stringResource(R.string.usagebreaker_open_anyway))
         }
-        // The skip: a full-screen gate is never inescapable, so "Skip the pause" opens the app at once while the
-        // countdown still runs; once it has finished, "Open anyway" takes over and the skip disappears.
         if (!state.canOpenAnyway) {
             TextButton(
                 onClick = { onEvent(UsageBreakerEvent.OpenAnyway) },
@@ -207,10 +196,6 @@ private fun BreathCircle(state: UsageBreakerUiState) {
     }
 }
 
-/**
- * Keeps the circle round when its text outgrows [UsageBreakerTokens.BreathCircle], as it does at 200 % font scale:
- * the side becomes the larger of the content's width and height.
- */
 private fun Modifier.squareAtLeast(): Modifier = layout { measurable, constraints ->
     val natural = measurable.measure(constraints)
     val side = maxOf(natural.width, natural.height).coerceAtMost(minOf(constraints.maxWidth, constraints.maxHeight))

@@ -6,12 +6,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/**
- * The setup cards with their view model, for home's leading slot.
- *
- * @param onOpenSettings a card's action was tapped: the host opens the settings activity (the section it
- *   names lives there); dismissals are handled here and persisted.
- */
 @Composable
 fun SetupCardsRoute(
     onOpenSettings: (SetupCard) -> Unit,

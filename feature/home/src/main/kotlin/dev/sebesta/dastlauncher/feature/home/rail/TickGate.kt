@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
-/** Lets one tick through per change of selection, so a repeated report of the same entry never buzzes twice. */
 internal class TickGate {
     private var last = NONE
 

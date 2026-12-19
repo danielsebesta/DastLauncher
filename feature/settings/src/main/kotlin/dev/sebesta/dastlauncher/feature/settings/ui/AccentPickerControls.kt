@@ -29,7 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 import kotlin.math.roundToInt
 
-/** A small section label inside the custom accent picker. */
 @Composable
 internal fun AccentSectionTitle(title: String) {
     Text(
@@ -40,7 +39,6 @@ internal fun AccentSectionTitle(title: String) {
     )
 }
 
-/** Lays [content] out as wrapping rows of swatches. */
 @Composable
 internal fun AccentSwatchRow(content: @Composable () -> Unit) {
     FlowRow(
@@ -50,7 +48,6 @@ internal fun AccentSwatchRow(content: @Composable () -> Unit) {
     ) { content() }
 }
 
-/** One round colour swatch with a ring while it is the picked colour. */
 @Composable
 internal fun AccentColourSwatch(
     color: Color,
@@ -73,7 +70,6 @@ internal fun AccentColourSwatch(
     )
 }
 
-/** The three HCT sliders; each move reports the whole new coordinate set so one write lands per change. */
 @Composable
 internal fun AccentHctSliders(hct: AccentHct, onChange: (AccentHct) -> Unit) {
     Column {

@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.data.usage
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/** A [UsageStore] that lives in memory. Room persistence replaces it later without changing callers. */
 class InMemoryUsageStore(
     private val clock: () -> Long = System::currentTimeMillis,
     private val speed: () -> RankingSpeed = { RankingSpeed.Normal },

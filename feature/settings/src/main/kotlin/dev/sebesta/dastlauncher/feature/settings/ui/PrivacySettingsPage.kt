@@ -30,12 +30,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The "Profiles and privacy" section (settings spec rule 25). Today it holds only the Private space rows,
- * which exist on every Android 15+ device so they reveal nothing (app index spec rule 48): the explanation of
- * the home-role requirement and, on Android 15 only, the hide-when-locked switch (rule 54 — Android 16+
- * follows the system's own setting).
- */
 @Composable
 internal fun PrivacySettingsPage(
     state: SettingsUiState,
@@ -93,10 +87,6 @@ internal fun PrivacySettingsPage(
     }
 }
 
-/**
- * The Private space explanation inside [ExplanationSheet]: what the space is, and — while DastLauncher is not
- * the home app — the way to the system page that makes it one (app index spec rule 48).
- */
 @Composable
 private fun PrivateSpaceExplanation(
     isHomeApp: Boolean,

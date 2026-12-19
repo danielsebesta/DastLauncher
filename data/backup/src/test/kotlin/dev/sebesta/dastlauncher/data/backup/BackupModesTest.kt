@@ -6,11 +6,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The modes section: round trip, absent-versus-empty, private entries
- * dropped, and no wallpaper or NFC field anywhere in the written file.
- * Format stays version 1 because the decoder ignores unknown sections.
- */
 class BackupModesTest {
     private val work = BackupMode(
         id = "work",

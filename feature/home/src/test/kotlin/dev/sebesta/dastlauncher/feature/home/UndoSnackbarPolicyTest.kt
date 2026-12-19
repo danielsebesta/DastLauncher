@@ -26,7 +26,6 @@ class UndoSnackbarPolicyTest {
             assertEquals(UndoSnackbarPolicy.ACCESSIBILITY_WINDOW_MS, plan.windowMs)
             assertEquals(UndoSnackbarDismissal.OwnTimer, plan.dismissal)
             assertTrue(plan.extendedForAccessibility)
-            // Inside the model ceiling, so the tracker accepts it as an offer window.
             assertTrue(plan.windowMs in 1..UndoTracker.MAX_WINDOW_MS)
             pendingUndoTracker(windowMs = plan.windowMs)
         }

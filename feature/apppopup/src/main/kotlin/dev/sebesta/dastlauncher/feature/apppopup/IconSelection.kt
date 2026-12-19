@@ -2,10 +2,6 @@ package dev.sebesta.dastlauncher.feature.apppopup
 
 import androidx.compose.runtime.Immutable
 
-/**
- * Which row of the icon picker is the entry's current choice.
- * [Unlisted] is a stored choice the picker does not offer.
- */
 @Immutable
 sealed interface IconSelection {
     data object System : IconSelection

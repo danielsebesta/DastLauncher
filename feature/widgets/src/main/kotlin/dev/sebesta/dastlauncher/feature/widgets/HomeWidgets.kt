@@ -42,19 +42,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/**
- * What home needs from the widgets: a way to open the picker, the slot that draws the widget, and the place where
- * "Widget wasn't added" shows.
- */
 @Stable
 class HomeWidgets internal constructor(
     val openPicker: () -> Unit,
     val exitFillScreen: () -> Unit,
-    /** The picker filtered to one popup's providers (parity W7 and W8). */
     val openPopupPicker: (PopupWidgetOwner) -> Unit,
-    /** The [WidgetPlacement.hostAppKey]s that currently hold a committed popup widget. */
     val popupWidgetKeys: StateFlow<Set<String>>,
-    /** The [PopupWidgetOwner.key]s of apps that publish at least one widget. */
     val widgetProviderOwners: StateFlow<Set<String>>,
     private val state: StateFlow<WidgetsUiState>,
     private val session: WidgetHostSession,
@@ -66,14 +59,9 @@ class HomeWidgets internal constructor(
     @Composable
     fun Slot(state: WidgetSlotState) = slotContent(state)
 
-    /** Draw it over home, at the bottom. */
     @Composable
     fun Messages(modifier: Modifier = Modifier) = messagesContent(modifier)
 
-    /**
-     * The widget [owner]'s popup holds, or nothing when it has none. Call it inside the popup's widget slot; the
-     * popup caps the height itself and this draws at most 30 % of the window (widgets spec rule 2.1).
-     */
     @Composable
     fun PopupWidget(owner: PopupWidgetOwner) {
         val current by state.collectAsStateWithLifecycle()
@@ -86,7 +74,6 @@ class HomeWidgets internal constructor(
         )
     }
 
-    /** The widget covering the screen, or null while every widget stays in its slot. */
     @Composable
     fun fillingWidget(): FillingWidget? {
         val current by state.collectAsStateWithLifecycle()
@@ -94,27 +81,18 @@ class HomeWidgets internal constructor(
         return FillingWidget(uuid = placement.uuid, label = placement.savedLabel)
     }
 
-    /** True while a placed widget stands in for the glance clock; the date stays below it. */
     @Composable
     fun hasClockReplacement(): Boolean {
         val current by state.collectAsStateWithLifecycle()
         return current.homeWidgets.any { it.replacesClock && !it.fillsScreen }
     }
 
-    /** Draws the clock-replacing widget into home's header slot; call only while [hasClockReplacement] is true. */
     @Composable
     fun ClockReplacement(slot: WidgetSlotState, modifier: Modifier = Modifier) {
         clockContent(slot, modifier)
     }
 }
 
-/**
- * Hosts the widgets for home: keeps the host listening while home is started, answers the system screens a widget
- * add opens, and shows the picker, the options sheet and the fill-screen window. Call it once, where home is.
- *
- * [onReplaceClock], [onFillScreen], [onAddAnother] and [onRemove] are advisory: the placement flags and this
- * module's own sheets already do the work, so a host only needs them to mirror state it keeps elsewhere.
- */
 @Composable
 fun rememberHomeWidgets(
     viewModel: WidgetsViewModel = hiltViewModel(),
@@ -139,8 +117,6 @@ fun rememberHomeWidgets(
         HostHooks(onReplaceClock, onFillScreen, onAddAnother, onRemove)
     }
     LaunchedEffect(viewModel, activity) {
-        // With no activity yet, do not collect: consuming an effect here would drop the bind or
-        // configure screen and strand its pending placement with no result ever arriving.
         val host = activity ?: return@LaunchedEffect
         viewModel.effects.collect { open(host, viewModel, it) }
     }
@@ -182,7 +158,6 @@ fun rememberHomeWidgets(
     }
 }
 
-/** The snackbar host plus the one-shot "Widget wasn't added" message it shows. */
 @Composable
 private fun rememberWidgetMessages(
     state: WidgetsUiState,
@@ -199,7 +174,6 @@ private fun rememberWidgetMessages(
     return snackbarHost
 }
 
-/** The owner keys the popups need: who holds a widget, and who could be offered one. */
 private class PopupWidgetSignals(
     val keys: StateFlow<Set<String>>,
     val owners: StateFlow<Set<String>>,
@@ -289,7 +263,6 @@ private fun HomeInlineSlotContent(
     )
 }
 
-/** The picker and the widget options, each only while its state says it is open. */
 @Composable
 private fun WidgetSheets(
     state: WidgetsUiState,
@@ -339,10 +312,8 @@ private fun placedActions(
     onEditorBounds = onEditorBounds,
 )
 
-@Suppress("DEPRECATION") // The host starts the configure screen, so only onActivityResult hears its answer.
+@Suppress("DEPRECATION")
 private fun open(activity: Activity, viewModel: WidgetsViewModel, effect: WidgetsEffect) {
-    // The other app's screen can vanish or its profile lock between picking and launching. That is a
-    // widget that was not added, never a home-screen crash.
     val launched = runCatching {
         when (effect) {
             is WidgetsEffect.OpenBindConsent ->

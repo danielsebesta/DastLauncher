@@ -19,14 +19,6 @@ import kotlin.time.Duration.Companion.milliseconds
 
 private val ShortcutReadWait = 150.milliseconds
 
-/**
- * Opens and closes the Row popup and keeps what it shows. [publish] writes the session into the screen's state.
- *
- * The popup opens with its shortcuts already read when the cache has them or the read takes at most 150 ms (app popup
- * spec rules 11 and 56); otherwise it opens without them and adds them when the read completes. When the read and the
- * notification store both answered in that time and there is nothing to show, the popup does not open: [onEmpty]
- * gets the entry, and the host opens its App sheet instead.
- */
 internal class RowPopupModel(
     private val data: RowPopupData,
     private val scope: CoroutineScope,
@@ -46,7 +38,6 @@ internal class RowPopupModel(
         undoPinShortcut = null
         val pinsAtOpen = pinnedWrites
         job = scope.launch {
-            // A block the user switched off is not read at all (parity P9).
             val hidden = data.popupContent?.hiddenBlocks(app) ?: emptySet()
             val readShortcuts = PopupContentBlock.Shortcuts !in hidden
             val readNotifications = PopupContentBlock.Notifications !in hidden
@@ -61,7 +52,6 @@ internal class RowPopupModel(
                 null
             }
             val first = read?.let { withTimeoutOrNull(ShortcutReadWait) { it.await() } }
-            // The store is in memory, so its first answer is there by now; if it is not, the popup opens to be safe.
             val firstCards = popupFirstCards(cards)
             cards?.cancel()
             if (popupOpensToSheet(app, data.shortcuts.isHost(), readShortcuts, first, firstCards)) {
@@ -84,14 +74,12 @@ internal class RowPopupModel(
                 publish { it?.copy(shortcuts = late) }
             }
         }
-        // The stored pinned set arrives after the popup is up; a pin write that lands meanwhile wins instead.
         scope.launch {
             val ids = pinsAwait(app, pinsAtOpen)
             if (ids != null) publish { it?.copy(pinnedIds = ids) }
         }
     }
 
-    /** The stored pinned ids, or null when a pin write already updated the session itself. */
     private suspend fun pinsAwait(app: AppEntry, pinsAtOpen: Int): Set<String>? {
         val deferred = data.pins ?: return null
         val ids = deferred.pinnedIds(app)
@@ -107,7 +95,6 @@ internal class RowPopupModel(
         publish { null }
     }
 
-    /** The popup closes when its entry disappears, or when its Private Space locks and takes the entry with it. */
     fun onIndex(index: AppIndex) {
         val id = openFor ?: return
         if (index.entryOf(id) == null) close()
@@ -155,10 +142,6 @@ internal class RowPopupModel(
         }
     }
 
-    /**
-     * The pin write runs off the UI path; the session's pinned set follows the reported one, so the star flips
-     * without waiting for the next shortcut read. An unpin offers Undo through [RowPopupSession.undoPinShortcut].
-     */
     private fun pinShortcut(shortcutId: String, pinned: Boolean) {
         val entry = openEntry ?: return
         val pins = data.pins ?: return publish { it?.copy(notice = PopupNotice.PinFailed) }
@@ -193,11 +176,6 @@ internal class RowPopupModel(
         }
     }
 
-    /**
-     * The sending key is set while the reply intent fires and cleared when it resolves; a refused reply keeps the
-     * popup and its draft and raises the failure notice instead (app-popup rule for typed replies). The yield lets
-     * the sending state reach the card before the intent fires.
-     */
     private fun reply(key: String, actionId: String, text: String) {
         publish { it?.copy(sendingReplyKeys = it.sendingReplyKeys + key) }
         scope.launch {
@@ -207,7 +185,6 @@ internal class RowPopupModel(
             if (sent) {
                 close()
             } else {
-                // The reply did not fire: the popup stays open with the draft, and the host reports the failure.
                 publish { it?.copy(notice = PopupNotice.ReplyFailed) }
             }
         }

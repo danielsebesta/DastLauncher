@@ -31,10 +31,6 @@ internal suspend fun LibraryDatabase.removeFavourite(target: LibraryTarget): Boo
     }
 }
 
-/**
- * Puts [moved] where [anchor] stands. Rows are named, not counted: home leaves out the rows it cannot show
- * (a locked profile, a shortcut not loaded yet), so a position on screen is not a position in this table.
- */
 internal suspend fun LibraryDatabase.moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean =
     withWriteTransaction {
         val slots = favouriteDao().list()

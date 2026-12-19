@@ -18,7 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The confirmation as the user reads it: one item, the app that asked, and the buttons its variant allows. */
 @RunWith(RobolectricTestRunner::class)
 class PinRequestScreenTest {
     @get:Rule

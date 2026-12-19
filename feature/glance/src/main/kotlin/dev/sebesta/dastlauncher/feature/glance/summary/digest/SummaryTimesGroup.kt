@@ -22,10 +22,6 @@ import dev.sebesta.dastlauncher.data.settings.SummarySchedule
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/**
- * The times of a [SummarySchedule] as rows: tap a time to change it, the end button removes it (never the last one),
- * and "Add a time" appears until there are four. Every change is reported through [onChange] as a whole schedule.
- */
 @Composable
 fun SummaryTimesGroup(
     schedule: SummarySchedule,

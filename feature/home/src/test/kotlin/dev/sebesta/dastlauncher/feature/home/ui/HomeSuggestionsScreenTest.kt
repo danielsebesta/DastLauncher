@@ -27,7 +27,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Parity H5 on the home surface: suggestion rows at the end of the favourites, dismissible by touch and TalkBack. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeSuggestionsScreenTest {
@@ -45,7 +44,6 @@ class HomeSuggestionsScreenTest {
         preferences = HomePreferences(),
     )
 
-    // The Home-press settle signals ride the same event stream but are not user actions; these tests assert actions.
     private fun record(event: HomeEvent) {
         val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
             event is HomeEvent.AppListOpenChanged
@@ -58,7 +56,6 @@ class HomeSuggestionsScreenTest {
 
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    /** Three favourites, so the suggestion rows stay on the first screen, clear of the action button. */
     private fun withSuggestions() = ready().copy(
         favouriteItems = PreviewData.favouriteItems.take(3),
         suggestedApps = PreviewData.suggestedApps,

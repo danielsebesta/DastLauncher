@@ -12,7 +12,6 @@ class FakeOnboardingPreferences(private val finished: Boolean = false) : Onboard
 
     override val dismissedSetupCards: Flow<Set<SetupCard>> = dismissed.asStateFlow()
 
-    /** Whether [markFinished] ran, so a test can check that nothing else finishes onboarding. */
     val isFinishedNow: Boolean get() = marked.value
 
     override fun markFinished() {

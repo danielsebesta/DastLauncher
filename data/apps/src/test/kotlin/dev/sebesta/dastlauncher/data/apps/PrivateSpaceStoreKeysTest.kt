@@ -5,11 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/**
- * App index spec rules 56 and 65: nothing about Private Space is a preference key, a database, or a new
- * resettable store. The scan is the source of the modules that could grow one; a key that merely contains
- * the word would be a place a private name could be written.
- */
 class PrivateSpaceStoreKeysTest {
     @Test
     fun `no store key names the private space and data apps adds no store`() {

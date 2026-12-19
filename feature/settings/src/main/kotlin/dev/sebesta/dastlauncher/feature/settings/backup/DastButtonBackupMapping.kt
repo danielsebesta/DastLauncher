@@ -6,13 +6,7 @@ import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 
-/**
- * The translation between the live Dast Button (parity L7, X5) and its four backup values. An app action adds its
- * package, activity and profile under the action's own key, exactly as a gesture binding does; a shortcut adds its
- * id as well.
- */
 internal object DastButtonBackupMapping {
-    /** Adds [button]'s values to the backup maps. */
     fun entries(
         button: DastButtonSettings,
         flags: MutableMap<String, Boolean>,
@@ -39,7 +33,6 @@ internal object DastButtonBackupMapping {
         }
     }
 
-    /** The live button [settings] holds; anything missing or unknown reads as the button's default. */
     fun fromBackup(settings: BackupSettings): DastButtonSettings {
         val defaults = DastButtonSettings()
         val tap = action(settings, SettingKey.DAST_BUTTON_TAP, defaults.tap)

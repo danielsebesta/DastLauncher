@@ -79,12 +79,6 @@ import dev.sebesta.dastlauncher.feature.widgets.picker.suggestWidgetGroups
 import dev.sebesta.dastlauncher.feature.widgets.picker.widgetPickerListModel
 import kotlinx.coroutines.launch
 
-/**
- * Installed widgets grouped by app under letter section headers, with a search field, live previews, and a
- * letter rail. The modal sheet is still experimental in Material 3, so the opt-in lives here.
- *
- * @param loadPreview blocking work done off the main thread by the caller; called once per visible row.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WidgetPickerSheet(
@@ -114,9 +108,6 @@ internal fun WidgetPickerSheet(
     }
 }
 
-/**
- * Sheet body without the modal chrome: used by the live sheet and by screenshot / UI tests.
- */
 @Composable
 internal fun WidgetPickerContent(
     state: WidgetPickerState,
@@ -128,8 +119,6 @@ internal fun WidgetPickerContent(
 ) {
     val searching = state.query.isNotBlank()
     val locale = LocalLocale.current.platformLocale
-    // A query can match a widget name, which is only on the preview row, so every visible app stays open
-    // while searching. With an empty query, one app is open at a time.
     val suggestions = remember(state.groups, searching) {
         if (searching) emptyList() else suggestWidgetGroups(state.groups)
     }
@@ -185,7 +174,6 @@ internal fun WidgetPickerContent(
 
 @Composable
 private fun PickerHeading(query: String, onQueryChange: (String) -> Unit) {
-    // At 200 % font scale the heading alone can fill a short screen, so it scrolls and leaves the list its share.
     Column(Modifier.heightIn(max = WidgetTokens.PreviewHeight * 2).verticalScroll(rememberScrollState())) {
         Text(
             text = stringResource(R.string.widgets_picker_title),
@@ -230,7 +218,6 @@ private fun PickerList(
         return
     }
     val symbolsDescription = stringResource(R.string.widgets_picker_rail_symbols)
-    // The navigation bar inset pads the list's content, so its last row scrolls clear of the bar.
     LazyColumn(
         state = listState,
         modifier = modifier.testTag(WidgetPickerTestTags.LIST),

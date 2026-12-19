@@ -2,15 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.rail
 
 import kotlin.math.hypot
 
-/**
- * Configuration for detecting a rail double-tap (parity X4) without delaying touch-down selection or breaking scrubs.
- *
- * @property enabled true when the user opted in to locking on rail double-tap.
- * @property touchSlop distance in px beyond which a touch becomes a scrub rather than a tap.
- * @property doubleTapSlop maximum distance in px between the first and second tap's down positions.
- * @property doubleTapTimeoutMs maximum gap in ms between the first tap's lift and the second tap's down.
- * @property longPressTimeoutMs maximum duration in ms for either tap to still count as a quick tap.
- */
 internal data class RailDoubleTapConfig(
     val enabled: Boolean = false,
     val touchSlop: Float = 0f,
@@ -78,15 +69,6 @@ internal data class RailDoubleTapTransition(
     val effects: List<RailDoubleTapEffect> = emptyList(),
 )
 
-/**
- * Pure state machine for opt-in rail double-tap (parity X4).
- *
- * First touch selects on touch-down immediately so single taps and scrubs have zero delay. A second touch within
- * [RailDoubleTapConfig.doubleTapTimeoutMs] and [RailDoubleTapConfig.doubleTapSlop] holds off jumping letters a second
- * time: if the user lifts quickly it restores the pre-tap column state and emits
- * [RailDoubleTapEffect.DoubleTapCommitted]; if the user moves past slop it forwards the deferred touch-down and
- * scrubs normally.
- */
 internal object RailDoubleTapMachine {
     fun reduce(
         state: RailDoubleTapState,

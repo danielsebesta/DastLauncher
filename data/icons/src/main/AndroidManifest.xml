@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- The icon pack signatures of the icon pack spec section 6, each as an action and as a category on a main
-       activity: twelve narrow entries, so pack discovery needs no QUERY_ALL_PACKAGES. -->
   <queries>
     <intent>
       <action android:name="org.adw.launcher.THEMES" />

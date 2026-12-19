@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOver
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccessPages
 import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummarySchedulePickerDialog
 
-/** The summary as a modal sheet; the host draws it while [NotificationSummaryUiState.open] is true. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun NotificationSummarySheet(
@@ -51,7 +50,6 @@ internal fun NotificationSummarySheet(
     }
 }
 
-/** A device without the page falls back to the general settings, so the user is never left on a dead tap. */
 private fun Context.startOrSettings(intent: Intent) {
     try {
         startActivity(intent)

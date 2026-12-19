@@ -16,19 +16,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * The one look of a search field that filters a list in place (settings, the widget picker, the favourite picker):
- * a filled pill on `surfaceContainerHigh` without an indicator line, like the search screen's input. Callers pass
- * these to a Material [TextField] and add the leading search icon.
- */
 object FilledSearchFieldDefaults {
-    /** The pill: Material's `extraLarge` step, the search bar's own corner. */
     val shape: Shape
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.shapes.extraLarge
 
-    /** `surfaceContainerHigh` in every state, no indicator line. */
     @Composable
     fun colors(): TextFieldColors {
         val container = MaterialTheme.colorScheme.surfaceContainerHigh

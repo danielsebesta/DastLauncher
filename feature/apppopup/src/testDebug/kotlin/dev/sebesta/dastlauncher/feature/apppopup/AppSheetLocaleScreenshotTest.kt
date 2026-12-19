@@ -31,12 +31,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the full App sheet with the app's real German and Arabic strings, at 100 % and 200 % font scale: the action
- * grid and the option rows must wrap their long German labels, and Arabic mirrors the whole sheet.
- *
- * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

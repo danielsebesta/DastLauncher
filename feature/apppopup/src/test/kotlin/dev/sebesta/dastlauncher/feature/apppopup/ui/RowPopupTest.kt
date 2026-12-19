@@ -111,7 +111,6 @@ class RowPopupTest {
 
     private var shown: MutableState<RowPopupUiState>? = null
 
-    /** The first call sets the content; later calls feed the same composition a new state. */
     private fun show(state: RowPopupUiState, reducedMotion: Boolean = false) {
         val holder = shown
         if (holder != null) {
@@ -284,7 +283,6 @@ class RowPopupTest {
         compose.onNodeWithContentDescription(string(R.string.apppopup_send_reply)).performClick()
 
         assertEquals(listOf(AppPopupEvent.ReplyNotification("a", "reply-a", SENTINEL_REPLY_TEXT)), events)
-        // The typed draft never reaches a log through the event's text form (spec rule 36).
         assertFalse(events.single().toString().contains(SENTINEL_REPLY_TEXT))
     }
 

@@ -20,25 +20,15 @@ import androidx.graphics.shapes.RoundedPolygon
 import androidx.graphics.shapes.toPath
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-/**
- * The icon shape [target] reached by morphing from the shape shown before it: the outline flows from one shape into
- * the next (a circle grows its petals into a cookie) instead of swapping. Meant for the icon shape picker's preview,
- * one of the expressive moments. With reduced motion the shape changes at once.
- *
- * The device's own mask has no outline to morph, so on the way in and out it stands in as a squircle and is swapped
- * for the real mask once the morph has settled.
- */
 @Composable
 fun rememberMorphingIconShape(target: AppIconShape): Shape {
     val reducedMotion = DastTheme.reducedMotion
-    // An effects spring never overshoots, so the outline flows into place without extrapolated in-between shapes.
     val spec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
     var from by remember { mutableStateOf(target) }
     var to by remember { mutableStateOf(target) }
     val progress = remember { Animatable(1f) }
     LaunchedEffect(target) {
         if (target == to) return@LaunchedEffect
-        // A change mid-morph starts from where the outline is heading, which is close enough to where it is.
         from = to
         to = target
         if (reducedMotion) {
@@ -57,7 +47,6 @@ fun rememberMorphingIconShape(target: AppIconShape): Shape {
 private fun AppIconShape.morphPolygon(): RoundedPolygon =
     polygon() ?: checkNotNull(AppIconShape.Squircle.polygon())
 
-/** A [Morph] at [progress], drawn over the unit square it was built in; a new progress is a new shape. */
 private data class MorphShape(private val morph: Morph, private val progress: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val path = morph.toPath(progress)

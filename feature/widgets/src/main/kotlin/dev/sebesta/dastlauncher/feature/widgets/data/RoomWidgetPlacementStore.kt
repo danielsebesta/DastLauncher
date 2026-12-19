@@ -84,9 +84,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
                     stackOrder = 0,
                 )
             }
-            // A popup holds at most one widget per owner, whatever mode the bind asked for. Every row
-            // deleted here is reported as replaced, so the caller frees each one's host widget id
-            // instead of leaving it bound until the next orphan sweep.
             val replaced = (if (pending.hostAppKey != null) existing else emptyList()) +
                 listOfNotNull(target)
             val distinctReplaced = replaced.distinctBy { it.uuid }
@@ -218,7 +215,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
             stackId
         }
 
-    /** Only a committed home or widget-page widget stacks; a popup, a full-screen one and a clock stand-in do not. */
     private fun canJoinStack(placement: WidgetPlacementEntity): Boolean = !placement.isPendingConfig &&
         placement.hostAppKey == null &&
         !placement.fillsScreen &&
@@ -297,7 +293,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         }
     }
 
-    /** Removes [placement] from its stack, keeping page order for the pages that remain. */
     private suspend fun detachFromStack(placement: WidgetPlacementEntity): Boolean {
         val stackId = placement.stackId ?: return false
         val surface = placement.surface
@@ -336,7 +331,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         return true
     }
 
-    /** Compacts outer order: unstacked placements and stacks share one sequence per surface and host. */
     private suspend fun normalizeSurface(surface: String, hostAppKey: String?) {
         val placements = dao.committed(surface, hostAppKey).toMutableList()
         val validStacks = pruneInvalidStacks(surface, placements)
@@ -349,7 +343,6 @@ internal class RoomWidgetPlacementStore(private val database: WidgetDatabase) : 
         writeOuterOrder(surface, hostAppKey, placements, validStacks)
     }
 
-    /** Drops stacks with fewer than [MIN_STACK_SIZE] members and clamps selectedPage on the rest. */
     private suspend fun pruneInvalidStacks(
         surface: String,
         placements: MutableList<WidgetPlacementEntity>,

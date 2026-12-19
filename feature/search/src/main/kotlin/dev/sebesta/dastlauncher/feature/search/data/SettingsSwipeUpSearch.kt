@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-/** Reads and writes the swipe-up row of the gesture bindings, the setting the gestures page already keeps. */
 internal class SettingsSwipeUpSearch @Inject constructor(
     private val settings: SettingsRepository,
 ) : SwipeUpSearch {

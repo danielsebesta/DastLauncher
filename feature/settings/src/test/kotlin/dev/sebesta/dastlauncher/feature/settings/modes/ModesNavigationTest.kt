@@ -70,7 +70,6 @@ class ModesNavigationTest {
                 ),
             ),
         )
-        // A dangling pin reads as automatic, never as a name the phone does not have.
         assertEquals(
             ModesRootSummary.Automatic,
             ModesNavigation.rootSummary(ModesUiState(modes = listOf(work), manualModeId = "gone")),
@@ -100,7 +99,6 @@ class ModesNavigationTest {
         assertEquals(emptyList<ModeEntry>(), clean.hidden)
         assertNull(clean.wallpaperRef)
         assertNull(clean.nfcTagId)
-        // The name is left as typed; trimming is Save's job.
         assertEquals("Work ", clean.name)
     }
 }

@@ -22,7 +22,6 @@ internal class RoomLibraryStore(
     override val customLabels: Flow<List<CustomLabel>> =
         database.customisationDao().observeLabels().map { rows -> rows.map(CustomLabelEntity::toCustomLabel) }
 
-    // DastLauncher's own entry is never hidden, not even by a stale row written before this guard existed.
     override val hiddenApps: Flow<List<HiddenApp>> =
         database.customisationDao().observeHidden().map { rows ->
             rows.map(HiddenLevelEntity::toHiddenApp).filterNot { it.key.packageName == ownPackageName }
@@ -66,7 +65,6 @@ internal class RoomLibraryStore(
     override suspend fun moveFolderMember(folderId: Long, member: LibraryTarget, toIndex: Int): Boolean =
         database.moveFolderMember(folderId, member, toIndex)
 
-    // The launcher's own entry can never be renamed or hidden: settings must stay reachable from the app list.
     override suspend fun rename(target: LibraryTarget, text: String): Boolean =
         if (target is LibraryTarget.App && target.key.packageName == ownPackageName) {
             false

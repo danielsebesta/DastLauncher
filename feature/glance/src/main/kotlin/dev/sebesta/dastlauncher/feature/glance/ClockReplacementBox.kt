@@ -7,10 +7,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 
-/**
- * The widget standing in for the clock. It owns its touches; the merged node keeps the header's long-press menu
- * reachable for screens that read it.
- */
 @Composable
 internal fun ClockReplacementBox(onLongPress: () -> Unit, content: @Composable () -> Unit) {
     val menuLabel = stringResource(R.string.glance_action_open_menu)

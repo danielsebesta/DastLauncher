@@ -29,11 +29,6 @@ import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.CustomFont
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The font choice dialog: the four exclusive options as radio buttons (the two bundled families, the platform font
- * and the picked file), then the file actions — picking a document through the system picker, and removing the
- * picked file so the previous choice applies again.
- */
 @Composable
 internal fun FontChoiceDialog(
     appearance: AppearanceSettings,

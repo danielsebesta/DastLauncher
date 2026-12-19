@@ -14,22 +14,18 @@ TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(TOOLS)
 CHECKER_PATH = os.path.join(TOOLS, "check-translations.py")
 
-
 def load_checker():
     spec = importlib.util.spec_from_file_location("check_translations", CHECKER_PATH)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
-
 checker = load_checker()
-
 
 def write(path, body):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(textwrap.dedent(body).lstrip())
-
 
 class WorkingDirectory:
     def __init__(self, path):
@@ -43,7 +39,6 @@ class WorkingDirectory:
     def __exit__(self, *exc):
         os.chdir(self.previous)
         return False
-
 
 class ScanTest(unittest.TestCase):
     """A module that splits its strings over several files must be checked file by file."""
@@ -231,9 +226,7 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(checked, 1)
 
-
 BACKSLASH = chr(92)
-
 
 class EscapingTest(unittest.TestCase):
     """aapt2 rejects an apostrophe that is neither escaped nor inside a quoted span."""
@@ -262,7 +255,6 @@ class EscapingTest(unittest.TestCase):
         self.assertIn("unescaped apostrophe in demo_release", errors[0])
 
     def test_doubled_backslash_apostrophe_is_reported(self):
-        # what\\'s reads as an escaped backslash followed by a live apostrophe.
         errors = self.escape_errors(
             f"""
             <?xml version="1.0" encoding="utf-8"?>
@@ -308,7 +300,6 @@ class EscapingTest(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_doubled_backslash_without_apostrophe_passes(self):
-        # A path like C:\\Temp is legal; only an unescaped apostrophe is the problem.
         errors = self.escape_errors(
             f"""
             <?xml version="1.0" encoding="utf-8"?>
@@ -351,7 +342,6 @@ class EscapingTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("unescaped apostrophe", errors[0])
 
-
 class RepositoryQuickPickTest(unittest.TestCase):
     """The Dast Quick Pick file of feature/home must stay translated in every locale."""
 
@@ -380,7 +370,6 @@ class RepositoryQuickPickTest(unittest.TestCase):
         with WorkingDirectory(REPO):
             errors, _ = checker.scan()
         self.assertEqual(errors, [])
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

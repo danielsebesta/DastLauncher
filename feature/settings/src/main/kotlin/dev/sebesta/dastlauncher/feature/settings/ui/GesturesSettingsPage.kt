@@ -20,13 +20,6 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.search.searchEntry
 
-/**
- * The gestures section (gestures spec section 2.6): one row per binding, each opening a picker over the
- * actions that row may run (section 2.5), then the lock service's status and its way into the system
- * settings. The picker table is data, in the shape of mu-launcher's gesture-as-data model (MIT): each
- * gesture names its allowed actions, and "Open an app" continues into the app picker, where the payload
- * is chosen at bind time.
- */
 @Composable
 internal fun GesturesSettingsPage(
     state: SettingsUiState,

@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.time.Duration
 
-/** A screen-time source the test controls: which intents resolve and what the reads answer. */
 internal class FakeScreenTime : ScreenTime {
     var accessGranted = false
     var minutes: Int? = null
@@ -27,7 +26,6 @@ internal class FakeScreenTime : ScreenTime {
     override fun usageAccessSettings(): Intent = settings
 }
 
-/** The pause length the test controls. */
 internal class FakeUsageBreakerPauseSettings : UsageBreakerPauseSettings {
     val length = MutableStateFlow(UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
     val writes = mutableListOf<Duration>()

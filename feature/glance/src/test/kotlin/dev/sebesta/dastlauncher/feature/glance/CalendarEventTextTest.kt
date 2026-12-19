@@ -10,7 +10,6 @@ import org.robolectric.annotation.Config
 import java.util.Calendar
 import kotlin.time.Duration.Companion.minutes
 
-/** When the next event happens, next to its title: relative near, a range while running, absolute later. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class CalendarEventTextTest {

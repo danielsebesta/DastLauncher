@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.backup
 
-/** Stable names written into the backup file. They do not follow the on-device storage layout. */
 object SettingKey {
     const val THEME: String = "theme"
     const val THEME_SYSTEM: String = "system"
@@ -19,14 +18,8 @@ object SettingKey {
     const val HIDE_STATUS_BAR: String = "hide_status_bar"
     const val HOME_ROTATION: String = "home_rotation"
 
-    /**
-     * Read-only legacy name of the corner quick-action switch (parity X5), replaced by the Dast Button: a backup
-     * that has it on and no [DAST_BUTTON_TAP] restores the button with the Quick actions tap. Never written.
-     */
     const val CORNER_ACTION_ENABLED: String = "corner_action_enabled"
 
-    // The Dast Button (parity L7, X5): whether it shows, and its tap and swipe-up actions. An app action adds
-    // `<key>_app_package`, `<key>_app_activity` and `<key>_app_profile` texts, as a gesture's does.
     const val DAST_BUTTON_ENABLED: String = "dast_button_enabled"
     const val DAST_BUTTON_TAP: String = "dast_button_tap"
     const val DAST_BUTTON_SWIPE_UP: String = "dast_button_swipe_up"
@@ -45,14 +38,12 @@ object SettingKey {
     const val DAST_ACTION_CALENDAR: String = "calendar"
     const val DAST_ACTION_VOICE_ASSISTANT: String = "voice_assistant"
 
-    /** An app shortcut: the app payload plus `<key>_shortcut_id`. */
     const val DAST_ACTION_SHORTCUT: String = "shortcut"
     const val DAST_ACTION_OPEN_APP: String = "open_app"
     const val DAST_ACTION_NOTHING: String = "nothing"
     const val ROTATION_FOLLOW_SYSTEM: String = "follow_system"
     const val ROTATION_PORTRAIT_ONLY: String = "portrait_only"
 
-    /** Read-only legacy name for the dim: migrated to [HOME_DIM_PERCENT] on import, never written. */
     const val LEGACY_WALLPAPER_DIM_PERCENT: String = "wallpaper_dim_percent"
     const val FONT: String = "font"
     const val FONT_SIZE: String = "font_size"
@@ -147,7 +138,6 @@ object SettingKey {
     const val NOTIFICATION_RESPECT_DND: String = "notification_respect_dnd"
     const val NOTIFICATION_SUMMARY_ENABLED: String = "notification_summary_enabled"
 
-    /** The scheduled summary's times as `HH:mm` strings, at most four. */
     const val NOTIFICATION_SUMMARY_TIMES: String = "notification_summary_times"
     const val MEDIA_CONTROLS: String = "media_controls"
     const val MEDIA_KEEP_PAUSED_PLAYER: String = "media_keep_paused_player"
@@ -171,10 +161,8 @@ object SettingKey {
     const val OPEN_APP_SHEET: String = "open_app_sheet"
     const val OPEN_APP_INFO: String = "open_app_info"
 
-    /** The sealed model's app action; its target travels in the per-gesture app texts of the catalog. */
     const val OPEN_APP: String = "open_app"
 
-    /** Read-only legacy name of the deleted payload-less enum entry: reads as unbound, never written. */
     const val OPEN_AN_APP: String = "open_an_app"
     const val NOTHING: String = "nothing"
     const val HOME_MENU: String = "home_menu"

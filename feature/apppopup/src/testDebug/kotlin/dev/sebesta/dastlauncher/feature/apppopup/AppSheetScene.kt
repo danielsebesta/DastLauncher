@@ -19,10 +19,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.IconPickerPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.NewFolderPage
 import dev.sebesta.dastlauncher.feature.apppopup.ui.PopupContentPage
 
-/**
- * The sheet pages the Row popup goldens do not reach, rendered as plain pages over a page background.
- * The full app sheet is recorded in every [ScreenshotVariant]; the other pages in light only, as for the Row popup.
- */
 internal enum class AppSheetScene(val render: @Composable () -> Unit) {
     AppFull({
         AppSheetPage(content = appContent(), onEvent = {}, onOverlay = {})

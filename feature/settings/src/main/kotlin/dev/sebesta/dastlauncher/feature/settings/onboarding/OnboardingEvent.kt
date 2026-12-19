@@ -11,7 +11,6 @@ internal sealed interface OnboardingEvent {
 
     data object NotNow : OnboardingEvent
 
-    /** Dialog returned. False covers both denying and dismissing; either way the role was not granted. */
     data class HomeRoleRequestReturned(val holdsHomeRole: Boolean) : OnboardingEvent
 
     data class DefaultHomeAppReturned(val holdsHomeRole: Boolean) : OnboardingEvent
@@ -42,6 +41,5 @@ internal sealed interface OnboardingEvent {
 
     data object OpenHomeScreenApp : OnboardingEvent
 
-    /** Reset restores setting defaults. It does not clear the onboarding-finished flag. */
     data object SettingsReset : OnboardingEvent
 }

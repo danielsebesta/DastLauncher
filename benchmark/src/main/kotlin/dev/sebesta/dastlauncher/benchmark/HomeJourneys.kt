@@ -16,26 +16,15 @@ private const val SWIPE_TO_PERCENT = 25
 private const val PERCENT = 100
 private const val SCRUB_REACH_PERCENT = 80
 
-/**
- * The journeys the benchmarks measure and the profile generator walks: opening a section from the rail, scrolling the
- * app list, and scrubbing the rail. Each waits for its node and fails when it never appears, because a silent no-op
- * would report timings for a screen that never did anything.
- */
 internal fun MacrobenchmarkScope.openAppListSection() {
-    // The app list is composed only once a rail entry parks it, and a tap on the rail is that selection.
     awaitRail().click()
 }
 
-/**
- * A fresh install opens the setup's last page first; "Start empty" finishes it so the home screen shows. Does nothing
- * when the home screen is already up.
- */
 internal fun MacrobenchmarkScope.finishOnboardingIfShown() {
     device.wait(Until.findObject(By.text(TargetApp.ONBOARDING_START_EMPTY)), TargetApp.WAIT_TIMEOUT_MILLIS)?.click()
 }
 
 internal fun MacrobenchmarkScope.scrollAppList() {
-    // The list recomposes as the apps load, which stales any held node, so the flicks are plain swipes on the screen.
     awaitAppList()
     val x = device.displayWidth / EDGE_DIVISOR
     val from = device.displayHeight * SWIPE_FROM_PERCENT / PERCENT
@@ -47,7 +36,6 @@ internal fun MacrobenchmarkScope.scrubRail() {
     val strip = awaitRail().visibleBounds
     val x = (strip.left + strip.right) / 2
     val top = strip.top + EDGE_INSET
-    // The rail ends in the Settings glyph, which opens Settings on release, so the sweeps stop short of it.
     val bottom = strip.top + (strip.height() * SCRUB_REACH_PERCENT / PERCENT)
     repeat(SWEEPS) {
         device.swipe(x, bottom, x, top, SWIPE_STEPS)
@@ -59,8 +47,6 @@ private fun MacrobenchmarkScope.awaitRail(): UiObject2 = await(TargetApp.RAIL)
 
 private fun MacrobenchmarkScope.awaitAppList(): UiObject2 = await(TargetApp.APP_LIST)
 
-// A run can start with another page on top, such as Settings left open by the iteration before; Home brings the
-// home screen back before the wait is given up.
 private fun MacrobenchmarkScope.await(tag: String): UiObject2 =
     find(tag) ?: run {
         device.pressHome()

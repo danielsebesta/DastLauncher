@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.glance
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.hours
 
-/** The next alarm while it is near enough to matter: an alarm a day away would hold the slot all day (spec 2.3). */
 internal class NextAlarmSlotRule @Inject constructor(
     private val clock: GlanceClock,
     private val alarm: NextAlarmSource,

@@ -20,10 +20,6 @@ import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 
-/**
- * The window that covers home while a widget fills the screen. Insets are left to [WidgetFillScreen], so the widget
- * itself reaches the screen edges and the close button stays clear of the status bar.
- */
 @Composable
 internal fun WidgetFillHost(
     label: String,
@@ -42,10 +38,6 @@ internal fun WidgetFillHost(
     }
 }
 
-/**
- * The hosted widget inside [WidgetFillHost]. The inline slot stays empty for this id so the host does not attach
- * a second view.
- */
 @Composable
 internal fun FillScreenWidget(
     placement: WidgetPlacement,

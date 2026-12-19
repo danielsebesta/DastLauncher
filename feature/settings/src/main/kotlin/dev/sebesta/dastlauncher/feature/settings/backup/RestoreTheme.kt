@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The theme a file carries, as the confirmation names it. The mapping itself is [BackupTheme]'s. */
 internal enum class RestoreTheme(@StringRes val label: Int) {
     System(R.string.backup_theme_system),
     Light(R.string.backup_theme_light),

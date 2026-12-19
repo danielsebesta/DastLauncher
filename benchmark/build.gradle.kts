@@ -6,11 +6,8 @@ plugins {
 android {
     namespace = "dev.sebesta.dastlauncher.benchmark"
 
-    // Measure the app as it runs in production, and generate the profile against the same build.
     targetProjectPath = ":app"
 
-    // A test module pairs each of its build types with the app's build type of the same name, so this one gives the
-    // `benchmarkBenchmark` variant, which measures the app's `benchmark` build.
     buildTypes {
         create("benchmark")
     }
@@ -20,8 +17,6 @@ android {
     }
 }
 
-// CI has no device, so the instrumented tests never run there. Compiling the module in `check` still catches a
-// benchmark that no longer builds.
 tasks.named("check") {
     dependsOn(tasks.named("assemble"))
 }

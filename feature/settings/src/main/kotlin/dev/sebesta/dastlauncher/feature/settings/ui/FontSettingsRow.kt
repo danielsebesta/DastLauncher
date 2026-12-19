@@ -19,10 +19,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.LauncherFont
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The font row (parity C8): the title, a live line of text drawn in the current font so the choice is felt
- * before it is picked, and the current font's name at the end. Tapping opens the choice dialog.
- */
 @Composable
 internal fun FontSettingsRow(
     appearance: AppearanceSettings,

@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 
-/** Records every call a screen makes to the launcher. */
 internal class RecordingAppLauncher : AppLauncher {
     var canLaunch = true
     var canUninstall = true

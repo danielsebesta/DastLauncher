@@ -17,7 +17,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Defaults, cleaning and corrupt-value fallbacks of the launcher settings store. */
 class DataStoreLauncherSettingsStoreTest {
     private class FakeStore : DataStore<Preferences> {
         private val state = MutableStateFlow<Preferences>(emptyPreferences())

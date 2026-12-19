@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The themed-icons switch in a backup: exported under the catalog key `themed_icons`, imported back from it. */
 class ThemedIconsBackupMappingTest {
     @Test
     fun theLiveSwitchIsExportedUnderThemedIcons() {

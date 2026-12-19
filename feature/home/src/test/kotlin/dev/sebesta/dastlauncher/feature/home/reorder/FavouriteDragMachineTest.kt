@@ -35,7 +35,6 @@ class FavouriteDragMachineTest {
     fun theTargetIsTheLastSiblingCentreCrossedMovingDown() {
         val drag = machine(fromIndex = 1)
 
-        // The dragged centre starts at 150; the next centre is 250, the one after 350.
         assertEquals(1, drag.onDrag(99f))
         assertEquals(1, drag.onDrag(100f))
         assertEquals(2, drag.onDrag(101f))
@@ -47,7 +46,6 @@ class FavouriteDragMachineTest {
     fun theTargetIsTheFirstSiblingCentreCrossedMovingUp() {
         val drag = machine(fromIndex = 2)
 
-        // The dragged centre starts at 250; the centre above is 150, the one above that 50.
         assertEquals(2, drag.onDrag(-99f))
         assertEquals(2, drag.onDrag(-100f))
         assertEquals(1, drag.onDrag(-101f))
@@ -56,7 +54,6 @@ class FavouriteDragMachineTest {
 
     @Test
     fun variableHeightsMoveTheCrossingPoints() {
-        // Centres at 25, 90 and 310: the tall last row is crossed late.
         val drag = machine(fromIndex = 0, heights = listOf(50f, 80f, 360f))
 
         assertEquals(0, drag.onDrag(60f))
@@ -113,7 +110,6 @@ class FavouriteDragMachineTest {
 
         drag.onDrag(150f)
 
-        // Wanted top is 100 + 150; the preview slot at index 2 starts after rows 0 and 2 (200).
         assertEquals(50f, drag.draggedTranslationY(), 0f)
     }
 }

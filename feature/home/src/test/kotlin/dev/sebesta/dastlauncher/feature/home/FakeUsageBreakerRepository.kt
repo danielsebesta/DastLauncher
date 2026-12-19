@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** Keeps the flagged apps in memory. */
 internal class FakeUsageBreakerRepository : UsageBreakerRepository {
     val flagged = MutableStateFlow<Set<AppEntryId>>(emptySet())
     override val flaggedApps: StateFlow<Set<AppEntryId>> = flagged

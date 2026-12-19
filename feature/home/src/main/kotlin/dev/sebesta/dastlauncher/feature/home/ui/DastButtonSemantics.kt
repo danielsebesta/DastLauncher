@@ -8,7 +8,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 
-/** TalkBack gets the swipe-up action and the quick pick as custom actions, so no gesture is needed. */
 internal fun Modifier.dastButtonSemantics(
     name: String,
     tapState: String?,

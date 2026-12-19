@@ -7,9 +7,7 @@ internal sealed interface ArbiterInput {
 
     data class Up(val pointer: Long) : ArbiterInput
 
-    /** The long-press time has passed since the last touch-down. The host measures the time. */
     data object LongPressElapsed : ArbiterInput
 
-    /** The system took the touch, or something made the touch meaningless (a reset, a layout change). */
     data object Cancel : ArbiterInput
 }

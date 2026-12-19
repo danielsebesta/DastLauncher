@@ -27,11 +27,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * Home on a phone in landscape (the reference AVD's 914 × 411 dp): the rail's slots shrink to the minimum pitch, yet
- * no two glyphs it draws overlap, the gear included, and the Dast Button keeps at least 16 dp below the last glyph
- * (night lane, bug 5). The glyphs are drawn on a canvas, so their places are read back from the rail's measured strip.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w914dp-h411dp-land-420dpi")
 class HomeLandscapeRailTest {
@@ -74,8 +69,6 @@ class HomeLandscapeRailTest {
         val strip = boundsOf(HomeTestTags.RAIL)
         val button = boundsOf(HomeTestTags.ACTION_BUTTON)
         with(density) {
-            // The strip reaches half a slot past the first and the last glyph's slot. A rail taller than the window
-            // is cut to it, but its slots are then at the minimum pitch.
             val pitch = maxOf(strip.height / (entries.size + 1), HomeTokens.MinPitch.toPx())
             val centre = { index: Int -> strip.top + pitch * (index + 1) }
             val glyph = railGlyphHeight()
@@ -96,7 +89,6 @@ class HomeLandscapeRailTest {
         }
     }
 
-    /** How tall a glyph of [kind] is drawn: the symbols dot is small, the rest take up to [tallest]. */
     private fun Density.heightOf(kind: RailEntryKind, tallest: Float): Float =
         if (kind == RailEntryKind.Symbols) HomeTokens.SymbolsGlyphRadius.toPx() * 2 else tallest
 

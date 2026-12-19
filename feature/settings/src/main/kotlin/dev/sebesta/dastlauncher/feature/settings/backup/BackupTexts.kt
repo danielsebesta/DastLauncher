@@ -12,7 +12,6 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/** A count of changes as the confirmation reads it: "No change", or the number with its plural. */
 @Composable
 @ReadOnlyComposable
 internal fun changesText(count: Int): String =
@@ -22,11 +21,9 @@ internal fun changesText(count: Int): String =
         pluralStringResource(R.plurals.backup_changes_count, count, count)
     }
 
-/** The date the file says it was written, formatted for the language the app is showing. */
 internal fun writtenOnText(writtenOn: LocalDate, locale: Locale): String =
     writtenOn.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale))
 
-/** A note the codec made, in the user's language; a text this version does not know stays as it came. */
 @Composable
 @ReadOnlyComposable
 internal fun noteText(note: BackupNote): String = when (note) {
@@ -37,7 +34,6 @@ internal fun noteText(note: BackupNote): String = when (note) {
     is BackupNote.Raw -> note.text
 }
 
-/** Why an item was left out of a restore (settings spec rule 57). */
 @Composable
 @ReadOnlyComposable
 internal fun skipReasonText(reason: SkipReason): String = when (reason) {
@@ -47,7 +43,6 @@ internal fun skipReasonText(reason: SkipReason): String = when (reason) {
     SkipReason.MISSING_SHORTCUT -> stringResource(R.string.backup_skip_missing_shortcut)
 }
 
-/** The line under the two rows. */
 @Composable
 @ReadOnlyComposable
 internal fun noticeText(notice: BackupNotice): String = when (notice) {
@@ -57,7 +52,6 @@ internal fun noticeText(notice: BackupNotice): String = when (notice) {
     BackupNotice.SettingsReset -> stringResource(R.string.backup_reset_done)
 }
 
-/** What the progress row says while the page waits, or null when it is not waiting. */
 @StringRes
 internal fun BackupStep.progressLabel(): Int? = when (this) {
     BackupStep.Exporting -> R.string.backup_progress_exporting

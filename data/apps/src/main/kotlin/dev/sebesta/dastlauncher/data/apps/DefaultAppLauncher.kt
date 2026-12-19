@@ -17,10 +17,6 @@ internal class DefaultAppLauncher(
         @ApplicationContext context: Context,
     ) : this(starter, settingsOpener, context.packageName)
 
-    /**
-     * DastLauncher's own entry opens settings, never the home activity as a generic launch, so tapping it from
-     * home does not just land back on home (app index spec rule 2).
-     */
     override fun launch(id: AppEntryId, sourceBounds: SourceBounds?): Boolean =
         if (id.packageName == ownPackageName) {
             settingsOpener.open()

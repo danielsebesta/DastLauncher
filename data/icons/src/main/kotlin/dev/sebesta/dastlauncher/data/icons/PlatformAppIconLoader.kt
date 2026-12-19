@@ -67,16 +67,12 @@ internal class PlatformAppIconLoader @Inject constructor(
     override val preloader: AppIconPreloader = this
 
     init {
-        // The packs in use come from the settings store; a finished refresh forgets every finished icon, because
-        // any of them may have been drawn from the pack that just changed.
         scope.launch { settingsStore.iconPacks.collect { packs -> packSource.setActivePacks(packs) } }
         scope.launch {
             settingsStore.iconShape.collect { key ->
                 currentShape.set(AppIconShape.fromKey(key))
             }
         }
-        // The themed switch likewise: shown icons follow it, and the style is part of their cache keys, so a
-        // switch needs no forgetting - the other style is simply another entry.
         scope.launch {
             settingsRepository.appearance.collect { appearance ->
                 themed.value = appearance.themedIcons
@@ -85,9 +81,6 @@ internal class PlatformAppIconLoader @Inject constructor(
                 pipeline.setUnknownAppIconFallback(appearance.unknownAppIconFallback)
             }
         }
-        // A per-app icon choice changes one icon: forget only that entry's finished bitmaps and kind, then
-        // bump the revision so rows on screen ask again. Without this the memory cache kept serving the old
-        // icon and a tap in the picker looked like it saved nothing.
         scope.launch {
             var previous: Map<AppEntryId, dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice>? = null
             iconChoices.choices.collect { choices ->
@@ -113,8 +106,6 @@ internal class PlatformAppIconLoader @Inject constructor(
             combine(
                 settingsStore.themeMode,
                 settingsRepository.appearance,
-                // The stamp also emits on wallpaper-colour changes, so themed icons drawn under the old
-                // wallpaper's accent are forgotten as soon as the wallpaper does.
                 wallpaperAccentStamp.changes(),
             ) { mode, appearance, accentStamp ->
                 val host = context.resources.configuration

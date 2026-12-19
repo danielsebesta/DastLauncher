@@ -72,9 +72,7 @@ internal fun RowNotificationCard(
     onArmDismiss: (String) -> Unit = { key -> onEvent(AppPopupEvent.DismissNotification(key)) },
     onRejectDismiss: () -> Unit = {},
     settled: Boolean = true,
-    /** True while this card's reply intent is in flight: the card shows "Sending…" (spec §2.5 rule 23). */
     sending: Boolean = false,
-    /** True while the host reports the last reply failed, so the typed draft stays in the field. */
     replyFailed: Boolean = false,
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
@@ -127,7 +125,6 @@ internal fun RowNotificationCard(
                 replyFailed = replyFailed,
             )
         }
-        // A sibling of the swipe box, so a tap reaches Dismiss instead of starting a drag.
         if (notification.clearable) {
             DismissButton(
                 key = notification.key,
@@ -140,7 +137,6 @@ internal fun RowNotificationCard(
 
 internal const val DISMISS_BACKDROP_TAG = "notification-dismiss-backdrop"
 
-/** Drawn only during a real drag, and clipped to the card's corners, so no tint peeks out of them at rest. */
 @Composable
 private fun DismissBackdrop(dragging: Boolean, contained: Boolean) {
     if (!dragging) return
@@ -207,10 +203,6 @@ private fun NotificationBody(
     }
 }
 
-/**
- * The time on its own first line, level with the dismiss button, then the title and the text each on their own
- * lines, as the system shade lays a notification out.
- */
 @Composable
 private fun CardText(notification: RowNotification, nowMillis: Long, modifier: Modifier = Modifier) {
     val endPad = if (notification.clearable) Modifier.padding(end = Sizes.MinTouchTarget) else Modifier
@@ -268,7 +260,6 @@ private fun CardProgress(notification: RowNotification) {
 private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) -> Unit, onReply: (() -> Unit)?) {
     val actions = notification.actions.take(PopupMetrics.MAX_NOTIFICATION_ACTIONS)
     if (actions.isEmpty() && onReply == null) return
-    // Reply sits in the same row as the app's own actions, one quiet text button each, as in the shade.
     FlowRow(Modifier.padding(top = Spacing.Small), horizontalArrangement = Arrangement.spacedBy(Spacing.Small)) {
         for (action in actions) {
             TextButton(onClick = { onEvent(AppPopupEvent.NotificationAction(notification.key, action.id)) }) {
@@ -281,12 +272,6 @@ private fun CardActions(notification: RowNotification, onEvent: (AppPopupEvent) 
     }
 }
 
-/**
- * The card's inline reply (spec §2.5 rule 23): one chip per quick-reply choice the notification gave, which sends
- * at once; the Reply button in the action row [open]s a text field and Send inside the card. While [sending] the
- * card shows "Sending…" and no field; when the send ends the field clears, unless [replyFailed] says the host could
- * not send, in which case the typed draft stays for a retry. The draft lives only in this card's memory.
- */
 @Composable
 private fun ReplySection(
     notification: RowNotification,
@@ -380,7 +365,6 @@ private fun ReplyField(label: String, value: String, onValueChange: (String) -> 
     }
 }
 
-/** How long ago a notification was posted; a clock moved back never makes it "in 5 minutes". */
 internal fun relativeTime(postedAtMillis: Long, nowMillis: Long): String = DateUtils.getRelativeTimeSpanString(
     postedAtMillis.coerceAtMost(nowMillis),
     nowMillis,

@@ -4,10 +4,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The pure home-visibility rules: a notification the system suppressed under the current interruption filter is
- * hidden from home only while the filter actually hides filtered notifications and respecting it is on.
- */
 class NotificationVisibilityTest {
     @Test
     fun aSuppressedNotificationIsHiddenFromHomeWhileARestrictiveFilterIsOn() {

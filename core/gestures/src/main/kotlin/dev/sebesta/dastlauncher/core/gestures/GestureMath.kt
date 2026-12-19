@@ -53,7 +53,6 @@ internal fun meetsVerticalThreshold(
     if (armedNow && travel >= GestureThresholds.VERTICAL_DISTANCE_DP) {
         return true
     }
-    // Crossing then dropping under the mark cancels; the fling path is only for never-armed swipes.
     if (everArmed) {
         return false
     }

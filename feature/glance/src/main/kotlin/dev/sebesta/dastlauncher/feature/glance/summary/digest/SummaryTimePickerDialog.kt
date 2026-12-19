@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/** One time of day for the scheduled summary, picked on the clock in the device's 12- or 24-hour style. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SummaryTimePickerDialog(

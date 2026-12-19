@@ -21,11 +21,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * A slash command the query named (parity S12): a prompt icon, the command as typed-canonical "/name" and what
- * confirming it does. Tapping asks first; nothing runs from the row itself. [highlighted] marks the best match
- * (rule 31).
- */
 @Composable
 internal fun CommandResultRow(
     row: SearchRow.Command,

@@ -9,12 +9,6 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
-/**
- * The favourites picker with its view model: the app list, the ticks and the write to the favourites store.
- *
- * @param onDone the ticked apps were saved: the first run is over and home shows them.
- * @param onCancel the way back to the Ready screen, on Back and on "Back", with nothing written.
- */
 @Composable
 internal fun FavouritePickerRoute(
     onDone: () -> Unit,

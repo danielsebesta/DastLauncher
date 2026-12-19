@@ -32,9 +32,6 @@ import dev.sebesta.dastlauncher.feature.settings.ui.SettingsHeader
 import dev.sebesta.dastlauncher.feature.settings.ui.ThemePresetsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.ThemeRevealHost
 
-/**
- * One settings section under the page header, with the calm predictive-back shrink applied to the whole column.
- */
 @Composable
 internal fun SettingsSubPage(
     state: SettingsUiState,
@@ -51,7 +48,6 @@ internal fun SettingsSubPage(
         onFinish = { onEvent(SettingsEvent.ThemeRevealFinished) },
         modifier = Modifier.fillMaxSize(),
     ) {
-        // Each page starts with nothing under its bar: the scroll state is the page's own.
         val scroll = key(state.page) { rememberDastTopAppBarScroll() }
         Column(
             Modifier
@@ -119,8 +115,6 @@ private fun SettingsSubPageBody(
             dateTapAction,
         )
 
-        // Like Backup, Modes owns its view model behind a route; the search highlight rides along so a
-        // result plates its row on the page it opened.
         SettingsPage.Modes -> ModesRoute(highlight = state.highlight, modifier = modifier)
 
         SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)

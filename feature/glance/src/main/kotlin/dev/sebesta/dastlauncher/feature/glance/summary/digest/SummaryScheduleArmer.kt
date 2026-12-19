@@ -17,13 +17,6 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * Keeps the summary alarm in step with the stored schedule for as long as the process lives.
- *
- * The launcher is the home app, so its process starts at boot and an alarm armed here survives without a boot
- * receiver: every start arms the next time again, and the receiver arms the one after it. A change of the schedule,
- * including the defaults a reset restores, re-arms or cancels at once, and so does a change of the clock or the zone.
- */
 class SummaryScheduleArmer @Inject internal constructor(
     private val settings: SettingsRepository,
     private val scheduler: SummaryScheduler,

@@ -8,7 +8,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.util.Locale
 
-/** The examples table of docs/specs/app-index-and-profiles.md, section "Labels, sorting and sections". */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [29, 37])
 class SortingExamplesTest {
@@ -35,7 +34,6 @@ class SortingExamplesTest {
         Example(18, "cs", "Žabka", "Z"),
         Example(19, "cs", "😀 Emoji", "#"),
         Example(20, "cs", "1Password", "#"),
-        // Row 21, framed by the neighbours the spec names: after Z, before #.
         Example(0, "cs,ru", "Žabka", "Z"),
         Example(21, "cs,ru", "Чат", "Ч"),
         Example(0, "cs,ru", "1Password", "#"),
@@ -60,7 +58,6 @@ class SortingExamplesTest {
     fun examplesSortAndFileAsTheSpecSays() {
         examples.groupBy { it.languages }.forEach { (languages, rows) ->
             val locales = languages.split(",").map(Locale::forLanguageTag)
-            // Listed in reverse, so the order cannot come from the input.
             val listed = rows.reversed().mapIndexed { i, row -> activity("app.$i", row.name) }
             val index = AppIndexBuilder(
                 LabelCollation(locales),

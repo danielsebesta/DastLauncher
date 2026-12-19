@@ -22,7 +22,6 @@ import org.junit.Test
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
-/** The summary sheet's state, its taps and the footer that schedules the next one (notifications spec §2.9). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class NotificationSummaryViewModelTest {
     @get:Rule

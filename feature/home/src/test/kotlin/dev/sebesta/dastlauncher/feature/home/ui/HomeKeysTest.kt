@@ -29,7 +29,6 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The launcher keys on home (accessibility-input spec rule 5) and the wheel (rule 9). */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
@@ -126,7 +125,6 @@ class HomeKeysTest {
             .filterNot { it is HomeEvent.AppListOpenChanged }
 }
 
-/** An activity that owns a key host, as the home activity does. */
 internal class KeyHostActivity :
     ComponentActivity(),
     LauncherKeyHostOwner {

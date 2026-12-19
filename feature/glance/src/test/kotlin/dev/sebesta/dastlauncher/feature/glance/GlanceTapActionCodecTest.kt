@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The tap actions round-trip through the store's string form; anything unreadable keeps the target's default. */
 internal class GlanceTapActionCodecTest {
     @Test
     fun `every action encodes and decodes`() {

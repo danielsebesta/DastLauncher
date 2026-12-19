@@ -27,21 +27,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperCardSurface
 
-/**
- * True while this composition sits inside [WallpaperCardSurface], so nested banners skip a second card chrome.
- */
 internal val LocalInsideWallpaperCard = compositionLocalOf { false }
 
-/**
- * A prompt inside the content it is about, such as a missing permission in a search category or the missing home
- * role on home. Material 3 has no banner component, so this is a card with two text buttons. TalkBack reads it as
- * one group.
- *
- * @param confirmLabel the action that fixes the situation ("Allow").
- * @param dismissLabel the way out ("Turn off", "Not now").
- * @param backdrop what the banner is drawn on: a surface, or the wallpaper on home, which decides between a filled
- *   surface card and the shared translucent wallpaper card (no outline).
- */
 @Composable
 fun InlineBanner(
     message: String,
@@ -100,7 +87,6 @@ private fun InlineBannerBody(
     val contentColor = MaterialTheme.colorScheme.onSurface
     val buttonColors = ButtonDefaults.textButtonColors()
     CompositionLocalProvider(LocalContentColor provides contentColor) {
-        // Column so message and actions stack when the host is WallpaperCardSurface (a Box), not only Material Card.
         Column(Modifier.fillMaxWidth()) {
             Row(
                 modifier = Modifier.padding(start = Spacing.Large, top = Spacing.Large, end = Spacing.Large),

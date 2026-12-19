@@ -12,10 +12,6 @@ import dev.sebesta.dastlauncher.data.search.match.FieldRole
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 import dev.sebesta.dastlauncher.data.usage.UsageKind
 
-/**
- * A shortcut as a search entry: its short label is the title, its long label another readable text, and the app that
- * owns it the second line of the row. The id is the encoded [ShortcutId], which is what starts the shortcut.
- */
 internal fun ShortcutRecord.toSearchEntry(app: AppEntry): SearchEntry? {
     val title = shortLabel?.takeIf { it.isNotBlank() } ?: longLabel?.takeIf { it.isNotBlank() } ?: return null
     val profile = app.profileKind.toUsageKind()
@@ -32,13 +28,6 @@ internal fun ShortcutRecord.toSearchEntry(app: AppEntry): SearchEntry? {
     )
 }
 
-/**
- * A listed shortcut (a PWA) as a search entry. It is the same row the pinned read above would give,
- * with the name the alphabetical list shows: the user's custom label first, then the shortcut's long
- * label, so renaming a PWA renames it in search too and the system labels still find it. The owner
- * app is the second line when the index has one; a listed shortcut whose owner has no entry left is
- * still found, because the registry, not the owner's row, is what lists it.
- */
 internal fun ShortcutRecord.toListedSearchEntry(
     key: ShortcutKey,
     profileSerial: Long,

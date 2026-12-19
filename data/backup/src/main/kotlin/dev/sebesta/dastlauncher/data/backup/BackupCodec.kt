@@ -5,15 +5,10 @@ import dev.sebesta.dastlauncher.data.backup.internal.encodeBackup
 import dev.sebesta.dastlauncher.data.backup.internal.exportBackup
 import dev.sebesta.dastlauncher.data.backup.internal.planBackupImport
 
-/**
- * Reads and writes the versioned backup document.
- * Planning an import and deciding whether an install was transferred take only the arguments given here.
- */
 object BackupCodec {
     const val FORMAT_NAME: String = "dastlauncher-backup"
     const val FORMAT_VERSION: Int = 1
 
-    /** The spec's 5 MB ceiling, counted in bytes. A file of this size is still accepted. */
     const val MAX_DOCUMENT_BYTES: Int = 5 * 1024 * 1024
 
     const val APP_LIST_NOT_LOADED: String = "Your app list hasn't loaded yet"

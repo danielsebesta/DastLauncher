@@ -25,12 +25,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the Row popup on a landscape window: the card stays centred between equal margins, at most 360 dp wide,
- * and inside the window's height with its content scrolling.
- *
- * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w640dp-h360dp-xhdpi")

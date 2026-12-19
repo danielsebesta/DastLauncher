@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The launcher text size in a backup: exported under the catalog key `font_size`, imported back from it. */
 class FontSizeBackupMappingTest {
     @Test
     fun theLiveSizeIsExportedUnderFontSize() {

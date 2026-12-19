@@ -51,20 +51,6 @@ import dev.sebesta.dastlauncher.data.backup.PopupContentOverride as BackupPopupC
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/**
- * Reads the live stores the way a backup carries them: the settings, the web search choice, the layout merged into
- * the entry records the exporter splits again, the widget placements and the launch history.
- *
- * App targets travel in the app sections. A listed shortcut (a PWA) travels in its own section with the
- * placements only it can name: its favourite row, its folder membership and its custom label. A shortcut
- * pinned from an App sheet is not listed and still has no record, so it and its label are left out.
- * Modes travel in their own section through [ModesBackupBridge]: the wallpaper reference, the NFC
- * tag id and the manual pin never leave the phone, and a Private Space entry is dropped there and
- * again in the exporter. The profile serial a live entry has on this phone is device-local: the codec never
- * writes it, so the stored records carry a placeholder the exporter drops. Per-app icon choices have no persistent
- * store today, so they export as none. Usage is the launch history of apps launched from DastLauncher; the
- * search usage store exposes no enumeration to read the rest from.
- */
 internal class StoreBackupReader @Inject constructor(
     private val settings: SettingsRepository,
     private val launcherSettings: LauncherSettingsStore,
@@ -108,7 +94,6 @@ internal class StoreBackupReader @Inject constructor(
         )
     }
 
-    /** The launch history as backup usage records: one app record per launched app, its decayed score as a long. */
     suspend fun usage(): List<UsageRecord> = launchHistory.ranked().first().mapNotNull { entry ->
         val kind = entry.key.profile.toBackupKind() ?: return@mapNotNull null
         UsageRecord(
@@ -120,7 +105,6 @@ internal class StoreBackupReader @Inject constructor(
         )
     }
 
-    /** The current layout as the codec's layout records, for the import comparison. */
     suspend fun layout(): BackupLayout {
         val favourites = library.favourites.first()
         val folders = library.folders.first()
@@ -133,7 +117,6 @@ internal class StoreBackupReader @Inject constructor(
                 val app = (item as? FavouriteItem.App)?.key?.toAppReference() ?: return@mapNotNull null
                 Favourite(app, favourites.indexOf(item))
             },
-            // A folder holding only shortcuts has no app items to carry; the listed section carries it.
             folders = folders
                 .filter { folder -> folder.members.any { it is FolderMember.App } }
                 .map { folder -> folder.toBackupFolder(favourites, folders.indexOf(folder)) },
@@ -155,13 +138,10 @@ internal class StoreBackupReader @Inject constructor(
             listedShortcuts = listed.mapNotNull { key ->
                 key.toListedShortcut(favourites, folders, labels)
             },
-            // Always present (empty included): the import comparison and the changed count need
-            // the phone's modes even when the file's section is the one being replaced.
             modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
         )
     }
 
-    /** Every live record merged by app identity, as the exporter expects them. */
     suspend fun stored(): StoredLauncherData {
         val favourites = library.favourites.first()
         val folders = library.folders.first()
@@ -219,7 +199,6 @@ internal class StoreBackupReader @Inject constructor(
     }
 }
 
-/** The placements of one listed shortcut, read from the rows that hold them. */
 private class ListedPlacements(
     val favouriteOrder: Int?,
     val folderName: String?,

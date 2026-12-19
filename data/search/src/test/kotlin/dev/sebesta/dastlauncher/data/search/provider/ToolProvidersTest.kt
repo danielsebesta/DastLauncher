@@ -28,7 +28,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.util.Locale
 
-/** Examples 25 to 29 of the ranking table, which involve more than one source. */
 class ToolProvidersTest {
     private val locale = Locale.US
     private val numbers = NumberTools(locale)

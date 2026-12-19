@@ -59,8 +59,6 @@ internal interface WidgetsModule {
                     WidgetDatabase.MIGRATION_4_5,
                     WidgetDatabase.MIGRATION_5_6,
                 )
-                // A downgrade or an unreadable file recreates the placements rather than crashing the home
-                // screen; every ordinary upgrade still runs the explicit migrations above.
                 .fallbackToDestructiveMigrationOnDowngrade()
                 .setDriver(RecreateOnCorruptionDriver())
                 .build()

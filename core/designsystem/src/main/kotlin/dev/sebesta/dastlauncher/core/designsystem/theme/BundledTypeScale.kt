@@ -5,16 +5,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 
-/**
- * The Material 3 scale retuned for the bundled faces. Material's sizes and tracking are calibrated for Roboto; Allo
- * (Inter metrics) and Plus Jakarta Sans are wider and have a taller x-height, so at the same size and with Roboto's
- * positive tracking the 16 sp tier read about a tenth larger than Material intends, as if the system font scale were
- * raised. The reading tier steps down to 15 sp with tracking neutralised, the 22 sp title to 20 sp, and small labels
- * keep a touch of tracking for legibility. Display and headline styles, the clock's and the titles', are untouched.
- *
- * The platform font keeps the stock scale; this is applied before the launcher's own text size, which still multiplies
- * every size and line height.
- */
 internal fun Typography.forBundledFont(): Typography = copy(
     titleLarge = titleLarge.tuned(TitleLarge),
     titleLargeEmphasized = titleLargeEmphasized.tuned(TitleLarge),
@@ -36,10 +26,8 @@ internal fun Typography.forBundledFont(): Typography = copy(
     labelSmallEmphasized = labelSmallEmphasized.tuned(tracking = LabelTracking),
 )
 
-/** A step of the retuned scale: its size, line height and tracking. */
 private class Step(val size: TextUnit, val lineHeight: TextUnit, val tracking: TextUnit)
 
-/** App labels, the date, settings rows and body copy: Material's 16 sp tier. */
 private val Reading = Step(size = 15.sp, lineHeight = 22.sp, tracking = 0.sp)
 
 private val TitleLarge = Step(size = 20.sp, lineHeight = 26.sp, tracking = 0.sp)

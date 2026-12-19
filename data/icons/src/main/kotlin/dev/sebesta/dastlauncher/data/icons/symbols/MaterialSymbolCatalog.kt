@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.data.icons.symbols
 import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.icons.R
 
-/**
- * Bundled Material Symbols Rounded glyphs (subset in `res/font/material_symbols_rounded_subset.ttf`).
- * [name] is the catalog id; it may differ from the upstream glyph name where noted in ASSET-NOTES.
- */
 object MaterialSymbolCatalog {
     data class Entry(
         val name: String,

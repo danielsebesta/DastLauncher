@@ -21,7 +21,6 @@ import java.util.Locale
 
 val czech: Locale = Locale.forLanguageTag("cs-CZ")
 
-/** An app for ranking tests; [level] is the usage level it is given. */
 class TestApp(
     val title: String,
     val level: Int = 0,
@@ -60,7 +59,6 @@ fun usageOf(apps: List<TestApp>): UsageSnapshot = UsageSnapshot(
     },
 )
 
-/** Matches and ranks the way the app provider does, without the flows around it. */
 fun rankApps(
     text: String,
     apps: List<TestApp>,

@@ -14,10 +14,6 @@ private val alarmWindow: Duration = Duration.ofHours(ALARM_HOURS)
 private val calendarWindow: Duration = Duration.ofHours(CALENDAR_HOURS)
 private val weatherFreshFor: Duration = Duration.ofHours(WEATHER_FRESH_HOURS)
 
-/**
- * Chooses the date line, weather chip, and adaptive slot from facts the caller has already loaded.
- * Wallpaper contrast, colours, and type are not part of the result.
- */
 internal fun chooseGlanceHeader(facts: GlanceFacts): GlanceHeaderContent = GlanceHeaderContent(
     dateLine = dateLine(facts),
     weather = weatherVisibility(facts),
@@ -26,7 +22,6 @@ internal fun chooseGlanceHeader(facts: GlanceFacts): GlanceHeaderContent = Glanc
 
 private fun dateLine(facts: GlanceFacts): DateLine {
     val timer = facts.readings.runningTimer ?: return DateLine.Date
-    // Notification access is not requested from the header, so a timer fact is ignored until the caller has it.
     val enabled = facts.preferences.showRunningTimer && facts.readings.notificationAccessEnabled
     val active = timer.ringing || timer.endsAt.isAfter(facts.now)
     return if (enabled && active) {
@@ -38,7 +33,6 @@ private fun dateLine(facts: GlanceFacts): DateLine {
 
 private fun weatherVisibility(facts: GlanceFacts): WeatherVisibility {
     val provider = facts.readings.weather
-    // No provider result means weather stays off; this package does not fetch it.
     return if (!facts.preferences.weather || provider == null) {
         WeatherVisibility.Off
     } else {
@@ -57,8 +51,6 @@ private fun weatherVisibility(facts: GlanceFacts): WeatherVisibility {
     }
 }
 
-// Line 3 holds one item. The permission card is that item whenever Next event is on and the calendar
-// permission is missing, so Allow and Turn off stay reachable even if an alarm or the battery also qualify.
 private fun adaptiveSlot(facts: GlanceFacts): AdaptiveSlot = if (
     facts.preferences.nextEvent && !facts.calendar.permissionGranted
 ) {
@@ -127,7 +119,6 @@ private fun alarmSlot(facts: GlanceFacts): AdaptiveSlot? {
 
 private fun batterySlot(facts: GlanceFacts): AdaptiveSlot? {
     val state = facts.readings.battery
-    // Saver is the mode the device is in. On power, including full, outranks a low percent.
     val alert = when {
         state.saver -> BatteryCondition.Saver
         state.power != PowerConnection.Unplugged -> BatteryCondition.Charging

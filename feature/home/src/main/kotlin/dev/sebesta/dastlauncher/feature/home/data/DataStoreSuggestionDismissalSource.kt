@@ -20,12 +20,6 @@ internal val Context.suggestedAppsStore: DataStore<Preferences> by preferencesDa
     name = SUGGESTED_APPS_STORE,
 )
 
-/**
- * The dismissed suggestions, kept in their own preferences Data Store so a dismissal survives the process. A key is
- * the library identity the launch history uses, joined by a separator that cannot appear in a package or class name.
- * Its own file, rather than the library database, because a dismissal is a home-surface choice, not library data, and
- * because the recently installed dismissals already set this precedent.
- */
 @Singleton
 internal class DataStoreSuggestionDismissalSource internal constructor(
     private val store: DataStore<Preferences>,

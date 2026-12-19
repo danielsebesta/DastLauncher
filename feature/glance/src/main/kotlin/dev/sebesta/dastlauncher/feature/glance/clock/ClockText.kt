@@ -7,10 +7,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 
-/**
- * One block of clock text in the clock's ink. It stays on [lines] lines and, when [fit] is set, steps its size down
- * inside its width rather than wrapping or clipping, as 200 % font scale needs.
- */
 @Composable
 internal fun ClockText(
     text: AnnotatedString,

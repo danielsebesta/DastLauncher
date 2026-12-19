@@ -26,7 +26,6 @@ internal interface InstallIdModule {
     @Binds
     fun settingsDefaultsReset(reset: RegistrySettingsDefaultsReset): SettingsDefaultsReset
 
-    /** Stores are contributed with `@IntoSet` by the module that owns them; see [ResettableStore]. */
     @Multibinds
     fun resettableStores(): Set<ResettableStore>
 
@@ -36,7 +35,6 @@ internal interface InstallIdModule {
         fun settingsResettableStore(@ApplicationContext context: Context): ResettableStore =
             ResettableStores.dataStore(SETTINGS_STORE, context.settingsStore)
 
-        /** The one settings file: the install check and the settings repository must share one open store. */
         @Provides
         @SettingsDataStore
         fun settingsDataStore(@ApplicationContext context: Context): DataStore<Preferences> = context.settingsStore

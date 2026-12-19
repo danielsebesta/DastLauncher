@@ -6,14 +6,6 @@ import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind as NotificationProfileKind
 
-/**
- * Groups the active notifications per app for the summary, newest app first and each app's notifications newest first
- * (notifications spec §2.9 rules 39–40).
- *
- * Only the normal notifications count: silent ones stay in the app's own popup, as they stay off Home. Private Space
- * notifications never appear here (spec rule 32), and an app with no launcher entry in [index] is left out, because
- * the summary has no name, icon or app to open for it.
- */
 internal fun summarizeNotifications(sheets: Collection<AppSheet>, index: AppIndex): List<NotificationSummaryGroup> =
     sheets
         .asSequence()

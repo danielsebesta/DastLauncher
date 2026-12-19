@@ -25,11 +25,6 @@ import org.junit.Test
 import java.io.File
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
-/**
- * Applying a theme preset must not delete the picked custom font: every preset carries no custom font, and
- * removing the choice deletes the stored file, so a null in a whole-appearance write preserves it. Removing
- * the font stays the explicit [SettingsRepository.setCustomFont] choice.
- */
 class ThemePresetCustomFontPreservationTest {
     private class FakeDataStore : DataStore<Preferences> {
         private val state = MutableStateFlow(emptyPreferences())
@@ -134,7 +129,6 @@ class ThemePresetCustomFontPreservationTest {
         val repository = PreferencesSettingsRepository(dataStore, launcher, homeStore, fonts)
     }
 
-    /** Records the single writers a whole-appearance write fans out to, for the interface default itself. */
     private class RecordingRepository : SettingsRepository {
         val customFontWrites = mutableListOf<CustomFont?>()
         var iconTweaks: IconTweaks? = null
@@ -196,7 +190,6 @@ class ThemePresetCustomFontPreservationTest {
             recording.setAppearance(preset.appearance)
 
             assertTrue(preset.name, recording.customFontWrites.isEmpty())
-            // The tweaks are part of the preset's look and still apply.
             assertEquals(preset.name, preset.appearance.iconTweaks, recording.iconTweaks)
         }
     }
@@ -217,7 +210,6 @@ class ThemePresetCustomFontPreservationTest {
             assertEquals(preset.name, preset.appearance.theme, appearance.theme)
             assertEquals(preset.name, preset.appearance.accent, appearance.accent)
             assertEquals(preset.name, preset.appearance.homeDimPercent, appearance.homeDimPercent)
-            // The preset's neutral tweaks apply; only the font file is preserved.
             assertEquals(preset.name, preset.appearance.iconTweaks, appearance.iconTweaks)
         }
         assertTrue(harness.fonts.deleted.isEmpty())

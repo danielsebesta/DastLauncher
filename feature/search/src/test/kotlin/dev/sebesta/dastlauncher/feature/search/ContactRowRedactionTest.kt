@@ -18,10 +18,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
 
-/**
- * Search rule 72 and the notifications spec's rule 36: a contact's name, number, lookup URI and photo URI never reach a
- * log line, a crash report or a test message, so the row prints none of them.
- */
 class ContactRowRedactionTest {
     private val row = SearchRow.Contact(
         lookupUri = "content://com.android.contacts/contacts/lookup/0r1-2A3B/42",

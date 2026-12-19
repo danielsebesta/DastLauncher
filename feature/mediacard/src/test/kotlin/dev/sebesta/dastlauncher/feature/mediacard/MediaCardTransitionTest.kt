@@ -7,8 +7,6 @@ import org.junit.Test
 class MediaCardTransitionTest {
     @Test
     fun `next travels right and previous travels left`() {
-        // The incoming track starts against the travel and the outgoing one leaves towards it, so a next
-        // track enters from the left moving right and a previous track enters from the right moving left.
         assertTrue(trackEnterOffsetFraction(TrackChangeDirection.Next) < 0f)
         assertTrue(trackExitOffsetFraction(TrackChangeDirection.Next) > 0f)
         assertTrue(trackEnterOffsetFraction(TrackChangeDirection.Previous) > 0f)
@@ -25,7 +23,6 @@ class MediaCardTransitionTest {
         val tracker = TrackDirectionTracker(initialTrackKey = "a")
         tracker.noteSkip(TrackChangeDirection.Previous, nowMs = 1_000L)
         assertEquals(TrackChangeDirection.Previous, tracker.directionFor("b", nowMs = 1_200L))
-        // Recomposing the same track keeps the direction, and the next unasked change is a plain next.
         assertEquals(TrackChangeDirection.Previous, tracker.directionFor("b", nowMs = 1_300L))
         assertEquals(TrackChangeDirection.Next, tracker.directionFor("c", nowMs = 5_000L))
     }

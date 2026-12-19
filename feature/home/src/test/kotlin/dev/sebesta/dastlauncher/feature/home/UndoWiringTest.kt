@@ -30,13 +30,6 @@ import org.junit.Test
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/**
- * The wiring seams the view model stands on (A3-A6): capture from the rows home already shows,
- * restore through [HomeLibrarySource] (never a store in the view model), the accessibility plan
- * seam, and message redaction. The slot's own offer/undo/expire/replace rules are
- * [UndoCoordinatorTest]'s; goldens at 200% font, RTL and both thumb sides, and the TalkBack pass,
- * are device checks no unit test here claims.
- */
 class UndoWiringTest {
     private fun entry(profile: ProfileKind = ProfileKind.Personal) = AppEntry(
         id = AppEntryId("com.example.app", ".Main", profileSerial = 0),
@@ -138,7 +131,6 @@ class UndoWiringTest {
         assertEquals(UndoSnackbarDismissal.OwnTimer, extended.plan().dismissal)
     }
 
-    /** Records the restore writes; every other source duty answers empty or false. */
     private class FakeHomeLibrarySource(
         private val insertFavouriteResult: Boolean = true,
     ) : HomeLibrarySource {

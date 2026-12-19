@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.core.gestures
 
-/**
- * Applies the Home-while-home priority and the 500 ms debounce after a binding runs.
- * Overlay and settings closes do not start the debounce.
- */
 class HomePressResolver {
     private var lastBindingRunAtMs: Long? = null
 

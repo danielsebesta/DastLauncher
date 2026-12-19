@@ -13,11 +13,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The typo tolerance: a name the user half-remembers is found, but it never pushes aside a name the text spells.
- * Exact, prefix and word-start matches come first, then the cleaner weak matches, then the typo matches with the
- * fewest edits. Most examples use contacts, because apps reach the letters-in-order tier before any typo.
- */
 class TypoRankingTest {
     private fun contacts(vararg names: String) = names.map { TestApp(it, id = it).toEntry(SearchSource.Contacts) }
 

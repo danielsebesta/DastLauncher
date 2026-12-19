@@ -24,14 +24,6 @@ private const val PREVIEW_MEMORY_CLASS_MB = 256
 private const val HUE_DEGREES = 360
 private const val SAFE_ZONE_FRACTION = 0.61f
 
-/**
- * An [AppIconLoader] for `@Preview`s and screenshot tests. It draws a coloured icon from the package name, so the same
- * app always looks the same: adaptive when the activity name is even in length, a round legacy icon when odd.
- * Adaptive icons carry a monochrome layer too, so a preview can show the themed glyph.
- * It reads nothing from the device and shows no profile badge.
- *
- * @param themedOn whether [themedIcons] starts on, for previews of the themed look.
- */
 class PreviewAppIconLoader(context: Context, themedOn: Boolean = false) : AppIconLoader {
     private val platform = PreviewIconPlatform()
     private val pipeline = IconPipeline(platform)
@@ -78,7 +70,6 @@ private class PreviewIconPlatform : IconPlatform {
 
     override fun badgeOnBlank(profileSerial: Long, sizePx: Int, badgeBounds: Rect): Drawable? = null
 
-    /** An adaptive icon whose monochrome layer is a white disc: a glyph shape the themed tint can show. */
     private fun adaptive(colour: Int): AdaptiveIconDrawable {
         val background = colour.toDrawable()
         val foreground = Color.WHITE.toDrawable()
@@ -92,8 +83,6 @@ private class PreviewIconPlatform : IconPlatform {
         val bitmap = createBitmap(PREVIEW_SIZE_PX, PREVIEW_SIZE_PX)
         val centre = PREVIEW_SIZE_PX / 2f
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
-        // Inside the 66 dp safe zone of the 108 dp layer, as a real glyph is: filling the layer would be
-        // clipped to a near-square by the layer overhang when it is drawn.
         Canvas(bitmap).drawCircle(centre, centre, centre * SAFE_ZONE_FRACTION, paint)
         return bitmap.toDrawable(android.content.res.Resources.getSystem())
     }

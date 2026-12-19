@@ -85,11 +85,6 @@ internal object MediaCardSelector {
             -> false
         }
 
-    /**
-     * A paused card stays for [pausedDuration] after the pause (Daniel: pausing must not make the player
-     * vanish at once), then collapses. A null duration keeps it until the session goes or the user hides it;
-     * [Duration.ZERO] collapses it immediately, which is the setting's off position.
-     */
     private fun MediaSessionSnapshot.isPausedWithinKeepWindow(
         now: Instant,
         keepPausedPlayerBriefly: Boolean,

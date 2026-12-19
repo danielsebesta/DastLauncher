@@ -23,13 +23,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.settings.ThemePreset
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * Low enough that the list under the card shows three or four themes on a phone. The miniature home is drawn at a
- * fixed font scale, so only the name and Apply button below it grow with the system font.
- */
 private val ThemePreviewHeight = 152.dp
 
-/** One carousel card: the preset's miniature home over its name and Apply button. */
 @Composable
 internal fun ThemePresetCard(
     preset: ThemePreset,

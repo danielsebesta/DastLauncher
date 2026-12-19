@@ -1,5 +1,3 @@
-// Formats Kotlin sources and Gradle scripts with ktlint. The root project also covers build-logic, which is a
-// separate build and cannot apply its own convention plugins.
 plugins {
     id("com.diffplug.spotless")
 }
@@ -10,8 +8,6 @@ val composeRulesCoordinates = "${composeRules.module}:${composeRules.versionCons
 val isRoot = project == rootProject
 val editorConfig = rootProject.file(".editorconfig")
 
-// Spotless ignores rule switches in .editorconfig, so they live here. Like the IntelliJ formatter, keep a signature
-// on one line or one parameter per line, as the author chose.
 val ktlintRuleSwitches = mapOf(
     "ktlint_standard_class-signature" to "disabled",
     "ktlint_standard_function-signature" to "disabled",

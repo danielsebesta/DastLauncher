@@ -64,7 +64,6 @@ private fun favouritesFrom(entries: List<VisibleEntry>): List<Favourite> = entri
 }.sortedBy { it.order }
 
 private fun foldersFrom(entries: List<VisibleEntry>): List<BackupFolder> {
-    // Folder identity is name + order: two distinct folders may share a name.
     val grouped = linkedMapOf<Pair<String, Int>, MutableList<AppReference>>()
     for (visible in entries) {
         val folder = visible.entry.folder
@@ -102,11 +101,6 @@ private fun iconsFrom(entries: List<VisibleEntry>): List<IconChoice> = entries.m
     }
 }
 
-/**
- * The listed registry, always written (an empty list included), so a restore can tell "no listed
- * shortcuts" from a file too old to carry the section. Private and blank records are dropped, never
- * written as personal. The order is the identity's, so the same registry writes the same file.
- */
 private fun listedFrom(stored: StoredLauncherData): List<ListedShortcut> = stored.listedShortcuts
     .mapNotNull { record ->
         val kind = record.profile.publicKind()
@@ -135,12 +129,6 @@ private fun listedFrom(stored: StoredLauncherData): List<ListedShortcut> = store
     .distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
     .sortedWith(compareBy({ it.profileKind }, { it.packageName }, { it.shortcutId }))
 
-/**
- * The modes section, always written (an empty list included). The bridge already stripped the
- * wallpaper reference, the NFC tag id, the manual pin and every Private Space entry; this is the
- * second, codec-side gate, so a caller that hand-builds [StoredLauncherData] still cannot write
- * a blank, over-cap or partial-schedule mode. [BackupMode] itself has no wallpaper/NFC field.
- */
 private fun modesFrom(stored: StoredLauncherData): List<BackupMode> = stored.modes
     .filter { it.id.isNotBlank() && it.name.isNotBlank() }
     .distinctBy { it.id }

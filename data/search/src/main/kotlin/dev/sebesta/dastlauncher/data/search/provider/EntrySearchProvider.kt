@@ -23,14 +23,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
-/**
- * Matches and ranks a list of [SearchEntry] that a source supplies as a flow. Names are normalised when the list
- * changes, not per keystroke. Entries hidden as [HiddenLevel.Never] and entries of inaccessible profiles are never
- * found.
- *
- * Scanning and ranking run on [dispatcher], off the main thread: a keystroke over hundreds of names, with the typo
- * tolerance of the last tier, must not hold up the frame that shows the rows.
- */
 internal class EntrySearchProvider(
     override val source: SearchSource,
     entries: Flow<List<SearchEntry>>,
@@ -47,9 +39,6 @@ internal class EntrySearchProvider(
     @Synchronized
     private fun indexOnce(list: List<SearchEntry>): List<IndexedEntry> {
         if (list !== indexedFrom) {
-            // Incremental: an entry whose searchable texts are unchanged keeps its normalised forms, so a
-            // one-app change no longer re-normalises hundreds of names. The entry itself is always the new
-            // instance, so boosted, hidden and availability stay current.
             val previous = indexed.associateBy { fingerprint(it.entry) }
             indexed = list.filter { it.hidden != HiddenLevel.Never }.map { entry ->
                 previous[fingerprint(entry)]?.let { IndexedEntry(entry, it) } ?: IndexedEntry(entry, normalizer)
@@ -67,8 +56,6 @@ internal class EntrySearchProvider(
             emit(emptyList())
             return@flow
         }
-        // The usage snapshot (decode and decay) belongs on the scanning dispatcher too, not on the
-        // caller's thread; taking it inside the flow keeps it there.
         emitAll(
             flow {
                 val snapshot = query.usageSnapshot(usage)
@@ -77,7 +64,6 @@ internal class EntrySearchProvider(
                         val context = currentCoroutineContext()
                         val matches = ArrayList<Pair<IndexedEntry, FieldMatch>>()
                         for ((position, entry) in entries.withIndex()) {
-                            // A superseded keystroke stops scanning instead of competing with the new one.
                             if (position % CANCELLATION_CHECK_EVERY == 0) context.ensureActive()
                             if (entry.entry.profile !in accessible) continue
                             EntryMatcher.match(query, entry)?.let { matches += entry to it }

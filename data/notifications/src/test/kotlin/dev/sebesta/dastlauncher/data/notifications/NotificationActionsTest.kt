@@ -35,11 +35,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The intents behind a preview tap and the Row popup's buttons, recorded at the handler seam the listener
- * service fills in production. Real `PendingIntent`s are made only so the store can hold and hand back the very
- * instance it was given; nothing here sends one.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class NotificationActionsTest {
@@ -264,7 +259,6 @@ class NotificationActionsTest {
 
         assertFalse(source.reply("chat-1", "9", SENTINEL_REPLY_TEXT))
         assertFalse(source.reply("missing", "0", SENTINEL_REPLY_TEXT))
-        // A reply action is never fired empty through the standard perform path.
         assertFalse(source.perform("chat-1", "0"))
 
         assertTrue(handler.replies.isEmpty())

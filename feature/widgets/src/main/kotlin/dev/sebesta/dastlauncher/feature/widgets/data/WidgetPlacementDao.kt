@@ -38,7 +38,6 @@ internal interface WidgetPlacementDao {
     @Query("SELECT * FROM widget_placements WHERE isPendingConfig = 0 ORDER BY sortOrder ASC, uuid ASC")
     suspend fun committedAll(): List<WidgetPlacementEntity>
 
-    /** Every committed widget that lives inside a popup, keyed by its owner for the popup slots to pick from. */
     @Query(
         "SELECT * FROM widget_placements WHERE hostAppKey IS NOT NULL AND isPendingConfig = 0 " +
             "ORDER BY hostAppKey ASC, sortOrder ASC",

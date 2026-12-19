@@ -44,14 +44,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the action block on its own: the full app action set at 1x, at 200 % font scale, in dark at
- * 200 % font scale and in a seeded colour scheme, and the same set with long Czech labels, whose longest words
- * are as wide as the English "favourites" at 1x.
- *
- * Record with `./gradlew :feature:apppopup:recordRoborazziDebug`; any other test run compares against the goldens
- * in `src/test/screenshots`.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

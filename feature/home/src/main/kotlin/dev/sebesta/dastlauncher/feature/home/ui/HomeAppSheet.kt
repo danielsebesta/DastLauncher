@@ -40,7 +40,6 @@ import dev.sebesta.dastlauncher.feature.home.toSheetContent
 import dev.sebesta.dastlauncher.feature.home.toVisibility
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/** The app sheet of `:feature:apppopup`, opened by a long-press on a row, drawing the entry's real icon. */
 @Composable
 internal fun HomeAppSheet(
     options: AppOptions,
@@ -52,7 +51,6 @@ internal fun HomeAppSheet(
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
 ) {
     val app = options.app
-    // The popup's widget belongs to the app, not the activity: two entries of one package share it (W7).
     val widgetOwner = remember(app.id) {
         PopupWidgetOwner.App(app.id.packageName, app.id.profileSerial)
     }
@@ -62,8 +60,6 @@ internal fun HomeAppSheet(
     var explanationShown by rememberSaveable(app.id) { mutableStateOf(false) }
     var cardDismissed by rememberSaveable(app.id) { mutableStateOf(false) }
     val notice = options.notice?.toPopupNotice()
-    // The compact access prompt lives inside the sheet content now; home only tracks the explanation step and the
-    // dismissal, so the prompt never reappears on Home by itself (notifications spec rule 2).
     val content = options.content.copy(
         notificationAccessOff = !notificationAccessGranted && !cardDismissed && !explanationShown,
         hasWidget = hasPopupWidget,
@@ -113,7 +109,6 @@ internal fun HomeAppSheet(
     )
 }
 
-/** The notification-access explanation the sheet shows while [shown] holds, or null. */
 @Composable
 private fun notificationAccessContent(
     shown: Boolean,

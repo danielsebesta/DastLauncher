@@ -17,10 +17,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/**
- * A shortcut's own icon, a circle like a contact's photo, read through [load]. While the read runs the place stays
- * empty, so a cached icon does not flash a letter first; the letter stands in only when there is no icon.
- */
 @Composable
 internal fun ShortcutIcon(
     shortcutId: String,

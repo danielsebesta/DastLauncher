@@ -36,10 +36,6 @@ import kotlin.time.Duration.Companion.seconds
 
 private val StopSharingAfterLastSubscriber = 5.seconds
 
-/**
- * Holds the open page and follows the stored values. A control writes at once; there is no Save button (settings
- * spec rule 26).
- */
 @Suppress("TooManyFunctions")
 @HiltViewModel
 class SettingsViewModel @Inject internal constructor(
@@ -62,7 +58,6 @@ class SettingsViewModel @Inject internal constructor(
 ) : ViewModel() {
     suspend fun loadIconPackPreview(packageName: String) = iconPackSettings.previewIcon(packageName)
 
-    // The open page and the typed query survive process death: settings reopen where they were left.
     private val page = MutableStateFlow(
         savedState.get<String>(PAGE_KEY)
             ?.let { name -> SettingsPage.entries.firstOrNull { it.name == name } }
@@ -71,8 +66,6 @@ class SettingsViewModel @Inject internal constructor(
     private val lockServiceEnabled = MutableStateFlow(lockStatus.isEnabled())
     private val versionName = appVersion.versionName()
 
-    // App index spec rules 48 and 54: the Private space rows exist on Android 15+; the hide switch is Android 15's
-    // own setting, while Android 16+ follows the system's.
     private val sdkInt = deviceSdk.sdkInt()
     private val query = MutableStateFlow(savedState.get<String>(QUERY_KEY).orEmpty())
     private val highlight = MutableStateFlow<SearchableSetting?>(null)
@@ -172,7 +165,6 @@ class SettingsViewModel @Inject internal constructor(
                 notificationAccess.refresh()
             }
 
-            // The host opens a system page, the browser or the document picker; nothing is stored here.
             SettingsEvent.OpenHomeSettingsRequested,
             SettingsEvent.OpenAppInfoRequested,
             SettingsEvent.OpenAccessibilitySettingsRequested,
@@ -184,7 +176,6 @@ class SettingsViewModel @Inject internal constructor(
         }
     }
 
-    /** Where settings are and what they point at; nothing here is stored. */
     private fun navigate(event: SettingsEvent) {
         when (event) {
             is SettingsEvent.PageOpened -> openPage(event.page)
@@ -241,8 +232,6 @@ class SettingsViewModel @Inject internal constructor(
             SettingsEvent.GesturesResetRequested,
             -> saveGestureChoice(event)
 
-            // The glance tap targets live in the glance preferences store the header reads, not in
-            // SettingsRepository, so they write through it directly.
             is SettingsEvent.ClockTapActionSelected -> viewModelScope.launch {
                 glancePreferences.setClockTapAction(event.action)
             }
@@ -297,8 +286,6 @@ class SettingsViewModel @Inject internal constructor(
         }
 
         is SettingsEvent.ThemePresetSelected -> {
-            // The reveal starts once the flow reports the whole preset, so no state shows the request
-            // with the old appearance still in it (parity C14).
             viewModelScope.launch {
                 settings.setAppearance(event.preset.appearance)
                 settings.appearance.first { it == event.preset.appearance }
@@ -326,7 +313,6 @@ class SettingsViewModel @Inject internal constructor(
         else -> false
     }
 
-    /** The picked font file's lifecycle: import, remove and the picker/import error surface (parity C8). */
     private fun saveFontChoice(event: SettingsEvent): Boolean = when (event) {
         is SettingsEvent.CustomFontRemoved -> {
             save { setCustomFont(null) }
@@ -356,7 +342,6 @@ class SettingsViewModel @Inject internal constructor(
         else -> false
     }
 
-    /** The Home page choices, including the two usage-based orderings which are stored in one write. */
     private fun saveHomeChoice(event: SettingsEvent): Boolean = when (event) {
         is SettingsEvent.ThumbSideSelected -> {
             save { setThumbSide(event.side) }
@@ -421,7 +406,6 @@ class SettingsViewModel @Inject internal constructor(
         else -> false
     }
 
-    /** The Notifications page choices; the access row itself only opens system pages. */
     private fun saveSearchChoice(event: SettingsEvent): Boolean {
         val write: suspend () -> Unit = when (event) {
             is SettingsEvent.SearchContactsChanged -> ({ searchOptions.setContacts(event.enabled) })
@@ -465,7 +449,6 @@ class SettingsViewModel @Inject internal constructor(
         viewModelScope.launch { settings.change() }
     }
 
-    /** Symbols are an independent source; its glyphs are monochrome and leave the themed switch unchanged. */
     private suspend fun applyIconSourcePreset(preset: IconSourcePreset) {
         when (preset) {
             IconSourcePreset.System -> {

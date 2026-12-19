@@ -19,11 +19,6 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
 
-/**
- * Reads the personal profile's contacts from [ContactsContract]: the display name in both orders, the main phone
- * number and the optional photo reference. Work-profile contacts are not searched in 1.0 (rule 61), and their
- * directory URIs are never used.
- */
 internal class AndroidContactSource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : ContactSource,
@@ -43,11 +38,6 @@ internal class AndroidContactSource @Inject constructor(
     private fun hasContactsPermission(): Boolean =
         context.checkSelfPermission(ContactsPermission.PERMISSION) == PackageManager.PERMISSION_GRANTED
 
-    /**
-     * Observing (and opening) the contacts provider needs `READ_CONTACTS`; without it the provider throws
-     * `SecurityException` and search would crash, so the observer is only registered once the permission is granted.
-     * This is defense in depth behind `ContactsProvider`, which only subscribes while granted.
-     */
     private fun watchContacts(observer: ContentObserver): Boolean {
         if (!hasContactsPermission()) return false
         return try {
@@ -114,7 +104,6 @@ internal class AndroidContactSource @Inject constructor(
         }
     }
 
-    /** The number to show for each contact: its primary one when it has one, the first stored one otherwise. */
     private fun mainNumbers(): Map<Long, String> {
         if (!hasContactsPermission()) return emptyMap()
         val numbers = HashMap<Long, String>()

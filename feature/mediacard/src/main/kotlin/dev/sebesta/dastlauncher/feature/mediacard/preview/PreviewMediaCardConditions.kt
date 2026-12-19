@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.mediacard.preview
 import android.content.res.Configuration
 import androidx.compose.ui.tooling.preview.Preview
 
-/** The conditions the media card is checked in: light, dark, 200 % font scale and right to left. */
 @Preview(name = "Light", widthDp = PREVIEW_WIDTH_DP, showBackground = true)
 @Preview(
     name = "Dark",

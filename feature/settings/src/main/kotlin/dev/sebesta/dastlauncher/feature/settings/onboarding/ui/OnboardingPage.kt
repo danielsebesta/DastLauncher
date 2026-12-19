@@ -29,16 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.DastLogo
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * The frame of a first-run page (Welcome, Ready): the Dast logo, the heading and the text sit in the upper middle of
- * the window and scroll when they outgrow it, while the page's actions stay pinned at the bottom, in thumb reach above
- * the navigation bar. A tall window then has its air above the logo and between text and actions instead of an empty
- * lower half.
- *
- * When the actions alone need more than half the window (200 % font in a short or landscape window), pinning them
- * would leave the text a sliver cut mid-line, or nothing at all; the whole page then scrolls as one column with the
- * actions at its end, so nothing is clipped.
- */
 @Composable
 internal fun OnboardingPage(
     title: String,
@@ -53,7 +43,6 @@ internal fun OnboardingPage(
                 .safeDrawingPadding()
                 .padding(horizontal = Spacing.ExtraLarge),
         ) { constraints ->
-            // The probe is measured, never placed, and carries no semantics, so tests and TalkBack see one copy.
             val actionsHeight = subcompose(PageSlot.ActionsProbe) {
                 Box(Modifier.clearAndSetSemantics {}) { OnboardingActions(actions) }
             }.maxOfOrNull { it.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity)).height } ?: 0
@@ -134,10 +123,8 @@ private fun OnboardingActions(actions: @Composable ColumnScope.() -> Unit) {
 
 private enum class PageSlot { ActionsProbe, Page }
 
-/** Above this share of the window, pinned actions would crowd the text out; the page scrolls as one instead. */
 private const val MAX_PINNED_SHARE = 0.5f
 
-/** A third of the way down rather than the centre, so the block reads as a page top with air above it. */
 private val UpperMiddle = BiasAlignment.Vertical(bias = -0.35f)
 
 @Preview(widthDp = 360, heightDp = 720)

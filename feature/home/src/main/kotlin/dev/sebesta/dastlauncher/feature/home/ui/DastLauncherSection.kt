@@ -24,16 +24,6 @@ import dev.sebesta.dastlauncher.feature.home.data.DASTLAUNCHER_SECTION_KEY
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
-/**
- * The synthetic "DastLauncher" section at the very end of the app list, after the last letter section: its header,
- * a compact second entry point to the recently installed apps (a caption plus plain app rows, newest first, max 5).
- * It is left out while there are none; the one Settings row is the terminal Settings section's.
- *
- * The rail design (home and rail spec rule 18) has entries only for the favourites, the letter sections, "#" and the
- * Settings gear, so this section deliberately has no rail entry: it is reached by scrolling and by TalkBack heading
- * navigation. While the rail scrubs, its rows fade with every other non-scrubbed entry (rule 31), like the profile
- * rows, so the wave and scrub masks keep working unchanged.
- */
 internal fun LazyListScope.dastLauncherSectionItems(
     section: DastLauncherSection,
     environment: RowEnvironment,
@@ -41,7 +31,6 @@ internal fun LazyListScope.dastLauncherSectionItems(
     horizontalPadding: PaddingValues = PaddingValues(),
 ) {
     if (section.recentApps.isEmpty()) return
-    // No rail entry can ever select this section, so it always takes the "others" alpha while scrubbing.
     val alpha = { mask.alphaOf(rowEntry = DASTLAUNCHER_MASK_ENTRY) }
     item(key = "section:$DASTLAUNCHER_SECTION_KEY", contentType = "section-header") {
         val label = stringResource(R.string.home_dastlauncher_section)
@@ -82,7 +71,6 @@ internal fun LazyListScope.dastLauncherSectionItems(
     }
 }
 
-/** The rail never selects the "DastLauncher" section, so this entry index never matches while scrubbing. */
 private const val DASTLAUNCHER_MASK_ENTRY = Int.MAX_VALUE - 1
 
 @Preview(widthDp = 360, heightDp = 640)

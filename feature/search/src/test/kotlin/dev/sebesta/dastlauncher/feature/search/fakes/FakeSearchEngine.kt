@@ -7,10 +7,6 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 
-/**
- * An engine whose answers a test pushes by hand: [run] gives the flow of one text, and `emit` on it answers that run.
- * [started] and [cancelled] show which runs began and which ended without finishing.
- */
 private const val BUFFER = 8
 
 internal class FakeSearchEngine : SearchEngine {

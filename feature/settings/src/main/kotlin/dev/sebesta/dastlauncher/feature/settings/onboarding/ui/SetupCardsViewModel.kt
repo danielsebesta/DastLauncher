@@ -13,10 +13,6 @@ import kotlin.time.Duration.Companion.seconds
 
 private val StopSharingAfterLastSubscriber = 5.seconds
 
-/**
- * Which setup cards still show. Dismissing one writes the choice to [OnboardingPreferences] (the already
- * registered onboarding store), so the card stays gone across starts; opening settings changes nothing here.
- */
 @HiltViewModel
 internal class SetupCardsViewModel @Inject internal constructor(
     private val preferences: OnboardingPreferences,
@@ -32,8 +28,6 @@ internal class SetupCardsViewModel @Inject internal constructor(
     fun onEvent(event: SetupCardsEvent) {
         when (event) {
             is SetupCardsEvent.Dismissed -> preferences.dismissSetupCard(event.card)
-
-            // The host route intercepts this and opens settings; the view model has nothing to store.
             is SetupCardsEvent.OpenRequested -> Unit
         }
     }

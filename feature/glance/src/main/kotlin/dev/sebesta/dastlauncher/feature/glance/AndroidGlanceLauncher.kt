@@ -8,12 +8,6 @@ import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/**
- * Starts the header's tap targets, trying each candidate in turn so a missing app falls back instead of failing.
- *
- * A rebound app that cannot be resolved falls back the same way; the snackbar with a "Choose" action that spec 2.2
- * rule 10 asks for belongs to the settings work that owns the binding.
- */
 internal class AndroidGlanceLauncher @Inject constructor(
     @ApplicationContext private val context: Context,
     private val intents: GlanceIntents,

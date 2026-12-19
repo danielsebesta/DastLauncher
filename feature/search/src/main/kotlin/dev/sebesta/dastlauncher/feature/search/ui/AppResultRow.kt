@@ -23,7 +23,6 @@ import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/** An app found by search. [highlighted] marks the best match: a tonal container and the Enter key (rule 31). */
 @Composable
 internal fun AppResultRow(
     row: SearchRow.App,
@@ -32,7 +31,6 @@ internal fun AppResultRow(
     modifier: Modifier = Modifier,
     onLongClick: () -> Unit = {},
 ) {
-    // A suspended app is spoken as "Paused" (home design brief, section 11), like a paused work app.
     val suspended = row.availability == Availability.Suspended
     val tags = listOfNotNull(
         when (row.availability) {
@@ -84,10 +82,6 @@ private fun ProfileKind.badge(): (@Composable () -> Unit)? = when (this) {
     }
 }
 
-/**
- * The tonal container of the best match (rule 31): a pill inside the list's 16 dp margins, never edge to edge. The
- * extra-large corner rounds a one-line row to a stadium and keeps a taller, wrapped row a rounded rectangle.
- */
 @Composable
 internal fun Modifier.highlightedIf(highlighted: Boolean): Modifier =
     if (highlighted) background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.extraLarge) else this

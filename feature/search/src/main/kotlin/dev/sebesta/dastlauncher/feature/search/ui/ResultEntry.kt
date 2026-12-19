@@ -5,15 +5,9 @@ import dev.sebesta.dastlauncher.feature.search.SearchBody
 import dev.sebesta.dastlauncher.feature.search.SearchUiState
 import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 
-/** An item and its place in the reading order, which is the same whichever way the list is drawn. */
 @Immutable
 internal data class ResultEntry(val order: Int, val item: ResultItem)
 
-/**
- * The list's items, nearest the field first. The reading order is field, chips, results best first and then the filters
- * (section 5). With the field at the bottom the list is drawn upwards, so a block's heading comes last in the list to
- * sit above its rows; [ResultEntry.order] keeps it first for TalkBack.
- */
 internal fun SearchUiState.resultEntries(reverse: Boolean): List<ResultEntry> {
     var order = 0
     val grouped = groups().flatMap { group ->
@@ -62,6 +56,5 @@ private fun SearchBlock.items(bestMatchKey: String?, permissionBlocked: Boolean)
             listOfNotNull(ResultItem.ShowAll(source, hiddenCount).takeIf { hiddenCount > 0 })
 }
 
-/** The app-store row ends the results; it is hidden while no store can take the search (rule 66). */
 private fun SearchUiState.storeGroup(): List<List<ResultItem>> =
     store?.let { listOf(listOf(ResultItem.StoreSearch(text.trim(), it))) }.orEmpty()

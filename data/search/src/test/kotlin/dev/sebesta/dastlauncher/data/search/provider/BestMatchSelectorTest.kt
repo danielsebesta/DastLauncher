@@ -15,7 +15,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Rule 29: the best match is the first candidate that exists in a fixed list. */
 class BestMatchSelectorTest {
     private fun strong(source: SearchSource, title: String) = entryResult(source, title, MatchTier.Prefix)
 

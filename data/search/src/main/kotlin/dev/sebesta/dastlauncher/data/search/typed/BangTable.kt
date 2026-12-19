@@ -1,23 +1,5 @@
 package dev.sebesta.dastlauncher.data.search.typed
 
-/**
- * Bundled bangs. The list is fixed in the app; bang lists are never fetched.
- *
- * | Bang | Site |
- * | !w | Wikipedia |
- * | !yt | YouTube |
- * | !gh | GitHub |
- * | !maps | Google Maps |
- * | !wa | WolframAlpha |
- * | !so | Stack Overflow |
- * | !r | Reddit |
- * | !mdn | MDN |
- * | !osm | OpenStreetMap |
- * | !seznam | Seznam |
- *
- * A bang is something the user typed on purpose, so it still becomes a chip when the chosen engine is "none".
- * The privacy note still has to be accepted once, and the note names the site. A bang with no query opens nothing.
- */
 internal object BangTable {
     private val all = listOf(
         bang("w", "Wikipedia", "https://en.wikipedia.org/w/index.php?search=${WebEngine.PLACEHOLDER}"),

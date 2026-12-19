@@ -33,13 +33,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * F-17 / WP-9: the field is a Material 3 search bar input on the search bar container. The placeholder is the
- * empty hint and the typed query is exposed as editable text: the search-field label override is gone, so the
- * editable text always holds the query itself. (Material 3's input additionally describes its own node as
- * "Search" internally; that description is a separate semantics property and does not replace the editable
- * text.) Back, clear, Esc and the keyboard action keep their behaviour.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 internal class SearchFieldTest {
@@ -77,8 +70,6 @@ internal class SearchFieldTest {
         val config = editableNode().fetchSemanticsNode().config
         val text = config[SemanticsProperties.EditableText].text
         val description = config.getOrNull(SemanticsProperties.ContentDescription)
-        // The Material 3 input describes its node as "Search" itself; what F-17 protects is that this
-        // description does not replace the query, so the editable text below must still be the typed text.
         assertTrue(
             "unexpected contentDescription on the editable node: $description",
             description == null || description == listOf("Search"),

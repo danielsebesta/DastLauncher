@@ -19,7 +19,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import dev.sebesta.dastlauncher.feature.settings.R as SettingsR
 
-/** The activity behind DastLauncher's own icon: onboarding first, then settings (settings spec rules 1 and 69). */
 @RunWith(RobolectricTestRunner::class)
 class SettingsActivityTest {
     @get:Rule

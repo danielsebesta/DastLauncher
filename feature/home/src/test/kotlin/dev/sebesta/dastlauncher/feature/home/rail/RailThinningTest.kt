@@ -22,7 +22,6 @@ class RailThinningTest {
 
     @Test
     fun shortSlotsThinEverySecondLetterAndTheLetterBesideTheGear() {
-        // The landscape rail drew the Y beside the gear, and the two overlapped.
         assertEquals("Favourites D G P T Settings", drawn(pitch = THIN_PITCH - 1f))
     }
 

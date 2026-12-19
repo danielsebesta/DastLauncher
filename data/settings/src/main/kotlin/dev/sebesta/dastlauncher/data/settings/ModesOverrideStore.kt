@@ -13,18 +13,9 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * The manual mode pin: one scalar in the settings DataStore, beside the
- * other stored keys. Null is Automatic (NFC, then schedule). The pin lasts
- * until Automatic is chosen and beats schedule and NFC (D10); the settings
- * summary always says why the active mode is active, so a forgotten pin is
- * discoverable. The key is not backup-eligible: a restored phone starts
- * automatic. A damaged file reads as automatic, like every other setting.
- */
 interface ModesOverrideStore {
     val manualModeId: Flow<String?>
 
-    /** Pins [modeId], or returns to automatic when null. */
     suspend fun setManualModeId(modeId: String?)
 }
 

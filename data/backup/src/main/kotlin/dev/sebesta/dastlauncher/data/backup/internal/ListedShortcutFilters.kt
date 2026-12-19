@@ -7,13 +7,6 @@ import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SkipReason
 import dev.sebesta.dastlauncher.data.backup.reference
 
-/**
- * Whether a listed shortcut survives the restore. A dead one is pruned and reported, never restored
- * as a row that can only explain itself: no work profile, the owning app gone (a browser uninstalled),
- * or the app no longer publishing this id (the PWA removed). The id is only judged when the device
- * could be asked ([DeviceSnapshot.liveShortcuts] non-null); not knowing keeps the record, and the row
- * stays dimmed until the shortcut returns or the user removes it from the list.
- */
 internal fun keepListed(
     listed: ListedShortcut,
     device: DeviceSnapshot,

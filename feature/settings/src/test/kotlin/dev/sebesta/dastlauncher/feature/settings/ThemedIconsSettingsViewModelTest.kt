@@ -23,7 +23,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-/** The themed-icons switch: the row writes at once and the stored value comes straight back in the read model. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ThemedIconsSettingsViewModelTest {
     @get:Rule

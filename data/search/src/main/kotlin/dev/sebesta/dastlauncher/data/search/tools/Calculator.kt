@@ -2,10 +2,6 @@ package dev.sebesta.dastlauncher.data.search.tools
 
 import java.util.Locale
 
-/**
- * The calculator of rules 45 to 50, with our own parser. The text is a calculation only when all of it parses and it
- * contains an operator, a function or a bracket; a bare number, constant, boolean or leading minus is not one.
- */
 class Calculator(
     locale: Locale,
     private val angleUnit: AngleUnit = AngleUnit.Degrees,
@@ -16,15 +12,11 @@ class Calculator(
     private val names = NameScanner()
     private val formatter = NumberFormatter(numberLocale)
 
-    /** Null for text that is not a complete expression: nothing is shown for it. */
     fun evaluate(text: String): CalculatorResult? {
-        // A pasted wall of text is not a calculation; bounding the length also bounds parser/evaluator recursion.
         if (text.length > MAX_LENGTH) return null
         val trimmed = text.trim()
         val tokens = tokenizer.tokenize(trimmed)?.takeIf { it.isNotEmpty() } ?: return null
         val parsed = ExpressionParser(tokens).parse()?.takeIf { it.isCalculation } ?: return null
-        // Echo the numbers as evaluated, in the locale's own form: a dot typed in a comma locale (or a grouping
-        // comma in a dot locale) must not be shown next to a result written the other way.
         val expression = echoExpression(trimmed)
         return try {
             when (val value = ExpressionEvaluator(angleUnit).evaluate(parsed.tree)) {
@@ -40,10 +32,6 @@ class Calculator(
         }
     }
 
-    /**
-     * [text] with every number replaced by its scanned value in the locale's form; everything else is kept. A comma
-     * that separates function arguments (rule 48) is kept as between two numbers, not read into either of them.
-     */
     private fun echoExpression(text: String): String {
         val echoed = StringBuilder(text.length)
         val functionBrackets = ArrayList<Boolean>()
@@ -76,7 +64,6 @@ class Calculator(
         return echoed.toString()
     }
 
-    /** Echoes the number or symbol at [at]; returns the next index and whether a function name is pending. */
     private fun echoOther(
         text: String,
         at: Int,

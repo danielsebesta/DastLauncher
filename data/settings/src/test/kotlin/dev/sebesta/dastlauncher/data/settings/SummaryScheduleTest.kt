@@ -6,7 +6,6 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The scheduled summary's value types: the times it can hold and how a stored or backed-up value reads. */
 class SummaryScheduleTest {
     @Test
     fun aTimeReadsOnlyInItsFormattedShape() {

@@ -16,11 +16,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 
-/**
- * Every clock style as a live preview, two to a row. A row's two tiles share one height, so a tall style does not
- * leave its neighbour short, and a last row with one style keeps that tile at a column's width instead of
- * stretching it across both. Tapping a tile selects its style.
- */
 @Composable
 internal fun ClockStyleGrid(
     selected: GlanceClockStyle,

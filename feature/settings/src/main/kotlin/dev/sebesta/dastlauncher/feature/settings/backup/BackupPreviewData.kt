@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.backup.SkipReason
 import dev.sebesta.dastlauncher.data.backup.SkippedItem
 import java.time.LocalDate
 
-/** The states the page's previews and screenshot tests draw. */
 internal object BackupPreviewData {
     private val writtenOn: LocalDate = LocalDate.of(2026, 12, 13)
 

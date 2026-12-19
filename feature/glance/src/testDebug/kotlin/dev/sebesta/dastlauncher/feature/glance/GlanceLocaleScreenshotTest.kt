@@ -35,13 +35,6 @@ import org.robolectric.annotation.GraphicsMode
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/**
- * Records the clock header with its time and date written by [GlanceTimeText] in the app's language (German and
- * Arabic, at 100 % and 200 % font scale) and the alarm line's real strings. In Arabic the header sits on the start
- * (right) edge while the digits of the time keep their order.
- *
- * Record with `./gradlew :feature:glance:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h400dp-xhdpi")
@@ -55,8 +48,6 @@ internal class GlanceLocaleScreenshotTest(private val locale: ScreenshotLocale) 
     fun matchesGolden() {
         RuntimeEnvironment.setQualifiers("+${locale.qualifiers}")
         val text = GlanceTimeText(ApplicationProvider.getApplicationContext<Context>())
-        // A fixed moment in the device's own zone, which is the zone the header formats in: no wall clock is read,
-        // and the recorded text is the same on any day.
         val now = ZonedDateTime.of(YEAR, MONTH, DAY, HOUR, MINUTE, 0, 0, ZoneId.systemDefault())
             .toInstant()
             .toEpochMilli()

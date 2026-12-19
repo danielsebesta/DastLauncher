@@ -41,12 +41,6 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
-/**
- * The Edit favourites mode: the favourites block as one list with an up and a down button on every row, so the
- * order changes without a long-press drag. Each tap writes at once; Done or Back leaves the mode.
- *
- * @param onMove moves the favourite at the first index to the second, as [HomeFavourite] positions in the block.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun EditFavouritesSheet(
@@ -54,7 +48,6 @@ internal fun EditFavouritesSheet(
     onMove: (from: Int, to: Int) -> Unit,
     onDismiss: () -> Unit,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    /** The active mode's name while one shows its own list; the sheet edits the underlying rows. */
     activeModeName: String? = null,
 ) {
     val sheetState = rememberBottomSheetState(
@@ -77,7 +70,6 @@ internal fun EditFavouritesSheet(
     }
 }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun EditFavouritesContent(
     favourites: List<HomeFavourite>,
@@ -85,7 +77,6 @@ internal fun EditFavouritesContent(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    /** The active mode's name while one shows its own list; the sheet edits the underlying rows. */
     activeModeName: String? = null,
 ) {
     Column(
@@ -100,9 +91,6 @@ internal fun EditFavouritesContent(
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleMedium,
         )
-        // While a mode is active this sheet edits the user's own favourites,
-        // not the list home is showing; without the note the edits look lost.
-        // The note wraps at 200% font and is read as plain text after the heading.
         if (activeModeName != null) {
             Text(
                 text = stringResource(R.string.home_mode_editing_note, activeModeName),

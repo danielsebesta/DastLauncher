@@ -17,10 +17,6 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 
-/**
- * [ResolverBackupDocuments] against Robolectric's content resolver shadow: the streams the system's document
- * providers would answer with, and no provider started.
- */
 @RunWith(RobolectricTestRunner::class)
 class BackupDocumentsTest {
     private val resolver: ContentResolver =

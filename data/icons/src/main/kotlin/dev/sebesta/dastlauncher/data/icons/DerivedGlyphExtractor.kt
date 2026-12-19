@@ -48,11 +48,6 @@ private const val SRGB_GAMMA_DIVISOR = 1.055f
 private const val SRGB_GAMMA_EXPONENT = 2.4f
 private const val CONTRAST_TOLERANCE_GAIN = 0.35f
 
-/**
- * The per-icon knobs of one extraction, from [IconConversion]. Defaults reproduce the extraction as it
- * behaved before per-icon settings: automatic polarity, the extractor's own tolerance, automatic
- * optical size capped only by the tile.
- */
 internal data class GlyphExtractionOptions(
     val contrast: Float = 0f,
     val backgroundTolerancePercent: Int = IconConversion.DEFAULT_TOLERANCE_PERCENT,
@@ -62,7 +57,6 @@ internal data class GlyphExtractionOptions(
     val safeZoneFraction: Float = 1f,
 ) {
     companion object {
-        /** The options one icon's conversion asks for; [contrastPercent] is the resolved contrast. */
         fun from(conversion: IconConversion, contrastPercent: Int, safeZoneFraction: Float) =
             GlyphExtractionOptions(
                 contrast = contrastPercent.coerceIn(0, IconConversion.MAX_CONTRAST_PERCENT).toFloat() /
@@ -76,22 +70,8 @@ internal data class GlyphExtractionOptions(
     }
 }
 
-/**
- * Extracts a themed glyph alpha mask from a small ARGB pixel buffer, purely in Kotlin.
- *
- * The caller renders at most a 96x96 working bitmap off the main thread and tints the white
- * result. Colour work happens in OKLab so a saturated detail on a pale plate counts as much
- * as a dark one; every threshold below is a perceptual distance, not a channel difference.
- */
 @Suppress("TooManyFunctions", "CyclomaticComplexMethod", "ComplexCondition", "NestedBlockDepth")
 internal object DerivedGlyphExtractor {
-
-    /**
-     * Glyph from an adaptive icon's foreground alone, or null when the foreground is opaque
-     * to its border and the caller must fall back to the composed icon. A one-colour glyph
-     * keeps its own alpha untouched; a multicolour object keeps its outline with the inner
-     * detail drawn as graded alpha instead of one flat silhouette.
-     */
     fun fromForeground(pixels: IntArray, width: Int, height: Int): FloatArray? =
         fromForeground(pixels, width, height, GlyphExtractionOptions())
 
@@ -120,12 +100,6 @@ internal object DerivedGlyphExtractor {
         return finish(alpha, width, height, options)
     }
 
-    /**
-     * Glyph from a legacy or flattened opaque icon: the plate colour is sampled from a ring
-     * just inside the opaque bounds and removed with a soft flood fill from the edge, so
-     * enclosed details of the same colour survive. When the result would still be a solid
-     * block, polarity inversion and finally a local-contrast edge map take over.
-     */
     fun fromLegacy(pixels: IntArray, width: Int, height: Int, contrast: Float = 0f): FloatArray =
         fromLegacy(pixels, width, height, GlyphExtractionOptions(contrast = contrast))
 
@@ -135,19 +109,11 @@ internal object DerivedGlyphExtractor {
         height: Int,
         options: GlyphExtractionOptions,
     ): FloatArray {
-        // A transparent border means the alpha channel already separates the drawing from the
-        // background, so the glyph is the icon's own alpha. Plate removal must not run here: a dark
-        // mark on transparency is the same colour as the transparent pixels' black, and the flood
-        // would erase the mark it exists to keep. Hand-set inversion still goes through plate removal.
         if (options.polarity == GlyphPolarity.Automatic && hasTransparentBorder(pixels, width, height)) {
             val ownAlpha = FloatArray(pixels.size) { alphaOf(pixels[it]) }
             return finish(ownAlpha, width, height, options)
         }
         val bounds = opaqueBounds(pixels, width, height) ?: return FloatArray(pixels.size)
-        // The tolerance setting scales the extractor's own tolerance: the default 50% is exactly the
-        // old behaviour, 0 keeps half again as much plate colour, 100 removes half again as much.
-        // Contrast raises the tolerance the same way: a mark only just unlike the plate is faint
-        // detail, and tightening the extraction drops it instead of keeping it stronger.
         val toleranceScale = 0.5f + options.backgroundTolerancePercent.coerceIn(0, 100) / 100f
         val tolerance = BASE_TOLERANCE * toleranceScale *
             (1f + CONTRAST_TOLERANCE_GAIN * options.contrast.coerceIn(0f, 1f))
@@ -174,19 +140,11 @@ internal object DerivedGlyphExtractor {
         return finish(alpha, width, height, options)
     }
 
-    /**
-     * Whether an extracted mask reads as a glyph at all. Near-empty means extraction found no drawing;
-     * near-solid means the plate survived whole. Either way the caller falls back (category glyph,
-     * then the neutral ring) instead of showing a blank or a block. A polarity the person set by hand
-     * is honoured before this check, so a deliberately inverted solid plate still counts as usable
-     * only when it has a cut-out drawing in it.
-     */
     fun isUsable(alpha: FloatArray): Boolean {
         val coverage = coverageOf(alpha)
         return coverage in USABLE_COVERAGE_MIN..USABLE_COVERAGE_MAX
     }
 
-    /** Outline first, then optical normalisation, so the thicker glyph is measured at its final size. */
     private fun finish(
         alpha: FloatArray,
         width: Int,
@@ -214,7 +172,6 @@ internal object DerivedGlyphExtractor {
         )
     }
 
-    /** White ARGB pixels for [alpha], ready for the screen to tint. */
     fun toWhitePixels(alpha: FloatArray): IntArray =
         IntArray(alpha.size) { index ->
             val a = (alpha[index].coerceIn(0f, 1f) * CHANNEL_MAX).toInt()
@@ -276,9 +233,6 @@ internal object DerivedGlyphExtractor {
                 if (flooded[next] || alpha[next] <= ALPHA_EPSILON) continue
                 val toPlate = clusters.minOf { distance(lab[next], it) }
                 val localStep = distance(lab[next], lab[index])
-                // The flood also crosses into colours inside the plate's fade band, so a mark only
-                // just unlike the plate floods (and fades) once contrast has widened the band past
-                // it, while a strong glyph colour still walls enclosed details off from the plate.
                 val stepLimit = maxOf(LOCAL_STEP, tolerance * PLATE_FADE_HIGH)
                 if (toPlate < tolerance ||
                     (localStep < stepLimit && toPlate < tolerance * PLATE_TOLERANCE_FACTOR)
@@ -322,7 +276,6 @@ internal object DerivedGlyphExtractor {
                 raw[index] = alphaOf(pixels[index]) * smoothstep(EDGE_SIGNAL_LOW, EDGE_SIGNAL_HIGH, signal)
             }
         }
-        // Thicken one pixel so raster lines and keys stay readable at glyph size.
         val result = FloatArray(pixels.size)
         for (y in 0 until height) {
             for (x in 0 until width) {

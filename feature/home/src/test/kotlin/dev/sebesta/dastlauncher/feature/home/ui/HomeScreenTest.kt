@@ -78,8 +78,6 @@ class HomeScreenTest {
             preferences = preferences ?: HomePreferences(thumbSide = thumbSide),
         )
 
-    // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
-    // actions, and the settle itself is covered by HomePressDeciderTest.
     private fun record(event: HomeEvent) {
         val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
             event is HomeEvent.AppListOpenChanged
@@ -109,7 +107,6 @@ class HomeScreenTest {
 
     private fun rowTop(label: String) = compose.onNodeWithText(label).fetchSemanticsNode().boundsInRoot.top
 
-    /** The column's top line with no header: 32 dp at 3 px per dp, where the header would start. */
     private val topLine = 96f
 
     private fun windowSize() = compose.onRoot().fetchSemanticsNode().boundsInRoot
@@ -125,7 +122,6 @@ class HomeScreenTest {
 
         val info = rail().fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo]
         assertEquals(0f, info.current)
-        // Favourites + every letter section + the terminal Settings gear.
         assertEquals((PreviewData.sections.size + 1).toFloat(), info.range.endInclusive)
     }
 
@@ -254,7 +250,6 @@ class HomeScreenTest {
 
         assertEquals(32f * 3f, header.top, 1f)
         assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
-        // The glance header pads its lines by 8 dp itself, which brings its text to the rows' edge.
         assertEquals((24f - 8f) * 3f, header.left, 1f)
     }
 
@@ -263,8 +258,6 @@ class HomeScreenTest {
         show(ready(), header = { Text("Header", Modifier.testTag("header").height(300.dp)) })
         val header = compose.onNodeWithTag("header").fetchSemanticsNode().boundsInRoot
 
-        // 16 dp under the header, then the row's own 8 dp of air above its 40 dp icon: 24 dp of free space here, and
-        // 32 dp under the glance header, which pads its last line by 8 dp (design brief section 1).
         assertEquals(header.bottom + HomeTokens.HeaderGap.value * 3f, rowTop("Phone"), 2f)
     }
 
@@ -444,7 +437,6 @@ class HomeScreenTest {
     fun swipingARowTowardTheThumbEdgePastTheArmDistanceOpensItsRowPopup() {
         show(ready(thumbSide = ThumbSide.Right))
 
-        // 72 dp at 3 px per dp is 216 px; the slop comes on top.
         swipeRow("Phone", dxPx = 300f)
 
         assertTrue(rowPopupRequested("Phone"))
@@ -599,7 +591,6 @@ class HomeScreenTest {
     fun theRailEndsAboveTheActionButton() {
         show(ready())
 
-        // The strip reaches half a pitch, at most 20 dp, past the last glyph, which ends 88 dp above the bottom.
         assertTrue(rail().fetchSemanticsNode().boundsInRoot.bottom <= windowSize().bottom - (88f - 20f) * 3f + 1f)
     }
 
@@ -653,7 +644,6 @@ class HomeScreenTest {
         assertEquals(listOf<HomeEvent>(HomeEvent.RetryRequested), events)
     }
 
-    /** Shows [state] with the list opened on its first section, as the rail or the slider opens it. */
     private fun showOpenList(state: HomeUiState) {
         show(state)
         setRailProgress(1f)
@@ -690,7 +680,6 @@ class HomeScreenTest {
         val row = compose.onNodeWithText("Frozen", useUnmergedTree = false).fetchSemanticsNode()
         assertEquals(string(R.string.home_tag_paused), row.config[SemanticsProperties.StateDescription])
 
-        // Not blocked: the tap launches normally and the system shows its own explanation.
         compose.onNodeWithText("Frozen").performClick()
         assertTrue(events.any { it is HomeEvent.AppLaunchRequested && it.app == frozen })
     }
@@ -821,8 +810,4 @@ class HomeScreenTest {
     }
 }
 
-/**
- * How far a row's in-use plate reaches past its icon, in dp: row bounds start that far before the icon, which stays on
- * the 24 dp axis. Toward a strip on the left the plate reaches only across the 8 dp gap, never into the strip.
- */
 private val PLATE = Sizes.RowPlateInset.value

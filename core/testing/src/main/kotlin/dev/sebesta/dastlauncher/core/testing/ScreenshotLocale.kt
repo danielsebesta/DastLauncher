@@ -2,13 +2,6 @@ package dev.sebesta.dastlauncher.core.testing
 
 import androidx.compose.ui.unit.LayoutDirection
 
-/**
- * A language a scene is recorded in, with the app's real translations: German for long compound words that must wrap
- * or ellipsize, Arabic for a right-to-left layout with its own script and digits, each at 100 % and 200 % font scale.
- *
- * A test applies [qualifiers] before it sets its content (Robolectric's `RuntimeEnvironment.setQualifiers` with a
- * leading `+`, so the test class's screen size stays) and provides [layoutDirection] to the composition.
- */
 enum class ScreenshotLocale(
     val qualifiers: String,
     val layoutDirection: LayoutDirection,

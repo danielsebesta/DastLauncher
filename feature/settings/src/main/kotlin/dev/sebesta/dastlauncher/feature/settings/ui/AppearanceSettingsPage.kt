@@ -30,10 +30,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.selectedIconSourcePreset
 
-/**
- * The Appearance rows this version can apply (customisation spec section 4, in its order). The sample pane, the
- * font family picker and the clock and density rows wait for their own milestones.
- */
 @Composable
 internal fun AppearanceSettingsPage(
     state: SettingsUiState,
@@ -265,7 +261,6 @@ private fun AccentDetailRow(
     }
 }
 
-/** Below API 33 there is no platform monochrome layer to tint, so a themed look needs a themed pack (spec rule 41). */
 private fun themedIconsSummary(): Int =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
         R.string.settings_themed_icons_summary
@@ -311,7 +306,6 @@ private fun AppearanceDialogs(
             appearance = appearance,
             onSelect = { choice ->
                 onClose()
-                // The picked file is already the choice; selecting it again changes nothing.
                 choice.font?.let { onEvent(SettingsEvent.FontSelected(it)) }
             },
             onAddFile = {
@@ -336,7 +330,6 @@ private fun AppearanceDialogs(
     }
 }
 
-/** The accent source, preset and custom-colour dialogs, which all read the wallpaper's primary colour. */
 @Composable
 private fun AccentAppearanceDialogs(
     dialog: AppearanceDialog?,

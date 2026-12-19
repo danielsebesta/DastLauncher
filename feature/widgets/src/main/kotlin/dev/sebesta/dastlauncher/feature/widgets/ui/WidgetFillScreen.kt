@@ -26,10 +26,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.widgets.R
 
-/**
- * Draws [content] from edge to edge. Back and the close button both leave; the button is the non-gesture way out.
- * The close control uses the theme's large shape so it stays findable on top of a widget.
- */
 @Composable
 fun WidgetFillScreen(
     label: String,

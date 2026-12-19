@@ -9,16 +9,6 @@ import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 
 internal const val REVISION_KEY = "iconRevision"
 
-/**
- * The Coil request for one icon. The revision is part of the memory-cache key, so an icon that is asked for again after
- * it was forgotten is not served from the cache as it was.
- *
- * [mask] says who cuts an adaptive icon: the platform with the device's mask, or the design system. [style] is the
- * effective picture to load; it is part of the cache key, so the colour and themed pictures never share an entry.
- *
- * An icon of [privateProfileSerial] is asked for with the memory cache off, so the picture of a private app is never
- * kept once its row is gone (app index spec rule 63).
- */
 internal fun iconImageRequest(
     context: Context,
     id: AppEntryId,

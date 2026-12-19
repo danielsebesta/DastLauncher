@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.search
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * Rule 5: the text of a closed search comes back for thirty seconds and no longer, and never reaches the disk. The
- * clock is monotonic, so a change of the device clock cannot stretch or shrink the window.
- */
 class SearchTextMemoryTest {
     private var now = 0L
     private val memory = SearchTextMemory { now }

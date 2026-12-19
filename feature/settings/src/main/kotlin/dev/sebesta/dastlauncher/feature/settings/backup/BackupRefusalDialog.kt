@@ -9,10 +9,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * Why nothing changed, with the way on when another file could work (settings spec rules 52 and 53). A refused file
- * names its reason; the page's rows stay behind the dialog.
- */
 @Composable
 internal fun BackupRefusalDialog(
     refusal: BackupRefusal,

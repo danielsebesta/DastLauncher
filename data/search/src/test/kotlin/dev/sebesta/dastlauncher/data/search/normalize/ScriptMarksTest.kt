@@ -7,11 +7,6 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Rule 14 folds accents for Latin letters, where the mark only decorates a base letter. In the other scripts a mark is
- * part of the letter: the dakuten in "が", the vowel signs in "हिन्दी". Stripping them there gave two different names
- * one compact form, so those marks are kept and only Latin keeps folding.
- */
 class ScriptMarksTest {
     private fun compact(text: String, normalizer: TextNormalizer = withTransliteration) =
         normalizer.index(text).compact

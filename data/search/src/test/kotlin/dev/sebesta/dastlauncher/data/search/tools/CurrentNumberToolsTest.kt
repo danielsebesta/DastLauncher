@@ -9,7 +9,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
-/** The calculator and the converter follow a per-app language switch instead of keeping the startup locale. */
 @RunWith(RobolectricTestRunner::class)
 internal class CurrentNumberToolsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

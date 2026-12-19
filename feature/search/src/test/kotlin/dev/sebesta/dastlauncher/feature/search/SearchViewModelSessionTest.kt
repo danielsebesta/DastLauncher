@@ -72,7 +72,6 @@ import org.junit.Rule
 import org.junit.Test
 
 class SearchViewModelSessionTest : SearchViewModelFixture() {
-
     @Test
     fun `a card's Allow asks the screen for the permission its source needs`() = runTest {
         banners.banners.value = listOf(SearchBanner.Contacts)

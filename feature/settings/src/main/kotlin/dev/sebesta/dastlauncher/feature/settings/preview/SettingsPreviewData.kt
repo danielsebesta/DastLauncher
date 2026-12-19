@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/** The states previews and screenshot tests draw. */
 internal object SettingsPreviewData {
     val root = SettingsUiState(isLoading = false)
 

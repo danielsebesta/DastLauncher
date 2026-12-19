@@ -11,33 +11,6 @@ import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import java.util.UUID
 
-/*
- * The Modes page body (SettingsPage.Modes, registered after Home; the host
- * draws the page header and the root row, as for the other pages). This body
- * owns only list-versus-editor navigation: Back in the editor returns to the
- * list, Back on the list is the host's (settings root). The list/editor swap
- * is ModesAnimatedContent — standard-scheme spatial spring plus effects
- * fade, reduced motion snaps through the scheme, nothing linear, and the
- * vertical slide needs no RTL mirror.
- *
- * State and writes come from ModesViewModel through the host, like
- * BackupScreen's state and events: [onAutomatic] clears the pin, [onPinMode]
- * pins until Automatic (D10), [onSaveMode]/[onDeleteMode] write through the
- * codec boundary. App, wallpaper and tag picking are the host's existing
- * surfaces; each receives the draft and a result callback, so what the user
- * picked lands back in the editor and nothing is stored until Save. The app
- * picker must not offer Private Space entries and must badge work entries,
- * as elsewhere; ModesNavigation.sanitiseDraft drops a private entry again
- * if one ever arrives (fail-closed).
- *
- * A search result opens this page with [highlight]; the plate is resolved by
- * ModesNavigation.highlightFor so it never names a row that is not shown.
- * It stays while the page is open (the host clears it on leaving, as the
- * settings view model does on PageClosed) rather than flashing for a frame.
- * TalkBack reads
- * each row as one stop with its state in the label (see the screen file);
- * summaries wrap at 200% font and no row has a fixed height.
- */
 @Composable
 internal fun ModesSettingsPage(
     state: ModesUiState,
@@ -52,8 +25,6 @@ internal fun ModesSettingsPage(
     modifier: Modifier = Modifier,
     highlight: SearchableSetting? = null,
 ) {
-    // The draft being edited, or null on the list. Not saveable: process death returns to the
-    // list with nothing stored, which is the same promise as leaving without Save.
     var draft by remember { mutableStateOf<LauncherMode?>(null) }
     val editing = draft
     val shownHighlight = ModesNavigation.highlightFor(
@@ -71,8 +42,6 @@ internal fun ModesSettingsPage(
                 onAutomatic = onAutomatic,
                 onPinMode = onPinMode,
                 onAddMode = {
-                    // At the 16-mode cap the row is disabled with its reason; this is the
-                    // second gate so a stale state cannot open a seventeenth editor.
                     if (state.canAddMode) {
                         draft = LauncherMode(id = UUID.randomUUID().toString(), name = "")
                     }
@@ -83,8 +52,6 @@ internal fun ModesSettingsPage(
             )
         },
         editor = { initial ->
-            // Keyed by the mode id inside the animated content: switching drafts cannot carry
-            // one mode's edits into another.
             val current = draft?.takeIf { it.id == initial.id } ?: initial
             ModeEditorContent(
                 draft = current,

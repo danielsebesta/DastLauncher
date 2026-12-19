@@ -5,7 +5,6 @@ import android.media.MediaMetadata
 import android.media.session.PlaybackState
 import android.os.SystemClock
 
-/** Maps `PlaybackState`/`MediaMetadata` onto the framework-free media model. */
 internal object SessionFields {
     fun playbackStateOf(playback: PlaybackState?): MediaPlaybackState =
         when (playback?.state) {
@@ -40,7 +39,6 @@ internal object SessionFields {
         )
     }
 
-    /** Position at read time; a playing session keeps moving between callbacks. */
     fun positionMsOf(playback: PlaybackState?, state: MediaPlaybackState): Long {
         val base = playback?.position ?: 0L
         val moving = state == MediaPlaybackState.Playing || state == MediaPlaybackState.Buffering
@@ -71,7 +69,6 @@ internal object SessionFields {
             artist = artist,
         )
 
-    /** Session-provided bitmaps only; remote `http(s)` art URIs are never fetched (spec 2.6 rule 27). */
     fun artworkOf(metadata: MediaMetadata?): Bitmap? =
         metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
             ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)

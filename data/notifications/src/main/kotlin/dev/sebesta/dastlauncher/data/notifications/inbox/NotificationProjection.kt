@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.notifications.model.SheetAction
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.data.notifications.model.SheetReply
 
-/** Badge counts stop here so the marker can read 99+. */
 internal const val MAX_VISIBLE_BADGE_COUNT = 99
 
 internal fun projectNotifications(view: NotificationView): InboxSnapshot {
@@ -23,10 +22,6 @@ internal fun projectNotifications(view: NotificationView): InboxSnapshot {
     )
 }
 
-/**
- * Summaries stay stored so a lone summary can return after its children are removed.
- * They are left out of the snapshot while any child in the same group is active.
- */
 internal fun List<SequencedNotification>.excludingCoveredSummaries(): List<SequencedNotification> {
     val covered = mapNotNull { record ->
         val group = record.notification.flags.group

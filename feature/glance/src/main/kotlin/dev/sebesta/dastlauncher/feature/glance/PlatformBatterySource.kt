@@ -8,7 +8,6 @@ import android.os.PowerManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/** Reads the sticky battery broadcast and Battery Saver, neither of which needs a permission. */
 internal class PlatformBatterySource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : BatterySource {

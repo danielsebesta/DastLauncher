@@ -457,4 +457,10 @@
   <string name="settings_search_contacts_title">Kişiler</string>
   <string name="settings_search_suggestions_title">Önerilen uygulamalar</string>
   <string name="settings_search_calculator_title">Hesap makinesi</string>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">Listedeki %d kısayol artık uygulaması tarafından sunulmuyor</item>
+    <item quantity="other">Listedeki %d kısayol artık uygulamaları tarafından sunulmuyor</item>
+  </plurals>
+  <string name="backup_skip_missing_shortcut">kısayol artık uygulaması tarafından sunulmuyor</string>
+  <string name="backup_section_listed_shortcuts">Listedeki kısayollar</string>
 </resources>

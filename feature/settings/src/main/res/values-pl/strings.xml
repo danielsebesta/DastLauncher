@@ -319,6 +319,12 @@
     <item quantity="many">%d pozycji służbowych nie ma tutaj profilu służbowego</item>
     <item quantity="other">%d pozycji służbowych nie ma tutaj profilu służbowego</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d skrót z listy nie jest już oferowany przez aplikację</item>
+    <item quantity="few">%d skróty z listy nie są już oferowane przez aplikacje</item>
+    <item quantity="many">%d skrótów z listy nie jest już oferowanych przez aplikacje</item>
+    <item quantity="other">%d skrótu z listy nie jest już oferowanych przez aplikacje</item>
+  </plurals>
   <string name="backup_note_newer_version">Niektóre ustawienia z nowszej wersji zostaną pominięte</string>
   <string name="backup_note_apps_may_be_installing">Niektóre aplikacje mogą być jeszcze instalowane. Możesz później bezpiecznie zaimportować ten plik ponownie.</string>
   <string name="backup_note_search_button_repaired">Przycisk wyszukiwania w nagłówku został włączony, żeby ustawienia były dostępne</string>
@@ -332,6 +338,7 @@
   <string name="backup_skip_missing_app">aplikacja nie jest zainstalowana</string>
   <string name="backup_skip_missing_icon_pack">pakiet ikon nie jest zainstalowany</string>
   <string name="backup_skip_missing_work_profile">brak profilu służbowego w tym telefonie</string>
+  <string name="backup_skip_missing_shortcut">skrót nie jest już oferowany przez aplikację</string>
   <string name="backup_section_settings">Ustawienia</string>
   <string name="backup_section_favourites">Ulubione i foldery</string>
   <string name="backup_section_renames">Zmiany nazw</string>
@@ -340,6 +347,7 @@
   <string name="backup_section_icons">Wybrane ikony</string>
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historia użycia</string>
+  <string name="backup_section_listed_shortcuts">Skróty na liście</string>
   <string name="backup_theme_system">Systemowy</string>
   <string name="backup_theme_light">Jasny</string>
   <string name="backup_theme_dark">Ciemny</string>

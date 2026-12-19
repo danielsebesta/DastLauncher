@@ -307,6 +307,10 @@
     <item quantity="one">%d munkahelyi elem kihagyva (nincs munkahelyi profil)</item>
     <item quantity="other">%d munkahelyi elem kihagyva (nincs munkahelyi profil)</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d listázott parancsikont már nem kínál az alkalmazása</item>
+    <item quantity="other">%d listázott parancsikont már nem kínálnak az alkalmazásai</item>
+  </plurals>
   <string name="backup_note_newer_version">Az újabb verzió egyes beállításai kimaradnak</string>
   <string name="backup_note_apps_may_be_installing">Egyes alkalmazások még települhetnek. Később újra importálhat.</string>
   <string name="backup_note_search_button_repaired">A keresőgomb be lett kapcsolva, hogy a Beállítások elérhető maradjon</string>
@@ -320,6 +324,7 @@
   <string name="backup_skip_missing_app">alkalmazás nincs telepítve</string>
   <string name="backup_skip_missing_icon_pack">ikoncsomag nincs telepítve</string>
   <string name="backup_skip_missing_work_profile">nincs munkahelyi profil</string>
+  <string name="backup_skip_missing_shortcut">a parancsikont már nem kínálja az alkalmazás</string>
   <string name="backup_section_settings">Beállítások</string>
   <string name="backup_section_favourites">Kedvencek és mappák</string>
   <string name="backup_section_renames">Átnevezések</string>
@@ -328,6 +333,7 @@
   <string name="backup_section_icons">Ikonok</string>
   <string name="backup_section_widgets">Widgetek</string>
   <string name="backup_section_usage">Használati előzmények</string>
+  <string name="backup_section_listed_shortcuts">Listázott parancsikonok</string>
   <string name="backup_theme_system">Rendszer</string>
   <string name="backup_theme_light">Világos</string>
   <string name="backup_theme_dark">Sötét</string>

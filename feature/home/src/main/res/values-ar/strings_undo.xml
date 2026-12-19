@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">تم إظهار %1$s مرة أخرى</string>
   <string name="home_undo_favourite_restored">عاد %1$s إلى المفضلة</string>
   <string name="home_undo_restore_failed">تعذّر التراجع. لم يتغير شيء.</string>
+  <string name="home_undo_shortcut_restored">عاد %1$s</string>
+  <string name="home_undo_dismiss">تجاهل</string>
 </resources>

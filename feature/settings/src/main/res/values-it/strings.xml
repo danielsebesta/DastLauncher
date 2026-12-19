@@ -463,4 +463,11 @@
   <string name="settings_search_contacts_title">Contatti</string>
   <string name="settings_search_suggestions_title">App suggerite</string>
   <string name="settings_search_calculator_title">Calcolatrice</string>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d scorciatoia dell\'elenco non è più offerta dalla sua app</item>
+    <item quantity="many">%d scorciatoie dell\'elenco non sono più offerte dalle loro app</item>
+    <item quantity="other">%d scorciatoie dell\'elenco non sono più offerte dalle loro app</item>
+  </plurals>
+  <string name="backup_skip_missing_shortcut">scorciatoia non più offerta dalla sua app</string>
+  <string name="backup_section_listed_shortcuts">Scorciatoie nell\'elenco</string>
 </resources>

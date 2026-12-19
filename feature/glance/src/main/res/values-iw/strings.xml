@@ -194,4 +194,12 @@
     <item>עשרים ושתיים</item>
     <item>עשרים ושלוש</item>
   </string-array>
+  <string name="glance_clock_style_dot_matrix">מטריצת נקודות</string>
+  <string name="glance_dot_matrix_brightness">בהירות הנקודות</string>
+  <string name="glance_dot_matrix_dot_size">גודל נקודה</string>
+  <string name="glance_dot_matrix_seconds">הצגת שניות</string>
+  <string name="glance_dot_matrix_seconds_summary">שניות בנקודות קטנות יותר אחרי הדקות</string>
+  <string name="glance_dot_matrix_date">הצגת התאריך בנקודות</string>
+  <string name="glance_dot_matrix_date_summary">התאריך מתחת לשעה, במקום התאריך הכתוב</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
 </resources>

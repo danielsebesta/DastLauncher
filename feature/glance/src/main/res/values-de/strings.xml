@@ -23,6 +23,14 @@
   <string name="glance_clock_style_spaced_thin">Dünn, mit Abstand</string>
   <string name="glance_clock_style_spelled_out">Ausgeschrieben</string>
   <string name="glance_clock_style_divider">Geteilt</string>
+  <string name="glance_clock_style_dot_matrix">Punktmatrix</string>
+  <string name="glance_dot_matrix_brightness">Helligkeit der Punkte</string>
+  <string name="glance_dot_matrix_dot_size">Punktgröße</string>
+  <string name="glance_dot_matrix_seconds">Sekunden anzeigen</string>
+  <string name="glance_dot_matrix_seconds_summary">Sekunden in kleineren Punkten nach den Minuten</string>
+  <string name="glance_dot_matrix_date">Datum in Punkten anzeigen</string>
+  <string name="glance_dot_matrix_date_summary">Das Datum unter der Uhrzeit statt als Text</string>
+  <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">Uhr</item>
     <item quantity="other">Uhr</item>

@@ -463,4 +463,11 @@
   <string name="settings_search_contacts_title">Contatos</string>
   <string name="settings_search_suggestions_title">Apps sugeridos</string>
   <string name="settings_search_calculator_title">Calculadora</string>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d atalho listado não é mais oferecido pelo app</item>
+    <item quantity="many">%d atalhos listados não são mais oferecidos pelos apps</item>
+    <item quantity="other">%d atalhos listados não são mais oferecidos pelos apps</item>
+  </plurals>
+  <string name="backup_skip_missing_shortcut">atalho não oferecido mais pelo app</string>
+  <string name="backup_section_listed_shortcuts">Atalhos listados</string>
 </resources>

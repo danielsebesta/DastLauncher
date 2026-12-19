@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">%1$s de nouveau affichée</string>
   <string name="home_undo_favourite_restored">%1$s de retour dans les favoris</string>
   <string name="home_undo_restore_failed">Impossible d\'annuler. Rien n\'a été modifié.</string>
+  <string name="home_undo_shortcut_restored">%1$s est de retour</string>
+  <string name="home_undo_dismiss">Ignorer</string>
 </resources>

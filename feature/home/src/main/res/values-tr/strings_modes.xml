@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_mode_on">%1$s modu açık</string>
+    <string name="home_mode_automatic">Modlar otomatik</string>
+    <string name="home_mode_unknown_tag">Bu etikete bağlı bir mod yok</string>
+    <string name="home_mode_pinned">%1$s sabitlendi. Zamanlama ve NFC’yi kullanmak için Otomatik’i seçin.</string>
+    <string name="home_mode_editing_note">Favorilerinizi düzenliyorsunuz. %1$s kendi listesini gösterir.</string>
+    <string name="home_mode_switcher">Mod: %1$s</string>
+    <string name="home_mode_switcher_title">Mod</string>
+    <string name="home_mode_automatic_option">Otomatik</string>
+    <string name="home_mode_automatic_summary">Zamanlama ve NFC karar verir</string>
+    <string name="home_mode_active">Etkin</string>
+    <string name="home_mode_active_manual">Etkin, sizin tarafınızdan sabitlendi</string>
+    <string name="home_mode_active_nfc">Etkin, NFC etiketi</string>
+    <string name="home_mode_active_schedule">Etkin, zamanlama</string>
+    <string name="home_mode_pinned_summary">Otomatik’i seçene kadar sabit</string>
+    <string name="mode_lifecycle_on">%1$s modu açık</string>
+    <string name="mode_lifecycle_on_pinned">%1$s modu açık, sizin tarafınızdan sabitlendi</string>
+    <string name="mode_lifecycle_on_nfc">%1$s modu açık, NFC etiketi</string>
+    <string name="mode_lifecycle_on_schedule">%1$s modu açık, zamanlama</string>
+    <string name="mode_lifecycle_automatic">Modlar otomatik</string>
+    <string name="mode_lifecycle_kept_pinned">%1$s sabitlendi. Zamanlama ve NFC’yi kullanmak için Otomatik’i seçin.</string>
+    <string name="mode_lifecycle_unknown_tag">Bu etikete bağlı bir mod yok</string>
+</resources>

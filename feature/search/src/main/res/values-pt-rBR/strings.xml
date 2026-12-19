@@ -95,4 +95,30 @@
   <string name="search_command_dialog_title">Executar %1$s?</string>
   <string name="search_command_run">Executar</string>
   <string name="search_command_cancel">Cancelar</string>
+  <string name="search_date_offset_description">%1$s é %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">hoje</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">em %d dia</item>
+    <item quantity="many">em %d dias</item>
+    <item quantity="other">em %d dias</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">há %d dia</item>
+    <item quantity="many">há %d dias</item>
+    <item quantity="other">há %d dias</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s é %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d hora</item>
+    <item quantity="many">%d horas</item>
+    <item quantity="other">%d horas</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d minuto</item>
+    <item quantity="many">%d minutos</item>
+    <item quantity="other">%d minutos</item>
+  </plurals>
 </resources>

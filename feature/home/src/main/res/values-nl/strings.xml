@@ -41,6 +41,10 @@
     <item quantity="one">%1$d app</item>
     <item quantity="other">%1$d apps</item>
   </plurals>
+  <plurals name="home_folder_item_count">
+    <item quantity="one">%1$d item</item>
+    <item quantity="other">%1$d items</item>
+  </plurals>
   <string name="home_empty_favourites">Nog geen favorieten. Houd een app in de lijst lang ingedrukt om deze aan je favorieten toe te voegen.</string>
   <string name="home_error_title">Kan apps niet laden</string>
   <string name="home_error_retry">Opnieuw proberen</string>
@@ -99,4 +103,35 @@
   <string name="home_suggestions_heading">Voorgestelde apps</string>
   <string name="home_rail_teach_hint">Schuif langs de rand om naar een letter te springen</string>
   <string name="home_edit_favourites_done">Klaar</string>
+  <string name="home_shortcut_state">Snelkoppeling</string>
+  <string name="home_shortcut_work_state">Werk, snelkoppeling</string>
+  <string name="home_shortcut_paused_state">Snelkoppeling, gepauzeerd</string>
+  <string name="home_shortcut_action_options">Snelkoppelingopties</string>
+  <string name="home_shortcut_remove_from_list">Uit de lijst verwijderen</string>
+  <string name="home_shortcut_removed_from_list">%1$s uit de lijst verwijderd</string>
+  <string name="home_shortcut_removed_from_favourites">%1$s uit favorieten verwijderd</string>
+  <string name="home_shortcut_still_in_list">%1$s uit favorieten verwijderd, staat nog in de lijst</string>
+  <string name="home_shortcut_added_to_favourites">%1$s toegevoegd aan favorieten</string>
+  <string name="home_shortcut_unavailable">Deze snelkoppeling is niet meer beschikbaar</string>
+  <string name="home_shortcut_no_longer_available">%1$s is niet meer beschikbaar</string>
+  <string name="home_shortcut_set_as_home">Stel DastLauncher in als startscherm om snelkoppelingen te openen</string>
+  <string name="home_shortcut_open_owner_sheet">Snelkoppelingen van %1$s openen</string>
+  <string name="home_shortcut_remove_from_folder">Uit de map verwijderen</string>
+  <string name="home_shortcut_rename">Naam wijzigen</string>
+  <string name="home_shortcut_folder">Map</string>
+  <string name="home_shortcut_add_to_favourites">Toevoegen aan favorieten</string>
+  <string name="home_shortcut_remove_from_favourites">Uit favorieten verwijderen</string>
+  <string name="home_shortcut_removed_from_folder">%1$s uit de map verwijderd</string>
+  <string name="home_shortcut_paused">Zet werkapps aan om %1$s te openen.</string>
+  <string name="home_shortcut_rename_title">Naam van snelkoppeling wijzigen</string>
+  <string name="home_shortcut_rename_hint">Naam</string>
+  <string name="home_shortcut_rename_reset">De eigen naam van de snelkoppeling gebruiken: %1$s</string>
+  <string name="home_shortcut_save">Opslaan</string>
+  <string name="home_shortcut_cancel">Annuleren</string>
+  <string name="home_shortcut_back">Terug</string>
+  <string name="home_shortcut_folder_title">Map</string>
+  <string name="home_shortcut_new_folder">Nieuwe map</string>
+  <string name="home_shortcut_new_folder_hint">Mapnaam</string>
+  <string name="home_shortcut_create_folder">Map maken</string>
+  <string name="home_shortcut_in_folder">In %1$s</string>
 </resources>

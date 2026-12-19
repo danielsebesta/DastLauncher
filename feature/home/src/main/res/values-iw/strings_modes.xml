@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_mode_on">מצב %1$s פעיל</string>
+    <string name="home_mode_automatic">המצבים אוטומטיים</string>
+    <string name="home_mode_unknown_tag">אין מצב המשויך לתג הזה</string>
+    <string name="home_mode_pinned">%1$s מוצמד. יש לבחור באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
+    <string name="home_mode_editing_note">עורכים כעת את המועדפים. ל-%1$s רשימה משלו.</string>
+    <string name="home_mode_switcher">מצב: %1$s</string>
+    <string name="home_mode_switcher_title">מצב</string>
+    <string name="home_mode_automatic_option">אוטומטי</string>
+    <string name="home_mode_automatic_summary">לוח הזמנים ו-NFC מחליטים</string>
+    <string name="home_mode_active">פעיל</string>
+    <string name="home_mode_active_manual">פעיל, הוצמד ידנית</string>
+    <string name="home_mode_active_nfc">פעיל, תג NFC</string>
+    <string name="home_mode_active_schedule">פעיל, לפי לוח זמנים</string>
+    <string name="home_mode_pinned_summary">מוצמד עד שיבחרו באוטומטי</string>
+    <string name="mode_lifecycle_on">מצב %1$s פעיל</string>
+    <string name="mode_lifecycle_on_pinned">מצב %1$s פעיל, הוצמד ידנית</string>
+    <string name="mode_lifecycle_on_nfc">מצב %1$s פעיל, תג NFC</string>
+    <string name="mode_lifecycle_on_schedule">מצב %1$s פעיל, לפי לוח זמנים</string>
+    <string name="mode_lifecycle_automatic">המצבים אוטומטיים</string>
+    <string name="mode_lifecycle_kept_pinned">%1$s מוצמד. יש לבחור באוטומטי כדי להשתמש בלוח זמנים וב-NFC.</string>
+    <string name="mode_lifecycle_unknown_tag">אין מצב המשויך לתג הזה</string>
+</resources>

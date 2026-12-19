@@ -22,6 +22,14 @@
   <string name="glance_clock_style_spaced_thin">Ritkított vékony</string>
   <string name="glance_clock_style_spelled_out">Betűkkel kiírva</string>
   <string name="glance_clock_style_divider">Elválasztóval</string>
+  <string name="glance_clock_style_dot_matrix">Pontmátrix</string>
+  <string name="glance_dot_matrix_brightness">Pontok fényereje</string>
+  <string name="glance_dot_matrix_dot_size">Pontméret</string>
+  <string name="glance_dot_matrix_seconds">Másodpercek megjelenítése</string>
+  <string name="glance_dot_matrix_seconds_summary">Másodpercek kisebb pontokkal a percek után</string>
+  <string name="glance_dot_matrix_date">Dátum megjelenítése pontokkal</string>
+  <string name="glance_dot_matrix_date_summary">A dátum az idő alatt, szöveges dátum helyett</string>
+  <string name="glance_dot_matrix_percent">%1$d %%</string>
   <plurals name="glance_clock_hours_zero">
     <item quantity="one">óra</item>
     <item quantity="other">óra</item>

@@ -319,6 +319,12 @@
     <item quantity="many">%d pracovních položek nemá v tomto telefonu pracovní profil</item>
     <item quantity="other">%d pracovních položek nemá v tomto telefonu pracovní profil</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d zkratka ze seznamu už v aplikaci není dostupná</item>
+    <item quantity="few">%d zkratky ze seznamu už v aplikaci nejsou dostupné</item>
+    <item quantity="many">%d zkratky ze seznamu už v aplikaci nejsou dostupné</item>
+    <item quantity="other">%d zkratek ze seznamu už v aplikaci není dostupných</item>
+  </plurals>
   <string name="backup_note_newer_version">Některá nastavení z novější verze se přeskočí</string>
   <string name="backup_note_apps_may_be_installing">Některé aplikace se možná ještě instalují. Soubor můžete později bezpečně importovat znovu.</string>
   <string name="backup_note_search_button_repaired">Tlačítko hledání v záhlaví bylo zapnuto, aby nastavení zůstala dostupná</string>
@@ -332,6 +338,7 @@
   <string name="backup_skip_missing_app">aplikace není nainstalovaná</string>
   <string name="backup_skip_missing_icon_pack">balíček ikon není nainstalovaný</string>
   <string name="backup_skip_missing_work_profile">v tomto telefonu není pracovní profil</string>
+  <string name="backup_skip_missing_shortcut">zkratka už není v aplikaci dostupná</string>
   <string name="backup_section_settings">Nastavení</string>
   <string name="backup_section_favourites">Oblíbené a složky</string>
   <string name="backup_section_renames">Přejmenování</string>
@@ -340,6 +347,7 @@
   <string name="backup_section_icons">Volby ikon</string>
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">Historie používání</string>
+  <string name="backup_section_listed_shortcuts">Zkratky v seznamu</string>
   <string name="backup_theme_system">Systém</string>
   <string name="backup_theme_light">Světlý</string>
   <string name="backup_theme_dark">Tmavý</string>

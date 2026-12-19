@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">%1$s מוצג שוב</string>
   <string name="home_undo_favourite_restored">%1$s חזר למועדפים</string>
   <string name="home_undo_restore_failed">לא ניתן לבטל. דבר לא שונה.</string>
+  <string name="home_undo_shortcut_restored">%1$s חזר</string>
+  <string name="home_undo_dismiss">סגירה</string>
 </resources>

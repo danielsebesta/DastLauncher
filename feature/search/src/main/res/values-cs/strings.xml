@@ -59,6 +59,36 @@
     <item quantity="many">\u2212%d dne</item>
     <item quantity="other">\u2212%d dní</item>
   </plurals>
+  <string name="search_date_offset_description">%1$s je %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">dnes</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">za %d den</item>
+    <item quantity="few">za %d dny</item>
+    <item quantity="many">za %d dne</item>
+    <item quantity="other">za %d dní</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">před %d dnem</item>
+    <item quantity="few">před %d dny</item>
+    <item quantity="many">před %d dne</item>
+    <item quantity="other">před %d dny</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s je %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d hodina</item>
+    <item quantity="few">%d hodiny</item>
+    <item quantity="many">%d hodiny</item>
+    <item quantity="other">%d hodin</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d minuta</item>
+    <item quantity="few">%d minuty</item>
+    <item quantity="many">%d minuty</item>
+    <item quantity="other">%d minut</item>
+  </plurals>
   <string name="search_error_division_by_zero">Nelze dělit nulou</string>
   <string name="search_error_too_large">Výsledek je příliš velký</string>
   <string name="search_error_outside_domain">Pro tuto hodnotu není definováno</string>

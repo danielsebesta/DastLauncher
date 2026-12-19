@@ -184,4 +184,12 @@
     <item>yirmi iki</item>
     <item>yirmi üç</item>
   </string-array>
+  <string name="glance_clock_style_dot_matrix">Nokta matris</string>
+  <string name="glance_dot_matrix_brightness">Nokta parlaklığı</string>
+  <string name="glance_dot_matrix_dot_size">Nokta boyutu</string>
+  <string name="glance_dot_matrix_seconds">Saniyeleri göster</string>
+  <string name="glance_dot_matrix_seconds_summary">Saniyeler, dakikaların ardından daha küçük noktalarla</string>
+  <string name="glance_dot_matrix_date">Tarihi noktalarla göster</string>
+  <string name="glance_dot_matrix_date_summary">Saatin altındaki tarih, yazı tarihi yerine</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
 </resources>

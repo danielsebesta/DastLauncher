@@ -93,4 +93,26 @@
     <string name="search_command_dialog_title">Çalıştırılsın mı: %1$s</string>
     <string name="search_command_run">Çalıştır</string>
     <string name="search_command_cancel">İptal</string>
+    <string name="search_date_offset_description">%1$s, %2$s</string>
+    <string name="search_date_offset_result">= %1$s</string>
+    <string name="search_date_offset_value">%1$s (%2$s)</string>
+    <string name="search_date_offset_today">bugün</string>
+    <plurals name="search_date_offset_days_ahead">
+        <item quantity="one">%d gün sonra</item>
+        <item quantity="other">%d gün sonra</item>
+    </plurals>
+    <plurals name="search_date_offset_days_ago">
+        <item quantity="one">%d gün önce</item>
+        <item quantity="other">%d gün önce</item>
+    </plurals>
+    <string name="search_timezone_difference_description">%1$s, %2$s</string>
+    <string name="search_timezone_difference_result">= %1$s</string>
+    <plurals name="search_timezone_difference_hours">
+        <item quantity="one">%d saat</item>
+        <item quantity="other">%d saat</item>
+    </plurals>
+    <plurals name="search_timezone_difference_minutes">
+        <item quantity="one">%d dakika</item>
+        <item quantity="other">%d dakika</item>
+    </plurals>
 </resources>

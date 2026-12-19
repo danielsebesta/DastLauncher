@@ -59,6 +59,36 @@
     <item quantity="many">\u2212%d днів</item>
     <item quantity="other">\u2212%d дня</item>
   </plurals>
+  <string name="search_date_offset_description">%1$s — це %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">сьогодні</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">через %d день</item>
+    <item quantity="few">через %d дні</item>
+    <item quantity="many">через %d днів</item>
+    <item quantity="other">через %d дня</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">%d день тому</item>
+    <item quantity="few">%d дні тому</item>
+    <item quantity="many">%d днів тому</item>
+    <item quantity="other">%d дня тому</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s — це %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d година</item>
+    <item quantity="few">%d години</item>
+    <item quantity="many">%d годин</item>
+    <item quantity="other">%d години</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d хвилина</item>
+    <item quantity="few">%d хвилини</item>
+    <item quantity="many">%d хвилин</item>
+    <item quantity="other">%d хвилини</item>
+  </plurals>
   <string name="search_error_division_by_zero">На нуль ділити не можна</string>
   <string name="search_error_too_large">Результат завеликий</string>
   <string name="search_error_outside_domain">Не визначено для цього значення</string>

@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">%1$s visível novamente</string>
   <string name="home_undo_favourite_restored">%1$s de volta aos favoritos</string>
   <string name="home_undo_restore_failed">Não foi possível desfazer. Nada foi alterado.</string>
+  <string name="home_undo_shortcut_restored">%1$s voltou</string>
+  <string name="home_undo_dismiss">Dispensar</string>
 </resources>

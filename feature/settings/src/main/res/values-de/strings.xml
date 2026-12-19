@@ -307,6 +307,10 @@
     <item quantity="one">%d Eintrag aus dem Arbeitsprofil wird übersprungen (kein Arbeitsprofil)</item>
     <item quantity="other">%d Einträge aus dem Arbeitsprofil werden übersprungen (kein Arbeitsprofil)</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d gelistete Verknüpfung wird von ihrer App nicht mehr angeboten</item>
+    <item quantity="other">%d gelistete Verknüpfungen werden von ihren Apps nicht mehr angeboten</item>
+  </plurals>
   <string name="backup_note_newer_version">Einige Einstellungen aus einer neueren Version werden übersprungen</string>
   <string name="backup_note_apps_may_be_installing">Einige Apps werden möglicherweise noch installiert. Du kannst die Datei später problemlos erneut importieren.</string>
   <string name="backup_note_search_button_repaired">Die Suchschaltfläche in der Überblicksleiste wurde aktiviert, damit die Einstellungen erreichbar bleiben</string>
@@ -320,6 +324,7 @@
   <string name="backup_skip_missing_app">App nicht installiert</string>
   <string name="backup_skip_missing_icon_pack">Symbolpaket nicht installiert</string>
   <string name="backup_skip_missing_work_profile">Kein Arbeitsprofil auf diesem Smartphone</string>
+  <string name="backup_skip_missing_shortcut">Verknüpfung wird von ihrer App nicht mehr angeboten</string>
   <string name="backup_section_settings">Einstellungen</string>
   <string name="backup_section_favourites">Favoriten und Ordner</string>
   <string name="backup_section_renames">Umbenennungen</string>
@@ -328,6 +333,7 @@
   <string name="backup_section_icons">Symbolauswahl</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Nutzungsverlauf</string>
+  <string name="backup_section_listed_shortcuts">Gelistete Verknüpfungen</string>
   <string name="backup_theme_system">Systemstandard</string>
   <string name="backup_theme_light">Hell</string>
   <string name="backup_theme_dark">Dunkel</string>

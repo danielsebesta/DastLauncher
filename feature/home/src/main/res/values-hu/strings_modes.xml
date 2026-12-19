@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="home_mode_on">A(z) %1$s mód bekapcsolva</string>
+    <string name="home_mode_automatic">Automatikus módok</string>
+    <string name="home_mode_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
+    <string name="home_mode_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
+    <string name="home_mode_editing_note">A kedvenceit szerkeszti. A(z) %1$s saját listát mutat.</string>
+    <string name="home_mode_switcher">Mód: %1$s</string>
+    <string name="home_mode_switcher_title">Mód</string>
+    <string name="home_mode_automatic_option">Automatikus</string>
+    <string name="home_mode_automatic_summary">Az ütemezés és az NFC dönt</string>
+    <string name="home_mode_active">Aktív</string>
+    <string name="home_mode_active_manual">Aktív, Ön rögzítette</string>
+    <string name="home_mode_active_nfc">Aktív, NFC-címke</string>
+    <string name="home_mode_active_schedule">Aktív, ütemezés</string>
+    <string name="home_mode_pinned_summary">Rögzítve, amíg az Automatikus lehetőséget nem választja</string>
+    <string name="mode_lifecycle_on">A(z) %1$s mód bekapcsolva</string>
+    <string name="mode_lifecycle_on_pinned">A(z) %1$s mód bekapcsolva, Ön rögzítette</string>
+    <string name="mode_lifecycle_on_nfc">A(z) %1$s mód bekapcsolva, NFC-címke</string>
+    <string name="mode_lifecycle_on_schedule">A(z) %1$s mód bekapcsolva, ütemezés</string>
+    <string name="mode_lifecycle_automatic">Automatikus módok</string>
+    <string name="mode_lifecycle_kept_pinned">A(z) %1$s rögzítve van. Az ütemezés és az NFC használatához válassza az Automatikus lehetőséget.</string>
+    <string name="mode_lifecycle_unknown_tag">Ehhez a címkéhez nincs mód rendelve</string>
+</resources>

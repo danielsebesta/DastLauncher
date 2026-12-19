@@ -110,4 +110,42 @@
   <string name="search_command_dialog_title">تشغيل %1$s؟</string>
   <string name="search_command_run">تشغيل</string>
   <string name="search_command_cancel">إلغاء</string>
+  <string name="search_date_offset_description">%1$s هو %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">اليوم</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="zero">بعد %d يوم</item>
+    <item quantity="one">بعد يوم واحد</item>
+    <item quantity="two">بعد يومين</item>
+    <item quantity="few">بعد %d أيام</item>
+    <item quantity="many">بعد %d يومًا</item>
+    <item quantity="other">بعد %d يوم</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="zero">منذ %d يوم</item>
+    <item quantity="one">منذ يوم واحد</item>
+    <item quantity="two">منذ يومين</item>
+    <item quantity="few">منذ %d أيام</item>
+    <item quantity="many">منذ %d يومًا</item>
+    <item quantity="other">منذ %d يوم</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s هو %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="zero">%d ساعة</item>
+    <item quantity="one">ساعة واحدة</item>
+    <item quantity="two">ساعتان</item>
+    <item quantity="few">%d ساعات</item>
+    <item quantity="many">%d ساعة</item>
+    <item quantity="other">%d ساعة</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="zero">%d دقيقة</item>
+    <item quantity="one">دقيقة واحدة</item>
+    <item quantity="two">دقيقتان</item>
+    <item quantity="few">%d دقائق</item>
+    <item quantity="many">%d دقيقة</item>
+    <item quantity="other">%d دقيقة</item>
+  </plurals>
 </resources>

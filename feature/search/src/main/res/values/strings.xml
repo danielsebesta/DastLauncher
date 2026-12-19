@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="search_field_label">Search</string>
   <string name="search_action_close">Close search</string>
   <string name="search_action_clear">Clear text</string>
@@ -54,6 +54,28 @@
   <plurals name="search_timezone_days_behind">
     <item quantity="one">\u2212%d day</item>
     <item quantity="other">\u2212%d days</item>
+  </plurals>
+  <string name="search_date_offset_description" tools:ignore="MissingTranslation">%1$s is %2$s</string>
+  <string name="search_date_offset_result" tools:ignore="MissingTranslation">= %1$s</string>
+  <string name="search_date_offset_value" tools:ignore="MissingTranslation">%1$s (%2$s)</string>
+  <string name="search_date_offset_today" tools:ignore="MissingTranslation">today</string>
+  <plurals name="search_date_offset_days_ahead" tools:ignore="MissingTranslation">
+    <item quantity="one">in %d day</item>
+    <item quantity="other">in %d days</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago" tools:ignore="MissingTranslation">
+    <item quantity="one">%d day ago</item>
+    <item quantity="other">%d days ago</item>
+  </plurals>
+  <string name="search_timezone_difference_description" tools:ignore="MissingTranslation">%1$s is %2$s</string>
+  <string name="search_timezone_difference_result" tools:ignore="MissingTranslation">= %1$s</string>
+  <plurals name="search_timezone_difference_hours" tools:ignore="MissingTranslation">
+    <item quantity="one">%d hour</item>
+    <item quantity="other">%d hours</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes" tools:ignore="MissingTranslation">
+    <item quantity="one">%d minute</item>
+    <item quantity="other">%d minutes</item>
   </plurals>
   <string name="search_error_division_by_zero">Can\'t divide by zero</string>
   <string name="search_error_too_large">Result too large</string>

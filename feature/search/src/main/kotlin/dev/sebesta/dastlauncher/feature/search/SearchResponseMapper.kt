@@ -75,6 +75,8 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is ToolResult.Calculation -> SearchRow.Calculation(result.result)
         is ToolResult.Conversion -> SearchRow.Conversion(result.result)
         is ToolResult.TimeZone -> SearchRow.TimeZone(result.result)
+        is ToolResult.DateOffset -> SearchRow.DateOffset(result.result)
+        is ToolResult.TimeZoneDifference -> SearchRow.TimeZoneDifference(result.result)
         is TypedValueResult, is WebResult -> null
     }
 
@@ -153,6 +155,10 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is ToolResult.Conversion -> SearchRow.CONVERTER_KEY
 
         is ToolResult.TimeZone -> SearchRow.TIME_ZONE_KEY
+
+        is ToolResult.DateOffset -> SearchRow.DATE_OFFSET_KEY
+
+        is ToolResult.TimeZoneDifference -> SearchRow.TIME_ZONE_DIFFERENCE_KEY
 
         is TypedValueResult -> chips.firstOrNull { it is ActionChip.Typed }?.key
 

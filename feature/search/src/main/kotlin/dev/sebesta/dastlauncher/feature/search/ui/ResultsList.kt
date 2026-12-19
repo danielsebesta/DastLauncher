@@ -224,6 +224,16 @@ private fun RowContent(
 
         is SearchRow.TimeZone ->
             TimeZoneResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
+
+        is SearchRow.DateOffset ->
+            DateOffsetResultRow(row, item.highlighted, onCopy = { onEvent(SearchEvent.ResultCopied(it)) })
+
+        is SearchRow.TimeZoneDifference ->
+            TimeZoneDifferenceResultRow(
+                row,
+                item.highlighted,
+                onCopy = { onEvent(SearchEvent.ResultCopied(it)) },
+            )
     }
 }
 

@@ -25,6 +25,7 @@ import dev.sebesta.dastlauncher.feature.search.data.StoreSearch
 import dev.sebesta.dastlauncher.feature.search.data.SystemSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.model.SearchMessage
+import dev.sebesta.dastlauncher.feature.search.ui.timeZoneDifferenceCopyText
 import javax.inject.Inject
 
 /**
@@ -59,6 +60,10 @@ internal class SearchOpener @Inject constructor(
         is ToolResult.Conversion -> copy(result.result.lines.firstOrNull()?.number)
 
         is ToolResult.TimeZone -> copy(result.result.time)
+
+        is ToolResult.DateOffset -> copy(result.result.date.toString())
+
+        is ToolResult.TimeZoneDifference -> copy(timeZoneDifferenceCopyText(result.result.minutes))
 
         is TypedValueResult -> run(ActionChip.Typed(result.value.actions.first(), result.value))
 

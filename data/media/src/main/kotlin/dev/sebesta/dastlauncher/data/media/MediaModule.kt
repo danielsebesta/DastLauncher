@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.core.datastore.ResettableStores
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import java.time.Duration
 import java.time.Instant
 import javax.inject.Singleton
 
@@ -46,6 +47,10 @@ internal interface MediaModule {
         @Provides
         @Singleton
         fun mediaClock(): () -> Instant = Instant::now
+
+        @Provides
+        @Singleton
+        fun pausedDuration(): () -> Duration? = { MediaCardSelector.pausedVisibleDuration }
 
         @Provides
         @IntoSet

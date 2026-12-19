@@ -8,6 +8,8 @@ import dev.sebesta.dastlauncher.data.search.HiddenLevel
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
 import dev.sebesta.dastlauncher.data.search.tools.CalculatorResult
 import dev.sebesta.dastlauncher.data.search.tools.ConversionResult
+import dev.sebesta.dastlauncher.data.search.tools.DateOffsetResult
+import dev.sebesta.dastlauncher.data.search.tools.TimeZoneDifferenceResult
 import dev.sebesta.dastlauncher.data.search.tools.TimeZoneResult
 import dev.sebesta.dastlauncher.data.usage.UsageKey
 
@@ -106,9 +108,21 @@ internal sealed interface SearchRow {
         override val key: String get() = TIME_ZONE_KEY
     }
 
+    /** The answer to a date question, such as "in 30 days" or "days until 2026-12-24". */
+    data class DateOffset(val result: DateOffsetResult) : SearchRow {
+        override val key: String get() = DATE_OFFSET_KEY
+    }
+
+    /** How far apart two time zones are right now, echoing the question above the answer. */
+    data class TimeZoneDifference(val result: TimeZoneDifferenceResult) : SearchRow {
+        override val key: String get() = TIME_ZONE_DIFFERENCE_KEY
+    }
+
     companion object {
         const val CALCULATOR_KEY = "tool:calculator"
         const val CONVERTER_KEY = "tool:converter"
         const val TIME_ZONE_KEY = "tool:timezone"
+        const val DATE_OFFSET_KEY = "tool:date-offset"
+        const val TIME_ZONE_DIFFERENCE_KEY = "tool:timezone-difference"
     }
 }

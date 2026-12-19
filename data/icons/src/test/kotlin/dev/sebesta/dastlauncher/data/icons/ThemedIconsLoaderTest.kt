@@ -53,6 +53,7 @@ class ThemedIconsLoaderTest {
             hostConfiguration = IconHostConfiguration(context),
             wallpaperAccentStamp = WallpaperAccentStamp(context),
             settingsStore = FakeLauncherSettingsStore(),
+            iconChoices = FakePerAppIconChoiceRepository(),
             settingsRepository = settings,
             scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
         )

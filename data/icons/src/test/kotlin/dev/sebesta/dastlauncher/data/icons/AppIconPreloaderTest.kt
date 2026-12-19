@@ -75,6 +75,7 @@ class AppIconPreloaderTest {
             hostConfiguration = IconHostConfiguration(context),
             wallpaperAccentStamp = WallpaperAccentStamp(context),
             settingsStore = PreloaderFakeSettingsStore(),
+            iconChoices = FakePerAppIconChoiceRepository(),
             settingsRepository = PreloaderFakeSettingsRepository(),
             scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
             prefetchDispatcher = Dispatchers.Unconfined,

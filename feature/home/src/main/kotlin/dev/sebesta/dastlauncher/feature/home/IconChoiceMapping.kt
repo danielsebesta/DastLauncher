@@ -25,6 +25,7 @@ internal fun PerAppIconChoice.toIconSelection(): IconSelection = when (this) {
     PerAppIconChoice.Automatic -> IconSelection.System
 
     PerAppIconChoice.AppIcon,
+    is PerAppIconChoice.ConvertedAppIcon,
     is PerAppIconChoice.PickedImage,
     -> IconSelection.Unlisted
 

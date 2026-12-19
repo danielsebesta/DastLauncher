@@ -9,14 +9,20 @@ import android.os.Build
 import android.util.LruCache
 import androidx.core.graphics.createBitmap
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.designsystem.shape.glyphSafeZoneFraction
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.choice.AutomaticPerAppIconChoiceSource
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceSource
+import dev.sebesta.dastlauncher.data.icons.conversion.CategoryFallbackGlyph
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversion
+import dev.sebesta.dastlauncher.data.icons.conversion.IconConversionSource
 import dev.sebesta.dastlauncher.data.icons.resolve.IconPackCatalog
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolveRequest
 import dev.sebesta.dastlauncher.data.icons.resolve.IconResolver
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.icons.resolve.ResolvedIcon
+import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintRole
+import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.settings.IconTweaks
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import java.util.Calendar
@@ -115,7 +121,7 @@ internal class IconPipeline @Inject constructor(
                 is RenderStep.Retry -> excludedPacks += step.packPackage
             }
         }
-        val tweaked = rendered?.let { recoloured(it) }
+        val tweaked = rendered?.let { recoloured(it, stored.conversion) }
         tweaked?.let { kinds.put(kindCacheKey(request.id, request.style), it.kind) }
         return tweaked
     }
@@ -188,29 +194,89 @@ internal class IconPipeline @Inject constructor(
         forgetAllKinds()
     }
 
-    private fun recoloured(icon: RenderedIcon): RenderedIcon = when {
-        !IconTweakRenderer.changesColour(tweaks) -> icon
+    private fun recoloured(icon: RenderedIcon, conversion: IconConversion): RenderedIcon = when {
+        !IconTweakRenderer.changesColour(tweaks, conversion) -> icon
 
         icon.kind == AppIconKind.Adaptive || icon.kind == AppIconKind.Legacy || icon.kind == AppIconKind.PackArt ->
-            RenderedIcon(IconTweakRenderer.recolour(icon.bitmap, tweaks), icon.kind)
+            RenderedIcon(IconTweakRenderer.recolour(icon.bitmap, tweaks, conversion), icon.kind)
 
         else -> icon
     }
 
-    private fun derivedGlyph(source: RenderedIcon): RenderedIcon =
-        RenderedIcon(IconTweakRenderer.glyphOf(source.bitmap, tweaks.contrastPercent), AppIconKind.Monochrome)
+    private fun extractionOptions(conversion: IconConversion, shape: AppIconShape): GlyphExtractionOptions =
+        GlyphExtractionOptions.from(
+            conversion = conversion,
+            contrastPercent = IconTweakRenderer.resolvedContrastPercent(tweaks, conversion),
+            safeZoneFraction = shape.glyphSafeZoneFraction(),
+        )
+
+    private fun derivedGlyph(
+        source: RenderedIcon,
+        conversion: IconConversion,
+        shape: AppIconShape,
+    ): RenderedIcon = RenderedIcon(
+        IconTweakRenderer.glyphOf(source.bitmap, extractionOptions(conversion, shape)),
+        AppIconKind.Monochrome,
+    )
 
     /**
-     * Derived glyph for a platform icon without a monochrome layer: the adaptive foreground
-     * alone when it is a separated logo, otherwise the composed icon through legacy extraction.
+     * Derived glyph for a platform icon, from the source the conversion names: the adaptive foreground
+     * alone when it is a separated logo, otherwise the composed icon through legacy extraction. A
+     * named source that cannot produce a glyph falls through to the next one rather than failing.
      */
-    private fun derivedPlatformGlyph(drawable: Drawable, sizePx: Int): RenderedIcon? {
-        IconRenderer.renderForeground(drawable, sizePx)?.let { foreground ->
-            IconTweakRenderer.glyphFromForeground(foreground)?.let { glyph ->
-                return RenderedIcon(glyph, AppIconKind.Monochrome)
+    private fun derivedPlatformGlyph(
+        drawable: Drawable,
+        sizePx: Int,
+        conversion: IconConversion,
+        shape: AppIconShape,
+    ): RenderedIcon? {
+        val options = extractionOptions(conversion, shape)
+        if (conversion.source != IconConversionSource.ComposedIcon) {
+            IconRenderer.renderForeground(drawable, sizePx)?.let { foreground ->
+                IconTweakRenderer.glyphFromForeground(foreground, options)?.let { glyph ->
+                    return RenderedIcon(glyph, AppIconKind.Monochrome)
+                }
             }
         }
-        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)?.let(::derivedGlyph)
+        return IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+            ?.let { derivedGlyph(it, conversion, shape) }
+    }
+
+    /**
+     * The category fallback glyph for [id], in the same bundled style and plate as a chosen symbol.
+     * Null only when no glyph typefaces are bound, in which case the caller keeps its old answer.
+     */
+    private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
+        val faces = glyphTypefaces ?: return null
+        val category = platform.applicationCategory(id).takeIf { it >= 0 }
+        val tint = request.glyphTintPalette.colorFor(IconGlyphTintRole.Primary)
+        return when (val fallback = CategoryFallbackGlyph.forCategory(category, packageName = id.packageName)) {
+            is CategoryFallbackGlyph.Symbol -> MaterialSymbolCatalog.codepointOf(fallback.symbolName)
+                ?.let { codepoint ->
+                    BundledGlyphRenderer.renderBundledSymbol(
+                        faces.materialSymbols,
+                        codepoint,
+                        tint,
+                        request.sizePx,
+                    )
+                }
+
+            CategoryFallbackGlyph.NeutralRing -> BundledGlyphRenderer.renderBundledMonogram(
+                faces.monogram,
+                text = "",
+                tintArgb = tint,
+                sizePx = request.sizePx,
+                ring = true,
+            )
+        }
+    }
+
+    private fun categoryFallbackKind(id: AppEntryId): AppIconKind {
+        val category = platform.applicationCategory(id).takeIf { it >= 0 }
+        return when (CategoryFallbackGlyph.forCategory(category, packageName = id.packageName)) {
+            is CategoryFallbackGlyph.Symbol -> AppIconKind.Symbol
+            CategoryFallbackGlyph.NeutralRing -> AppIconKind.Monogram
+        }
     }
 
     fun setUnknownAppIconFallback(fallback: UnknownAppIconFallback) {
@@ -240,15 +306,31 @@ internal class IconPipeline @Inject constructor(
         drawable: Drawable,
         resolved: ResolvedIcon.PackDrawable,
         request: IconRequest,
+        conversion: IconConversion,
     ): RenderedIcon? = when {
-        resolved.themed && request.style == IconStyle.Monochrome ->
-            IconRenderer.renderPackGlyph(drawable, request.sizePx)
+        resolved.themed && request.style == IconStyle.Monochrome -> {
+            val glyph = IconRenderer.renderPackGlyph(drawable, request.sizePx)
+            RenderedIcon(
+                IconTweakRenderer.resizeGlyph(
+                    glyph.bitmap,
+                    conversion,
+                    request.appIconShape.glyphSafeZoneFraction(),
+                ),
+                glyph.kind,
+            )
+        }
 
         drawable is AdaptiveIconDrawable ->
             IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx, request.appIconShape)
 
         else -> IconRenderer.renderPackArt(drawable, request.sizePx).let {
-            if (request.style == IconStyle.Monochrome && tweaks.deriveGlyph) derivedGlyph(it) else it
+            val derive = tweaks.deriveGlyph ||
+                (conversion.makesGlyph && conversion != IconConversion.NEUTRAL)
+            if (request.style == IconStyle.Monochrome && derive) {
+                derivedGlyph(it, conversion, request.appIconShape)
+            } else {
+                it
+            }
         }
     }
 
@@ -261,8 +343,9 @@ internal class IconPipeline @Inject constructor(
         drawable: Drawable,
         resolved: ResolvedIcon.PackDrawable,
         request: IconRequest,
+        conversion: IconConversion,
     ): RenderedIcon? = try {
-        renderPack(drawable, resolved, request)
+        renderPack(drawable, resolved, request, conversion)
     } catch (_: RuntimeException) {
         null
     } catch (_: OutOfMemoryError) {
@@ -300,7 +383,11 @@ internal class IconPipeline @Inject constructor(
     }
 
     /** Resolves one entry against the packs in use, loading the platform icon only when the answer needs it. */
-    private fun renderBundled(resolved: ResolvedIcon, request: IconRequest): RenderedIcon? {
+    private fun renderBundled(
+        resolved: ResolvedIcon,
+        request: IconRequest,
+        storedConversion: IconConversion,
+    ): RenderedIcon? {
         val faces = glyphTypefaces ?: return null
         val tint = request.glyphTintPalette.colorFor(
             when (resolved) {
@@ -316,6 +403,7 @@ internal class IconPipeline @Inject constructor(
                     resolved.codepoint,
                     tint,
                     request.sizePx,
+                    glyphScalePercent = storedConversion.glyphScalePercent,
                 )
 
             is ResolvedIcon.BundledMonogram ->
@@ -325,6 +413,7 @@ internal class IconPipeline @Inject constructor(
                     tint,
                     request.sizePx,
                     ring = resolved.ring,
+                    glyphScalePercent = storedConversion.glyphScalePercent,
                 )
 
             else -> null
@@ -360,30 +449,81 @@ internal class IconPipeline @Inject constructor(
         fun renderStep(excludedPacks: Set<String>, request: IconRequest): RenderStep =
             when (val resolved = resolve(excludedPacks)) {
                 is ResolvedIcon.BundledSymbol, is ResolvedIcon.BundledMonogram ->
-                    RenderStep.Done(renderBundled(resolved, request))
+                    RenderStep.Done(renderBundled(resolved, request, stored.conversion))
 
                 is ResolvedIcon.PackDrawable -> packRenderStep(resolved, request)
 
-                ResolvedIcon.PlatformMonochrome -> RenderStep.Done(
-                    platformDrawable()?.let { drawable ->
-                        IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
-                    },
-                )
+                ResolvedIcon.PlatformMonochrome -> RenderStep.Done(renderPlatform(request, monochromeLayer = true))
 
-                else -> RenderStep.Done(
-                    platformDrawable()?.let { drawable ->
-                        if (themed && tweaks.deriveGlyph) {
-                            derivedPlatformGlyph(drawable, request.sizePx)
-                        } else {
-                            IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
-                        }
-                    },
-                )
+                else -> RenderStep.Done(renderPlatform(request, monochromeLayer = false))
             }
+
+        /**
+         * The platform icon under the global tweaks and this icon's conversion. A converted app icon
+         * names its glyph source; extraction that produces nothing readable falls back to the category
+         * glyph instead of a blank or a solid block. The fallback only replaces a glyph that failed: a
+         * colour icon the person asked for is never swapped, and an entry absent from the profile has
+         * no icon at all.
+         */
+        @Suppress("CyclomaticComplexMethod")
+        private fun renderPlatform(request: IconRequest, monochromeLayer: Boolean): RenderedIcon? {
+            val conversion = stored.conversion
+            val converted = stored is PerAppIconChoice.ConvertedAppIcon
+            val drawable = platformDrawable()
+            // No drawable means no such entry in this profile: the row must not invent a glyph for it.
+            // The category fallback replaces only a glyph this icon's own extraction failed to produce.
+            if (drawable == null) return null
+            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon &&
+                (tweaks.deriveGlyph || converted)
+            if (!wantsGlyph) {
+                return if (monochromeLayer && conversion.source == IconConversionSource.Automatic) {
+                    IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
+                        ?.let { glyph ->
+                            RenderedIcon(
+                                IconTweakRenderer.resizeGlyph(
+                                    glyph.bitmap,
+                                    conversion,
+                                    request.appIconShape.glyphSafeZoneFraction(),
+                                ),
+                                glyph.kind,
+                            )
+                        }
+                } else {
+                    IconRenderer.render(drawable, request.mask, IconStyle.Colour, request.sizePx)
+                }
+            }
+            val glyph = when (conversion.source) {
+                IconConversionSource.MonochromeLayer, IconConversionSource.Automatic ->
+                    if (monochromeLayer) {
+                        IconRenderer.render(drawable, request.mask, IconStyle.Monochrome, request.sizePx)
+                            ?.let { layer ->
+                                RenderedIcon(
+                                    IconTweakRenderer.resizeGlyph(
+                                        layer.bitmap,
+                                        conversion,
+                                        request.appIconShape.glyphSafeZoneFraction(),
+                                    ),
+                                    layer.kind,
+                                )
+                            }
+                    } else {
+                        derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+                    }
+
+                IconConversionSource.AdaptiveForeground,
+                IconConversionSource.ComposedIcon,
+                -> derivedPlatformGlyph(drawable, request.sizePx, conversion, request.appIconShape)
+
+                IconConversionSource.ColourIcon -> null
+            }
+            return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
+                ?: categoryFallback(id, request)
+                ?: glyph
+        }
 
         private fun packRenderStep(resolved: ResolvedIcon.PackDrawable, request: IconRequest): RenderStep {
             val drawable = packDrawable(resolved) ?: return RenderStep.Retry(resolved.packPackage)
-            val rendered = renderPackSafely(drawable, resolved, request)
+            val rendered = renderPackSafely(drawable, resolved, request, stored.conversion)
             return if (rendered != null) RenderStep.Done(rendered) else RenderStep.Retry(resolved.packPackage)
         }
 
@@ -403,21 +543,28 @@ internal class IconPipeline @Inject constructor(
                 }
 
                 ResolvedIcon.PlatformMonochrome -> KindStep.Done(
-                    platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) },
-                )
-
-                else -> KindStep.Done(
-                    platformDrawable()?.let {
-                        if (themed &&
-                            tweaks.deriveGlyph
-                        ) {
-                            AppIconKind.Monochrome
-                        } else {
-                            IconRenderer.kindOf(it, IconStyle.Colour)
-                        }
+                    if (stored.conversion.source == IconConversionSource.ColourIcon) {
+                        platformKind()
+                    } else {
+                        platformDrawable()?.let { IconRenderer.kindOf(it, IconStyle.Monochrome) }
                     },
                 )
+
+                else -> KindStep.Done(platformKind())
             }
+
+        private fun platformKind(): AppIconKind? {
+            val drawable = platformDrawable() ?: return null
+            val conversion = stored.conversion
+            val converted = stored is PerAppIconChoice.ConvertedAppIcon
+            val wantsGlyph = themed && conversion.source != IconConversionSource.ColourIcon &&
+                (tweaks.deriveGlyph || converted)
+            return if (wantsGlyph) {
+                AppIconKind.Monochrome
+            } else {
+                IconRenderer.kindOf(drawable, IconStyle.Colour)
+            }
+        }
 
         private fun resolveWith(
             packs: List<IconPackCatalog>,

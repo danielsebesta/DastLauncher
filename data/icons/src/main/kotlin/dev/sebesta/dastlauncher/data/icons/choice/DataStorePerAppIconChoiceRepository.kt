@@ -29,14 +29,17 @@ internal class DataStorePerAppIconChoiceRepository @Inject constructor(
     override suspend fun setChoice(id: AppEntryId, choice: PerAppIconChoice): Boolean {
         val encoded = IconChoiceCodec.encode(choice)
         // A choice that does not encode used to delete the stored row and look like a tap that did nothing.
-        if (encoded == null && choice != PerAppIconChoice.Automatic) return false
+        // Automatic, and a converted app icon reset to neutral, are the two choices that store no row.
+        val storesNoRow = choice == PerAppIconChoice.Automatic ||
+            (choice is PerAppIconChoice.ConvertedAppIcon && choice.conversion.isNeutral)
+        if (encoded == null && !storesNoRow) return false
         store.edit { preferences ->
             val key = preferenceKey(id)
             if (encoded == null) preferences.remove(key) else preferences[key] = encoded
         }
         // Publish before returning: the pipeline reads storedChoice blocking, and the collecting coroutine
         // below may not have run yet when the list redraws, which left the old icon on screen.
-        snapshotChoices = if (choice == PerAppIconChoice.Automatic) {
+        snapshotChoices = if (encoded == null) {
             snapshotChoices - id
         } else {
             snapshotChoices + (id to choice)

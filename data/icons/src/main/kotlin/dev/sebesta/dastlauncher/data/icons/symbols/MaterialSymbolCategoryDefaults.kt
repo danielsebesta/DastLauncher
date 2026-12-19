@@ -106,6 +106,7 @@ object MaterialSymbolCategoryDefaults {
         ApplicationInfo.CATEGORY_NEWS -> "newspaper"
         ApplicationInfo.CATEGORY_MAPS -> "map"
         ApplicationInfo.CATEGORY_PRODUCTIVITY -> "checklist"
+        ApplicationInfo.CATEGORY_ACCESSIBILITY -> "shield"
         null -> null
         else -> null
     }

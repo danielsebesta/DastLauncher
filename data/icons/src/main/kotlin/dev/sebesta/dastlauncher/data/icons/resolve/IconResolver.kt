@@ -82,7 +82,13 @@ internal object IconResolver {
         !choice.themed || request.themedIcons
 
     private fun forcedPlatform(request: IconResolveRequest): ResolvedIcon? =
-        if (request.choice is PerAppIconChoice.AppIcon) platformIcon(request) else null
+        if (request.choice is PerAppIconChoice.AppIcon ||
+            request.choice is PerAppIconChoice.ConvertedAppIcon
+        ) {
+            platformIcon(request)
+        } else {
+            null
+        }
 
     private fun platformIcon(request: IconResolveRequest): ResolvedIcon =
         if (request.themedIcons && request.apiLevel >= MONOCHROME_API && request.platformHasMonochrome) {

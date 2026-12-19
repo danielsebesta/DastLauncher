@@ -179,6 +179,7 @@ private fun platformLoader(
         hostConfiguration = IconHostConfiguration(context),
         wallpaperAccentStamp = WallpaperAccentStamp(context),
         settingsStore = settings,
+        iconChoices = FakePerAppIconChoiceRepository(),
         settingsRepository = settingsRepository,
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined),
     )

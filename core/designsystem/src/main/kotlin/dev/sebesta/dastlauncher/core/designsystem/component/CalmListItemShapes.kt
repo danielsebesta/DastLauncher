@@ -25,6 +25,8 @@ internal fun calmListItemShapes(): ListItemShapes = ListItemDefaults.shapes(
 @Composable
 internal fun calmListItemColors(): ListItemColors = ListItemDefaults.colors(
     containerColor = Color.Transparent,
+    // The card behind the row is the group's; a disabled row must not paint over it with its own surface.
+    disabledContainerColor = Color.Transparent,
 )
 
 /** The row in use among choices: `secondaryContainer` with its own content colour, as a selected connected button. */

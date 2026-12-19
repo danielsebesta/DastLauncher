@@ -9,7 +9,6 @@
   <string name="settings_section_privacy">Профілі та конфіденційність</string>
   <string name="settings_section_backup">Резервне копіювання й скидання</string>
   <string name="settings_section_about">Про додаток</string>
-  <string name="settings_coming_soon">Незабаром</string>
   <string name="settings_theme_title">Тема</string>
   <string name="settings_theme_system">Системна</string>
   <string name="settings_theme_light">Світла</string>
@@ -467,4 +466,7 @@
   <string name="settings_search_synonyms_icon_derive">контур значка, силует, векторизація, icon outline, silhouette, vectorize</string>
   <string name="settings_search_synonyms_icon_contrast">контраст, посилення, різкість значків, contrast, boost, icon sharpness</string>
   <string name="settings_search_synonyms_icon_invert">інвертувати, негатив, темні значки, invert, negative, dark icons</string>
+  <string name="settings_search_contacts_title">Контакти</string>
+  <string name="settings_search_suggestions_title">Рекомендовані додатки</string>
+  <string name="settings_search_calculator_title">Калькулятор</string>
 </resources>

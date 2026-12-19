@@ -349,6 +349,18 @@ enum class SearchableSetting(
         R.string.settings_web_engine_title,
         synonyms = R.string.settings_search_synonyms_web_engine,
     ),
+    SearchContacts(
+        SettingsPage.Search,
+        R.string.settings_search_contacts_title,
+    ),
+    SearchSuggestions(
+        SettingsPage.Search,
+        R.string.settings_search_suggestions_title,
+    ),
+    SearchCalculator(
+        SettingsPage.Search,
+        R.string.settings_search_calculator_title,
+    ),
     NotificationAccess(
         SettingsPage.Notifications,
         R.string.settings_notifications_access_title,

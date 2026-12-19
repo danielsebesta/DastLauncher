@@ -12,6 +12,7 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
@@ -47,6 +48,7 @@ class SettingsSearchViewModelTest {
     private fun viewModel(sdk: Int = 0) = SettingsViewModel(
         settings = FakeSettingsRepository(),
         webEngines = FakeWebEngineRepository(),
+        searchOptions = FakeSearchOptionPreferences(),
         homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true),
         appIndex = FakeAppIndexRepository(),
         lockStatus = FakeLockServiceStatus(),

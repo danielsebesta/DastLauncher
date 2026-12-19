@@ -3,14 +3,19 @@ package dev.sebesta.dastlauncher.feature.settings
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dev.sebesta.dastlauncher.core.designsystem.component.rememberDastTopAppBarScroll
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
@@ -46,10 +51,15 @@ internal fun SettingsSubPage(
         onFinish = { onEvent(SettingsEvent.ThemeRevealFinished) },
         modifier = Modifier.fillMaxSize(),
     ) {
+        // Each page starts with nothing under its bar: the scroll state is the page's own.
+        val scroll = key(state.page) { rememberDastTopAppBarScroll() }
         Column(
             Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                )
+                .nestedScroll(scroll.nestedScrollConnection)
                 .graphicsLayer {
                     val progress = backProgress()
                     val scale = settingsBackScale(progress, reducedMotion)
@@ -60,6 +70,7 @@ internal fun SettingsSubPage(
         ) {
             SettingsHeader(
                 title = stringResource(state.page.title()),
+                scroll = scroll,
                 onBack = { onEvent(SettingsEvent.PageClosed) },
             )
             SettingsSubPageBody(

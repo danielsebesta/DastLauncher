@@ -24,6 +24,7 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
@@ -53,6 +54,7 @@ internal class SettingsNavigationTest {
         val viewModel = SettingsViewModel(
             settings,
             FakeWebEngineRepository(),
+            FakeSearchOptionPreferences(),
             FakeHomeRoleRepository(isHomeAppOnDevice = true),
             FakeAppIndexRepository(),
             FakeLockServiceStatus(),

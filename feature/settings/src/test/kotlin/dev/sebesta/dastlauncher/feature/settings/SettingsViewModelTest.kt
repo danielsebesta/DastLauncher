@@ -21,6 +21,7 @@ import dev.sebesta.dastlauncher.feature.settings.fakes.FakeHomeRoleRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeInstallSource
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeLockServiceStatus
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeNotificationAccess
+import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSearchOptionPreferences
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeSettingsStrings
 import dev.sebesta.dastlauncher.feature.settings.fakes.FakeWebEngineRepository
@@ -41,6 +42,7 @@ class SettingsViewModelTest {
 
     private val settings = FakeSettingsRepository()
     private val webEngines = FakeWebEngineRepository()
+    private val searchOptions = FakeSearchOptionPreferences()
     private val homeRole = FakeHomeRoleRepository(isHomeAppOnDevice = true)
     private val lockStatus = FakeLockServiceStatus()
     private val notificationAccess = FakeNotificationAccess()
@@ -51,6 +53,7 @@ class SettingsViewModelTest {
     private fun viewModel(sdk: Int = 0, savedState: SavedStateHandle = SavedStateHandle()) = SettingsViewModel(
         settings = settings,
         webEngines = webEngines,
+        searchOptions = searchOptions,
         homeRole = homeRole,
         appIndex = FakeAppIndexRepository(),
         lockStatus = lockStatus,
@@ -359,5 +362,19 @@ class SettingsViewModelTest {
             assertEquals(false, awaitItem().respectDoNotDisturb)
             assertEquals(false, launcherSettings.respectState.value)
         }
+    }
+
+    @Test
+    fun theSearchSwitchesWriteToTheStoreTheSearchMenuReads() = runTest {
+        val viewModel = viewModel()
+
+        viewModel.onEvent(SettingsEvent.SearchContactsChanged(false))
+        viewModel.onEvent(SettingsEvent.SearchSuggestionsChanged(false))
+        viewModel.onEvent(SettingsEvent.SearchCalculatorChanged(false))
+        advanceUntilIdle()
+
+        assertEquals(false, searchOptions.contacts.value)
+        assertEquals(false, searchOptions.emptyFieldSuggestions.value)
+        assertEquals(false, searchOptions.calculator.value)
     }
 }

@@ -9,7 +9,6 @@
   <string name="settings_section_privacy">Profily a soukromí</string>
   <string name="settings_section_backup">Záloha a reset</string>
   <string name="settings_section_about">O aplikaci</string>
-  <string name="settings_coming_soon">Již brzy</string>
   <string name="settings_theme_title">Motiv</string>
   <string name="settings_theme_system">Systémový</string>
   <string name="settings_theme_light">Světlý</string>
@@ -467,5 +466,8 @@
   <string name="settings_search_synonyms_icon_derive">obrys ikony, silueta, vektorizace</string>
   <string name="settings_search_synonyms_icon_contrast">kontrast, zvýraznění, ostrost ikon</string>
   <string name="settings_search_synonyms_icon_invert">invertovat, negativ, tmavé ikony</string>
+  <string name="settings_search_contacts_title">Kontakty</string>
+  <string name="settings_search_suggestions_title">Navrhované aplikace</string>
+  <string name="settings_search_calculator_title">Kalkulačka</string>
 </resources>
 

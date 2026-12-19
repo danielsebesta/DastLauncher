@@ -9,7 +9,6 @@
   <string name="settings_section_privacy">الملفات الشخصية والخصوصية</string>
   <string name="settings_section_backup">النسخ الاحتياطي وإعادة التعيين</string>
   <string name="settings_section_about">حول</string>
-  <string name="settings_coming_soon">قريبًا</string>
   <string name="settings_theme_title">السمة</string>
   <string name="settings_theme_system">حسب النظام</string>
   <string name="settings_theme_light">فاتح</string>
@@ -479,4 +478,7 @@
   <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, حدود الأيقونة, ظل, تحويل متجهي, أيقونات متناسقة</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, تباين, تعزيز, حدة الأيقونات</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, عكس, سلبي, أيقونات داكنة</string>
+  <string name="settings_search_contacts_title">جهات الاتصال</string>
+  <string name="settings_search_suggestions_title">تطبيقات مقترحة</string>
+  <string name="settings_search_calculator_title">الحاسبة</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +51,6 @@ internal fun SettingsRootList(
     // wrong one. A parameter rather than a view model here keeps the previews below Hilt-free.
     modesSummary: ModesRootSummary? = null,
 ) {
-    val comingSoon = stringResource(R.string.settings_coming_soon)
     val groups = listOf(
         R.string.settings_group_personalisation to
             listOf(SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Modes),
@@ -76,7 +76,7 @@ internal fun SettingsRootList(
             groups.forEach { (heading, sections) ->
                 item(key = "group-$heading") {
                     Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
-                        SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, fontFamily, modesSummary)
+                        SettingsSectionGroup(heading, sections, state, onEvent, fontFamily, modesSummary)
                     }
                 }
             }
@@ -118,7 +118,6 @@ private fun SearchQuerySync(field: TextFieldState, query: String, onEvent: (Sett
 private fun SettingsSectionGroup(
     heading: Int,
     sections: List<SettingsSection>,
-    comingSoon: String,
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     fontFamily: FontFamily,
@@ -126,7 +125,9 @@ private fun SettingsSectionGroup(
 ) {
     SettingsGroup(stringResource(heading)) {
         SettingsCardGroup {
-            unindexed(sections) { section ->
+            // A section with no page on this device (Profiles and privacy below Android 15) is left out rather
+            // than shown as a disabled "coming soon" row.
+            unindexed(sections.filter { it.pageFor(state) != null }) { section ->
                 val page = section.pageFor(state)
                 // Only Modes carries a live summary today; it wraps like any summary at 200% font and
                 // TalkBack reads it as part of the one row stop, so no extra semantics are needed.
@@ -134,10 +135,10 @@ private fun SettingsSectionGroup(
                 SettingsNavigationRow(
                     title = stringResource(section.title),
                     onClick = { page?.let { onEvent(SettingsEvent.PageOpened(it)) } },
-                    summary = if (page == null) comingSoon else modesText,
+                    summary = modesText,
                     enabled = page != null && !state.isLoading,
                     showChevron = page != null,
-                    leadingContent = { SettingsSectionBadge(section.symbol, fontFamily) },
+                    leadingContent = { SettingsSectionBadge(section, fontFamily) },
                 )
             }
         }
@@ -146,7 +147,7 @@ private fun SettingsSectionGroup(
 
 /**
  * The page a section opens today; "Profiles and privacy" has content only on Android 15+, where its Private
- * space rows exist (app index spec rule 48), so below that it keeps saying "Coming soon".
+ * space rows exist (app index spec rule 48), so below that the section is not listed.
  */
 private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
     page.takeIf { this != SettingsSection.Privacy || state.privateSpaceSupported }
@@ -156,8 +157,17 @@ private fun SettingsSection.pageFor(state: SettingsUiState): SettingsPage? =
  * opens, where rows carry no badges.
  */
 @Composable
-private fun SettingsSectionBadge(symbol: String, fontFamily: FontFamily) {
-    val codepoint = MaterialSymbolCatalog.codepointOf(symbol) ?: return
+private fun SettingsSectionBadge(section: SettingsSection, fontFamily: FontFamily) {
+    section.vector?.let { vector ->
+        Icon(
+            imageVector = vector,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(Sizes.RowIcon),
+        )
+        return
+    }
+    val codepoint = MaterialSymbolCatalog.codepointOf(section.symbol) ?: return
     // The glyph's line is sized in dp like its box: a font-scaled line height would push it out of the 24 dp slot.
     val iconSize = with(LocalDensity.current) { Sizes.RowIcon.toSp() }
     Box(

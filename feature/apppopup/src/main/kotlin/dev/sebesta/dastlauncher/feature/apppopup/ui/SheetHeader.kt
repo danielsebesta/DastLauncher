@@ -139,8 +139,9 @@ internal fun AppSheetHeader(
     val tagTexts = ArrayList<String>(header.tags.size)
     for (tag in header.tags) tagTexts += tag.label()
     val spoken = listOfNotNull(profileText) + tagTexts
+    // The round actions end on the same 16 dp line as the cards below them.
     Row(
-        modifier = modifier.padding(start = Spacing.Large, end = Spacing.Small, bottom = Spacing.Small),
+        modifier = modifier.padding(start = Spacing.Large, end = Spacing.Large, bottom = Spacing.Small),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(

@@ -9,7 +9,6 @@
   <string name="settings_section_privacy">Profili e privacy</string>
   <string name="settings_section_backup">Backup e ripristino</string>
   <string name="settings_section_about">Informazioni</string>
-  <string name="settings_coming_soon">In arrivo</string>
   <string name="settings_theme_title">Tema</string>
   <string name="settings_theme_system">Sistema</string>
   <string name="settings_theme_light">Chiaro</string>
@@ -461,4 +460,7 @@
   <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, contorno icona, vettorializzare</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, contrasto, nitidezza icone</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, inverti, negativo, icone scure</string>
+  <string name="settings_search_contacts_title">Contatti</string>
+  <string name="settings_search_suggestions_title">App suggerite</string>
+  <string name="settings_search_calculator_title">Calcolatrice</string>
 </resources>

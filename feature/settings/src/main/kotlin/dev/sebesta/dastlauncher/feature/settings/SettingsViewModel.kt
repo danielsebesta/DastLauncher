@@ -13,6 +13,7 @@ import dev.sebesta.dastlauncher.data.icons.preset.IconSourcePreset
 import dev.sebesta.dastlauncher.data.notifications.InstallSource
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
+import dev.sebesta.dastlauncher.data.search.preferences.SearchOptionPreferences
 import dev.sebesta.dastlauncher.data.settings.CustomFontStore
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -44,6 +45,7 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 class SettingsViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
     private val webEngines: WebEngineRepository,
+    private val searchOptions: SearchOptionPreferences,
     private val homeRole: HomeRoleRepository,
     private val appIndex: AppIndexRepository,
     private val lockStatus: LockServiceStatus,
@@ -91,6 +93,11 @@ class SettingsViewModel @Inject internal constructor(
         launcherSettings.respectDoNotDisturb,
         settings.summarySchedule,
     ) { granted, respectDnd, schedule -> NotificationsState(granted, respectDnd, schedule) }
+    private val searchOptionsState = combine(
+        searchOptions.contacts,
+        searchOptions.emptyFieldSuggestions,
+        searchOptions.calculator,
+    ) { contacts, suggestions, calculator -> Triple(contacts, suggestions, calculator) }
     private val accessOutsideStore = installSource.isOutsideStore()
 
     val uiState: StateFlow<SettingsUiState> = combine(
@@ -132,6 +139,8 @@ class SettingsViewModel @Inject internal constructor(
             respectDoNotDisturb = notifications.respectDoNotDisturb,
             summarySchedule = notifications.summarySchedule,
         )
+    }.combine(searchOptionsState) { base, (contacts, suggestions, calculator) ->
+        base.copy(searchContacts = contacts, searchSuggestions = suggestions, searchCalculator = calculator)
     }.combine(search) { base, found ->
         base.copy(
             searchQuery = found.query,
@@ -217,6 +226,7 @@ class SettingsViewModel @Inject internal constructor(
         if (saveAppearanceChoice(event)) return
         if (saveFontChoice(event)) return
         if (saveNotificationsChoice(event)) return
+        if (saveSearchChoice(event)) return
         when (event) {
             is SettingsEvent.IconSourcePresetSelected -> viewModelScope.launch { applyIconSourcePreset(event.preset) }
 
@@ -412,6 +422,17 @@ class SettingsViewModel @Inject internal constructor(
     }
 
     /** The Notifications page choices; the access row itself only opens system pages. */
+    private fun saveSearchChoice(event: SettingsEvent): Boolean {
+        val write: suspend () -> Unit = when (event) {
+            is SettingsEvent.SearchContactsChanged -> ({ searchOptions.setContacts(event.enabled) })
+            is SettingsEvent.SearchSuggestionsChanged -> ({ searchOptions.setEmptyFieldSuggestions(event.enabled) })
+            is SettingsEvent.SearchCalculatorChanged -> ({ searchOptions.setCalculator(event.enabled) })
+            else -> return false
+        }
+        viewModelScope.launch { write() }
+        return true
+    }
+
     private fun saveNotificationsChoice(event: SettingsEvent): Boolean = when (event) {
         is SettingsEvent.RespectDoNotDisturbChanged -> {
             viewModelScope.launch { launcherSettings.setRespectDoNotDisturb(event.on) }

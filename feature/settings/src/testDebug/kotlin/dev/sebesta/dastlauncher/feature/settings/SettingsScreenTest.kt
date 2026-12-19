@@ -6,11 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -23,19 +20,17 @@ import org.junit.Test
 
 internal class SettingsScreenTest : SettingsScreenTestBase() {
     @Test
-    fun everySectionIsListedAndTheWaitingOnesSaySo() {
-        show()
+    fun aSectionWithNoPageOnThisDeviceIsNotListed() {
+        show(SettingsPreviewData.root.copy(privateSpaceSupported = false))
 
-        composeRule.onNodeWithText("Appearance").assertIsDisplayed()
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Coming soon"))
-        composeRule.onAllNodesWithText("Coming soon").onFirst().assertIsDisplayed()
         composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("About"))
-        composeRule.onNodeWithText("About").assertIsDisplayed()
+        composeRule.onNodeWithText("Profiles and privacy").assertDoesNotExist()
+        composeRule.onNodeWithText("Coming soon").assertDoesNotExist()
     }
 
     @Test
     fun theRootListsTheEightGroupsInOrder() {
-        show()
+        show(SettingsPreviewData.root.copy(privateSpaceSupported = true))
 
         val titles = listOf(
             "Appearance",
@@ -82,15 +77,6 @@ internal class SettingsScreenTest : SettingsScreenTestBase() {
         composeRule.onNodeWithText("Appearance").performClick()
 
         assertEquals(listOf<SettingsEvent>(SettingsEvent.PageOpened(SettingsPage.Appearance)), events)
-    }
-
-    @Test
-    fun aWaitingSectionCannotBeOpened() {
-        show()
-
-        composeRule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Profiles and privacy"))
-        composeRule.onNodeWithText("Profiles and privacy").assertIsNotEnabled()
-        assertEquals(emptyList<SettingsEvent>(), events)
     }
 
     @Test

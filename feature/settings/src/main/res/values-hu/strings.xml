@@ -9,7 +9,6 @@
   <string name="settings_section_privacy">Profilok és adatvédelem</string>
   <string name="settings_section_backup">Biztonsági mentés és visszaállítás</string>
   <string name="settings_section_about">Névjegy</string>
-  <string name="settings_coming_soon">Hamarosan</string>
   <string name="settings_theme_title">Téma</string>
   <string name="settings_theme_system">Rendszer</string>
   <string name="settings_theme_light">Világos</string>
@@ -455,4 +454,7 @@
   <string name="settings_search_synonyms_icon_derive">icon outline, silhouette, vectorize, ikon körvonal, sziluett, vektorizálás</string>
   <string name="settings_search_synonyms_icon_contrast">contrast, boost, icon sharpness, kontraszt, erősítés, ikon élessége</string>
   <string name="settings_search_synonyms_icon_invert">invert, negative, dark icons, invertálás, negatív, sötét ikonok</string>
+  <string name="settings_search_contacts_title">Névjegyek</string>
+  <string name="settings_search_suggestions_title">Javasolt alkalmazások</string>
+  <string name="settings_search_calculator_title">Számológép</string>
 </resources>

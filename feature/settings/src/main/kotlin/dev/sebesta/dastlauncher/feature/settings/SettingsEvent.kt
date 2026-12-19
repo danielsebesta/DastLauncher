@@ -132,6 +132,12 @@ sealed interface SettingsEvent {
 
     data class WebEngineSelected(val id: String) : SettingsEvent
 
+    data class SearchContactsChanged(val enabled: Boolean) : SettingsEvent
+
+    data class SearchSuggestionsChanged(val enabled: Boolean) : SettingsEvent
+
+    data class SearchCalculatorChanged(val enabled: Boolean) : SettingsEvent
+
     /** One binding row picked an action; an app choice is already resolved to its package and profile. */
     data class GestureActionSelected(val gesture: ConfigurableGesture, val action: GestureAction) : SettingsEvent
 

@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow
 import dev.sebesta.dastlauncher.core.designsystem.component.SettingsValueRow
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
@@ -17,8 +18,8 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
 /**
- * The Search rows this version can apply: the web search engine (search spec rules 58 and 59). DastLauncher only
- * hands the query to the browser.
+ * The web search engine (search spec rules 58 and 59; DastLauncher only hands the query to the browser) and the
+ * same source switches the search field's menu offers, written to the same store.
  */
 @Composable
 internal fun SearchSettingsPage(
@@ -38,6 +39,7 @@ internal fun SearchSettingsPage(
                     enabled = !state.isLoading,
                 )
             }
+            searchSourceRows(state, onEvent)
         }
     }
     if (choosingEngine) {
@@ -60,6 +62,33 @@ internal fun SearchSettingsPage(
                 onEvent(SettingsEvent.WebEngineSelected(it.id))
             },
             onDismiss = { choosingEngine = false },
+        )
+    }
+}
+
+private fun SettingsCardGroupScope.searchSourceRows(state: SettingsUiState, onEvent: (SettingsEvent) -> Unit) {
+    setting(SearchableSetting.SearchContacts) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_search_contacts_title),
+            checked = state.searchContacts,
+            onCheckedChange = { onEvent(SettingsEvent.SearchContactsChanged(it)) },
+            enabled = !state.isLoading,
+        )
+    }
+    setting(SearchableSetting.SearchSuggestions) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_search_suggestions_title),
+            checked = state.searchSuggestions,
+            onCheckedChange = { onEvent(SettingsEvent.SearchSuggestionsChanged(it)) },
+            enabled = !state.isLoading,
+        )
+    }
+    setting(SearchableSetting.SearchCalculator) {
+        SettingsSwitchRow(
+            title = stringResource(R.string.settings_search_calculator_title),
+            checked = state.searchCalculator,
+            onCheckedChange = { onEvent(SettingsEvent.SearchCalculatorChanged(it)) },
+            enabled = !state.isLoading,
         )
     }
 }

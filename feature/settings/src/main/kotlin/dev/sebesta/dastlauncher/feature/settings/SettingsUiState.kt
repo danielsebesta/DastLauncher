@@ -39,6 +39,9 @@ data class SettingsUiState(
     /** The scheduled notification summary: its switch and its times (parity N5). */
     val summarySchedule: SummarySchedule = SummarySchedule(),
     val webEngineId: String = WebEngine.Default.id,
+    val searchContacts: Boolean = true,
+    val searchSuggestions: Boolean = true,
+    val searchCalculator: Boolean = true,
     val isHomeApp: Boolean = false,
     /** Android 15+ shows the Private space rows on every device, so they reveal nothing (app index spec rule 48). */
     val privateSpaceSupported: Boolean = false,

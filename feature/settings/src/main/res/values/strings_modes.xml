@@ -7,7 +7,7 @@
     <string name="settings_modes_summary_active" tools:ignore="MissingTranslation">%1$s active</string>
     <string name="settings_modes_add" tools:ignore="MissingTranslation">Add mode</string>
     <string name="settings_modes_limit" tools:ignore="MissingTranslation">You can have up to 16 modes</string>
-    <string name="settings_modes_empty" tools:ignore="MissingTranslation">No modes yet. A mode shows its own favourites and hides apps, on a schedule, by NFC tag, or when you choose it.</string>
+    <string name="settings_modes_empty" tools:ignore="MissingTranslation">No modes yet. A mode shows its own favorites and hides apps, on a schedule, by NFC tag, or when you choose it.</string>
     <string name="settings_modes_automatic" tools:ignore="MissingTranslation">Automatic (schedule and NFC)</string>
     <string name="settings_modes_active" tools:ignore="MissingTranslation">Active</string>
     <string name="settings_modes_active_manual" tools:ignore="MissingTranslation">Active, pinned by you</string>
@@ -23,7 +23,7 @@
     <string name="settings_modes_pin" tools:ignore="MissingTranslation">Use now</string>
     <string name="settings_mode_name" tools:ignore="MissingTranslation">Name</string>
     <string name="settings_mode_name_counter" tools:ignore="MissingTranslation">%1$d of %2$d</string>
-    <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favourites in this mode</string>
+    <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favorites in this mode</string>
     <string name="settings_mode_hidden" tools:ignore="MissingTranslation">Hidden in this mode</string>
     <string name="settings_mode_apps_count" tools:ignore="MissingTranslation,PluralsCandidate">%1$d apps</string>
     <string name="settings_mode_wallpaper" tools:ignore="MissingTranslation">Wallpaper</string>
@@ -50,7 +50,7 @@
     <string name="home_mode_automatic" tools:ignore="MissingTranslation">Modes automatic</string>
     <string name="home_mode_unknown_tag" tools:ignore="MissingTranslation">No mode is bound to this tag</string>
     <string name="home_mode_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedule and NFC.</string>
-    <string name="home_mode_editing_note" tools:ignore="MissingTranslation">You\'re editing your favourites. %1$s shows its own list.</string>
+    <string name="home_mode_editing_note" tools:ignore="MissingTranslation">You\'re editing your favorites. %1$s shows its own list.</string>
     <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
     <string name="settings_mode_schedule_add" tools:ignore="MissingTranslation">Add schedule</string>
@@ -59,7 +59,7 @@
     <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
     <string name="settings_search_synonyms_mode_add" tools:ignore="MissingTranslation">add mode, new mode, create mode</string>
     <string name="settings_search_synonyms_mode_name" tools:ignore="MissingTranslation">mode name, rename mode</string>
-    <string name="settings_search_synonyms_mode_favourites" tools:ignore="MissingTranslation">mode favourites, mode favorites, favourites in mode</string>
+    <string name="settings_search_synonyms_mode_favourites" tools:ignore="MissingTranslation">mode favorites, mode favourites, favorites in mode</string>
     <string name="settings_search_synonyms_mode_hidden" tools:ignore="MissingTranslation">hide apps in mode, hidden apps, mode hidden</string>
     <string name="settings_search_synonyms_mode_wallpaper" tools:ignore="MissingTranslation">mode wallpaper, wallpaper per mode, background</string>
     <string name="settings_search_synonyms_mode_schedule" tools:ignore="MissingTranslation">mode schedule, weekdays, weekend, work hours, timer, automatic switch</string>

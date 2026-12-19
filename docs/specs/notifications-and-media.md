@@ -1,6 +1,6 @@
 # Notifications and media
 
-Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1–5, the notes on Grace, Kvaesitso, openLauncher, Victoria and Niagara in [research/](../research/), and official Android documentation (section 6 and Platform references).
+Functional spec for milestone M5. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1–5, the notes on Grace, Kvaesitso, openLauncher, Victoria and Niagara in research/, and official Android documentation (section 6 and Platform references).
 
 ## 1. Purpose
 

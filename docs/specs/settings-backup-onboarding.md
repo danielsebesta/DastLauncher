@@ -1,6 +1,6 @@
 # Settings, backup and onboarding
 
-Milestones M3 (onboarding, settings shell), M7 (settings search, lock-out detection, backup) and M9 (Play disclosures). Sources: [the plan](../PLAN.md), [research/](../research/) and the official documentation named in section 6.
+Milestones M3 (onboarding, settings shell), M7 (settings search, lock-out detection, backup) and M9 (Play disclosures). Sources: the plan, research/ and the official documentation named in section 6.
 
 ## 1. Purpose
 

@@ -90,7 +90,4 @@ server-side data to request deletion of, because none exists.
 
 ## Changes to this statement
 
-This statement describes the app as designed at the time of writing,
-before any public release. The maintainer should review it against
-the exact release build — manifest, features, and backup contents —
-before publishing it anywhere a store or user will rely on it.
+Changes to this statement are recorded in the repository history.

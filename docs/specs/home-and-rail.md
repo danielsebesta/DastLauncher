@@ -1,6 +1,6 @@
 # Home, app list and alphabet rail
 
-Functional spec for milestone M3. It follows the template and vocabulary in [README.md](README.md). Sources: [the plan](../PLAN.md) sections 1, 4 and 5, the notes on Niagara, Pixel Launcher, Grace, Victoria, openLauncher, Cyclauncher and open-niagara in [research/](../research/), the specs for the [app index](app-index-and-profiles.md), [glance header](glance-header.md) and [settings](settings-backup-onboarding.md), and official Android documentation (section 6). The behaviour is described in our own words; values are our own.
+Functional spec for milestone M3. It follows the template and vocabulary in [README.md](README.md). Sources: the plan sections 1, 4 and 5, the notes on Niagara, Pixel Launcher, Grace, Victoria, openLauncher, Cyclauncher and open-niagara in research/, the specs for the [app index](app-index-and-profiles.md), [glance header](glance-header.md) and [settings](settings-backup-onboarding.md), and official Android documentation (section 6). The behaviour is described in our own words; values are our own.
 
 ## 1. Purpose
 

@@ -75,9 +75,20 @@ enum class UndoAnnouncementKind {
     FolderDeleted,
     AppHidden,
     FavouriteRemoved,
+
+    /**
+     * A pinned/listed shortcut was removed. Its snapshot is the richer one
+     * `:data:library` already captures (custom label, an emptied folder's
+     * name and row), so it is not a [PendingUndoAction]; the kind lives here
+     * so home has one announcement vocabulary for its one undo slot. Which
+     * list it left — favourites, the alphabetical list, a folder — is the
+     * caller's wording choice, not a separate kind.
+     */
+    ShortcutRemoved,
     FolderRestored,
     HiddenLevelRestored,
     FavouriteRestored,
+    ShortcutRestored,
 }
 
 /** Why [UndoTracker] would not hold an action. The caller keeps its confirmation flow, or skips undo. */

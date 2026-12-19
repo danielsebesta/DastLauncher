@@ -2,12 +2,15 @@ package dev.sebesta.dastlauncher.feature.home.data
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
+import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
 /**
@@ -84,4 +87,30 @@ interface HomeLibrarySource {
      * removal or restore, when there may be no owning entry to ask through.
      */
     suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String>
+
+    /*
+     * The undo restore writes (queue points 71-72/82, wiring A3): put a removed row, a folder
+     * member or a whole deleted folder back at the position its snapshot recorded. Each is one
+     * store transaction and fail-closed: a Private Space entry writes nothing and answers false,
+     * so an undo can never restore around a refusal. Positions clamp to the current list. The
+     * defaults answer false so a fake that does not exercise undo stays honest instead of
+     * pretending a restore landed; the real source overrides all four.
+     */
+
+    /** Inserts [target] into favourites at [index], or answers true when it is already back. */
+    suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean = false
+
+    /** Inserts [member] into folder [folderId] at [index]; false when the folder is gone. */
+    suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean = false
+
+    /** Re-creates folder [folderId] with [members] under its old id, at favourite row [favouriteIndex]. */
+    suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean = false
+
+    /** Sets the stored level for [key] directly, for undo, where no [AppEntry] may exist any more. */
+    suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean = false
 }

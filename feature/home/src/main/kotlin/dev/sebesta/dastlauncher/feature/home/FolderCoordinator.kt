@@ -21,6 +21,8 @@ internal class FolderCoordinator(
     private val shortcutMember: (String) -> HomeShortcut? = { null },
     private val launchShortcut: (HomeShortcut) -> Unit = {},
     private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
+    /** Deleting a folder goes through the view model, which captures the undo snapshot first. */
+    private val onDeleteFolder: ((Long) -> Unit)? = null,
 ) {
     fun onEvent(event: HomeFolderEvent) {
         when (event) {
@@ -38,6 +40,9 @@ internal class FolderCoordinator(
     }
 
     fun close() = show(null)
+
+    /** The delete write itself, for the view model's capture → write → offer sequence. */
+    suspend fun deleteNow(folderId: Long): Boolean = writes.deleteNow(folderId)
 
     /** The folder the write deleted, when it is the one the sheet shows. */
     fun gone(folderId: Long) {
@@ -72,7 +77,8 @@ internal class FolderCoordinator(
             is AppPopupEvent.CandidateMembership ->
                 member(event.entryId)?.let { writes.setMember(folderId, it, event.member) }
 
-            AppPopupEvent.ConfirmDeleteFolder -> writes.delete(folderId)
+            AppPopupEvent.ConfirmDeleteFolder ->
+                onDeleteFolder?.invoke(folderId) ?: writes.delete(folderId)
 
             is AppPopupEvent.OpenMember -> {
                 val shortcut = shortcutMember(event.memberId)

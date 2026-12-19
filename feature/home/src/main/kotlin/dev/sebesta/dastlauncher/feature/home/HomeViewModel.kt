@@ -20,9 +20,12 @@ import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
+import dev.sebesta.dastlauncher.core.model.undoRefusalOrNull
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
@@ -73,15 +76,18 @@ import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.IdleRailTeachStore
+import dev.sebesta.dastlauncher.feature.home.data.LibraryUndoRestore
 import dev.sebesta.dastlauncher.feature.home.data.RAIL_TEACH_MAX_SHOWINGS
 import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
+import dev.sebesta.dastlauncher.feature.home.data.favouriteRemovedAction
 import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
+import dev.sebesta.dastlauncher.feature.home.data.toFolderDeletedAction
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
@@ -107,6 +113,7 @@ import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -158,6 +165,8 @@ class HomeViewModel @Inject internal constructor(
     private val labelSections: LabelSections = IdleLabelSections,
     /** Runs the content derivation below, so ~500 entries are not re-sorted and re-sectioned on the main thread. */
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
+    /** Read at each undo offer, never cached: TalkBack can start mid-session (wiring A4). */
+    private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -251,6 +260,164 @@ class HomeViewModel @Inject internal constructor(
 
     private val libraryWrites = LibraryController(library, viewModelScope)
 
+    /*
+     * The one undo slot (queue points 71-72/82, wiring A4): folder delete, hide, favourite remove
+     * and shortcut removal all offer through this coordinator, so no two snapshots can restore
+     * positions into a list the other changed. [pendingUndoKind] mirrors what the slot holds for
+     * the message funnel and the app sheet's Undo button; the coordinator stays the authority on
+     * the deadline and on commit-exactly-once. Shortcut restore and commit both re-report the
+     * complete pinned set (rule 51), which is why a removal no longer reports at write time when
+     * its offer is accepted.
+     */
+    private var pendingUndoKind: UndoAnnouncementKind? = null
+
+    private val undoCoordinator = UndoCoordinator(
+        port = LibraryUndoRestore(library),
+        shortcutPort = object : ShortcutUndoPort {
+            override suspend fun restore(
+                key: ShortcutKey,
+                snapshot: ShortcutSnapshot,
+            ): Boolean {
+                val restored = library.restoreShortcut(snapshot)
+                if (restored) reportShortcutPinned(key)
+                return restored
+            }
+
+            override suspend fun committed(
+                key: ShortcutKey,
+                snapshot: ShortcutSnapshot,
+            ) {
+                reportShortcutPinned(key)
+            }
+        },
+        clockMs = ::monotonicMs,
+    )
+
+    /**
+     * Every snackbar message goes through here, so a plain message replacing an undo offer
+     * commits that offer instead of silently dropping its snapshot. An [HomeMessage.Undoable]
+     * itself is set by the offer paths, which have already committed whatever it replaced.
+     */
+    private fun showMessage(message: HomeMessage, transform: (LocalState) -> LocalState = { it }) {
+        if (message !is HomeMessage.Undoable && pendingUndoKind != null) dismissPendingUndo()
+        local.update { transform(it).copy(message = message) }
+    }
+
+    /** Commits the pending undo now: swipe, timeout, replacement, lock, home-role loss, stop. */
+    private fun dismissPendingUndo() {
+        if (pendingUndoKind == null) return
+        pendingUndoKind = null
+        clearVisibilityNotice()
+        viewModelScope.launch { undoCoordinator.dismiss() }
+    }
+
+    /** The app sheet's visibility notice announces a hide; it must not outlive that hide's undo. */
+    private fun clearVisibilityNotice() {
+        if (local.value.sheet.notice is OptionsNotice.VisibilityChanged) sheet.setNotice(null)
+    }
+
+    /**
+     * Offers a model action whose write has already landed. True when the snackbar now offers
+     * Undo; false when the offer was refused (Private Space, invalid snapshot), in which case any
+     * earlier pending undo and its message stand untouched and the caller keeps its plain flow.
+     */
+    private suspend fun offerUndo(action: PendingUndoAction, label: String): Boolean =
+        when (val outcome = undoCoordinator.offer(action, label, undoAccessibility.plan())) {
+            is UndoOfferOutcome.Offered -> {
+                pendingUndoKind = outcome.announcementKind
+                if (outcome.announcementKind != UndoAnnouncementKind.AppHidden) clearVisibilityNotice()
+                local.update { it.copy(message = outcome.toUndoableMessage()) }
+                true
+            }
+
+            is UndoOfferOutcome.Refused -> false
+        }
+
+    /** The shortcut shape of the same slot; [transform] runs with the message either way. */
+    private suspend fun offerShortcutUndo(
+        key: ShortcutKey,
+        snapshot: ShortcutSnapshot,
+        removal: ShortcutRemovalKind,
+        label: String,
+        transform: (LocalState) -> LocalState,
+    ): Boolean = when (
+        val outcome = undoCoordinator.offerShortcut(key, snapshot, removal, label, undoAccessibility.plan())
+    ) {
+        is UndoOfferOutcome.Offered -> {
+            pendingUndoKind = outcome.announcementKind
+            clearVisibilityNotice()
+            local.update { transform(it).copy(message = outcome.toUndoableMessage()) }
+            true
+        }
+
+        is UndoOfferOutcome.Refused -> false
+    }
+
+    private fun UndoOfferOutcome.Offered.toUndoableMessage(): HomeMessage.Undoable =
+        HomeMessage.Undoable(
+            kind = announcementKind,
+            label = label,
+            plan = plan,
+            deadlineElapsedMs = monotonicMs() + remainingMs,
+            shortcutRemoval = shortcutRemoval,
+        )
+
+    /** Undo tapped, in the snackbar or the app sheet: one restore path for both surfaces. */
+    private fun undoTapped() {
+        if (pendingUndoKind == null) return
+        pendingUndoKind = null
+        clearVisibilityNotice()
+        viewModelScope.launch {
+            when (val outcome = undoCoordinator.undo()) {
+                is UndoTapOutcome.Restored ->
+                    showMessage(HomeMessage.UndoRestored(outcome.announcementKind, outcome.label))
+
+                is UndoTapOutcome.RestoreFailed -> showMessage(HomeMessage.UndoFailed)
+
+                // A late tap committed instead of restoring; nothing to announce either way.
+                UndoTapOutcome.Expired, UndoTapOutcome.NothingPending ->
+                    local.update {
+                        if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
+                    }
+            }
+        }
+    }
+
+    /** Capture, write, then offer only on success: a favourite row back at its old slot. */
+    private fun removeFavouriteWithUndo(app: AppEntry) {
+        viewModelScope.launch {
+            val action = favouriteRemovedAction(
+                app,
+                library.favourites.first(),
+                homeFolders.folders.first(),
+            )
+            if (!library.removeFavourite(app)) return@launch
+            val offered = action?.let { offerUndo(it, app.label) } ?: false
+            if (!offered) {
+                showMessage(
+                    HomeMessage.Announcement(UndoAnnouncementKind.FavouriteRemoved, app.label),
+                )
+            }
+        }
+    }
+
+    /**
+     * Capture, write, then offer only on success. A snapshot the slot would refuse — a private
+     * member, which can only be a stale row — is known before the write, and the confirmation
+     * the user already gave in the sheet stands with no snackbar after it.
+     */
+    private fun deleteFolderWithUndo(folderId: Long) {
+        viewModelScope.launch {
+            val folder = homeFolders.folders.first().firstOrNull { it.id == folderId }
+            val action = folder?.toFolderDeletedAction(library.favourites.first())
+            val deleted = folders.deleteNow(folderId)
+            val offerable = action?.takeIf { it.undoRefusalOrNull() == null }
+            if (deleted && folder != null && offerable != null) {
+                offerUndo(offerable, folder.name)
+            }
+        }
+    }
+
     init {
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
         viewModelScope.launch { settings.gestures.collect { currentGestures.value = it } }
@@ -311,8 +478,14 @@ class HomeViewModel @Inject internal constructor(
         // either changing drops the resolver cache and re-resolves the rows (app-popup rule 50).
         viewModelScope.launch {
             var first = true
-            homeRoleRepository.isHomeApp.distinctUntilChanged().collect {
-                if (first) first = false else invalidateShortcuts()
+            homeRoleRepository.isHomeApp.distinctUntilChanged().collect { isHomeApp ->
+                if (first) {
+                    first = false
+                } else {
+                    // Losing the home role ends any undo offer with the surface that made it.
+                    if (!isHomeApp) dismissPendingUndo()
+                    invalidateShortcuts()
+                }
             }
         }
         viewModelScope.launch {
@@ -391,7 +564,7 @@ class HomeViewModel @Inject internal constructor(
         launcher = appLauncher,
         usageBreaker = usageBreakerRepository,
         scope = viewModelScope,
-        onUnavailable = { entry -> local.update { it.copy(message = HomeMessage.AppUnavailable(entry.label)) } },
+        onUnavailable = { entry -> showMessage(HomeMessage.AppUnavailable(entry.label)) },
         onPausedAppTapped = { id -> local.update { it.copy(pausedPrompt = id) } },
         onBreakerPause = { entry, bounds ->
             local.update { it.copy(breakerPause = PendingBreakerPause(entry, bounds)) }
@@ -408,6 +581,7 @@ class HomeViewModel @Inject internal constructor(
         isHomeApp = homeRoleRepository.isHomeApp,
         scope = viewModelScope,
         change = { transform -> local.update { it.copy(sheet = transform(it.sheet)) } },
+        onUndoable = { action, label -> viewModelScope.launch { offerUndo(action, label) } },
     )
 
     private val dast = DastButtonCoordinator(
@@ -420,7 +594,7 @@ class HomeViewModel @Inject internal constructor(
         change = { transform -> local.update { it.copy(dast = transform(it.dast)) } },
         host = object : DastButtonCoordinator.Host {
             override fun showMessage(message: HomeMessage) {
-                local.update { it.copy(message = message) }
+                this@HomeViewModel.showMessage(message)
             }
 
             override fun launch(app: AppEntry) {
@@ -445,9 +619,14 @@ class HomeViewModel @Inject internal constructor(
         // A lock drops the open sheet's shortcuts at once (rule 64). An unlock opens the section expanded (rule 52).
         viewModelScope.launch {
             var unlocked = false
+            var lockSeen = false
             appIndex.index.collect { index ->
                 val nowUnlocked = index.privateSpace?.isLocked == false
                 if (nowUnlocked && !unlocked) local.update { it.copy(privateExpanded = true) }
+                // Locking Private Space commits any pending undo: its snapshot names rows the
+                // locked surface no longer shows, and must not be restorable from behind the lock.
+                if (lockSeen && index.privateSpace?.isLocked == true && unlocked) dismissPendingUndo()
+                if (index.privateSpace != null) lockSeen = true
                 unlocked = nowUnlocked
                 val open = local.value.sheet.entry ?: return@collect
                 if (index.status == AppIndexStatus.Ready && index.entryOf(open) == null) sheet.close()
@@ -469,6 +648,7 @@ class HomeViewModel @Inject internal constructor(
         show = { id -> local.update { it.copy(folderSheet = id) } },
         shortcutMember = { id -> lastShortcuts.values.firstOrNull { it.stableKey == id } },
         launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null) },
+        onDeleteFolder = ::deleteFolderWithUndo,
         openShortcutSheet = { shortcut, folderId ->
             local.update {
                 it.copy(
@@ -646,28 +826,31 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun onNoticeAndCardEvent(event: HomeEvent): Boolean = when (event) {
         HomeEvent.ScreenLockUnavailable -> {
-            local.update { it.copy(message = HomeMessage.ScreenLockUnavailable) }
+            showMessage(HomeMessage.ScreenLockUnavailable)
             true
         }
 
         HomeEvent.NotificationShadeUnavailable -> {
-            local.update { it.copy(message = HomeMessage.NotificationShadeUnavailable) }
+            showMessage(HomeMessage.NotificationShadeUnavailable)
             true
         }
 
         HomeEvent.QuickSettingsUnavailable -> {
-            local.update { it.copy(message = HomeMessage.QuickSettingsUnavailable) }
+            showMessage(HomeMessage.QuickSettingsUnavailable)
             true
         }
 
         HomeEvent.CameraUnavailable -> {
-            local.update { it.copy(message = HomeMessage.CameraUnavailable) }
+            showMessage(HomeMessage.CameraUnavailable)
             true
         }
 
         HomeEvent.MessageShown -> {
-            // The snackbar is gone, so its Undo is gone with it; the snapshot is not kept for later.
-            local.update { it.copy(message = null, pendingShortcutUndo = null) }
+            // The snackbar is gone — timed out, swiped or dismissed — so its Undo commits now
+            // instead of the snapshot being silently dropped. An Undo tap never lands here: the
+            // screen reports it as UndoTapped and the restored announcement replaces the message.
+            if (local.value.message is HomeMessage.Undoable) dismissPendingUndo()
+            local.update { it.copy(message = null) }
             true
         }
 
@@ -804,6 +987,8 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.Stopped -> {
+            // A snapshot must not outlive the surface that offered it.
+            dismissPendingUndo()
             rowPopups.close()
             inForeground = false
             homePress.onUnsettled()
@@ -849,12 +1034,22 @@ class HomeViewModel @Inject internal constructor(
     private fun onLibraryEvent(event: HomeEvent): Boolean {
         when (event) {
             is HomeEvent.AddFavourite -> libraryWrites.addFavourite(event.app)
-            is HomeEvent.RemoveFavourite -> libraryWrites.removeFavourite(event.app)
+
+            is HomeEvent.RemoveFavourite -> removeFavouriteWithUndo(event.app)
+
             is HomeEvent.Hide -> sheet.hide(event.app, event.level)
+
             is HomeEvent.Rename -> sheet.rename(event.app, event.label)
+
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
+
             is HomeEvent.Reorder -> libraryWrites.move(event.fromIndex, event.toIndex)
-            HomeEvent.OptionsUndone -> sheet.undo()
+
+            HomeEvent.OptionsUndone ->
+                // The sheet's Undo answers only its own hide; anything else pending is the
+                // snackbar's to offer, and an unpin notice has no undo at all.
+                if (pendingUndoKind == UndoAnnouncementKind.AppHidden) undoTapped()
+
             else -> return false
         }
         return true
@@ -910,7 +1105,7 @@ class HomeViewModel @Inject internal constructor(
                 }
             }
 
-            HomeEvent.ShortcutRemovalUndone -> undoShortcutRemoval()
+            HomeEvent.UndoTapped -> undoTapped()
 
             HomeEvent.HomeMenuRequested,
             HomeEvent.HomeMenuDismissed,
@@ -971,7 +1166,7 @@ class HomeViewModel @Inject internal constructor(
      */
     private fun launchShortcut(shortcut: HomeShortcut, bounds: SourceBounds?) {
         if (shortcut.isProfilePaused) {
-            local.update { it.copy(message = HomeMessage.ShortcutPaused(shortcut.label)) }
+            showMessage(HomeMessage.ShortcutPaused(shortcut.label))
             return
         }
         viewModelScope.launch {
@@ -984,17 +1179,13 @@ class HomeViewModel @Inject internal constructor(
                     rowLaunchAtMs = monotonicMs()
                 }
 
-                is ShortcutStartResult.Disabled -> local.update {
-                    it.copy(message = HomeMessage.ShortcutDisabled(result.message))
-                }
+                is ShortcutStartResult.Disabled ->
+                    showMessage(HomeMessage.ShortcutDisabled(result.message))
 
-                ShortcutStartResult.Missing -> local.update {
-                    it.copy(message = HomeMessage.ShortcutUnavailable(shortcut.label))
-                }
+                ShortcutStartResult.Missing ->
+                    showMessage(HomeMessage.ShortcutUnavailable(shortcut.label))
 
-                ShortcutStartResult.Refused -> local.update {
-                    it.copy(message = HomeMessage.ShortcutRefused)
-                }
+                ShortcutStartResult.Refused -> showMessage(HomeMessage.ShortcutRefused)
             }
         }
     }
@@ -1017,11 +1208,8 @@ class HomeViewModel @Inject internal constructor(
                 if (library.addShortcutFavourite(open.key)) {
                     reportShortcutPinned(open.key)
                     val label = currentShortcut(open.key)?.label ?: open.key.packageName
-                    local.update {
-                        it.copy(
-                            shortcutSheet = null,
-                            message = HomeMessage.ShortcutAddedToFavourites(label),
-                        )
+                    showMessage(HomeMessage.ShortcutAddedToFavourites(label)) {
+                        it.copy(shortcutSheet = null)
                     }
                 }
             }
@@ -1045,10 +1233,13 @@ class HomeViewModel @Inject internal constructor(
     }
 
     /**
-     * A removal and its Undo (app-popup rules 14, 27 and 28): the snapshot is taken before the write,
-     * the complete pinned set is reported after it (rule 51), and the snackbar's Undo restores the
-     * listed record, the favourite and folder positions and the custom label from that snapshot.
+     * A removal and its Undo (app-popup rules 14, 27 and 28): the snapshot is taken before the
+     * write and offered into the one undo slot, whose restore puts back the listed record, the
+     * favourite and folder positions and the custom label. The complete pinned set is reported
+     * when the slot resolves — restore or commit, exactly once (rule 51) — or at once here when
+     * there is no snapshot to offer or the offer is refused, keeping the plain message.
      */
+    @Suppress("CyclomaticComplexMethod")
     private fun removeShortcut(key: ShortcutKey, removal: Removal) {
         val shortcut = currentShortcut(key)
         viewModelScope.launch {
@@ -1059,31 +1250,37 @@ class HomeViewModel @Inject internal constructor(
                 is Removal.FromFolder -> homeFolders.removeMember(removal.folderId, key)
             }
             if (!removed) return@launch
-            reportShortcutPinned(key)
             val label = shortcut?.label ?: key.packageName
-            val message = when (removal) {
-                Removal.FromFavourites ->
-                    HomeMessage.ShortcutRemovedFromFavourites(label, listed = shortcut?.isListed == true)
+            val offered = snapshot?.let { taken ->
+                offerShortcutUndo(
+                    key = key,
+                    snapshot = taken,
+                    removal = when (removal) {
+                        Removal.FromFavourites ->
+                            ShortcutRemovalKind.FromFavourites(listed = shortcut?.isListed == true)
 
-                Removal.FromList -> HomeMessage.ShortcutRemovedFromList(label)
+                        Removal.FromList -> ShortcutRemovalKind.FromList
 
-                is Removal.FromFolder -> HomeMessage.ShortcutRemovedFromFolder(label)
+                        is Removal.FromFolder -> ShortcutRemovalKind.FromFolder
+                    },
+                    label = label,
+                ) { it.copy(shortcutSheet = null) }
+            } ?: false
+            if (!offered) {
+                reportShortcutPinned(key)
+                showMessage(
+                    when (removal) {
+                        Removal.FromFavourites -> HomeMessage.ShortcutRemovedFromFavourites(
+                            label,
+                            listed = shortcut?.isListed == true,
+                        )
+
+                        Removal.FromList -> HomeMessage.ShortcutRemovedFromList(label)
+
+                        is Removal.FromFolder -> HomeMessage.ShortcutRemovedFromFolder(label)
+                    },
+                ) { it.copy(shortcutSheet = null) }
             }
-            local.update {
-                it.copy(
-                    shortcutSheet = null,
-                    message = message,
-                    pendingShortcutUndo = snapshot?.let { taken -> PendingShortcutUndo(key, taken) },
-                )
-            }
-        }
-    }
-
-    private fun undoShortcutRemoval() {
-        val pending = local.value.pendingShortcutUndo ?: return
-        local.update { it.copy(pendingShortcutUndo = null) }
-        viewModelScope.launch {
-            if (library.restoreShortcut(pending.snapshot)) reportShortcutPinned(pending.key)
         }
     }
 
@@ -1717,8 +1914,6 @@ class HomeViewModel @Inject internal constructor(
         val folderSheet: Long? = null,
         /** The Shortcut sheet's shortcut and where it was opened from; null while it is closed. */
         val shortcutSheet: OpenShortcutSheet? = null,
-        /** The snapshot a removal snackbar's Undo restores; dropped when the message is shown or replaced. */
-        val pendingShortcutUndo: PendingShortcutUndo? = null,
         val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
@@ -1828,12 +2023,6 @@ private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
 private data class OpenShortcutSheet(
     val key: ShortcutKey,
     val origin: ShortcutSheetOriginState,
-)
-
-/** A removal's snapshot, kept only while its snackbar can still offer Undo. */
-private data class PendingShortcutUndo(
-    val key: ShortcutKey,
-    val snapshot: ShortcutSnapshot,
 )
 
 /**

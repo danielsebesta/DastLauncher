@@ -20,8 +20,10 @@ import dev.sebesta.dastlauncher.core.model.UndoTracker
  * - No accessibility service: 10 s, SnackbarDuration.Long dismisses, and
  *   its timeout is the expire() call.
  * - An accessibility service is on (TalkBack, Switch Access, voice
- *   access): the tracker is built with the extended window and the
- *   snackbar is Indefinite with our own dismissal at the same deadline,
+ *   access): the offer is made with the extended window — per offer, since
+ *   the service can start mid-session and the one pending slot must survive
+ *   it — and the snackbar is Indefinite with our own dismissal at the same
+ *   deadline,
  *   so the visible offer and the undoable window can never disagree.
  *   Indefinite without our own timer would keep a snapshot of the user's
  *   folders alive past its welcome, so the timer is not optional.
@@ -42,7 +44,7 @@ enum class UndoSnackbarDismissal {
 }
 
 data class UndoSnackbarPlan(
-    /** Build the UndoTracker with this window; the snackbar lives exactly this long. */
+    /** Offer the undo with this window; the snackbar lives exactly this long. */
     val windowMs: Long,
     val dismissal: UndoSnackbarDismissal,
     /** True when the window was extended for accessibility; for tests and honest UI copy. */
@@ -73,10 +75,12 @@ object UndoSnackbarPolicy {
         }
 
     /**
-     * The plan for a snackbar rebuilt after a configuration change: the
-     * remaining window, never a fresh one, so rotation cannot extend an
-     * offer past the deadline the user was promised. Zero or less means
-     * do not show it; expire() commits instead.
+     * The remaining window for a snackbar rebuilt after a configuration
+     * change, never a fresh one, so rotation cannot extend an offer past
+     * the deadline the user was promised. Zero or less means do not show
+     * it; expire() commits instead. The coordinator's remainingMs() is the
+     * authority once an offer is held; this is the same arithmetic for a
+     * caller that only has the plan and the offer time.
      */
     fun remainingMs(plan: UndoSnackbarPlan, offeredAtElapsedMs: Long, nowElapsedMs: Long): Long =
         (plan.windowMs - (nowElapsedMs - offeredAtElapsedMs)).coerceIn(0, plan.windowMs)

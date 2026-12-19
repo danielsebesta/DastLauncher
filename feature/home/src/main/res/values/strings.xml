@@ -121,7 +121,6 @@
   <string name="home_shortcut_folder">Folder</string>
   <string name="home_shortcut_add_to_favourites">Add to favorites</string>
   <string name="home_shortcut_remove_from_favourites">Remove from favorites</string>
-  <string name="home_shortcut_undo">Undo</string>
   <string name="home_shortcut_removed_from_folder">%1$s removed from the folder</string>
   <string name="home_shortcut_paused">Turn on work apps to open %1$s.</string>
   <string name="home_shortcut_rename_title">Rename shortcut</string>

@@ -16,4 +16,8 @@
   <string name="home_undo_hidden_restored">%1$s shown again</string>
   <string name="home_undo_favourite_restored">%1$s back in favorites</string>
   <string name="home_undo_restore_failed">Couldn\'t undo. Nothing was changed back.</string>
+  <!-- Shortcut removal keeps its existing home_shortcut_removed_* wording; only the restored
+       confirmation and the accessibility plan's explicit way out are new here. -->
+  <string name="home_undo_shortcut_restored">%1$s is back</string>
+  <string name="home_undo_dismiss">Dismiss</string>
 </resources>

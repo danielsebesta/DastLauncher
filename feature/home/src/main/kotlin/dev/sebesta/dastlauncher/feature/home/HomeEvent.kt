@@ -154,8 +154,8 @@ sealed interface HomeEvent {
     /** The Shortcut sheet's rename: blank [label] returns the shortcut to its system name. */
     data class ShortcutRename(val label: String) : HomeEvent
 
-    /** "Undo" in a shortcut removal snackbar: restore the snapshot taken before the removal. */
-    data object ShortcutRemovalUndone : HomeEvent
+    /** "Undo" in the undo snackbar: restore the one pending snapshot, whichever action it holds. */
+    data object UndoTapped : HomeEvent
 
     /** The Shortcut sheet's Folder page: [member] is the state the user asks for in folder [folderId]. */
     data class ShortcutFolderMembershipChanged(val folderId: Long, val member: Boolean) : HomeEvent
@@ -235,7 +235,11 @@ sealed interface HomeEvent {
     /** The app sheet's uninstall action: the system asks the user to confirm. */
     data class UninstallRequested(val app: AppEntry) : HomeEvent
 
-    /** "Undo" in the app sheet's snackbar. */
+    /**
+     * "Undo" in the app sheet's notice. Only a pending hide answers it — the same one slot the
+     * snackbar offers, through the same restore path; an unpin notice offers no undo (re-pinning
+     * is one tap in the same sheet).
+     */
     data object OptionsUndone : HomeEvent
 
     data object OptionsNoticeDismissed : HomeEvent

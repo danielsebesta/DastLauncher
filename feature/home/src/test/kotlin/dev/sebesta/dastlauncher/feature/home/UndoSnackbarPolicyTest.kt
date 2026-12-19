@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.UndoTracker
+import dev.sebesta.dastlauncher.core.model.pendingUndoTracker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -25,9 +26,9 @@ class UndoSnackbarPolicyTest {
             assertEquals(UndoSnackbarPolicy.ACCESSIBILITY_WINDOW_MS, plan.windowMs)
             assertEquals(UndoSnackbarDismissal.OwnTimer, plan.dismissal)
             assertTrue(plan.extendedForAccessibility)
-            // Inside the model ceiling, so the tracker accepts it as built.
+            // Inside the model ceiling, so the tracker accepts it as an offer window.
             assertTrue(plan.windowMs in 1..UndoTracker.MAX_WINDOW_MS)
-            UndoTracker(windowMs = plan.windowMs)
+            pendingUndoTracker(windowMs = plan.windowMs)
         }
     }
 

@@ -1,16 +1,17 @@
 package dev.sebesta.dastlauncher.feature.home.data
 
+import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.UndoFolderMembership
 import dev.sebesta.dastlauncher.core.model.UndoTarget
+import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
-import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.home.UndoRestorePort
@@ -18,7 +19,8 @@ import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 /*
- * Capturing an undo snapshot from what home already has, and writing it back through LibraryStore.
+ * Capturing an undo snapshot from what home already has, and writing it back through
+ * [HomeLibrarySource] — the view model has no store, and must not gain one for undo (A3).
  * Capture happens before the destructive write, from the favourites/folders the view model is
  * already showing, so no extra store read can race the write.
  *
@@ -71,6 +73,24 @@ fun favouriteRemovedAction(
     )
 }
 
+/**
+ * The snapshot for removing [app]'s favourite row, or null when it is not a favourite or is a
+ * Private Space entry. Identity comes from [libraryKey], the same derivation every library write
+ * uses, never re-derived here.
+ */
+fun favouriteRemovedAction(
+    app: AppEntry,
+    favourites: List<FavouriteItem>,
+    folders: List<Folder>,
+): PendingUndoAction.FavouriteRemoved? {
+    if (app.profileKind == ProfileKind.Private) return null
+    return favouriteRemovedAction(LibraryTarget.App(app.libraryKey()), favourites, folders)
+}
+
+/** [app] as a snapshot names it, or null for a Private Space entry, which is never snapshotted. */
+fun AppEntry.undoModeEntry(): ModeEntry? =
+    if (profileKind == ProfileKind.Private) null else libraryKey().toModeEntry()
+
 /** The snapshot for hiding [entry] from [previousLevel] to [newLevel], taken before the write. */
 fun appHiddenAction(
     entry: ModeEntry,
@@ -120,7 +140,7 @@ private fun FavouriteItem.matches(target: LibraryTarget): Boolean = when {
  * [onCommitted] is the bookkeeping for an action that stands, e.g. re-reporting pinned shortcuts.
  */
 class LibraryUndoRestore(
-    private val store: LibraryStore,
+    private val store: HomeLibrarySource,
     private val onCommitted: suspend (PendingUndoAction) -> Unit = {},
 ) : UndoRestorePort {
     override suspend fun restore(action: PendingUndoAction): Boolean = when (action) {

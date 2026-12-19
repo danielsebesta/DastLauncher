@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package dev.sebesta.dastlauncher.feature.home
 
 import android.graphics.Bitmap
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -41,6 +44,7 @@ import dev.sebesta.dastlauncher.core.designsystem.motion.spatialFadeOut
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
+import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.home.PopupWidgets
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
@@ -54,6 +58,9 @@ import dev.sebesta.dastlauncher.feature.home.ui.PopupFallbackTick
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 @Suppress("LongMethod")
@@ -219,8 +226,19 @@ private enum class HomePhase {
     Ready,
 }
 
+/**
+ * The snackbar host for every home message, undo offers included (wiring A5). An undo offer is
+ * shown for exactly the window left until its deadline — [SnackbarDuration.Indefinite] plus this
+ * timer, for both plans — so the visible offer and the undoable window can never disagree, and a
+ * snackbar rebuilt after rotation gets the remaining window, never a fresh one. The accessibility
+ * plan also gets an explicit dismiss action, so leaving the offer is never swipe-only. The
+ * snackbar text is the TalkBack live region; there is deliberately no second announcement, which
+ * would speak twice. Motion is the host's own, from the theme's expressive spring scheme (reduced
+ * motion snaps it); nothing linear is added here, and the text and action wrap at 200% font
+ * through the stock snackbar layout.
+ */
 @Composable
-@Suppress("CyclomaticComplexMethod")
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 private fun MessageHost(
     message: HomeMessage?,
     host: SnackbarHostState,
@@ -231,6 +249,14 @@ private fun MessageHost(
     val currentOnEvent by rememberUpdatedState(onEvent)
     val currentHaptics by rememberUpdatedState(rememberDastHaptics())
     val text = when (message) {
+        is HomeMessage.Undoable -> undoOfferText(message)
+
+        is HomeMessage.Announcement -> undoOfferText(message.kind, message.label, shortcutRemoval = null)
+
+        is HomeMessage.UndoRestored -> undoRestoredText(message.kind, message.label)
+
+        HomeMessage.UndoFailed -> stringResource(R.string.home_undo_restore_failed)
+
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
 
         is HomeMessage.ShortcutDisabled ->
@@ -273,32 +299,118 @@ private fun MessageHost(
         null -> null
     }
     val actionLabel = when (message) {
-        is HomeMessage.ShortcutRemovedFromFavourites,
-        is HomeMessage.ShortcutRemovedFromList,
-        is HomeMessage.ShortcutRemovedFromFolder,
-        -> stringResource(R.string.home_shortcut_undo)
-
+        is HomeMessage.Undoable -> stringResource(R.string.home_undo_action)
         HomeMessage.ShortcutRefused -> stringResource(R.string.home_not_home_set)
-
         else -> null
     }
     LaunchedEffect(message) {
-        if (text != null) {
-            // A message with no action is the platform refusing an action, so it takes the error
-            // pattern: the refusal is felt even when the snackbar lands outside the user's gaze.
-            // Undo offers and the set-as-home refusal keep their action instead.
+        if (text == null) return@LaunchedEffect
+        if (message is HomeMessage.Undoable) {
+            val remainingMs = (message.deadlineElapsedMs - System.nanoTime() / NANOS_PER_MS)
+                .coerceAtLeast(0)
+            if (remainingMs == 0L) {
+                // The window passed while no snackbar was up (rotation, a queued message): the
+                // offer commits through the same dismissal path as a timeout.
+                currentOnDismiss()
+                return@LaunchedEffect
+            }
+            val result = coroutineScope {
+                val timer = launch {
+                    delay(remainingMs)
+                    host.currentSnackbarData?.dismiss()
+                }
+                val shown = host.showSnackbar(
+                    text,
+                    actionLabel = actionLabel,
+                    withDismissAction = message.plan.extendedForAccessibility,
+                    duration = SnackbarDuration.Indefinite,
+                )
+                timer.cancel()
+                shown
+            }
+            when (result) {
+                // No onDismiss after Undo: the view model replaces the message with the restored
+                // or failed announcement, and a dismissal here would commit what was just undone.
+                SnackbarResult.ActionPerformed -> currentOnEvent(HomeEvent.UndoTapped)
+
+                SnackbarResult.Dismissed -> currentOnDismiss()
+            }
+        } else {
+            // A message with no action is the platform refusing an action: it takes the error pattern.
             if (actionLabel == null) currentHaptics.perform(DastHaptic.Error)
             val result = host.showSnackbar(text, actionLabel = actionLabel)
-            if (result == SnackbarResult.ActionPerformed) {
-                when (message) {
-                    HomeMessage.ShortcutRefused -> currentOnEvent(HomeEvent.SetAsHomeRequested)
-                    else -> currentOnEvent(HomeEvent.ShortcutRemovalUndone)
-                }
+            if (result == SnackbarResult.ActionPerformed && message == HomeMessage.ShortcutRefused) {
+                currentOnEvent(HomeEvent.SetAsHomeRequested)
             }
             currentOnDismiss()
         }
     }
 }
+
+/** The offered wording for [kind]; a shortcut keeps the exact list it left. */
+@Composable
+private fun undoOfferText(message: HomeMessage.Undoable): String =
+    undoOfferText(message.kind, message.label, message.shortcutRemoval)
+
+@Composable
+private fun undoOfferText(
+    kind: UndoAnnouncementKind,
+    label: String,
+    shortcutRemoval: ShortcutRemovalKind?,
+): String = when (kind) {
+    UndoAnnouncementKind.FolderDeleted -> stringResource(R.string.home_undo_folder_deleted, label)
+
+    UndoAnnouncementKind.AppHidden -> stringResource(R.string.home_undo_app_hidden, label)
+
+    UndoAnnouncementKind.FavouriteRemoved ->
+        stringResource(R.string.home_undo_favourite_removed, label)
+
+    UndoAnnouncementKind.ShortcutRemoved -> when (shortcutRemoval) {
+        is ShortcutRemovalKind.FromFavourites -> if (shortcutRemoval.listed) {
+            stringResource(R.string.home_shortcut_still_in_list, label)
+        } else {
+            stringResource(R.string.home_shortcut_removed_from_favourites, label)
+        }
+
+        ShortcutRemovalKind.FromList ->
+            stringResource(R.string.home_shortcut_removed_from_list, label)
+
+        ShortcutRemovalKind.FromFolder ->
+            stringResource(R.string.home_shortcut_removed_from_folder, label)
+
+        null -> stringResource(R.string.home_shortcut_removed_from_favourites, label)
+    }
+
+    // Restored kinds never offer; the wording exists so the when stays exhaustive without a
+    // fallback that could speak the wrong thing.
+    UndoAnnouncementKind.FolderRestored,
+    UndoAnnouncementKind.HiddenLevelRestored,
+    UndoAnnouncementKind.FavouriteRestored,
+    UndoAnnouncementKind.ShortcutRestored,
+    -> undoRestoredText(kind, label)
+}
+
+@Composable
+private fun undoRestoredText(kind: UndoAnnouncementKind, label: String): String = when (kind) {
+    UndoAnnouncementKind.FolderRestored -> stringResource(R.string.home_undo_folder_restored, label)
+
+    UndoAnnouncementKind.HiddenLevelRestored ->
+        stringResource(R.string.home_undo_hidden_restored, label)
+
+    UndoAnnouncementKind.FavouriteRestored ->
+        stringResource(R.string.home_undo_favourite_restored, label)
+
+    UndoAnnouncementKind.ShortcutRestored ->
+        stringResource(R.string.home_undo_shortcut_restored, label)
+
+    UndoAnnouncementKind.FolderDeleted,
+    UndoAnnouncementKind.AppHidden,
+    UndoAnnouncementKind.FavouriteRemoved,
+    UndoAnnouncementKind.ShortcutRemoved,
+    -> undoOfferText(kind, label, shortcutRemoval = null)
+}
+
+private const val NANOS_PER_MS = 1_000_000L
 
 @Composable
 private fun LoadingContent() {

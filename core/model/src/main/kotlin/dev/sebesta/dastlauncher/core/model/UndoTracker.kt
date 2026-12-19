@@ -10,6 +10,22 @@ package dev.sebesta.dastlauncher.core.model
  * schedules one dismissal at the end of the window — the snackbar's own
  * timeout — and calls [UndoTracker.expire] or [UndoTracker.dismiss] then.
  *
+ * The tracker is generic over what it holds because home has two snapshot
+ * shapes and still only one slot: the model actions in [PendingUndoAction],
+ * and the listed-shortcut snapshot, which lives in `:data:library` and so
+ * cannot be named from here. One generic slot means replacement, deadline
+ * and expiry semantics exist exactly once, whichever shape is pending; the
+ * caller supplies the refusal rule for its shape ([UndoTracker] constructor)
+ * and, for the model actions, that rule is [undoRefusalOrNull]. The held
+ * type's `toString` must be redacted to a kind and counts, as every
+ * [PendingUndoAction] is: [PendingUndo] prints it.
+ *
+ * The window is per offer, not fixed at construction: whether an
+ * accessibility service is running is read when the offer is made, because
+ * TalkBack can start mid-session, and rebuilding the tracker per offer
+ * would lose the pending slot. [UndoTracker.windowMs] is only the default
+ * an offer without its own window falls back to.
+ *
  * Commit means the snapshot is dropped and the already-applied action
  * stands; the committed action is handed back so the caller can finish any
  * bookkeeping (for example re-reporting pinned shortcuts) exactly once.
@@ -20,8 +36,8 @@ package dev.sebesta.dastlauncher.core.model
  */
 
 /** One action inside its undo window, offered at [offeredAtElapsedMs] on a monotonic clock. */
-data class PendingUndo(
-    val action: PendingUndoAction,
+data class PendingUndo<T>(
+    val action: T,
     val offeredAtElapsedMs: Long,
     val windowMs: Long,
 ) {
@@ -44,54 +60,66 @@ data class PendingUndo(
 }
 
 /** The outcome of offering an action for undo. */
-sealed interface UndoOfferResult {
+sealed interface UndoOfferResult<out T> {
     /**
      * The action is now the pending undo. [committedPrevious] is the action it
      * replaced, already committed, or null when there was none.
      */
-    data class Accepted(
-        val pending: PendingUndo,
-        val committedPrevious: PendingUndoAction?,
-    ) : UndoOfferResult
+    data class Accepted<T>(
+        val pending: PendingUndo<T>,
+        val committedPrevious: T?,
+    ) : UndoOfferResult<T>
 
     /** Nothing was stored and any earlier pending undo is untouched. Keep the confirmation flow for this action. */
-    data class Refused(val reason: UndoRefusal) : UndoOfferResult
+    data class Refused(val reason: UndoRefusal) : UndoOfferResult<Nothing>
 }
 
 /** The outcome of asking to undo. */
-sealed interface UndoResult {
+sealed interface UndoResult<out T> {
     /** Undo in time: write the inverse of [action] from its snapshot. */
-    data class Restored(val action: PendingUndoAction) : UndoResult
+    data class Restored<T>(val action: T) : UndoResult<T>
 
     /** The window had already passed: [committed] stands, exactly as if it had expired unnoticed. */
-    data class Expired(val committed: PendingUndoAction) : UndoResult
+    data class Expired<T>(val committed: T) : UndoResult<T>
 
     /** There was nothing to undo. */
-    data object NothingPending : UndoResult
+    data object NothingPending : UndoResult<Nothing>
 }
 
-class UndoTracker(
+/**
+ * Holds the one pending undo of shape [T]. [refusal] is the fail-closed rule
+ * for that shape — Private Space, an inexact snapshot — checked on every
+ * offer before anything is stored or replaced; the default refuses nothing,
+ * which is only right for a shape that cannot name a private entry.
+ */
+class UndoTracker<T>(
     private val windowMs: Long = DEFAULT_WINDOW_MS,
+    private val refusal: (T) -> UndoRefusal? = { null },
 ) {
     init {
         require(windowMs in 0..MAX_WINDOW_MS) { "windowMs out of range" }
     }
 
-    private var pending: PendingUndo? = null
+    private var pending: PendingUndo<T>? = null
 
     /**
-     * Holds [action] as the one pending undo from [nowElapsedMs], committing
+     * Holds [action] as the one pending undo from [nowElapsedMs] for
+     * [windowMs] — the window decided for this offer, for example extended
+     * because an accessibility service is running right now — committing
      * whatever was pending before. Refuses, storing nothing and leaving any
-     * earlier pending undo untouched, when undo is disabled, when the
+     * earlier pending undo untouched, when the window is zero, when the
      * snapshot names a Private Space entry, or when it could not restore
-     * exactly.
+     * exactly. An out-of-range [windowMs] is a programming error and throws
+     * before anything is stored or replaced.
      */
     fun offer(
-        action: PendingUndoAction,
+        action: T,
         nowElapsedMs: Long,
-    ): UndoOfferResult {
+        windowMs: Long = this.windowMs,
+    ): UndoOfferResult<T> {
+        require(windowMs in 0..MAX_WINDOW_MS) { "windowMs out of range" }
         if (windowMs == 0L) return UndoOfferResult.Refused(UndoRefusal.Disabled)
-        action.refusalOrNull()?.let { return UndoOfferResult.Refused(it) }
+        refusal(action)?.let { return UndoOfferResult.Refused(it) }
         val committedPrevious = pending?.action
         val accepted = PendingUndo(action = action, offeredAtElapsedMs = nowElapsedMs, windowMs = windowMs)
         pending = accepted
@@ -103,7 +131,7 @@ class UndoTracker(
      * way: a second undo without a new action restores nothing, and an undo
      * that arrives after the window commits instead of restoring.
      */
-    fun undo(nowElapsedMs: Long): UndoResult {
+    fun undo(nowElapsedMs: Long): UndoResult<T> {
         val current = pending ?: return UndoResult.NothingPending
         pending = null
         return if (current.isUndoableAt(nowElapsedMs)) {
@@ -120,7 +148,7 @@ class UndoTracker(
      * clock source, which monotonic time never does on its own — also
      * commits: when in doubt the action stands and no snapshot is kept.
      */
-    fun expire(nowElapsedMs: Long): PendingUndoAction? {
+    fun expire(nowElapsedMs: Long): T? {
         val current = pending ?: return null
         if (current.isUndoableAt(nowElapsedMs)) return null
         pending = null
@@ -132,7 +160,7 @@ class UndoTracker(
      * snackbar was swiped away, another surface took over, the profile or
      * mode changed. Returns it once, or null when nothing was pending.
      */
-    fun dismiss(): PendingUndoAction? {
+    fun dismiss(): T? {
         val current = pending ?: return null
         pending = null
         return current.action
@@ -144,7 +172,7 @@ class UndoTracker(
      * caller still owes an [expire] or [dismiss] to hand the committed
      * action back exactly once.
      */
-    fun pendingAt(nowElapsedMs: Long): PendingUndo? = pending?.takeIf { it.isUndoableAt(nowElapsedMs) }
+    fun pendingAt(nowElapsedMs: Long): PendingUndo<T>? = pending?.takeIf { it.isUndoableAt(nowElapsedMs) }
 
     companion object {
         /**
@@ -162,11 +190,18 @@ class UndoTracker(
     }
 }
 
+/** A tracker for the model actions, refusing private and inexact snapshots. */
+fun pendingUndoTracker(windowMs: Long = UndoTracker.DEFAULT_WINDOW_MS): UndoTracker<PendingUndoAction> =
+    UndoTracker(windowMs = windowMs, refusal = { it.undoRefusalOrNull() })
+
 /**
  * Why this snapshot may not be held, or null when it may. Private is checked
  * before shape, so a snapshot that is both reports the reason that matters.
+ * Public so a flow that promises a confirmation can pre-check before its
+ * write instead of applying the action and only then discovering that undo
+ * was refused; the tracker checks again on offer either way.
  */
-internal fun PendingUndoAction.refusalOrNull(): UndoRefusal? = when (this) {
+fun PendingUndoAction.undoRefusalOrNull(): UndoRefusal? = when (this) {
     is PendingUndoAction.FolderDeleted -> refusalOrNull()
     is PendingUndoAction.AppHidden -> refusalOrNull()
     is PendingUndoAction.FavouriteRemoved -> refusalOrNull()

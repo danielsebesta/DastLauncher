@@ -10,6 +10,8 @@ import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import dev.sebesta.dastlauncher.core.datastore.ResettableStores
+import dev.sebesta.dastlauncher.feature.home.AndroidUndoAccessibility
+import dev.sebesta.dastlauncher.feature.home.UndoAccessibility
 import dev.sebesta.dastlauncher.feature.home.dastbutton.AndroidDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
 import javax.inject.Singleton
@@ -46,6 +48,9 @@ internal interface HomeDataModule {
 
     @Binds
     fun dastButtonDevice(device: AndroidDastButtonDevice): DastButtonDevice
+
+    @Binds
+    fun undoAccessibility(accessibility: AndroidUndoAccessibility): UndoAccessibility
 
     companion object {
         @Provides

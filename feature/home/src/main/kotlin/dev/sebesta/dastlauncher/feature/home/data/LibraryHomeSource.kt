@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
+import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 /** Home's rows and writes, kept by `:data:library`. */
@@ -78,6 +79,27 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
         return pinnedIdsIn(keys, key.packageName, key.profile)
     }
 
+    override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean =
+        if (target.isPrivate()) false else store.insertFavouriteAt(target, index)
+
+    override suspend fun insertFolderMemberAt(folderId: Long, member: LibraryTarget, index: Int): Boolean =
+        if (member.isPrivate()) false else store.insertFolderMemberAt(folderId, member, index)
+
+    override suspend fun restoreFolder(
+        folderId: Long,
+        name: String,
+        members: List<LibraryTarget>,
+        favouriteIndex: Int?,
+    ): Boolean =
+        if (members.any { it.isPrivate() }) {
+            false
+        } else {
+            store.restoreFolder(folderId, name, members, favouriteIndex)
+        }
+
+    override suspend fun setHiddenLevel(key: AppKey, level: StoredHiddenLevel): Boolean =
+        if (key.profile == StoredProfileKind.Private) false else store.setHiddenLevel(key, level)
+
     override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> {
         if (app.profileKind == ProfileKind.Private) return emptySet()
         val packageName = app.id.packageName
@@ -111,6 +133,12 @@ internal fun pinnedIdsIn(
 
 /** Null for a private app, so no write for it ever reaches the store. */
 internal fun AppEntry.libraryTarget(): LibraryTarget? = libraryAppKey()?.let(LibraryTarget::App)
+
+/** A stored Private Space identity never reaches a restore write, whatever snapshot named it. */
+private fun LibraryTarget.isPrivate(): Boolean = when (this) {
+    is LibraryTarget.App -> key.profile == StoredProfileKind.Private
+    is LibraryTarget.Shortcut -> key.profile == StoredProfileKind.Private
+}
 
 private fun AppEntry.libraryAppKey(): AppKey? =
     if (profileKind == ProfileKind.Private) null else libraryKey()

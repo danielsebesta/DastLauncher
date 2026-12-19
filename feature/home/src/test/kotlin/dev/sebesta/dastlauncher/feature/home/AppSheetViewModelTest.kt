@@ -10,6 +10,7 @@ import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.testing.MainDispatcherRule
 import dev.sebesta.dastlauncher.data.apps.AppShortcut
+import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
@@ -74,6 +75,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import kotlin.time.Duration.Companion.minutes
+import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
 /** The app sheet: what a long-press opens, and what each of its actions does. */
@@ -336,7 +338,7 @@ class AppSheetViewModelTest {
     }
 
     @Test
-    fun unpinningAShortcutOffersUndoWhichPinsItAgain() = runTest {
+    fun unpinningAShortcutAnnouncesItWithoutAnUndoOffer() = runTest {
         shortcuts.shortcuts = listOf(shortcut("navigate"))
         library.rows.value = listOf(pinnedRow(maps, "navigate"))
         val repository = FakeShortcutRepository()
@@ -354,9 +356,9 @@ class AppSheetViewModelTest {
         viewModel.onEvent(HomeEvent.OptionsUndone)
         runCurrent()
 
-        assertEquals(null, viewModel.options()!!.notice)
-        assertEquals(maps.id to listOf("navigate"), repository.reportedSets.last())
-        assertTrue(viewModel.options()!!.content.shortcuts.single().pinned)
+        assertEquals(OptionsNotice.ShortcutUnpinned, viewModel.options()!!.notice)
+        assertEquals(1, repository.reportedSets.size)
+        assertFalse(viewModel.options()!!.content.shortcuts.single().pinned)
     }
 
     @Test
@@ -574,7 +576,7 @@ class AppSheetViewModelTest {
 
         viewModel.onEvent(HomeEvent.OptionsUndone)
 
-        assertEquals(maps to HiddenLevel.Shown, library.hidden.last())
+        assertEquals(maps.libraryKey() to StoredHiddenLevel.Shown, library.restoredLevels.last())
         assertNull(viewModel.options()!!.notice)
     }
 

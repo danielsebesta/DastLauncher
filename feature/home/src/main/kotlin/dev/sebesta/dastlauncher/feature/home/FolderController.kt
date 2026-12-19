@@ -30,10 +30,17 @@ internal class FolderController(
     }
 
     fun delete(folderId: Long) {
-        scope.launch {
-            source.deleteFolder(folderId)
-            onGone(folderId)
-        }
+        scope.launch { deleteNow(folderId) }
+    }
+
+    /**
+     * Deletes and reports whether the write landed, keeping [onGone] semantics, so the caller can
+     * capture an undo snapshot first and offer it only on success (wiring A4).
+     */
+    suspend fun deleteNow(folderId: Long): Boolean {
+        val deleted = source.deleteFolder(folderId)
+        onGone(folderId)
+        return deleted
     }
 
     /** Removing the last member deletes the folder, and the sheet with it. */

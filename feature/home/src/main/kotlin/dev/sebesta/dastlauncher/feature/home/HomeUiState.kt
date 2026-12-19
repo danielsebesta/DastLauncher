@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
+import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
@@ -112,6 +113,39 @@ sealed interface HomeUiState {
 }
 
 sealed interface HomeMessage {
+    /**
+     * An action that can still be taken back: the snackbar announces [kind] for [label] as a live
+     * region and offers Undo until [deadlineElapsedMs] on the monotonic clock, dismissing as [plan]
+     * says. The deadline, not a remaining count, travels in state, so a snackbar rebuilt after
+     * rotation shows exactly the window left and never a fresh one. [shortcutRemoval] carries the
+     * shortcut wording (which list it left); it is null for the model actions. The label is never
+     * a Private Space entry's — such an offer is refused before it can be shown — and still never
+     * prints: [toString] is the kind and the plan only.
+     */
+    data class Undoable(
+        val kind: UndoAnnouncementKind,
+        val label: String,
+        val plan: UndoSnackbarPlan,
+        val deadlineElapsedMs: Long,
+        val shortcutRemoval: ShortcutRemovalKind? = null,
+    ) : HomeMessage {
+        override fun toString(): String =
+            "HomeMessage.Undoable(kind=$kind, extended=${plan.extendedForAccessibility})"
+    }
+
+    /** The same announcement with no Undo: the offer was refused, so the action simply stands. */
+    data class Announcement(val kind: UndoAnnouncementKind, val label: String) : HomeMessage {
+        override fun toString(): String = "HomeMessage.Announcement(kind=$kind)"
+    }
+
+    /** Undo landed; announced briefly so the outcome is spoken, not only seen. */
+    data class UndoRestored(val kind: UndoAnnouncementKind, val label: String) : HomeMessage {
+        override fun toString(): String = "HomeMessage.UndoRestored(kind=$kind)"
+    }
+
+    /** Undo was tapped but the inverse write failed; the action stands. */
+    data object UndoFailed : HomeMessage
+
     data class AppUnavailable(val label: String) : HomeMessage
 
     /** A disabled shortcut was tapped; [message] is the owning app's own words when it gave any (rule 16). */
@@ -123,16 +157,16 @@ sealed interface HomeMessage {
     /** The system refused to start a shortcut: no home role, or a locked profile (rule 50). */
     data object ShortcutRefused : HomeMessage
 
-    /** A shortcut left favourites; the snackbar offers Undo. [listed] says it stays in the list. */
+    /** A shortcut left favourites with no Undo to offer (no snapshot, or the offer was refused). */
     data class ShortcutRemovedFromFavourites(val label: String, val listed: Boolean) : HomeMessage
 
-    /** A listed shortcut was removed completely; the snackbar offers Undo. */
+    /** A listed shortcut was removed completely, with no Undo to offer. */
     data class ShortcutRemovedFromList(val label: String) : HomeMessage
 
     /** A shortcut joined favourites. */
     data class ShortcutAddedToFavourites(val label: String) : HomeMessage
 
-    /** A shortcut left a folder; the snackbar offers Undo. */
+    /** A shortcut left a folder, with no Undo to offer. */
     data class ShortcutRemovedFromFolder(val label: String) : HomeMessage
 
     /** A shortcut in a paused profile was tapped; nothing was started. */

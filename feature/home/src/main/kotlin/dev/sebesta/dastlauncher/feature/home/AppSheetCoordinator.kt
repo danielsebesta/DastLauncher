@@ -2,13 +2,16 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.feature.apppopup.ScreenTimeInfo
+import dev.sebesta.dastlauncher.feature.home.data.appHiddenAction
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
+import dev.sebesta.dastlauncher.feature.home.data.undoModeEntry
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -40,9 +43,15 @@ internal class AppSheetCoordinator(
     private val isHomeApp: Flow<Boolean>,
     private val scope: CoroutineScope,
     private val change: ((SheetState) -> SheetState) -> Unit,
+    /**
+     * A hide that can be taken back, handed to the view model's one undo slot with the label to
+     * announce. The sheet keeps no snapshot of its own: two pending undos could restore positions
+     * into a list the other changed. An unhide, a no-op level and a Private Space entry offer
+     * nothing, and the notice below stays a plain announcement either way.
+     */
+    private val onUndoable: (PendingUndoAction, String) -> Unit = { _, _ -> },
 ) {
     private var opening: Job? = null
-    private var undo: UndoAction? = null
 
     /**
      * Opens immediately, adds shortcuts and the Screen time row when they arrive within [ShortcutWait], then fills
@@ -68,7 +77,6 @@ internal class AppSheetCoordinator(
 
     fun close() {
         cancelOpening()
-        undo = null
         change { SheetState() }
     }
 
@@ -89,7 +97,8 @@ internal class AppSheetCoordinator(
             if (reported == null) {
                 setNotice(OptionsNotice.PinFailed)
             } else if (!pinned) {
-                undo = UndoAction.PinShortcut(app, shortcutId)
+                // No undo for an unpin: re-pinning is one tap in this same sheet, and a second
+                // pending snapshot beside the view model's slot is the bug the one slot removes.
                 setNotice(OptionsNotice.ShortcutUnpinned)
             }
         }
@@ -110,26 +119,21 @@ internal class AppSheetCoordinator(
         if (launcher.uninstall(entry.id)) close() else setNotice(OptionsNotice.ActionFailed)
     }
 
-    /** Writes the level and offers Undo, which returns the previous one. */
+    /**
+     * Writes the level, announces it in the sheet, and offers Undo through [onUndoable] — except
+     * an unhide or a level the app already has, which need no undo and offer none.
+     */
     fun hide(app: AppEntry, level: HiddenLevel) {
         val entry = appIndex.index.value.entryOf(app.id) ?: return
         if (entry.isSelf || entry.profileKind == ProfileKind.Private) return
+        val previous = entry.hiddenLevel
         writes.hide(entry, level)
-        undo = UndoAction.Hide(entry, entry.hiddenLevel)
-        setNotice(OptionsNotice.VisibilityChanged(level, previous = entry.hiddenLevel))
-    }
-
-    fun undo() {
-        when (val action = undo) {
-            is UndoAction.Hide -> writes.hide(action.entry, action.previous)
-
-            is UndoAction.PinShortcut -> pins?.let { p ->
-                scope.launch { p.setPinned(action.app, action.shortcutId, pinned = true) }
+        setNotice(OptionsNotice.VisibilityChanged(level, previous = previous))
+        if (level != HiddenLevel.Shown && level != previous) {
+            entry.undoModeEntry()?.let { modeEntry ->
+                onUndoable(appHiddenAction(modeEntry, previous, level), entry.label)
             }
-
-            null -> Unit
         }
-        setNotice(null)
     }
 
     fun rename(app: AppEntry, label: String) {
@@ -137,15 +141,7 @@ internal class AppSheetCoordinator(
     }
 
     fun setNotice(notice: OptionsNotice?) {
-        if (notice == null) undo = null
         change { it.copy(notice = notice) }
-    }
-
-    private sealed interface UndoAction {
-        data class Hide(val entry: AppEntry, val previous: HiddenLevel) : UndoAction
-
-        /** Pins [shortcutId] of [app] again after an unpin. */
-        data class PinShortcut(val app: AppEntry, val shortcutId: String) : UndoAction
     }
 }
 

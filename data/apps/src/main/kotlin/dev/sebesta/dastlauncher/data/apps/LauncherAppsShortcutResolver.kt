@@ -37,6 +37,7 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 internal class LauncherAppsShortcutResolver @Inject constructor(
     @ApplicationContext context: Context,
     @IoDispatcher private val dispatcher: CoroutineDispatcher,
+    private val origin: ClipRevealLaunchOrigin,
 ) : ShortcutResolver {
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
@@ -95,7 +96,7 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         if (user == null) return ShortcutStartResult.Refused
         val bounds = sourceBounds?.let { Rect(it.left, it.top, it.right, it.bottom) }
         return try {
-            launcherApps.startShortcut(key.packageName, key.shortcutId, bounds, null, user)
+            launcherApps.startShortcut(key.packageName, key.shortcutId, bounds, origin.options(sourceBounds), user)
             ShortcutStartResult.Started
         } catch (_: ActivityNotFoundException) {
             // It went between the resolve and the tap. Forget the answer so the row redraws as missing.

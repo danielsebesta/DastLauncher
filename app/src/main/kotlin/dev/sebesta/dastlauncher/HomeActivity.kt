@@ -15,6 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHost
 import dev.sebesta.dastlauncher.core.ui.input.LauncherKeyHostOwner
 import dev.sebesta.dastlauncher.core.ui.input.launcherInputBridge
+import dev.sebesta.dastlauncher.data.apps.LaunchOrigin
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
@@ -40,6 +41,10 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
     // Lazy, and only asked off the main thread: it calls the role manager, which the first frame must not wait for.
     @Inject
     internal lateinit var firstRunGate: dagger.Lazy<FirstRunGate>
+
+    /** Launches from home reveal from the tapped row; see [LaunchOrigin]. */
+    @Inject
+    internal lateinit var launchOrigin: LaunchOrigin
 
     @Inject
     lateinit var widgetResults: WidgetActivityResults
@@ -87,10 +92,16 @@ class HomeActivity : ComponentActivity(), LauncherKeyHostOwner {
         return true
     }
 
+    override fun onDestroy() {
+        launchOrigin.detach(window.decorView)
+        super.onDestroy()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
         enableLauncherEdgeToEdge(darkTheme = true)
+        launchOrigin.attach(window.decorView)
         if (savedInstanceState == null) {
             showReadyScreenOnFirstStartAsHome()
             openSummaryWhenAsked(intent)

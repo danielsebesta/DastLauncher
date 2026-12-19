@@ -73,6 +73,10 @@ internal object HomeTokens {
     /** Where a jumped-to section lands in a short window, as a fraction of its height below the status bar. */
     const val LANDING_WINDOW_FRACTION = 0.15f
 
+    /** Where home's arrival starts each time it comes back on screen: a little smaller and transparent. */
+    const val ARRIVAL_SCALE_FROM = 0.94f
+    const val ARRIVAL_ALPHA_FROM = 0f
+
     /** How visible the rest of the list stays while a letter is scrubbed: dimmed, not gone. */
     const val SCRUB_DIMMED_ALPHA = 0.3f
     val BubbleGlyphSize = 24.dp

@@ -19,6 +19,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
+@Suppress("TooManyFunctions")
 internal interface AppsModule {
     @Binds
     fun appIndexRepository(repository: PlatformAppIndexRepository): AppIndexRepository
@@ -37,6 +38,9 @@ internal interface AppsModule {
 
     @Binds
     fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
+
+    @Binds
+    fun launchOrigin(origin: ClipRevealLaunchOrigin): LaunchOrigin
 
     @Binds
     fun launcherSettingsOpener(opener: AndroidLauncherSettingsOpener): LauncherSettingsOpener

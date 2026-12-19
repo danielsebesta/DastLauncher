@@ -88,7 +88,7 @@ internal fun HomeContent(
         if (privateWasLocked && !locked && column.listOpen) column.showItem(privateHeader)
         privateWasLocked = locked
     }
-    val scrim = rememberListScrim(column.listOpen, reducedMotion)
+    val scrim = rememberListScrim(column.listOpen && !column.closeFade.closing, reducedMotion)
     // Saved, so that coming back to home does not draw the column over the header for a frame.
     var headerHeight by rememberSaveable { mutableIntStateOf(0) }
     ListBackHandler(column, scrim)

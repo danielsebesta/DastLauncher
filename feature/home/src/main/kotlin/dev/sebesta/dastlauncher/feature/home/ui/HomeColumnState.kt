@@ -1,6 +1,7 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
@@ -57,6 +58,15 @@ internal class HomeColumnState(
     /** 1 while the others are masked, back to 0 as they fade in after a scrub (spec rule 31). */
     val mask = Animatable(0f)
 
+    /** The column's dip while an open list closes; see [ListCloseFade]. */
+    val closeFade = ListCloseFade(scope)
+
+    /**
+     * How the column fades when an open list closes, set by the composition. Without one (a column built outside a
+     * composition, as in tests) the list closes at once.
+     */
+    var closeFadeSpec: AnimationSpec<Float>? = null
+
     private var position by mutableStateOf<ColumnPosition>(ColumnPosition.Free)
 
     /** The entry scrubbed last; kept after the finger lifts so it stays visible while the others fade back in. */
@@ -110,6 +120,7 @@ internal class HomeColumnState(
 
     /** A finger came down on the rail strip: the list opens before the first selection moves the column. */
     fun onRailTouched() {
+        closeFade.cancel()
         listOpenBeforeTouch = listOpen
         list = AppListMachine.reduce(list, AppListInput.RailTouched)
     }
@@ -130,6 +141,13 @@ internal class HomeColumnState(
 
     /** Back, Home or home being stopped: the list closes and the column goes back to its start. */
     fun returnToRest(animated: Boolean = true) {
+        val spec = closeFadeSpec?.takeUnless { reducedMotion }
+        if (spec != null && animated && listOpen) {
+            closeFade.start(spec) { returnToRest(animated = false) }
+            return
+        }
+        closeFade.cancel()
+
         val wasOpen = listOpen
         showTicket++
         list = AppListMachine.reduce(list, AppListInput.ReturnedToRest)
@@ -139,6 +157,7 @@ internal class HomeColumnState(
 
     /** Restores the column after a rail double-tap so tapping the rail twice never leaves the list jumped. */
     fun restoreSnapshot(snapshot: ColumnSnapshot) {
+        closeFade.cancel()
         showTicket++
         if (!snapshot.list.open) {
             returnToRest(animated = false)
@@ -155,6 +174,7 @@ internal class HomeColumnState(
         if (entry <= 0) {
             returnToRest()
         } else {
+            closeFade.cancel()
             list = AppListMachine.reduce(list, AppListInput.JumpedTo(entry))
             apply(ColumnInput.OpenedAt(entry))
         }
@@ -243,6 +263,7 @@ internal fun rememberHomeColumnState(
     column.maskWhileScrubbing = state.preferences.maskWhileScrubbing
 
     val effectsSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
+    column.closeFadeSpec = effectsSpec
     LaunchedEffect(column.masked, reducedMotion) {
         when {
             column.masked -> column.mask.snapTo(1f)

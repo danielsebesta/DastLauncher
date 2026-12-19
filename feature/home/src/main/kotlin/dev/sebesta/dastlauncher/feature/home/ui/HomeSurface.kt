@@ -64,6 +64,7 @@ import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
  * corner and the rail over the column. The A–Z list opens behind the scrim (design brief sections 1 and 5).
  */
 @Composable
+@Suppress("LongMethod")
 internal fun HomeSurface(
     scene: HomeScene,
     header: @Composable () -> Unit,
@@ -114,10 +115,12 @@ internal fun HomeSurface(
     }
     val environment = rowEnvironment(scene, onEvent)
     HomeSurfaceKeys(scene, onEvent)
+    val arrival = rememberHomeArrival(scene.column.reducedMotion)
 
     Box(
         modifier
             .fillMaxSize()
+            .homeArrival(arrival)
             .openListOnWheel(enabled = atRest) { column.jumpTo(1.coerceAtMost(scene.entries.lastIndex)) }
             .homeTouchArbiter(
                 config = arbiterConfig,
@@ -210,13 +213,7 @@ private fun ColumnPane(
     val topPadding = metrics.topLine - metrics.columnStart
     column.landingLift = metrics.landingLift()
     val spare = if (column.listOpen) with(density) { (metrics.columnHeight + column.landingLift).toDp() } else 0.dp
-    // One mask for the column's whole life: the scrubbed entry and the fade are read inside the rows' draw
-    // scopes, so crossing a letter while scrubbing never rebuilds the item provider.
-    val mask = remember(column) {
-        ColumnMask(entry = {
-            column.lastScrubbedEntry
-        }) { 1f - column.mask.value * (1f - HomeTokens.SCRUB_DIMMED_ALPHA) }
-    }
+    val mask = rememberColumnMask(scene)
     // The rows read in the language's direction; the strip, the swipe and the plate's reach toward it stay physical.
     InDirection(contentDirection) {
         HomeColumn(
@@ -246,6 +243,8 @@ private fun ColumnPane(
             ),
             userScrollEnabled = !column.masked,
             modifier = Modifier
+                // The whole column dips out and back in while an open list closes; read in the layer phase only.
+                .graphicsLayer { alpha = column.closeFade.alpha.value }
                 .padding(top = with(density) { metrics.columnStart.toDp() })
                 // A landscape navigation bar or a display cutout at a side edge: the rows stay clear of it, as the rail
                 // does, so neither reads over the system bar.

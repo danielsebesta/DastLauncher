@@ -80,12 +80,20 @@ internal data class ColumnContent(
  * @property entry the rail entry that was scrubbed last: 0 is the favourites, 1 and up the sections.
  */
 @Immutable
-internal class ColumnMask(val entry: () -> Int?, val othersAlpha: () -> Float) {
+internal class ColumnMask(
+    val entry: () -> Int?,
+    val othersAlpha: () -> Float,
+    /** The A–Z list's own opacity, under the favourites: it fades in with the scrim as the list opens. */
+    val listAlpha: () -> Float = { 1f },
+) {
     // One lambda per entry for the mask's whole life: a fresh lambda per item-provider pass would make
     // every row's alpha parameter unequal and recompose rows that nothing else changed.
     private val alphaLambdas = mutableMapOf<Int, () -> Float>()
 
-    fun alphaOf(rowEntry: Int): Float = if (rowEntry == entry()) 1f else othersAlpha()
+    fun alphaOf(rowEntry: Int): Float {
+        val masked = if (rowEntry == entry()) 1f else othersAlpha()
+        return if (rowEntry > 0) masked * listAlpha() else masked
+    }
 
     /** [alphaOf] as a stable provider for [rowEntry], to read inside a row's draw scope. */
     fun alphaLambda(rowEntry: Int): () -> Float = alphaLambdas.getOrPut(rowEntry) { { alphaOf(rowEntry) } }

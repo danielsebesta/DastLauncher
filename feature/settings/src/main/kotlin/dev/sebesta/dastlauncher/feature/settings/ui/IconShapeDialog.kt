@@ -55,17 +55,10 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 
-// How far a horizontal swipe must travel, as a share of the preview's width, to step to the neighbouring shape.
 private const val SWIPE_STEP_FRACTION = 0.2f
 
-// The preview gives a little as the outline changes, then springs back: the bounce of the expressive moment.
 private const val CHANGE_SCALE = 0.9f
 
-/**
- * The icon shape picker: one large preview of the launcher's own icon whose outline morphs into each shape, stepped
- * by a horizontal swipe or by the arrow buttons on either side of the page dots, which are the non-gesture way
- * through. Nothing changes until Apply, so leafing through the shapes never repaints home behind the dialog.
- */
 @Composable
 internal fun IconShapeDialog(
     selected: AppIconShape,
@@ -88,7 +81,6 @@ internal fun IconShapeDialog(
     )
 }
 
-/** The picker's body: the morphing preview, the shape's name, and the arrows around the page dots. */
 @Composable
 internal fun IconShapeCarousel(
     index: Int,
@@ -123,7 +115,6 @@ private fun MorphingPreview(shape: AppIconShape, onStep: (Int) -> Unit) {
     val outline = rememberMorphingIconShape(shape)
     val scale = rememberShapeChangeBounce(shape)
     val currentOnStep by rememberUpdatedState(onStep)
-    // A swipe toward the reading start brings the next shape, as a page turns, so the direction follows the layout.
     val towardStart = if (LocalLayoutDirection.current == LayoutDirection.Rtl) 1f else -1f
     Box(
         modifier = Modifier
@@ -152,13 +143,11 @@ private fun MorphingPreview(shape: AppIconShape, onStep: (Int) -> Unit) {
                 }
                 .clip(outline),
         ) {
-            // The icon is drawn whole and the morphing outline cuts it, so every in-between shape shows the real icon.
             AppIcon(id = ownIcon, label = ownLabel, shape = AppIconShape.Square, size = Sizes.BrandLogo)
         }
     }
 }
 
-/** A small give and spring back each time the shape changes, but not when the picker opens or motion is reduced. */
 @Composable
 private fun rememberShapeChangeBounce(shape: AppIconShape): Animatable<Float, AnimationVector1D> {
     val scale = remember { Animatable(1f) }
@@ -223,7 +212,6 @@ private fun PageDots(current: Int, count: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/** The launcher's own launch activity, whose icon the preview wears; any activity name loads the app icon. */
 @Composable
 private fun rememberOwnIconId(): AppEntryId {
     val context = LocalContext.current

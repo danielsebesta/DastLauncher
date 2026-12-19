@@ -33,7 +33,6 @@ import org.robolectric.annotation.GraphicsMode
 
 private const val ROOT = "root"
 
-/** The theme sits at the root of every screen, including home, so it must add nothing the wallpaper could not show. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w200dp-h200dp-mdpi")
@@ -41,7 +40,6 @@ class DastLauncherThemeTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    /** The test activity has an opaque window background of its own; a launcher window has none. */
     @Before
     fun makeTheWindowTransparent() {
         compose.runOnUiThread { compose.activity.window.setBackgroundDrawable(ColorDrawable(0)) }

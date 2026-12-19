@@ -168,8 +168,6 @@
     <item>cincuenta y ocho</item>
     <item>cincuenta y nueve</item>
   </string-array>
-  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
-       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
   <string-array name="glance_clock_hours">
     <item>cero</item>
     <item>una</item>

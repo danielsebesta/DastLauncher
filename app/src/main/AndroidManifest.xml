@@ -2,18 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Pulling down the notification shade from a swipe on home (gestures spec section 6). -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
-    <!-- Uninstall from the app sheet fires Intent.ACTION_DELETE at the system UninstallerActivity
-         (data/apps LauncherAppsActivityStarter). Since API 28 that activity silently finishes without
-         this normal permission when targetSdk >= 28, so the dialog never appears. The user still
-         confirms in the system dialog; no runtime prompt. Audited by tools/check-merged-manifest.ps1. -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
-    <!-- The scheduled notification summary posts one low-importance notification (counts only). Android 13+ asks for
-         this at runtime, from the Notifications settings toggle, never at startup. It is the only permission the
-         summary adds: the alarm is inexact and needs none, and there is no boot receiver. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
   <application
@@ -30,8 +22,6 @@
     android:supportsRtl="true"
     android:theme="@style/Theme.DastLauncher">
 
-    <!-- Macrobenchmark reads traces, and the Baseline Profile generator runs against a build that is not debuggable.
-         Both need the process to be profileable from the shell. -->
     <profileable android:shell="true" />
 
     <activity
@@ -48,7 +38,6 @@
       </intent-filter>
     </activity>
 
-    <!-- The summary alarm (AlarmManager.setAndAllowWhileIdle) lands here. Only the system's PendingIntent reaches it. -->
     <receiver
       android:name=".SummaryDigestReceiver"
       android:exported="false">
@@ -64,13 +53,6 @@
       android:taskAffinity="dev.sebesta.dastlauncher.settings"
       android:theme="@style/Theme.DastLauncher.Settings" />
 
-    <!-- Another app asking DastLauncher, as the home app, to pin a shortcut (app-popup rule 41) or a widget
-         (widgets rules 19 to 21): a browser's "Add to home screen", a widget's "Pin to home". A translucent activity
-         of its own, so the request is answered over the requesting app without bringing home to the front. The
-         system resolves the action against this package, so the filter is the entry point; singleTop lets a second
-         request replace the confirmation already on screen (rule 46). A pinned widget goes to the inline slot under
-         the header; the second widget page is refused on purpose (parity conflict 12), so no destination is
-         offered. -->
     <activity
       android:name=".pin.PinRequestActivity"
       android:excludeFromRecents="true"
@@ -85,10 +67,6 @@
       </intent-filter>
     </activity>
 
-    <!-- Locking the screen for a bound gesture (gestures spec section 2.7): the system binds this
-         service only after the user allows it in accessibility settings. It declares no event types and
-         no window access (res/xml/lock_accessibility_service.xml), so the merged manifest gains a
-         service, not a permission. -->
     <service
       android:name="dev.sebesta.dastlauncher.feature.home.gesture.LockAccessibilityService"
       android:exported="false"
@@ -102,8 +80,6 @@
         android:resource="@xml/lock_accessibility_service" />
     </service>
 
-    <!-- The icon in other launchers' app lists. They store this name for pinned icons, so it must not change once
-         the app is published. -->
     <activity-alias
       android:name=".LauncherEntryPoint"
       android:exported="true"

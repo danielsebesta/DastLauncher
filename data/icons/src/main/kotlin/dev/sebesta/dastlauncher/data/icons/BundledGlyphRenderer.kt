@@ -6,12 +6,7 @@ import android.graphics.Rect
 import android.graphics.Typeface
 import androidx.core.graphics.createBitmap
 
-/**
- * Draws the bundled glyphs: one Material Symbols codepoint or a one/two-letter monogram, tinted for its plate
- * role.
- */
 internal object BundledGlyphRenderer {
-    // The screen insets a glyph on its plate again, so these fill the bitmap enough to read at list size.
     private const val MIN_SCALE_PERCENT = 50
     private const val MAX_SCALE_PERCENT = 150
     private const val SYMBOL_SCALE = 0.9f
@@ -20,7 +15,6 @@ internal object BundledGlyphRenderer {
     private const val RING_INSET_FRACTION = 0.22f
     private const val MATERIAL_SYMBOL_VARIATION = "'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24"
 
-    /** Draws one codepoint from the bundled Material Symbols font, tinted for its plate role. */
     fun renderBundledSymbol(
         typeface: Typeface,
         codepoint: Int,
@@ -40,7 +34,6 @@ internal object BundledGlyphRenderer {
         return RenderedIcon(bitmap, AppIconKind.Symbol)
     }
 
-    /** Draws a one- or two-letter monogram with the bundled Allo face. */
     fun renderBundledMonogram(
         typeface: Typeface,
         text: String,

@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The name a section shows. The codec's own label is English and stays out of the page (hard rule: strings). */
 @StringRes
 internal fun BackupSection.title(): Int = when (this) {
     BackupSection.SETTINGS -> R.string.backup_section_settings

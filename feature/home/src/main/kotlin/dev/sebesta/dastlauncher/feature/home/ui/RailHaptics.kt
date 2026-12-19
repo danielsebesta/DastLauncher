@@ -11,7 +11,6 @@ internal fun interface RailHaptics {
     fun tick(strength: TickStrength)
 }
 
-/** The view's haptics follow the user's system touch-feedback setting. */
 @Composable
 internal fun rememberRailHaptics(): RailHaptics {
     val view = LocalView.current

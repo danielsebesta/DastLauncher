@@ -3,9 +3,6 @@ package dev.sebesta.dastlauncher.feature.widgets
 import androidx.lifecycle.SavedStateHandle
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetPlacementMode
 
-/**
- * Persists pending widget-bind and configure identifiers across process death in [SavedStateHandle].
- */
 internal class WidgetsPendingState(private val savedState: SavedStateHandle) {
     fun hasActiveResult(): Boolean =
         savedState.contains(WidgetsViewModel.KEY_PENDING) || savedState.contains(WidgetsViewModel.KEY_RECONFIGURE)

@@ -15,8 +15,6 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":data:apps"))
     implementation(project(":data:icons"))
-    // ModesStore, for keeping mode-hidden apps out of the empty-query
-    // suggestions; explicit, not left to a transitive re-export.
     implementation(project(":data:library"))
     implementation(project(":data:search"))
     implementation(project(":data:settings"))

@@ -4,9 +4,6 @@ import dev.sebesta.dastlauncher.data.widgets.PopupWidgetOwner
 import dev.sebesta.dastlauncher.feature.widgets.bind.ProviderSelection
 import dev.sebesta.dastlauncher.feature.widgets.bind.WidgetPlacementMode
 
-/**
- * Splits [WidgetsEvent] into small, low-complexity dispatches for [WidgetsViewModel].
- */
 internal interface WidgetsEventTarget {
     val placement: WidgetsPlacementTarget
 

@@ -31,7 +31,6 @@ class DastLauncherSectionTest {
     fun itemCountIsZeroWithoutRowsElseTheHeaderTheCaptionAndTheRows() {
         assertEquals(0, DastLauncherSection(emptyList()).itemCount)
         assertEquals(1 + 1 + 3, dastLauncherSection(List(3) { app("A$it") }).itemCount)
-        // More eligible apps than the cap still take the capped number of items.
         assertEquals(
             1 + 1 + DASTLAUNCHER_SECTION_RECENT_MAX,
             dastLauncherSection(

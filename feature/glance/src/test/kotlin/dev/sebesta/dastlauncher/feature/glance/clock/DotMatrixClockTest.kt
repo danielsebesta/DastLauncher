@@ -22,10 +22,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The dot matrix: its own glyph grid, the options' floors, TalkBack hearing the time in words, and the matrix
- * shrinking to its width at a 200 % font instead of clipping the last digit.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
 internal class DotMatrixClockTest {
@@ -45,7 +41,6 @@ internal class DotMatrixClockTest {
 
     @Test
     fun theTimeTakesTheColumnsItsGlyphsAndGapsNeed() {
-        // Four digits, a one-column colon and a blank column between each pair of glyphs.
         assertEquals(25, DotMatrixGlyphs.columnsOf("14:30"))
         assertEquals(19, DotMatrixGlyphs.columnsOf("8:50"))
         assertEquals(25, DotMatrixGlyphs.patternOf("14:30").first().size)

@@ -8,7 +8,6 @@ android {
     namespace = "dev.sebesta.dastlauncher.core.designsystem"
 }
 
-// App-wide theme preferences intentionally cross component boundaries through theme-owned composition locals.
 spotless {
     kotlin {
         suppressLintsFor {

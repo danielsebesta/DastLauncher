@@ -12,12 +12,6 @@ import android.provider.Settings
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/**
- * Opens the system Private Space settings: the platform's own intent where the API offers one (Android 16+),
- * the system settings home as the fallback on Android 15, where a space is set up (app index rule 55). The
- * platform hands back an [IntentSender], which only an activity can send, so the application context unwraps
- * to the current activity when there is one and the settings home otherwise.
- */
 internal class AndroidPrivateSpaceSettingsOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : PrivateSpaceSettingsOpener {

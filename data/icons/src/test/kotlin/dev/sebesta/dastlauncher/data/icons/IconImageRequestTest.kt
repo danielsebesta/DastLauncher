@@ -10,7 +10,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** App index spec rule 63: a private app's icon is asked for with the loader's memory cache switched off. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class IconImageRequestTest {

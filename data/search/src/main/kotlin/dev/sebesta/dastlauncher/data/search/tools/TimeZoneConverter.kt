@@ -8,19 +8,10 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-/**
- * Turns a clock time or "time in …" into the time in another zone. Uses [java.time] only: the zone rules are the
- * ones the runtime already has, and nothing is fetched.
- *
- * A time with one place ("15:00 Tokyo", "3pm london") is that time today in that place, shown in [deviceZone].
- * "to", "in", "na", "do", `>`, `→` or `=` names the other place ("3pm london to prague", "15:00 UTC to CET").
- * "time in …" and "čas v …" show the current instant there, and the day offset against the device's date.
- */
 class TimeZoneConverter(
     private val clock: Clock = Clock.systemDefaultZone(),
     private val deviceZone: ZoneId = clock.zone,
 ) {
-    /** Null when [text] is not a time-zone question. */
     fun convert(text: String): TimeZoneResult? {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return null
@@ -80,7 +71,6 @@ class TimeZoneConverter(
             ?: explicit(rest)
             ?: singleSource(rest)
 
-    /** "to Prague" is the device's time shown there; "in Tokyo" is that time today in Tokyo, shown on the device. */
     private fun leading(rest: String, words: List<String>, sourceIsDevice: Boolean): Zones? {
         val word = words.firstOrNull { rest.startsWith("$it ") } ?: return null
         val place = ZoneCatalog.resolve(rest.removePrefix("$word ").trim()) ?: return null

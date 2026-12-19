@@ -19,7 +19,6 @@ class QueryHistoryTest {
         assertEquals(1, kept.entries.size)
         val switchedOff = kept.withConfig(on.copy(enabled = false))
         assertTrue(switchedOff.entries.isEmpty())
-        // Switching back on starts empty: the erased queries do not come back.
         assertTrue(switchedOff.withConfig(on).entries.isEmpty())
     }
 

@@ -16,7 +16,6 @@ import java.text.Collator
 import java.util.Locale
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/** Parity H5: ranking, tie-breaks, the soft cap, exclusions and dismissals of the suggested apps. */
 class SuggestedAppsTest {
     private val czech: Collator = Collator.getInstance(Locale.forLanguageTag("cs"))
 
@@ -65,7 +64,6 @@ class SuggestedAppsTest {
             ),
         )
 
-        // Czech collation: Červená-style words first among these, Chat after Hry because Ch follows H.
         assertEquals(listOf("Čtečka", "Hry", "Chat"), shown.map { it.label })
     }
 
@@ -166,7 +164,6 @@ class SuggestedAppsTest {
 
     @Test
     fun cloneCopiesOfOneAppKeepOnlyTheHighestRankedEntry() {
-        // Two clone profiles of one app store under the same work library key and share one history row.
         val firstClone = PreviewData.entry("Spotify", "S", ProfileKind.Clone, serial = 42L)
         val secondClone = PreviewData.entry("Spotify", "S", ProfileKind.Clone, serial = 43L)
 

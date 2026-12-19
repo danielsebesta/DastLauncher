@@ -28,12 +28,10 @@ class WallpaperTimeDimTest {
         val full = dim.dimAt(WallpaperTimeDim.DEFAULT_NIGHT_START + WallpaperTimeDim.DEFAULT_FADE_MINUTES)
         assertEquals(0f, atStart, EPS)
         assertTrue(partway > 0f && partway < full)
-        // Smoothstep midpoint is exactly half of max.
         val midpoint = dim.dimAt(
             WallpaperTimeDim.DEFAULT_NIGHT_START + WallpaperTimeDim.DEFAULT_FADE_MINUTES / 2,
         )
         assertTrue(midpoint < WallpaperTimeDim.DEFAULT_MAX_DIM * 0.6f)
-        // Morning edge mirrors the evening edge.
         val morning = dim.dimAt(WallpaperTimeDim.DEFAULT_NIGHT_END - 20)
         assertEquals(partway, morning, EPS)
     }

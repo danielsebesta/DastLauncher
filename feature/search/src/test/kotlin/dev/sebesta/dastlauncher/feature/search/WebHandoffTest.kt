@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The first web hand-off is blocked until that engine is acknowledged. None never sends. */
 class WebHandoffTest {
     @Test
     fun `nothing is sent until that engine is acknowledged`() {

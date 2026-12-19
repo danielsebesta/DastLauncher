@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modes settings, EN first; the 14 languages follow through the localisation queue. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="settings_modes_title" tools:ignore="MissingTranslation">Modes</string>
     <string name="settings_modes_summary_none" tools:ignore="MissingTranslation">Automatic</string>
@@ -54,7 +53,6 @@
     <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
     <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
     <string name="settings_mode_schedule_add" tools:ignore="MissingTranslation">Add schedule</string>
-    <!-- Settings search synonyms: comma separated, EN terms kept for the localisation queue. -->
     <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, routines</string>
     <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
     <string name="settings_search_synonyms_mode_add" tools:ignore="MissingTranslation">add mode, new mode, create mode</string>

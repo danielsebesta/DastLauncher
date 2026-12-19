@@ -41,10 +41,6 @@ import org.junit.Rule
 import org.junit.Test
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
-/**
- * Parity H5 and L6 on home: the most-used apps fill the end of the favourites (dismissible, switchable) and the
- * opt-in usage order inside each letter. The pure ranking rules live in SuggestedAppsTest.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeSuggestionsViewModelTest {
     @get:Rule

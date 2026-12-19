@@ -3,13 +3,6 @@ package dev.sebesta.dastlauncher.core.datastore.internal
 import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import javax.inject.Inject
 
-/**
- * Every [ResettableStore] the app registered, reset as one step.
- *
- * Stores are collected through a Hilt multibinding, so a module registers its own store and this class never names
- * one. A failing store does not stop the others: all are attempted, then the failure is thrown so the guard does not
- * record a clean install while another install's data may remain.
- */
 internal class InstallResetRegistry @Inject constructor(
     stores: Set<@JvmSuppressWildcards ResettableStore>,
 ) {
@@ -27,10 +20,6 @@ internal class InstallResetRegistry @Inject constructor(
         reset(stores)
     }
 
-    /**
-     * Resets only the stores whose [ResettableStore.name] is in [names]. Unknown names are ignored so a settings-
-     * defaults reset can name the section-4 stores without touching the library or usage (rule 41).
-     */
     suspend fun resetNamed(names: Set<String>) {
         reset(stores.filter { it.name in names })
     }

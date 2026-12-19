@@ -208,7 +208,6 @@ class UndoCoordinatorTest {
 
         coordinator.onModeChanged(workManual)
         coordinator.offerShortcut()
-        // Same list, different reason: no row moved, the undo survives.
         coordinator.onModeChanged(workSchedule)
         assertTrue(shortcutPort.committed.isEmpty())
         assertEquals(HomePendingUndoKind.Shortcut, coordinator.pendingKind)
@@ -228,8 +227,6 @@ class UndoCoordinatorTest {
         assertEquals(30_000L, offered.remainingMs)
         assertEquals(accessibilityPlan, coordinator.plan)
 
-        // Past the standard window, inside the accessibility one: still undoable,
-        // and a rebuilt snackbar would reuse this plan with the remaining time.
         now = 26_000L
         coordinator.expire()
         assertTrue(port.committed.isEmpty())
@@ -269,7 +266,6 @@ class UndoCoordinatorTest {
 
         coordinator.offerShortcut()
         coordinator.offer(folderDeleted(), "Trips", standardPlan)
-        // The shortcut commit is the pinned-set re-report (rule 51), once.
         assertEquals(listOf(shortcutKey()), shortcutPort.committed)
         assertEquals(HomePendingUndoKind.Model, coordinator.pendingKind)
 
@@ -306,7 +302,6 @@ class UndoCoordinatorTest {
             UndoOfferOutcome.Refused(UndoRefusal.PrivateEntry),
             coordinator.offerShortcut(key = privateKey, snapshot = shortcutSnapshot(privateKey)),
         )
-        // Snapshot taken for a different key than the one offered under.
         assertEquals(
             UndoOfferOutcome.Refused(UndoRefusal.InvalidSnapshot),
             coordinator.offerShortcut(snapshot = shortcutSnapshot(shortcutKey().copy(shortcutId = "other"))),

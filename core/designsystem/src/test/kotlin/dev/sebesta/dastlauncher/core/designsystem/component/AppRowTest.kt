@@ -37,7 +37,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** The design-system app row: its accessible name and states, and the additive params home asked for. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -86,7 +85,6 @@ class AppRowTest {
 
         composeRule.onNodeWithContentDescription("Phone").performClick()
         assertEquals(1, clicks)
-        // The name is the row's description, not a drawn text.
         composeRule.onAllNodesWithText("Phone", useUnmergedTree = true).assertCountEquals(0)
     }
 
@@ -127,7 +125,6 @@ class AppRowTest {
             .fetchSemanticsNode()
             .boundsInRoot
             .height
-        // 64 dp at xhdpi is 128 px.
         assertEquals(128f, height, 2f)
     }
 
@@ -148,7 +145,6 @@ class AppRowTest {
             .fetchSemanticsNode()
             .boundsInRoot
             .left
-        // Start inset 40 + icon 24 + gap 12 + label column inset 4 = 80 dp = 160 px at xhdpi.
         assertEquals(160f, left, 2f)
     }
 
@@ -162,7 +158,6 @@ class AppRowTest {
             }
         }
         val row = composeRule.onNodeWithText("Phone").fetchSemanticsNode().boundsInRoot
-        // Near the row's end, where nothing but the container is ever drawn.
         val x = (row.right - 8f).toInt()
         val y = row.center.y.toInt()
 
@@ -179,9 +174,6 @@ class AppRowTest {
 
     @Test
     fun thePlateClearsWhenAParentClaimsTheTouchAndConsumesTheUp() {
-        // Home's arbiter claims a long-press or a row swipe by consuming the move and the up in the initial
-        // pass, so the row's click never sees the up. The plate must still clear, not stay lit in the list
-        // after the menu closes (maintainer, 2026-12-17).
         composeRule.setContent {
             DastLauncherTheme {
                 Box(
@@ -216,7 +208,6 @@ class AppRowTest {
     }
 
     private companion object {
-        /** A wallpaper flat enough that any plate over it is unmistakable. */
         val WALLPAPER = Color(0xFF3FA34D)
     }
 }

@@ -2,10 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.arbiter
 
 import kotlin.math.abs
 
-/**
- * Decides which part of home owns a touch (home and rail spec, section 2.5). It is a pure function of the
- * current state and one input, so every rule is tested without a screen.
- */
 internal object TouchArbiter {
     fun reduce(state: ArbiterState, input: ArbiterInput, config: ArbiterConfig): ArbiterTransition = when (input) {
         is ArbiterInput.Down -> down(state, input)
@@ -66,9 +62,6 @@ internal object TouchArbiter {
                 started.rise(-dy, config)
             }
 
-            // At rest the column cannot scroll down, so a downward swipe anywhere but the rail is home's (rule 6).
-            // A touch that began on the rail never reaches Undecided, and while the column is scrolled away a
-            // downward move scrolls it instead.
             config.atRest && isDownwardSwipe(dx, dy, config) -> {
                 val started = ArbiterState.EmptySpaceSwipe(state.pointer, state.downY, armed = false, downward = true)
                 started.rise(dy, config)
@@ -78,8 +71,6 @@ internal object TouchArbiter {
 
             target == TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
-            // A suggested row dismisses its suggestion on a sideways swipe either way, so it claims both
-            // directions even when the bindings there are Nothing (parity H5).
             target is TouchTarget.Row && (target.suggestion || rowSwipeClaimed(dx, config)) -> {
                 val started = ArbiterState.RowSwipe(
                     state.pointer,
@@ -96,10 +87,6 @@ internal object TouchArbiter {
         }
     }
 
-    /**
-     * Vertical movement in the column scrolls it, except downward at rest, where there is nothing to scroll. In the
-     * header zone it has no owner here (home and rail spec rule 41).
-     */
     private fun vertical(state: ArbiterState.Undecided, dy: Float, config: ArbiterConfig): ArbiterTransition {
         val owned = state.target != TouchTarget.Other && !(config.atRest && dy > 0f)
         return ArbiterTransition(
@@ -107,11 +94,6 @@ internal object TouchArbiter {
         )
     }
 
-    /**
-     * Movement after a long-press on a favourite row. A hold stays a hold until the finger moves vertically
-     * beyond the slop: sideways travel never starts the drag, and once dragging the row owns the touch, so a
-     * later sideways wobble cannot hand it back (rule 43a).
-     */
     private fun drag(
         state: ArbiterState.RowLongPress,
         input: ArbiterInput.Move,

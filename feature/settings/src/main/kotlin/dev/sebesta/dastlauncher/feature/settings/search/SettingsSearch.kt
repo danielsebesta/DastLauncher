@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.settings.search
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import dev.sebesta.dastlauncher.feature.settings.path
 
-/**
- * Finds settings on the device, ignoring case and accents. Every word typed must start a word of the setting: its
- * title, summary, values, synonyms or page path. Settings whose title matches come first, the rest keep page order.
- */
 internal object SettingsSearch {
     private val wordSeparators = Regex("[^\\p{L}\\p{N}]+")
     private val normalizer = TextNormalizer()

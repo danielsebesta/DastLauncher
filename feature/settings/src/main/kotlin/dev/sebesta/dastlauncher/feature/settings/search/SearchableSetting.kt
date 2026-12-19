@@ -7,17 +7,6 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle as ClockStyle
 
-/**
- * Every setting the search can find, in the order the pages list them. This is the one index: a row on a settings page
- * names its entry here (`SettingsCardGroupScope.setting`), so a row cannot be added without being findable.
- *
- * @param page the page the row is on.
- * @param title the row's title.
- * @param details what else the row says: its summary and the values it offers.
- * @param synonyms comma separated words people may type instead.
- * @param requiresAndroid15 the row exists only on Android 15+, where the Private space rows live (app index
- *   spec rules 48 and 54); below that the device must not find them.
- */
 enum class SearchableSetting(
     val page: SettingsPage,
     @param:StringRes val title: Int,
@@ -273,11 +262,6 @@ enum class SearchableSetting(
         R.string.settings_search_synonyms_dast_button_swipe,
     ),
 
-    // Modes (SettingSection.Modes, after Home): the list rows, then the editor rows. An editor row
-    // opened from search lands on the Modes page; ModesNavigation points the highlight at Add mode
-    // when no mode exists yet and at the first mode's editor row otherwise, so a result never
-    // points at a row that is not shown. No entry is Android-15-gated: modes never name Private
-    // Space, and the picker behind the editor rows does not offer it (fail-closed).
     Modes(
         SettingsPage.Modes,
         R.string.settings_modes_title,

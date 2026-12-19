@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.apppopup
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/** The states the Row popup is recorded in. The anchor is in pixels of the 720 x 1280 test window. */
 internal enum class RowPopupScene(val state: RowPopupUiState) {
     Full(
         RowPopupUiState(
@@ -29,7 +28,6 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
         ),
     ),
 
-    /** The first card's reply is in flight: the card shows "Sending…" instead of the field. */
     Sending(
         RowPopupUiState(
             content = content().copy(sendingReplyKeys = setOf("a")),
@@ -53,10 +51,6 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
         ),
     ),
 
-    /**
-     * No widget and no notifications: a tight card of header, shortcuts and "More options", with no Notifications
-     * heading and no empty line. One shortcut has its own icon, one has none.
-     */
     ShortcutsOnly(
         RowPopupUiState(
             content = content(),
@@ -64,7 +58,6 @@ internal enum class RowPopupScene(val state: RowPopupUiState) {
         ),
     ),
 
-    /** No notifications and no shortcuts: no section headings at all, only the header, one line and "More options". */
     Empty(
         RowPopupUiState(
             content = content(shortcuts = emptyList()),

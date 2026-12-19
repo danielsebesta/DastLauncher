@@ -13,10 +13,6 @@ import javax.inject.Singleton
 internal class PackageManagerInstallSource @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : InstallSource {
-    /**
-     * A store install names the store that installed it. A file the user installed names nothing at all, which is the
-     * case Android 13+ puts behind "Allow restricted settings".
-     */
     override fun isOutsideStore(): Boolean = try {
         when {
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> hasNoPackageSource()
@@ -27,7 +23,6 @@ internal class PackageManagerInstallSource @Inject constructor(
         false
     }
 
-    // Android 13+ records where the package came from; see isOutsideStoreSource below.
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     private fun hasNoPackageSource(): Boolean {
         val info = installSourceInfo()
@@ -51,11 +46,6 @@ internal class PackageManagerInstallSource @Inject constructor(
     private fun installerPackageName(): String? = context.packageManager.getInstallerPackageName(context.packageName)
 }
 
-/**
- * Whether an Android 13+ install source is the local/downloaded-file case behind "Allow restricted settings".
- * A file install still names the system package installer (and often the browser or file manager that started
- * it), so the package source decides; only an unspecified source falls back to the installer names.
- */
 internal fun isOutsideStoreSource(
     packageSource: Int,
     installingPackageName: String?,

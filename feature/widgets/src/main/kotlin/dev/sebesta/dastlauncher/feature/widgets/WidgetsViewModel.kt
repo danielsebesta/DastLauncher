@@ -39,12 +39,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
-/**
- * Public only so the app can ask Hilt for it; everything it exposes is internal to the widgets module.
- *
- * One flat command surface: the host, picker and Private Space checks each need their own small
- * entry point, and grouping them into sub-objects would only move the call sites around.
- */
 @Suppress("TooManyFunctions")
 @HiltViewModel
 class WidgetsViewModel @Inject internal constructor(
@@ -73,10 +67,8 @@ class WidgetsViewModel @Inject internal constructor(
     private var pickerMode: WidgetPlacementMode = WidgetPlacementMode.Append
     private var pickerOwner: PopupWidgetOwner? = null
 
-    /** One add at a time: a double tap or a second pick must not allocate two widgets for one result. */
     private var addInFlight = false
 
-    /** Bumped whenever the picker target changes, so a slow catalog load cannot overwrite a newer one. */
     private var pickerGeneration = 0
 
     @Suppress("TooManyFunctions")
@@ -244,12 +236,7 @@ class WidgetsViewModel @Inject internal constructor(
             }
         }
         viewModelScope.launch {
-            // A half-added widget is abandoned unless its result is on the way: [KEY_PENDING] survives process
-            // death with the activity's saved state, and the activity result is held until this screen takes it
-            // (widgets spec rule 13).
             try {
-                // Rows that map to Private Space should never exist (spec rule 29); remove them and
-                // their ids instead of hosting or labelling them.
                 store.list()
                     .filter { it.profileKind == WidgetProfileKind.PrivateSpace }
                     .forEach { coordinator.remove(it.uuid) }
@@ -259,7 +246,6 @@ class WidgetsViewModel @Inject internal constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (_: RuntimeException) {
-                // A failed sweep must not crash cold start; it retries on the next one.
             }
         }
         viewModelScope.launch { results.pending.filterNotNull().collect(::finishWithResult) }
@@ -309,8 +295,6 @@ class WidgetsViewModel @Inject internal constructor(
                     resizeBounds = bounds,
                 )
             } else {
-                // Options compare against their own scope only: home widgets reorder among themselves, a popup
-                // widget never moves.
                 val scope = if (popup) listOf(placement) else widgets.filter { it.hostAppKey == null }
                 current.copy(
                     options = WidgetOptionsState.from(placement, scope, info),
@@ -341,7 +325,6 @@ class WidgetsViewModel @Inject internal constructor(
         }
     }
 
-    /** The popup a replace targets, so its picker stays filtered to that popup's providers. */
     private fun ownerOf(mode: WidgetPlacementMode): PopupWidgetOwner? {
         val target = (mode as? WidgetPlacementMode.Replace)?.targetUuid ?: return null
         val placement = (state.value.homeWidgets + state.value.popupWidgets)
@@ -367,8 +350,6 @@ class WidgetsViewModel @Inject internal constructor(
             } catch (_: RuntimeException) {
                 emptyList()
             }
-            // Query alone is not enough: reopening the picker for another popup reuses the same query,
-            // and a stale load would offer that popup another app's providers.
             if (generation != pickerGeneration) return@launch
             state.update { current ->
                 current.picker?.takeIf { it.query == query }?.let { current.copy(picker = it.copy(groups = groups)) }
@@ -441,7 +422,6 @@ class WidgetsViewModel @Inject internal constructor(
         }
     }
 
-    /** The bind or configure screen could not open; undo that placement instead of stranding it. */
     internal fun onEffectLaunchFailed(effect: WidgetsEffect) {
         viewModelScope.launch {
             when (effect) {
@@ -468,7 +448,6 @@ class WidgetsViewModel @Inject internal constructor(
         } catch (error: CancellationException) {
             throw error
         } catch (_: RuntimeException) {
-            // The pending row is swept on the next cold start.
         }
         state.update { it.copy(message = WidgetsMessage.NotAdded) }
     }

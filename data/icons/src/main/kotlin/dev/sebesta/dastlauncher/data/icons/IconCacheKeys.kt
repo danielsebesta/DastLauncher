@@ -3,8 +3,6 @@ package dev.sebesta.dastlauncher.data.icons
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 
-// Keys read `icon/<profile serial>/<package>/<activity>/...`, so one profile or one package can be found by its prefix
-// and the same package in two profiles never shares an entry. The serial is the profile's identity, never a user id.
 private const val ROOT = "icon"
 private const val SEPARATOR = '/'
 private const val PACKAGE_SEGMENT = 2

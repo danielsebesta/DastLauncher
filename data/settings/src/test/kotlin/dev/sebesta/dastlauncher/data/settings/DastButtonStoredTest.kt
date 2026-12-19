@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** How the Dast Button reads, including what it carries over from the two buttons it replaced (parity L7, X5). */
 class DastButtonStoredTest {
     @Test
     fun anUntouchedInstallReadsTheDefaults() {

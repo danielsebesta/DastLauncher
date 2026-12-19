@@ -99,7 +99,6 @@
   <string name="search_banner_allow">Allow</string>
   <string name="search_banner_set_home">Set as home app</string>
   <string name="search_banner_turn_off">Turn off</string>
-  <!-- What TalkBack reads for a permission card shrunk to its title: the source, then the reason. Punctuation only, so it is not translated. -->
   <string name="search_banner_brief_description" translatable="false">%1$s. %2$s</string>
 
   <string name="search_action_options">Search options</string>
@@ -117,7 +116,6 @@
   <string name="search_privacy_confirm">Search</string>
   <string name="search_privacy_cancel">Cancel</string>
 
-  <!-- Slash command tokens matched by the parser (/settings, /rail, /theme); keep the /command name untranslated. -->
   <string name="search_command_settings">/settings</string>
   <string name="search_command_settings_desc">Open DastLauncher settings</string>
   <string name="search_command_rail">/rail</string>

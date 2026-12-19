@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.settings
 
 import androidx.annotation.StringRes
 
-/** The title of a page, which the header shows. */
 @StringRes
 internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.Root -> R.string.settings_title
@@ -19,10 +18,6 @@ internal fun SettingsPage.title(): Int = when (this) {
     SettingsPage.About -> R.string.settings_section_about
 }
 
-/**
- * The titles that lead to a page from the root, outermost first: what a search result shows. Modes is a
- * root section like Home, so the default single-title path is its whole path.
- */
 internal fun SettingsPage.path(): List<Int> = when (this) {
     SettingsPage.Themes, SettingsPage.IconPacks -> listOf(SettingsPage.Appearance.title(), title())
     else -> listOf(title())

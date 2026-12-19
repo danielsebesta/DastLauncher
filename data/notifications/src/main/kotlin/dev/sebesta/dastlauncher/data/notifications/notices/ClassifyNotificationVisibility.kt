@@ -1,8 +1,5 @@
 package dev.sebesta.dastlauncher.data.notifications.notices
 
-/**
- * Applies filtering and routing rules from [notifications-and-media.md] §2.2 and §2.7 in order for one snapshot.
- */
 internal fun classifyNotificationVisibility(input: NotificationVisibilityInput): NotificationVisibility =
     when {
         shouldDropNotification(input) -> NotificationVisibility.Drop

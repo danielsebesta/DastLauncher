@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The snippet a summary may show is the text a lock screen would show (notifications spec §2.9 rule 41). */
 class LockScreenTextTest {
     @Test
     fun `a public notification shows its text`() {

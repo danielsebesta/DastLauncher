@@ -23,10 +23,6 @@ private const val DISC_RADIUS = 30f
 private const val GLYPH_HALF_SIDE = 8f
 private const val HALF_ALPHA = 128
 
-/**
- * With themed icons on, only an app that ships a monochrome layer is shown as a themed glyph; every other app keeps
- * its own colour icon, as the platform launcher does. DastLauncher draws no glyph of its own from an app's colours.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -41,7 +37,6 @@ class IconWithoutMonochromeLayerTest {
         sizePx = SIZE,
     )
 
-    /** A 24x24 legacy picture: an opaque green band on the left and transparency on the right. */
     private fun legacy() = BitmapDrawable(
         null,
         Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).apply {
@@ -53,7 +48,6 @@ class IconWithoutMonochromeLayerTest {
         },
     )
 
-    /** The foreground of Settings, Camera and Files: a filled blue disc with a white glyph in the middle. */
     private fun discWithGlyph() = BitmapDrawable(
         null,
         Bitmap.createBitmap(LAYER_SIZE, LAYER_SIZE, Bitmap.Config.ARGB_8888).apply {

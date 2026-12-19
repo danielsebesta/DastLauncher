@@ -43,17 +43,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 import dev.sebesta.dastlauncher.core.ui.AppIcon as PlainAppIcon
 
-/**
- * The icon of one app, loaded with the loader that [ProvideAppIconLoader] gave and drawn by the plain
- * `core/ui` [PlainAppIcon]. This is the wiring half of that pair: it asks the loader what the icon is, builds its
- * Coil request and resolves its picture, so the seven call sites in `app`, `feature/home` and `feature/search`
- * only hand it an entry. Without a loader, as in a test or a preview that does not need real icons, the plain icon
- * draws the app's first letter. While the loader's themed switch is on, the icon is asked for in
- * [IconStyle.Monochrome] and falls back to colour for an app with no glyph, so the switch applies at once.
- *
- * @param badge drawn over the bottom end corner, typically a profile badge.
- * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused.
- */
 @Composable
 fun AppIcon(
     id: AppEntryId,
@@ -80,21 +69,13 @@ fun AppIcon(
     }
 }
 
-/** A glyph the screen tints and puts on the tonal plate: a monochrome layer, a bundled symbol or a monogram. */
 private fun AppIconKind?.isGlyph(): Boolean =
     this == AppIconKind.Monochrome || this == AppIconKind.Symbol || this == AppIconKind.Monogram
 
-/** What the system said about an icon: null for an icon that cannot be loaded, and the style it was asked in. */
 private class KindAnswer(val kind: AppIconKind?, val style: IconStyle)
 
-/**
- * The last picture an icon showed. When the loader forgets its icons (a pack refresh, any app updated, a new
- * wallpaper) every row asks again; the row keeps drawing this until the new picture is ready and then swaps it in
- * without a fade, so the list does not blink through placeholders. Held in composition memory only.
- */
 private class ShownIcon(val bitmap: ImageBitmap, val legacy: Boolean, val themed: Boolean)
 
-/** Where a row keeps its [ShownIcon]: a plain reference, because showing a picture must not recompose the row. */
 private class ShownIconSlot {
     var icon: ShownIcon? = null
 }
@@ -195,10 +176,6 @@ private fun TonalMonogramPlaceholder(label: String, shape: AppIconShape, modifie
     }
 }
 
-/**
- * The kind of [id] in [requestedStyle], or in colour when themed icons are asked for but this app has no glyph to
- * give: a mixed list keeps its normal icon, unchanged (icon packs spec rule 40).
- */
 private suspend fun kindAnswer(loader: AppIconLoader, id: AppEntryId, requestedStyle: IconStyle): KindAnswer {
     val kind = loader.kindOf(id, requestedStyle)
     if (requestedStyle != IconStyle.Monochrome || kind != null) {
@@ -246,10 +223,7 @@ private fun IconImage(
         mutableStateOf(if (cachedBitmap == null) IconLoadPhase.Loading else IconLoadPhase.LoadedFromMemory)
     }
     if (cachedBitmap != null) SideEffect { onShow(ShownIcon(cachedBitmap, legacy, themed)) }
-    // A provider, not a value: the fade is read in the icon's graphics layer (draw phase), so a fade frame
-    // redraws the icon instead of recomposing this whole subtree.
     val iconAlpha = rememberIconAlpha(request, loadPhase)
-    // The placeholder only cares whether the fade is still running; derived state flips once, at the end.
     val fadeRunning by remember(iconAlpha) { derivedStateOf { iconAlpha() < 1f } }
     PlainAppIcon(
         label = label,
@@ -263,9 +237,6 @@ private fun IconImage(
         showLetter = loadPhase == IconLoadPhase.Failed,
     ) {
         Box(Modifier.fillMaxSize()) {
-            // A reload keeps the picture the row already showed. Otherwise themed glyphs already sit on
-            // ThemedGlyph's secondaryContainer plate, and non-themed icons get a calm monogram placeholder at the
-            // exact size until the bitmap finishes fading in.
             if (stale != null && loadPhase == IconLoadPhase.Loading) {
                 Image(bitmap = stale.bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
             } else if (!themed && loadPhase != IconLoadPhase.Failed && fadeRunning) {
@@ -316,10 +287,6 @@ private fun IconBitmapContent(
     }
 }
 
-/**
- * The icon's fade-in opacity as a provider to read while drawing. Returning the value would read the
- * animatable in composition and recompose the icon on every fade frame.
- */
 @Composable
 private fun rememberIconAlpha(request: Any, loadPhase: IconLoadPhase): () -> Float {
     val reducedMotion = DastTheme.reducedMotion

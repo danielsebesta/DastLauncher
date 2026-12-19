@@ -29,12 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
 
-/**
- * The "Work apps" row after the "#" section: on while work apps run, off while they are paused (app index spec rules
- * 43 and 46). Without the home role the switch is disabled and the row says why.
- *
- * @param onPausedChange called with the state the user asks for.
- */
 @Composable
 internal fun WorkAppsRow(
     workApps: WorkApps,
@@ -73,7 +67,6 @@ private fun WorkAppsText(canPause: Boolean, modifier: Modifier = Modifier) {
     Column(modifier, horizontalAlignment = Alignment.Start) {
         Text(
             text = stringResource(R.string.home_work_apps_title),
-            // Bare on the wallpaper like every other home row: the shadow carries it, not a card.
             style = wallpaperColors.shadowed(MaterialTheme.typography.titleLarge),
             color = wallpaperColors.onWallpaper,
             textAlign = textAlign,

@@ -26,7 +26,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The synthetic Private Space row (app index rule 55) opens the way in, never an app (see PR #170 patch). */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchOpenerPrivateSpaceTest {
     private val index = FakeAppIndexRepository()

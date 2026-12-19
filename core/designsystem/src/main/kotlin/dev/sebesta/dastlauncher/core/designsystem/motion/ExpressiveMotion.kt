@@ -5,14 +5,6 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-/**
- * Gives [content] the expressive motion scheme. Material components inside pick it up through
- * `MaterialTheme.motionScheme`; custom physics read it from there too.
- *
- * Use it for exactly five moments (plan, section 4): the alphabet rail's wave, launching an app from its row, the
- * glance slot changing, media controls, and the shared centred popup. Everything else keeps the standard scheme the
- * theme provides, so settings and sheets stay calm. With reduced motion the scheme stays snap-only.
- */
 @Composable
 fun ExpressiveMotion(content: @Composable () -> Unit) {
     MaterialTheme(

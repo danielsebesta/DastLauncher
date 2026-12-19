@@ -13,10 +13,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-/**
- * The newest notification under an app's row, straight on the wallpaper: [text]'s first line as the title and the
- * rest, up to two lines, as the body. [unread] only changes what is read aloud.
- */
 @Composable
 fun NotificationPreviewLine(
     text: String,
@@ -41,7 +37,6 @@ fun NotificationPreviewLine(
 private fun PreviewText(text: String, color: Color, maxLines: Int) {
     Text(
         text = text,
-        // Straight on the wallpaper: the shadow, not a scrim, carries the line at rest.
         style = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.bodyMedium),
         color = color,
         maxLines = maxLines,

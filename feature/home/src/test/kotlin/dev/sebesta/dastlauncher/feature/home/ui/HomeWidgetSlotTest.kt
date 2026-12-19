@@ -56,8 +56,6 @@ class HomeWidgetSlotTest {
         preferences = HomePreferences(thumbSide = thumbSide),
     )
 
-    // The Home-press settle signals ride the same event stream but are not user actions; these tests assert the
-    // actions, and the settle itself is covered by HomePressDeciderTest.
     private fun record(event: HomeEvent) {
         val settleSignal = event is HomeEvent.TouchEnded || event is HomeEvent.ColumnAtRestChanged ||
             event is HomeEvent.AppListOpenChanged
@@ -164,7 +162,6 @@ class HomeWidgetSlotTest {
 
         assertEquals(0f, widgetBounds.left, 1f)
         assertEquals(windowWidth, widgetBounds.right, 1f)
-        // The row's in-use plate reaches past its icon, which stays on the 24 dp axis.
         assertEquals((24f - Sizes.RowPlateInset.value) * 3f, firstRowBounds.left, 1f)
     }
 }

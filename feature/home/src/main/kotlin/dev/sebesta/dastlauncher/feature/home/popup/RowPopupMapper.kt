@@ -13,10 +13,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.home.HomeRowPopup
 import dev.sebesta.dastlauncher.feature.home.ui.rowId
 
-/**
- * Builds the popup from the entry as the index has it now, so a paused work profile that resumes, or an app that
- * becomes suspended, changes the open popup without closing it.
- */
 internal fun RowPopupSession.toHomeRowPopup(
     app: AppEntry,
     isHomeApp: Boolean,
@@ -34,8 +30,6 @@ internal fun RowPopupSession.toHomeRowPopup(
     ),
 )
 
-// The popup has no folder picker and no app-level favourite button; a shortcut's pin button writes the favourite
-// row itself, so the rows only need the pinned state to draw their stars.
 private fun AppEntry.toSheetContent(
     shortcuts: List<AppShortcut>,
     isHomeApp: Boolean,
@@ -54,7 +48,6 @@ private fun AppEntry.toSheetContent(
     isNew = isNew,
     canUninstall = canBeUninstalled,
     isHome = isHomeApp,
-    // App-popup rule 23 puts the icon picker on the app sheet. The row popup does not offer it.
     capabilities = SheetCapabilities(
         folders = false,
         pinShortcuts = profileKind != ProfileKind.Private,

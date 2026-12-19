@@ -97,6 +97,5 @@ class WallpaperAccentStampTest {
 
         assertEquals(listOf(5), received)
         assertTrue(job.isCompleted)
-        // Nothing was registered, so nothing is removed either; the flow simply never emits again.
     }
 }

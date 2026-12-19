@@ -12,11 +12,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The Dast Button group on the Home page (parity L7, X5): the switch, whose summary explains the button, and the tap
- * and swipe-up rows, each opening [DastButtonActionSheet]. With the button off the two rows stay visible but
- * disabled, so the choices are not lost.
- */
 @Composable
 internal fun DastButtonSettingsGroup(
     state: SettingsUiState,

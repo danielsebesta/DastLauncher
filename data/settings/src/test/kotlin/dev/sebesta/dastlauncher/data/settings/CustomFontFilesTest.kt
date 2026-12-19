@@ -10,7 +10,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.ByteArrayInputStream
 import java.io.File
 
-/** The file operations behind the custom font store: the cap, the validation gate and the cleanup. */
 class CustomFontFilesTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()

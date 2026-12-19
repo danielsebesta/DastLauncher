@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** In-memory per-app icon choices for loader tests: empty unless a test stores one. */
 internal class FakePerAppIconChoiceRepository : PerAppIconChoiceRepository {
     private val state = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
 

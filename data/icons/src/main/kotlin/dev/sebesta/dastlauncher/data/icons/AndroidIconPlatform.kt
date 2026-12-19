@@ -49,7 +49,6 @@ internal class AndroidIconPlatform @Inject constructor(
 
     override fun loadIcon(id: AppEntryId): Drawable? {
         val user = userOf(id.profileSerial) ?: return null
-        // The private profile answers a launcher that does not hold the home role with a SecurityException.
         val activities = try {
             launcherApps.getActivityList(id.packageName, user)
         } catch (_: SecurityException) {
@@ -118,7 +117,6 @@ internal class AndroidIconPlatform @Inject constructor(
         val user = userOf(profileSerial) ?: return null
         val blank = createBitmap(sizePx, sizePx).toDrawable(context.resources)
         val badged = context.packageManager.getUserBadgedDrawableForDensity(blank, user, badgeBounds, densityDpi)
-        // The system hands the drawable back unchanged for a profile that has no badge.
         return badged.takeIf { it !== blank }
     }
 

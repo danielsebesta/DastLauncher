@@ -56,10 +56,6 @@ import dev.sebesta.dastlauncher.feature.widgets.R
 import dev.sebesta.dastlauncher.feature.widgets.WidgetOptionsState
 import dev.sebesta.dastlauncher.feature.widgets.WidgetsEvent
 
-/**
- * Calm Material 3 modal bottom sheet opened by long-pressing a widget or triggering "Widget options".
- * The modal sheet is still experimental in Material 3, so the opt-in lives here, as in the home menus.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun WidgetOptionsSheet(
@@ -81,7 +77,6 @@ internal fun WidgetOptionsSheet(
     }
 }
 
-/** The sheet's rows without the modal wrapper, so previews and screenshot tests draw the same options. */
 @Composable
 internal fun WidgetOptionsContent(
     state: WidgetOptionsState,
@@ -101,8 +96,6 @@ internal fun WidgetOptionsContent(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
-        // Three groups in the order the rows always had, so TalkBack users keep their way through the sheet: how the
-        // widget looks and sits, where it goes, and Remove on its own, set apart from the routine actions.
         SegmentedCardGroup { layoutAndSettingsRows(state = state, onEvent = onEvent) }
         SegmentedCardGroup { placementRows(state = state, onEvent = onEvent) }
         SegmentedCardGroup {

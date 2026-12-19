@@ -54,7 +54,6 @@ private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId
     state.suggestedApps.forEach { add(it.id) }
     state.recentlyInstalled.forEach { add(it.id) }
     state.sections.forEach { section ->
-        // A listed shortcut's icon comes from the resolver, not the app icon preloader.
         section.rows.filterIsInstance<HomeListRow.App>().take(PREFETCH_PER_LETTER).forEach { add(it.entry.id) }
     }
 }

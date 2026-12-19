@@ -24,13 +24,6 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
-/**
- * The Home rows this version can apply: the home role, which is also the way out to another launcher (settings spec
- * rule 12), the thumb side (rule 39), the glance clock style (the same choice the glance menu offers), the
- * favourite labels (rule 37), the rail with its tick (home and rail spec rules 19 and 30), the suggested most-used
- * apps (parity H5), sorting inside a letter by usage (parity L6), the rotation choice (parity T6), hiding
- * the status bar (parity C10) and the Dast Button (parity L7, X5).
- */
 @Composable
 internal fun HomeSettingsPage(
     state: SettingsUiState,
@@ -148,10 +141,6 @@ private fun HomeChoiceDialogs(
     }
 }
 
-/**
- * The Dast Button's pickers: the action sheet for [choosing], then the app picker when "An app" was picked. Private
- * Space apps never reach the picker ([dev.sebesta.dastlauncher.feature.settings.toGestureAppOptions]).
- */
 @Composable
 private fun DastButtonDialogs(
     state: SettingsUiState,
@@ -196,7 +185,6 @@ private fun DastButtonDialogs(
     }
 }
 
-/** Which glance header line a tap picker is choosing for. */
 private enum class TapTarget { Clock, Date }
 
 @Composable
@@ -228,8 +216,6 @@ private fun TapActionDialogs(
         )
     }
     pickingAppFor?.let { target ->
-        // A package can appear once per profile; the glance binding stores only package and activity, so the
-        // first match is the app the tap opens.
         AppPickerDialog(
             options = state.gestureAppOptions.distinctBy { it.packageName to it.activityName },
             onSelect = { option ->

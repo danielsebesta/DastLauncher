@@ -44,7 +44,6 @@ class FavouriteSuggestionsTest {
         )
 
         assertEquals(FavouriteSuggestions.LIMIT, suggested.size)
-        // One suggestion per job: the second dialer does not take the browser's place.
         assertEquals(listOf("Phone", "Messages", "Camera", "Browser"), suggested.map { it.activityName })
     }
 

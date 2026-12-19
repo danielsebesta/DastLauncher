@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/**
- * Uniform stack height: the largest member height, or the user's explicit stack height, clamped to [bounds].
- * Paging between pages must not shift Favourites or widgets below the stack.
- */
 object WidgetStackHeight {
     fun of(
         stack: WidgetStack,

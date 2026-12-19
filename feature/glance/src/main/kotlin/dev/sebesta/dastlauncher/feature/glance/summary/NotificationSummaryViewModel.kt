@@ -32,10 +32,6 @@ import kotlin.time.Duration.Companion.seconds
 
 private val StopSharingAfterLastSubscriber = 5.seconds
 
-/**
- * The notification summary (notifications spec §2.9): the in-memory notifications grouped per app, read only while
- * the listener has them, and never stored; and the footer that closes it and arms the next scheduled summary.
- */
 @Suppress("LongParameterList")
 @HiltViewModel
 class NotificationSummaryViewModel @Inject internal constructor(
@@ -48,7 +44,6 @@ class NotificationSummaryViewModel @Inject internal constructor(
     private val settings: SettingsRepository,
     private val scheduler: SummaryScheduler,
     private val openRequests: SummaryOpenRequests,
-    /** Runs the grouping below, so notifications are not re-grouped and re-sorted on the main thread. */
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
     private val sheet = MutableStateFlow(SheetFlags())
@@ -79,9 +74,6 @@ class NotificationSummaryViewModel @Inject internal constructor(
             permissionDenied = flags.permissionDenied,
         )
     }
-        // Only while the sheet's route is collecting (plus a short grace for a rotation or a brief stop):
-        // eagerly, every notification or index change re-grouped the summary even with the sheet closed.
-        // The event handlers read uiState.value, which stays fresh while that collector is subscribed.
         .flowOn(derivationDispatcher)
         .stateIn(
             scope = viewModelScope,
@@ -141,7 +133,6 @@ class NotificationSummaryViewModel @Inject internal constructor(
         sheet.value = if (opened) SheetFlags() else sheet.value.copy(openFailed = true)
     }
 
-    // Notifications spec rule 17: a notification with nothing to fire falls back to its app.
     private fun launchApp(appId: AppEntryId): Boolean = appLauncher.launch(appId).also { launched ->
         if (launched) appIndex.markLaunched(appId)
     }

@@ -228,7 +228,6 @@ class HomeGesturesTest {
         gestures.handle(ArbiterEffect.DragMoved("a", 60f))
         gestures.handle(ArbiterEffect.DragMoved("a", 120f))
         gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
-        // A repeated commit effect sees no armed machine and writes nothing more.
         gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
 
         assertEquals(listOf<HomeEvent>(HomeEvent.Reorder("a", "b")), events)
@@ -244,7 +243,6 @@ class HomeGesturesTest {
         gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
 
         assertEquals(listOf("b", "a", "c"), gestures.drag.order(stored))
-        // The state moved on, to the written order or any other: the drop is forgotten for good.
         gestures.drag.sync(listOf("b", "a", "c"))
         assertEquals(stored, gestures.drag.order(stored))
     }
@@ -422,7 +420,6 @@ class HomeGesturesTest {
 
     private val maps = PreviewData.entry("Maps", "M")
 
-    /** Puts Maps on a favourite row and runs an armed row swipe on it toward the given side. */
     private fun commitRowSwipe(towardThumb: Boolean) {
         gestures.appsById = mapOf(rowId(maps.id) to maps)
         bounds.update(RowLayer.Favourites, rowId(maps.id)) { Rect(0f, 600f, 900f, 700f) }

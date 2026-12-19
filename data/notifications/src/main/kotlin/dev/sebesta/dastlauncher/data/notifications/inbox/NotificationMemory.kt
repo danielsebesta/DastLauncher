@@ -25,7 +25,6 @@ internal class NotificationMemory(
 
     fun find(key: String): IncomingNotification? = records[key]?.notification
 
-    /** True when the record was dropped, which is only the auto-cancel case. */
     fun onOpened(key: String): Boolean {
         val current = records[key] ?: return false
         if (!current.notification.flags.autoCancel) return false

@@ -19,7 +19,6 @@ import dev.sebesta.dastlauncher.feature.settings.backup.ExportRequestSource
 import dev.sebesta.dastlauncher.feature.settings.backup.ImportRequestSource
 import java.time.LocalDate
 
-/** The values a test exports, and the phone an import meets, without a store in sight. */
 internal object BackupFixtures {
     val writtenOn: LocalDate = LocalDate.of(2026, 12, 13)
 
@@ -85,7 +84,6 @@ internal object BackupFixtures {
     )
 }
 
-/** Answers every export with [BackupFixtures]' values, dated the day it was asked for. */
 internal class FakeExportRequests : ExportRequestSource {
     var writtenOn: LocalDate? = null
         private set
@@ -96,7 +94,6 @@ internal class FakeExportRequests : ExportRequestSource {
     }
 }
 
-/** Builds the plan request over [device], so a test can refuse an import the way an unloaded app index is refused. */
 internal class FakeImportRequests(private val device: DeviceSnapshot = BackupFixtures.device) : ImportRequestSource {
     var selected: Set<BackupSection>? = null
         private set
@@ -107,7 +104,6 @@ internal class FakeImportRequests(private val device: DeviceSnapshot = BackupFix
     }
 }
 
-/** Keeps the plans a restore confirmed, and can fail the way a store fails. */
 internal class FakeBackupApplier : BackupApplier {
     val applied = mutableListOf<ImportPlan>()
 

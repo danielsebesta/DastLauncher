@@ -45,14 +45,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The first run's favourites picker (onboarding spec rule 7): a search field, then the suggestions as their own
- * ticked section, then one tickable row per app the phone has in lettered sections, a running count and one Done
- * button. The suggested rows start ticked; the user can untick them where they stand.
- *
- * A row is one toggleable target: the whole row ticks, TalkBack reads it as a checkbox with its state, and the row
- * keeps its place in the list while it is ticked.
- */
 @Composable
 internal fun FavouritePickerScreen(
     state: FavouritePickerState,
@@ -225,7 +217,6 @@ private fun PickerRow(row: FavouritePickerRow, onToggle: () -> Unit) {
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        // The row is the target, so the box only shows the state.
         Checkbox(checked = row.isSelected, onCheckedChange = null)
     }
 }

@@ -41,7 +41,6 @@ internal class PlatformShortcutRepository @Inject constructor(
         }
         cache[app.id]?.let { return it }
         val read = withContext(io) { platform.query(app.id) }
-        // Nothing about a Private Space app stays in memory once its popup is gone.
         if (app.profileKind != ProfileKind.Private) cache.put(app.id, read)
         return read
     }
@@ -79,17 +78,14 @@ internal class PlatformShortcutRepository @Inject constructor(
         icons.removeIf { it.packageName == packageName }
     }
 
-    /** A paused profile cannot launch anything, so its rows and icons leave memory on first sight. */
     private fun dropProfile(profileSerial: Long) {
         cache.removeIf { it.profileSerial == profileSerial }
         icons.removeIf { it.profileSerial == profileSerial }
     }
 
     private companion object {
-        /** Shortcut lists of the last apps opened; each list is a handful of rows. */
         const val CACHE_ENTRY_BUDGET = 64
 
-        /** About fifty icons at the row size on a high-density screen: every shortcut of the last ten apps opened. */
         const val ICON_BUDGET_BYTES = 4 * 1024 * 1024
     }
 }

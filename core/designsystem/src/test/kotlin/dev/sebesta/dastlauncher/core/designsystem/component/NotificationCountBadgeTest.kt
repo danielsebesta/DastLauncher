@@ -55,7 +55,6 @@ class NotificationCountBadgeTest {
         assertEquals("More than 99 notifications", description)
         composeRule.onNodeWithContentDescription(description).assertIsDisplayed()
         composeRule.onNodeWithText("99+", useUnmergedTree = true).assertExists()
-        // The capped label comes from the string resource, never a hard-coded "+" in Kotlin.
         assertEquals("99+", context.getString(R.string.designsystem_notification_count_capped, "99"))
     }
 
@@ -76,7 +75,6 @@ class NotificationCountBadgeTest {
 
         composeRule.onNodeWithText(expected, useUnmergedTree = true).assertExists()
         composeRule.onAllNodesWithText("3", useUnmergedTree = true).fetchSemanticsNodes().let { nodes ->
-            // No ASCII "3" text node should be shown for the badge digits.
             assertEquals(0, nodes.size)
         }
     }

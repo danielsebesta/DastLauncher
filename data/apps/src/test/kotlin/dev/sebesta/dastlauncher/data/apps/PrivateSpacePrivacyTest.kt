@@ -33,12 +33,6 @@ import java.util.Locale
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as LibraryHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
 
-/**
- * The locked Private Space at the repository level, in the pattern of ARK's PrivateSpaceNoTraceTest and
- * PrivateIconsForgottenTest: while locked, no label, package or icon of a private app is in the shared listing,
- * in a search corpus built the way `data/search` builds it, in launch history or in any text form. The personal
- * app going through the same pipes leaves its traces, so the private absence is not an empty pipe.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
@@ -74,7 +68,6 @@ class PrivateSpacePrivacyTest {
         )
     }
 
-    /** The corpus `data/search` searches: the shared entries plus the private ones while unlocked. */
     private val AppIndex.searchCorpus: List<AppEntry>
         get() = entries + privateSpace?.takeUnless { it.isLocked }?.entries.orEmpty()
 
@@ -108,8 +101,6 @@ class PrivateSpacePrivacyTest {
         assertTrue(index.profiles.none { it.serial == private.serial })
         assertFalse(index.toString().contains(SENTINEL))
         assertFalse(index.toString().contains("secret"))
-        // Nothing was ever drawn unlocked, so nothing needs forgetting; the loader still knows the serial, which
-        // is what keeps its memory-cache policy off for the private profile.
         assertTrue(icons.forgottenProfiles.isEmpty())
         assertEquals(private.serial, icons.privateProfileSerial.value)
     }
@@ -128,7 +119,6 @@ class PrivateSpacePrivacyTest {
         assertTrue(unlocked.entries.none { it.id.profileSerial == private.serial })
         assertTrue(unlocked.profiles.none { it.serial == private.serial })
 
-        // The personal app leaves its trace; the private one does not.
         repository.markLaunched(AppEntryId("p", "p.Main", personal.serial))
         repository.markLaunched(AppEntryId("secret", "secret.Main", private.serial))
         advanceUntilIdle()
@@ -137,7 +127,6 @@ class PrivateSpacePrivacyTest {
             history.recorded,
         )
 
-        // The lock arrives as a fresh snapshot (ProfilesChanged), not as a profile-unavailable broadcast.
         platform.profiles = listOf(personal, private.copy(isQuietModeEnabled = true))
         platform.send(PlatformEvent.ProfilesChanged)
         advanceUntilIdle()
@@ -150,7 +139,6 @@ class PrivateSpacePrivacyTest {
         assertFalse(locked.toString().contains("secret"))
         assertEquals(listOf(private.serial), icons.forgottenProfiles)
 
-        // A package event for the locked profile resurrects nothing and forgets nothing twice.
         platform.send(PlatformEvent.PackagesChanged(11, listOf("secret")))
         advanceUntilIdle()
         assertTrue(repository.index.value.privateSpace?.entries?.isEmpty() == true)
@@ -219,7 +207,6 @@ class PrivateSpacePrivacyTest {
         assertEquals(SENTINEL, entry.systemLabel)
         assertEquals(HiddenLevel.Shown, entry.hiddenLevel)
 
-        // The read path drops private keys outright and keeps the personal ones.
         val read = customisationOf(
             labels = listOf(
                 CustomLabel(

@@ -15,21 +15,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.ui.SheetEnvironment
 import dev.sebesta.dastlauncher.feature.apppopup.ui.ShortcutSheetHost
 import dev.sebesta.dastlauncher.feature.apppopup.ui.sampleAppState
 
-/**
- * App sheet, shortcut sheet or folder sheet.
- *
- * [appIcon] replaces the stand-in letter icon in the app sheet's header; the host draws the entry's real icon.
- * [memberIcon] draws a folder member's real icon, as its favourite row does (rule 36); a letter stands in without it.
- * [loadShortcutIcon] reads a shortcut's own icon, [sizePx] wide, off the main thread; without it, or when it finds
- * nothing, a letter stands in.
- * [state] is the subject: header, shortcuts, limits and which actions apply. The sheet does not read
- * installed apps, shortcuts or notifications. [widget] and [notifications] are drawn, in that order,
- * only when [state] says those blocks are visible. [folderWidget] is the folder sheet's own widget slot;
- * [widget] stays the app sheet's, including a member app sheet opened on top of a folder.
- *
- * Rename, hide and the folder picker are navigation inside the sheet. [onEvent] is what the user
- * decided: launch, favourite, folder, rename, hide, app info, uninstall, create shortcut and close.
- */
 @Composable
 fun AppPopupScreen(
     state: AppPopupUiState,

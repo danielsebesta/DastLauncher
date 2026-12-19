@@ -48,7 +48,6 @@ internal class KeepResultsAtStartTest {
         composeRule.waitForIdle()
     }
 
-    /** A list moved off its start by something other than the user's finger, as on the device. */
     private fun nudge() {
         composeRule.runOnIdle { runBlocking { listState.scrollToItem(2, 10) } }
         composeRule.waitForIdle()

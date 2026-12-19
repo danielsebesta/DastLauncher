@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The Folder popup draws a member's real icon from the entry its row id names (app-popup rule 36). */
 class RowIdTest {
     @Test
     fun aRowIdNamesBackTheEntryItWasMadeFrom() {

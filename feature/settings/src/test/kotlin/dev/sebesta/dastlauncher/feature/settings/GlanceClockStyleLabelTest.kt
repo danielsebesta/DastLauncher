@@ -12,7 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The Settings clock-style row names every style the glance sheet offers, in English and in Czech. */
 @RunWith(RobolectricTestRunner::class)
 class GlanceClockStyleLabelTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

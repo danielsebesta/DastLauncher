@@ -37,7 +37,6 @@ class IconSafeZoneTest {
             AppIconShape.Squircle.glyphSafeZoneFraction() >
                 AppIconShape.Circle.glyphSafeZoneFraction(),
         )
-        // The expressive outlines pinch, so none of them beats the circle by much.
         for (shape in AppIconShape.entries.filter { it.isExpressive }) {
             assertTrue(
                 "$shape",

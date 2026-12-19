@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
-/** Enabled transport controls for the visible card. Omitted actions are not shown (spec 2.6 rule 27). */
 data class MediaCardTransport(
     val showPrevious: Boolean,
     val previousEnabled: Boolean,

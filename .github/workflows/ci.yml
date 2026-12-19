@@ -1,13 +1,5 @@
 name: CI
 
-# Manual-only while GitHub-hosted minutes are unavailable: this private repo
-# exhausted its Actions minutes on 2026-12-13, so jobs fail at startup with a
-# spending-limit annotation. The primary CI gate is local instead -
-# tools/ci.ps1 mirrors the shard commands below verbatim (keep in sync both
-# ways). This workflow stays the canonical Linux run for when minutes are
-# restored; re-enabling is a one-line revert of the trigger block below to
-# pull_request / push as before. pr-title.yml is untouched and likewise will
-# not run while the billing wall persists.
 on:
   workflow_dispatch:
 
@@ -18,15 +10,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Parallel shards on separate runners; the aggregator job below keeps the
-# historical "build" status check name. GitHub Actions has no YAML anchors,
-# so the setup steps repeat per job. settings.gradle.kts auto-includes every
-# module under core/, data/ and feature/, but the test shards list modules
-# explicitly: when adding a module with tests, add its test task to one shard.
-# Update these lists whenever a module is added, removed or renamed: a stale
-# task (e.g. :core:pins:test after #132) fails the whole shard at task-graph time.
-# JVM library modules (dastlauncher.jvm.library) have `test`, Android modules
-# have `testDebugUnitTest`.
 jobs:
   lint:
     runs-on: ubuntu-latest

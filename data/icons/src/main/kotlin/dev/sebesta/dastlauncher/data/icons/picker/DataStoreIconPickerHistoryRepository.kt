@@ -32,7 +32,6 @@ internal val Context.iconPickerHistoryStore by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-/** The picker recents/favourites store, distinct from the per-app choice store. */
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class IconPickerHistoryDataStore

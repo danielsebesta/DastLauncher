@@ -9,7 +9,6 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The ready-made themes are only bundles of values the Appearance rows already store (parity C13). */
 class ThemePresetTest {
     @Test
     fun theCatalogueHasSixUniquelyNamedThemes() {

@@ -39,11 +39,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Screenshot goldens for Wave 1 segmented components and translucent wallpaper card surface.
- *
- * Record with `./gradlew :core:designsystem:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1600dp-xhdpi")

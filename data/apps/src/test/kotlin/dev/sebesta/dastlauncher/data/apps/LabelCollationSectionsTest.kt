@@ -9,10 +9,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.util.Locale
 
-/**
- * Sections and sort keys for a language list. Robolectric, because the collation is Android ICU, which the plain
- * unit-test android.jar only stubs.
- */
 @RunWith(RobolectricTestRunner::class)
 class LabelCollationSectionsTest {
     private val czech = LabelCollation(listOf(Locale.forLanguageTag("cs")))
@@ -32,7 +28,6 @@ class LabelCollationSectionsTest {
         val order = listOf("Cesta", "Četa", "Chata", "Hora", "Zebra").map { czech.sortKey(it).sectionOrder }
 
         assertEquals(order.sorted(), order)
-        // Cesta, Četa and Chata share the C section.
         assertEquals(3, order.toSet().size)
     }
 
@@ -55,7 +50,6 @@ class LabelCollationSectionsTest {
 
     @Test
     fun `a label in an unlisted script is transliterated before filing`() {
-        // Greek is not one of the listed languages, so the name files by its Latin reading.
         assertEquals("A", czech.sortKey("Αλφα").section)
         assertTrue(czech.normalizedKey("Αλφα").startsWith("a"))
     }

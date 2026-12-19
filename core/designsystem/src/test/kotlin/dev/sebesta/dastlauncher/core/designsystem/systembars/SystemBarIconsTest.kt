@@ -5,11 +5,6 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * The bar icon tone for every theme, wallpaper, dim, screen and popup or sheet: on home it follows the wallpaper under
- * the dim (and the top scrim under the status bar) with the scrim of an open popup or sheet over it, never the theme;
- * on search and under the list scrim it follows that surface.
- */
 class SystemBarIconsTest {
     private enum class Theme(val surface: Color, val sheet: Color) {
         Light(surface = Color(0xFFFBF8FF), sheet = Color(0xFFEFEDF4)),
@@ -24,7 +19,6 @@ class SystemBarIconsTest {
 
     private enum class Screen { Home, HomeListOpen, Search }
 
-    /** What is open over home: nothing, a centred popup (Row or Folder popup) or a modal sheet. */
     private enum class Over { Nothing, Popup, Sheet }
 
     private data class Row(
@@ -42,7 +36,6 @@ class SystemBarIconsTest {
             Screen.Home -> SystemBarBackdrop.overWallpaper(
                 hint = row.wallpaper.hint,
                 dim = row.dim,
-                // Home's top scrim is the opposite tone of its text: black under light text, white under dark.
                 statusScrim = if (row.wallpaper == Wallpaper.Bright && row.dim < 0.5f) LIGHT_SCRIM else DARK_SCRIM,
             )
 
@@ -56,20 +49,15 @@ class SystemBarIconsTest {
     }
 
     private fun homeRows(theme: Theme): List<Row> = listOf(
-        // Home: the theme never matters; a light theme on a dark wallpaper keeps light icons (bug 3).
         Row(theme, Wallpaper.Dark, 0f, Screen.Home, Over.Nothing, darkStatus = false, darkNavigation = false),
         Row(theme, Wallpaper.Dark, 0.25f, Screen.Home, Over.Nothing, darkStatus = false, darkNavigation = false),
         Row(theme, Wallpaper.Stock, 0.39f, Screen.Home, Over.Nothing, darkStatus = false, darkNavigation = false),
         Row(theme, Wallpaper.Bright, 0f, Screen.Home, Over.Nothing, darkStatus = true, darkNavigation = true),
         Row(theme, Wallpaper.Bright, 0.25f, Screen.Home, Over.Nothing, darkStatus = true, darkNavigation = true),
-        // A strong dim over a bright wallpaper turns it dark behind both bars.
         Row(theme, Wallpaper.Bright, 0.8f, Screen.Home, Over.Nothing, darkStatus = false, darkNavigation = false),
-        // A popup's scrim over a dark wallpaper keeps light icons in both bars, whatever the theme (pass 2, bug 5).
         Row(theme, Wallpaper.Dark, 0.25f, Screen.Home, Over.Popup, darkStatus = false, darkNavigation = false),
         Row(theme, Wallpaper.Stock, 0.30f, Screen.Home, Over.Popup, darkStatus = false, darkNavigation = false),
-        // Over a bright wallpaper the 32 % scrim leaves it light enough for dark icons.
         Row(theme, Wallpaper.Bright, 0f, Screen.Home, Over.Popup, darkStatus = true, darkNavigation = true),
-        // A sheet: its scrim at the status bar, the sheet itself at the navigation bar.
         Row(
             theme,
             Wallpaper.Dark,
@@ -92,7 +80,6 @@ class SystemBarIconsTest {
 
     private fun surfaceRows(theme: Theme): List<Row> = Wallpaper.entries.flatMap { wallpaper ->
         listOf(0f, 0.25f, 0.8f).flatMap { dim ->
-            // Search and the open list follow their own surface whatever the wallpaper is (bug 4).
             listOf(Screen.HomeListOpen, Screen.Search).map { screen ->
                 val light = theme == Theme.Light
                 Row(theme, wallpaper, dim, screen, Over.Nothing, darkStatus = light, darkNavigation = light)
@@ -140,7 +127,6 @@ class SystemBarIconsTest {
         val DARK_SCRIM = Color.Black.copy(alpha = 0.32f)
         val LIGHT_SCRIM = Color.White.copy(alpha = 0.32f)
 
-        // Material's scrim role at the sheet scrim's 32 %, as BottomSheetDefaults.ScrimColor draws it.
         val POPUP_SCRIM = Color.Black.copy(alpha = 0.32f)
     }
 }

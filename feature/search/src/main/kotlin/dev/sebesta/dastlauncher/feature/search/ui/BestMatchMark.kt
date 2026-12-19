@@ -10,7 +10,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.search.R
 
-/** The Enter key on the best match, so that the highlight is never colour alone (section 5). */
 @Composable
 internal fun BestMatchMark(modifier: Modifier = Modifier) {
     Icon(

@@ -31,12 +31,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the clock-style picker's body with every style previewed and one selected, as tall as its content so no row
- * is cut off.
- *
- * Record with `./gradlew :feature:glance:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h2800dp-xhdpi")

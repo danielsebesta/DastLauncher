@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** The marked music apps (parity M3) and the usage-breaker pause seconds (parity T5) ride the settings catalog. */
 class BackupMusicAndBreakerSettingsTest {
     @Test
     fun musicAppPackagesAndPauseSecondsRoundTrip() {

@@ -12,7 +12,6 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailDoubleTapState
 import dev.sebesta.dastlauncher.feature.home.rail.RailFirstTap
 import kotlin.math.hypot
 
-/** Drives [RailDoubleTapMachine] for [HomeGestures], preserving pre-tap column state on double-tap lock. */
 internal class RailDoubleTapHost(
     private val controller: RailController,
     private val column: HomeColumnState,
@@ -62,7 +61,6 @@ internal class RailDoubleTapHost(
     }
 }
 
-/** Tracks empty-space taps at rest so a second tap within the system timeout and slop runs [action]. */
 internal class EmptySpaceDoubleTapTracker {
     var action: GestureAction = GestureAction.Nothing
     var slop: Float = 0f

@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.search.match
 
 import dev.sebesta.dastlauncher.data.search.normalize.NameForm
 
-/** The source ranges that [spans] (compact indices) cover in this reading of a name, merged where they touch. */
 internal fun NameForm.rangesOf(spans: List<IntRange>): List<MatchRange> {
     if (!hasSourceOffsets) return emptyList()
     val ranges = ArrayList<MatchRange>(spans.size)
@@ -19,7 +18,6 @@ internal fun NameForm.rangesOf(spans: List<IntRange>): List<MatchRange> {
     return ranges
 }
 
-/** Better tier first, then fewer edits, then an earlier word, then an earlier character. */
 internal fun FieldMatch.isBetterThan(other: FieldMatch): Boolean = when {
     tier != other.tier -> tier < other.tier
     distance != other.distance -> distance < other.distance

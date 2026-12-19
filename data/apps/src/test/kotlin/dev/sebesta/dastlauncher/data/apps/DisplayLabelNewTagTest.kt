@@ -6,7 +6,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The label every surface shows, and the "New" tag's time window. */
 class DisplayLabelNewTagTest {
     @Test
     fun `line breaks of every kind become spaces`() {
@@ -19,7 +18,6 @@ class DisplayLabelNewTagTest {
 
     @Test
     fun `invisible formatting characters are dropped`() {
-        // Zero-width space, bidi marks and a byte-order mark must not split identical names.
         assertEquals("Alpha", displayLabel("Al\u200Bpha", "example.alpha"))
         assertEquals("Alpha", displayLabel("\u200EAlpha\u200F", "example.alpha"))
         assertEquals("Alpha", displayLabel("\uFEFFAlpha", "example.alpha"))

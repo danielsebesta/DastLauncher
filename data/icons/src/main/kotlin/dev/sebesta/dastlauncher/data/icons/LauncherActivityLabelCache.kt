@@ -4,17 +4,12 @@ import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.resolve.monogramFromDisplayLabel
 import java.util.Locale
 
-/** Label text for one package; never logged because launcher labels may name Private Space apps. */
 internal class LauncherActivityLabel(private val text: String) {
     fun monogram(locale: Locale): String = monogramFromDisplayLabel(text, locale)
 
     override fun toString(): String = "LauncherActivityLabel(redacted)"
 }
 
-/**
- * Caches launcher activity labels per package so symbol resolution does not query PackageManager every frame.
- * Entries drop when the package changes ([forget]).
- */
 internal class LauncherActivityLabelCache(
     private val locale: () -> Locale = { Locale.getDefault() },
 ) {

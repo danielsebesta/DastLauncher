@@ -29,7 +29,6 @@ private const val GEAR_TOOTH_OUT = 1f
 private const val GEAR_TOOTH_IN = 0.8f
 private const val GEAR_HOLE = 0.3f
 
-/** The favourites glyph: a star, outlined at rest and filled while selected, so selection is not colour alone. */
 internal fun DrawScope.drawStarGlyph(
     center: Offset,
     size: Float,
@@ -52,15 +51,10 @@ internal fun DrawScope.drawStarGlyph(
     drawPath(path, color, alpha, glyphStyle(size, filled))
 }
 
-/** The "#" glyph: a small circle, outlined at rest and filled while selected. */
 internal fun DrawScope.drawCircleGlyph(center: Offset, radius: Float, color: Color, alpha: Float, filled: Boolean) {
     drawCircle(color, radius, center, alpha, glyphStyle(radius * 2f, filled))
 }
 
-/**
- * The Settings glyph: a gear drawn as a path, not U+2699, so it stays non-tofu at every font scale and mirrors with
- * the rail on the Left thumb side (home and rail spec rule 18).
- */
 internal fun DrawScope.drawGearGlyph(
     center: Offset,
     size: Float,
@@ -75,8 +69,6 @@ internal fun DrawScope.drawGearGlyph(
     val hole = outer * GEAR_HOLE
     path.reset()
     path.fillType = PathFillType.EvenOdd
-    // Rounded teeth: each tooth tip and valley is a quadratic curve through the midpoint between
-    // neighbouring points, so the gear reads soft like the rounded symbols instead of a sharp star.
     val points = List(GEAR_TEETH * 2) { step ->
         val radius = if (step % 2 == 0) tooth else valley
         val angle = -PI / 2 + step * PI / GEAR_TEETH
@@ -95,7 +87,6 @@ internal fun DrawScope.drawGearGlyph(
 
 private fun glyphStyle(size: Float, filled: Boolean): DrawStyle = if (filled) Fill else Stroke(size * OUTLINE_SHARE)
 
-/** The filled star shown in the letter bubble while the favourites entry is selected. */
 @Composable
 internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
     val path = remember { Path() }
@@ -111,7 +102,6 @@ internal fun StarGlyph(color: Color, modifier: Modifier = Modifier) {
     }
 }
 
-/** The filled gear shown in the letter bubble while the Settings entry is selected. */
 @Composable
 internal fun GearGlyph(color: Color, modifier: Modifier = Modifier) {
     val path = remember { Path() }

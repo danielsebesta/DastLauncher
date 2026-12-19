@@ -35,11 +35,6 @@ import java.io.InputStream
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Reads packs from the system. A pack's resources exist only as named entries of another app, so looking them up by
- * name is the one route the platform offers; the pack's signature strings are its public interface (icon pack spec
- * section 6). Discovery sees only the apps the manifest's `queries` entries make visible.
- */
 @Singleton
 internal class AndroidIconPackPlatform @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -106,7 +101,6 @@ internal class AndroidIconPackPlatform @Inject constructor(
         resources.clear()
     }
 
-    /** Every pack that answers [signature], as an action and as a category on a main activity. */
     private fun matches(signature: String): List<String> =
         listOf(Intent(signature), Intent(Intent.ACTION_MAIN).addCategory(signature))
             .flatMap(::query)
@@ -133,7 +127,6 @@ internal class AndroidIconPackPlatform @Inject constructor(
             label = info.applicationInfo?.loadLabel(packageManager)?.toString() ?: packPackage,
         )
     } catch (_: PackageManager.NameNotFoundException) {
-        // The pack can disappear between discovery and the stamp; the next refresh reports it again.
         null
     }
 
@@ -151,13 +144,9 @@ internal class AndroidIconPackPlatform @Inject constructor(
     }
 
     private companion object {
-        // The file in which a pack lists its icons: <item component="ComponentInfo{package/activity}" drawable="…"/>
-        // and <calendar component="…" prefix="…"/>, as xml resources, raw resources or assets.
         const val APP_FILTER = "appfilter"
         const val DRAWABLE_LIST = "drawable"
 
-        // The icon pack spec's six signatures: three actions, two categories and the themed one, each also queried as
-        // a category, because packs differ in which form they use.
         val PACK_SIGNATURES = setOf(
             "org.adw.launcher.THEMES",
             "com.novalauncher.THEME",

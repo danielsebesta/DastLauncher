@@ -102,12 +102,6 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
 private fun invalidSections(flags: Map<BackupSection, Boolean>): Set<BackupSection> =
     flags.filterValues { invalid -> invalid }.keys
 
-/**
- * Sections the file does not carry. Usage history is absent by design when it was not exported and an
- * import keeps the current history then, so it never counts as missing here. Listed shortcuts are the
- * same: a file from before the section existed carries none, and importing it keeps the registry, so
- * it must not warn that replacing the section clears what is on this phone.
- */
 private fun missingSections(obj: JsonValue.Obj): Set<BackupSection> {
     val missing = linkedSetOf<BackupSection>()
     if ("settings" !in obj.fields && "webSearch" !in obj.fields) missing += BackupSection.SETTINGS
@@ -133,10 +127,6 @@ private fun readUsageSection(obj: JsonValue.Obj): UsageSection {
     }
 }
 
-/**
- * The listed registry, or null values when the file has no such section. Missing is valid and keeps
- * the registry; present but unreadable is invalid and also keeps it, reported as an invalid section.
- */
 private fun readListedSection(obj: JsonValue.Obj): ListedSection {
     val parsed = if ("listedShortcuts" in obj.fields) {
         readSection(obj, "listedShortcuts", ::readListedShortcut)
@@ -150,12 +140,6 @@ private fun readListedSection(obj: JsonValue.Obj): ListedSection {
     }
 }
 
-/**
- * The modes section, or null values when the file has none. Missing is valid and keeps the modes on
- * the phone; present but unreadable (including more modes than the model allows) is invalid and also
- * keeps them, reported as an invalid section. Unknown sections elsewhere in the file are ignored by
- * this decoder, which is why the format stays version 1.
- */
 private fun readModesSection(obj: JsonValue.Obj): ModesSection {
     val parsed = if ("modes" in obj.fields) readSection(obj, "modes", ::readMode) else null
     return when {

@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The rail's key steps, shared by home and the widget picker. */
 class RailKeysTest {
     @Test
     fun theArrowsAndTheShouldersStepOneEntry() {

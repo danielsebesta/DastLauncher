@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/** A non-gesture way out of a placeholder, in the order the spec lists the buttons. */
 enum class WidgetRecoveryAction {
     SetUp,
     Remove,

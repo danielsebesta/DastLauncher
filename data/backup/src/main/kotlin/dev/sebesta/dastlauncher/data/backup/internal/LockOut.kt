@@ -9,9 +9,6 @@ internal fun repairLockOut(settings: BackupSettings): Pair<BackupSettings, List<
     val choices = settings.choices.toMutableMap()
     val repairs = mutableListOf<String>()
     if (!searchReachable(settings)) {
-        // The glance search button has no live store the applier can write, so a repair that only set
-        // its flag would report a fix that never lands. Swipe up is the gesture whose default opens
-        // search, and gesture bindings are applied, so the repair goes through it.
         flags[SettingKey.GLANCE_SEARCH_BUTTON] = true
         choices[SettingKey.GESTURE_SWIPE_UP] = SettingKey.OPEN_SEARCH
         repairs += BackupCodec.REPAIR_SEARCH_BUTTON

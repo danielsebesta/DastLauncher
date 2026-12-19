@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The Dast Button's logo choice in a backup: written as a flag, and off for a file that predates it. */
 class DastButtonLogoBackupMappingTest {
     @Test
     fun theChoiceIsExportedAsAFlag() {

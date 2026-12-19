@@ -5,17 +5,6 @@ import android.provider.Settings
 import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.data.search.R
 
-/**
- * A device settings screen search offers (search spec rule 11). The list is fixed because Android has no public way to
- * search the Settings app; each page opens through its public `Settings.ACTION_*` intent, and a page whose intent the
- * device does not answer is left out.
- *
- * @property action the intent action from the API level the page was added in
- * @property keywordsRes the synonyms that find the page, in the language of the resource: the accent folding of
- *   [dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer] makes them match without their accents
- */
-// The action names are compile-time strings, so the newest one is inlined on every API level and does no harm: an
-// Android version that does not know the page simply never answers the intent, and the page is left out.
 @SuppressLint("InlinedApi")
 internal enum class SystemSettingPage(
     @StringRes val titleRes: Int,
@@ -78,7 +67,6 @@ internal enum class SystemSettingPage(
         Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS,
     ),
 
-    // There is no public action for the top-level notification page before Android 13, so older devices leave it out.
     Notifications(
         R.string.search_setting_notifications,
         R.string.search_setting_notifications_keywords,
@@ -140,7 +128,6 @@ internal enum class SystemSettingPage(
     ),
     ;
 
-    /** The id of the entry and its usage record: stable, so an opening counts after an update too. */
     val id: String get() = ID_PREFIX + name.lowercase()
 
     companion object {

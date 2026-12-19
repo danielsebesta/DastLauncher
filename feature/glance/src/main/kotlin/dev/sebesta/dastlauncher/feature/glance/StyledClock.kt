@@ -18,10 +18,6 @@ import dev.sebesta.dastlauncher.feature.glance.clock.ClockFace
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockSize
 import dev.sebesta.dastlauncher.feature.glance.clock.wallpaperInk
 
-/**
- * The header's clock in one of the typographic styles. TalkBack hears the full clock, marker included, whatever the
- * style draws.
- */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun StyledClock(
@@ -46,7 +42,6 @@ internal fun StyledClock(
                 onLongClick = onLongClick,
             )
             .semantics(mergeDescendants = true) {
-                // The dot matrix can carry the date in dots; TalkBack hears it with the time, in words.
                 val dotDate = style == GlanceClockStyle.DotMatrix && dotMatrix.showDate && date.isNotEmpty()
                 contentDescription = if (dotDate) {
                     "$clock, $date"

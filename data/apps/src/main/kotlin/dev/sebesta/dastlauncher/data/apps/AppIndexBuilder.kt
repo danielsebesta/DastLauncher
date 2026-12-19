@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/** Turns what the system listed into the sorted, sectioned [AppIndex]. A pure function of its inputs. */
 internal class AppIndexBuilder(
     private val collation: LabelCollation,
     private val marks: LaunchMarks,
@@ -26,8 +25,6 @@ internal class AppIndexBuilder(
         hideWhenLocked: Boolean = false,
     ): AppIndex {
         val shared = profiles.filter { it.kind != ProfileKind.Private }.sortedWith(profileOrder)
-        // Rule 48: nothing of the private space without Android 15+ and the home role. The platform only
-        // reports ProfileKind.Private from API 35; the flag is the same fact, so a fake cannot leak it either.
         val private = profiles.firstOrNull { it.kind == ProfileKind.Private }
             ?.takeIf { isHomeApp && supportsPrivateSpace }
         return AppIndex(
@@ -35,14 +32,11 @@ internal class AppIndexBuilder(
             sections = sectionsOf(sorted(shared.flatMap { entriesOf(it, activities, customisation) })),
             profiles = shared.map { AppProfile(it.serial, it.kind, it.isQuietModeEnabled) },
             canPauseProfiles = isHomeApp,
-            // Rule 55's entry exists on Android 15+ with the home role, even when no space exists yet.
             isPrivateSpaceEntryAvailable = supportsPrivateSpace && isHomeApp,
             privateSpace = private?.let { profile ->
                 PrivateSpace(
                     serial = profile.serial,
                     isLocked = profile.isQuietModeEnabled,
-                    // Android 16+ reports the system's own flag. Android 15 leaves it null, and DastLauncher's
-                    // own setting (off until settings wires it) fills that gap. Rule 54.
                     isHiddenWhenLocked = profile.isHiddenWhenLocked ?: hideWhenLocked,
                     entries = if (profile.isQuietModeEnabled) {
                         emptyList()
@@ -68,8 +62,6 @@ internal class AppIndexBuilder(
         val id = AppEntryId(activity.packageName, activity.activityName, profile.serial)
         val systemLabel = displayLabel(activity.label, activity.packageName)
         val isPrivate = profile.kind == ProfileKind.Private
-        // A renamed entry sorts and files by its custom label, and search keeps the system label (app index rule 29).
-        // A private entry is never renamed or hidden (rule 56), so no stored customisation ever reaches it.
         val label = if (isPrivate) {
             systemLabel
         } else {
@@ -100,7 +92,6 @@ internal class AppIndexBuilder(
         )
     }
 
-    // DastLauncher's own launcher entry stays in the list like any other app, so settings is always reachable.
     private fun isSelfEntry(activity: PlatformActivity): Boolean = activity.packageName == ownPackageName
 
     private fun sorted(entries: List<AppEntry>): List<AppEntry> =
@@ -122,8 +113,6 @@ internal class AppIndexBuilder(
         const val PERCENT = 100
         val profileOrder = compareBy<PlatformProfile>({ it.kind }, { it.serial })
 
-        // Identical labels: personal before work, then the system label, package and activity, so the order is
-        // the same from run to run.
         val entryOrder = compareBy<Pair<AppEntry, SortKey>> { it.second.sectionOrder }
             .thenComparator { a, b -> a.second.collationKey.compareTo(b.second.collationKey) }
             .thenBy { it.first.profileKind }

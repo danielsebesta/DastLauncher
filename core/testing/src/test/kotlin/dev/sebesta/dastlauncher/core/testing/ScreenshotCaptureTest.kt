@@ -18,7 +18,6 @@ class ScreenshotCaptureTest {
 
     @Test
     fun nearWhiteThemeSurfacesCarryAPicture() {
-        // Material light surfaces are off-white (0xFFFFFBFE and kin), never pure white.
         assertFalse(isBlankPixel(0xFFFFFBFE.toInt()))
         assertFalse(isBlankPixel(0xFFFEF7FF.toInt()))
     }
@@ -33,8 +32,6 @@ class ScreenshotCaptureTest {
 
     @Test
     fun aUniformCaptureIsBlankWhateverItsColourIs() {
-        // #FAFAFA is the window background an unswapped Robolectric surface copies back as; it is no
-        // picture either, and neither is a uniform black a not-yet-drawn surface could show.
         val windowBackground = 0xFFFAFAFA.toInt()
         assertTrue(isBlankCaptureSamples(listOf(windowBackground, windowBackground, windowBackground)))
         assertTrue(isBlankCaptureSamples(listOf(0xFF000000.toInt(), 0xFF000000.toInt())))

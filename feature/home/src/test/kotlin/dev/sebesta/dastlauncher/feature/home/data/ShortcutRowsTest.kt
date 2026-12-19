@@ -163,7 +163,6 @@ class ShortcutRowsTest {
     }
 }
 
-/** First letter upper-cased, "#" for the rest; enough to pin the merge without the platform collation. */
 private object FakeLabelSections : LabelSections {
     override fun sectionOf(label: String): String =
         label.firstOrNull()?.takeIf { it.isLetter() }?.uppercase() ?: AppSection.OTHER

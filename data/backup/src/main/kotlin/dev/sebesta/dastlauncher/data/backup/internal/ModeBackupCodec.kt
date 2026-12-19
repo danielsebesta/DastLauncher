@@ -3,19 +3,6 @@ package dev.sebesta.dastlauncher.data.backup.internal
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.BackupMode
 
-/*
- * The `modes` backup section. Format stays version 1: the decoder reads
- * named fields only, so an older build ignores this section instead of
- * refusing the file (verified against the current decoder; D11). A file
- * without the section keeps the modes on the phone, exactly like listed
- * shortcuts; a present-but-unreadable section is invalid and also keeps
- * them. Wallpaper references and NFC tag ids have no field here and no
- * field in BackupMode, so they cannot be written at all.
- *
- * Caps mirror the model (16 modes, 512 entries per list, 40-char names)
- * without depending on it; the storage codec re-applies them on import.
- */
-
 internal fun modeNode(mode: BackupMode): JsonValue.Obj {
     val fields = linkedMapOf<String, JsonValue>(
         "id" to JsonValue.Str(mode.id),
@@ -62,12 +49,6 @@ internal fun readMode(value: JsonValue): ItemRead<BackupMode> {
     )
 }
 
-/**
- * Entries of one list, or null when the list is present but unreadable.
- * A private entry is dropped, never restored; an unknown profile or a
- * malformed entry invalidates the section rather than guessing. A missing
- * list reads as empty: older writers may omit an empty list.
- */
 private fun readModeEntries(obj: JsonValue.Obj, key: String): List<AppReference>? {
     val raw = obj.fields[key] ?: return emptyList()
     val array = raw as? JsonValue.Arr ?: return null
@@ -86,7 +67,6 @@ private fun readModeEntries(obj: JsonValue.Obj, key: String): List<AppReference>
 
 private data class ModeScheduleRead(val days: List<Int>, val startMinute: Int, val endMinute: Int)
 
-/** A partial or out-of-range schedule drops the schedule, never the whole mode. */
 private fun readModeSchedule(obj: JsonValue.Obj): ModeScheduleRead? {
     val daysArray = obj.fields["scheduleDays"] as? JsonValue.Arr ?: return null
     val start = obj.int("scheduleStartMinute") ?: return null
@@ -97,7 +77,6 @@ private fun readModeSchedule(obj: JsonValue.Obj): ModeScheduleRead? {
     return ModeScheduleRead(days.distinct().sorted(), start, end)
 }
 
-/** Mode names are shown as labels, so bidi-override and control characters are refused, as for other labels. */
 private fun String.isSafeModeName(): Boolean =
     isNotBlank() && none { char ->
         char in MODE_BIDI_CONTROLS || (char.isISOControl() && char != '\t' && char != '\n')

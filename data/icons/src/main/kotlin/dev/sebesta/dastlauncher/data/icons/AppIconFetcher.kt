@@ -9,13 +9,6 @@ import coil3.fetch.ImageFetchResult
 import coil3.request.Options
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
-/**
- * Loads the icon of one [AppEntryId] from the two-layer cache or the system. Coil runs it on the loader's fetcher
- * dispatcher, so disk reads, PNG decoding and `PackageManager` icon loading stay off the main thread.
- *
- * On a memory miss, [diskCache] is checked before calling [IconPipeline.render]. Private Space icons bypass the disk
- * cache on both read and write.
- */
 internal class AppIconFetcher(
     private val request: IconRequest,
     private val pipeline: IconPipeline,

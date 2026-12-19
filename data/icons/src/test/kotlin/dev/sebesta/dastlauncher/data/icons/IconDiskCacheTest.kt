@@ -124,7 +124,6 @@ class IconDiskCacheTest {
         seedCache.clear()
         assertTrue(singleFileSize > 0L)
 
-        // Room for at most 2 entries: writing 3 evicts the oldest one, and reading an older one keeps it fresh.
         val boundedCache = IconDiskCache(dir, maxBytes = singleFileSize * 2L + 64L, clock = { now })
         val k1 = IconDiskCacheKey.of(
             iconRequest(id = mail.copy(packageName = "pkg.one"), sizePx = 128),
@@ -146,7 +145,6 @@ class IconDiskCacheTest {
         boundedCache.write(k1, RenderedIcon(sampleBitmap(Color.RED, sizePx = 128), AppIconKind.Adaptive))
         now = 2_000L
         boundedCache.write(k2, RenderedIcon(sampleBitmap(Color.GREEN, sizePx = 128), AppIconKind.Adaptive))
-        // Touch k1 so k2 becomes the oldest by lastModified.
         now = 3_000L
         assertNotNull(boundedCache.read(k1))
         now = 4_000L
@@ -184,13 +182,11 @@ class IconDiskCacheTest {
         val dummyLoader = ImageLoader.Builder(context).build()
         val factory = AppIconFetcher.Factory(pipeline, defaultSizePx = 48, diskCache = diskCache)
 
-        // First fetch: miss -> renders from platform and writes through to disk.
         val first = factory.create(mail, Options(context, size = Size(48, 48)), dummyLoader).fetch()
         assertNotNull(first)
         assertEquals(listOf(mail), guardPlatform.loads)
         assertTrue(diskCache.totalSizeBytes() > 0L)
 
-        // Second fetch with a fresh pipeline (memory empty): disk hit -> platform is not called again.
         guardPlatform.loads.clear()
         val freshPipeline = IconPipeline(guardPlatform, diskCache = diskCache, privateProfileGuard = guard)
         val freshFactory = AppIconFetcher.Factory(freshPipeline, defaultSizePx = 48, diskCache = diskCache)
@@ -198,7 +194,6 @@ class IconDiskCacheTest {
         assertNotNull(second)
         assertTrue(guardPlatform.loads.isEmpty())
 
-        // Private app: never writes to disk.
         val sizeBeforePrivate = diskCache.totalSizeBytes()
         freshFactory.create(privateApp, Options(context, size = Size(48, 48)), dummyLoader).fetch()
         assertEquals(sizeBeforePrivate, diskCache.totalSizeBytes())

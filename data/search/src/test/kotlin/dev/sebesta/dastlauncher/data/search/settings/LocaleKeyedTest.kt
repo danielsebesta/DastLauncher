@@ -11,10 +11,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 
-/**
- * A language switch must be seen without a process restart: the built value follows the app's locales, and is
- * reused while they stay the same.
- */
 @RunWith(RobolectricTestRunner::class)
 internal class LocaleKeyedTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

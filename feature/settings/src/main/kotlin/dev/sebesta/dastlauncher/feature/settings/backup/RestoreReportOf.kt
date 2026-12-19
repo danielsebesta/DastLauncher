@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 
-/** What [plan] wrote, as the report shows it (settings spec rules 57-59). */
 internal fun restoreReport(plan: ImportPlan): RestoreReport = RestoreReport(
     changed = BackupSection.entries.mapNotNull { section ->
         val count = plan.extras.changedCounts[section] ?: 0

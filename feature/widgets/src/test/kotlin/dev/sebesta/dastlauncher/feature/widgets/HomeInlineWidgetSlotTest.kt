@@ -90,10 +90,8 @@ class HomeInlineWidgetSlotTest {
         }
         compose.waitForIdle()
 
-        // 2 cells * 72 dp = 144 dp, plus 16 dp vertical padding (8 dp top + 8 dp bottom).
         assertEquals(144, hostView.height)
         assertTrue(favouritesTopPx >= 160f)
-        // Inset applies 16 dp horizontal padding on each side -> 328 dp wide.
         assertEquals(328f to 144f, reported.last())
     }
 

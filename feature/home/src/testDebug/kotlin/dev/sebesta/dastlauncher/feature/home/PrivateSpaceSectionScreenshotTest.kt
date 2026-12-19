@@ -43,12 +43,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The private section at the end of the list: locked, only the header; unlocked, the header and its app
- * with the private badge. Light and dark.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -79,7 +73,6 @@ internal class PrivateSpaceSectionScreenshotTest(private val variant: Screenshot
                     reducedMotion = false,
                 ) {
                     Column(
-                        // Home draws the section on the wallpaper, so the stand-in wallpaper and its hint go behind it.
                         modifier = Modifier.fillMaxWidth().background(variant.wallpaperPaint)
                             .padding(Spacing.Medium)
                             .testTag(SCREEN_TAG),

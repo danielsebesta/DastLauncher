@@ -14,7 +14,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 
-/** A setting that is on or off. The whole row toggles, and the change takes effect at once. */
 @Composable
 fun SettingsSwitchRow(
     title: String,

@@ -19,20 +19,6 @@ import dev.sebesta.dastlauncher.feature.home.ShortcutSheetOriginState
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import kotlin.math.roundToInt
 
-/**
- * What every row of the column needs from the screen around it.
- *
- * @property highlighted the rail-chosen row as state, read per row through `derivedStateOf`: the surface
- *   never reads its value, so a scrub step recomposes only the rows whose highlight actually flips.
- * @property notifications each row's notifications as state, for the same reason: one app's new
- *   notification recomposes that app's rows, not the whole column.
- * @property showFavouriteLabels favourite rows draw their name; their icon is always drawn (settings spec rule 37).
- * @property drag the favourites drag preview; idle at rest, so rows draw exactly as they always have.
- * @property reducedMotion true when placement changes must be immediate rather than animated.
- * @property onReorderFavourite a favourite row asked to move from one block position to another, by the
- *   "Move up" and "Move down" actions: the non-gesture route to the same write-through a drag commits.
- * @property onDismissSuggestion dismisses one suggested row; only suggestion rows call it (parity H5).
- */
 @Immutable
 internal data class RowEnvironment(
     val thumbSide: ThumbSide,
@@ -51,27 +37,12 @@ internal data class RowEnvironment(
     val reducedMotion: Boolean = false,
     val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
     val onDismissSuggestion: (AppEntry) -> Unit = {},
-    /** A shortcut row was tapped, with its bounds for the start animation. */
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit = { _, _ -> },
-    /** A shortcut row asked for its sheet (long-press, swipe, keyboard or TalkBack action). */
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit = { _, _ -> },
-    /**
-     * Loads a shortcut's icon bitmap at [sizePx], or null for the letter plate. Supplied by the route from
-     * the resolver; rows never ask the system themselves.
-     */
     val loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
-    /**
-     * Changes when a shortcut icon must be asked for again in another style: the themed switch or
-     * the derived-glyph setting flipped. A row keys its icon load on it, as an app row re-asks.
-     */
     val shortcutIconRevision: Int = 0,
 )
 
-/**
- * Whether row [id] is in use in a way its own click does not see: chosen by the rail, held or dragged as a
- * favourite, or swiped. The row then wears the same plate a press gives it. Reads snapshot state, so call
- * it inside a per-row `derivedStateOf`: every row subscribes, but only a row whose answer flips recomposes.
- */
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
     highlighted.value == RowRef(layer, id) || drag.draggedKey == id || swipe.isSwiped(id)
 
@@ -88,7 +59,6 @@ private data class RowEventHandlers(
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit,
 )
 
-/** Everything a row needs from the screen around it, wired to home events. */
 @Composable
 internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): RowEnvironment {
     val gestures = scene.gestures
@@ -99,8 +69,6 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         scene.state.preferences.themedIcons,
         scene.state.preferences.deriveGlyph,
     ).hashCode()
-    // Wrapped once per map and handed over as state: the environment itself stays the same instance when
-    // only notifications change, so rows keep their remembered lambdas and actions.
     val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
     val notifications = rememberUpdatedState(wrappedNotifications)
     return remember(
@@ -120,8 +88,6 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             thumbSide = thumbSide,
             bounds = gestures.bounds,
             swipe = gestures.swipe,
-            // The state itself, never its value: reading it here would recompose the whole surface
-            // on every scrub step and hand every row a new environment.
             highlighted = gestures.highlightedState,
             notifications = notifications,
             onLaunch = handlers.onLaunch,
@@ -169,7 +135,6 @@ private fun rememberRowEventHandlers(onEvent: (HomeEvent) -> Unit): RowEventHand
 
 internal fun rowId(id: AppEntryId): String = "${id.packageName}/${id.activityName}/${id.profileSerial}"
 
-/** The entry a [rowId] names, or null when [rowId] is not one. Package and activity names never hold a slash. */
 internal fun entryIdOf(rowId: String): AppEntryId? {
     val parts = rowId.split('/')
     val serial = parts.getOrNull(2)?.toLongOrNull()

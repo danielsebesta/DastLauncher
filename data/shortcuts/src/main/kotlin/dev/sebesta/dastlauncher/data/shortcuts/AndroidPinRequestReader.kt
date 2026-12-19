@@ -17,10 +17,6 @@ internal class AndroidPinRequestReader @Inject constructor(
 
     override fun holdsHomeRole(): Boolean = launcherApps.hasShortcutHostPermission()
 
-    /**
-     * Shortcuts only: a widget pin request carries no shortcut, so it is left for the widget host that reads the same
-     * intent (widgets spec rule 19) and it answers null here.
-     */
     override fun read(intent: Intent): IncomingPinRequest? {
         val request = try {
             launcherApps.getPinItemRequest(intent)

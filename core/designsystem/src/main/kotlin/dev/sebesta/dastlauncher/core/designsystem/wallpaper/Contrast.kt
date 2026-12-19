@@ -24,7 +24,6 @@ internal fun relativeLuminance(color: SrgbColor): Double {
 internal fun contrastRatio(first: SrgbColor, second: SrgbColor): Double =
     luminanceContrastRatio(relativeLuminance(first), relativeLuminance(second))
 
-/** WCAG contrast ratio between two relative luminances. */
 internal fun luminanceContrastRatio(firstLuminance: Double, secondLuminance: Double): Double {
     val lighter = maxOf(firstLuminance, secondLuminance)
     val darker = minOf(firstLuminance, secondLuminance)
@@ -33,7 +32,6 @@ internal fun luminanceContrastRatio(firstLuminance: Double, secondLuminance: Dou
 
 private fun linearize(channel: Int): Double {
     val encoded = channel / 255.0
-    // WCAG 2.x uses the sRGB encoding cutoff, not the inverse of the 2.4 gamma curve.
     return if (encoded <= SRGB_ENCODING_CUTOFF) {
         encoded / SRGB_LINEAR_SLOPE
     } else {

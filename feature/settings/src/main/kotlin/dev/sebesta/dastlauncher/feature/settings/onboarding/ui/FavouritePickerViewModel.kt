@@ -22,14 +22,6 @@ import kotlin.time.Duration.Companion.seconds
 
 private val StopSharingAfterLastSubscriber = 5.seconds
 
-/**
- * The favourites picker of the first run (onboarding spec rule 7): the app index on the left, the user's ticks on the
- * right, and one write to the favourites store when they are done.
- *
- * The tick order is the order home shows, so ticking "Maps" before "Phone" puts Maps above Phone. The list itself
- * never reorders, so a tick never moves the row out from under the finger. The suggestions lead as their own
- * section above the lettered all-apps list and start ticked; unticking one leaves it in place, unticked.
- */
 @HiltViewModel
 internal class FavouritePickerViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
@@ -58,8 +50,6 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         )
 
     init {
-        // Rule 7's suggestion: only once, and only from the first snapshot, so unticking everything stays unticked
-        // when a package is installed behind the picker's back.
         viewModelScope.launch {
             val index = appIndex.index.first { it.status == AppIndexStatus.Ready }
             if (!suggested) {
@@ -105,8 +95,6 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         val needle = query.trim()
         val byId = index.pickableApps().associateBy { it.id }
         return FavouritePickerState(
-            // The suggestions section leads the list and is not narrowed by the search: it is the short way
-            // in, and the lettered list below is where a search looks.
             suggestions = if (needle.isEmpty()) {
                 suggestedIds.mapNotNull { id ->
                     byId[id]?.let { entry -> FavouritePickerRow(entry.id, entry.label, entry.id in picked) }
@@ -129,6 +117,5 @@ internal class FavouritePickerViewModel @Inject internal constructor(
         )
     }
 
-    /** How the picker leaves the screen, told apart from what it shows. */
     private data class Leaving(val isDone: Boolean = false, val isCancelled: Boolean = false)
 }

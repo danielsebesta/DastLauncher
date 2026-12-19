@@ -12,10 +12,6 @@ import java.io.ByteArrayInputStream
 import java.io.File
 import java.nio.file.Files
 
-/**
- * A stored custom-font reference is a plain name inside the fonts directory, never a path: a planted or
- * backup-restored traversal name must not resolve, be published, or delete a file outside that directory.
- */
 class CustomFontPathTraversalTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
@@ -25,7 +21,6 @@ class CustomFontPathTraversalTest {
     private fun store(newFileName: () -> String = { "font-fixed" }): CustomFontFiles =
         CustomFontFiles(fontsDirectory, { true }, newFileName)
 
-    /** A file outside the fonts directory, where a traversal reference would point. */
     private fun outsideFile(): File {
         fontsDirectory.mkdirs()
         return File(temporaryFolder.root, "secret").apply { writeText("not a font") }
@@ -98,7 +93,6 @@ class CustomFontPathTraversalTest {
         store.delete(CustomFont("font-1234"))
         assertFalse(font.exists())
 
-        // A missing plain name is still just missing, not an error.
         assertNull(store.file(CustomFont("font-missing")))
         store.delete(CustomFont("font-missing"))
     }

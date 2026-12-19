@@ -89,7 +89,6 @@ internal suspend fun LibraryDatabase.rewriteMembers(folderId: Long, members: Lis
     folderDao().insertMembers(members.mapIndexed { index, member -> member.copy(position = index) })
 }
 
-/** A folder name is trimmed and must stay non-empty. */
 internal fun normalisedFolderName(raw: String): String? {
     val trimmed = raw.trim()
     if (trimmed.isEmpty() || trimmed.length > MAX_FOLDER_NAME_LENGTH) return null

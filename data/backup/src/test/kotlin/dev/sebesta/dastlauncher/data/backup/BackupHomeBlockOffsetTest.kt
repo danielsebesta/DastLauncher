@@ -4,7 +4,6 @@ import dev.sebesta.dastlauncher.data.backup.internal.resolved
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The "Move clock & favourites" offset: absent in older files, so it must resolve to the default. */
 class BackupHomeBlockOffsetTest {
     @Test
     fun aMissingOffsetResolvesToTheDefault() {

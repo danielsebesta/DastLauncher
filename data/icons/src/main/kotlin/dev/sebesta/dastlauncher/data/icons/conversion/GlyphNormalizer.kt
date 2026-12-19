@@ -4,35 +4,16 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/**
- * Puts every themed glyph at the same optical size in its tile, whatever size it was drawn or extracted at.
- *
- * The tight bounding box of the alpha mask is measured together with how much of that box the glyph
- * actually covers. A solid block and a thin ring can share a bounding box yet read at very different
- * sizes, so the target is an optical size: the box side weighted by coverage, scaled so the result spans
- * [TARGET_FRACTION] of the tile. Dense glyphs end a little smaller than their box alone would make them,
- * sparse ones a little larger, and the correction is clamped so it can never dominate the box measure.
- *
- * The result is also capped by the shape's safe zone ([safeZoneFraction] of the tile, from the design
- * system): a glyph a person enlarged by hand stops at the zone instead of being clipped by a circle or a
- * cookie scallop. Upscaling is capped too, so a tiny extracted detail is not blown up into mush.
- *
- * Pure alpha-mask work on a small buffer, no Android types, so it is unit-testable on synthetic glyphs.
- */
 internal object GlyphNormalizer {
-    /** The share of the tile a normalised glyph's optical size spans. */
     const val TARGET_FRACTION = 0.60f
 
     private const val ALPHA_THRESHOLD = 0.1f
     private const val COVERED_THRESHOLD = 0.5f
 
-    // A small extracted logo still reaches the optical target; past 3x the working bitmap has no
-    // detail left to give and the glyph would only get softer, not bigger in any useful way.
     private const val MAX_UPSCALE = 3f
     private const val MIN_CORRECTION = 0.92f
     private const val MAX_CORRECTION = 1.12f
 
-    /** What was measured in one alpha mask. [coverage] is over the whole tile, [boxCoverage] over the box. */
     data class Measure(
         val left: Int,
         val top: Int,
@@ -46,7 +27,6 @@ internal object GlyphNormalizer {
         val isEmpty: Boolean get() = right < left || bottom < top
     }
 
-    /** Measures the tight box and coverage of [alpha], or an empty measure when nothing is drawn. */
     fun measure(alpha: FloatArray, width: Int, height: Int): Measure {
         var left = width
         var top = height
@@ -83,13 +63,6 @@ internal object GlyphNormalizer {
         )
     }
 
-    /**
-     * The scale that takes [measure] to the optical target in a tile of [tileSize] pixels.
-     *
-     * [glyphScalePercent] is the per-icon size setting: 100 is the automatic size, and a hand-set value
-     * multiplies it before the safe-zone cap, so the cap still wins over the hand. [safeZoneFraction] is
-     * the shape's cap as a share of the tile; pass 1 to disable it.
-     */
     fun scaleFor(
         measure: Measure,
         tileSize: Int,
@@ -98,8 +71,6 @@ internal object GlyphNormalizer {
     ): Float {
         if (measure.isEmpty || tileSize <= 0) return 1f
         val boxSide = max(measure.boxWidth, measure.boxHeight).toFloat()
-        // Coverage correction: a sparse glyph (thin strokes, a ring) reads smaller than its box, a solid
-        // one reads at full box size. sqrt keeps the correction gentle across the coverage range.
         val correction = (MIN_CORRECTION + (MAX_CORRECTION - MIN_CORRECTION) * (1f - sqrt(measure.boxCoverage)))
             .coerceIn(MIN_CORRECTION, MAX_CORRECTION)
         val handScale = glyphScalePercent.coerceIn(
@@ -111,10 +82,6 @@ internal object GlyphNormalizer {
         return min(min(wanted, safeCap), MAX_UPSCALE)
     }
 
-    /**
-     * [alpha] resampled so its glyph sits centred at the optical target size. An empty mask, or one
-     * already at the target, comes back as a copy at the same size; the buffer size never changes.
-     */
     fun normalize(
         alpha: FloatArray,
         width: Int,
@@ -144,11 +111,6 @@ internal object GlyphNormalizer {
         return result
     }
 
-    /**
-     * [alpha] thickened by dilation: every pixel takes the strongest alpha within [radius] pixels, with a
-     * soft falloff so the edge stays anti-aliased. Radius 0 returns a copy. This is the per-icon outline
-     * setting; it runs before normalisation so the thicker glyph is still measured at its final size.
-     */
     fun dilate(alpha: FloatArray, width: Int, height: Int, radius: Int): FloatArray {
         if (radius <= 0) return alpha.copyOf()
         val result = FloatArray(alpha.size)

@@ -26,14 +26,9 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchBlock
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
 
-/**
- * Turns what the engine found into what the screen draws: result rows matched to their index entries, the chips, the
- * row Enter opens, and the cards of sources that cannot answer yet.
- */
 internal class SearchResponseMapper(private val index: AppIndex) {
     private val appsBySearchId: Map<String, AppEntry> = index.searchableApps().associateBy { it.id.toSearchId() }
 
-    /** The synthetic Private Space row's id while the index still offers it; a stale answer maps to nothing. */
     private val syntheticId: String? = index.privateSpaceSearchEntryId()
 
     fun map(response: SearchResponse?, banners: List<SearchBanner>, selectedFilter: SearchSource?): Mapped {
@@ -80,7 +75,6 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         is TypedValueResult, is WebResult -> null
     }
 
-    /** An app row needs its index entry, for the profile it opens in; a contact and a shortcut carry all they need. */
     private fun rowOfEntry(result: EntryResult): SearchRow? = when (result.source) {
         SearchSource.Apps -> when {
             result.id == syntheticId -> SearchRow.PrivateSpace(result.id, result.entry.title)
@@ -103,7 +97,6 @@ internal class SearchResponseMapper(private val index: AppIndex) {
             usageKey = result.entry.usageKey,
         )
 
-        // The settings provider answers with this device's settings screens and DastLauncher's own settings.
         SearchSource.Settings ->
             if (result.id == LauncherSettingsEntry.ID) {
                 SearchRow.Settings(result.id, result.entry.title, result.entry.usageKey)
@@ -133,14 +126,12 @@ internal class SearchResponseMapper(private val index: AppIndex) {
         }
     }
 
-    /** A card stands in for a source's block while the text is long enough for it and it has no rows (section 3). */
     private fun bannerBlocks(text: String, banners: List<SearchBanner>, rowBlocks: List<SearchBlock.Rows>) =
         banners
             .filter { banner -> rowBlocks.none { it.source == banner.source } }
             .filter { text.count(Char::isLetterOrDigit) >= it.source.minTextLength }
             .map { SearchBlock.Banner(it) }
 
-    /** The key of the row or chip that Enter opens; null for an answer that has nothing to open, such as `5/0`. */
     private fun keyOf(result: SearchResult, chips: List<ActionChip>): String? = when (result) {
         is EntryResult -> rowOfEntry(result)?.key
 
@@ -182,6 +173,5 @@ internal fun AppEntry.toRow() = SearchRow.App(
     },
 )
 
-/** The identity of the app that a result row stands for, or null when it has left the index. */
 internal fun AppIndex.appIdOf(result: EntryResult): AppEntryId? =
     searchableApps().firstOrNull { it.id.toSearchId() == result.id }?.id

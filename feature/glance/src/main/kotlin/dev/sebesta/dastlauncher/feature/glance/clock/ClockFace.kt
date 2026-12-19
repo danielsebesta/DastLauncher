@@ -11,17 +11,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 
-/**
- * The time of day drawn in [style]: the one place that maps a style to its composable. It draws only; whoever holds
- * it adds the tap and the accessibility description, so the same face serves the header and its preview tile.
- *
- * Digits keep their left-to-right order in a right-to-left layout, as a time does everywhere else; the face as a whole
- * still takes the layout's start edge from its parent.
- *
- * @param clock the device's own clock text; a text without hours and minutes is drawn whole.
- * @param dotMatrix how the dot-matrix style draws, read by that style alone.
- * @param dateDots the numeric date the dot matrix draws under the time when its date option is on; empty for none.
- */
 @Composable
 internal fun ClockFace(
     style: GlanceClockStyle,

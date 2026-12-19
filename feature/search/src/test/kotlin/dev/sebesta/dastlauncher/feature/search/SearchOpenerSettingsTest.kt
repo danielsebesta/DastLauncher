@@ -29,10 +29,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Search rule 11: a settings row either opens DastLauncher's own settings or the device page it stands for, and a
- * device that no longer answers the page keeps search open with its snackbar.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchOpenerSettingsTest {
     private val index = FakeAppIndexRepository()

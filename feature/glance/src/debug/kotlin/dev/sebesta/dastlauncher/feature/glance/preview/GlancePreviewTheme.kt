@@ -5,10 +5,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 
-/**
- * The theme for the header's previews and screenshot tests: seeded colours and a stand-in wallpaper instead of the
- * device's, so the output is the same on every machine.
- */
 @Composable
 internal fun GlancePreviewTheme(
     wallpaper: GlancePreviewWallpaper = GlancePreviewWallpaper.Light,

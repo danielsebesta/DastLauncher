@@ -19,10 +19,6 @@ import java.io.IOException
 private val EngineIdKey = stringPreferencesKey("web_engine")
 private val AcknowledgedEnginesKey = stringSetPreferencesKey("acknowledged_web_engines")
 
-/**
- * Keeps the chosen engine id, and the engines the user has allowed to receive typed text, in the existing engine
- * file. A missing or unknown id reads as [WebEngine.Default].
- */
 internal class DataStoreWebEngineRepository(private val store: DataStore<Preferences>) :
     WebEngineRepository,
     WebPrivacyAcknowledgements {
@@ -45,7 +41,6 @@ internal class DataStoreWebEngineRepository(private val store: DataStore<Prefere
     override suspend fun acknowledge(engineId: String) {
         if (!canAcknowledgeWebTarget(engineId)) return
         store.edit { prefs ->
-            // A new set: DataStore forbids mutating the stored one in place.
             prefs[AcknowledgedEnginesKey] = prefs[AcknowledgedEnginesKey].orEmpty() + engineId
         }
     }

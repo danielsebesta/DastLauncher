@@ -6,10 +6,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The outline itself needs Android graphics, so these tests read [MorphingTileShape.corners] — the same read
- * `createOutline` makes in the draw phase — and leave the rounded outline to `RoundedCornerShape`.
- */
 class MorphingTileShapeTest {
     @Test
     fun `one stable shape follows the corner state when its corners are read`() {

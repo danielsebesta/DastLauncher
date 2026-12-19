@@ -13,18 +13,12 @@ import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostIds
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 
-/**
- * Answers another app's request to pin a shortcut (app-popup rules 41 to 48) or a widget (widgets rules 19 to 21): a
- * translucent surface over the requesting app, so the user never leaves it and home never comes to the front. Any
- * intent without a usable request closes it at once.
- */
 @AndroidEntryPoint
 class PinRequestActivity : ComponentActivity() {
     private val viewModel: PinRequestViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
         enableLauncherEdgeToEdge(darkTheme = true)
         setContent {
             AppTheme {
@@ -42,14 +36,12 @@ class PinRequestActivity : ComponentActivity() {
         if (savedInstanceState == null) viewModel.open(intent)
     }
 
-    /** A newer request replaces the confirmation on screen, which the session treats as cancelled (rule 46). */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         viewModel.open(intent)
     }
 
-    // The widget host starts the provider's configure screen, so its answer can only come back here.
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

@@ -30,7 +30,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Home draws one button in the corner, the Dast Button, and its Quick actions tap opens the X5 sheet. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class DastButtonHomeTest {

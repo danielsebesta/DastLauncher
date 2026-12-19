@@ -10,7 +10,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The system finds the confirmation through the manifest, package by package, the way it sends the request. */
 @RunWith(RobolectricTestRunner::class)
 class PinRequestActivityTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
@@ -22,7 +21,6 @@ class PinRequestActivityTest {
         assertEquals(listOf("dev.sebesta.dastlauncher.pin.PinRequestActivity"), names)
     }
 
-    /** Widget pins use the same confirmation (app-popup rule 49, widgets section 2.5). */
     @Test
     fun theLauncherHandlesWidgetPinRequests() {
         val names = activitiesFor(LauncherApps.ACTION_CONFIRM_PIN_APPWIDGET)

@@ -5,10 +5,6 @@ import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Duration
 import java.time.Instant
 
-/**
- * The in-memory set of active sessions and their per-session controller callbacks. All access happens on the main
- * thread; nothing here is persisted (spec 2.6, 2.8).
- */
 internal class SessionTracker(
     private val clock: () -> Instant,
     private val pausedDuration: () -> Duration? = { MediaCardSelector.pausedVisibleDuration },
@@ -16,10 +12,8 @@ internal class SessionTracker(
     private val sessions = LinkedHashMap<String, SessionState>()
     private val callbacks = mutableMapOf<String, MediaController.Callback>()
 
-    /** Runs after a session re-reads its state; the repository recomputes the card there. */
     var onChanged: (() -> Unit)? = null
 
-    /** Replaces the tracked set with [controllers], keeping hide and paused-since state by key or package. */
     fun sync(
         controllers: List<SessionController>,
         profileKindOf: (String) -> ProfileKind,
@@ -40,14 +34,8 @@ internal class SessionTracker(
         (sessions.keys - seen).forEach(::releaseOrKeepPaused)
     }
 
-    /**
-     * A player that drops its session while paused would take the card with it, so a paused session stays for the
-     * keep window (spec 2.6 rule 29); a play on the card still reaches its controller. A playing or stopped session
-     * that leaves goes at once, so Stop keeps hiding the card.
-     */
     private fun releaseOrKeepPaused(key: String) {
         val last = sessions[key] ?: return
-        // A player may drop its session in the same breath as the pause, before the callback ran: read it once more.
         val reread = readSession(last, last.controller, last.listOrder, last.profileKind)
         val paused = listOf(reread, last).firstOrNull { it.pausedAt != null }
         val pausedAt = paused?.pausedAt
@@ -57,7 +45,6 @@ internal class SessionTracker(
         if (keep) sessions[key] = paused.copy(playbackState = MediaPlaybackState.Paused) else remove(key)
     }
 
-    /** Re-reads one session after its controller reported a change, then notifies [onChanged]. */
     fun changed(key: String) {
         val state = sessions[key] ?: return
         sessions[key] = readSession(state, state.controller, state.listOrder, state.profileKind)

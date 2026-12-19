@@ -1,30 +1,5 @@
 package dev.sebesta.dastlauncher.core.model
 
-/*
- * Weekly usage report (queue point 21a): screen time, most-used apps and
- * unlocks, aggregated locally from usage-stats-shaped inputs.
- *
- * Privacy contract, enforced by construction rather than by the UI:
- * - Opt-in, default off: [WeeklyUsageAggregator] returns
- *   [WeeklyUsageResult.Disabled] unless [WeeklyUsagePreferences.enabled].
- * - Private Space app names and packages never appear in the output. Private
- *   foreground time is folded into the total screen time only: no separate
- *   row, no app count, no launch count, so the report cannot attribute time
- *   to the Private Space or reveal what is inside it.
- * - Work (and clone) profiles are reported as their own sections, never
- *   merged into the personal top-apps list.
- * - Nothing here is serialisable and nothing may be written to backup or
- *   logs. The only backup-eligible value is the opt-in flag itself. Inputs
- *   must not be logged either; [DailyAppUsage.toString] redacts Private
- *   Space identity as a second line of defence.
- *
- * The Android layer (not in this patch) reads `UsageStatsManager` daily
- * buckets and keyguard-hidden unlock events and maps them into these inputs;
- * day boundaries come from the local time zone there, so DST-shortened or
- * lengthened days bucket correctly here.
- */
-
-/** User opt-in for the weekly report. Default off; turning it off discards data. */
 data class WeeklyUsagePreferences(
     val enabled: Boolean = false,
 ) {
@@ -33,11 +8,6 @@ data class WeeklyUsagePreferences(
     }
 }
 
-/**
- * One app's foreground time on one day, as a daily usage-stats bucket gives
- * it. For [ProfileKind.Private] the caller should already pass blank
- * [packageName]/[label]; the aggregator ignores them either way.
- */
 class DailyAppUsage(
     val dayStartEpochMs: Long,
     val packageName: String,
@@ -55,11 +25,6 @@ class DailyAppUsage(
         }
 }
 
-/**
- * Raw inputs for one report window. [dayStartsEpochMs] are the local-midnight
- * boundaries inside the window, ascending, first equal to [windowStartEpochMs];
- * typically 7 entries. [unlockEpochMs] are keyguard-dismissed timestamps.
- */
 class WeeklyUsageInput(
     val windowStartEpochMs: Long,
     val windowEndEpochMs: Long,
@@ -74,26 +39,21 @@ class WeeklyUsageInput(
 }
 
 sealed interface WeeklyUsageResult {
-    /** Opt-in is off: the caller must not even query usage stats. */
     data object Disabled : WeeklyUsageResult
 
-    /** Opted in, but usage access was not granted in system settings. */
     data object NoUsageAccess : WeeklyUsageResult
 
     data class Ready(val report: WeeklyUsageReport) : WeeklyUsageResult
 }
 
-/** One app in a top-apps list. Never a Private Space app. */
 data class TopAppUsage(
     val packageName: String,
     val label: String,
     val foregroundMillis: Long,
     val launchCount: Int,
-    /** Share of the whole window's screen time, 0..1000 (tenths of a percent). */
     val sharePermille: Int,
 )
 
-/** Per-profile section. [kind] is Personal, Work or Clone, never Private. */
 data class ProfileUsageSection(
     val kind: ProfileKind,
     val totalForegroundMillis: Long,
@@ -102,7 +62,6 @@ data class ProfileUsageSection(
 
 data class DayUsage(
     val dayStartEpochMs: Long,
-    /** All profiles including unattributed Private Space time. */
     val foregroundMillis: Long,
     val unlockCount: Int,
 )
@@ -110,18 +69,15 @@ data class DayUsage(
 data class WeeklyUsageReport(
     val windowStartEpochMs: Long,
     val windowEndEpochMs: Long,
-    /** All profiles; Private Space time included but unattributed. */
     val totalForegroundMillis: Long,
     val averageDailyForegroundMillis: Long,
     val totalUnlocks: Int,
     val days: List<DayUsage>,
-    /** Personal first, then Work, then Clone; empty sections omitted except Personal. */
     val sections: List<ProfileUsageSection>,
 ) {
     val isEmpty: Boolean
         get() = totalForegroundMillis == 0L && totalUnlocks == 0
 
-    /** Index into [days] of the heaviest day, or null when there is no screen time. */
     val busiestDayIndex: Int?
         get() = days.indices
             .filter { days[it].foregroundMillis > 0L }
@@ -132,7 +88,6 @@ object WeeklyUsageAggregator {
     const val DEFAULT_TOP_APPS: Int = 5
     const val MAX_TOP_APPS: Int = 20
 
-    /** Bounds on untrusted-shaped input so aggregation work stays trivial. */
     const val MAX_SAMPLES: Int = 5_000
     const val MAX_UNLOCK_EVENTS: Int = 10_000
     const val MAX_LABEL_CHARS: Int = 80
@@ -169,7 +124,6 @@ object WeeklyUsageAggregator {
         )
     }
 
-    /** Running totals; Private Space counts toward the day and the total but never enters the app map. */
     private class Tally(dayCount: Int) {
         val dayForeground = LongArray(dayCount)
         val appTotals = LinkedHashMap<Pair<ProfileKind, String>, AppTotal>()
@@ -203,7 +157,6 @@ object WeeklyUsageAggregator {
         val tally = Tally(dayStarts.size)
         input.samples.take(MAX_SAMPLES).forEach { sample ->
             val dayIndex = dayIndexByStart[sample.dayStartEpochMs] ?: return@forEach
-            // A single app cannot be in the foreground longer than the day.
             val clamped = minOf(sample.foregroundMillis, dayLengths[dayIndex])
             if (clamped > 0L) tally.record(sample, dayIndex, clamped)
         }
@@ -248,7 +201,6 @@ object WeeklyUsageAggregator {
         return if (inside.firstOrNull() == windowStart) inside else listOf(windowStart) + inside
     }
 
-    /** Exact duplicate timestamps are one unlock; events outside the window are dropped. */
     private fun countUnlocks(
         unlockEpochMs: List<Long>,
         dayStarts: List<Long>,
@@ -269,11 +221,6 @@ object WeeklyUsageAggregator {
     private fun sharePermille(part: Long, whole: Long): Int =
         if (whole <= 0L) 0 else ((part * PERMILLE) / whole).toInt().coerceIn(0, PERMILLE.toInt())
 
-    /**
-     * Labels are app-controlled text: strip control and bidi-override
-     * characters, collapse whitespace, cap the length, fall back to the
-     * package name when nothing readable remains.
-     */
     private fun sanitiseLabel(raw: String?, packageName: String): String {
         val cleaned = raw
             ?.filterNot { it.isISOControl() || it in BIDI_OVERRIDES }

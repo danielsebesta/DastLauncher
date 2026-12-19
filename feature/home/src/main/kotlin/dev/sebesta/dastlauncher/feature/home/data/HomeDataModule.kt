@@ -16,11 +16,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.AndroidDastButtonDevice
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonDevice
 import javax.inject.Singleton
 
-/**
- * The one place that decides where home gets its favourites, folders, settings and launches. Apps come from the app
- * index ([dev.sebesta.dastlauncher.data.apps.AppIndexRepository], bound by `:data:apps`); favourites, folders, names
- * and hidden levels are persisted by `:data:library`.
- */
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface HomeDataModule {

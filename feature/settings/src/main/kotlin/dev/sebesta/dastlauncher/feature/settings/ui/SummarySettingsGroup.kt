@@ -32,11 +32,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The scheduled notification summary on the Notifications page (notifications spec §2.9, opt-in): the switch, and
- * while it is on, up to four daily times. Turning it on asks for the notification permission first, with a line on
- * why; a refusal keeps it off and says where to allow it.
- */
 @Composable
 internal fun SummarySettingsGroup(
     state: SettingsUiState,
@@ -101,7 +96,6 @@ internal fun SummarySettingsGroup(
     }
 }
 
-/** The times of the enabled schedule, as the page lists them under their own heading. */
 @Composable
 private fun SummaryTimesSection(
     schedule: SummarySchedule,
@@ -120,7 +114,6 @@ private fun SummaryTimesSection(
     }
 }
 
-/** Why the switch needs the notification permission, before the system asks for it (notifications spec rule 3). */
 @Composable
 private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit) {
     AlertDialog(
@@ -140,7 +133,6 @@ private fun SummaryPermissionDialog(onExplain: () -> Unit, onNotNow: () -> Unit)
     )
 }
 
-/** DastLauncher's own notification page; a device without it falls back to the general settings. */
 private fun Context.openNotificationSettings() {
     val page = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
     try {

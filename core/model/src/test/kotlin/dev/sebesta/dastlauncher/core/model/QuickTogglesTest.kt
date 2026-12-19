@@ -67,14 +67,12 @@ class QuickTogglesTest {
                 env(sdkInt = 33, flashStrengthMaxLevel = 5),
             ).flashlightStrengthLevels,
         )
-        // Below API 33 the strength API does not exist, whatever the flag says.
         assertNull(
             capability(
                 QuickToggle.Flashlight,
                 env(sdkInt = 32, flashStrengthMaxLevel = 5),
             ).flashlightStrengthLevels,
         )
-        // A maximum of 1 is just on/off; unknown maximum claims nothing.
         assertNull(
             capability(
                 QuickToggle.Flashlight,
@@ -122,7 +120,6 @@ class QuickTogglesTest {
             assertEquals(QuickToggleReason.VpnIsSystemControlled, c.reason)
             assertEquals(QuickToggleSettingsDestination.VpnSettings, c.settingsDestination)
         }
-        // ACTION_VPN_SETTINGS exists only from API 24.
         assertEquals(
             QuickToggleSettingsDestination.WirelessSettings,
             capability(QuickToggle.Vpn, env(sdkInt = 23)).settingsDestination,
@@ -158,7 +155,6 @@ class QuickTogglesTest {
 
     @Test
     fun conservativeDefaultsClaimNoDirectToggleExceptFlashlightHardware() {
-        // Only sdkInt known: no flash, no grant, no hotspot, one output.
         val all = QuickToggles.classify(QuickToggleEnvironment(sdkInt = 35))
         assertTrue(all.none { it.kind == QuickToggleCapabilityKind.DirectToggle })
         assertEquals(

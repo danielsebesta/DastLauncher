@@ -10,10 +10,6 @@ import dev.sebesta.dastlauncher.data.icons.symbols.IconGlyphTintPalette
 
 internal val LocalAppIconLoader = staticCompositionLocalOf<AppIconLoader?> { null }
 
-/**
- * Makes [loader] the one that every [AppIcon] below draws with. Provide it once at the root of the app. Without a
- * loader, as in a test or a preview that does not need real icons, [AppIcon] draws the app's first letter.
- */
 @Composable
 fun ProvideAppIconLoader(loader: AppIconLoader?, content: @Composable () -> Unit) {
     if (loader is PlatformAppIconLoader) {
@@ -31,6 +27,5 @@ fun ProvideAppIconLoader(loader: AppIconLoader?, content: @Composable () -> Unit
     CompositionLocalProvider(LocalAppIconLoader provides loader, content = content)
 }
 
-/** Returns the active [AppIconPreloader], or [AppIconPreloader.NoOp] when no loader is provided. */
 @Composable
 fun rememberAppIconPreloader(): AppIconPreloader = LocalAppIconLoader.current?.preloader ?: AppIconPreloader.NoOp

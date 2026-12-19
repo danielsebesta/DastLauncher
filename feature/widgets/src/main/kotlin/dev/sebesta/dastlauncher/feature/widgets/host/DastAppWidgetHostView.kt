@@ -29,32 +29,20 @@ import android.view.View
 import android.view.ViewOutlineProvider
 import androidx.annotation.RequiresApi
 
-/**
- * The widget as home shows it. The platform view is a plain frame layout, so this subclass adds three things
- * (widgets spec rules 18, 30 and 31):
- *
- * - it clips the widget to the system widget corner radius on Android 12 and later;
- * - it reports its size to the provider whenever it changes;
- * - [claimTouch] takes the current touch from the widget's own views once home's gesture arbiter has decided it is a
- *   long-press. The widget's views get a cancel, even when a child asked its parent not to intercept.
- */
 internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(context) {
     private var claimed = false
     private var cancelling = false
     private var lastX = 0f
     private var lastY = 0f
 
-    /** Where the size goes; replaced in tests, which have no provider to tell. */
     internal var sizeReporter: (AppWidgetHostView, Float, Float) -> Unit = WidgetSizeReport::sendSafely
 
-    /** Called on ACTION_DOWN so the multi-widget slot remembers which widget a long-press started on. */
     internal var onTouchDown: (() -> Unit)? = null
 
     init {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) clipToSystemRadius()
     }
 
-    /** Hands the touch that is down to the host view; the widget's own views receive a cancel. */
     fun claimTouch() {
         if (claimed) return
         claimed = true
@@ -81,7 +69,6 @@ internal class DastAppWidgetHostView(context: Context) : AppWidgetHostView(conte
 
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean = claimed || super.onInterceptTouchEvent(ev)
 
-    // The view is a gesture sink, not a button: it never reacts to a click of its own.
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (!claimed) return super.onTouchEvent(event)

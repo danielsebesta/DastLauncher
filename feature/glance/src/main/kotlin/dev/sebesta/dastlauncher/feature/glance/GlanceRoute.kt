@@ -23,16 +23,6 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummarySheet
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryUiState
 import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewModel
 
-/**
- * The header with its view model: what home places at the top of its home layer.
- *
- * The calendar permission is asked for from here, and only when the prompt was tapped: only a screen can show the
- * system dialog. Returning to the screen re-reads the permission, which the user can grant or take away in the
- * device settings meanwhile. A long-press opens the glance / home menu sheet, whose "Notification summary" row opens
- * the summary sheet.
- *
- * @param clockReplacement drawn in the clock's place while a widget replaces it (parity W3); null keeps the clock.
- */
 @Composable
 fun GlanceRoute(
     modifier: Modifier = Modifier,
@@ -72,7 +62,6 @@ private fun GlancePermissionEffects(state: GlanceUiState, onGlanceEvent: (Glance
         onGlanceEvent(GlanceEvent.BluetoothPermissionAnswered(granted))
     }
     LaunchedEffect(state.bluetoothPermissionToAsk) {
-        // BLUETOOTH_CONNECT exists from Android 12; below that there is nothing to ask for.
         if (state.bluetoothPermissionToAsk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             bluetoothPermissionRequest.launch(Manifest.permission.BLUETOOTH_CONNECT)
         }
@@ -88,7 +77,6 @@ private fun GlanceResumeEffects(
     val currentOnSummaryEvent by rememberUpdatedState(onSummaryEvent)
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         currentOnGlanceEvent(GlanceEvent.Resumed)
-        // Coming back from the system's access page shows the summary's list at once.
         currentOnSummaryEvent(NotificationSummaryEvent.Resumed)
     }
 }
@@ -99,13 +87,10 @@ private fun rememberGlanceEventHandler(
     host: GlanceHomeMenuHost,
     onGlanceEvent: (GlanceEvent) -> Unit,
 ): (GlanceEvent) -> Unit {
-    // Read through updated states, so the handler stays one instance: the state changes every minute with the clock,
-    // and a new handler then recomposed the date and the slot along with the clock.
     val currentState by rememberUpdatedState(state)
     val currentHost by rememberUpdatedState(host)
     return remember(onGlanceEvent) {
         { event ->
-            // Search and Lock screen belong to the home surface around the header; app intents stay here.
             val tapAction = when (event) {
                 GlanceEvent.ClockTapped -> currentState.clockTapAction
                 GlanceEvent.DateTapped -> currentState.dateTapAction

@@ -4,7 +4,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The burst rule the listener's resync relies on: queued work plus at most one owed pass. */
 internal class RebuildCoalescerTest {
     @Test
     fun `the first offer drains and repeats during it fold into one more pass`() {

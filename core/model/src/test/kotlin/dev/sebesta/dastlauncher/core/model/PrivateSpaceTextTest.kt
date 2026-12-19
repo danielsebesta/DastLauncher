@@ -5,10 +5,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * App index spec rule 65: the private space and its entries print a type name and counts, never a label, so nothing of
- * a private app reaches a log line, an exception message or a test-failure message.
- */
 class PrivateSpaceTextTest {
     private val secret = AppEntry(
         id = AppEntryId(packageName = "com.$SENTINEL", activityName = "$SENTINEL.Main", profileSerial = PRIVATE_SERIAL),

@@ -8,12 +8,6 @@ import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.AndroidSQLiteDriver
 import java.io.File
 
-/**
- * Room's [SQLiteDriver] that treats an unreadable database file as disposable. Room hands [open] the resolved
- * file path; when opening or preparing on a corrupt file the driver deletes the file and its journal siblings and
- * retries once on a fresh, empty database, so a damaged store recreates its schema on the next open instead of
- * crashing every launch. Other SQLite failures still propagate.
- */
 class RecreateOnCorruptionDriver(
     private val delegate: SQLiteDriver = AndroidSQLiteDriver(),
 ) : SQLiteDriver {

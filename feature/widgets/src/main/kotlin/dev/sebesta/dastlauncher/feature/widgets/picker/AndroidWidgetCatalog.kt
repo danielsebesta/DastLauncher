@@ -36,7 +36,6 @@ internal class AndroidWidgetCatalog @Inject constructor(
         fun facts(packageName: String, profile: UserHandle): AppFacts =
             factsCache.getOrPut(packageName to profile) { loadAppFacts(packageName, profile) }
 
-        // One broken profile or provider must not crash the picker or hide every other widget.
         return runCatching { profiles.hostable() }.getOrDefault(emptyList())
             .flatMap { profile ->
                 runCatching { manager.getInstalledProvidersForProfile(profile) }

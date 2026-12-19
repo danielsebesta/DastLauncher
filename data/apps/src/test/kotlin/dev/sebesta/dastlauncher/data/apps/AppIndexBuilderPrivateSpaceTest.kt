@@ -13,10 +13,6 @@ import org.robolectric.RobolectricTestRunner
 import java.util.Locale
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/**
- * Building the sectioned index, above all that nothing of the Private Space shows without Android 15+ and the home
- * role. Robolectric, because building sorts through Android ICU collation.
- */
 @RunWith(RobolectricTestRunner::class)
 class AppIndexBuilderPrivateSpaceTest {
     private val now = 10_000_000L

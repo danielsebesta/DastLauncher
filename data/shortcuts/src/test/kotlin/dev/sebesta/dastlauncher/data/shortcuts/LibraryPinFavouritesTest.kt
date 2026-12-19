@@ -22,15 +22,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * A pin request against the favourites it would join: already there in favourites or a folder counts as pinned,
- * a listed shortcut taken out of favourites does not, and Private Space and widgets never reach the store.
- */
 internal class LibraryPinFavouritesTest {
     private val personal = ShortcutKey("com.example.app", "shortcut-1", ProfileKind.Personal)
     private val work = ShortcutKey("com.example.app", "shortcut-1", ProfileKind.Work)
 
-    // The one place a request is built, so a constructor change is a one-line fix here.
     private fun request(
         kind: PinRequestKind = PinRequestKind.Shortcut,
         profileKind: PinProfileKind = PinProfileKind.Personal,
@@ -160,7 +155,6 @@ internal class LibraryPinFavouritesTest {
         assertEquals(listOf(personal), store.listedWrites)
     }
 
-    /** The library store as a shelf: only what the test put there, and a record of listed writes. */
     private class FakeStore(
         favourites: List<FavouriteItem> = emptyList(),
         folders: List<Folder> = emptyList(),

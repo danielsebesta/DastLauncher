@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
-/** A calendar day is `prefix` plus the day, with no leading zero. */
 internal object CalendarSeries {
     fun drawableName(prefix: String, dayOfMonth: Int, drawableNames: Set<String>): String? {
         val name = dayNameOrNull(prefix, dayOfMonth)

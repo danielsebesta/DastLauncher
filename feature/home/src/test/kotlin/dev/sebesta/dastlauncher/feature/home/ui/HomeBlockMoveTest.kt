@@ -31,7 +31,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The edit mode of "Move clock & favourites": the handle, its non-gesture actions, reset and leaving. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeBlockMoveTest {

@@ -31,7 +31,6 @@ class LibraryHomeSourceTest {
         assertTrue(source.addFavourite(mail))
         assertTrue(source.addFavourite(music))
 
-        // A second source over the same database is what a restarted process reads.
         val restarted = LibraryHomeSource(store)
         assertEquals(listOf("maps", "mail", "music"), restarted.favourites.first().map { it.activityName() })
 
@@ -116,7 +115,6 @@ class LibraryHomeSourceTest {
     }
 }
 
-/** The activity a row points at. Rows hold identities, so a test reads the identity back. */
 private fun FavouriteItem.activityName(): String = when (this) {
     is FavouriteItem.App -> key.activityClass
     is FavouriteItem.Shortcut -> key.shortcutId

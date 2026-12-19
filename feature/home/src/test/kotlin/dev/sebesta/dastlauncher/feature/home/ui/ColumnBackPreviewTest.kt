@@ -3,9 +3,7 @@ package dev.sebesta.dastlauncher.feature.home.ui
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Progress → column/scrim mapping for predictive back; Robolectric cannot drive progressive back callbacks. */
 class ColumnBackPreviewTest {
-
     @Test
     fun zeroProgressKeepsTheStartScroll() {
         assertEquals(ColumnBackPreview(4, 120), columnBackPreviewScroll(0f, startIndex = 4, startOffset = 120))

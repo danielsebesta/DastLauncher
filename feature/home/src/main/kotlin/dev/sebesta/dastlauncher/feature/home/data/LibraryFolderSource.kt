@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-/** Home's folders and their writes, kept by `:data:library`. */
 internal class LibraryFolderSource @Inject constructor(private val store: LibraryStore) : HomeFolderSource {
     override val folders: Flow<List<Folder>> = store.folders
 

@@ -35,13 +35,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The track-change transition as the user meets it: cover and text cross over together on the spring, fast
- * skipping settles on the last track, a missing cover lands on the glyph, reduced motion swaps at once,
- * and TalkBack hears only the track that stays. Frames are captured mid-transition and once settled; the
- * captures are asserted non-blank here because the golden PNGs are recorded with the Roborazzi record task,
- * not carried in the snapshot that opened this change.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -102,8 +95,6 @@ class MediaCardTrackTransitionTest {
     }
 
     private fun captureSamples(): List<Color> {
-        // The shared settled capture: a plain capture can hand back the previous frame's surface under
-        // Robolectric, which would compare the old track against itself.
         val pixels = composeRule.onRoot()
             .captureNodeImageWhenSettled { composeRule.mainClock.advanceTimeByFrame() }
             .asImageBitmap()
@@ -134,9 +125,6 @@ class MediaCardTrackTransitionTest {
 
         show(track("Second Song", "Second Artist", positionMs = 0L))
         composeRule.mainClock.advanceTimeBy(MID_TRANSITION_MS)
-        // The frame after the change carries a picture and is not the old track: nothing flashed
-        // empty on the way. (The settled capture lets the spring finish; the direction and offsets
-        // themselves are pinned by MediaCardTransitionTest.)
         val mid = captureSamples()
         assertTrue(mid.toSet().size > 1)
         assertTrue("mid-transition frame should differ from the settled one", mid != before)
@@ -171,7 +159,6 @@ class MediaCardTrackTransitionTest {
     fun missingArtworkLandsOnTheGlyphInTheSameSlot() {
         val show = showCard(track("With Cover", "Artist"))
         val playLabel = context.getString(R.string.media_card_play)
-        // The play button is the one named target; the cover stays out of semantics.
         composeRule.onAllNodesWithContentDescription(playLabel).assertCountEquals(1)
 
         show(track("Without Cover", "Artist", art = null, positionMs = 0L))
@@ -190,7 +177,6 @@ class MediaCardTrackTransitionTest {
         val before = captureSamples()
         show(track("Second Song", "Second Artist", positionMs = 0L))
         composeRule.mainClock.advanceTimeBy(FRAME_MS)
-        // One frame in, the new track is already fully drawn; there is no in-between to catch.
         val afterOneFrame = captureSamples()
         assertTrue(afterOneFrame != before)
         composeRule.mainClock.advanceTimeBy(SETTLE_MS)
@@ -208,7 +194,6 @@ class MediaCardTrackTransitionTest {
         composeRule.mainClock.advanceTimeBy(MID_TRANSITION_MS)
         show(track("Song C", "Artist C", positionMs = 0L))
         composeRule.mainClock.advanceTimeBy(MID_TRANSITION_MS)
-        // Still settling: the announcement never lands on the track being skipped past.
         composeRule.onAllNodesWithContentDescription("Song B, Artist B").assertCountEquals(0)
         composeRule.mainClock.advanceTimeBy(SETTLE_MS)
         composeRule.onNodeWithContentDescription("Song C, Artist C").assertExists()

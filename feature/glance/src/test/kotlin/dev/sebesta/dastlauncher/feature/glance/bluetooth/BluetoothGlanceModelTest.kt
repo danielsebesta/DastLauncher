@@ -9,7 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Receiver mapping, connected-set folding, alias/icon resolution and the override codec. */
 class BluetoothGlanceModelTest {
     private fun device(
         address: String = "AA:BB",

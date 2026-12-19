@@ -25,11 +25,6 @@ import dev.sebesta.dastlauncher.feature.widgets.resize.WidgetResizePolicy
 import kotlinx.coroutines.CancellationException
 import java.util.UUID
 
-/**
- * One widget another app asked to pin. Accepting allocates a host id, lets the system bind the widget to it, saves the
- * placement as pending and starts the provider's configure screen; the placement becomes visible only once that
- * screen returns (widgets spec rules 20 and 21). A refused or abandoned request leaves nothing behind.
- */
 @Suppress("TooManyFunctions")
 internal class PlatformPinnedWidgetRequest(
     private val info: AppWidgetProviderInfo,
@@ -62,10 +57,7 @@ internal class PlatformPinnedWidgetRequest(
     }
 
     override suspend fun accept(destination: WidgetPinDestination?): PinAccept {
-        // The widget page is refused on purpose (parity conflict 12), so home is the only destination.
         if (destination != null && destination != WidgetPinDestination.HomeInline) return PinAccept.Refused
-        // Re-check at accept time (spec rule 29): classification at read time is not enough, and saving
-        // a Private Space placement would trip the entity require and crash the confirmation screen.
         if (profiles.kindOf(profile) == WidgetProfileKind.PrivateSpace) return PinAccept.Refused
         val appWidgetId = runCatching { host.allocateAppWidgetId() }.getOrNull()
             ?: return PinAccept.Refused
@@ -95,8 +87,6 @@ internal class PlatformPinnedWidgetRequest(
 
     override fun startConfigure(activity: Activity): Boolean {
         val appWidgetId = pending?.appWidgetId ?: return false
-        // The configure activity can vanish or its profile lock between accept and launch; that is a
-        // refused pin, not a crash. The pending row is swept on the next cold start.
         return runCatching {
             host.startConfigureActivity(
                 activity = activity,
@@ -114,7 +104,6 @@ internal class PlatformPinnedWidgetRequest(
         return false
     }
 
-    /** A widget joins the home slot the user already has rather than pushing it out (widgets spec rule 20). */
     private suspend fun commit(row: WidgetPlacement): Boolean {
         val homeTaken = store.list().any {
             it.surface == WidgetSurface.HomeInline && !it.isPendingConfig && it.uuid != row.uuid
@@ -169,7 +158,6 @@ internal class PlatformPinnedWidgetRequest(
         label
     }
 
-    /** The labels can name a Private Space app, so nothing but the profile is printed. */
     override fun toString(): String = "PlatformPinnedWidgetRequest(profileKind=$profileKind)"
 }
 

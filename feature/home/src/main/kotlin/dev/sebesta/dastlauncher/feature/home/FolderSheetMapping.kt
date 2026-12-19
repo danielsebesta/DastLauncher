@@ -15,10 +15,6 @@ import dev.sebesta.dastlauncher.feature.home.data.folderMembers
 import dev.sebesta.dastlauncher.feature.home.ui.rowId
 import dev.sebesta.dastlauncher.feature.apppopup.FolderMember as SheetMember
 
-/**
- * The Folder sheet for [folder] as the index has it now: its apps in the user's order, with hidden ones shown as such,
- * and every personal and work app as a candidate to add (app-popup rules 36 to 40).
- */
 internal fun AppIndex.toFolderSheet(
     folder: Folder,
     notifications: RowNotifications,
@@ -41,7 +37,6 @@ internal fun AppIndex.toFolderSheet(
     )
 }
 
-/** The picker of the App sheet: every folder, with a check where [app] is already a member. */
 internal fun List<Folder>.toSummaries(app: AppEntry): List<FolderSummary> = map { folder ->
     FolderSummary(
         id = folder.id.toString(),

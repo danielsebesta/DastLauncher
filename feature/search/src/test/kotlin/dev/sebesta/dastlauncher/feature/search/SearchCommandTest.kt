@@ -45,7 +45,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** Slash commands (parity S12): a row that asks before the host runs it. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchCommandTest {
     @get:Rule

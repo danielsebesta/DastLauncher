@@ -9,7 +9,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Cold start of the home activity, which is where the plan's startup budget comes from. */
 @LargeTest
 @RunWith(AndroidJUnit4::class)
 class StartupBenchmark {
@@ -23,7 +22,6 @@ class StartupBenchmark {
         iterations = TargetApp.ITERATIONS,
         startupMode = StartupMode.COLD,
     ) {
-        // The launcher icon in another launcher opens HomeActivity through LauncherEntryPoint.
         startActivityAndWait()
     }
 }

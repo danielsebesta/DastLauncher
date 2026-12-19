@@ -15,16 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.letterBubbleShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * The large letter shown clear of the thumb while the rail is scrubbed. It grows with the font scale.
- *
- * Hidden from accessibility services: the rail is the adjustable control and announces the letter itself.
- *
- * @param glyph drawn in place of [letter] when the selected rail entry has no letter, such as the favourites
- *   star; null shows [letter].
- * @param compact the small bubble beside a scrubbed glyph, in the icon shape like the large one:
- *   [Sizes.LetterBubbleCompact] across at 100 % and still growing with the font scale; false is the large bubble.
- */
 @Composable
 fun LetterBubble(
     letter: String,

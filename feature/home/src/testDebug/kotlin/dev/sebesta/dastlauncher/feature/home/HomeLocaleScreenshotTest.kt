@@ -37,14 +37,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records home with the app's real German and Arabic strings, at 100 % and 200 % font scale: at rest, with the
- * suggestions' heading and a long app name, and with the A–Z list open. In Arabic the rows read from the right (icon
- * on the right, label right-aligned) while the rail stays on the physical thumb side the setting names, and the
- * sections carry Arabic initials before the Latin ones (home and rail spec rule 6).
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")

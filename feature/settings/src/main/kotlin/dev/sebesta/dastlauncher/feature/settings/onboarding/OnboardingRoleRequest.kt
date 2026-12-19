@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding
 
-/** After this many declined role dialogs in a row, the system may stop showing the dialog. */
 private const val HOME_ROLE_DIALOG_DECLINE_LIMIT = 2
 
 internal fun requestRole(state: OnboardingState, roleDialogAvailable: Boolean): OnboardingState = when {

@@ -23,31 +23,17 @@ import kotlinx.coroutines.CancellationException
 
 private const val ON_SCRIM_FROM = 0.5f
 
-/**
- * The solid Material You scrim under the open A–Z list (design brief section 5, layer 3). It fades in over the
- * effects spec when the list opens, follows a predictive back gesture down, and fades out when the list closes.
- */
 @Stable
 internal class ListScrim {
     val fraction = Animatable(0f)
 
-    /** How far a predictive back gesture has gone, from 0 to 1. */
     var backProgress by mutableFloatStateOf(0f)
 
-    /** How much of the scrim shows now, from 0 to 1. */
     val visible: Float get() = scrimVisibleDuringBack(fraction.value, backProgress)
 
-    /** Past half way, content on the scrim takes the surface roles instead of the on-wallpaper ones. */
     val coversWallpaper: Boolean by derivedStateOf { visible > ON_SCRIM_FROM }
 }
 
-/**
- * Remembers and animates [ListScrim] against [open].
- *
- * `Animatable.animateTo` with `MaterialTheme.motionScheme.defaultEffectsSpec()` scales with
- * `Settings.Global.ANIMATOR_DURATION_SCALE` via Compose's `MotionDurationScale`, and snaps immediately when the scale
- * is `0` or [reducedMotion] is true.
- */
 @Composable
 internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim {
     val scrim = remember { ListScrim() }
@@ -63,7 +49,6 @@ internal fun rememberListScrim(open: Boolean, reducedMotion: Boolean): ListScrim
     return scrim
 }
 
-/** Draws the scrim over the whole window, behind the list. */
 @Composable
 internal fun ListScrimLayer(scrim: ListScrim, modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.surfaceContainerLow
@@ -75,15 +60,8 @@ internal fun ListScrimLayer(scrim: ListScrim, modifier: Modifier = Modifier) {
     )
 }
 
-/**
- * Back and predictive back close the open list and return a scrolled column to rest; at rest home takes no back
- * gesture. While the gesture is in progress the scrim and the column follow it toward rest; with reduced motion the
- * commit is instant and there is no mid-gesture preview. On older APIs without progressive events the Flow completes
- * at once and [HomeColumnState.returnToRest] runs, matching the previous BackHandler commit.
- */
 @Composable
 internal fun ListBackHandler(column: HomeColumnState, scrim: ListScrim) {
-    // Stays true for the whole gesture so scrolling the column toward rest cannot disable this handler mid-swipe.
     var previewing by remember { mutableStateOf(false) }
     PredictiveBackHandler(enabled = previewing || column.listOpen || !column.atRest) { progress ->
         previewing = true

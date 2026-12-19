@@ -28,7 +28,6 @@ class ModesBackupBridgeTest {
     fun `export strips wallpaper tag and private entries`() {
         val exported = ModesBackupBridge.exportModes(listOf(work)).single()
         assertEquals(listOf("com.example.mail", "com.example.chat"), exported.favourites.map { it.packageName })
-        // Clone is stored as work, matching the library identity.
         assertEquals("WORK", exported.favourites[1].profileKind.name)
         assertEquals(listOf(1, 2, 3, 4, 5), exported.scheduleDays)
     }
@@ -45,7 +44,6 @@ class ModesBackupBridgeTest {
         assertNull(mode.nfcTagId)
         assertEquals(work.schedule, mode.schedule)
         assertEquals(1, report.modesImported)
-        // Chat (work) and game are kept although not installed, and counted.
         assertEquals(2, report.entriesKeptForMissingApps)
         assertTrue(mode.favourites.any { it.packageName == "com.example.chat" })
     }

@@ -4,12 +4,7 @@ import java.math.BigDecimal
 import java.math.MathContext
 import java.math.RoundingMode
 
-/** Writes results: few significant digits, no grouping, the locale's decimal separator (rules 49 and 54). */
 internal class NumberFormatter(private val locale: NumberLocale) {
-    /**
-     * Writes a number exactly as scanned, for echoing the input: no rounding, no grouping and no scientific
-     * notation, but the locale's decimal separator, so the shown expression matches the evaluated value.
-     */
     fun formatExact(value: BigDecimal): String {
         if (value.signum() == 0) return "0"
         return value.stripTrailingZeros().toPlainString().replace('.', locale.decimal)

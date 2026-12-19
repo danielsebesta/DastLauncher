@@ -2,11 +2,6 @@ package dev.sebesta.dastlauncher.data.usagebreaker
 
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 
-/**
- * How the flagged set is stored in the preferences DataStore: one string per entry,
- * "packageName/activityName/profileSerial". Package and activity names hold no '/', so the separator is unambiguous;
- * a stored value that does not parse is skipped instead of failing every start.
- */
 internal object FlaggedAppsEncoding {
     private const val SEPARATOR = "/"
     private const val FIELD_COUNT = 3

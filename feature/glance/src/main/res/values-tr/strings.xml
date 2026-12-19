@@ -22,8 +22,6 @@
     <string name="glance_clock_style_spaced_thin">Aralıklı ince</string>
     <string name="glance_clock_style_spelled_out">Yazıyla</string>
     <string name="glance_clock_style_divider">Bölünmüş</string>
-    <!-- Spoken time needs the repeated word (14:00 is "on dört sıfır sıfır"); the lint Typos check
-         does not know that. -->
     <plurals name="glance_clock_hours_zero" tools:ignore="Typos">
       <item quantity="one">sıfır sıfır</item>
       <item quantity="other">sıfır sıfır</item>
@@ -160,8 +158,6 @@
         <item>elli sekiz</item>
         <item>elli dokuz</item>
     </string-array>
-  <!-- Spoken hour words 0-23 for the spelled-out clock; separate from glance_clock_numbers because the hour
-       word often differs from the minute word (German ein Uhr, Spanish una en punto, feminine and ordinal forms). -->
   <string-array name="glance_clock_hours">
     <item>sıfır</item>
     <item>bir</item>

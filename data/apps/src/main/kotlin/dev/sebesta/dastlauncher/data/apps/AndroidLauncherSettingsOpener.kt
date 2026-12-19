@@ -6,7 +6,6 @@ import android.content.Intent
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/** Starts the settings activity, in the settings task of DastLauncher, or brings that task forward. */
 internal class AndroidLauncherSettingsOpener @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : LauncherSettingsOpener {

@@ -23,13 +23,8 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 
-/** Reads a shortcut's own icon: the app, the shortcut id and the size in pixels. */
 internal typealias ShortcutIconLoader = suspend (AppEntry, String, Int) -> Bitmap?
 
-/**
- * What a Dast Button action looks like, on the button and in its picker: a shortcut's own icon once read, the app's
- * own icon for an app action (and for a shortcut until its icon arrives or when it has none), else the glyph.
- */
 @Composable
 internal fun DastActionIcon(
     action: DastButtonAction,

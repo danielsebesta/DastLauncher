@@ -11,10 +11,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/**
- * The scheduled summary's alarm. It counts what is waiting, posts the one notification when that is anything, and arms
- * the next time, all in [SummaryDigest]; this class only keeps the broadcast open while that runs.
- */
 @AndroidEntryPoint
 class SummaryDigestReceiver : BroadcastReceiver() {
     @Inject

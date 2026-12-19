@@ -4,7 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Modes registration: one section after Home, and every modes id inside it. */
 class ModesSettingRegistrationTest {
     @Test
     fun `Modes is the section after Home`() {

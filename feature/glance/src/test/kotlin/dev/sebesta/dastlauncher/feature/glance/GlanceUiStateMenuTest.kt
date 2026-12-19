@@ -8,7 +8,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The header state the menu sheet is drawn from, and that a calendar title never reaches a log line. */
 internal class GlanceUiStateMenuTest {
     @Test
     fun `a bare state is quiet on every line`() {

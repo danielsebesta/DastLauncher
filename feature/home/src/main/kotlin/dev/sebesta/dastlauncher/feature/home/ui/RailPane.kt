@@ -28,7 +28,6 @@ import kotlin.math.max
 
 private const val BUBBLE_HIDDEN_SCALE = 0.8f
 
-/** The rail and its bubble: one of the expressive moments, so they take the expressive motion scheme. */
 @Composable
 internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEvent) -> Unit) {
     ExpressiveMotion {
@@ -36,10 +35,7 @@ internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEv
         SelectedEntryBubble(scene)
         val effects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
         val spatial = MaterialTheme.motionScheme.fastSpatialSpec<IntOffset>()
-        // The coach mark travels in from the rail edge it teaches and back out the same way. The home surface
-        // pins its layout direction, so the thumb side is the physical side here in RTL too.
         val teachTravel = if (scene.state.preferences.thumbSide == ThumbSide.Right) 1 else -1
-        // The first-run coach mark sits over the glyphs it teaches (parity O4); it takes no touches.
         AnimatedVisibility(
             visible = showTeachHint,
             enter = spatialSlideInHorizontally(effects, spatial) { fullWidth ->
@@ -60,10 +56,6 @@ internal fun RailPane(scene: HomeScene, showTeachHint: Boolean, onEvent: (HomeEv
     }
 }
 
-/**
- * The rail at the entry the column shows. Its own scope, so a letter step while the column scrolls or the rail scrubs
- * recomposes the rail alone, not the whole surface.
- */
 @Composable
 private fun CommittedRail(scene: HomeScene) {
     AlphabetRail(
@@ -80,10 +72,6 @@ private fun CommittedRail(scene: HomeScene) {
     )
 }
 
-/**
- * The bubble at the entry under the finger, in its own scope for the same reason as [CommittedRail]: it recomposes
- * only when the selected entry changes, never while the finger moves.
- */
 @Composable
 private fun SelectedEntryBubble(scene: HomeScene) {
     val controller = scene.gestures.controller
@@ -95,12 +83,6 @@ private fun SelectedEntryBubble(scene: HomeScene) {
     )
 }
 
-/**
- * The compact bubble that names the selected entry, level with its glyph and a clear gap beside it, toward the middle
- * (spec rule 28). Its place, size and opacity are read in the graphics layer from the same [RailWaveFrame] the rail
- * draws, so it follows the finger in the same frame with no spring of its own; it appears and goes with the wave's
- * reveal. It stays inside the window less its system bars.
- */
 @Composable
 private fun RailLetterBubble(entry: RailEntry, controller: RailController, thumbSideIsRight: Boolean) {
     val density = LocalDensity.current

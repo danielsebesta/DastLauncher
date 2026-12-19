@@ -30,7 +30,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** A widget another app asked to pin: what accepting, refusing and configuring it does to the host and the store. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class PlatformPinnedWidgetRequestTest {
@@ -111,7 +110,6 @@ class PlatformPinnedWidgetRequestTest {
         assertTrue(host.getAppWidgetIds().isEmpty())
     }
 
-    /** The widget page is refused on purpose (parity conflict 12), so nothing is allocated for it. */
     @Test
     fun `the refused widget page allocates nothing`() = runTest {
         assertEquals(PinAccept.Refused, request().accept(WidgetPinDestination.WidgetPage))

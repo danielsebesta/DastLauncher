@@ -55,15 +55,6 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/**
- * The alphabet rail: draws the glyphs and the wave, shields its strip from the back gesture and describes itself to
- * accessibility services as a slider. It takes no touches itself; the home touch arbiter feeds the [controller].
- *
- * @param committedEntry the entry the list layer is showing, which is what the slider reports and what rests bold.
- * @param restVisibility how much the glyphs show while no finger is on the strip, from 0 to 1: hidden on home at rest
- *   unless "Show alphabet on home" is on, shown while the list is open (design brief section 1). A touch always
- *   fades them in; the strip answers touches either way.
- */
 @Composable
 internal fun AlphabetRail(
     entries: List<RailEntry>,
@@ -130,7 +121,6 @@ private fun rememberGlyphs(entries: List<RailEntry>): Glyphs {
     val density = LocalDensity.current
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.labelLarge.copy(fontSize = HomeTokens.GlyphFontSize)
-    // The rail is not text to be read at length: the bubble and the accessibility state carry the full font scale.
     val cappedDensity = remember(density) {
         Density(density.density, min(density.fontScale, HomeTokens.MAX_GLYPH_FONT_SCALE))
     }
@@ -211,8 +201,6 @@ private fun DrawScope.drawRail(
     val strength = controller.strength.value
     val active = strength > 0f
     val highlighted = if (active) controller.selectedEntry.intValue else committedEntry
-    // The whole wave is read here, in the draw phase: a scrub redraws the rail and recomposes nothing. Reduced motion
-    // still bends the rail; the controller only snaps the reveal instead of springing it.
     val frame = controller.frame(paint.bubbleDiameter)
     val top = layout.strip.top
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
@@ -226,8 +214,6 @@ private fun DrawScope.drawRail(
         val center = Offset(RailWave.glyphX(baseX, shift, layout.thumbSide), centerY)
         val thinned = RailThinning.isThinned(entries, index, geometry.pitch, paint.thinPitch)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
-        // Only sections draw a letter (or a dot when thinned); the other entries are glyph shapes, so the
-        // letter's text layout is fetched lazily and no closure is allocated per entry per frame.
         val text = if (entry.kind == RailEntryKind.Section) {
             if (isHighlighted) glyphs.bold[index] else glyphs.normal[index]
         } else {
@@ -265,7 +251,6 @@ private fun DrawScope.drawEntry(
         }
 
         else -> {
-            // The same soft shadow the letters get from drawText, drawn as an offset dark copy.
             val shadowCenter = center + Offset(0f, paint.glyphShadowDy)
             val shadowAlpha = alpha * HomeTokens.GLYPH_SHADOW_ALPHA
             drawKindGlyph(entry, shadowCenter, Color.Black, shadowAlpha, false, paint)

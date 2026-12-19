@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
-/** In-memory glance preferences for view-model and slot-rule tests. */
 internal class FakeMutableGlancePreferences(
     nextEvent: Boolean = false,
     batteryMode: BatteryMode = BatteryMode.Smart,
@@ -90,7 +89,6 @@ internal class FakeMutableGlancePreferences(
     }
 }
 
-/** The media card's visibility as the test sets it; [calls] records each hide and show. */
 internal class FakeGlanceMediaVisibility(shown: Boolean = false) : GlanceMediaVisibility {
     private val shownState = MutableStateFlow(shown)
 
@@ -111,7 +109,6 @@ internal class FakeGlanceMediaVisibility(shown: Boolean = false) : GlanceMediaVi
     }
 }
 
-/** Do Not Disturb as the test sets it; [on] starts the flow at the given state. */
 internal class FakeDoNotDisturbSource(on: Boolean = false) : DoNotDisturbSource {
     private val state = MutableStateFlow(on)
 
@@ -122,7 +119,6 @@ internal class FakeDoNotDisturbSource(on: Boolean = false) : DoNotDisturbSource 
     }
 }
 
-/** The slot's answer, set by the test; [seenAt] records the moment the header asked. */
 internal class FakeGlanceSlots(var slot: GlanceSlot? = null) : GlanceSlots {
     var seenAt: Long? = null
 
@@ -132,7 +128,6 @@ internal class FakeGlanceSlots(var slot: GlanceSlot? = null) : GlanceSlots {
     }
 }
 
-/** Records what the header asked the system to open. */
 internal class FakeGlanceLauncher : GlanceLauncher {
     val opened = mutableListOf<String>()
 
@@ -158,17 +153,14 @@ internal class FakeGlanceLauncher : GlanceLauncher {
     }
 }
 
-/** The next alarm the rule reads, set by the test. */
 internal class FakeNextAlarmSource(var trigger: Long? = null) : NextAlarmSource {
     override fun triggerMillis(): Long? = trigger
 }
 
-/** The battery the rule reads, set by the test. */
 internal class FakeBatterySource(var snapshot: BatterySnapshot? = null) : BatterySource {
     override fun snapshot(): BatterySnapshot? = snapshot
 }
 
-/** The calendar events the rule reads, set by the test; [queries] records each window it was asked for. */
 internal class FakeNextCalendarSource(var events: List<CalendarEventSnapshot> = emptyList()) : NextCalendarSource {
     val queries = mutableListOf<Pair<Long, Long>>()
 
@@ -180,7 +172,6 @@ internal class FakeNextCalendarSource(var events: List<CalendarEventSnapshot> = 
     }
 }
 
-/** The calendar permission, set by the test; [refreshes] counts how often the header read it again. */
 internal class FakeCalendarAccess(var grantedState: Boolean = false) : CalendarAccess {
     var refreshes: Int = 0
     var dismissed: Boolean = false
@@ -198,7 +189,6 @@ internal class FakeCalendarAccess(var grantedState: Boolean = false) : CalendarA
     }
 }
 
-/** The connected Bluetooth devices as the test sets them; [starts] and [stops] count receiver arming. */
 internal class FakeBluetoothGlanceSource(
     var granted: Boolean = true,
 ) : BluetoothGlanceSource {
@@ -225,7 +215,6 @@ internal class FakeBluetoothGlanceSource(
     }
 }
 
-/** The Bluetooth glance settings in memory, mirroring the DataStore one's cleaning. */
 internal class FakeMutableBluetoothGlancePreferences(
     enabled: Boolean = false,
 ) : MutableBluetoothGlancePreferences {

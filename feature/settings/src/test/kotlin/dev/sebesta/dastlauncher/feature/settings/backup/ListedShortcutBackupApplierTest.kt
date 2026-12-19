@@ -18,11 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 
-/**
- * The listed section as a replacement: registry, favourite row, folder membership and label land
- * where the file says, a shortcut the file no longer lists is removed from the list, and the
- * platform is told the complete pinned set afterwards.
- */
 class ListedShortcutBackupApplierTest {
     private val mail = AppKey("com.example.mail", ".Main", ProfileKind.Personal)
     private val pwaKey = ShortcutKey("com.example.browser", "pwa-1", ProfileKind.Personal)

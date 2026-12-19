@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.data.media
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import java.time.Instant
 
-/** One active session plus the in-memory state the card rules need (spec 2.6, 2.8). */
 internal data class SessionState(
     val key: String,
     val controller: SessionController,
@@ -18,7 +17,6 @@ internal data class SessionState(
     val positionMs: Long,
     val seekable: Boolean,
     val artwork: android.graphics.Bitmap?,
-    /** Entered [MediaPlaybackState.Paused] at this instant; null in every other state. */
     val pausedAt: Instant?,
     val locallyHidden: Boolean = false,
     val hiddenTrack: MediaTrackIdentity? = null,

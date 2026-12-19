@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.feature.search.data.SwipeUpSearch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** The field-menu options, in memory. */
 internal class FakeSearchOptionPreferences(
     contactsOn: Boolean = true,
     calculatorOn: Boolean = true,
@@ -32,7 +31,6 @@ internal class FakeSearchOptionPreferences(
     }
 }
 
-/** The chosen engine, in memory. An unknown id is ignored, as the stored repository does. */
 internal class FakeMenuEngines(initial: WebEngine = WebEngine.Default) : WebEngineRepository {
     val chosen = MutableStateFlow(initial)
 
@@ -43,10 +41,6 @@ internal class FakeMenuEngines(initial: WebEngine = WebEngine.Default) : WebEngi
     }
 }
 
-/**
- * Engines the user has allowed. DuckDuckGo starts allowed so tests of an ordinary hand-off still send; a privacy
- * test clears the set. The none engine is never recorded.
- */
 internal class FakeWebPrivacy(
     initial: Set<String> = setOf(WebEngine.Default.id),
 ) : WebPrivacyAcknowledgements {
@@ -60,7 +54,6 @@ internal class FakeWebPrivacy(
     }
 }
 
-/** Swipe up opens search until a test turns it off. */
 internal class FakeSwipeUpSearch(initial: Boolean = true) : SwipeUpSearch {
     val opens = MutableStateFlow(initial)
 

@@ -9,7 +9,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Scrolling the app list, which is the list the launcher shows all day. */
 @LargeTest
 @RunWith(AndroidJUnit4::class)
 class AppListScrollBenchmark {

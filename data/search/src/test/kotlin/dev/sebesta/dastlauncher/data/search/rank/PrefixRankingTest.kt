@@ -7,10 +7,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * What the user has typed comes first: a prefix ranks above an initials match, and a weak letters-in-order match never
- * climbs over it, whatever the usage (rules 20, 25 and I3). Typing "ca" on the phone surfaced unrelated apps first.
- */
 class PrefixRankingTest {
     @Test
     fun `ca finds Calculator, Calendar and Camera before anything less related`() {

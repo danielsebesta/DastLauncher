@@ -22,7 +22,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The alphabet rail from a keyboard or a gamepad (accessibility-input spec rule 7) and its adjustable semantics. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h640dp-xxhdpi")
 class AlphabetRailKeysTest {

@@ -20,11 +20,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowApplication
 import org.robolectric.shadows.ShadowContentResolver
 
-/**
- * The header reads the calendar on every tick, so a provider that refuses the query has to read as no events instead of
- * throwing into the glance collector: a `READ_CALENDAR` revoked between the permission check and the query, an OEM
- * provider that raises `SecurityException`, or a provider that dropped a column.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class PlatformNextCalendarSourceTest {
@@ -88,7 +83,6 @@ internal class PlatformNextCalendarSourceTest {
             ids.forEach { addRow(arrayOf(it)) }
         }
 
-        /** One event on [calendarId], plus one on a calendar the user hid, which must not be read. */
         fun instances(calendarId: Long): Cursor {
             val projection = arrayOf(
                 CalendarContract.Instances.EVENT_ID,
@@ -108,7 +102,6 @@ internal class PlatformNextCalendarSourceTest {
     }
 }
 
-/** A calendar provider whose answers each test writes, so a refusal and a missing column can be exercised. */
 internal class CalendarStubProvider : ContentProvider() {
     var onQuery: (Uri) -> Cursor? = { null }
 

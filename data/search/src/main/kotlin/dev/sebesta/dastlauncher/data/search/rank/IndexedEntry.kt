@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 
 internal class IndexedField(val name: IndexedName, val role: FieldRole)
 
-/** An entry with every searchable text normalised, so a keystroke only compares strings. */
 internal class IndexedEntry private constructor(
     val entry: SearchEntry,
     val title: IndexedName,
@@ -22,7 +21,6 @@ internal class IndexedEntry private constructor(
         },
     )
 
-    /** The same searchable texts as [previous], re-indexed around a newer entry instance. */
     constructor(entry: SearchEntry, previous: IndexedEntry) : this(entry, previous.title, previous.fields)
 
     val compactTitleLength: Int = title.compact.length

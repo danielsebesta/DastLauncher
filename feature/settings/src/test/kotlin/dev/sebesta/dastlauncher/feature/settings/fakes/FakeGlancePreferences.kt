@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The glance preferences in memory; every write updates the snapshot [changes] and the read properties. */
 class FakeGlancePreferences(
     clockTapAction: GlanceTapAction = GlanceTapAction.ClockDefault,
     dateTapAction: GlanceTapAction = GlanceTapAction.DateDefault,

@@ -22,14 +22,6 @@ import javax.inject.Inject
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 
-/**
- * The live [ImportRequest]: what a restore meets on this phone. The installed apps come from the app index (its
- * private entries are never in it), the current settings, layout and usage from [StoreBackupReader], and the icon
- * packs from the packs installed on the phone plus the packs in use.
- *
- * A clone profile is a [BackupProfileKind.WORK] here, as everywhere a backup names a profile: the format holds
- * only personal and work.
- */
 internal class StoreImportRequestSource @Inject constructor(
     private val reader: StoreBackupReader,
     private val appIndex: AppIndexRepository,
@@ -68,11 +60,6 @@ internal class StoreImportRequestSource @Inject constructor(
         )
     }
 
-    /**
-     * Every installed icon pack, plus the packs in use (which a scan can miss while a pack is being replaced). The
-     * discovery asks the system for the packs' public signature actions, as the icon pack spec names them; a scan
-     * that fails reads as no packs beyond the ones in use, so an icon choice is skipped rather than invented.
-     */
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private suspend fun installedIconPacks(): Set<String> {
         val inUse = launcherSettings.iconPacks.first().toSet()
@@ -95,8 +82,6 @@ internal class StoreImportRequestSource @Inject constructor(
             .toSet()
     }
 
-    // The queries this needs are declared in data/icons' manifest (the same six signature intents); a library
-    // lint run sees only this module's own manifest, which declares none.
     @SuppressLint("QueryPermissionsNeeded")
     @Suppress("TooGenericExceptionCaught", "SwallowedException")
     private fun query(intent: Intent, packageManager: PackageManager): List<android.content.pm.ResolveInfo> = try {
@@ -111,7 +96,6 @@ internal class StoreImportRequestSource @Inject constructor(
     }
 
     private companion object {
-        // The icon pack spec's signature strings: the public interface packs declare themselves with.
         val PACK_SIGNATURES: List<String> = listOf(
             "org.adw.launcher.THEMES",
             "com.novalauncher.THEME",

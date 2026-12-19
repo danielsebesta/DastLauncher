@@ -21,7 +21,6 @@ import java.util.UUID
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class DataStoreLauncherSettingsStoreTest {
-    // Each test needs its own file: one DataStore file may have only one DataStore in a process.
     private val file = File(cacheDir(), "test-launcher-settings-${UUID.randomUUID()}.preferences_pb")
     private val preferences = PreferenceDataStoreFactory.create { file }
     private val store = DataStoreLauncherSettingsStore(preferences)

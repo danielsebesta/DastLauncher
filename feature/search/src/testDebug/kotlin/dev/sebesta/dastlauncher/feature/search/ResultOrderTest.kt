@@ -13,10 +13,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/**
- * Spec search.md rules 3 and 9: results start next to the field with the best first and grow away from it, so the
- * row Enter opens is the one nearest the field, whichever end of the screen the field sits at.
- */
 @RunWith(RobolectricTestRunner::class)
 internal class ResultOrderTest {
     @get:Rule

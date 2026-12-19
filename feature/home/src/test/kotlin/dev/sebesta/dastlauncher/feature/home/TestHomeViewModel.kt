@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 import dev.sebesta.dastlauncher.feature.apppopup.RowNotificationsSource as PopupNotificationsSource
 
-/** A home view model over idle fakes, for tests that only follow [settings]. */
 internal fun testHomeViewModel(
     settings: SettingsRepository,
     launcher: RecordingAppLauncher = RecordingAppLauncher(),
@@ -43,7 +42,6 @@ internal fun testHomeViewModel(
     homePreferences: HomePreferences = HomePreferences(),
     railTeachStore: RailTeachStore = IdleRailTeachStore,
     dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
-    // Under MainDispatcherRule, Main is the rule's test dispatcher, so the derivation stays deterministic.
     derivationDispatcher: CoroutineDispatcher = Dispatchers.Main,
     library: FakeHomeLibrarySource = FakeHomeLibrarySource(),
 ): HomeViewModel = HomeViewModel(

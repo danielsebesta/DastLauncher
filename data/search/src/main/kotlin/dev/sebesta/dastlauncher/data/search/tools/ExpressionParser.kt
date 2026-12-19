@@ -1,12 +1,5 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
-/**
- * Parses tokens into a tree by precedence climbing. Binding powers, weakest first: `or` 10, `and` 20, comparisons
- * 30, `+` and `-` 40, `*` and `/` and implicit multiplication 50, `^` 60 (right to left). Prefix `not` reads an
- * operand of binding power 21, so it covers a comparison but not `and`; prefix unary minus reads 51, so it covers
- * a power: "-2^2" is −4 (rules 45–46). Brackets and functions bind tightest, then the postfix `!` and `%`.
- * The sign `!` is factorial after an operand and negation before one.
- */
 internal class ExpressionParser(private val tokens: List<Token>) {
     class Parsed(val tree: Node, val isCalculation: Boolean)
 
@@ -18,7 +11,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
     private var hasOperator = false
     private var depth = 0
 
-    /** Null when the text is not a complete expression. */
     fun parse(): Parsed? = try {
         val tree = expression(TOP_BINDING)
         if (position != tokens.size) throw Failure()
@@ -28,8 +20,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
     }
 
     private fun expression(minimumBinding: Int): Node {
-        // Deep nesting (brackets, prefix chains, long operator runs) must fail as "not a calculation",
-        // never as a stack overflow in the parser or, later, the evaluator.
         if (++depth > MAX_DEPTH) throw Failure()
         try {
             return expressionInner(minimumBinding)
@@ -110,7 +100,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         }
     }
 
-    /** The arguments of a call, up to its closing bracket. An empty list is left for the evaluator to refuse. */
     private fun argumentList(): List<Node> {
         if (peek() != Token.Open) throw Failure()
         position++
@@ -127,7 +116,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
         return arguments
     }
 
-    /** The binary operator at the cursor, or null at the end of this operand. Implicit multiplication is one. */
     private fun operator(): Operator? = when (val next = peek()) {
         Token.Or -> Operator("or", OR_BINDING, OR_BINDING + 1, implicit = false)
 
@@ -174,7 +162,6 @@ internal class ExpressionParser(private val tokens: List<Token>) {
     }
 }
 
-/** The node a binary operator builds; word and comparison operators have their own nodes. */
 private fun combine(symbol: String, left: Node, right: Node): Node = when (symbol) {
     "or" -> Node.Or(left, right)
     "and" -> Node.And(left, right)

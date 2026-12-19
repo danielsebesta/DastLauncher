@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- Settings sit on their own opaque surface, in the dark window the system night mode asks for. -->
   <style name="Theme.DastLauncher.Settings" parent="android:Theme.Material.NoActionBar" />
 </resources>

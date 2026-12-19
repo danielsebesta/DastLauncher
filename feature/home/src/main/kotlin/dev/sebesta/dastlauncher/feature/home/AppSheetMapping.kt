@@ -20,13 +20,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.SheetCapabilities
 import dev.sebesta.dastlauncher.feature.apppopup.Visibility
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock as StoredPopupContentBlock
 
-/**
- * The sheet's content for one entry. Home pins shortcuts to favourites for non-private entries. It offers the
- * icon picker for personal and work entries, including system apps, and not for the launcher's own entry or a
- * Private Space entry (customisation rules 22–25). It offers the folder picker for everything but a Private
- * Space app (app-popup rule 33). The sheet
- * leaves out rename, hide and uninstall for the launcher's own entry by [packageName].
- */
 internal fun AppEntry.toSheetContent(
     isFavourite: Boolean,
     isHomeApp: Boolean,
@@ -94,10 +87,6 @@ private fun Visibility.toHiddenLevel(): HiddenLevel = when (this) {
     Visibility.Never -> HiddenLevel.Never
 }
 
-/**
- * What the user did in the sheet, as a home event for [app]. Null for what the sheet cannot offer here (widgets).
- * An icon choice for the launcher's own entry or a private entry is ignored.
- */
 internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) {
     AppPopupEvent.Close -> HomeEvent.AppOptionsDismissed
 
@@ -140,7 +129,6 @@ internal fun AppPopupEvent.toHomeEvent(app: AppEntry): HomeEvent? = when (this) 
     else -> toLibraryEvent(app)
 }
 
-/** The per-app switches and rows of the sheet: pinning, music app, pause gate and screen time. */
 private fun AppPopupEvent.toAppSwitchEvent(app: AppEntry): HomeEvent? = when (this) {
     is AppPopupEvent.PinShortcut -> HomeEvent.SetShortcutPinned(app, shortcutId, pinned)
     AppPopupEvent.OpenScreenTime -> HomeEvent.OpenScreenTimeRequested(app)
@@ -178,7 +166,6 @@ private fun AppEntry.iconChange(choice: IconChoice): HomeEvent? {
     return HomeEvent.ChangeAppIcon(this, stored)
 }
 
-/** The stored overrides as the sheet's choice for [app]; an app with no row gets the default. */
 internal fun List<PopupContentOverride>.choiceFor(app: AppEntry): PopupContentChoice {
     val hidden = firstOrNull { it.key == app.libraryKey() }?.hidden.orEmpty()
     return PopupContentChoice(hidden.mapTo(mutableSetOf(), ::toUiBlock))

@@ -27,7 +27,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** The calculator's answer. Tapping a value copies it; an error has nothing to copy (rule 50). */
 @Composable
 internal fun CalculationResultRow(
     row: SearchRow.Calculation,
@@ -63,8 +62,6 @@ internal fun CalculationResultRow(
 private fun Modifier.copyable(text: String?, onCopy: (String) -> Unit): Modifier =
     if (text == null) this else combinedClickable(onClick = { onCopy(text) })
 
-/** The unit converter's lines, with the input echoed above the first one. Tapping a line copies its number;
- *  long-pressing copies the number and its unit. */
 @Composable
 internal fun ConversionResultRow(
     row: SearchRow.Conversion,
@@ -95,9 +92,7 @@ internal fun ConversionResultRow(
 
 @Composable
 internal fun ToolListItem(headline: String, overline: String?, highlighted: Boolean, modifier: Modifier = Modifier) {
-    // Numbers and expressions read left to right in a right-to-left layout too (section 5).
     val numbers = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Ltr)
-    // A plain row rather than a ListItem, so the padding is ours: the answer pill needs more room than an app row.
     Row(
         modifier = modifier
             .fillMaxWidth()

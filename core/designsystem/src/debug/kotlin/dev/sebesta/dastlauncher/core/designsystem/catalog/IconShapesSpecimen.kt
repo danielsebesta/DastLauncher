@@ -16,10 +16,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 private val ShownShapes = listOf(AppIconShape.Circle, AppIconShape.Squircle, AppIconShape.Cookie7)
 
-/**
- * The same icons in three of the shapes the user can pick: an adaptive icon, which the shape cuts, above a legacy
- * icon, which sits on a plate in the shape.
- */
 @Composable
 internal fun IconShapesSpecimen() {
     OnSampleWallpaper {

@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.feature.settings.onboarding
 
-/** What keeps working without the home role, and what the spec replaces until the role is held. */
 internal enum class HomeCapability(val availableWithoutHomeRole: Boolean) {
     AppList(true),
     Rail(true),

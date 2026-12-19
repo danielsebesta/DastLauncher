@@ -10,10 +10,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.rememberDastTopAppBa
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The title of a settings page, with the way back to the root on every page but the root: Material's small top
- * app bar, which takes its scrolled colour while the page's content is under it ([scroll]).
- */
 @Composable
 internal fun SettingsHeader(
     title: String,

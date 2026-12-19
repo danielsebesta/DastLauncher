@@ -1,11 +1,5 @@
 package dev.sebesta.dastlauncher.data.search.normalize
 
-/**
- * One normalised reading of a name: its compact form, where the words start in it, and the initials each word offers.
- *
- * The source offsets map each compact character back to the text it came from, so matches can be highlighted. They
- * are absent for a transliterated reading, which has no counterpart in the text as written.
- */
 class NameForm internal constructor(
     val compact: String,
     private val wordStarts: IntArray,

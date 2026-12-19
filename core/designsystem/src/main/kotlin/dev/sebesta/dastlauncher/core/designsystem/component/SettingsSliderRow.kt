@@ -15,12 +15,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 
-/**
- * A setting with a range. The value is shown beside the title, and the slider moves in whole steps of [step]; the
- * new value is stored when the finger lifts, so dragging does not write on every frame.
- *
- * @param valueLabel how a value reads, with its unit.
- */
 @Composable
 fun SettingsSliderRow(
     title: String,

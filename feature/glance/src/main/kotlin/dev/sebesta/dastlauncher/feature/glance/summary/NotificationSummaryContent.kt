@@ -30,13 +30,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.notifications.NotificationAccessExplanation
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/**
- * The summary sheet's body without the modal wrapper, for previews and goldens: the access prompt while access is
- * off, an empty state when nothing is waiting, and otherwise a section per app, newest first, with the footer.
- *
- * @param onOpenAccessSettings opens the system page where notification access is granted.
- * @param onOpenAppInfo opens DastLauncher's App info, where "Allow restricted settings" lives.
- */
 @Composable
 internal fun NotificationSummaryContent(
     state: NotificationSummaryUiState,
@@ -49,7 +42,6 @@ internal fun NotificationSummaryContent(
         modifier = modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            // Inside the scroll, so the last group scrolls clear of the navigation bar instead of being cut at it.
             .navigationBarsPadding()
             .padding(horizontal = Spacing.Large, vertical = Spacing.Medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.Large),

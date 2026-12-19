@@ -60,18 +60,6 @@ import dev.sebesta.dastlauncher.feature.home.data.ShortcutSheetAction
 import dev.sebesta.dastlauncher.feature.home.data.ShortcutSheetOrigin
 import dev.sebesta.dastlauncher.feature.home.data.shortcutSheetActions
 
-/**
- * The Shortcut sheet: the same modal bottom sheet shell as the home menu (standard motion, drag handle,
- * scrolls at 200% font), a header that starts the shortcut when tapped, and exactly the actions
- * [shortcutSheetActions] decides — an action that does not apply is left out, never disabled.
- * "Remove from favorites" and "Remove from list" are different rows on purpose: the first takes a listed
- * PWA out of the favorites block only, the second (destructive, last) takes it out completely. Both are
- * undoable from the snackbar the view model shows after them.
- *
- * Rename and Folder are pages of this sheet, not dialogs over it: Back returns to the actions, and the
- * page change is the motion scheme's spatial spring with its effects fade (snap under reduced motion,
- * where the scheme itself is snap-only). Nothing here animates linearly.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeShortcutSheet(
@@ -95,7 +83,6 @@ internal fun HomeShortcutSheet(
 
 private enum class ShortcutSheetPage { Actions, Rename, Folder }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun HomeShortcutSheetContent(
     state: ShortcutSheetState,
@@ -214,10 +201,6 @@ private fun ShortcutActionsPage(
     }
 }
 
-/**
- * Rename, with the app sheet's rules (app-popup rule 22): blank returns the shortcut to its own label,
- * and the reset row names that label so the user sees what blank means before choosing it.
- */
 @Composable
 private fun ShortcutRenamePage(
     state: ShortcutSheetState,
@@ -271,11 +254,6 @@ private fun ShortcutRenamePage(
     }
 }
 
-/**
- * The folder picker for a shortcut: every folder with its membership as a switch, read live from the
- * state, and a new-folder field at the end. Toggling writes at once, as the App sheet's picker does;
- * there is no separate confirm to forget.
- */
 @Composable
 @Suppress("LongMethod")
 private fun ShortcutFolderPage(

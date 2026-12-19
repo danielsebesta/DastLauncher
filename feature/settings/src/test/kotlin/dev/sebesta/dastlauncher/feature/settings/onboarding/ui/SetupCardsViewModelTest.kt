@@ -34,7 +34,6 @@ class SetupCardsViewModelTest {
             listOf(SetupCard.Customisation, SetupCard.AccessibilityNote),
             viewModel.uiState.value.cards,
         )
-        // A fresh view model over the same preferences — the next start — still hides it.
         assertEquals(
             listOf(SetupCard.Customisation, SetupCard.AccessibilityNote),
             cards(preferences).uiState.value.cards,
@@ -52,7 +51,6 @@ class SetupCardsViewModelTest {
         assertEquals(SetupCard.entries, viewModel.uiState.value.cards)
     }
 
-    /** The view model with one subscriber, so its `WhileSubscribed` state is live, as it is on screen. */
     private fun TestScope.cards(preferences: OnboardingPreferences): SetupCardsViewModel {
         val viewModel = SetupCardsViewModel(preferences)
         backgroundScope.launch { viewModel.uiState.collect {} }

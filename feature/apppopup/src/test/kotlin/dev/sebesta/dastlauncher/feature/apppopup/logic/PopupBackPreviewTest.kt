@@ -3,9 +3,7 @@ package dev.sebesta.dastlauncher.feature.apppopup.logic
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Progress → row-popup growth mapping; progressive back callbacks are not driven under Robolectric. */
 class PopupBackPreviewTest {
-
     @Test
     fun zeroProgressKeepsTheCardFullyGrown() {
         assertEquals(1f, popupBackGrowth(0f, reducedMotion = false))

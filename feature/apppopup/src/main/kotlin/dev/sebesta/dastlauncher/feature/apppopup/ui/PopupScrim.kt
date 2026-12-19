@@ -22,11 +22,6 @@ import dev.sebesta.dastlauncher.core.designsystem.systembars.SystemBarOverlay
 import dev.sebesta.dastlauncher.core.designsystem.systembars.registerSystemBarOverlay
 import dev.sebesta.dastlauncher.feature.apppopup.R
 
-/**
- * The standard scrim. It takes every touch away from home, and a tap or the start of a drag on it closes the popup,
- * so scrolling home never moves the list under an open popup. It has no semantics: the header's close button is the
- * accessible way out.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PopupScrim(
@@ -37,7 +32,6 @@ internal fun PopupScrim(
     val currentDismiss by rememberUpdatedState(onDismiss)
     val closeLabel = stringResource(R.string.apppopup_close)
     val color = BottomSheetDefaults.ScrimColor
-    // The scrim lies over both bars too: their icons are chosen against it, not against the theme (second pass, bug 5).
     registerSystemBarOverlay(SystemBarOverlay.scrim(color))
     Box(
         modifier

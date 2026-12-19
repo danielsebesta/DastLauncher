@@ -27,31 +27,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.roundedCornerShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-/**
- * The rounded plate a row drawn straight on the wallpaper wears only while it is in use: pressed, hovered or
- * focused, or [active] for a use the row's own click does not see, such as a drag, a swipe or a rail choose. At
- * rest it draws nothing at all, so home reads as text on the wallpaper lifted by [OnWallpaperColors.shadow] rather
- * than a column of dark cards (maintainer, 2026-12-15).
- *
- * Keyboard, D-pad and gamepad focus also draws the focus ring of
- * [dev.sebesta.dastlauncher.core.designsystem.focus.FocusRing] around the plate: the plate alone is a 24 % tint, far
- * from the 3:1 a focus indicator needs on a busy wallpaper.
- *
- * The plate spans the whole row, icon and label together, and grows in from slightly smaller while it fades in, over
- * the theme's default effects spec. The theme swaps that spec for a snap while reduced motion is on, so the plate
- * then appears at once at full size and nothing moves.
- *
- * The progress is read only while drawing, so the fade does not recompose the row on every frame.
- *
- * [interactionSource] must be the one the row's click modifier collects into, so the two never disagree about
- * whether the row is down.
- *
- * A parent that claims the touch mid-gesture (home's arbiter taking a long-press or a row swipe) consumes the
- * move and the up in the initial pass, so the row's click never sees them and its press interaction would stay
- * down for good, leaving the plate lit in the list after the menu closed (maintainer, 2026-12-17). The row
- * therefore watches the initial pass itself: a change that arrives already consumed cancels the outstanding
- * press, and the plate fades out on the theme's effects spec like any other release.
- */
 @Composable
 fun Modifier.wallpaperRowContainer(
     interactionSource: MutableInteractionSource,
@@ -71,8 +46,6 @@ fun Modifier.wallpaperRowContainer(
         animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "wallpaperRowContainer",
     )
-    // Over the solid list scrim the rows read the surface roles, which carry no on-wallpaper tone: the plate is then
-    // the tonal highlight the scrubbed row already uses, so a list row still answers a press.
     val onWallpaper = DastTheme.onWallpaperColors.container
     val container = if (onWallpaper.alpha > 0f) onWallpaper else MaterialTheme.colorScheme.secondaryContainer
     return cancelPressWhenClaimed(interactionSource, outstandingPress).drawWithCache {
@@ -88,10 +61,8 @@ fun Modifier.wallpaperRowContainer(
     }
 }
 
-/** The plate starts this much smaller than the row and grows to it as it fades in. */
 private const val PLATE_START_SCALE = 0.94f
 
-/** The press the row's click has emitted and not yet released or cancelled, shared with the pointer watcher. */
 private class OutstandingPress {
     var press: PressInteraction.Press? = null
 

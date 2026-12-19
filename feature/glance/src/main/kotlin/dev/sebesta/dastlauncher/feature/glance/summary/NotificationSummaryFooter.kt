@@ -18,10 +18,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.glance.R
 import java.util.Date
 
-/**
- * "Close & schedule next" and "Close summary", with one line under them: when the next scheduled summary comes, or
- * what the schedule would do while none is set up.
- */
 @Composable
 internal fun NotificationSummaryFooter(
     nextSummaryMillis: Long?,

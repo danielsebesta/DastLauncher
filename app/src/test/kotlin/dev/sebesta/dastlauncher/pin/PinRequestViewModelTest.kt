@@ -41,8 +41,6 @@ class PinRequestViewModelTest {
     private val widgetRequests = FakeWidgetPinRequests()
     private val session = FakePinRequestSession()
 
-    // Built inside each test: the scope captures Dispatchers.Main when the ViewModel is created, and the rule
-    // replaces Main only once the test starts.
     private fun viewModel() = PinRequestViewModel(reader, widgetRequests, session, context)
 
     @Test
@@ -56,7 +54,6 @@ class PinRequestViewModelTest {
 
     @Test
     fun aShortcutIsAddedWithoutASheet() = runTest(mainDispatcherRule.testDispatcher) {
-        // The browser already asked; the launcher must not ask a second time over it.
         val viewModel = viewModel()
         reader.request = FakeIncomingPinRequest()
         session.show(PinSheetVariant.Confirm)
@@ -195,7 +192,6 @@ class PinRequestViewModelTest {
         assertNull(widget.configured)
     }
 
-    /** Opens a widget request, which still asks, and waits until its sheet is on screen. */
     private suspend fun ask(viewModel: PinRequestViewModel) {
         widgetRequests.request = FakePinnedWidgetRequest()
         session.outcome = PinOutcome.WidgetAdded
@@ -234,7 +230,6 @@ private class FakeIncomingPinRequest : IncomingPinRequest {
 private class FakeWidgetPinRequests : WidgetPinRequests {
     var request: PinnedWidgetRequest? = null
 
-    /** The request the screen asked about, so a test can tell the widget path was taken. */
     var asked: PinnedWidgetRequest? = null
         private set
 

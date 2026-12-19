@@ -2,10 +2,6 @@ package dev.sebesta.dastlauncher.data.icons.resolve
 
 import android.content.pm.ApplicationInfo
 
-/**
- * Community generic drawable keys some packs map with a `:KEY` component suffix or a lone `:KEY` component.
- * [lookupOrder] is the only order DastLauncher tries them in after an exact component match.
- */
 internal enum class PackGenericIconKey(val token: String) {
     Folder(":FOLDER"),
     Phone(":PHONE"),
@@ -31,7 +27,6 @@ internal enum class PackGenericIconKey(val token: String) {
     }
 }
 
-/** Suggested generic keys for one launcher activity, highest confidence first; duplicates removed. */
 internal object PackGenericIconKeySuggestions {
     fun forActivity(packageName: String, className: String, category: Int?): List<PackGenericIconKey> =
         buildList {

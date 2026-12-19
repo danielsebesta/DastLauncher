@@ -12,7 +12,6 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.util.UUID
 
-/** The two install-ID copies on disk, and the IDs themselves. */
 class InstallIdStorageTest {
     @get:Rule
     val folder = TemporaryFolder()

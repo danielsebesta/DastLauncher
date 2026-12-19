@@ -56,7 +56,6 @@ class GlyphNormalizerTest {
             size,
             size,
         ).boxWidth
-        // Both land near 60% of the tile (dense blocks a little under), within a few pixels.
         assertTrue("small $smallBox", smallBox in 48..62)
         assertTrue("large $largeBox", largeBox in 48..62)
         assertTrue(abs(smallBox - largeBox) <= 4)

@@ -15,7 +15,6 @@ internal class ClipboardResultCopier @Inject constructor(
 
     override fun copy(text: String): Boolean {
         clipboard.setPrimaryClip(ClipData.newPlainText(null, text))
-        // Android 13 shows its own confirmation, and asks apps not to add another (rule 54).
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
     }
 

@@ -31,10 +31,6 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.glance.R
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/**
- * One app of the summary: its header, `Name · count`, then its notifications newest first. Only the first
- * [NotificationSummaryGroup.COLLAPSED_COUNT] show until "Show more" expands the rest.
- */
 @Composable
 internal fun NotificationSummaryGroupSection(
     group: NotificationSummaryGroup,

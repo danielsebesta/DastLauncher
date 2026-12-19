@@ -12,7 +12,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** "Move clock & favourites": the edit mode, and what is stored when the block is moved or reset. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeBlockViewModelTest {
     @get:Rule

@@ -2,13 +2,6 @@ package dev.sebesta.dastlauncher.data.search.match
 
 import kotlin.math.min
 
-/**
- * The Damerau-Levenshtein distance of the optimal string alignment variant: how many insertions, deletions,
- * substitutions and swaps of two neighbouring characters turn [a] into the stretch of [b] at [bFrom].
- *
- * The distance is bounded: once no alignment can stay within [limit] the search stops and answers [limit] + 1, so a
- * name that is far from the text costs almost nothing. That keeps a keystroke over hundreds of names cheap.
- */
 internal object OptimalStringAlignment {
     fun distance(a: String, b: String, bFrom: Int = 0, bLength: Int = b.length - bFrom, limit: Int): Int {
         val width = a.length
@@ -24,7 +17,6 @@ internal object OptimalStringAlignment {
 
     private fun atMost(distance: Int, limit: Int): Int = if (distance <= limit) distance else limit + 1
 
-    /** Three rows of the table, reused for each character of [a]: the row before the last, the last and the next. */
     private class Rows(height: Int) {
         private val beforePrevious = IntArray(height + 1)
         private val previous = IntArray(height + 1) { it }
@@ -34,7 +26,6 @@ internal object OptimalStringAlignment {
 
         fun last(): Int = previous[height]
 
-        /** Fills the row for the [i]th character of [a]; answers true when the row already needs more than [limit]. */
         fun fill(a: String, b: String, bFrom: Int, i: Int, limit: Int): Boolean {
             current[0] = i
             var rowMinimum = i

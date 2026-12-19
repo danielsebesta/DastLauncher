@@ -41,8 +41,6 @@ internal object LibraryModule {
         @ApplicationContext context: Context,
     ): LibraryStore = RoomLibraryStore(database, context.packageName)
 
-    // Modes are user data in the library database, so the existing
-    // ResettableStore above already covers them; no second reset list.
     @Provides
     @Singleton
     fun modesStore(database: LibraryDatabase): ModesStore = RoomModesStore(database)

@@ -55,7 +55,6 @@ import java.io.IOException
 import kotlin.time.Duration
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
-/** An in-memory [LibraryStore] with the room store's answers for the writes the bridges make. */
 internal class InMemoryBackupLibraryStore(
     favourites: List<FavouriteItem> = emptyList(),
     folders: List<Folder> = emptyList(),
@@ -69,7 +68,6 @@ internal class InMemoryBackupLibraryStore(
     val popupContentState = MutableStateFlow<List<PopupContentOverride>>(emptyList())
     val listedShortcutsState = MutableStateFlow<List<ShortcutKey>>(emptyList())
 
-    /** The next [addFavourite] answers false once, like a store refusing a write mid-restore. */
     var failNextAddFavourite: Boolean = false
 
     override val favourites: Flow<List<FavouriteItem>> = favouritesState
@@ -93,7 +91,6 @@ internal class InMemoryBackupLibraryStore(
     @Suppress("ReturnCount")
     override suspend fun removeFavourite(target: LibraryTarget): Boolean {
         val item = target.toFavouriteItem() ?: return false
-        // A listed shortcut loses only its favourite row; any other shortcut is unpinned everywhere.
         val listed = target is LibraryTarget.Shortcut && target.key in listedShortcutsState.value
         if (listed) {
             if (item !in favouritesState.value) return false
@@ -276,7 +273,6 @@ private fun LibraryTarget.toFolderMember(): FolderMember? = when (this) {
     is LibraryTarget.Shortcut -> FolderMember.Shortcut(key).takeIf { key.profile != ProfileKind.Private }
 }
 
-/** Holds the widget placements in memory, the pending flag and the stack rows included. */
 internal class InMemoryWidgetPlacementStore(
     placements: List<WidgetPlacement> = emptyList(),
     stacks: List<WidgetStackRecord> = emptyList(),
@@ -347,7 +343,6 @@ internal class InMemoryWidgetPlacementStore(
         placementsState.update { list -> list.map { if (it.uuid == uuid) it.copy(heightDp = heightDp) else it } }
     }
 
-    /** Drops the placement and keeps its stack consistent: renumbered pages, or dissolved below two members. */
     override suspend fun delete(uuid: String) {
         val stack = stacksState.value.firstOrNull { uuid in it.memberUuids }
         placementsState.update { list -> list.filterNot { it.uuid == uuid } }
@@ -374,7 +369,6 @@ internal class InMemoryWidgetPlacementStore(
 
 private const val MIN_STACK_SIZE: Int = 2
 
-/** Holds the launcher settings store's values in memory. */
 internal class FakeLauncherSettingsStore(
     iconPacks: List<String> = emptyList(),
     respectDoNotDisturb: Boolean = true,
@@ -406,7 +400,6 @@ internal class FakeLauncherSettingsStore(
     override suspend fun setUseSystemFont(value: Boolean) = Unit
 }
 
-/** Holds the search preferences in memory. */
 internal class FakeSearchPreferences(autoLaunch: Boolean = false) : SearchPreferences {
     val autoLaunchState = MutableStateFlow(autoLaunch)
 
@@ -417,7 +410,6 @@ internal class FakeSearchPreferences(autoLaunch: Boolean = false) : SearchPrefer
     }
 }
 
-/** Holds launch history entries in memory. */
 internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()) : LaunchHistory {
     val entriesState = MutableStateFlow(entries)
 
@@ -456,7 +448,6 @@ internal class FakeLaunchHistory(entries: List<LaunchHistoryEntry> = emptyList()
     }
 }
 
-/** The marked music-app packages in memory, on both sides of the backup bridge. */
 internal class FakeMusicAppStore : MusicAppRepository, MusicAppPackageWriter {
     val marked = MutableStateFlow<Set<String>>(emptySet())
     val connectionFlow = MutableStateFlow<HeadphoneConnection?>(null)
@@ -493,7 +484,6 @@ internal class FakeMusicAppStore : MusicAppRepository, MusicAppPackageWriter {
     }
 }
 
-/** The usage-breaker pause length in memory. */
 internal class FakeUsageBreakerPauseSettings(
     pause: Duration = UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH,
 ) : UsageBreakerPauseSettings {
@@ -506,7 +496,6 @@ internal class FakeUsageBreakerPauseSettings(
     }
 }
 
-/** Answers the install-ID guard with the state a test names, counting the checks. */
 internal class FakeInstallIdGuard(var state: InstallState = InstallState.Unchanged) : InstallIdGuard {
     var checks: Int = 0
         private set
@@ -517,7 +506,6 @@ internal class FakeInstallIdGuard(var state: InstallState = InstallState.Unchang
     }
 }
 
-/** Records the undo copy instead of writing it to a file. */
 internal class FakeUndoCopyStore : BackupUndoCopyStore {
     var savedBytes: ByteArray? = null
         private set
@@ -527,7 +515,6 @@ internal class FakeUndoCopyStore : BackupUndoCopyStore {
     }
 }
 
-/** A settings repository whose gesture write fails the way a damaged store fails. */
 internal class FailingSettingsRepository(
     private val delegate: FakeSettingsRepository,
 ) : SettingsRepository by delegate {
@@ -536,10 +523,6 @@ internal class FailingSettingsRepository(
     ): Unit = throw IOException("store refused")
 }
 
-/**
- * Answers every key Ready in the first profile of the key's stored kind, Unavailable when the index
- * offers no such profile: the liveness question an import asks, with no system behind it.
- */
 internal class FakeShortcutResolver : ShortcutResolver {
     override val changes: Flow<String> = emptyFlow()
 
@@ -583,7 +566,6 @@ internal class FakeShortcutResolver : ShortcutResolver {
     override fun invalidateAll() = Unit
 }
 
-/** Records pinned-set reports and answers like a launcher without the home role. */
 internal class FakeShortcutRepository : ShortcutRepository {
     val pinnedReports = mutableListOf<Pair<AppEntryId, List<String>>>()
 

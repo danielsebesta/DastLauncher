@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.core.datastore
 
 import java.io.File
 
-/** A store that records how often it was reset, and deletes [file] when it has one. */
 internal class FakeStore(
     override val name: String,
     private val file: File? = null,

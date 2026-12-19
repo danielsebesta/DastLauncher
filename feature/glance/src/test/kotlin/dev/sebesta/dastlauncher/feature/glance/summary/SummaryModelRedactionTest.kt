@@ -6,7 +6,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The summary's values: what counts as hidden, and that no key, title, text or label reaches a log line. */
 internal class SummaryModelRedactionTest {
     private fun notification(
         key: String = "secret-key",

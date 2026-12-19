@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The Dast Button group on the Home page (parity L7, X5): the switch, the two action rows and their pickers. */
 internal class DastButtonSettingsTest : SettingsScreenTestBase() {
     private val state = SettingsPreviewData.home.copy(
         gestureAppOptions = SettingsPreviewData.gestures.gestureAppOptions,

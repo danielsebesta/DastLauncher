@@ -18,7 +18,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** Modes in Room: codec boundary, whole-set replace, and the additive 3 -> 4 migration. */
 @RunWith(RobolectricTestRunner::class)
 class ModesStoreTest {
     private val database = Room
@@ -89,7 +88,6 @@ class ModesStoreTest {
             )
 
             LibraryDatabase.MIGRATION_3_4.migrate(connection)
-            // Idempotent in the same style as 1 -> 2 / 2 -> 3.
             LibraryDatabase.MIGRATION_3_4.migrate(connection)
 
             connection.execSQL(

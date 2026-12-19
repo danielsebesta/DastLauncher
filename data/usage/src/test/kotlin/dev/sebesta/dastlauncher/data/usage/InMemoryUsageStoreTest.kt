@@ -108,7 +108,6 @@ class InMemoryUsageStoreTest {
         open(2)
         now = days(14)
         store.recordOpen(key)
-        // Decayed 2 -> 1, plus the new open -> 2: level 1, and the stamp moves to now.
         val snapshot = store.snapshot()
         assertEquals(1, snapshot.level(key))
         assertEquals(now, snapshot.lastUsedMillis(key))

@@ -4,10 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The name of a payload-less action, or null for [GestureAction.OpenApp], whose row value is the chosen
- * app's name instead (gestures spec rule 27).
- */
 @StringRes
 internal fun GestureAction.labelRes(): Int? = when (this) {
     GestureAction.Nothing -> R.string.settings_action_nothing

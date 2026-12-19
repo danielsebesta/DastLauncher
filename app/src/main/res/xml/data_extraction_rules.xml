@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Cloud backup and device transfer are both off; the export file is the one supported path (settings rules 63–65).
-     Full backup is disallowed too, but some manufacturers ignore that for a phone-to-phone transfer, which is why
-     the install ID in the no-backup directory exists (rules 66–68). A section that is missing would leave that mode
-     fully enabled for everything the no-backup and cache directories do not cover. -->
 <data-extraction-rules>
   <cloud-backup>
     <exclude domain="file" path="." />

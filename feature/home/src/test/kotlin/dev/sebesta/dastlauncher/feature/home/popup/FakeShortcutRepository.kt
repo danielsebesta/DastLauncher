@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import kotlinx.coroutines.delay
 
-/** Shortcuts the test controls: [cache] is what is already in memory, [read] is what a read finds after [readTime]. */
 internal class FakeShortcutRepository : ShortcutRepository {
     var host = true
     var cache: List<AppShortcut>? = null

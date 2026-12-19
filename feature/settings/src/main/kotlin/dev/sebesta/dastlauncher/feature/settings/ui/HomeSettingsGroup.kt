@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/** The Home section's switch and value rows inside one [SettingsCardGroup]. */
 @Composable
 internal fun HomeSettingsGroup(
     state: SettingsUiState,
@@ -164,7 +163,6 @@ private fun SettingsCardGroupScope.homeSwitchRows(
     }
 }
 
-/** The switch that shapes the home screen itself rather than the app list: the status bar. */
 private fun SettingsCardGroupScope.homeScreenSwitchRows(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,

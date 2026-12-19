@@ -30,25 +30,6 @@ import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpe
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
 import dev.sebesta.dastlauncher.feature.home.modes.ModeLifecycleEffect
 
-/**
- * Home with its view model: the entry point the app shows while DastLauncher is the home app.
- *
- * @param onOpenSearch called when the user asks for search: a swipe up on home at rest, the action button, the
- *   "Search" action, or Home pressed on a settled home. The host decides how search is shown.
- * @param covered whether an overlay the host owns, such as search, is above home. Home then treats a Home press
- *   as one that closes an overlay rather than as the binding (gestures spec rule 13), and the overlay closing
- *   breaks the settle.
- * @param onOpenSettings called when the user taps the "Settings" row at the end of the app list, or uses the
- *   "Settings" action. The host decides how settings are shown.
- * @param header the glance header, drawn in the header zone above the column; it takes no height while empty.
- * @param onAddWidget called when the user asks for the widget picker: the home-menu "Widgets" / "Add widget" rows or
- *   the "Add widget" TalkBack action. Null when the host has no widgets.
- * @param widget the inline widget at the start of the column; the host fills the slot state home gives it.
- * @param setupCards the dismissible setup cards in the leading slot, after the recently installed card; the host
- *   supplies them (they live in `:feature:settings`) and null leaves the slot to the cards home owns.
- * @param popupWidgets the widgets that live inside the app sheet, the row popup and the folder sheet (W7 and W8);
- *   null leaves every popup without a widget.
- */
 @Composable
 fun HomeRoute(
     onOpenSearch: () -> Unit,
@@ -64,24 +45,12 @@ fun HomeRoute(
     summaryViewModel: NotificationSummaryViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    // Tells the system, and the startup benchmark's time to full display, when the rows are on screen rather than the
-    // loading state: the first frame alone says nothing about when home became usable.
     ReportDrawnWhen { uiState is HomeUiState.Ready }
     val activity = LocalActivity.current as? ComponentActivity
     LifecycleEventEffect(Lifecycle.Event.ON_START) { viewModel.onEvent(HomeEvent.Started) }
-    // A rotation, a dark-mode switch or a window resize stops the activity only to recreate it: the user has not
-    // left home, so the open sheets, popups and the list must survive it rather than close as on a real stop.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
     }
-    // Mode triggers (D8/D12/D13): the effect owns the foreground-only NFC reader (ON_RESUME starts it,
-    // ON_PAUSE stops it first), the clock/timezone receiver, and starting the lifecycle controller, which
-    // arms the one inexact boundary alarm and applies/restores the mode wallpaper. The alarm itself needs
-    // no host code: its manifest receiver (exported=false) calls the controller directly. A tag tap and a
-    // boundary/clock re-evaluation are also fed to the view model, whose snapshot drives the overlay, the
-    // undo commit and the switcher, so the two never disagree about which mode is showing. Announcements
-    // are not rendered here: HomeContent's live region (and the mode-notice snackbar for an unknown tag or
-    // a kept pin) already speaks them, and exactly one channel may speak or TalkBack says it twice.
     ModeLifecycleEffect(
         onTagDiscover = { tagId -> viewModel.onEvent(HomeEvent.ModeNfcTagTapped(tagId)) },
         onScheduleReevaluate = { viewModel.onEvent(HomeEvent.ModeBoundaryReached) },
@@ -98,8 +67,6 @@ fun HomeRoute(
         onLockUnavailable = { viewModel.onEvent(HomeEvent.ScreenLockUnavailable) },
     )
 
-    // The glance header's own summary view model, shared through the activity's store: opening it here shows the
-    // sheet the header draws (parity N5), so home needs no second summary.
     val onEvent = rememberHostEvents(viewModel, summaryViewModel, onOpenSearch, onOpenSettings, onAddWidget)
     HomePressEffect(activity) { viewModel.onEvent(HomeEvent.HomePressed) }
     HomeScreen(
@@ -116,11 +83,6 @@ fun HomeRoute(
     )
 }
 
-/**
- * Home's event handler: the host-owned intents carried out here, everything else passed to [viewModel]. Built once and
- * read through updated states: a new instance on every recomposition gave HomeScreen a new onEvent each time, so a
- * search opening or any state change recomposed all of home instead of skipping it.
- */
 @Composable
 private fun rememberHostEvents(
     viewModel: HomeViewModel,
@@ -164,7 +126,6 @@ private fun rememberHostEvents(
     }
 }
 
-/** Host-owned intents the route carries out without the view model. */
 private class HomeHostActions(
     private val openSearch: () -> Unit,
     private val openSettings: () -> Unit,
@@ -211,7 +172,6 @@ private class HomeHostActions(
         }
     }
 
-    /** The Dast Button's host-side actions: the glance header's summary sheet, or a default system app. */
     private fun onDastButtonRequest(event: HomeEvent) {
         if (event is HomeEvent.SystemAppRequested) {
             if (!openSystemApp(event.action)) forward(HomeEvent.SystemAppUnavailable)
@@ -220,13 +180,11 @@ private class HomeHostActions(
         }
     }
 
-    /** A settings screen some builds or work profiles leave out: say so instead of crashing home. */
     private fun onUsageScreenRequest(event: HomeEvent) {
         val opened = if (event is HomeEvent.OpenScreenTimeRequested) openScreenTime(event.app) else openUsageAccess()
         if (!opened) forward(HomeEvent.SystemAppUnavailable)
     }
 
-    /** The system panes the host opens directly; a refusal goes back to the view model as a notice. */
     private fun onSystemPaneRequest(event: HomeEvent) {
         val (opened, unavailable) = when (event) {
             HomeEvent.NotificationShadeRequested -> openShade() to HomeEvent.NotificationShadeUnavailable
@@ -237,7 +195,6 @@ private class HomeHostActions(
     }
 }
 
-/** Starts [intent], or returns false when no activity on this device handles it. */
 private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
     startActivity(intent)
     true
@@ -245,7 +202,6 @@ private fun Context.startActivityOrFalse(intent: Intent): Boolean = try {
     false
 }
 
-/** Pressing Home while home is open delivers a new intent to the single-task activity. */
 @Composable
 private fun HomePressEffect(activity: ComponentActivity?, onHomePress: () -> Unit) {
     val currentOnHomePress by rememberUpdatedState(onHomePress)
@@ -258,7 +214,6 @@ private fun HomePressEffect(activity: ComponentActivity?, onHomePress: () -> Uni
     }
 }
 
-/** The count-driven requests home raises: search to show, and a lock the service may refuse. */
 @Composable
 private fun RequestEffects(
     searchRequests: Int,

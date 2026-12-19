@@ -13,11 +13,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * A themed icon plate, the Dast Button and the search button sit on an accent container: in the dark theme the
- * container is dark and its content light, in the light theme the other way round, and the content keeps the 4.5:1 of
- * customisation spec rule 17 (above the 3:1 a glyph needs) for the default seed and every preset.
- */
 class ContainerContrastTest {
     private val seeds = listOf("Default" to DefaultSeedColor) + AccentPreset.entries.map { it.name to it.seed }
 
@@ -71,7 +66,6 @@ class ContainerContrastTest {
         }
     }
 
-    /** What the platform hands out from API 36: the 2025 spec, whose dark containers are bright with black content. */
     private fun platformLikeScheme(seed: Color, darkTheme: Boolean): ColorScheme = dynamicColorScheme(
         seedColor = seed,
         isDark = darkTheme,
@@ -80,7 +74,6 @@ class ContainerContrastTest {
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
     )
 
-    /** The platform's accent shades 700 and 100, rebuilt from the hue and chroma of each accent role. */
     private fun tonesOf(scheme: ColorScheme): ContainerTones = ContainerTones(
         primary30 = atTone(scheme.primary, DARK_CONTAINER_TONE),
         primary90 = atTone(scheme.primary, LIGHT_CONTAINER_TONE),

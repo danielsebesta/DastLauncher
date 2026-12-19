@@ -2,16 +2,9 @@ package dev.sebesta.dastlauncher.data.search.tools
 
 import java.math.BigDecimal
 
-/** Reads numbers as typed, under the locale's separator rules (rule 48). */
 internal class NumberScanner(private val locale: NumberLocale) {
     class Scanned(val value: BigDecimal, val end: Int)
 
-    /**
-     * Reads the number that starts at [from], or returns null when there is none or it is malformed (two decimal
-     * separators). Spaces between groups of three digits are ignored. With [stopAtSeparatorComma] a comma stops the
-     * number unless it groups exactly three digits: inside a function call in a comma-separated locale the comma
-     * separates arguments, so `max(1,000,2)` reads 1000 and 2 (rule 48).
-     */
     fun scan(text: String, from: Int, stopAtSeparatorComma: Boolean = false): Scanned? {
         val lexeme = StringBuilder()
         var i = from
@@ -47,7 +40,6 @@ internal class NumberScanner(private val locale: NumberLocale) {
         return Scanned(value, i)
     }
 
-    /** A comma groups when exactly three digits follow it and the fourth character is not a digit. */
     private fun isGroupingComma(text: String, at: Int): Boolean {
         val threeDigits = (1..GROUP).all { text.getOrNull(at + it)?.isAsciiDigit() == true }
         return threeDigits && text.getOrNull(at + GROUP + 1)?.isAsciiDigit() != true

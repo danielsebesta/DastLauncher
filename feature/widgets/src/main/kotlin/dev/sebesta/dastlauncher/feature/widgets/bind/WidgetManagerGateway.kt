@@ -5,7 +5,6 @@ import android.content.ComponentName
 import android.os.Bundle
 import android.os.UserHandle
 
-/** The [android.appwidget.AppWidgetManager] calls DastLauncher makes. */
 internal interface WidgetManagerGateway {
     fun getInstalledProvidersForProfile(profile: UserHandle): List<AppWidgetProviderInfo>
 

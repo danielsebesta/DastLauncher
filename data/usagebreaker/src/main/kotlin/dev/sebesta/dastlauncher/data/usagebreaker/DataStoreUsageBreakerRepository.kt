@@ -25,16 +25,11 @@ import kotlin.time.Duration.Companion.seconds
 
 internal const val USAGE_BREAKER_STORE = "usage_breaker"
 
-/** The flagged-apps file. A corrupt file becomes an empty one instead of failing every start. */
 internal val Context.usageBreakerStore: DataStore<Preferences> by preferencesDataStore(
     name = USAGE_BREAKER_STORE,
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
-/**
- * The flagged set in the preferences DataStore, the same storage the settings store uses. Keeping it as a
- * [StateFlow] lets the launch path decide synchronously at tap time; the store is read once at process start.
- */
 @Singleton
 internal class DataStoreUsageBreakerRepository internal constructor(
     private val dataStore: DataStore<Preferences>,
@@ -59,7 +54,6 @@ internal class DataStoreUsageBreakerRepository internal constructor(
         .stateIn(scope, SharingStarted.Eagerly, UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
 
     override suspend fun setFlagged(entry: AppEntry, flagged: Boolean) {
-        // Nothing about Private Space apps is persisted (app index spec rule 56).
         if (entry.profileKind == ProfileKind.Private) return
         dataStore.edit { preferences ->
             val stored = preferences[FlaggedAppsKey] ?: emptySet()

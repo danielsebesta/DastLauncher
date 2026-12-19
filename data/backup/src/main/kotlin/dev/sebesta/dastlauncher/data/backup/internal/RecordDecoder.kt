@@ -33,13 +33,8 @@ internal fun <T> readSection(
     val array = if (missing) null else obj.fields[key] as? JsonValue.Arr
     return when {
         missing -> ParsedList(valid = true, values = emptyList())
-
         array == null -> ParsedList(valid = false, values = emptyList())
-
-        // The 5 MB ceiling alone allows hundreds of thousands of records; no real layout comes
-        // close to this, and applying one would stall the import and the stores behind it.
         array.values.size > MAX_SECTION_ITEMS -> ParsedList(valid = false, values = emptyList())
-
         else -> collectSection(array, readItem)
     }
 }
@@ -157,11 +152,6 @@ private const val PRIVATE_PROFILE: String = "private"
 internal const val MAX_SECTION_ITEMS: Int = 10_000
 internal const val MAX_NAME_LENGTH: Int = 200
 
-/**
- * Labels are shown as app names, so bidi-override and control characters (name spoofing) are
- * refused. Tab and newline stay allowed: an exported label may carry them, and refusing them
- * would make the app's own backup unreadable. Length is handled by truncation at the call site.
- */
 internal fun String.isSafeLabel(): Boolean =
     isNotBlank() && none { char ->
         char in BIDI_CONTROLS || (char.isISOControl() && char != '\t' && char != '\n')

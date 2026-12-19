@@ -23,7 +23,6 @@ class LabelCollationTest {
 
     @Test
     fun `labels sort in the order of the first system language`() {
-        // Each row is the expected order; the input is that order reversed.
         val cases = listOf(
             "en" to listOf("Mail 2", "Mail 10", "Mail 100"),
             "en" to listOf("ebay", "eBay", "Ebook"),
@@ -44,7 +43,6 @@ class LabelCollationTest {
 
     @Test
     fun `labels file under the section of their first letter`() {
-        // language list, label, section
         val cases = listOf(
             Triple("en", "Čtečka", "C"),
             Triple("en", "Œuvre", "O"),

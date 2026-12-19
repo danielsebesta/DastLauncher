@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- The system binds this service once the user allows notification access in its settings. The permission keeps
-       every other app out; DastLauncher asks for no POST_NOTIFICATIONS permission. -->
   <application>
     <service
       android:name=".DastNotificationListenerService"

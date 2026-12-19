@@ -15,10 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlin.math.roundToInt
 
-/**
- * What the rail draws with, in pixels: its colours and the sizes of the glyphs. The glyphs sit on the
- * wallpaper in [color]; the selected one takes the dynamic [accent] (design brief section 6).
- */
 internal class RailPaint(
     val color: Color,
     val accent: Color,
@@ -30,16 +26,11 @@ internal class RailPaint(
     val thinPitch: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
-    /** The bubble's size before it is measured, so the wave's ceiling holds from the first frame. */
     val bubbleDiameter: Float = 0f,
 ) {
     val starPath = Path()
     val gearPath = Path()
 
-    /**
-     * The glyph shadows for every opacity a glyph can take, made once: the rail is redrawn on every frame of a scrub,
-     * and a new [Shadow] per glyph per frame is garbage the frame cannot afford at 120 Hz.
-     */
     private val glyphShadows = Array(SHADOW_STEPS + 1) { step ->
         Shadow(
             color = Color.Black.copy(alpha = step.toFloat() / SHADOW_STEPS * HomeTokens.GLYPH_SHADOW_ALPHA),
@@ -48,18 +39,15 @@ internal class RailPaint(
         )
     }
 
-    /** The shadow under a glyph drawn at [alpha], to the nearest of [SHADOW_STEPS] steps. */
     fun glyphShadow(alpha: Float): Shadow = glyphShadows[(alpha.coerceIn(0f, 1f) * SHADOW_STEPS).roundToInt()]
 }
 
-/** Finer than an eye can tell apart in a shadow this faint. */
 private const val SHADOW_STEPS = 32
 
 @Composable
 internal fun rememberRailPaint(): RailPaint {
     val density = LocalDensity.current
     val color = DastTheme.onWallpaperColors.onWallpaper
-    // The wallpaper's accent, not the theme's: a light theme's navy star vanished on a dark wallpaper.
     val accent = DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary }
     return remember(density, color, accent) {
         with(density) {
@@ -71,7 +59,6 @@ internal fun rememberRailPaint(): RailPaint {
                 circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
                 gearSize = HomeTokens.GearGlyphSize.toPx(),
                 dotRadius = HomeTokens.DotRadius.toPx(),
-                // Bigger glyphs need more room before every second one has to give way to a dot.
                 thinPitch = HomeTokens.ThinningPitch.toPx() *
                     density.fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
@@ -82,10 +69,8 @@ internal fun rememberRailPaint(): RailPaint {
     }
 }
 
-/** The part of the wave depth in use: all of it, or what battery saver leaves. */
 internal fun waveShare(reducedEffects: Boolean): Float = if (reducedEffects) HomeTokens.REDUCED_WAVE_SHARE else 1f
 
-/** The wave's sizes in pixels for [density]; the rail, the bubble and the list's dimmed band all read the same. */
 internal fun waveShape(density: Density, reducedEffects: Boolean): WaveShape = with(density) {
     WaveShape(
         base = HomeTokens.WaveBase.toPx(),

@@ -16,14 +16,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
-/**
- * Shows [value] with [enter] and [exit] transitions while keeping the last non-null value composed for the length
- * of the exit animation, so text and rows never vanish a frame before their container.
- *
- * `MutableTransitionState(value != null)` renders an initially non-null value at once without a flash. When using
- * specs from `MaterialTheme.motionScheme`, transitions scale with `Settings.Global.ANIMATOR_DURATION_SCALE` via
- * `MotionDurationScale` and switch instantly at scale `0` or when `DastTheme.reducedMotion` is true.
- */
 @Composable
 fun <T : Any> RetainedAnimatedVisibility(
     value: T?,
@@ -52,14 +44,6 @@ fun <T : Any> RetainedAnimatedVisibility(
     }
 }
 
-/**
- * Transitions between state phases [K] derived from [state] via [key], while keeping the last valid [S] for an
- * exiting phase composed until its exit transition finishes.
- *
- * Updates that remain within the same [K] update in place without re-running [transitionSpec]. With specs from
- * `MaterialTheme.motionScheme`, transitions scale with `Settings.Global.ANIMATOR_DURATION_SCALE` and snap at `0` or
- * when `DastTheme.reducedMotion` is true.
- */
 @Composable
 fun <K : Any, S> AnimatedStateContent(
     state: S,

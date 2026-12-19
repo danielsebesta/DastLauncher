@@ -36,49 +36,11 @@ import dev.sebesta.dastlauncher.core.model.ModeAnnouncement
 import dev.sebesta.dastlauncher.feature.home.R
 import javax.inject.Inject
 
-/*
- * The one home insertion point for mode triggers: call ModeLifecycleEffect()
- * once from HomeRoute (beside the existing ON_START/ON_STOP effects) and
- * render the home overlay from ModeLifecycleController.activeMode.
- *
- * Lifecycle mapping is exact: ON_RESUME starts the NFC reader and
- * foregrounds the state machine, ON_PAUSE stops the reader first and then
- * backgrounds it, so no tag can be read while home is not in the
- * foreground (D8) - including multi-window, where the unfocused window is
- * paused, and the settings bind sheet, which pauses home and runs its own
- * reader while it is up. Disposal (activity destroyed, configuration
- * change) also stops the reader; the recreated home resumes it.
- *
- * Clock/timezone changes are observed with a dynamic, non-exported
- * receiver registered while home is composed: those are protected system
- * broadcasts, and re-evaluating then keeps the inexact alarm honest
- * without a manifest receiver. A change after home is destroyed is picked
- * up by the re-evaluation on the next resume.
- *
- * Announcements render in one polite live region and nowhere else: no
- * announceForAccessibility on top, so TalkBack never speaks twice. The
- * text stays until the next announcement replaces it; it is visually
- * present only as the switcher summary the parent splices in, so this
- * composable renders it at zero visual weight through the semantics-only
- * text below. If the parent prefers, it can collect
- * ModeLifecycleController.announcements itself and drop this rendering -
- * but exactly one of the two must exist.
- */
-
 @HiltViewModel
 class ModeLifecycleViewModel @Inject constructor(
     val controller: ModeLifecycleController,
 ) : ViewModel()
 
-/**
- * @param onTagDiscover also receives every tag the reader sees, for a host whose own state (the home
- *   overlay snapshot) must resolve the same tap. The tag id stays in memory: never stored, never logged.
- * @param onScheduleReevaluate called after a boundary alarm or a clock/timezone change has been
- *   re-evaluated, so a host snapshot re-resolves instead of showing the pre-boundary mode until its next
- *   start. It is not called for pin or NFC changes, which the host already sees through its own inputs.
- * @param renderAnnouncements false when the host already speaks mode changes itself (home's live region
- *   and mode-notice snackbar); exactly one channel may render them or TalkBack speaks twice.
- */
 @Composable
 @Suppress("LongMethod")
 fun ModeLifecycleEffect(
@@ -103,9 +65,6 @@ fun ModeLifecycleEffect(
         }
     }
 
-    // The boundary alarm can fire while home is composed (foreground or stopped behind an app): the
-    // controller has already re-derived the mode, armed the next alarm and queued any wallpaper work
-    // before this runs, so the host only has to re-resolve its own snapshot.
     LaunchedEffect(controller) {
         controller.boundaryFired.collect { currentOnScheduleReevaluate() }
     }
@@ -115,7 +74,6 @@ fun ModeLifecycleEffect(
         reader?.start()
     }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
-        // Reader off first: from here on no tag may be read.
         reader?.stop()
         controller.onBackgrounded()
     }
@@ -123,7 +81,6 @@ fun ModeLifecycleEffect(
         onDispose { reader?.stop() }
     }
 
-    // Clock/timezone changes while home exists; dynamic and non-exported.
     DisposableEffect(context, controller) {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(receiverContext: Context, intent: Intent) {
@@ -152,8 +109,6 @@ fun ModeLifecycleEffect(
     }
     val text = if (renderAnnouncements) announcement?.let { announcementText(it) } else null
     if (text != null) {
-        // Semantics-only live region: announced by TalkBack, no visual
-        // presence of its own (the switcher row shows the same state).
         Box(
             modifier = modifier
                 .size(1.dp)

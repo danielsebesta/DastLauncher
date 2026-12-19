@@ -20,25 +20,6 @@ import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-// HorizontalFloatingToolbar and its scroll behaviour are stable in Material 3 1.5.0, so this file needs no
-// experimental opt-in. The wrapper exists for the house rules below, not to hide an annotation.
-
-/**
- * The floating action bar for a list page: a horizontal pill that hovers over the content near the thumb instead
- * of a top app bar the thumb cannot reach. Only the horizontal form is wrapped; a vertical rail would fight the
- * alphabet rail for the same edge.
- *
- * TalkBack reads the bar as one traversal group named by [contentDescription] (for example "App actions"), then
- * each action inside it, so every action still needs its own label. [leadingContent] and [trailingContent] are
- * the slots that stay visible while the bar is collapsed to [expanded] = false; put the one action that must
- * never disappear there. Start and end follow the layout direction, so the bar mirrors in RTL without caller
- * work. At a 200 % font scale the pill grows with its content rather than clipping it: keep labels out of the
- * bar (icon buttons with descriptions) and let the group name carry the meaning.
- *
- * The container is `surfaceContainerHigh`, one step above the page, so the pill stays legible over both a
- * surface and the wallpaper. Expansion animates on the theme's spatial spring, which is a snap under reduced
- * motion.
- */
 @Composable
 fun DastFloatingToolbar(
     expanded: Boolean,
@@ -66,13 +47,6 @@ fun DastFloatingToolbar(
     )
 }
 
-/**
- * Scroll behaviour that slides a [DastFloatingToolbar] off the bottom edge while the list scrolls down and
- * brings it back on the way up, settling with the theme's spatial spring (never a linear tween).
- *
- * Under reduced motion this returns null: the bar simply stays where it is instead of travelling, and the
- * caller passes the result straight to [DastFloatingToolbar] either way.
- */
 @Composable
 fun rememberDastFloatingToolbarScrollBehavior(): FloatingToolbarScrollBehavior? {
     if (DastTheme.reducedMotion) return null

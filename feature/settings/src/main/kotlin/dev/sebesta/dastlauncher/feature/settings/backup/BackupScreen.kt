@@ -31,25 +31,14 @@ import dev.sebesta.dastlauncher.feature.settings.preview.PreviewSettingsConditio
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewTheme
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsPageColumn
 
-/**
- * The body of the "Backup and reset" page: export, import and reset rows in the same grouped card style as the
- * settings root, the note about the file, the line an export or reset reports on, and whichever dialog the step
- * draws over them (settings spec rules 41, 43 and 51-59).
- *
- * The page is a body, not a route: the host draws the page header and answers the two pickers, so nothing here opens
- * a system page by itself.
- */
 @Composable
 internal fun BackupScreen(
     state: BackupUiState,
     onEvent: (BackupEvent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Back waits while a file is written or read: the system may end the page under an unfinished write (rule 58).
-    // The reset confirmation dismisses on Back instead of leaving the page.
     BackHandler(enabled = state.step == BackupStep.ConfirmReset) { onEvent(BackupEvent.ResetCancelled) }
     BackHandler(enabled = state.isBusy && state.step != BackupStep.ConfirmReset) {}
-    // Same opaque surface as [SettingsScreen]; the page body is screenshot-tested without the host wrapper.
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
     Surface(modifier = modifier.fillMaxSize()) {
@@ -86,7 +75,6 @@ internal fun BackupScreen(
     BackupStepDialogs(state = state, onEvent = onEvent)
 }
 
-/** The dialog of whichever step the state machine is in, drawn over whatever host shows the page's rows. */
 @Composable
 internal fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> Unit) {
     when (val step = state.step) {
@@ -128,7 +116,6 @@ internal fun BackupStepDialogs(state: BackupUiState, onEvent: (BackupEvent) -> U
     }
 }
 
-/** One line saying backups are plain text unless an export is protected with a password (rule 47). */
 @Composable
 internal fun BackupFileNote(modifier: Modifier = Modifier) {
     Text(
@@ -138,7 +125,6 @@ internal fun BackupFileNote(modifier: Modifier = Modifier) {
     )
 }
 
-/** What an export or reset answers with, read aloud once when it appears (rule 43 and 41). */
 @Composable
 internal fun BackupNoticeLine(
     notice: BackupNotice,
@@ -160,7 +146,6 @@ internal fun BackupNoticeLine(
     }
 }
 
-/** The linear progress of a file being read or written, named for a reader that cannot see the bar. */
 @Composable
 internal fun BackupProgressRow(label: String, modifier: Modifier = Modifier) {
     Column(

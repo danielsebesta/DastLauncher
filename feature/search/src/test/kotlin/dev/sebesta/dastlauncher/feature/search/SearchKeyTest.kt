@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Rule 1: which hardware keys open search from home, and with what the field opens. */
 class SearchKeyTest {
     private fun key(keyCode: Int, unicodeChar: Int = 0, ctrl: Boolean = false, alt: Boolean = false) =
         SearchKey.initialTextFor(keyCode, unicodeChar, ctrl, alt)

@@ -9,12 +9,6 @@ import dev.sebesta.dastlauncher.feature.usagebreaker.logic.BreakerCountdown
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 
-/**
- * The stateful pause: owns the countdown clock for one pending launch and feeds [UsageBreakerScreen] from it.
- * A new [appLabel] or [pauseLength] starts a fresh countdown; leaving the composition stops the clock.
- * [pauseLength] defaults to [BreakerCountdown.DEFAULT_DURATION]; the host passes the configured length from
- * `data/usagebreaker`.
- */
 @Composable
 fun UsageBreakerPause(
     appLabel: String,

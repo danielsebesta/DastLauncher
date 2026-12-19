@@ -8,10 +8,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/**
- * Notification content may not leave memory (spec §2.8, acceptance criterion 15). Two guards: nothing that prints a
- * model prints its text, and this module contains no way to write a file at all.
- */
 class NotificationPrivacyTest {
     @Test
     fun `a row indicator never prints what it stands for`() {

@@ -19,17 +19,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.milliseconds
 
-/**
- * Keeps the active media sessions in memory and feeds [MediaCardSelector] to
- * choose the card (spec 2.6). Without an enabled notification listener there is no access and [card] stays null.
- * Everything here is process memory only.
- *
- * All session state is touched on the main thread: controller callbacks arrive on the main handler, commands come
- * from the UI, and the app-index collection runs on [MediaScope].
- *
- * Twelve functions: the transport commands, the card lifecycle (hide/show/open/step) and the session plumbing in
- * one facade over the tracker; splitting it is tracked follow-up.
- */
 @Suppress("TooManyFunctions")
 @Singleton
 internal class AndroidMediaPlaybackRepository @Inject constructor(
@@ -84,7 +73,6 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         try {
             tracker.sync(gateway.controllers(component), profiles::profileKindOf)
         } catch (_: SecurityException) {
-            // Access was revoked between the provider check and the binder call.
             tracker.clear()
             builder.reset()
         }
@@ -149,14 +137,12 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
                 activity.send()
                 return
             } catch (_: android.app.PendingIntent.CanceledException) {
-                // Fall through to the launcher entry.
             }
         }
         val launch = context.packageManager.getLaunchIntentForPackage(controller.packageName) ?: return
         try {
             context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
-            // The app is gone; nothing else to try.
         }
     }
 
@@ -167,7 +153,6 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
 
     private fun onIndex(value: AppIndex) {
         profiles.onIndex(value)
-        // Spec 2.7 rule 31: sessions of a paused or locked profile leave memory, not just the card.
         tracker.keys()
             .filter { key -> tracker[key]?.profileKind?.let { !profiles.isAvailable(it) } == true }
             .forEach(tracker::remove)

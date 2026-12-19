@@ -41,18 +41,10 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-/** Down the rail and back, then down once more: enough to read as "slide along this" without lingering. */
 private const val TEACH_SWEEPS = 3
 
-/** How far up the pad's radius the finger capsule ends, so the pad circle covers the joint. */
 private const val FINGER_PAD_OVERLAP = 0.4f
 
-/**
- * The first-run rail coach mark (parity O4): a finger that slides the length of the rail a few times, drawn
- * from theme tokens like the rail's own glyphs. With reduced motion it is a static line of text instead.
- * It takes no touches — the home touch arbiter owns them; a rail touch or the end of the loops reports
- * [onFinish]. TalkBack hears the hint once, as a polite live region.
- */
 @Composable
 internal fun RailTeachHint(
     layout: RailLayout,
@@ -76,10 +68,6 @@ internal fun RailTeachHint(
     }
 }
 
-/**
- * The hint's box: the strip plus [HomeTokens.TeachHintRoom] kept inward of it, so the hand and the text
- * have room without ever covering the glyphs' column.
- */
 @Composable
 private fun Modifier.teachPlacement(layout: RailLayout): Modifier {
     val density = LocalDensity.current
@@ -124,7 +112,6 @@ private fun RailTeachHand(layout: RailLayout, onFinish: () -> Unit) {
     }
 }
 
-/** The hand's metrics in pixels, read from [HomeTokens] like the rail glyphs' own paint. */
 private class TeachHandPaint(
     val color: Color,
     val padRadius: Float,
@@ -135,11 +122,6 @@ private class TeachHandPaint(
     val shadowAlpha: Float,
 )
 
-/**
- * A pointing finger: a pad at the tip and a capsule rising from it, in the rail glyphs' on-wallpaper
- * colour with the same soft offset shadow. [progress] runs 0 at the first entry's centre to 1 at the
- * last one's, so the tip travels exactly the column the letters occupy.
- */
 private fun DrawScope.drawTeachHand(
     layout: RailLayout,
     progress: Float,
@@ -168,11 +150,6 @@ private fun DrawScope.drawTeachHand(
     drawFinger(paint.color, alpha, 0f)
 }
 
-/**
- * The reduced-motion form: one line of text just inward of the strip, centred on the rail's height. Nothing moves,
- * but it still goes by itself after [Durations.StaticHint], as the animated hand does after its sweeps, so the hint
- * is never left on home for good.
- */
 @Composable
 private fun BoxScope.RailTeachStaticText(layout: RailLayout, onFinish: () -> Unit) {
     val currentOnFinish by rememberUpdatedState(onFinish)

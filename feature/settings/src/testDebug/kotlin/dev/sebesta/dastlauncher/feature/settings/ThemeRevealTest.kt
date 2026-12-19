@@ -20,7 +20,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/** The theme-apply reveal on the Themes page (parity C14). */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 internal class ThemeRevealTest {
@@ -102,7 +101,6 @@ internal class ThemeRevealTest {
     }
 
     private companion object {
-        /** ~16 s of frames: far past the sweep and the fade even on a slow spring. */
         const val MAX_REVEAL_FRAMES = 1000
     }
 }

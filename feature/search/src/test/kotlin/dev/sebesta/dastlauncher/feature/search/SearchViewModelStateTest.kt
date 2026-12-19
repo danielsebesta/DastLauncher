@@ -39,10 +39,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/**
- * What the view model keeps of a search that is still open: the typed text survives a rotation and a process death, a
- * permission Android no longer asks for routes to the app's settings page, and a device settings row opens its page.
- */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchViewModelStateTest {
     @get:Rule
@@ -107,7 +103,6 @@ class SearchViewModelStateTest {
         viewModel.onEvent(SearchEvent.Opened("k"))
         viewModel.type("maps")
 
-        // A rotation, a resize or any recomposition of the route re-sends the text search opened with (rule 2).
         viewModel.onEvent(SearchEvent.Opened("k"))
 
         assertEquals("maps", viewModel.state.text)
@@ -122,8 +117,6 @@ class SearchViewModelStateTest {
         val recreated = viewModel(savedState)
         recreated.onEvent(SearchEvent.Opened(""))
 
-        // Rule 66: the saved state carries no copy of the typed text, so only the in-memory window (rule 5) can
-        // bring it back, and a recreation with a fresh memory has nothing to bring back.
         assertEquals("", recreated.state.text)
         assertEquals(true, savedState.get<Boolean>("searchTextEdited"))
     }
@@ -248,7 +241,6 @@ class SearchViewModelStateTest {
         assertEquals("", viewModel.state.text)
     }
 
-    /** Back or the back arrow, and the screen acting on the request. */
     private fun SearchViewModel.close() {
         onEvent(SearchEvent.CloseRequested)
         onEvent(SearchEvent.CloseHandled)

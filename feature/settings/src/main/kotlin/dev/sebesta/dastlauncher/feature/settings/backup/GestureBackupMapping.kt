@@ -5,15 +5,7 @@ import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 
-/**
- * The translation between the live gesture bindings and the seven gesture choices of the backup format.
- *
- * The sealed action names are the stable wire names of the format ([SettingKey]); an "Open an app" binding adds its
- * package, activity and profile under the gesture's own key (the payload keys the codec's catalog names). Shortcuts
- * and Private Space apps can never be a binding target, so the profile is only personal or work.
- */
 internal object GestureBackupMapping {
-    /** The picked app's three payload texts under [wireKey], or none for an action that names no app. */
     fun payloadTexts(wireKey: String, action: GestureAction): Map<String, String> {
         if (action !is GestureAction.OpenApp) return emptyMap()
         return mapOf(
@@ -23,7 +15,6 @@ internal object GestureBackupMapping {
         )
     }
 
-    /** The wire choice [action] is stored under. */
     fun toWire(action: GestureAction): String = when (action) {
         GestureAction.Nothing -> SettingKey.NOTHING
         GestureAction.OpenSearch -> SettingKey.OPEN_SEARCH
@@ -39,10 +30,6 @@ internal object GestureBackupMapping {
         is GestureAction.OpenApp -> SettingKey.OPEN_APP
     }
 
-    /**
-     * The action the wire choice [wire] names for the gesture keyed [wireKey]. An app choice without its payload is
-     * unbound, as the codec resolves it; an unknown choice falls back to [default], the gesture's own default.
-     */
     fun fromWire(wire: String?, texts: Map<String, String>, wireKey: String, default: GestureAction): GestureAction {
         if (wire == SettingKey.OPEN_APP) return openApp(texts, wireKey) ?: GestureAction.Nothing
         return BY_WIRE[wire] ?: default

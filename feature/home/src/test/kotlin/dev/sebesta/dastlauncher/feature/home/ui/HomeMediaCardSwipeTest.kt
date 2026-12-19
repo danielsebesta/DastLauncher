@@ -37,7 +37,6 @@ class HomeMediaCardSwipeTest {
     private val events = mutableListOf<HomeEvent>()
     private val context: Context = ApplicationProvider.getApplicationContext()
 
-    // The card alone does not show this: home's own touch handling sees every finger before the card does.
     @Test
     fun aSidewaysSwipeOnTheMediaCardSkipsTheTrack() {
         val state = HomeUiState.Ready(

@@ -9,10 +9,6 @@ import dev.sebesta.dastlauncher.data.notifications.inbox.hasVisibleContent
 import dev.sebesta.dastlauncher.data.notifications.inbox.isPresent
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
-/**
- * What the app index says about the profile a notification belongs to. Flags only, so the text form can never
- * carry a serial or a label (notifications spec rule 36).
- */
 internal data class NotificationPrivateFacts(
     val isPrivateSpaceProfile: Boolean,
     val isPrivateSpaceLocked: Boolean,
@@ -20,12 +16,6 @@ internal data class NotificationPrivateFacts(
     val isProfileKnown: Boolean,
 )
 
-/**
- * The private and work facts of [profileSerial] from this index. A serial the index does not list at all — in
- * neither the shared profiles nor the private space — is treated as a locked private profile: it may be a private
- * space the system did not describe, and nothing of it may be shown. Callers apply that fail-safe only once the
- * index is ready; while it is still loading, an unknown serial proves nothing yet.
- */
 internal fun AppIndex.notificationPrivateFacts(profileSerial: Long): NotificationPrivateFacts {
     val space = privateSpace?.takeIf { it.serial == profileSerial }
     if (space != null) {
@@ -53,15 +43,9 @@ internal fun AppIndex.notificationPrivateFacts(profileSerial: Long): Notificatio
     )
 }
 
-/** True when a notification of this profile must be dropped as locked-private, fail-safe included (spec rule 8). */
 internal fun NotificationPrivateFacts.dropsAsLockedPrivate(indexStatus: AppIndexStatus): Boolean =
     isPrivateSpaceLocked && (isProfileKnown || indexStatus == AppIndexStatus.Ready)
 
-/**
- * Builds the classifier input of one notification from the record itself and this index. Only the private, work
- * and suspended facts come from the index; everything else is read off the notification, so a caller needs no
- * Android facts of its own. [hasActiveGroupChild] is the one fact a single record cannot know.
- */
 internal fun AppIndex.notificationVisibilityInput(
     notification: IncomingNotification,
     ownPackageName: String,

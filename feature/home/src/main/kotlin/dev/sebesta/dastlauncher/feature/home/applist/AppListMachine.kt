@@ -1,10 +1,5 @@
 package dev.sebesta.dastlauncher.feature.home.applist
 
-/**
- * Opens and closes the A–Z list. The list opens when the rail strip is touched or a jump goes to a section, and
- * closes on back, Home, a release on the favourites entry, or when the user scrolls it back to the start. A pure
- * function, so every rule is tested without a screen.
- */
 internal object AppListMachine {
     fun reduce(state: AppListState, input: AppListInput): AppListState = when (input) {
         AppListInput.RailTouched -> state.opened()

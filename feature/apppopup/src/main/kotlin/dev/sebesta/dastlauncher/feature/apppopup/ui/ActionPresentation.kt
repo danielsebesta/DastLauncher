@@ -53,7 +53,6 @@ internal fun SheetAction.asItem(appName: String = ""): ActionItem = ActionItem(
     icon = icon(),
 )
 
-/** One-line tile label. Favourite stays one word; the filled star carries whether it is already on. */
 @Composable
 internal fun SheetAction.tileLabel(): String = when (this) {
     SheetAction.Favourite, SheetAction.RemoveFavourite -> stringResource(R.string.apppopup_tile_favourite)

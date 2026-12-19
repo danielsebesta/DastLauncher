@@ -183,7 +183,6 @@ class TouchArbiterTest {
 
     @Test
     fun aShallowDiagonalIsVerticalAndASteepEnoughSidewaysMoveIsHorizontal() {
-        // Towards the thumb edge with thumb side right is to the right.
         val belowBias = run().down(row).move(500f + 140f, 500f + 100f)
         val aboveBias = run().down(row).move(500f + 160f, 500f + 100f)
 

@@ -29,10 +29,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The modal sheet a settings explanation opens in (settings spec rules 15-16): calm and scrollable, dismissed by
- * the scrim, a swipe down or Back. [content] draws inside the sheet's scrolling column, so it must not scroll itself.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ExplanationSheet(
@@ -50,9 +46,6 @@ internal fun ExplanationSheet(
         shape = BottomSheetDefaults.ExpandedShape,
         modifier = modifier,
     ) {
-        // The sheet scrolls, not each body: a long body (the sideloaded notification access guide at 200 %) would
-        // otherwise be cut at the window's bottom. The inset sits inside the scroll, so the last button clears the
-        // navigation bar.
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
@@ -62,11 +55,6 @@ internal fun ExplanationSheet(
     }
 }
 
-/**
- * The standard explanation body: a heading, what the permission is for, and the two ways out — continue on to the
- * system page or not now (settings spec rules 15-16). Anything richer, like the notification access guide, draws
- * its own content inside [ExplanationSheet] instead.
- */
 @Composable
 internal fun ExplanationContent(
     title: String,

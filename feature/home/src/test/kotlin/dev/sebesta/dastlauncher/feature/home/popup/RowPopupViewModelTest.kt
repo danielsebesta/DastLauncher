@@ -385,7 +385,6 @@ class RowPopupViewModelTest {
             notifications.replyResult = true
             viewModel.onEvent(HomeEvent.RowPopupEvent(AppPopupEvent.ReplyNotification("k", "0", "Still typing")))
             assertNull(expectMostRecentItem().popup())
-            // Only the text lengths were recorded, never the typed replies.
             assertEquals(listOf("reply:k:0:9", "reply:k:0:12"), notifications.calls)
         }
     }
@@ -396,7 +395,6 @@ class RowPopupViewModelTest {
         val viewModel = viewModel()
         viewModel.uiState.test {
             awaitItem()
-            // The row hands over the entry as the index has it, paused.
             viewModel.onEvent(HomeEvent.RowPopupRequested(teams.copy(isProfilePaused = true), bounds))
             assertTrue(expectMostRecentItem().popup()!!.ui.content.workPaused)
 

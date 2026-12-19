@@ -69,7 +69,6 @@ class WaveAndBubbleTest {
         }
         val falling = listOf(0f, 40f, 80f, 160f, 320f, 640f).map { RailWave.offset(it, sigma, 100f, 1f) }
         falling.zipWithNext().forEach { (near, far) -> assertTrue(far < near) }
-        // One sigma away the bow is at exp(-1/2) of its peak: a smooth Gaussian, not a step.
         assertEquals(100f * 0.60653f, RailWave.offset(sigma, sigma, 100f, 1f), 0.01f)
         assertTrue(RailWave.offset(4 * sigma, sigma, 100f, 1f) < 0.1f)
     }

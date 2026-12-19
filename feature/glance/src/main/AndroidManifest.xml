@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- Bluetooth glance row (queue item 24): the connected device's name, class and battery, read from
-       system broadcasts only, and only after the user turns the row on. BLUETOOTH_CONNECT is the runtime
-       permission Android 12+ asks for; below that the normal BLUETOOTH permission covers reading the
-       adapter, so it is capped at API 30. No INTERNET, no scanning, no location: nothing is discovered,
-       only already-connected devices are named. -->
   <uses-permission
     android:name="android.permission.BLUETOOTH"
     android:maxSdkVersion="30" />

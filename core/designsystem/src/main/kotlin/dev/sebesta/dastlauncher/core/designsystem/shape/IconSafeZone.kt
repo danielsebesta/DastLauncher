@@ -1,19 +1,5 @@
 package dev.sebesta.dastlauncher.core.designsystem.shape
 
-/**
- * How much of the icon tile a centred glyph's bounding box may span in [AppIconShape] before its corners
- * would be clipped by the shape or crowd its edge. The fraction caps the side of the square box, so a wide
- * or tall glyph is capped by its longer side and its corners stay inside the outline.
- *
- * The values are geometric, not tuned per icon: a circle of diameter 1 holds a centred square of side
- * 1/√2 ≈ 0.707, and the expressive outlines pinch further in places (a teardrop point, cookie scallops,
- * the arch crown), so they sit a little below the circle. [AppIconShape.System] is the device mask, which
- * the launcher cannot measure here, so it takes the circle value: every mask a device ships holds at least
- * the inscribed square of its own circle, and a glyph inside that square is never clipped.
- *
- * Optical normalisation targets well below these caps (about 60% of the tile); the cap only bites when a
- * person raises one icon's glyph size by hand.
- */
 fun AppIconShape.glyphSafeZoneFraction(): Float = when (this) {
     AppIconShape.System -> CIRCLE_SAFE_ZONE
     AppIconShape.Circle -> CIRCLE_SAFE_ZONE

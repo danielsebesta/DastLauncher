@@ -5,11 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/**
- * The home window must never keep the screen on, or the system screen saver can never start while charging
- * (home design brief: "Do Not Disturb, bedtime, battery saver, screen saver"). Guarded by scanning the app's
- * own sources, where the home window lives.
- */
 class HomeWindowScreenSaverTest {
     @Test
     fun nothingInTheAppSetsKeepScreenOn() {

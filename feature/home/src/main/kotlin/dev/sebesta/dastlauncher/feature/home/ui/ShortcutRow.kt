@@ -36,17 +36,6 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
-/**
- * One pinned or listed shortcut as a home row, drawn by the same design-system row as an app: same height,
- * same label rules, same plate. What differs is only where a tap goes (the shortcut starts, with the row's
- * bounds as its source) and what a long-press opens (the Shortcut sheet; there is no Row popup for a
- * shortcut). The word "shortcut" is spoken, never drawn as a tag, so TalkBack reads "{label}, shortcut"
- * in one focus stop and the list stays a list of names.
- *
- * A disabled, missing or unavailable shortcut, or one in a paused profile, dims like a paused work app and
- * stays tappable: the tap explains instead of doing nothing. At 200% font the row grows with its label
- * (the design-system row has a minimum height, not a fixed one) and the icon keeps its size.
- */
 @Composable
 internal fun ShortcutRow(
     shortcut: HomeShortcut,
@@ -121,14 +110,6 @@ internal fun ShortcutRow(
     )
 }
 
-/**
- * The shortcut's own icon on the row's plate, unbadged by the system and badged here for work and clone
- * profiles exactly as an app row is. No icon (gone, unavailable, or no loader wired) is the letter plate,
- * never a blank hole. A colour icon is a single layer, so it is legacy: it sits on the plate in the
- * chosen shape instead of being cut by it. A themed glyph is tinted on the themed plate, as an app
- * row's glyph is. [revision] changes when the themed style changes, so the icon is asked for again
- * instead of keeping the picture the row first loaded.
- */
 @Composable
 internal fun ShortcutIcon(
     shortcut: HomeShortcut,

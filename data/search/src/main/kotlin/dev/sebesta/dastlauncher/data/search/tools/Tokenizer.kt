@@ -1,10 +1,5 @@
 package dev.sebesta.dastlauncher.data.search.tools
 
-/**
- * Splits an expression into tokens; returns null at the first character that belongs to no token (rule 45).
- * The argument separator is `;` when the locale's decimal separator is a comma (so `1,5` stays one number) and
- * `,` otherwise; the bracket stack tells a separator comma from a decimal or grouping comma (rule 48).
- */
 internal class Tokenizer(
     private val numbers: NumberScanner,
     private val locale: NumberLocale,
@@ -12,7 +7,6 @@ internal class Tokenizer(
     private val argumentSeparator: Char = if (locale.decimal == ',') ';' else ','
     private val names = NameScanner()
 
-    /** One entry per open bracket: whether it directly follows a function name. */
     private val functionBrackets = ArrayList<Boolean>()
     private var functionPending = false
 
@@ -33,7 +27,6 @@ internal class Tokenizer(
         return if (failed) null else tokens
     }
 
-    /** The index just past the token at [at], or null when no token starts there. */
     private fun step(text: String, at: Int, into: MutableList<Token>): Int? {
         val c = text[at]
         return when {
@@ -93,7 +86,6 @@ internal class Tokenizer(
     private fun isSeparatorComma(c: Char): Boolean =
         c == ',' && argumentSeparator == ',' && functionBrackets.lastOrNull() == true
 
-    /** The token at [at] and how many characters it takes, or null when no token starts there. */
     private fun symbol(text: String, at: Int): Pair<Token, Int>? {
         val c = text[at]
         return when (c) {
@@ -105,7 +97,6 @@ internal class Tokenizer(
         }
     }
 
-    /** `!`, `<` or `>` with an optional `=`: one token, two characters when the `=` is there. */
     private fun signedSymbol(text: String, at: Int): Pair<Token, Int> {
         val hasEquals = text.getOrNull(at + 1) == '='
         val token = when (text[at]) {

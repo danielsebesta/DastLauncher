@@ -44,22 +44,6 @@ import dev.sebesta.dastlauncher.feature.home.ModeOption
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
 
-/*
- * The home-menu mode switcher (D9/D10): one row naming the active mode and
- * why it is active, opening a radio sheet whose selection is the manual
- * pin — Automatic, or one mode pinned until Automatic is chosen again. The
- * radio never moves on its own when a schedule or NFC tag activates a mode;
- * that is said in words beside the mode, never by colour or radio alone.
- *
- * TalkBack: the sheet is one selectable group, each row a single
- * RadioButton target whose label carries the name and the active reason.
- * Text wraps at 200% font and the sheet scrolls; start/end padding and the
- * radio at the start edge mirror in RTL. Motion is the sheet's stock
- * spring plus motion-scheme springs for the summary; reduced motion snaps.
- * Nothing linear, no invented tween.
- */
-
-/** "Mode: Work ▸" in the home menu; only shown while at least one mode exists. */
 @Composable
 internal fun ModeSwitcherRow(
     state: ModeSwitcherState,
@@ -77,7 +61,6 @@ internal fun ModeSwitcherRow(
     )
 }
 
-/** Why the active mode is active, in words: pinned, NFC, schedule, or automatic. */
 @Composable
 internal fun modeSwitcherSummary(state: ModeSwitcherState): String = when {
     state.activeModeId == null -> stringResource(R.string.home_mode_automatic_summary)
@@ -115,7 +98,6 @@ internal fun ModeSwitcherSheet(
     }
 }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun ModeSwitcherContent(
     state: ModeSwitcherState,
@@ -188,8 +170,6 @@ private fun ModeRadioRow(
     ) {
         RadioButton(selected = selected, onClick = null)
         Column(Modifier.weight(1f)) {
-            // No maxLines: a long mode name wraps at 200% font instead of
-            // truncating the Active marker away.
             Text(text = title, style = MaterialTheme.typography.titleMedium)
             val detail = listOfNotNull(activeSummary, summary).joinToString(" · ")
             ModeRowDetail(detail)
@@ -197,7 +177,6 @@ private fun ModeRadioRow(
     }
 }
 
-/** The why-line under a radio row, springing in and out; reduced motion snaps. */
 @Composable
 private fun ModeRowDetail(detail: String) {
     if (DastTheme.reducedMotion) {

@@ -10,11 +10,6 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 
-/**
- * The mouse and trackpad equivalent of a long press on this control (accessibility-input spec, rule 8): a press of the
- * secondary button, the right click, runs [onClick] and is consumed, so the control's own click never sees it.
- * Touch and the primary button are left alone.
- */
 @Composable
 fun Modifier.onSecondaryClick(onClick: () -> Unit): Modifier {
     val currentOnClick by rememberUpdatedState(onClick)

@@ -21,7 +21,6 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.path
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/** What the search found, each with the path of its page, or a line saying nothing matches (spec rule 33). */
 @Composable
 internal fun SettingsSearchResults(
     query: String,

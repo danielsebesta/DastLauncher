@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.media
 
-/** Subset of `PlaybackState` transport flags exposed on the Home media card (spec 2.6 rule 27). */
 internal data class MediaTransportActions(
     val supportsSkipToPrevious: Boolean = false,
     val supportsSkipToNext: Boolean = false,
@@ -19,6 +18,5 @@ internal data class MediaTransportActions(
 
     fun canStop(): Boolean = supportsStop
 
-    /** Stop is offered on the card only when neither skip action is available (spec 2.6 rule 27). */
     fun shouldOfferStop(): Boolean = !canSkipToPrevious() && !canSkipToNext()
 }

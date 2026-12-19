@@ -9,20 +9,10 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** How long after installing an app the recently installed card stays: the "New" tag window (app index rule 38). */
 internal val RECENTLY_INSTALLED_WINDOW_MILLIS: Long = TimeUnit.HOURS.toMillis(72)
 
-/** The most apps the card lists, newest first. */
 internal const val RECENTLY_INSTALLED_MAX_SHOWN = 3
 
-/**
- * Decides which apps the recently installed card on home lists, and remembers the dismissals.
- *
- * An app is listed when it was first installed after DastLauncher's first run, inside
- * [RECENTLY_INSTALLED_WINDOW_MILLIS], it is not a preinstalled system app, it is not already a favourite, it is not
- * DastLauncher's own entry, and the user has not dismissed this install of it. Private entries never qualify: nothing
- * about them reaches a stored key or this list (app index rule 56).
- */
 @Singleton
 internal class RecentlyInstalledHolder internal constructor(
     private val dismissals: RecentlyInstalledDismissalSource,

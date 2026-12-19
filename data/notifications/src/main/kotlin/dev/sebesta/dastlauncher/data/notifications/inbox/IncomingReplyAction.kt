@@ -21,13 +21,6 @@ package dev.sebesta.dastlauncher.data.notifications.inbox
 import android.app.PendingIntent
 import android.app.RemoteInput
 
-/**
- * The one action of a posted notification that takes a typed reply and its first free-form input.
- *
- * The label, the input's key and its label are notification content, and the intent and input are part of it, so
- * none of them leaves memory and [toString] prints only lengths (spec §2.8). The reply text the user types later
- * is handed straight to the intent handler and is never stored here.
- */
 internal data class IncomingReplyAction(
     val id: String,
     val label: String,

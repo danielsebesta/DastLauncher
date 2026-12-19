@@ -21,9 +21,7 @@ import dev.sebesta.dastlauncher.feature.apppopup.R
 internal fun BlockHeading(
     text: String,
     modifier: Modifier = Modifier,
-    /** The sheets' `titleSmall` unless a container wants a quieter one, as the popups do. */
     style: TextStyle? = null,
-    /** A control at the heading's end, such as the notifications block's "only notifications" arrow. */
     trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(

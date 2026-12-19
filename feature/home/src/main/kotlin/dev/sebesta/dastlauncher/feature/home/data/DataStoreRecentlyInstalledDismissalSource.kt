@@ -20,10 +20,6 @@ internal val Context.recentlyInstalledStore: DataStore<Preferences> by preferenc
     name = RECENTLY_INSTALLED_STORE,
 )
 
-/**
- * The dismissed installs, kept in the preferences Data Store so a dismissal survives the process. A key is the
- * entry identity and its first-install time joined by a separator that cannot appear in a package or class name.
- */
 @Singleton
 internal class DataStoreRecentlyInstalledDismissalSource internal constructor(
     private val store: DataStore<Preferences>,

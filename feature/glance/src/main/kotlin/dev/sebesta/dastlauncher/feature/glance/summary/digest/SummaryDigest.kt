@@ -13,10 +13,6 @@ import javax.inject.Inject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * What the alarm does when it fires (notifications spec §2.9, opt-in scheduled summary): count what the on-demand
- * summary would list, post the one notification when that is more than nothing, and arm the next time.
- */
 class SummaryDigest @Inject internal constructor(
     private val settings: SettingsRepository,
     private val notifications: RowNotificationsSource,
@@ -36,10 +32,6 @@ class SummaryDigest @Inject internal constructor(
         }
     }
 
-    /**
-     * The alarm may start a process that the listener and the app index have not filled yet; each is given a moment,
-     * and a summary that finds nothing in that time posts nothing rather than guessing.
-     */
     private suspend fun currentCounts(): DigestCounts {
         val sheets = withTimeoutOrNull(SETTLE) { notifications.sheets.first { it.isNotEmpty() } }.orEmpty()
         val index = withTimeoutOrNull(SETTLE) { appIndex.index.first { it.status != AppIndexStatus.Loading } }

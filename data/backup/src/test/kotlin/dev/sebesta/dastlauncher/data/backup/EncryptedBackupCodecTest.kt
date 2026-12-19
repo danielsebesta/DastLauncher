@@ -137,7 +137,6 @@ class EncryptedBackupCodecTest {
     @Test
     fun absurdIterationCountsAreRefusedBeforeDeriving() {
         val forged = encryptFast()
-        // Header layout: magic(8) version(1) iterations(4, big-endian) salt(16) nonce(12).
         forged[9] = 0x7F
         forged[10] = 0xFF.toByte()
         forged[11] = 0xFF.toByte()

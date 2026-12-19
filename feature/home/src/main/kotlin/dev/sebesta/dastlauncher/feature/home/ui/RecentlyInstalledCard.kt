@@ -32,15 +32,6 @@ import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
-/**
- * The card above the favourites listing the apps installed most recently (app index spec rules 38–40, parity row
- * L4). It draws on the wallpaper with the shared translucent card surface.
- *
- * @param apps the newest installs, newest first; the caller decides the window and what was dismissed.
- * @param onOpen opens [AppEntry].
- * @param onAddToFavourites adds [AppEntry] to the favourites.
- * @param onDismiss dismisses this install of [AppEntry] from the card, for good.
- */
 @Composable
 internal fun RecentlyInstalledCard(
     apps: List<AppEntry>,

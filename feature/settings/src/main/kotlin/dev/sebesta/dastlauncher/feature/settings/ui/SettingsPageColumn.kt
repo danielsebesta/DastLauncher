@@ -20,10 +20,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The scrolling body of a settings page. A page holds a handful of groups, so all of them are composed: a search
- * result can then scroll to any row.
- */
 @Composable
 internal fun SettingsPageColumn(
     modifier: Modifier = Modifier,

@@ -17,13 +17,6 @@ import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 
-// LinearWavyProgressIndicator is still experimental in Material 3 1.5.0; this file is the only place that opts in.
-
-/**
- * A determinate progress line in the Material 3 Expressive shape: a shallow wave on the played part while [waving],
- * a flat line otherwise, then a gap and a straight track. Reduced motion keeps the wave still. The caller reserves
- * Sizes.MediaProgressHeight, which is what sets the wave's depth.
- */
 @Composable
 fun WavyProgressBar(
     progress: () -> Float,

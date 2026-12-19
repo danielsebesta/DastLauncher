@@ -72,9 +72,7 @@ class ChooseGlanceHeaderTest {
                     slot = AdaptiveSlot.Event(laterToday, EventProminence.Later),
                 ),
             )
-            // The snackbar is the result of a failed tap, so the slot stays the idle header.
             assertHeader("tap target app uninstalled", facts(), header())
-            // Scrim and colours are decided outside this package, so contrast is not an input.
             assertHeader("contrast below 4.5:1", facts(), header())
         }
     }

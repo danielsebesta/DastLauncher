@@ -17,7 +17,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The arrows are the non-gesture way through the shapes; they stop at both ends. */
 @RunWith(RobolectricTestRunner::class)
 internal class IconShapeCarouselTest {
     @get:Rule

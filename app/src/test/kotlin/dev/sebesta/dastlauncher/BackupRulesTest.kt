@@ -8,7 +8,6 @@ import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-/** Cloud backup and device transfer stay off and every domain stays excluded (settings rule 63, criterion 27). */
 class BackupRulesTest {
     private val application: Element = parse("src/main/AndroidManifest.xml")
         .getElementsByTagName("application")
@@ -27,7 +26,6 @@ class BackupRulesTest {
             .childElements()
             .associate { it.nodeName to excludedDomains(it) }
 
-        // A section that is missing is not a section that is empty: that mode stays fully enabled.
         assertEquals(
             mapOf("cloud-backup" to everyDomain, "device-transfer" to everyDomain),
             modes,

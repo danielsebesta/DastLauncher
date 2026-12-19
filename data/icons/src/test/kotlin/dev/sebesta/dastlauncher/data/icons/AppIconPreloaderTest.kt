@@ -99,7 +99,6 @@ class AppIconPreloaderTest {
         assertNotNull(loader.cachedKindOf(work, IconStyle.Colour))
         assertNull(loader.cachedKindOf(privateApp, IconStyle.Colour))
 
-        // Serving personal and work from Coil hits memory cache without re-invoking platform.loadIcon.
         platform.loads.clear()
         val requestPersonal = ImageRequest.Builder(context)
             .data(personal)

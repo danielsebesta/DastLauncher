@@ -16,11 +16,6 @@ import kotlin.math.roundToInt
 private const val MAX_SIZE_PX = 512
 private const val FALLBACK_SIZE_PX = 192
 
-/**
- * Builds the picture a pack describes with its `iconback`, `iconmask`, `iconupon` and `scale` elements: the
- * background plate, masked when the pack gives a mask, with the overlay scaled over it. Only a fallback for when the
- * drawable an item names cannot be loaded; null when neither plate nor overlay can be loaded either.
- */
 internal object ComposedPackDrawable {
     fun create(
         platform: IconPackPlatform,
@@ -47,7 +42,6 @@ internal object ComposedPackDrawable {
         return BitmapAsDrawable(bitmap)
     }
 
-    /** A composed bitmap as a drawable, sized by the bitmap itself; no Resources are involved anywhere here. */
     private class BitmapAsDrawable(private val bitmap: Bitmap) : Drawable() {
         private val paint = Paint()
 

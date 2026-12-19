@@ -21,7 +21,6 @@ import dev.sebesta.dastlauncher.data.search.web.WEB_ENGINE_STORE
 import dev.sebesta.dastlauncher.data.search.web.webEngineStore
 import javax.inject.Singleton
 
-/** The persistent stores of search, each registered so a fresh install starts empty. */
 @Module
 @InstallIn(SingletonComponent::class)
 internal object SearchStoresModule {

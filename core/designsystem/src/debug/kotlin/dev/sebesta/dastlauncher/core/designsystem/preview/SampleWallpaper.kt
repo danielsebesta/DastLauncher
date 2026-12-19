@@ -1,11 +1,10 @@
-@file:Suppress("MagicNumber") // Sample colours, not tokens.
+@file:Suppress("MagicNumber")
 
 package dev.sebesta.dastlauncher.core.designsystem.preview
 
 import androidx.compose.ui.graphics.Color
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 
-/** Stand-in wallpapers for previews, the catalogue and screenshot tests. */
 internal enum class SampleWallpaper(val hint: WallpaperHint, val paint: List<Color>) {
     Light(
         hint = WallpaperHint(
@@ -20,7 +19,6 @@ internal enum class SampleWallpaper(val hint: WallpaperHint, val paint: List<Col
         ),
     ),
 
-    /** Light and dark areas at once, so plain text cannot reach 4.5:1 and the scrim appears. */
     Busy(
         hint = WallpaperHint(
             colors = listOf(Color(0xFFD9785B), Color(0xFF3B4060), Color(0xFFF1CF92)),
@@ -28,7 +26,6 @@ internal enum class SampleWallpaper(val hint: WallpaperHint, val paint: List<Col
         ),
     ),
 
-    /** A live wallpaper that reports no colours: the fixed scrim. */
     NoColors(
         hint = WallpaperHint.NoColors,
         paint = listOf(Color(0xFFFFFFFF), Color(0xFFBFE3F5), Color(0xFF1F4E79)),

@@ -7,7 +7,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The stored form of a Dast Button action, its fixed catalogue and the legacy carry-over. */
 class DastButtonActionCodecStoredFormTest {
     private val fallback = DastButtonAction.Search
     private val app = GestureAction.OpenApp("example.app", "example.Main", BoundAppProfile.Work)

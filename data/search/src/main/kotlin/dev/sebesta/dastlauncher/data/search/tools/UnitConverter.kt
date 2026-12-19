@@ -5,18 +5,15 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.log10
 
-/** The unit converter of rules 51 to 53. */
 class UnitConverter(locale: Locale) {
     private val numberLocale = NumberLocale.of(locale)
     private val numbers = NumberScanner(numberLocale)
     private val formatter = NumberFormatter(numberLocale)
     private val preferredSystem = MeasurementSystem.of(locale)
 
-    /** Null for text that is not a quantity: a number, a unit, and optionally a target after "to", "in" and so on. */
     fun convert(text: String): ConversionResult? {
         if (text.length > MAX_LENGTH) return null
         val quantity = parseQuantity(text.trim()) ?: return null
-        // Below absolute zero there is nothing to convert; a non-finite value has no readable lines.
         if (!quantity.value.isFinite()) return null
         if (quantity.source.dimension == Dimension.Temperature &&
             quantity.source.toBase(quantity.value) < -ABSOLUTE_ZERO_TOLERANCE
@@ -32,7 +29,6 @@ class UnitConverter(locale: Locale) {
         )
     }
 
-    /** [value] is the conversion arithmetic; [scanned] is the same number exactly as read, for the echo. */
     private class Quantity(val value: Double, val scanned: BigDecimal, val source: UnitDef, val target: UnitDef?)
 
     private fun parseQuantity(text: String): Quantity? {
@@ -62,7 +58,6 @@ class UnitConverter(locale: Locale) {
             }
         }
 
-    /** Every way to cut the text at a separator: the symbols `>`, `→` and `=`, or a word set apart by spaces. */
     private fun splits(rest: String): List<Pair<String, String>> {
         val cuts = ArrayList<Pair<String, String>>()
         for ((index, c) in rest.withIndex()) {
@@ -93,7 +88,6 @@ class UnitConverter(locale: Locale) {
     private fun systemRank(unit: UnitDef): Int =
         if (unit.system == MeasurementSystem.Neutral || unit.system == preferredSystem) 0 else 1
 
-    /** How far a value is from the range 1 to 1000, where a number reads well; compared on a log scale. */
     private fun distanceFromReadable(value: Double): Double {
         if (value == 0.0 || value.isNaN() || value.isInfinite()) return Double.MAX_VALUE
         val magnitude = log10(abs(value))

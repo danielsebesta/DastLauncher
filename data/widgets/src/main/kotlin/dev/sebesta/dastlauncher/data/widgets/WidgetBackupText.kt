@@ -1,10 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/**
- * Plain text a later backup codec can embed.
- * Keys are the backup fields from the widgets spec. Unknown keys are ignored so a newer file still reads.
- * Private Space records are dropped on write and on read.
- */
 object WidgetBackupText {
     fun encode(records: List<SavedWidgetRecord>): String = buildString {
         append(FORMAT_NAME)

@@ -11,11 +11,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/**
- * The Dast Button's own events (parity L7, X5): the torch, a refused system app, a shortcut and the chooser, whose
- * pick is written to its slot at once. Every other action of the button is an existing home event. Its state
- * lives in home's local state through [change].
- */
 internal class DastButtonCoordinator(
     private val device: DastButtonDevice,
     private val settings: SettingsRepository,
@@ -26,7 +21,6 @@ internal class DastButtonCoordinator(
     private val change: ((DastLocal) -> DastLocal) -> Unit,
     private val host: Host,
 ) {
-    /** What the coordinator asks of home: a notice, an app launch, closing the other sheets, breaking the settle. */
     interface Host {
         fun showMessage(message: HomeMessage)
 
@@ -37,16 +31,13 @@ internal class DastButtonCoordinator(
         fun unsettle()
     }
 
-    /** Follows the torch for as long as home lives, and reads what the device can run. */
     fun start() {
         scope.launch { device.torch.collect { torch -> change { it.copy(torch = torch) } } }
         refresh()
     }
 
-    /** The lock service or a default app may have changed while home was away. */
     fun refresh() = change { it.copy(capabilities = device.capabilities()) }
 
-    /** True when [event] was the Dast Button's own; home's other handlers then leave it alone. */
     fun onEvent(event: HomeEvent): Boolean {
         when (event) {
             HomeEvent.FlashlightRequested ->
@@ -75,7 +66,6 @@ internal class DastButtonCoordinator(
 
     private fun runShortcut(event: HomeEvent.DastShortcutRequested) {
         val app = appOf(event.action, entries()) ?: return host.showMessage(HomeMessage.SystemAppUnavailable)
-        // A shortcut the app withdrew or disabled still leaves its app to open.
         if (!shortcuts.start(app.id, event.action.shortcutId)) host.launch(app)
     }
 

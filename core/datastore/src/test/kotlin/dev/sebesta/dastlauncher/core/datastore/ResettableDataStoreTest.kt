@@ -13,7 +13,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** In memory on purpose: DataStore replaces its file by renaming over it, which fails on Windows. */
 class ResettableDataStoreTest {
     private class InMemoryStore : DataStore<Preferences> {
         private val state = MutableStateFlow(emptyPreferences())

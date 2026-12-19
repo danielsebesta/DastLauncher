@@ -11,10 +11,8 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/** Draws a platform drawable into a square bitmap. */
 @Suppress("TooManyFunctions")
 internal object IconRenderer {
-    /** The kind of picture [drawable] gives in [style], or null when [style] is monochrome and it has no glyph. */
     fun kindOf(drawable: Drawable, style: IconStyle): AppIconKind? = when {
         style == IconStyle.Monochrome -> AppIconKind.Monochrome.takeIf { monochromeLayer(drawable) != null }
         drawable is AdaptiveIconDrawable -> AppIconKind.Adaptive
@@ -47,17 +45,12 @@ internal object IconRenderer {
         return RenderedIcon(output, kind)
     }
 
-    /**
-     * A pack's own picture, filling the icon box. No plate and no mask: the pack drew its own shape and background.
-     * A vector is redrawn at this size and a bitmap is scaled, never cropped, by [drawFitted].
-     */
     fun renderPackArt(drawable: Drawable, sizePx: Int): RenderedIcon {
         val bitmap = createBitmap(sizePx, sizePx)
         drawFitted(Canvas(bitmap), drawable, sizePx)
         return RenderedIcon(bitmap, AppIconKind.PackArt)
     }
 
-    /** An adaptive icon's foreground alone on transparency, for derived-glyph extraction. */
     fun renderForeground(drawable: Drawable, sizePx: Int): Bitmap? {
         val adaptive = drawable as? AdaptiveIconDrawable ?: return null
         val bitmap = createBitmap(sizePx, sizePx)
@@ -65,7 +58,6 @@ internal object IconRenderer {
         return bitmap
     }
 
-    /** A themed pack's glyph, fitted into the box; the screen tints it. */
     fun renderPackGlyph(drawable: Drawable, sizePx: Int): RenderedIcon {
         val bitmap = createBitmap(sizePx, sizePx)
         drawFitted(Canvas(bitmap), drawable, sizePx)
@@ -81,7 +73,6 @@ internal object IconRenderer {
 
     private fun drawAdaptive(canvas: Canvas, icon: AdaptiveIconDrawable, mask: IconMask, sizePx: Int) {
         when (mask) {
-            // The drawable clips its own layers with the device mask inside the bounds it is given.
             IconMask.System -> {
                 icon.setBounds(0, 0, sizePx, sizePx)
                 icon.draw(canvas)
@@ -91,8 +82,6 @@ internal object IconRenderer {
         }
     }
 
-    // Adaptive layers are 108 dp wide and only the middle 72 dp is the icon, so each layer overhangs the visible
-    // square by the platform's extra inset fraction on every side.
     private fun drawLayers(canvas: Canvas, sizePx: Int, vararg layers: Drawable?) {
         val overhang = (sizePx * AdaptiveIconDrawable.getExtraInsetFraction()).roundToInt()
         canvas.withClip(0, 0, sizePx, sizePx) {
@@ -103,7 +92,6 @@ internal object IconRenderer {
         }
     }
 
-    // A single-layer picture keeps its whole artwork and its proportions: the design system puts it on a plate.
     private fun drawFitted(canvas: Canvas, drawable: Drawable, sizePx: Int) {
         val width = drawable.intrinsicWidth
         val height = drawable.intrinsicHeight

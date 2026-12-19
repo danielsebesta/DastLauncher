@@ -25,11 +25,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowApplication
 import org.robolectric.shadows.ShadowContentResolver
 
-/**
- * The slot rules call [AsyncNextCalendarSource.upcoming] synchronously on the main thread, so the provider query
- * itself has to run elsewhere: answers come from the last completed fetch, bursts of requests fold into the newest
- * window, and [AsyncNextCalendarSource.changes] is what tells the header a landed fetch may show something new.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class AsyncNextCalendarSourceTest {
@@ -100,7 +95,6 @@ internal class AsyncNextCalendarSourceTest {
         repeat(10) { index -> async.upcoming(index * 1_000L, index * 1_000L + 1L) }
         testScheduler.advanceUntilIdle()
 
-        // One calendars query plus one instances query for the single fetch the burst became.
         assertEquals(2, queries)
     }
 
@@ -114,7 +108,6 @@ internal class AsyncNextCalendarSourceTest {
         testScheduler.advanceUntilIdle()
         collector.cancel()
 
-        // The initial empty list, then the fetched events.
         assertEquals(2, emissions.size)
     }
 

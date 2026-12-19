@@ -9,7 +9,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Scrubbing the alphabet rail, the gesture that has to stay at the frame rate for the whole sweep. */
 @LargeTest
 @RunWith(AndroidJUnit4::class)
 class AlphabetRailBenchmark {

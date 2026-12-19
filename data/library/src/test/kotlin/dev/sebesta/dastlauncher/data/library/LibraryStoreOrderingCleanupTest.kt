@@ -14,12 +14,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/**
- * Ordering and cleanup semantics around favourites and folders that
- * [LibraryStoreTest] does not pin. Only the long-standing [LibraryStore]
- * surface is used, so this file does not depend on the listed-shortcut
- * registry from PR #431.
- */
 @RunWith(RobolectricTestRunner::class)
 class LibraryStoreOrderingCleanupTest {
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -200,7 +194,6 @@ class LibraryStoreOrderingCleanupTest {
 
         val dial = shortcut("dial")
         val folderId = checkNotNull(createFolder("Calls", dial))
-        // Pinned only through the folder: renaming is still allowed.
         assertTrue(rename(dial, "Phone"))
         assertEquals(
             setOf(CustomLabel(maps, "Atlas"), CustomLabel(dial, "Phone")),

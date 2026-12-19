@@ -1,22 +1,5 @@
 package dev.sebesta.dastlauncher.core.model
 
-/*
- * Launcher modes (eight-proposals batch a): named sets of favourites, hidden
- * apps and an optional wallpaper reference, switched manually, by schedule or
- * by an NFC tag. Pure decision logic only; storage, wallpaper application and
- * NFC reading belong to the Android layer.
- *
- * Privacy contract:
- * - A mode never stores a [ProfileKind.Private] entry. [LauncherMode.sanitised]
- *   drops private entries, so a mode can travel in the user's own backup
- *   without naming a Private Space package.
- * - Location is not part of this model at all. A future location trigger must
- *   be opt-in and evaluated on-device; nothing here can leak a place.
- * - [LauncherMode.toString] is redacted to counts, so entry package names
- *   cannot reach a log line through this model.
- */
-
-/** One app a mode shows or hides, named the way backups name apps. */
 data class ModeEntry(
     val packageName: String,
     val activityName: String,
@@ -25,12 +8,6 @@ data class ModeEntry(
     override fun toString(): String = "ModeEntry(profileKind=$profileKind)"
 }
 
-/**
- * When a mode turns itself on. [days] uses ISO day numbers, 1 = Monday to
- * 7 = Sunday. An end at or before the start crosses midnight, so a window of
- * 22:00 to 07:00 covers the night; the day set names the day the window
- * starts.
- */
 data class ModeSchedule(
     val days: Set<Int>,
     val startMinute: Int,
@@ -42,14 +19,11 @@ data class ModeSchedule(
         require(endMinute in 0 until MINUTES_PER_DAY) { "endMinute out of range" }
     }
 
-    /** Whether the window covers [day] at [minute] of that day. */
     fun covers(day: Int, minute: Int): Boolean {
         if (day !in MONDAY..SUNDAY || minute !in 0 until MINUTES_PER_DAY) return false
         return if (endMinute > startMinute) {
             day in days && minute in startMinute until endMinute
         } else {
-            // Overnight: the evening part belongs to a listed day, the early
-            // part to the day after a listed day.
             (day in days && minute >= startMinute) ||
                 (previousDay(day) in days && minute < endMinute)
         }
@@ -66,7 +40,6 @@ data class ModeSchedule(
     }
 }
 
-/** One named mode. [wallpaperRef] is an opaque reference the Android layer resolves. */
 data class LauncherMode(
     val id: String,
     val name: String,
@@ -76,10 +49,6 @@ data class LauncherMode(
     val schedule: ModeSchedule? = null,
     val nfcTagId: String? = null,
 ) {
-    /**
-     * The form safe to store and back up: trimmed name, private entries
-     * dropped, duplicates removed keeping first order, caps applied.
-     */
     fun sanitised(): LauncherMode = copy(
         name = name.trim().take(MAX_NAME_LENGTH),
         favourites = favourites.sanitisedEntries(),
@@ -105,7 +74,6 @@ data class LauncherMode(
     }
 }
 
-/** Why the active mode is the active mode, for an honest settings summary. */
 enum class ModeActivation {
     Manual,
     Nfc,
@@ -118,11 +86,6 @@ data class ActiveMode(
     val activation: ModeActivation,
 )
 
-/**
- * Picks the active mode. Priority is manual override, then the mode bound to
- * a just-tapped NFC tag, then the first scheduled mode covering now. No match
- * means no mode: the launcher shows its ordinary favourites, never a guess.
- */
 object LauncherModes {
     fun active(
         modes: List<LauncherMode>,
@@ -143,7 +106,6 @@ object LauncherModes {
         }
     }
 
-    /** Modes safe to write into the user's own backup: sanitised, capped. */
     fun backupEligible(modes: List<LauncherMode>): List<LauncherMode> =
         modes.take(LauncherMode.MAX_MODES).map { it.sanitised() }
 }

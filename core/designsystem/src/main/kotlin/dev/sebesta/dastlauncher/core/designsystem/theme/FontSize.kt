@@ -3,13 +3,6 @@ package dev.sebesta.dastlauncher.core.designsystem.theme
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 
-/**
- * The launcher's own text size (parity C7): a discrete step that multiplies every style of the type scale. It is
- * not the system font scale, which Compose already honours on top of this.
- *
- * @property key the stable name the setting and the backup store. It never changes once released.
- * @property scale the multiplier applied to every [TextStyle.fontSize] of the type scale.
- */
 enum class FontSize(val key: String, internal val scale: Float) {
     Small("small", scale = 0.875f),
     Default("default", scale = 1f),
@@ -18,15 +11,10 @@ enum class FontSize(val key: String, internal val scale: Float) {
     ;
 
     companion object {
-        /** The size stored under [key]; [Default] when nothing is stored or the key is not one this version knows. */
         fun fromKey(key: String?): FontSize = entries.firstOrNull { it.key == key } ?: Default
     }
 }
 
-/**
- * Every style at [scale] times its size and line height, so a larger step never makes the glyphs taller than their
- * line; weights, families and the rest of each style are untouched.
- */
 internal fun Typography.scaled(scale: Float): Typography {
     if (scale == 1f) return this
     fun TextStyle.at(factor: Float) = copy(

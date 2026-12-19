@@ -32,7 +32,6 @@ import java.io.File
 import java.io.IOException
 import dev.sebesta.dastlauncher.core.datastore.HomeSettings as StoredHomeSettings
 
-/** The preferences repository over fakes: defaults, write/read round-trips, legacy migration. */
 class PreferencesSettingsRepositoryFlowsTest {
     private class FakeDataStore(
         initial: Preferences = emptyPreferences(),
@@ -216,7 +215,6 @@ class PreferencesSettingsRepositoryFlowsTest {
         assertEquals(LauncherFont.PlusJakartaSans, appearance.font)
         assertEquals(FontSize.Large, appearance.fontSize)
         assertTrue(appearance.themedIcons)
-        // Contrast is clamped on the way in, like on the way out.
         assertEquals(IconTweaks(deriveGlyph = true, contrastPercent = 100, invert = true), appearance.iconTweaks)
         assertTrue(appearance.materialSymbolsDefault)
         assertEquals(UnknownAppIconFallback.Monogram, appearance.unknownAppIconFallback)
@@ -353,7 +351,6 @@ class PreferencesSettingsRepositoryFlowsTest {
         assertEquals(DastButtonAction.Camera, button.tap)
         assertEquals(DastButtonAction.Search, button.swipeUp)
 
-        // Once written, the new keys win and the legacy ones are never read again.
         harness.repository.setDastButton(DastButtonSettings())
         button = harness.repository.home.first().dastButton
         assertEquals(DastButtonAction.Search, button.tap)
@@ -404,7 +401,6 @@ class PreferencesSettingsRepositoryFlowsTest {
         harness.repository.setCustomFont(CustomFont("font-2", "Two"))
         assertEquals(listOf(CustomFont("font-1", "One")), harness.fonts.deleted)
 
-        // Rewriting the same file under a new name deletes nothing.
         harness.repository.setCustomFont(CustomFont("font-2", "Renamed"))
         assertEquals(1, harness.fonts.deleted.size)
         assertEquals("Renamed", harness.dataStore.current()[StoredKeys.CustomFontName])

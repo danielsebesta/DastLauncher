@@ -6,7 +6,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The platform's ICU transliteration, as the device would run it (Robolectric ships android.icu). */
 @RunWith(RobolectricTestRunner::class)
 class IcuLatinTransliteratorTest {
     private val transliterator = IcuLatinTransliterator.createOrNull()

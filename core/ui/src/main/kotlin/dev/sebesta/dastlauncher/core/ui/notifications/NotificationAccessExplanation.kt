@@ -22,16 +22,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.ui.R
 
-/**
- * The explanation every notification access request starts with (settings spec rule 15, notifications spec rule 3):
- * what the access is for, what never leaves memory, "Continue" and "Not now".
- *
- * A build from outside an app store shows the three-step restricted settings guide straight away; a store build offers
- * it behind the "Blocked by 'Restricted setting'?" link (settings spec rule 21). The host draws it in a modal bottom
- * sheet and closes it once [accessGranted] turns true.
- *
- * @param outsideStore true when Android 13+ may block the access behind "Allow restricted settings".
- */
 @Composable
 fun NotificationAccessExplanation(
     onContinue: () -> Unit,

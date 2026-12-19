@@ -48,12 +48,6 @@ import dev.sebesta.dastlauncher.feature.search.preview.PreviewSearchConditions
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * The results. They start next to the field and grow away from it: with the field at the bottom, upwards.
- *
- * @param compactBanners the space is short (the keyboard is up), so a permission card at a large font scale keeps
- * only its title and actions and leaves the room to the results.
- */
 private enum class SearchBodyPhase {
     IdleEmpty,
     IdleSuggestions,
@@ -97,7 +91,6 @@ internal fun ResultsList(
         label = "search results phase",
     ) { phase, shownState ->
         val reverse = shownState.fieldPosition == FieldPosition.Bottom
-        // The caller's entries belong to the current state; a retained phase state computes its own.
         val shownEntries = if (shownState === state && entries != null) {
             entries
         } else {
@@ -237,11 +230,9 @@ private fun RowContent(
     }
 }
 
-/** Rows, the store row and cards keep the field's 16 dp margin; headings and messages pad themselves to 24 dp. */
 private val ResultItem.isInset: Boolean
     get() = this is ResultItem.Row || this is ResultItem.StoreSearch || this is ResultItem.Banner
 
-/** A block's name: compact, on the rows' content axis, with a little air before the block it names. */
 @Composable
 private fun BlockHeading(text: String) {
     SectionHeader(
@@ -258,7 +249,6 @@ private fun ShowAllRow(item: ResultItem.ShowAll, onEvent: (SearchEvent) -> Unit)
         modifier = Modifier.fillMaxWidth().padding(start = SearchLayout.Margin, end = SearchLayout.Margin),
         contentAlignment = Alignment.CenterStart,
     ) {
-        // The button's own inset puts its label on the content axis, under the icons of the rows.
         TextButton(
             onClick = { onEvent(SearchEvent.FilterSelected(item.source)) },
             contentPadding = PaddingValues(horizontal = SearchLayout.RowInset),
@@ -286,13 +276,6 @@ private fun MessageLine(text: String) {
     }
 }
 
-/**
- * Nothing matched: start-aligned on the content axis like every other line of the results, not a centred empty
- * state (polish audit S4). Enter still searches the web through the highlighted engine chip.
- *
- * The line is a polite live region so a screen reader says it when typing turns the results into none; the hint
- * below stays out of it, or the announcement would repeat the whole privacy note on every keystroke.
- */
 @Composable
 private fun NoResultsMessage(text: String) {
     Column(

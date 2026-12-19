@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/** The pinned shortcut a shortcut sheet shows. */
 @Immutable
 data class ShortcutSheetContent(
     val shortcutId: String,

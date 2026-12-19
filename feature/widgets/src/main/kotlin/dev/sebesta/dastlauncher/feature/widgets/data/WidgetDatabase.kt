@@ -6,7 +6,6 @@ import androidx.room3.migration.Migration
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
-/** Widget placements. Widget content, previews and notification text are not stored. */
 @Database(
     entities = [WidgetPlacementEntity::class, WidgetStackEntity::class],
     version = 6,

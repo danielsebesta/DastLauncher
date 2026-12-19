@@ -28,10 +28,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/**
- * The backup page without a system picker: the fakes answer the document provider, the stores and the install-ID
- * check, so every test stays a unit test that plans, refuses and writes in memory.
- */
 @RunWith(RobolectricTestRunner::class)
 class BackupViewModelTest {
     @get:Rule
@@ -58,7 +54,6 @@ class BackupViewModelTest {
         today = { BackupFixtures.writtenOn },
     )
 
-    /** The bytes a working export writes, the same document a working import reads back. */
     private fun exportedBytes(): ByteArray =
         BackupCodec.serialise(BackupCodec.export(BackupFixtures.exportRequest(BackupFixtures.writtenOn)))
             .encodeToByteArray()
@@ -416,7 +411,6 @@ class BackupViewModelTest {
 
     @Test
     fun anUnsupportedEncryptionVersionIsRefused() = runTest {
-        // Byte 8 of the encryption header is the format version; bumping it makes the file unreadable here.
         val encrypted = EncryptedBackupCodec.encrypt(exportedBytes(), "pw".toCharArray()).copyOf()
         encrypted[8] = 2
         documents.toRead = encrypted

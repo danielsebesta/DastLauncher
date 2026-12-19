@@ -11,9 +11,6 @@ internal fun StoredIdentity.toApp(kind: ProfileKind): AppReference = AppReferenc
 
 internal fun StoredProfile.publicKind(): ProfileKind? = when (this) {
     StoredProfile.PERSONAL -> ProfileKind.PERSONAL
-
     StoredProfile.WORK -> ProfileKind.WORK
-
-    // Dropped rather than written as personal, which would publish a Private Space app.
     StoredProfile.PRIVATE -> null
 }

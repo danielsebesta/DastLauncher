@@ -22,8 +22,6 @@ internal class StoredInstallIdGuard @Inject constructor(
                 context.filesDir,
                 context.cacheDir,
                 context.noBackupFilesDir,
-                // The platform keeps databases in databases/ beside files/. Context.getDatabasePath() wants a name
-                // and no database exists yet.
                 File(context.applicationInfo.dataDir, "databases"),
             ),
             kept = settingsStoreFile(context),

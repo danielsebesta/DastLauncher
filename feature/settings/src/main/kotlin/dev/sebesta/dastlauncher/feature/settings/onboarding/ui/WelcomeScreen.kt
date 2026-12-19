@@ -31,11 +31,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The first run's welcome screen (onboarding spec rules 2 to 4): what DastLauncher is, the offer to become the home
- * app, the way to look around first, and the way to bring back a backup of an earlier install (rules 7 and 51).
- * Nothing else is asked here, so no permission dialog appears.
- */
 @Composable
 internal fun WelcomeScreen(
     state: OnboardingUiState.Welcome,
@@ -46,8 +41,6 @@ internal fun WelcomeScreen(
         title = stringResource(R.string.onboarding_welcome_name),
         modifier = modifier,
         actions = {
-            // The outcome of what was just tried sits with the actions, in view, not below the fold of the text.
-            // Rule 4: the dialog came back without the role, so the screen says where to find it later.
             if (state.roleWasDeclined) {
                 Text(
                     text = stringResource(R.string.onboarding_welcome_later),
@@ -78,7 +71,6 @@ private fun WelcomeIntroduction() {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        // Before the role is asked for: what switching home apps does, and how to switch back.
         Text(
             text = stringResource(R.string.onboarding_welcome_what_happens),
             style = MaterialTheme.typography.bodyMedium,
@@ -100,7 +92,6 @@ private fun WelcomeActions(state: OnboardingUiState.Welcome, onEvent: (Onboardin
         ) {
             Text(stringResource(R.string.onboarding_welcome_set_as_home))
         }
-        // Secondary to becoming the home app: a fresh install has nothing to restore, and a file can wait.
         OutlinedButton(
             onClick = { onEvent(OnboardingEvent.RestoreRequested) },
             modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.MinTouchTarget),
@@ -118,7 +109,6 @@ private fun WelcomeActions(state: OnboardingUiState.Welcome, onEvent: (Onboardin
     }
 }
 
-/** What a restore that wrote nothing leaves behind, read aloud once when it appears (rules 52 and 58). */
 @Composable
 private fun RestoreStoppedLine(modifier: Modifier = Modifier) {
     Text(

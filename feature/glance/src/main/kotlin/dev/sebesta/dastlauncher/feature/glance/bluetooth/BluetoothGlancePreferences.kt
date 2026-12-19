@@ -26,22 +26,14 @@ internal val Context.bluetoothGlanceStore: DataStore<Preferences> by preferences
     name = BLUETOOTH_GLANCE_STORE,
 )
 
-/**
- * The Bluetooth glance settings: the on/off switch, the pinned device and the per-device alias/icon
- * overrides. Off by default, so a fresh install never asks for `BLUETOOTH_CONNECT`. The pinned address
- * and the override keys are device addresses, so this store stays on the device: it is not exported to
- * a backup, and reset clears it like the other glance stores.
- */
 interface BluetoothGlancePreferences {
     val enabled: Boolean
 
-    /** The device the user pinned for the glance row, or null for automatic choice. On-device only. */
     val pinnedAddress: String?
 
     val overrides: Map<String, BluetoothDeviceOverride>
 }
 
-/** [BluetoothGlancePreferences] the menu sheet and the device picker can change. */
 interface MutableBluetoothGlancePreferences : BluetoothGlancePreferences {
     val changes: StateFlow<BluetoothGlancePreferences>
 
@@ -49,7 +41,6 @@ interface MutableBluetoothGlancePreferences : BluetoothGlancePreferences {
 
     suspend fun setPinnedAddress(address: String?)
 
-    /** Stores [override] for [address]; an empty override removes the entry instead of storing blanks. */
     suspend fun setOverride(address: String, override: BluetoothDeviceOverride)
 }
 
@@ -121,11 +112,6 @@ internal class DataStoreBluetoothGlancePreferences internal constructor(
     }
 }
 
-/**
- * One override per line as `address|icon|alias`, with the alias percent-escaped so a name the user typed
- * cannot break the line format. Decoding skips malformed lines instead of failing the whole store: a
- * hand-edited or half-written value loses that device's override, not the switch beside it.
- */
 internal object BluetoothOverrideCodec {
     fun encode(overrides: Map<String, BluetoothDeviceOverride>): String =
         overrides.entries

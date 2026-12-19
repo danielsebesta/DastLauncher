@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperHint
 
-/** The theme for previews and screenshot tests: seeded colours, so that the output is the same on every machine. */
 @Composable
 internal fun SearchPreviewTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     DastLauncherTheme(

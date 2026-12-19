@@ -21,7 +21,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The unlocked header's "Install apps" and "Settings" (app index spec rule 52) ask the system only while unlocked. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36])
 class HomePrivateSpaceViewModelTest {

@@ -19,7 +19,6 @@ import dev.sebesta.dastlauncher.core.designsystem.R
 import dev.sebesta.dastlauncher.core.designsystem.preview.PreviewTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/** Every [ComponentSpecimens] entry, once in the light theme and once in the dark one. */
 @Composable
 internal fun CatalogScreen() {
     PreviewTheme {

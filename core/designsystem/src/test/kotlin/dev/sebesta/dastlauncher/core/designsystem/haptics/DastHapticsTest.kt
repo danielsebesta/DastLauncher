@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The haptic language: four meanings, four distinct platform types, and a switch that really silences it. */
 class DastHapticsTest {
     @Test
     fun everyPatternHasItsOwnPlatformType() {

@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.home
 import dev.sebesta.dastlauncher.data.media.MediaCardContent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 
-/**
- * Turns the repository's card stream into [HomeMediaCard]s with the expressive motion the change calls for
- * (spec 2.6 rule 27): appearing on first show, track-change on a new track or session, collapsing on hide.
- */
 internal class MediaCardPresenter {
     private var lastContent: MediaCardContent? = null
     private var collapsed: HomeMediaCard? = null

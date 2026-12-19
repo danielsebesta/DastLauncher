@@ -14,10 +14,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The backup page against the strings a user reads: the two rows answer, the confirmation carries the file's own
- * words before anything is written, and a refusal names its reason and offers another file.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 internal class BackupScreenTest {

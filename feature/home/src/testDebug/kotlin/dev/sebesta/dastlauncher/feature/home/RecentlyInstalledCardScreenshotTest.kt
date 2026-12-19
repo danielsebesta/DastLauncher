@@ -29,13 +29,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the recently installed card in light, dark, 200 % font scale and right to left, in dark at 200 % font
- * scale and in a seeded colour scheme.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -63,7 +56,6 @@ internal class RecentlyInstalledCardScreenshotTest(private val variant: Screensh
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
-                    // Stands in for the wallpaper, which the card is drawn on.
                     Box(
                         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
                             .testTag(SCREEN_TAG),

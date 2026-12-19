@@ -32,22 +32,6 @@ import java.time.LocalDateTime
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/*
- * Executes the pure ModeLifecycle state machine against Android: owns the
- * machine state, the latest modes/pin snapshot, the boundary alarm and the
- * wallpaper applier, and publishes the active mode for the home overlay.
- *
- * One singleton for the process, started lazily by whichever comes first:
- * home foregrounding or the boundary receiver waking a dead process. All
- * transitions run on the main dispatcher under one lock, so a tag callback,
- * an alarm and a settings change can never interleave; wallpaper IO is
- * serialised separately and reports back as a machine event.
- *
- * Nothing here persists trigger state: the NFC activation and the wallpaper
- * capture live in memory only, so a reboot returns to pin + schedule and
- * never resurrects an NFC pin. No polling, no foreground service, no
- * network, no location.
- */
 @Singleton
 class ModeLifecycleController @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -68,41 +52,20 @@ class ModeLifecycleController @Inject constructor(
 
     private val _activeMode = MutableStateFlow(ActiveMode(null, ModeActivation.None))
 
-    /** The active mode and why, for the home overlay and the switcher row. */
     val activeMode: StateFlow<ActiveMode> = _activeMode.asStateFlow()
 
     private val _announcements = MutableSharedFlow<ModeAnnouncement>(extraBufferCapacity = 4)
 
-    /** One-shot TalkBack announcements; home renders them in a polite live region. */
     val announcements: SharedFlow<ModeAnnouncement> = _announcements.asSharedFlow()
 
     private val _modeIdChanges = MutableSharedFlow<Pair<String?, String?>>(extraBufferCapacity = 4)
 
-    /**
-     * Active mode-id changes (previous to new), for the one-slot undo
-     * coordinator to commit on (D7). Activation-reason changes for the same
-     * mode are not emitted.
-     */
     val modeIdChanges: SharedFlow<Pair<String?, String?>> = _modeIdChanges.asSharedFlow()
 
     private val _boundaryFired = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
-    /**
-     * A boundary alarm has been evaluated (and the next one armed). For a composed home to re-resolve
-     * its own snapshot at once; deliberately separate from [modeIdChanges], which also fires for pin
-     * and NFC changes the host already sees and must not mistake for a boundary. No replay: a home that
-     * was not composed re-evaluates on its next start, from the clock, so nothing is lost.
-     */
     val boundaryFired: SharedFlow<Unit> = _boundaryFired.asSharedFlow()
 
-    /**
-     * Starts collecting modes + pin. Idempotent; the first snapshot is
-     * evaluated without an announcement, later ones are settings changes.
-     * The boundary alarm is (re)armed from that first snapshot, which is
-     * also how a reboot is healed: alarms do not survive it, but the first
-     * home start or boundary wake re-derives everything from the clock, so
-     * no BOOT_COMPLETED receiver or permission is needed.
-     */
     fun start() {
         if (started) return
         started = true
@@ -114,30 +77,20 @@ class ModeLifecycleController @Inject constructor(
         }
     }
 
-    /** Home onResume. The reader itself is activity-bound; see ModeLifecycleEffect. */
     fun onForegrounded() {
         start()
         scope.launch { dispatch(ModeLifecycleEvent.Foregrounded) }
     }
 
-    /** Home onPause. */
     fun onBackgrounded() {
         scope.launch { dispatch(ModeLifecycleEvent.Backgrounded) }
     }
 
-    /** A tag from the foreground reader; safe to call from the binder thread. */
     fun onTagDiscovered(tagId: String) {
         val atMs = SystemClock.elapsedRealtime()
         scope.launch { dispatch(ModeLifecycleEvent.TagDiscovered(tagId, atMs)) }
     }
 
-    /**
-     * The boundary alarm fired, possibly in a fresh process. Suspends until
-     * the first modes/pin snapshot is loaded and the boundary has been
-     * evaluated and the next alarm armed, so the receiver can hold the
-     * process with goAsync exactly that long. Wallpaper IO stays async and
-     * best-effort: if the process dies first, the next home start applies it.
-     */
     suspend fun handleBoundaryFired() {
         start()
         if (!snapshotLoaded) {
@@ -150,7 +103,6 @@ class ModeLifecycleController @Inject constructor(
         _boundaryFired.tryEmit(Unit)
     }
 
-    /** Wall clock or timezone changed while home was foreground. */
     fun onClockChanged() {
         scope.launch { dispatch(ModeLifecycleEvent.ClockChanged) }
     }
@@ -162,9 +114,6 @@ class ModeLifecycleController @Inject constructor(
         snapshotChanged: Boolean = nextModes != null,
     ) {
         lock.withLock {
-            // Events that arrive before the first snapshot (home resumed or
-            // the alarm woke a dead process) are queued and replayed in
-            // order right after it, never evaluated against empty modes.
             if (!snapshotLoaded && !snapshotChanged) {
                 pendingEvents += event
                 return
@@ -205,9 +154,6 @@ class ModeLifecycleController @Inject constructor(
 
     private fun execute(effect: ModeLifecycleEffect) {
         when (effect) {
-            // Reader start/stop is executed by ModeLifecycleEffect, which
-            // owns the activity; the machine still decides when, and the
-            // effect order there mirrors onResume/onPause exactly.
             ModeLifecycleEffect.StartReader, ModeLifecycleEffect.StopReader -> Unit
 
             ModeLifecycleEffect.RescheduleBoundaryAlarm ->

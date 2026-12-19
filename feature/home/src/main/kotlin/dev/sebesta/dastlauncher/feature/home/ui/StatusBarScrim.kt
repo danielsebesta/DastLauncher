@@ -20,12 +20,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * The soft top scrim under the status bar: a vertical gradient from the on-wallpaper top-scrim tone at the top
- * edge to transparent over the status-bar height plus [Spacing.ExtraLarge], so the status-bar icons stay readable
- * over a bright wallpaper sky. Drawn above the wallpaper and below the column; only while the status bar itself is
- * shown (the "Hide status bar" setting, parity C10).
- */
 @Composable
 internal fun StatusBarScrim(visible: Boolean, modifier: Modifier = Modifier) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -36,7 +30,6 @@ internal fun StatusBarScrim(visible: Boolean, modifier: Modifier = Modifier) {
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
-        // The scrim belongs to the top edge, so it drops in from above it and leaves the same way.
         enter = spatialSlideInVertically(effects, spatial) { fullHeight -> -fullHeight },
         exit = spatialSlideOutVertically(effects, spatial) { fullHeight -> -fullHeight },
         label = "status bar scrim",

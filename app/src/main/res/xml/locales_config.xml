@@ -1,7 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Per-app language preferences in system settings (Android 13+). BCP-47 tags;
-     "iw" matches the legacy values-iw qualifier (Java Locale maps it to current "he")
-     and "pt-BR" the values-pt-rBR one. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="ar" />
     <locale android:name="cs" />

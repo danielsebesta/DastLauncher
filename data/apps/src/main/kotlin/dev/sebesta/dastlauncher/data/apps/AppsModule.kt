@@ -61,7 +61,6 @@ internal interface AppsModule {
         @Provides
         fun wallClock(): WallClock = WallClock(System::currentTimeMillis)
 
-        /** The user's names and hidden levels. A new value rebuilds the index, so every surface shows the change. */
         @Provides
         @Singleton
         fun appCustomisation(library: LibraryStore): Flow<AppCustomisation> =

@@ -15,7 +15,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/** The popup's one way on to the full sheet: a tonal button across the card's foot, at least 48 dp tall. */
 @Composable
 internal fun PopupFooterAction(
     text: String,

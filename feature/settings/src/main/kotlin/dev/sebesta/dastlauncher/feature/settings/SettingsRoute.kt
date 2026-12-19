@@ -13,16 +13,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.sebesta.dastlauncher.feature.glance.GlanceEvent
 import dev.sebesta.dastlauncher.feature.glance.GlanceViewModel
 
-/**
- * Settings with its view model: the screen the app opens from the "Settings" row on home.
- *
- * @param onOpenHomeSettings called by the "Home screen app" rows. The host opens the system's default-home-app page,
- *   where the user can hand the role to another launcher (settings spec rule 12).
- * @param onOpenAppInfo called by the "App info" row. The host opens the system's page for DastLauncher.
- * @param onOpenLink called by the About links. The host hands the address to the browser.
- * @param onOpenAccessibilitySettings called by the gestures page's lock service rows. The host opens the
- *   system's accessibility settings, where the user turns the lock service on or off themselves.
- */
 @Composable
 fun SettingsRoute(
     onOpenHomeSettings: () -> Unit,
@@ -77,7 +67,6 @@ fun SettingsRoute(
     )
 }
 
-/** The document picker's offered types for a font file; the store still validates whatever comes back. */
 private val FONT_MIME_TYPES = arrayOf(
     "font/ttf",
     "font/otf",

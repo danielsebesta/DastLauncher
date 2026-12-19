@@ -1,10 +1,8 @@
 package dev.sebesta.dastlauncher.data.notifications.inbox
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind
 
-/** Newest Home preview across a folder, prefixed with that app's name. */
 internal object FolderPreviews {
     fun from(previews: List<HomePreview>, members: List<AppTarget>): HomePreview? {
-        // Private Space notifications never appear in folders.
         val eligible = members.filter { it.profile.kind != ProfileKind.PRIVATE && !it.suspended }
         val byApp = eligible.associateBy { it.packageName to it.profile.id }
         val newest = previews

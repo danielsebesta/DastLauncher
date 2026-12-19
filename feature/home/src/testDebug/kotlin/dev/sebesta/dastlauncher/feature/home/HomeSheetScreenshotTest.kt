@@ -40,18 +40,6 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
 
-/**
- * Records the sheets and dialog home hosts over the home column on its wallpaper: the paused work prompt, the
- * folder sheet opened by a folder row and the app sheet opened by a long press, in light, dark, pure black,
- * 200 % font scale and right to left, in dark at 200 % font scale and in a seeded colour scheme.
- *
- * The Rtl variant hosts the sheet alone (without [HomeContent]): home forces LTR for the physical thumb edge, and
- * under Robolectric that also makes ModalBottomSheet's dialog window LTR. Recording the sheet with an explicit Rtl
- * configuration verifies mirroring of the overlays themselves.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -92,7 +80,6 @@ internal class HomeSheetScreenshotTest(
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
-                    // Stands in for the wallpaper, which the sheet and dialog sit on.
                     Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
                         if (variant.layoutDirection == LayoutDirection.Rtl) {
                             RtlSheetOnly(scene.state)
@@ -112,10 +99,8 @@ internal class HomeSheetScreenshotTest(
     }
 
     internal enum class Scene(val state: HomeUiState.Ready) {
-        /** A tap on a paused work app asks before opening it. */
         PausedWork(sheetReady().copy(pausedPrompt = PreviewData.apps.first { it.label == "Teams" })),
 
-        /** A folder row opens its sheet: the folder's apps, with Rename, Edit members and Delete folder. */
         FolderSheet(
             sheetReady().copy(
                 folderSheet = FolderSheetContent(
@@ -133,7 +118,6 @@ internal class HomeSheetScreenshotTest(
             ),
         ),
 
-        /** A long press opens the app sheet with the entry's real icon. */
         AppSheet(
             sheetReady().copy(optionsFor = appOptions()),
         ),
@@ -158,7 +142,6 @@ internal class HomeSheetScreenshotTest(
     }
 }
 
-/** Sheets without [HomeContent], so Rtl is not overridden by the thumb-edge LTR surface. */
 @Composable
 private fun RtlSheetOnly(state: HomeUiState.Ready) {
     state.folderSheet?.let { HomeFolderSheet(it, state.preferences.thumbSide, onEvent = {}) }

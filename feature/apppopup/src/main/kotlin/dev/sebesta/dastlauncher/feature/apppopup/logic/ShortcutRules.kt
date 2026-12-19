@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.PopupShortcut
 import dev.sebesta.dastlauncher.feature.apppopup.ShortcutCreation
 
-/** Manifest shortcuts first, then dynamic ones, each group in rank order, at most five, disabled omitted. */
 internal fun listedShortcuts(shortcuts: List<PopupShortcut>): List<PopupShortcut> {
     val enabled = shortcuts.filter { it.enabled }
     val manifest = enabled.filter { it.manifest }.sortedBy { it.rank }
@@ -13,7 +12,6 @@ internal fun listedShortcuts(shortcuts: List<PopupShortcut>): List<PopupShortcut
     return (manifest + dynamic).take(PopupMetrics.MAX_SHORTCUTS)
 }
 
-/** The long label replaces the short one only when it fits on one line. */
 internal fun shortcutLabel(shortLabel: String, longLabel: String, longFitsOneLine: Boolean): String =
     if (longLabel.isNotBlank() && longFitsOneLine) longLabel else shortLabel
 

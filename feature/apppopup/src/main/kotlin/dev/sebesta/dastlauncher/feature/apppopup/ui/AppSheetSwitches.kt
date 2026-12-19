@@ -12,11 +12,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.AppSheetContent
 import dev.sebesta.dastlauncher.feature.apppopup.R
 
-/**
- * The per-app switches at the foot of the app sheet (parity M3 and T5): "Music app" marks the package for the
- * headphone suggestion, "Pause before opening" flags it for the usage breaker. Both take effect at once and are
- * left out for the launcher's own entry and for Private Space. Each is one card of its group.
- */
 internal fun SegmentedCardGroupScope.appSheetSwitches(
     content: AppSheetContent,
     onEvent: (AppPopupEvent) -> Unit,

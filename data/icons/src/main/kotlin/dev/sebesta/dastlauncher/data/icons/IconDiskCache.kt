@@ -22,16 +22,6 @@ private const val PNG_QUALITY = 100
 private const val TEMP_FILE_SUFFIX = ".tmp"
 private const val BYTE_MASK = 0xFF
 
-/**
- * Bounded disk cache under `context.cacheDir/icons` holding rendered app icon bitmaps and their [AppIconKind].
- *
- * **Privacy guard:** NEVER writes icons of a Private Space profile to disk. Personal and work (and clone) profiles
- * only; every read and write checks [isPrivateProfile] first and refuses private profiles.
- *
- * Writes go through a temporary file and an atomic rename so a half-written bitmap is never read back. When the
- * directory exceeds [maxBytes] (24 MB by default), the oldest files by `lastModified` are evicted first. Callers
- * must run reads and writes off the main thread.
- */
 internal class IconDiskCache(
     private val directory: File,
     private val maxBytes: Long = DEFAULT_MAX_BYTES,
@@ -41,7 +31,6 @@ internal class IconDiskCache(
     private val lock = Any()
     private val tempCounter = AtomicLong(0L)
 
-    /** Reads a cached icon for [key], or null on miss, corruption or private profile. */
     fun read(key: IconDiskCacheKey, expectedPaletteHash: Int = 0): RenderedIcon? {
         if (isPrivateProfile(key.profileSerial)) return null
         val file = File(directory, key.fileName)
@@ -55,7 +44,6 @@ internal class IconDiskCache(
         return decoded
     }
 
-    /** Reads only the cached [AppIconKind] header for [key], or null when absent or private. */
     fun readKind(key: IconDiskCacheKey): AppIconKind? {
         if (isPrivateProfile(key.profileSerial)) return null
         val file = File(directory, key.fileName)
@@ -70,10 +58,6 @@ internal class IconDiskCache(
         }
     }
 
-    /**
-     * Atomically writes [icon] for [key] and evicts oldest entries if total size exceeds [maxBytes]. Refuses private
-     * profiles outright.
-     */
     fun write(key: IconDiskCacheKey, icon: RenderedIcon, paletteHash: Int = 0) {
         if (isPrivateProfile(key.profileSerial)) return
         if (maxBytes <= 0L) return
@@ -109,7 +93,6 @@ internal class IconDiskCache(
         }
     }
 
-    /** Deletes all cached entries belonging to [profileSerial]. */
     fun evictProfile(profileSerial: Long) {
         val prefix = "${profileSerial}_"
         synchronized(lock) {
@@ -117,7 +100,6 @@ internal class IconDiskCache(
         }
     }
 
-    /** Deletes all cached entries belonging to [packageName] across non-private profiles. */
     fun evictPackage(packageName: String) {
         val segment = "_${IconDiskCacheKey.packageHash(packageName)}_"
         synchronized(lock) {
@@ -125,7 +107,6 @@ internal class IconDiskCache(
         }
     }
 
-    /** Removes every cached icon and temporary file. */
     fun clear() {
         synchronized(lock) {
             directory.listFiles()?.forEach { file ->

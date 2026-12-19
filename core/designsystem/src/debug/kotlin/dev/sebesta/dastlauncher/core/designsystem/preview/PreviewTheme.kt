@@ -9,13 +9,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.ColorSource
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DefaultSeedColor
 
-/**
- * The theme for previews, the catalogue and screenshot tests: seeded colours instead of the platform's dynamic
- * ones, and a sample wallpaper instead of the real one, so the output is the same on every machine.
- *
- * @param seedColor the seed the scheme is generated from; [DefaultSeedColor] unless a screenshot test records a
- * seed-colour variant, so every existing caller renders exactly as before.
- */
 @Composable
 internal fun PreviewTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -39,8 +32,6 @@ internal fun PreviewTheme(
     }
 }
 
-/** The sample wallpaper the surrounding [PreviewTheme] resolved its on-wallpaper roles for. */
 internal val LocalSampleWallpaper = staticCompositionLocalOf { SampleWallpaper.Light }
 
-/** Whether the surrounding [PreviewTheme] is dark, for specimens that nest their own theme. */
 internal val LocalPreviewDarkTheme = staticCompositionLocalOf { false }

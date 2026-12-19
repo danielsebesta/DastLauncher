@@ -13,10 +13,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/**
- * Undo for the Shortcut sheet: removing a listed shortcut and restoring its snapshot returns the list
- * record, the favourite position, the folder membership and the custom label, not an append at the end.
- */
 @RunWith(RobolectricTestRunner::class)
 class ShortcutRestoreTest {
     @Test(timeout = TEST_TIMEOUT_MILLIS)
@@ -46,7 +42,6 @@ class ShortcutRestoreTest {
         )
         assertEquals(listOf("Example"), customLabels.first().map { it.label })
 
-        // Undo tapped twice changes nothing the second time.
         assertTrue(restoreShortcut(snapshot))
         assertEquals(before, favourites.first())
     }

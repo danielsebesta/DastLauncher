@@ -6,10 +6,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The theme reads the wallpaper once per composition on every screen, so a wallpaper service that refuses the caller
- * and a wallpaper that reports no colours both have to read as [WallpaperHint.NoColors] instead of throwing.
- */
 class WallpaperHintTest {
     @Test
     fun `a refusing wallpaper service reads as no colours`() {

@@ -38,16 +38,6 @@ import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.apppopup.RowAnchor
 import dev.sebesta.dastlauncher.feature.apppopup.logic.PopupMetrics
 
-/**
- * The one popup the Row popup and the Folder popup are: a `surfaceContainerHigh` card with 28 dp corners, centred
- * between equal margins and at most 360 dp wide, over the standard scrim that takes every touch.
- *
- * With an [anchor] the card grows out of that row and stays beside it; without one it grows from its own centre and
- * sits in the middle of the window. A tap or a drag outside the card, Back and Escape shrink it back and then call
- * [onClose]; with reduced motion it fades instead. [content] gets the same close request for its header's button.
- * The card is announced as a pane called [title]. Its content scrolls when it is taller than the window allows, and
- * the [footer] stays in view under it, set off by a divider while the content overflows.
- */
 internal const val FOOTER_DIVIDER_TAG = "popup-footer-divider"
 
 @Composable

@@ -9,13 +9,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.feature.home.R
 
-/**
- * The card above the favourites saying DastLauncher does not hold the home role (onboarding spec rule 5). It draws
- * on the wallpaper with the shared translucent card surface.
- *
- * @param onSetAsHome the card's "Set as home".
- * @param onDismiss "Not now": the card stays away until the next start.
- */
 @Composable
 internal fun NotHomeCard(
     onSetAsHome: () -> Unit,

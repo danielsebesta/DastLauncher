@@ -502,7 +502,6 @@ class HomeViewModelTest {
             viewModel.onEvent(HomeEvent.Stopped)
             viewModel.onEvent(HomeEvent.Started)
 
-            // Stopping also asks the column to return to rest, which is the one new state.
             assertFalse(awaitReady().showNotHomeCard)
             expectNoEvents()
         }
@@ -670,7 +669,6 @@ class HomeViewModelTest {
 
             index.current.value = privateSpace(locked = true)
 
-            // The sheet may close one emission before the index does; the end state is what rule 53 asks for.
             var ready = awaitReady()
             while (ready.privateSpace!!.entries.isNotEmpty()) ready = awaitReady()
             assertNull(ready.optionsFor)
@@ -847,5 +845,4 @@ class HomeViewModelTest {
     }
 }
 
-/** Longer than the 1500 ms settle a Home press waits for before it runs its binding (gestures spec rule 13.3). */
 private const val PAST_SETTLE_MS = 1_700L

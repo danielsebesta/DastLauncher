@@ -49,15 +49,10 @@ class DastLauncherApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // First thing after the graph is built: the graph opens no store until a reader asks, and no reader exists
-        // before this returns, so the stores are reset before anything reads them (settings rule 68).
         val installState = installIdGuard.check()
         if (installState.transferredDataFound) {
-            // The event only. What was discarded is not logged, because none of it may leave the phone.
             Log.i(TAG, "Stored data came from another install and was discarded")
         }
-        // After the guard, so a reset has already emptied the schedule: the armer then cancels a stale alarm. The
-        // launcher starts at boot as the home app, which is what re-arms the alarm without a boot receiver.
         summaryScheduleArmer.start(applicationScope)
         applicationScope.launch {
             val ids = withContext(Dispatchers.IO) { appIconCatalog.readWarmupIds(Int.MAX_VALUE) }

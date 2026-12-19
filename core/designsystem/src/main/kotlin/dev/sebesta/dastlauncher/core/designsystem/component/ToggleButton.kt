@@ -17,23 +17,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-// FilledTonalToggleButton is stable in Material 3 1.5.0, so this file needs no experimental opt-in. The wrapper
-// exists for the house rules below, not to hide an annotation.
-
-/**
- * One on/off choice that reads as a button rather than a switch: a filter chip with a pressed state, such as
- * "Work only" above a list. For a setting that takes effect at once use
- * [dev.sebesta.dastlauncher.core.designsystem.component.SettingsSwitchRow]; for a single choice among several
- * use [ConnectedButtonGroup].
- *
- * The tonal fill matches the selected tile of a connected button group (`secondaryContainer` when checked), so
- * the two controls never disagree about what "chosen" looks like on the same page. TalkBack hears the label with
- * its checked state from Material's toggleable semantics; [icon] receives the checked state so the glyph can
- * change with it, and stays decorative (null content description) because the label already names the choice.
- * The button is at least [Sizes.MinTouchTarget] tall and grows when the label wraps at a 200 % font scale
- * instead of truncating it. The shape morph between checked and unchecked rides the theme's spatial spring,
- * which is a snap under reduced motion, and the row mirrors in RTL.
- */
 @Composable
 fun DastToggleButton(
     checked: Boolean,

@@ -25,12 +25,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.preview.SettingsPreviewData
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The notifications section (settings spec rule 25): the notification access row with its explanation sheet, the
- * Do Not Disturb switch home already honours, and the scheduled notification summary. The spec's remaining rows —
- * previews under favourites, silent notifications and media controls — wait on stores in the notifications and media
- * data modules.
- */
 @Composable
 internal fun NotificationsSettingsPage(
     state: SettingsUiState,
@@ -96,7 +90,6 @@ internal fun NotificationsSettingsPage(
     }
 }
 
-/** A device without the page falls back to the general settings, so the user is never left on a dead tap. */
 private fun Context.startOrSettings(intent: Intent) {
     try {
         startActivity(intent)

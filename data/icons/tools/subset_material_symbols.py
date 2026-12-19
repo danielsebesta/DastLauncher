@@ -14,7 +14,6 @@ FONT_SOURCE = (
 )
 COMMIT = "master"  # recorded in ASSET-NOTES
 
-# Curated launcher-relevant symbols; invalid names are resolved below.
 REQUESTED = [
     "phone",
     "call",
@@ -83,7 +82,6 @@ SUBSTITUTIONS: dict[str, str] = {
     "directions_train": "train",
 }
 
-
 def glyph_codepoints(font: TTFont) -> dict[str, int]:
     out: dict[str, int] = {}
     for table in font["cmap"].tables:
@@ -92,13 +90,11 @@ def glyph_codepoints(font: TTFont) -> dict[str, int]:
                 out.setdefault(gname, cp)
     return out
 
-
 def resolve_name(name: str, by_glyph: dict[str, int], glyphs: set[str]) -> tuple[str, int]:
     for candidate in (name, SUBSTITUTIONS.get(name), name.replace("_", "")):
         if candidate and candidate in glyphs and candidate in by_glyph:
             return candidate, by_glyph[candidate]
     raise KeyError(name)
-
 
 def main(src: pathlib.Path, dest: pathlib.Path) -> None:
     font = TTFont(src)
@@ -139,7 +135,6 @@ def main(src: pathlib.Path, dest: pathlib.Path) -> None:
     for raw in REQUESTED:
         final, cp = resolve_name(raw, by_glyph, glyphs)
         print(f"  {raw}: {final} U+{cp:04X}")
-
 
 if __name__ == "__main__":
     src_path = pathlib.Path(sys.argv[1])

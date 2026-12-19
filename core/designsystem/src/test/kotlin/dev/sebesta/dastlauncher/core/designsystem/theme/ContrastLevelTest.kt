@@ -79,7 +79,6 @@ class SeededColorSchemeContrastTest {
     }
 }
 
-/** The seeded scheme is the only one that can read the platform contrast, so a change must reach it live. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class SystemContrastLevelTest {

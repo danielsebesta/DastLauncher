@@ -7,7 +7,6 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/** Discarding another install's data: everything goes except the open settings store's file. */
 class StoredDataTest {
     @get:Rule
     val folder = TemporaryFolder()
@@ -42,8 +41,6 @@ class StoredDataTest {
 
         StoredData(listOf(files), kept).delete()
 
-        // The registry clears the other stores through their DataStores instead; only the kept
-        // file's ancestor chain survives the file-level delete.
         assertTrue(kept.exists())
         assertTrue(siblingStore.exists())
         assertFalse(outside.exists())

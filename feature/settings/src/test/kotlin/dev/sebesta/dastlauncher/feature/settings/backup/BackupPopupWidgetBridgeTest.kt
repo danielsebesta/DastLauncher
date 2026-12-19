@@ -15,11 +15,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 
-/**
- * The popup owner of the backup bridge: export carries the host app key of a placement inside an app or folder
- * popup, import restores it, and a file without the field (every backup written before popup widgets) reads as a
- * home placement (parity W7 and W8).
- */
 @RunWith(RobolectricTestRunner::class)
 class BackupPopupWidgetBridgeTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

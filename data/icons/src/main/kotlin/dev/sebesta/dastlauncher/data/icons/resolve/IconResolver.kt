@@ -3,16 +3,6 @@ package dev.sebesta.dastlauncher.data.icons.resolve
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 
-/**
- * Chooses the icon for one launcher activity.
- *
- * [IconResolveRequest.packs] is highest priority first. A per-app drawable or picked image comes
- * first. Packs come next, then the optional global bundled-symbol default, then the platform icon
- * or its monochrome layer. "App icon"
- * skips packs and still uses that layer when the switch is on. A themed pack is skipped while the
- * switch is off. No monochrome glyph is invented, and pack background, mask and overlay layers
- * are not a source.
- */
 internal object IconResolver {
     const val CALENDAR_DAY_COUNT = 31
     const val MONOCHROME_API = 33
@@ -24,10 +14,6 @@ internal object IconResolver {
             ?: globalSymbol(request)
             ?: platformIcon(request)
 
-    /**
-     * A curated catalog mapping after packs. An app it does not cover gets a label monogram or a ring, or, for
-     * [UnknownAppIconFallback.AppIcon], nothing here so that [platformIcon] shows the app's own icon.
-     */
     private fun globalSymbol(request: IconResolveRequest): ResolvedIcon? {
         if (!request.materialSymbolsDefault || request.choice !is PerAppIconChoice.Automatic) return null
         val symbol = dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCategoryDefaults.symbolFor(

@@ -6,10 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/**
- * The glance header's switches and battery mode (glance spec section 4) ride the settings catalog: a file
- * without them reads as the spec defaults, and written values round-trip.
- */
 class BackupGlanceSwitchSettingsTest {
     @Test
     fun glanceSwitchesAndBatteryRoundTrip() {

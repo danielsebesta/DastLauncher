@@ -159,7 +159,6 @@ class UndoTrackerTest {
         assertEquals(7_000L, tracker.pendingAt(nowElapsedMs = 4_000)?.remainingMs(nowElapsedMs = 4_000))
         assertEquals(11_000L, tracker.pendingAt(nowElapsedMs = 4_000)?.expiresAtElapsedMs)
         assertNull(tracker.pendingAt(nowElapsedMs = 11_001))
-        // The peek past the window committed nothing: expiry still hands it back once.
         assertEquals(action, tracker.expire(nowElapsedMs = 11_001))
     }
 
@@ -311,8 +310,6 @@ class UndoTrackerTest {
 
     @Test
     fun `a per-offer window extends undo past the tracker default`() {
-        // TalkBack started mid-session: this offer gets 30 s from a tracker
-        // built with the 10 s default, without rebuilding it and losing the slot.
         val tracker = pendingUndoTracker()
         val action = appHidden()
         val accepted = tracker.offerAccepted(action, nowElapsedMs = 1_000, windowMs = 30_000)

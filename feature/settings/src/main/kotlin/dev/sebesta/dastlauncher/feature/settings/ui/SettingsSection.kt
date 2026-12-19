@@ -8,12 +8,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 
-/**
- * The sections of the settings root, in order.
- *
- * @param page the page the section opens, or null while its logic is not built and its row says so.
- * @param vector drawn instead of [symbol] where the bundled symbol subset has no glyph that says what the page is.
- */
 internal enum class SettingsSection(
     @StringRes val title: Int,
     val page: SettingsPage?,
@@ -23,8 +17,6 @@ internal enum class SettingsSection(
     Appearance(R.string.settings_section_appearance, SettingsPage.Appearance, "image"),
     Home(R.string.settings_section_home, SettingsPage.Home, "home"),
 
-    // "schedule" is in the bundled symbol subset; modes are schedule/NFC/pin contexts. If the subset
-    // ever drops it the badge is simply empty (codepointOf returns null) and the row still reads.
     Modes(R.string.settings_modes_title, SettingsPage.Modes, "schedule"),
     Search(R.string.settings_section_search, SettingsPage.Search, "search"),
     Notifications(

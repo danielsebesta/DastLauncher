@@ -9,7 +9,6 @@ import org.junit.Test
 import java.text.Collator
 import java.util.Locale
 
-/** Ordering inside one letter section, alphabetical and by usage. */
 class WithinSectionSortingTest {
     private val czech: Collator = Collator.getInstance(Locale.forLanguageTag("cs"))
 
@@ -34,7 +33,6 @@ class WithinSectionSortingTest {
 
         val sorted = sortWithinSection(entries, WithinSectionSortMode.Alphabetical, labelComparator = czech)
 
-        // Czech: c, then č as its own letter, then h, then the ch digraph.
         assertEquals(listOf("Cesta", "Četa", "Hora", "Chata"), labels(sorted))
     }
 

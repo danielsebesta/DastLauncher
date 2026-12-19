@@ -18,13 +18,6 @@ private const val VALUE_PART_COUNT = 2
 private const val KEY_PART_COUNT = 3
 private const val BASE64_QUANTUM = 4
 
-/**
- * A [UsageStore] backed by a Preferences DataStore, so counts survive a restart.
- *
- * Each record is one preference whose name is the URL-safe Base64 of the key's kind, profile and id, so an id with
- * slashes, colons, delimiters or newlines can neither collide with another key nor corrupt parsing. A record that
- * does not parse is skipped, never fatal. Nothing here is logged.
- */
 internal class DataStoreUsageStore(
     private val store: DataStore<Preferences>,
     private val clock: () -> Long = System::currentTimeMillis,
@@ -32,7 +25,6 @@ internal class DataStoreUsageStore(
 ) : UsageStore {
     private val mutex = Mutex()
 
-    /** A file that cannot be read reads as empty, so ranking keeps working instead of failing. */
     private val preferences = store.data.catch { cause ->
         if (cause is IOException) emit(emptyPreferences()) else throw cause
     }
@@ -111,7 +103,6 @@ internal class DataStoreUsageStore(
         if (parts.size != KEY_PART_COUNT) return null
         val kind = UsageKind.entries.firstOrNull { it.name == parts[0] } ?: return null
         val profile = ProfileKind.entries.firstOrNull { it.name == parts[1] } ?: return null
-        // Records for the Private profile are never written, so one found here is skipped rather than honoured.
         if (profile == ProfileKind.Private) return null
         return UsageKey(kind = kind, id = parts[2], profile = profile)
     }

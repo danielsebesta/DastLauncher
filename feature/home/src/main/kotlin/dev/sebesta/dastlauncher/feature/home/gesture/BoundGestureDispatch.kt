@@ -6,10 +6,6 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 
-/**
- * Turns a configured home gesture action into the [HomeEvent] that carries it out (gestures spec section 2.5).
- * Returns null for [GestureAction.Nothing] and row-only actions.
- */
 internal fun GestureAction.toHomeEvent(): HomeEvent? = when (this) {
     GestureAction.Nothing,
     GestureAction.OpenAppSheet,
@@ -35,7 +31,6 @@ internal fun GestureAction.toHomeEvent(): HomeEvent? = when (this) {
     is GestureAction.OpenApp -> HomeEvent.BoundAppRequested(this)
 }
 
-/** Dispatches [HomeEvent.LockScreenRequested] and [HomeEvent.BoundAppRequested] against [entries]. */
 internal fun dispatchHomeBoundGesture(
     event: HomeEvent,
     entries: List<AppEntry>,
@@ -55,7 +50,6 @@ internal fun dispatchHomeBoundGesture(
     else -> false
 }
 
-/** Finds the entry an [GestureAction.OpenApp] binding targets in [entries], or null when absent. */
 internal fun findBoundApp(entries: List<AppEntry>, action: GestureAction.OpenApp): AppEntry? =
     entries.firstOrNull { candidate ->
         candidate.id.packageName == action.packageName &&
@@ -63,7 +57,6 @@ internal fun findBoundApp(entries: List<AppEntry>, action: GestureAction.OpenApp
             candidate.profileKind.toBoundProfile() == action.profile
     }
 
-/** What an "open app" binding stores for [this]; null for a Private Space app, which is never stored. */
 internal fun AppEntry.boundTarget(): GestureAction.OpenApp? =
     if (profileKind == ProfileKind.Private) {
         null

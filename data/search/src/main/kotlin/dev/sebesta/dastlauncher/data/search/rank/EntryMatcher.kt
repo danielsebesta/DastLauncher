@@ -8,7 +8,6 @@ import dev.sebesta.dastlauncher.data.search.match.MatchTier
 import dev.sebesta.dastlauncher.data.search.match.NameMatcher
 import dev.sebesta.dastlauncher.data.search.normalize.IndexedName
 
-/** An item takes the best tier that any of its texts reaches (rule 19 and 2.4). */
 internal object EntryMatcher {
     fun match(query: SearchQuery, entry: IndexedEntry): FieldMatch? {
         val glob = query.glob

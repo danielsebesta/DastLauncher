@@ -43,7 +43,6 @@ class DerivedGlyphExtractorOptionsTest {
             size,
             GlyphExtractionOptions(polarity = GlyphPolarity.Inverted),
         )
-        // The disc centre is the cut-out, the plate around it is the glyph.
         assertTrue("centre ${alpha[48 * size + 48]}", alpha[48 * size + 48] < 0.3f)
         assertTrue(DerivedGlyphExtractor.coverageOf(alpha) > 0.2f)
     }
@@ -57,8 +56,6 @@ class DerivedGlyphExtractorOptionsTest {
             size,
             GlyphExtractionOptions(polarity = GlyphPolarity.Normal),
         )
-        // The whole plate is one colour: nothing separates, and the person said not to invert, so the
-        // result is honestly unusable and the caller falls back instead of inventing a glyph.
         assertFalse(DerivedGlyphExtractor.isUsable(alpha))
     }
 
@@ -100,7 +97,6 @@ class DerivedGlyphExtractorOptionsTest {
 
     @Test
     fun `foreground glyph is normalised to the same optical size as a legacy one`() {
-        // A small separated logo in a transparent foreground used to stay small.
         val foreground = IntArray(size * size)
         for (y in 38 until 58) {
             for (x in 38 until 58) foreground[y * size + x] = blue

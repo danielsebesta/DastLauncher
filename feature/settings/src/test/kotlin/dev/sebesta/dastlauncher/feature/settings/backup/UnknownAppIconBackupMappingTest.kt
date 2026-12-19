@@ -9,7 +9,6 @@ import dev.sebesta.dastlauncher.data.settings.UnknownAppIconFallback
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The unknown-app icon choice in a backup: exported under `unknown_app_icon_fallback`, imported back from it. */
 class UnknownAppIconBackupMappingTest {
     private fun exported(fallback: UnknownAppIconFallback) = BackupSettingsMapping.fromLive(
         appearance = AppearanceSettings(unknownAppIconFallback = fallback),

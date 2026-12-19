@@ -12,7 +12,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-/** The intents a configured tap resolves to, in the order the launcher tries them. */
 @RunWith(RobolectricTestRunner::class)
 internal class GlanceIntentsTest {
     private val intents = GlanceIntents()

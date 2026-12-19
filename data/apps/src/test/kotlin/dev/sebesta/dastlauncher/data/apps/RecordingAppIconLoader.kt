@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** The icon loader as the app index uses it: it draws nothing, and it records what it is told to forget and to keep. */
 internal class RecordingAppIconLoader : AppIconLoader {
     override val imageLoader: ImageLoader get() = error("The index never draws an icon")
 

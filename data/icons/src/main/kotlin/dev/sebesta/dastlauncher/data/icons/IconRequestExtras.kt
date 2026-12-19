@@ -14,17 +14,13 @@ internal val styleKey = Extras.Key(default = IconStyle.Colour)
 internal val glyphTintPaletteKey = Extras.Key(default = IconGlyphTintPalette.Untinted)
 internal val appIconShapeKey = Extras.Key(default = AppIconShape.System)
 
-/** Sets how adaptive layers are cut. The default is [IconMask.None]: the design system clips the icon itself. */
 fun ImageRequest.Builder.iconMask(mask: IconMask): ImageRequest.Builder = apply { extras[maskKey] = mask }
 
-/** Sets which picture of the app to load. The default is [IconStyle.Colour]. */
 fun ImageRequest.Builder.iconStyle(style: IconStyle): ImageRequest.Builder = apply { extras[styleKey] = style }
 
-/** Sets the tint colours bundled glyphs (symbols, monograms) are drawn with. The default is untinted black. */
 fun ImageRequest.Builder.iconGlyphTintPalette(palette: IconGlyphTintPalette): ImageRequest.Builder =
     apply { extras[glyphTintPaletteKey] = palette }
 
-/** Sets the shape pack adaptive icons are clipped to when it is not [AppIconShape.System]. */
 fun ImageRequest.Builder.appIconShape(shape: AppIconShape): ImageRequest.Builder =
     apply { extras[appIconShapeKey] = shape }
 

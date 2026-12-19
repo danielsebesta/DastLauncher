@@ -18,7 +18,6 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 import dev.sebesta.dastlauncher.feature.settings.ui.SettingsCardGroup
 
-/** Export, import and reset rows in the same grouped card style as the settings root. */
 @Composable
 internal fun BackupActionsGroup(enabled: Boolean, onEvent: (BackupEvent) -> Unit) {
     val scheme = MaterialTheme.colorScheme

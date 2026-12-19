@@ -31,10 +31,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
-/**
- * The wiring between what the listener hands over and what a row or the Row popup reads. The listener's Android parts
- * are replaced by plain records here; the visibility rules themselves live in `core/inbox` and `core/notices`.
- */
 class InMemoryRowNotificationsSourceTest {
     private val chat = NotificationAppKey("com.example.chat", PERSONAL_SERIAL)
     private val settings = FakeLauncherSettingsStore()
@@ -286,7 +282,6 @@ class InMemoryRowNotificationsSourceTest {
         profileKind: ProfileKind = ProfileKind.PERSONAL,
         postedAt: Long = 1_000L,
         title: String = "",
-        // A normal notification carries text; the inbox drops empty ones before they can badge a row.
         body: String = "On my way",
         messages: List<ConversationLine> = emptyList(),
         importance: NotificationImportance = NotificationImportance.DEFAULT,

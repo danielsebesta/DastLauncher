@@ -8,7 +8,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** Every Dast Button action goes through an existing home event; none has a dispatcher of its own. */
 class DastButtonEventsTest {
     @Test
     fun eachActionMapsToTheHomeEventThatAlreadyRunsIt() {

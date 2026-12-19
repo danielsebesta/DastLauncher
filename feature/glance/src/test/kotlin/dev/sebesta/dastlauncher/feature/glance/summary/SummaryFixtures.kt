@@ -11,7 +11,6 @@ import dev.sebesta.dastlauncher.data.notifications.model.ProfileRef
 import dev.sebesta.dastlauncher.data.notifications.model.SheetEntry
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind as NotificationProfileKind
 
-/** Text a test plants in notifications so it can prove the text never leaks into a printed form. */
 internal const val SENTINEL_TITLE = "SENTINEL-title-4711"
 internal const val SENTINEL_BODY = "SENTINEL-body-4711"
 internal const val SENTINEL_KEY = "SENTINEL-key-4711"

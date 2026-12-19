@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.data.usage
 
-/** Setting "Ranking adapts": how quickly past use fades. [Off] records nothing. */
 enum class RankingSpeed(val halfLifeDays: Int?) {
     Off(null),
     Slowly(SLOW_HALF_LIFE_DAYS),

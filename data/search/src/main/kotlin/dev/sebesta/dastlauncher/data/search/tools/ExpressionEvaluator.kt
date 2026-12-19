@@ -4,13 +4,7 @@ import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.MathContext
 
-/**
- * Evaluates a tree to a number or a boolean (rule 45). `+`, `-` and `*` on decimals are exact; everything else
- * keeps 34 significant digits or more. `and` and `or` stop at the first operand that decides them, so an unused
- * operand is never evaluated.
- */
 internal class ExpressionEvaluator(private val angle: AngleUnit) {
-
     sealed interface Value {
         data class Number(val value: BigDecimal) : Value
 
@@ -53,7 +47,6 @@ internal class ExpressionEvaluator(private val angle: AngleUnit) {
         val left = numeric(node.left)
         val right = node.right
         if ((node.symbol == '+' || node.symbol == '-') && right is Node.Percent) {
-            // "200 + 15%" is 200 plus 15 % of 200 (rule 47).
             val fraction = numeric(right.operand).movePointLeft(2)
             val factor = if (node.symbol == '+') BigDecimal.ONE.add(fraction) else BigDecimal.ONE.subtract(fraction)
             return left.multiply(factor)

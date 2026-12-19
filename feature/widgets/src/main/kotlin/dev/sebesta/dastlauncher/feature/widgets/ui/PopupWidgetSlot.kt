@@ -12,14 +12,8 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.host.WidgetHostSession
 import kotlin.math.min
 
-/** A popup widget never takes more than this share of the window height (widgets spec rule 2.1, app-popup rule 55). */
 internal const val POPUP_WIDGET_MAX_WINDOW_FRACTION = 0.3f
 
-/**
- * The one widget a popup holds, drawn inside the popup's own slot. It is capped at [POPUP_WIDGET_MAX_WINDOW_FRACTION]
- * of the window height so the popup's other blocks always stay reachable, it never resizes or moves, and its options
- * are the widget options sheet's — reachable by the "Widget options" TalkBack action, so nothing here is gesture-only.
- */
 @Composable
 internal fun PopupWidgetSlot(
     placement: WidgetPlacement,

@@ -61,10 +61,6 @@ import dev.sebesta.dastlauncher.data.backup.HiddenLevel as BackupHiddenLevel
 import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 
-/**
- * The production bridges over in-memory stores: what an export carries, what an import meets, what a confirmed
- * plan writes (and only that), and what a failed write leaves behind.
- */
 @RunWith(RobolectricTestRunner::class)
 class BackupBridgeTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

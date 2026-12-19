@@ -18,13 +18,6 @@ import kotlin.time.Duration.Companion.seconds
 
 private val ResumeTimeout = 10.seconds
 
-/**
- * Opens apps through the app index: the entry says which profile it lives in, a launch clears its "New" tag, and a
- * launch that fails because the app is gone makes the index read that package again (app index spec rule 4).
- *
- * A flagged app (the usage breaker) does not open at once: [onBreakerPause] shows the pause screen, and only
- * [launchNow] after the user's "Open anyway" opens it.
- */
 internal class LaunchCoordinator(
     private val appIndex: AppIndexRepository,
     private val launcher: AppLauncher,
@@ -39,15 +32,11 @@ internal class LaunchCoordinator(
         val entry = index.entryOf(app.id)
         when {
             entry == null -> unavailable(app)
-
-            // Without the home role the system cannot be asked to resume the profile, so it explains by itself.
             entry.isProfilePaused && index.canPauseProfiles -> onPausedAppTapped(entry.id)
-
             else -> openOrPause(entry, bounds)
         }
     }
 
-    /** Opens [app] after the user chose "Open anyway" on the pause screen; the breaker is not consulted again. */
     fun launchNow(app: AppEntry, bounds: SourceBounds?) {
         val entry = appIndex.index.value.entryOf(app.id) ?: return unavailable(app)
         start(entry, bounds)
@@ -58,7 +47,6 @@ internal class LaunchCoordinator(
         if (!launcher.openAppInfo(entry.id, sourceBounds = null)) unavailable(entry)
     }
 
-    /** Resumes the profile and opens the app once it is available; after [ResumeTimeout] nothing opens. */
     fun resumeAndLaunch(id: AppEntryId) {
         scope.launch {
             val requested = appIndex.setProfilePaused(id.profileSerial, paused = false)

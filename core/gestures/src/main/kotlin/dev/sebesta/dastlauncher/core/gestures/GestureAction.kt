@@ -1,6 +1,5 @@
 package dev.sebesta.dastlauncher.core.gestures
 
-/** An action a configurable gesture may run. Row swipes accept only [Nothing], [OpenAppSheet] and [OpenAppInfo]. */
 sealed interface GestureAction {
     data object Nothing : GestureAction
 

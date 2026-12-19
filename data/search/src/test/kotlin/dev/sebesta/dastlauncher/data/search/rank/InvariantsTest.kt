@@ -18,7 +18,6 @@ import org.junit.Test
 import java.text.Collator
 import kotlin.random.Random
 
-/** The invariants I1 to I9 of the spec, checked over generated names, texts and usage levels. */
 class InvariantsTest {
     private val pieces = listOf(
         "Google", "Maps", "Chrome", "Šachy", "chat", "App", "Mail", "PDF", "Reader", "3D", "ČT", "sport", "Zprávy",

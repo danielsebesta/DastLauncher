@@ -21,7 +21,6 @@ class ScrollRefusalTest {
     @Test
     fun `a list that hits its end mid-touch still refuses the binding`() {
         val recognizer = HomeGestureRecognizer(TestTimings)
-        // canScrollUp stays true for the whole touch; the caller does not flip it when the list ends.
         val outcome = recognizer.swipeUp(100f, context = emptySpace(canScrollUp = true))
         assertEquals(GestureOutcome.None, outcome)
     }

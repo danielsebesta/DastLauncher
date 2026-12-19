@@ -10,12 +10,6 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import kotlinx.serialization.Serializable
 
-/**
- * Versioned cold-start snapshot of the resolved shared app catalog (personal, work and clone profiles only).
- *
- * **Privacy guard:** Private Space profiles, labels, packages and activities are NEVER persisted to disk.
- * `toString()` prints counts and version only so no entry content reaches logs or failure messages.
- */
 @Serializable
 internal data class AppCatalogSnapshot(
     val formatVersion: Int = CURRENT_FORMAT_VERSION,
@@ -163,11 +157,7 @@ internal data class SnapshotEntry(
 
 private fun ProfileKind.toSnapshot(): SnapshotProfileKind? = when (this) {
     ProfileKind.Personal -> SnapshotProfileKind.Personal
-
     ProfileKind.Work -> SnapshotProfileKind.Work
-
     ProfileKind.Clone -> SnapshotProfileKind.Clone
-
-    // Privacy guard: Private Space entries must never be written to disk.
     ProfileKind.Private -> null
 }

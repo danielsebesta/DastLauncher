@@ -51,7 +51,6 @@ class DataStoreUsageStoreTest {
         val first = storeOn(dataStore)
         repeat(3) { first.recordOpen(key) }
 
-        // A fresh wrapper has no memory of the first, so what it sees came from the file.
         val restarted = storeOn(dataStore)
         assertEquals(2, restarted.snapshot().level(key))
         assertEquals(0L, restarted.snapshot().lastUsedMillis(key))
@@ -63,7 +62,6 @@ class DataStoreUsageStoreTest {
         val first = storeOn(dataStore(file))
         repeat(3) { first.recordOpen(key) }
 
-        // Copying the file is the on-disk state a restart would reopen; only one DataStore may hold a file at once.
         val copy = cacheFile()
         file.copyTo(copy)
         val restarted = storeOn(dataStore(copy))

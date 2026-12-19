@@ -13,7 +13,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/** A time in another zone. Tapping copies the time; long-pressing copies the time and the day offset (rule 31). */
 @Composable
 internal fun TimeZoneResultRow(
     row: SearchRow.TimeZone,

@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.sqrt
 
-/** The exponential fade of a usage score, and the clock that reads behind the record it fades. */
 class UsageDecayTest {
     private val lastUsed = 1_700_000_000_000L
     private val record = UsageRecord(score = 8.0, lastUsedMillis = lastUsed)

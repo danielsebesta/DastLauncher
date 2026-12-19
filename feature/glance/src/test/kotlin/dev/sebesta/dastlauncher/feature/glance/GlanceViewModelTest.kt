@@ -20,10 +20,6 @@ import org.robolectric.annotation.Config
 import java.util.Calendar
 import java.util.TimeZone
 
-/**
- * The header's state, driven by a clock the test owns: a minute tick, the 12- and 24-hour setting, the locale, a
- * new time zone, the slot and the three taps.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class GlanceViewModelTest {
@@ -216,7 +212,6 @@ internal class GlanceViewModelTest {
         viewModel.onEvent(GlanceEvent.MediaVisibilityToggled)
         mediaVisibility.setShown(false)
 
-        // The next track brings the card back on its own (the data layer's hide rule).
         mediaVisibility.setShown(true)
 
         val state = viewModel().uiState.value

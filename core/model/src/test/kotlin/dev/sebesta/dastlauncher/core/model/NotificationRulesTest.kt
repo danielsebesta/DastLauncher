@@ -81,7 +81,6 @@ class NotificationRulesTest {
             nowEpochMs = 2_000,
         )
         assertEquals(NotificationDelivery.SummaryOnly, decision.delivery)
-        // And the folded keyword matches plain text too.
         val rules2 = listOf(rule(keywords = listOf("Příliš")))
         val decision2 = NotificationRules.evaluate(
             rules2,
@@ -189,7 +188,6 @@ class NotificationRulesTest {
         assertEquals(NotificationDelivery.Snoozed, snoozed.delivery)
         assertEquals(NotificationDecisionReason.RuleSnoozed, snoozed.reason)
         assertEquals(10_000L, snoozed.snoozeUntilEpochMs)
-        // At the deadline the snooze is over; midday is outside the window.
         val after = NotificationRules.evaluate(
             rules,
             notification(minuteOfDay = 12 * 60),

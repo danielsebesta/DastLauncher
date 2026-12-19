@@ -81,19 +81,16 @@ internal class ContactPhotoLoaderTest {
         assertTrue(firstResult is SuccessResult)
         assertEquals(1, openCalls)
 
-        // Same lookup URI + photo id hits the in-memory cache without reopening the stream.
         val secondResult = loader.imageLoader!!.execute(firstRequest)
         assertTrue(secondResult is SuccessResult)
         assertEquals(DataSource.MEMORY_CACHE, (secondResult as SuccessResult).dataSource)
         assertEquals(1, openCalls)
 
-        // Changing photoId misses the cache and reloads.
         val updatedPhotoRequest = loader.imageRequest(context, lookupUri, photoUri, photoId = "11", sizePx = ICON_PX)!!
         val updatedResult = loader.imageLoader!!.execute(updatedPhotoRequest)
         assertTrue(updatedResult is SuccessResult)
         assertEquals(2, openCalls)
 
-        // Different lookup URI gets its own cache slot.
         val otherContactRequest = loader.imageRequest(
             context = context,
             lookupUri = "content://com.android.contacts/contacts/lookup/eva/2",

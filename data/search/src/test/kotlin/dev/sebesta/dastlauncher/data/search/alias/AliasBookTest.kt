@@ -80,7 +80,9 @@ class AliasBookTest {
         val plain = SearchEntry(SearchSource.Apps, bank.id, "Bank")
         assertSame(plain, AliasBook.Empty.applyTo(plain))
         val withSynonym = SearchEntry(
-            SearchSource.Apps, bank.id, "Bank",
+            SearchSource.Apps,
+            bank.id,
+            "Bank",
             fields = listOf(SearchField("banka", FieldRole.Other)),
         )
         val book = bookOf(EntryAlias(bank, "banka", AliasKind.Alias))
@@ -93,7 +95,8 @@ class AliasBookTest {
             EntryAlias(bank, "moje banka", AliasKind.Alias),
             EntryAlias(mail, "práce\tdoma", AliasKind.Tag),
         )
-        val decoded = AliasBook.decode(book.encode() + "\ngarbage line\nAlias\tNope\tx\ty")
+        val unknownSource = listOf("Alias", "Nope", "x", "y").joinToString("\t")
+        val decoded = AliasBook.decode(listOf(book.encode(), "garbage line", unknownSource).joinToString("\n"))
         assertEquals(book.aliases, decoded.aliases)
     }
 }

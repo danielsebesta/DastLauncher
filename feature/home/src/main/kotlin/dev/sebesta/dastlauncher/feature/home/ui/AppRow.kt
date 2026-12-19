@@ -46,18 +46,6 @@ import kotlinx.coroutines.CoroutineScope
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
 
-/**
- * One app, as a favourite or in the list, drawn by the design system's [DesignSystemAppRow]: the icon on the
- * start edge, the label after it, in the language's direction. This adapter only wires what the column adds around
- * the row: its window bounds for the touch arbiter, the swipe offset and scrub alpha, the scrubbed row's highlight,
- * and the keyboard, gamepad and mouse routes to the row popup (accessibility-input spec rules 6 and 8). The swipe
- * offset and the plate's reach toward the rail strip are physical, so the thumb side keeps its meaning in a
- * right-to-left language (home and rail spec rule 6). The preview under a favourite opens that notification instead
- * of the app (notifications spec rule 17).
- *
- * @param idPrefix prefixes the row's bounds and swipe id, so a section that can list the same app as another row
- *   (the "DastLauncher" section at the end of the list) keeps its own row identity in the arbiter.
- */
 @Composable
 internal fun AppRow(
     app: AppEntry,
@@ -83,8 +71,6 @@ internal fun AppRow(
         { environment.onLaunch(app, bounds.boundsOf(layer, id)?.toSourceBounds()) }
     }
     val states = rememberAppRowStates(app)
-    // Per row through derived state: another app's notification, highlight, swipe or drag changes the
-    // shared state but not this row's answer, so this row does not recompose for it.
     val notifications by remember(environment, app.id) {
         derivedStateOf { environment.notifications.value.of(app.id) }
     }
@@ -116,8 +102,6 @@ internal fun AppRow(
             .rowChrome(environment, layer, id, alpha, openRowPopup)
             .testTag(HomeTestTags.appRow(id)),
         preview = preview?.let { shown -> { NotificationPreviewLine(text = shown.text, unread = true) } },
-        // A suggestion carries no visible dismiss button: the row's own swipe and the App sheet's
-        // "Don't suggest this app" row do that, and TalkBack gets the custom action below (maintainer, 2026-12-15).
         trailing = openRowPopup.takeIf { preview != null && showsLabel }?.let { { NotificationDetailButton(it) } },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
@@ -197,7 +181,6 @@ private fun rememberAppRowCustomActions(
     }
 }
 
-/** Opens the app's notifications; a tap anywhere else on the row only opens the app (spec rule 17). */
 @Composable
 private fun NotificationDetailButton(onClick: () -> Unit) {
     IconButton(onClick = onClick) {
@@ -209,10 +192,6 @@ private fun NotificationDetailButton(onClick: () -> Unit) {
     }
 }
 
-/**
- * What the column adds around a row's own layout: the scrub alpha and swipe offset, the row's window bounds for
- * the touch arbiter, and the key and right-click routes to the row popup.
- */
 @Composable
 private fun Modifier.rowChrome(
     environment: RowEnvironment,
@@ -221,8 +200,6 @@ private fun Modifier.rowChrome(
     alpha: () -> Float,
     openRowPopup: () -> Unit,
 ): Modifier {
-    // The offsets and alpha are read in the layer (draw phase); only the z-index is a composition value,
-    // and derived state keeps it from recomposing every row when another row starts or ends its drag.
     val dragged by remember(environment, id) {
         derivedStateOf { environment.drag.isDragged(id) }
     }
@@ -259,10 +236,6 @@ private fun RowIcon(app: AppEntry, states: AppRowStates) {
     )
 }
 
-/**
- * Material 3's opacity for disabled content, applied to the icon only: a paused-work or archived row stays tappable,
- * so its label and tags keep the full on-wallpaper contrast and the tag carries the state.
- */
 private const val DIMMED_ICON_ALPHA = 0.38f
 
 private val PreviewApp = PreviewData.entry("Messages", "M")

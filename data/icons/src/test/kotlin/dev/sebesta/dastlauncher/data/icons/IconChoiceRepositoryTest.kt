@@ -39,7 +39,6 @@ class IconChoiceRepositoryTest {
         val repository = repository(FakeStore())
         val choice = PerAppIconChoice.Monogram("GM")
         assertTrue(repository.setChoice(id, choice))
-        // The pipeline reads blocking, before any collecting coroutine could run.
         assertEquals(choice, repository.storedChoice(id))
         assertEquals(choice, repository.choices.first()[id])
     }

@@ -16,19 +16,11 @@ import java.io.InputStream
 import java.io.OutputStream
 import javax.inject.Inject
 
-/**
- * [BackupDocuments] over the system's document providers, for the URI the save and open pickers return.
- *
- * The document is never deleted here, whatever stops a read or a write. The save picker hands back an existing file
- * when the user agrees to write over one, and nothing tells that file from one the picker has just made: it can be
- * the only backup there is (flow adapted from ark-launcher's DocumentExport.kt and DocumentWrite.kt).
- */
 internal class ResolverBackupDocuments @Inject constructor(
     @ApplicationContext context: Context,
 ) : BackupDocuments {
     private val resolver: ContentResolver = context.contentResolver
 
-    /** The resolver a test already has, wrapped so the primary constructor above stays the only way in. */
     internal constructor(resolver: ContentResolver) : this(ResolverContext(resolver))
 
     private class ResolverContext(resolver: ContentResolver) : ContextWrapper(null) {
@@ -43,7 +35,6 @@ internal class ResolverBackupDocuments @Inject constructor(
             val stream = openOrNull { resolver.openInputStream(uri) } ?: throw IOException("No document to read")
             stream.use { input -> input.readAtMost() }
         } catch (failure: RuntimeException) {
-            // A stream that fails mid-read (an unregistered or revoked document) reads as an unreadable file.
             throw IOException("The document cannot be read", failure)
         }
     }
@@ -53,18 +44,9 @@ internal class ResolverBackupDocuments @Inject constructor(
         stream.use { output -> output.write(bytes) }
     }
 
-    /**
-     * "wt" truncates, which a provider is not obliged to accept: writing over a longer earlier backup with "w" leaves
-     * the old file's tail after the new JSON. A provider that refuses the mode gets the plain write.
-     */
     private fun openForWrite(uri: Uri): OutputStream? =
         openOrNull { resolver.openOutputStream(uri, TRUNCATE_MODE) } ?: openOrNull { resolver.openOutputStream(uri) }
 
-    /**
-     * The stream a provider answers with, or none when it has none. A missing document, a grant it took back, a mode
-     * it does not implement and a call it does not support all read as no stream: the caller turns that into the
-     * [IOException] it promises.
-     */
     private fun <T : Any> openOrNull(open: () -> T?): T? =
         try {
             open()
@@ -79,11 +61,6 @@ internal class ResolverBackupDocuments @Inject constructor(
         }
 }
 
-/**
- * [this] up to the document ceiling plus the encrypted form's header and GCM tag, plus one byte:
- * one byte over is enough to refuse the file, and a backup whose plaintext sits exactly on the
- * ceiling still reads back once encrypted. The plaintext ceiling itself is enforced by the parser.
- */
 private fun InputStream.readAtMost(): ByteArray {
     val ceiling = DOCUMENT_READ_CEILING_BYTES
     val buffer = ByteArray(READ_CHUNK_BYTES)
@@ -99,11 +76,6 @@ private fun InputStream.readAtMost(): ByteArray {
 
 private const val GCM_TAG_BYTES: Int = 16
 
-/**
- * The most this reader returns: the plaintext ceiling plus the encrypted form's header and GCM tag,
- * so a backup whose plaintext sits exactly on the ceiling still reads back once encrypted. Callers
- * treat anything above it as oversized.
- */
 internal const val DOCUMENT_READ_CEILING_BYTES: Int =
     BackupCodec.MAX_DOCUMENT_BYTES + EncryptedBackupCodec.HEADER_BYTES + GCM_TAG_BYTES
 

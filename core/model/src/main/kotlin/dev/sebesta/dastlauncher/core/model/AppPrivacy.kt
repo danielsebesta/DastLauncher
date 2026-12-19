@@ -1,31 +1,5 @@
 package dev.sebesta.dastlauncher.core.model
 
-/*
- * App privacy overview (queue point 21b): per-app permission summary,
- * long-unused detection and archive candidates, from read-only system data.
- *
- * Privacy and safety contract, enforced by construction:
- * - Read-only. This model only *describes* apps and candidates; it contains
- *   no delete, archive, disable or permission-revoke operation, and every
- *   candidate carries [ArchiveCandidate.requiresUserConfirmation] = true.
- *   Acting on a candidate is a separate, user-confirmed step in system UI.
- * - Private Space apps are excluded entirely: not listed, not counted, not
- *   candidates. The overview must not reveal what is inside Private Space.
- * - Work-profile apps are listed in their own section but are never archive
- *   candidates: they may be admin-managed, so the launcher must not suggest
- *   removing them.
- * - Nothing here is serialisable and nothing may be written to backup or
- *   logs. Inputs must not be logged; [AppPrivacyInput.toString] redacts
- *   Private Space identity as a second line of defence.
- *
- * The Android layer (not in this patch) fills [AppPrivacyInput] from
- * `PackageManager` requested/granted permissions, `UsageStatsManager`
- * last-used times and storage stats. Settings deep links are described by
- * [AppSettingsDestination] only; building the actual intents belongs to the
- * Android layer (see DESIGN.md in the patch folder).
- */
-
-/** Coarse permission grouping for display; unknown permissions stay [Other]. */
 enum class PermissionCategory {
     Location,
     Camera,
@@ -43,7 +17,6 @@ enum class PermissionCategory {
     Other,
     ;
 
-    /** Categories whose grant is worth surfacing first in the overview. */
     val isSensitive: Boolean
         get() = this in SENSITIVE
 
@@ -59,11 +32,6 @@ enum class PermissionCategory {
             BodySensors,
         )
 
-        /**
-         * Maps a platform permission name to a category. Only well-known
-         * `android.permission.*` names are mapped; anything else (including
-         * app-defined permissions) is [Other], never guessed from substrings.
-         */
         fun fromPermissionName(permissionName: String): PermissionCategory =
             BY_NAME[permissionName.trim()] ?: Other
 
@@ -124,21 +92,15 @@ enum class PermissionCategory {
     }
 }
 
-/** One requested permission and whether it is currently granted. */
 data class PermissionGrant(
     val permissionName: String,
     val granted: Boolean,
-    /** Runtime ("dangerous") permissions only; normal ones are not summarised. */
     val isRuntime: Boolean,
 ) {
     val category: PermissionCategory
         get() = PermissionCategory.fromPermissionName(permissionName)
 }
 
-/**
- * Read-only snapshot of one installed app. Timestamps are epoch millis;
- * [lastUsedEpochMs] is null when usage stats have no record of the app.
- */
 class AppPrivacyInput(
     val packageName: String,
     val label: String?,
@@ -149,7 +111,6 @@ class AppPrivacyInput(
     val firstInstallEpochMs: Long,
     val sizeBytes: Long = 0L,
     val isArchived: Boolean = false,
-    /** Default handler for something (browser, dialer, home, ...). */
     val isDefaultHandler: Boolean = false,
     val isDeviceAdmin: Boolean = false,
     val hasEnabledAccessibilityService: Boolean = false,
@@ -162,21 +123,16 @@ class AppPrivacyInput(
         }
 }
 
-/** Permission summary for one app: runtime permissions only. */
 data class PermissionSummary(
     val requestedRuntimeCount: Int,
     val grantedRuntimeCount: Int,
-    /** Granted sensitive categories, in [PermissionCategory] declaration order. */
     val grantedSensitiveCategories: List<PermissionCategory>,
-    /** All granted runtime categories, in declaration order. */
     val grantedCategories: List<PermissionCategory>,
 )
 
 enum class UnusedReason {
-    /** Used before, but not within the threshold. */
     LongUnused,
 
-    /** No usage record and installed longer than the threshold ago. */
     NeverUsed,
 }
 
@@ -186,7 +142,6 @@ data class AppPrivacyEntry(
     val profile: ProfileKind,
     val isSystemApp: Boolean,
     val permissions: PermissionSummary,
-    /** Whole days since last use (or since install when never used), >= 0. */
     val unusedDays: Long,
     val unusedReason: UnusedReason?,
     val sizeBytes: Long,
@@ -196,38 +151,27 @@ data class AppPrivacyEntry(
         get() = unusedReason != null
 }
 
-/**
- * An app the overview may *suggest* archiving. Suggestion only: acting on it
- * always needs explicit user confirmation in system UI, never a silent
- * delete/archive from the launcher.
- */
 data class ArchiveCandidate(
     val entry: AppPrivacyEntry,
     val reasons: List<UnusedReason>,
-    /** Large apps are worth surfacing first; size alone never qualifies. */
     val isLarge: Boolean,
 ) {
     val requiresUserConfirmation: Boolean = true
 }
 
-/** Where a tap in the overview may lead; intents are built by the Android layer. */
 enum class AppSettingsDestination {
-    /** System app-info page for this package in this profile. */
     AppDetails,
 
-    /** System usage-access settings (needed for last-used times). */
     UsageAccess,
 }
 
 data class AppPrivacyOverview(
     val unusedThresholdDays: Int,
-    /** Personal, then Work, then Clone; Private never appears. */
     val sections: List<ProfilePrivacySection>,
     val archiveCandidates: List<ArchiveCandidate>,
     val totalAppCount: Int,
     val appsWithSensitiveGrants: Int,
     val longUnusedCount: Int,
-    /** Sum of candidate sizes: an upper bound, archiving keeps user data. */
     val candidateSizeBytes: Long,
 ) {
     val isEmpty: Boolean
@@ -236,7 +180,6 @@ data class AppPrivacyOverview(
 
 data class ProfilePrivacySection(
     val kind: ProfileKind,
-    /** Most sensitive grants first, then longest unused, then label. */
     val entries: List<AppPrivacyEntry>,
 )
 
@@ -245,10 +188,8 @@ object AppPrivacyAnalyzer {
     const val MIN_UNUSED_THRESHOLD_DAYS: Int = 30
     const val MAX_UNUSED_THRESHOLD_DAYS: Int = 365
 
-    /** At or above this size a candidate is flagged large (200 MiB). */
     const val LARGE_APP_BYTES: Long = 200L * 1024L * 1024L
 
-    /** Bounds on input size so analysis work stays trivial. */
     const val MAX_APPS: Int = 2_000
     const val MAX_PERMISSIONS_PER_APP: Int = 200
     const val MAX_LABEL_CHARS: Int = 80
@@ -266,7 +207,6 @@ object AppPrivacyAnalyzer {
         val entries = ArrayList<AppPrivacyEntry>()
         val candidates = ArrayList<ArchiveCandidate>()
 
-        // Private Space is invisible to the overview, including counts.
         apps.take(MAX_APPS)
             .filter { it.profile != ProfileKind.Private }
             .map { it to it.packageName.trim() }
@@ -345,8 +285,6 @@ object AppPrivacyAnalyzer {
     }
 
     private fun summarisePermissions(permissions: List<PermissionGrant>): PermissionSummary {
-        // Duplicate rows for one permission collapse; a grant wins over a denial
-        // only within the same row set the platform reported, so keep the last.
         val runtime = permissions.take(MAX_PERMISSIONS_PER_APP)
             .filter { it.isRuntime }
             .map { it.permissionName.trim() to it }
@@ -365,12 +303,6 @@ object AppPrivacyAnalyzer {
         )
     }
 
-    /**
-     * Conservative on purpose. Never suggest archiving: system apps,
-     * work/clone-profile apps (possibly admin-managed), already-archived
-     * apps, default handlers, device admins, or apps with an enabled
-     * accessibility service. Size alone never qualifies an app.
-     */
     private fun isArchiveCandidate(app: AppPrivacyInput, entry: AppPrivacyEntry): Boolean =
         entry.isLongUnused &&
             !app.isSystemApp &&

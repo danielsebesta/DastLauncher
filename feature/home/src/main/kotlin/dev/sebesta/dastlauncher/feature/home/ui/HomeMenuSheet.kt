@@ -43,10 +43,6 @@ import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
 
-/**
- * Empty-space long-press home menu (gestures r17–20). Structure follows the glance header menu sheet; rows reuse
- * existing [HomeEvent] paths. The widget picker stays reachable via "Widgets" (when shown) and "Add widget".
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun HomeMenuSheet(
@@ -54,7 +50,6 @@ internal fun HomeMenuSheet(
     onEvent: (HomeEvent) -> Unit,
     onDismiss: () -> Unit,
     showLockScreenRow: Boolean = false,
-    /** Modes for the switcher row (D9); the row is absent while no mode exists. */
     modeSwitcher: ModeSwitcherState = ModeSwitcherState(),
 ) {
     val sheetState = rememberBottomSheetState(
@@ -77,7 +72,6 @@ internal fun HomeMenuSheet(
     }
 }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun HomeMenuContent(
     showWidgetsRow: Boolean,
@@ -92,7 +86,6 @@ internal fun HomeMenuContent(
         onDismiss()
         onEvent(event)
     }
-    // Scrolls when the rows outgrow a short window or a 200 % font, so the last action stays reachable.
     Column(
         modifier
             .fillMaxWidth()
@@ -126,9 +119,6 @@ private fun SegmentedCardGroupScope.homeMenuRows(
     onChoose: (HomeEvent) -> Unit,
 ) {
     homeMenuPrimaryRows(onChoose)
-    // The mode switcher sits with the primary rows: it changes what home
-    // shows, so it is not buried under wallpaper and settings. Absent
-    // entirely while the user has made no mode.
     if (modeSwitcher.modes.isNotEmpty()) {
         item {
             ModeSwitcherRow(
@@ -137,7 +127,6 @@ private fun SegmentedCardGroupScope.homeMenuRows(
             )
         }
     }
-    // One widgets row: preference gate uses "Widgets", otherwise the always-available "Add widget".
     if (showWidgetsRow) {
         menuRow(R.string.home_menu_widgets, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }
     } else {

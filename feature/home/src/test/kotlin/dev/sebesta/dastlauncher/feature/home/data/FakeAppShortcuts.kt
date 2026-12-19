@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.apps.AppShortcut
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
 import kotlinx.coroutines.delay
 
-/** Shortcuts the test hands out, and every read and start a screen asks for. */
 internal class FakeAppShortcuts : AppShortcuts {
     var shortcuts = emptyList<AppShortcut>()
     var readDelayMillis = 0L

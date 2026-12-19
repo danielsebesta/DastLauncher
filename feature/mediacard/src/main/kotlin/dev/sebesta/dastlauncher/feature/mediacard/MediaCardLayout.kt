@@ -20,7 +20,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/** The track and its cover, the progress line under them and the transport buttons at the bottom. */
 @Composable
 internal fun MediaCardLayout(
     state: MediaCardState,
@@ -34,7 +33,6 @@ internal fun MediaCardLayout(
         verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
     ) {
         MediaCardHeader(state, snapshot, direction, announcedLabel, onEvent)
-        // The progress line and the transport keep a physical left-to-right order in every language.
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
             state.progress?.let { progress ->
                 MediaProgressLine(
@@ -58,7 +56,6 @@ internal fun MediaCardLayout(
     }
 }
 
-/** The player's name, title and artist, with the cover at the trailing edge. */
 @Composable
 private fun MediaCardHeader(
     state: MediaCardState,

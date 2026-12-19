@@ -1,49 +1,3 @@
-<#
-.SYNOPSIS
-    Local CI gate: mirrors .github/workflows/ci.yml shard for shard.
-
-.DESCRIPTION
-    Primary CI gate while GitHub Actions minutes are unavailable (private-repo
-    minutes exhausted 2026-12-13; see the comment at the top of ci.yml).
-    The command lists below are copied VERBATIM from ci.yml - keep them in sync
-    when a module is added, removed or renamed (a stale task fails the whole
-    shard at task-graph time). ci.yml carries a cross-reference back to here.
-    Shard A already carries the assembleDebug coverage (:app:assembleDebug and
-    :benchmark:assemble), so no extra assemble step is added. After shard a's
-    Gradle run, tools\check-merged-manifest.ps1 audits the FINAL merged debug
-    manifest and fails the shard if android.permission.INTERNET appears in it
-    (AGENTS.md hard rule 2: a library could merge it in without any source
-    manifest declaring it).
-
-    On GitHub the shards run in parallel on separate runners. On this single
-    machine they run SEQUENTIALLY - honestly the same shape as the pre-shard
-    single job, just with a warm local Gradle cache (2-8 min warm versus
-    11-22 min of GitHub execution). Default is to run every shard and report
-    all results, like parallel jobs; pass -FastFail to stop at the first
-    failure. The exit code mirrors the ci.yml aggregator job: any shard
-    failure makes the script fail.
-
-    Gradle home: this script deliberately uses the DEFAULT shared
-    GRADLE_USER_HOME (~/.gradle) - the warm cache is the point, and the script
-    runs one build at a time. Do not conflate with the isolated-home recipe
-    in AGENTS.md ("Parallel agents"), which exists for concurrent agents /
-    worktrees racing one shared cache and is NOT used here.
-
-    The SDK is resolved via ANDROID_HOME, or via sdk.dir in the git-ignored
-    local.properties, exactly as Gradle itself resolves it. No machine-specific
-    path is baked into this script; if neither is set the script fails fast.
-
-.PARAMETER Shard
-    Which shard to run: lint, a, b, c, d, or all (default: all).
-
-.PARAMETER FastFail
-    Stop at the first failing shard instead of running the rest.
-
-.EXAMPLE
-    .\tools\ci.ps1
-    .\tools\ci.ps1 -Shard lint
-    .\tools\ci.ps1 -Shard b -FastFail
-#>
 [CmdletBinding()]
 param(
     [Parameter()]
@@ -55,19 +9,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Repo root is this script's parent directory (tools/..), regardless of caller cwd.
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path (Join-Path $RepoRoot 'gradlew.bat'))) {
     Write-Host "ci.ps1: gradlew.bat not found under '$RepoRoot'. Run from a full checkout." -ForegroundColor Red
     exit 2
 }
 
-# CI=true semantics on the whole run: turns Android Lint warnings into errors,
-# exactly as every ci.yml job sets it.
 $env:CI = 'true'
 
-# Fail fast unless Gradle can find the SDK the way it always does:
-# ANDROID_HOME, or sdk.dir in the git-ignored local.properties.
 if (-not $env:ANDROID_HOME) {
     $localProps = Join-Path $RepoRoot 'local.properties'
     $hasSdkDir = $false
@@ -82,7 +31,6 @@ if (-not $env:ANDROID_HOME) {
     }
 }
 
-# Shard command lists: VERBATIM from .github/workflows/ci.yml (keep in sync).
 $Shards = [ordered]@{
     'lint'  = @('detekt', 'spotlessCheck', 'lintDebug', '--stacktrace')
     'a'     = @(':app:testDebugUnitTest', ':feature:home:testDebugUnitTest', ':core:ui:testDebugUnitTest', ':app:assembleDebug', ':benchmark:assemble', '--stacktrace')
@@ -110,9 +58,6 @@ try {
         & $gradlew @tasks
         $code = $LASTEXITCODE
         if ($code -eq 0 -and $name -eq 'a') {
-            # Merged-manifest guard: shard a built :app:assembleDebug, so the
-            # merged debug manifest exists now. Fail the shard if INTERNET
-            # merged in from any module or library (hard rule 2).
             Write-Host '--- merged manifest check : android.permission.INTERNET must never appear ---' -ForegroundColor Cyan
             $manifestCheck = Join-Path $RepoRoot 'tools\check-merged-manifest.ps1'
             if (Test-Path $manifestCheck) {
@@ -130,9 +75,6 @@ try {
             }
         }
         if ($code -eq 0 -and $name -eq 'lint') {
-            # Translation completeness gate, mirroring the lint job's extra
-            # step in ci.yml: every values-<lang> folder must carry the same
-            # strings as the default values folder.
             Write-Host '--- translation check : python tools/check-translations.py ---' -ForegroundColor Cyan
             python tools/check-translations.py
             $translationCode = $LASTEXITCODE
@@ -165,7 +107,6 @@ foreach ($r in $results) {
     Write-Host ("{0,-6} {1} {2}s" -f $r.Shard, $r.Result, $r.Seconds)
     $total += $r.Seconds
 }
-# Aggregator semantics, mirroring the ci.yml "build" job: any non-success fails.
 $failed = @($results | Where-Object { $_.Result -ne 'PASS' })
 Write-Host ("total {0}s across {1} shard(s)" -f [math]::Round($total, 1), $results.Count)
 

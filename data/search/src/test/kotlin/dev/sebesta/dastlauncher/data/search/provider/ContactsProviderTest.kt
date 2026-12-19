@@ -25,7 +25,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Contacts in search: the permission, both name orders, and the accents Czech names are typed without. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ContactsProviderTest {
     private val permission = FakeContactsPermission(granted = true)
@@ -199,7 +198,6 @@ private class FakeContactsPermission(granted: Boolean) : ContactsPermission {
     override fun refresh() = Unit
 }
 
-/** A source whose read count a test can check, so that "read once" is provable. */
 private class FakeContactSource(vararg initial: ContactRecord) : ContactSource {
     val records = initial.toMutableList()
     private val versions = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -220,7 +218,6 @@ private class FakeContactSource(vararg initial: ContactRecord) : ContactSource {
     }
 }
 
-/** Mirrors the device: opening the contacts provider without `READ_CONTACTS` throws `SecurityException`. */
 private class DeniedContactSource : ContactSource {
     var reads = 0
         private set

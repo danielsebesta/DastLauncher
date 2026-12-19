@@ -32,14 +32,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The backup page in light, dark, 200 % font scale and right to left, in dark at 200 % font scale and in a seeded
- * colour scheme: the two rows at rest, the line an export leaves, and the confirmation, refusal and report a file
- * draws over them.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")
@@ -62,7 +54,6 @@ internal class BackupScreenshotTest(
                 LocalDensity provides Density(density.density, fontScale = variant.fontScale),
                 LocalLayoutDirection provides variant.layoutDirection,
             ) {
-                // Same theme as SettingsPreviewTheme, spelled out so the seed variant needs no src/main change.
                 DastLauncherTheme(
                     darkTheme = variant.darkTheme,
                     colorSource = ColorSource.Seed(
@@ -77,7 +68,6 @@ internal class BackupScreenshotTest(
                 }
             }
         }
-        // A dialog draws in its own window, so it is captured as the dialog node; the rows as the page node.
         val node = if (screen.isDialog) composeRule.onNode(isDialog()) else composeRule.onNodeWithTag(PAGE_TAG)
         awaitFirstFrame(
             waitForIdle = composeRule::waitForIdle,

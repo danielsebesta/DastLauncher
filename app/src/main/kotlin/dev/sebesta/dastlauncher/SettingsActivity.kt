@@ -20,17 +20,12 @@ import dev.sebesta.dastlauncher.icons.ProvideLauncherIcons
 import dev.sebesta.dastlauncher.theme.AppTheme
 import dev.sebesta.dastlauncher.theme.enableLauncherEdgeToEdge
 
-/**
- * Onboarding and settings on their own opaque surface, in a task of their own so they stay in Recents and reopen where
- * they were left (settings spec rules 14 and 69). The system's Home press returns to home without any help from here.
- */
 @AndroidEntryPoint
 class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
     override val keyHost = LauncherKeyHost()
 
     private val inputBridge by lazy { launcherInputBridge(keyHost, closesAtRoot = true) }
 
-    /** Gamepad A as the D-pad's centre key; see [HomeActivity.dispatchKeyEvent] for the lint suppression. */
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean = super.dispatchKeyEvent(inputBridge.translate(event))
 
@@ -42,12 +37,9 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Dark until Compose applies the resolved theme; AppTheme's SideEffect corrects light/dark icons.
         enableLauncherEdgeToEdge(darkTheme = true)
         setContent {
             AppTheme {
-                // The favourites picker draws app icons, so the loader and shape are provided at this root: the
-                // picker lives in feature/settings, which cannot reach the app's icon wiring.
                 ProvideLauncherIcons {
                     OnboardingRoute(
                         onOpenHome = ::openHome,
@@ -74,12 +66,10 @@ class SettingsActivity : ComponentActivity(), LauncherKeyHostOwner {
         }
     }
 
-    /** A phone without a browser has nowhere to show the page, and nothing else to do about it. */
     private fun openLink(url: String) {
         startSafely(Intent(Intent.ACTION_VIEW, url.toUri()))
     }
 
-    /** A device with no handler for the intent must not crash the settings screen. */
     private fun startSafely(intent: Intent) {
         try {
             startActivity(intent)

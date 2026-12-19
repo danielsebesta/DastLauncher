@@ -196,7 +196,6 @@ internal class SearchScreenTest {
 
     @Test
     fun aNewBestMatchArrivingAfterItsTextIsScrolledIntoView() {
-        // The text comes first with the old results; the new best match lands in front of the old first row.
         val before = appResults("ca", listOf("Calendar") + filler())
         val after = appResults("ca", listOf("Camera", "Calendar") + filler())
         var state by mutableStateOf(before)

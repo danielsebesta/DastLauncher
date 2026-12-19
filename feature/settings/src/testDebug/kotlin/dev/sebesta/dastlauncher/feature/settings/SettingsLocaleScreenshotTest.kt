@@ -30,12 +30,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the settings root and the Home page with the app's real German and Arabic strings, at 100 % and 200 % font
- * scale: long German compounds must wrap rather than clip, and Arabic mirrors the rows and the chevrons.
- *
- * Record with `./gradlew :feature:settings:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

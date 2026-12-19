@@ -12,10 +12,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.shadows.ShadowAlarmManager
 
-/**
- * The scheduled summary's alarm as the platform sees it: one inexact alarm that needs no permission (the digest is
- * minutes-tolerant, so `SCHEDULE_EXACT_ALARM` is never requested), replaced rather than stacked, and gone on cancel.
- */
 @RunWith(RobolectricTestRunner::class)
 internal class AndroidSummaryAlarmsTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

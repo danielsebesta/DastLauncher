@@ -41,8 +41,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-// Native graphics gives real font metrics, so wrapping behaves as on a device;
-// the legacy graphics mode measures every glyph as zero width and never wraps.
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -91,11 +89,6 @@ class ActionBlockTest {
         return node.config[SemanticsActions.OnClick].label
     }
 
-    /**
-     * The rendered node's width is its longest line. Re-measuring the full label at that width overflows exactly
-     * when the rendered text was ellipsised (its second line was cut at a narrower cell bound), and fits in two
-     * lines exactly when it genuinely wrapped.
-     */
     private fun assertWrapsOnTwoLinesWithoutEllipsis(label: String) {
         compose.onNodeWithText(label).assertIsDisplayed()
         val nodeWidthPx = compose.onNodeWithText(label, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot.width
@@ -138,7 +131,6 @@ class ActionBlockTest {
 
     @Test
     fun aLongCzechLabelWrapsInTheGridInsteadOfEllipsising() {
-        // Czech for "Remove from favorites": its longest word is as wide as the English one at 1x font scale.
         compose.setContent { DastLauncherTheme { Block(firstLabel = "Odebrat z oblíbených") } }
 
         assertWrapsOnTwoLinesWithoutEllipsis("Odebrat z oblíbených")
@@ -157,7 +149,6 @@ class ActionBlockTest {
 
     @Test
     fun at200PercentFontScaleTheListRowsWrapAndCarryTheirLabel() {
-        // A label long enough to wrap on any width: the US "Remove from favorites" just fits on one line at 200 %.
         val label = string(R.string.apppopup_shortcuts_need_home)
         compose.setContent {
             DastLauncherTheme { Block(fontScale = PopupMetrics.LARGE_FONT_SCALE, firstLabel = label) }

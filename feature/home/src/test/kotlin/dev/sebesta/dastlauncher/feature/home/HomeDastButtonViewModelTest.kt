@@ -18,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-/** The Dast Button in the view model (parity L7, X5): its state, the torch, the chooser and the X5 sheet. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class HomeDastButtonViewModelTest {
     @get:Rule

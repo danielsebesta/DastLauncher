@@ -48,7 +48,6 @@ internal class FakeNotificationAccess(granted: Boolean = true) : NotificationAcc
     override fun rebind() = Unit
 }
 
-/** Notifications as a test sets them; open fires only for the keys in [openable]. */
 internal class FakeRowNotificationsSource : RowNotificationsSource {
     val sheetState = MutableStateFlow<Map<NotificationAppKey, AppSheet>>(emptyMap())
     val openable = mutableSetOf<String>()
@@ -109,7 +108,6 @@ internal class FakeInstallSource(var outside: Boolean = false) : InstallSource {
     override fun isOutsideStore(): Boolean = outside
 }
 
-/** Only the wall time matters to the summary; [tick] stands for the system's minute tick. */
 internal class FakeSummaryClock(var moment: Long = 0L) : GlanceClock {
     private val ticks = MutableStateFlow(0)
 
@@ -130,7 +128,6 @@ internal class FakeSummaryClock(var moment: Long = 0L) : GlanceClock {
     }
 }
 
-/** Only the schedule matters to the summary and its digest; every other setting is out of reach here. */
 internal class FakeSettingsRepository : SettingsRepository {
     private val scheduleState = MutableStateFlow(SummarySchedule())
 
@@ -140,7 +137,6 @@ internal class FakeSettingsRepository : SettingsRepository {
         store(schedule)
     }
 
-    /** Sets the stored schedule as the settings screen would, without a coroutine. */
     fun store(schedule: SummarySchedule) {
         scheduleState.value = schedule.normalized()
     }
@@ -183,7 +179,6 @@ internal class FakeSettingsRepository : SettingsRepository {
     }
 }
 
-/** The one alarm, as a test sees it: the last time armed, and whether it was cancelled. */
 internal class FakeSummaryAlarms : SummaryAlarms {
     var armedAtMillis: Long? = null
     var cancels: Int = 0
@@ -198,12 +193,10 @@ internal class FakeSummaryAlarms : SummaryAlarms {
     }
 }
 
-/** A wall clock a test sets, in a zone it chooses, so the next summary time is the same on every machine. */
 internal class FakeDigestClock(var at: ZonedDateTime) : SummaryClock {
     override fun now(): ZonedDateTime = at
 }
 
-/** The scheduled summary's notification, as a test sees it: what was posted, and how often. */
 internal class FakeSummaryNotifier : SummaryNotifier {
     val posted = mutableListOf<DigestCounts>()
 

@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.core.designsystem.theme.AccentPreset
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The name of each preset swatch. */
 @StringRes
 internal fun AccentPreset.label(): Int = when (this) {
     AccentPreset.Blue -> R.string.settings_accent_preset_blue

@@ -7,7 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** The Dast Button's three values (parity L7, X5) and the corner quick-action switch it replaced. */
 class BackupDastButtonTest {
     @Test
     fun anOlderFileResolvesToTheDefaults() {

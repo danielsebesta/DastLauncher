@@ -9,7 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Modes sits after Home everywhere the root order is spoken: page, section, title, path, summary. */
 class SettingsModesInsertionTest {
     @Test
     fun `Modes page follows Home and saved state resolves it by name`() {

@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.data.media
 import java.time.Duration
 import java.time.Instant
 
-/**
- * Runs [MediaCardSelector] over the tracked sessions and turns the choice into [MediaCardContent]. It also owns the
- * player-switcher pin: [step] moves the card to the next qualifying session until the automatic choice retakes it.
- */
 internal class MediaCardBuilder(
     private val sessionOf: (String) -> SessionState?,
     private val snapshots: () -> List<MediaSessionSnapshot>,
@@ -17,11 +13,9 @@ internal class MediaCardBuilder(
     private var lastSelection = emptySelection()
     private var pinnedKey: String? = null
 
-    /** Key of the session the last [build] chose; transport commands act on it. */
     var visibleKey: String? = null
         private set
 
-    /** Steps the card to the next qualifying, unhidden session when at least two qualify. */
     fun step() {
         val keys =
             lastSelection
@@ -32,7 +26,6 @@ internal class MediaCardBuilder(
         pinnedKey = next.takeIf { it != visibleKey }
     }
 
-    /** Recomputes the selection and returns the card content, or null when no session qualifies. */
     fun build(availability: MediaProfileAvailability): MediaCardContent? {
         val now = clock()
         val all = snapshots()
@@ -48,7 +41,6 @@ internal class MediaCardBuilder(
         return cardContent(selection, all, now, availability)
     }
 
-    /** Called when sessions are cleared so a later build starts from a clean selection. */
     fun reset() {
         pinnedKey = null
         visibleKey = null
@@ -61,7 +53,6 @@ internal class MediaCardBuilder(
         now: Instant,
         availability: MediaProfileAvailability,
     ): MediaCardContent? {
-        // A stepped-to session wins over the selector's pick while it still qualifies and is not hidden.
         val pinnedSelection = pinnedSelection(snapshots, selection.qualifyingKeys, now, availability)
         val effective = pinnedSelection?.takeIf { it.visibleSession != null } ?: selection
         val visible = effective.visibleSession
@@ -117,7 +108,6 @@ internal class MediaCardBuilder(
         )
     }
 
-    /** Mirrors `MediaCardSelector`'s hide rule so the switcher never lands on a hidden session. */
     private fun SessionState.isHidden(): Boolean {
         if (!locallyHidden) return false
         val playing =

@@ -32,7 +32,6 @@ class SystemIconMaskTest {
 
         assertTrue(mask.covers(50, 50))
         assertTrue(mask.covers(50, 2))
-        // A rounded square keeps its corners nearly, a circle or squircle would not reach this point.
         assertTrue(mask.covers(6, 6))
         assertFalse(mask.covers(0, 0))
     }

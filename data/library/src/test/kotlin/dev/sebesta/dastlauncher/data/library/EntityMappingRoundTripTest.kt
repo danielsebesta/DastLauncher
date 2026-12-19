@@ -4,12 +4,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 
-/**
- * Entity <-> domain mapping is the backup-adjacent invariant of this module:
- * whatever a restore writes must read back as the same favourite, member,
- * label, hidden level or popup override, and a private target must never
- * become a row at all.
- */
 class EntityMappingRoundTripTest {
     private val personalApp = AppKey("dev.example", "dev.example.Main", ProfileKind.Personal)
     private val workApp = AppKey("dev.example", "dev.example.Main", ProfileKind.Work)
@@ -63,8 +57,6 @@ class EntityMappingRoundTripTest {
             HiddenApp(workApp, HiddenLevel.Never),
             workApp.toHiddenEntity("id", HIDDEN_NEVER).toHiddenApp(),
         )
-        // A planted "shown" (or anything unknown) is refused, never read back
-        // as a level that could reveal a hidden app.
         for (level in listOf("shown", "", "never ", "NEVER")) {
             assertThrows(IllegalStateException::class.java) {
                 personalApp.toHiddenEntity("id", level).toHiddenApp()

@@ -23,11 +23,6 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Adding a widget: allocate an id, bind it, run the provider's configure screen when it needs one, then place it
- * (widgets spec rules 11 to 13). Every step that waits for another screen leaves a pending row in the store, so the
- * result can finish the job after the process died, and a row nobody finishes is swept on the next cold start.
- */
 @Singleton
 @Suppress("TooManyFunctions")
 internal class WidgetBindCoordinator @Inject constructor(
@@ -42,8 +37,6 @@ internal class WidgetBindCoordinator @Inject constructor(
         mode: WidgetPlacementMode = WidgetPlacementMode.ReplaceAll,
         owner: PopupWidgetOwner? = null,
     ): WidgetBindStep {
-        // Defence in depth for spec rule 29: the picker already filters Private Space out, but a stale
-        // selection must never allocate, bind or save one (saving would also trip the entity require).
         if (profiles.kindOf(selection.profile) == WidgetProfileKind.PrivateSpace) {
             return WidgetBindStep.Cancelled(CancelReason.BindDenied)
         }
@@ -63,7 +56,6 @@ internal class WidgetBindCoordinator @Inject constructor(
         val bound = runCatching {
             manager.bindAppWidgetIdIfAllowed(appWidgetId, selection.profile, provider, options)
         }.getOrElse {
-            // The provider or profile vanished after the picker listed it; consent cannot fix that.
             return discard(pending, CancelReason.BindDenied)
         }
         return if (bound) {
@@ -111,7 +103,6 @@ internal class WidgetBindCoordinator @Inject constructor(
         }
     }
 
-    /** Cold start with no result on its way: whatever was left half-added is abandoned (widgets spec rule 13). */
     suspend fun sweepAbandoned() {
         store.list().filter { it.isPendingConfig }.forEach { pending ->
             try {
@@ -119,20 +110,16 @@ internal class WidgetBindCoordinator @Inject constructor(
             } catch (error: CancellationException) {
                 throw error
             } catch (_: RuntimeException) {
-                // One stuck row must not crash cold start or stop the rest of the sweep.
             }
         }
     }
 
-    /** The bind or configure screen could not even open: undo the half-added widget. */
     suspend fun cancelPending(uuid: String) {
         pendingRow(uuid)?.let { discard(it, CancelReason.Unknown) }
     }
 
     suspend fun remove(uuid: String) {
         val placement = store.get(uuid) ?: return
-        // Row first: if freeing the id then fails, the orphan sweep retries it. The other order can
-        // leave a visible placement pointing at a deleted id.
         store.delete(uuid)
         placement.appWidgetId?.let(::deleteIdBestEffort)
     }

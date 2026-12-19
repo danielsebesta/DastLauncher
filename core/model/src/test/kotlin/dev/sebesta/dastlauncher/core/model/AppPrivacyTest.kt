@@ -181,7 +181,6 @@ class AppPrivacyTest {
             overview.archiveCandidates.map { it.entry.label },
         )
         assertTrue(overview.archiveCandidates.single().requiresUserConfirmation)
-        // Protected apps are still listed as long-unused, just not candidates.
         assertEquals(7, overview.longUnusedCount)
         assertEquals(8, overview.totalAppCount)
     }

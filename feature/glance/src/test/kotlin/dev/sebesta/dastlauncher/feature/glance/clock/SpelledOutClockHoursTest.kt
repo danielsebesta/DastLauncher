@@ -12,12 +12,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The Czech spelled-out clock: the hour word from `glance_clock_numbers` over the hour unit from
- * `glance_clock_hours_zero`, for every hour of a 24-hour clock. `hodiny` is feminine, so 2 is `dvě` and the unit agrees
- * with the hour ("Jedna hodina", "Dvě hodiny", "Pět hodin"); a compound numeral of 22 and more keeps the genitive
- * plural ("Dvacet dva hodin"), as Czech does after 5 and up.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "cs-rCZ-w360dp-h800dp-xhdpi")
 internal class SpelledOutClockHoursTest {
@@ -60,7 +54,6 @@ internal class SpelledOutClockHoursTest {
     }
 
     private companion object {
-        /** Each hour's two lines: the hour word over the unit it agrees with. */
         val CZECH_HOURS = listOf(
             "Nula" to "Hodin",
             "Jedna" to "Hodina",

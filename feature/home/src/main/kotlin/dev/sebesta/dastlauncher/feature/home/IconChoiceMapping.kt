@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 
-/** Personal and work entries, including system apps. Not the launcher itself and not Private Space. */
 internal fun AppEntry.allowsIconChange(): Boolean =
     profileKind != ProfileKind.Private && !isSelf
 
@@ -36,7 +35,6 @@ internal fun PerAppIconChoice.toIconSelection(): IconSelection = when (this) {
     is PerAppIconChoice.Monogram -> IconSelection.Monogram(text)
 }
 
-/** Null when the picker choice is not one the resolver can store. */
 internal fun IconChoice.toStoredChoice(): PerAppIconChoice? = when (this) {
     IconChoice.System -> PerAppIconChoice.Automatic
 
@@ -87,7 +85,6 @@ internal data class ListedPacks(
     val drawableNames: Map<String, String> = emptyMap(),
 )
 
-/** Stand-in until a test supplies a repository. Production injects the DataStore binding. */
 internal object IdleIconChoices : PerAppIconChoiceRepository {
     override val choices: Flow<Map<AppEntryId, PerAppIconChoice>> = flowOf(emptyMap())
 
@@ -96,7 +93,6 @@ internal object IdleIconChoices : PerAppIconChoiceRepository {
     override suspend fun clearChoice(id: AppEntryId) = Unit
 }
 
-/** Stand-in until a test supplies a catalog. Production injects [InstalledIconPackCatalog]. */
 internal object IdleIconPacks : InstalledIconPackCatalog {
     override val installedIconPacks = MutableStateFlow<List<InstalledIconPackOption>>(emptyList())
 

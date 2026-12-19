@@ -9,10 +9,6 @@ import dev.sebesta.dastlauncher.data.settings.HomeSettings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/**
- * The font family in a backup (parity C7): the stable name of the family travels under the one `font` key, and a
- * name this version does not know reads back as the bundled default.
- */
 class LauncherFontBackupMappingTest {
     @Test
     fun everyFamilyExportsItsStableName() {

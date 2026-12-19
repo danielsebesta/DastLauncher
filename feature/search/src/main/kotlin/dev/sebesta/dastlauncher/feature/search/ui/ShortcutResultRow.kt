@@ -11,10 +11,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.Backdrop
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * An app shortcut found by its label: the shortcut's own icon, the label and the app that owns it. Tapping starts the
- * shortcut (section 2.2). [highlighted] marks the best match (rule 31).
- */
 @Composable
 internal fun ShortcutResultRow(
     row: SearchRow.Shortcut,

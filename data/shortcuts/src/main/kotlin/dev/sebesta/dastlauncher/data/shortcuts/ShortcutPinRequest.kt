@@ -30,13 +30,11 @@ internal class ShortcutPinRequest(
         null
     }
 
-    /** A shortcut needs no destination: the system pins it and the session appends it to favourites. */
     override suspend fun accept(destination: WidgetPinDestination?): PinAccept = try {
         if (request.accept()) PinAccept.Accepted else PinAccept.Refused
     } catch (_: IllegalStateException) {
         PinAccept.Refused
     }
 
-    /** The labels can name a Private Space app, so nothing but the profile is printed. */
     override fun toString(): String = "ShortcutPinRequest(profileKind=$profileKind)"
 }

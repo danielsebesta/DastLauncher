@@ -37,16 +37,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.CornerRadius
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * One tile of [ConnectedButtonGroup]: an optional icon over a centred label, `secondaryContainer` when selected
- * and `surfaceContainerHigh` otherwise. Its semantics follow [kind]: radio button with `selected` for a choice,
- * checkbox with `checked` for a toggle, plain button for an action.
- *
- * While the tile is selected or pressed its corners morph from [corners] to [CornerRadius.ConnectedButtonActive]
- * with the theme's spatial spring, which is a snap under reduced motion. The morphing values are read only when
- * the outline is created in the draw phase, so a spring frame redraws the tile instead of recomposing it or
- * rebuilding its shape in composition.
- */
 @Composable
 internal fun RowScope.ConnectedButtonTile(
     optionLabel: String,
@@ -147,7 +137,6 @@ private fun TileContent(optionLabel: String, icon: (@Composable () -> Unit)?) {
     }
 }
 
-/** One line: the icon beside the label, centred, for a compact switch. */
 @Composable
 private fun CompactTileContent(optionLabel: String, icon: (@Composable () -> Unit)?) {
     Row(
@@ -179,11 +168,6 @@ private fun ConnectedButtonKind.role(): Role = when (this) {
     ConnectedButtonKind.Action -> Role.Button
 }
 
-/**
- * The tile outline as one stable [Shape] over the four animated corners. The pressed state is read through
- * [isPressed] in this scope alone; the corner states are read in [MorphingTileShape.createOutline], which the
- * surface's background and clip call in the draw phase, so each spring frame invalidates only the draw.
- */
 @Composable
 private fun morphingShape(corners: TileCorners, isSelected: Boolean, isPressed: () -> Boolean): Shape {
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
@@ -197,14 +181,12 @@ private fun morphingShape(corners: TileCorners, isSelected: Boolean, isPressed: 
     }
 }
 
-/** A rounded-corner outline whose radii follow [topStart], [topEnd], [bottomEnd] and [bottomStart] state. */
 internal class MorphingTileShape(
     private val topStart: State<Dp>,
     private val topEnd: State<Dp>,
     private val bottomEnd: State<Dp>,
     private val bottomStart: State<Dp>,
 ) : Shape {
-    /** The corners as they stand now; reading them is what subscribes the draw phase to the spring. */
     internal fun corners(): TileCorners = TileCorners(
         topStart = topStart.value.coerceAtLeast(NO_CORNER),
         topEnd = topEnd.value.coerceAtLeast(NO_CORNER),
@@ -216,8 +198,6 @@ internal class MorphingTileShape(
         corners().toShape().createOutline(size, layoutDirection, density)
 }
 
-/** A label wraps by word onto up to this many lines before it is cut, so a long translation keeps its meaning. */
 private const val LABEL_MAX_LINES = 3
 
-/** A spring can overshoot below zero; a corner never can. */
 private val NO_CORNER = Dp.Hairline

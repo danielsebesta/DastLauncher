@@ -24,15 +24,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/**
- * [ShortcutResolver] over `LauncherApps`, keyed by package, shortcut id and profile only.
- *
- * The query asks for pinned shortcuts as well as dynamic and manifest ones and sets no activity: a PWA
- * shortcut belongs to the browser package, and the activity filter the App sheet uses would miss it.
- * Answers, including the [ShortcutInfo] an icon is drawn from, are cached in memory per stored key and
- * dropped when the system reports the package's shortcuts or the package itself changed. Nothing is
- * written to disk: a label or an icon of a work shortcut must not outlive the profile that owns it.
- */
 @Singleton
 internal class LauncherAppsShortcutResolver @Inject constructor(
     @ApplicationContext context: Context,
@@ -50,8 +41,6 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
     override val changes: Flow<String> = changed
 
     init {
-        // Registration is cheap and the callback only drops cache entries and emits; the re-read a
-        // collector then asks for runs on the IO dispatcher like every other query here.
         launcherApps.registerCallback(ShortcutCallback(), Handler(Looper.getMainLooper()))
     }
 
@@ -99,7 +88,6 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
             launcherApps.startShortcut(key.packageName, key.shortcutId, bounds, origin.options(sourceBounds), user)
             ShortcutStartResult.Started
         } catch (_: ActivityNotFoundException) {
-            // It went between the resolve and the tap. Forget the answer so the row redraws as missing.
             cache.remove(key)
             changed.tryEmit(key.packageName)
             ShortcutStartResult.Missing
@@ -224,11 +212,6 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         )
     }
 
-    /**
-     * The profiles a stored key can live in, in the order they are asked. The store keeps a clone profile
-     * as work, so a work key is asked in the work profile first and then in each clone; a personal key
-     * only ever lives in the personal profile.
-     */
     private fun candidates(key: ShortcutKey, profiles: List<AppProfile>): List<AppProfile> = when (key.profile) {
         StoredProfileKind.Personal -> profiles.filter { it.kind == ProfileKind.Personal }
 
@@ -257,7 +240,6 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
             forget(packageName)
         }
 
-        // A reinstall can bring a tombstoned shortcut back, so an added package forgets like a removed one.
         override fun onPackageAdded(packageName: String, user: UserHandle) = forget(packageName)
 
         override fun onPackageRemoved(packageName: String, user: UserHandle) = forget(packageName)
@@ -273,8 +255,6 @@ internal class LauncherAppsShortcutResolver @Inject constructor(
         }
 
         private fun forget(packageName: String) {
-            // The stored profile kind cannot tell work from clone, so the whole package goes; the next
-            // resolve re-reads only the keys a surface actually shows.
             cache.keys.filter { it.packageName == packageName }.forEach(cache::remove)
             changed.tryEmit(packageName)
         }

@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.core.gestures
 
 import kotlin.math.abs
 
-/** Updates threshold-armed state for a vertical or row swipe and returns haptic feedback. */
 internal object SwipeArming {
     fun trackVertical(pointer: ActivePointer, dy: Float): GestureFeedback {
         if (pointer.axis != GestureAxis.Vertical) {

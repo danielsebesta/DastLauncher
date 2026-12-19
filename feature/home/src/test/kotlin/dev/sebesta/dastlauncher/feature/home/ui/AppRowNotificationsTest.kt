@@ -34,7 +34,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/** What a row shows about its app's notifications: a count always, the newest text under the name. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class AppRowNotificationsTest {

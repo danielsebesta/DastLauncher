@@ -27,8 +27,6 @@ internal class AndroidWidgetProfiles @Inject constructor(
     override fun kindOf(profile: UserHandle): WidgetProfileKind {
         if (profile == Process.myUserHandle()) return WidgetProfileKind.Personal
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return WidgetProfileKind.Work
-        // Fail closed (spec rule 29): a non-personal profile the platform will not identify is treated
-        // as Private Space, never as work, so its apps and widgets stay out of the picker.
         val userType = runCatching { launcherApps.getLauncherUserInfo(profile)?.userType }.getOrNull()
         return if (userType == null || userType == UserManager.USER_TYPE_PROFILE_PRIVATE) {
             WidgetProfileKind.PrivateSpace

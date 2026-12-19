@@ -19,10 +19,6 @@ dependencies {
     testImplementation(libs.robolectric)
 }
 
-// StoreRegistrationTest scans every Kotlin file under src/main in the whole repository at runtime
-// (StoreSourceScanner.mainSources), including files in other modules. Declare those files as inputs of the
-// unit-test tasks, so adding a store anywhere invalidates the cached test result instead of letting
-// Gradle restore a green FROM-CACHE pass that never saw the new file.
 tasks.withType<Test>().configureEach {
     inputs.files(
         rootProject.fileTree(".") {

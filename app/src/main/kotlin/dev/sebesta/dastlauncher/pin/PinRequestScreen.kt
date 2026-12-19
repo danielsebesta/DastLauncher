@@ -37,7 +37,6 @@ import dev.sebesta.dastlauncher.data.shortcuts.PinRequestKind
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheet
 import dev.sebesta.dastlauncher.data.shortcuts.PinSheetVariant
 
-/** The confirmation of one incoming pin request, as a modal sheet over the app that asked for it (rule 41). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun PinRequestSheet(
@@ -99,7 +98,6 @@ internal fun PinRequestContent(
     }
 }
 
-/** "Add" and "Cancel" while there is a choice; a single "Close" once the sheet only reports what happened. */
 @Composable
 private fun PinRequestActions(
     variant: PinSheetVariant,
@@ -142,7 +140,6 @@ private fun PinRequestActions(
     }
 }
 
-/** The shortcut's own icon, or its first letter when the app published none. Decorative: the label is right below. */
 @Composable
 private fun PinRequestIcon(
     icon: ImageBitmap?,
@@ -171,7 +168,6 @@ private fun LetterPlate(label: String) {
     }
 }
 
-/** What the sheet says: a shortcut goes to favourites, a widget to the home screen (widgets spec rule 20). */
 @StringRes
 private fun PinSheetVariant.message(kind: PinRequestKind): Int = when (this) {
     PinSheetVariant.Confirm -> if (kind == PinRequestKind.AppWidget) {

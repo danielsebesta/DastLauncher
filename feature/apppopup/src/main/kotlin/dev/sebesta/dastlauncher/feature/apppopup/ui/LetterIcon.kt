@@ -21,7 +21,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignR
 
-/** A stand-in icon until the host draws the real one. The badge marks work and private profiles. */
 @Composable
 internal fun LetterIcon(
     label: String,

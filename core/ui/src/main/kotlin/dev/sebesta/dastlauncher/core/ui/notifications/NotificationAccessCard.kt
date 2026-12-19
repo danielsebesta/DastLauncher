@@ -9,12 +9,6 @@ import dev.sebesta.dastlauncher.core.designsystem.component.InlineBanner
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.ui.R
 
-/**
- * The in-place prompt for missing notification access (spec §2.1 rule 5, settings spec rule 17): it sits where the
- * notifications would be, in the Row popup or in settings, and never asks on its own.
- *
- * @param backdrop what the card is drawn on: a surface, or the wallpaper on Home.
- */
 @Composable
 fun NotificationAccessCard(
     onAllow: () -> Unit,

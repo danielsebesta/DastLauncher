@@ -12,10 +12,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The font choice in a backup (parity C8): the file itself never travels, so the export only marks "custom" and
- * an import can only keep a reference this install already has — everything else reads as the default.
- */
 class CustomFontBackupMappingTest {
     @Test
     fun aPickedFontExportsTheCustomMarker() {

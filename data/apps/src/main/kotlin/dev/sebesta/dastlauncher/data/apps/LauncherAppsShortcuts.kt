@@ -22,7 +22,6 @@ internal class LauncherAppsShortcuts @Inject constructor(
 
     override suspend fun read(id: AppEntryId): List<AppShortcut> = withContext(dispatcher) { query(id) }
 
-    // Without the home role, in a locked profile or for an app that just went, the system throws: that is "none".
     private fun query(id: AppEntryId): List<AppShortcut> {
         val user = userManager.getUserForSerialNumber(id.profileSerial) ?: return emptyList()
         val query = LauncherApps.ShortcutQuery()

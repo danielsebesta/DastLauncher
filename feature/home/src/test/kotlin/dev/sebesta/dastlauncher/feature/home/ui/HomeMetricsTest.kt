@@ -8,10 +8,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The rail's place in a landscape window, where the system puts a navigation bar or a display cutout on a side edge:
- * whatever the thumb side, neither the glyphs nor the finger's distances may reach into it.
- */
 class HomeMetricsTest {
     private val metrics = { thumbSide: ThumbSide, leftInset: Float, rightInset: Float ->
         homeMetrics(
@@ -98,8 +94,6 @@ class HomeMetricsTest {
         assertTrue(compact.compactHeight)
         assertEquals(NAV, compact.bottomClearance, 0f)
         assertEquals(SIDE_ZONE, compact.thumbSideClearance, 0f)
-        // The rail still ends above the button that shares its corner; a pitch tighter than the glyph lifts it by
-        // at most half a glyph so the last glyph stays clear of the button.
         val buttonTop = HEIGHT - NAV - BUTTON_ZONE
         assertTrue(compact.layout.geometry.bottom <= buttonTop)
         assertTrue(buttonTop - compact.layout.geometry.bottom < compact.layout.geometry.pitch)
@@ -130,7 +124,6 @@ class HomeMetricsTest {
     }
 
     private companion object {
-        /** A landscape phone's window in pixels at 2x, with a 48 dp three-button navigation bar on one side. */
         const val WIDTH = 1440f
         const val HEIGHT = 720f
         const val DENSITY = 2f
@@ -141,7 +134,6 @@ class HomeMetricsTest {
         const val TALL = 1600f
         const val NAV = 48f
 
-        /** 88 dp and 96 dp at 2x: the Dast Button's zone above the bar and beside the rows. */
         const val BUTTON_ZONE = 176f
         const val SIDE_ZONE = 192f
     }

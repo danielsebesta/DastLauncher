@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewWallpaper
 import dev.sebesta.dastlauncher.feature.glance.preview.PreviewGlanceConditions
 
-/** The header in its four conditions, with a slot and without one, and over a busy wallpaper. */
 @PreviewGlanceConditions
 @Composable
 private fun GlanceHeaderPreview() {

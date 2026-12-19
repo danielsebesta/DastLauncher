@@ -24,11 +24,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * A home state change that does not concern the header or the column must not recompose them. The glance header's
- * host travels through a static composition local, and a new host on every home state used to recompose everything
- * under it.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeRecompositionTest {

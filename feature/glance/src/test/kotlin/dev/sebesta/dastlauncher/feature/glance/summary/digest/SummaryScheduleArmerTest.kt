@@ -21,10 +21,6 @@ import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
-/**
- * The alarm's lifecycle without a boot receiver: the launcher is the home app, so its process — and this armer —
- * starts at boot and on every later start, which is what re-arms the alarm after a reboot or an update.
- */
 @RunWith(RobolectricTestRunner::class)
 internal class SummaryScheduleArmerTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
@@ -63,7 +59,6 @@ internal class SummaryScheduleArmerTest {
         testScheduler.runCurrent()
         assertEquals(Instant.parse("2026-12-12T08:00:00Z").toEpochMilli(), alarms.armedAtMillis)
 
-        // The user sets the clock forward past the armed time; the broadcast re-arms for the next occurrence.
         clock.at = ZonedDateTime.of(2026, 12, 12, 12, 0, 0, 0, ZoneOffset.UTC)
         context.sendBroadcast(Intent(Intent.ACTION_TIME_CHANGED))
         shadowOf(Looper.getMainLooper()).idle()

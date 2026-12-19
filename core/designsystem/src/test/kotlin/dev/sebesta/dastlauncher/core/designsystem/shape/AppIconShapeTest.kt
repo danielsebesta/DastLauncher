@@ -21,7 +21,6 @@ private const val UNIT_TOLERANCE = 0.02f
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class AppIconShapeTest {
-    /** The shape's outline scaled to fill the box, as the clip does. */
     private fun coverage(shape: AppIconShape): Region {
         val polygon = checkNotNull(shape.polygon())
         val (left, top, right, bottom) = polygon.calculateBounds()

@@ -16,7 +16,6 @@ internal sealed interface WidgetsEvent {
 
     data object ReplaceRequested : WidgetsEvent
 
-    /** The app sheet's or folder sheet's "Add widget": the picker opens filtered to [owner]'s providers. */
     data class PopupWidgetPickerOpened(val owner: PopupWidgetOwner) : WidgetsEvent
 
     data class ReplaceWidgetRequested(val uuid: String) : WidgetsEvent
@@ -25,7 +24,6 @@ internal sealed interface WidgetsEvent {
 
     data class QueryChanged(val query: String) : WidgetsEvent
 
-    /** Opens that app's widget previews, or closes them when the row is already open. */
     data class PickerGroupToggled(val groupKey: String) : WidgetsEvent
 
     data class ProviderSelected(val selection: ProviderSelection) : WidgetsEvent
@@ -68,7 +66,6 @@ internal sealed interface WidgetsEvent {
 
     data object ResizeRequested : WidgetsEvent
 
-    /** A height the resize frame settled on: a stepper tap, or a handle drag ending. Clamped before it persists. */
     data class HeightChanged(val heightDp: Int) : WidgetsEvent
 
     data object ResizeFinished : WidgetsEvent

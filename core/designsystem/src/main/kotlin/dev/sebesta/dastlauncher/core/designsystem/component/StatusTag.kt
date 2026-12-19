@@ -20,14 +20,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-/**
- * A short text tag such as "Paused" or "New". Its text is read as part of the row it sits in.
- *
- * With an [icon] the tag is decorative: the glyph and word are hidden from accessibility (the
- * surrounding row states the same in its own description) and the colour comes from
- * [LocalContentColor], so callers tint it by providing e.g. `onSurfaceVariant`. Without an icon
- * the tag is plain text in the current content colour.
- */
 @Composable
 fun StatusTag(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null) {
     val color = LocalContentColor.current

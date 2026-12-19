@@ -7,11 +7,6 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.HiddenLevel as StoredHiddenLevel
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
-/*
- * Mapping between the library store's types and the model's, shared by undo capture and restore. Fail-closed:
- * a stored Private entry stays Private in the model, and a clone is stored as work.
- */
-
 internal fun AppKey.toModeEntry(): ModeEntry =
     ModeEntry(packageName = packageName, activityName = activityClass, profileKind = profile.toModelProfile())
 

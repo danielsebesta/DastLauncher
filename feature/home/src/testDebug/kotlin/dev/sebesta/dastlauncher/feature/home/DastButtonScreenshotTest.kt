@@ -41,12 +41,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the Dast Button (parity L7, X5) in each icon state over the wallpaper stand-in, on both thumb sides, and
- * its long-press chooser.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug --tests "*DastButtonScreenshotTest*"`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -68,7 +62,6 @@ internal class DastButtonScreenshotTest(
         )
     }
 
-    /** The frame under test: the Dast Button in its corner, or the long-press chooser. */
     @Composable
     private fun GoldenContent() {
         val density = LocalDensity.current
@@ -86,7 +79,6 @@ internal class DastButtonScreenshotTest(
                 reducedMotion = false,
             ) {
                 if (scene == Scene.Chooser || scene == Scene.ChooserSwipeUp) {
-                    // The sheet's own container, which also gives the body the sheet's content colour.
                     Surface(
                         modifier = Modifier.fillMaxSize().testTag(SCREEN_TAG),
                         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -99,9 +91,6 @@ internal class DastButtonScreenshotTest(
                         )
                     }
                 } else {
-                    // The thumb side is a physical edge: home lays its surface out left to right in every
-                    // language, so the corner never mirrors with RTL. The app action draws its monogram, as
-                    // no icon loader is provided.
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         Box(
                             modifier = Modifier
@@ -139,7 +128,6 @@ internal class DastButtonScreenshotTest(
         val thumbSide: ThumbSide = ThumbSide.Right,
         val slot: DastButtonSlot = DastButtonSlot.Tap,
     ) {
-
         Search(DastButtonState(), ALL),
         SearchThumbLeft(DastButtonState(), listOf(ScreenshotVariant.Light, ScreenshotVariant.Rtl), ThumbSide.Left),
         FlashlightOff(DastButtonState(tap = DastButtonAction.Flashlight), THEMES),

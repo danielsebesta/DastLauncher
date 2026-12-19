@@ -51,10 +51,6 @@ import dev.sebesta.dastlauncher.feature.glance.bluetooth.BluetoothPickerEvent
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.ClockStyleSheet
 import dev.sebesta.dastlauncher.feature.glance.clockstyle.labelRes
 
-/**
- * Long-press on the glance header opens this sheet: glance & widget rows, then quick actions (behaviour reference
- * only from Niagara header sheet; strings and layout are our own).
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun GlanceHomeMenuSheet(
@@ -68,8 +64,6 @@ internal fun GlanceHomeMenuSheet(
         initialValue = SheetValue.Hidden,
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
     )
-    // BottomSheetDefaults.ExpandedShape is the M3 28dp top-corner sheet (matches the brief); designsystem stays
-    // read-only in Wave 2. Prefer a named CornerRadius.MenuSheet token later if sheets diverge.
     ModalBottomSheet(
         properties = sheetPropertiesOverScreen(),
         onDismissRequest = onDismiss,
@@ -86,7 +80,6 @@ internal fun GlanceHomeMenuSheet(
     }
 }
 
-/** Sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun GlanceHomeMenuContent(
     state: GlanceHomeMenuState,
@@ -148,7 +141,6 @@ internal fun GlanceHomeMenuContent(
             clock = state.clock,
             onSelect = {
                 onEvent(GlanceEvent.ClockStyleChanged(it))
-                // The dot matrix keeps the sheet open: its controls appear under the grid once it is selected.
                 if (it != GlanceClockStyle.DotMatrix) choosingClockStyle = false
             },
             onDismiss = { choosingClockStyle = false },
@@ -269,8 +261,6 @@ private fun QuickActionsGroup(
     onOpenNotificationSummary: () -> Unit,
 ) {
     SegmentedCardGroup {
-        // The summary is reached by a tap here, and the menu itself by the header's labelled long-press action,
-        // so it never depends on a gesture (notifications spec §2.9 rule 37).
         item {
             SettingsNavigationRow(
                 title = stringResource(R.string.glance_menu_notification_summary),

@@ -2,25 +2,10 @@ package dev.sebesta.dastlauncher.data.search.action
 
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 
-/**
- * Reads a whole query as one [QueryAction], in Czech or English, accents optional:
- *
- * - alarm: "budík 7:30", "nastav budík na 7.30 práce", "alarm 7am", "wake me at 7", "vzbuď mě v 7:15"
- * - timer: "časovač 10 minut", "timer 1h30m", "odpočet 90 sekund", "timer for 5 minutes pasta"
- * - flashlight: "svítilna", "zapni svítilnu", "vypni baterku", "flashlight on", "torch off"
- * - do not disturb: "nerušit", "zapni nerušit na 2 hodiny", "dnd on for 1 hour", "do not disturb off"
- * - call: "zavolat mamce", "zavolej 777 123 456", "call mum"
- *
- * The verb or noun must lead the query (after an optional "nastav"/"set"/"zapni"/"turn on" style opener):
- * a name that merely contains the word later is a search, not an action. Times and durations are range
- * checked; an impossible one ("budík 25:00", "timer 0 minutes") parses to nothing rather than to a guess.
- * Labels keep the user's own spelling: folding is only for recognising the command words.
- */
 object QueryActionParser {
     private val normalizer = TextNormalizer()
     private val whitespace = Regex("""\s+""")
 
-    /** The action [text] asks for, or null when it is an ordinary search. */
     fun parse(text: String): QueryAction? {
         val trimmed = text.trim().replace(whitespace, " ")
         if (trimmed.isEmpty() || trimmed.length > MAX_LENGTH) return null
@@ -34,8 +19,11 @@ object QueryActionParser {
 
     private fun alarm(folded: String, original: String): QueryAction? {
         val match = ALARM.matchEntire(folded) ?: WAKE.matchEntire(folded) ?: return null
-        val time = clockTime(match.groupValues[ALARM_HOUR], match.groupValues[ALARM_MINUTE],
-            match.groupValues[ALARM_MERIDIEM]) ?: return null
+        val time = clockTime(
+            match.groupValues[ALARM_HOUR],
+            match.groupValues[ALARM_MINUTE],
+            match.groupValues[ALARM_MERIDIEM],
+        ) ?: return null
         return QueryAction.SetAlarm(time.first, time.second, labelOf(original, match, ALARM_LABEL))
     }
 
@@ -62,8 +50,6 @@ object QueryActionParser {
 
     private fun call(folded: String, original: String): QueryAction? {
         val match = CALL.matchEntire(folded) ?: return null
-        // The target is the rest of the original text: a name keeps its accents and case for the contact
-        // lookup and for the row the user confirms.
         val verbLength = match.groupValues[1].length
         val target = original.substring(verbLength).trim().trimStart(':', '-').trim()
         if (target.isEmpty() || target.length > MAX_TARGET_LENGTH) return null
@@ -71,7 +57,6 @@ object QueryActionParser {
         return QueryAction.Call(target)
     }
 
-    /** "zapni"/"on" true, "vypni"/"off" false, the bare noun null. */
     private fun switchOf(opener: String, tail: String): Boolean? = when {
         opener in ON_OPENERS || tail == "on" -> true
         opener in OFF_OPENERS || tail == "off" -> false
@@ -91,10 +76,6 @@ object QueryActionParser {
         return normalized to minute
     }
 
-    /**
-     * A duration as "1h30m", "90s", "10 minut", "2 hodiny", "1 hour 30 minutes": one or two amount-unit
-     * pairs, Czech and English units, folded. Null when any part is not that shape.
-     */
     private fun durationSeconds(text: String): Long? {
         val compact = text.trim()
         if (compact.isEmpty()) return null
@@ -113,12 +94,9 @@ object QueryActionParser {
         return total
     }
 
-    /** The label group of [match], read back from the original text so its spelling survives folding. */
     private fun labelOf(original: String, match: MatchResult, group: Int): String? {
         val range = match.groups[group]?.range ?: return null
         if (range.isEmpty()) return null
-        // Folding preserves length for the Latin text these commands are written in; when it did not
-        // (a label in another script), the folded label is still readable and is used as-is.
         val label = if (original.length == match.value.length) {
             original.substring(range.first, range.last + 1)
         } else {
@@ -162,7 +140,7 @@ object QueryActionParser {
         """(\d{1,5})\s*(sekund|sekundy|sekunda|seconds|second|sec|s|minut|minuty|minuta|minutes|minute|min|m|""" +
             """hodin|hodiny|hodina|hours|hour|hod|h)(?![a-z])""",
     )
-    private val DURATION =
+    private const val DURATION =
         """(?:\d{1,5}\s*(?:sekund\w*|seconds?|sec|s|minut\w*|minutes?|min|m|hodin\w*|hours?|hod|h)\s*){1,3}"""
 
     private val ALARM = Regex(

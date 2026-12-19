@@ -8,7 +8,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/** The widget order and full-width flag, and the Material Symbols switch, in the backup file. */
 class BackupWidgetLayoutTest {
     @Test
     fun severalWidgetsKeepTheirOrderAndFullWidthFlagThroughExportAndParse() {

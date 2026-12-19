@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import java.util.Locale
 
-/** The system as a test sets it up. Like the real one, [events] starts with [PlatformEvent.Listening]. */
 internal class FakeAppPlatform : AppPlatform {
     override val ownPackageName = "dev.sebesta.dastlauncher"
 
@@ -19,10 +18,8 @@ internal class FakeAppPlatform : AppPlatform {
     var quietModeRequests = mutableListOf<Pair<Long, Boolean>>()
     var quietModeError: Exception? = null
 
-    /** Runs inside every [activities] call, like a change that arrives while the system is being read. */
     var whileReading: () -> Unit = {}
 
-    /** How many full snapshots were started. */
     var snapshotsRead = 0
         private set
 
@@ -65,7 +62,6 @@ internal class FakeAppPlatform : AppPlatform {
     override fun requestQuietMode(profileSerial: Long, enabled: Boolean): Boolean {
         quietModeError?.let { throw it }
         quietModeRequests += profileSerial to enabled
-        // The system confirms the quiet mode before returning, so later reads report it.
         profiles = profiles.map { if (it.serial == profileSerial) it.copy(isQuietModeEnabled = enabled) else it }
         return true
     }

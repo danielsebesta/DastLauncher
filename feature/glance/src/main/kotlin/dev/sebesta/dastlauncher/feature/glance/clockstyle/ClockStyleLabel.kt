@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/** The name TalkBack, the glance picker and the settings row give each clock style. */
 @StringRes
 fun GlanceClockStyle.labelRes(): Int = when (this) {
     GlanceClockStyle.Default -> R.string.glance_menu_clock_style_default

@@ -19,11 +19,6 @@ import dev.sebesta.dastlauncher.feature.search.R
 import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * A device settings screen (search spec rule 11): a sliders icon where an app icon would be, the page's name and
- * "Settings" beneath it, as the device's own Settings app labels it. Tapping opens that page; [highlighted] marks the
- * best match (rule 31).
- */
 @Composable
 internal fun SystemSettingResultRow(
     row: SearchRow.SystemSetting,

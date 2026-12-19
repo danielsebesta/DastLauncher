@@ -14,7 +14,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-/** Previous, play or pause and next, with stop at the end for players that offer it. */
 @Composable
 internal fun TransportRow(
     transport: MediaCardTransport,

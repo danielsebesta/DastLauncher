@@ -19,7 +19,6 @@ internal class DataStoreSearchPreferences @Inject constructor(
     @SearchPreferencesDataStore private val store: DataStore<Preferences>,
     @SearchScope scope: CoroutineScope,
 ) : SearchPreferences, SearchOptionPreferences {
-    /** A settings file that cannot be read leaves the defaults in place instead of failing search itself. */
     private val preferences = store.data.catch { cause ->
         if (cause is IOException) emit(emptyPreferences()) else throw cause
     }

@@ -24,10 +24,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/**
- * Feeds every touch on home to the [TouchArbiter] before any child sees it, and hides the touch from the children
- * while the rail or a row owns it. The arbiter's state outlives a restart of the pointer input.
- */
 @Composable
 internal fun Modifier.homeTouchArbiter(
     config: ArbiterConfig,
@@ -57,9 +53,6 @@ internal fun Modifier.homeTouchArbiter(
                 awaitPointerEventScope {
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
-                        // Consume by the state before this batch as well as after it: an Up that ends a
-                        // long-press (or swipe, or rail scrub) moves the arbiter back to Idle, and checking
-                        // only the new state would let that Up reach the row underneath as a tap.
                         val consumedBefore = holder.state.consumesTouches
                         for (change in event.changes) {
                             when {

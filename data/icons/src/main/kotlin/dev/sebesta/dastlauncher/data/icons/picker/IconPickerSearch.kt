@@ -2,22 +2,6 @@ package dev.sebesta.dastlauncher.data.icons.picker
 
 import java.text.Normalizer
 
-/**
- * Search inside one picker tab: by localised name, by synonym, and by glob.
- *
- * Matching is forgiving in the ways icon names need: case and accents are ignored, separators
- * (`_`, `-`, `.`, `/`) read as spaces so a pack drawable named `com_whatsapp` answers to "whatsapp" and
- * to "com whats", and every query word must match some word of the name or a synonym. A query carrying
- * `*` or `?` is a glob instead, anchored against the compact name the way launcher search treats it, so
- * `ph*ne` and `*mail` work here too. (Launcher search has its own glob in data/search, which data/icons
- * cannot depend on; the segment matcher below is the same idea at picker scale, and the two should merge
- * into core/common when someone touches both.)
- *
- * Ranking is by match quality, then by the catalogue's own order, so results never reshuffle between
- * keystrokes. [preferredTerms] (the app category's words) only breaks near-ties upward: a weak signal,
- * never a filter. An empty query returns the catalogue untouched, which is what the lazy grid shows
- * before anyone types.
- */
 @Suppress("CyclomaticComplexMethod", "ComplexCondition", "ReturnCount")
 object IconPickerSearch {
     private const val EXACT = 0
@@ -30,10 +14,6 @@ object IconPickerSearch {
     private const val NO_MATCH = Int.MAX_VALUE
     private const val PREFERRED_BOOST = 1
 
-    /**
-     * [items] filtered and ranked for [query]. Pure and allocation-light enough to run per keystroke on
-     * a pack catalogue; the caller debounces and runs it off the main thread for very large packs.
-     */
     fun search(
         items: List<IconPickerItem>,
         query: String,
@@ -70,8 +50,6 @@ object IconPickerSearch {
             val compactTerms = item.searchTerms.map { normalize(it).replace(" ", "") }
             return if (glob.matches(compactName) || compactTerms.any(glob::matches)) GLOB else null
         }
-        // Every query word must match somewhere; the rank is the worst word's rank, so one strong word
-        // cannot carry a weak one past a better overall match.
         var worst = EXACT
         for (word in queryWords) {
             val rank = when {
@@ -97,7 +75,6 @@ object IconPickerSearch {
         return words.any { it in preferred }
     }
 
-    /** Lowercase, accents stripped, separators as spaces, runs of spaces collapsed. */
     internal fun normalize(text: String): String {
         val decomposed = Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
         val builder = StringBuilder(decomposed.length)
@@ -120,10 +97,6 @@ object IconPickerSearch {
         return builder.toString().trim()
     }
 
-    /**
-     * A `*`/`?` glob matched segment by segment, never as a regex, so a pattern full of stars cannot
-     * make a keystroke hang. Anchored at both ends unless a star says otherwise.
-     */
     private class Glob private constructor(
         private val segments: List<String>,
         private val anchoredStart: Boolean,

@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The launcher configuration icon packs must follow when loading night drawables. */
 @Singleton
 internal class IconHostConfiguration @Inject constructor(
     @ApplicationContext context: Context,

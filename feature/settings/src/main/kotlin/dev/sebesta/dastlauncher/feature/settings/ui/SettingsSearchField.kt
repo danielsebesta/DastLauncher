@@ -25,7 +25,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** The search entry at the top of the settings root. */
 @Composable
 internal fun SettingsSearchField(state: TextFieldState, modifier: Modifier = Modifier) {
     val keyboard = LocalSoftwareKeyboardController.current

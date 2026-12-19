@@ -7,7 +7,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.rail.GestureExclusionPlanner
 import dev.sebesta.dastlauncher.feature.home.rail.PxRect
 
-/** The rail's exclusion band in local coordinates, or an empty rect when the planner asks for no exclusion. */
 internal fun plannedExclusionRect(
     coordinates: LayoutCoordinates,
     density: Density,

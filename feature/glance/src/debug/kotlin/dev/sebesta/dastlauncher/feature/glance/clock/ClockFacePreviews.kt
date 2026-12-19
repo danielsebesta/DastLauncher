@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.preview.GlancePreviewTheme
 import dev.sebesta.dastlauncher.feature.glance.preview.PreviewGlanceConditions
 
-/** Every clock style, so each one has a preview in the four conditions. */
 private class ClockStyleProvider : PreviewParameterProvider<GlanceClockStyle> {
     override val values: Sequence<GlanceClockStyle> = GlanceClockStyle.entries.asSequence()
 }

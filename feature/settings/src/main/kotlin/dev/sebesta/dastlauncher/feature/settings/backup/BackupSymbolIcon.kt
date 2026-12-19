@@ -19,7 +19,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
-/** Leading Material Symbol badge for a backup action row, matching the settings root section badges. */
 @Composable
 internal fun BackupSymbolIcon(
     symbol: String,

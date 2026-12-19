@@ -61,15 +61,6 @@ private const val FIELD_ORDER = 0f
 private const val CHIPS_ORDER = 1f
 private const val RESULTS_ORDER = 2f
 
-/**
- * Search: the field, the action chips and the results, on a surface of their own.
- *
- * The field owns its text while the user types and reports every change, composing text included. [SearchUiState.text]
- * only gives the field its first text.
- *
- * @param focusRequester when given, the caller moves focus to the field, as the route does when search opens.
- * @param imeVisible when set, replaces the real IME inset. Production leaves it null and reads [WindowInsets.isImeVisible].
- */
 @Composable
 internal fun SearchScreen(
     state: SearchUiState,
@@ -82,15 +73,12 @@ internal fun SearchScreen(
     blurred: Boolean = false,
     scrimProgress: () -> Float = { 1f },
 ) {
-    // Not rememberTextFieldState: that saves the text in instance state, which the system may
-    // persist, and rule 66 keeps the typed text in memory only. The view model re-supplies it.
     val fieldState = remember { TextFieldState(state.text) }
     val latestOnEvent by rememberUpdatedState(onEvent)
     LaunchedEffect(fieldState) {
         snapshotFlow { fieldState.text.toString() to (fieldState.composition != null) }
             .collect { (text, composing) -> latestOnEvent(SearchEvent.TextChanged(text, composing)) }
     }
-    // Rules 1 and 5: the view model puts a key's character, or the last search's text, into the field once.
     LaunchedEffect(state.fieldText) {
         val request = state.fieldText ?: return@LaunchedEffect
         if (fieldState.text.toString() != request.text) fieldState.setTextAndPlaceCursorAtEnd(request.text)
@@ -99,7 +87,6 @@ internal fun SearchScreen(
     AnnounceOpening(state.opening)
     ApplySearchSystemBars()
     val listState = rememberLazyListState()
-    // Computed once per state and handed to the list, instead of once here and again there.
     val entries = remember(state) { state.resultEntries(state.fieldPosition == FieldPosition.Bottom) }
     val leadKey = entries.firstOrNull()?.item?.key
     KeepResultsAtStart(listState = listState, text = state.text, leadKey = leadKey)
@@ -142,7 +129,6 @@ internal fun SearchScreen(
     }
 }
 
-/** The field, the action chips and the results, in the order [state.fieldPosition] asks for. */
 @Composable
 private fun SearchColumn(
     state: SearchUiState,
@@ -159,8 +145,6 @@ private fun SearchColumn(
     val ownFocus = remember { FocusRequester() }
     val requester = focusRequester ?: ownFocus
     val keyboard = LocalSoftwareKeyboardController.current
-    // The field stays above the keyboard: the bottom padding is the keyboard when it is open and the
-    // navigation bar when it is not, so the surface never jumps as the IME animates in (rule 2).
     Column(
         modifier = Modifier
             .searchWindowInsetsPadding()
@@ -236,10 +220,6 @@ private fun SearchActionChipsBar(
     }
 }
 
-/**
- * Rule 40: the app that auto-launch opens is announced, so the change of window is not a surprise. It goes through the
- * view because the surface closes before a live region could be read out.
- */
 @Composable
 @Suppress("DEPRECATION")
 private fun AnnounceOpening(app: String?) {
@@ -264,7 +244,6 @@ private fun rememberSnackbarHost(state: SearchUiState, onEvent: (SearchEvent) ->
     return host
 }
 
-/** Results, with a keyboard button at the bottom end while the IME is closed. The list clears that button. */
 @Composable
 private fun SearchResults(
     state: SearchUiState,
@@ -303,7 +282,6 @@ private fun SearchResults(
     }
 }
 
-/** Scrolling the results hides the keyboard; tapping the field shows it again (rule 7). */
 @Composable
 private fun HideKeyboardWhenListIsDragged(listState: androidx.compose.foundation.lazy.LazyListState) {
     val keyboard = LocalSoftwareKeyboardController.current

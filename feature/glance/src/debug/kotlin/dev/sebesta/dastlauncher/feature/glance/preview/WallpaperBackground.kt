@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 
-/** Paints a [GlancePreviewWallpaper] behind [content], standing in for the device's wallpaper. */
 @Composable
 internal fun WallpaperBackground(
     wallpaper: GlancePreviewWallpaper,

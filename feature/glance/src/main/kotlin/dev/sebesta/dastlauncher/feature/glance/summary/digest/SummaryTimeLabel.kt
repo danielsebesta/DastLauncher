@@ -8,7 +8,6 @@ import androidx.compose.ui.platform.LocalContext
 import dev.sebesta.dastlauncher.data.settings.SummaryTime
 import java.util.Calendar
 
-/** [time] as the device writes a time of day: 24-hour or with AM/PM, as the user set it. */
 @Composable
 fun rememberSummaryTimeLabel(time: SummaryTime): String {
     val context = LocalContext.current

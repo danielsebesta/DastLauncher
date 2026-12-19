@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.feature.widgets.picker
 import dev.sebesta.dastlauncher.core.model.AppSection
 import java.util.Locale
 
-/**
- * Flat picker rows plus letter-rail jump targets. Apps stay grouped under letter section headers so the list
- * matches the home list style without importing home's rail or section builders (module boundary).
- */
 internal data class WidgetPickerListModel(
     val entries: List<WidgetPickerListEntry>,
     val letters: List<String>,
@@ -29,10 +25,6 @@ internal sealed interface WidgetPickerListEntry {
     ) : WidgetPickerListEntry
 }
 
-/**
- * Builds the list and rail letters. Groups are sorted by app label with the supplied locale, with
- * [AppSection.OTHER] last, without importing home code.
- */
 internal fun widgetPickerListModel(
     groups: List<WidgetProviderGroup>,
     suggestions: List<WidgetProviderGroup>,
@@ -43,9 +35,6 @@ internal fun widgetPickerListModel(
         return WidgetPickerListModel(entries = emptyList(), letters = emptyList(), letterFirstIndexes = emptyMap())
     }
     val collator = widgetLabelCollator(locale)
-    // Collation interleaves accented and plain first letters ("Abc", "Ábc", "Apple"), so a letter can
-    // recur after another section. Headers, rail letters and groups must still be unique: the picker
-    // list keys rows by them, and a duplicate key crashes the LazyColumn.
     val sorted = groups.distinctBy { it.pickerGroupKey() }.sortedWith(
         compareBy<WidgetProviderGroup> { group ->
             if (sectionLetter(group.appLabel, locale) == AppSection.OTHER) 1 else 0
@@ -93,11 +82,6 @@ private fun appendGroup(
     }
 }
 
-/**
- * First letter of [label] for section headers and the rail. Digraph sections (Czech "Ch") need the app-index
- * collator in `data/apps`, which is not public across modules — plain first-letter here; wish-list that API
- * if picker and home must share buckets exactly.
- */
 internal fun sectionLetter(label: String, locale: Locale): String {
     val trimmed = label.trim()
     if (trimmed.isEmpty()) return AppSection.OTHER

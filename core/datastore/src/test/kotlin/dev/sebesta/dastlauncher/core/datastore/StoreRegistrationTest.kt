@@ -5,13 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/**
- * Fails when production code creates a persistent store that no [ResettableStore] is registered for, because the
- * install-ID guard would then keep that store's data from another install.
- *
- * To make it pass, register the store as the KDoc of [ResettableStore] describes. Create the store with a literal or
- * a `const val` name and register it with the same name constant.
- */
 class StoreRegistrationTest {
     @Test
     fun everyPersistentStoreInTheSourceTreeIsRegistered() {
@@ -107,7 +100,6 @@ class StoreRegistrationTest {
         assertEquals(emptyList<String>(), StoreSourceScanner.scan(sources).sites)
     }
 
-    // The factories take the name as a parameter; every call site of them is what the scan matches.
     private fun productionSources() = StoreSourceScanner.mainSources(repositoryRoot())
         .filterKeys { !it.endsWith("/ResettableStores.kt") }
 

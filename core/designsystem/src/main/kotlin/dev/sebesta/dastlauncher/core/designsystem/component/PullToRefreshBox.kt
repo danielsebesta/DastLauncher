@@ -26,20 +26,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
-// PullToRefreshBox itself is stable in Material 3 1.5.0, but the expressive LoadingIndicator it is paired with
-// here is still experimental; this file is the only place that opts in.
-
-/**
- * Pull-to-refresh for a list that reloads from the device (the app list after an install, notifications): the
- * gesture re-reads local data, it never implies a network fetch in a launcher that works offline.
- *
- * [content] must be scrollable for the gesture to arm, and the same reload must also be reachable without the
- * gesture (a menu item or a button), because TalkBack and switch users cannot pull. While [isRefreshing] the
- * indicator is announced once as a polite live region ("Refreshing") instead of leaving the change silent.
- * Under reduced motion the morphing loading indicator is replaced by a still pill with that same word, which
- * also wraps instead of clipping at a 200 % font scale; otherwise the indicator's motion rides the theme's
- * motion scheme. The indicator is centred, so RTL needs no caller work.
- */
 @Composable
 fun DastPullToRefreshBox(
     isRefreshing: Boolean,

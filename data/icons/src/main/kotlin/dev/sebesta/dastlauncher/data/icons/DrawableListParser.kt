@@ -20,10 +20,6 @@ package dev.sebesta.dastlauncher.data.icons
 
 import org.xmlpull.v1.XmlPullParser
 
-/**
- * Reads the pack's `drawable` list: every drawable it offers, in the pack's own order, once each. The category
- * grouping is not kept; version 1.0 shows no groups.
- */
 internal object DrawableListParser {
     fun parse(parser: XmlPullParser): List<String> {
         val names = LinkedHashSet<String>()

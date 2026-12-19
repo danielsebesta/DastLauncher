@@ -52,10 +52,6 @@ import dev.sebesta.dastlauncher.data.icons.symbols.MaterialSymbolCatalog
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
-/**
- * The divider with the reset button and the drag handle. The handle sits at the thumb's end of the bar, and the bar
- * stays clear of the rail strip.
- */
 @Composable
 internal fun BlockMoveBar(
     thumbSide: ThumbSide,
@@ -101,12 +97,10 @@ private fun ResetButton(onReset: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** The bundled `restart_alt` symbol, drawn from the symbol font. */
 @Composable
 private fun ResetSymbol(modifier: Modifier = Modifier) {
     val codepoint = MaterialSymbolCatalog.codepointOf("restart_alt") ?: return
     val fontFamily = remember { FontFamily(Font(IconsR.font.material_symbols_rounded_subset)) }
-    // Sized in dp: an icon does not grow with the font scale.
     val size = with(LocalDensity.current) { Sizes.RowIcon.toSp() }
     Text(
         text = String(Character.toChars(codepoint)),
@@ -117,10 +111,6 @@ private fun ResetSymbol(modifier: Modifier = Modifier) {
     )
 }
 
-/**
- * Dragged up or down. Without a drag, the arrow keys and the "Move up", "Move down" and "Done" accessibility actions
- * do the same.
- */
 @Composable
 private fun DragHandle(actions: BlockMoveActions, modifier: Modifier = Modifier) {
     val label = stringResource(R.string.home_block_handle)

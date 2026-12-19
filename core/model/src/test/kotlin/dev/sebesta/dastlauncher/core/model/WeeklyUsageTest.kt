@@ -8,7 +8,7 @@ import org.junit.Test
 
 class WeeklyUsageTest {
     private val dayMs = 24L * 60L * 60L * 1000L
-    private val start = 1_700_006_400_000L // arbitrary local-midnight-shaped boundary
+    private val start = 1_700_006_400_000L
     private val dayStarts = (0 until 7).map { start + it * dayMs }
     private val end = start + 7 * dayMs
     private val hour = 60L * 60L * 1000L
@@ -107,7 +107,6 @@ class WeeklyUsageTest {
         assertFalse(rendered.contains("secret"))
         assertFalse(rendered.contains("Vault"))
         assertFalse(rendered.contains("9"))
-        // Personal section total excludes Private Space time.
         assertEquals(hour, report.sections.single().totalForegroundMillis)
     }
 

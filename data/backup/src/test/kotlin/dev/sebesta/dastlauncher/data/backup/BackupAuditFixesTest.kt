@@ -7,11 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
-/**
- * Regression tests carried over from the first backup-audit fix set, adapted to the unified
- * semantics: a missing section reads as empty and is named and warned about (spec rule 50),
- * instead of invalidating the section.
- */
 class BackupAuditFixesTest {
     @Test
     fun aMissingSectionIsNamedAndWarnedAboutInsteadOfInvalid() {

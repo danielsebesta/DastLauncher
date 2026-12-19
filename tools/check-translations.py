@@ -17,7 +17,6 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-# CLDR cardinal plural categories each language needs in <plurals> (other is always required).
 PLURALS = {
     "cs": {"one", "few", "many", "other"},
     "sk": {"one", "few", "many", "other"},
@@ -32,7 +31,6 @@ PLURALS = {
     "pt": {"one", "many", "other"},
     "nl": {"one", "other"},
     "ar": {"zero", "one", "two", "few", "many", "other"},
-    # Hebrew integers never select "many" (CLDR reserves it for fractions); lint UnusedQuantity agrees.
     "he": {"one", "two", "other"},
     "iw": {"one", "two", "other"},
     "hu": {"one", "other"},
@@ -62,18 +60,14 @@ PLURALS = {
     "fa": {"one", "other"},
     "bn": {"one", "other"},
 }
-# Android's legacy code for Hebrew is "iw"; accept either spelling when filtering by language.
 ALIASES = {"he": "iw", "iw": "he"}
 PLACEHOLDER = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
-
 
 def text_of(element):
     return "".join(element.itertext())
 
-
 def placeholders(value):
     return sorted(p for p in PLACEHOLDER.findall(value) if p != "%%")
-
 
 def load(path):
     entries = {}
@@ -89,21 +83,14 @@ def load(path):
             entries[("array", name)] = [text_of(i) for i in el]
     return entries
 
-
 def lang_of(folder):
     code = os.path.basename(folder)[len("values-"):]
     return code.split("-")[0].lower() if not code.startswith("b+") else code[2:].split("+")[0].lower()
 
-
-# aapt2 refuses to flatten a string whose apostrophe is neither backslash-escaped nor
-# inside a double-quoted span, failing the whole Android build with
-# "Invalid unicode escape sequence in string". XML itself is happy with all of these,
-# and ElementTree parses them, so the checker has to look at the raw source text.
 BODY = re.compile(r"<(string|item)\b([^>]*)>(.*?)</\1>", re.S)
 NAME_ATTRIBUTE = re.compile(r'name="([^"]+)"')
 CDATA = re.compile(r"<!\[CDATA\[.*?\]\]>", re.S)
 CONTAINER = re.compile(r"<(plurals|string-array)\b([^>]*)>")
-
 
 def _container_name(text, position):
     """The name of the nearest element opened before position, for <item> tags that carry none."""
@@ -116,7 +103,6 @@ def _container_name(text, position):
             name = found.group(1)
     return name
 
-
 def _escaped(text, index):
     """True when the character at index is preceded by an odd number of backslashes."""
     count, position = 0, index - 1
@@ -124,7 +110,6 @@ def _escaped(text, index):
         count += 1
         position -= 1
     return count % 2 == 1
-
 
 def escaping_errors(path):
     """Report apostrophes aapt2 will reject, so a translation cannot merge and break the build."""
@@ -147,7 +132,6 @@ def escaping_errors(path):
                     f"{path}: unescaped apostrophe in {label}; write \\' instead of '"
                 )
     return problems
-
 
 def check(default_path, lang_dir, lang):
     errors = []
@@ -190,7 +174,6 @@ def check(default_path, lang_dir, lang):
                 errors.append(f"{translated_path}: unknown placeholder in plurals {key[1]}")
     return errors
 
-
 def scan(wanted=()):
     errors, checked = [], 0
     escaped = set()
@@ -225,14 +208,12 @@ def scan(wanted=()):
                     errors += escaping_errors(path)
     return errors, checked
 
-
 def main():
     errors, checked = scan(set(sys.argv[1:]))
     for line in errors:
         print(line)
     print(f"checked {checked} resource files, {len(errors)} problems")
     sys.exit(1 if errors else 0)
-
 
 if __name__ == "__main__":
     main()

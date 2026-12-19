@@ -3,10 +3,6 @@ package dev.sebesta.dastlauncher.data.library
 import androidx.room3.withWriteTransaction
 import kotlinx.coroutines.flow.first
 
-/**
- * What removing [key] would take away, read in one transaction, or null when the shortcut is not stored
- * at all (not listed, not a favourite, in no folder), so there is nothing to undo.
- */
 internal suspend fun LibraryDatabase.snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? {
     val identity = key.identity() ?: return null
     return withWriteTransaction {
@@ -41,12 +37,6 @@ internal suspend fun LibraryDatabase.snapshotShortcut(key: ShortcutKey): Shortcu
     }
 }
 
-/**
- * Puts a removed shortcut back where its snapshot says it was: listed again, a member of its folders at
- * its old positions (recreating a folder the removal deleted, with its name and favourite place), a
- * favourite at its old position, with its custom label. Idempotent: a part that is already back, because
- * Undo was tapped twice or the shortcut was pinned again meanwhile, is left as it is.
- */
 internal suspend fun LibraryDatabase.restoreShortcut(snapshot: ShortcutSnapshot): Boolean {
     val identity = snapshot.key.identity() ?: return false
     val target = LibraryTarget.Shortcut(snapshot.key)
@@ -77,8 +67,6 @@ private suspend fun LibraryDatabase.restoreMembership(
 ) {
     val folderExists = folderDao().listFolders().any { it.id == membership.folderId }
     if (!folderExists) {
-        // The removal deleted this folder with its last member. Recreate it under its old id, so a
-        // sheet or editor still holding that id finds the same folder, and put its favourite row back.
         folderDao().insertFolder(FolderEntity(id = membership.folderId, name = membership.folderName))
         val slots = favouriteDao().list()
         if (slots.none { it.folderId == membership.folderId }) {

@@ -30,10 +30,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
-/**
- * Keeps the search index and the pages in step: every entry is a row on its page, with its title, and every row that
- * can be pressed on a page is an entry.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 internal class SettingsIndexTest {
@@ -42,10 +38,8 @@ internal class SettingsIndexTest {
 
     private class Scene(
         val page: SettingsPage,
-        /** What can be pressed on the page without being a setting of its own. */
         val others: Set<String>,
         val content: @Composable () -> Unit,
-        /** The pager only composes the cards near the current page, so the Themes scene allows a subset. */
         val straysAreExact: Boolean = true,
     )
 
@@ -74,8 +68,6 @@ internal class SettingsIndexTest {
         settingsScene(SettingsPreviewData.notifications),
         settingsScene(
             SettingsPreviewData.notificationsSummaryOn,
-            // A test device has not granted the notification permission, so the summary's own banner offers both of
-            // its buttons on this page.
             others = setOf("Dismiss", "Open settings"),
         ),
         settingsScene(SettingsPreviewData.gestures, others = setOf("Turn on")),
@@ -136,8 +128,6 @@ internal class SettingsIndexTest {
             }
         }
 
-        // The Modes page marks its rows with its own highlight (ModesNavigation resolves it, and
-        // ModesNavigationTest covers it) rather than the shared row anchor, so it is not checked here.
         val anchored = SearchableSetting.entries.filter { it.page != SettingsPage.Modes }.toSet()
         assertEquals("entries no page shows", emptySet<SearchableSetting>(), anchored - found)
     }
@@ -147,7 +137,6 @@ internal class SettingsIndexTest {
             ?: config.getOrNull(SemanticsProperties.ContentDescription)?.firstOrNull()
             ?: toString()
 
-    /** A card group made any other way would be neither inset nor indexed. */
     @Test
     fun settingsPagesOnlyUseTheirOwnCardGroup() {
         val direct = Regex("""\bSegmentedCard(Group|Row)\s*[({]""")

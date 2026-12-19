@@ -12,13 +12,8 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** The directory under `filesDir` the custom font files live in; also the [ResettableStore] name. */
 internal const val CUSTOM_FONTS_DIR = "fonts"
 
-/**
- * [CustomFontStore] on the device's document picker results: the picked document is streamed into
- * `filesDir/fonts` under the size cap and kept only when [Typeface.createFromFile] loads it.
- */
 @Singleton
 internal class AndroidCustomFontStore @Inject constructor(
     @ApplicationContext private val context: Context,
@@ -70,17 +65,12 @@ internal class AndroidCustomFontStore @Inject constructor(
     override fun delete(font: CustomFont) = files.delete(font)
 
     private companion object {
-        /** A file that does not load as a typeface is refused; the platform call is the only real check. */
         fun isLoadableFont(file: File): Boolean = runCatching {
             Typeface.createFromFile(file.absolutePath)
         }.getOrNull() != null
     }
 }
 
-/**
- * The custom font directory as a [ResettableStore]: the install-ID guard's fresh-install wipe and the
- * "reset all settings" default reset both delete it, so no font file outlives the choice that owns it.
- */
 internal class CustomFontsResettableStore @Inject constructor(
     @ApplicationContext context: Context,
 ) : ResettableStore {

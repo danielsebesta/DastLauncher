@@ -19,10 +19,6 @@ package dev.sebesta.dastlauncher.data.apps
 
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/**
- * One profile as the system reports it now. [isHiddenWhenLocked] is the system's own setting for the private profile
- * (Android 16+), null where it cannot be read.
- */
 internal data class PlatformProfile(
     val serial: Long,
     val kind: ProfileKind,

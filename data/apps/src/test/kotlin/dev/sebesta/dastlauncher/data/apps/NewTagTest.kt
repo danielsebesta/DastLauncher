@@ -27,9 +27,7 @@ class NewTagTest {
             Case("restored during device setup, before the first run", firstRun - day, firstRun, expected = false),
             Case("installed at the first run", firstRun, firstRun + day, expected = false),
             Case("launched since", firstRun + day, firstRun + 2 * day, firstRun + day, expected = false),
-            // Reinstalling changes the install time, so the earlier launch no longer counts.
             Case("launched, then reinstalled", firstRun + 2 * day, firstRun + 2 * day, firstRun + day, expected = true),
-            // A clock set back or a broken install-time report must not pin the tag on forever.
             Case("install time in the future", firstRun + 3 * day, firstRun + 2 * day, expected = false),
             Case("install time at the epoch", 0, firstRun + day, expected = false),
         )

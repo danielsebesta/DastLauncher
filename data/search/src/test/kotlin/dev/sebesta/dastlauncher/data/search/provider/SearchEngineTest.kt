@@ -246,7 +246,6 @@ class SearchEngineTest {
         val responses = mutableListOf<SearchResponse>()
         val job = engine(appsLate, tool).search("maps").onEach { responses += it }.launchIn(this)
         delay(500)
-        // Instant sources settle together: the app is known before the decision is made.
         assertEquals("Maps", (responses.last().bestMatch as EntryResult).entry.title)
         assertNotNull(responses.last().bestMatch)
         job.cancel()

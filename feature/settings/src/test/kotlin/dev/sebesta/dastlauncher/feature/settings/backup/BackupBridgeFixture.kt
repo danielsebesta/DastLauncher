@@ -197,10 +197,8 @@ internal fun backupWidget(
     ),
 )
 
-/** The production bridges over the in-memory fakes, shared by the backup bridge tests. */
 internal class BridgeFixture(
     private val context: Context,
-    /** The widget store the bridges read and write; a round-trip test imports into a second, empty one. */
     val widgets: InMemoryWidgetPlacementStore = InMemoryWidgetPlacementStore(
         placements = listOf(
             WidgetPlacement(
@@ -319,7 +317,6 @@ internal class BridgeFixture(
     )
 }
 
-/** In-memory modes for the bridge tests: replace-all, as the Room store does. */
 class FakeModesStore : ModesStore {
     private val state = MutableStateFlow<List<LauncherMode>>(emptyList())
 
@@ -331,7 +328,6 @@ class FakeModesStore : ModesStore {
     }
 }
 
-/** The manual pin in memory. */
 class FakeModesOverrideStore : ModesOverrideStore {
     private val pin = MutableStateFlow<String?>(null)
 

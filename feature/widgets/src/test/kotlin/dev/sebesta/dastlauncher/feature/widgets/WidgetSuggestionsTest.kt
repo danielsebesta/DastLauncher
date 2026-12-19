@@ -21,7 +21,6 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class WidgetSuggestionsTest {
-    // User id lives in the high bits of a uid. 10 * 100_000 is a work-profile uid, not the personal user.
     private val workProfile = UserHandle.getUserHandleForUid(WORK_PROFILE_UID)
 
     @Test

@@ -52,7 +52,6 @@ class SearchLockOutTest {
 
     @Test
     fun `settings stay reachable with every binding set to nothing`() {
-        // Settings have four non-gesture routes; the binding map never guards them.
         assertEquals(GestureAction.Nothing, GestureBindings.AllNothing.homeWhileHome)
         assertEquals(GestureAction.Nothing, GestureBindings.AllNothing.longPress)
         val repair = SearchLockOut.repair(GestureBindings.AllNothing, glanceSearchButtonOn = false)

@@ -51,8 +51,6 @@ class AppIndexRepositoryTest {
 
     private val scopes = mutableListOf<CoroutineScope>()
 
-    // The repository's own scope is cancelled when the test body ends; otherwise a pending retry keeps runTest going.
-    // It is not backgroundScope, because advanceUntilIdle() does not wait for the work of a background scope.
     private fun test(body: suspend TestScope.() -> Unit) = runTest {
         try {
             body()
@@ -178,7 +176,6 @@ class AppIndexRepositoryTest {
         platform.whileReading = {
             if (armed) {
                 armed = false
-                // The snapshot is being read; it will answer with the old state.
                 platform.install(0, activity("b", "Beta"))
                 platform.uninstall(0, "c")
                 repository.recheckPackage("b", 0)
@@ -294,7 +291,6 @@ class AppIndexRepositoryTest {
         runCurrent()
         val baseline = platform.snapshotsRead
 
-        // The retries fall at 0.5 s, 1.5 s, 3.5 s, 7.5 s and 15.5 s, then every 30 s.
         listOf(500L, 1_500L, 3_500L, 7_500L, 15_500L, 45_500L, 75_500L).forEachIndexed { retries, at ->
             advanceTimeBy(at - 1 - testScheduler.currentTime)
             assertEquals("just before ${at}ms", baseline + retries, platform.snapshotsRead)
@@ -401,7 +397,6 @@ class AppIndexRepositoryTest {
         )
         assertTrue(before.entries.none { it.isProfilePaused })
 
-        // A paused profile may list nothing.
         platform.profiles = listOf(personal, work.copy(isQuietModeEnabled = true))
         platform.set(10)
         platform.send(PlatformEvent.ProfilesChanged)
@@ -522,7 +517,6 @@ class AppIndexRepositoryTest {
         assertTrue(locked.privateSpace?.entries?.isEmpty() == true)
         assertFalse(locked.toString().contains("Secret"))
 
-        // A package event for the locked profile is not even read.
         platform.send(PlatformEvent.PackagesChanged(11, listOf("secret")))
         advanceUntilIdle()
         assertFalse(repository.index.value.toString().contains("Secret"))
@@ -557,7 +551,6 @@ class AppIndexRepositoryTest {
         advanceUntilIdle()
         assertEquals(listOf(SENTINEL), repository.index.value.privateSpace?.entries?.map { it.label })
 
-        // The snapshot cannot confirm anything: the broadcast alone has to empty the space and forget its icons.
         platform.failing = true
         platform.send(PlatformEvent.ProfileUnavailable(private.serial))
         advanceTimeBy(TimeUnit.SECONDS.toMillis(1))

@@ -12,7 +12,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.time.Duration
 
-/** No music apps marked and no suggestion, for hosts and tests that do not wire `data/media`. */
 internal object IdleMusicApps : MusicAppRepository {
     override val markedPackages: StateFlow<Set<String>> = MutableStateFlow(emptySet())
     override val connection: StateFlow<HeadphoneConnection?> = MutableStateFlow(null)
@@ -27,7 +26,6 @@ internal object IdleMusicApps : MusicAppRepository {
     override fun dismissSuggestion() = Unit
 }
 
-/** The default pause length, for hosts and tests that do not wire `data/usagebreaker` settings. */
 internal object IdlePauseSettings : UsageBreakerPauseSettings {
     override val pauseLength: StateFlow<Duration> =
         MutableStateFlow(UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH)
@@ -35,7 +33,6 @@ internal object IdlePauseSettings : UsageBreakerPauseSettings {
     override suspend fun setPauseLength(length: Duration) = Unit
 }
 
-/** No screen-time screen and no usage access, for hosts and tests that do not wire `data/usage`. */
 internal object IdleScreenTime : ScreenTime {
     override fun hasUsageAccess(): Boolean = false
 

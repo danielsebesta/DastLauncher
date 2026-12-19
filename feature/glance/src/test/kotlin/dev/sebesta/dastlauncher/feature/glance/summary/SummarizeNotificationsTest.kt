@@ -8,7 +8,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import dev.sebesta.dastlauncher.data.notifications.model.ProfileKind as NotificationProfileKind
 
-/** Grouping, counting, ordering and redaction of the notification summary (notifications spec §2.9). */
 class SummarizeNotificationsTest {
     private val chat = appEntry("dev.example.chat", "Chat")
     private val mail = appEntry("dev.example.mail", "Mail")

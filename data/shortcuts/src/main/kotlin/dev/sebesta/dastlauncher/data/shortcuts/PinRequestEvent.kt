@@ -22,7 +22,6 @@ internal sealed interface PinRequestEvent {
         val stillValid: Boolean,
     ) : PinRequestEvent
 
-    /** The system refused the request after the user confirmed it, or the host could not place it. */
     data class AcceptRefused(
         val request: PinRequest,
     ) : PinRequestEvent

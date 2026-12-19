@@ -12,7 +12,6 @@ import dev.sebesta.dastlauncher.core.designsystem.preview.SampleIconColors
 import dev.sebesta.dastlauncher.core.designsystem.preview.SampleWallpaper
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 
-/** The same row on each sample wallpaper: dark or light text, and the scrim where contrast needs it. */
 @Composable
 internal fun OnWallpaperRolesSpecimen() {
     val darkTheme = LocalPreviewDarkTheme.current

@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
-/** The index as a test sets it; starts loading, like the real one. */
 internal class FakeAppIndexRepository(
     initial: AppIndex = AppIndex.Loading,
 ) : AppIndexRepository {

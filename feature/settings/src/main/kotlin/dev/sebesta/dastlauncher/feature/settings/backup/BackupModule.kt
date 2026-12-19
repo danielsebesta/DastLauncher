@@ -12,13 +12,6 @@ import dev.sebesta.dastlauncher.core.datastore.ResettableStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * The production seams of the backup page: the store bridges over the live stores, the document access over the
- * system providers, and the install origin from the install-ID guard. The page's tests bind their own fakes instead.
- *
- * The rule-59 undo copy is a persistent store like any other, so it registers with the install-reset registry: a
- * fresh install and a transferred install start with no kept copy of another install's state.
- */
 @Module
 @InstallIn(SingletonComponent::class)
 internal interface BackupModule {

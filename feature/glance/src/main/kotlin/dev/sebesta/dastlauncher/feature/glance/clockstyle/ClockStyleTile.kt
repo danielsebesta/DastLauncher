@@ -34,11 +34,6 @@ import dev.sebesta.dastlauncher.feature.glance.clock.ClockFace
 import dev.sebesta.dastlauncher.feature.glance.clock.ClockSize
 import dev.sebesta.dastlauncher.feature.glance.clock.surfaceInk
 
-/**
- * One choice in the clock-style grid: the style drawn with the real time over its name. It is a radio choice, so
- * TalkBack says its name and whether it is selected; the live preview is decoration and stays silent. The selection
- * shows as a check and an outline as well as a colour.
- */
 @Composable
 internal fun ClockStyleTile(
     style: GlanceClockStyle,
@@ -72,8 +67,6 @@ internal fun ClockStyleTile(
             modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.LetterBubble),
             contentAlignment = Alignment.Center,
         ) {
-            // The tile previews the dots at the user's brightness and size, but never ticks seconds or carries
-            // the date: it is a still choice among styles, and the header is where those two live.
             ClockFace(
                 style = style,
                 clock = clock,
@@ -83,8 +76,6 @@ internal fun ClockStyleTile(
             )
         }
         Row(
-            // The check icon is taller than the label line; every tile reserves its height so the selected one is
-            // not the tallest in its row.
             modifier = Modifier.heightIn(min = Sizes.RowIcon),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.Small),

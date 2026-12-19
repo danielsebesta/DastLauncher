@@ -16,27 +16,6 @@ import dev.sebesta.dastlauncher.core.designsystem.wallpaper.resolveOnWallpaperCo
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.wallpaperAccents
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.withAccents
 
-/**
- * The theme for every DastLauncher screen.
- *
- * The motion scheme is the standard one: the expressive scheme is opted into per moment with
- * [dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion].
- *
- * @param colorSource where the accent colours come from.
- * @param pitchBlack makes the lowest dark surfaces black; ignored in the light theme.
- * @param wallpaper the wallpaper's colours, used for the on-wallpaper roles and, below API 31, as the seed.
- * @param wallpaperDim the black overlay the user puts over the wallpaper, from 0 to 1.
- * @param reducedMotion true while the system's animations are off.
- * @param reducedEffects true while battery saver is on; see [DastTheme.reducedEffects].
- * @param font the family to draw in (parity C7): the default bundled Allo, the alternative bundled Plus Jakarta
- *   Sans, or the platform font.
- * @param fontSize the launcher's own text size, multiplied into the type scale (parity C7).
- * @param hapticsEnabled false silences the launcher's own haptic patterns; see [DastTheme.hapticsEnabled].
- * @param listDensity the row pitch preset; see [ListDensity].
- *
- * A font file the user picked in settings wins over [font]; the settings store publishes it through
- * [CustomFontState].
- */
 @Composable
 fun DastLauncherTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -63,7 +42,6 @@ fun DastLauncherTheme(
         dastTypography(font, fontSize, customFontFile)
     }
     val seed = wallpaper.colors.firstOrNull()
-    // Both brightnesses of the accent source, so content on the wallpaper follows the wallpaper rather than the theme.
     val lightScheme = rememberDastColorScheme(colorSource, darkTheme = false, pitchBlack = false, wallpaperSeed = seed)
     val darkScheme = rememberDastColorScheme(colorSource, darkTheme = true, pitchBlack = false, wallpaperSeed = seed)
     val density = LocalDensity.current.density
@@ -90,10 +68,6 @@ fun DastLauncherTheme(
     }
 }
 
-/**
- * The theme for one [ThemeMode]: the platform's night mode and battery saver are read here and resolved by
- * [resolveTheme], so the screens below only see the result.
- */
 @Composable
 fun DastLauncherTheme(
     themeMode: ThemeMode,

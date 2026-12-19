@@ -43,10 +43,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * The Material wrappers' accessible names and states: what TalkBack hears, and that the controls still act.
- * Layout at a 200 % font scale and in RTL is covered by the previews in each component file, not here.
- */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

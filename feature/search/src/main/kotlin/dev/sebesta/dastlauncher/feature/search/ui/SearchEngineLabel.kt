@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.search.typed.BangParser
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.feature.search.R
 
-/** Brand names stay as shipped. None and the system action are translated. */
 @Composable
 internal fun searchEngineLabel(engineId: String): String {
     val engine = WebEngine.byId(engineId)

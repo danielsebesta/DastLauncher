@@ -12,13 +12,6 @@ import dev.sebesta.dastlauncher.feature.search.model.SearchRow
 
 private const val MAX_SUGGESTIONS = 8
 
-/**
- * The apps shown for empty text (rule 8): apps opened before, the most used first and then the most recent. Apps that
- * cannot be opened now are left out, and so is every private app, which records no usage. An app hidden from search is
- * left out too, because no text may find it (app index rule 33); one hidden as search-only is suggested like any other.
- * An app the active [mode] hides is left out as well: the empty-query list is a search surface, so a mode-hidden app
- * must not resurface here. Additive only, and a private app is never named or matched by a mode.
- */
 internal class SuggestedApps(private val usage: UsageStore) {
     suspend fun from(index: AppIndex, mode: LauncherMode? = null): List<SearchRow.App> {
         val snapshot = usage.snapshot()

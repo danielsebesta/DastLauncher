@@ -20,8 +20,6 @@ internal class DefaultSearchEngine(
     private val providers: Collection<SearchProvider>,
     private val normalizer: TextNormalizer,
     private val config: SearchConfig = SearchConfig(),
-    // Providers are called and collected here, off the caller's thread: the calculator, the
-    // converter and the usage snapshot must not run on the main thread per keystroke.
     private val dispatcher: CoroutineDispatcher? = null,
 ) : SearchEngine {
     override fun search(text: String): Flow<SearchResponse> = channelFlow {
@@ -40,7 +38,6 @@ internal class DefaultSearchEngine(
         }
     }
 
-    /** The state of one run, guarded by a mutex because providers answer from their own coroutines. */
     private inner class Run(
         private val text: String,
         private val active: List<SearchProvider>,
@@ -63,7 +60,6 @@ internal class DefaultSearchEngine(
             true
         }
 
-        /** Rule 35: a provider that throws, or has no answer in time, contributes nothing and breaks nothing. */
         suspend fun collect(provider: SearchProvider, query: SearchQuery) = coroutineScope {
             val collector = launch {
                 flow { emitAll(provider.search(query)) }
@@ -85,11 +81,6 @@ internal class DefaultSearchEngine(
             publish { settled.add(provider) }
         }
 
-        /**
-         * Applies [update] and publishes the resulting response. The send happens outside the state
-         * mutex, so a slow collector cannot block the other providers or the timeout watchdog; a
-         * sequence number keeps a delayed send from overwriting a newer response.
-         */
         private suspend fun publish(update: () -> Boolean) {
             val (number, next) = mutex.withLock {
                 if (!update()) return
@@ -105,7 +96,6 @@ internal class DefaultSearchEngine(
         }
 
         private fun decideBestMatch() {
-            // A result that has disappeared, such as a Private Space app whose space locked, is decided again.
             val current = bestMatch
             if (decided && current != null && rows.values.none { current in it }) decided = false
             if (decided) return

@@ -7,10 +7,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import javax.inject.Inject
 
-/**
- * The contacts card, shown while `READ_CONTACTS` is missing and contacts search is still on. Turn off writes the same
- * option the field menu reads, so the card stays gone across a restart (rule 68).
- */
 internal class ContactsBannerSource @Inject constructor(
     private val permission: ContactsPermission,
     private val options: SearchOptionPreferences,
@@ -19,7 +15,6 @@ internal class ContactsBannerSource @Inject constructor(
         if (granted || !on) emptyList() else listOf(SearchBanner.Contacts)
     }
 
-    /** The screen asks for the permission itself, so Allow only reads the answer here. */
     override fun confirm(banner: SearchBanner) {
         if (banner == SearchBanner.Contacts) permission.refresh()
     }

@@ -17,10 +17,6 @@ import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 import dev.sebesta.dastlauncher.feature.settings.search.SearchableSetting
 
-/**
- * The web search engine (search spec rules 58 and 59; DastLauncher only hands the query to the browser) and the
- * same source switches the search field's menu offers, written to the same store.
- */
 @Composable
 internal fun SearchSettingsPage(
     state: SettingsUiState,
@@ -93,7 +89,6 @@ private fun SettingsCardGroupScope.searchSourceRows(state: SettingsUiState, onEv
     }
 }
 
-/** Engines are brand names and read the same in every language, except the system's own action. */
 @Composable
 private fun WebEngine.displayName(): String =
     when {

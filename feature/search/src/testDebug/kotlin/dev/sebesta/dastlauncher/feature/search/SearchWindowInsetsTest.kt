@@ -72,7 +72,6 @@ internal class SearchWindowInsetsTest {
                 fieldBounds.bottom >= rootBounds.bottom - 420f - 32f,
         )
 
-        // Typing keeps the field above the keyboard.
         composeRule.onNode(hasSetTextAction()).performTextInput("x")
         composeRule.waitForIdle()
         val afterTypingBounds = composeRule.onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot
@@ -100,13 +99,11 @@ internal class SearchWindowInsetsTest {
     fun withKeyboardClosedFieldClearsBothGestureAndThreeButtonNavigationBars() {
         showWithConsumingParent(state = SearchPreviewData.results, imeVisible = false)
 
-        // Gesture nav
         dispatchSystemInsets(statusTop = 64, navBottom = 36, imeBottom = 0)
         val rootBounds = composeRule.onNodeWithTag(ROOT_TAG).fetchSemanticsNode().boundsInRoot
         val gestureFieldBounds = composeRule.onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot
         assertTrue(gestureFieldBounds.bottom <= rootBounds.bottom - 36f + 1f)
 
-        // 3-button nav
         dispatchSystemInsets(statusTop = 64, navBottom = 112, imeBottom = 0)
         val buttonFieldBounds = composeRule.onNode(hasSetTextAction()).fetchSemanticsNode().boundsInRoot
         assertTrue(buttonFieldBounds.bottom <= rootBounds.bottom - 112f + 1f)
@@ -167,8 +164,6 @@ internal class SearchWindowInsetsTest {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = fontScale)) {
                 SearchPreviewTheme {
-                    // Simulate an ancestor consuming all safeDrawing insets via ModifierLocalConsumedWindowInsets
-                    // without shrinking SearchScreen's bounds.
                     Box(
                         Modifier
                             .fillMaxSize()

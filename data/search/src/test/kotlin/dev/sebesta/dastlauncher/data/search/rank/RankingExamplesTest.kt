@@ -10,7 +10,6 @@ import dev.sebesta.dastlauncher.data.usage.ProfileKind
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Every row of the table in section 2.7 that concerns the apps block. */
 class RankingExamplesTest {
     private fun check(text: String, apps: List<TestApp>, expected: List<String>) =
         assertEquals("text '$text'", expected, rankApps(text, apps).titles())
@@ -70,7 +69,6 @@ class RankingExamplesTest {
     fun `8 an exact match is first whatever the usage`() = check(
         "maps",
         listOf(TestApp("Organic Maps", 5), TestApp("Maps"), TestApp("Mapy.cz")),
-        // "mapy" is one edit from "maps", so Mapy.cz is still found, as the last row of the block.
         listOf("Maps", "Organic Maps", "Mapy.cz"),
     )
 
@@ -187,7 +185,6 @@ class RankingExamplesTest {
 
     @Test
     fun `czech collation puts ch after h when the rest ties`() {
-        // Same compact length and position: only the alphabet of the locale decides.
         val apps = listOf(TestApp("Ach"), TestApp("Aci"))
         assertEquals(listOf("Aci", "Ach"), rankApps("a", apps, locale = czech).titles())
         assertEquals(listOf("Ach", "Aci"), rankApps("a", apps, locale = java.util.Locale.ENGLISH).titles())

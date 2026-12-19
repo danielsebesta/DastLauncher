@@ -57,17 +57,9 @@ internal fun BackupSettings.resolved(): BackupSettings {
     migrateLegacyDim(numbers)
     migrateLegacyCornerActions(choices)
     val resolved = BackupSettings(flags, numbers, texts, choices, lists)
-    // One canonical theme pair on the way through: export, encode and decode all resolve, so a legacy backup and a
-    // pure-black one land on the same fields whatever wrote them.
     return BackupTheme.withChoice(resolved, BackupTheme.effectiveChoice(this))
 }
 
-/**
- * One-way migration of the legacy dim wire key onto the canonical one: a backup written before the rename carries
- * only [SettingKey.LEGACY_WALLPAPER_DIM_PERCENT], so its value (clamped to the canonical range) becomes the dim.
- * When the canonical key is present it wins and the legacy value is dropped; the legacy key is never in
- * [SettingCatalog.definitions], so it is never written back out.
- */
 private fun BackupSettings.migrateLegacyDim(numbers: MutableMap<String, Int>) {
     if (SettingKey.HOME_DIM_PERCENT in this.numbers) return
     val legacy = this.numbers[SettingKey.LEGACY_WALLPAPER_DIM_PERCENT] ?: return
@@ -82,8 +74,6 @@ private fun BackupSettings.wholeOrDefault(definition: NumberDef): Int {
 private fun BackupSettings.choiceOrDefault(definition: ChoiceDef): String {
     val raw = choices[definition.key]
     if (definition.key in GESTURE_WIRE_KEYS) {
-        // The deleted payload-less enum entry named no app, so it migrates to unbound, never to a default
-        // that invents an action; an app action without its payload texts is unbound for the same reason.
         if (raw == SettingKey.OPEN_AN_APP || raw == "OpenAnApp") return SettingKey.NOTHING
         if (raw == SettingKey.OPEN_APP && !gestureAppPayloadPresent(definition.key)) return SettingKey.NOTHING
     }
@@ -94,7 +84,6 @@ private fun BackupSettings.choiceOrDefault(definition: ChoiceDef): String {
 internal fun BackupSettings.gestureAppPayloadPresent(wireKey: String): Boolean =
     gesturePayloadKeys(wireKey).any { !texts[it].isNullOrBlank() }
 
-/** The seven gesture wire keys, in binding order; an app target adds its three texts under each key. */
 internal val GESTURE_WIRE_KEYS: List<String> = listOf(
     SettingKey.GESTURE_SWIPE_UP,
     SettingKey.GESTURE_SWIPE_DOWN,
@@ -154,8 +143,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
     TextDef(SettingKey.PRESET_ACCENT, "first"),
     TextDef(SettingKey.CUSTOM_ACCENT, ""),
     NumberDef(SettingKey.HOME_DIM_PERCENT, 0, 0..HOME_DIM_MAX),
-    // The "Move clock & favourites" offset; the range mirrors LauncherSettingsStore.HOME_BLOCK_OFFSET_RANGE_DP,
-    // which this JVM module cannot see.
     NumberDef(SettingKey.HOME_BLOCK_OFFSET_DP, 0, HOME_BLOCK_OFFSET_MIN..HOME_BLOCK_OFFSET_MAX),
     FlagDef(SettingKey.HIDE_STATUS_BAR, false),
     ChoiceDef(
@@ -164,7 +151,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
         setOf(SettingKey.ROTATION_FOLLOW_SYSTEM, SettingKey.ROTATION_PORTRAIT_ONLY),
     ),
     TextDef(SettingKey.FONT, "bundled"),
-    // The launcher's own text size (parity C7); the values match FontSize.key in core/designsystem.
     ChoiceDef(
         SettingKey.FONT_SIZE,
         SettingKey.FONT_SIZE_DEFAULT,
@@ -197,7 +183,6 @@ private fun homeDefinitions(): List<SettingDef> = listOf(
 )
 
 private fun searchDefinitions(): List<SettingDef> = listOf(
-    // The rail spec has not landed; 48 dp is the minimum target until it names the slider default.
     NumberDef(SettingKey.RAIL_TOUCH_STRIP_WIDTH_DP, TOUCH_STRIP_DEFAULT, TOUCH_STRIP_DEFAULT..TOUCH_STRIP_MAX),
     FlagDef(SettingKey.RAIL_LIFT_OPENS_APP, false),
     FlagDef(SettingKey.RAIL_SHOW_CURRENT_LETTER, true),
@@ -243,14 +228,11 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
     FlagDef(SettingKey.NOTIFICATION_SHOW_SILENT, false),
     FlagDef(SettingKey.NOTIFICATION_SHOW_ONGOING, false),
     FlagDef(SettingKey.NOTIFICATION_RESPECT_DND, true),
-    // The scheduled summary (parity N5): off until chosen. Times are validated where they are applied, because this
-    // module does not know the schedule's rules.
     FlagDef(SettingKey.NOTIFICATION_SUMMARY_ENABLED, false),
     ListDef(SettingKey.NOTIFICATION_SUMMARY_TIMES),
     FlagDef(SettingKey.MEDIA_CONTROLS, true),
     FlagDef(SettingKey.MEDIA_KEEP_PAUSED_PLAYER, true),
     FlagDef(SettingKey.MEDIA_SHOW_ARTWORK, true),
-    // Marked music apps (parity M3), suggested when headphones connect.
     ListDef(SettingKey.MUSIC_APP_PACKAGES),
     FlagDef(SettingKey.WIDGET_PAGE, true),
     FlagDef(SettingKey.WIDGET_SHOW_ON_HOME, true),
@@ -267,8 +249,6 @@ private fun systemDefinitions(gestures: Set<String>): List<SettingDef> = listOf(
         setOf(SettingKey.WORK_APPS_OWN_SECTION),
     ),
     FlagDef(SettingKey.INCLUDE_USAGE_HISTORY, false),
-    // The usage breaker's pause length in whole seconds (parity T5); the values match
-    // UsageBreakerPauseSettings.DEFAULT_PAUSE_LENGTH and PAUSE_LENGTH_RANGE_SECONDS in data/usagebreaker.
     NumberDef(
         SettingKey.USAGE_BREAKER_PAUSE_SECONDS,
         USAGE_BREAKER_PAUSE_DEFAULT_SECONDS,

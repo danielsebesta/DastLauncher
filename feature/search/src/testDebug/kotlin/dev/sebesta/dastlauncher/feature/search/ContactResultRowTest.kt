@@ -138,7 +138,6 @@ internal class ContactResultRowTest {
         }
         composeRule.waitForIdle()
 
-        // Monogram placeholder stays for the contact without photo, and is replaced for the one with photo.
         composeRule.onNodeWithText("A", useUnmergedTree = true).assertIsDisplayed()
         composeRule.onNodeWithText("P", useUnmergedTree = true).assertDoesNotExist()
 

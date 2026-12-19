@@ -42,16 +42,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the home column in light, dark, 200 % font scale and right to left, in dark at 200 % font scale and in a
- * seeded colour scheme, and the open A to Z list in pure black: at rest with only the header, the favourites
- * (folders included) and the action button, and with the A–Z list open behind its scrim.
- *
- * The column stacks from the header down: `AtRest` shows it under a short header, `TallHeader` under a tall one.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -79,7 +69,6 @@ internal class HomeScreenshotTest(
                     wallpaper = variant.wallpaper,
                     reducedMotion = false,
                 ) {
-                    // Stands in for the wallpaper, which the text is drawn on.
                     Box(modifier = Modifier.fillMaxSize().background(variant.wallpaperPaint).testTag(SCREEN_TAG)) {
                         HomeScreen(state = screen.state, onEvent = {}, header = screen.header)
                     }
@@ -101,32 +90,26 @@ internal class HomeScreenshotTest(
     ) {
         AtRest(ready()),
 
-        /** A two-line clock and a calendar line: the first favourite follows as closely as under a short header. */
         TallHeader(ready(), header = { TallGlanceHeader() }),
         LeftThumb(ready(ThumbSide.Left)),
         NoFavourites(ready().copy(favouriteItems = emptyList())),
 
-        /** "Show alphabet on home" on: the rail's glyphs show at rest too. */
         AlphabetShown(ready().copy(preferences = HomePreferences(showAlphabetOnHome = true))),
         ScrolledToC(ready(), interact = { rule -> rule.jumpTo(entry = 3f) }),
 
-        /** Terminal Settings section at the list bottom, with the gear rail entry selected. */
         ListBottom(
             ready(),
             interact = { rule -> rule.jumpTo(entry = (PreviewData.sections.size + 1).toFloat()) },
         ),
 
-        /** The synthetic "DastLauncher" section after the "#" section: recent apps plus its settings row. */
         DastLauncherSection(
             ready().copy(dastLauncherSection = PreviewData.dastLauncherSection),
             interact = { rule -> rule.jumpTo(entry = PreviewData.sections.size.toFloat()) },
         ),
         Scrubbing(ready(), interact = { rule -> rule.touchRail() }),
 
-        /** Home as it looks after "Look around first", or on any start while another app is the home app. */
         NotHomeCard(ready().copy(showNotHomeCard = true)),
 
-        /** A favourite the system has suspended: greyscale icon, secondary label colour, "Paused" tag. */
         SuspendedApp(
             ready().copy(
                 favouriteItems = PreviewData.favourites.mapIndexed { index, entry ->
@@ -135,10 +118,8 @@ internal class HomeScreenshotTest(
             ),
         ),
 
-        /** A folder after the plain favourites: stacked icons, its name and how many apps it holds. */
         FolderRow(ready().copy(favouriteItems = PreviewData.favouriteItemsWithFolder)),
 
-        /** A folder holding one app: its icon fills the grid's square instead of a quarter of it. */
         FolderRowSingle(
             ready().copy(
                 favouriteItems = PreviewData.favouriteItemsWithFolder.map { item ->
@@ -147,7 +128,6 @@ internal class HomeScreenshotTest(
             ),
         ),
 
-        /** The most-used apps filling the end of the favourites block, each with its dismiss button (parity H5). */
         SuggestedApps(
             ready().copy(
                 favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
@@ -155,7 +135,6 @@ internal class HomeScreenshotTest(
             ),
         ),
 
-        /** The same block after the first suggestion was dismissed: it is gone, the rest stay (parity H5). */
         SuggestionDismissed(
             ready().copy(
                 favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
@@ -163,7 +142,6 @@ internal class HomeScreenshotTest(
             ),
         ),
 
-        /** "Move clock & favourites", with the block already moved down: the divider, reset and the drag handle. */
         MovingBlock(ready().copy(movingBlock = true, preferences = HomePreferences(blockOffsetDp = MOVED_DP))),
     }
 
@@ -171,7 +149,6 @@ internal class HomeScreenshotTest(
         private const val SCREEN_TAG = "screen"
         private const val FIRST_SUGGESTION = 1
 
-        /** Favourites kept in the suggestion states so the suggestion rows stay on the first screen. */
         private const val VISIBLE_FAVOURITES = 3
 
         private const val MOVED_DP = 48
@@ -235,7 +212,6 @@ private fun ComposeContentTestRule.jumpTo(entry: Float) {
     waitForIdle()
 }
 
-/** A finger held on the rail, a third of the way down, as while scrubbing. */
 private fun ComposeContentTestRule.touchRail() {
     val strip = onNodeWithContentDescription(railName()).fetchSemanticsNode().boundsInRoot
     onRoot().performTouchInput { down(Offset(strip.center.x, strip.top + strip.height * FINGER_HEIGHT_SHARE)) }

@@ -5,15 +5,7 @@ import java.time.DateTimeException
 import java.time.ZoneId
 import java.util.Locale
 
-/**
- * City, country and abbreviation names that resolve to a [ZoneId], plus every region id the runtime already ships
- * (`Europe/Prague`). Nothing is downloaded: [ZoneId.getAvailableZoneIds] is the platform's own table.
- *
- * Abbreviations name a city zone, so summer time follows that city. `CET` is Prague, and in July that is two hours
- * ahead of UTC. Names are matched the way unit names are: case and accents ignored.
- */
 internal object ZoneCatalog {
-    // Declared before [zones]: that map is built by calling [fold], which reads this pattern.
     private val whitespace = Regex("""\s+""")
     private val normalizer = TextNormalizer()
 
@@ -25,7 +17,6 @@ internal object ZoneCatalog {
         return zoneOrNull(region)
     }
 
-    /** Lower case, accents dropped, whitespace collapsed. Slashes in region ids stay. */
     fun fold(text: String): String = normalizer.foldText(text).trim().replace(whitespace, " ")
 
     private fun zoneOrNull(id: String): ZoneId? = try {

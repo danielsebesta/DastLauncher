@@ -23,28 +23,6 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.toShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-/**
- * The icon of one app, in [shape]: the shape the user chose, unless a caller says otherwise. It draws only what the
- * caller resolved: [icon] fills the container, and the first letter of [label] is drawn over it when [showLetter]
- * says the app has no icon to give (it was removed, or its profile is locked). Neither given, the container stays
- * empty while the icon is being asked for. Who loads the icon is the caller's business; `data/icons` ships a loading
- * `AppIcon` with this one's old signature.
- *
- * With [AppIconShape.System] the platform cuts an adaptive icon with the device's own mask and a legacy icon is drawn
- * as the app made it, scaled to fit, with no plate and no cut. With any other shape the design system cuts the icon,
- * and a legacy icon ([legacy]), which has no layers to fill the shape, sits on a plate. Decorative: the row that
- * shows it carries the name.
- *
- * @param badge drawn over the bottom end corner, typically a profile badge.
- * @param desaturated draws the icon in greyscale at the suspended opacity, as for an app the system has paused
- *   (home design brief, section 11); the letter shown without an icon is treated the same way.
- * @param legacy whether the drawn icon is a single-layer picture, which sits on a plate in a chosen shape.
- * @param themed whether [icon] is a monochrome glyph: it is tinted in `onSecondaryContainer` on a
- *   `secondaryContainer` plate (customisation spec rule 21), in every shape: the calmest accent container, so a
- *   column of themed icons reads as a quiet tint of the wallpaper rather than a row of filled buttons.
- * @param showLetter draws the first letter of [label] over [icon], for an app with no icon to give.
- * @param icon the already-resolved icon picture, or null while it is not (yet) there.
- */
 @Composable
 fun AppIcon(
     label: String,
@@ -63,7 +41,6 @@ fun AppIcon(
     AppIconContainer(
         shape = shape,
         modifier = effectiveModifier,
-        // Without an icon the letter is the whole content, clipped by the container as the old no-loader path did.
         clip = icon == null || !platformCuts || themed,
         plate = !platformCuts && legacy && !themed,
         size = size,
@@ -78,10 +55,8 @@ fun AppIcon(
     }
 }
 
-// The same margin a plated legacy icon keeps inside its plate, so a glyph and a legacy icon read at one size.
 private const val GLYPH_INSET_FRACTION = 0.14f
 
-/** A monochrome glyph on its plate: the plate fills [shape], the glyph is shrunk inside it and tinted to sit on it. */
 @Composable
 private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> Unit) {
     val plateColour = MaterialTheme.colorScheme.secondaryContainer
@@ -104,7 +79,6 @@ private fun ThemedGlyph(shape: AppIconShape, size: Dp, icon: @Composable () -> U
     }
 }
 
-/** Greyscale (saturation 0) at [SUSPENDED_ICON_ALPHA]: how a suspended app's icon is drawn. */
 private fun Modifier.suspendedIcon(): Modifier = graphicsLayer {
     alpha = SUSPENDED_ICON_ALPHA
     colorFilter = ColorFilter.colorMatrix(GREYSCALE_MATRIX)

@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.data.search.tools
 
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 
-/** The units of rule 52, found by symbol or name, ignoring case and accents (rule 53). */
 internal object UnitCatalog {
     private const val KELVIN_OFFSET = 273.15
     private val WHITESPACE = Regex("\\s+")
@@ -242,15 +241,12 @@ internal object UnitCatalog {
         }
     }
 
-    /** The unit a text names. Data units are the exception to ignoring case: "b" is a bit and "B" a byte. */
     fun find(text: String): UnitDef? {
         val trimmed = text.trim()
         val exact = bySymbol[trimmed] ?: dataUnit(trimmed)
-        // An exact symbol wins over the folded names: "kB" is a kilobyte even though "kb" folds alike.
         return exact ?: byFoldedName[fold(trimmed)]
     }
 
-    /** The two symbols the fold would merge: "B" is a byte and "b" a bit, and both fold to "b". */
     private fun dataUnit(trimmed: String): UnitDef? = when (trimmed) {
         "b" -> bySymbol.getValue("bit")
         "B" -> bySymbol.getValue("B")

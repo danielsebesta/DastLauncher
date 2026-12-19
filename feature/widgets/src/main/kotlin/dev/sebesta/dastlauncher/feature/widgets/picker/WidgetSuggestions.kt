@@ -4,16 +4,10 @@ import android.content.pm.ApplicationInfo
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 import java.util.Locale
 
-/** Rail glyph for the suggestions block. Drawn as its own letter so the rail can jump there. */
 internal const val SUGGESTIONS_RAIL_LETTER = "✦"
 
-/** The picker never offers more than this many suggestions, even if more apps match. */
 internal const val MAX_WIDGET_SUGGESTIONS = 8
 
-/**
- * Local buckets for the suggestions block. Order is the display order: a clock ranks ahead of a calendar,
- * which ranks ahead of weather, and so on.
- */
 internal enum class WidgetSuggestionCategory {
     Clock,
     Calendar,
@@ -24,20 +18,6 @@ internal enum class WidgetSuggestionCategory {
     Media,
 }
 
-/**
- * Up to [limit] apps (never more than [MAX_WIDGET_SUGGESTIONS]) that look like clock, calendar, weather, notes,
- * digital wellbeing, fitness, or music apps and that actually expose a widget.
- *
- * Classification is local and deterministic:
- * 1. A small set of well-known package names, so a Czech label such as "Hodiny" still matches the system clock.
- * 2. Keywords on the package name and the app label (not widget labels — a shopping app with a "clock" widget
- *    is not a clock). Short stems match as whole tokens so "fit" does not hit "outfit".
- * 3. [ApplicationInfo.category] when the platform has one: audio and video count as media. Other categories
- *    are too broad to suggest.
- *
- * Ties break by label, package, then profile, so the same device always lists the same apps in the same order.
- * Apps with no providers are dropped.
- */
 internal fun suggestWidgetGroups(
     groups: List<WidgetProviderGroup>,
     limit: Int = MAX_WIDGET_SUGGESTIONS,
@@ -110,8 +90,6 @@ private fun phraseInText(normalized: String, phrase: String): Boolean {
     return pattern.containsMatchIn(normalized)
 }
 
-// Contains is only for stems long enough that they do not hide inside unrelated words. "clock" is a prefix
-// so "Clocks" matches, but "deskclock" does not — that package is in [knownPackages] instead.
 private val rules: Map<WidgetSuggestionCategory, CategoryRule> = mapOf(
     WidgetSuggestionCategory.Clock to CategoryRule(
         keywords = listOf(

@@ -10,10 +10,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.feature.search.model.StoreApp
 import javax.inject.Inject
 
-/**
- * Searches the installed app store through `market://search`, so the app needs no permission and no network. The store
- * is named only when exactly one app handles the address; with several, the system's chooser names them.
- */
 internal class MarketStoreSearch @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : StoreSearch {

@@ -18,10 +18,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import javax.inject.Inject
 
-/**
- * The device's own clock: the wall time, the text [GlanceTimeText] writes for it, and the broadcasts and calendar
- * changes that mean any of the header's three lines may have changed.
- */
 internal class SystemGlanceClock @Inject constructor(
     @ApplicationContext private val context: Context,
     private val text: GlanceTimeText,
@@ -29,8 +25,6 @@ internal class SystemGlanceClock @Inject constructor(
     override val changes: Flow<Unit> = callbackFlow {
         var calendarObserver: ContentObserver? = null
 
-        // READ_CALENDAR can be granted after this flow starts (the header's prompt grants it on return), so the
-        // observer is armed lazily: every broadcast retries the registration until it succeeds once.
         fun watchCalendar() {
             if (calendarObserver != null) return
             if (context.checkSelfPermission(CalendarAccess.PERMISSION) != PackageManager.PERMISSION_GRANTED) return

@@ -18,17 +18,12 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 
-/**
- * The clock style kept in the glance preferences file: a style the file names that this build has retired reads as the
- * default and leaves the other keys alone.
- */
 internal class DataStoreGlanceClockStyleTest {
     @get:Rule
     val folder = TemporaryFolder()
 
     private val scope = CoroutineScope(Dispatchers.IO + Job())
 
-    // One write per file: DataStore replaces its file by renaming over it, which a JVM on Windows refuses.
     private fun freshStore(name: String) = PreferenceDataStoreFactory.create(scope = scope) {
         File(folder.root, "$name.preferences_pb")
     }

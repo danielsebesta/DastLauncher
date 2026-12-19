@@ -41,13 +41,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the synthetic "DastLauncher" section at the end of the app list — its header, the recently installed
- * rows and the "DastLauncher settings" row — in light and dark.
- *
- * Record with `./gradlew :feature:home:recordRoborazziDebug`; any other test run compares against the goldens in
- * `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")
@@ -76,8 +69,6 @@ internal class DastLauncherSectionScreenshotTest(private val variant: Screenshot
                     wallpaper = WallpaperHint.NoColors,
                     reducedMotion = false,
                 ) {
-                    // Stands in for the wallpaper, which the rows are drawn on. Top: the section with recent apps;
-                    // bottom: the same section with none installed in the window.
                     Column(
                         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)
                             .testTag(SCREEN_TAG),

@@ -63,7 +63,6 @@ internal fun rememberNotificationDismissUndo(onCommit: (String) -> Unit): Notifi
     return undo
 }
 
-/** The app's cards: normal ones first, silent ones under their own heading, five until "Show all". */
 @Composable
 internal fun RowNotificationsBlock(
     notifications: List<RowNotification>,
@@ -73,13 +72,9 @@ internal fun RowNotificationsBlock(
     segmented: Boolean = false,
     showHeading: Boolean = true,
     headingStyle: TextStyle? = null,
-    /** Keys whose inline reply is in flight; their cards show "Sending…" (spec §2.5 rule 23). */
     sendingKeys: Set<String> = emptySet(),
-    /** True while the host reports the last reply failed, so the draft stays in the field. */
     replyFailed: Boolean = false,
-    /** True while the popup shows nothing but these cards: every card is shown and the arrow points back. */
     notificationsOnly: Boolean = false,
-    /** Switches [notificationsOnly]; null shows no arrow. */
     onToggleNotificationsOnly: (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
@@ -135,7 +130,6 @@ internal fun RowNotificationsBlock(
     }
 }
 
-/** What every card in the list shares, so each card's call site stays one line. */
 private data class CardParams(
     val nowMillis: Long,
     val onEvent: (AppPopupEvent) -> Unit,
@@ -288,7 +282,6 @@ private fun RowNotificationsBlockPreview() {
     }
 }
 
-/** Down to see only the app's notifications, up to bring the rest of the popup back. */
 @Composable
 private fun NotificationsOnlyArrow(notificationsOnly: Boolean, onClick: () -> Unit) {
     IconButton(onClick = onClick, modifier = Modifier.size(Sizes.MinTouchTarget)) {

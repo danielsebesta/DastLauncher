@@ -6,7 +6,6 @@ import android.os.UserManager
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
-/** Reads shortcuts through [LauncherApps]; without the home role, or in a locked profile, it quietly gives nothing. */
 internal class AndroidShortcutSource @Inject constructor(
     @ApplicationContext context: Context,
 ) : ShortcutSource {

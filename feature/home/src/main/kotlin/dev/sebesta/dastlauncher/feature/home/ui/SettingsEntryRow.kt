@@ -25,12 +25,6 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.rail.SETTINGS_RAIL_KEY
 
-/**
- * A synthetic settings row that looks like a normal app row (icon tile + label). It is assembled only in home,
- * never in the app index, and stays reachable whatever the settings say (settings spec rule 13). The terminal
- * Settings section uses the short "Settings" / "Nastavení" label, which also matches the rail; search keeps the
- * longer name so hits stay distinct among other results. The tile follows the icon shape the user chose.
- */
 @Composable
 internal fun SettingsEntryRow(
     alpha: () -> Float,
@@ -70,10 +64,6 @@ internal fun SettingsEntryRow(
 
 private const val SETTINGS_ICON_GEAR_SHARE = 0.62f
 
-/**
- * Terminal Settings section after the letter sections and after "#": a plain Settings heading (Niagara-style; not
- * the favourites' no-heading precedent) and one gear-icon row. The rail entry index is favourites + sections.
- */
 internal fun LazyListScope.settingsSection(
     sectionCount: Int,
     onOpenSettings: () -> Unit,

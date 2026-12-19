@@ -51,14 +51,6 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 
-/**
- * The Dast Button in the bottom corner on the thumb side (design brief section 3, parity L7 and X5): a tap runs the
- * tap action, a swipe up from the button runs the swipe-up action, and a long-press opens the quick pick of both.
- * Its icon and accessible name follow the tap action, and the flashlight adds its on or off state. It springs to
- * tighter corners while pressed, the expressive moment the brief gives it, and its glyph follows the finger on a
- * swipe up with a tick at the threshold; the motion scheme already honours reduced motion. TalkBack offers the
- * swipe-up action and the quick pick as custom actions, so no gesture is needed.
- */
 @Composable
 internal fun DastButton(
     state: DastButtonState,
@@ -67,8 +59,6 @@ internal fun DastButton(
     modifier: Modifier = Modifier,
 ) {
     val interactions = remember { MutableInteractionSource() }
-    // Kept as state, never read here: the press animation below reads it in its own scope and the moving values
-    // are only read in the graphics layer, so a press frame redraws the button instead of recomposing it.
     val pressed = interactions.collectIsPressedAsState()
     val currentOnAction by rememberUpdatedState(onAction)
     val currentOnChoose by rememberUpdatedState(onChoose)
@@ -87,9 +77,6 @@ internal fun DastButton(
                 .size(HomeTokens.ActionButtonSize)
                 .dastButtonFocus(onChoose)
                 .graphicsLayer {
-                    // Draw phase: the animated scale and corner are read here, so each spring frame only
-                    // invalidates this layer. The clip rides the same layer, over the background and ripple
-                    // inside it, exactly where the old clip modifier sat.
                     scaleX = look.pressScale.value
                     scaleY = look.pressScale.value
                     clip = true
@@ -131,10 +118,6 @@ internal fun DastButton(
     }
 }
 
-/**
- * The button's outline and how far it is squeezed by a press, as state the draw phase reads. [shape] builds the
- * outline from the corner state, so it must only be called inside a graphics-layer or draw block.
- */
 private class DastButtonLook(
     val pressScale: State<Float>,
     private val corner: State<Dp>,
@@ -143,11 +126,6 @@ private class DastButtonLook(
     fun shape(): Shape = iconShape ?: roundedCornerShape(corner.value)
 }
 
-/**
- * Under a chosen icon shape the outline stays that shape and the press squeezes the whole button; under the system
- * shape the corners tighten as before. The pressed state is read in this scope alone, and the animated values are
- * handed out as state, so no spring frame recomposes the button or rebuilds its shape in composition.
- */
 @Composable
 private fun rememberDastButtonLook(isPressed: () -> Boolean): DastButtonLook {
     val iconShape = chosenIconShapeOrNull()
@@ -165,16 +143,11 @@ private fun rememberDastButtonLook(isPressed: () -> Boolean): DastButtonLook {
     return remember(pressScale, corner, iconShape) { DastButtonLook(pressScale, corner, iconShape) }
 }
 
-/** Keyboard and gamepad on the button: the focus ring, and the context key that opens the chooser (spec rules 1, 6). */
 @Composable
 private fun Modifier.dastButtonFocus(onChoose: () -> Unit): Modifier =
     focusRing(rememberFocusRingColors(onWallpaper = true), HomeTokens.ActionButtonCorner)
         .onContextMenuKey(onChoose)
 
-/**
- * The button sits on the wallpaper, so it takes the container of the scheme that matches the wallpaper: a deep tone
- * over a dark wallpaper, where the theme's pale one outweighed the rail (polish audit, 2026-12-15).
- */
 @Composable
 private fun dastButtonContainer(): Color =
     DastTheme.onWallpaperColors.accents.container.takeOrElse { MaterialTheme.colorScheme.primaryContainer }
@@ -184,7 +157,6 @@ private fun dastButtonContent(): Color = DastTheme.onWallpaperColors.accents.onC
     MaterialTheme.colorScheme.onPrimaryContainer
 }
 
-/** What the button draws: the Dast mark when chosen, else the app's own icon for an app action, else the glyph. */
 @Composable
 private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifier) {
     val app = state.tapApp
@@ -202,7 +174,6 @@ private fun DastButtonGlyph(state: DastButtonState, modifier: Modifier = Modifie
     }
 }
 
-/** The swipe up from the button: the finger drags the glyph, and the threshold gives a tick. */
 @Composable
 private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit, onSwipe: () -> Unit): Modifier {
     val haptics = rememberDastHaptics()
@@ -218,11 +189,6 @@ private fun Modifier.swipeUpToRun(enabled: Boolean, onProgress: (Float) -> Unit,
     }
 }
 
-/**
- * The glyph follows the finger exactly while it drags, then springs back with the motion scheme. The progress is
- * read in this scope alone and the eased value is handed out as state for the glyph's graphics layer, so a drag
- * frame redraws the glyph instead of recomposing the button.
- */
 @Composable
 private fun easedLift(progress: () -> Float): State<Float> {
     val current = progress()
@@ -261,5 +227,4 @@ private fun DastButtonFlashlightOnPreview() {
     }
 }
 
-// Deep enough to feel under the thumb, shallow enough that the shape still reads while pressed.
 private const val PRESSED_SCALE = 0.9f

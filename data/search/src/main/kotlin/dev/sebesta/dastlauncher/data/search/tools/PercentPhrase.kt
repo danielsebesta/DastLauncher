@@ -5,19 +5,10 @@ import java.math.BigDecimal
 import java.math.MathContext
 import java.util.Locale
 
-/**
- * Percent questions phrased as words, which the expression parser rightly refuses: "15 % z 200",
- * "kolik je 15 procent z 200", "15 percent of 200", "30 z 200 v procentech", "o kolik procent je 230 víc
- * než 200". Plain `200 + 15%` already belongs to [Calculator] and is not repeated here.
- *
- * Numbers are simple decimals (either separator); grouping and expressions inside the phrase are not read,
- * so "15 % z 1 000" is not a percent question and falls through to the other tools.
- */
 class PercentPhrase(locale: Locale) {
     private val formatter = NumberFormatter(NumberLocale.of(locale))
     private val normalizer = TextNormalizer()
 
-    /** Null when [text] is not one of the phrases above. */
     fun evaluate(text: String): CalculatorResult? {
         val echo = text.trim()
         if (echo.isEmpty() || echo.length > MAX_LENGTH) return null
@@ -25,7 +16,6 @@ class PercentPhrase(locale: Locale) {
         return ofBase(folded, echo) ?: share(folded, echo) ?: change(folded, echo)
     }
 
-    /** "15 % z 200" — the part. */
     private fun ofBase(folded: String, echo: String): CalculatorResult? {
         val match = OF_BASE.matchEntire(folded) ?: return null
         val percent = number(match.groupValues[1]) ?: return null
@@ -33,7 +23,6 @@ class PercentPhrase(locale: Locale) {
         return value(echo, base.multiply(percent).movePointLeft(2))
     }
 
-    /** "30 z 200 v procentech" — the share, answered with its percent sign. */
     private fun share(folded: String, echo: String): CalculatorResult? {
         val match = SHARE.matchEntire(folded) ?: return null
         val part = number(match.groupValues[1]) ?: return null
@@ -43,7 +32,6 @@ class PercentPhrase(locale: Locale) {
         return CalculatorResult.Value(echo, "${formatter.format(percent, SIGNIFICANT_DIGITS)} %")
     }
 
-    /** "o kolik procent je 230 víc než 200" — the signed change against the second number. */
     private fun change(folded: String, echo: String): CalculatorResult? {
         val match = CHANGE.matchEntire(folded) ?: return null
         val value = number(match.groupValues[1]) ?: return null

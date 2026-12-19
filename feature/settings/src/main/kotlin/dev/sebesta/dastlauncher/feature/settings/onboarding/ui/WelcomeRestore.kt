@@ -16,16 +16,6 @@ import dev.sebesta.dastlauncher.feature.settings.backup.BackupStepDialogs
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupUiState
 import dev.sebesta.dastlauncher.feature.settings.backup.progressLabel
 
-/**
- * The welcome screen with the backup page's import flow over it (settings spec rules 51 to 62): the same password,
- * refusal, confirmation and report dialogs, drawn over the first run instead of over the Backup and reset page.
- *
- * The screen stays behind them, so a cancelled import leaves the user where they were. The line under the buttons
- * says a file is being read or written while the import works.
- *
- * @param onRequestRestore the button was pressed: the first run waits and the host opens the picker.
- * @param onBackupEvent an answer from a dialog; the host hands it to the backup state machine.
- */
 @Composable
 internal fun WelcomeWithRestore(
     state: OnboardingUiState.Welcome,

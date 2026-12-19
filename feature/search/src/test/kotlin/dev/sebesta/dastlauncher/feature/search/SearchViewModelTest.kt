@@ -72,7 +72,6 @@ import org.junit.Rule
 import org.junit.Test
 
 class SearchViewModelTest : SearchViewModelFixture() {
-
     @Test
     fun `empty text shows the hint and Enter does nothing`() = runTest {
         val viewModel = viewModel()
@@ -137,7 +136,6 @@ class SearchViewModelTest : SearchViewModelFixture() {
         answer("ma", SearchSource.Apps, hit, best = hit)
         assertEquals(listOf("Maps"), viewModel.appRows().map { (it as SearchRow.App).label })
 
-        // The new run has not answered yet: no rows, chips or best match of "ma" may show or be tapped.
         viewModel.type("mai")
         assertEquals("mai", viewModel.state.text)
         assertTrue(viewModel.state.chips.isEmpty())

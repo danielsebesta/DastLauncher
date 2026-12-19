@@ -32,18 +32,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the pause screen mid-countdown and finished, in light, dark, 200 % font scale and right to left, in dark
- * at 200 % font scale and in a seeded colour scheme.
- *
- * The stateless [UsageBreakerScreen] is rendered directly with a frozen [UsageBreakerUiState], never
- * [UsageBreakerPause]: the pause owns the ticking clock, so going through it would let the captured
- * seconds, progress and breath scale drift between runs. The mid-countdown fixture is the one the
- * screen's own preview uses; the finished fixture is what the countdown reports once its time is gone.
- *
- * Record with `./gradlew :feature:usagebreaker:recordRoborazziDebug`; any other test run compares
- * against the goldens in `src/test/screenshots`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h720dp-xhdpi")

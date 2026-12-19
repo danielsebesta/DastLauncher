@@ -90,7 +90,6 @@ class WidgetsViewModelTest {
         savedState = saved,
     )
 
-    /** What an earlier process left behind: a widget waiting on the provider's configure screen. */
     private suspend fun leftWhileConfiguring(): WidgetBindStep.Configure =
         WidgetBindCoordinator(host, manager, store, FakeWidgetProfiles()).begin(selection(needsSetup), widthDp = 360)
             as WidgetBindStep.Configure

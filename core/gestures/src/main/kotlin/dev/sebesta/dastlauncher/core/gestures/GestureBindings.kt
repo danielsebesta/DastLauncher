@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.core.gestures
 
-/**
- * The seven configurable bindings. Defaults match the gestures spec section 2.1 table.
- * Two gestures may share an action, and [GestureAction.Nothing] is allowed on every row.
- */
 data class GestureBindings(
     val swipeUp: GestureAction = GestureAction.OpenSearch,
     val swipeDown: GestureAction = GestureAction.NotificationShade,

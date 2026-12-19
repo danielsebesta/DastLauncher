@@ -5,7 +5,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The bundled bang table. Prefixes are whole tokens, and a bang with no query has nothing to open. */
 class BangParserTest {
     @Test
     fun `a bang keeps the site and encodes the query`() {

@@ -21,11 +21,9 @@ class DatedTimeZoneConverterTest {
         assertEquals("07:00", winter.convert("15:00 Tokyo zítra")?.time)
         assertEquals("07:00", winter.convert("15:00 Tokyo tomorrow")?.time)
         assertEquals("07:00", winter.convert("15:00 Tokyo 2026-01-16")?.time)
-        // London is one hour behind Prague in winter, and still one in summer: both move.
         assertEquals("10:00", winter.convert("9:00 London 2026-01-16")?.time)
         val summer = converter("2026-07-15T12:00:00Z")
         assertEquals("10:00", summer.convert("9:00 London 2026-07-16")?.time)
-        // Tokyo does not move: the same wall time is an hour earlier in Prague in summer.
         assertEquals("08:00", summer.convert("15:00 Tokyo 2026-07-16")?.time)
     }
 

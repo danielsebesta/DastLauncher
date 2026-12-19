@@ -42,10 +42,6 @@ internal interface NotificationsModule {
 @Module
 @InstallIn(SingletonComponent::class)
 internal object NotificationsProvides {
-    /**
-     * The single in-memory store. Its own package is dropped on arrival, so a notification DastLauncher is required to
-     * post never shows up as a row indicator.
-     */
     @Provides
     @Singleton
     fun notificationStore(@ApplicationContext context: Context): NotificationStore =

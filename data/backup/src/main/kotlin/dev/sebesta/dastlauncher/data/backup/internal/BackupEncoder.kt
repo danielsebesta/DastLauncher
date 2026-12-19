@@ -15,8 +15,6 @@ import dev.sebesta.dastlauncher.data.backup.WebSearchEngine
 import dev.sebesta.dastlauncher.data.backup.WidgetPlacement
 
 internal fun encodeBackup(document: BackupDocument): String {
-    // Writing a newer document back out would silently drop its unknown fields and
-    // pretend the result is the current format version.
     require(document.formatVersion == BackupCodec.FORMAT_VERSION) {
         "Only format version ${BackupCodec.FORMAT_VERSION} can be written"
     }
@@ -38,13 +36,9 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     fields["popupContent"] = jsonArray(document.layout.popupContent.map { popupContentNode(it) })
     fields["iconChoices"] = jsonArray(document.layout.iconChoices.map { iconNode(it) })
     fields["widgets"] = jsonArray(document.layout.widgets.map { widgetNode(it) })
-    // Only a document that carries the section writes it: re-encoding a file from before listed
-    // shortcuts must not invent an empty section that would clear the registry on import.
     document.layout.listedShortcuts?.let { listed ->
         fields["listedShortcuts"] = jsonArray(listed.map { listedShortcutNode(it) })
     }
-    // Same rule for modes: only a document that carries the section writes it, and the section has
-    // no wallpaper or NFC field to leak.
     document.layout.modes?.let { modes ->
         fields["modes"] = jsonArray(modes.map { modeNode(it) })
     }

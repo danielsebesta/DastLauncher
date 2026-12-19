@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.settings.backup.fakes
 import android.net.Uri
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupDocuments
 
-/** The document provider a test needs: bytes in memory, and a record of what was asked of it. */
 internal class FakeBackupDocuments : BackupDocuments {
     val written = mutableMapOf<Uri, ByteArray>()
 

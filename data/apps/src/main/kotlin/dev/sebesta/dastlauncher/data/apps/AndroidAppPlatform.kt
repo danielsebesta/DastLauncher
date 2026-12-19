@@ -59,7 +59,6 @@ internal class AndroidAppPlatform @Inject constructor(
 
     override fun profiles(): List<PlatformProfile> = launcherApps.profiles.mapNotNull { user ->
         val serial = userManager.getSerialNumberForUser(user).takeIf { it >= 0 } ?: return@mapNotNull null
-        // A profile the system does not describe may be a private space we were not told of: list it nowhere.
         val kind = kindOf(user) ?: return@mapNotNull null
         users[serial] = user
         PlatformProfile(
@@ -70,7 +69,6 @@ internal class AndroidAppPlatform @Inject constructor(
         )
     }
 
-    // Disabled and instant apps are not in the list: the system leaves them out for other apps.
     override fun activities(profileSerial: Long, packageName: String?): List<PlatformActivity> =
         launcherApps.getActivityList(packageName, user(profileSerial)).map { it.toPlatformActivity() }
 
@@ -158,7 +156,6 @@ internal class AndroidAppPlatform @Inject constructor(
             changed(user, *packageNames)
 
         override fun onPackagesUnavailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) {
-            // An update in progress: the entry keeps its place and takes the new label when the update is available.
             if (!replacing) changed(user, *packageNames)
         }
 
@@ -172,7 +169,6 @@ internal class AndroidAppPlatform @Inject constructor(
             serialOf(user)?.let { send(PlatformEvent.LoadingProgressChanged(it, packageName, progress)) }
         }
 
-        // Android 16: the private space's hide-when-locked setting changed; it has no broadcast.
         override fun onUserConfigChanged(launcherUserInfo: LauncherUserInfo) = send(PlatformEvent.ProfilesChanged)
 
         private fun changed(user: UserHandle, vararg packageNames: String) {

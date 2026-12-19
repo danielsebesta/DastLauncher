@@ -83,7 +83,6 @@ class VerticalSwipeThresholdTest {
     @Test
     fun `axis must be vertical by more than twice the horizontal travel`() {
         recognizer.onDown(40f, 200f, 0L, emptySpace())
-        // 80 up and 50 sideways: vertical is not more than twice horizontal.
         recognizer.onMove(40f + 50f, 200f - 80f, 50L)
         val outcome = recognizer.onUp(40f + 50f, 200f - 80f, 100L, 0f, -500f)
         assertEquals(GestureOutcome.None, outcome)

@@ -5,7 +5,6 @@ import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.PlaybackState
 
-/** Delegates to one `MediaController`. The key is identity-based: it is stable while we keep this wrapper. */
 internal class AndroidSessionController(
     private val controller: MediaController,
 ) : SessionController {

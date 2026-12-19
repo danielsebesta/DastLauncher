@@ -14,7 +14,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The field menu writes each option to the store that already owns it. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchMenuHostTest {
     @Test

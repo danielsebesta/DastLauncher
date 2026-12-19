@@ -23,7 +23,6 @@ class ModeLifecycleTest {
     private val plain = LauncherMode(id = "plain", name = "Plain")
     private val modes = listOf(work, evening, plain)
 
-    // Monday 08:00: no schedule active unless a test says otherwise.
     private fun step(
         state: ModeLifecycleState,
         event: ModeLifecycleEvent,
@@ -41,7 +40,6 @@ class ModeLifecycleTest {
         val started = step(ModeLifecycleState(), ModeLifecycleEvent.Foregrounded)
         assertTrue(ModeLifecycleEffect.StartReader in started.effects)
         assertTrue(ModeLifecycleEffect.RescheduleBoundaryAlarm in started.effects)
-        // First evaluation announces nothing and commits no undo.
         assertFalse(started.effects.any { it is ModeLifecycleEffect.Announce })
         assertFalse(started.effects.any { it is ModeLifecycleEffect.CommitUndo })
 
@@ -65,14 +63,12 @@ class ModeLifecycleTest {
         assertEquals(ModeActivation.Nfc, tap.active.activation)
         state = tap.state
 
-        // Rediscovery while held (presence-check repeats) changes nothing.
         for (atMs in listOf(10_400L, 11_000L, 11_499L)) {
             val held = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs))
             assertTrue("held at $atMs", held.effects.isEmpty())
             assertEquals("work", held.active.mode?.id)
         }
 
-        // After the guard window the same tag is a deliberate second tap.
         val second = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 11_500))
         assertNull(second.active.mode)
         assertNull(second.state.nfcActiveModeId)
@@ -108,7 +104,6 @@ class ModeLifecycleTest {
 
     @Test
     fun `manual pin beats nfc and unpinning never resurrects the nfc activation`() {
-        // NFC active first, then the user pins another mode in settings.
         var state = foregrounded()
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
         val pinned = step(state, ModeLifecycleEvent.ModesOrPinChanged, manualModeId = "plain")
@@ -117,7 +112,6 @@ class ModeLifecycleTest {
         assertNull(pinned.state.nfcActiveModeId)
         state = pinned.state
 
-        // A tap while pinned changes nothing and says why.
         val tap = step(
             state,
             ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 20_000),
@@ -129,7 +123,6 @@ class ModeLifecycleTest {
         )
         assertEquals("plain", tap.active.mode?.id)
 
-        // Unpinning returns to automatic/schedule, not to the old NFC mode.
         val unpinned = step(tap.state, ModeLifecycleEvent.ModesOrPinChanged, manualModeId = null)
         assertNull(unpinned.active.mode)
         assertNull(unpinned.state.nfcActiveModeId)
@@ -141,7 +134,6 @@ class ModeLifecycleTest {
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000)).state
         assertEquals("work", state.activeModeId)
 
-        // Reboot: brand-new state, then restart + foreground.
         val restarted = step(
             ModeLifecycleState(),
             ModeLifecycleEvent.ProcessRestarted,
@@ -152,7 +144,6 @@ class ModeLifecycleTest {
         assertNull(back.active.mode)
         assertFalse(back.effects.any { it is ModeLifecycleEffect.Announce })
 
-        // The persisted manual pin and the schedule still apply after restart.
         val pinSurvives = step(
             ModeLifecycleState(),
             ModeLifecycleEvent.ProcessRestarted,
@@ -174,12 +165,10 @@ class ModeLifecycleTest {
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 10_000)).state
         state = step(state, ModeLifecycleEvent.Backgrounded).state
 
-        // Alarm fires while the user is in another app.
         val boundary = step(state, ModeLifecycleEvent.BoundaryFired, minute = 17 * 60)
         assertNull(boundary.active.mode)
         assertNull(boundary.state.nfcActiveModeId)
         assertTrue(ModeLifecycleEffect.RescheduleBoundaryAlarm in boundary.effects)
-        // No speech while backgrounded; it is held instead.
         assertFalse(boundary.effects.any { it is ModeLifecycleEffect.Announce })
         assertEquals(ModeAnnouncement.Automatic, boundary.state.pendingAnnouncement)
 
@@ -205,7 +194,6 @@ class ModeLifecycleTest {
         ).state
         assertTrue(state.wallpaperCaptureHeld)
 
-        // Mode to mode: apply the new wallpaper without recapturing.
         val across = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 20_000))
         assertTrue(
             ModeLifecycleEffect.ApplyWallpaper(
@@ -219,7 +207,6 @@ class ModeLifecycleTest {
             ModeLifecycleEvent.WallpaperApplied("evening", captureHeld = true),
         ).state
 
-        // Leaving modes restores the original pre-mode wallpaper.
         val leave = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 30_000))
         assertNull(leave.active.mode)
         assertTrue(ModeLifecycleEffect.RestoreWallpaper in leave.effects)
@@ -231,7 +218,6 @@ class ModeLifecycleTest {
     fun `without a capture nothing is restored and a failed apply is retried later`() {
         var state = foregrounded()
         val enter = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
-        // OEM refused the capture but the apply itself worked.
         state = step(
             enter.state,
             ModeLifecycleEvent.WallpaperApplied("work", captureHeld = false),
@@ -239,7 +225,6 @@ class ModeLifecycleTest {
         val leave = step(state, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 20_000))
         assertFalse(ModeLifecycleEffect.RestoreWallpaper in leave.effects)
 
-        // Failed apply forgets the applied marker, so the next evaluation retries.
         var retryState = foregrounded()
         val failedEnter = step(retryState, ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 10_000))
         retryState = step(
@@ -280,7 +265,6 @@ class ModeLifecycleTest {
     fun `clock change re-derives from the clock and ends nfc activation`() {
         var state = foregrounded()
         state = step(state, ModeLifecycleEvent.TagDiscovered("tag-evening", atMs = 10_000)).state
-        // Clock jumps into the work window: schedule wins, NFC is over.
         val jumped = step(state, ModeLifecycleEvent.ClockChanged, minute = 10 * 60)
         assertEquals("work", jumped.active.mode?.id)
         assertEquals(ModeActivation.Schedule, jumped.active.activation)
@@ -290,7 +274,6 @@ class ModeLifecycleTest {
 
     @Test
     fun `same mode by schedule then nfc announces the reason without committing undo`() {
-        // Monday 10:00: work is schedule-active already.
         val state = foregrounded(minute = 10 * 60)
         assertEquals("work", state.activeModeId)
         val tap = step(
@@ -305,7 +288,6 @@ class ModeLifecycleTest {
         )
         assertFalse(tap.effects.any { it is ModeLifecycleEffect.CommitUndo })
 
-        // Second tap: back to schedule for the same mode, said honestly.
         val second = step(
             tap.state,
             ModeLifecycleEvent.TagDiscovered("tag-work", atMs = 20_000),

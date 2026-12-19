@@ -5,7 +5,6 @@ import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetProviderInfo
 import android.os.Bundle
 
-/** The [android.appwidget.AppWidgetHost] calls DastLauncher makes, so logic and tests do not need the platform host. */
 interface WidgetHostGateway {
     fun startListening()
 
@@ -19,6 +18,5 @@ interface WidgetHostGateway {
 
     fun createView(appWidgetId: Int, info: AppWidgetProviderInfo): AppWidgetHostView
 
-    /** Starts the provider's configure screen through the host, which also works across profiles. */
     fun startConfigureActivity(activity: Activity, appWidgetId: Int, requestCode: Int, options: Bundle?)
 }

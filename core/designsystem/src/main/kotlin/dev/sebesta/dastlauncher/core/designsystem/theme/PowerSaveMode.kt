@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-/** Whether battery saver is on, now and after every change (`PowerManager.ACTION_POWER_SAVE_MODE_CHANGED`). */
 fun powerSaveModeFlow(context: Context): Flow<Boolean> = callbackFlow {
     val powerManager = context.getSystemService(PowerManager::class.java)
     val receiver = object : BroadcastReceiver() {
@@ -35,7 +34,6 @@ fun powerSaveModeFlow(context: Context): Flow<Boolean> = callbackFlow {
     awaitClose { context.unregisterReceiver(receiver) }
 }.distinctUntilChanged().conflate()
 
-/** True while battery saver is on; reads again whenever the platform reports a change. */
 @Composable
 fun rememberPowerSaveMode(): State<Boolean> {
     val context = LocalContext.current

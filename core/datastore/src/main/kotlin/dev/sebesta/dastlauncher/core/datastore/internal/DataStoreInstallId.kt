@@ -6,7 +6,6 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.flow.first
 
-/** The settings copy of the install ID, held in the same store as every other setting. */
 internal class DataStoreInstallId(private val store: DataStore<Preferences>) : SettingsInstallId {
     override suspend fun installId(): String? = store.data.first()[INSTALL_ID]
 

@@ -91,7 +91,6 @@ class OnboardingViewModelTest {
         viewModel.loadedUiState().test {
             assertEquals(OnboardingUiState.Welcome(), awaitItem())
 
-            // The user picks DastLauncher in the system's settings, so nothing reports an answer here.
             homeRole.isHomeAppOnDevice = true
             viewModel.refreshHomeRole()
             assertEquals(OnboardingUiState.Ready, awaitItem())
@@ -113,7 +112,6 @@ class OnboardingViewModelTest {
         }
     }
 
-    /** The Ready screen stays until it is passed, so the event for that must find it still on screen. */
     @Test
     fun onlyTheReadyScreenFinishesOnboarding() = runTest {
         val viewModel = viewModel()
@@ -187,14 +185,12 @@ class OnboardingViewModelTest {
 
             assertEquals(OnboardingUiState.Welcome(restoreStopped = true), awaitItem())
 
-            // The next attempt takes the line away and waits for its file.
             viewModel.onEvent(OnboardingEvent.RestoreRequested)
             assertEquals(OnboardingUiState.Welcome(restoring = true), awaitItem())
         }
         assertFalse(preferences.isFinishedNow)
     }
 
-    // Whether the initial Loading value reaches the collector depends on dispatch timing, so the tests skip it.
     private fun OnboardingViewModel.loadedUiState() =
         uiState.filterNot { it == OnboardingUiState.Loading }
 }

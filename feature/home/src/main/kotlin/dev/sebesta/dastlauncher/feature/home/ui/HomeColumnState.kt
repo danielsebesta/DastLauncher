@@ -33,49 +33,32 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/**
- * The home column's scroll position and everything the rail does to it. Moves are immediate: a rail selection shows
- * its section in the first frame after the touch (spec rules 8 and 25); only the return to rest is animated.
- */
 @Stable
 internal class HomeColumnState(
     val listState: LazyListState,
     private val scope: CoroutineScope,
     initialList: AppListState = AppListState.Closed,
 ) {
-    /** The index of the first item of each rail entry, entry 0 being the favourites at the start of the column. */
     var entryItemIndexes: List<Int> = listOf(0)
 
     var reducedMotion = false
     var maskWhileScrubbing = true
 
-    /**
-     * How far past the top line a jumped-to section is scrolled, in pixels, so that in a short window it lands in the
-     * upper part of the screen instead of under the tall header's old place (spec rule 31).
-     */
     var landingLift = 0
 
-    /** 1 while the others are masked, back to 0 as they fade in after a scrub (spec rule 31). */
     val mask = Animatable(0f)
 
-    /** The column's dip while an open list closes; see [ListCloseFade]. */
     val closeFade = ListCloseFade(scope)
 
-    /**
-     * How the column fades when an open list closes, set by the composition. Without one (a column built outside a
-     * composition, as in tests) the list closes at once.
-     */
     var closeFadeSpec: AnimationSpec<Float>? = null
 
     private var position by mutableStateOf<ColumnPosition>(ColumnPosition.Free)
 
-    /** The entry scrubbed last; kept after the finger lifts so it stays visible while the others fade back in. */
     var lastScrubbedEntry by mutableStateOf<Int?>(null)
         private set
 
     private var remembered = ScrollPosition(0, 0)
 
-    /** Whether the A–Z list is open; at rest home shows only the favourites (design brief section 1). */
     var list by mutableStateOf(initialList)
         private set
 
@@ -92,10 +75,6 @@ internal class HomeColumnState(
         listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0
     }
 
-    /**
-     * How far the column is scrolled from rest, in pixels, for what moves with it, like the header. Once the first item
-     * has left the screen, everything above has gone too, and this is infinite.
-     */
     val scrolledFromRest: Float
         get() = if (listState.firstVisibleItemIndex == 0) {
             listState.firstVisibleItemScrollOffset.toFloat()
@@ -103,13 +82,11 @@ internal class HomeColumnState(
             Float.POSITIVE_INFINITY
         }
 
-    /** The rail entry the column shows now: the last one whose first item is at or above the top of the column. */
     val shownEntry: Int by derivedStateOf {
         val first = listState.firstVisibleItemIndex
         entryItemIndexes.indexOfLast { it <= first }.coerceAtLeast(0)
     }
 
-    /** The column's position before a first rail tap so a double-tap lock can restore it cleanly. */
     val snapshot: ColumnSnapshot
         get() = ColumnSnapshot(
             list = list,
@@ -118,7 +95,6 @@ internal class HomeColumnState(
             itemOffset = listState.firstVisibleItemScrollOffset,
         )
 
-    /** A finger came down on the rail strip: the list opens before the first selection moves the column. */
     fun onRailTouched() {
         closeFade.cancel()
         listOpenBeforeTouch = listOpen
@@ -139,7 +115,6 @@ internal class HomeColumnState(
         if (!listOpenBeforeTouch) returnToRest()
     }
 
-    /** Back, Home or home being stopped: the list closes and the column goes back to its start. */
     fun returnToRest(animated: Boolean = true) {
         val spec = closeFadeSpec?.takeUnless { reducedMotion }
         if (spec != null && animated && listOpen) {
@@ -151,11 +126,9 @@ internal class HomeColumnState(
         val wasOpen = listOpen
         showTicket++
         list = AppListMachine.reduce(list, AppListInput.ReturnedToRest)
-        // An open list snaps back under its fading scrim; only favourites that overflow the screen scroll home.
         apply(ColumnInput.ReturnedToRest, animated && !wasOpen)
     }
 
-    /** Restores the column after a rail double-tap so tapping the rail twice never leaves the list jumped. */
     fun restoreSnapshot(snapshot: ColumnSnapshot) {
         closeFade.cancel()
         showTicket++
@@ -169,7 +142,6 @@ internal class HomeColumnState(
         listState.requestScrollToItem(snapshot.itemIndex, snapshot.itemOffset)
     }
 
-    /** A jump with no finger on the rail: the accessibility action, a key or a set-progress request. */
     fun jumpTo(entry: Int) {
         if (entry <= 0) {
             returnToRest()
@@ -180,7 +152,6 @@ internal class HomeColumnState(
         }
     }
 
-    /** The column reached its start or left it; ignored while a finger is on the rail. */
     fun onAtTopChanged(atTop: Boolean) {
         if (scrubbedEntry == null) list = AppListMachine.reduce(list, AppListInput.ColumnAtTopChanged(atTop))
     }
@@ -210,10 +181,6 @@ internal class HomeColumnState(
         }
     }
 
-    /**
-     * Moves the column to [item] in the next frame. The list may have opened in this same touch, so its rows only
-     * join the column at the next measure; until then the move waits, and a newer move replaces a waiting one.
-     */
     fun showItem(item: Int, offset: Int = 0) {
         val ticket = ++showTicket
         if (item < listState.layoutInfo.totalItemsCount) {
@@ -229,10 +196,6 @@ internal class HomeColumnState(
     private data class ScrollPosition(val item: Int, val offset: Int)
 
     companion object {
-        /**
-         * Keeps whether the list is open across a rotation or process death, next to the list's own saved scroll
-         * position, so the two never disagree when home comes back.
-         */
         fun saver(listState: LazyListState, scope: CoroutineScope): Saver<HomeColumnState, List<Boolean>> = Saver(
             save = { listOf(it.list.open, it.list.hasLeftTop) },
             restore = { (open, hasLeftTop) -> HomeColumnState(listState, scope, AppListState(open, hasLeftTop)) },
@@ -275,7 +238,6 @@ internal fun rememberHomeColumnState(
     LaunchedEffect(column) { snapshotFlow { column.atRest }.collect(column::onAtTopChanged) }
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    // Only a new request returns to rest: the count home is recreated with, after a rotation, is one already served.
     var servedRestRequests by rememberSaveable { mutableIntStateOf(state.restRequests) }
     LaunchedEffect(state.restRequests) {
         if (state.restRequests == servedRestRequests) return@LaunchedEffect
@@ -285,13 +247,6 @@ internal fun rememberHomeColumnState(
     return column
 }
 
-/**
- * The first item of each rail entry, for a column that starts with [leadingItems] cards, then [favouriteCount]
- * favourites and [suggestionCount] suggestions at their end, under a caption item when any suggestion shows
- * (spec rules 4 and 13, parity H5). The home entry is the start of the column; after the sections come
- * [trailingItemsBeforeSettings] items that have no rail entry — the "DastLauncher" section and the profile rows —
- * and Settings is always last (rule 18).
- */
 internal fun entryItemIndexes(
     leadingItems: Int,
     favouriteCount: Int,
@@ -308,10 +263,6 @@ internal fun entryItemIndexes(
     return listOf(0) + sectionIndexes + settingsIndex
 }
 
-/**
- * The lazy-column index of the private-space header: after the letter sections, the "DastLauncher" section and
- * the work row. The apps under the header follow it, so collapsing them does not move this index.
- */
 internal fun privateSpaceHeaderIndex(
     leadingItems: Int,
     favouriteCount: Int,
@@ -326,5 +277,4 @@ internal fun privateSpaceHeaderIndex(
     return firstSection + sectionItems + dastLauncherItems + if (hasWorkRow) 1 else 0
 }
 
-/** With no favourites the column starts with one line of text instead. */
 internal fun favouritesItemCount(favouriteCount: Int): Int = maxOf(favouriteCount, 1)

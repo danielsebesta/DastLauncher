@@ -9,11 +9,6 @@ import androidx.compose.material3.SelectableChipColors
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Shape
 
-/**
- * One chip look for the whole search screen (polish audit S6): fully rounded, tonal, no outline. A resting chip is a
- * `surfaceContainerHigh` pill, the field's own container role; the chosen filter and the best-match action take
- * `secondaryContainer`, the role of the best-match row, and always add an icon so the state is never colour alone.
- */
 internal object SearchChipDefaults {
     val shape: Shape = CircleShape
 

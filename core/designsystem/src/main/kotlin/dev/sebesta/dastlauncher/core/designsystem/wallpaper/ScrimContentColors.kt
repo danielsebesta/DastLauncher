@@ -8,10 +8,6 @@ import androidx.compose.ui.graphics.Shadow
 import dev.sebesta.dastlauncher.core.designsystem.theme.GLANCE_CLOCK_MUTED_ALPHA
 import dev.sebesta.dastlauncher.core.designsystem.theme.LocalOnWallpaperColors
 
-/**
- * Gives content that normally sits on the wallpaper the surface roles while the solid Material You scrim is under it
- * (design brief section 5, layer 3): the list, search and full popups read like any surface, without shadow.
- */
 @Composable
 fun ProvideScrimContentColors(onScrim: Boolean, content: @Composable () -> Unit) {
     if (!onScrim) {
@@ -26,7 +22,6 @@ fun ProvideScrimContentColors(onScrim: Boolean, content: @Composable () -> Unit)
         scrim = Color.Transparent,
         topScrim = Color.Transparent,
         shadow = Shadow.None,
-        // On the scrim a control sits on a surface of the theme, so both choices are the theme's own.
         lightWallpaperAccents = scheme.wallpaperAccents(),
         darkWallpaperAccents = scheme.wallpaperAccents(),
     )

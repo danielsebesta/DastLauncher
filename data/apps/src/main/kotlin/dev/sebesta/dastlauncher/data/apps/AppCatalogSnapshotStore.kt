@@ -8,10 +8,6 @@ import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
-/**
- * Reads and writes the cold-start [AppCatalogSnapshot] in `cacheDir` so the first frame renders without waiting for
- * `PackageManager`. Private Space entries are never persisted.
- */
 internal interface AppCatalogSnapshotStore {
     fun read(): AppCatalogSnapshot?
 

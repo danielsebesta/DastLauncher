@@ -20,10 +20,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import dev.sebesta.dastlauncher.data.backup.WidgetSurface as BackupWidgetSurface
 
-/**
- * The widget stack fields of the backup bridge: export carries the stack membership, import restores it as one
- * shared outer position, and a stack that would keep fewer than two members dissolves (widgets spec rules 2.2, 27).
- */
 @RunWith(RobolectricTestRunner::class)
 class BackupWidgetStackBridgeTest {
     private val context: Context = ApplicationProvider.getApplicationContext()

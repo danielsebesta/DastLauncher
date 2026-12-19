@@ -23,7 +23,6 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
-/** What the alarm does when it fires: count, post once, arm the next time. */
 class SummaryDigestTest {
     private val chat = appEntry("dev.example.chat", "Chat")
     private val mail = appEntry("dev.example.mail", "Mail")
@@ -97,7 +96,6 @@ class SummaryDigestTest {
         digest.fire()
 
         val printed = notifier.posted.joinToString(" ") { it.toString() }
-        // The sheet held a title and a body built on the sentinel key; none of it may reach what is printed.
         listOf(SENTINEL_TITLE, SENTINEL_KEY, "Body $SENTINEL_KEY", chat.label).forEach { leak ->
             assertTrue("the digest printed $leak", !printed.contains(leak))
         }

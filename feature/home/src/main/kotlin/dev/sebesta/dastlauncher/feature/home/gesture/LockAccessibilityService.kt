@@ -23,16 +23,8 @@ import android.content.Context
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 
-/**
- * Locking the screen is the only thing this service ever does: `performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)`
- * when a bound gesture asks. It reads no accessibility events and no screen content (the app's
- * `lock_accessibility_service.xml` config declares no event types and no window access), and it is off until
- * the user turns it on in the system accessibility settings. Adapted from ARK-Launcher's lock-only service;
- * home reaches it through [ScreenLocker], the one-interface shape of mu-launcher's lock actions.
- */
 @SuppressLint("AccessibilityPolicy")
 class LockAccessibilityService : AccessibilityService() {
-
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
@@ -50,10 +42,8 @@ class LockAccessibilityService : AccessibilityService() {
     companion object {
         private var instance: LockAccessibilityService? = null
 
-        /** Locks the screen; false when the service is not enabled (or not yet connected). */
         fun lock(): Boolean = instance?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) ?: false
 
-        /** Whether the user has allowed the service in the system accessibility settings. */
         fun isEnabled(context: Context): Boolean {
             val enabled = Settings.Secure.getString(
                 context.contentResolver,

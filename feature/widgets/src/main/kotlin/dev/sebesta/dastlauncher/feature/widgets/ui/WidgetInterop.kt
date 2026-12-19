@@ -24,18 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
 
-/**
- * The only place a platform widget view enters Compose. Home's arbiter owns the touch: it reads where the widget is
- * from [onBoundsChange], and when it decides a touch is a long-press it calls back into the slot, where
- * [DastAppWidgetHostView.claimTouch] lets go of the touch.
- *
- * Uses [heightIn] with [minHeightDp]..[maxHeightDp] and sets [AppWidgetHostView.setMinimumHeight]. Callers pass the
- * same value twice for the user's exact height; with enlarged text they pass a higher [maxHeightDp], so wrapping
- * widget content at 200 % font scale can expand without clipping.
- *
- * @param label what TalkBack reads for the widget, such as "Weather, work".
- * @param optionsActionLabel the TalkBack action that does what a long-press does.
- */
 @Composable
 internal fun HostedWidgetView(
     view: AppWidgetHostView,
@@ -125,12 +113,10 @@ private fun MutableList<CustomAccessibilityAction>.addAction(label: String, onAc
     )
 }
 
-/** A provider's generated preview, drawn by the platform from its [RemoteViews]. */
 @Composable
 internal fun GeneratedWidgetPreview(views: RemoteViews, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { context ->
-            // A malformed generated preview from another app must not crash the picker.
             FrameLayout(context).also { parent ->
                 runCatching { parent.addView(views.apply(context, parent)) }
             }

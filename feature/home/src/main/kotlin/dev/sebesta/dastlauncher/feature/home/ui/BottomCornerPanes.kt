@@ -25,11 +25,6 @@ import dev.sebesta.dastlauncher.feature.home.dastbutton.toHomeEvent
 
 private const val DAST_BUTTON_HIDDEN_SCALE = 0.8f
 
-/**
- * The bottom corner on the thumb side and the one button in it, the Dast Button (parity L7, X5): above the
- * navigation bar by 16 dp and 20 dp in from the side edge (design brief section 3). Turned off, nothing is composed,
- * and turning it on or off animates enter and exit while retaining the last valid button state.
- */
 @Composable
 internal fun BoxScope.BottomCornerPanes(scene: HomeScene, onEvent: (HomeEvent) -> Unit) {
     val button = scene.state.dastButton
@@ -41,7 +36,6 @@ internal fun BoxScope.BottomCornerPanes(scene: HomeScene, onEvent: (HomeEvent) -
         val spatial = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
         RetainedAnimatedVisibility(
             value = button,
-            // The button grows out of its own corner and shrinks back into it, not around its centre.
             enter = spatialFadeIn(
                 effects,
                 spatial,
@@ -54,8 +48,6 @@ internal fun BoxScope.BottomCornerPanes(scene: HomeScene, onEvent: (HomeEvent) -
                 targetScale = DAST_BUTTON_HIDDEN_SCALE,
                 transformOrigin = thumbCornerOrigin(thumbSideIsRight),
             ),
-            // The button steps aside while the rail is scrubbed, so the scene under the last glyphs stays clear. Read
-            // in the layer phase only: the scrub never recomposes the corner.
             modifier = Modifier
                 .align(alignment)
                 .graphicsLayer { alpha = 1f - gestures.controller.strength.value.coerceIn(0f, 1f) },

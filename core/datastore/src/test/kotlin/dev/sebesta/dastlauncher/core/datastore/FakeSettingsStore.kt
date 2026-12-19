@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.core.datastore
 import dev.sebesta.dastlauncher.core.datastore.internal.SettingsInstallId
 import java.io.File
 
-/** The settings store as a file of `key=value` lines, so a test reads and writes one plain file. */
 internal class FakeSettingsStore(private val file: File) : SettingsInstallId {
     override suspend fun installId(): String? = read()[INSTALL_ID]
 

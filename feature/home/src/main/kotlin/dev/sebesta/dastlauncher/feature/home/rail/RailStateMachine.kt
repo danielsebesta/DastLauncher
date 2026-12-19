@@ -2,7 +2,6 @@ package dev.sebesta.dastlauncher.feature.home.rail
 
 import kotlin.math.floor
 
-/** The rail's scrub gesture as a pure function (home and rail spec rules 25 to 35). */
 internal object RailStateMachine {
     fun reduce(state: RailState, input: RailInput, config: RailConfig): RailTransition = when (input) {
         is RailInput.Down -> down(state, input, config)
@@ -37,7 +36,6 @@ internal object RailStateMachine {
         return RailTransition(RailState.Idle, listOf(RailEffect.Cancelled))
     }
 
-    /** The selection stays until the finger is clearly inside another slot, which stops flicker at boundaries. */
     private fun nextSelection(selected: Int, y: Float, config: RailConfig): Int {
         val position = config.geometry.position(y)
         val staysInside = position >= selected - config.hysteresis && position < selected + 1 + config.hysteresis

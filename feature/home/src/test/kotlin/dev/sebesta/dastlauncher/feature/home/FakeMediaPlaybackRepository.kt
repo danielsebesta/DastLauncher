@@ -5,7 +5,6 @@ import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** Keeps the media card in memory and records every command home asks for. */
 internal class FakeMediaPlaybackRepository : MediaPlaybackRepository {
     val cardFlow = MutableStateFlow<MediaCardContent?>(null)
     override val card: StateFlow<MediaCardContent?> = cardFlow

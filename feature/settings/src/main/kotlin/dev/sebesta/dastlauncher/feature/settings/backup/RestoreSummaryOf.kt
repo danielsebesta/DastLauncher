@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.backup.BackupTheme
 import dev.sebesta.dastlauncher.data.backup.ImportPlan
 import dev.sebesta.dastlauncher.data.backup.SettingKey
 
-/** The confirmation of [plan], read over [document] and the sections still ticked in [selected] (rules 54-56). */
 internal fun restoreSummary(
     document: BackupDocument,
     plan: ImportPlan,

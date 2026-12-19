@@ -29,10 +29,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.util.Locale
 
-/**
- * Search rule 11: device settings is a fixed list shipped with the app, filtered to the pages the device answers, and
- * found by the page's name and its synonyms in the language the device is set to (acceptance 22).
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class SystemSettingsEntriesTest {

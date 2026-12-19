@@ -16,10 +16,6 @@ import androidx.compose.ui.semantics.semantics
 import dev.sebesta.dastlauncher.core.designsystem.theme.FontSize
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The font-size row (parity C7): the title, a live line of text drawn at the current size so the choice is felt
- * before it is picked, and the current step at the end. Tapping opens the choice dialog.
- */
 @Composable
 internal fun FontSizeSettingsRow(
     fontSize: FontSize,
@@ -59,7 +55,6 @@ internal fun FontSizeSettingsRow(
     }
 }
 
-/** The four-step choice dialog the font-size row opens. */
 @Composable
 internal fun FontSizeChoiceDialog(selected: FontSize, onSelect: (FontSize) -> Unit, onDismiss: () -> Unit) {
     SettingsChoiceDialog(

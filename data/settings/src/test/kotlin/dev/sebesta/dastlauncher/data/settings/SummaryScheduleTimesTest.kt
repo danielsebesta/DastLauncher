@@ -7,7 +7,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 
-/** Summary times and the schedule invariants: sorted, distinct, one to four times, never empty. */
 class SummaryScheduleTimesTest {
     @Test
     fun `a summary time formats as HH mm and orders by minutes of day`() {
@@ -60,7 +59,6 @@ class SummaryScheduleTimesTest {
                 SummaryTime(hour, minute)
                 fail("SummaryTime($hour, $minute) should be refused")
             } catch (expected: IllegalArgumentException) {
-                // The init require is the guard.
             }
         }
     }
@@ -134,7 +132,6 @@ class SummaryScheduleTimesTest {
             ),
         )
 
-        // Sorted, distinct, capped at four: the latest time is the one dropped.
         assertEquals(
             listOf(SummaryTime(6, 0), SummaryTime(8, 0), SummaryTime(13, 0), SummaryTime(19, 0)),
             messy.normalized().times,

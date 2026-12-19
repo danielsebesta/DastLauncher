@@ -28,10 +28,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * A home row reached from a keyboard, a gamepad or a mouse (accessibility-input spec rules 6 and 8): Enter and the
- * D-pad centre launch it, and Shift+Enter, Shift+F10, the Menu key, gamepad X and a right click open its row popup.
- */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")

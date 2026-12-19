@@ -24,13 +24,8 @@ import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/** How Settings shows one fixed Dast Button action: its name, one line on what it does, and its glyph. */
 internal data class DastButtonActionLook(val title: Int, val description: Int, val icon: ImageVector)
 
-/**
- * The name a Dast Button action goes by in Settings; an app action names its app once the index has it, and a
- * shortcut names the app it belongs to.
- */
 @Composable
 internal fun DastButtonAction.label(apps: List<GestureAppOption>): String = when (this) {
     is DastButtonAction.OpenApp -> apps.labelOf(target) ?: stringResource(R.string.settings_dast_action_app)
@@ -48,7 +43,6 @@ private fun List<GestureAppOption>.labelOf(target: GestureAction.OpenApp): Strin
         option.profile == target.profile
 }?.label
 
-/** The look of [this]; an app or a shortcut, which Settings shows by name, takes the app picker's look. */
 internal fun DastButtonAction.look(): DastButtonActionLook = LOOKS[this] ?: APP_LOOK
 
 private val APP_LOOK = DastButtonActionLook(

@@ -15,10 +15,6 @@ import androidx.compose.ui.unit.Dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 
-/**
- * The leading glyph of a [PopupRow]: a 24 dp outlined icon in `onSurfaceVariant`, centred in a [slot] as wide as
- * the icon beside it (a shortcut's 40 dp icon) so the labels of the rows in one card start on one line.
- */
 @Composable
 internal fun PopupRowIcon(
     imageVector: ImageVector,

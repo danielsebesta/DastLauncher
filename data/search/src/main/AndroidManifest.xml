@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-  <!-- Contacts are matched in memory only, so this is the one permission search needs. Nothing is written to disk. -->
   <uses-permission android:name="android.permission.READ_CONTACTS" />
 
 </manifest>

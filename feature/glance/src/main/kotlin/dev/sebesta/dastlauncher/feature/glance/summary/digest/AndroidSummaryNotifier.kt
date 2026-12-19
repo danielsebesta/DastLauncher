@@ -12,10 +12,6 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.feature.glance.R
 import javax.inject.Inject
 
-/**
- * The summary as one quiet notification: a low-importance channel with no sound or vibration, and text made of two
- * numbers. Nothing of the notifications it counts, not even an app's name, goes into it.
- */
 internal class AndroidSummaryNotifier @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : SummaryNotifier {
@@ -45,7 +41,7 @@ internal class AndroidSummaryNotifier @Inject constructor(
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .build()
-        @Suppress("MissingPermission") // areNotificationsEnabled() above is false without the grant.
+        @Suppress("MissingPermission")
         manager.notify(NOTIFICATION_ID, notification)
     }
 
@@ -63,7 +59,6 @@ internal class AndroidSummaryNotifier @Inject constructor(
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    // Home is addressed by its component, not by the HOME category, so opening the summary is not a Home press.
     private fun openSummaryIntent(): PendingIntent {
         val home = context.packageManager.resolveActivity(
             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(context.packageName),

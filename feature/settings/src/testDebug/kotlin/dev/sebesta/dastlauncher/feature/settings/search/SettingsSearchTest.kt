@@ -10,7 +10,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** The search over the real strings, in English and in Czech. */
 @RunWith(RobolectricTestRunner::class)
 internal class SettingsSearchTest {
     private val strings = ResourceSettingsStrings(ApplicationProvider.getApplicationContext<Context>())

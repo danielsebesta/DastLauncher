@@ -23,10 +23,6 @@ import dev.sebesta.dastlauncher.feature.search.model.ActionChip
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewData
 import dev.sebesta.dastlauncher.feature.search.preview.SearchPreviewTheme
 
-/**
- * What a typed phone number, email address or URL offers, then one web search per engine. The chips scroll sideways
- * at large font scales rather than wrapping (section 5).
- */
 @Composable
 internal fun ActionChipsRow(
     chips: List<ActionChip>,
@@ -56,10 +52,7 @@ private fun ActionChip(chip: ActionChip, highlighted: Boolean, onClick: () -> Un
         modifier = if (description == null) Modifier else Modifier.semantics { contentDescription = description },
         leadingIcon = when {
             highlighted -> ({ BestMatchMark(modifier = Modifier.size(AssistChipDefaults.IconSize)) })
-
-            // A web chip hands the text to an engine: the magnifier sets it apart from the filter chips.
             chip is ActionChip.Web -> ({ WebSearchMark() })
-
             else -> null
         },
         shape = SearchChipDefaults.shape,

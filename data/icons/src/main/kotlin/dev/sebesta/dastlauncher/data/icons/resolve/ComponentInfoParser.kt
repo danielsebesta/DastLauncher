@@ -1,11 +1,5 @@
 package dev.sebesta.dastlauncher.data.icons.resolve
 
-/**
- * Reads `ComponentInfo{package/class}`.
- *
- * A leading dot on the class is completed with the package name. Markers such as `:CLOCK` are not
- * part of the component identity, so they are removed before matching.
- */
 internal object ComponentInfoParser {
     private val clockToken = Regex(":[A-Za-z0-9_]+")
     private val componentInfo = Regex("""ComponentInfo\{([^/{}]+)/([^}]*)\}""")

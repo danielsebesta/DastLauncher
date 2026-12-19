@@ -33,13 +33,6 @@ import dev.sebesta.dastlauncher.feature.settings.GestureAppOption
 import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
 
-/*
- * The pickers of the gestures page (gestures spec rules 27-28 and section 2.7): the action list for one
- * row, the searchable app picker behind "Open an app", and the lock disclosure. The allowed-actions table
- * is data, in the shape of mu-launcher's gesture-as-data model (MIT).
- */
-
-/** What a row may run (gestures spec rules 21-22); "Open an app" is added by the picker itself. */
 internal fun allowedActions(gesture: ConfigurableGesture): List<GestureAction> = when (gesture) {
     ConfigurableGesture.RowSwipeTowardThumb, ConfigurableGesture.RowSwipeTowardOther -> listOf(
         GestureAction.Nothing,

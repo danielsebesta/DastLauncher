@@ -6,7 +6,6 @@ import dev.sebesta.dastlauncher.data.settings.CustomFontStore
 import dev.sebesta.dastlauncher.data.settings.FontImportResult
 import java.io.File
 
-/** Answers font imports without touching storage; [importResult] is what the next pick comes to. */
 class FakeCustomFontStore(
     var importResult: FontImportResult = FontImportResult.Rejected(FontImportResult.Rejection.Unreadable),
 ) : CustomFontStore {

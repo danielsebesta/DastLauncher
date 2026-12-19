@@ -21,11 +21,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.settings.R
 
-/**
- * The password step of an import: the file's encryption header was recognised, so this asks for the password
- * before anything is parsed. A wrong one keeps the dialog with its error; [failed] is what the last attempt
- * answered. The confirmed password leaves as a [CharArray] the view model wipes after the decrypt.
- */
 @Composable
 internal fun ImportPasswordDialog(failed: Boolean, onConfirm: (CharArray) -> Unit, onDismiss: () -> Unit) {
     var password by remember { mutableStateOf("") }

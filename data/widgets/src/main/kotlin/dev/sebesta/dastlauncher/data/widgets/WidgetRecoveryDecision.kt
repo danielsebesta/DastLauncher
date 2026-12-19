@@ -1,9 +1,5 @@
 package dev.sebesta.dastlauncher.data.widgets
 
-/**
- * The slot recovery, plus whether a paused work profile covers that slot.
- * The overlay is separate: the widget stays underneath, and touches go to "Turn on" rather than the widget.
- */
 data class WidgetRecoveryDecision(
     val recovery: WidgetRecovery,
     val workProfilePaused: Boolean,

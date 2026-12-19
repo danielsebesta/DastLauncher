@@ -15,7 +15,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** The empty-query suggestions are a search surface: a mode-hidden app must not resurface there. */
 class SuggestedAppsModeTest {
     private fun app(label: String, hidden: HiddenLevel = HiddenLevel.Shown) = AppEntry(
         id = AppEntryId("com.example.${label.lowercase()}", "Main", 0),
@@ -46,7 +45,6 @@ class SuggestedAppsModeTest {
             hidden = listOf(ModeEntry("com.example.game", "Main", ProfileKind.Personal)),
         )
         val suggested = SuggestedApps(usage).from(indexOf(game, mail), mode)
-        // Search-only stays suggestible, exactly as without a mode.
         assertEquals(listOf("Mail"), suggested.map { it.label })
     }
 

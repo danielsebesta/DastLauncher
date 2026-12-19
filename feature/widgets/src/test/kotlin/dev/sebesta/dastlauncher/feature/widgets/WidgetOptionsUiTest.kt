@@ -180,7 +180,6 @@ class WidgetOptionsUiTest {
             moveBy(Offset(0f, dy))
             up()
         }
-        // The test clock is stopped, so hand the gesture's state writes to the recomposer ourselves.
         Snapshot.sendApplyNotifications()
     }
 
@@ -219,7 +218,6 @@ class WidgetOptionsUiTest {
         val stepPx = with(compose.density) { STEP_DP.dp.toPx() } / STEPS_PER_DRAG
         compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput { down(center) }
         repeat(STEPS_PER_DRAG * 2) {
-            // Each move is laid out before the next, so the grip has already moved down with the edge.
             compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput { moveBy(Offset(0f, stepPx)) }
             Snapshot.sendApplyNotifications()
             compose.mainClock.advanceTimeByFrame()
@@ -305,7 +303,6 @@ class WidgetOptionsUiTest {
         const val CURRENT_DP = 120
         const val STEP_DP = 16
 
-        // 120 dp is off the 16 dp grid that starts at 64 dp, so a settled drag lands on the next grid height.
         const val DRAGGED_DP = 144
         const val TWICE_DRAGGED_DP = 160
         const val FIRST_FRAMES_MS = 100L

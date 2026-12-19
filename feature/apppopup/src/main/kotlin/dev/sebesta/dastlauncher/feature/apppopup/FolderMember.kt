@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.apppopup
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 
-/** One app or pinned shortcut inside a folder, in the user's order. */
 @Immutable
 data class FolderMember(
     val id: String,

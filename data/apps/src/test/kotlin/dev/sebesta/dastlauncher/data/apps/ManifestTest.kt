@@ -5,7 +5,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 
-/** Acceptance criterion 21 for this module: it adds neither QUERY_ALL_PACKAGES nor INTERNET. */
 class ManifestTest {
     private val manifest = File(
         "src/main/AndroidManifest.xml",

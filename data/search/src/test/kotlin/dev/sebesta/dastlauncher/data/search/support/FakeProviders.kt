@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import java.text.Collator
 
-/** An in-memory app provider: the real matching and ranking over a list that tests can change. */
 class FakeAppProvider(
     apps: List<TestApp> = emptyList(),
     usage: UsageStore = InMemoryUsageStore(),
@@ -45,7 +44,6 @@ class FakeAppProvider(
     override fun search(query: SearchQuery): Flow<List<SearchResult>> = delegate.search(query)
 }
 
-/** A provider whose behaviour a test scripts. */
 class ScriptedProvider(
     override val source: SearchSource,
     private val script: suspend kotlinx.coroutines.flow.FlowCollector<List<SearchResult>>.(SearchQuery) -> Unit,

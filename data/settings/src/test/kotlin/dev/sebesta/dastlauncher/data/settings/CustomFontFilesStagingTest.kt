@@ -12,7 +12,6 @@ import java.io.File
 import java.io.IOException
 import java.io.InputStream
 
-/** Staging, validating and installing a picked font file; a refusal keeps nothing. */
 class CustomFontFilesStagingTest {
     @get:Rule
     val temporaryFolder = TemporaryFolder()
@@ -33,7 +32,6 @@ class CustomFontFilesStagingTest {
         val (directory, store) = files()
         val staged = stageBytes(store, byteArrayOf(1, 2, 3)) as CustomFontFiles.StageResult.Staged
 
-        // Staged copies hide under a dot name, so settings can never resolve a half copy.
         assertTrue(staged.file.name.startsWith(".staging-"))
         val installed = store.install(staged.file, "My Font")
 
@@ -90,7 +88,6 @@ class CustomFontFilesStagingTest {
 
     @Test
     fun `the display name is capped and may be absent`() {
-        // Two installs need two final names: renaming onto an existing file is refused on Windows.
         var count = 0
         val (_, store) = files(newFileName = { "font-${count++}" })
         val staged = stageBytes(store, byteArrayOf(1)) as CustomFontFiles.StageResult.Staged

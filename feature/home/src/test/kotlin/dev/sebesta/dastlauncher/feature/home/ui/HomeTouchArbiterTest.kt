@@ -32,10 +32,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/**
- * The touch feeder under the arbiter: a long-press the arbiter owns must never reach the row's own click on
- * lift (the sheet opens instead of the app launching), while a plain tap still clicks through.
- */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class HomeTouchArbiterTest {
@@ -64,8 +60,6 @@ class HomeTouchArbiterTest {
                         onEffect = { effects += it },
                     ).size(200.dp),
                 ) {
-                    // Mirrors the designsystem AppRow: combinedClickable with no long-click handler, so a tap
-                    // would fire on lift after any hold unless the arbiter consumes the Up.
                     Box(
                         Modifier
                             .fillMaxSize()

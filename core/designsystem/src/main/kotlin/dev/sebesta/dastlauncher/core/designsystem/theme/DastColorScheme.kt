@@ -41,11 +41,6 @@ internal fun rememberDastColorScheme(
     }
 }
 
-/**
- * The system's contrast level (-1 reduced, 0 standard, 0.5 medium, 1 high), or 0 while it cannot be read: below
- * API 34 there is no platform contrast, and the service may be missing. Live changes are observed for as long as
- * the caller stays in the composition.
- */
 @Composable
 internal fun rememberSystemContrastLevel(): Double {
     val context = LocalContext.current
@@ -86,7 +81,6 @@ private fun baseColorScheme(
     wallpaperSeed: Color?,
     contrastLevel: Double,
 ): ColorScheme = when (colorSource) {
-    // The platform applies its own contrast to dynamic colour, so only the seeded paths need the level.
     ColorSource.Wallpaper -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         wallpaperColorScheme(context, darkTheme, contrastLevel)
     } else {
@@ -96,10 +90,6 @@ private fun baseColorScheme(
     is ColorSource.Seed -> seededColorScheme(colorSource.color, darkTheme, contrastLevel)
 }
 
-/**
- * The platform's dynamic scheme with calm tonal containers ([withTonalContainers]). At medium contrast and above the
- * platform's own containers stay: there a bolder container with darker or lighter content is what the user asked for.
- */
 @RequiresApi(Build.VERSION_CODES.S)
 private fun wallpaperColorScheme(context: Context, darkTheme: Boolean, contrastLevel: Double): ColorScheme {
     val platform = if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)

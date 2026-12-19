@@ -30,13 +30,6 @@ import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records the header in every clock style, on its wallpaper, with a 24-hour clock in light, dark, 200 % font scale and
- * right to left, and with a 12-hour clock in light, where no style may show AM/PM. The header is as tall as its
- * content, so a style that overflowed its box would show in the golden rather than hide behind a fixed frame.
- *
- * Record with `./gradlew :feature:glance:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h1000dp-xhdpi")

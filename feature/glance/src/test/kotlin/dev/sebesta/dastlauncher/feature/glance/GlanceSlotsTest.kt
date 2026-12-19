@@ -12,7 +12,6 @@ import org.robolectric.annotation.Config
 import java.util.Calendar
 import kotlin.time.Duration.Companion.hours
 
-/** The adaptive slot's rules and their order (glance spec 2.3), with the alarm and the battery faked. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "en-rGB")
 internal class GlanceSlotsTest {

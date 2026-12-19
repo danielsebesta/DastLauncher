@@ -37,8 +37,6 @@ class SpatialTransitionsTest {
 
     @Test
     fun `spatial transitions are real transitions, not the empty ones`() {
-        // Snap specs stand in for the reduced-motion scheme: the builders must still compose a transition, which
-        // then finishes in the same frame instead of being dropped or replaced by a timed fade.
         val enter = spatialFadeIn(effects = snap(), spatial = snap(), transformOrigin = thumbCornerOrigin(true))
         val exit = spatialFadeOut(effects = snap(), spatial = snap(), transformOrigin = thumbCornerOrigin(true))
         assertNotEquals(EnterTransition.None, enter)

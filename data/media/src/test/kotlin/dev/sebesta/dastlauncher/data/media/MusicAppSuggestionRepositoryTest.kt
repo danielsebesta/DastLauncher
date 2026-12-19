@@ -165,17 +165,14 @@ class MusicAppSuggestionRepositoryTest {
             assertEquals("Music", suggestion.appLabel)
             assertEquals(HeadphoneKind.Wired, suggestion.connection.kind)
 
-            // The same connection never suggests twice.
             repository.dismissSuggestion()
             assertNull(withTimeout(STORE_TIMEOUT) { repository.suggestion.first { it == null } })
 
-            // A new connection suggests again.
             source.connect(HeadphoneKind.Bluetooth)
             val again = withTimeout(STORE_TIMEOUT) { repository.suggestion.first { it != null } }
             assertEquals(HeadphoneKind.Bluetooth, again!!.connection.kind)
             assertTrue(again.connection.id != suggestion.connection.id)
 
-            // Disconnecting clears the suggestion until the next connection.
             source.disconnect()
             assertNull(withTimeout(STORE_TIMEOUT) { repository.suggestion.first { it == null } })
         } finally {
@@ -190,7 +187,6 @@ class MusicAppSuggestionRepositoryTest {
         try {
             val repository = repository(scope, file)
             source.connect(HeadphoneKind.Bluetooth)
-            // Give the combine a chance to run; nothing is marked, so the suggestion stays null.
             withTimeout(STORE_TIMEOUT) { repository.connection.first { it != null } }
             kotlinx.coroutines.delay(200)
             assertNull(repository.suggestion.value)

@@ -30,13 +30,6 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/**
- * Records search results and the contacts and shortcuts blocks with the app's real German and Arabic strings, at
- * 100 % and 200 % font scale: long German compounds must wrap rather than clip, and Arabic mirrors the field, the
- * chips and the rows.
- *
- * Record with `./gradlew :feature:search:recordRoborazziDebug`.
- */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w360dp-h640dp-xhdpi")

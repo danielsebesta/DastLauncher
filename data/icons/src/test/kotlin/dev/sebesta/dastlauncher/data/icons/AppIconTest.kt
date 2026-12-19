@@ -38,7 +38,6 @@ import org.robolectric.annotation.GraphicsMode
 private const val ICON_TAG = "icon"
 private const val LOAD_TIMEOUT_MILLIS = 5_000L
 
-// One tenth of the icon's width: inside the circle, and outside the legacy icon once it is shrunk onto a plate.
 private const val NEAR_EDGE_DIVISOR = 10
 
 @RunWith(RobolectricTestRunner::class)
@@ -48,7 +47,6 @@ class AppIconTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    /** The test activity has an opaque window background of its own; a launcher window has none. */
     @Before
     fun makeTheWindowTransparent() {
         compose.runOnUiThread { compose.activity.window.setBackgroundDrawable(ColorDrawable(0)) }
@@ -60,7 +58,6 @@ class AppIconTest {
     private var placeholder = Color.Unspecified
     private var onPlaceholder = Color.Unspecified
 
-    /** The preview loader with the answers a test controls. */
     private open class ControlledLoader(
         private val delegate: PreviewAppIconLoader,
         var kind: AppIconKind? = AppIconKind.Adaptive,
@@ -87,7 +84,6 @@ class AppIconTest {
         }
     }
 
-    /** The icon as drawn, once the real icon has replaced the loading placeholder and finished fading in. */
     private fun drawnIcon(): PixelMap {
         compose.waitUntil(timeoutMillis = LOAD_TIMEOUT_MILLIS) {
             val pixels = compose.onNodeWithTag(ICON_TAG).captureToImage().toPixelMap()
@@ -128,13 +124,11 @@ class AppIconTest {
 
     @Test
     fun aLegacyIconInTheSystemShapeIsDrawnAsTheAppMadeItWithNoPlate() {
-        // An odd activity name makes the preview loader hand out a round legacy icon.
         show(PreviewAppIconLoader(context), AppIconShape.System, id = maps.copy(activityName = "Odd"))
 
         val icon = drawnIcon()
         val nearTheEdge = icon[icon.width / NEAR_EDGE_DIVISOR, icon.height / 2]
 
-        // A plate would colour this point, which lies outside the shrunken icon; the bare icon covers it.
         assertEquals(1f, nearTheEdge.alpha, 0f)
         assertNotEquals(plate.toArgb(), nearTheEdge.toArgb())
     }
@@ -219,7 +213,6 @@ class AppIconTest {
 
             override suspend fun kindOf(id: AppEntryId, style: IconStyle): AppIconKind? = reload.await()
 
-            // The new picture never arrives, so the test sees what the row draws while it waits.
             override val imageLoader: ImageLoader =
                 ImageLoader.Builder(context).components { add(Interceptor { awaitCancellation() }) }.build()
         }

@@ -30,12 +30,6 @@ import dev.sebesta.dastlauncher.feature.glance.DotMatrixClockOptions
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.R
 
-/**
- * The clock-style picker: a sheet with a grid of live previews. A tap on a style applies it; the sheet then closes,
- * except for the dot matrix, whose controls appear under the grid so its dots can be set while the preview above
- * them is still in reach. The settings list offers the same styles by name; these controls live here, with the
- * preview they change.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ClockStyleSheet(
@@ -66,7 +60,6 @@ internal fun ClockStyleSheet(
     }
 }
 
-/** The sheet body without the modal wrapper, for previews and goldens. */
 @Composable
 internal fun ClockStyleSheetContent(
     selected: GlanceClockStyle,
@@ -97,7 +90,6 @@ internal fun ClockStyleSheetContent(
     }
 }
 
-/** Brightness, dot size, seconds and date for the dot matrix, in the settings rows the rest of the app uses. */
 @Composable
 private fun DotMatrixControls(
     options: DotMatrixClockOptions,

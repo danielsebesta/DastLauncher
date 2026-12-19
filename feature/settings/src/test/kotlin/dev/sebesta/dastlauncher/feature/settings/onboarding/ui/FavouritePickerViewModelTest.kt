@@ -44,7 +44,6 @@ class FavouritePickerViewModelTest {
 
         assertEquals(listOf("Phone", "Messages"), state.suggestions.map { it.label })
         assertTrue(state.suggestions.all { it.isSelected })
-        // The lettered all-apps list below still holds every app, suggestions included.
         assertEquals(listOf("Maps", "Messages", "Phone"), state.rows.map { it.label }.sorted())
     }
 
@@ -109,7 +108,6 @@ class FavouritePickerViewModelTest {
     @Test
     fun doneWritesTheTickedAppsInTheOrderTheyWereTicked() = runTest {
         val viewModel = picker()
-        // Untick both suggestions, then tick Maps and Phone in that order.
         viewModel.onEvent(FavouritePickerEvent.Toggled(phone.id))
         viewModel.onEvent(FavouritePickerEvent.Toggled(messages.id))
         viewModel.onEvent(FavouritePickerEvent.Toggled(maps.id))
@@ -147,7 +145,6 @@ class FavouritePickerViewModelTest {
         )
         val viewModel = picker()
 
-        // Messages starts ticked as a suggestion; untick it so only the work app is written.
         viewModel.onEvent(FavouritePickerEvent.Toggled(messages.id))
         viewModel.onEvent(FavouritePickerEvent.Toggled(teams.id))
         viewModel.onEvent(FavouritePickerEvent.Confirmed)
@@ -177,7 +174,6 @@ class FavouritePickerViewModelTest {
         assertEquals(emptyList<String>(), picker().uiState.value.rows.map { it.label })
     }
 
-    /** The view model with one subscriber, so its `WhileSubscribed` state is live, as it is on screen. */
     private fun TestScope.picker(): FavouritePickerViewModel {
         val viewModel = FavouritePickerViewModel(index, library, FakeDefaultAppPackages())
         backgroundScope.launch { viewModel.uiState.collect {} }

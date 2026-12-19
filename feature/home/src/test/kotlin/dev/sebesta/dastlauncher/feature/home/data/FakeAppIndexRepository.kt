@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.emptyFlow
 
-/** An index the test controls, recording every call a screen makes to it. */
 internal class FakeAppIndexRepository(initial: AppIndex = PreviewData.index) : AppIndexRepository {
     val current = MutableStateFlow(initial)
     var refreshCount = 0

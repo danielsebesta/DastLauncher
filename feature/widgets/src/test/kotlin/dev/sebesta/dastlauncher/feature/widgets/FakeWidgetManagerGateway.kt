@@ -16,7 +16,6 @@ internal class FakeWidgetManagerGateway : WidgetManagerGateway {
         bindable[info.provider] = info
     }
 
-    /** What the system does when the user allows the bind dialog. */
     fun allowBind(appWidgetId: Int, provider: ComponentName) {
         infos[appWidgetId] = bindable[provider] ?: providerInfo(provider)
     }

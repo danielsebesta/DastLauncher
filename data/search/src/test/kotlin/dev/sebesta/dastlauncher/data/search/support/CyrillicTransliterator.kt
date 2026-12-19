@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.data.search.support
 import dev.sebesta.dastlauncher.data.search.normalize.LatinTransliterator
 import dev.sebesta.dastlauncher.data.search.normalize.TextNormalizer
 
-/** A transliterator for Cyrillic only, so that tests do not depend on the ICU data of the machine. */
 object CyrillicTransliterator : LatinTransliterator {
     private val letters = mapOf(
         'а' to "a", 'б' to "b", 'в' to "v", 'г' to "g", 'д' to "d", 'е' to "e", 'ё' to "e", 'ж' to "z",

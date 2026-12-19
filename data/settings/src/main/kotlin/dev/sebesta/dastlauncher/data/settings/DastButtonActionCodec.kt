@@ -2,12 +2,6 @@ package dev.sebesta.dastlauncher.data.settings
 
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 
-/**
- * The stored form of a [DastButtonAction]: a stable name, with an app as
- * `open_app|<package>|<activity>|<profile>`, the same payload an "Open an app" gesture stores, and an app shortcut as
- * `shortcut|<package>|<activity>|<profile>|<shortcut id>`, the id last because it is the app's own string. An
- * unknown or damaged value, such as one a newer version wrote, reads as the caller's default.
- */
 internal object DastButtonActionCodec {
     private const val OPEN_APP_PREFIX = "open_app|"
     private const val SHORTCUT_PREFIX = "shortcut|"
@@ -43,10 +37,8 @@ internal object DastButtonActionCodec {
         return DastButtonAction.Shortcut(app, parts.last())
     }
 
-    /** The name of a fixed action, also its backup wire value; null for an app. */
     fun nameOf(action: DastButtonAction): String? = NAMES[action]
 
-    /** The fixed action stored under [name], or null when this version does not know it. */
     fun fixed(name: String?): DastButtonAction? = BY_NAME[name]
 
     private val NAMES: Map<DastButtonAction, String> = mapOf(
@@ -69,7 +61,6 @@ internal object DastButtonActionCodec {
     private val BY_NAME: Map<String, DastButtonAction> = NAMES.entries.associate { (action, name) -> name to action }
 }
 
-/** The legacy `:core:datastore` action-button values ("Search", "Camera"), read once to carry them over. */
 internal fun legacyActionButtonAction(raw: String?): DastButtonAction? = when (raw) {
     "Search" -> DastButtonAction.Search
     "Camera" -> DastButtonAction.Camera

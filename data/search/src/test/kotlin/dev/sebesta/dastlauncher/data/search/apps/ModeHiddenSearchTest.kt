@@ -20,10 +20,6 @@ import java.time.LocalDateTime
 import dev.sebesta.dastlauncher.core.model.HiddenLevel as ModelHiddenLevel
 import dev.sebesta.dastlauncher.data.search.HiddenLevel as SearchHiddenLevel
 
-/**
- * A mode-hidden app enters search as hidden-as-never, the same level a
- * user-hidden-as-never app has, so the provider drops it before matching.
- */
 class ModeHiddenSearchTest {
     private fun app(
         label: String,
@@ -123,7 +119,6 @@ class ModeHiddenSearchTest {
             schedule = ModeSchedule(days = setOf(1), startMinute = 9 * 60, endMinute = 17 * 60),
         )
         val pinned = LauncherMode(id = "pin", name = "Pin")
-        // 2026-12-14 is a Monday; 10:00 is inside the schedule.
         val mondayTen = { LocalDateTime.of(2026, 12, 14, 10, 0) }
         assertEquals(
             "pin",
@@ -133,12 +128,10 @@ class ModeHiddenSearchTest {
             "day",
             activeModeForSearch(flowOf(listOf(scheduled, pinned)), flowOf(null), mondayTen).first()?.id,
         )
-        // A pin naming a deleted mode falls back to the schedule, never to a guess.
         assertEquals(
             "day",
             activeModeForSearch(flowOf(listOf(scheduled)), flowOf("gone"), mondayTen).first()?.id,
         )
-        // Outside the schedule with no pin there is no mode, so nothing extra is hidden.
         val mondayEvening = { LocalDateTime.of(2026, 12, 14, 20, 0) }
         assertNull(activeModeForSearch(flowOf(listOf(scheduled)), flowOf(null), mondayEvening).first())
     }

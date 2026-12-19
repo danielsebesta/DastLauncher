@@ -70,11 +70,9 @@ class HomeModeOverlayTest {
             ),
             hidden = listOf(ModeEntry("bank", ".Main", ProfileKind.Private)),
         )
-        // The personal bank resolves; the private bank is never a row.
         assertEquals(listOf(bank), modeFavouriteEntries(index, emptyList(), mode))
         assertNull(privateBank.toModeEntryOrNull())
         assertEquals(emptyList<ModeEntry>(), modeHiddenExtra(index, mode))
-        // A mode can never hide the private entry either.
         val extra = listOf(modeEntry("bank"))
         assertEquals(listOf(privateBank), listOf(privateBank).withoutModeHidden(extra))
     }
@@ -86,7 +84,6 @@ class HomeModeOverlayTest {
             name = "W",
             favourites = listOf(modeEntry("mail", ProfileKind.Work)),
         )
-        // First exact match in index order wins; the personal mail is not it.
         assertEquals(listOf(workMail), modeFavouriteEntries(index, emptyList(), work))
         val personal = work.copy(favourites = listOf(modeEntry("mail")))
         assertEquals(listOf(mail), modeFavouriteEntries(index, emptyList(), personal))
@@ -101,7 +98,6 @@ class HomeModeOverlayTest {
         val renamed = entry("chat", activity = ".NewMain")
         val mode = LauncherMode(id = "x", name = "X", favourites = listOf(modeEntry("chat")))
         assertEquals(listOf(renamed), modeFavouriteEntries(listOf(renamed), emptyList(), mode))
-        // Two activities in the package: no guess, no row.
         val other = entry("chat", activity = ".Other")
         assertEquals(
             emptyList<AppEntry>(),
@@ -118,7 +114,6 @@ class HomeModeOverlayTest {
             name = "X",
             hidden = listOf(modeEntry("chat"), modeEntry("bank")),
         )
-        // Chat is already user-hidden, so only bank is extra.
         assertEquals(listOf(modeEntry("bank")), modeHiddenExtra(entries, mode))
         assertEquals(
             listOf(mail),
@@ -179,10 +174,8 @@ class HomeModeOverlayTest {
         assertNull(tracker.onApplied(none, foreground = true))
         assertNull(tracker.onApplied(work, foreground = false))
         assertNull(tracker.onApplied(evening, foreground = false))
-        // Only the latest, once.
         assertEquals(evening, tracker.onForeground())
         assertNull(tracker.onForeground())
-        // Away and back to the announced mode: nothing to say.
         assertNull(tracker.onApplied(work, foreground = false))
         assertNull(tracker.onApplied(evening, foreground = false))
         assertNull(tracker.onForeground())

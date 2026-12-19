@@ -5,7 +5,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/** The key map of accessibility-input spec rule 2: every key and gamepad button, and the keys it must leave alone. */
 class LauncherKeyMapTest {
     private fun action(keyCode: Int, shift: Boolean = false) = LauncherKeyMap.actionFor(keyCode, shift)
 

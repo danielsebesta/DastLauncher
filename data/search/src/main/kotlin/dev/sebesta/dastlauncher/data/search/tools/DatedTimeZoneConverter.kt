@@ -10,21 +10,10 @@ import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-/**
- * The dated half of the time-zone questions [TimeZoneConverter] does not read: a clock time on a named day
- * ("15:00 Tokyo zítra", "15:00 Tokyo tomorrow to Prague", "9:00 London 2026-07-15") and the distance between
- * two zones ("rozdíl Praha Tokio", "time difference Prague Tokyo"). Undated questions stay with
- * [TimeZoneConverter]; this converter is asked after it and answers only what it left.
- *
- * "Zítra"/"tomorrow" and "včera"/"yesterday" are relative to the source place's date, the same day the
- * undated converter would have used, shifted by one. A gap or overlap from a summer-time change resolves
- * the way [ZonedDateTime.of] resolves it, as in the undated converter.
- */
 class DatedTimeZoneConverter(
     private val clock: Clock = Clock.systemDefaultZone(),
     private val deviceZone: ZoneId = clock.zone,
 ) {
-    /** Null when [text] is not a dated time-zone question. */
     fun convert(text: String): TimeZoneResult? {
         val echo = text.trim()
         if (echo.isEmpty()) return null
@@ -40,7 +29,6 @@ class DatedTimeZoneConverter(
         return TimeZoneResult(echo, there.toLocalTime().format(CLOCK), offset)
     }
 
-    /** Null when [text] does not ask how far apart two places are. */
     fun difference(text: String): TimeZoneDifferenceResult? {
         val echo = text.trim()
         if (echo.isEmpty()) return null
@@ -50,12 +38,13 @@ class DatedTimeZoneConverter(
         } ?: return null
         val (first, second) = splitPlaces(places) ?: return null
         val instant = clock.instant()
-        val minutes = (second.rules.getOffset(instant).totalSeconds -
-            first.rules.getOffset(instant).totalSeconds) / SECONDS_IN_MINUTE
+        val minutes = (
+            second.rules.getOffset(instant).totalSeconds -
+                first.rules.getOffset(instant).totalSeconds
+            ) / SECONDS_IN_MINUTE
         return TimeZoneDifferenceResult(echo, minutes)
     }
 
-    /** Two place names side by side or joined by "a"/"and"/"-": every split point is tried, longest first. */
     private fun splitPlaces(places: String): Pair<ZoneId, ZoneId>? {
         val words = places.split(" ").filter { it.isNotEmpty() }
         if (words.size < 2) return null
@@ -70,7 +59,6 @@ class DatedTimeZoneConverter(
         return null
     }
 
-    /** The day word in [rest]: +1 tomorrow, -1 yesterday, 0 when an explicit date is present, null neither. */
     private fun dayShiftOf(rest: String): Int? {
         val words = rest.split(" ")
         return when {
@@ -93,7 +81,6 @@ class DatedTimeZoneConverter(
         return clock.instant().atZone(source).toLocalDate().plusDays(dayShift.toLong())
     }
 
-    /** [rest] without its day word and date, read the way the undated converter reads place phrases. */
     private fun zonesOf(rest: String): Zones? {
         val places = rest.split(" ")
             .filter { it !in TOMORROW_WORDS && it !in YESTERDAY_WORDS && !ISO_DATE.matches(it) }
@@ -156,7 +143,11 @@ class DatedTimeZoneConverter(
         val TOMORROW_WORDS = setOf("zitra", "tomorrow")
         val YESTERDAY_WORDS = setOf("vcera", "yesterday")
         val DIFFERENCE_PREFIXES = listOf(
-            "rozdil ", "casovy rozdil ", "time difference ", "difference between ", "difference ",
+            "rozdil ",
+            "casovy rozdil ",
+            "time difference ",
+            "difference between ",
+            "difference ",
         )
     }
 }

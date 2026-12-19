@@ -8,10 +8,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.colorFromArgb
 import dev.sebesta.dastlauncher.data.settings.AccentSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 
-/**
- * The theme for one appearance choice. Screens never read the appearance rows themselves: a change lands here once
- * and redraws everything (customisation spec rule 31).
- */
 @Composable
 internal fun AppearanceTheme(
     appearance: AppearanceSettings,
@@ -26,7 +22,6 @@ internal fun AppearanceTheme(
     )
 }
 
-/** A preset this version does not know, which a newer version may have stored, reads as the first one. */
 internal fun AccentSource.toColorSource(): ColorSource = when (this) {
     AccentSource.Wallpaper -> ColorSource.Wallpaper
     is AccentSource.Preset -> ColorSource.Seed((AccentPreset.named(name) ?: AccentPreset.entries.first()).seed)

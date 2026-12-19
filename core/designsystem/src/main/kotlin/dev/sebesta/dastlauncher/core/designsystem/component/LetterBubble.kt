@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,8 +22,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  *
  * @param glyph drawn in place of [letter] when the selected rail entry has no letter, such as the favourites
  *   star; null shows [letter].
- * @param compact the small round bubble beside a scrubbed glyph: [Sizes.LetterBubbleCompact] across at 100 % and
- *   still growing with the font scale; false is the large bubble.
+ * @param compact the small bubble beside a scrubbed glyph, in the icon shape like the large one:
+ *   [Sizes.LetterBubbleCompact] across at 100 % and still growing with the font scale; false is the large bubble.
  */
 @Composable
 fun LetterBubble(
@@ -38,7 +37,7 @@ fun LetterBubble(
         modifier = modifier
             .clearAndSetSemantics { }
             .defaultMinSize(minWidth = minSize, minHeight = minSize)
-            .background(MaterialTheme.colorScheme.primaryContainer, if (compact) CircleShape else letterBubbleShape())
+            .background(MaterialTheme.colorScheme.primaryContainer, letterBubbleShape())
             .padding(if (compact) Spacing.ExtraSmall else Spacing.Large),
         contentAlignment = Alignment.Center,
     ) {

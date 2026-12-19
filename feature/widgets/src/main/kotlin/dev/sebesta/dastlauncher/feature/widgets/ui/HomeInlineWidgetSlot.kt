@@ -298,6 +298,7 @@ internal fun InlineItemBody(
             resizeBounds = actions.resizeBounds,
             onResizeHeight = actions.onResizeHeight,
             onResizeEnd = actions.onResizeEnd,
+            onEditorBounds = actions.onEditorBounds,
             modifier = modifier,
             heightDpOverride = heightDpOverride,
             maxHeightDpOverride = maxHeightDpOverride,
@@ -336,6 +337,7 @@ internal fun PlacedWidgetContent(
     onResizeHeight: (Int) -> Unit,
     onResizeEnd: () -> Unit,
     modifier: Modifier = Modifier,
+    onEditorBounds: (Rect?) -> Unit = {},
     heightDpOverride: Int? = null,
     maxHeightDpOverride: Int? = null,
 ) {
@@ -347,7 +349,14 @@ internal fun PlacedWidgetContent(
     val optionsLabel = stringResource(R.string.widgets_options)
     val (memberHeightDp, memberMaxHeightDp) = widgetHeightLayout(placement, info, windowHeightDp, density)
     val resolvedHeightDp = heightDpOverride ?: memberHeightDp
-    val maxHeightDp = maxHeightDpOverride ?: maxOf(memberMaxHeightDp, resolvedHeightDp)
+    // The height is the user's, exactly (widgets spec rule 18): a widget that fills its space must not spread to the
+    // ceiling, or resizing it would change nothing. Only with enlarged text may wrapping content grow past it.
+    val growsWithText = LocalDensity.current.fontScale > 1f
+    val maxHeightDp = maxHeightDpOverride ?: if (growsWithText) {
+        maxOf(memberMaxHeightDp, resolvedHeightDp)
+    } else {
+        resolvedHeightDp
+    }
 
     val hosted: @Composable (Int, Int, Modifier) -> Unit = { minHeightDp, maxAllowedDp, hostedModifier ->
         HostedWidgetView(
@@ -371,7 +380,8 @@ internal fun PlacedWidgetContent(
             onHeightChange = onResizeHeight,
             onDone = onResizeEnd,
             modifier = modifier,
-        ) { previewHeightDp -> hosted(previewHeightDp, resizeBounds.maxDp, Modifier) }
+            onBoundsChange = onEditorBounds,
+        ) { previewHeightDp -> hosted(previewHeightDp, previewHeightDp, Modifier) }
     } else {
         hosted(resolvedHeightDp, maxHeightDp, modifier)
     }

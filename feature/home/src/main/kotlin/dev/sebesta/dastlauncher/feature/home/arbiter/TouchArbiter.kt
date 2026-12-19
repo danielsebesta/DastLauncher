@@ -25,7 +25,7 @@ internal object TouchArbiter {
                 listOf(ArbiterEffect.RailDown(input.x, input.y)),
             )
 
-            TouchTarget.ActionButton, TouchTarget.Header ->
+            TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.ButtonOwned(input.pointer))
 
             else -> ArbiterTransition(ArbiterState.Undecided(input.pointer, input.x, input.y, input.target))
@@ -200,7 +200,7 @@ internal object TouchArbiter {
 
             TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
-            TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Header ->
+            TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Header, TouchTarget.Editor ->
                 ArbiterTransition(ArbiterState.Unowned(pointer))
         }
     }

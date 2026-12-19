@@ -29,8 +29,9 @@ import dev.sebesta.dastlauncher.feature.widgets.host.DastAppWidgetHostView
  * from [onBoundsChange], and when it decides a touch is a long-press it calls back into the slot, where
  * [DastAppWidgetHostView.claimTouch] lets go of the touch.
  *
- * Uses [heightIn] with [minHeightDp]..[maxHeightDp] and sets [AppWidgetHostView.setMinimumHeight] instead of a
- * fixed height so wrapping widget content at 200 % font scale can expand up to [maxHeightDp] without clipping.
+ * Uses [heightIn] with [minHeightDp]..[maxHeightDp] and sets [AppWidgetHostView.setMinimumHeight]. Callers pass the
+ * same value twice for the user's exact height; with enlarged text they pass a higher [maxHeightDp], so wrapping
+ * widget content at 200 % font scale can expand without clipping.
  *
  * @param label what TalkBack reads for the widget, such as "Weather, work".
  * @param optionsActionLabel the TalkBack action that does what a long-press does.

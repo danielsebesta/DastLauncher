@@ -120,6 +120,21 @@ class HomeGesturesTest {
     }
 
     @Test
+    fun anOpenWidgetEditorOwnsItsTouchesOverTheWidgetARowAndTheGapAroundThem() {
+        bounds.update(RowLayer.Favourites, "maps") { Rect(0f, 1180f, 900f, 1280f) }
+        gestures.widgetSlot.bounds = Rect(0f, 900f, 900f, 1100f)
+        gestures.widgetSlot.editorBounds = Rect(0f, 840f, 900f, 1160f)
+
+        assertEquals(TouchTarget.Editor, gestures.classify(Offset(450f, 860f)))
+        assertEquals(TouchTarget.Editor, gestures.classify(Offset(450f, 1000f)))
+        assertEquals(TouchTarget.Editor, gestures.classify(Offset(450f, 1150f)))
+        assertEquals(TouchTarget.Row("maps", favourite = true), gestures.classify(Offset(450f, 1230f)))
+
+        gestures.widgetSlot.editorBounds = null
+        assertEquals(TouchTarget.Widget, gestures.classify(Offset(450f, 1000f)))
+    }
+
+    @Test
     fun aTouchAboveTheColumnIsInTheHeaderZoneAndOneInAGapOfTheColumnIsNot() {
         assertEquals(TouchTarget.Other, gestures.classify(Offset(400f, 300f)))
         assertEquals(TouchTarget.Gap, gestures.classify(Offset(400f, 800f)))

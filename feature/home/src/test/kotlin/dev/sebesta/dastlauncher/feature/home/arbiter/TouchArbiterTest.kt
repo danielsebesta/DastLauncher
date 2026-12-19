@@ -155,6 +155,18 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun aDragOnAnOpenWidgetEditorIsTheEditorsWhicheverWayItGoes() {
+        val down = searchRun().down(TouchTarget.Editor).move(500f, 900f).up()
+        val up = run().down(TouchTarget.Editor).move(500f, 100f)
+        val held = searchRun().down(TouchTarget.Editor).feed(ArbiterInput.LongPressElapsed)
+
+        assertTrue(down.effects.isEmpty())
+        assertEquals(ArbiterState.ButtonOwned(1), up.state)
+        assertEquals(ArbiterState.ButtonOwned(1), held.state)
+        assertTrue(held.effects.isEmpty())
+    }
+
+    @Test
     fun sidewaysMovementInAGapHasNoOwner() {
         val run = run().down(TouchTarget.Gap).move(560f, 500f)
 

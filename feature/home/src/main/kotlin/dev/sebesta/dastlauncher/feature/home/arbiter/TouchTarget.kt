@@ -28,6 +28,12 @@ internal sealed interface TouchTarget {
      */
     data object Card : TouchTarget
 
+    /**
+     * An open widget editor: the resize outline and its grips. Every touch on it is the editor's from the moment it
+     * lands, vertical drags included, so dragging a grip never scrolls the column or pulls down the shade.
+     */
+    data object Editor : TouchTarget
+
     /** Bare wallpaper in the header zone, above the column. */
     data object Other : TouchTarget
 

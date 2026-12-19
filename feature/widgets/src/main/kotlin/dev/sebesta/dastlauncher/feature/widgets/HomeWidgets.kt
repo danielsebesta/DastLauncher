@@ -10,6 +10,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -275,8 +276,8 @@ private fun HomeInlineSlotContent(
     slot: WidgetSlotState,
 ) {
     val current by uiState.collectAsStateWithLifecycle()
-    val slotActions = remember(onEvent, current.resizingUuid, current.resizeBounds) {
-        placedActions(onEvent, current.resizingUuid, current.resizeBounds)
+    val slotActions = remember(onEvent, current.resizingUuid, current.resizeBounds, slot) {
+        placedActions(onEvent, current.resizingUuid, current.resizeBounds) { slot.editorBounds = it }
     }
     HomeInlineWidgetsSlot(
         placements = current.homeWidgets,
@@ -318,6 +319,7 @@ private fun placedActions(
     onEvent: (WidgetsEvent) -> Unit,
     resizingUuid: String? = null,
     resizeBounds: WidgetHeightBounds? = null,
+    onEditorBounds: (Rect?) -> Unit = {},
 ) = HomeInlineSlotActions(
     onOptions = { uuid -> onEvent(WidgetsEvent.WidgetOptionsOpened(uuid)) },
     onReplace = { uuid -> onEvent(WidgetsEvent.ReplaceWidgetRequested(uuid)) },
@@ -334,6 +336,7 @@ private fun placedActions(
     resizeBounds = resizeBounds,
     onResizeHeight = { onEvent(WidgetsEvent.HeightChanged(it)) },
     onResizeEnd = { onEvent(WidgetsEvent.ResizeFinished) },
+    onEditorBounds = onEditorBounds,
 )
 
 @Suppress("DEPRECATION") // The host starts the configure screen, so only onActivityResult hears its answer.

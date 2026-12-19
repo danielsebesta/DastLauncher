@@ -210,6 +210,28 @@ class WidgetOptionsUiTest {
     }
 
     @Test
+    fun `the bottom edge follows the finger one to one while the grip moves with it`() {
+        val heights = mutableListOf<Int>()
+        setResizeFrame(heights = heights)
+        compose.mainClock.autoAdvance = false
+        compose.mainClock.advanceTimeBy(FIRST_FRAMES_MS)
+
+        val stepPx = with(compose.density) { STEP_DP.dp.toPx() } / STEPS_PER_DRAG
+        compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput { down(center) }
+        repeat(STEPS_PER_DRAG * 2) {
+            // Each move is laid out before the next, so the grip has already moved down with the edge.
+            compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput { moveBy(Offset(0f, stepPx)) }
+            Snapshot.sendApplyNotifications()
+            compose.mainClock.advanceTimeByFrame()
+        }
+        compose.onNodeWithTag(BOTTOM_HANDLE_TAG).performTouchInput { up() }
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeBy(ONE_SECOND_MS + HALF_A_SECOND_MS)
+
+        assertEquals(listOf(TWICE_DRAGGED_DP), heights)
+    }
+
+    @Test
     fun `the outline has no steppers, no height number and no done button`() {
         setResizeFrame(heights = mutableListOf())
 
@@ -287,8 +309,9 @@ class WidgetOptionsUiTest {
         const val DRAGGED_DP = 144
         const val TWICE_DRAGGED_DP = 160
         const val FIRST_FRAMES_MS = 100L
+        const val STEPS_PER_DRAG = 4
         const val HALF_A_SECOND_MS = 500L
         const val ONE_SECOND_MS = 1000L
-        const val UNTOUCHED_WAIT_MS = 4000L
+        const val UNTOUCHED_WAIT_MS = 8000L
     }
 }

@@ -14,19 +14,25 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -53,7 +59,8 @@ import kotlin.math.roundToInt
  * ends by itself; touching an edge again keeps it open. For anyone who cannot drag, the outline offers the custom
  * accessibility actions "Increase height" and "Decrease height", each saved at once. [content] draws the widget at
  * the preview height, so the provider is told the new size through the host view's own size reporting when it is
- * saved.
+ * saved. [onBoundsChange] hears where the frame and its grips are in the window while it is open, and null when it
+ * closes, so home can leave every touch on them to the frame.
  */
 @Composable
 internal fun WidgetResizeFrame(
@@ -62,6 +69,7 @@ internal fun WidgetResizeFrame(
     onHeightChange: (Int) -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    onBoundsChange: (Rect?) -> Unit = {},
     content: @Composable (heightDp: Int) -> Unit,
 ) {
     var previewHeightDp by remember(currentHeightDp, bounds) {
@@ -97,8 +105,10 @@ internal fun WidgetResizeFrame(
         dragBaseDp = previewHeightDp
         dragAccumPx = 0f
     }
-    val onDragDelta: (Float) -> Unit = { deltaPx ->
-        dragAccumPx += deltaPx
+    // The distance comes in window space from where the finger went down: the grip moves with the edge it drags,
+    // so a distance measured inside the grip would shrink to nothing as the edge followed the finger.
+    val onDragTo: (Float) -> Unit = { travelPx ->
+        dragAccumPx = travelPx
         previewHeightDp = bounds.clamp(dragBaseDp + (dragAccumPx / density).roundToInt())
     }
     fun stepBy(deltaSteps: Int): Boolean {
@@ -115,18 +125,25 @@ internal fun WidgetResizeFrame(
             sign = sign,
             active = activeSign == sign,
             onDragStart = { onDragStart(sign) },
-            onDragDelta = onDragDelta,
+            onDragTo = onDragTo,
             onDragEnd = ::settle,
         )
     }
 
+    // The frame and its grips are the frame's alone while it is open: home's touch arbiter is told where they are,
+    // so a drag on a grip resizes and is never taken for a scroll, a swipe or a long-press on home or the widget.
+    val reportBounds by rememberUpdatedState(onBoundsChange)
+    DisposableEffect(Unit) { onDispose { reportBounds(null) } }
     Box(
-        modifier.padding(vertical = Sizes.MinTouchTarget / 2).semantics {
-            customActions = listOf(
-                CustomAccessibilityAction(increaseLabel) { stepBy(1) },
-                CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
-            )
-        },
+        modifier
+            .onGloballyPositioned { reportBounds(it.boundsInWindow()) }
+            .padding(vertical = Sizes.MinTouchTarget / 2)
+            .semantics {
+                customActions = listOf(
+                    CustomAccessibilityAction(increaseLabel) { stepBy(1) },
+                    CustomAccessibilityAction(decreaseLabel) { stepBy(-1) },
+                )
+            },
     ) {
         val outline = MaterialTheme.shapes.large
         Box(Modifier.clip(outline).border(Sizes.StrokeThick * 2, MaterialTheme.colorScheme.primary, outline)) {
@@ -143,26 +160,29 @@ private fun ResizeHandle(
     sign: Int,
     active: Boolean,
     onDragStart: () -> Unit,
-    onDragDelta: (Float) -> Unit,
+    onDragTo: (Float) -> Unit,
     onDragEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null) }
     Box(
         modifier = modifier
             .size(width = Sizes.MinTouchTarget * 2, height = Sizes.MinTouchTarget)
+            .onGloballyPositioned { coordinates = it }
             .clearAndSetSemantics { testTag = if (sign == TOP_HANDLE_SIGN) TOP_HANDLE_TAG else BOTTOM_HANDLE_TAG }
             .pointerInput(sign) {
+                fun windowY(local: Offset): Float =
+                    coordinates?.takeIf { it.isAttached }?.localToWindow(local)?.y ?: local.y
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
+                    down.consume()
+                    val startY = windowY(down.position)
                     onDragStart()
                     while (true) {
                         val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
                         if (change == null || !change.pressed) break
-                        val dy = change.positionChange().y
-                        if (dy != 0f) {
-                            change.consume()
-                            onDragDelta(sign * dy)
-                        }
+                        change.consume()
+                        onDragTo(sign * (windowY(change.position) - startY))
                     }
                     onDragEnd()
                 }
@@ -183,7 +203,7 @@ private const val TOP_HANDLE_SIGN = -1
 private const val BOTTOM_HANDLE_SIGN = 1
 
 /** How long the outline waits for a first touch, and then for the next one, before it saves and closes. */
-private const val IDLE_BEFORE_TOUCH_MS = 4000L
+private const val IDLE_BEFORE_TOUCH_MS = 8000L
 private const val IDLE_AFTER_RELEASE_MS = 1000L
 
 @Preview(widthDp = 360)

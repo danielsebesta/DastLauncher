@@ -151,31 +151,39 @@ internal class HomeGestures(
         controller.listener = RailListener()
     }
 
+    @Suppress("CyclomaticComplexMethod")
     fun classify(position: Offset): TouchTarget {
         touchStartedInSystemRegion = position.y < usableTop || position.y > usableBottom
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
-        val inMediaCard = mediaCard?.takeIf { it.isAttached }?.boundsInWindow()?.contains(position) == true
+        // An open widget editor (the resize frame and its grips) owns every touch on it, over the widget and around it.
+        val inWidgetEditor = editorAt(position, widgetSlot, clockWidgetSlot)
+        val inMediaCard = mediaCard.containsInWindow(position)
         touchedRow = bounds.rowAt(position.x, position.y)
-            .takeUnless { inRail || inWidget || inClockWidget || inMediaCard }
+            .takeUnless { inRail || inWidget || inClockWidget || inMediaCard || inWidgetEditor }
         touchedWidgetSlot = when {
+            inWidgetEditor -> null
             inClockWidget -> clockWidgetSlot
             inWidget -> widgetSlot
             else -> null
         }
-        val target = touchTargetAt(
-            position = position,
-            actionButtonBounds = actionButtonBounds,
-            headerBounds = headerBounds(),
-            inRail = inRail,
-            inClockWidget = inClockWidget,
-            inWidget = inWidget,
-            inMediaCard = inMediaCard,
-            touchedRow = touchedRow,
-            topLine = topLine,
-            suggestions = suggestionsByKey.keys,
-        )
+        val target = if (inWidgetEditor) {
+            TouchTarget.Editor
+        } else {
+            touchTargetAt(
+                position = position,
+                actionButtonBounds = actionButtonBounds,
+                headerBounds = headerBounds(),
+                inRail = inRail,
+                inClockWidget = inClockWidget,
+                inWidget = inWidget,
+                inMediaCard = inMediaCard,
+                touchedRow = touchedRow,
+                topLine = topLine,
+                suggestions = suggestionsByKey.keys,
+            )
+        }
         if (target != TouchTarget.Other && target != TouchTarget.Gap) emptySpaceDoubleTap.clear()
         return target
     }
@@ -515,6 +523,12 @@ private fun rememberRailConfig(layout: RailLayout, entries: List<RailEntry>, pre
         }
     }
 }
+
+private fun editorAt(position: Offset, vararg slots: WidgetSlotState): Boolean =
+    slots.any { it.editorBounds?.contains(position) == true }
+
+private fun LayoutCoordinates?.containsInWindow(position: Offset): Boolean =
+    this?.takeIf { it.isAttached }?.boundsInWindow()?.contains(position) == true
 
 private fun touchTargetAt(
     position: Offset,

@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -254,7 +255,11 @@ private fun StackedWidgetPage(
         moveActionsOverride = HostedWidgetMoveActions(),
         optionActionsOverride = optionActions,
         heightDpOverride = stackHeightDp,
-        maxHeightDpOverride = maxOf(stackHeightDp, memberMaxHeightDp),
+        maxHeightDpOverride = if (LocalDensity.current.fontScale > 1f) {
+            maxOf(stackHeightDp, memberMaxHeightDp)
+        } else {
+            stackHeightDp
+        },
         modifier = Modifier.fillMaxWidth(),
     )
 }

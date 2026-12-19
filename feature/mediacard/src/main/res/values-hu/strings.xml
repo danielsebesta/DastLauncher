@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">%1$s megnyitása</string>
-  <string name="media_card_hide">Elrejtés</string>
   <string name="media_card_show">Megjelenítés</string>
-  <string name="media_card_more_actions">További műveletek</string>
   <string name="media_card_switch_session">Lejátszó váltása: %1$s</string>
   <string name="media_card_previous">Előző szám</string>
   <string name="media_card_next">Következő szám</string>

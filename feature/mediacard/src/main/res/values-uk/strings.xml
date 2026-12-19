@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">Відкрити %1$s</string>
-  <string name="media_card_hide">Сховати</string>
   <string name="media_card_show">Показати</string>
-  <string name="media_card_more_actions">Більше дій</string>
   <string name="media_card_switch_session">Змінити програвач, %1$s</string>
   <string name="media_card_previous">Попередній трек</string>
   <string name="media_card_next">Наступний трек</string>

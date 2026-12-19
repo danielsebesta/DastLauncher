@@ -12,6 +12,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
@@ -133,6 +135,9 @@ internal class HomeGestures(
     /** The glance header's bounds; a long-press there opens the glance sheet, not the home menu. */
     var headerBounds: () -> Rect = { Rect.Zero }
 
+    /** The media card as last placed; while attached, touches on it are its own, sideways drags included. */
+    var mediaCard: LayoutCoordinates? = null
+
     /** Where the column starts; a touch above it is in the header zone. */
     var topLine = 0f
 
@@ -150,7 +155,9 @@ internal class HomeGestures(
         val inRail = !optionsOpen && controller.layout.strip.contains(position.x, position.y)
         val inClockWidget = clockWidgetSlot.bounds?.contains(position) == true
         val inWidget = widgetSlot.bounds?.contains(position) == true
-        touchedRow = if (inRail || inWidget || inClockWidget) null else bounds.rowAt(position.x, position.y)
+        val inMediaCard = mediaCard?.takeIf { it.isAttached }?.boundsInWindow()?.contains(position) == true
+        touchedRow = bounds.rowAt(position.x, position.y)
+            .takeUnless { inRail || inWidget || inClockWidget || inMediaCard }
         touchedWidgetSlot = when {
             inClockWidget -> clockWidgetSlot
             inWidget -> widgetSlot
@@ -163,6 +170,7 @@ internal class HomeGestures(
             inRail = inRail,
             inClockWidget = inClockWidget,
             inWidget = inWidget,
+            inMediaCard = inMediaCard,
             touchedRow = touchedRow,
             topLine = topLine,
             suggestions = suggestionsByKey.keys,
@@ -503,6 +511,7 @@ private fun touchTargetAt(
     inRail: Boolean,
     inClockWidget: Boolean,
     inWidget: Boolean,
+    inMediaCard: Boolean,
     touchedRow: RowRef?,
     topLine: Float,
     suggestions: Set<String>,
@@ -517,6 +526,8 @@ private fun touchTargetAt(
     inRail -> TouchTarget.Rail
 
     inWidget -> TouchTarget.Widget
+
+    inMediaCard -> TouchTarget.Card
 
     else -> touchedRow?.let { row ->
         TouchTarget.Row(

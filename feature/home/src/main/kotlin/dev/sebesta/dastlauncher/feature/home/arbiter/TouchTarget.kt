@@ -22,6 +22,12 @@ internal sealed interface TouchTarget {
     /** The widget in the column. Its own views handle taps and drags; only a long-press is the arbiter's. */
     data object Widget : TouchTarget
 
+    /**
+     * A card in the column with gestures of its own: the media card. Its taps, long-press and sideways drags are
+     * its own; vertical movement is home's, as on a gap.
+     */
+    data object Card : TouchTarget
+
     /** Bare wallpaper in the header zone, above the column. */
     data object Other : TouchTarget
 

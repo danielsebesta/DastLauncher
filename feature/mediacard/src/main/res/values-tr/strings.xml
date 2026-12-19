@@ -1,9 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="media_card_open_session">%1$s uygulamasını aç</string>
-    <string name="media_card_hide">Gizle</string>
     <string name="media_card_show">Göster</string>
-    <string name="media_card_more_actions">Diğer işlemler</string>
     <string name="media_card_switch_session">Oynatıcıyı değiştir, %1$s</string>
     <string name="media_card_previous">Önceki parça</string>
     <string name="media_card_next">Sonraki parça</string>

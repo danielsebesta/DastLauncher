@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">%1$s openen</string>
-  <string name="media_card_hide">Verbergen</string>
   <string name="media_card_show">Tonen</string>
-  <string name="media_card_more_actions">Meer acties</string>
   <string name="media_card_switch_session">Van speler wisselen, %1$s</string>
   <string name="media_card_previous">Vorige nummer</string>
   <string name="media_card_next">Volgende nummer</string>

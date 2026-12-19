@@ -15,13 +15,7 @@ sealed interface MediaCardEvent {
 
     data object OpenSession : MediaCardEvent
 
-    /** The swipe: pauses and stops the music and takes the card away. */
-    data object Dismiss : MediaCardEvent
-
-    /** Local hide without pausing playback (spec 2.6 rule 28). */
-    data object Hide : MediaCardEvent
-
-    /** Brings a card hidden with [Hide] back without starting or stopping playback. */
+    /** Brings a hidden card back without starting or stopping playback. */
     data object Show : MediaCardEvent
 
     /** Step to the next active session when [MediaCardState.sessionSwitcherLabel] is shown. */

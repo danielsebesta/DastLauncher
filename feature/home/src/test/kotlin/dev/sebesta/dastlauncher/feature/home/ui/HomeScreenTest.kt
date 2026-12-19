@@ -17,19 +17,15 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
-import androidx.compose.ui.test.hasScrollAction
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -43,11 +39,7 @@ import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
-import dev.sebesta.dastlauncher.data.media.MediaCardContent
-import dev.sebesta.dastlauncher.data.media.MediaTrackIdentity
-import dev.sebesta.dastlauncher.data.media.MediaTransportButtons
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
-import dev.sebesta.dastlauncher.feature.home.HomeMediaCard
 import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
@@ -56,7 +48,6 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
-import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -798,34 +789,9 @@ class HomeScreenTest {
         compose.onAllNodesWithText(string(R.string.home_not_home_message)).assertCountEquals(0)
     }
 
-    private fun mediaCard(title: String = "Song") = HomeMediaCard(
-        content = MediaCardContent(
-            packageName = "music.app",
-            appLabel = "Music",
-            title = title,
-            artist = "Artist",
-            track = MediaTrackIdentity("1", title, "Artist"),
-            artwork = null,
-            positionMs = 0,
-            durationMs = 1_000,
-            seekable = false,
-            transport = MediaTransportButtons(
-                previousEnabled = true,
-                playPauseEnabled = true,
-                isPlaying = true,
-                nextEnabled = true,
-                stopIncluded = false,
-                stopEnabled = false,
-            ),
-            switcherIndex = null,
-            switcherCount = 1,
-        ),
-        motion = MediaCardMotion.Stable,
-    )
-
     @Test
     fun theMediaCardAppearsAboveTheFavouritesWhileSomethingPlays() {
-        show(ready().copy(mediaCard = mediaCard()))
+        show(ready().copy(mediaCard = testMediaCard()))
         compose.waitForIdle()
 
         compose.onNodeWithContentDescription("Song, Artist").assertIsDisplayed()
@@ -841,20 +807,15 @@ class HomeScreenTest {
 
     @Test
     fun theMediaCardTransportAsksHomeForPlaybackActions() {
-        show(ready().copy(mediaCard = mediaCard()))
+        show(ready().copy(mediaCard = testMediaCard()))
         compose.waitForIdle()
 
-        compose.onAllNodesWithContentDescription(
+        compose.onNodeWithContentDescription(
             context.getString(MediaCardR.string.media_card_pause),
-        ).onLast().performClick()
+        ).performClick()
         compose.onNodeWithContentDescription(
             context.getString(MediaCardR.string.media_card_next),
         ).performClick()
-        // The overflow menu lives in a popup window Robolectric does not expose to semantics lookups.
-        compose.onNodeWithContentDescription(
-            context.getString(MediaCardR.string.media_card_more_actions),
-        ).assertIsDisplayed()
-
         assertTrue(events.contains(HomeEvent.MediaCardAction(MediaCardEvent.PlayPause)))
         assertTrue(events.contains(HomeEvent.MediaCardAction(MediaCardEvent.Next)))
     }

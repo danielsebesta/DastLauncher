@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">Otevřít %1$s</string>
-  <string name="media_card_hide">Skrýt</string>
   <string name="media_card_show">Zobrazit</string>
-  <string name="media_card_more_actions">Další akce</string>
   <string name="media_card_switch_session">Přepnout přehrávač, %1$s</string>
   <string name="media_card_previous">Předchozí skladba</string>
   <string name="media_card_next">Další skladba</string>

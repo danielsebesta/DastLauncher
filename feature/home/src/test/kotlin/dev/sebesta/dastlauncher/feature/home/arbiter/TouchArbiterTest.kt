@@ -132,6 +132,29 @@ class TouchArbiterTest {
     }
 
     @Test
+    fun sidewaysMovementOnACardStaysTheCardsOwn() {
+        val run = run().down(TouchTarget.Card).move(560f, 500f)
+
+        assertEquals(ArbiterState.ButtonOwned(1), run.state)
+        assertFalse(run.state.consumesTouches)
+    }
+
+    @Test
+    fun aLongPressOnACardIsNotTheHomeMenu() {
+        val run = searchRun().down(TouchTarget.Card).feed(ArbiterInput.LongPressElapsed)
+
+        assertEquals(ArbiterState.ButtonOwned(1), run.state)
+        assertTrue(run.effects.isEmpty())
+    }
+
+    @Test
+    fun verticalMovementOnACardStillScrollsTheColumn() {
+        val run = run().down(TouchTarget.Card).move(500f, 460f)
+
+        assertEquals(ArbiterState.ListOwned(1), run.state)
+    }
+
+    @Test
     fun sidewaysMovementInAGapHasNoOwner() {
         val run = run().down(TouchTarget.Gap).move(560f, 500f)
 

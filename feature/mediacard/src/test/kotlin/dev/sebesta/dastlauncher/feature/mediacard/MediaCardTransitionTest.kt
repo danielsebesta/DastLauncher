@@ -1,7 +1,6 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -19,13 +18,6 @@ class MediaCardTransitionTest {
             trackExitOffsetFraction(TrackChangeDirection.Next),
             0f,
         )
-    }
-
-    @Test
-    fun `a finished swipe steers the transition and a short one does not`() {
-        assertEquals(TrackChangeDirection.Next, trackChangeDirection(MediaSwipeAction.Next))
-        assertEquals(TrackChangeDirection.Previous, trackChangeDirection(MediaSwipeAction.Previous))
-        assertNull(trackChangeDirection(MediaSwipeAction.None))
     }
 
     @Test

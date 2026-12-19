@@ -171,16 +171,15 @@ class MediaCardTrackTransitionTest {
     fun missingArtworkLandsOnTheGlyphInTheSameSlot() {
         val show = showCard(track("With Cover", "Artist"))
         val playLabel = context.getString(R.string.media_card_play)
-        // The cover and the play pill share the label; both are the same action.
-        composeRule.onAllNodesWithContentDescription(playLabel).assertCountEquals(2)
+        // The play button is the one named target; the cover stays out of semantics.
+        composeRule.onAllNodesWithContentDescription(playLabel).assertCountEquals(1)
 
         show(track("Without Cover", "Artist", art = null, positionMs = 0L))
         composeRule.mainClock.advanceTimeBy(MID_TRANSITION_MS)
         assertCaptureHasPicture()
         composeRule.mainClock.advanceTimeBy(SETTLE_MS)
 
-        // The slot is still there and still the play/pause target; it just carries the glyph now.
-        composeRule.onAllNodesWithContentDescription(playLabel).assertCountEquals(2)
+        composeRule.onAllNodesWithContentDescription(playLabel).assertCountEquals(1)
         composeRule.onNodeWithContentDescription("Without Cover, Artist").assertExists()
         assertCaptureHasPicture()
     }

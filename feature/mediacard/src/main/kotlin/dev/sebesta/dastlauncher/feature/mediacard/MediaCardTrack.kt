@@ -12,7 +12,6 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -22,11 +21,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -62,7 +60,6 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
  * stayed put, so TalkBack hears the track the user lands on and not every one skipped past. The drawn
  * lines stay out of semantics, so a leaving track is never read as a second one.
  */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun TrackIdentity(
     snapshot: TrackSnapshot,
@@ -74,12 +71,10 @@ internal fun TrackIdentity(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val titleStyle = DastTheme.onWallpaperColors.shadowed(
-        MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-    )
-    val artistStyle = DastTheme.onWallpaperColors.shadowed(MaterialTheme.typography.bodyMedium)
+    val titleStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+    val artistStyle = MaterialTheme.typography.bodyMedium
     val titleColor = LocalContentColor.current
-    val artistColor = DastTheme.onWallpaperColors.onWallpaperVariant
+    val artistColor = MaterialTheme.colorScheme.onSurfaceVariant
     val transition = rememberTrackTransition(direction, TEXT_ENTER_SCALE, TEXT_EXIT_SCALE)
     AnimatedContent(
         targetState = snapshot,
@@ -126,8 +121,8 @@ internal data class TrackSnapshot(
 )
 
 /**
- * The `"1/2"` player switcher: steps the card to the next player. It sits in the header, so a long title keeps the
- * card's width.
+ * The `"1/2"` player switcher: steps the card to the next player. It sits at the end of the transport row, so a long
+ * title keeps the card's width.
  */
 @Composable
 internal fun SessionSwitcherChip(
@@ -136,26 +131,28 @@ internal fun SessionSwitcherChip(
     modifier: Modifier = Modifier,
 ) {
     val description = stringResource(R.string.media_card_switch_session, label)
-    SuggestionChip(
+    // A 48 dp target and no chip padding, so "1/2" stays whole beside the transport on a narrow phone.
+    IconButton(
         onClick = onClick,
-        label = { Text(label, maxLines = 1) },
-        modifier = modifier.semantics { contentDescription = description },
-    )
+        modifier = modifier
+            .size(Sizes.MinTouchTarget)
+            .semantics { contentDescription = description },
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+    }
 }
 
 /**
- * The cover as a rounded thumbnail at the card's right edge, or the headphone glyph on a quiet plate when
+ * The cover as a rounded thumbnail at the card's trailing edge, or the headphone glyph on a quiet plate when
  * the track has no artwork. Both travel through the same spring as the text, in the same direction and at
  * the same time, so a missing cover morphs into the glyph instead of blinking out. A tap toggles
- * play/pause, a long press opens the player.
+ * play/pause, a long press opens the player. It is hidden from accessibility services: the title beside it
+ * carries the same actions.
  */
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun CoverThumbnail(
     snapshot: TrackSnapshot,
     direction: TrackChangeDirection,
-    openLabel: String,
-    playPauseLabel: String,
     onPlayPause: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -169,22 +166,12 @@ internal fun CoverThumbnail(
         label = "mediaTrackCover",
         modifier = modifier
             .size(Sizes.MediaCoverSize)
-            .clip(MaterialTheme.shapes.large)
-            .combinedClickable(
-                onClickLabel = playPauseLabel,
-                onLongClickLabel = openLabel,
-                role = Role.Button,
-                onClick = onPlayPause,
-                onLongClick = onOpen,
-            )
-            .semantics {
-                role = Role.Button
-                contentDescription = playPauseLabel
-            },
+            .clip(MaterialTheme.shapes.medium)
+            .clearAndSetSemantics { }
+            .combinedClickable(onClick = onPlayPause, onLongClick = onOpen),
     ) { track ->
-        // Visual only: the slot above is the one button, so the leaving cover adds no second target.
         Box(
-            modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
+            modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
             val art = track.art
@@ -199,7 +186,7 @@ internal fun CoverThumbnail(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(MaterialTheme.colorScheme.surfaceVariant),
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -221,7 +208,6 @@ internal fun CoverThumbnail(
  * bends the running spring to the last track instead of stacking transitions. Under reduced motion the
  * scheme's specs already snap, and the transitions are dropped outright so the swap is instant and still.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun rememberTrackTransition(
     direction: TrackChangeDirection,
@@ -257,7 +243,7 @@ private fun trackTransition(
         (width * trackExitOffsetFraction(direction)).toInt()
     } + fadeOut(animationSpec = effectsSpec) +
         scaleOut(animationSpec = spatialFloatSpec, targetScale = exitScale)
-    // No size transform: the text reserves its lines and the cover its slot, so neither changes size.
+    // The cover keeps its slot; only a title that wraps at a large font changes the text's height.
     return enter togetherWith exit
 }
 
@@ -284,7 +270,6 @@ private fun TrackTextLine(
         modifier = modifier,
         style = style,
         color = color,
-        minLines = lines,
         maxLines = lines,
         overflow = TextOverflow.Ellipsis,
     )

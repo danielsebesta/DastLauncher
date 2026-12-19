@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="media_card_open_session">فتح %1$s</string>
-  <string name="media_card_hide">إخفاء</string>
   <string name="media_card_show">إظهار</string>
-  <string name="media_card_more_actions">إجراءات إضافية</string>
   <string name="media_card_switch_session">تبديل المشغّل، %1$s</string>
   <string name="media_card_previous">المقطع السابق</string>
   <string name="media_card_next">المقطع التالي</string>

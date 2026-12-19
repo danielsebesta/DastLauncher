@@ -76,6 +76,8 @@ internal object TouchArbiter {
 
             !horizontal -> vertical(state, dy, config)
 
+            target == TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
+
             // A suggested row dismisses its suggestion on a sideways swipe either way, so it claims both
             // directions even when the bindings there are Nothing (parity H5).
             target is TouchTarget.Row && (target.suggestion || rowSwipeClaimed(dx, config)) -> {
@@ -195,6 +197,8 @@ internal object TouchArbiter {
                 val effects = if (config.atRest) listOf(ArbiterEffect.EmptySpaceLongPressed) else emptyList()
                 ArbiterTransition(ArbiterState.Unowned(pointer), effects)
             }
+
+            TouchTarget.Card -> ArbiterTransition(ArbiterState.ButtonOwned(state.pointer))
 
             TouchTarget.Rail, TouchTarget.ActionButton, TouchTarget.Header ->
                 ArbiterTransition(ArbiterState.Unowned(pointer))

@@ -1,9 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
   <string name="media_card_open_session">Apri %1$s</string>
-  <string name="media_card_hide">Nascondi</string>
   <string name="media_card_show">Mostra</string>
-  <string name="media_card_more_actions">Altre azioni</string>
   <string name="media_card_switch_session">Cambia lettore, %1$s</string>
   <string name="media_card_previous">Brano precedente</string>
   <string name="media_card_next">Brano successivo</string>

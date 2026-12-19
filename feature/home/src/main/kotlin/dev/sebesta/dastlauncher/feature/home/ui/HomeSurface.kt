@@ -222,7 +222,7 @@ private fun ColumnPane(
                 sections = state.sections,
                 onOpenSettings = { onEvent(HomeEvent.OpenSettingsRequested) },
                 profileRows = profileRows,
-                card = leadingCard(state, onEvent, setupCards),
+                card = leadingCard(state, scene.gestures, onEvent, setupCards),
                 showList = column.listOpen,
                 widget = widget?.let { slot -> { slot(widgetSlot) } },
                 suggestions = state.suggestedApps,
@@ -327,6 +327,7 @@ private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fad
  */
 private fun leadingCard(
     state: HomeUiState.Ready,
+    gestures: HomeGestures,
     onEvent: (HomeEvent) -> Unit,
     setupCards: (@Composable () -> Unit)?,
 ): (@Composable () -> Unit)? {
@@ -341,6 +342,7 @@ private fun leadingCard(
                 MediaCard(
                     state = card.toCardState(),
                     onEvent = { action -> onEvent(HomeEvent.MediaCardAction(action)) },
+                    modifier = Modifier.onGloballyPositioned { gestures.mediaCard = it },
                 )
             }
             suggestion?.let {

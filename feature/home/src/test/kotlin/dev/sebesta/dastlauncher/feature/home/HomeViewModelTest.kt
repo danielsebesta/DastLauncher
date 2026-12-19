@@ -762,7 +762,6 @@ class HomeViewModelTest {
                 MediaCardEvent.PlayPause to "playPause",
                 MediaCardEvent.Next to "next",
                 MediaCardEvent.Stop to "stop",
-                MediaCardEvent.Hide to "hideCard",
                 MediaCardEvent.OpenSession to "openSession",
                 MediaCardEvent.StepSession to "stepSession",
             ).forEach { (event, command) ->

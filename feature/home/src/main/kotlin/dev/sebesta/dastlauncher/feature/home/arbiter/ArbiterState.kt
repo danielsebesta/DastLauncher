@@ -20,7 +20,7 @@ internal sealed interface ArbiterState {
         override val consumesTouches: Boolean get() = true
     }
 
-    /** The action button handles the touch itself. The arbiter only watches. */
+    /** The action button, or a card with its own gestures, handles the touch itself. The arbiter only watches. */
     data class ButtonOwned(val pointer: Long) : ArbiterState
 
     /** The column scrolls. The arbiter only watches. */

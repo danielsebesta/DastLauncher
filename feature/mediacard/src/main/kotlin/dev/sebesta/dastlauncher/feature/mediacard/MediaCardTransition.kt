@@ -11,13 +11,6 @@ internal enum class TrackChangeDirection(val travelSign: Float) {
     Previous(travelSign = -1f),
 }
 
-/** The direction a finished swipe asks the next track change to travel in; a short swipe asks for nothing. */
-internal fun trackChangeDirection(action: MediaSwipeAction): TrackChangeDirection? = when (action) {
-    MediaSwipeAction.Next -> TrackChangeDirection.Next
-    MediaSwipeAction.Previous -> TrackChangeDirection.Previous
-    MediaSwipeAction.None -> null
-}
-
 /**
  * Where the incoming track starts, as a share of its own width: against the travel, so a next track starts
  * left of its place and settles moving right. The share is small enough that the text never leaves the card
@@ -55,7 +48,7 @@ internal fun trackAnnouncementLabel(title: String, artist: String, sessionAppLab
         .ifBlank { sessionAppLabel }
 
 /**
- * Remembers which way the next track change should travel. A skip pressed or swiped on the card notes its
+ * Remembers which way the next track change should travel. A skip pressed on the card notes its
  * direction here before the event leaves; the change that follows consumes it. A change nobody on the card
  * asked for, a track ending or a skip in the player itself, travels as [TrackChangeDirection.Next], the
  * way playback normally moves.
@@ -70,7 +63,7 @@ internal class TrackDirectionTracker(initialTrackKey: String) {
     private var pending: TrackChangeDirection? = null
     private var pendingAtMs: Long = 0L
 
-    /** A next or previous asked for on the card, by button or swipe, at [nowMs] on a monotonic clock. */
+    /** A next or previous asked for on the card, at [nowMs] on a monotonic clock. */
     fun noteSkip(direction: TrackChangeDirection, nowMs: Long) {
         pending = direction
         pendingAtMs = nowMs

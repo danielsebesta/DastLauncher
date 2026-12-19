@@ -58,6 +58,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterConfig
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCard
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionCard
+import kotlin.math.max
 
 /**
  * One surface over the wallpaper: the header zone at the top, the favourites under it, the action button in the thumb
@@ -233,7 +234,7 @@ private fun ColumnPane(
             environment = environment,
             contentPadding = PaddingValues(
                 top = with(density) { topPadding.toDp() },
-                bottom = with(density) { metrics.bottomClearance.toDp() } + spare,
+                bottom = with(density) { metrics.bottomInset.toDp() } + spare,
             ),
             horizontalPadding = railPadding(
                 thumbSide = state.preferences.thumbSide,
@@ -254,9 +255,9 @@ private fun ColumnPane(
                 )
                 .columnFades(
                     reducedMotion = column.reducedMotion,
-                    bottomInset = metrics.bottomClearance,
-                    // Fade only while more list content sits below; at the end hard-clip the nav-bar inset only. Read
-                    // while drawing, so reaching the end of the list does not recompose the column.
+                    bottomInset = metrics.bottomInset,
+                    // Fade only while more list content sits below. Read while drawing, so reaching the end of the
+                    // list does not recompose the column.
                     fadeBottom = { column.listState.canScrollForward },
                 )
                 .semantics { customActions = actions },
@@ -307,17 +308,17 @@ private fun columnActions(scene: HomeScene, onEvent: (HomeEvent) -> Unit): List<
 }
 
 /**
- * The column spans the window under the status bar; what scrolls up to its top edge or down to the bottom
- * [bottomInset], above the navigation bar and the action button, fades out while more content remains below.
- * With reduced motion, or when the list cannot scroll further down, the bottom edge is a hard clip only.
+ * The column spans the window from the status bar to the bottom edge; what scrolls up to its top edge fades out, and
+ * so does what runs off the bottom while more content remains below, across at least the navigation bar's
+ * [bottomInset]. With reduced motion neither edge fades.
  */
 @Composable
 private fun Modifier.columnFades(reducedMotion: Boolean, bottomInset: Float, fadeBottom: () -> Boolean): Modifier {
     val density = LocalDensity.current
     val top = if (reducedMotion) 0f else with(density) { HomeTokens.TopFade.toPx() }
-    val bottom = if (reducedMotion) 0f else with(density) { HomeTokens.BottomFade.toPx() }
+    val bottom = if (reducedMotion) 0f else max(with(density) { HomeTokens.BottomFade.toPx() }, bottomInset)
     return then(if (top > 0f) Modifier.fadeUnderTopLine(top) else Modifier)
-        .fadeAboveBottomInset(inset = bottomInset, fadeHeight = bottom, fadeWhile = fadeBottom)
+        .fadeAtBottomEdge(fadeHeight = bottom, fadeWhile = fadeBottom)
 }
 
 /**

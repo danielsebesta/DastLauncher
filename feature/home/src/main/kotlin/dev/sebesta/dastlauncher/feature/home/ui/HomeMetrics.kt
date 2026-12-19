@@ -41,7 +41,8 @@ internal data class HomeWindow(
  * @property topLine where the column's content starts, in window coordinates: right under the measured header (spec
  *   rule 3, design brief section 1).
  * @property bottomInset the navigation bar or gesture area at the bottom.
- * @property bottomClearance where list content stops above the bottom edge: [bottomInset] plus the Dast Button's
+ * @property bottomClearance the bottom zone the rail and the moved favourites block stay above: [bottomInset] plus
+ *   the Dast Button's
  *   zone. In a window of [compactHeight] the zone would take a quarter of the height from every row, so the rows
  *   stop at [bottomInset] and keep [thumbSideClearance] free beside the button instead.
  * @property thumbSideClearance how much room the rows leave on the thumb side so they never pass under the Dast

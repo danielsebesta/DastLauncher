@@ -54,8 +54,10 @@ look. Never copy Niagara assets, code or pixel-identical visuals.
 
 - `enableEdgeToEdge()`; on API 29+ `window.isNavigationBarContrastEnforced = false` (no grey bar over the wallpaper with
   three-button navigation). Light/dark navigation icons follow the wallpaper's dark-text hint.
-- Never hard-code bottom space. Every list's bottom `contentPadding` = `WindowInsets.navigationBars` bottom + the action
-  button zone (56 dp + 16 dp + 16 dp = 88 dp). Nothing may draw under the navigation bar or the action button.
+- Never hard-code bottom space. The home column runs to the bottom edge: its bottom `contentPadding` is the
+  `WindowInsets.navigationBars` bottom only, rows fade out across that inset while more follows, and the action
+  button floats over them (spec `home-and-rail.md` rule 7). The rail ends above the action button's 88 dp zone
+  (56 dp + 16 dp + 16 dp).
 - The action button and the rail's bottom end use `navigationBarsPadding()`. Horizontal navigation-bar insets
   (landscape, three buttons on the side) are respected too.
 - System-gesture exclusion for the rail only when `WindowInsets.systemGestures` is non-zero on that edge (gesture

@@ -38,7 +38,7 @@ When a notification arrives or updates, it passes through these rules in order:
 
 ### 2.3 Home Preview under app rows
 
-12. **Where Previews appear:** under Favourite rows on Home (and on folders). App list rows show icon badges and progress rings only, keeping the A–Z list uniform for scrubbing.
+12. **Where Previews appear:** under app rows on Home, favourites and the app list alike, and on folders (maintainer decision, 2026-12-19).
 13. **Newest only:** each Favourite row displays at most **one** Preview — the newest eligible notification for `(package, profile)` ordered by `postTime` descending. Previews never cycle or stack multiple cards on Home.
 14. **Folder Previews:** a closed folder displays the newest eligible notification across its visible member apps, prefixed with that app's name (`"Signal · Alice: On my way"`).
 15. **De-duplication:**
@@ -47,7 +47,7 @@ When a notification arrives or updates, it passes through these rules in order:
     - If the notification title matches the app row's shown label (for example `"Calendar"`), omit the redundant title and show the body directly.
     - If body text equals the title, render one line instead of repeating it.
 16. **Appearance and updates:** title on one line with a short relative timestamp (`"now"`, `"5m"`, `"2h"`) at the trailing end, plus up to two body lines in `onWallpaperVariant` over the adaptive wallpaper contrast scrim (`PLAN.md` §4). Updating an existing notification key replaces the Preview in place with no re-entry animation.
-17. **Tap behaviour:** tapping the Preview text launches the notification's `contentIntent` (`PendingIntent`). If `FLAG_AUTO_CANCEL` is set, DastLauncher removes the notification from memory immediately on launch instead of waiting for `onNotificationRemoved`. Tapping the app icon or app label launches the app itself. If `contentIntent` is missing or fails (`CanceledException`), DastLauncher launches the app as a fallback (or shows `"Can't open notification"` if neither works).
+17. **Tap behaviour:** a tap anywhere on the row, the Preview text included, opens the app. An arrow button at the end of a row with a Preview opens the Row popup with the app's notifications (maintainer decision, 2026-12-19).
 
 ### 2.4 Badges and progress indicators
 
@@ -151,7 +151,7 @@ All rows live in **Settings > Notifications and media**. Every switch takes effe
 ## 5. Accessibility
 
 - **TalkBack:** a Favourite row announces app name, badge state (`"3 unread notifications"` or `"downloading 45 percent"`), and Preview (`"Notification from Signal: Alice, On my way"`). Custom actions on the row: `"Open notification"` and (when clearable) `"Dismiss preview"`. Row popup notification cards group title, body, actions, `"Reply"`, and `"Dismiss"` in reading order. Media card buttons have explicit content descriptions (`"Previous track"`, `"Play"` / `"Pause"`, `"Next track"`, `"Open Spotify"`).
-- **Switch Access:** the Preview line is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send"`, `"Dismiss"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
+- **Switch Access:** the arrow button is a separate focus stop from the app row launch target. Every Row popup action, `"Reply"`, `"Send"`, `"Dismiss"`, `"Clear all"`, and every media button is a `>= 48 dp` focus stop with no swipe required.
 - **Large text (200 %):** Previews wrap cleanly to 2 lines without horizontal clipping; badge shapes scale cleanly without covering row labels; media card artwork and `ButtonGroup` stack vertically if buttons do not fit on one row.
 - **Reduced motion:** Preview appearances, badge updates, swipe-to-dismiss snap-backs, and media card appearance/collapse snap or crossfade without spring overshoot.
 - **RTL:** Previews, badges, relative timestamps, and Row popup actions mirror for RTL layout direction. Playback transport buttons (`Previous`, `Play/Pause`, `Next`) remain left-to-right per Android media convention.

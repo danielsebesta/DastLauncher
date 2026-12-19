@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationPreview
+import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import org.junit.Assert.assertEquals
@@ -33,7 +34,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import dev.sebesta.dastlauncher.core.designsystem.R as DesignSystemR
 
-/** What a row shows about its app's notifications: a count always, the newest text under favourites only. */
+/** What a row shows about its app's notifications: a count always, the newest text under the name. */
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w360dp-h720dp-xxhdpi")
 class AppRowNotificationsTest {
@@ -45,6 +46,7 @@ class AppRowNotificationsTest {
     private val launched = mutableListOf<AppEntry>()
     private val previewOpened = mutableListOf<String>()
     private val previewDismissed = mutableListOf<String>()
+    private val detailsOpened = mutableListOf<AppEntry>()
     private val previewText = "Anna: On my way"
 
     @Test
@@ -62,10 +64,10 @@ class AppRowNotificationsTest {
     }
 
     @Test
-    fun `an app list row counts without showing the notification text`() {
+    fun `an app list row shows the newest notification too`() {
         show(RowLayer.AppList)
 
-        compose.onAllNodesWithContentDescription(unreadDescription()).assertCountEquals(0)
+        compose.onAllNodesWithContentDescription(unreadDescription()).assertCountEquals(1)
         compose.onNodeWithContentDescription(countDescription(2)).assertExists()
     }
 
@@ -78,7 +80,7 @@ class AppRowNotificationsTest {
     }
 
     @Test
-    fun `tapping the preview opens the notification instead of the app`() {
+    fun `tapping the preview opens the app like the rest of the row`() {
         show(RowLayer.Favourites)
 
         val preview = compose.onNode(hasText(previewText), useUnmergedTree = true)
@@ -87,7 +89,17 @@ class AppRowNotificationsTest {
         compose.onRoot().performTouchInput { click(preview.center) }
         compose.waitForIdle()
 
-        assertEquals(listOf("chat-1"), previewOpened)
+        assertEquals(listOf(messages), launched)
+        assertTrue(previewOpened.isEmpty())
+    }
+
+    @Test
+    fun `the arrow opens the notification detail instead of the app`() {
+        show(RowLayer.Favourites)
+
+        compose.onNodeWithContentDescription(context.getString(R.string.home_app_action_row_popup)).performClick()
+
+        assertEquals(listOf(messages), detailsOpened)
         assertTrue(launched.isEmpty())
     }
 
@@ -131,7 +143,7 @@ class AppRowNotificationsTest {
                         onPreviewDismiss = { key -> previewDismissed += key },
                         onOptions = {},
                         onFolder = {},
-                        onRowPopup = { _, _ -> },
+                        onRowPopup = { app, _ -> detailsOpened += app },
                         showFavouriteLabels = showFavouriteLabels,
                     ),
                     alpha = { 1f },

@@ -1,9 +1,10 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
@@ -27,6 +28,7 @@ import androidx.compose.ui.zIndex
 import dev.sebesta.dastlauncher.core.designsystem.component.NotificationPreviewLine
 import dev.sebesta.dastlauncher.core.designsystem.component.ProfileBadge
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -89,8 +91,7 @@ internal fun AppRow(
     val inUse by remember(environment, layer, id) {
         derivedStateOf { environment.rowInUse(layer, id) }
     }
-    // The newest text goes under favourites only; list rows keep a uniform height for scrubbing (spec rule 12).
-    val preview = notifications?.preview?.takeIf { layer == RowLayer.Favourites }
+    val preview = notifications?.preview
     val showsLabel = layer != RowLayer.Favourites || environment.showFavouriteLabels
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val customActions = rememberAppRowCustomActions(
@@ -114,10 +115,10 @@ internal fun AppRow(
             .rowPlateBleed(bleed)
             .rowChrome(environment, layer, id, alpha, openRowPopup)
             .testTag(HomeTestTags.appRow(id)),
-        preview = preview?.let { shown -> { TappablePreviewLine(shown, openNotificationLabel, openPreview) } },
+        preview = preview?.let { shown -> { NotificationPreviewLine(text = shown.text, unread = true) } },
         // A suggestion carries no visible dismiss button: the row's own swipe and the App sheet's
         // "Don't suggest this app" row do that, and TalkBack gets the custom action below (maintainer, 2026-12-15).
-        trailing = null,
+        trailing = openRowPopup.takeIf { preview != null && showsLabel }?.let { { NotificationDetailButton(it) } },
         notificationCount = notifications?.count ?: 0,
         profileLabel = states.profileLabel,
         statusTags = states.tags,
@@ -196,24 +197,14 @@ private fun rememberAppRowCustomActions(
     }
 }
 
-/**
- * The preview line as its own tap target: a tap on the preview itself opens the notification, not the app
- * (spec rule 17), while the row's own tap still launches the app.
- */
+/** Opens the app's notifications; a tap anywhere else on the row only opens the app (spec rule 17). */
 @Composable
-private fun TappablePreviewLine(
-    preview: RowNotificationPreview,
-    openLabel: String,
-    onOpen: (String) -> Unit,
-) {
-    Box(
-        modifier = Modifier.clickable(role = Role.Button, onClickLabel = openLabel) {
-            onOpen(preview.key)
-        },
-    ) {
-        NotificationPreviewLine(
-            text = preview.text.replace('\n', ' '),
-            unread = true,
+private fun NotificationDetailButton(onClick: () -> Unit) {
+    IconButton(onClick = onClick) {
+        Icon(
+            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            contentDescription = stringResource(R.string.home_app_action_row_popup),
+            tint = DastTheme.onWallpaperColors.onWallpaper,
         )
     }
 }

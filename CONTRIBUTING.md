@@ -5,7 +5,7 @@ Thanks for helping with DastLauncher. Bug reports, ideas, translations and code 
 ## Before you start
 
 - **Bugs and ideas:** open an issue with the matching template. For a larger change, agree on the behaviour in an issue before you write code.
-- **Clean room:** read [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md). Code, assets or strings from another launcher are never accepted, GPL projects included.
+- **Licences:** submit only code you wrote, or code under a licence compatible with Apache-2.0 (Apache-2.0, MIT, BSD) with its copyright header kept and an entry in [NOTICE](NOTICE). GPL and proprietary code, assets and strings are never accepted.
 - **Specs:** the behaviour of each area is described in [`docs/specs/`](docs/specs). Build what the spec says, or propose a change to it in the same pull request.
 - **Conventions:** [AGENTS.md](AGENTS.md) holds the code style, the Material 3 rules and the Git conventions. It applies to humans and coding agents alike.
 

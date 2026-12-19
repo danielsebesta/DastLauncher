@@ -2,7 +2,7 @@
 
 Functional specs for DastLauncher, one file per area. A spec says what the user sees and does and how we know it works. It contains no code.
 
-Sources a spec may draw on: the plan, the notes in research/, and official Android and Material 3 documentation. See [CLEAN_ROOM.md](../CLEAN_ROOM.md).
+Sources a spec may draw on: the plan, the notes in research/, and official Android and Material 3 documentation.
 
 ## Template
 

@@ -447,6 +447,7 @@ internal fun rememberHomeGestures(
     gestures.controller.config = config
     gestures.controller.reducedMotion = reducedMotion
     gestures.controller.motionSpec = railSpec
+    gestures.controller.wave = rememberWaveShape()
     gestures.thumbSide = state.preferences.thumbSide
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec

@@ -14,7 +14,9 @@ import dev.sebesta.dastlauncher.feature.home.rail.RailInput
 import dev.sebesta.dastlauncher.feature.home.rail.RailLayout
 import dev.sebesta.dastlauncher.feature.home.rail.RailState
 import dev.sebesta.dastlauncher.feature.home.rail.RailStateMachine
+import dev.sebesta.dastlauncher.feature.home.rail.RailWaveFrame
 import dev.sebesta.dastlauncher.feature.home.rail.TickGate
+import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -43,6 +45,7 @@ internal class RailController(
     var listener: Listener? = null
     var reducedMotion: Boolean = false
     var motionSpec: AnimationSpec<Float> = spring()
+    var wave: WaveShape = WaveShape.None
 
     private var state: RailState = RailState.Idle
     private val tickGate = TickGate()
@@ -55,8 +58,30 @@ internal class RailController(
     /** True while the finger is scrubbing or a preview places a bubble on the rail. */
     val hasBubble = mutableStateOf(initialStrength > 0f)
 
-    /** 0 at rest, 1 while the finger is down. Drives the wave and the bubble. */
+    /**
+     * The wave's reveal: 0 at rest, 1 while the finger is down. The only animated value of a scrub; the glyphs and the
+     * bubble follow the finger in the same frame (see [frame]).
+     */
     val strength = Animatable(initialStrength)
+
+    /** The bubble's measured diameter, 0 until it has been laid out; it caps the wave so the bubble fits. */
+    val bubbleDiameter = mutableFloatStateOf(0f)
+
+    /**
+     * The wave for this frame, from the finger's position and the reveal. Read it only while drawing or in a graphics
+     * layer: it reads the per-move state, and reading that in composition would recompose home on every move.
+     */
+    fun frame(fallbackBubbleDiameter: Float): RailWaveFrame {
+        val measured = bubbleDiameter.floatValue
+        return RailWaveFrame(
+            layout = layout,
+            shape = wave,
+            fingerY = fingerY.floatValue,
+            edgeDistance = edgeDistance.floatValue,
+            strength = strength.value,
+            bubbleDiameter = if (measured > 0f) measured else fallbackBubbleDiameter,
+        )
+    }
 
     fun onDown(x: Float, y: Float) {
         tickGate.reset()

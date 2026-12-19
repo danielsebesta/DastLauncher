@@ -211,23 +211,19 @@ private fun DrawScope.drawRail(
     val strength = controller.strength.value
     val active = strength > 0f
     val highlighted = if (active) controller.selectedEntry.intValue else committedEntry
-    val waveOn = !controller.reducedMotion && active
-    val finger = controller.fingerY.floatValue - layout.strip.top
-    val reach = paint.waveReach.at(controller.edgeDistance.floatValue)
+    // The whole wave is read here, in the draw phase: a scrub redraws the rail and recomposes nothing. Reduced motion
+    // still bends the rail; the controller only snaps the reveal instead of springing it.
+    val frame = controller.frame(paint.bubbleDiameter)
+    val top = layout.strip.top
     val baseX = if (layout.thumbSide == ThumbSide.Right) size.width - paint.glyphInset else paint.glyphInset
 
     entries.forEachIndexed { index, entry ->
-        val centerY = geometry.centerY(index) - layout.strip.top
-        val distance = centerY - finger
-        val weight = if (waveOn) RailWave.weight(distance, geometry.pitch) * strength else 0f
-        val shift = if (waveOn) RailWave.offset(distance, geometry.pitch, reach, strength) else 0f
+        val weight = if (active) frame.glyphWeight(index) else 0f
+        val shift = if (active) frame.glyphOffset(index) else 0f
+        val centerY = (if (active) frame.glyphY(index) else geometry.centerY(index)) - top
         val isHighlighted = index == highlighted
-        val alpha = visibility * when {
-            isHighlighted -> 1f
-            controller.reducedMotion -> RailWave.REST_OPACITY
-            else -> RailWave.opacity(weight)
-        }
-        val center = Offset(baseX + layout.thumbSide.inwardSign * shift, centerY)
+        val alpha = visibility * if (isHighlighted) 1f else RailWave.opacity(weight)
+        val center = Offset(RailWave.glyphX(baseX, shift, layout.thumbSide), centerY)
         val thinned = RailThinning.isThinned(entries, index, geometry.pitch, paint.thinPitch)
         val glyphColor = if (isHighlighted) paint.accent else paint.color
         // Only sections draw a letter (or a dot when thinned); the other entries are glyph shapes, so the

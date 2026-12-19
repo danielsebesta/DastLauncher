@@ -54,6 +54,8 @@ internal fun rememberRailPreviewState(
             chooseDisengageDistance = 0f,
         )
         val touching = fingerAtEntry != null
+        val shape = waveShape(density, reducedEffects = false)
+        val previewEdgeDistance = layout.strip.width / 2f
         val controller = RailController(
             scope = scope,
             haptics = RailHaptics {},
@@ -61,10 +63,11 @@ internal fun rememberRailPreviewState(
             config = config,
             initialStrength = if (touching) 1f else 0f,
         )
+        controller.wave = shape
         if (fingerAtEntry != null) {
             controller.selectedEntry.intValue = fingerAtEntry
             controller.fingerY.floatValue = layout.geometry.centerY(fingerAtEntry)
-            controller.edgeDistance.floatValue = layout.strip.width / 2f
+            controller.edgeDistance.floatValue = previewEdgeDistance
         }
         RailPreviewState(entries, layout, controller)
     }

@@ -9,18 +9,19 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
-import dev.sebesta.dastlauncher.feature.home.rail.WaveReach
+import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
+import dev.sebesta.dastlauncher.feature.home.rail.WaveShape
 import kotlin.math.roundToInt
 
 /**
- * What the rail draws with, in pixels: its colours, the wave and the sizes of the glyphs. The glyphs sit on the
+ * What the rail draws with, in pixels: its colours and the sizes of the glyphs. The glyphs sit on the
  * wallpaper in [color]; the selected one takes the dynamic [accent] (design brief section 6).
  */
 internal class RailPaint(
     val color: Color,
     val accent: Color,
-    val waveReach: WaveReach,
     val glyphInset: Float,
     val starSize: Float,
     val circleRadius: Float,
@@ -29,6 +30,8 @@ internal class RailPaint(
     val thinPitch: Float,
     val glyphShadowRadius: Float,
     val glyphShadowDy: Float,
+    /** The bubble's size before it is measured, so the wave's ceiling holds from the first frame. */
+    val bubbleDiameter: Float = 0f,
 ) {
     val starPath = Path()
     val gearPath = Path()
@@ -58,18 +61,11 @@ internal fun rememberRailPaint(): RailPaint {
     val color = DastTheme.onWallpaperColors.onWallpaper
     // The wallpaper's accent, not the theme's: a light theme's navy star vanished on a dark wallpaper.
     val accent = DastTheme.onWallpaperColors.accents.accent.takeOrElse { MaterialTheme.colorScheme.primary }
-    val reducedEffects = DastTheme.reducedEffects
-    return remember(density, color, accent, reducedEffects) {
+    return remember(density, color, accent) {
         with(density) {
             RailPaint(
                 color = color,
                 accent = accent,
-                waveReach = WaveReach(
-                    base = HomeTokens.WaveBase.toPx(),
-                    deadZone = HomeTokens.WaveDeadZone.toPx(),
-                    cap = HomeTokens.WaveCap.toPx(),
-                    share = waveShare(reducedEffects),
-                ),
                 glyphInset = HomeTokens.GlyphEdgeInset.toPx(),
                 starSize = HomeTokens.StarGlyphSize.toPx(),
                 circleRadius = HomeTokens.SymbolsGlyphRadius.toPx(),
@@ -80,10 +76,30 @@ internal fun rememberRailPaint(): RailPaint {
                     density.fontScale.coerceIn(1f, HomeTokens.MAX_GLYPH_FONT_SCALE),
                 glyphShadowRadius = HomeTokens.GlyphShadowRadius.toPx(),
                 glyphShadowDy = HomeTokens.GlyphShadowDy.toPx(),
+                bubbleDiameter = Sizes.LetterBubbleCompact.toPx(),
             )
         }
     }
 }
 
-/** The part of the wave reach in use: all of it, or what battery saver leaves. */
+/** The part of the wave depth in use: all of it, or what battery saver leaves. */
 internal fun waveShare(reducedEffects: Boolean): Float = if (reducedEffects) HomeTokens.REDUCED_WAVE_SHARE else 1f
+
+/** The wave's sizes in pixels for [density]; the rail, the bubble and the list's dimmed band all read the same. */
+internal fun waveShape(density: Density, reducedEffects: Boolean): WaveShape = with(density) {
+    WaveShape(
+        base = HomeTokens.WaveBase.toPx(),
+        restInset = HomeTokens.GlyphEdgeInset.toPx(),
+        gap = HomeTokens.BubbleGap.toPx(),
+        glyphHalfWidth = HomeTokens.GlyphHalfWidth.toPx(),
+        margin = HomeTokens.WaveEdgeMargin.toPx(),
+        share = waveShare(reducedEffects),
+    )
+}
+
+@Composable
+internal fun rememberWaveShape(): WaveShape {
+    val density = LocalDensity.current
+    val reducedEffects = DastTheme.reducedEffects
+    return remember(density, reducedEffects) { waveShape(density, reducedEffects) }
+}

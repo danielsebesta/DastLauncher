@@ -52,8 +52,11 @@ internal object HomeTokens {
 
     val MinPitch = 14.dp
 
-    /** The widest slot: tighter than the old 40 dp so a sparse alphabet reads as one strip (maintainer, 2026-12-13). */
-    val MaxPitch = 24.dp
+    /**
+     * The widest slot: tighter than the old 40 dp so a sparse alphabet reads as one strip (maintainer, 2026-12-13),
+     * and airier than 24 dp so each glyph reads on its own (maintainer, 2026-12-19).
+     */
+    val MaxPitch = 30.dp
     val ThinningPitch = 18.dp
     val GlyphEdgeInset = 24.dp
     val GlyphFontSize = 18.sp
@@ -75,11 +78,16 @@ internal object HomeTokens {
     val BubbleGlyphSize = 24.dp
     val DotRadius = 2.dp
 
-    val WaveBase = 20.dp
-    val WaveDeadZone = 24.dp
-    val WaveCap = 56.dp
+    /** How far the wave's peak sits inward of the finger at the edge, so the thumb never covers the letter. */
+    val WaveBase = 80.dp
 
-    /** The part of the wave reach that is left while battery saver is on. */
+    /** Half the widest rail glyph: the bubble's gap is measured from the glyph's edge, not its centre. */
+    val GlyphHalfWidth = 8.dp
+
+    /** Room kept between the bubble and the far safe edge when the wave is at its deepest. */
+    val WaveEdgeMargin = 16.dp
+
+    /** The part of the wave depth that is left while battery saver is on. */
     const val REDUCED_WAVE_SHARE = 0.5f
 
     /** The rail teach hint (parity O4): room kept inward of the strip for the hand and its text. */
@@ -88,8 +96,8 @@ internal object HomeTokens {
     val TeachFingerWidth = 10.dp
     val TeachFingerLength = 30.dp
 
-    val BubbleGap = 16.dp
-    val BubbleLift = 48.dp
+    /** The clear gap between the scrub bubble and the edge of the glyph it names. */
+    val BubbleGap = 12.dp
 
     val ChooseEngage = 72.dp
     val ChooseDisengage = 48.dp

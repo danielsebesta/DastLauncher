@@ -7,16 +7,226 @@ import org.junit.Test
 import kotlin.math.hypot
 
 class WaveAndBubbleTest {
-    private val reach = WaveReach(base = 20f, deadZone = 24f, cap = 56f)
+    private val shape = WaveShape(base = 64f, restInset = 24f, gap = 16f, margin = 16f)
+    private val bubble = 80f
+
+    private fun layout(side: ThumbSide, windowWidth: Float = 360f, columnBottom: Float = 684f, count: Int = 27) =
+        RailLayout.compute(
+            windowWidth = windowWidth,
+            railTop = 300f,
+            columnBottom = columnBottom,
+            entryCount = count,
+            stripWidth = 48f,
+            minPitch = 14f,
+            maxPitch = 40f,
+            thumbSide = side,
+        )
 
     @Test
-    fun theWavePeaksAtTheFingerIsSymmetricAndFadesAway() {
-        val pitch = 20f
+    fun sigmaIsAShareOfTheRailHeight() {
+        assertEquals(0.40f * 400f, RailWave.sigma(400f), 0.001f)
+        assertEquals(0f, RailWave.sigma(0f), 0f)
+        assertEquals(0f, RailWave.sigma(-10f), 0f)
+        assertEquals(0f, RailWave.sigma(Float.NaN), 0f)
+    }
 
-        assertEquals(1f, RailWave.weight(0f, pitch), 0f)
-        assertEquals(RailWave.weight(30f, pitch), RailWave.weight(-30f, pitch), 0f)
-        assertTrue(RailWave.weight(20f, pitch) > RailWave.weight(40f, pitch))
-        assertTrue(RailWave.weight(5 * pitch, pitch) < 0.01f)
+    @Test
+    fun atRestTheRailIsStraight() {
+        val sigma = RailWave.sigma(400f)
+        listOf(-300f, -40f, 0f, 40f, 300f).forEach { distance ->
+            assertEquals(0f, RailWave.offset(distance, sigma, depth = 0f, strength = 1f), 0f)
+            assertEquals(0f, RailWave.offset(distance, sigma, depth = 120f, strength = 0f), 0f)
+        }
+    }
+
+    @Test
+    fun aTouchAtTheEdgeTakesTheBaseDepth() {
+        val layout = layout(ThumbSide.Right)
+
+        assertEquals(64f, shape.depth(layout, edgeDistance = 0f, bubbleDiameter = bubble), 0f)
+        assertEquals(64f, shape.depth(layout, edgeDistance = shape.restInset, bubbleDiameter = bubble), 0f)
+    }
+
+    @Test
+    fun theDepthFollowsTheFingerInwardOneToOne() {
+        val layout = layout(ThumbSide.Right)
+
+        assertEquals(64f + 30f, shape.depth(layout, edgeDistance = 24f + 30f, bubbleDiameter = bubble), 0.001f)
+        assertEquals(64f + 60f, shape.depth(layout, edgeDistance = 24f + 60f, bubbleDiameter = bubble), 0.001f)
+    }
+
+    @Test
+    fun theWavePeaksExactlyAtTheFingerIsSymmetricAndFadesTowardTheEnds() {
+        val sigma = RailWave.sigma(400f)
+        val peak = RailWave.offset(0f, sigma, depth = 100f, strength = 1f)
+
+        assertEquals(100f, peak, 0f)
+        listOf(10f, 50f, 136f, 300f).forEach { distance ->
+            val below = RailWave.offset(distance, sigma, depth = 100f, strength = 1f)
+            val above = RailWave.offset(-distance, sigma, depth = 100f, strength = 1f)
+            assertEquals(below, above, 0f)
+            assertTrue(below < peak)
+        }
+        val falling = listOf(0f, 40f, 80f, 160f, 320f, 640f).map { RailWave.offset(it, sigma, 100f, 1f) }
+        falling.zipWithNext().forEach { (near, far) -> assertTrue(far < near) }
+        // One sigma away the bow is at exp(-1/2) of its peak: a smooth Gaussian, not a step.
+        assertEquals(100f * 0.60653f, RailWave.offset(sigma, sigma, 100f, 1f), 0.01f)
+        assertTrue(RailWave.offset(4 * sigma, sigma, 100f, 1f) < 0.1f)
+    }
+
+    @Test
+    fun theStrengthScalesTheWholeWave() {
+        val sigma = RailWave.sigma(400f)
+
+        assertEquals(50f, RailWave.offset(0f, sigma, depth = 100f, strength = 0.5f), 0f)
+        assertEquals(100f, RailWave.offset(0f, sigma, depth = 100f, strength = 3f), 0f)
+    }
+
+    @Test
+    fun theDepthIsCappedSoTheBubbleFitsBesideThePeak() {
+        val layout = layout(ThumbSide.Right)
+        val ceiling = 360f - 24f - 16f - bubble - 16f
+
+        assertEquals(ceiling, shape.depth(layout, edgeDistance = 10_000f, bubbleDiameter = bubble), 0f)
+        ThumbSide.entries.forEach { side ->
+            val sided = layout(side)
+            val depth = shape.depth(sided, edgeDistance = 10_000f, bubbleDiameter = bubble)
+            val placement = BubbleLayout.place(
+                letterY = sided.geometry.centerY(5),
+                letterOffset = depth,
+                diameter = bubble,
+                gap = shape.gap,
+                restInset = shape.restInset,
+                layout = sided,
+            )
+            assertTrue(placement.centerX - bubble / 2 >= sided.safeLeft)
+            assertTrue(placement.centerX + bubble / 2 <= sided.safeRight)
+        }
+    }
+
+    @Test
+    fun aWindowNarrowerThanTheBubbleGivesNoDepthAndNoNaN() {
+        val narrow = layout(ThumbSide.Right, windowWidth = 60f)
+
+        assertEquals(0f, shape.depth(narrow, edgeDistance = 30f, bubbleDiameter = bubble), 0f)
+        assertEquals(0f, RailWave.ceiling(Float.NaN, 24f, bubble, 16f, 16f), 0f)
+        assertEquals(10f, RailWave.depth(Float.POSITIVE_INFINITY, 10f, 100f), 0f)
+    }
+
+    @Test
+    fun aZeroHeightRailNeverProducesNaNOrInfinity() {
+        val sigma = RailWave.sigma(0f)
+        listOf(0f, 1f, -1f, 500f, Float.NaN, Float.POSITIVE_INFINITY).forEach { distance ->
+            val offset = RailWave.offset(distance, sigma, depth = 80f, strength = 1f)
+            assertTrue(offset.isFinite())
+        }
+        assertEquals(80f, RailWave.offset(0f, sigma, depth = 80f, strength = 1f), 0f)
+        assertEquals(0f, RailWave.offset(1f, sigma, depth = 80f, strength = 1f), 0f)
+        assertTrue(RailWave.offset(10f, sigma = Float.NaN, depth = 80f, strength = 1f).isFinite())
+        assertTrue(RailWave.offset(10f, sigma = 40f, depth = Float.NaN, strength = Float.NaN).isFinite())
+    }
+
+    @Test
+    fun aShortRailBowsTighterThanALongOne() {
+        val short = layout(ThumbSide.Right, count = 6)
+        val long = layout(ThumbSide.Right)
+        val shortSigma = RailWave.sigma(short.geometry.bottom - short.geometry.top)
+        val longSigma = RailWave.sigma(long.geometry.bottom - long.geometry.top)
+
+        assertTrue(shortSigma < longSigma)
+        assertTrue(RailWave.offset(100f, shortSigma, 100f, 1f) < RailWave.offset(100f, longSigma, 100f, 1f))
+    }
+
+    @Test
+    fun theLeftHandMirrorsTheGlyphsAcrossTheWindow() {
+        val width = 360f
+        val restRight = width - 24f
+        val restLeft = 24f
+        listOf(0f, 12.5f, 64f, 150f).forEach { offset ->
+            val right = RailWave.glyphX(restRight, offset, ThumbSide.Right)
+            val left = RailWave.glyphX(restLeft, offset, ThumbSide.Left)
+
+            assertEquals(width - right, left, 0.001f)
+            assertTrue(right <= restRight)
+            assertTrue(left >= restLeft)
+        }
+    }
+
+    @Test
+    fun theBubbleSitsBesideTheSelectedGlyphTowardTheMiddleOnBothSides() {
+        val right = layout(ThumbSide.Right)
+        val left = layout(ThumbSide.Left)
+        val letterY = right.geometry.centerY(10)
+
+        val r = BubbleLayout.place(letterY, letterOffset = 64f, diameter = bubble, gap = 16f, restInset = 24f, right)
+        val l = BubbleLayout.place(letterY, letterOffset = 64f, diameter = bubble, gap = 16f, restInset = 24f, left)
+
+        assertEquals(360f - (24f + 64f + 16f + bubble / 2), r.centerX, 0.001f)
+        assertEquals(360f - r.centerX, l.centerX, 0.001f)
+        assertEquals(letterY, r.centerY, 0.001f)
+        assertEquals(r.centerY, l.centerY, 0f)
+    }
+
+    @Test
+    fun theBubbleIsCentredOnEveryLetterOfAFullAndAShortRail() {
+        ThumbSide.entries.forEach { side ->
+            listOf(layout(side), layout(side, count = 6), layout(side, count = 2)).forEach { layout ->
+                for (index in 0 until layout.geometry.count) {
+                    val letterY = layout.geometry.centerY(index)
+
+                    val placement = BubbleLayout.place(letterY, letterOffset = 64f, bubble, 16f, 24f, layout)
+
+                    assertEquals(letterY, placement.centerY, 0f)
+                    assertTrue(placement.centerX - bubble / 2 >= 0f)
+                    assertTrue(placement.centerX + bubble / 2 <= 360f)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theBubbleNeverLeavesTheTopOfTheWindow() {
+        val placement = BubbleLayout.place(10f, letterOffset = 64f, bubble, 16f, 24f, layout(ThumbSide.Right))
+
+        assertEquals(bubble / 2, placement.centerY, 0f)
+    }
+
+    @Test
+    fun theBubbleNeverOverlapsAFingerSizedCircleOnTheStrip() {
+        ThumbSide.entries.forEach { side ->
+            val layout = layout(side)
+            val sigma = RailWave.sigma(layout.geometry.bottom - layout.geometry.top)
+            val fingerRadius = 24f
+            val strip = layout.strip
+            for (index in 0 until layout.geometry.count) {
+                val letterY = layout.geometry.centerY(index)
+                listOf(strip.left + 1f, (strip.left + strip.right) / 2, strip.right - 1f).forEach { x ->
+                    val depth = shape.depth(layout, layout.edgeDistance(x), bubble)
+                    val offset = RailWave.offset(0f, sigma, depth, strength = 1f)
+                    val placement = BubbleLayout.place(letterY, offset, bubble, shape.gap, shape.restInset, layout)
+                    val distance = hypot(placement.centerX - x, placement.centerY - letterY)
+                    assertTrue(distance >= bubble / 2 + fingerRadius)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun theSelectionDependsOnTheFingerHeightOnly() {
+        val layout = layout(ThumbSide.Right)
+        val config = RailConfig(
+            geometry = layout.geometry,
+            tickStrengths = List(layout.geometry.count) { TickStrength.Letter },
+            ticksEnabled = false,
+            chooseEnabled = false,
+            chooseEngageDistance = 72f,
+            chooseDisengageDistance = 48f,
+        )
+        val y = layout.geometry.centerY(7)
+        val down = RailStateMachine.reduce(RailState.Idle, RailInput.Down(y, inward = 0f), config)
+        val moved = RailStateMachine.reduce(down.state, RailInput.Move(y, inward = 200f), config)
+
+        assertEquals(RailState.Scrubbing(7, choosing = false), moved.state)
     }
 
     @Test
@@ -26,96 +236,55 @@ class WaveAndBubbleTest {
     }
 
     @Test
-    fun theReachGrowsWithTheDistanceFromTheEdgeAndIsCapped() {
-        assertEquals(20f, reach.at(0f), 0f)
-        assertEquals(20f, reach.at(24f), 0f)
-        assertEquals(30f, reach.at(49f), 0.001f)
-        assertEquals(56f, reach.at(10_000f), 0f)
-    }
-
-    @Test
-    fun aShareShrinksTheWholeReachIncludingTheCap() {
-        val saving = WaveReach(base = 20f, deadZone = 24f, cap = 56f, share = 0.5f)
-
-        assertEquals(10f, saving.at(0f), 0f)
-        assertEquals(15f, saving.at(49f), 0.001f)
-        assertEquals(28f, saving.at(10_000f), 0f)
-    }
-
-    @Test
-    fun theOffsetPeaksAtTheFingerIsSymmetricCappedAndZeroWithoutAFinger() {
+    fun theGlyphsPartAroundTheFingerWithoutChangingOrder() {
         val pitch = 20f
 
-        assertEquals(40f, RailWave.offset(0f, pitch, reach = 40f, strength = 1f), 0f)
-        assertEquals(
-            RailWave.offset(30f, pitch, reach = 40f, strength = 1f),
-            RailWave.offset(-30f, pitch, reach = 40f, strength = 1f),
-            0f,
-        )
-        assertTrue(RailWave.offset(5 * pitch, pitch, reach = 56f, strength = 1f) < 0.01f * 56f)
-        assertEquals(0f, RailWave.offset(0f, pitch, reach = 40f, strength = 0f), 0f)
-        assertEquals(20f, RailWave.offset(0f, pitch, reach = 40f, strength = 0.5f), 0f)
-        assertTrue(RailWave.offset(0f, pitch, reach = reach.at(10_000f), strength = 1f) <= 56f)
-    }
-
-    private fun layout(side: ThumbSide) = RailLayout.compute(
-        windowWidth = 360f,
-        railTop = 300f,
-        columnBottom = 684f,
-        entryCount = 27,
-        stripWidth = 48f,
-        minPitch = 14f,
-        maxPitch = 40f,
-        thumbSide = side,
-    )
-
-    private fun place(fingerY: Float, layout: RailLayout, waveReach: Float) =
-        BubbleLayout.place(fingerY, diameter = 56f, gap = 16f, lift = 48f, waveReach = waveReach, layout = layout)
-
-    @Test
-    fun theBubbleStaysInsideTheWindowAndTheRailSpanAtBothEndsOnBothSides() {
-        val diameter = 56f
-        ThumbSide.entries.forEach { side ->
-            val layout = layout(side)
-            val top = layout.geometry.top
-            val bottom = layout.geometry.bottom
-            listOf(top - 200f, top, bottom, bottom + 200f)
-                .forEach { y ->
-                    val bubble = place(y, layout, waveReach = 56f)
-
-                    assertTrue(bubble.centerX - diameter / 2 >= 0f)
-                    assertTrue(bubble.centerX + diameter / 2 <= 360f)
-                    assertTrue(bubble.centerY - diameter / 2 >= layout.geometry.top)
-                    assertTrue(bubble.centerY + diameter / 2 <= layout.geometry.bottom)
-                }
-        }
+        assertEquals(0f, RailWave.spread(0f, pitch, strength = 1f), 0f)
+        assertEquals(-RailWave.spread(30f, pitch, 1f), RailWave.spread(-30f, pitch, 1f), 0f)
+        assertTrue(RailWave.spread(30f, pitch, 1f) > 0f)
+        assertEquals(0f, RailWave.spread(30f, pitch, strength = 0f), 0f)
+        assertTrue(RailWave.spread(40f * pitch, pitch, 1f) < 0.01f)
+        val drawn = (-20..20).map { slot -> slot * pitch + RailWave.spread(slot * pitch, pitch, 1f) }
+        drawn.zipWithNext().forEach { (upper, lower) -> assertTrue(lower - upper > pitch * 0.5f) }
+        assertEquals(0f, RailWave.spread(30f, pitch = 0f, strength = 1f), 0f)
+        assertEquals(0f, RailWave.spread(Float.NaN, pitch, 1f), 0f)
     }
 
     @Test
-    fun theBubbleNeverOverlapsAFingerSizedCircleOnTheStrip() {
-        val diameter = 56f
+    fun theBubbleIsLevelWithTheDrawnGlyphForEveryFingerAndEveryEntry() {
+        val wide = WaveShape(base = 80f, restInset = 24f, gap = 12f, margin = 16f, glyphHalfWidth = 8f)
         ThumbSide.entries.forEach { side ->
-            val layout = layout(side)
-            val fingerRadius = 24f
-            val strip = layout.strip
-            val fingerXs = listOf(strip.left + 1f, (strip.left + strip.right) / 2, strip.right - 1f)
-            for (y in (layout.geometry.top.toInt()..layout.geometry.bottom.toInt() step 10)) {
-                val bubble = place(y.toFloat(), layout, waveReach = 20f)
-                fingerXs.forEach { x ->
-                    val distance = hypot(bubble.centerX - x, bubble.centerY - y)
-                    assertTrue(distance >= diameter / 2 + fingerRadius)
+            listOf(layout(side), layout(side, count = 6)).forEach { layout ->
+                val geometry = layout.geometry
+                for (finger in 0 until geometry.count) {
+                    val frame = RailWaveFrame(layout, wide, geometry.centerY(finger), 30f, strength = 1f, bubble)
+                    for (index in 0 until geometry.count) {
+                        val placement = frame.bubble(index, bubble, minY = 0f, maxY = 10_000f)
+                        assertEquals(frame.glyphY(index), placement.centerY, 0.001f)
+                        val glyphEdge = 24f + frame.glyphOffset(index) + 8f
+                        val bubbleEdge = layout.edgeDistance(placement.centerX) - bubble / 2
+                        assertEquals(12f, bubbleEdge - glyphEdge, 0.01f)
+                    }
                 }
             }
         }
     }
 
     @Test
-    fun theBubbleSitsAboveTheFingerWhenThereIsRoom() {
+    fun theBubbleStaysClearOfTheStatusAndNavigationBars() {
         val layout = layout(ThumbSide.Right)
-        val y = (layout.geometry.top + layout.geometry.bottom) / 2
+        val top = BubbleLayout.place(10f, 64f, bubble, 12f, 24f, layout, minY = 60f, maxY = 700f)
+        val bottom = BubbleLayout.place(690f, 64f, bubble, 12f, 24f, layout, minY = 60f, maxY = 700f)
 
-        val bubble = place(y, layout, waveReach = 20f)
+        assertEquals(60f + bubble / 2, top.centerY, 0f)
+        assertEquals(700f - bubble / 2, bottom.centerY, 0f)
+    }
 
-        assertEquals(y - 48f, bubble.centerY, 0.001f)
+    @Test
+    fun theWaveCanReachAlmostAcrossTheWindow() {
+        val wide = WaveShape(base = 80f, restInset = 24f, gap = 12f, margin = 16f, glyphHalfWidth = 8f)
+        val layout = layout(ThumbSide.Right)
+
+        assertEquals(360f - 24f - 8f - 12f - bubble - 16f, wide.depth(layout, 10_000f, bubble), 0.001f)
     }
 }

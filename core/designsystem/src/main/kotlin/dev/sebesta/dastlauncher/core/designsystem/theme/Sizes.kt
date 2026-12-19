@@ -49,6 +49,9 @@ object Sizes {
     val ProfileBadge = 16.dp
     val UnreadMarker = 8.dp
     val LetterBubble = 80.dp
+
+    /** The compact round bubble beside a scrubbed rail glyph. */
+    val LetterBubbleCompact = 48.dp
     val EmptyStateIcon = 48.dp
 
     /** The app icon tile where the app introduces itself: the welcome screen and the About page. */

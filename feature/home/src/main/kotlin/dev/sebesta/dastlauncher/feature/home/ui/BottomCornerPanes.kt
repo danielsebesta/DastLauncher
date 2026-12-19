@@ -11,6 +11,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import dev.sebesta.dastlauncher.core.designsystem.motion.ExpressiveMotion
@@ -53,7 +54,11 @@ internal fun BoxScope.BottomCornerPanes(scene: HomeScene, onEvent: (HomeEvent) -
                 targetScale = DAST_BUTTON_HIDDEN_SCALE,
                 transformOrigin = thumbCornerOrigin(thumbSideIsRight),
             ),
-            modifier = Modifier.align(alignment),
+            // The button steps aside while the rail is scrubbed, so the scene under the last glyphs stays clear. Read
+            // in the layer phase only: the scrub never recomposes the corner.
+            modifier = Modifier
+                .align(alignment)
+                .graphicsLayer { alpha = 1f - gestures.controller.strength.value.coerceIn(0f, 1f) },
             label = "dast button",
         ) { activeButton ->
             DastButton(

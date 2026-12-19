@@ -463,4 +463,11 @@
   <string name="settings_search_contacts_title">אנשי קשר</string>
   <string name="settings_search_suggestions_title">אפליקציות מוצעות</string>
   <string name="settings_search_calculator_title">מחשבון</string>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">קיצור דרך אחד ברשימה כבר אינו מוצע על ידי האפליקציה שלו</item>
+    <item quantity="two">שני קיצורי דרך ברשימה כבר אינם מוצעים על ידי האפליקציות שלהם</item>
+    <item quantity="other">%d קיצורי דרך ברשימה כבר אינם מוצעים על ידי האפליקציות שלהם</item>
+  </plurals>
+  <string name="backup_skip_missing_shortcut">קיצור דרך שהאפליקציה שלו כבר אינה מציעה אותו</string>
+  <string name="backup_section_listed_shortcuts">קיצורי דרך ברשימה</string>
 </resources>

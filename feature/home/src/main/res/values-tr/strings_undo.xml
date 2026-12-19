@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">%1$s yeniden gösteriliyor</string>
   <string name="home_undo_favourite_restored">%1$s yeniden favorilerde</string>
   <string name="home_undo_restore_failed">Geri alınamadı. Hiçbir şey değiştirilmedi.</string>
+  <string name="home_undo_shortcut_restored">%1$s geri geldi</string>
+  <string name="home_undo_dismiss">Kapat</string>
 </resources>

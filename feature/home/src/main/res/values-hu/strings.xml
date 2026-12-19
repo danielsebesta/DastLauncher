@@ -41,6 +41,10 @@
     <item quantity="one">%1$d alkalmazás</item>
     <item quantity="other">%1$d alkalmazás</item>
   </plurals>
+  <plurals name="home_folder_item_count">
+    <item quantity="one">%1$d elem</item>
+    <item quantity="other">%1$d elem</item>
+  </plurals>
   <string name="home_empty_favourites">Még nincsenek kedvencek. Hozzáadáshoz tartsa lenyomva egy alkalmazást.</string>
   <string name="home_error_title">Nem sikerült betölteni az alkalmazásokat</string>
   <string name="home_error_retry">Újra</string>
@@ -99,4 +103,35 @@
   <string name="home_suggestions_heading">Javasolt alkalmazások</string>
   <string name="home_rail_teach_hint">Csúsztassa végig az ujját a szélén, hogy betűhöz ugorjon</string>
   <string name="home_edit_favourites_done">Kész</string>
+  <string name="home_shortcut_state">Parancsikon</string>
+  <string name="home_shortcut_work_state">Munkahelyi, parancsikon</string>
+  <string name="home_shortcut_paused_state">Parancsikon, szüneteltetve</string>
+  <string name="home_shortcut_action_options">Parancsikon beállításai</string>
+  <string name="home_shortcut_remove_from_list">Eltávolítás a listáról</string>
+  <string name="home_shortcut_removed_from_list">%1$s eltávolítva a listáról</string>
+  <string name="home_shortcut_removed_from_favourites">%1$s eltávolítva a kedvencek közül</string>
+  <string name="home_shortcut_still_in_list">%1$s eltávolítva a kedvencek közül, de a listán marad</string>
+  <string name="home_shortcut_added_to_favourites">%1$s hozzáadva a kedvencekhez</string>
+  <string name="home_shortcut_unavailable">Ez a parancsikon már nem elérhető</string>
+  <string name="home_shortcut_no_longer_available">%1$s már nem elérhető</string>
+  <string name="home_shortcut_set_as_home">A parancsikonok megnyitásához állítsa be a DastLaunchert kezdőképernyő-alkalmazásnak</string>
+  <string name="home_shortcut_open_owner_sheet">%1$s parancsikonjainak megnyitása</string>
+  <string name="home_shortcut_remove_from_folder">Eltávolítás a mappából</string>
+  <string name="home_shortcut_rename">Átnevezés</string>
+  <string name="home_shortcut_folder">Mappa</string>
+  <string name="home_shortcut_add_to_favourites">Hozzáadás a kedvencekhez</string>
+  <string name="home_shortcut_remove_from_favourites">Eltávolítás a kedvencek közül</string>
+  <string name="home_shortcut_removed_from_folder">%1$s eltávolítva a mappából</string>
+  <string name="home_shortcut_paused">A(z) %1$s megnyitásához kapcsolja be a munkahelyi alkalmazásokat.</string>
+  <string name="home_shortcut_rename_title">Parancsikon átnevezése</string>
+  <string name="home_shortcut_rename_hint">Név</string>
+  <string name="home_shortcut_rename_reset">A parancsikon saját nevének használata: %1$s</string>
+  <string name="home_shortcut_save">Mentés</string>
+  <string name="home_shortcut_cancel">Mégse</string>
+  <string name="home_shortcut_back">Vissza</string>
+  <string name="home_shortcut_folder_title">Mappa</string>
+  <string name="home_shortcut_new_folder">Új mappa</string>
+  <string name="home_shortcut_new_folder_hint">Mappa neve</string>
+  <string name="home_shortcut_create_folder">Mappa létrehozása</string>
+  <string name="home_shortcut_in_folder">%1$s mappában</string>
 </resources>

@@ -104,4 +104,30 @@
   <string name="search_command_dialog_title">להריץ את %1$s?</string>
   <string name="search_command_run">הרצה</string>
   <string name="search_command_cancel">ביטול</string>
+  <string name="search_date_offset_description">%1$s הוא %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">היום</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">בעוד יום אחד</item>
+    <item quantity="two">בעוד יומיים</item>
+    <item quantity="other">בעוד %d ימים</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">לפני יום אחד</item>
+    <item quantity="two">לפני יומיים</item>
+    <item quantity="other">לפני %d ימים</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s הוא %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">שעה אחת</item>
+    <item quantity="two">שעתיים</item>
+    <item quantity="other">%d שעות</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">דקה אחת</item>
+    <item quantity="two">שתי דקות</item>
+    <item quantity="other">%d דקות</item>
+  </plurals>
 </resources>

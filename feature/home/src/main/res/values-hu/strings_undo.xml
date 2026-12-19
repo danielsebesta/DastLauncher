@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">%1$s újra látható</string>
   <string name="home_undo_favourite_restored">%1$s újra a kedvencek között</string>
   <string name="home_undo_restore_failed">A visszavonás nem sikerült. Semmi sem változott.</string>
+  <string name="home_undo_shortcut_restored">%1$s újra itt van</string>
+  <string name="home_undo_dismiss">Bezárás</string>
 </resources>

@@ -51,6 +51,28 @@
     <item quantity="one">\u2212%d nap</item>
     <item quantity="other">\u2212%d nap</item>
   </plurals>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">%d nap múlva</item>
+    <item quantity="other">%d nap múlva</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">%d napja</item>
+    <item quantity="other">%d napja</item>
+  </plurals>
+  <string name="search_date_offset_today">ma</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_description">%1$s: %2$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d óra</item>
+    <item quantity="other">%d óra</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d perc</item>
+    <item quantity="other">%d perc</item>
+  </plurals>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <string name="search_timezone_difference_description">%1$s: %2$s</string>
   <string name="search_error_division_by_zero">Nem lehet nullával osztani</string>
   <string name="search_error_too_large">Az eredmény túl nagy</string>
   <string name="search_error_outside_domain">Nem értelmezett</string>

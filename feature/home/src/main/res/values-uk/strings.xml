@@ -43,6 +43,12 @@
     <item quantity="many">%1$d додатків</item>
     <item quantity="other">%1$d додатка</item>
   </plurals>
+  <plurals name="home_folder_item_count">
+    <item quantity="one">%1$d елемент</item>
+    <item quantity="few">%1$d елементи</item>
+    <item quantity="many">%1$d елементів</item>
+    <item quantity="other">%1$d елемента</item>
+  </plurals>
   <string name="home_empty_favourites">Поки що в обраному нічого немає. Утримайте додаток у списку, щоб додати його.</string>
   <string name="home_error_title">Не вдалося завантажити додатки</string>
   <string name="home_error_retry">Повторити</string>
@@ -101,4 +107,35 @@
   <string name="home_suggestions_heading">Рекомендовані додатки</string>
   <string name="home_rail_teach_hint">Проводьте пальцем уздовж краю, щоб переходити між літерами</string>
   <string name="home_edit_favourites_done">Готово</string>
+  <string name="home_shortcut_state">Ярлик</string>
+  <string name="home_shortcut_work_state">Робочий, ярлик</string>
+  <string name="home_shortcut_paused_state">Ярлик, призупинено</string>
+  <string name="home_shortcut_action_options">Параметри ярлика</string>
+  <string name="home_shortcut_remove_from_list">Вилучити зі списку</string>
+  <string name="home_shortcut_removed_from_list">%1$s вилучено зі списку</string>
+  <string name="home_shortcut_removed_from_favourites">%1$s вилучено з обраного</string>
+  <string name="home_shortcut_still_in_list">%1$s вилучено з обраного, але лишилося в списку</string>
+  <string name="home_shortcut_added_to_favourites">%1$s додано до обраного</string>
+  <string name="home_shortcut_unavailable">Цей ярлик більше недоступний</string>
+  <string name="home_shortcut_no_longer_available">%1$s більше недоступний</string>
+  <string name="home_shortcut_set_as_home">Ярлики з\'являться, коли DastLauncher стане головним екраном</string>
+  <string name="home_shortcut_open_owner_sheet">Відкрити панель %1$s</string>
+  <string name="home_shortcut_remove_from_folder">Вилучити з папки</string>
+  <string name="home_shortcut_rename">Перейменувати</string>
+  <string name="home_shortcut_folder">Папка</string>
+  <string name="home_shortcut_add_to_favourites">Додати до обраного</string>
+  <string name="home_shortcut_remove_from_favourites">Вилучити з обраного</string>
+  <string name="home_shortcut_removed_from_folder">%1$s вилучено з папки</string>
+  <string name="home_shortcut_paused">Увімкніть робочі додатки, щоб відкрити %1$s.</string>
+  <string name="home_shortcut_rename_title">Перейменувати ярлик</string>
+  <string name="home_shortcut_rename_hint">Назва</string>
+  <string name="home_shortcut_rename_reset">Використати власну назву ярлика: %1$s</string>
+  <string name="home_shortcut_save">Зберегти</string>
+  <string name="home_shortcut_cancel">Скасувати</string>
+  <string name="home_shortcut_back">Назад</string>
+  <string name="home_shortcut_folder_title">Папка</string>
+  <string name="home_shortcut_new_folder">Нова папка</string>
+  <string name="home_shortcut_new_folder_hint">Назва папки</string>
+  <string name="home_shortcut_create_folder">Створити папку</string>
+  <string name="home_shortcut_in_folder">У папці %1$s</string>
 </resources>

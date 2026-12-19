@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_mode_on">Zapnut režim %1$s</string>
+  <string name="home_mode_automatic">Režimy automaticky</string>
+  <string name="home_mode_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
+  <string name="home_mode_pinned">Režim %1$s je připnutý. Pro plán a NFC zvolte Automaticky.</string>
+  <string name="home_mode_editing_note">Upravujete oblíbené. Režim %1$s má vlastní seznam.</string>
+  <string name="home_mode_switcher">Režim: %1$s</string>
+  <string name="home_mode_switcher_title">Režim</string>
+  <string name="home_mode_automatic_option">Automaticky</string>
+  <string name="home_mode_automatic_summary">Rozhoduje plán a NFC</string>
+  <string name="home_mode_active">Aktivní</string>
+  <string name="home_mode_active_manual">Aktivní, připnuto vámi</string>
+  <string name="home_mode_active_nfc">Aktivní, NFC štítek</string>
+  <string name="home_mode_active_schedule">Aktivní, plán</string>
+  <string name="home_mode_pinned_summary">Připnuto, dokud nezvolíte Automaticky</string>
+  <string name="mode_lifecycle_on">Zapnut režim %1$s</string>
+  <string name="mode_lifecycle_on_pinned">Zapnut režim %1$s, připnuto vámi</string>
+  <string name="mode_lifecycle_on_nfc">Zapnut režim %1$s, NFC štítek</string>
+  <string name="mode_lifecycle_on_schedule">Zapnut režim %1$s, plán</string>
+  <string name="mode_lifecycle_automatic">Režimy automaticky</string>
+  <string name="mode_lifecycle_kept_pinned">Režim %1$s je připnutý. Pro plán a NFC zvolte Automaticky.</string>
+  <string name="mode_lifecycle_unknown_tag">K tomuto štítku není přiřazen žádný režim</string>
+</resources>

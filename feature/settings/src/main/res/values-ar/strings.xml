@@ -481,4 +481,14 @@
   <string name="settings_search_contacts_title">جهات الاتصال</string>
   <string name="settings_search_suggestions_title">تطبيقات مقترحة</string>
   <string name="settings_search_calculator_title">الحاسبة</string>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="zero">لا اختصارات مدرجة لم تعد تقدمها تطبيقاتها</item>
+    <item quantity="one">اختصار مدرج واحد لم يعد تقدمه تطبيقه</item>
+    <item quantity="two">اختصاران مدرجان لم يعد تقدمهما تطبيقاهما</item>
+    <item quantity="few">%d اختصارات مدرجة لم تعد تقدمها تطبيقاتها</item>
+    <item quantity="many">%d اختصارًا مدرجًا لم يعد تقدمه تطبيقه</item>
+    <item quantity="other">%d اختصار مدرج لم يعد تقدمه تطبيقه</item>
+  </plurals>
+  <string name="backup_skip_missing_shortcut">اختصار لم يعد تقدمه تطبيقه</string>
+  <string name="backup_section_listed_shortcuts">الاختصارات المدرجة</string>
 </resources>

@@ -43,6 +43,12 @@
     <item quantity="many">%1$d aplikacji</item>
     <item quantity="other">%1$d aplikacji</item>
   </plurals>
+  <plurals name="home_folder_item_count">
+    <item quantity="one">%1$d element</item>
+    <item quantity="few">%1$d elementy</item>
+    <item quantity="many">%1$d elementów</item>
+    <item quantity="other">%1$d elementu</item>
+  </plurals>
   <string name="home_empty_favourites">Nie masz jeszcze ulubionych. Przytrzymaj aplikację na liście, żeby ją dodać.</string>
   <string name="home_error_title">Nie można teraz wczytać aplikacji</string>
   <string name="home_error_retry">Spróbuj ponownie</string>
@@ -101,4 +107,35 @@
   <string name="home_suggestions_heading">Sugerowane aplikacje</string>
   <string name="home_rail_teach_hint">Przesuń palcem po krawędzi, żeby przeskakiwać między literami</string>
   <string name="home_edit_favourites_done">Gotowe</string>
+  <string name="home_shortcut_state">Skrót</string>
+  <string name="home_shortcut_work_state">Służbowy, skrót</string>
+  <string name="home_shortcut_paused_state">Skrót, wstrzymany</string>
+  <string name="home_shortcut_action_options">Opcje skrótu</string>
+  <string name="home_shortcut_remove_from_list">Usuń z listy</string>
+  <string name="home_shortcut_removed_from_list">Usunięto %1$s z listy</string>
+  <string name="home_shortcut_removed_from_favourites">Usunięto %1$s z ulubionych</string>
+  <string name="home_shortcut_still_in_list">Usunięto %1$s z ulubionych, nadal jest na liście</string>
+  <string name="home_shortcut_added_to_favourites">Dodano %1$s do ulubionych</string>
+  <string name="home_shortcut_unavailable">Ten skrót jest już niedostępny</string>
+  <string name="home_shortcut_no_longer_available">%1$s nie jest już dostępny</string>
+  <string name="home_shortcut_set_as_home">Skróty pojawią się, gdy DastLauncher będzie aplikacją ekranu głównego</string>
+  <string name="home_shortcut_open_owner_sheet">Otwórz panel %1$s</string>
+  <string name="home_shortcut_remove_from_folder">Usuń z folderu</string>
+  <string name="home_shortcut_rename">Zmień nazwę</string>
+  <string name="home_shortcut_folder">Folder</string>
+  <string name="home_shortcut_add_to_favourites">Dodaj do ulubionych</string>
+  <string name="home_shortcut_remove_from_favourites">Usuń z ulubionych</string>
+  <string name="home_shortcut_removed_from_folder">Usunięto %1$s z folderu</string>
+  <string name="home_shortcut_paused">Włącz aplikacje służbowe, żeby otworzyć %1$s.</string>
+  <string name="home_shortcut_rename_title">Zmień nazwę skrótu</string>
+  <string name="home_shortcut_rename_hint">Nazwa</string>
+  <string name="home_shortcut_rename_reset">Użyj własnej nazwy skrótu: %1$s</string>
+  <string name="home_shortcut_save">Zapisz</string>
+  <string name="home_shortcut_cancel">Anuluj</string>
+  <string name="home_shortcut_back">Wstecz</string>
+  <string name="home_shortcut_folder_title">Folder</string>
+  <string name="home_shortcut_new_folder">Nowy folder</string>
+  <string name="home_shortcut_new_folder_hint">Nazwa folderu</string>
+  <string name="home_shortcut_create_folder">Utwórz folder</string>
+  <string name="home_shortcut_in_folder">W folderze %1$s</string>
 </resources>

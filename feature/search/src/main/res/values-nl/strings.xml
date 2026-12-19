@@ -55,6 +55,28 @@
     <item quantity="one">\u2212%d dag</item>
     <item quantity="other">\u2212%d dagen</item>
   </plurals>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">over %d dag</item>
+    <item quantity="other">over %d dagen</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">%d dag geleden</item>
+    <item quantity="other">%d dagen geleden</item>
+  </plurals>
+  <string name="search_date_offset_today">vandaag</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_description">%1$s is %2$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d uur</item>
+    <item quantity="other">%d uur</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d minuut</item>
+    <item quantity="other">%d minuten</item>
+  </plurals>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <string name="search_timezone_difference_description">%1$s is %2$s</string>
   <string name="search_error_division_by_zero">Delen door nul kan niet</string>
   <string name="search_error_too_large">Het resultaat is te groot</string>
   <string name="search_error_outside_domain">Niet gedefinieerd voor deze waarde</string>

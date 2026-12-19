@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="home_mode_on">Modo %1$s ativado</string>
+  <string name="home_mode_automatic">Modos automáticos</string>
+  <string name="home_mode_unknown_tag">Nenhum modo está vinculado a esta tag</string>
+  <string name="home_mode_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
+  <string name="home_mode_editing_note">Você está editando seus favoritos. %1$s mostra a própria lista.</string>
+  <string name="home_mode_switcher">Modo: %1$s</string>
+  <string name="home_mode_switcher_title">Modo</string>
+  <string name="home_mode_automatic_option">Automático</string>
+  <string name="home_mode_automatic_summary">A programação e o NFC decidem</string>
+  <string name="home_mode_active">Ativo</string>
+  <string name="home_mode_active_manual">Ativo, fixado por você</string>
+  <string name="home_mode_active_nfc">Ativo, tag NFC</string>
+  <string name="home_mode_active_schedule">Ativo, programado</string>
+  <string name="home_mode_pinned_summary">Fixado até você escolher Automático</string>
+  <string name="mode_lifecycle_on">Modo %1$s ativado</string>
+  <string name="mode_lifecycle_on_pinned">Modo %1$s ativado, fixado por você</string>
+  <string name="mode_lifecycle_on_nfc">Modo %1$s ativado, tag NFC</string>
+  <string name="mode_lifecycle_on_schedule">Modo %1$s ativado, programado</string>
+  <string name="mode_lifecycle_automatic">Modos automáticos</string>
+  <string name="mode_lifecycle_kept_pinned">%1$s está fixado. Escolha Automático para usar a programação e o NFC.</string>
+  <string name="mode_lifecycle_unknown_tag">Nenhum modo está vinculado a esta tag</string>
+</resources>

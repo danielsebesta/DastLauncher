@@ -319,6 +319,12 @@
     <item quantity="many">%d робочих елементів не мають тут робочого профілю</item>
     <item quantity="other">%d робочого елемента не має тут робочого профілю</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d ярлик зі списку більше не пропонується додатком</item>
+    <item quantity="few">%d ярлики зі списку більше не пропонуються додатком</item>
+    <item quantity="many">%d ярликів зі списку більше не пропонується додатком</item>
+    <item quantity="other">%d ярлика зі списку більше не пропонується додатком</item>
+  </plurals>
   <string name="backup_note_newer_version">Деякі налаштування з новішої версії буде пропущено</string>
   <string name="backup_note_apps_may_be_installing">Деякі додатки ще можуть установлюватися. Пізніше можна безпечно імпортувати файл ще раз.</string>
   <string name="backup_note_search_button_repaired">Кнопку пошуку в заголовку ввімкнено, щоб налаштування залишалися доступними</string>
@@ -332,6 +338,7 @@
   <string name="backup_skip_missing_app">додаток не встановлено</string>
   <string name="backup_skip_missing_icon_pack">пакет значків не встановлено</string>
   <string name="backup_skip_missing_work_profile">на цьому телефоні немає робочого профілю</string>
+  <string name="backup_skip_missing_shortcut">ярлик більше не пропонується додатком</string>
   <string name="backup_section_settings">Налаштування</string>
   <string name="backup_section_favourites">Обране й папки</string>
   <string name="backup_section_renames">Перейменування</string>
@@ -340,6 +347,7 @@
   <string name="backup_section_icons">Вибрані значки</string>
   <string name="backup_section_widgets">Віджети</string>
   <string name="backup_section_usage">Історія використання</string>
+  <string name="backup_section_listed_shortcuts">Ярлики в списку</string>
   <string name="backup_theme_system">Системна</string>
   <string name="backup_theme_light">Світла</string>
   <string name="backup_theme_dark">Темна</string>

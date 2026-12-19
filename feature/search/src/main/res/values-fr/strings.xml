@@ -104,4 +104,30 @@
   <string name="search_command_dialog_title">Exécuter %1$s\u00A0?</string>
   <string name="search_command_run">Exécuter</string>
   <string name="search_command_cancel">Annuler</string>
+  <string name="search_date_offset_description">%1$s est %2$s</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_today">aujourd\'hui</string>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">dans %d jour</item>
+    <item quantity="many">dans %d jours</item>
+    <item quantity="other">dans %d jours</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">il y a %d jour</item>
+    <item quantity="many">il y a %d jours</item>
+    <item quantity="other">il y a %d jours</item>
+  </plurals>
+  <string name="search_timezone_difference_description">%1$s est %2$s</string>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d heure</item>
+    <item quantity="many">%d heures</item>
+    <item quantity="other">%d heures</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d minute</item>
+    <item quantity="many">%d minutes</item>
+    <item quantity="other">%d minutes</item>
+  </plurals>
 </resources>

@@ -319,6 +319,12 @@
     <item quantity="many">%d pracovnej položky nemá v tomto telefóne pracovný profil</item>
     <item quantity="other">%d pracovných položiek nemá v tomto telefóne pracovný profil</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d skratka zo zoznamu už v aplikácii nie je dostupná</item>
+    <item quantity="few">%d skratky zo zoznamu už v aplikácii nie sú dostupné</item>
+    <item quantity="many">%d skratky zo zoznamu už v aplikácii nie je dostupná</item>
+    <item quantity="other">%d skratiek zo zoznamu už v aplikácii nie je dostupných</item>
+  </plurals>
   <string name="backup_note_newer_version">Niektoré nastavenia z novšej verzie sa preskočia</string>
   <string name="backup_note_apps_may_be_installing">Niektoré aplikácie sa možno ešte inštalujú. Súbor môžete bez obáv importovať neskôr.</string>
   <string name="backup_note_search_button_repaired">Tlačidlo vyhľadávania v hlavičke bolo zapnuté, aby nastavenia zostali dostupné</string>
@@ -332,6 +338,7 @@
   <string name="backup_skip_missing_app">aplikácia nie je nainštalovaná</string>
   <string name="backup_skip_missing_icon_pack">balík ikon nie je nainštalovaný</string>
   <string name="backup_skip_missing_work_profile">v tomto telefóne nie je pracovný profil</string>
+  <string name="backup_skip_missing_shortcut">skratka už v aplikácii nie je dostupná</string>
   <string name="backup_section_settings">Nastavenia</string>
   <string name="backup_section_favourites">Obľúbené a priečinky</string>
   <string name="backup_section_renames">Premenovania</string>
@@ -340,6 +347,7 @@
   <string name="backup_section_icons">Voľby ikon</string>
   <string name="backup_section_widgets">Widgety</string>
   <string name="backup_section_usage">História používania</string>
+  <string name="backup_section_listed_shortcuts">Skratky v zozname</string>
   <string name="backup_theme_system">Systémový</string>
   <string name="backup_theme_light">Svetlý</string>
   <string name="backup_theme_dark">Tmavý</string>

@@ -8,4 +8,6 @@
   <string name="home_undo_hidden_restored">Aplikácia %1$s je opäť viditeľná</string>
   <string name="home_undo_favourite_restored">Aplikácia %1$s je späť v obľúbených</string>
   <string name="home_undo_restore_failed">Vrátenie sa nepodarilo. Nič sa nezmenilo.</string>
+  <string name="home_undo_shortcut_restored">%1$s je späť</string>
+  <string name="home_undo_dismiss">Skryť</string>
 </resources>

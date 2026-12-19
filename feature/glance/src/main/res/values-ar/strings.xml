@@ -209,4 +209,12 @@
     <item>الثانية والعشرون</item>
     <item>الثالثة والعشرون</item>
   </string-array>
+  <string name="glance_clock_style_dot_matrix">مصفوفة نقطية</string>
+  <string name="glance_dot_matrix_brightness">سطوع النقاط</string>
+  <string name="glance_dot_matrix_dot_size">حجم النقطة</string>
+  <string name="glance_dot_matrix_seconds">إظهار الثواني</string>
+  <string name="glance_dot_matrix_seconds_summary">الثواني بنقاط أصغر بعد الدقائق</string>
+  <string name="glance_dot_matrix_date">إظهار التاريخ بالنقاط</string>
+  <string name="glance_dot_matrix_date_summary">التاريخ أسفل الوقت، بدلًا من التاريخ النصي</string>
+  <string name="glance_dot_matrix_percent">%1$d%%</string>
 </resources>

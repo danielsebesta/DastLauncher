@@ -55,6 +55,28 @@
     <item quantity="one">−%d Tag</item>
     <item quantity="other">−%d Tage</item>
   </plurals>
+  <plurals name="search_date_offset_days_ahead">
+    <item quantity="one">in %d Tag</item>
+    <item quantity="other">in %d Tagen</item>
+  </plurals>
+  <plurals name="search_date_offset_days_ago">
+    <item quantity="one">vor %d Tag</item>
+    <item quantity="other">vor %d Tagen</item>
+  </plurals>
+  <string name="search_date_offset_today">heute</string>
+  <string name="search_date_offset_value">%1$s (%2$s)</string>
+  <string name="search_date_offset_result">= %1$s</string>
+  <string name="search_date_offset_description">%1$s: %2$s</string>
+  <plurals name="search_timezone_difference_hours">
+    <item quantity="one">%d Stunde</item>
+    <item quantity="other">%d Stunden</item>
+  </plurals>
+  <plurals name="search_timezone_difference_minutes">
+    <item quantity="one">%d Minute</item>
+    <item quantity="other">%d Minuten</item>
+  </plurals>
+  <string name="search_timezone_difference_result">= %1$s</string>
+  <string name="search_timezone_difference_description">%1$s: %2$s</string>
   <string name="search_error_division_by_zero">Division durch null nicht möglich</string>
   <string name="search_error_too_large">Das Ergebnis ist zu groß</string>
   <string name="search_error_outside_domain">Für diesen Wert nicht definiert</string>

@@ -307,6 +307,10 @@
     <item quantity="one">%d werkitem wordt overgeslagen (geen werkprofiel)</item>
     <item quantity="other">%d werkitems worden overgeslagen (geen werkprofiel)</item>
   </plurals>
+  <plurals name="backup_missing_shortcuts">
+    <item quantity="one">%d snelkoppeling in de lijst wordt niet meer door de app aangeboden</item>
+    <item quantity="other">%d snelkoppelingen in de lijst worden niet meer door de apps aangeboden</item>
+  </plurals>
   <string name="backup_note_newer_version">Sommige instellingen uit een nieuwere versie worden overgeslagen</string>
   <string name="backup_note_apps_may_be_installing">Sommige apps worden misschien nog geïnstalleerd. Dit bestand later opnieuw importeren is veilig.</string>
   <string name="backup_note_search_button_repaired">De glance-zoekknop is aangezet zodat de instellingen bereikbaar blijven</string>
@@ -320,6 +324,7 @@
   <string name="backup_skip_missing_app">app niet geïnstalleerd</string>
   <string name="backup_skip_missing_icon_pack">pictogrampakket niet geïnstalleerd</string>
   <string name="backup_skip_missing_work_profile">geen werkprofiel op deze telefoon</string>
+  <string name="backup_skip_missing_shortcut">snelkoppeling wordt niet meer door de app aangeboden</string>
   <string name="backup_section_settings">Instellingen</string>
   <string name="backup_section_favourites">Favorieten en mappen</string>
   <string name="backup_section_renames">Hernoemingen</string>
@@ -328,6 +333,7 @@
   <string name="backup_section_icons">Pictogramkeuzes</string>
   <string name="backup_section_widgets">Widgets</string>
   <string name="backup_section_usage">Gebruiksgeschiedenis</string>
+  <string name="backup_section_listed_shortcuts">Snelkoppelingen in de lijst</string>
   <string name="backup_theme_system">Systeem</string>
   <string name="backup_theme_light">Licht</string>
   <string name="backup_theme_dark">Donker</string>

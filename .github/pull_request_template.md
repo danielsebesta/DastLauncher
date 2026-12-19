@@ -7,6 +7,6 @@
 - [ ] Tried on an emulator or device (user-visible changes)
 - [ ] TalkBack, 200 % font scale and dark theme checked (UI changes)
 
-## Clean room
+## Licences
 
-- [ ] No code, assets or strings were taken from another launcher. Reused permissively licensed code is listed in `NOTICE`.
+- [ ] The code is my own, or reused under a licence compatible with Apache-2.0 and listed in `NOTICE`.

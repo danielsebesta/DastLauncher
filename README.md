@@ -74,7 +74,7 @@ Kotlin · Jetpack Compose · Material 3 Expressive · Hilt · Room · DataStore 
 
 ## Contributing
 
-Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please read the [clean-room policy](docs/CLEAN_ROOM.md) before you write code. Security issues go through the [security policy](SECURITY.md), not public issues.
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go through the [security policy](SECURITY.md), not public issues.
 
 ## Privacy
 
@@ -82,7 +82,7 @@ DastLauncher works fully offline. What it stores and why is described in [docs/p
 
 ## Acknowledgements
 
-DastLauncher learns from the ideas of many launchers, among them Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher. It contains no code or assets from proprietary or GPL-licensed launchers and is not affiliated with any of them. Reused permissively licensed code is credited in [NOTICE](NOTICE).
+DastLauncher learns from the ideas of many launchers, among them Niagara Launcher, Kvaesitso, Pixel Launcher and ARK Launcher. It is not affiliated with any of them. Reused permissively licensed code is credited in [NOTICE](NOTICE).
 
 ## Licence
 

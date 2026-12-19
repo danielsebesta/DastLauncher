@@ -11,7 +11,6 @@ Always search the existing modules before you add a type or a feature: most of t
 Read before you start:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the settled decisions and the module map. Do not swap a framework or library on your own; raise it with the maintainer.
-- [docs/CLEAN_ROOM.md](docs/CLEAN_ROOM.md): what you may and may not take from other launchers.
 - `docs/specs/`: the functional spec for the area you are working on. Build what the spec says.
 
 ## Build and test
@@ -69,7 +68,7 @@ The first run in a fresh home downloads the dependencies again (measured locally
 
 ## Hard rules
 
-1. **Clean room.** Never copy or translate code, assets, strings, colour palettes or identifiers from another launcher. Do not open GPL sources or decompiled apps while writing code. The only exception is permissively licensed code (Apache-2.0, MIT, BSD) recorded in `NOTICE`, and it is narrowed to the maintainer-approved **donor whitelist** below (kept outside this repository under `reference/src-permissive/`): before writing complex new logic or UI (favourite reorder, gesture bindings, backup picker, permission dialogs), check the matching whitelist repo first and adapt its algorithm or state machine to our modules — preserve the original copyright header and record repo + pinned commit + licence in `NOTICE`. Whitelist: `ark-launcher` (Apache-2.0), `index-launcher` (MIT), `slate-braniik` (MIT), `minimo-launcher` (MIT), `lumen` (Apache-2.0), `mu-launcher` (MIT; credit both Finn Glas and Josia Pietsch), plus established references `vulcan-launcher` (MIT), `aosp-launcher3` (Apache-2.0 per file), `lib-materialkolor` (MIT, used as a dependency) and `lib-haze` (Apache-2.0, optional dependency if blur is adopted). Everything outside the whitelist stays behaviour-only; the GPL (`reference/src-gpl/`), mixed-licence (`reference/src-mixed/`) and unlicensed (`reference/src-unlicensed/`) reference trees must never be opened while writing code. See `docs/CLEAN_ROOM.md`, which carries the same whitelist.
+1. **Licences.** Write the code yourself, or reuse code under a licence compatible with Apache-2.0 (Apache-2.0, MIT, BSD). Keep its copyright and licence header and record the project, commit and licence in `NOTICE`. Never add GPL or proprietary code, assets or strings.
 2. **No network.** The app does not declare the `INTERNET` permission. Do not add it or any library that needs it.
 3. **No user data leaves memory unless the spec says so.** Notification content is never written to disk, to a cache or to a log. Nothing about Private Space apps is persisted or exported. A model that holds notification, contact or Private Space content overrides `toString()` so it never prints that content.
 4. **Check the docs, not your memory.** Material 3 1.5, Navigation 3 and Room 3 are recent. Look up the current official API before using it, and never invent a version number: versions live only in `gradle/libs.versions.toml`.

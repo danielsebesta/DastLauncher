@@ -135,10 +135,10 @@ class LibraryStoreOrderingCleanupTest {
             favourites.first(),
         )
 
-        assertTrue(moveFavourite(fromIndex = 2, toIndex = 1))
-        assertTrue(moveFavourite(fromIndex = 1, toIndex = 1))
-        assertFalse(moveFavourite(fromIndex = -1, toIndex = 0))
-        assertFalse(moveFavourite(fromIndex = 0, toIndex = 3))
+        assertTrue(moveFavourite(FavouriteItem.App(delta.key), FavouriteItem.App(gamma.key)))
+        assertTrue(moveFavourite(FavouriteItem.App(delta.key), FavouriteItem.App(delta.key)))
+        assertFalse(moveFavourite(FavouriteItem.App(beta.key), FavouriteItem.App(alpha.key)))
+        assertFalse(moveFavourite(FavouriteItem.App(alpha.key), FavouriteItem.App(beta.key)))
         assertEquals(
             listOf(alpha, delta, gamma).map { FavouriteItem.App(it.key) },
             favourites.first(),
@@ -152,7 +152,7 @@ class LibraryStoreOrderingCleanupTest {
         val second = checkNotNull(createFolder("Second", app("Gamma")))
         assertEquals(listOf(first, second), folders.first().map { it.id })
 
-        assertTrue(moveFavourite(fromIndex = 2, toIndex = 0))
+        assertTrue(moveFavourite(FavouriteItem.Folder(second), FavouriteItem.Folder(first)))
 
         assertEquals(listOf(second, first), folders.first().map { it.id })
         assertEquals(FavouriteItem.Folder(second), favourites.first().first())

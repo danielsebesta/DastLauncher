@@ -73,7 +73,7 @@ internal data class RowEnvironment(
  * it inside a per-row `derivedStateOf`: every row subscribes, but only a row whose answer flips recomposes.
  */
 internal fun RowEnvironment.rowInUse(layer: RowLayer, id: String): Boolean =
-    highlighted.value == RowRef(layer, id) || drag.isHeld(id) || swipe.isSwiped(id)
+    highlighted.value == RowRef(layer, id) || drag.draggedKey == id || swipe.isSwiped(id)
 
 @Immutable
 private data class RowEventHandlers(
@@ -83,7 +83,6 @@ private data class RowEventHandlers(
     val onOptions: (AppEntry) -> Unit,
     val onFolder: (Long) -> Unit,
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
-    val onReorderFavourite: (Int, Int) -> Unit,
     val onDismissSuggestion: (AppEntry) -> Unit,
     val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit,
     val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit,
@@ -134,7 +133,7 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             showFavouriteLabels = showFavouriteLabels,
             drag = gestures.drag,
             reducedMotion = scene.column.reducedMotion,
-            onReorderFavourite = handlers.onReorderFavourite,
+            onReorderFavourite = gestures::reorder,
             onDismissSuggestion = handlers.onDismissSuggestion,
             onShortcutLaunch = handlers.onShortcutLaunch,
             onShortcutOptions = handlers.onShortcutOptions,
@@ -157,7 +156,6 @@ private fun rememberRowEventHandlers(onEvent: (HomeEvent) -> Unit): RowEventHand
             onOptions = { app -> currentOnEvent(HomeEvent.AppOptionsRequested(app)) },
             onFolder = { folderId -> currentOnEvent(HomeFolderEvent.Opened(folderId)) },
             onRowPopup = { app, source -> currentOnEvent(HomeEvent.RowPopupRequested(app, source)) },
-            onReorderFavourite = { from, to -> currentOnEvent(HomeEvent.Reorder(from, to)) },
             onDismissSuggestion = { app -> currentOnEvent(HomeEvent.SuggestionDismissed(app)) },
             onShortcutLaunch = { shortcut, source ->
                 currentOnEvent(HomeEvent.ShortcutRowLaunchRequested(shortcut, source))

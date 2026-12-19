@@ -28,9 +28,9 @@ class LibraryStoreTest {
         assertFalse(addFavourite(beta))
         assertEquals(listOf(alpha.asApp(), beta.asApp(), pin.asShortcut()), favourites.first())
 
-        assertTrue(moveFavourite(fromIndex = 2, toIndex = 0))
+        assertTrue(moveFavourite(pin.asShortcut(), alpha.asApp()))
         assertEquals(listOf(pin.asShortcut(), alpha.asApp(), beta.asApp()), favourites.first())
-        assertFalse(moveFavourite(fromIndex = 3, toIndex = 0))
+        assertFalse(moveFavourite(app("Absent").asApp(), alpha.asApp()))
         assertEquals(listOf(pin.asShortcut(), alpha.asApp(), beta.asApp()), favourites.first())
     }
 

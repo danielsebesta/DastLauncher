@@ -103,7 +103,7 @@ internal class ListedShortcutBackupApplier(
         val favourites = library.favourites.first()
         val from = favourites.indexOfFirst { it is FavouriteItem.Folder && it.id == folderId }
         if (from >= 0) {
-            requireWritten(library.moveFavourite(from, order.coerceIn(0, favourites.lastIndex)))
+            requireWritten(library.moveFavourite(favourites[from], favourites[order.coerceIn(0, favourites.lastIndex)]))
         }
     }
 
@@ -133,7 +133,7 @@ internal class ListedShortcutBackupApplier(
             val favourites = library.favourites.first()
             val from = favourites.indexOfFirst { it is FavouriteItem.Shortcut && it.key == record.toKey() }
             val to = checkNotNull(record.favouriteOrder).coerceIn(0, favourites.lastIndex)
-            if (from >= 0) requireWritten(library.moveFavourite(from, to))
+            if (from >= 0) requireWritten(library.moveFavourite(favourites[from], favourites[to]))
         }
     }
 

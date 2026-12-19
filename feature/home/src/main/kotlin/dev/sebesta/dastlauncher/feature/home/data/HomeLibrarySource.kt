@@ -29,7 +29,7 @@ interface HomeLibrarySource {
     suspend fun removeFavourite(app: AppEntry): Boolean
 
     /** Moves the row at [fromIndex] to [toIndex], counted over the whole favourites list. */
-    suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean
+    suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean
 
     /** Sets the level. [HiddenLevel.Shown] clears it; favourites and folders keep the app either way. */
     suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean

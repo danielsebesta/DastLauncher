@@ -32,13 +32,30 @@ internal fun AppIndex.favouriteItems(
     rows: List<FavouriteItem>,
     folders: List<Folder>,
     shortcuts: Map<ShortcutKey, HomeShortcut>,
-): List<HomeFavourite> {
+): List<HomeFavourite> = favouriteRows(rows, folders, shortcuts).map { it.first }
+
+/**
+ * Each favourite home shows beside the stored row it came from, in order. Two stored rows that now name the
+ * same entry, one stored before an update renamed the activity, show once: home's rows need unique keys.
+ */
+internal fun AppIndex.favouriteRows(
+    rows: List<FavouriteItem>,
+    folders: List<Folder>,
+    shortcuts: Map<ShortcutKey, HomeShortcut>,
+): List<Pair<HomeFavourite, FavouriteItem>> {
     val foldersById = folders.associateBy { it.id }
     return rows.mapNotNull { row ->
-        when (row) {
+        val favourite = when (row) {
             is FavouriteItem.App -> entryFor(row.key)?.let(HomeFavourite::App)
             is FavouriteItem.Folder -> foldersById[row.id]?.let { folderRow(it, shortcuts) }
             is FavouriteItem.Shortcut -> shortcuts[row.key]?.let(HomeFavourite::Shortcut)
+        }
+        favourite?.let { it to row }
+    }.distinctBy { (favourite, _) ->
+        when (favourite) {
+            is HomeFavourite.App -> favourite.entry.id
+            is HomeFavourite.Folder -> favourite.id
+            is HomeFavourite.Shortcut -> favourite.shortcut.stableKey
         }
     }
 }

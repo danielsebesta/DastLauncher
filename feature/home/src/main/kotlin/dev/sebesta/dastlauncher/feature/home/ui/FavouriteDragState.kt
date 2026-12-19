@@ -28,6 +28,10 @@ internal class FavouriteDragState {
     private var draggingState by mutableStateOf(false)
     private var machine: FavouriteDragMachine? = null
     private var originalKeys: List<String> = emptyList()
+    private var baseKeys: List<String> = emptyList()
+
+    /** A dropped order the store has not echoed yet: shown in place of [Settling.from] until it does. */
+    private var settling by mutableStateOf<Settling?>(null)
 
     /** True while a favourite row is armed or being dragged; the column shows the preview order then. */
     val armed: Boolean get() = draggedKey != null
@@ -35,12 +39,22 @@ internal class FavouriteDragState {
     /** True once the finger has moved far enough to count as a drag rather than a hold. */
     val dragging: Boolean get() = draggingState
 
-    fun arm(key: String, keys: List<String>, heights: List<Float>, armThreshold: Float): Boolean {
+    /** The order to show for the block the state calls [keys]: the drag's preview, a drop still settling, or it. */
+    fun order(keys: List<String>): List<String> = previewKeys ?: settling?.takeIf { it.from == keys }?.to ?: keys
+
+    /** Forgets a dropped order once the state has moved on, so it can never be shown over a later block. */
+    fun sync(keys: List<String>) {
+        if (settling?.from?.equals(keys) == false) settling = null
+    }
+
+    fun arm(key: String, stateKeys: List<String>, heights: List<Float>, armThreshold: Float): Boolean {
+        val keys = order(stateKeys)
         val fromIndex = keys.indexOf(key)
         if (fromIndex < 0 || keys.size != heights.size) return false
         machine = FavouriteDragMachine(keys.size, fromIndex, heights, armThreshold)
         draggingState = false
         originalKeys = keys
+        baseKeys = stateKeys
         draggedKey = key
         previewKeys = keys
         translationY = 0f
@@ -63,12 +77,15 @@ internal class FavouriteDragState {
 
     fun isDragged(key: String): Boolean = key == draggedKey && dragging
 
-    /** Whether row [key] is held for a drag or being dragged. */
-    fun isHeld(key: String): Boolean = key == draggedKey
-
-    /** The one write-through move for this drag, or null; the drag is over either way. */
-    fun commit(): Pair<Int, Int>? {
-        val move = machine?.commit()
+    /**
+     * The one write-through move for this drag, as the keys of the moved row and of the row whose place it takes,
+     * or null; the drag is over either way. The dropped order stays on screen until the state catches up.
+     */
+    fun commit(): Pair<String, String>? {
+        val move = machine?.commit()?.let { (from, to) ->
+            settling = Settling(baseKeys, previewOf(to))
+            originalKeys[from] to originalKeys[to]
+        }
         clear()
         return move
     }
@@ -96,4 +113,6 @@ internal class FavouriteDragState {
         val active = machine ?: return originalKeys
         return originalKeys.toMutableList().apply { add(target, removeAt(active.fromIndex)) }
     }
+
+    private data class Settling(val from: List<String>, val to: List<String>)
 }

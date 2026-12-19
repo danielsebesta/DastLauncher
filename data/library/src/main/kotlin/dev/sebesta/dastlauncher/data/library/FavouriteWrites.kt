@@ -31,20 +31,26 @@ internal suspend fun LibraryDatabase.removeFavourite(target: LibraryTarget): Boo
     }
 }
 
-internal suspend fun LibraryDatabase.moveFavourite(fromIndex: Int, toIndex: Int): Boolean = withWriteTransaction {
-    val slots = favouriteDao().list()
-    if (fromIndex !in slots.indices || toIndex !in slots.indices) {
-        false
-    } else if (fromIndex == toIndex) {
-        true
-    } else {
-        val reordered = slots.toMutableList()
-        val moved = reordered.removeAt(fromIndex)
-        reordered.add(toIndex, moved)
-        favouriteDao().rewrite(reordered)
-        true
+/**
+ * Puts [moved] where [anchor] stands. Rows are named, not counted: home leaves out the rows it cannot show
+ * (a locked profile, a shortcut not loaded yet), so a position on screen is not a position in this table.
+ */
+internal suspend fun LibraryDatabase.moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean =
+    withWriteTransaction {
+        val slots = favouriteDao().list()
+        val fromIndex = slots.indexOfFirst { it.toItem() == moved }
+        val toIndex = slots.indexOfFirst { it.toItem() == anchor }
+        if (fromIndex < 0 || toIndex < 0) {
+            false
+        } else {
+            if (fromIndex != toIndex) {
+                val reordered = slots.toMutableList()
+                reordered.add(toIndex, reordered.removeAt(fromIndex))
+                favouriteDao().rewrite(reordered)
+            }
+            true
+        }
     }
-}
 
 internal suspend fun FavouriteDao.rewrite(slots: List<FavouriteSlotEntity>) {
     deleteAll()

@@ -25,7 +25,7 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
     val hidden = mutableListOf<Pair<AppEntry, HiddenLevel>>()
     val restoredLevels = mutableListOf<Pair<AppKey, StoredHiddenLevel>>()
     val renamed = mutableListOf<Pair<AppEntry, String>>()
-    val moves = mutableListOf<Pair<Int, Int>>()
+    val moves = mutableListOf<Pair<FavouriteItem, FavouriteItem>>()
     val shortcutPins = mutableListOf<Triple<AppEntry, String, Boolean>>()
     val popupOverrides = MutableStateFlow<List<PopupContentOverride>>(emptyList())
     val popupWrites = mutableListOf<Pair<AppEntry, Set<PopupContentBlock>>>()
@@ -49,11 +49,13 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
         return true
     }
 
-    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean {
+    override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean {
         val current = rows.value.toMutableList()
-        if (fromIndex !in current.indices || toIndex !in current.indices) return false
-        moves += fromIndex to toIndex
-        current.add(toIndex, current.removeAt(fromIndex))
+        val from = current.indexOf(moved)
+        val to = current.indexOf(anchor)
+        if (from < 0 || to < 0) return false
+        moves += moved to anchor
+        current.add(to, current.removeAt(from))
         rows.value = current
         return true
     }

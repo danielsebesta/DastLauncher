@@ -39,8 +39,8 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
     override suspend fun removeFavourite(app: AppEntry): Boolean =
         app.libraryTarget()?.let { store.removeFavourite(it) } ?: false
 
-    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean =
-        store.moveFavourite(fromIndex, toIndex)
+    override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean =
+        store.moveFavourite(moved, anchor)
 
     override suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean =
         app.libraryAppKey()?.let { store.setHiddenLevel(it, level.storedLevel()) } ?: false

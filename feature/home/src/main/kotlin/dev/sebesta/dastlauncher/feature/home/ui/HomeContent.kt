@@ -276,7 +276,12 @@ private fun HomeOverlaySheets(
             // honest note naming the mode that shows its own list (D5).
             EditFavouritesSheet(
                 favourites = state.underlyingFavouriteItems,
-                onMove = { from, to -> onEvent(HomeEvent.EditFavouritesMove(from, to)) },
+                onMove = { from, to ->
+                    val rows = state.underlyingFavouriteItems
+                    onEvent(
+                        HomeEvent.EditFavouritesMove(favouriteRowKey(rows[from]), favouriteRowKey(rows[to])),
+                    )
+                },
                 onDismiss = { onEvent(HomeEvent.EditFavouritesDismissed) },
                 loadShortcutRowIcon = loadShortcutRowIcon,
                 activeModeName = state.modeSwitcher.activeModeName,

@@ -90,8 +90,8 @@ import dev.sebesta.dastlauncher.feature.home.data.RailTeachStore
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
-import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
 import dev.sebesta.dastlauncher.feature.home.data.favouriteRemovedAction
+import dev.sebesta.dastlauncher.feature.home.data.favouriteRows
 import dev.sebesta.dastlauncher.feature.home.data.homeListSections
 import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
@@ -119,6 +119,7 @@ import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalled
 import dev.sebesta.dastlauncher.feature.home.suggestions.SuggestedAppsHolder
 import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
+import dev.sebesta.dastlauncher.feature.home.ui.favouriteRowKey
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
@@ -422,6 +423,12 @@ class HomeViewModel @Inject internal constructor(
                     }
             }
         }
+    }
+
+    /** The keys name rows on screen; the store is told which stored rows those are. */
+    private fun moveFavourite(movedKey: String, anchorKey: String) {
+        val rows = (uiState.value as? HomeUiState.Ready)?.favouriteRows ?: return
+        libraryWrites.move(rows[movedKey] ?: return, rows[anchorKey] ?: return)
     }
 
     /** Capture, write, then offer only on success: a favourite row back at its old slot. */
@@ -1260,11 +1267,10 @@ class HomeViewModel @Inject internal constructor(
             // Edit favourites sheet is the honest path to the underlying list.
             is HomeEvent.Reorder ->
                 if (modeSnapshot.value?.active?.mode == null) {
-                    libraryWrites.move(event.fromIndex, event.toIndex)
+                    moveFavourite(event.movedKey, event.anchorKey)
                 }
 
-            is HomeEvent.EditFavouritesMove ->
-                libraryWrites.move(event.fromIndex, event.toIndex)
+            is HomeEvent.EditFavouritesMove -> moveFavourite(event.movedKey, event.anchorKey)
 
             HomeEvent.OptionsUndone ->
                 // The sheet's Undo answers only its own hide; anything else pending is the
@@ -1775,6 +1781,7 @@ class HomeViewModel @Inject internal constructor(
             lockRequests = local.lockRequests,
             railTeach = railTeachEligible(preferences.showRail, local),
             underlyingFavouriteItems = stable.underlyingFavouriteItems,
+            favouriteRows = stable.favouriteRows,
             modeSwitcher = ModeSwitcherState(
                 modes = snapshot.modes.map { ModeOption(it.id, it.name) },
                 manualModeId = selectedSwitcherModeId(snapshot.modes, snapshot.manualModeId),
@@ -1824,11 +1831,8 @@ class HomeViewModel @Inject internal constructor(
         // spliced into the user's app slots, folder and shortcut rows stay, and the list hides
         // mode-hidden apps additively. Suggestions and recents honour the same hidden set, so a
         // mode-hidden app cannot resurface above the block.
-        val underlyingFavouriteItems = index.favouriteItems(
-            rows.library.favourites,
-            rows.library.folders,
-            rows.shortcuts,
-        )
+        val shownRows = index.favouriteRows(rows.library.favourites, rows.library.folders, rows.shortcuts)
+        val underlyingFavouriteItems = shownRows.map { it.first }
         val favourites = underlyingFavouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val modeApps = modeFavouriteEntries(entries, favourites, mode)
         val favouriteItems = if (mode == null) {
@@ -1854,6 +1858,7 @@ class HomeViewModel @Inject internal constructor(
             entries = entries,
             favouriteItems = favouriteItems,
             underlyingFavouriteItems = underlyingFavouriteItems,
+            favouriteRows = shownRows.associate { (favourite, row) -> favouriteRowKey(favourite) to row },
             favourites = favourites,
             sections = index.homeListSections(
                 listedShortcuts = rows.library.listedShortcuts.mapNotNull { rows.shortcuts[it] },
@@ -1894,6 +1899,7 @@ class HomeViewModel @Inject internal constructor(
         val entries: List<AppEntry>,
         val favouriteItems: List<HomeFavourite>,
         val underlyingFavouriteItems: List<HomeFavourite>,
+        val favouriteRows: Map<String, FavouriteItem>,
         val favourites: List<AppEntry>,
         val sections: List<HomeSection>,
         val suggestedApps: List<AppEntry>,

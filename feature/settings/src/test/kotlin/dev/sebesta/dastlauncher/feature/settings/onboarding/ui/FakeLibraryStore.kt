@@ -46,7 +46,7 @@ internal class FakeLibraryStore : LibraryStore {
 
     override suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean = false
 
-    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean = false
+    override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean = false
 
     override suspend fun createFolder(name: String, member: LibraryTarget): Long? = null
 

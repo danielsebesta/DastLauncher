@@ -5,6 +5,7 @@ import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -294,7 +295,8 @@ internal class HomeGestures(
                 if (draggedHeight == null) {
                     requestOptions(effect.key)
                 } else {
-                    val heights = favouriteKeys.map {
+                    // Heights follow the order on screen, which is the one the drag works in.
+                    val heights = drag.order(favouriteKeys).map {
                         bounds.boundsOf(RowLayer.Favourites, it)?.height ?: draggedHeight
                     }
                     if (!drag.arm(effect.key, favouriteKeys, heights, dragThreshold)) {
@@ -304,7 +306,8 @@ internal class HomeGestures(
             }
 
             is ArbiterEffect.DragMoved -> {
-                if (longPressMenuKey == effect.key) {
+                // A row that could not be armed (a mode shows its own list) keeps its menu.
+                if (longPressMenuKey == effect.key && drag.draggedKey == effect.key) {
                     longPressMenuKey = null
                     when {
                         effect.key.isFolderKey() -> onEvent(HomeFolderEvent.Sheet(AppPopupEvent.Close))
@@ -317,7 +320,7 @@ internal class HomeGestures(
 
             is ArbiterEffect.DragCommitted -> {
                 drag.dragTo(effect.offsetY)
-                drag.commit()?.let { (from, to) -> onEvent(HomeEvent.Reorder(from, to)) }
+                drag.commit()?.let { (moved, anchor) -> onEvent(HomeEvent.Reorder(moved, anchor)) }
                 longPressMenuKey = null
             }
 
@@ -413,6 +416,12 @@ internal class HomeGestures(
     }
 }
 
+/** The non-gesture move: the rows at two positions of the block as it is on screen. */
+internal fun HomeGestures.reorder(fromIndex: Int, toIndex: Int) {
+    val shown = drag.order(favouriteKeys)
+    onEvent(HomeEvent.Reorder(shown.getOrNull(fromIndex) ?: return, shown.getOrNull(toIndex) ?: return))
+}
+
 @Composable
 @Suppress("LongMethod")
 internal fun rememberHomeGestures(
@@ -462,7 +471,10 @@ internal fun rememberHomeGestures(
     gestures.appsById = appsById
     gestures.shortcutsByKey = shortcutsByKey
     gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
-    gestures.favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
+    val favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
+    // Under a mode the block is the mode's own list and a move would be refused, so there is nothing to drag.
+    gestures.favouriteKeys = if (state.modeSwitcher.activeModeName == null) favouriteKeys else emptyList()
+    SideEffect { gestures.drag.sync(gestures.favouriteKeys) }
     gestures.dragThreshold = viewConfiguration.touchSlop
     gestures.optionsOpen = state.sheetOpen
     gestures.swipeUpAction = state.gestures.swipeUp

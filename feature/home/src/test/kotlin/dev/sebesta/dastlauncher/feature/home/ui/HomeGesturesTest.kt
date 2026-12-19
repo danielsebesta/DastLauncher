@@ -216,8 +216,46 @@ class HomeGesturesTest {
         // A repeated commit effect sees no armed machine and writes nothing more.
         gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
 
-        assertEquals(listOf<HomeEvent>(HomeEvent.Reorder(0, 1)), events)
+        assertEquals(listOf<HomeEvent>(HomeEvent.Reorder("a", "b")), events)
         assertFalse(gestures.drag.armed)
+    }
+
+    @Test
+    fun aDroppedOrderStaysUntilTheStateCatchesUp() {
+        favouriteDrag()
+        val stored = listOf("a", "b", "c")
+
+        gestures.handle(ArbiterEffect.DragArmed("a"))
+        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+
+        assertEquals(listOf("b", "a", "c"), gestures.drag.order(stored))
+        // The state moved on, to the written order or any other: the drop is forgotten for good.
+        gestures.drag.sync(listOf("b", "a", "c"))
+        assertEquals(stored, gestures.drag.order(stored))
+    }
+
+    @Test
+    fun aSecondDragBeforeTheStateCatchesUpStartsFromTheOrderOnScreen() {
+        favouriteDrag()
+
+        gestures.handle(ArbiterEffect.DragArmed("a"))
+        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+        bounds.update(RowLayer.Favourites, "a") { Rect(0f, 700f, 900f, 800f) }
+        gestures.handle(ArbiterEffect.DragArmed("a"))
+        gestures.handle(ArbiterEffect.DragCommitted("a", 120f))
+
+        assertEquals(HomeEvent.Reorder("a", "c"), events.last())
+        assertEquals(listOf("b", "c", "a"), gestures.drag.order(listOf("a", "b", "c")))
+    }
+
+    @Test
+    fun theNonGestureMoveNamesTheRowsOnScreen() {
+        favouriteDrag()
+
+        gestures.reorder(2, 1)
+        gestures.reorder(2, 3)
+
+        assertEquals(listOf<HomeEvent>(HomeEvent.Reorder("c", "b")), events)
     }
 
     @Test

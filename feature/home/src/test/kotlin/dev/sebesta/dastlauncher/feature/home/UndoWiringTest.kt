@@ -180,7 +180,7 @@ class UndoWiringTest {
 
         override suspend fun addFavourite(app: AppEntry): Boolean = false
         override suspend fun removeFavourite(app: AppEntry): Boolean = false
-        override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean = false
+        override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean = false
         override suspend fun setHiddenLevel(app: AppEntry, level: HiddenLevel): Boolean = false
         override suspend fun setPopupContent(
             app: AppEntry,

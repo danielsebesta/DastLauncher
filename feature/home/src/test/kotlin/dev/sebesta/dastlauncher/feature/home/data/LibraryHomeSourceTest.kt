@@ -35,7 +35,8 @@ class LibraryHomeSourceTest {
         val restarted = LibraryHomeSource(store)
         assertEquals(listOf("maps", "mail", "music"), restarted.favourites.first().map { it.activityName() })
 
-        assertTrue(restarted.moveFavourite(fromIndex = 2, toIndex = 0))
+        val stored = restarted.favourites.first()
+        assertTrue(restarted.moveFavourite(stored[2], stored[0]))
         assertEquals(listOf("music", "maps", "mail"), restarted.favourites.first().map { it.activityName() })
         assertFalse(restarted.addFavourite(maps))
     }

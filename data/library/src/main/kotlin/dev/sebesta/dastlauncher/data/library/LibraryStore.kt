@@ -60,8 +60,8 @@ interface LibraryStore {
      */
     suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean
 
-    /** Moves the favourite at [fromIndex] to [toIndex]. Both indexes are positions in the current list. */
-    suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean
+    /** Moves the favourite row [moved] to where [anchor] stands. False when either is not a favourite. */
+    suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean
 
     /**
      * Creates a folder named [name], puts [member] in it and appends the folder to the favourites.

@@ -45,39 +45,37 @@ internal fun testHomeViewModel(
     dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
     // Under MainDispatcherRule, Main is the rule's test dispatcher, so the derivation stays deterministic.
     derivationDispatcher: CoroutineDispatcher = Dispatchers.Main,
-): HomeViewModel {
-    val library = FakeHomeLibrarySource()
-    return HomeViewModel(
-        appIndex = appIndex,
-        library = library,
-        homeFolders = FakeHomeFolderSource(library),
-        preferencesSource = object : HomePreferencesSource {
-            override val preferences: Flow<HomePreferences> = flowOf(homePreferences)
-        },
-        homeRoleRepository = object : HomeRoleRepository {
-            override val isHomeApp: StateFlow<Boolean> = MutableStateFlow(true)
+    library: FakeHomeLibrarySource = FakeHomeLibrarySource(),
+): HomeViewModel = HomeViewModel(
+    appIndex = appIndex,
+    library = library,
+    homeFolders = FakeHomeFolderSource(library),
+    preferencesSource = object : HomePreferencesSource {
+        override val preferences: Flow<HomePreferences> = flowOf(homePreferences)
+    },
+    homeRoleRepository = object : HomeRoleRepository {
+        override val isHomeApp: StateFlow<Boolean> = MutableStateFlow(true)
 
-            override fun refresh() = Unit
-        },
-        appLauncher = launcher,
-        rowNotifications = object : RowNotificationsSource {
-            override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = MutableStateFlow(emptyMap())
-            override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
-        },
-        notificationAccess = NoOpNotificationAccess,
-        usageBreakerRepository = FakeUsageBreakerRepository(),
-        appShortcuts = FakeAppShortcuts(),
-        rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
-        recentlyInstalledHolder = RecentlyInstalledHolder(NoOpDismissals) { 0L },
-        mediaPlayback = FakeMediaPlaybackRepository(),
-        suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
-        settings = settings,
-        privateSpaceActions = privateSpaceActions,
-        railTeachStore = railTeachStore,
-        dastButtonDevice = dastButtonDevice,
-        derivationDispatcher = derivationDispatcher,
-    )
-}
+        override fun refresh() = Unit
+    },
+    appLauncher = launcher,
+    rowNotifications = object : RowNotificationsSource {
+        override val rows: Flow<Map<NotificationAppKey, AppNotifications>> = MutableStateFlow(emptyMap())
+        override val sheets: Flow<Map<NotificationAppKey, AppSheet>> = flowOf(emptyMap())
+    },
+    notificationAccess = NoOpNotificationAccess,
+    usageBreakerRepository = FakeUsageBreakerRepository(),
+    appShortcuts = FakeAppShortcuts(),
+    rowPopupData = RowPopupData(FakeShortcutRepository(), PopupNotificationsSource.None),
+    recentlyInstalledHolder = RecentlyInstalledHolder(NoOpDismissals) { 0L },
+    mediaPlayback = FakeMediaPlaybackRepository(),
+    suggestedAppsHolder = SuggestedAppsHolder(FakeLaunchHistory(), FakeSuggestionDismissalSource()),
+    settings = settings,
+    privateSpaceActions = privateSpaceActions,
+    railTeachStore = railTeachStore,
+    dastButtonDevice = dastButtonDevice,
+    derivationDispatcher = derivationDispatcher,
+)
 
 private object NoOpDismissals : RecentlyInstalledDismissalSource {
     override val dismissed: StateFlow<Set<RecentlyInstalledKey>> = MutableStateFlow(emptySet())

@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.home
 
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.feature.home.data.HomeLibrarySource
 import kotlinx.coroutines.CoroutineScope
@@ -37,7 +38,7 @@ internal class LibraryController(
         scope.launch { source.rename(app, label) }
     }
 
-    fun move(fromIndex: Int, toIndex: Int) {
-        scope.launch { source.moveFavourite(fromIndex, toIndex) }
+    fun move(moved: FavouriteItem, anchor: FavouriteItem) {
+        scope.launch { source.moveFavourite(moved, anchor) }
     }
 }

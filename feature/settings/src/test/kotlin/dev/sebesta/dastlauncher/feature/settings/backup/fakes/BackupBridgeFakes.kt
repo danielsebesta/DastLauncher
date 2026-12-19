@@ -135,9 +135,11 @@ internal class InMemoryBackupLibraryStore(
 
     override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = false
 
-    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean {
+    override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean {
         val current = favouritesState.value
-        if (fromIndex !in current.indices || toIndex !in current.indices) return false
+        val fromIndex = current.indexOf(moved)
+        val toIndex = current.indexOf(anchor)
+        if (fromIndex < 0 || toIndex < 0) return false
         favouritesState.update { list ->
             val moved = list.toMutableList()
             moved.add(toIndex, moved.removeAt(fromIndex))

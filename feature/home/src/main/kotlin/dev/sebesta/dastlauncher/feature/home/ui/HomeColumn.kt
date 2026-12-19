@@ -205,15 +205,19 @@ private fun LazyListScope.favouriteItems(
         }
         return
     }
-    // While a favourite is dragged the column shows the drag's preview order, and siblings take their new
-    // slots with the placement animation unless motion is reduced. At rest the drag is idle, the order is
-    // the block's own, and no row carries the animation modifier (rule 43a).
+    // While a favourite is dragged, or its drop is being written, the column shows the drag's order, and siblings
+    // take their new slots with the placement animation unless motion is reduced. At rest the drag is idle, the
+    // order is the block's own, and no row carries the animation modifier (rule 43a).
     val drag = environment.drag
-    val shown = drag.previewKeys?.let { preview ->
+    val keys = favourites.map(::favouriteRowKey)
+    val order = drag.order(keys)
+    val shown = if (order == keys) {
+        favourites
+    } else {
         favourites.sortedBy { favourite ->
-            preview.indexOf(favouriteRowKey(favourite)).takeIf { it >= 0 } ?: Int.MAX_VALUE
+            order.indexOf(favouriteRowKey(favourite)).takeIf { it >= 0 } ?: Int.MAX_VALUE
         }
-    } ?: favourites
+    }
     itemsIndexed(
         shown,
         key = { _, favourite -> favouriteKey(favourite) },
@@ -224,8 +228,7 @@ private fun LazyListScope.favouriteItems(
                 is HomeFavourite.App -> "favourite-app"
             }
         },
-    ) { slotIndex, favourite ->
-        val index = if (shown === favourites) slotIndex else favourites.indexOf(favourite)
+    ) { index, favourite ->
         // The theme's spatial spring, like every other item in the column, rather than a default spring of its own.
         val rowModifier = if (drag.dragging) Modifier.animateItem(placementSpec = placementSpec) else Modifier
         Box(itemPadding) {

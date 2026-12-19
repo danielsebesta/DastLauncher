@@ -48,8 +48,8 @@ internal class RoomLibraryStore(
 
     override suspend fun removeFavourite(target: LibraryTarget): Boolean = database.removeFavourite(target)
 
-    override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean =
-        database.moveFavourite(fromIndex, toIndex)
+    override suspend fun moveFavourite(moved: FavouriteItem, anchor: FavouriteItem): Boolean =
+        database.moveFavourite(moved, anchor)
 
     override suspend fun createFolder(name: String, member: LibraryTarget): Long? = database.createFolder(name, member)
 

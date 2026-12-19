@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
+import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
@@ -103,6 +104,8 @@ sealed interface HomeUiState {
          * while no mode is active.
          */
         val underlyingFavouriteItems: List<HomeFavourite> = favouriteItems,
+        /** The stored row behind each shown favourite, by row key: what a reorder writes to. */
+        val favouriteRows: Map<String, FavouriteItem> = emptyMap(),
         /** The modes the home menu can switch between, the pin, and which mode is active and why. */
         val modeSwitcher: ModeSwitcherState = ModeSwitcherState(),
         /**

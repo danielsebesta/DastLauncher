@@ -113,11 +113,10 @@ sealed interface HomeEvent {
     }
 
     /**
-     * Edit favourites moved the underlying row at [fromIndex] to [toIndex].
-     * Distinct from the column drag's Reorder, which a mode overlay refuses:
-     * the sheet edits the user's own rows even while a mode shows its list.
+     * Edit favourites moved the row [movedKey] to where [anchorKey] stands. Distinct from the column drag's
+     * Reorder, which a mode overlay refuses: the sheet edits the user's own rows even while a mode shows its list.
      */
-    data class EditFavouritesMove(val fromIndex: Int, val toIndex: Int) : HomeEvent
+    data class EditFavouritesMove(val movedKey: String, val anchorKey: String) : HomeEvent
 
     /** The home menu sheet was dismissed. */
     data object HomeMenuDismissed : HomeEvent
@@ -234,8 +233,8 @@ sealed interface HomeEvent {
     /** "Done" or a dismissal of the Edit favourites sheet. */
     data object EditFavouritesDismissed : HomeEvent
 
-    /** A moved favourite row, counted over the whole favourites block: the two positions the user moved between. */
-    data class Reorder(val fromIndex: Int, val toIndex: Int) : HomeEvent
+    /** A moved favourite row: its key, and the key of the row whose place it takes. */
+    data class Reorder(val movedKey: String, val anchorKey: String) : HomeEvent
 
     data class AppInfoRequested(val app: AppEntry) : HomeEvent
 

@@ -13,6 +13,8 @@ import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.library.LibraryStore
+import dev.sebesta.dastlauncher.data.library.ModesStore
+import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
@@ -26,7 +28,6 @@ import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.provider.CommandProvider
 import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
-import dev.sebesta.dastlauncher.data.search.provider.shareWhileSearching
 import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
@@ -40,10 +41,12 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.LauncherAppsShortcutLaunch
 import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.tools.currentNumberTools
 import dev.sebesta.dastlauncher.data.search.typed.WebEngine
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import javax.inject.Singleton
@@ -107,12 +110,19 @@ internal interface SearchModule {
             index: AppIndexRepository,
             factory: EntryProviderFactory,
             @SearchScope scope: CoroutineScope,
+            modesStore: ModesStore,
+            modesOverride: ModesOverrideStore,
         ): SearchProvider = factory.create(
             SearchSource.Apps,
             // Shared like contacts and shortcuts: without this every keystroke re-collects the index,
-            // rebuilds the entry list and re-normalises every app name and package.
-            index.index.map { appIndex ->
-                appIndex.toSearchEntries() +
+            // rebuilds the entry list and re-normalises every app name and package. The active mode
+            // rides the same flow: its hidden apps enter as hidden-as-never and are dropped before
+            // matching, like user-hidden ones (see activeModeForSearch for the NFC/boundary limits).
+            combine(
+                index.index,
+                activeModeForSearch(modesStore.modes, modesOverride.manualModeId),
+            ) { appIndex, mode ->
+                appIndex.toSearchEntries(mode) +
                     listOfNotNull(appIndex.privateSpaceSearchEntry(context))
             }.shareWhileSearching(scope),
         )
@@ -137,6 +147,8 @@ internal interface SearchModule {
             factory: EntryProviderFactory,
             normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
+            modesStore: ModesStore,
+            modesOverride: ModesOverrideStore,
         ): SearchProvider {
             // Read on the first search, off the main thread, and once per language: the pages a device answers do
             // not change, but their names follow the per-app language the device is set to.
@@ -146,6 +158,7 @@ internal interface SearchModule {
                 shortcuts = shortcuts,
                 factory = factory,
                 scope = scope,
+                activeMode = activeModeForSearch(modesStore.modes, modesOverride.manualModeId),
                 settingPages = { settingPages.get() },
                 listedShortcuts = library.listedShortcuts,
                 customLabels = library.customLabels,

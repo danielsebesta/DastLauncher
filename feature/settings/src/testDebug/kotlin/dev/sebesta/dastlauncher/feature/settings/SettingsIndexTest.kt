@@ -136,7 +136,10 @@ internal class SettingsIndexTest {
             }
         }
 
-        assertEquals("entries no page shows", emptySet<SearchableSetting>(), SearchableSetting.entries.toSet() - found)
+        // The Modes page marks its rows with its own highlight (ModesNavigation resolves it, and
+        // ModesNavigationTest covers it) rather than the shared row anchor, so it is not checked here.
+        val anchored = SearchableSetting.entries.filter { it.page != SettingsPage.Modes }.toSet()
+        assertEquals("entries no page shows", emptySet<SearchableSetting>(), anchored - found)
     }
 
     private fun SemanticsNode.spokenName(): String =

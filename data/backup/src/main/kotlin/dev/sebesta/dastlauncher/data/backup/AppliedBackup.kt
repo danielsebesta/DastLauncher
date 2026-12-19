@@ -13,4 +13,6 @@ data class AppliedBackup(
     val popupContent: List<PopupContentOverride>?,
     val iconChoices: List<IconChoice>?,
     val listedShortcuts: List<ListedShortcut>? = null,
+    /** Modes to replace-all, or null to keep the modes on this phone. Never carries wallpaper or NFC. */
+    val modes: List<BackupMode>? = null,
 )

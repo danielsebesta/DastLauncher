@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.backup.AppReference
@@ -26,12 +27,14 @@ import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
@@ -40,6 +43,8 @@ import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
 import dev.sebesta.dastlauncher.data.widgets.WidgetSurface
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesBackupBridge
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesImportReport
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.CancellationException
@@ -91,6 +96,11 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  *
  * A library write the store refuses (an `false` answer, for example for an app already present) fails the section
  * like a thrown error, so nothing is half-applied without the rollback above seeing it.
+ *
+ * Modes are replace-all like the listed registry, applied last. The file's modes carry no wallpaper
+ * reference, no NFC tag id and no manual pin, so a restored phone starts automatic; the rollback
+ * snapshot is the one place the exact previous modes (wallpaper and tag bindings included) and pin
+ * are kept, in memory only, never serialised into the undo copy.
  */
 @Suppress("TooManyFunctions")
 internal class StoreBackupApplier @Inject constructor(
@@ -108,7 +118,13 @@ internal class StoreBackupApplier @Inject constructor(
     private val musicAppPackages: MusicAppPackageWriter,
     private val usageBreakerPause: UsageBreakerPauseSettings,
     private val shortcutRepository: ShortcutRepository,
+    private val modesStore: ModesStore,
+    private val modesOverride: ModesOverrideStore,
 ) : BackupApplier {
+    /** Counts of the last modes replace, for the report and tests; counts only, never names. */
+    internal var lastModesImportReport: ModesImportReport? = null
+        private set
+
     private val listedShortcuts = ListedShortcutBackupApplier(library, ::reportPinnedSet)
 
     // One restore at a time: two confirmed plans interleaving their clear-then-add writes could
@@ -172,6 +188,35 @@ internal class StoreBackupApplier @Inject constructor(
             attempted += BackupSection.LISTED_SHORTCUTS
             listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
         }
+        // Last, after listed: modes name favourites/hidden overlays, not rows, so nothing above
+        // depends on them, and a failure above leaves the phone's modes (and pin) untouched.
+        if (plan.applied.modes != null) {
+            attempted += BackupSection.MODES
+            applyModes(plan)
+        }
+    }
+
+    /**
+     * Replace-all through the bridge: private entries were dropped at decode and are dropped again
+     * by the storage codec, entries for uninstalled apps are kept and counted, and the manual pin
+     * is cleared because a pin is never imported (a restored phone starts automatic).
+     */
+    private suspend fun applyModes(plan: ImportPlan) {
+        val installed = appIndex.index.value.entries.mapNotNull { entry ->
+            val profile = when (entry.profileKind) {
+                ModelProfileKind.Personal -> "personal"
+
+                ModelProfileKind.Work, ModelProfileKind.Clone -> "work"
+
+                // Fail-closed: a private entry is never an installed key a mode can match.
+                ModelProfileKind.Private -> return@mapNotNull null
+            }
+            "${entry.id.packageName}/${entry.id.activityName}/$profile"
+        }.toSet()
+        val (modes, report) = ModesBackupBridge.importModes(plan.applied.modes.orEmpty(), installed)
+        modesStore.replaceAll(modes)
+        modesOverride.setManualModeId(null)
+        lastModesImportReport = report
     }
 
     /**
@@ -429,6 +474,10 @@ internal class StoreBackupApplier @Inject constructor(
         settings = reader.backupSettings(),
         webSearch = reader.webSearch(),
         layout = reader.layout(),
+        // Exact previous modes and pin, in memory only: the backup shape in [Snapshot.layout]
+        // has no wallpaper/NFC field, so rolling back from it would silently unbind both.
+        modes = modesStore.modes.first(),
+        manualModeId = modesOverride.manualModeId.first(),
     )
 
     /** The rule-59 copy of [before], as one backup document of the current state (usage excluded, as on export). */
@@ -450,10 +499,23 @@ internal class StoreBackupApplier @Inject constructor(
     @Suppress("TooGenericExceptionCaught")
     private suspend fun rollback(before: Snapshot, attempted: Set<BackupSection>, failure: Exception) {
         val restore = restorePlanOf(before)
-        // Listed placements are restored after favourites/folders, as in the forward apply.
-        for (section in attempted.sortedBy { if (it == BackupSection.LISTED_SHORTCUTS) 1 else 0 }) {
+        // Listed placements are restored after favourites/folders, as in the forward apply;
+        // modes last, with the exact snapshot (bindings and pin), not the backup shape.
+        val order = { section: BackupSection ->
+            when (section) {
+                BackupSection.LISTED_SHORTCUTS -> 1
+                BackupSection.MODES -> 2
+                else -> 0
+            }
+        }
+        for (section in attempted.sortedBy(order)) {
             try {
-                applySection(section, restore)
+                if (section == BackupSection.MODES) {
+                    modesStore.replaceAll(before.modes)
+                    modesOverride.setManualModeId(before.manualModeId)
+                } else {
+                    applySection(section, restore)
+                }
             } catch (rollbackFailure: Exception) {
                 failure.addSuppressed(rollbackFailure)
             }
@@ -480,6 +542,10 @@ internal class StoreBackupApplier @Inject constructor(
 
             BackupSection.LISTED_SHORTCUTS -> listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
 
+            // Rollback handles MODES from the exact snapshot; this branch is only for completeness
+            // if a future caller routes a plan through here.
+            BackupSection.MODES -> applyModes(plan)
+
             BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
         }
     }
@@ -499,6 +565,7 @@ internal class StoreBackupApplier @Inject constructor(
             popupContent = before.layout.popupContent,
             iconChoices = null,
             listedShortcuts = before.layout.listedShortcuts,
+            modes = before.layout.modes,
         ),
         extras = AppliedExtras(
             widgets = before.layout.widgets,
@@ -513,6 +580,9 @@ internal class StoreBackupApplier @Inject constructor(
         val settings: BackupSettings,
         val webSearch: WebSearchChoice,
         val layout: BackupLayout,
+        /** Exact modes before the restore, bindings included; memory only, never serialised. */
+        val modes: List<LauncherMode>,
+        val manualModeId: String?,
     )
 
     private sealed interface Row {

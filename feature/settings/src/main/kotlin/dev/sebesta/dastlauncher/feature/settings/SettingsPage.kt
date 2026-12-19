@@ -7,6 +7,7 @@ enum class SettingsPage {
     Themes,
     IconPacks,
     Home,
+    Modes,
     Search,
     Notifications,
     Gestures,

@@ -2,7 +2,10 @@ package dev.sebesta.dastlauncher.data.search.provider
 
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.core.model.isModeHidden
+import dev.sebesta.dastlauncher.core.model.modeHiddenExtra
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
@@ -33,13 +36,15 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
  * A listed shortcut is read by its stored identity, package and id in its profile, not through an owner's entry:
  * its owner may have no launcher row left, and it is in the alphabetical list all the same, so search finds it under
  * the name that list shows, custom label included. Where the pinned read of the owner's package would give the
- * same shortcut, the listed row replaces it, so a PWA is never found twice.
+ * same shortcut, the listed row replaces it, so a PWA is never found twice. A shortcut of an app the active mode
+ * hides is left out too: its row names the app, so the app would appear in search.
  */
 internal class ShortcutsProvider(
     index: Flow<AppIndex>,
     private val shortcuts: ShortcutSource,
     factory: EntryProviderFactory,
     scope: CoroutineScope,
+    private val activeMode: Flow<LauncherMode?> = flowOf(null),
     private val settingPages: () -> SettingPageShortcuts = { SettingPageShortcuts.None },
     listedShortcuts: Flow<List<ShortcutKey>> = flowOf(emptyList()),
     customLabels: Flow<List<CustomLabel>> = flowOf(emptyList()),
@@ -50,7 +55,8 @@ internal class ShortcutsProvider(
         index,
         listedShortcuts,
         customLabels,
-    ) { appIndex, listed, labels -> entriesOf(appIndex, listed, labels) }
+        activeMode,
+    ) { appIndex, listed, labels, mode -> entriesOf(appIndex, listed, labels, mode) }
         .shareWhileSearching(scope)
 
     private val delegate: SearchProvider = factory.create(SearchSource.Shortcuts, entries)
@@ -61,14 +67,17 @@ internal class ShortcutsProvider(
         index: AppIndex,
         listed: List<ShortcutKey>,
         labels: List<CustomLabel>,
+        mode: LauncherMode?,
     ): List<SearchEntry> {
         if (!shortcuts.isHost()) return emptyList()
         val reads = mutableMapOf<Pair<String, Long>, List<ShortcutRecord>>()
         fun read(packageName: String, profileSerial: Long): List<ShortcutRecord> =
             reads.getOrPut(packageName to profileSerial) { shortcuts.read(packageName, profileSerial) }
         val pages = settingPages()
-        val appEntries = index.searchableApps()
-            .filter { it.profileKind != ProfileKind.Private }
+        val apps = index.searchableApps()
+        val extra = modeHiddenExtra(apps, mode)
+        val appEntries = apps
+            .filter { it.profileKind != ProfileKind.Private && !it.isModeHidden(extra) }
             .flatMap { app ->
                 read(app.id.packageName, app.id.profileSerial)
                     .filterNot { pages.covers(app.id.packageName, it) }

@@ -132,7 +132,7 @@ class RoomRecoveryTest {
     )
 
     private companion object {
-        const val CURRENT_VERSION = 3
+        const val CURRENT_VERSION = 4
         const val TEST_TIMEOUT_MILLIS = 20_000L
     }
 }

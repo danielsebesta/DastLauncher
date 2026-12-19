@@ -176,6 +176,15 @@ private fun missingText(summary: RestoreSummary): String? {
                 ),
             )
         }
+        if (summary.missing.modeEntriesKeptForMissingApps > 0) {
+            add(
+                pluralStringResource(
+                    R.plurals.backup_mode_entries_kept,
+                    summary.missing.modeEntriesKeptForMissingApps,
+                    summary.missing.modeEntriesKeptForMissingApps,
+                ),
+            )
+        }
     }
     return lines.takeIf { it.isNotEmpty() }?.joinToString("\n")
 }

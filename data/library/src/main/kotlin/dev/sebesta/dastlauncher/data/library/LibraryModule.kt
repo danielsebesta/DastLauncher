@@ -20,7 +20,11 @@ internal object LibraryModule {
     @Singleton
     fun libraryDatabase(@ApplicationContext context: Context): LibraryDatabase =
         Room.databaseBuilder<LibraryDatabase>(context, DATABASE_NAME)
-            .addMigrations(LibraryDatabase.MIGRATION_1_2, LibraryDatabase.MIGRATION_2_3)
+            .addMigrations(
+                LibraryDatabase.MIGRATION_1_2,
+                LibraryDatabase.MIGRATION_2_3,
+                LibraryDatabase.MIGRATION_3_4,
+            )
             .fallbackToDestructiveMigrationOnDowngrade()
             .setDriver(RecreateOnCorruptionDriver())
             .build()
@@ -36,6 +40,12 @@ internal object LibraryModule {
         database: LibraryDatabase,
         @ApplicationContext context: Context,
     ): LibraryStore = RoomLibraryStore(database, context.packageName)
+
+    // Modes are user data in the library database, so the existing
+    // ResettableStore above already covers them; no second reset list.
+    @Provides
+    @Singleton
+    fun modesStore(database: LibraryDatabase): ModesStore = RoomModesStore(database)
 
     @Provides
     @Singleton

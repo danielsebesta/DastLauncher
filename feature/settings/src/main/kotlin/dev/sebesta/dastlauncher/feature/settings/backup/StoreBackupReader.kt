@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
@@ -38,6 +39,7 @@ import dev.sebesta.dastlauncher.data.search.typed.WebEngine
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.glance.MutableGlancePreferences
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesBackupBridge
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacementStore
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
@@ -56,10 +58,12 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  * App targets travel in the app sections. A listed shortcut (a PWA) travels in its own section with the
  * placements only it can name: its favourite row, its folder membership and its custom label. A shortcut
  * pinned from an App sheet is not listed and still has no record, so it and its label are left out.
- * The profile serial a live entry has on this phone is device-local: the codec never writes it, so the stored
- * records carry a placeholder the exporter drops. Per-app icon choices have no persistent store today, so they
- * export as none. Usage is the launch history of apps launched from DastLauncher; the search usage store exposes
- * no enumeration to read the rest from.
+ * Modes travel in their own section through [ModesBackupBridge]: the wallpaper reference, the NFC
+ * tag id and the manual pin never leave the phone, and a Private Space entry is dropped there and
+ * again in the exporter. The profile serial a live entry has on this phone is device-local: the codec never
+ * writes it, so the stored records carry a placeholder the exporter drops. Per-app icon choices have no persistent
+ * store today, so they export as none. Usage is the launch history of apps launched from DastLauncher; the
+ * search usage store exposes no enumeration to read the rest from.
  */
 internal class StoreBackupReader @Inject constructor(
     private val settings: SettingsRepository,
@@ -72,6 +76,7 @@ internal class StoreBackupReader @Inject constructor(
     private val glancePreferences: MutableGlancePreferences,
     private val musicApps: MusicAppRepository,
     private val usageBreakerPause: UsageBreakerPauseSettings,
+    private val modesStore: ModesStore,
 ) {
     suspend fun backupSettings(): BackupSettings = BackupSettingsMapping.fromLive(
         appearance = settings.appearance.first(),
@@ -150,6 +155,9 @@ internal class StoreBackupReader @Inject constructor(
             listedShortcuts = listed.mapNotNull { key ->
                 key.toListedShortcut(favourites, folders, labels)
             },
+            // Always present (empty included): the import comparison and the changed count need
+            // the phone's modes even when the file's section is the one being replaced.
+            modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
         )
     }
 
@@ -196,6 +204,7 @@ internal class StoreBackupReader @Inject constructor(
             listedShortcuts = listed.mapNotNull { key ->
                 key.toStoredListedShortcut(favourites, folders, labels)
             },
+            modes = ModesBackupBridge.exportModes(modesStore.modes.first()),
             usage = usage().map { record ->
                 StoredUsage(
                     kind = record.kind,

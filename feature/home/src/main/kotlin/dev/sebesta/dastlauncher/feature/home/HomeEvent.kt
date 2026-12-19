@@ -85,6 +85,40 @@ sealed interface HomeEvent {
     /** Empty-space long-press at rest: opens the home menu (gestures r17–20). */
     data object HomeMenuRequested : HomeEvent
 
+    /** "Mode: …" in the home menu: open the radio sheet of Automatic and every mode (D9). */
+    data object ModeSwitcherRequested : HomeEvent
+
+    /** The mode switcher sheet was dismissed without choosing. */
+    data object ModeSwitcherDismissed : HomeEvent
+
+    /**
+     * A switcher radio chosen: pin [modeId] until Automatic is chosen, or
+     * return to automatic when null (D10). An id naming no mode is ignored.
+     */
+    data class ModeChosen(val modeId: String?) : HomeEvent
+
+    /**
+     * The one inexact schedule-boundary alarm fired (D13): re-evaluate which
+     * mode is active. The receiver that sends this is host wiring; home
+     * itself never polls.
+     */
+    data object ModeBoundaryReached : HomeEvent
+
+    /**
+     * A foreground NFC tag tap (D8). The tag id is compared in memory only:
+     * never stored by home, never logged, and [toString] is redacted.
+     */
+    data class ModeNfcTagTapped(val tagId: String) : HomeEvent {
+        override fun toString(): String = "ModeNfcTagTapped(count=1)"
+    }
+
+    /**
+     * Edit favourites moved the underlying row at [fromIndex] to [toIndex].
+     * Distinct from the column drag's Reorder, which a mode overlay refuses:
+     * the sheet edits the user's own rows even while a mode shows its list.
+     */
+    data class EditFavouritesMove(val fromIndex: Int, val toIndex: Int) : HomeEvent
+
     /** The home menu sheet was dismissed. */
     data object HomeMenuDismissed : HomeEvent
 

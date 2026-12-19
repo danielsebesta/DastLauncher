@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.ModeEntry
 import dev.sebesta.dastlauncher.data.apps.LabelSections
 import dev.sebesta.dastlauncher.data.apps.WithinSectionSortMode
 import dev.sebesta.dastlauncher.data.apps.libraryKey
@@ -12,13 +13,20 @@ import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.feature.home.HomeListRow
 import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
+import dev.sebesta.dastlauncher.feature.home.modes.withoutModeHidden
 
 /**
  * The app list as home shows it. A search-only or never entry is out of the list and the rail, and a section that loses
  * every entry goes with it (app index rules 32, 33 and 36). Favourites and folders keep the app either way (rule 34).
  */
-internal fun AppIndex.homeSections(): List<AppSection> = sections.mapNotNull { section ->
-    val visible = section.entries.filter { it.hiddenLevel == HiddenLevel.Shown }
+internal fun AppIndex.homeSections(
+    modeHiddenExtra: List<ModeEntry> = emptyList(),
+): List<AppSection> = sections.mapNotNull { section ->
+    // User-hidden OR mode-hidden (additive, D5): a mode never unhides, and a
+    // Private Space entry is never removed by a mode (fail-closed matching).
+    val visible = section.entries
+        .filter { it.hiddenLevel == HiddenLevel.Shown }
+        .withoutModeHidden(modeHiddenExtra)
     if (visible.isEmpty()) null else section.copy(entries = visible)
 }
 
@@ -70,10 +78,13 @@ internal fun AppIndex.homeListSections(
     labelSections: LabelSections,
     sortByUsage: Boolean = false,
     scores: Map<AppKey, Double> = emptyMap(),
+    modeHiddenExtra: List<ModeEntry> = emptyList(),
 ): List<HomeSection> {
     val rowsBySection = LinkedHashMap<String, MutableList<HomeListRow>>()
     val shortcutOnlySections = LinkedHashMap<String, MutableList<HomeListRow>>()
-    homeSections().forEach { section ->
+    // Listed shortcuts are not mode entries and stay in place in v1 (D6),
+    // even when their owning app is mode-hidden; only app rows leave.
+    homeSections(modeHiddenExtra).forEach { section ->
         rowsBySection[section.label] = section.entries.mapTo(mutableListOf(), HomeListRow::App)
     }
     listedShortcuts.forEach { shortcut ->

@@ -5,7 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.search.CommandResult
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEngine
@@ -13,7 +15,9 @@ import dev.sebesta.dastlauncher.data.search.SearchResponse
 import dev.sebesta.dastlauncher.data.search.SearchSource
 import dev.sebesta.dastlauncher.data.search.WebResult
 import dev.sebesta.dastlauncher.data.search.apps.PrivateSpaceSearchEntry
+import dev.sebesta.dastlauncher.data.search.apps.activeModeForSearch
 import dev.sebesta.dastlauncher.data.search.command.SearchCommand
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.usage.UsageStore
 import dev.sebesta.dastlauncher.feature.search.data.AppSettingsOpener
 import dev.sebesta.dastlauncher.feature.search.data.PrivateSpaceSearchOpener
@@ -32,6 +36,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -55,6 +60,10 @@ class SearchViewModel @Inject internal constructor(
     private val appSettingsOpener: AppSettingsOpener,
     private val savedState: SavedStateHandle,
     internal val contactPhotoLoader: ContactPhotoLoader = ContactPhotoLoader.NoOp,
+    /** The user's modes, so mode-hidden apps stay out of the suggestions; idle in tests that do not exercise modes. */
+    private val modesStore: ModesStore = IdleModesStore,
+    /** The manual mode pin; null is Automatic (D10). */
+    private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
 ) : ViewModel() {
     private val local = MutableStateFlow(
         LocalState(
@@ -74,6 +83,15 @@ class SearchViewModel @Inject internal constructor(
     private val commandRequests = MutableSharedFlow<SearchCommand>(extraBufferCapacity = 1)
     internal val confirmedCommands: SharedFlow<SearchCommand> = commandRequests
     private val suggestedApps = SuggestedApps(usage)
+
+    /**
+     * The mode whose hidden apps search must not show, for the empty-query
+     * suggestions; typed results are filtered in the data layer. Resolved
+     * from the stores like the providers (manual pin, then schedule), so an
+     * NFC-activated mode and a boundary crossed while search is open are
+     * not seen here either — see activeModeForSearch.
+     */
+    private val activeMode = MutableStateFlow<LauncherMode?>(null)
     private var enterPending = false
 
     /** Whether the setting is on, and what the last edit did (rules 40 and 65). */
@@ -112,6 +130,11 @@ class SearchViewModel @Inject internal constructor(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(StopSharingAfterLastSubscriber), SearchUiState())
 
     init {
+        viewModelScope.launch {
+            activeModeForSearch(modesStore.modes, modesOverride.manualModeId).collect {
+                activeMode.value = it
+            }
+        }
         viewModelScope.launch { menu.preferences.autoLaunch.collect { autoLaunch = it } }
         viewModelScope.launch {
             // The engine cancels the previous run whenever the text changes, so a late answer never reaches `response`.
@@ -202,7 +225,7 @@ class SearchViewModel @Inject internal constructor(
         options: SearchMenuState,
     ): SearchUiState {
         if (local.text.isBlank()) {
-            val suggestions = if (options.suggestions) suggestedApps.from(index) else emptyList()
+            val suggestions = if (options.suggestions) suggestedApps.from(index, activeMode.value) else emptyList()
             return SearchUiState(
                 text = local.text,
                 body = SearchBody.Idle(suggestions),
@@ -409,4 +432,17 @@ class SearchViewModel @Inject internal constructor(
         val privacyNote: WebPrivacyPrompt? = null,
         val pendingCommand: SearchCommand? = null,
     )
+}
+
+/** No modes wired (previews and tests that do not exercise modes): automatic, no rows. */
+private object IdleModesStore : ModesStore {
+    override val modes = flowOf(emptyList<LauncherMode>())
+
+    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next
+}
+
+private object IdleModesOverrideStore : ModesOverrideStore {
+    override val manualModeId = flowOf<String?>(null)
+
+    override suspend fun setManualModeId(modeId: String?) = Unit
 }

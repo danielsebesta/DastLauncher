@@ -3,6 +3,9 @@ package dev.sebesta.dastlauncher.data.search.apps
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
+import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.isModeHidden
+import dev.sebesta.dastlauncher.core.model.modeHiddenExtra
 import dev.sebesta.dastlauncher.data.search.Availability
 import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchField
@@ -35,7 +38,29 @@ fun AppEntry.usageKey(): UsageKey? =
         UsageKey(UsageKind.App, "${id.packageName}/${id.activityName}", profileKind.toUsageKind())
     }
 
-internal fun AppIndex.toSearchEntries(): List<SearchEntry> = searchableApps().map { it.toSearchEntry() }
+/**
+ * The searchable apps as search entries under [mode]. An app the mode hides
+ * becomes [ModelHiddenLevel.Never] here, so it is dropped before matching by
+ * the same path as a user-hidden-as-never app: no text finds it, not even its
+ * exact name, and it cannot auto-launch. Additive only — a user-hidden app
+ * stays hidden with or without a mode, and a search-only app the mode does
+ * not name stays findable. A Private Space entry is never named or matched
+ * by a mode, so it passes through with its own level unchanged; the
+ * synthetic Private Space row is added by the caller and is not mode-hidden
+ * either.
+ */
+internal fun AppIndex.toSearchEntries(mode: LauncherMode? = null): List<SearchEntry> {
+    val apps = searchableApps()
+    val extra = modeHiddenExtra(apps, mode)
+    if (extra.isEmpty()) return apps.map { it.toSearchEntry() }
+    return apps.map { app ->
+        if (app.isModeHidden(extra)) {
+            app.copy(hiddenLevel = ModelHiddenLevel.Never).toSearchEntry()
+        } else {
+            app.toSearchEntry()
+        }
+    }
+}
 
 private fun AppEntry.toSearchEntry() = SearchEntry(
     source = SearchSource.Apps,

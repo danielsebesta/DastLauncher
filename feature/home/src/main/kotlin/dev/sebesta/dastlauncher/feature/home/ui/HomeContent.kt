@@ -1,16 +1,20 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
+import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,9 +25,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.wallpaper.WallpaperDim
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
@@ -34,6 +43,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
@@ -100,6 +110,7 @@ internal fun HomeContent(
             // and the app list. Set once, high in the hierarchy, as the interoperability guide asks.
             .semantics { testTagsAsResourceId = true },
     ) {
+        ModeAnnouncementLiveRegion(state)
         HomeReadySurface(
             state = state,
             entries = entries,
@@ -255,16 +266,29 @@ private fun HomeOverlaySheets(
                 onEvent = onEvent,
                 onDismiss = { onEvent(HomeEvent.HomeMenuDismissed) },
                 showLockScreenRow = GestureAction.LockScreen in state.gestures.actions(),
+                modeSwitcher = state.modeSwitcher,
             )
         }
     }
     if (state.editingFavourites) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            // The sheet edits the user's own rows under the overlay, with the
+            // honest note naming the mode that shows its own list (D5).
             EditFavouritesSheet(
-                favourites = state.favouriteItems,
-                onMove = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
+                favourites = state.underlyingFavouriteItems,
+                onMove = { from, to -> onEvent(HomeEvent.EditFavouritesMove(from, to)) },
                 onDismiss = { onEvent(HomeEvent.EditFavouritesDismissed) },
                 loadShortcutRowIcon = loadShortcutRowIcon,
+                activeModeName = state.modeSwitcher.activeModeName,
+            )
+        }
+    }
+    if (state.modeSwitcher.open) {
+        CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
+            ModeSwitcherSheet(
+                state = state.modeSwitcher,
+                onChoose = { modeId -> onEvent(HomeEvent.ModeChosen(modeId)) },
+                onDismiss = { onEvent(HomeEvent.ModeSwitcherDismissed) },
             )
         }
     }
@@ -281,6 +305,31 @@ private fun HomeOverlaySheets(
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
             DastButtonChooserSheet(state = button, onEvent = onEvent)
         }
+    }
+}
+
+/**
+ * The mode announcement live region: visually nothing, spoken once per
+ * change ("Work mode on" / "Modes automatic"). Keyed by sequence so the
+ * same words announce again after a later change, and polite so it never
+ * interrupts the row TalkBack is reading. The snackbar is a separate live
+ * region for undo and NFC notices; a mode change itself shows no snackbar.
+ */
+@Composable
+private fun ModeAnnouncementLiveRegion(state: HomeUiState.Ready) {
+    val announcement = state.modeAnnouncement ?: return
+    val text = announcement.modeName?.let { name ->
+        stringResource(R.string.home_mode_on, name)
+    } ?: stringResource(R.string.home_mode_automatic)
+    key(announcement.sequence) {
+        Box(
+            Modifier
+                .size(1.dp)
+                .semantics {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = text
+                },
+        )
     }
 }
 

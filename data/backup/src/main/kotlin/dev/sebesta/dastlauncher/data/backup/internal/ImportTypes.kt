@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
+import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.Favourite
@@ -26,6 +27,7 @@ internal data class PlannedLists(
     val widgets: List<WidgetPlacement>?,
     val usage: List<UsageRecord>?,
     val listedShortcuts: List<ListedShortcut>? = null,
+    val modes: List<BackupMode>? = null,
 )
 
 internal data class AdjustedSettings(
@@ -40,6 +42,7 @@ internal class ImportDraft {
     var missingIconPacks: Int = 0
     var missingWorkProfiles: Int = 0
     var missingShortcuts: Int = 0
+    var modeEntriesKeptForMissingApps: Int = 0
 
     fun skip(section: BackupSection, reason: SkipReason, packageName: String) {
         when (reason) {

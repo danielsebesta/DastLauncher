@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.os.Build
+import androidx.core.graphics.createBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -14,12 +15,17 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
+import dev.sebesta.dastlauncher.core.model.ActiveMode
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
+import dev.sebesta.dastlauncher.core.model.LauncherMode
+import dev.sebesta.dastlauncher.core.model.LauncherModes
+import dev.sebesta.dastlauncher.core.model.ModeTriggers
+import dev.sebesta.dastlauncher.core.model.NfcTapResult
 import dev.sebesta.dastlauncher.core.model.PendingUndoAction
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -47,6 +53,7 @@ import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
@@ -57,6 +64,7 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
@@ -93,6 +101,14 @@ import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecision
 import dev.sebesta.dastlauncher.feature.home.gesture.dispatchHomeBoundGesture
 import dev.sebesta.dastlauncher.feature.home.gesture.findBoundApp
+import dev.sebesta.dastlauncher.feature.home.modes.ModeAnnouncementTracker
+import dev.sebesta.dastlauncher.feature.home.modes.isHeldModeTagRediscovery
+import dev.sebesta.dastlauncher.feature.home.modes.modeChangeForgetsReturnPosition
+import dev.sebesta.dastlauncher.feature.home.modes.modeFavouriteEntries
+import dev.sebesta.dastlauncher.feature.home.modes.modeHiddenExtra
+import dev.sebesta.dastlauncher.feature.home.modes.selectedSwitcherModeId
+import dev.sebesta.dastlauncher.feature.home.modes.spliceModeFavourites
+import dev.sebesta.dastlauncher.feature.home.modes.withoutModeHidden
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupModel
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupSession
@@ -126,6 +142,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import java.text.Normalizer
+import java.time.LocalDateTime
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
@@ -167,6 +184,10 @@ class HomeViewModel @Inject internal constructor(
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
     /** Read at each undo offer, never cached: TalkBack can start mid-session (wiring A4). */
     private val undoAccessibility: UndoAccessibility = IdleUndoAccessibility,
+    /** The user's modes (Room, codec boundary: Private Space never stored). */
+    private val modesStore: ModesStore = IdleModesStore,
+    /** The manual mode pin; null is Automatic and the pin is never backed up (D10). */
+    private val modesOverride: ModesOverrideStore = IdleModesOverrideStore,
 ) : ViewModel() {
     private val local = MutableStateFlow(LocalState())
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
@@ -194,6 +215,26 @@ class HomeViewModel @Inject internal constructor(
     /** The last stable derivation and the exact inputs it was derived from; see [stableContent]. */
     private var stableCache: StableContent? = null
     private val stableCacheLock = Any()
+
+    /*
+     * Modes on home (D5-D10). The resolved snapshot is applied only after the
+     * undo coordinator has committed any pending undo for a mode-id change,
+     * so the overlay never renders over a snapshot whose positions refer to
+     * the pre-mode list. Null until the first resolve: home stays Loading
+     * rather than flashing the un-overlaid favourites and mode-hidden apps.
+     * The NFC-active mode is memory only; a reboot returns to schedule/manual.
+     */
+    private val modeSnapshot = MutableStateFlow<ModeSnapshot?>(null)
+    private val nfcActiveModeId = MutableStateFlow<String?>(null)
+    private val modeTick = MutableStateFlow(0)
+    private val modeAnnouncements = ModeAnnouncementTracker()
+
+    // Held-tag guard mirroring the lifecycle machine, plus a tag tapped before the first modes
+    // resolve: both memory-only, the tag id is never stored or logged.
+    private var lastModeTagId: String? = null
+    private var lastModeTagAtMs: Long = 0L
+    private var pendingModeTagId: String? = null
+    private var modeAnnouncementSequence = 0
 
     private val rowPopups = RowPopupModel(
         data = rowPopupData,
@@ -461,6 +502,7 @@ class HomeViewModel @Inject internal constructor(
                 local.update { it.copy(railTeachTimesShown = shown) }
             }
         }
+        viewModelScope.launch { collectModes() }
         viewModelScope.launch { iconChoices.choices.collect { storedIconChoices.value = it } }
         viewModelScope.launch {
             iconPacks.installedIconPacks.collect { packs ->
@@ -496,6 +538,153 @@ class HomeViewModel @Inject internal constructor(
                 .collect {
                     if (first) first = false else invalidateShortcuts()
                 }
+        }
+    }
+
+    /**
+     * Resolves the active mode whenever modes, the pin, the NFC state or the
+     * clock tick change — home start and the boundary alarm tick, never
+     * polling. Order on a mode-id change is the spec's: undo commits first
+     * (D7, id change only; activation-only moves no row), then the overlay
+     * applies, then TalkBack hears it once.
+     */
+    private suspend fun collectModes() {
+        combine(
+            modesStore.modes,
+            modesOverride.manualModeId,
+            nfcActiveModeId,
+            modeTick,
+        ) { modes, manualModeId, nfcId, _ -> ModeInputs(modes, manualModeId, nfcId) }
+            .collect { inputs ->
+                val now = LocalDateTime.now()
+                val active = LauncherModes.active(
+                    modes = inputs.modes.take(LauncherMode.MAX_MODES),
+                    manualModeId = inputs.manualModeId,
+                    tappedNfcTagId = inputs.modes
+                        .firstOrNull { it.id == inputs.nfcActiveModeId }?.nfcTagId,
+                    day = now.dayOfWeek.value,
+                    minute = now.hour * MINUTES_PER_HOUR + now.minute,
+                )
+                val previous = modeSnapshot.value
+                undoCoordinator.onModeChanged(active)
+                if (modeChangeForgetsReturnPosition(previous?.active, active)) {
+                    // The coordinator committed the pending undo; mirror it so
+                    // no stale Undo snackbar or sheet notice outlives the mode.
+                    pendingUndoKind = null
+                    clearVisibilityNotice()
+                    local.update {
+                        if (it.message is HomeMessage.Undoable) it.copy(message = null) else it
+                    }
+                    // Return-to-position forget (queue item 17) belongs exactly here, after the undo
+                    // commit and before the snapshot below publishes the overlay: the remembered launch
+                    // position refers to the pre-mode rows. The #436 coordinator is not in this base
+                    // yet, so this is the insertion point, not a call - when it lands, add its field
+                    // beside the other coordinators and one line here:
+                    //     returnPositions.invalidate()
+                    // (ReturnPositionCoordinator.invalidate, the same forget search and a profile
+                    // change already use there.) Do not yank the column to rest here: forgetting only
+                    // means a later return restores nothing and home settles as it normally does.
+                }
+                modeSnapshot.value = ModeSnapshot(inputs.modes, inputs.manualModeId, active)
+                // A tag tapped while home was still Loading resolves now that modes exist, exactly as
+                // the lifecycle controller resolved it then; without this the overlay and the
+                // wallpaper would disagree until the next tap, which would then invert them.
+                pendingModeTagId?.let { tagId ->
+                    pendingModeTagId = null
+                    onModeNfcTap(tagId, heldGuardAlreadyApplied = true)
+                }
+                modeAnnouncements.onApplied(active, foreground = inForeground)
+                    ?.let(::announceMode)
+            }
+    }
+
+    private fun announceMode(active: ActiveMode) {
+        modeAnnouncementSequence++
+        val announcement = ModeAnnouncement(modeAnnouncementSequence, active.mode?.name)
+        local.update { it.copy(modeAnnouncement = announcement) }
+    }
+
+    /** Switcher, boundary and NFC events (D8-D10, D13). */
+    private fun onModeEvent(event: HomeEvent) {
+        when (event) {
+            HomeEvent.ModeSwitcherRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update {
+                    it.copy(
+                        modeSwitcherOpen = true,
+                        homeMenuOpen = false,
+                        folderSheet = null,
+                        shortcutSheet = null,
+                    )
+                }
+            }
+
+            HomeEvent.ModeSwitcherDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(modeSwitcherOpen = false) }
+            }
+
+            is HomeEvent.ModeChosen -> {
+                val modes = modeSnapshot.value?.modes.orEmpty()
+                // An id naming no mode is ignored, never pinned blindly.
+                if (event.modeId != null && modes.none { it.id == event.modeId }) return
+                // Choosing Automatic or a pin ends any NFC activation, so
+                // unpinning later cannot resurrect a stale tag tap.
+                nfcActiveModeId.value = null
+                local.update { it.copy(modeSwitcherOpen = false, homeMenuOpen = false) }
+                viewModelScope.launch { modesOverride.setManualModeId(event.modeId) }
+            }
+
+            HomeEvent.ModeBoundaryReached -> {
+                // A boundary (or clock/timezone change, which the host reports the same way) ends any
+                // NFC activation and re-derives from pin + schedule (D13), mirroring the lifecycle
+                // machine that owns the alarm and wallpaper. A manual pin is stored separately and
+                // survives, so re-resolving still honours it.
+                nfcActiveModeId.value = null
+                modeTick.update { it + 1 }
+            }
+
+            is HomeEvent.ModeNfcTagTapped -> onModeNfcTap(event.tagId)
+
+            else -> Unit
+        }
+    }
+
+    private fun onModeNfcTap(tagId: String, heldGuardAlreadyApplied: Boolean = false) {
+        if (!heldGuardAlreadyApplied) {
+            val nowMs = monotonicMs()
+            if (isHeldModeTagRediscovery(lastModeTagId, lastModeTagAtMs, tagId, nowMs)) return
+            lastModeTagId = tagId
+            lastModeTagAtMs = nowMs
+        }
+        val snapshot = modeSnapshot.value
+        if (snapshot == null) {
+            pendingModeTagId = tagId
+            return
+        }
+        when (
+            val result = ModeTriggers.onNfcTap(
+                modes = snapshot.modes,
+                manualModeId = snapshot.manualModeId,
+                nfcActiveModeId = nfcActiveModeId.value,
+                tappedTagId = tagId,
+            )
+        ) {
+            is NfcTapResult.Activate -> nfcActiveModeId.value = result.modeId
+
+            NfcTapResult.ReturnToAutomatic -> nfcActiveModeId.value = null
+
+            is NfcTapResult.KeptManualPin -> showMessage(
+                HomeMessage.ModeNotice(
+                    HomeMessage.ModeNotice.Kind.KeptManualPin,
+                    snapshot.modes.firstOrNull { it.id == result.modeId }?.name,
+                ),
+            )
+
+            NfcTapResult.UnknownTag -> showMessage(
+                HomeMessage.ModeNotice(HomeMessage.ModeNotice.Kind.UnknownTag),
+            )
         }
     }
 
@@ -548,7 +737,7 @@ class HomeViewModel @Inject internal constructor(
             if (glyph != null) {
                 ShortcutRowIcon(glyph, themed = true)
             } else {
-                val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+                val bitmap = createBitmap(sizePx, sizePx)
                 drawable.setBounds(0, 0, sizePx, sizePx)
                 drawable.draw(Canvas(bitmap))
                 ShortcutRowIcon(bitmap, themed = false)
@@ -605,7 +794,13 @@ class HomeViewModel @Inject internal constructor(
                 rowPopups.close()
                 sheet.close()
                 local.update {
-                    it.copy(homeMenuOpen = false, cornerActionsOpen = false, folderSheet = null, shortcutSheet = null)
+                    it.copy(
+                        homeMenuOpen = false,
+                        cornerActionsOpen = false,
+                        folderSheet = null,
+                        shortcutSheet = null,
+                        modeSwitcherOpen = false,
+                    )
                 }
             }
 
@@ -719,7 +914,13 @@ class HomeViewModel @Inject internal constructor(
     ) { marked, flagged, popup -> SheetSwitches(marked, flagged, popup) }
         .distinctUntilChanged()
 
-    private val contentRows = combine(libraryRows, sheetSwitches, shortcutRows, ::ContentRows)
+    private val contentRows = combine(
+        libraryRows,
+        sheetSwitches,
+        shortcutRows,
+        modeSnapshot,
+        ::ContentRows,
+    )
 
     private val content = combine(
         appIndex.index,
@@ -728,10 +929,17 @@ class HomeViewModel @Inject internal constructor(
         homeRoleRepository.isHomeApp,
         notices,
     ) { index, rows, preferences, isHomeApp, notice ->
-        when (index.status) {
-            AppIndexStatus.Loading -> HomeUiState.Loading
-            AppIndexStatus.Unavailable -> HomeUiState.Unavailable
-            AppIndexStatus.Ready -> ready(index, rows, preferences, isHomeApp, notice)
+        val snapshot = rows.modeSnapshot
+        when {
+            // No overlay resolved yet: Loading, never a flash of the
+            // un-overlaid home with mode-hidden apps visible.
+            snapshot == null -> HomeUiState.Loading
+
+            index.status == AppIndexStatus.Loading -> HomeUiState.Loading
+
+            index.status == AppIndexStatus.Unavailable -> HomeUiState.Unavailable
+
+            else -> ready(index, rows, snapshot, preferences, isHomeApp, notice)
         }
     }.flowOn(derivationDispatcher)
 
@@ -981,6 +1189,10 @@ class HomeViewModel @Inject internal constructor(
         HomeEvent.Started -> {
             inForeground = true
             startedAtMs = monotonicMs()
+            // Re-evaluate the schedule on arrival (no polling), and speak a
+            // mode change that happened while home was hidden, once.
+            modeTick.update { it + 1 }
+            modeAnnouncements.onForeground()?.let(::announceMode)
             homePress.onUnsettled()
             start()
             true
@@ -1043,7 +1255,16 @@ class HomeViewModel @Inject internal constructor(
 
             is HomeEvent.ChangeAppIcon -> changeIcon(event)
 
-            is HomeEvent.Reorder -> libraryWrites.move(event.fromIndex, event.toIndex)
+            // A column drag under a mode overlay would move underlying rows
+            // by overlaid positions, so it is refused and springs back; the
+            // Edit favourites sheet is the honest path to the underlying list.
+            is HomeEvent.Reorder ->
+                if (modeSnapshot.value?.active?.mode == null) {
+                    libraryWrites.move(event.fromIndex, event.toIndex)
+                }
+
+            is HomeEvent.EditFavouritesMove ->
+                libraryWrites.move(event.fromIndex, event.toIndex)
 
             HomeEvent.OptionsUndone ->
                 // The sheet's Undo answers only its own hide; anything else pending is the
@@ -1113,6 +1334,13 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.EditFavouritesRequested,
             HomeEvent.EditFavouritesDismissed,
             -> onHomeMenuEvent(event)
+
+            HomeEvent.ModeSwitcherRequested,
+            HomeEvent.ModeSwitcherDismissed,
+            is HomeEvent.ModeChosen,
+            HomeEvent.ModeBoundaryReached,
+            is HomeEvent.ModeNfcTagTapped,
+            -> onModeEvent(event)
 
             HomeEvent.CornerActionsRequested,
             HomeEvent.CornerActionsDismissed,
@@ -1468,6 +1696,7 @@ class HomeViewModel @Inject internal constructor(
     private fun ready(
         index: AppIndex,
         rows: ContentRows,
+        snapshot: ModeSnapshot,
         preferences: HomePreferences,
         isHomeApp: Boolean,
         notice: NoticeState,
@@ -1476,7 +1705,8 @@ class HomeViewModel @Inject internal constructor(
         // The expensive half (favourites, sections over every entry, suggestions, recents) depends only on
         // the index, the library and a few stored lists. A notification, a sheet, a message or a counter
         // changing must not re-derive it: the combine above emits for all of those alike.
-        val stable = stableContent(index, rows, preferences, local)
+        val stable = stableContent(index, rows, preferences, local, snapshot.active.mode)
+        val activeMode = snapshot.active.mode
         return HomeUiState.Ready(
             favouriteItems = stable.favouriteItems,
             sections = stable.sections,
@@ -1492,6 +1722,8 @@ class HomeViewModel @Inject internal constructor(
             dastLauncherSection = stable.dastLauncherSection,
             optionsFor = openOptions(
                 index = index,
+                // The sheet toggle reads and writes the underlying rows, even
+                // while the block shows the mode's list.
                 favourites = stable.favourites,
                 isHomeApp = isHomeApp,
                 local = local,
@@ -1542,6 +1774,16 @@ class HomeViewModel @Inject internal constructor(
             searchRequests = local.searchRequests,
             lockRequests = local.lockRequests,
             railTeach = railTeachEligible(preferences.showRail, local),
+            underlyingFavouriteItems = stable.underlyingFavouriteItems,
+            modeSwitcher = ModeSwitcherState(
+                modes = snapshot.modes.map { ModeOption(it.id, it.name) },
+                manualModeId = selectedSwitcherModeId(snapshot.modes, snapshot.manualModeId),
+                activeModeId = activeMode?.id,
+                activeModeName = activeMode?.name,
+                activeActivation = snapshot.active.activation,
+                open = local.modeSwitcherOpen,
+            ),
+            modeAnnouncement = local.modeAnnouncement,
         )
     }
 
@@ -1558,12 +1800,13 @@ class HomeViewModel @Inject internal constructor(
         rows: ContentRows,
         preferences: HomePreferences,
         local: LocalState,
+        mode: LauncherMode?,
     ): StableContent = synchronized(stableCacheLock) {
         val firstRunAtMillis = appIndex.firstRunAtMillis
         stableCache?.takeIf {
-            it.matches(index, rows.library, rows.shortcuts, preferences, local, firstRunAtMillis)
+            it.matches(index, rows.library, rows.shortcuts, preferences, local, firstRunAtMillis, mode)
         }
-            ?: deriveStableContent(index, rows, preferences, local, firstRunAtMillis)
+            ?: deriveStableContent(index, rows, preferences, local, firstRunAtMillis, mode)
                 .also { stableCache = it }
     }
 
@@ -1573,17 +1816,29 @@ class HomeViewModel @Inject internal constructor(
         preferences: HomePreferences,
         local: LocalState,
         firstRunAtMillis: Long,
+        mode: LauncherMode?,
     ): StableContent {
         // AppIndex.entries flat-maps every section on each read; read it once for all four consumers.
         val entries = index.entries
-        val favouriteItems = index.favouriteItems(
+        // Lossless overlay (D5/D6): stored rows are never rewritten. The block shows the mode's apps
+        // spliced into the user's app slots, folder and shortcut rows stay, and the list hides
+        // mode-hidden apps additively. Suggestions and recents honour the same hidden set, so a
+        // mode-hidden app cannot resurface above the block.
+        val underlyingFavouriteItems = index.favouriteItems(
             rows.library.favourites,
             rows.library.folders,
             rows.shortcuts,
         )
-        val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
-        val recentApps = recentApps(entries, favourites, local, firstRunAtMillis)
-        val suggestions = suggestionsOf(entries, favouriteItems, local, preferences)
+        val favourites = underlyingFavouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
+        val modeApps = modeFavouriteEntries(entries, favourites, mode)
+        val favouriteItems = if (mode == null) {
+            underlyingFavouriteItems
+        } else {
+            spliceModeFavourites(underlyingFavouriteItems, modeApps.map(HomeFavourite::App)) { it is HomeFavourite.App }
+        }
+        val hiddenExtra = modeHiddenExtra(entries, mode)
+        val recentApps = recentApps(entries, modeApps, local, firstRunAtMillis).withoutModeHidden(hiddenExtra)
+        val suggestions = suggestionsOf(entries, favouriteItems, local, preferences).withoutModeHidden(hiddenExtra)
         return StableContent(
             index = index,
             library = rows.library,
@@ -1595,8 +1850,10 @@ class HomeViewModel @Inject internal constructor(
             dismissedSuggestions = local.dismissedSuggestions,
             dismissedRecentlyInstalled = local.dismissedRecentlyInstalled,
             firstRunAtMillis = firstRunAtMillis,
+            mode = mode,
             entries = entries,
             favouriteItems = favouriteItems,
+            underlyingFavouriteItems = underlyingFavouriteItems,
             favourites = favourites,
             sections = index.homeListSections(
                 listedShortcuts = rows.library.listedShortcuts.mapNotNull { rows.shortcuts[it] },
@@ -1608,6 +1865,7 @@ class HomeViewModel @Inject internal constructor(
                 } else {
                     emptyMap()
                 },
+                modeHiddenExtra = hiddenExtra,
             ),
             suggestedApps = suggestions,
             suggestedIds = suggestions.mapTo(mutableSetOf()) { it.id },
@@ -1632,8 +1890,10 @@ class HomeViewModel @Inject internal constructor(
         val dismissedSuggestions: Set<AppKey>,
         val dismissedRecentlyInstalled: Set<RecentlyInstalledKey>,
         val firstRunAtMillis: Long,
+        val mode: LauncherMode?,
         val entries: List<AppEntry>,
         val favouriteItems: List<HomeFavourite>,
+        val underlyingFavouriteItems: List<HomeFavourite>,
         val favourites: List<AppEntry>,
         val sections: List<HomeSection>,
         val suggestedApps: List<AppEntry>,
@@ -1650,6 +1910,7 @@ class HomeViewModel @Inject internal constructor(
             preferences: HomePreferences,
             local: LocalState,
             firstRunAtMillis: Long,
+            mode: LauncherMode?,
         ): Boolean = this.index === index &&
             this.library === library &&
             this.shortcuts === shortcuts &&
@@ -1659,7 +1920,8 @@ class HomeViewModel @Inject internal constructor(
             launchHistory === local.launchHistory &&
             dismissedSuggestions === local.dismissedSuggestions &&
             dismissedRecentlyInstalled === local.dismissedRecentlyInstalled &&
-            this.firstRunAtMillis == firstRunAtMillis
+            this.firstRunAtMillis == firstRunAtMillis &&
+            this.mode == mode
     }
 
     /**
@@ -1774,6 +2036,20 @@ class HomeViewModel @Inject internal constructor(
         val library: LibraryRows,
         val switches: SheetSwitches,
         val shortcuts: Map<ShortcutKey, HomeShortcut>,
+        val modeSnapshot: ModeSnapshot?,
+    )
+
+    /** Modes, pin and the resolved active mode, applied after the undo commit. */
+    private data class ModeSnapshot(
+        val modes: List<LauncherMode>,
+        val manualModeId: String?,
+        val active: ActiveMode,
+    )
+
+    private data class ModeInputs(
+        val modes: List<LauncherMode>,
+        val manualModeId: String?,
+        val nfcActiveModeId: String?,
     )
 
     private data class NoticeState(
@@ -1871,6 +2147,7 @@ class HomeViewModel @Inject internal constructor(
                         movingBlock = false,
                         editingFavourites = false,
                         shortcutSheet = null,
+                        modeSwitcherOpen = false,
                         restRequests = it.restRequests + 1,
                     )
                 }
@@ -1941,6 +2218,10 @@ class HomeViewModel @Inject internal constructor(
         val railTeachTimesShown: Int? = null,
         /** The rail teach hint already played or was touched away this start; it may return on the next. */
         val railTeachDismissed: Boolean = false,
+        /** The mode switcher radio sheet is open over home. */
+        val modeSwitcherOpen: Boolean = false,
+        /** The last mode announcement for the live region; kept across a stop. */
+        val modeAnnouncement: ModeAnnouncement? = null,
     ) {
         /** A sheet, popup or prompt over home: a Home press closes it before it runs any binding. */
         val coversHome: Boolean
@@ -1954,7 +2235,8 @@ class HomeViewModel @Inject internal constructor(
                 shortcutSheet != null ||
                 rowPopup != null ||
                 pausedPrompt != null ||
-                breakerPause != null
+                breakerPause != null ||
+                modeSwitcherOpen
 
         fun afterStop(returnToRest: Boolean = true) = LocalState(
             notHomeCardDismissed = notHomeCardDismissed,
@@ -1966,6 +2248,7 @@ class HomeViewModel @Inject internal constructor(
             launchHistory = launchHistory,
             dismissedSuggestions = dismissedSuggestions,
             railTeachTimesShown = railTeachTimesShown,
+            modeAnnouncement = modeAnnouncement,
             dast = dast.afterStop(),
         )
     }
@@ -2076,6 +2359,21 @@ private object IdleLabelSections : LabelSections {
     }
 
     private fun sectionOrder(section: String): Int = if (section == "#") Int.MAX_VALUE else section.first().code
+}
+
+private const val MINUTES_PER_HOUR = 60
+
+/** No modes wired (previews and tests that do not exercise modes): automatic, no rows. */
+private object IdleModesStore : ModesStore {
+    override val modes: Flow<List<LauncherMode>> = flowOf(emptyList())
+
+    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> = next
+}
+
+private object IdleModesOverrideStore : ModesOverrideStore {
+    override val manualModeId: Flow<String?> = flowOf(null)
+
+    override suspend fun setManualModeId(modeId: String?) = Unit
 }
 
 // A 40 dp row icon at 160 dpi is 40 px, so the density that renders it at a given pixel size is

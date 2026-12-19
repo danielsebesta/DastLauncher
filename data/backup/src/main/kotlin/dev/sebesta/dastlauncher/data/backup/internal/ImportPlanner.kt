@@ -1,4 +1,6 @@
-﻿package dev.sebesta.dastlauncher.data.backup.internal
+@file:Suppress("TooManyFunctions")
+
+package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppliedBackup
@@ -51,10 +53,11 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
     val widgets = appliedWidgets(document, invalid, selected, request.device, index, draft)
     val usage = appliedUsage(document, invalid, selected, request.device, index, draft)
     val listed = appliedListedShortcuts(document, invalid, selected, request.device, index, draft)
+    val modes = appliedModes(document, invalid, selected, index, draft)
     val counts = changedCounts(
         request,
         settings,
-        PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage, listed),
+        PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage, listed, modes),
     )
     return ImportPlan(
         warnings = warnings(document, request.device, index, request.ready.missingSections),
@@ -63,6 +66,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             draft.missingIconPacks,
             draft.missingWorkProfiles,
             draft.missingShortcuts,
+            draft.modeEntriesKeptForMissingApps,
         ),
         skipped = draft.skipped,
         invalidSections = invalid,
@@ -76,6 +80,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             popupContent = popupContent,
             iconChoices = icons,
             listedShortcuts = listed,
+            modes = modes,
         ),
         extras = AppliedExtras(
             widgets = widgets,
@@ -227,4 +232,29 @@ private fun appliedListedShortcuts(
         records.distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
             .filter { listed -> keepListed(listed, device, index, draft) }
     }
+}
+
+/**
+ * The modes the restore writes, or null when it writes nothing: the section was not selected, was
+ * unreadable, or the file does not carry it. Entries naming uninstalled apps are kept (they may
+ * install later) and counted by the settings-layer bridge in its import report, so nothing is
+ * pruned here; Private Space entries were already dropped at decode.
+ */
+private fun appliedModes(
+    document: BackupDocument,
+    invalid: Set<BackupSection>,
+    selected: Set<BackupSection>,
+    index: InstalledIndex,
+    draft: ImportDraft,
+): List<dev.sebesta.dastlauncher.data.backup.BackupMode>? {
+    val records = document.layout.modes
+    val open = sectionOpen(BackupSection.MODES, selected, invalid)
+    if (records == null || !open) return null
+    val modes = records.distinctBy { it.id }
+    // Kept, not skipped (see ImportCounts): counted once per entry, after dedup, so the
+    // confirmation and the report agree with what the bridge counts at apply time.
+    draft.modeEntriesKeptForMissingApps += modes.sumOf { mode ->
+        (mode.favourites + mode.hidden).count { app -> !index.hasActivity(app) }
+    }
+    return modes
 }

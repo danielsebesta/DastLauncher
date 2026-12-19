@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modes settings, EN first; the 14 languages follow through the localisation queue. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="settings_modes_title" tools:ignore="MissingTranslation">Modes</string>
+    <string name="settings_modes_summary_none" tools:ignore="MissingTranslation">Automatic</string>
+    <string name="settings_modes_summary_pinned" tools:ignore="MissingTranslation">%1$s pinned</string>
+    <string name="settings_modes_summary_active" tools:ignore="MissingTranslation">%1$s active</string>
+    <string name="settings_modes_add" tools:ignore="MissingTranslation">Add mode</string>
+    <string name="settings_modes_limit" tools:ignore="MissingTranslation">You can have up to 16 modes</string>
+    <string name="settings_modes_empty" tools:ignore="MissingTranslation">No modes yet. A mode shows its own favourites and hides apps, on a schedule, by NFC tag, or when you choose it.</string>
+    <string name="settings_modes_automatic" tools:ignore="MissingTranslation">Automatic (schedule and NFC)</string>
+    <string name="settings_modes_active" tools:ignore="MissingTranslation">Active</string>
+    <string name="settings_modes_active_manual" tools:ignore="MissingTranslation">Active, pinned by you</string>
+    <string name="settings_modes_active_nfc" tools:ignore="MissingTranslation">Active, NFC tag</string>
+    <string name="settings_modes_active_schedule" tools:ignore="MissingTranslation">Active, schedule</string>
+    <string name="settings_modes_manual_only" tools:ignore="MissingTranslation">Manual only</string>
+    <string name="settings_modes_weekdays" tools:ignore="MissingTranslation">Weekdays</string>
+    <string name="settings_modes_weekend" tools:ignore="MissingTranslation">Weekend</string>
+    <string name="settings_modes_every_day" tools:ignore="MissingTranslation">Every day</string>
+    <string name="settings_modes_schedule" tools:ignore="MissingTranslation">%1$s %2$s–%3$s</string>
+    <string name="settings_modes_schedule_overnight" tools:ignore="MissingTranslation">%1$s %2$s–%3$s, ends next morning</string>
+    <string name="settings_modes_nfc_bound" tools:ignore="MissingTranslation">NFC tag</string>
+    <string name="settings_modes_pin" tools:ignore="MissingTranslation">Use now</string>
+    <string name="settings_mode_name" tools:ignore="MissingTranslation">Name</string>
+    <string name="settings_mode_name_counter" tools:ignore="MissingTranslation">%1$d of %2$d</string>
+    <string name="settings_mode_favourites" tools:ignore="MissingTranslation">Favourites in this mode</string>
+    <string name="settings_mode_hidden" tools:ignore="MissingTranslation">Hidden in this mode</string>
+    <string name="settings_mode_apps_count" tools:ignore="MissingTranslation,PluralsCandidate">%1$d apps</string>
+    <string name="settings_mode_wallpaper" tools:ignore="MissingTranslation">Wallpaper</string>
+    <string name="settings_mode_wallpaper_none" tools:ignore="MissingTranslation">None</string>
+    <string name="settings_mode_wallpaper_set" tools:ignore="MissingTranslation">Chosen, applied while this mode is active</string>
+    <string name="settings_mode_wallpaper_choose" tools:ignore="MissingTranslation">Choose…</string>
+    <string name="settings_mode_wallpaper_clear" tools:ignore="MissingTranslation">Remove</string>
+    <string name="settings_mode_schedule" tools:ignore="MissingTranslation">Schedule</string>
+    <string name="settings_mode_schedule_none" tools:ignore="MissingTranslation">Manual only</string>
+    <string name="settings_mode_schedule_start" tools:ignore="MissingTranslation">Starts</string>
+    <string name="settings_mode_schedule_end" tools:ignore="MissingTranslation">Ends</string>
+    <string name="settings_mode_schedule_clear" tools:ignore="MissingTranslation">Remove schedule</string>
+    <string name="settings_mode_nfc" tools:ignore="MissingTranslation">NFC tag</string>
+    <string name="settings_mode_nfc_bind" tools:ignore="MissingTranslation">Bind tag…</string>
+    <string name="settings_mode_nfc_waiting" tools:ignore="MissingTranslation">Hold a tag against the phone</string>
+    <string name="settings_mode_nfc_bound" tools:ignore="MissingTranslation">Tag bound</string>
+    <string name="settings_mode_nfc_replace" tools:ignore="MissingTranslation">Replace tag…</string>
+    <string name="settings_mode_nfc_unbind" tools:ignore="MissingTranslation">Unbind</string>
+    <string name="settings_mode_delete" tools:ignore="MissingTranslation">Delete mode</string>
+    <string name="settings_mode_delete_active" tools:ignore="MissingTranslation">%1$s is active. Deleting it returns home to automatic.</string>
+    <string name="settings_mode_delete_scheduled" tools:ignore="MissingTranslation">%1$s has a schedule or NFC tag. Deleting it removes both.</string>
+    <string name="settings_mode_save" tools:ignore="MissingTranslation">Save</string>
+    <string name="home_mode_on" tools:ignore="MissingTranslation">%1$s mode on</string>
+    <string name="home_mode_automatic" tools:ignore="MissingTranslation">Modes automatic</string>
+    <string name="home_mode_unknown_tag" tools:ignore="MissingTranslation">No mode is bound to this tag</string>
+    <string name="home_mode_pinned" tools:ignore="MissingTranslation">%1$s is pinned. Choose Automatic to use schedule and NFC.</string>
+    <string name="home_mode_editing_note" tools:ignore="MissingTranslation">You\'re editing your favourites. %1$s shows its own list.</string>
+    <string name="home_mode_switcher" tools:ignore="MissingTranslation">Mode: %1$s</string>
+    <string name="backup_section_modes" tools:ignore="MissingTranslation">Modes</string>
+    <string name="settings_mode_schedule_add" tools:ignore="MissingTranslation">Add schedule</string>
+    <!-- Settings search synonyms: comma separated, EN terms kept for the localisation queue. -->
+    <string name="settings_search_synonyms_modes" tools:ignore="MissingTranslation">modes, profiles, work mode, evening, weekend, focus, routines</string>
+    <string name="settings_search_synonyms_modes_automatic" tools:ignore="MissingTranslation">automatic, schedule, nfc, unpin, pin, manual</string>
+    <string name="settings_search_synonyms_mode_add" tools:ignore="MissingTranslation">add mode, new mode, create mode</string>
+    <string name="settings_search_synonyms_mode_name" tools:ignore="MissingTranslation">mode name, rename mode</string>
+    <string name="settings_search_synonyms_mode_favourites" tools:ignore="MissingTranslation">mode favourites, mode favorites, favourites in mode</string>
+    <string name="settings_search_synonyms_mode_hidden" tools:ignore="MissingTranslation">hide apps in mode, hidden apps, mode hidden</string>
+    <string name="settings_search_synonyms_mode_wallpaper" tools:ignore="MissingTranslation">mode wallpaper, wallpaper per mode, background</string>
+    <string name="settings_search_synonyms_mode_schedule" tools:ignore="MissingTranslation">mode schedule, weekdays, weekend, work hours, timer, automatic switch</string>
+    <string name="settings_search_synonyms_mode_nfc" tools:ignore="MissingTranslation">nfc tag, tap tag, bind tag, mode tag</string>
+    <string name="settings_search_synonyms_mode_delete" tools:ignore="MissingTranslation">delete mode, remove mode</string>
+    <plurals name="backup_mode_entries_kept" tools:ignore="MissingTranslation">
+        <item quantity="one">%1$d app in a mode is not installed yet. It stays in the mode.</item>
+        <item quantity="other">%1$d apps in modes are not installed yet. They stay in their modes.</item>
+    </plurals>
+</resources>

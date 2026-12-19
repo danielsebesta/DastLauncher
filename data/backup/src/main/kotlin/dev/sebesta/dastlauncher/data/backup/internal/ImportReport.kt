@@ -56,6 +56,13 @@ internal fun changedCounts(
         BackupSection.LISTED_SHORTCUTS,
         listCount(request.currentLayout.listedShortcuts.orEmpty(), planned.listedShortcuts),
     )
+    // Without this the picker row reads "No change" and the report omits modes entirely, even
+    // though the section is selected by default and replace-all would clear the phone's modes.
+    putCount(
+        counts,
+        BackupSection.MODES,
+        listCount(request.currentLayout.modes.orEmpty(), planned.modes),
+    )
     return counts
 }
 
@@ -69,6 +76,10 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
     addApps(mentions, document.layout.iconChoices.map { it.app })
     document.layout.widgets.forEach { mentions += it.providerPackage to it.profileKind }
     document.layout.listedShortcuts.orEmpty().forEach { mentions += it.packageName to it.profileKind }
+    document.layout.modes.orEmpty().forEach { mode ->
+        addApps(mentions, mode.favourites)
+        addApps(mentions, mode.hidden)
+    }
     document.usageHistory.orEmpty().forEach { record ->
         val mention = usageMention(record)
         if (mention != null) mentions += mention.packageName to mention.profileKind

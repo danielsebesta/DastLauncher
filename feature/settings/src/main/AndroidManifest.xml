@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modes: NFC tag reading (foreground only) and wallpaper apply. Both are
+     normal permissions; NFC hardware is optional, so devices without it
+     install normally and simply hide the NFC row. No INTERNET, ever. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+</manifest>

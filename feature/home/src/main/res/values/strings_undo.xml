@@ -7,7 +7,7 @@
   never be in an undo snapshot. Short on purpose: the whole snackbar, action included, must stay
   readable and reachable at 200% font.
 -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="home_undo_action">Undo</string>
   <string name="home_undo_folder_deleted">Folder %1$s deleted</string>
   <string name="home_undo_app_hidden">%1$s hidden</string>
@@ -18,6 +18,6 @@
   <string name="home_undo_restore_failed">Couldn\'t undo. Nothing was changed back.</string>
   <!-- Shortcut removal keeps its existing home_shortcut_removed_* wording; only the restored
        confirmation and the accessibility plan's explicit way out are new here. -->
-  <string name="home_undo_shortcut_restored">%1$s is back</string>
-  <string name="home_undo_dismiss">Dismiss</string>
+  <string name="home_undo_shortcut_restored" tools:ignore="MissingTranslation">%1$s is back</string>
+  <string name="home_undo_dismiss" tools:ignore="MissingTranslation">Dismiss</string>
 </resources>

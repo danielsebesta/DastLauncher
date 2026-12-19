@@ -51,9 +51,9 @@ class UndoTrackerTest {
                 offer(action, nowElapsedMs, windowMs)
             }
         ) {
-        is UndoOfferResult.Accepted -> result
-        is UndoOfferResult.Refused -> error("expected acceptance, refused: ${result.reason}")
-    }
+            is UndoOfferResult.Accepted -> result
+            is UndoOfferResult.Refused -> error("expected acceptance, refused: ${result.reason}")
+        }
 
     @Test
     fun `undoing a folder delete restores id name members in order and favourite row`() {

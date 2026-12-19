@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.AppReference
@@ -6,6 +8,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupCodec
 import dev.sebesta.dastlauncher.data.backup.BackupDocument
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
+import dev.sebesta.dastlauncher.data.backup.BackupMode
 import dev.sebesta.dastlauncher.data.backup.ExportRequest
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
@@ -51,6 +54,7 @@ private fun layoutFrom(stored: StoredLauncherData): BackupLayout {
         iconChoices = iconsFrom(visible),
         widgets = widgetsFrom(stored.widgets),
         listedShortcuts = listedFrom(stored),
+        modes = modesFrom(stored),
     )
 }
 
@@ -130,6 +134,35 @@ private fun listedFrom(stored: StoredLauncherData): List<ListedShortcut> = store
     }
     .distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
     .sortedWith(compareBy({ it.profileKind }, { it.packageName }, { it.shortcutId }))
+
+/**
+ * The modes section, always written (an empty list included). The bridge already stripped the
+ * wallpaper reference, the NFC tag id, the manual pin and every Private Space entry; this is the
+ * second, codec-side gate, so a caller that hand-builds [StoredLauncherData] still cannot write
+ * a blank, over-cap or partial-schedule mode. [BackupMode] itself has no wallpaper/NFC field.
+ */
+private fun modesFrom(stored: StoredLauncherData): List<BackupMode> = stored.modes
+    .filter { it.id.isNotBlank() && it.name.isNotBlank() }
+    .distinctBy { it.id }
+    .take(MAX_EXPORTED_MODES)
+    .map { mode ->
+        val days = mode.scheduleDays?.filter { it in 1..7 }?.distinct()?.sorted()
+        val scheduled = !days.isNullOrEmpty() &&
+            mode.scheduleStartMinute in 0 until MINUTES_PER_DAY &&
+            mode.scheduleEndMinute in 0 until MINUTES_PER_DAY
+        mode.copy(
+            name = mode.name.trim().take(MAX_EXPORTED_MODE_NAME),
+            favourites = mode.favourites.filter { it.packageName.isNotBlank() }.distinct(),
+            hidden = mode.hidden.filter { it.packageName.isNotBlank() }.distinct(),
+            scheduleDays = if (scheduled) days else null,
+            scheduleStartMinute = if (scheduled) mode.scheduleStartMinute else null,
+            scheduleEndMinute = if (scheduled) mode.scheduleEndMinute else null,
+        )
+    }
+
+private const val MAX_EXPORTED_MODES: Int = 16
+private const val MAX_EXPORTED_MODE_NAME: Int = 40
+private const val MINUTES_PER_DAY: Int = 24 * 60
 
 private fun widgetsFrom(widgets: List<StoredWidget>): List<WidgetPlacement> = widgets.mapNotNull { widget ->
     val kind = widget.profile.publicKind()

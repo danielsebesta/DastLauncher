@@ -31,4 +31,21 @@
     </intent>
   </queries>
 
+  <!-- Mode boundary alarm: exported=false, reachable only through our own
+       AlarmManager PendingIntent (explicit component, no extras). No
+       BOOT_COMPLETED receiver and no exact-alarm permission: the alarm is
+       inexact and everything is re-derived from pin + schedule + clock on
+       the next home start. NFC and SET_WALLPAPER permissions are declared
+       by the modes settings manifest (#472); they merge, they are not
+       repeated here. -->
+  <application>
+    <receiver
+        android:name=".modes.ModeBoundaryReceiver"
+        android:exported="false">
+      <intent-filter>
+        <action android:name="dev.sebesta.dastlauncher.action.MODE_BOUNDARY" />
+      </intent-filter>
+    </receiver>
+  </application>
+
 </manifest>

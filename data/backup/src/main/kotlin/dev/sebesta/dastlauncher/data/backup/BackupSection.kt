@@ -10,4 +10,5 @@ enum class BackupSection(val label: String) {
     WIDGETS("Widgets"),
     USAGE_HISTORY("Usage history"),
     LISTED_SHORTCUTS("Listed shortcuts"),
+    MODES("Modes"),
 }

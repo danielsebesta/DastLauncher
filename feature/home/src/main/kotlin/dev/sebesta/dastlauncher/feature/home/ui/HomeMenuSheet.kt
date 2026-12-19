@@ -40,6 +40,7 @@ import dev.sebesta.dastlauncher.core.designsystem.systembars.sheetPropertiesOver
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.ModeSwitcherState
 import dev.sebesta.dastlauncher.feature.home.R
 
 /**
@@ -53,6 +54,8 @@ internal fun HomeMenuSheet(
     onEvent: (HomeEvent) -> Unit,
     onDismiss: () -> Unit,
     showLockScreenRow: Boolean = false,
+    /** Modes for the switcher row (D9); the row is absent while no mode exists. */
+    modeSwitcher: ModeSwitcherState = ModeSwitcherState(),
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -69,6 +72,7 @@ internal fun HomeMenuSheet(
             onEvent = onEvent,
             onDismiss = onDismiss,
             showLockScreenRow = showLockScreenRow,
+            modeSwitcher = modeSwitcher,
         )
     }
 }
@@ -82,6 +86,7 @@ internal fun HomeMenuContent(
     modifier: Modifier = Modifier,
     wallpaperAvailable: Boolean = wallpaperChooserAvailable(),
     showLockScreenRow: Boolean = false,
+    modeSwitcher: ModeSwitcherState = ModeSwitcherState(),
 ) {
     fun choose(event: HomeEvent) {
         onDismiss()
@@ -106,6 +111,7 @@ internal fun HomeMenuContent(
                 showWidgetsRow = showWidgetsRow,
                 wallpaperAvailable = wallpaperAvailable,
                 showLockScreenRow = showLockScreenRow,
+                modeSwitcher = modeSwitcher,
                 onChoose = ::choose,
             )
         }
@@ -116,9 +122,21 @@ private fun SegmentedCardGroupScope.homeMenuRows(
     showWidgetsRow: Boolean,
     wallpaperAvailable: Boolean,
     showLockScreenRow: Boolean,
+    modeSwitcher: ModeSwitcherState,
     onChoose: (HomeEvent) -> Unit,
 ) {
     homeMenuPrimaryRows(onChoose)
+    // The mode switcher sits with the primary rows: it changes what home
+    // shows, so it is not buried under wallpaper and settings. Absent
+    // entirely while the user has made no mode.
+    if (modeSwitcher.modes.isNotEmpty()) {
+        item {
+            ModeSwitcherRow(
+                state = modeSwitcher,
+                onClick = { onChoose(HomeEvent.ModeSwitcherRequested) },
+            )
+        }
+    }
     // One widgets row: preference gate uses "Widgets", otherwise the always-available "Add widget".
     if (showWidgetsRow) {
         menuRow(R.string.home_menu_widgets, Icons.Outlined.Widgets) { onChoose(HomeEvent.AddWidgetRequested) }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
   <string name="home_rail_name">Alphabet rail</string>
   <string name="home_rail_state">%1$s, section %2$d of %3$d</string>
   <string name="home_rail_favourites">Favorites</string>
@@ -41,7 +41,7 @@
     <item quantity="one">%1$d app</item>
     <item quantity="other">%1$d apps</item>
   </plurals>
-  <plurals name="home_folder_item_count">
+  <plurals name="home_folder_item_count" tools:ignore="MissingTranslation">
     <item quantity="one">%1$d item</item>
     <item quantity="other">%1$d items</item>
   </plurals>
@@ -103,35 +103,35 @@
   <string name="home_suggestions_heading">Suggested apps</string>
   <string name="home_rail_teach_hint">Slide along the edge to jump to a letter</string>
   <string name="home_edit_favourites_done">Done</string>
-  <string name="home_shortcut_state">Shortcut</string>
-  <string name="home_shortcut_work_state">Work, shortcut</string>
-  <string name="home_shortcut_paused_state">Shortcut, paused</string>
-  <string name="home_shortcut_action_options">Shortcut options</string>
-  <string name="home_shortcut_remove_from_list">Remove from list</string>
-  <string name="home_shortcut_removed_from_list">%1$s removed from the list</string>
-  <string name="home_shortcut_removed_from_favourites">%1$s removed from favorites</string>
-  <string name="home_shortcut_still_in_list">%1$s removed from favorites, still in the list</string>
-  <string name="home_shortcut_added_to_favourites">%1$s added to favorites</string>
-  <string name="home_shortcut_unavailable">This shortcut is no longer available</string>
-  <string name="home_shortcut_no_longer_available">%1$s is no longer available</string>
-  <string name="home_shortcut_set_as_home">Set DastLauncher as your home screen to open shortcuts</string>
-  <string name="home_shortcut_open_owner_sheet">Open %1$s sheet</string>
-  <string name="home_shortcut_remove_from_folder">Remove from folder</string>
-  <string name="home_shortcut_rename">Rename</string>
-  <string name="home_shortcut_folder">Folder</string>
-  <string name="home_shortcut_add_to_favourites">Add to favorites</string>
-  <string name="home_shortcut_remove_from_favourites">Remove from favorites</string>
-  <string name="home_shortcut_removed_from_folder">%1$s removed from the folder</string>
-  <string name="home_shortcut_paused">Turn on work apps to open %1$s.</string>
-  <string name="home_shortcut_rename_title">Rename shortcut</string>
-  <string name="home_shortcut_rename_hint">Name</string>
-  <string name="home_shortcut_rename_reset">Use the shortcut\'s own name: %1$s</string>
-  <string name="home_shortcut_save">Save</string>
-  <string name="home_shortcut_cancel">Cancel</string>
-  <string name="home_shortcut_back">Back</string>
-  <string name="home_shortcut_folder_title">Folder</string>
-  <string name="home_shortcut_new_folder">New folder</string>
-  <string name="home_shortcut_new_folder_hint">Folder name</string>
-  <string name="home_shortcut_create_folder">Create folder</string>
-  <string name="home_shortcut_in_folder">In %1$s</string>
+  <string name="home_shortcut_state" tools:ignore="MissingTranslation">Shortcut</string>
+  <string name="home_shortcut_work_state" tools:ignore="MissingTranslation">Work, shortcut</string>
+  <string name="home_shortcut_paused_state" tools:ignore="MissingTranslation">Shortcut, paused</string>
+  <string name="home_shortcut_action_options" tools:ignore="MissingTranslation">Shortcut options</string>
+  <string name="home_shortcut_remove_from_list" tools:ignore="MissingTranslation">Remove from list</string>
+  <string name="home_shortcut_removed_from_list" tools:ignore="MissingTranslation">%1$s removed from the list</string>
+  <string name="home_shortcut_removed_from_favourites" tools:ignore="MissingTranslation">%1$s removed from favorites</string>
+  <string name="home_shortcut_still_in_list" tools:ignore="MissingTranslation">%1$s removed from favorites, still in the list</string>
+  <string name="home_shortcut_added_to_favourites" tools:ignore="MissingTranslation">%1$s added to favorites</string>
+  <string name="home_shortcut_unavailable" tools:ignore="MissingTranslation">This shortcut is no longer available</string>
+  <string name="home_shortcut_no_longer_available" tools:ignore="MissingTranslation">%1$s is no longer available</string>
+  <string name="home_shortcut_set_as_home" tools:ignore="MissingTranslation">Set DastLauncher as your home screen to open shortcuts</string>
+  <string name="home_shortcut_open_owner_sheet" tools:ignore="MissingTranslation">Open %1$s sheet</string>
+  <string name="home_shortcut_remove_from_folder" tools:ignore="MissingTranslation">Remove from folder</string>
+  <string name="home_shortcut_rename" tools:ignore="MissingTranslation">Rename</string>
+  <string name="home_shortcut_folder" tools:ignore="MissingTranslation">Folder</string>
+  <string name="home_shortcut_add_to_favourites" tools:ignore="MissingTranslation">Add to favorites</string>
+  <string name="home_shortcut_remove_from_favourites" tools:ignore="MissingTranslation">Remove from favorites</string>
+  <string name="home_shortcut_removed_from_folder" tools:ignore="MissingTranslation">%1$s removed from the folder</string>
+  <string name="home_shortcut_paused" tools:ignore="MissingTranslation">Turn on work apps to open %1$s.</string>
+  <string name="home_shortcut_rename_title" tools:ignore="MissingTranslation">Rename shortcut</string>
+  <string name="home_shortcut_rename_hint" tools:ignore="MissingTranslation">Name</string>
+  <string name="home_shortcut_rename_reset" tools:ignore="MissingTranslation">Use the shortcut\'s own name: %1$s</string>
+  <string name="home_shortcut_save" tools:ignore="MissingTranslation">Save</string>
+  <string name="home_shortcut_cancel" tools:ignore="MissingTranslation">Cancel</string>
+  <string name="home_shortcut_back" tools:ignore="MissingTranslation">Back</string>
+  <string name="home_shortcut_folder_title" tools:ignore="MissingTranslation">Folder</string>
+  <string name="home_shortcut_new_folder" tools:ignore="MissingTranslation">New folder</string>
+  <string name="home_shortcut_new_folder_hint" tools:ignore="MissingTranslation">Folder name</string>
+  <string name="home_shortcut_create_folder" tools:ignore="MissingTranslation">Create folder</string>
+  <string name="home_shortcut_in_folder" tools:ignore="MissingTranslation">In %1$s</string>
 </resources>

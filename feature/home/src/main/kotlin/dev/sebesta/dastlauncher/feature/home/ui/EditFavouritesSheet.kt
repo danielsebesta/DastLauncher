@@ -54,6 +54,8 @@ internal fun EditFavouritesSheet(
     onMove: (from: Int, to: Int) -> Unit,
     onDismiss: () -> Unit,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    /** The active mode's name while one shows its own list; the sheet edits the underlying rows. */
+    activeModeName: String? = null,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -65,7 +67,13 @@ internal fun EditFavouritesSheet(
         sheetState = sheetState,
         shape = BottomSheetDefaults.ExpandedShape,
     ) {
-        EditFavouritesContent(favourites, onMove, onDismiss, loadShortcutRowIcon = loadShortcutRowIcon)
+        EditFavouritesContent(
+            favourites,
+            onMove,
+            onDismiss,
+            loadShortcutRowIcon = loadShortcutRowIcon,
+            activeModeName = activeModeName,
+        )
     }
 }
 
@@ -77,6 +85,8 @@ internal fun EditFavouritesContent(
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
     loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    /** The active mode's name while one shows its own list; the sheet edits the underlying rows. */
+    activeModeName: String? = null,
 ) {
     Column(
         modifier
@@ -90,6 +100,16 @@ internal fun EditFavouritesContent(
             modifier = Modifier.semantics { heading() },
             style = MaterialTheme.typography.titleMedium,
         )
+        // While a mode is active this sheet edits the user's own favourites,
+        // not the list home is showing; without the note the edits look lost.
+        // The note wraps at 200% font and is read as plain text after the heading.
+        if (activeModeName != null) {
+            Text(
+                text = stringResource(R.string.home_mode_editing_note, activeModeName),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             favourites.forEachIndexed { index, favourite ->
                 EditFavouriteRow(

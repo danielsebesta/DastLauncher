@@ -1,3 +1,5 @@
+@file:Suppress("TooManyFunctions")
+
 package dev.sebesta.dastlauncher.data.backup.internal
 
 import dev.sebesta.dastlauncher.data.backup.BackupCodec
@@ -43,6 +45,7 @@ private fun decodeDocument(obj: JsonValue.Obj): BackupRead = when (val header = 
     is HeaderResult.Ok -> documentFrom(obj, header)
 }
 
+@Suppress("CyclomaticComplexMethod")
 private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupReady {
     val settingsRead = readSettings(obj.fields["settings"])
     val webRead = readWeb(obj.fields["webSearch"])
@@ -57,6 +60,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
     val widgets = readSection(obj, "widgets", ::readWidget)
     val usage = readUsageSection(obj)
     val listed = readListedSection(obj)
+    val modes = readModesSection(obj)
     return BackupReady(
         document = BackupDocument(
             formatVersion = header.version,
@@ -73,6 +77,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 iconChoices = if (icons.valid) icons.values else emptyList(),
                 widgets = if (widgets.valid) widgets.values else emptyList(),
                 listedShortcuts = if (listed.valid) listed.values else null,
+                modes = if (modes.valid) modes.values else null,
             ),
             usageHistory = if (usage.valid) usage.values else null,
         ),
@@ -88,6 +93,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 BackupSection.WIDGETS to !widgets.valid,
                 BackupSection.USAGE_HISTORY to !usage.valid,
                 BackupSection.LISTED_SHORTCUTS to !listed.valid,
+                BackupSection.MODES to !modes.valid,
             ),
         ),
     )
@@ -143,6 +149,29 @@ private fun readListedSection(obj: JsonValue.Obj): ListedSection {
         else -> ListedSection(valid = false, values = null)
     }
 }
+
+/**
+ * The modes section, or null values when the file has none. Missing is valid and keeps the modes on
+ * the phone; present but unreadable (including more modes than the model allows) is invalid and also
+ * keeps them, reported as an invalid section. Unknown sections elsewhere in the file are ignored by
+ * this decoder, which is why the format stays version 1.
+ */
+private fun readModesSection(obj: JsonValue.Obj): ModesSection {
+    val parsed = if ("modes" in obj.fields) readSection(obj, "modes", ::readMode) else null
+    return when {
+        parsed == null -> ModesSection(valid = true, values = null)
+
+        parsed.valid && parsed.values.size <= MAX_BACKUP_MODES ->
+            ModesSection(valid = true, values = parsed.values.distinctBy { it.id })
+
+        else -> ModesSection(valid = false, values = null)
+    }
+}
+
+private data class ModesSection(
+    val valid: Boolean,
+    val values: List<dev.sebesta.dastlauncher.data.backup.BackupMode>?,
+)
 
 private data class ListedSection(
     val valid: Boolean,

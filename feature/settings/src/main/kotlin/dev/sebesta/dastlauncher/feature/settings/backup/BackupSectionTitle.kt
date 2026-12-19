@@ -16,4 +16,5 @@ internal fun BackupSection.title(): Int = when (this) {
     BackupSection.WIDGETS -> R.string.backup_section_widgets
     BackupSection.USAGE_HISTORY -> R.string.backup_section_usage
     BackupSection.LISTED_SHORTCUTS -> R.string.backup_section_listed_shortcuts
+    BackupSection.MODES -> R.string.backup_section_modes
 }

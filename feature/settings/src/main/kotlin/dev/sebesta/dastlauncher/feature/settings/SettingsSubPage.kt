@@ -14,6 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dev.sebesta.dastlauncher.feature.glance.GlanceClockStyle
 import dev.sebesta.dastlauncher.feature.glance.GlanceTapAction
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupRoute
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesRoute
 import dev.sebesta.dastlauncher.feature.settings.ui.AboutSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.AppearanceSettingsPage
 import dev.sebesta.dastlauncher.feature.settings.ui.GesturesSettingsPage
@@ -106,6 +107,10 @@ private fun SettingsSubPageBody(
             clockTapAction,
             dateTapAction,
         )
+
+        // Like Backup, Modes owns its view model behind a route; the search highlight rides along so a
+        // result plates its row on the page it opened.
+        SettingsPage.Modes -> ModesRoute(highlight = state.highlight, modifier = modifier)
 
         SettingsPage.Search -> SearchSettingsPage(state, onEvent, modifier)
 

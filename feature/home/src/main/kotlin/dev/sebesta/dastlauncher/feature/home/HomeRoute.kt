@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.feature.glance.summary.NotificationSummaryViewMo
 import dev.sebesta.dastlauncher.feature.home.gesture.ActionButtonTargets
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidNotificationShadeOpener
 import dev.sebesta.dastlauncher.feature.home.gesture.AndroidScreenLocker
+import dev.sebesta.dastlauncher.feature.home.modes.ModeLifecycleEffect
 
 /**
  * Home with its view model: the entry point the app shows while DastLauncher is the home app.
@@ -73,6 +74,19 @@ fun HomeRoute(
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         if (activity?.isChangingConfigurations != true) viewModel.onEvent(HomeEvent.Stopped)
     }
+    // Mode triggers (D8/D12/D13): the effect owns the foreground-only NFC reader (ON_RESUME starts it,
+    // ON_PAUSE stops it first), the clock/timezone receiver, and starting the lifecycle controller, which
+    // arms the one inexact boundary alarm and applies/restores the mode wallpaper. The alarm itself needs
+    // no host code: its manifest receiver (exported=false) calls the controller directly. A tag tap and a
+    // boundary/clock re-evaluation are also fed to the view model, whose snapshot drives the overlay, the
+    // undo commit and the switcher, so the two never disagree about which mode is showing. Announcements
+    // are not rendered here: HomeContent's live region (and the mode-notice snackbar for an unknown tag or
+    // a kept pin) already speaks them, and exactly one channel may speak or TalkBack says it twice.
+    ModeLifecycleEffect(
+        onTagDiscover = { tagId -> viewModel.onEvent(HomeEvent.ModeNfcTagTapped(tagId)) },
+        onScheduleReevaluate = { viewModel.onEvent(HomeEvent.ModeBoundaryReached) },
+        renderAnnouncements = false,
+    )
     LaunchedEffect(covered) { viewModel.onEvent(HomeEvent.SearchCoveredChanged(covered)) }
 
     val ready = uiState as? HomeUiState.Ready

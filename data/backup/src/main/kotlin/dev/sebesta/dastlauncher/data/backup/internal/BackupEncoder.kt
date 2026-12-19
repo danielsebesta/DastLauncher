@@ -43,6 +43,11 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     document.layout.listedShortcuts?.let { listed ->
         fields["listedShortcuts"] = jsonArray(listed.map { listedShortcutNode(it) })
     }
+    // Same rule for modes: only a document that carries the section writes it, and the section has
+    // no wallpaper or NFC field to leak.
+    document.layout.modes?.let { modes ->
+        fields["modes"] = jsonArray(modes.map { modeNode(it) })
+    }
     val usage = document.usageHistory
     if (usage != null) fields["usageHistory"] = jsonArray(usage.map { usageNode(it) })
     return JsonValue.Obj(fields)

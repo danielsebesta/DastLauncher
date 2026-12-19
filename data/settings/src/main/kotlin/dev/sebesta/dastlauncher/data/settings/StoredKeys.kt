@@ -45,6 +45,13 @@ internal object StoredKeys {
     /** The summary times as `HH:mm` joined by commas; the backup carries the same strings as a list. */
     val NotificationSummaryTimes = stringPreferencesKey("notification_summary_times")
 
+    /**
+     * The manually pinned launcher mode, or absent for automatic (NFC, then schedule). Deliberately absent
+     * from the backup catalog: a restored phone starts automatic, never silently pinned to a mode. The
+     * wallpaper reference and NFC tag id of a mode likewise never enter a backup (codec boundary).
+     */
+    val ModesManualId = stringPreferencesKey("modes_manual_id")
+
     /** Android 15's hide-when-locked switch; deliberately absent from the backup catalog. */
     val PrivateSpaceHideWhenLocked = booleanPreferencesKey("private_space_hide_when_locked")
 

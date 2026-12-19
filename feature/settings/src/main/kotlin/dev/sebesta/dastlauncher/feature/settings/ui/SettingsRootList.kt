@@ -36,6 +36,7 @@ import dev.sebesta.dastlauncher.feature.settings.R
 import dev.sebesta.dastlauncher.feature.settings.SettingsEvent
 import dev.sebesta.dastlauncher.feature.settings.SettingsPage
 import dev.sebesta.dastlauncher.feature.settings.SettingsUiState
+import dev.sebesta.dastlauncher.feature.settings.modes.ModesRootSummary
 import dev.sebesta.dastlauncher.data.icons.R as IconsR
 
 /** Every settings section, kept in the order of settings spec rule 25. */
@@ -44,10 +45,15 @@ internal fun SettingsRootList(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     modifier: Modifier = Modifier,
+    // The Modes row's summary (pinned/active/automatic), from ModesNavigation.rootSummary over
+    // ModesViewModel.state. Null until the host collects it: the row then shows no summary, never a
+    // wrong one. A parameter rather than a view model here keeps the previews below Hilt-free.
+    modesSummary: ModesRootSummary? = null,
 ) {
     val comingSoon = stringResource(R.string.settings_coming_soon)
     val groups = listOf(
-        R.string.settings_group_personalisation to listOf(SettingsSection.Appearance, SettingsSection.Home),
+        R.string.settings_group_personalisation to
+            listOf(SettingsSection.Appearance, SettingsSection.Home, SettingsSection.Modes),
         R.string.settings_group_features to listOf(
             SettingsSection.Search,
             SettingsSection.Notifications,
@@ -70,7 +76,7 @@ internal fun SettingsRootList(
             groups.forEach { (heading, sections) ->
                 item(key = "group-$heading") {
                     Box(Modifier.animateItem(itemEffects, itemPlacement, itemEffects)) {
-                        SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, fontFamily)
+                        SettingsSectionGroup(heading, sections, comingSoon, state, onEvent, fontFamily, modesSummary)
                     }
                 }
             }
@@ -116,15 +122,19 @@ private fun SettingsSectionGroup(
     state: SettingsUiState,
     onEvent: (SettingsEvent) -> Unit,
     fontFamily: FontFamily,
+    modesSummary: ModesRootSummary?,
 ) {
     SettingsGroup(stringResource(heading)) {
         SettingsCardGroup {
             unindexed(sections) { section ->
                 val page = section.pageFor(state)
+                // Only Modes carries a live summary today; it wraps like any summary at 200% font and
+                // TalkBack reads it as part of the one row stop, so no extra semantics are needed.
+                val modesText = if (section == SettingsSection.Modes) modesSummary?.summaryText() else null
                 SettingsNavigationRow(
                     title = stringResource(section.title),
                     onClick = { page?.let { onEvent(SettingsEvent.PageOpened(it)) } },
-                    summary = if (page == null) comingSoon else null,
+                    summary = if (page == null) comingSoon else modesText,
                     enabled = page != null && !state.isLoading,
                     showChevron = page != null,
                     leadingContent = { SettingsSectionBadge(section.symbol, fontFamily) },

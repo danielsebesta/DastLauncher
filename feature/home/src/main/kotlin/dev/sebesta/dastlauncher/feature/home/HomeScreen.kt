@@ -257,6 +257,13 @@ private fun MessageHost(
 
         HomeMessage.UndoFailed -> stringResource(R.string.home_undo_restore_failed)
 
+        is HomeMessage.ModeNotice -> when (message.kind) {
+            HomeMessage.ModeNotice.Kind.UnknownTag -> stringResource(R.string.home_mode_unknown_tag)
+
+            HomeMessage.ModeNotice.Kind.KeptManualPin ->
+                stringResource(R.string.home_mode_pinned, message.modeName.orEmpty())
+        }
+
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
 
         is HomeMessage.ShortcutDisabled ->

@@ -272,6 +272,78 @@ enum class SearchableSetting(
         listOf(R.string.settings_dast_button_group, R.string.settings_dast_action_nothing),
         R.string.settings_search_synonyms_dast_button_swipe,
     ),
+
+    // Modes (SettingSection.Modes, after Home): the list rows, then the editor rows. An editor row
+    // opened from search lands on the Modes page; ModesNavigation points the highlight at Add mode
+    // when no mode exists yet and at the first mode's editor row otherwise, so a result never
+    // points at a row that is not shown. No entry is Android-15-gated: modes never name Private
+    // Space, and the picker behind the editor rows does not offer it (fail-closed).
+    Modes(
+        SettingsPage.Modes,
+        R.string.settings_modes_title,
+        listOf(
+            R.string.settings_modes_empty,
+            R.string.settings_modes_automatic,
+            R.string.settings_modes_add,
+        ),
+        R.string.settings_search_synonyms_modes,
+    ),
+    ModesAutomatic(
+        SettingsPage.Modes,
+        R.string.settings_modes_automatic,
+        listOf(R.string.settings_modes_active, R.string.settings_modes_manual_only),
+        R.string.settings_search_synonyms_modes_automatic,
+    ),
+    ModeAdd(
+        SettingsPage.Modes,
+        R.string.settings_modes_add,
+        listOf(R.string.settings_modes_limit),
+        R.string.settings_search_synonyms_mode_add,
+    ),
+    ModeName(
+        SettingsPage.Modes,
+        R.string.settings_mode_name,
+        synonyms = R.string.settings_search_synonyms_mode_name,
+    ),
+    ModeFavourites(
+        SettingsPage.Modes,
+        R.string.settings_mode_favourites,
+        synonyms = R.string.settings_search_synonyms_mode_favourites,
+    ),
+    ModeHidden(
+        SettingsPage.Modes,
+        R.string.settings_mode_hidden,
+        synonyms = R.string.settings_search_synonyms_mode_hidden,
+    ),
+    ModeWallpaper(
+        SettingsPage.Modes,
+        R.string.settings_mode_wallpaper,
+        listOf(R.string.settings_mode_wallpaper_none, R.string.settings_mode_wallpaper_set),
+        R.string.settings_search_synonyms_mode_wallpaper,
+    ),
+    ModeSchedule(
+        SettingsPage.Modes,
+        R.string.settings_mode_schedule,
+        listOf(
+            R.string.settings_modes_weekdays,
+            R.string.settings_modes_weekend,
+            R.string.settings_modes_every_day,
+            R.string.settings_mode_schedule_start,
+            R.string.settings_mode_schedule_end,
+        ),
+        R.string.settings_search_synonyms_mode_schedule,
+    ),
+    ModeNfc(
+        SettingsPage.Modes,
+        R.string.settings_mode_nfc,
+        listOf(R.string.settings_mode_nfc_bind, R.string.settings_mode_nfc_bound),
+        R.string.settings_search_synonyms_mode_nfc,
+    ),
+    ModeDelete(
+        SettingsPage.Modes,
+        R.string.settings_mode_delete,
+        synonyms = R.string.settings_search_synonyms_mode_delete,
+    ),
     WebSearchEngine(
         SettingsPage.Search,
         R.string.settings_web_engine_title,

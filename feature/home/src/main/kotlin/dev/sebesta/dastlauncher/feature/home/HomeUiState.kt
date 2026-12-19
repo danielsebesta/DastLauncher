@@ -3,6 +3,7 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
+import dev.sebesta.dastlauncher.core.model.ModeActivation
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.UndoAnnouncementKind
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
@@ -95,6 +96,20 @@ sealed interface HomeUiState {
          * and it was not dismissed yet this start. The surface still gates it on home being at rest.
          */
         val railTeach: Boolean = false,
+        /**
+         * The user's own favourite rows under any mode overlay (D5): what Edit favourites edits and
+         * the App sheet's favourite toggle reads, so an edit made while a mode shows its own list
+         * lands on the underlying rows and mode-off restores exactly them. Equals [favouriteItems]
+         * while no mode is active.
+         */
+        val underlyingFavouriteItems: List<HomeFavourite> = favouriteItems,
+        /** The modes the home menu can switch between, the pin, and which mode is active and why. */
+        val modeSwitcher: ModeSwitcherState = ModeSwitcherState(),
+        /**
+         * The last mode change to announce once through the live region; [ModeAnnouncement.sequence]
+         * rises per announcement so the same words can be spoken again after a later change.
+         */
+        val modeAnnouncement: ModeAnnouncement? = null,
     ) : HomeUiState {
         /** The plain favourite apps, in order. A folder's apps are not plain favourites. */
         val favourites: List<AppEntry>
@@ -108,7 +123,8 @@ sealed interface HomeUiState {
                 rowPopup != null ||
                 homeMenuOpen ||
                 cornerActionsOpen ||
-                dastChooserOpen
+                dastChooserOpen ||
+                modeSwitcher.open
     }
 }
 
@@ -145,6 +161,13 @@ sealed interface HomeMessage {
 
     /** Undo was tapped but the inverse write failed; the action stands. */
     data object UndoFailed : HomeMessage
+
+    /** An NFC tap that changed nothing: unknown tag, or a manual pin kept (D8/D10). */
+    data class ModeNotice(val kind: Kind, val modeName: String? = null) : HomeMessage {
+        enum class Kind { UnknownTag, KeptManualPin }
+
+        override fun toString(): String = "HomeMessage.ModeNotice(kind=$kind)"
+    }
 
     data class AppUnavailable(val label: String) : HomeMessage
 
@@ -220,4 +243,46 @@ sealed interface ShortcutSheetOriginState {
     data object Home : ShortcutSheetOriginState
 
     data class Folder(val folderId: Long) : ShortcutSheetOriginState
+}
+
+/** One mode the switcher can pin. The name is the user's own and never prints. */
+@Immutable
+data class ModeOption(
+    val id: String,
+    val name: String,
+) {
+    override fun toString(): String = "ModeOption(count=1)"
+}
+
+/**
+ * Modes as the home menu and switcher sheet read them: every mode in the
+ * user's order, the manual pin ([manualModeId], null is Automatic), and the
+ * active mode with why it is active, so a forgotten pin is discoverable
+ * (D10). The radio selection is the pin, never the schedule's choice.
+ */
+@Immutable
+data class ModeSwitcherState(
+    val modes: List<ModeOption> = emptyList(),
+    val manualModeId: String? = null,
+    val activeModeId: String? = null,
+    val activeModeName: String? = null,
+    val activeActivation: ModeActivation = ModeActivation.None,
+    /** The radio sheet is open over home. */
+    val open: Boolean = false,
+) {
+    override fun toString(): String =
+        "ModeSwitcherState(modes=${modes.size}, pinned=${manualModeId != null}, " +
+            "active=${activeModeId != null}, activation=$activeActivation, open=$open)"
+}
+
+/**
+ * One mode change for the TalkBack live region: [modeName] on, or modes
+ * automatic when null. Announced once per [sequence]; the name never prints.
+ */
+@Immutable
+data class ModeAnnouncement(
+    val sequence: Int,
+    val modeName: String?,
+) {
+    override fun toString(): String = "ModeAnnouncement(sequence=$sequence, automatic=${modeName == null})"
 }

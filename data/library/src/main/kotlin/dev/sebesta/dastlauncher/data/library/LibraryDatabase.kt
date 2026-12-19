@@ -7,8 +7,10 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 
 /**
- * Favourite order, folders, custom labels, hidden level and popup content.
- * Notification text and widget ids are not stored.
+ * Favourite order, folders, custom labels, hidden level, popup content and
+ * launcher modes. Notification text and widget ids are not stored, and a
+ * mode row can never name a Private Space entry (the codec drops those
+ * before a row exists).
  */
 @Database(
     entities = [
@@ -19,8 +21,10 @@ import androidx.sqlite.execSQL
         HiddenLevelEntity::class,
         PopupContentEntity::class,
         ListedShortcutEntity::class,
+        ModeEntity::class,
+        ModeEntryEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 internal abstract class LibraryDatabase : RoomDatabase() {
@@ -32,7 +36,44 @@ internal abstract class LibraryDatabase : RoomDatabase() {
 
     abstract fun listedShortcutDao(): ListedShortcutDao
 
+    abstract fun modeDao(): ModeDao
+
     companion object {
+        // Additive only: two new tables, no existing row touched, so a failed
+        // migration or a downgrade loses modes, never favourites.
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override suspend fun migrate(connection: SQLiteConnection) {
+                connection.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `mode` (
+                        `id` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `position` INTEGER NOT NULL,
+                        `wallpaperRef` TEXT,
+                        `scheduleDays` TEXT,
+                        `scheduleStartMinute` INTEGER,
+                        `scheduleEndMinute` INTEGER,
+                        `nfcTagId` TEXT,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent(),
+                )
+                connection.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `mode_entry` (
+                        `modeId` TEXT NOT NULL,
+                        `list` TEXT NOT NULL,
+                        `position` INTEGER NOT NULL,
+                        `packageName` TEXT NOT NULL,
+                        `activityName` TEXT NOT NULL,
+                        `profile` TEXT NOT NULL,
+                        PRIMARY KEY(`modeId`, `list`, `position`)
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
+
         val MIGRATION_2_3 = object : Migration(2, 3) {
             override suspend fun migrate(connection: SQLiteConnection) {
                 connection.execSQL(

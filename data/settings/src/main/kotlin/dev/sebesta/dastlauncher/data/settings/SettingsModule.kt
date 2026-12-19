@@ -15,6 +15,9 @@ internal interface SettingsModule {
     fun settingsRepository(repository: PreferencesSettingsRepository): SettingsRepository
 
     @Binds
+    fun modesOverrideStore(store: DataStoreModesOverrideStore): ModesOverrideStore
+
+    @Binds
     fun customFontStore(store: AndroidCustomFontStore): CustomFontStore
 
     @Binds

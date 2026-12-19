@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.core.gestures.BoundAppProfile
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.core.model.LauncherMode
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.backup.AppReference
 import dev.sebesta.dastlauncher.data.backup.AppRename
@@ -32,9 +33,11 @@ import dev.sebesta.dastlauncher.data.library.HiddenApp
 import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ModesStore
 import dev.sebesta.dastlauncher.data.settings.DastButtonAction
 import dev.sebesta.dastlauncher.data.settings.DastButtonSettings
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
+import dev.sebesta.dastlauncher.data.settings.ModesOverrideStore
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -59,6 +62,8 @@ import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.PERSONAL_SERIAL
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.entry
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.readyIndex
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import java.time.LocalDate
 import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 import dev.sebesta.dastlauncher.data.backup.HiddenApp as BackupHiddenApp
@@ -244,6 +249,8 @@ internal class BridgeFixture(
     val glancePreferences = FakeGlancePreferences()
     val musicApps = FakeMusicAppStore()
     val usageBreakerPause = FakeUsageBreakerPauseSettings()
+    val modesStore = FakeModesStore()
+    val modesOverride = FakeModesOverrideStore()
 
     suspend fun arrangeLiveState() {
         settingsRepo.setTheme(ThemeMode.Dark)
@@ -278,6 +285,7 @@ internal class BridgeFixture(
         glancePreferences = glancePreferences,
         musicApps = musicApps,
         usageBreakerPause = usageBreakerPause,
+        modesStore = modesStore,
     )
 
     fun exportSource(): StoreExportRequestSource =
@@ -306,5 +314,30 @@ internal class BridgeFixture(
         musicAppPackages = musicApps,
         usageBreakerPause = usageBreakerPause,
         shortcutRepository = FakeShortcutRepository(),
+        modesStore = modesStore,
+        modesOverride = modesOverride,
     )
+}
+
+/** In-memory modes for the bridge tests: replace-all, as the Room store does. */
+class FakeModesStore : ModesStore {
+    private val state = MutableStateFlow<List<LauncherMode>>(emptyList())
+
+    override val modes: Flow<List<LauncherMode>> = state
+
+    override suspend fun replaceAll(next: List<LauncherMode>): List<LauncherMode> {
+        state.value = next
+        return next
+    }
+}
+
+/** The manual pin in memory. */
+class FakeModesOverrideStore : ModesOverrideStore {
+    private val pin = MutableStateFlow<String?>(null)
+
+    override val manualModeId: Flow<String?> = pin
+
+    override suspend fun setManualModeId(modeId: String?) {
+        pin.value = modeId
+    }
 }

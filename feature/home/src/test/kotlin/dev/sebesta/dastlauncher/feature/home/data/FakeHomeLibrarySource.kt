@@ -5,10 +5,12 @@ import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedProfile
+import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -98,6 +100,49 @@ internal class FakeHomeLibrarySource : HomeLibrarySource {
             .map { it.shortcutId }
             .toSet()
     }
+
+    val listed = MutableStateFlow<List<ShortcutKey>>(emptyList())
+    val labels = MutableStateFlow<List<CustomLabel>>(emptyList())
+    val removedListed = mutableListOf<ShortcutKey>()
+    val renamedShortcuts = mutableListOf<Pair<ShortcutKey, String>>()
+
+    override val listedShortcuts: Flow<List<ShortcutKey>> = listed
+
+    override val customLabels: Flow<List<CustomLabel>> = labels
+
+    override suspend fun addShortcutFavourite(key: ShortcutKey): Boolean {
+        val row = FavouriteItem.Shortcut(key)
+        rows.update { if (row in it) it else it + row }
+        return true
+    }
+
+    override suspend fun removeShortcutFavourite(key: ShortcutKey): Boolean {
+        rows.update { it - FavouriteItem.Shortcut(key) }
+        return true
+    }
+
+    override suspend fun removeListedShortcut(key: ShortcutKey): Boolean {
+        removedListed += key
+        rows.update { it - FavouriteItem.Shortcut(key) }
+        listed.update { it - key }
+        return true
+    }
+
+    override suspend fun renameShortcut(key: ShortcutKey, label: String): Boolean {
+        renamedShortcuts += key to label
+        return true
+    }
+
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = true
+
+    override suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String> =
+        rows.value.filterIsInstance<FavouriteItem.Shortcut>()
+            .map { it.key }
+            .filter { it.packageName == key.packageName && it.profile == key.profile }
+            .map { it.shortcutId }
+            .toSet()
 
     private fun shortcutKey(app: AppEntry, shortcutId: String) =
         ShortcutKey(app.id.packageName, shortcutId, app.profileKind.storedProfile())

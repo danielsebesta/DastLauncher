@@ -28,6 +28,7 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceHeader
 import dev.sebesta.dastlauncher.feature.glance.GlanceUiState
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -135,7 +136,7 @@ private fun state(rtl: Boolean): HomeUiState.Ready = if (rtl) {
     HomeUiState.Ready(
         favouriteItems = apps.filter { it.label in setOf("الهاتف", "الرسائل", "الكاميرا", "Chrome") }
             .map(HomeFavourite::App),
-        sections = ArabicSections,
+        sections = ArabicSections.toHomeSections(),
         suggestedApps = apps.filter { it.label == "صور" },
         workApps = WorkApps(isPaused = false, canPause = true),
         preferences = HomePreferences(thumbSide = ThumbSide.Right),
@@ -143,7 +144,7 @@ private fun state(rtl: Boolean): HomeUiState.Ready = if (rtl) {
 } else {
     HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItemsWithFolder.take(3) + HomeFavourite.App(LongNamedApp),
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         suggestedApps = PreviewData.suggestedApps.take(1),
         workApps = WorkApps(isPaused = false, canPause = true),
         preferences = HomePreferences(thumbSide = ThumbSide.Right),

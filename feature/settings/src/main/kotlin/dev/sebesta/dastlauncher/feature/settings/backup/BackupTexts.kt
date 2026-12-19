@@ -44,6 +44,7 @@ internal fun skipReasonText(reason: SkipReason): String = when (reason) {
     SkipReason.MISSING_APP -> stringResource(R.string.backup_skip_missing_app)
     SkipReason.MISSING_ICON_PACK -> stringResource(R.string.backup_skip_missing_icon_pack)
     SkipReason.MISSING_WORK_PROFILE -> stringResource(R.string.backup_skip_missing_work_profile)
+    SkipReason.MISSING_SHORTCUT -> stringResource(R.string.backup_skip_missing_shortcut)
 }
 
 /** The line under the two rows. */

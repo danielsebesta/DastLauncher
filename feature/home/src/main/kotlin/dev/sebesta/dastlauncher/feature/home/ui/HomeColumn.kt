@@ -32,11 +32,12 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
+import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.DastLauncherSection
@@ -58,7 +59,7 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 @Immutable
 internal data class ColumnContent(
     val favourites: List<HomeFavourite>,
-    val sections: List<AppSection>,
+    val sections: List<HomeSection>,
     val onOpenSettings: () -> Unit,
     val profileRows: ProfileRows = ProfileRows(),
     val card: (@Composable () -> Unit)? = null,
@@ -144,7 +145,7 @@ internal fun HomeColumn(
         suggestionItems(content.suggestions, environment, mask, horizontalPaddingModifier, itemEffects)
         if (content.showList) {
             item(key = "list-gap", contentType = "list-gap") { Spacer(Modifier.height(HomeTokens.ListGap)) }
-            sectionItems(content.sections, environment, mask, horizontalPaddingModifier)
+            sectionItems(content.sections, environment, mask, horizontalPaddingModifier, itemEffects, itemPlacement)
             // The "DastLauncher" section ends the app list, after the last letter section and before the profile
             // rows; it has no rail entry, so it fades with any scrub.
             dastLauncherSectionItems(
@@ -178,6 +179,7 @@ internal fun HomeColumn(
 /** Profile rows never match a scrubbed rail entry, so they stay masked while scrubbing. */
 private const val PROFILE_MASK_ENTRY = Int.MAX_VALUE
 
+@Suppress("LongMethod")
 private fun LazyListScope.favouriteItems(
     favourites: List<HomeFavourite>,
     environment: RowEnvironment,
@@ -208,7 +210,11 @@ private fun LazyListScope.favouriteItems(
         shown,
         key = { _, favourite -> favouriteKey(favourite) },
         contentType = { _, favourite ->
-            if (favourite is HomeFavourite.Folder) "favourite-folder" else "favourite-app"
+            when (favourite) {
+                is HomeFavourite.Folder -> "favourite-folder"
+                is HomeFavourite.Shortcut -> "favourite-shortcut"
+                is HomeFavourite.App -> "favourite-app"
+            }
         },
     ) { slotIndex, favourite ->
         val index = if (shown === favourites) slotIndex else favourites.indexOf(favourite)
@@ -218,6 +224,16 @@ private fun LazyListScope.favouriteItems(
             when (favourite) {
                 is HomeFavourite.App -> AppRow(
                     favourite.entry,
+                    RowLayer.Favourites,
+                    environment,
+                    alpha,
+                    modifier = rowModifier,
+                    favouriteIndex = index,
+                    favouriteCount = favourites.size,
+                )
+
+                is HomeFavourite.Shortcut -> ShortcutRow(
+                    favourite.shortcut,
                     RowLayer.Favourites,
                     environment,
                     alpha,
@@ -275,19 +291,22 @@ internal fun favouriteKey(favourite: HomeFavourite): String = "favourite:${favou
 /** The key a favourite row goes by in the bounds registry and the touch arbiter, without the list prefix. */
 internal fun favouriteRowKey(favourite: HomeFavourite): String = when (favourite) {
     is HomeFavourite.App -> rowId(favourite.entry.id)
+    is HomeFavourite.Shortcut -> favourite.shortcut.stableKey
     is HomeFavourite.Folder -> folderRowId(favourite.id)
 }
 
 private fun LazyListScope.sectionItems(
-    sections: List<AppSection>,
+    sections: List<HomeSection>,
     environment: RowEnvironment,
     mask: ColumnMask,
     itemPadding: Modifier,
+    effectsSpec: FiniteAnimationSpec<Float>?,
+    placementSpec: FiniteAnimationSpec<IntOffset>?,
 ) {
     sections.forEachIndexed { index, section ->
         val alpha = mask.alphaLambda(rowEntry = index + 1)
         item(key = "section:${section.label}", contentType = "section-header") {
-            val description = if (section.label == AppSection.OTHER) {
+            val description = if (section.label == dev.sebesta.dastlauncher.core.model.AppSection.OTHER) {
                 stringResource(R.string.home_rail_symbols)
             } else {
                 stringResource(R.string.home_section_heading, section.label)
@@ -303,9 +322,25 @@ private fun LazyListScope.sectionItems(
                 )
             }
         }
-        items(section.entries, key = { "row:${rowId(it.id)}" }, contentType = { "app-row" }) { app ->
-            Box(itemPadding) {
-                AppRow(app, RowLayer.AppList, environment, alpha)
+        // Apps and listed shortcuts share the section. The placement spec is the theme's spatial spring
+        // (snap under reduced motion, where the caller passes null), so a rename that moves a row to
+        // another letter springs there instead of jumping; nothing here is linear.
+        items(
+            section.rows,
+            key = { "row:${it.stableKey}" },
+            contentType = { if (it is HomeListRow.Shortcut) "shortcut-row" else "app-row" },
+        ) { row ->
+            Box(
+                itemPadding.animateItem(
+                    fadeInSpec = effectsSpec,
+                    placementSpec = placementSpec,
+                    fadeOutSpec = effectsSpec,
+                ),
+            ) {
+                when (row) {
+                    is HomeListRow.App -> AppRow(row.entry, RowLayer.AppList, environment, alpha)
+                    is HomeListRow.Shortcut -> ShortcutRow(row.shortcut, RowLayer.AppList, environment, alpha)
+                }
             }
         }
     }
@@ -390,7 +425,7 @@ private fun NoFavouritesLine(alpha: () -> Float) {
 private fun HomeColumnPreview() {
     DastLauncherTheme {
         HomeColumn(
-            content = ColumnContent(PreviewData.favouriteItems, PreviewData.sections, onOpenSettings = {}),
+            content = ColumnContent(PreviewData.favouriteItems, PreviewData.homeSections, onOpenSettings = {}),
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Right),
@@ -406,7 +441,7 @@ private fun HomeColumnPreview() {
 private fun HomeColumnNoFavouritesLeftPreview() {
     DastLauncherTheme {
         HomeColumn(
-            content = ColumnContent(emptyList(), PreviewData.sections, onOpenSettings = {}),
+            content = ColumnContent(emptyList(), PreviewData.homeSections, onOpenSettings = {}),
             mask = ColumnMask.None,
             listState = rememberLazyListState(),
             environment = previewEnvironment(rememberCoroutineScope(), ThumbSide.Left),
@@ -425,7 +460,7 @@ private fun HomeColumnScrubbingPreview() {
         HomeColumn(
             content = ColumnContent(
                 favourites = PreviewData.favouriteItems,
-                sections = PreviewData.sections.takeLast(2),
+                sections = PreviewData.homeSections.takeLast(2),
                 onOpenSettings = {},
                 profileRows = ProfileRows(
                     workApps = WorkApps(isPaused = true, canPause = true),

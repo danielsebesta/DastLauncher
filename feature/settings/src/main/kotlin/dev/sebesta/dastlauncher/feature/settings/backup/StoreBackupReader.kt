@@ -7,10 +7,14 @@ import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.BackupLayout
 import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.Favourite
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
+import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.StoredEntry
 import dev.sebesta.dastlauncher.data.backup.StoredFolderMembership
 import dev.sebesta.dastlauncher.data.backup.StoredIdentity
 import dev.sebesta.dastlauncher.data.backup.StoredLauncherData
+import dev.sebesta.dastlauncher.data.backup.StoredListedShortcut
+import dev.sebesta.dastlauncher.data.backup.StoredListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.StoredProfile
 import dev.sebesta.dastlauncher.data.backup.StoredUsage
 import dev.sebesta.dastlauncher.data.backup.UsageKind
@@ -26,6 +30,7 @@ import dev.sebesta.dastlauncher.data.library.LaunchHistory
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
@@ -48,8 +53,9 @@ import dev.sebesta.dastlauncher.data.library.ProfileKind as LibraryProfileKind
  * Reads the live stores the way a backup carries them: the settings, the web search choice, the layout merged into
  * the entry records the exporter splits again, the widget placements and the launch history.
  *
- * Only app targets travel: the backup format names apps by package, activity and profile kind, so a pinned
- * shortcut (a favourite row or a folder member) and its custom label have no record to carry them and are left out.
+ * App targets travel in the app sections. A listed shortcut (a PWA) travels in its own section with the
+ * placements only it can name: its favourite row, its folder membership and its custom label. A shortcut
+ * pinned from an App sheet is not listed and still has no record, so it and its label are left out.
  * The profile serial a live entry has on this phone is device-local: the codec never writes it, so the stored
  * records carry a placeholder the exporter drops. Per-app icon choices have no persistent store today, so they
  * export as none. Usage is the launch history of apps launched from DastLauncher; the search usage store exposes
@@ -116,12 +122,16 @@ internal class StoreBackupReader @Inject constructor(
         val labels = library.customLabels.first()
         val hiddenApps = library.hiddenApps.first()
         val popupContent = library.popupContent.first()
+        val listed = library.listedShortcuts.first()
         return BackupLayout(
             favourites = favourites.mapNotNull { item ->
                 val app = (item as? FavouriteItem.App)?.key?.toAppReference() ?: return@mapNotNull null
                 Favourite(app, favourites.indexOf(item))
             },
-            folders = folders.map { folder -> folder.toBackupFolder(favourites, folders.indexOf(folder)) },
+            // A folder holding only shortcuts has no app items to carry; the listed section carries it.
+            folders = folders
+                .filter { folder -> folder.members.any { it is FolderMember.App } }
+                .map { folder -> folder.toBackupFolder(favourites, folders.indexOf(folder)) },
             renames = labels.mapNotNull { label ->
                 val app = (label.target as? LibraryTarget.App)?.key?.toAppReference() ?: return@mapNotNull null
                 AppRename(app, label.label)
@@ -137,6 +147,9 @@ internal class StoreBackupReader @Inject constructor(
             },
             iconChoices = emptyList(),
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.mapNotNull { it.toBackupPlacement() },
+            listedShortcuts = listed.mapNotNull { key ->
+                key.toListedShortcut(favourites, folders, labels)
+            },
         )
     }
 
@@ -147,6 +160,7 @@ internal class StoreBackupReader @Inject constructor(
         val labels = library.customLabels.first()
         val hiddenApps = library.hiddenApps.first()
         val popupContent = library.popupContent.first()
+        val listed = library.listedShortcuts.first()
         val entries = linkedMapOf<StoredIdentity, EntryBuilder>()
         fun builderFor(key: AppKey): EntryBuilder? {
             val profile = key.profile.toStoredProfile() ?: return null
@@ -179,6 +193,9 @@ internal class StoreBackupReader @Inject constructor(
         return StoredLauncherData(
             entries = entries.map { (identity, builder) -> builder.toStoredEntry(identity) },
             widgets = widgetPlacements.list().filterNot { it.isPendingConfig }.map { it.toStoredWidget() },
+            listedShortcuts = listed.mapNotNull { key ->
+                key.toStoredListedShortcut(favourites, folders, labels)
+            },
             usage = usage().map { record ->
                 StoredUsage(
                     kind = record.kind,
@@ -191,6 +208,81 @@ internal class StoreBackupReader @Inject constructor(
             },
         )
     }
+}
+
+/** The placements of one listed shortcut, read from the rows that hold them. */
+private class ListedPlacements(
+    val favouriteOrder: Int?,
+    val folderName: String?,
+    val folderOrder: Int?,
+    val memberOrder: Int?,
+    val customLabel: String?,
+)
+
+private fun ShortcutKey.placements(
+    favourites: List<FavouriteItem>,
+    folders: List<Folder>,
+    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+): ListedPlacements {
+    val folder = folders.firstOrNull { candidate ->
+        candidate.members.any { it is FolderMember.Shortcut && it.key == this }
+    }
+    return ListedPlacements(
+        favouriteOrder = favourites.indexOfFirst { it is FavouriteItem.Shortcut && it.key == this }
+            .takeIf { it >= 0 },
+        folderName = folder?.name,
+        folderOrder = folder?.let { folderOrderIn(favourites, it, folders.indexOf(it)) },
+        memberOrder = folder?.members
+            ?.indexOfFirst { it is FolderMember.Shortcut && it.key == this }
+            ?.takeIf { it >= 0 },
+        customLabel = labels.firstOrNull { it.target == LibraryTarget.Shortcut(this) }?.label,
+    )
+}
+
+private fun ShortcutKey.toListedShortcut(
+    favourites: List<FavouriteItem>,
+    folders: List<Folder>,
+    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+): ListedShortcut? {
+    val kind = profile.toBackupKind() ?: return null
+    val placements = placements(favourites, folders, labels)
+    return ListedShortcut(
+        packageName = packageName,
+        shortcutId = shortcutId,
+        profileKind = kind,
+        favouriteOrder = placements.favouriteOrder,
+        folder = placements.folderName?.let { name ->
+            ListedShortcutFolder(
+                name = name,
+                order = placements.folderOrder ?: 0,
+                memberOrder = placements.memberOrder ?: 0,
+            )
+        },
+        customLabel = placements.customLabel,
+    )
+}
+
+private fun ShortcutKey.toStoredListedShortcut(
+    favourites: List<FavouriteItem>,
+    folders: List<Folder>,
+    labels: List<dev.sebesta.dastlauncher.data.library.CustomLabel>,
+): StoredListedShortcut? {
+    val storedProfile = profile.toStoredProfile() ?: return null
+    val placements = placements(favourites, folders, labels)
+    return StoredListedShortcut(
+        packageName = packageName,
+        shortcutId = shortcutId,
+        profile = storedProfile,
+        favouriteOrder = placements.favouriteOrder,
+        folder = placements.folderName?.let { name ->
+            StoredListedShortcutFolder(
+                name = name,
+                order = placements.folderOrder ?: 0,
+                memberOrder = placements.memberOrder ?: 0,
+            )
+        },
+        customLabel = placements.customLabel,
+    )
 }
 
 private class EntryBuilder(

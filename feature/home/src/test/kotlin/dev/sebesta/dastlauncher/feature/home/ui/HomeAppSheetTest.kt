@@ -53,7 +53,7 @@ class HomeAppSheetTest {
 
     /** Stands in for the view model: it answers a request for options the way the real one does. */
     private fun show(shortcuts: List<AppShortcut> = emptyList(), isOwn: Boolean = false) {
-        val base = HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.sections)
+        val base = HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.homeSections)
         state = base
         compose.setContent {
             DastLauncherTheme {

@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.apps.storedLevel
 import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LibraryStore
@@ -14,16 +15,22 @@ import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 /** Home's rows and writes, kept by `:data:library`. */
+@Suppress("TooManyFunctions")
 internal class LibraryHomeSource @Inject constructor(private val store: LibraryStore) : HomeLibrarySource {
     override val favourites: Flow<List<FavouriteItem>> = store.favourites
 
     override val popupContent: Flow<List<PopupContentOverride>> = store.popupContent
+
+    override val listedShortcuts: Flow<List<ShortcutKey>> = store.listedShortcuts
+
+    override val customLabels: Flow<List<CustomLabel>> = store.customLabels
 
     override suspend fun addFavourite(app: AppEntry): Boolean =
         app.libraryTarget()?.let { store.addFavourite(it) } ?: false
@@ -48,6 +55,28 @@ internal class LibraryHomeSource @Inject constructor(private val store: LibraryS
 
     override suspend fun removeShortcutFavourite(app: AppEntry, shortcutId: String): Boolean =
         app.shortcutTarget(shortcutId)?.let { store.removeFavourite(it) } ?: false
+
+    override suspend fun addShortcutFavourite(key: ShortcutKey): Boolean =
+        store.addFavourite(LibraryTarget.Shortcut(key))
+
+    override suspend fun removeShortcutFavourite(key: ShortcutKey): Boolean =
+        store.removeFavourite(LibraryTarget.Shortcut(key))
+
+    override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = store.removeListedShortcut(key)
+
+    override suspend fun renameShortcut(key: ShortcutKey, label: String): Boolean =
+        store.rename(LibraryTarget.Shortcut(key), label)
+
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = store.snapshotShortcut(key)
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = store.restoreShortcut(snapshot)
+
+    override suspend fun pinnedShortcutIds(key: ShortcutKey): Set<String> {
+        val keys = store.favourites.first().filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
+            store.folders.first().flatMap { it.members }.filterIsInstance<FolderMember.Shortcut>().map { it.key } +
+            store.listedShortcuts.first()
+        return pinnedIdsIn(keys, key.packageName, key.profile)
+    }
 
     override suspend fun pinnedShortcutIds(app: AppEntry): Set<String> {
         if (app.profileKind == ProfileKind.Private) return emptySet()

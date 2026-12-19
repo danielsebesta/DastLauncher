@@ -98,6 +98,7 @@ fun HomeRoute(
         popupWidgets = popupWidgets,
         loadIconPackPreview = viewModel::loadIconPackPreview,
         loadShortcutIcon = viewModel::loadShortcutIcon,
+        loadShortcutRowIcon = viewModel::loadShortcutRowIcon,
     )
 }
 

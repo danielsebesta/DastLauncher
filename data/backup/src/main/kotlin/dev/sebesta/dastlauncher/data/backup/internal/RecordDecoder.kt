@@ -5,6 +5,8 @@ import dev.sebesta.dastlauncher.data.backup.AppRename
 import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
+import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.UsageKind
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
@@ -160,7 +162,7 @@ internal const val MAX_NAME_LENGTH: Int = 200
  * refused. Tab and newline stay allowed: an exported label may carry them, and refusing them
  * would make the app's own backup unreadable. Length is handled by truncation at the call site.
  */
-private fun String.isSafeLabel(): Boolean =
+internal fun String.isSafeLabel(): Boolean =
     isNotBlank() && none { char ->
         char in BIDI_CONTROLS || (char.isISOControl() && char != '\t' && char != '\n')
     }

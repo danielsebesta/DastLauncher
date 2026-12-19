@@ -4,9 +4,13 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
+import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.library.CustomLabel
+import dev.sebesta.dastlauncher.data.library.LibraryTarget
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.search.EntryResult
 import dev.sebesta.dastlauncher.data.search.SearchEntry
 import dev.sebesta.dastlauncher.data.search.SearchField
@@ -20,9 +24,11 @@ import dev.sebesta.dastlauncher.data.search.shortcuts.ShortcutSource
 import dev.sebesta.dastlauncher.data.search.support.withTransliteration
 import dev.sebesta.dastlauncher.data.usage.InMemoryUsageStore
 import dev.sebesta.dastlauncher.data.usage.UsageKind
+import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -66,7 +72,24 @@ class ShortcutsProviderTest {
         shortcuts,
         EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
         backgroundScope,
-    ) { settingPages }
+        settingPages = { settingPages },
+    )
+
+    private fun TestScope.listedProvider(
+        listed: List<ShortcutKey>,
+        labels: List<CustomLabel> = emptyList(),
+    ) = ShortcutsProvider(
+        index = index,
+        shortcuts = shortcuts,
+        factory = EntryProviderFactory(InMemoryUsageStore(), withTransliteration, Dispatchers.Unconfined),
+        scope = backgroundScope,
+        listedShortcuts = flowOf(listed),
+        customLabels = flowOf(labels),
+    )
+
+    private fun withProfiles(vararg profiles: AppProfile) {
+        index.value = index.value.copy(profiles = profiles.toList())
+    }
 
     /** The device-settings rows this device offers: Wi-Fi, Bluetooth and Display, with their Czech names. */
     private fun offeredPages() = SettingPageShortcuts(
@@ -178,6 +201,59 @@ class ShortcutsProviderTest {
     }
 
     @Test
+    fun `a listed PWA is found once, by its custom label and by its own`() = runTest {
+        val browser = app("Browser", "com.example.browser")
+        index.value = indexOf(listOf(browser))
+        withProfiles(AppProfile(serial = 0, kind = ProfileKind.Personal, isPaused = false))
+        shortcuts.put(browser, ShortcutRecord("pwa-1", "News", "Example News"))
+        val key = ShortcutKey("com.example.browser", "pwa-1", StoredProfileKind.Personal)
+        val provider = listedProvider(
+            listed = listOf(key),
+            labels = listOf(CustomLabel(LibraryTarget.Shortcut(key), "Morning paper")),
+        )
+        val rows = provider.rows("morning")
+        assertEquals(listOf("Morning paper"), rows.map { it.entry.title })
+        assertEquals("Browser", rows.single().entry.subtitle)
+        // The pinned read of the browser package gives the same shortcut; it is not found twice,
+        // and its own label still finds the one row.
+        assertEquals(listOf("Morning paper"), provider.titles("example"))
+    }
+
+    @Test
+    fun `a listed PWA whose owner has no entry is still found`() = runTest {
+        index.value = indexOf(listOf(mail))
+        withProfiles(AppProfile(serial = 0, kind = ProfileKind.Personal, isPaused = false))
+        shortcuts.putPackage("com.example.browser", ShortcutRecord("pwa-1", "News", null))
+        val key = ShortcutKey("com.example.browser", "pwa-1", StoredProfileKind.Personal)
+        val rows = listedProvider(listOf(key)).rows("news")
+        assertEquals(listOf("News"), rows.map { it.entry.title })
+        assertEquals(null, rows.single().entry.subtitle)
+    }
+
+    @Test
+    fun `a work listed PWA is found in a clone profile`() = runTest {
+        index.value = indexOf(listOf(mail))
+        withProfiles(
+            AppProfile(serial = 10, kind = ProfileKind.Work, isPaused = false),
+            AppProfile(serial = 12, kind = ProfileKind.Clone, isPaused = false),
+        )
+        shortcuts.putSerial("com.example.browser", 12, ShortcutRecord("pwa-1", "News", null))
+        val key = ShortcutKey("com.example.browser", "pwa-1", StoredProfileKind.Work)
+        val rows = listedProvider(listOf(key)).rows("news")
+        assertEquals(listOf("News"), rows.map { it.entry.title })
+        assertEquals(ShortcutId(12, "com.example.browser", "pwa-1"), ShortcutId.parse(rows.single().entry.id))
+    }
+
+    @Test
+    fun `a private listed key is never searched or read`() = runTest {
+        index.value = indexOf(listOf(mail))
+        withProfiles(AppProfile(serial = 0, kind = ProfileKind.Personal, isPaused = false))
+        val key = ShortcutKey("com.example.secret", "pwa-1", StoredProfileKind.Private)
+        assertTrue(listedProvider(listOf(key)).rows("news").isEmpty())
+        assertTrue("com.example.secret" !in shortcuts.read)
+    }
+
+    @Test
     fun `a private space shortcut is not searched`() = runTest {
         assertTrue(provider().rows("secret").isEmpty())
     }
@@ -211,11 +287,20 @@ private suspend fun ShortcutsProvider.titles(text: String): List<String> = rows(
 /** Shortcuts a test scripts per package, and which packages refuse. */
 private class FakeShortcutSource(var host: Boolean) : ShortcutSource {
     private val byPackage = HashMap<String, List<ShortcutRecord>>()
+    private val byPackageSerial = HashMap<Pair<String, Long>, List<ShortcutRecord>>()
     private val refusing = HashSet<String>()
     val read = mutableListOf<String>()
 
     fun put(app: AppEntry, vararg records: ShortcutRecord) {
         byPackage[app.id.packageName] = records.toList()
+    }
+
+    fun putPackage(packageName: String, vararg records: ShortcutRecord) {
+        byPackage[packageName] = records.toList()
+    }
+
+    fun putSerial(packageName: String, profileSerial: Long, vararg records: ShortcutRecord) {
+        byPackageSerial[packageName to profileSerial] = records.toList()
     }
 
     fun refuse(app: AppEntry) {
@@ -227,6 +312,6 @@ private class FakeShortcutSource(var host: Boolean) : ShortcutSource {
     override fun read(packageName: String, profileSerial: Long): List<ShortcutRecord> {
         read += packageName
         if (packageName in refusing) return emptyList()
-        return byPackage[packageName].orEmpty()
+        return byPackageSerial[packageName to profileSerial] ?: byPackage[packageName].orEmpty()
     }
 }

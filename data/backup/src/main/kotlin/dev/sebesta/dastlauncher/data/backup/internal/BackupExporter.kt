@@ -10,6 +10,8 @@ import dev.sebesta.dastlauncher.data.backup.ExportRequest
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
+import dev.sebesta.dastlauncher.data.backup.ListedShortcutFolder
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.StoredEntry
@@ -48,6 +50,7 @@ private fun layoutFrom(stored: StoredLauncherData): BackupLayout {
         popupContent = popupContentFrom(visible),
         iconChoices = iconsFrom(visible),
         widgets = widgetsFrom(stored.widgets),
+        listedShortcuts = listedFrom(stored),
     )
 }
 
@@ -94,6 +97,39 @@ private fun iconsFrom(entries: List<VisibleEntry>): List<IconChoice> = entries.m
         IconChoice(visible.entry.identity.toApp(visible.kind), pack, name)
     }
 }
+
+/**
+ * The listed registry, always written (an empty list included), so a restore can tell "no listed
+ * shortcuts" from a file too old to carry the section. Private and blank records are dropped, never
+ * written as personal. The order is the identity's, so the same registry writes the same file.
+ */
+private fun listedFrom(stored: StoredLauncherData): List<ListedShortcut> = stored.listedShortcuts
+    .mapNotNull { record ->
+        val kind = record.profile.publicKind()
+        val named = record.packageName.isNotBlank() && record.shortcutId.isNotBlank()
+        if (kind == null || !named) {
+            null
+        } else {
+            ListedShortcut(
+                packageName = record.packageName,
+                shortcutId = record.shortcutId,
+                profileKind = kind,
+                favouriteOrder = record.favouriteOrder?.coerceAtLeast(0),
+                folder = record.folder
+                    ?.takeIf { it.name.isNotBlank() }
+                    ?.let { folder ->
+                        ListedShortcutFolder(
+                            name = folder.name,
+                            order = folder.order.coerceAtLeast(0),
+                            memberOrder = folder.memberOrder.coerceAtLeast(0),
+                        )
+                    },
+                customLabel = record.customLabel?.takeIf { it.isNotBlank() },
+            )
+        }
+    }
+    .distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
+    .sortedWith(compareBy({ it.profileKind }, { it.packageName }, { it.shortcutId }))
 
 private fun widgetsFrom(widgets: List<StoredWidget>): List<WidgetPlacement> = widgets.mapNotNull { widget ->
     val kind = widget.profile.publicKind()

@@ -40,7 +40,7 @@ class HomeMenuTest {
     private var state by mutableStateOf(
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
         ),
     )
 

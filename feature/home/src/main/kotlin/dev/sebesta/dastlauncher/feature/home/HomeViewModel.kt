@@ -2,11 +2,15 @@ package dev.sebesta.dastlauncher.feature.home
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.Drawable
 import android.os.Build
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
+import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.gestures.GestureAction
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.gestures.HomePressSituation
@@ -14,7 +18,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
-import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.HiddenLevel
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.core.model.ProfileKind
@@ -22,23 +26,34 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
 import dev.sebesta.dastlauncher.data.apps.AppLauncher
 import dev.sebesta.dastlauncher.data.apps.AppShortcuts
+import dev.sebesta.dastlauncher.data.apps.LabelSections
 import dev.sebesta.dastlauncher.data.apps.PrivateSpaceActions
+import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
+import dev.sebesta.dastlauncher.data.apps.ShortcutStartResult
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
+import dev.sebesta.dastlauncher.data.apps.storedProfile
 import dev.sebesta.dastlauncher.data.homerole.HomeRoleRepository
 import dev.sebesta.dastlauncher.data.icons.InstalledIconPackCatalog
+import dev.sebesta.dastlauncher.data.icons.ThemedIconGlyph
 import dev.sebesta.dastlauncher.data.icons.choice.PerAppIconChoiceRepository
 import dev.sebesta.dastlauncher.data.icons.resolve.PerAppIconChoice
 import dev.sebesta.dastlauncher.data.library.AppKey
+import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
+import dev.sebesta.dastlauncher.data.library.FolderMember
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import dev.sebesta.dastlauncher.data.media.MediaPlaybackRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
 import dev.sebesta.dastlauncher.data.notifications.NotificationAccess
 import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
+import dev.sebesta.dastlauncher.data.settings.AppearanceSettings
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
 import dev.sebesta.dastlauncher.data.usage.ScreenTime
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
@@ -64,7 +79,8 @@ import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import dev.sebesta.dastlauncher.feature.home.data.dastLauncherSection
 import dev.sebesta.dastlauncher.feature.home.data.entryOf
 import dev.sebesta.dastlauncher.feature.home.data.favouriteItems
-import dev.sebesta.dastlauncher.feature.home.data.homeSections
+import dev.sebesta.dastlauncher.feature.home.data.homeListSections
+import dev.sebesta.dastlauncher.feature.home.data.homeShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.pinnedShortcutIds
 import dev.sebesta.dastlauncher.feature.home.data.workProfile
 import dev.sebesta.dastlauncher.feature.home.gesture.HomePressDecider
@@ -83,20 +99,27 @@ import dev.sebesta.dastlauncher.feature.home.suggestions.launchScores
 import dev.sebesta.dastlauncher.feature.home.suggestions.suggestedApps
 import dev.sebesta.dastlauncher.feature.mediacard.MusicAppSuggestionEvent
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
+import java.text.Normalizer
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 
@@ -107,9 +130,9 @@ private val StopSharingAfterLastSubscriber = 5.seconds
 class HomeViewModel @Inject internal constructor(
     private val appIndex: AppIndexRepository,
     private val library: HomeLibrarySource,
-    homeFolders: HomeFolderSource,
+    private val homeFolders: HomeFolderSource,
     preferencesSource: HomePreferencesSource,
-    homeRoleRepository: HomeRoleRepository,
+    private val homeRoleRepository: HomeRoleRepository,
     private val appLauncher: AppLauncher,
     private val rowNotifications: RowNotificationsSource,
     private val notificationAccess: NotificationAccess,
@@ -129,6 +152,10 @@ class HomeViewModel @Inject internal constructor(
     private val privateSpaceActions: PrivateSpaceActions = PrivateSpaceActions.None,
     private val railTeachStore: RailTeachStore = IdleRailTeachStore,
     private val dastButtonDevice: DastButtonDevice = IdleDastButtonDevice,
+    /** Resolves listed and pinned shortcuts by package, id and profile (app-popup rule 28). */
+    private val shortcutResolver: ShortcutResolver = IdleShortcutResolver,
+    /** The index's own collation, so a listed shortcut files and sorts beside the apps. */
+    private val labelSections: LabelSections = IdleLabelSections,
     /** Runs the content derivation below, so ~500 entries are not re-sorted and re-sectioned on the main thread. */
     @DefaultDispatcher private val derivationDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
@@ -136,6 +163,24 @@ class HomeViewModel @Inject internal constructor(
     private val storedIconChoices = MutableStateFlow<Map<AppEntryId, PerAppIconChoice>>(emptyMap())
     private val listedPacks = MutableStateFlow(ListedPacks())
     private val mediaPresenter = MediaCardPresenter()
+
+    /**
+     * Rises when the resolver's cache was dropped for a reason its own change flow does not name (the
+     * home role or the profile set changed), so the shortcut rows re-resolve instead of keeping an
+     * "unavailable" answer the system would no longer give.
+     */
+    private val resolverEpoch = MutableStateFlow(0)
+
+    /** The appearance a shortcut icon is drawn under: themed switch, tweaks and icon shape. */
+    private val appearance = MutableStateFlow(AppearanceSettings())
+
+    /**
+     * Shortcut row icons already resolved, in memory only: a work shortcut's picture must not
+     * outlive its profile, and nothing here is written to disk. Dropped per package when the
+     * resolver reports its shortcuts changed, and whole when the resolver cache is dropped or the
+     * icon appearance changes, so a row never keeps a picture the system or the settings replaced.
+     */
+    private val shortcutIconCache = ConcurrentHashMap<ShortcutIconCacheKey, ShortcutRowIcon>()
 
     /** The last stable derivation and the exact inputs it was derived from; see [stableContent]. */
     private var stableCache: StableContent? = null
@@ -209,6 +254,23 @@ class HomeViewModel @Inject internal constructor(
     init {
         viewModelScope.launch { appIndex.index.collect(rowPopups::onIndex) }
         viewModelScope.launch { settings.gestures.collect { currentGestures.value = it } }
+        viewModelScope.launch {
+            settings.appearance.collect { next ->
+                val current = appearance.value
+                if (next.themedIcons != current.themedIcons ||
+                    next.iconTweaks != current.iconTweaks ||
+                    next.iconShape != current.iconShape
+                ) {
+                    shortcutIconCache.clear()
+                }
+                appearance.value = next
+            }
+        }
+        viewModelScope.launch {
+            shortcutResolver.changes.collect { packageName ->
+                shortcutIconCache.keys.removeAll { it.key.packageName == packageName }
+            }
+        }
         // The dismissals travel through LocalState so the five-way combine below stays as it is.
         viewModelScope.launch {
             recentlyInstalledHolder.dismissed.collect { dismissed ->
@@ -245,6 +307,29 @@ class HomeViewModel @Inject internal constructor(
             }
         }
         viewModelScope.launch { iconPacks.refreshCatalog() }
+        // A cached "unavailable" must not outlive the home role or the profile set that caused it:
+        // either changing drops the resolver cache and re-resolves the rows (app-popup rule 50).
+        viewModelScope.launch {
+            var first = true
+            homeRoleRepository.isHomeApp.distinctUntilChanged().collect {
+                if (first) first = false else invalidateShortcuts()
+            }
+        }
+        viewModelScope.launch {
+            var first = true
+            appIndex.index
+                .map { index -> index.profiles.map { profile -> profile.serial to profile.kind } }
+                .distinctUntilChanged()
+                .collect {
+                    if (first) first = false else invalidateShortcuts()
+                }
+        }
+    }
+
+    private fun invalidateShortcuts() {
+        shortcutResolver.invalidateAll()
+        shortcutIconCache.clear()
+        resolverEpoch.update { it + 1 }
     }
 
     /** The representative icon of an installed pack, for the icon picker's rows. */
@@ -253,6 +338,53 @@ class HomeViewModel @Inject internal constructor(
     /** A shortcut's own icon for the Row popup and the App sheet, from the shortcut repository's memory cache. */
     suspend fun loadShortcutIcon(app: AppEntry, shortcutId: String, sizePx: Int) =
         rowPopupData.shortcuts.icon(app, shortcutId, sizePx)
+
+    /**
+     * A shortcut row's own icon at [sizePx], unbadged (the row draws its profile badge), or null for
+     * the letter plate. With themed icons on, the picture is the themed glyph an app row would get:
+     * the monochrome layer when the icon has one, else a glyph cut out of the colour icon when
+     * derived glyphs are on, else the colour icon itself, never tinted as if it were monochrome.
+     * The density asked of the system is the one that makes a row icon [sizePx] across, so the
+     * bitmap is neither upscaled nor needlessly large. Resolved icons are cached in memory; see
+     * [shortcutIconCache] for what drops them.
+     */
+    suspend fun loadShortcutRowIcon(shortcut: HomeShortcut, sizePx: Int): ShortcutRowIcon? {
+        if (sizePx <= 0) return null
+        val current = appearance.value
+        val cacheKey = ShortcutIconCacheKey(
+            key = shortcut.key,
+            sizePx = sizePx,
+            themedIcons = current.themedIcons,
+            deriveGlyph = current.iconTweaks.deriveGlyph,
+            contrastPercent = current.iconTweaks.contrastPercent,
+            iconShape = current.iconShape,
+        )
+        shortcutIconCache[cacheKey]?.let { return it }
+        val densityDpi = (sizePx * DENSITY_DPI_PER_ROW_ICON).toInt().coerceAtLeast(1)
+        val drawable = shortcutResolver.icon(
+            shortcut.key,
+            appIndex.index.value.profiles,
+            densityDpi,
+        ) ?: return null
+        val resolved = withContext(derivationDispatcher) {
+            val glyph = if (current.themedIcons) {
+                ThemedIconGlyph.of(drawable, sizePx, current.iconShape, current.iconTweaks)
+            } else {
+                null
+            }
+            if (glyph != null) {
+                ShortcutRowIcon(glyph, themed = true)
+            } else {
+                val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+                drawable.setBounds(0, 0, sizePx, sizePx)
+                drawable.draw(Canvas(bitmap))
+                ShortcutRowIcon(bitmap, themed = false)
+            }
+        }
+        if (shortcutIconCache.size >= MAX_CACHED_SHORTCUT_ICONS) shortcutIconCache.clear()
+        shortcutIconCache[cacheKey] = resolved
+        return resolved
+    }
 
     private val launches = LaunchCoordinator(
         appIndex = appIndex,
@@ -298,7 +430,9 @@ class HomeViewModel @Inject internal constructor(
             override fun closeOtherSheets() {
                 rowPopups.close()
                 sheet.close()
-                local.update { it.copy(homeMenuOpen = false, cornerActionsOpen = false, folderSheet = null) }
+                local.update {
+                    it.copy(homeMenuOpen = false, cornerActionsOpen = false, folderSheet = null, shortcutSheet = null)
+                }
             }
 
             override fun unsettle() {
@@ -333,10 +467,66 @@ class HomeViewModel @Inject internal constructor(
         appSheet = sheet,
         openFolder = { local.value.folderSheet },
         show = { id -> local.update { it.copy(folderSheet = id) } },
+        shortcutMember = { id -> lastShortcuts.values.firstOrNull { it.stableKey == id } },
+        launchShortcut = { shortcut -> launchShortcut(shortcut, bounds = null) },
+        openShortcutSheet = { shortcut, folderId ->
+            local.update {
+                it.copy(
+                    folderSheet = null,
+                    shortcutSheet = OpenShortcutSheet(
+                        shortcut.key,
+                        ShortcutSheetOriginState.Folder(folderId),
+                    ),
+                )
+            }
+        },
     )
 
-    private val libraryRows = combine(library.favourites, homeFolders.folders, ::LibraryRows)
-        .distinctUntilChanged()
+    /** Last resolved shortcut rows, for folder-sheet members that are in no other row. */
+    @Volatile
+    private var lastShortcuts: Map<ShortcutKey, HomeShortcut> = emptyMap()
+
+    private val libraryRows = combine(
+        library.favourites,
+        homeFolders.folders,
+        library.listedShortcuts,
+        library.customLabels,
+        ::LibraryRows,
+    ).distinctUntilChanged()
+
+    /**
+     * Every stored shortcut that has a row, resolved off the main thread: favourites, folder members
+     * and the listed registry, distinct by stored key. A resolver change for any package, or an epoch
+     * rise after an invalidation, re-resolves the same keys; the cache makes unchanged ones cheap.
+     * While the index is not ready there are no profiles to ask in, so there are no shortcut rows,
+     * exactly as there are no app rows.
+     */
+    private val shortcutRows = combine(
+        appIndex.index,
+        libraryRows,
+        shortcutResolver.changes.onStart { emit("") },
+        resolverEpoch,
+    ) { index, rows, _, _ ->
+        if (index.status != AppIndexStatus.Ready) {
+            emptyMap()
+        } else {
+            val keys = (
+                rows.favourites.filterIsInstance<FavouriteItem.Shortcut>().map { it.key } +
+                    rows.folders.flatMap { folder -> folder.members }
+                        .filterIsInstance<FolderMember.Shortcut>().map { it.key } +
+                    rows.listedShortcuts
+                ).distinct()
+            if (keys.isEmpty()) {
+                emptyMap()
+            } else {
+                index.homeShortcuts(
+                    resolved = shortcutResolver.resolve(keys, index.profiles),
+                    customLabels = rows.customLabels,
+                    listed = rows.listedShortcuts,
+                )
+            }
+        }
+    }.onEach { lastShortcuts = it }.flowOn(derivationDispatcher)
 
     /**
      * The app sheet's switches and the popup-content overrides, read live so a toggle flips its row without a
@@ -349,7 +539,7 @@ class HomeViewModel @Inject internal constructor(
     ) { marked, flagged, popup -> SheetSwitches(marked, flagged, popup) }
         .distinctUntilChanged()
 
-    private val contentRows = combine(libraryRows, sheetSwitches, ::ContentRows)
+    private val contentRows = combine(libraryRows, sheetSwitches, shortcutRows, ::ContentRows)
 
     private val content = combine(
         appIndex.index,
@@ -400,6 +590,7 @@ class HomeViewModel @Inject internal constructor(
                 initialValue = HomeUiState.Loading,
             )
 
+    @Suppress("CyclomaticComplexMethod")
     fun onEvent(event: HomeEvent) {
         if (onForegroundEvent(event)) return
         if (onLibraryEvent(event)) return
@@ -418,9 +609,12 @@ class HomeViewModel @Inject internal constructor(
                 rowPopups.close()
                 sheet.close()
                 folders.close()
+                local.update { it.copy(shortcutSheet = null) }
                 rowLaunchAtMs = monotonicMs()
                 launches.launch(event.app, event.bounds)
             }
+
+            is HomeEvent.ShortcutRowLaunchRequested -> launchShortcut(event.shortcut, event.bounds)
 
             is HomeFolderEvent -> folders.onEvent(event)
 
@@ -472,7 +666,8 @@ class HomeViewModel @Inject internal constructor(
         }
 
         HomeEvent.MessageShown -> {
-            local.update { it.copy(message = null) }
+            // The snackbar is gone, so its Undo is gone with it; the snapshot is not kept for later.
+            local.update { it.copy(message = null, pendingShortcutUndo = null) }
             true
         }
 
@@ -665,6 +860,7 @@ class HomeViewModel @Inject internal constructor(
         return true
     }
 
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     private fun onSheetEvent(event: HomeEvent) {
         when (event) {
             is HomeEvent.AppOptionsRequested -> {
@@ -684,6 +880,37 @@ class HomeViewModel @Inject internal constructor(
                 homePress.onUnsettled()
                 sheet.close()
             }
+
+            is HomeEvent.ShortcutOptionsRequested -> {
+                rowPopups.close()
+                sheet.close()
+                local.update {
+                    it.copy(shortcutSheet = OpenShortcutSheet(event.shortcut.key, event.origin))
+                }
+            }
+
+            HomeEvent.ShortcutOptionsDismissed -> {
+                homePress.onUnsettled()
+                local.update { it.copy(shortcutSheet = null) }
+            }
+
+            is HomeEvent.ShortcutSheetActionChosen -> onShortcutSheetAction(event.action)
+
+            is HomeEvent.ShortcutRename -> local.value.shortcutSheet?.let { open ->
+                viewModelScope.launch { library.renameShortcut(open.key, event.label) }
+            }
+
+            is HomeEvent.ShortcutFolderMembershipChanged -> onShortcutFolderMembership(event)
+
+            is HomeEvent.ShortcutFolderCreated -> local.value.shortcutSheet?.let { open ->
+                if (event.name.isNotBlank()) {
+                    viewModelScope.launch {
+                        if (homeFolders.createFolder(event.name, open.key)) reportShortcutPinned(open.key)
+                    }
+                }
+            }
+
+            HomeEvent.ShortcutRemovalUndone -> undoShortcutRemoval()
 
             HomeEvent.HomeMenuRequested,
             HomeEvent.HomeMenuDismissed,
@@ -737,12 +964,175 @@ class HomeViewModel @Inject internal constructor(
         }
     }
 
+    /**
+     * A tap on a shortcut row (app-popup rules 16, 27 and 50): a paused profile is explained, never
+     * started; a disabled shortcut shows its app's message; a missing one says so; a refusal offers
+     * the home role. Only a start that the system accepted closes the sheets and keeps the column.
+     */
+    private fun launchShortcut(shortcut: HomeShortcut, bounds: SourceBounds?) {
+        if (shortcut.isProfilePaused) {
+            local.update { it.copy(message = HomeMessage.ShortcutPaused(shortcut.label)) }
+            return
+        }
+        viewModelScope.launch {
+            when (val result = shortcutResolver.start(shortcut.key, appIndex.index.value.profiles, bounds)) {
+                ShortcutStartResult.Started -> {
+                    rowPopups.close()
+                    sheet.close()
+                    folders.close()
+                    local.update { it.copy(shortcutSheet = null) }
+                    rowLaunchAtMs = monotonicMs()
+                }
+
+                is ShortcutStartResult.Disabled -> local.update {
+                    it.copy(message = HomeMessage.ShortcutDisabled(result.message))
+                }
+
+                ShortcutStartResult.Missing -> local.update {
+                    it.copy(message = HomeMessage.ShortcutUnavailable(shortcut.label))
+                }
+
+                ShortcutStartResult.Refused -> local.update {
+                    it.copy(message = HomeMessage.ShortcutRefused)
+                }
+            }
+        }
+    }
+
+    /** One Shortcut sheet action (app-popup rule 27). Rename and Folder are pages of the sheet itself. */
+    private fun onShortcutSheetAction(action: ShortcutSheetActionName) {
+        val open = local.value.shortcutSheet ?: return
+        when (action) {
+            ShortcutSheetActionName.Rename, ShortcutSheetActionName.Folder -> Unit
+
+            ShortcutSheetActionName.OpenOwnerSheet -> {
+                // The row as home last resolved it carries the owning entry; without one the action
+                // was not offered, so there is nothing to open.
+                val owner = currentShortcut(open.key)?.ownerEntry ?: return
+                local.update { it.copy(shortcutSheet = null, folderSheet = null) }
+                sheet.open(owner)
+            }
+
+            ShortcutSheetActionName.AddToFavourites -> viewModelScope.launch {
+                if (library.addShortcutFavourite(open.key)) {
+                    reportShortcutPinned(open.key)
+                    val label = currentShortcut(open.key)?.label ?: open.key.packageName
+                    local.update {
+                        it.copy(
+                            shortcutSheet = null,
+                            message = HomeMessage.ShortcutAddedToFavourites(label),
+                        )
+                    }
+                }
+            }
+
+            ShortcutSheetActionName.RemoveFromFolder -> {
+                val folderId = (open.origin as? ShortcutSheetOriginState.Folder)?.folderId ?: return
+                removeShortcut(open.key, Removal.FromFolder(folderId))
+            }
+
+            ShortcutSheetActionName.RemoveFromFavourites ->
+                removeShortcut(open.key, Removal.FromFavourites)
+
+            ShortcutSheetActionName.RemoveFromList -> removeShortcut(open.key, Removal.FromList)
+        }
+    }
+
+    private sealed interface Removal {
+        data object FromFavourites : Removal
+        data object FromList : Removal
+        data class FromFolder(val folderId: Long) : Removal
+    }
+
+    /**
+     * A removal and its Undo (app-popup rules 14, 27 and 28): the snapshot is taken before the write,
+     * the complete pinned set is reported after it (rule 51), and the snackbar's Undo restores the
+     * listed record, the favourite and folder positions and the custom label from that snapshot.
+     */
+    private fun removeShortcut(key: ShortcutKey, removal: Removal) {
+        val shortcut = currentShortcut(key)
+        viewModelScope.launch {
+            val snapshot = library.snapshotShortcut(key)
+            val removed = when (removal) {
+                Removal.FromFavourites -> library.removeShortcutFavourite(key)
+                Removal.FromList -> library.removeListedShortcut(key)
+                is Removal.FromFolder -> homeFolders.removeMember(removal.folderId, key)
+            }
+            if (!removed) return@launch
+            reportShortcutPinned(key)
+            val label = shortcut?.label ?: key.packageName
+            val message = when (removal) {
+                Removal.FromFavourites ->
+                    HomeMessage.ShortcutRemovedFromFavourites(label, listed = shortcut?.isListed == true)
+
+                Removal.FromList -> HomeMessage.ShortcutRemovedFromList(label)
+
+                is Removal.FromFolder -> HomeMessage.ShortcutRemovedFromFolder(label)
+            }
+            local.update {
+                it.copy(
+                    shortcutSheet = null,
+                    message = message,
+                    pendingShortcutUndo = snapshot?.let { taken -> PendingShortcutUndo(key, taken) },
+                )
+            }
+        }
+    }
+
+    private fun undoShortcutRemoval() {
+        val pending = local.value.pendingShortcutUndo ?: return
+        local.update { it.copy(pendingShortcutUndo = null) }
+        viewModelScope.launch {
+            if (library.restoreShortcut(pending.snapshot)) reportShortcutPinned(pending.key)
+        }
+    }
+
+    private fun onShortcutFolderMembership(event: HomeEvent.ShortcutFolderMembershipChanged) {
+        val open = local.value.shortcutSheet ?: return
+        viewModelScope.launch {
+            val changed = if (event.member) {
+                homeFolders.addMember(event.folderId, open.key)
+            } else {
+                homeFolders.removeMember(event.folderId, open.key)
+            }
+            // Folder membership is part of the pinned set, so it is reported whole (rule 51).
+            if (changed) reportShortcutPinned(open.key)
+        }
+    }
+
+    /** Reports the complete pinned set of [key]'s package and profile, when the pins are wired. */
+    private suspend fun reportShortcutPinned(key: ShortcutKey) {
+        val pins = shortcutPins ?: return
+        val profileKind = currentShortcut(key)?.profileKind
+            ?: appIndex.index.value.profiles.firstOrNull { profile ->
+                profile.kind.storedProfile() == key.profile
+            }?.kind
+            ?: return
+        pins.reportPinnedSet(key, profileKind, appIndex.index.value.profiles)
+    }
+
+    /**
+     * The shortcut row as the current state shows it, wherever it sits. The sheet's actions read the
+     * label and the listed flag from here rather than from the tap that opened the sheet, so a rename
+     * or a removal elsewhere cannot leave them stale.
+     */
+    private fun currentShortcut(key: ShortcutKey): HomeShortcut? {
+        val ready = uiState.value as? HomeUiState.Ready ?: return null
+        ready.shortcutSheet?.shortcut?.takeIf { it.key == key }?.let { return it }
+        ready.favouriteItems.filterIsInstance<HomeFavourite.Shortcut>()
+            .firstOrNull { it.shortcut.key == key }?.let { return it.shortcut }
+        return ready.sections.asSequence()
+            .flatMap { section -> section.rows.asSequence() }
+            .filterIsInstance<HomeListRow.Shortcut>()
+            .firstOrNull { it.shortcut.key == key }?.shortcut
+    }
+
     private fun onHomeMenuEvent(event: HomeEvent) {
         when (event) {
             HomeEvent.HomeMenuRequested -> {
                 rowPopups.close()
                 sheet.close()
-                local.update { it.copy(homeMenuOpen = true, folderSheet = null) }
+                local.update { it.copy(homeMenuOpen = true, folderSheet = null, shortcutSheet = null) }
             }
 
             HomeEvent.HomeMenuDismissed -> {
@@ -756,7 +1146,9 @@ class HomeViewModel @Inject internal constructor(
             HomeEvent.EditFavouritesRequested -> {
                 rowPopups.close()
                 sheet.close()
-                local.update { it.copy(editingFavourites = true, homeMenuOpen = false, folderSheet = null) }
+                local.update {
+                    it.copy(editingFavourites = true, homeMenuOpen = false, folderSheet = null, shortcutSheet = null)
+                }
             }
 
             HomeEvent.EditFavouritesDismissed -> {
@@ -774,7 +1166,7 @@ class HomeViewModel @Inject internal constructor(
                 rowPopups.close()
                 sheet.close()
                 local.update {
-                    it.copy(cornerActionsOpen = true, homeMenuOpen = false, folderSheet = null)
+                    it.copy(cornerActionsOpen = true, homeMenuOpen = false, folderSheet = null, shortcutSheet = null)
                 }
             }
 
@@ -792,7 +1184,9 @@ class HomeViewModel @Inject internal constructor(
             HomeBlockEvent.MoveRequested -> {
                 rowPopups.close()
                 sheet.close()
-                local.update { it.copy(movingBlock = true, homeMenuOpen = false, folderSheet = null) }
+                local.update {
+                    it.copy(movingBlock = true, homeMenuOpen = false, folderSheet = null, shortcutSheet = null)
+                }
             }
 
             HomeBlockEvent.Done -> {
@@ -873,6 +1267,7 @@ class HomeViewModel @Inject internal constructor(
         dast.refresh()
     }
 
+    @Suppress("LongMethod")
     private fun ready(
         index: AppIndex,
         rows: ContentRows,
@@ -907,6 +1302,26 @@ class HomeViewModel @Inject internal constructor(
                 notice = notice,
                 suggestedIds = stable.suggestedIds,
             ),
+            shortcutSheet = local.shortcutSheet?.let { open ->
+                rows.shortcuts[open.key]?.let { shortcut ->
+                    ShortcutSheetState(
+                        shortcut = shortcut,
+                        isFavourite = rows.library.favourites.any {
+                            it is FavouriteItem.Shortcut && it.key == open.key
+                        },
+                        origin = open.origin,
+                        folders = rows.library.folders.map { folder ->
+                            ShortcutFolderOption(
+                                id = folder.id,
+                                name = folder.name,
+                                isMember = folder.members.any {
+                                    it is FolderMember.Shortcut && it.key == open.key
+                                },
+                            )
+                        },
+                    )
+                }
+            },
             homeMenuOpen = local.homeMenuOpen,
             cornerActionsOpen = local.cornerActionsOpen,
             dastButton = dastButtonOf(stable.entries, preferences, local),
@@ -915,7 +1330,7 @@ class HomeViewModel @Inject internal constructor(
             editingFavourites = local.editingFavourites,
             folderSheet = local.folderSheet?.let { id ->
                 rows.library.folders.firstOrNull { it.id == id }
-                    ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications)) }
+                    ?.let { index.toFolderSheet(it, RowNotifications(notice.notifications), rows.shortcuts) }
             },
             rowPopup = local.rowPopup?.let {
                 index.rowPopupOf(it, isHomeApp, preferences.thumbSide, rows.switches.popupContent)
@@ -948,7 +1363,9 @@ class HomeViewModel @Inject internal constructor(
         local: LocalState,
     ): StableContent = synchronized(stableCacheLock) {
         val firstRunAtMillis = appIndex.firstRunAtMillis
-        stableCache?.takeIf { it.matches(index, rows.library, preferences, local, firstRunAtMillis) }
+        stableCache?.takeIf {
+            it.matches(index, rows.library, rows.shortcuts, preferences, local, firstRunAtMillis)
+        }
             ?: deriveStableContent(index, rows, preferences, local, firstRunAtMillis)
                 .also { stableCache = it }
     }
@@ -962,13 +1379,18 @@ class HomeViewModel @Inject internal constructor(
     ): StableContent {
         // AppIndex.entries flat-maps every section on each read; read it once for all four consumers.
         val entries = index.entries
-        val favouriteItems = index.favouriteItems(rows.library.favourites, rows.library.folders)
+        val favouriteItems = index.favouriteItems(
+            rows.library.favourites,
+            rows.library.folders,
+            rows.shortcuts,
+        )
         val favourites = favouriteItems.filterIsInstance<HomeFavourite.App>().map { it.entry }
         val recentApps = recentApps(entries, favourites, local, firstRunAtMillis)
         val suggestions = suggestionsOf(entries, favouriteItems, local, preferences)
         return StableContent(
             index = index,
             library = rows.library,
+            shortcuts = rows.shortcuts,
             sortWithinSectionByUsage = preferences.sortWithinSectionByUsage,
             showSuggestions = preferences.showSuggestions,
             privateSpaceHideWhenLocked = preferences.privateSpaceHideWhenLocked,
@@ -979,7 +1401,9 @@ class HomeViewModel @Inject internal constructor(
             entries = entries,
             favouriteItems = favouriteItems,
             favourites = favourites,
-            sections = index.homeSections(
+            sections = index.homeListSections(
+                listedShortcuts = rows.library.listedShortcuts.mapNotNull { rows.shortcuts[it] },
+                labelSections = labelSections,
                 sortByUsage = preferences.sortWithinSectionByUsage,
                 // Only read when the usage sort is on; building the score map otherwise is pure waste.
                 scores = if (preferences.sortWithinSectionByUsage) {
@@ -1003,6 +1427,7 @@ class HomeViewModel @Inject internal constructor(
     private class StableContent(
         val index: AppIndex,
         val library: LibraryRows,
+        val shortcuts: Map<ShortcutKey, HomeShortcut>,
         val sortWithinSectionByUsage: Boolean,
         val showSuggestions: Boolean,
         val privateSpaceHideWhenLocked: Boolean,
@@ -1013,7 +1438,7 @@ class HomeViewModel @Inject internal constructor(
         val entries: List<AppEntry>,
         val favouriteItems: List<HomeFavourite>,
         val favourites: List<AppEntry>,
-        val sections: List<AppSection>,
+        val sections: List<HomeSection>,
         val suggestedApps: List<AppEntry>,
         val suggestedIds: Set<AppEntryId>,
         val recentlyInstalled: List<AppEntry>,
@@ -1024,11 +1449,13 @@ class HomeViewModel @Inject internal constructor(
         fun matches(
             index: AppIndex,
             library: LibraryRows,
+            shortcuts: Map<ShortcutKey, HomeShortcut>,
             preferences: HomePreferences,
             local: LocalState,
             firstRunAtMillis: Long,
         ): Boolean = this.index === index &&
             this.library === library &&
+            this.shortcuts === shortcuts &&
             sortWithinSectionByUsage == preferences.sortWithinSectionByUsage &&
             showSuggestions == preferences.showSuggestions &&
             privateSpaceHideWhenLocked == preferences.privateSpaceHideWhenLocked &&
@@ -1132,7 +1559,12 @@ class HomeViewModel @Inject internal constructor(
     }
 
     /** The favourites rows and the folders they point to, read together so a row never meets a stale folder. */
-    private data class LibraryRows(val favourites: List<FavouriteItem>, val folders: List<Folder>)
+    private data class LibraryRows(
+        val favourites: List<FavouriteItem>,
+        val folders: List<Folder>,
+        val listedShortcuts: List<ShortcutKey>,
+        val customLabels: List<CustomLabel>,
+    )
 
     /** The marked music packages, the flagged entries and the popup-content overrides the sheet draws from. */
     private data class SheetSwitches(
@@ -1141,7 +1573,11 @@ class HomeViewModel @Inject internal constructor(
         val popupContent: List<PopupContentOverride>,
     )
 
-    private data class ContentRows(val library: LibraryRows, val switches: SheetSwitches)
+    private data class ContentRows(
+        val library: LibraryRows,
+        val switches: SheetSwitches,
+        val shortcuts: Map<ShortcutKey, HomeShortcut>,
+    )
 
     private data class NoticeState(
         val local: LocalState,
@@ -1170,7 +1606,12 @@ class HomeViewModel @Inject internal constructor(
             notice.iconPacks.packs,
             notice.iconPacks.drawableNames,
         ),
-        pinnedShortcutIds = pinnedShortcutIds(this, rows.library.favourites, rows.library.folders),
+        pinnedShortcutIds = pinnedShortcutIds(
+            this,
+            rows.library.favourites,
+            rows.library.folders,
+            rows.library.listedShortcuts,
+        ),
         screenTime = local.sheet.screenTime,
         sendingReplyKeys = local.sheet.sendingReplyKeys,
         isMusicApp = id.packageName in rows.switches.musicPackages,
@@ -1232,6 +1673,7 @@ class HomeViewModel @Inject internal constructor(
                         pausedPrompt = null,
                         movingBlock = false,
                         editingFavourites = false,
+                        shortcutSheet = null,
                         restRequests = it.restRequests + 1,
                     )
                 }
@@ -1273,6 +1715,10 @@ class HomeViewModel @Inject internal constructor(
         val editingFavourites: Boolean = false,
         /** The folder whose Folder sheet is open; the App sheet of one of its apps can sit on top. */
         val folderSheet: Long? = null,
+        /** The Shortcut sheet's shortcut and where it was opened from; null while it is closed. */
+        val shortcutSheet: OpenShortcutSheet? = null,
+        /** The snapshot a removal snackbar's Undo restores; dropped when the message is shown or replaced. */
+        val pendingShortcutUndo: PendingShortcutUndo? = null,
         val rowPopup: RowPopupSession? = null,
         val pausedPrompt: AppEntryId? = null,
         val breakerPause: PendingBreakerPause? = null,
@@ -1310,6 +1756,7 @@ class HomeViewModel @Inject internal constructor(
                 movingBlock ||
                 editingFavourites ||
                 folderSheet != null ||
+                shortcutSheet != null ||
                 rowPopup != null ||
                 pausedPrompt != null ||
                 breakerPause != null
@@ -1376,3 +1823,86 @@ private const val LAUNCH_STOP_WINDOW_MS = 5_000L
 private const val RETURN_PRESS_WINDOW_MS = 1_000L
 
 private fun monotonicMs(): Long = System.nanoTime() / NANOS_PER_MS
+
+/** The open Shortcut sheet: which shortcut, and where it was opened from. */
+private data class OpenShortcutSheet(
+    val key: ShortcutKey,
+    val origin: ShortcutSheetOriginState,
+)
+
+/** A removal's snapshot, kept only while its snackbar can still offer Undo. */
+private data class PendingShortcutUndo(
+    val key: ShortcutKey,
+    val snapshot: ShortcutSnapshot,
+)
+
+/**
+ * No resolver wired (previews and tests that do not exercise shortcuts): every shortcut is
+ * unavailable rather than guessed at, and nothing starts.
+ */
+private object IdleShortcutResolver : ShortcutResolver {
+    override val changes: Flow<String> = emptyFlow()
+
+    override suspend fun resolve(
+        keys: Collection<ShortcutKey>,
+        profiles: List<AppProfile>,
+    ): Map<ShortcutKey, ResolvedShortcut> = keys.associateWith { key ->
+        ResolvedShortcut(
+            key = key,
+            label = key.packageName,
+            ownerLabel = null,
+            activityName = null,
+            profileKind = ProfileKind.Personal,
+            profileSerial = null,
+            state = ResolvedShortcut.State.Unavailable,
+        )
+    }
+
+    override suspend fun icon(
+        key: ShortcutKey,
+        profiles: List<AppProfile>,
+        densityDpi: Int,
+    ): Drawable? = null
+
+    override suspend fun start(
+        key: ShortcutKey,
+        profiles: List<AppProfile>,
+        sourceBounds: SourceBounds?,
+    ): ShortcutStartResult = ShortcutStartResult.Refused
+
+    override fun invalidateAll() = Unit
+}
+
+/** No collation wired: labels file under their first letter, "#" last, as the index files symbols. */
+private object IdleLabelSections : LabelSections {
+    override fun sectionOf(label: String): String {
+        val firstLetter = label.firstOrNull()?.takeIf(Char::isLetter) ?: return "#"
+        val decomposed = Normalizer.normalize(firstLetter.toString(), Normalizer.Form.NFD)
+        return decomposed.firstOrNull(Char::isLetter)?.uppercaseChar()?.toString() ?: "#"
+    }
+
+    override fun compare(first: String, second: String): Int {
+        val bySection = sectionOrder(sectionOf(first)).compareTo(sectionOrder(sectionOf(second)))
+        return if (bySection != 0) bySection else first.compareTo(second, ignoreCase = true)
+    }
+
+    private fun sectionOrder(section: String): Int = if (section == "#") Int.MAX_VALUE else section.first().code
+}
+
+// A 40 dp row icon at 160 dpi is 40 px, so the density that renders it at a given pixel size is
+// four times that size.
+private const val DENSITY_DPI_PER_ROW_ICON = 4f
+
+// Listed and pinned shortcuts are a handful of rows; the cap only stops a pathological registry
+// from holding bitmaps without bound. Clearing whole is fine: rows re-ask and the resolver caches.
+private const val MAX_CACHED_SHORTCUT_ICONS = 256
+
+/** What a cached shortcut icon was resolved under; any of it changing is a different picture. */
+private data class ShortcutIconCacheKey(
+    val key: ShortcutKey,
+    val sizePx: Int,
+    val themedIcons: Boolean,
+    val deriveGlyph: Boolean,
+    val contrastPercent: Int,
+    val iconShape: AppIconShape,
+)

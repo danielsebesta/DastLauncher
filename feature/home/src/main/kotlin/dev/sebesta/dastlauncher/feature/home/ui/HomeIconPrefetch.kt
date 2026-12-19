@@ -9,6 +9,8 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.data.icons.rememberAppIconPreloader
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -52,14 +54,19 @@ private fun collectInitialPrefetchIds(state: HomeUiState.Ready): List<AppEntryId
     state.suggestedApps.forEach { add(it.id) }
     state.recentlyInstalled.forEach { add(it.id) }
     state.sections.forEach { section ->
-        section.entries.take(PREFETCH_PER_LETTER).forEach { add(it.id) }
+        // A listed shortcut's icon comes from the resolver, not the app icon preloader.
+        section.rows.filterIsInstance<HomeListRow.App>().take(PREFETCH_PER_LETTER).forEach { add(it.entry.id) }
     }
 }
 
 private fun MutableList<AppEntryId>.addFavouritePrefetchIds(favourite: HomeFavourite) {
     when (favourite) {
         is HomeFavourite.App -> add(favourite.entry.id)
-        is HomeFavourite.Folder -> favourite.members.take(PREFETCH_PER_LETTER).forEach { add(it.id) }
+
+        is HomeFavourite.Shortcut -> Unit
+
+        is HomeFavourite.Folder -> favourite.members.filterIsInstance<HomeFolderMember.App>()
+            .take(PREFETCH_PER_LETTER).forEach { add(it.entry.id) }
     }
 }
 
@@ -74,7 +81,9 @@ private fun buildPrefetchKeyMap(
     state.suggestedApps.forEach { put("suggestion:${rowId(it.id)}", listOf(it.id)) }
     if (includeSections) {
         state.sections.forEach { section ->
-            section.entries.forEach { put("row:${rowId(it.id)}", listOf(it.id)) }
+            section.rows.filterIsInstance<HomeListRow.App>().forEach {
+                put("row:${rowId(it.entry.id)}", listOf(it.entry.id))
+            }
         }
     }
 }

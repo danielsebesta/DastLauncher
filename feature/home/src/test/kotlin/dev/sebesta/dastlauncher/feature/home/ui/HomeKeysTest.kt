@@ -42,7 +42,7 @@ class HomeKeysTest {
     private val host = activity.keyHost
 
     private var state by mutableStateOf(
-        HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.sections),
+        HomeUiState.Ready(favouriteItems = PreviewData.favouriteItems, sections = PreviewData.homeSections),
     )
 
     @Test

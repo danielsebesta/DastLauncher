@@ -35,7 +35,10 @@ import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.R
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 
 /**
@@ -50,6 +53,7 @@ internal fun EditFavouritesSheet(
     favourites: List<HomeFavourite>,
     onMove: (from: Int, to: Int) -> Unit,
     onDismiss: () -> Unit,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -61,7 +65,7 @@ internal fun EditFavouritesSheet(
         sheetState = sheetState,
         shape = BottomSheetDefaults.ExpandedShape,
     ) {
-        EditFavouritesContent(favourites = favourites, onMove = onMove, onDone = onDismiss)
+        EditFavouritesContent(favourites, onMove, onDismiss, loadShortcutRowIcon = loadShortcutRowIcon)
     }
 }
 
@@ -72,6 +76,7 @@ internal fun EditFavouritesContent(
     onMove: (from: Int, to: Int) -> Unit,
     onDone: () -> Unit,
     modifier: Modifier = Modifier,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     Column(
         modifier
@@ -89,6 +94,7 @@ internal fun EditFavouritesContent(
             favourites.forEachIndexed { index, favourite ->
                 EditFavouriteRow(
                     favourite = favourite,
+                    loadShortcutRowIcon = loadShortcutRowIcon,
                     canMoveUp = index > 0,
                     canMoveDown = index < favourites.lastIndex,
                     onMoveUp = { onMove(index, index - 1) },
@@ -105,6 +111,7 @@ internal fun EditFavouritesContent(
 @Composable
 private fun EditFavouriteRow(
     favourite: HomeFavourite,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
     canMoveUp: Boolean,
     canMoveDown: Boolean,
     onMoveUp: () -> Unit,
@@ -122,6 +129,8 @@ private fun EditFavouriteRow(
                 size = Sizes.HomeRowIcon,
             )
 
+            is HomeFavourite.Shortcut -> ShortcutIcon(favourite.shortcut, loadShortcutRowIcon)
+
             is HomeFavourite.Folder -> Icon(
                 imageVector = Icons.Outlined.Folder,
                 contentDescription = null,
@@ -131,6 +140,7 @@ private fun EditFavouriteRow(
         Text(
             text = when (favourite) {
                 is HomeFavourite.App -> favourite.entry.label
+                is HomeFavourite.Shortcut -> favourite.shortcut.label
                 is HomeFavourite.Folder -> favourite.name
             },
             modifier = Modifier.weight(1f),
@@ -156,7 +166,7 @@ private fun EditFavouritesContentPreview() {
         EditFavouritesContent(
             favourites = listOf(
                 HomeFavourite.App(PreviewData.entry("Phone", "P")),
-                HomeFavourite.Folder(1L, "Social", listOf(PreviewData.entry("Messages", "M"))),
+                HomeFavourite.Folder(1L, "Social", listOf(HomeFolderMember.App(PreviewData.entry("Messages", "M")))),
                 HomeFavourite.App(PreviewData.entry("Camera", "C")),
             ),
             onMove = { _, _ -> },

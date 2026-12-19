@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +48,7 @@ import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.ui.HomeAppSheet
 import dev.sebesta.dastlauncher.feature.home.ui.HomeContent
 import dev.sebesta.dastlauncher.feature.home.ui.HomeFolderSheet
+import dev.sebesta.dastlauncher.feature.home.ui.HomeShortcutSheet
 import dev.sebesta.dastlauncher.feature.home.ui.PausedWorkDialog
 import dev.sebesta.dastlauncher.feature.home.ui.PopupFallbackTick
 import dev.sebesta.dastlauncher.feature.home.ui.RowPopupHost
@@ -54,6 +56,7 @@ import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerEvent
 import dev.sebesta.dastlauncher.feature.usagebreaker.UsageBreakerPause
 
 @Composable
+@Suppress("LongMethod")
 fun HomeScreen(
     state: HomeUiState,
     onEvent: (HomeEvent) -> Unit,
@@ -64,6 +67,8 @@ fun HomeScreen(
     popupWidgets: PopupWidgets? = null,
     loadIconPackPreview: (suspend (String) -> Drawable?)? = null,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)? = null,
+    /** A shortcut row's own icon at the given size in pixels, or null for its letter plate. */
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val snackbarHost = remember { SnackbarHostState() }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
@@ -108,6 +113,7 @@ fun HomeScreen(
                         header = header,
                         widget = widget,
                         setupCards = setupCards,
+                        loadShortcutRowIcon = loadShortcutRowIcon,
                     )
                     PopupFallbackTick(readyState.popupFallbacks)
                     HomeReadyOverlays(
@@ -117,8 +123,14 @@ fun HomeScreen(
                         popupWidgets = popupWidgets,
                         loadIconPackPreview = loadIconPackPreview,
                         loadShortcutIcon = loadShortcutIcon,
+                        loadShortcutRowIcon = loadShortcutRowIcon,
                     )
-                    MessageHost(readyState.message, snackbarHost, onDismiss = { onEvent(HomeEvent.MessageShown) })
+                    MessageHost(
+                        readyState.message,
+                        snackbarHost,
+                        onDismiss = { onEvent(HomeEvent.MessageShown) },
+                        onEvent = onEvent,
+                    )
                 }
             }
         }
@@ -127,6 +139,7 @@ fun HomeScreen(
 }
 
 @Composable
+@Suppress("LongMethod")
 private fun HomeReadyOverlays(
     readyState: HomeUiState.Ready,
     overlayDirection: LayoutDirection,
@@ -134,6 +147,7 @@ private fun HomeReadyOverlays(
     popupWidgets: PopupWidgets?,
     loadIconPackPreview: (suspend (String) -> Drawable?)?,
     loadShortcutIcon: (suspend (AppEntry, String, Int) -> Bitmap?)?,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)?,
 ) {
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
@@ -150,6 +164,15 @@ private fun HomeReadyOverlays(
             onEvent = onEvent,
             popupWidgets = popupWidgets,
         )
+        // Under an App sheet opened from it ("Open {app} sheet" replaces it in the view model, so the
+        // two are never both open for the same shortcut).
+        readyState.shortcutSheet?.let { shortcutSheet ->
+            HomeShortcutSheet(
+                state = shortcutSheet,
+                loadShortcutRowIcon = loadShortcutRowIcon,
+                onEvent = onEvent,
+            )
+        }
         readyState.optionsFor?.let { options ->
             HomeAppSheet(
                 options = options,
@@ -197,25 +220,81 @@ private enum class HomePhase {
 }
 
 @Composable
-private fun MessageHost(message: HomeMessage?, host: SnackbarHostState, onDismiss: () -> Unit) {
+@Suppress("CyclomaticComplexMethod")
+private fun MessageHost(
+    message: HomeMessage?,
+    host: SnackbarHostState,
+    onDismiss: () -> Unit,
+    onEvent: (HomeEvent) -> Unit,
+) {
     val currentOnDismiss by rememberUpdatedState(onDismiss)
+    val currentOnEvent by rememberUpdatedState(onEvent)
     val currentHaptics by rememberUpdatedState(rememberDastHaptics())
     val text = when (message) {
         is HomeMessage.AppUnavailable -> stringResource(R.string.home_app_unavailable, message.label)
+
+        is HomeMessage.ShortcutDisabled ->
+            message.message ?: stringResource(R.string.home_shortcut_unavailable)
+
+        is HomeMessage.ShortcutUnavailable ->
+            stringResource(R.string.home_shortcut_no_longer_available, message.label)
+
+        HomeMessage.ShortcutRefused -> stringResource(R.string.home_shortcut_set_as_home)
+
+        is HomeMessage.ShortcutRemovedFromFavourites -> if (message.listed) {
+            stringResource(R.string.home_shortcut_still_in_list, message.label)
+        } else {
+            stringResource(R.string.home_shortcut_removed_from_favourites, message.label)
+        }
+
+        is HomeMessage.ShortcutRemovedFromList ->
+            stringResource(R.string.home_shortcut_removed_from_list, message.label)
+
+        is HomeMessage.ShortcutRemovedFromFolder ->
+            stringResource(R.string.home_shortcut_removed_from_folder, message.label)
+
+        is HomeMessage.ShortcutAddedToFavourites ->
+            stringResource(R.string.home_shortcut_added_to_favourites, message.label)
+
+        is HomeMessage.ShortcutPaused -> stringResource(R.string.home_shortcut_paused, message.label)
+
         HomeMessage.NotificationShadeUnavailable -> stringResource(R.string.home_notification_shade_unavailable)
+
         HomeMessage.QuickSettingsUnavailable -> stringResource(R.string.home_quick_settings_unavailable)
+
         HomeMessage.ScreenLockUnavailable -> stringResource(R.string.home_screen_lock_unavailable)
+
         HomeMessage.CameraUnavailable -> stringResource(R.string.home_camera_unavailable)
+
         HomeMessage.FlashlightUnavailable -> stringResource(R.string.home_flashlight_unavailable)
+
         HomeMessage.SystemAppUnavailable -> stringResource(R.string.home_system_app_unavailable)
+
         null -> null
+    }
+    val actionLabel = when (message) {
+        is HomeMessage.ShortcutRemovedFromFavourites,
+        is HomeMessage.ShortcutRemovedFromList,
+        is HomeMessage.ShortcutRemovedFromFolder,
+        -> stringResource(R.string.home_shortcut_undo)
+
+        HomeMessage.ShortcutRefused -> stringResource(R.string.home_not_home_set)
+
+        else -> null
     }
     LaunchedEffect(message) {
         if (text != null) {
-            // Every message here is the platform refusing an action, so it takes the error pattern: the
-            // refusal is felt even when the snackbar lands outside the user's gaze.
-            currentHaptics.perform(DastHaptic.Error)
-            host.showSnackbar(text)
+            // A message with no action is the platform refusing an action, so it takes the error
+            // pattern: the refusal is felt even when the snackbar lands outside the user's gaze.
+            // Undo offers and the set-as-home refusal keep their action instead.
+            if (actionLabel == null) currentHaptics.perform(DastHaptic.Error)
+            val result = host.showSnackbar(text, actionLabel = actionLabel)
+            if (result == SnackbarResult.ActionPerformed) {
+                when (message) {
+                    HomeMessage.ShortcutRefused -> currentOnEvent(HomeEvent.SetAsHomeRequested)
+                    else -> currentOnEvent(HomeEvent.ShortcutRemovalUndone)
+                }
+            }
             currentOnDismiss()
         }
     }
@@ -246,7 +325,7 @@ private fun UnavailableContent(onRetry: () -> Unit) {
 
 private fun previewReady(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
     favouriteItems = PreviewData.favouriteItemsWithFolder,
-    sections = PreviewData.sections,
+    sections = PreviewData.homeSections,
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(thumbSide = thumbSide),
 )

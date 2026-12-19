@@ -43,6 +43,9 @@ internal class RoomLibraryStore(
 
     override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = database.removeListedShortcut(key)
 
+    override suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean =
+        database.replaceListedShortcuts(keys)
+
     override suspend fun removeFavourite(target: LibraryTarget): Boolean = database.removeFavourite(target)
 
     override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean =
@@ -76,6 +79,10 @@ internal class RoomLibraryStore(
 
     override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean =
         if (key.packageName == ownPackageName) false else database.setPopupContent(key, hidden)
+
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = database.snapshotShortcut(key)
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = database.restoreShortcut(snapshot)
 
     override suspend fun insertFavouriteAt(target: LibraryTarget, index: Int): Boolean =
         database.insertFavouriteAt(target, index)

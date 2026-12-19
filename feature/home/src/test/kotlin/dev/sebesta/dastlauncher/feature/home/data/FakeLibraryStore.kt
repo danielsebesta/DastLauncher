@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
@@ -57,6 +58,8 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
 
     override suspend fun removeListedShortcut(key: ShortcutKey): Boolean = false
 
+    override suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean = false
+
     override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean = false
 
     override suspend fun createFolder(name: String, member: LibraryTarget): Long? = null
@@ -76,4 +79,7 @@ internal class FakeLibraryStore(initial: List<FavouriteItem> = emptyList()) : Li
     override suspend fun setHiddenLevel(key: AppKey, level: HiddenLevel): Boolean = false
 
     override suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean = false
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = false
 }

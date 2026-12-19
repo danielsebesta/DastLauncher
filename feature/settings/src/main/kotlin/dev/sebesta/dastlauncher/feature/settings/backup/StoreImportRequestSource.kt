@@ -9,6 +9,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
 import dev.sebesta.dastlauncher.data.backup.BackupReady
 import dev.sebesta.dastlauncher.data.backup.BackupSection
 import dev.sebesta.dastlauncher.data.backup.DeviceSnapshot
@@ -32,13 +33,14 @@ import dev.sebesta.dastlauncher.data.backup.ProfileKind as BackupProfileKind
 internal class StoreImportRequestSource @Inject constructor(
     private val reader: StoreBackupReader,
     private val appIndex: AppIndexRepository,
+    private val shortcutResolver: ShortcutResolver,
     private val launcherSettings: LauncherSettingsStore,
     @ApplicationContext private val context: Context,
 ) : ImportRequestSource {
     override suspend fun importRequest(ready: BackupReady, selected: Set<BackupSection>): ImportRequest =
         ImportRequest(
             ready = ready,
-            device = device(),
+            device = device(ready),
             currentSettings = reader.backupSettings(),
             currentWebSearch = reader.webSearch(),
             currentLayout = reader.layout(),
@@ -46,9 +48,10 @@ internal class StoreImportRequestSource @Inject constructor(
             selectedSections = selected,
         )
 
-    private suspend fun device(): DeviceSnapshot {
+    private suspend fun device(ready: BackupReady): DeviceSnapshot {
         val index = appIndex.index.value
         return DeviceSnapshot(
+            liveShortcuts = liveListedShortcuts(ready.document, shortcutResolver, index.profiles),
             appIndexLoaded = index.status == AppIndexStatus.Ready,
             installedApps = index.entries.mapNotNull { entry ->
                 val kind = when (entry.profileKind) {

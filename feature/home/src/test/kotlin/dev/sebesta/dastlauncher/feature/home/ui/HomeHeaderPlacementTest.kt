@@ -38,7 +38,7 @@ class HomeHeaderPlacementTest {
                 HomeScreen(
                     state = HomeUiState.Ready(
                         favouriteItems = PreviewData.favouriteItems,
-                        sections = PreviewData.sections,
+                        sections = PreviewData.homeSections,
                         preferences = HomePreferences(),
                     ),
                     onEvent = {},

@@ -32,7 +32,9 @@ import dev.sebesta.dastlauncher.feature.glance.GlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.glance.LocalGlanceHomeMenuHost
 import dev.sebesta.dastlauncher.feature.home.HomeBlockEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntry
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
@@ -53,6 +55,7 @@ internal fun HomeContent(
     header: @Composable () -> Unit = {},
     widget: (@Composable (WidgetSlotState) -> Unit)? = null,
     setupCards: (@Composable () -> Unit)? = null,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     val reducedMotion = DastTheme.reducedMotion
     val currentOnEvent by rememberUpdatedState(onEvent)
@@ -110,6 +113,7 @@ internal fun HomeContent(
             header = header,
             widget = widget,
             setupCards = setupCards,
+            loadShortcutRowIcon = loadShortcutRowIcon,
         )
     }
 }
@@ -128,6 +132,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     header: @Composable () -> Unit,
     widget: (@Composable (WidgetSlotState) -> Unit)?,
     setupCards: (@Composable () -> Unit)?,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     // The offset on screen runs ahead of the stored one while the block is dragged.
     var blockOffsetDp by remember(state.preferences.blockOffsetDp) {
@@ -152,7 +157,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
     val menuHost = remember(gestures, column, forwardEvent, contentDirection, widgetPlaced) {
         glanceMenuHost(gestures, column, forwardEvent, contentDirection, widgetPlaced)
     }
-    val scene = HomeScene(state, metrics, entries, gestures, column, scrim)
+    val scene = HomeScene(state, metrics, entries, gestures, column, scrim, loadShortcutRowIcon)
     // The thumb side is a physical edge, so the surface (rail, Dast Button, touch arbiter) is laid out left to right
     // whatever the language is; the column and the header inside it take the language's direction back (home and
     // rail spec rules 6, 24 and 38).
@@ -194,6 +199,7 @@ private fun BoxWithConstraintsScope.HomeReadySurface(
                 state = state,
                 contentDirection = contentDirection,
                 onEvent = forwardEvent,
+                loadShortcutRowIcon = loadShortcutRowIcon,
             )
         }
     }
@@ -238,6 +244,7 @@ private fun HomeOverlaySheets(
     state: HomeUiState.Ready,
     contentDirection: LayoutDirection,
     onEvent: (HomeEvent) -> Unit,
+    loadShortcutRowIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
 ) {
     if (state.homeMenuOpen) {
         CompositionLocalProvider(LocalLayoutDirection provides contentDirection) {
@@ -257,6 +264,7 @@ private fun HomeOverlaySheets(
                 favourites = state.favouriteItems,
                 onMove = { from, to -> onEvent(HomeEvent.Reorder(from, to)) },
                 onDismiss = { onEvent(HomeEvent.EditFavouritesDismissed) },
+                loadShortcutRowIcon = loadShortcutRowIcon,
             )
         }
     }

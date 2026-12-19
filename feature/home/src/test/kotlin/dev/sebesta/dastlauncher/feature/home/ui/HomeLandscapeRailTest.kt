@@ -15,6 +15,8 @@ import dev.sebesta.dastlauncher.feature.home.HomeScreen
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.dastbutton.DastButtonState
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import dev.sebesta.dastlauncher.feature.home.rail.RailEntryKind
 import dev.sebesta.dastlauncher.feature.home.rail.RailThinning
 import dev.sebesta.dastlauncher.feature.home.rail.railEntries
@@ -39,7 +41,7 @@ class HomeLandscapeRailTest {
     private fun show(letters: List<String>): Density {
         lateinit var density: Density
         val sections = letters.map { letter ->
-            AppSection(letter, listOf(PreviewData.entry("$letter app", letter)))
+            AppSection(letter, listOf(PreviewData.entry("$letter app", letter))).toHomeSection()
         }
         compose.setContent {
             density = LocalDensity.current
@@ -68,7 +70,7 @@ class HomeLandscapeRailTest {
 
     private fun assertRailClearOfItselfAndTheButton(letters: List<String>) {
         val density = show(letters)
-        val entries = railEntries(letters.map { AppSection(it, emptyList()) })
+        val entries = railEntries(letters.map { AppSection(it, emptyList()) }.toHomeSections())
         val strip = boundsOf(HomeTestTags.RAIL)
         val button = boundsOf(HomeTestTags.ACTION_BUTTON)
         with(density) {

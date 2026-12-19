@@ -26,7 +26,7 @@ Words used in this spec: the **text** is what is in the field. A **block** is on
 | Source | Matches on | A row shows | Tapping | Needs | Without it |
 |---|---|---|---|---|---|
 | Apps | Shown name; original name of a renamed app; last part of the package name | Icon, name, badges (work, private, hidden, paused); the original name beneath when it produced the match | Launches the app. Long-press opens the app sheet | Nothing | n/a |
-| App shortcuts | Short label; long label | Shortcut icon, label, owning app's name | Starts the shortcut | Home role | Card: "Set as home app" or "Turn off" |
+| App shortcuts | Short label; long label; a listed shortcut's custom label | Shortcut icon, label, owning app's name | Starts the shortcut | Home role | Card: "Set as home app" or "Turn off" |
 | Contacts | Display name in both orders (given-first and family-first); phone number when the text is 3 or more digits | Photo or monogram, name, main number; Call and Message buttons | Opens the contact in the contacts app. Call opens the dialler with the number filled in and never dials. Message opens the messaging app | `READ_CONTACTS` | Card: "Allow" or "Turn off" |
 | Calendar | Title; location | Calendar colour dot, title, day and time, location | Opens that occurrence in the calendar app | `READ_CALENDAR` | Card: "Allow" or "Turn off" |
 | Device settings | Screen title in the UI language; English and Czech synonyms | Icon, title, "Settings" | Opens that system settings screen | Nothing | n/a (a page this device does not answer is not listed) |

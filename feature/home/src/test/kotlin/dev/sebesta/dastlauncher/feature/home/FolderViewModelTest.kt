@@ -11,6 +11,7 @@ import dev.sebesta.dastlauncher.data.notifications.NotificationAppKey
 import dev.sebesta.dastlauncher.data.notifications.RowNotificationsSource
 import dev.sebesta.dastlauncher.data.notifications.model.AppSheet
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.home.data.FakeAppShortcuts
 import dev.sebesta.dastlauncher.feature.home.data.FakeHomeFolderSource
@@ -127,7 +128,13 @@ class FolderViewModelTest {
         runCurrent()
 
         val items = viewModel.ready().favouriteItems
-        assertEquals(listOf(HomeFavourite.Folder(1L, "Travel", listOf(maps, music)), HomeFavourite.App(phone)), items)
+        assertEquals(
+            listOf(
+                HomeFavourite.Folder(1L, "Travel", listOf(HomeFolderMember.App(maps), HomeFolderMember.App(music))),
+                HomeFavourite.App(phone),
+            ),
+            items,
+        )
         assertEquals(listOf(phone), viewModel.ready().favourites)
     }
 
@@ -299,7 +306,7 @@ class FolderViewModelTest {
         runCurrent()
 
         assertEquals(
-            listOf(HomeFavourite.App(phone), HomeFavourite.Folder(1L, "Sounds", listOf(music))),
+            listOf(HomeFavourite.App(phone), HomeFavourite.Folder(1L, "Sounds", listOf(HomeFolderMember.App(music)))),
             viewModel.ready().favouriteItems,
         )
         assertTrue(viewModel.ready().optionsFor!!.content.folders.single().containsTarget)

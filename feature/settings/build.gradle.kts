@@ -23,6 +23,7 @@ dependencies {
     implementation(project(":data:media"))
     implementation(project(":data:notifications"))
     implementation(project(":data:search"))
+    implementation(project(":data:shortcuts"))
     implementation(project(":data:settings"))
     implementation(project(":data:usagebreaker"))
     implementation(project(":data:widgets"))

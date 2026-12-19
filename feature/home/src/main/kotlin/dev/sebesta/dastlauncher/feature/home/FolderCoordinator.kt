@@ -18,6 +18,9 @@ internal class FolderCoordinator(
     private val appSheet: AppSheetCoordinator,
     private val openFolder: () -> Long?,
     private val show: (Long?) -> Unit,
+    private val shortcutMember: (String) -> HomeShortcut? = { null },
+    private val launchShortcut: (HomeShortcut) -> Unit = {},
+    private val openShortcutSheet: (HomeShortcut, Long) -> Unit = { _, _ -> },
 ) {
     fun onEvent(event: HomeFolderEvent) {
         when (event) {
@@ -41,26 +44,56 @@ internal class FolderCoordinator(
         if (openFolder() == folderId) close()
     }
 
+    @Suppress("CyclomaticComplexMethod")
     private fun onSheetEvent(folderId: Long, event: AppPopupEvent) {
         when (event) {
             AppPopupEvent.Close -> close()
 
             is AppPopupEvent.Rename -> writes.rename(folderId, event.name)
 
-            is AppPopupEvent.MoveMember -> member(event.memberId)?.let { writes.move(folderId, it, event.up) }
+            is AppPopupEvent.MoveMember -> {
+                val shortcut = shortcutMember(event.memberId)
+                if (shortcut != null) {
+                    writes.moveShortcut(folderId, shortcut.key, event.up)
+                } else {
+                    member(event.memberId)?.let { writes.move(folderId, it, event.up) }
+                }
+            }
 
-            is AppPopupEvent.RemoveMember -> member(event.memberId)?.let { writes.setMember(folderId, it, false) }
+            is AppPopupEvent.RemoveMember -> {
+                val shortcut = shortcutMember(event.memberId)
+                if (shortcut != null) {
+                    writes.removeShortcut(folderId, shortcut.key)
+                } else {
+                    member(event.memberId)?.let { writes.setMember(folderId, it, false) }
+                }
+            }
 
             is AppPopupEvent.CandidateMembership ->
                 member(event.entryId)?.let { writes.setMember(folderId, it, event.member) }
 
             AppPopupEvent.ConfirmDeleteFolder -> writes.delete(folderId)
 
-            is AppPopupEvent.OpenMember -> member(event.memberId)?.let(appSheet::open)
+            is AppPopupEvent.OpenMember -> {
+                val shortcut = shortcutMember(event.memberId)
+                if (shortcut != null) {
+                    openShortcutSheet(shortcut, folderId)
+                } else {
+                    member(event.memberId)?.let(appSheet::open)
+                }
+            }
 
-            is AppPopupEvent.LaunchMember -> member(event.memberId)?.let { app ->
-                close()
-                launches.launch(app, bounds = null)
+            is AppPopupEvent.LaunchMember -> {
+                val shortcut = shortcutMember(event.memberId)
+                if (shortcut != null) {
+                    close()
+                    launchShortcut(shortcut)
+                } else {
+                    member(event.memberId)?.let { app ->
+                        close()
+                        launches.launch(app, bounds = null)
+                    }
+                }
             }
 
             else -> Unit

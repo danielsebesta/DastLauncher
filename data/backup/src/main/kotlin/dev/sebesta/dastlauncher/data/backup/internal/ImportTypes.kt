@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupSettings
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.IconChoice
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SkipReason
@@ -24,6 +25,7 @@ internal data class PlannedLists(
     val icons: List<IconChoice>?,
     val widgets: List<WidgetPlacement>?,
     val usage: List<UsageRecord>?,
+    val listedShortcuts: List<ListedShortcut>? = null,
 )
 
 internal data class AdjustedSettings(
@@ -37,12 +39,14 @@ internal class ImportDraft {
     var missingApps: Int = 0
     var missingIconPacks: Int = 0
     var missingWorkProfiles: Int = 0
+    var missingShortcuts: Int = 0
 
     fun skip(section: BackupSection, reason: SkipReason, packageName: String) {
         when (reason) {
             SkipReason.MISSING_APP -> missingApps += 1
             SkipReason.MISSING_ICON_PACK -> missingIconPacks += 1
             SkipReason.MISSING_WORK_PROFILE -> missingWorkProfiles += 1
+            SkipReason.MISSING_SHORTCUT -> missingShortcuts += 1
         }
         skipped += SkippedItem(section, reason, packageName)
     }

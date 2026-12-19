@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.data.icons.AppIconPreloader
 import dev.sebesta.dastlauncher.data.icons.IconStyle
 import dev.sebesta.dastlauncher.data.icons.ProvideAppIconLoader
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import org.junit.Assert.assertTrue
@@ -70,7 +71,7 @@ class HomeIconPrefetchTest {
         )
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = listOf(longSectionA, sectionB),
+            sections = listOf(longSectionA, sectionB).toHomeSections(),
         )
 
         compose.setContent {

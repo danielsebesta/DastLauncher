@@ -12,6 +12,7 @@ import dagger.multibindings.Multibinds
 import dev.sebesta.dastlauncher.core.common.DefaultDispatcher
 import dev.sebesta.dastlauncher.core.common.IoDispatcher
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
+import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.search.apps.privateSpaceSearchEntry
 import dev.sebesta.dastlauncher.data.search.apps.toSearchEntries
 import dev.sebesta.dastlauncher.data.search.contacts.AndroidContactSource
@@ -25,6 +26,7 @@ import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.search.provider.CommandProvider
 import dev.sebesta.dastlauncher.data.search.provider.ContactsProvider
 import dev.sebesta.dastlauncher.data.search.provider.EntryProviderFactory
+import dev.sebesta.dastlauncher.data.search.provider.shareWhileSearching
 import dev.sebesta.dastlauncher.data.search.provider.ShortcutsProvider
 import dev.sebesta.dastlauncher.data.search.provider.ToolsProvider
 import dev.sebesta.dastlauncher.data.search.provider.TypedValueProvider
@@ -131,6 +133,7 @@ internal interface SearchModule {
             @ApplicationContext context: Context,
             index: AppIndexRepository,
             shortcuts: ShortcutSource,
+            library: LibraryStore,
             factory: EntryProviderFactory,
             normalizer: TextNormalizer,
             @SearchScope scope: CoroutineScope,
@@ -138,7 +141,15 @@ internal interface SearchModule {
             // Read on the first search, off the main thread, and once per language: the pages a device answers do
             // not change, but their names follow the per-app language the device is set to.
             val settingPages = LocaleKeyed(context) { it.settingPageShortcuts(normalizer) }
-            return ShortcutsProvider(index.index, shortcuts, factory, scope) { settingPages.get() }
+            return ShortcutsProvider(
+                index = index.index,
+                shortcuts = shortcuts,
+                factory = factory,
+                scope = scope,
+                settingPages = { settingPages.get() },
+                listedShortcuts = library.listedShortcuts,
+                customLabels = library.customLabels,
+            )
         }
 
         @Provides

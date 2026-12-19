@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppIndex
 import dev.sebesta.dastlauncher.data.apps.hasLibraryKey
 import dev.sebesta.dastlauncher.data.library.FolderMember
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.home.data.HomeFolderSource
 import dev.sebesta.dastlauncher.feature.home.data.folderApps
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +41,22 @@ internal class FolderController(
         scope.launch {
             if (member) source.addMember(folderId, app) else source.removeMember(folderId, app)
             if (source.folders.first().none { it.id == folderId }) onGone(folderId)
+        }
+    }
+
+    fun removeShortcut(folderId: Long, key: ShortcutKey) {
+        scope.launch {
+            source.removeMember(folderId, key)
+            if (source.folders.first().none { it.id == folderId }) onGone(folderId)
+        }
+    }
+
+    fun moveShortcut(folderId: Long, key: ShortcutKey, up: Boolean) {
+        scope.launch {
+            val folder = source.folders.first().firstOrNull { it.id == folderId } ?: return@launch
+            val at = folder.members.indexOfFirst { it is FolderMember.Shortcut && it.key == key }
+            val toIndex = at + if (up) -1 else 1
+            if (at >= 0 && toIndex in folder.members.indices) source.moveMember(folderId, key, toIndex)
         }
     }
 

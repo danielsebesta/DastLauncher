@@ -1,12 +1,14 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class RailThinningTest {
     private val entries = railEntries(
-        listOf("C", "D", "F", "G", "M", "P", "S", "T", "V", "Y").map { AppSection(it, emptyList()) },
+        listOf("C", "D", "F", "G", "M", "P", "S", "T", "V", "Y").map { AppSection(it, emptyList()) }.toHomeSections(),
     )
 
     private fun drawn(pitch: Float) = entries.indices
@@ -26,7 +28,8 @@ class RailThinningTest {
 
     @Test
     fun aLetterBesideTheSymbolsGlyphGivesWayToo() {
-        val withSymbols = railEntries(listOf("A", "B", AppSection.OTHER).map { AppSection(it, emptyList()) })
+        val sections = listOf("A", "B", AppSection.OTHER).map { AppSection(it, emptyList()) }.toHomeSections()
+        val withSymbols = railEntries(sections)
 
         val thinned = withSymbols.indices.filter { RailThinning.isThinned(withSymbols, it, 10f, THIN_PITCH) }
 

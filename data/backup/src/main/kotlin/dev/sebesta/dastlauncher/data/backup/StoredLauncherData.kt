@@ -8,5 +8,6 @@ data class StoredLauncherData(
     val entries: List<StoredEntry> = emptyList(),
     val widgets: List<StoredWidget> = emptyList(),
     val usage: List<StoredUsage> = emptyList(),
+    val listedShortcuts: List<StoredListedShortcut> = emptyList(),
     val excludedFromFile: List<String> = emptyList(),
 )

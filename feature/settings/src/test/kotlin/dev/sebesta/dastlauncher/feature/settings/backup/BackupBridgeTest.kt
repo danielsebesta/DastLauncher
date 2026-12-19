@@ -40,6 +40,7 @@ import dev.sebesta.dastlauncher.feature.glance.domain.BatteryMode
 import dev.sebesta.dastlauncher.feature.settings.AppVersionSource
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FailingSettingsRepository
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeInstallIdGuard
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
 import dev.sebesta.dastlauncher.feature.settings.onboarding.ui.FakeAppIndexRepository
 import dev.sebesta.dastlauncher.feature.widgets.data.WidgetPlacement
 import kotlinx.coroutines.flow.first
@@ -184,6 +185,7 @@ class BackupBridgeTest {
             appIndex = FakeAppIndexRepository(AppIndex.Loading),
             launcherSettings = fixture.launcher,
             context = context,
+            shortcutResolver = FakeShortcutResolver(),
         )
 
         val request = source.importRequest(

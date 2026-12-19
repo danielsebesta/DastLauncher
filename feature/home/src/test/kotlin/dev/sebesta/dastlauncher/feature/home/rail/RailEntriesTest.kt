@@ -1,13 +1,14 @@
 package dev.sebesta.dastlauncher.feature.home.rail
 
 import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RailEntriesTest {
-    private fun section(label: String) = AppSection(label = label, entries = emptyList())
+    private fun section(label: String) = AppSection(label = label, entries = emptyList()).toHomeSection()
 
     @Test
     fun theRailHasTheStarFirstThenOnlyTheSectionsThatExistThenSettings() {

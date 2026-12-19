@@ -52,7 +52,7 @@ class HomeWidgetSlotTest {
 
     private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         preferences = HomePreferences(thumbSide = thumbSide),
     )
 

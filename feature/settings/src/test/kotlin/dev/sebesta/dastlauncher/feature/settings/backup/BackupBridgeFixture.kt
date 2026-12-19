@@ -45,6 +45,8 @@ import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLaunchHistory
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeLauncherSettingsStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeMusicAppStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeSearchPreferences
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutRepository
+import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeShortcutResolver
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUndoCopyStore
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.FakeUsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.feature.settings.backup.fakes.InMemoryBackupLibraryStore
@@ -286,6 +288,7 @@ internal class BridgeFixture(
         appIndex = appIndex,
         launcherSettings = launcher,
         context = context,
+        shortcutResolver = FakeShortcutResolver(),
     )
 
     fun applier(using: SettingsRepository = settingsRepo): StoreBackupApplier = StoreBackupApplier(
@@ -302,5 +305,6 @@ internal class BridgeFixture(
         glancePreferences = glancePreferences,
         musicAppPackages = musicApps,
         usageBreakerPause = usageBreakerPause,
+        shortcutRepository = FakeShortcutRepository(),
     )
 }

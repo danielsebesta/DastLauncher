@@ -53,7 +53,7 @@ class HomeHeaderTouchTest {
                 HomeScreen(
                     state = HomeUiState.Ready(
                         favouriteItems = PreviewData.favouriteItems,
-                        sections = PreviewData.sections,
+                        sections = PreviewData.homeSections,
                         showNotHomeCard = true,
                     ),
                     onEvent = {},

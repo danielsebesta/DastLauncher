@@ -50,7 +50,7 @@ class HomeBackgroundTest {
     private fun readyState(thumbSide: ThumbSide, dimPercent: Int = 0, showRail: Boolean = true) =
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             preferences = HomePreferences(thumbSide = thumbSide, homeDimPercent = dimPercent, showRail = showRail),
         )
 

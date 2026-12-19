@@ -177,7 +177,7 @@ private fun RtlSheetOnly(state: HomeUiState.Ready) {
 
 private fun sheetReady() = HomeUiState.Ready(
     favouriteItems = PreviewData.favouriteItems,
-    sections = PreviewData.sections,
+    sections = PreviewData.homeSections,
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(),
 )

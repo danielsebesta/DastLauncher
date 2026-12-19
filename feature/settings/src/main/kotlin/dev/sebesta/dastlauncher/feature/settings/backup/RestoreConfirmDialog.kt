@@ -167,6 +167,15 @@ private fun missingText(summary: RestoreSummary): String? {
                 ),
             )
         }
+        if (summary.missing.missingShortcuts > 0) {
+            add(
+                pluralStringResource(
+                    R.plurals.backup_missing_shortcuts,
+                    summary.missing.missingShortcuts,
+                    summary.missing.missingShortcuts,
+                ),
+            )
+        }
     }
     return lines.takeIf { it.isNotEmpty() }?.joinToString("\n")
 }

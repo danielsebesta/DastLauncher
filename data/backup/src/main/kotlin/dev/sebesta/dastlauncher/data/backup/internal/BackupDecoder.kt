@@ -56,6 +56,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
     val icons = readSection(obj, "iconChoices", ::readIcon)
     val widgets = readSection(obj, "widgets", ::readWidget)
     val usage = readUsageSection(obj)
+    val listed = readListedSection(obj)
     return BackupReady(
         document = BackupDocument(
             formatVersion = header.version,
@@ -71,6 +72,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 popupContent = if (popupContent.valid) popupContent.values else emptyList(),
                 iconChoices = if (icons.valid) icons.values else emptyList(),
                 widgets = if (widgets.valid) widgets.values else emptyList(),
+                listedShortcuts = if (listed.valid) listed.values else null,
             ),
             usageHistory = if (usage.valid) usage.values else null,
         ),
@@ -85,6 +87,7 @@ private fun documentFrom(obj: JsonValue.Obj, header: HeaderResult.Ok): BackupRea
                 BackupSection.ICON_CHOICES to !icons.valid,
                 BackupSection.WIDGETS to !widgets.valid,
                 BackupSection.USAGE_HISTORY to !usage.valid,
+                BackupSection.LISTED_SHORTCUTS to !listed.valid,
             ),
         ),
     )
@@ -95,7 +98,9 @@ private fun invalidSections(flags: Map<BackupSection, Boolean>): Set<BackupSecti
 
 /**
  * Sections the file does not carry. Usage history is absent by design when it was not exported and an
- * import keeps the current history then, so it never counts as missing here.
+ * import keeps the current history then, so it never counts as missing here. Listed shortcuts are the
+ * same: a file from before the section existed carries none, and importing it keeps the registry, so
+ * it must not warn that replacing the section clears what is on this phone.
  */
 private fun missingSections(obj: JsonValue.Obj): Set<BackupSection> {
     val missing = linkedSetOf<BackupSection>()
@@ -121,6 +126,28 @@ private fun readUsageSection(obj: JsonValue.Obj): UsageSection {
         UsageSection(valid = false, values = null)
     }
 }
+
+/**
+ * The listed registry, or null values when the file has no such section. Missing is valid and keeps
+ * the registry; present but unreadable is invalid and also keeps it, reported as an invalid section.
+ */
+private fun readListedSection(obj: JsonValue.Obj): ListedSection {
+    val parsed = if ("listedShortcuts" in obj.fields) {
+        readSection(obj, "listedShortcuts", ::readListedShortcut)
+    } else {
+        null
+    }
+    return when {
+        parsed == null -> ListedSection(valid = true, values = null)
+        parsed.valid -> ListedSection(valid = true, values = parsed.values)
+        else -> ListedSection(valid = false, values = null)
+    }
+}
+
+private data class ListedSection(
+    val valid: Boolean,
+    val values: List<dev.sebesta.dastlauncher.data.backup.ListedShortcut>?,
+)
 
 private fun readHeader(obj: JsonValue.Obj): HeaderResult {
     val nameField = obj.fields["formatName"]

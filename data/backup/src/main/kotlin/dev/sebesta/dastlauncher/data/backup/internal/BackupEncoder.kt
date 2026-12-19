@@ -38,6 +38,11 @@ private fun documentNode(document: BackupDocument): JsonValue.Obj {
     fields["popupContent"] = jsonArray(document.layout.popupContent.map { popupContentNode(it) })
     fields["iconChoices"] = jsonArray(document.layout.iconChoices.map { iconNode(it) })
     fields["widgets"] = jsonArray(document.layout.widgets.map { widgetNode(it) })
+    // Only a document that carries the section writes it: re-encoding a file from before listed
+    // shortcuts must not invent an empty section that would clear the registry on import.
+    document.layout.listedShortcuts?.let { listed ->
+        fields["listedShortcuts"] = jsonArray(listed.map { listedShortcutNode(it) })
+    }
     val usage = document.usageHistory
     if (usage != null) fields["usageHistory"] = jsonArray(usage.map { usageNode(it) })
     return JsonValue.Obj(fields)

@@ -51,6 +51,11 @@ internal fun changedCounts(
     putCount(counts, BackupSection.ICON_CHOICES, listCount(request.currentLayout.iconChoices, planned.icons))
     putCount(counts, BackupSection.WIDGETS, listCount(request.currentLayout.widgets, planned.widgets))
     putCount(counts, BackupSection.USAGE_HISTORY, listCount(request.currentUsage, planned.usage))
+    putCount(
+        counts,
+        BackupSection.LISTED_SHORTCUTS,
+        listCount(request.currentLayout.listedShortcuts.orEmpty(), planned.listedShortcuts),
+    )
     return counts
 }
 
@@ -63,6 +68,7 @@ private fun mentionsIn(document: BackupDocument): Set<Pair<String, ProfileKind>>
     addApps(mentions, document.layout.popupContent.map { it.app })
     addApps(mentions, document.layout.iconChoices.map { it.app })
     document.layout.widgets.forEach { mentions += it.providerPackage to it.profileKind }
+    document.layout.listedShortcuts.orEmpty().forEach { mentions += it.packageName to it.profileKind }
     document.usageHistory.orEmpty().forEach { record ->
         val mention = usageMention(record)
         if (mention != null) mentions += mention.packageName to mention.profileKind

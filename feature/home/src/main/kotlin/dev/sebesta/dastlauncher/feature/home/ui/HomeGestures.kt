@@ -22,7 +22,10 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.core.ui.WidgetSlotState
 import dev.sebesta.dastlauncher.feature.apppopup.AppPopupEvent
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
+import dev.sebesta.dastlauncher.feature.home.HomeFavourite
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.arbiter.ArbiterEffect
 import dev.sebesta.dastlauncher.feature.home.arbiter.TouchTarget
@@ -66,6 +69,9 @@ internal class HomeGestures(
     var reducedMotion = false
     var spatialSpec: AnimationSpec<Float> = spring()
     var appsById: Map<String, AppEntry> = emptyMap()
+
+    /** The shortcut rows by their stable key: a swipe or long-press on one opens its Shortcut sheet. */
+    var shortcutsByKey: Map<String, HomeShortcut> = emptyMap()
 
     /** The suggested rows by row key: a sideways swipe on one dismisses the suggestion (parity H5). */
     var suggestionsByKey: Map<String, AppEntry> = emptyMap()
@@ -269,6 +275,7 @@ internal class HomeGestures(
         }
     }
 
+    @Suppress("CyclomaticComplexMethod")
     private fun handleDrag(effect: ArbiterEffect) {
         when (effect) {
             is ArbiterEffect.DragArmed -> {
@@ -291,10 +298,10 @@ internal class HomeGestures(
             is ArbiterEffect.DragMoved -> {
                 if (longPressMenuKey == effect.key) {
                     longPressMenuKey = null
-                    if (effect.key.isFolderKey()) {
-                        onEvent(HomeFolderEvent.Sheet(AppPopupEvent.Close))
-                    } else {
-                        onEvent(HomeEvent.AppOptionsDismissed)
+                    when {
+                        effect.key.isFolderKey() -> onEvent(HomeFolderEvent.Sheet(AppPopupEvent.Close))
+                        effect.key in shortcutsByKey -> onEvent(HomeEvent.ShortcutOptionsDismissed)
+                        else -> onEvent(HomeEvent.AppOptionsDismissed)
                     }
                 }
                 if (drag.dragTo(effect.offsetY)) haptics.tick(TickStrength.Letter)
@@ -325,14 +332,18 @@ internal class HomeGestures(
 
     /**
      * Runs a row-swipe binding (gestures spec rule 22). A folder row has no popup and no app details, so any action
-     * opens its Folder sheet. The Row popup grows from the row the touch started on.
+     * opens its Folder sheet. A shortcut row has no Row popup either, so any action opens its Shortcut sheet
+     * (app-popup rule 27). The Row popup grows from the row the touch started on.
      */
     private fun runRowSwipe(key: String, action: GestureAction) {
         val app = appsById[key]
+        val shortcut = shortcutsByKey[key]
         when {
             action == GestureAction.Nothing -> Unit
 
             key.isFolderKey() -> requestFolder(key)
+
+            shortcut != null -> onEvent(HomeEvent.ShortcutOptionsRequested(shortcut))
 
             app == null -> Unit
 
@@ -349,6 +360,7 @@ internal class HomeGestures(
     private fun requestOptions(key: String) {
         longPressMenuKey = key
         if (key.isFolderKey()) return requestFolder(key)
+        shortcutsByKey[key]?.let { return onEvent(HomeEvent.ShortcutOptionsRequested(it)) }
         appsById[key]?.let { onEvent(HomeEvent.AppOptionsRequested(it)) }
     }
 
@@ -365,11 +377,20 @@ internal class HomeGestures(
             highlighted = null
             column.onReleased()
             val app = row?.let { appsById[it.id] }
+            val shortcut = row?.let { shortcutsByKey[it.id] }
             if (!launchHighlighted || row == null) return
-            if (app != null) {
-                onEvent(HomeEvent.AppLaunchRequested(app, bounds.boundsOf(row.layer, row.id)?.toSourceBounds()))
-            } else {
-                requestFolder(row.id)
+            when {
+                app != null ->
+                    onEvent(HomeEvent.AppLaunchRequested(app, bounds.boundsOf(row.layer, row.id)?.toSourceBounds()))
+
+                shortcut != null -> onEvent(
+                    HomeEvent.ShortcutRowLaunchRequested(
+                        shortcut,
+                        bounds.boundsOf(row.layer, row.id)?.toSourceBounds(),
+                    ),
+                )
+
+                else -> requestFolder(row.id)
             }
         }
 
@@ -385,6 +406,7 @@ internal class HomeGestures(
 }
 
 @Composable
+@Suppress("LongMethod")
 internal fun rememberHomeGestures(
     state: HomeUiState.Ready,
     metrics: HomeMetrics,
@@ -405,8 +427,18 @@ internal fun rememberHomeGestures(
     var railSpec = spatialSpec
     ExpressiveMotion { railSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>() }
     val appsById = remember(state.favourites, state.sections, state.privateSpace) {
-        (state.favourites + state.sections.flatMap { it.entries } + state.privateSpace?.entries.orEmpty())
+        val listed = state.sections.flatMap { section ->
+            section.rows.filterIsInstance<HomeListRow.App>().map { it.entry }
+        }
+        (state.favourites + listed + state.privateSpace?.entries.orEmpty())
             .associateBy { rowId(it.id) }
+    }
+    val shortcutsByKey = remember(state.favouriteItems, state.sections) {
+        val favourites = state.favouriteItems.filterIsInstance<HomeFavourite.Shortcut>().map { it.shortcut }
+        val listed = state.sections.flatMap { section ->
+            section.rows.filterIsInstance<HomeListRow.Shortcut>().map { it.shortcut }
+        }
+        (favourites + listed).associateBy { it.stableKey }
     }
     val viewConfiguration = LocalViewConfiguration.current
     val context = LocalContext.current
@@ -419,6 +451,7 @@ internal fun rememberHomeGestures(
     gestures.reducedMotion = reducedMotion
     gestures.spatialSpec = spatialSpec
     gestures.appsById = appsById
+    gestures.shortcutsByKey = shortcutsByKey
     gestures.suggestionsByKey = remember(state.suggestedApps) { state.suggestedApps.associateBy { rowId(it.id) } }
     gestures.favouriteKeys = remember(state.favouriteItems) { state.favouriteItems.map(::favouriteRowKey) }
     gestures.dragThreshold = viewConfiguration.touchSlop

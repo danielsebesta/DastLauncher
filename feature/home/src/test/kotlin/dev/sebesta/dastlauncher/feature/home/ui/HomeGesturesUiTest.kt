@@ -29,6 +29,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -50,7 +51,7 @@ class HomeGesturesUiTest {
 
     private fun ready(gestures: GestureBindings = GestureBindings.Defaults) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         preferences = HomePreferences(),
         gestures = gestures,
     )
@@ -178,7 +179,7 @@ class HomeGesturesUiTest {
         show(
             ready().copy(
                 favouriteItems = emptyList(),
-                sections = listOf(AppSection("A", PreviewData.sections.first().entries)),
+                sections = listOf(AppSection("A", PreviewData.sections.first().entries).toHomeSection()),
             ),
         )
         rail().performSemanticsAction(SemanticsActions.SetProgress) { it(1f) }

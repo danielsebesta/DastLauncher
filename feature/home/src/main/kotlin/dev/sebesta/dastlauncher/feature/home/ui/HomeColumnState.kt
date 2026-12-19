@@ -18,7 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.lifecycle.Lifecycle
-import dev.sebesta.dastlauncher.core.model.AppSection
+import dev.sebesta.dastlauncher.feature.home.HomeSection
 import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.applist.AppListInput
 import dev.sebesta.dastlauncher.feature.home.applist.AppListMachine
@@ -274,14 +274,14 @@ internal fun rememberHomeColumnState(
 internal fun entryItemIndexes(
     leadingItems: Int,
     favouriteCount: Int,
-    sections: List<AppSection>,
+    sections: List<HomeSection>,
     suggestionCount: Int = 0,
     trailingItemsBeforeSettings: Int = 0,
 ): List<Int> {
     val suggestionsHeading = if (suggestionCount > 0) 1 else 0
     val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionsHeading + suggestionCount + 1
     var next = firstSection
-    val sectionIndexes = sections.map { section -> next.also { next += 1 + section.entries.size } }
+    val sectionIndexes = sections.map { section -> next.also { next += 1 + section.rows.size } }
     next += trailingItemsBeforeSettings
     val settingsIndex = next
     return listOf(0) + sectionIndexes + settingsIndex
@@ -294,14 +294,14 @@ internal fun entryItemIndexes(
 internal fun privateSpaceHeaderIndex(
     leadingItems: Int,
     favouriteCount: Int,
-    sections: List<AppSection>,
+    sections: List<HomeSection>,
     suggestionCount: Int = 0,
     dastLauncherItems: Int = 0,
     hasWorkRow: Boolean = false,
 ): Int {
     val suggestionsHeading = if (suggestionCount > 0) 1 else 0
     val firstSection = leadingItems + favouritesItemCount(favouriteCount) + suggestionsHeading + suggestionCount + 1
-    val sectionItems = sections.sumOf { 1 + it.entries.size }
+    val sectionItems = sections.sumOf { 1 + it.rows.size }
     return firstSection + sectionItems + dastLauncherItems + if (hasWorkRow) 1 else 0
 }
 

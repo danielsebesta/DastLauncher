@@ -17,6 +17,9 @@ internal interface ListedShortcutDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(row: ListedShortcutEntity): Long
 
+    @Query("DELETE FROM listed_shortcut")
+    suspend fun deleteAll(): Int
+
     @Query("DELETE FROM listed_shortcut WHERE identity = :identity")
     suspend fun delete(identity: String): Int
 }

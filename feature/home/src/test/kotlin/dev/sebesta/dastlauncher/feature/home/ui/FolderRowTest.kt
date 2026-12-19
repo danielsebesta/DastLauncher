@@ -48,7 +48,7 @@ class FolderRowTest {
 
     private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItemsWithFolder,
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         preferences = HomePreferences(thumbSide = thumbSide),
     )
 
@@ -72,7 +72,7 @@ class FolderRowTest {
         show(ready())
 
         compose.onNodeWithText("Work").assertIsDisplayed()
-        compose.onNodeWithText(context.resources.getQuantityString(R.plurals.home_folder_app_count, 3, 3))
+        compose.onNodeWithText(context.resources.getQuantityString(R.plurals.home_folder_item_count, 3, 3))
             .assertIsDisplayed()
     }
 

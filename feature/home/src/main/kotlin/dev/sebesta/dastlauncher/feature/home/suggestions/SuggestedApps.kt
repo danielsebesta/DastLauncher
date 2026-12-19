@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import java.text.Collator
 import java.util.Locale
 
@@ -47,7 +48,13 @@ internal fun suggestedApps(
     val takenKeys = favouriteItems.flatMap { item ->
         when (item) {
             is HomeFavourite.App -> listOf(item.entry.libraryKey())
-            is HomeFavourite.Folder -> item.members.map { it.libraryKey() }
+
+            // A shortcut favourite holds a slot of the block like any other row, but takes no app out
+            // of the candidates: its owning app can still be suggested on its own merits.
+            is HomeFavourite.Shortcut -> emptyList()
+
+            is HomeFavourite.Folder -> item.members.filterIsInstance<HomeFolderMember.App>()
+                .map { it.entry.libraryKey() }
         }
     }.toSet()
 

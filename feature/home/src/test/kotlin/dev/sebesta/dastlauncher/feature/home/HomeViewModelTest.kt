@@ -35,6 +35,7 @@ import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.feature.home.data.RecentlyInstalledDismissalSource
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
@@ -189,7 +190,7 @@ class HomeViewModelTest {
         viewModel().uiState.test {
             val ready = awaitReady()
             assertEquals(PreviewData.favourites, ready.favourites)
-            assertEquals(PreviewData.sections, ready.sections)
+            assertEquals(PreviewData.sections.toHomeSections(), ready.sections)
         }
     }
 
@@ -198,7 +199,7 @@ class HomeViewModelTest {
         viewModel().uiState.test {
             val ready = awaitReady()
             assertTrue(ready.favourites.isEmpty())
-            assertEquals(PreviewData.sections, ready.sections)
+            assertEquals(PreviewData.sections.toHomeSections(), ready.sections)
         }
     }
 

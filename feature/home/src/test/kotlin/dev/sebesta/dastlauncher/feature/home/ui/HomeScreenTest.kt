@@ -54,6 +54,7 @@ import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.WorkApps
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardEvent
 import dev.sebesta.dastlauncher.feature.mediacard.MediaCardMotion
 import org.junit.Assert.assertEquals
@@ -82,7 +83,7 @@ class HomeScreenTest {
     ) =
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             preferences = preferences ?: HomePreferences(thumbSide = thumbSide),
         )
 
@@ -674,7 +675,7 @@ class HomeScreenTest {
         privateSpace: PrivateSpace? = null,
     ) = ready().copy(
         favouriteItems = emptyList(),
-        sections = listOf(AppSection("A", entries)),
+        sections = listOf(AppSection("A", entries).toHomeSection()),
         workApps = workApps,
         privateSpace = privateSpace,
     )

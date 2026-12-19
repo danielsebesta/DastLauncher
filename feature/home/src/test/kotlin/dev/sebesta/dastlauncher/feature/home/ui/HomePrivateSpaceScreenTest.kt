@@ -26,6 +26,7 @@ import dev.sebesta.dastlauncher.feature.home.HomeUiState
 import dev.sebesta.dastlauncher.feature.home.PrivateSectionState
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -55,7 +56,7 @@ class HomePrivateSpaceScreenTest {
 
     private fun listOnly() = HomeUiState.Ready(
         favouriteItems = emptyList(),
-        sections = listOf(AppSection("A", PreviewData.sections.first().entries)),
+        sections = listOf(AppSection("A", PreviewData.sections.first().entries).toHomeSection()),
         privateSpace = unlocked,
     )
 

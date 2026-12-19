@@ -22,6 +22,7 @@ import dev.sebesta.dastlauncher.feature.home.data.FakeSuggestionDismissalSource
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferences
 import dev.sebesta.dastlauncher.feature.home.data.HomePreferencesSource
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSections
 import dev.sebesta.dastlauncher.feature.home.popup.FakeShortcutRepository
 import dev.sebesta.dastlauncher.feature.home.popup.RowPopupData
 import dev.sebesta.dastlauncher.feature.home.recentlyinstalled.RecentlyInstalledHolder
@@ -188,13 +189,14 @@ class HomeSuggestionsViewModelTest {
         viewModel(HomePreferences(sortWithinSectionByUsage = true)).uiState.test {
             val ready = awaitReady()
 
-            assertEquals(PreviewData.sections.map { it.label }, ready.sections.map { it.label })
+            val appSections = PreviewData.sections.toHomeSections()
+            assertEquals(appSections.map { it.label }, ready.sections.map { it.label })
             assertEquals(
                 listOf("Music", "Maps", "Messages"),
                 ready.sections.first { it.label == "M" }.entries.map { it.label },
             )
             assertEquals(
-                PreviewData.sections.first { it.label == "C" },
+                appSections.first { it.label == "C" },
                 ready.sections.first { it.label == "C" },
             )
         }
@@ -205,7 +207,7 @@ class HomeSuggestionsViewModelTest {
         seedHistory(app("Music") to 10.0, app("Maps") to 1.0)
 
         viewModel().uiState.test {
-            assertEquals(PreviewData.sections, awaitReady().sections)
+            assertEquals(PreviewData.sections.toHomeSections(), awaitReady().sections)
         }
     }
 

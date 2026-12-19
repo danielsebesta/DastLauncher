@@ -255,6 +255,27 @@ class LibraryStoreTest {
     }
 
     @Test(timeout = TEST_TIMEOUT_MILLIS)
+    fun `replacing the listed registry touches nothing else and refuses private keys whole`() = runStore {
+        val pwa = shortcut("pwa")
+        val other = shortcut("other")
+        val secret = shortcut("secret", ProfileKind.Private)
+        assertTrue(addListedShortcutFavourite(pwa.key))
+        assertTrue(rename(pwa, "Example"))
+
+        assertTrue(replaceListedShortcuts(listOf(other.key, other.key)))
+        assertEquals(listOf(other.key), listedShortcuts.first())
+        // The favourite row and label stay for the caller to reconcile; only the registry changed.
+        assertTrue(favourites.first().contains(pwa.asShortcut()))
+        assertEquals(listOf("Example"), customLabels.first().map { it.label })
+
+        assertFalse(replaceListedShortcuts(listOf(pwa.key, secret.key)))
+        assertEquals(listOf(other.key), listedShortcuts.first())
+
+        assertTrue(replaceListedShortcuts(emptyList()))
+        assertEquals(emptyList<ShortcutKey>(), listedShortcuts.first())
+    }
+
+    @Test(timeout = TEST_TIMEOUT_MILLIS)
     fun `the own entry can never get a popup content override`() = runStore {
         val own = app("DastLauncher", packageName = OWN_PACKAGE)
 

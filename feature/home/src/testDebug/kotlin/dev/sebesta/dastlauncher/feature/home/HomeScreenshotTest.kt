@@ -207,7 +207,7 @@ internal class HomeScreenshotTest(
 
 private fun ready(thumbSide: ThumbSide = ThumbSide.Right) = HomeUiState.Ready(
     favouriteItems = PreviewData.favouriteItems,
-    sections = PreviewData.sections,
+    sections = PreviewData.homeSections,
     workApps = WorkApps(isPaused = false, canPause = true),
     preferences = HomePreferences(thumbSide = thumbSide),
 )

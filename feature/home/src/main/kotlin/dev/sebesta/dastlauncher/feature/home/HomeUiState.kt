@@ -3,7 +3,6 @@ package dev.sebesta.dastlauncher.feature.home
 import androidx.compose.runtime.Immutable
 import dev.sebesta.dastlauncher.core.gestures.GestureBindings
 import dev.sebesta.dastlauncher.core.model.AppEntry
-import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.PrivateSpace
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.notifications.AppNotifications
@@ -26,7 +25,8 @@ sealed interface HomeUiState {
     data class Ready(
         /** The favourites block in order: plain favourites and folders (folders spec rule 1). */
         val favouriteItems: List<HomeFavourite>,
-        val sections: List<AppSection>,
+        /** The alphabetical list: apps and listed shortcuts under one set of letters, rail included. */
+        val sections: List<HomeSection>,
         val workApps: WorkApps? = null,
         /** Null when there is no private space, or while it is locked and the system hides it. */
         val privateSpace: PrivateSpace? = null,
@@ -53,6 +53,8 @@ sealed interface HomeUiState {
          */
         val suggestedApps: List<AppEntry> = emptyList(),
         val optionsFor: AppOptions? = null,
+        /** The Shortcut sheet while it is open, or null. It sits under an App sheet opened from it. */
+        val shortcutSheet: ShortcutSheetState? = null,
         /** Empty-space long-press home menu (gestures r17–20); distinct from the glance header menu. */
         val homeMenuOpen: Boolean = false,
         /** The quick-action sheet (parity X5), opened by the Dast Button's Quick actions action. */
@@ -100,6 +102,7 @@ sealed interface HomeUiState {
         /** True while a sheet or popup is open over the column; the rail then stays away and touches stay on it. */
         val sheetOpen: Boolean
             get() = optionsFor != null ||
+                shortcutSheet != null ||
                 folderSheet != null ||
                 rowPopup != null ||
                 homeMenuOpen ||
@@ -110,6 +113,30 @@ sealed interface HomeUiState {
 
 sealed interface HomeMessage {
     data class AppUnavailable(val label: String) : HomeMessage
+
+    /** A disabled shortcut was tapped; [message] is the owning app's own words when it gave any (rule 16). */
+    data class ShortcutDisabled(val message: String?) : HomeMessage
+
+    /** A shortcut whose id its owner no longer publishes was tapped. */
+    data class ShortcutUnavailable(val label: String) : HomeMessage
+
+    /** The system refused to start a shortcut: no home role, or a locked profile (rule 50). */
+    data object ShortcutRefused : HomeMessage
+
+    /** A shortcut left favourites; the snackbar offers Undo. [listed] says it stays in the list. */
+    data class ShortcutRemovedFromFavourites(val label: String, val listed: Boolean) : HomeMessage
+
+    /** A listed shortcut was removed completely; the snackbar offers Undo. */
+    data class ShortcutRemovedFromList(val label: String) : HomeMessage
+
+    /** A shortcut joined favourites. */
+    data class ShortcutAddedToFavourites(val label: String) : HomeMessage
+
+    /** A shortcut left a folder; the snackbar offers Undo. */
+    data class ShortcutRemovedFromFolder(val label: String) : HomeMessage
+
+    /** A shortcut in a paused profile was tapped; nothing was started. */
+    data class ShortcutPaused(val label: String) : HomeMessage
 
     /** The platform refused the notification shade (gestures spec rule 41). */
     data object NotificationShadeUnavailable : HomeMessage
@@ -128,4 +155,35 @@ sealed interface HomeMessage {
 
     /** No app took the calculator, alarms or calendar intent of the Dast Button. */
     data object SystemAppUnavailable : HomeMessage
+}
+
+/**
+ * What the view model remembers about the open Shortcut sheet.
+ *
+ * @property isFavourite the shortcut currently has a favourite row, so the sheet offers removing it
+ *   rather than adding it.
+ * @property origin where the sheet was opened from; a folder origin offers leaving that folder.
+ */
+@Immutable
+data class ShortcutSheetState(
+    val shortcut: HomeShortcut,
+    val isFavourite: Boolean,
+    val origin: ShortcutSheetOriginState = ShortcutSheetOriginState.Home,
+    /** Every folder, for the sheet's Folder page; [ShortcutFolderOption.isMember] is read live. */
+    val folders: List<ShortcutFolderOption> = emptyList(),
+)
+
+/** One folder on the Shortcut sheet's Folder page. */
+@Immutable
+data class ShortcutFolderOption(
+    val id: Long,
+    val name: String,
+    val isMember: Boolean,
+)
+
+/** Where a Shortcut sheet was opened from, as the UI state carries it. */
+sealed interface ShortcutSheetOriginState {
+    data object Home : ShortcutSheetOriginState
+
+    data class Folder(val folderId: Long) : ShortcutSheetOriginState
 }

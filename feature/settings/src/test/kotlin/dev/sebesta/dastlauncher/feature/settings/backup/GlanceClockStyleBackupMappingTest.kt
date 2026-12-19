@@ -16,6 +16,7 @@ class GlanceClockStyleBackupMappingTest {
         SettingKey.CLOCK_STYLE_SPACED_THIN,
         SettingKey.CLOCK_STYLE_SPELLED_OUT,
         SettingKey.CLOCK_STYLE_DIVIDER,
+        SettingKey.CLOCK_STYLE_DOT_MATRIX,
     )
 
     @Test

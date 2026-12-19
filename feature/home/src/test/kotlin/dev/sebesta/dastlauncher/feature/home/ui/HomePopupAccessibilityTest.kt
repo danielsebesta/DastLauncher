@@ -51,7 +51,7 @@ class HomePopupAccessibilityTest {
         )
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             rowPopup = popup,
         )
         compose.setContent { DastLauncherTheme { HomeScreen(state, onEvent = {}) } }

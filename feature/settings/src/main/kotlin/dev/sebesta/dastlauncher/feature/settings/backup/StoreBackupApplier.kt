@@ -2,6 +2,7 @@ package dev.sebesta.dastlauncher.feature.settings.backup
 
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
+import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.AppIndexRepository
@@ -26,11 +27,13 @@ import dev.sebesta.dastlauncher.data.library.HiddenLevel
 import dev.sebesta.dastlauncher.data.library.LibraryStore
 import dev.sebesta.dastlauncher.data.library.LibraryTarget
 import dev.sebesta.dastlauncher.data.library.PopupContentBlock
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
 import dev.sebesta.dastlauncher.data.search.WebEngineRepository
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.HomeRotation
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetProfileKind
 import dev.sebesta.dastlauncher.data.widgets.WidgetProviderIdentity
@@ -104,7 +107,10 @@ internal class StoreBackupApplier @Inject constructor(
     private val glancePreferences: MutableGlancePreferences,
     private val musicAppPackages: MusicAppPackageWriter,
     private val usageBreakerPause: UsageBreakerPauseSettings,
+    private val shortcutRepository: ShortcutRepository,
 ) : BackupApplier {
+    private val listedShortcuts = ListedShortcutBackupApplier(library, ::reportPinnedSet)
+
     // One restore at a time: two confirmed plans interleaving their clear-then-add writes could
     // leave a mix of both, and one rollback could overwrite the other restore.
     private val applyMutex = Mutex()
@@ -135,7 +141,14 @@ internal class StoreBackupApplier @Inject constructor(
         }
         if (plan.applied.favourites != null || plan.applied.folders != null) {
             attempted += BackupSection.FAVOURITES_AND_FOLDERS
-            applyFavouritesAndFolders(plan.applied.favourites.orEmpty(), plan.applied.folders.orEmpty())
+            // Clearing listed placements here is part of the listed section's replacement, so a
+            // failure before that section runs still rolls the registry placements back.
+            if (plan.applied.listedShortcuts != null) attempted += BackupSection.LISTED_SHORTCUTS
+            applyFavouritesAndFolders(
+                plan.applied.favourites.orEmpty(),
+                plan.applied.folders.orEmpty(),
+                replaceListed = plan.applied.listedShortcuts != null,
+            )
         }
         if (plan.applied.renames != null) {
             attempted += BackupSection.RENAMES
@@ -153,6 +166,30 @@ internal class StoreBackupApplier @Inject constructor(
             attempted += BackupSection.WIDGETS
             applyWidgets(plan.extras.widgets.orEmpty())
         }
+        // Last: favourites/folders clear listed placements with the app rows they replace, and
+        // this section is what puts the file's listed placements back.
+        if (plan.applied.listedShortcuts != null) {
+            attempted += BackupSection.LISTED_SHORTCUTS
+            listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
+        }
+    }
+
+    /**
+     * Reports the complete pinned set of [key]'s package and profile to the platform (app-popup
+     * rule 51). The owning entry may be gone, so the profile is found by kind, a real work
+     * profile before a clone; a profile this phone does not have needs no report.
+     */
+    private suspend fun reportPinnedSet(key: ShortcutKey, pinnedIds: Set<String>) {
+        val wanted = when (key.profile) {
+            LibraryProfileKind.Personal -> listOf(ModelProfileKind.Personal)
+            LibraryProfileKind.Work -> listOf(ModelProfileKind.Work, ModelProfileKind.Clone)
+            LibraryProfileKind.Private -> return
+        }
+        val profiles = appIndex.index.value.profiles
+        val serial = wanted.firstNotNullOfOrNull { wantedKind ->
+            profiles.firstOrNull { profile -> profile.kind == wantedKind }?.serial
+        } ?: return
+        shortcutRepository.reportPinnedSet(AppEntryId(key.packageName, "", serial), pinnedIds.toList())
     }
 
     private suspend fun applySettings(plan: ImportPlan) {
@@ -222,17 +259,22 @@ internal class StoreBackupApplier @Inject constructor(
     }
 
     /** Replaces favourites and folders together: clear the rows, then add the planned rows in their order. */
-    private suspend fun applyFavouritesAndFolders(favourites: List<Favourite>, folders: List<BackupFolder>) {
-        // Only rows the backup format can carry are replaced. A folder holding a pinned shortcut
-        // (or a Private Space member) and a shortcut favourite are not in any backup, so deleting
-        // them here would lose them for good: neither the rollback snapshot nor the undo copy
-        // contains them.
+    private suspend fun applyFavouritesAndFolders(
+        favourites: List<Favourite>,
+        folders: List<BackupFolder>,
+        replaceListed: Boolean = false,
+    ) {
+        // Only rows this restore carries are replaced. Private Space rows and pinned shortcuts
+        // that are not listed are never in a backup, so deleting them would lose them for good.
+        // Listed placements are cleared only when the listed section itself is being replaced;
+        // that section, applied last, puts the file's placements back.
+        val listed = if (replaceListed) library.listedShortcuts.first().toSet() else emptySet()
         for (folder in library.folders.first()) {
-            if (folder.members.all { member -> member.inBackupScope() }) {
+            if (folder.members.all { member -> member.inBackupScope(listed) }) {
                 requireWritten(library.deleteFolder(folder.id))
             }
         }
-        for (target in currentFavouriteTargets()) {
+        for (target in currentFavouriteTargets(listed)) {
             requireWritten(library.removeFavourite(target))
         }
         // Shortcut favourites stay: currentFavouriteTargets only names app rows in backup scope.
@@ -369,13 +411,14 @@ internal class StoreBackupApplier @Inject constructor(
             }
     }
 
-    private suspend fun currentFavouriteTargets(): List<LibraryTarget> =
+    private suspend fun currentFavouriteTargets(listed: Set<ShortcutKey>): List<LibraryTarget> =
         library.favourites.first().mapNotNull { item ->
             when (item) {
                 is dev.sebesta.dastlauncher.data.library.FavouriteItem.App ->
                     if (item.key.inBackupScope()) LibraryTarget.App(item.key) else null
 
-                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut -> null
+                is dev.sebesta.dastlauncher.data.library.FavouriteItem.Shortcut ->
+                    if (item.key in listed) LibraryTarget.Shortcut(item.key) else null
 
                 is dev.sebesta.dastlauncher.data.library.FavouriteItem.Folder -> null
             }
@@ -407,7 +450,8 @@ internal class StoreBackupApplier @Inject constructor(
     @Suppress("TooGenericExceptionCaught")
     private suspend fun rollback(before: Snapshot, attempted: Set<BackupSection>, failure: Exception) {
         val restore = restorePlanOf(before)
-        for (section in attempted) {
+        // Listed placements are restored after favourites/folders, as in the forward apply.
+        for (section in attempted.sortedBy { if (it == BackupSection.LISTED_SHORTCUTS) 1 else 0 }) {
             try {
                 applySection(section, restore)
             } catch (rollbackFailure: Exception) {
@@ -420,8 +464,11 @@ internal class StoreBackupApplier @Inject constructor(
         when (section) {
             BackupSection.SETTINGS -> applySettings(plan)
 
-            BackupSection.FAVOURITES_AND_FOLDERS ->
-                applyFavouritesAndFolders(plan.applied.favourites.orEmpty(), plan.applied.folders.orEmpty())
+            BackupSection.FAVOURITES_AND_FOLDERS -> applyFavouritesAndFolders(
+                plan.applied.favourites.orEmpty(),
+                plan.applied.folders.orEmpty(),
+                replaceListed = plan.applied.listedShortcuts != null,
+            )
 
             BackupSection.RENAMES -> applyRenames(plan.applied.renames.orEmpty())
 
@@ -430,6 +477,8 @@ internal class StoreBackupApplier @Inject constructor(
             BackupSection.POPUP_CONTENT -> applyPopupContent(plan.applied.popupContent.orEmpty())
 
             BackupSection.WIDGETS -> applyWidgets(plan.extras.widgets.orEmpty())
+
+            BackupSection.LISTED_SHORTCUTS -> listedShortcuts.apply(plan.applied.listedShortcuts.orEmpty())
 
             BackupSection.ICON_CHOICES, BackupSection.USAGE_HISTORY -> Unit
         }
@@ -449,6 +498,7 @@ internal class StoreBackupApplier @Inject constructor(
             hiddenApps = before.layout.hiddenApps,
             popupContent = before.layout.popupContent,
             iconChoices = null,
+            listedShortcuts = before.layout.listedShortcuts,
         ),
         extras = AppliedExtras(
             widgets = before.layout.widgets,
@@ -487,8 +537,10 @@ private const val MIN_STACK_MEMBERS = 2
 /** Personal and work app rows are what a backup carries; Private Space rows are never its to touch. */
 private fun AppKey.inBackupScope(): Boolean = profile != LibraryProfileKind.Private
 
-private fun FolderMember.inBackupScope(): Boolean =
-    this is FolderMember.App && key.inBackupScope()
+private fun FolderMember.inBackupScope(listed: Set<ShortcutKey> = emptySet()): Boolean = when (this) {
+    is FolderMember.App -> key.inBackupScope()
+    is FolderMember.Shortcut -> key in listed
+}
 
 private fun requireWritten(written: Boolean) {
     if (!written) throw IllegalStateException(WRITE_REFUSED)

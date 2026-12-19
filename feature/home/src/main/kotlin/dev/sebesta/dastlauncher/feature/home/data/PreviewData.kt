@@ -7,7 +7,14 @@ import dev.sebesta.dastlauncher.core.model.AppIndexStatus
 import dev.sebesta.dastlauncher.core.model.AppProfile
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
+import dev.sebesta.dastlauncher.feature.home.HomeListRow
+import dev.sebesta.dastlauncher.feature.home.HomeSection
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
+import dev.sebesta.dastlauncher.data.library.ProfileKind as StoredProfileKind
 
 /**
  * Sample apps for previews and tests. Czech names file under the basic A to Z letters as the app index does, and Arabic
@@ -69,6 +76,27 @@ internal object PreviewData {
 
     val apps: List<AppEntry> = sections.flatMap { it.entries }
 
+    /** A listed PWA for previews: filed under its own name, owned by the preview browser. */
+    val previewShortcut = HomeShortcut(
+        key = ShortcutKey("preview.browser", "preview-pwa", StoredProfileKind.Personal),
+        label = "Mastodon",
+        systemLabel = "Mastodon",
+        ownerLabel = "Browser",
+        ownerEntry = apps.first { it.label == "Browser" },
+        profileKind = ProfileKind.Personal,
+        isListed = true,
+        state = ResolvedShortcut.State.Ready,
+    )
+
+    /** The alphabetical list as home shows it now, with the preview shortcut under M. */
+    val homeSections: List<HomeSection> = sections.map { section ->
+        val rows = section.entries.map { HomeListRow.App(it) as HomeListRow }
+        HomeSection(
+            label = section.label,
+            rows = if (section.label == "M") rows + HomeListRow.Shortcut(previewShortcut) else rows,
+        )
+    }
+
     val favourites: List<AppEntry> =
         listOf("Phone", "Messages", "Browser", "Camera", "Maps", "Music").map { label ->
             apps.first { it.label == label }
@@ -99,7 +127,9 @@ internal object PreviewData {
     private val previewFolder = HomeFavourite.Folder(
         id = PREVIEW_FOLDER_ID,
         name = "Work",
-        members = listOf("Docs", "Drive", "Tasks").map { label -> apps.first { it.label == label } },
+        members = listOf("Docs", "Drive", "Tasks").map { label ->
+            HomeFolderMember.App(apps.first { it.label == label })
+        },
     )
 
     /** The favourites with a folder of three other apps second, so it sits inside the first screen of the column. */

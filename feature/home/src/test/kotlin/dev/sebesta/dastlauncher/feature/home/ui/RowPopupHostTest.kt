@@ -74,7 +74,7 @@ class RowPopupHostTest {
     private fun show(rowPopup: HomeRowPopup? = null) {
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             preferences = HomePreferences(),
             rowPopup = rowPopup,
         )
@@ -143,7 +143,7 @@ class RowPopupHostTest {
                 HomeScreen(
                     HomeUiState.Ready(
                         favouriteItems = PreviewData.favouriteItems,
-                        sections = PreviewData.sections,
+                        sections = PreviewData.homeSections,
                         preferences = HomePreferences(),
                         rowPopup = rowPopup,
                     ),
@@ -172,7 +172,7 @@ class RowPopupHostTest {
                 HomeScreen(
                     HomeUiState.Ready(
                         favouriteItems = PreviewData.favouriteItems,
-                        sections = PreviewData.sections,
+                        sections = PreviewData.homeSections,
                         preferences = HomePreferences(),
                         rowPopup = rowPopup,
                     ),

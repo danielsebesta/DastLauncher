@@ -58,7 +58,7 @@ internal class HomeWidgetScreenshotTest(private val variant: ScreenshotVariant) 
     fun matchesGolden() {
         val state = HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems.take(VISIBLE_FAVOURITES),
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             preferences = HomePreferences(showAlphabetOnHome = true),
         )
         composeRule.setContent {

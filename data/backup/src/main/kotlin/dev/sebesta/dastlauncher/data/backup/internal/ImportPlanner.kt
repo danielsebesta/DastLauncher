@@ -19,6 +19,7 @@ import dev.sebesta.dastlauncher.data.backup.ImportRefused
 import dev.sebesta.dastlauncher.data.backup.ImportRequest
 import dev.sebesta.dastlauncher.data.backup.ImportSummary
 import dev.sebesta.dastlauncher.data.backup.InstalledApp
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.ProfileKind
 import dev.sebesta.dastlauncher.data.backup.SettingKey
@@ -49,14 +50,20 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
     val icons = appliedIcons(document, invalid, selected, request.device, index, draft)
     val widgets = appliedWidgets(document, invalid, selected, request.device, index, draft)
     val usage = appliedUsage(document, invalid, selected, request.device, index, draft)
+    val listed = appliedListedShortcuts(document, invalid, selected, request.device, index, draft)
     val counts = changedCounts(
         request,
         settings,
-        PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage),
+        PlannedLists(favourites, folders, renames, hidden, popupContent, icons, widgets, usage, listed),
     )
     return ImportPlan(
         warnings = warnings(document, request.device, index, request.ready.missingSections),
-        counts = ImportCounts(draft.missingApps, draft.missingIconPacks, draft.missingWorkProfiles),
+        counts = ImportCounts(
+            draft.missingApps,
+            draft.missingIconPacks,
+            draft.missingWorkProfiles,
+            draft.missingShortcuts,
+        ),
         skipped = draft.skipped,
         invalidSections = invalid,
         applied = AppliedBackup(
@@ -68,6 +75,7 @@ private fun buildPlan(request: ImportRequest): ImportPlan {
             hiddenApps = hidden,
             popupContent = popupContent,
             iconChoices = icons,
+            listedShortcuts = listed,
         ),
         extras = AppliedExtras(
             widgets = widgets,
@@ -195,5 +203,28 @@ private fun appliedUsage(
     } else {
         records.distinctBy { Triple(it.kind, it.key, it.profileKind) }
             .filter { keepUsage(it, device, index, draft) }
+    }
+}
+
+/**
+ * The listed registry the restore writes, or null when it writes nothing: the section was not
+ * selected, was unreadable, or the file does not carry it at all. A missing section keeps the
+ * registry on this phone exactly as it is, placements included.
+ */
+private fun appliedListedShortcuts(
+    document: BackupDocument,
+    invalid: Set<BackupSection>,
+    selected: Set<BackupSection>,
+    device: DeviceSnapshot,
+    index: InstalledIndex,
+    draft: ImportDraft,
+): List<ListedShortcut>? {
+    val records = document.layout.listedShortcuts
+    val open = sectionOpen(BackupSection.LISTED_SHORTCUTS, selected, invalid)
+    return if (records == null || !open) {
+        null
+    } else {
+        records.distinctBy { Triple(it.packageName, it.shortcutId, it.profileKind) }
+            .filter { listed -> keepListed(listed, device, index, draft) }
     }
 }

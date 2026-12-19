@@ -7,6 +7,7 @@ import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.LaunchHistoryEntry
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -97,7 +98,7 @@ class SuggestedAppsTest {
         val folder = HomeFavourite.Folder(
             id = 7L,
             name = "Media",
-            members = listOf(app("Music")),
+            members = listOf(HomeFolderMember.App(app("Music"))),
         )
         val hidden = app("News").copy(hiddenLevel = HiddenLevel.SearchOnly)
         val never = app("Notes").copy(hiddenLevel = HiddenLevel.Never)

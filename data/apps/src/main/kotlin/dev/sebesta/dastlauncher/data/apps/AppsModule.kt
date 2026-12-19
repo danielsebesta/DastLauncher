@@ -30,6 +30,12 @@ internal interface AppsModule {
     fun appShortcuts(shortcuts: LauncherAppsShortcuts): AppShortcuts
 
     @Binds
+    fun shortcutResolver(resolver: LauncherAppsShortcutResolver): ShortcutResolver
+
+    @Binds
+    fun labelSections(sections: SystemLabelSections): LabelSections
+
+    @Binds
     fun activityStarter(starter: LauncherAppsActivityStarter): ActivityStarter
 
     @Binds

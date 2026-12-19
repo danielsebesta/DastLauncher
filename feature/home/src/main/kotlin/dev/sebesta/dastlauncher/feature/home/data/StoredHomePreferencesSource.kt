@@ -20,7 +20,8 @@ internal class StoredHomePreferencesSource @Inject constructor(
     override val preferences: Flow<HomePreferences> = combine(
         store.settings,
         settings.home,
-    ) { stored, home ->
+        settings.appearance,
+    ) { stored, home, appearance ->
         HomePreferences(
             thumbSide = home.thumbSide,
             tickPerLetter = home.tickPerLetter,
@@ -34,6 +35,8 @@ internal class StoredHomePreferencesSource @Inject constructor(
             blockOffsetDp = home.blockOffsetDp,
             statusBarVisible = !home.hideStatusBar,
             privateSpaceHideWhenLocked = home.privateSpaceHideWhenLocked,
+            themedIcons = appearance.themedIcons,
+            deriveGlyph = appearance.iconTweaks.deriveGlyph,
         )
     }
 }

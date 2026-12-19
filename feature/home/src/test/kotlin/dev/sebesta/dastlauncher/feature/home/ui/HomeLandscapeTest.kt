@@ -62,13 +62,13 @@ class HomeLandscapeTest {
 
     private fun noFavourites() = HomeUiState.Ready(
         favouriteItems = emptyList(),
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         suggestedApps = PreviewData.suggestedApps,
     )
 
     private fun manyFavourites() = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         suggestedApps = PreviewData.suggestedApps,
     )
 

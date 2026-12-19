@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.backup.BackupFolder
 import dev.sebesta.dastlauncher.data.backup.Favourite
 import dev.sebesta.dastlauncher.data.backup.HiddenApp
 import dev.sebesta.dastlauncher.data.backup.IconChoice
+import dev.sebesta.dastlauncher.data.backup.ListedShortcut
 import dev.sebesta.dastlauncher.data.backup.PopupContentBlock
 import dev.sebesta.dastlauncher.data.backup.PopupContentOverride
 import dev.sebesta.dastlauncher.data.backup.UsageRecord
@@ -50,6 +51,26 @@ internal fun popupContentNode(choice: PopupContentOverride): JsonValue.Obj = app
         ),
     ),
 )
+
+internal fun listedShortcutNode(listed: ListedShortcut): JsonValue.Obj {
+    val fields = linkedMapOf<String, JsonValue>(
+        "packageName" to JsonValue.Str(listed.packageName),
+        "shortcutId" to JsonValue.Str(listed.shortcutId),
+        "profileKind" to JsonValue.Str(listed.profileKind.wire),
+    )
+    listed.favouriteOrder?.let { fields["favouriteOrder"] = JsonValue.Num(it.toString()) }
+    listed.folder?.let { folder ->
+        fields["folder"] = JsonValue.Obj(
+            linkedMapOf(
+                "name" to JsonValue.Str(folder.name),
+                "order" to JsonValue.Num(folder.order.toString()),
+                "memberOrder" to JsonValue.Num(folder.memberOrder.toString()),
+            ),
+        )
+    }
+    listed.customLabel?.let { fields["customLabel"] = JsonValue.Str(it) }
+    return JsonValue.Obj(fields)
+}
 
 internal fun widgetNode(widget: WidgetPlacement): JsonValue.Obj {
     val fields = linkedMapOf<String, JsonValue>(

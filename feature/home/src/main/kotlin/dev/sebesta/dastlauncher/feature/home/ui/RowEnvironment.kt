@@ -13,6 +13,9 @@ import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.feature.home.HomeEvent
 import dev.sebesta.dastlauncher.feature.home.HomeFolderEvent
+import dev.sebesta.dastlauncher.feature.home.HomeShortcut
+import dev.sebesta.dastlauncher.feature.home.ShortcutRowIcon
+import dev.sebesta.dastlauncher.feature.home.ShortcutSheetOriginState
 import dev.sebesta.dastlauncher.feature.home.data.RowNotifications
 import kotlin.math.roundToInt
 
@@ -48,6 +51,20 @@ internal data class RowEnvironment(
     val reducedMotion: Boolean = false,
     val onReorderFavourite: (Int, Int) -> Unit = { _, _ -> },
     val onDismissSuggestion: (AppEntry) -> Unit = {},
+    /** A shortcut row was tapped, with its bounds for the start animation. */
+    val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit = { _, _ -> },
+    /** A shortcut row asked for its sheet (long-press, swipe, keyboard or TalkBack action). */
+    val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit = { _, _ -> },
+    /**
+     * Loads a shortcut's icon bitmap at [sizePx], or null for the letter plate. Supplied by the route from
+     * the resolver; rows never ask the system themselves.
+     */
+    val loadShortcutIcon: (suspend (HomeShortcut, Int) -> ShortcutRowIcon?)? = null,
+    /**
+     * Changes when a shortcut icon must be asked for again in another style: the themed switch or
+     * the derived-glyph setting flipped. A row keys its icon load on it, as an app row re-asks.
+     */
+    val shortcutIconRevision: Int = 0,
 )
 
 /**
@@ -68,6 +85,8 @@ private data class RowEventHandlers(
     val onRowPopup: (AppEntry, SourceBounds) -> Unit,
     val onReorderFavourite: (Int, Int) -> Unit,
     val onDismissSuggestion: (AppEntry) -> Unit,
+    val onShortcutLaunch: (HomeShortcut, SourceBounds?) -> Unit,
+    val onShortcutOptions: (HomeShortcut, ShortcutSheetOriginState) -> Unit,
 )
 
 /** Everything a row needs from the screen around it, wired to home events. */
@@ -77,6 +96,10 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
     val handlers = rememberRowEventHandlers(onEvent)
     val thumbSide = scene.state.preferences.thumbSide
     val showFavouriteLabels = scene.state.preferences.showFavouriteLabels
+    val shortcutIconRevision = listOf(
+        scene.state.preferences.themedIcons,
+        scene.state.preferences.deriveGlyph,
+    ).hashCode()
     // Wrapped once per map and handed over as state: the environment itself stays the same instance when
     // only notifications change, so rows keep their remembered lambdas and actions.
     val wrappedNotifications = remember(scene.state.notifications) { RowNotifications(scene.state.notifications) }
@@ -91,6 +114,8 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
         gestures.drag,
         scene.column.reducedMotion,
         handlers,
+        scene.loadShortcutRowIcon,
+        shortcutIconRevision,
     ) {
         RowEnvironment(
             thumbSide = thumbSide,
@@ -111,6 +136,10 @@ internal fun rowEnvironment(scene: HomeScene, onEvent: (HomeEvent) -> Unit): Row
             reducedMotion = scene.column.reducedMotion,
             onReorderFavourite = handlers.onReorderFavourite,
             onDismissSuggestion = handlers.onDismissSuggestion,
+            onShortcutLaunch = handlers.onShortcutLaunch,
+            onShortcutOptions = handlers.onShortcutOptions,
+            loadShortcutIcon = scene.loadShortcutRowIcon,
+            shortcutIconRevision = shortcutIconRevision,
         )
     }
 }
@@ -130,6 +159,12 @@ private fun rememberRowEventHandlers(onEvent: (HomeEvent) -> Unit): RowEventHand
             onRowPopup = { app, source -> currentOnEvent(HomeEvent.RowPopupRequested(app, source)) },
             onReorderFavourite = { from, to -> currentOnEvent(HomeEvent.Reorder(from, to)) },
             onDismissSuggestion = { app -> currentOnEvent(HomeEvent.SuggestionDismissed(app)) },
+            onShortcutLaunch = { shortcut, source ->
+                currentOnEvent(HomeEvent.ShortcutRowLaunchRequested(shortcut, source))
+            },
+            onShortcutOptions = { shortcut, origin ->
+                currentOnEvent(HomeEvent.ShortcutOptionsRequested(shortcut, origin))
+            },
         )
     }
 }

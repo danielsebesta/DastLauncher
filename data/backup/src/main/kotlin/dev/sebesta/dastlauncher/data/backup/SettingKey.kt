@@ -106,6 +106,7 @@ object SettingKey {
     const val CLOCK_STYLE_SPACED_THIN: String = "spaced_thin"
     const val CLOCK_STYLE_SPELLED_OUT: String = "spelled_out"
     const val CLOCK_STYLE_DIVIDER: String = "divider"
+    const val CLOCK_STYLE_DOT_MATRIX: String = "dot_matrix"
     const val ONBOARDING_FINISHED: String = "onboarding_finished"
     const val RAIL_TOUCH_STRIP_WIDTH_DP: String = "rail_touch_strip_width_dp"
     const val RAIL_LIFT_OPENS_APP: String = "rail_lift_opens_app"

@@ -42,7 +42,7 @@ class HomeMotionTest {
 
     private fun ready(button: DastButtonState? = DastButtonState()) = HomeUiState.Ready(
         favouriteItems = PreviewData.favouriteItems,
-        sections = PreviewData.sections,
+        sections = PreviewData.homeSections,
         preferences = HomePreferences(),
         dastButton = button,
     )

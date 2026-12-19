@@ -74,7 +74,7 @@ fun AppIcon(
         } else {
             icon?.invoke()
         }
-        if (showLetter) LetterIcon(label, shape)
+        if (showLetter) LetterIcon(label, shape, size)
     }
 }
 
@@ -120,7 +120,8 @@ private val GREYSCALE_MATRIX = ColorMatrix(
 )
 
 @Composable
-private fun LetterIcon(label: String, shape: AppIconShape) {
+private fun LetterIcon(label: String, shape: AppIconShape, size: Dp) {
+    val typography = MaterialTheme.typography.titleMedium
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -130,7 +131,7 @@ private fun LetterIcon(label: String, shape: AppIconShape) {
     ) {
         Text(
             text = label.take(1).uppercase(),
-            style = MaterialTheme.typography.titleMedium,
+            style = typography.copy(fontSize = typography.fontSize * (size / Sizes.AppIcon)),
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
     }

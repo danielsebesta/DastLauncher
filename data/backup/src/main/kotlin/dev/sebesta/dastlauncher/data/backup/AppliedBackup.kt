@@ -12,4 +12,5 @@ data class AppliedBackup(
     val hiddenApps: List<HiddenApp>?,
     val popupContent: List<PopupContentOverride>?,
     val iconChoices: List<IconChoice>?,
+    val listedShortcuts: List<ListedShortcut>? = null,
 )

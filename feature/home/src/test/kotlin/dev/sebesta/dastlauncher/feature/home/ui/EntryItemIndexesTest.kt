@@ -4,6 +4,7 @@ import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
 import dev.sebesta.dastlauncher.core.model.AppSection
 import dev.sebesta.dastlauncher.core.model.ProfileKind
+import dev.sebesta.dastlauncher.feature.home.data.toHomeSection
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -18,7 +19,7 @@ class EntryItemIndexesTest {
                 section = label,
             )
         },
-    )
+    ).toHomeSection()
 
     @Test
     fun settingsIsAlwaysTheLastRailLandingAfterSectionsAndTrailingRows() {

@@ -52,6 +52,14 @@ interface LibraryStore {
     /** Removes [key] from the list, favourites and every folder, with its custom label. */
     suspend fun removeListedShortcut(key: ShortcutKey): Boolean
 
+    /**
+     * Replaces the listed registry with [keys] in one transaction, touching nothing else: favourite
+     * rows, folder memberships and custom labels stay, for the caller (a backup restore) to reconcile
+     * with the placements it carries. False, with nothing written, when any key may not be stored
+     * (private or blank); duplicates are stored once.
+     */
+    suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean
+
     /** Moves the favourite at [fromIndex] to [toIndex]. Both indexes are positions in the current list. */
     suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean
 
@@ -90,6 +98,16 @@ interface LibraryStore {
 
     /** Sets the blocks an app's Row popup hides. An empty set restores the default. Private entries are refused. */
     suspend fun setPopupContent(key: AppKey, hidden: Set<PopupContentBlock>): Boolean
+
+    /**
+     * Everything stored about [key] — listed record, favourite and folder positions, custom label — read
+     * before a removal so the snackbar's Undo can put it back exactly. Null when nothing is stored, or the
+     * key may not be stored (private or blank).
+     */
+    suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot?
+
+    /** Puts a [snapshotShortcut] back, idempotently. False only for a snapshot that may not be stored. */
+    suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean
 
     /**
      * Inserts [target] as a favourite at [index], clamped to the current list, pushing rows below it

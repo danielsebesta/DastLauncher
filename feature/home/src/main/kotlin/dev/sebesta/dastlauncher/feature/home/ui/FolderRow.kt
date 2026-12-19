@@ -1,8 +1,11 @@
 package dev.sebesta.dastlauncher.feature.home.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,6 +14,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onPlaced
@@ -25,10 +29,10 @@ import dev.sebesta.dastlauncher.core.designsystem.shape.AppIconShape
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastLauncherTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
 import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.ThumbSide
 import dev.sebesta.dastlauncher.data.icons.AppIcon
 import dev.sebesta.dastlauncher.feature.home.HomeFavourite
+import dev.sebesta.dastlauncher.feature.home.HomeFolderMember
 import dev.sebesta.dastlauncher.feature.home.R
 import dev.sebesta.dastlauncher.feature.home.data.PreviewData
 import dev.sebesta.dastlauncher.core.designsystem.component.AppRow as DesignSystemAppRow
@@ -51,7 +55,7 @@ internal fun FolderRow(
 ) {
     val key = folderRowId(folder.id)
     val bounds = environment.bounds
-    val count = pluralStringResource(R.plurals.home_folder_app_count, folder.members.size, folder.members.size)
+    val count = pluralStringResource(R.plurals.home_folder_item_count, folder.members.size, folder.members.size)
     val bleed = RowPlateBleed.of(environment.thumbSide, LocalLayoutDirection.current)
     val onClick = remember(environment, folder.id) { { environment.onFolder(folder.id) } }
     // Per row through derived state, as in AppRow: only this folder's own flip recomposes it.
@@ -104,25 +108,43 @@ private fun FolderCount(count: String) {
  * the plate and filled from the start.
  */
 @Composable
-private fun FolderIcons(members: List<AppEntry>) {
-    // One app alone fills the grid's square, so the plate does not look empty around a quarter-size icon.
-    val iconSize = if (members.size == 1) {
-        HomeTokens.FolderIconSize * ICONS_PER_ROW + HomeTokens.FolderIconGap
-    } else {
-        HomeTokens.FolderIconSize
-    }
+private fun FolderIcons(members: List<HomeFolderMember>) {
     val shownRows = remember(members) { members.take(MAX_SHOWN_ICONS).chunked(ICONS_PER_ROW) }
     AppIconContainer(size = Sizes.HomeRowIcon, plate = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
-            shownRows.forEach { rowMembers ->
-                Row(horizontalArrangement = Arrangement.spacedBy(HomeTokens.FolderIconGap)) {
-                    rowMembers.forEach { member ->
-                        AppIcon(
-                            id = member.id,
-                            label = member.label,
-                            shape = AppIconShape.System,
-                            size = iconSize,
-                        )
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val iconSize = if (members.size == 1) maxWidth else (maxWidth - HomeTokens.FolderIconGap) / ICONS_PER_ROW
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(
+                    HomeTokens.FolderIconGap,
+                    Alignment.CenterVertically,
+                ),
+            ) {
+                shownRows.forEach { rowMembers ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(
+                            HomeTokens.FolderIconGap,
+                            Alignment.CenterHorizontally,
+                        ),
+                    ) {
+                        rowMembers.forEach { member ->
+                            when (member) {
+                                is HomeFolderMember.App -> AppIcon(
+                                    id = member.entry.id,
+                                    label = member.entry.label,
+                                    shape = AppIconShape.System,
+                                    size = iconSize,
+                                )
+
+                                is HomeFolderMember.Shortcut -> dev.sebesta.dastlauncher.core.ui.AppIcon(
+                                    label = member.shortcut.label,
+                                    shape = AppIconShape.System,
+                                    size = iconSize,
+                                    showLetter = true,
+                                )
+                            }
+                        }
                     }
                 }
             }

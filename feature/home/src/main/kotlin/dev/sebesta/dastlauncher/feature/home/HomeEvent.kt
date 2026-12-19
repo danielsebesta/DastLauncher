@@ -137,6 +137,32 @@ sealed interface HomeEvent {
 
     data class AppOptionsRequested(val app: AppEntry) : HomeEvent
 
+    /** A tap on a shortcut row (favourite, folder member or list row), with the row's bounds for the start. */
+    data class ShortcutRowLaunchRequested(val shortcut: HomeShortcut, val bounds: SourceBounds?) : HomeEvent
+
+    /** A long-press or swipe on a shortcut row: open its Shortcut sheet. There is no Row popup for it. */
+    data class ShortcutOptionsRequested(
+        val shortcut: HomeShortcut,
+        val origin: ShortcutSheetOriginState = ShortcutSheetOriginState.Home,
+    ) : HomeEvent
+
+    data object ShortcutOptionsDismissed : HomeEvent
+
+    /** An action chosen in the Shortcut sheet, by its stable name in [ShortcutSheetActionName]. */
+    data class ShortcutSheetActionChosen(val action: ShortcutSheetActionName) : HomeEvent
+
+    /** The Shortcut sheet's rename: blank [label] returns the shortcut to its system name. */
+    data class ShortcutRename(val label: String) : HomeEvent
+
+    /** "Undo" in a shortcut removal snackbar: restore the snapshot taken before the removal. */
+    data object ShortcutRemovalUndone : HomeEvent
+
+    /** The Shortcut sheet's Folder page: [member] is the state the user asks for in folder [folderId]. */
+    data class ShortcutFolderMembershipChanged(val folderId: Long, val member: Boolean) : HomeEvent
+
+    /** The Shortcut sheet's Folder page: create a folder named [name] holding the shortcut. */
+    data class ShortcutFolderCreated(val name: String) : HomeEvent
+
     data class AppOptionsRequestedById(val appId: AppEntryId) : HomeEvent
 
     /** The row swipe toward the thumb edge, or "Notifications and shortcuts": open the Row popup out of [bounds]. */
@@ -270,4 +296,15 @@ sealed interface HomeEvent {
      * Home latches it for this start and counts it against the stored maximum.
      */
     data object RailTeachDismissed : HomeEvent
+}
+
+/** One Shortcut sheet action, named for the event that carries the choice. */
+enum class ShortcutSheetActionName {
+    Rename,
+    Folder,
+    OpenOwnerSheet,
+    AddToFavourites,
+    RemoveFromFolder,
+    RemoveFromFavourites,
+    RemoveFromList,
 }

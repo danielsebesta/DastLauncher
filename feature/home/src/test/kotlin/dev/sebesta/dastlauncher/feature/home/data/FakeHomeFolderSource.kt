@@ -6,6 +6,7 @@ import dev.sebesta.dastlauncher.data.apps.libraryKey
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
 import dev.sebesta.dastlauncher.data.library.Folder
 import dev.sebesta.dastlauncher.data.library.FolderMember
+import dev.sebesta.dastlauncher.data.library.ShortcutKey
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
@@ -62,6 +63,42 @@ internal class FakeHomeFolderSource(private val library: FakeHomeLibrarySource) 
         val folder = stored.value.firstOrNull { it.id == folderId } ?: return false
         val members = folder.members.toMutableList()
         val from = members.indexOf(app.member())
+        if (from < 0 || toIndex !in members.indices) return false
+        members.add(toIndex, members.removeAt(from))
+        change(folderId) { it.copy(members = members) }
+        return true
+    }
+
+    override suspend fun createFolder(name: String, shortcut: ShortcutKey): Boolean {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return false
+        val id = nextId++
+        stored.update { it + Folder(id, trimmed, listOf(FolderMember.Shortcut(shortcut))) }
+        library.rows.update { it + FavouriteItem.Folder(id) }
+        return true
+    }
+
+    override suspend fun addMember(folderId: Long, shortcut: ShortcutKey): Boolean {
+        val folder = stored.value.firstOrNull { it.id == folderId } ?: return false
+        val member = FolderMember.Shortcut(shortcut)
+        if (member in folder.members) return false
+        change(folderId) { it.copy(members = it.members + member) }
+        return true
+    }
+
+    override suspend fun removeMember(folderId: Long, shortcut: ShortcutKey): Boolean {
+        val folder = stored.value.firstOrNull { it.id == folderId } ?: return false
+        val member = FolderMember.Shortcut(shortcut)
+        if (member !in folder.members) return false
+        if (folder.members.size == 1) return deleteFolder(folderId)
+        change(folderId) { it.copy(members = it.members - member) }
+        return true
+    }
+
+    override suspend fun moveMember(folderId: Long, shortcut: ShortcutKey, toIndex: Int): Boolean {
+        val folder = stored.value.firstOrNull { it.id == folderId } ?: return false
+        val members = folder.members.toMutableList()
+        val from = members.indexOf(FolderMember.Shortcut(shortcut))
         if (from < 0 || toIndex !in members.indices) return false
         members.add(toIndex, members.removeAt(from))
         change(folderId) { it.copy(members = members) }

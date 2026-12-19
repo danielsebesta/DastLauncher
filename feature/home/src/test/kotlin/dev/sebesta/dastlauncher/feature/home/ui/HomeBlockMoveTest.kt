@@ -47,7 +47,7 @@ class HomeBlockMoveTest {
                 HomeScreen(
                     state = HomeUiState.Ready(
                         favouriteItems = PreviewData.favouriteItems,
-                        sections = PreviewData.sections,
+                        sections = PreviewData.homeSections,
                         movingBlock = true,
                     ),
                     onEvent = { events += it },

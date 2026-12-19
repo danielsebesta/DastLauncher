@@ -32,7 +32,7 @@ internal fun rememberRailPreviewState(
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     return remember(thumbSide, fingerAtEntry, density) {
-        val entries = railEntries(PreviewData.sections)
+        val entries = railEntries(PreviewData.homeSections)
         val layout = with(density) {
             RailLayout.compute(
                 windowWidth = PREVIEW_WIDTH_DP.dp.toPx(),

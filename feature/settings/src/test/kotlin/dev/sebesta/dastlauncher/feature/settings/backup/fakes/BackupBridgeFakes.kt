@@ -1,11 +1,17 @@
 package dev.sebesta.dastlauncher.feature.settings.backup.fakes
 
+import android.graphics.drawable.Drawable
 import dev.sebesta.dastlauncher.core.datastore.InstallIdGuard
 import dev.sebesta.dastlauncher.core.datastore.InstallState
 import dev.sebesta.dastlauncher.core.datastore.LauncherSettingsStore
 import dev.sebesta.dastlauncher.core.designsystem.theme.ThemeMode
 import dev.sebesta.dastlauncher.core.model.AppEntry
 import dev.sebesta.dastlauncher.core.model.AppEntryId
+import dev.sebesta.dastlauncher.core.model.AppProfile
+import dev.sebesta.dastlauncher.data.apps.ResolvedShortcut
+import dev.sebesta.dastlauncher.data.apps.ShortcutResolver
+import dev.sebesta.dastlauncher.data.apps.ShortcutStartResult
+import dev.sebesta.dastlauncher.data.apps.SourceBounds
 import dev.sebesta.dastlauncher.data.library.AppKey
 import dev.sebesta.dastlauncher.data.library.CustomLabel
 import dev.sebesta.dastlauncher.data.library.FavouriteItem
@@ -21,12 +27,16 @@ import dev.sebesta.dastlauncher.data.library.PopupContentBlock
 import dev.sebesta.dastlauncher.data.library.PopupContentOverride
 import dev.sebesta.dastlauncher.data.library.ProfileKind
 import dev.sebesta.dastlauncher.data.library.ShortcutKey
+import dev.sebesta.dastlauncher.data.library.ShortcutSnapshot
 import dev.sebesta.dastlauncher.data.media.HeadphoneConnection
 import dev.sebesta.dastlauncher.data.media.MusicAppPackageWriter
 import dev.sebesta.dastlauncher.data.media.MusicAppRepository
 import dev.sebesta.dastlauncher.data.media.MusicAppSuggestion
 import dev.sebesta.dastlauncher.data.search.preferences.SearchPreferences
 import dev.sebesta.dastlauncher.data.settings.SettingsRepository
+import dev.sebesta.dastlauncher.data.shortcuts.AppShortcut
+import dev.sebesta.dastlauncher.data.shortcuts.PinRequestResult
+import dev.sebesta.dastlauncher.data.shortcuts.ShortcutRepository
 import dev.sebesta.dastlauncher.data.usagebreaker.UsageBreakerPauseSettings
 import dev.sebesta.dastlauncher.data.widgets.WidgetStackLimits
 import dev.sebesta.dastlauncher.feature.settings.backup.BackupUndoCopyStore
@@ -38,10 +48,12 @@ import dev.sebesta.dastlauncher.feature.widgets.data.WidgetStackRecord
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import java.io.IOException
 import kotlin.time.Duration
+import dev.sebesta.dastlauncher.core.model.ProfileKind as ModelProfileKind
 
 /** An in-memory [LibraryStore] with the room store's answers for the writes the bridges make. */
 internal class InMemoryBackupLibraryStore(
@@ -78,8 +90,16 @@ internal class InMemoryBackupLibraryStore(
         return true
     }
 
+    @Suppress("ReturnCount")
     override suspend fun removeFavourite(target: LibraryTarget): Boolean {
         val item = target.toFavouriteItem() ?: return false
+        // A listed shortcut loses only its favourite row; any other shortcut is unpinned everywhere.
+        val listed = target is LibraryTarget.Shortcut && target.key in listedShortcutsState.value
+        if (listed) {
+            if (item !in favouritesState.value) return false
+            favouritesState.update { current -> current.filterNot { it == item } }
+            return true
+        }
         if (item !in favouritesState.value && !inAnyFolder(target)) return false
         favouritesState.update { current -> current.filterNot { it == item } }
         removeFromFolders(target)
@@ -99,8 +119,21 @@ internal class InMemoryBackupLibraryStore(
         listedShortcutsState.update { current -> current.filterNot { it == key } }
         favouritesState.update { current -> current.filterNot { it == FavouriteItem.Shortcut(key) } }
         removeFromFolders(LibraryTarget.Shortcut(key))
+        labelsState.update { current -> current.filterNot { it.target == LibraryTarget.Shortcut(key) } }
         return true
     }
+
+    override suspend fun replaceListedShortcuts(keys: List<ShortcutKey>): Boolean {
+        if (keys.any { it.profile == ProfileKind.Private || it.packageName.isBlank() || it.shortcutId.isBlank() }) {
+            return false
+        }
+        listedShortcutsState.value = keys.distinct()
+        return true
+    }
+
+    override suspend fun snapshotShortcut(key: ShortcutKey): ShortcutSnapshot? = null
+
+    override suspend fun restoreShortcut(snapshot: ShortcutSnapshot): Boolean = false
 
     override suspend fun moveFavourite(fromIndex: Int, toIndex: Int): Boolean {
         val current = favouritesState.value
@@ -211,7 +244,8 @@ internal class InMemoryBackupLibraryStore(
     }
 
     private fun isPinned(target: LibraryTarget, item: FavouriteItem): Boolean =
-        item in favouritesState.value || inAnyFolder(target)
+        item in favouritesState.value || inAnyFolder(target) ||
+            (target is LibraryTarget.Shortcut && target.key in listedShortcutsState.value)
 
     private fun removeFromFolders(target: LibraryTarget) {
         val member = target.toFolderMember() ?: return
@@ -498,4 +532,72 @@ internal class FailingSettingsRepository(
     override suspend fun setGestures(
         bindings: dev.sebesta.dastlauncher.core.gestures.GestureBindings,
     ): Unit = throw IOException("store refused")
+}
+
+/**
+ * Answers every key Ready in the first profile of the key's stored kind, Unavailable when the index
+ * offers no such profile: the liveness question an import asks, with no system behind it.
+ */
+internal class FakeShortcutResolver : ShortcutResolver {
+    override val changes: Flow<String> = emptyFlow()
+
+    override suspend fun resolve(
+        keys: Collection<ShortcutKey>,
+        profiles: List<AppProfile>,
+    ): Map<ShortcutKey, ResolvedShortcut> = keys.associateWith { key ->
+        val wanted = when (key.profile) {
+            ProfileKind.Personal -> ModelProfileKind.Personal
+            ProfileKind.Work -> ModelProfileKind.Work
+            ProfileKind.Private -> null
+        }
+        val profile = wanted?.let { kind -> profiles.firstOrNull { it.kind == kind } }
+        ResolvedShortcut(
+            key = key,
+            label = key.packageName,
+            ownerLabel = null,
+            activityName = null,
+            profileKind = profile?.kind ?: ModelProfileKind.Personal,
+            profileSerial = profile?.serial,
+            state = if (profile == null) {
+                ResolvedShortcut.State.Unavailable
+            } else {
+                ResolvedShortcut.State.Ready
+            },
+        )
+    }
+
+    override suspend fun icon(
+        key: ShortcutKey,
+        profiles: List<AppProfile>,
+        densityDpi: Int,
+    ): Drawable? = null
+
+    override suspend fun start(
+        key: ShortcutKey,
+        profiles: List<AppProfile>,
+        sourceBounds: SourceBounds?,
+    ): ShortcutStartResult = ShortcutStartResult.Refused
+
+    override fun invalidateAll() = Unit
+}
+
+/** Records pinned-set reports and answers like a launcher without the home role. */
+internal class FakeShortcutRepository : ShortcutRepository {
+    val pinnedReports = mutableListOf<Pair<AppEntryId, List<String>>>()
+
+    override fun isHost(): Boolean = false
+
+    override fun cached(app: AppEntry): List<AppShortcut>? = null
+
+    override suspend fun load(app: AppEntry): List<AppShortcut> = emptyList()
+
+    override suspend fun icon(app: AppEntry, shortcutId: String, sizePx: Int): android.graphics.Bitmap? = null
+
+    override fun start(app: AppEntryId, shortcutId: String): Boolean = false
+
+    override fun requestPin(app: AppEntryId, shortcutId: String): PinRequestResult = PinRequestResult.NotHost
+
+    override fun reportPinnedSet(app: AppEntryId, shortcutIds: List<String>) {
+        pinnedReports += app to shortcutIds
+    }
 }

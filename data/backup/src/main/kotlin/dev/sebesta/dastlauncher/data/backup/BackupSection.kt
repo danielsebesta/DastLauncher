@@ -9,4 +9,5 @@ enum class BackupSection(val label: String) {
     ICON_CHOICES("Icon choices"),
     WIDGETS("Widgets"),
     USAGE_HISTORY("Usage history"),
+    LISTED_SHORTCUTS("Listed shortcuts"),
 }

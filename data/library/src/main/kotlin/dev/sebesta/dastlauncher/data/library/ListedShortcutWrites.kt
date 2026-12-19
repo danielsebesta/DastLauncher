@@ -24,3 +24,19 @@ internal suspend fun LibraryDatabase.removeListedShortcut(key: ShortcutKey): Boo
         listed || unpinned
     }
 }
+
+/**
+ * Replaces the registry alone. Every key is checked before anything is written, so a private or blank
+ * key refuses the whole replacement instead of half of it landing.
+ */
+internal suspend fun LibraryDatabase.replaceListedShortcuts(keys: List<ShortcutKey>): Boolean {
+    val rows = keys.distinct().map { key ->
+        val identity = key.identity() ?: return false
+        key.toListedEntity(identity)
+    }
+    return withWriteTransaction {
+        listedShortcutDao().deleteAll()
+        rows.forEach { row -> listedShortcutDao().insert(row) }
+        true
+    }
+}

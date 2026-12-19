@@ -35,6 +35,13 @@ data class HomePreferences(
      * Android 16+, where the system's flag wins.
      */
     val privateSpaceHideWhenLocked: Boolean = false,
+    /**
+     * Themed icons and derived glyphs, as the appearance settings hold them. A shortcut row's icon
+     * is asked for again when either changes, the same way an app row's is; without them here the
+     * row would keep the picture it first loaded until it left the screen.
+     */
+    val themedIcons: Boolean = false,
+    val deriveGlyph: Boolean = false,
 ) {
     /** The width the rail takes from the column; none while the rail is hidden. */
     val railWidthDp: Int get() = if (showRail) stripWidthDp else 0

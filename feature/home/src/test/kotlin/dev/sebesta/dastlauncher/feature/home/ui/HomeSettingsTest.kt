@@ -54,7 +54,7 @@ class HomeSettingsTest {
     private fun ready(thumbSide: ThumbSide = ThumbSide.Right, preferences: HomePreferences? = null) =
         HomeUiState.Ready(
             favouriteItems = PreviewData.favouriteItems,
-            sections = PreviewData.sections,
+            sections = PreviewData.homeSections,
             preferences = preferences ?: HomePreferences(thumbSide = thumbSide),
         )
 

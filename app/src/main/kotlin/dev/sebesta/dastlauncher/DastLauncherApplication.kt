@@ -14,6 +14,7 @@ import dev.sebesta.dastlauncher.feature.glance.summary.digest.SummaryScheduleArm
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -74,6 +75,11 @@ class DastLauncherApplication : Application() {
         applicationScope.launch {
             appIconLoader.revision.drop(1).collect { scheduleIconWarmup() }
         }
+    }
+
+    override fun onTerminate() {
+        applicationScope.cancel()
+        super.onTerminate()
     }
 
     private fun scheduleIconWarmup() {

@@ -2,7 +2,7 @@
 <resources>
   <string name="media_card_open_session">פתיחת %1$s</string>
   <string name="media_card_show">הצגה</string>
-  <string name="media_card_switch_session">החלפת נגן, %1$s</string>
+  <string name="media_card_dismiss">השהיה והסתרה</string>
   <string name="media_card_previous">הרצועה הקודמת</string>
   <string name="media_card_next">הרצועה הבאה</string>
   <string name="media_card_play">הפעלה</string>

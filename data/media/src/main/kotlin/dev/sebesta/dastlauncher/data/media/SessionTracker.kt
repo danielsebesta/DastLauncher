@@ -82,6 +82,8 @@ internal class SessionTracker(
         val metadata = controller.metadata()
         val title = SessionFields.titleOf(metadata)
         val artist = SessionFields.artistOf(metadata)
+        val track = SessionFields.trackOf(metadata, title, artist)
+        val hiding = CardHiding.after(previous, state, track)
         val pausedAt =
             if (state == MediaPlaybackState.Paused) {
                 previous?.pausedAt ?: clock()
@@ -95,16 +97,16 @@ internal class SessionTracker(
             profileKind = profileKind,
             playbackState = state,
             transportActions = SessionFields.actionsOf(playback),
-            track = SessionFields.trackOf(metadata, title, artist),
+            track = track,
             title = title.orEmpty(),
             artist = artist.orEmpty(),
             durationMs = SessionFields.durationMsOf(metadata),
             positionMs = SessionFields.positionMsOf(playback, state),
-            seekable = SessionFields.seekable(playback),
             artwork = SessionFields.artworkOf(metadata),
             pausedAt = pausedAt,
-            locallyHidden = previous?.locallyHidden ?: false,
-            hiddenTrack = previous?.hiddenTrack,
+            locallyHidden = hiding.hidden,
+            hiddenTrack = hiding.track,
+            pausedSinceHidden = hiding.pausedSinceHidden,
         )
     }
 

@@ -54,7 +54,7 @@ class MediaCardTrackTransitionTest {
         artist = artist,
         showAlbumArt = true,
         albumArt = art,
-        progress = MediaCardProgress(positionMs = positionMs, durationMs = 200_000L, seekable = true),
+        progress = MediaCardProgress(positionMs = positionMs, durationMs = 200_000L),
         transport = MediaCardTransport(
             showPrevious = true,
             previousEnabled = true,
@@ -65,7 +65,6 @@ class MediaCardTrackTransitionTest {
             showStop = false,
             stopEnabled = false,
         ),
-        sessionSwitcherLabel = null,
         sessionAppLabel = "Music",
     )
 

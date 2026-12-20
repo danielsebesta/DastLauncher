@@ -15,11 +15,11 @@ internal data class SessionState(
     val artist: String,
     val durationMs: Long,
     val positionMs: Long,
-    val seekable: Boolean,
     val artwork: android.graphics.Bitmap?,
     val pausedAt: Instant?,
     val locallyHidden: Boolean = false,
     val hiddenTrack: MediaTrackIdentity? = null,
+    val pausedSinceHidden: Boolean = false,
 ) {
     fun toSnapshot() = MediaSessionSnapshot(
         packageName = controller.packageName,
@@ -31,7 +31,6 @@ internal data class SessionState(
         track = track,
         durationMs = durationMs,
         locallyHidden = locallyHidden,
-        hiddenTrack = hiddenTrack,
         pausedAt = pausedAt,
     )
 }

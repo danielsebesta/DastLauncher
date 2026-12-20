@@ -13,7 +13,6 @@ internal data class MediaSessionSnapshot(
     val track: MediaTrackIdentity,
     val durationMs: Long,
     val locallyHidden: Boolean = false,
-    val hiddenTrack: MediaTrackIdentity? = null,
     val pausedAt: Instant? = null,
 ) {
     override fun toString(): String =

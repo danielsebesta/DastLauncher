@@ -1,12 +1,10 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
@@ -16,48 +14,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
 
 @Composable
-internal fun MediaCardLayout(
-    state: MediaCardState,
-    snapshot: TrackSnapshot,
-    direction: TrackChangeDirection,
-    announcedLabel: String,
-    onEvent: (MediaCardEvent) -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(Spacing.Large),
-        verticalArrangement = Arrangement.spacedBy(Spacing.ExtraSmall),
-    ) {
-        MediaCardHeader(state, snapshot, direction, announcedLabel, onEvent)
-        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-            state.progress?.let { progress ->
-                MediaProgressLine(
-                    progress = progress,
-                    playing = state.transport.isPlaying,
-                    onSeek = { onEvent(MediaCardEvent.SeekTo(it)) },
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TransportRow(transport = state.transport, onEvent = onEvent)
-                state.sessionSwitcherLabel?.let { label ->
-                    SessionSwitcherChip(label = label, onClick = { onEvent(MediaCardEvent.StepSession) })
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MediaCardHeader(
+internal fun BoxScope.MediaCardLayout(
     state: MediaCardState,
     snapshot: TrackSnapshot,
     direction: TrackChangeDirection,
@@ -65,47 +26,77 @@ private fun MediaCardHeader(
     onEvent: (MediaCardEvent) -> Unit,
 ) {
     val openLabel = stringResource(R.string.media_card_open_session, state.sessionAppLabel)
-    val playPauseLabel = stringResource(
-        if (state.transport.isPlaying) R.string.media_card_pause else R.string.media_card_play,
-    )
+    val actions = cardActions(state.transport, openLabel, onEvent)
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.Large),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = Spacing.Medium, end = Spacing.ExtraSmall)
+            .padding(vertical = Spacing.Medium),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.Medium),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = state.sessionAppLabel,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            TrackIdentity(
-                snapshot = snapshot,
-                direction = direction,
-                announcedLabel = announcedLabel,
-                openLabel = openLabel,
-                playPauseLabel = playPauseLabel,
-                onPlayPause = { onEvent(MediaCardEvent.PlayPause) },
-                onOpen = { onEvent(MediaCardEvent.OpenSession) },
-                modifier = Modifier.semantics {
-                    customActions = listOf(
-                        CustomAccessibilityAction(openLabel) {
-                            onEvent(MediaCardEvent.OpenSession)
-                            true
-                        },
-                    )
-                },
-            )
-        }
         if (state.showAlbumArt) {
             CoverThumbnail(
                 snapshot = snapshot,
                 direction = direction,
-                onPlayPause = { onEvent(MediaCardEvent.PlayPause) },
                 onOpen = { onEvent(MediaCardEvent.OpenSession) },
             )
         }
+        TrackIdentity(
+            snapshot = snapshot,
+            direction = direction,
+            announcedLabel = announcedLabel,
+            openLabel = openLabel,
+            onOpen = { onEvent(MediaCardEvent.OpenSession) },
+            modifier = Modifier
+                .weight(1f)
+                .semantics { customActions = actions },
+        )
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            TransportRow(transport = state.transport, onEvent = onEvent)
+        }
+    }
+    state.progress?.let { progress ->
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            MediaProgressHairline(
+                progress = progress,
+                playing = state.transport.isPlaying,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(horizontal = Spacing.Large),
+            )
+        }
+    }
+}
+
+@Composable
+private fun cardActions(
+    transport: MediaCardTransport,
+    openLabel: String,
+    onEvent: (MediaCardEvent) -> Unit,
+): List<CustomAccessibilityAction> {
+    val previousLabel = stringResource(R.string.media_card_previous)
+    val dismissLabel = stringResource(R.string.media_card_dismiss)
+    return buildList {
+        add(
+            CustomAccessibilityAction(openLabel) {
+                onEvent(MediaCardEvent.OpenSession)
+                true
+            },
+        )
+        if (transport.showPrevious && transport.previousEnabled) {
+            add(
+                CustomAccessibilityAction(previousLabel) {
+                    onEvent(MediaCardEvent.Previous)
+                    true
+                },
+            )
+        }
+        add(
+            CustomAccessibilityAction(dismissLabel) {
+                onEvent(MediaCardEvent.Dismiss)
+                true
+            },
+        )
     }
 }

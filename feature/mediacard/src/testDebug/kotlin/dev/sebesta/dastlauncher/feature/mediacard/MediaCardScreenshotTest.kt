@@ -117,13 +117,12 @@ internal class MediaCardScreenshotTest(
     internal enum class ScreenState {
         Playing {
             override fun state(artwork: ImageBitmap, rtl: Boolean): MediaCardState =
-                MediaCardPreviewData.playing.copy(albumArt = artwork, sessionSwitcherLabel = null).localized(rtl)
+                MediaCardPreviewData.playing.copy(albumArt = artwork).localized(rtl)
         },
         Paused {
             override fun state(artwork: ImageBitmap, rtl: Boolean): MediaCardState =
                 MediaCardPreviewData.playing.copy(
                     albumArt = artwork,
-                    sessionSwitcherLabel = null,
                     transport = MediaCardPreviewData.playing.transport.copy(isPlaying = false),
                 ).localized(rtl)
         },
@@ -132,16 +131,14 @@ internal class MediaCardScreenshotTest(
                 MediaCardPreviewData.playing.copy(
                     albumArt = null,
                     showAlbumArt = true,
-                    sessionSwitcherLabel = null,
                 ).localized(rtl)
         },
-        LongTitleAndMultiSession {
+        LongTitle {
             override fun state(artwork: ImageBitmap, rtl: Boolean): MediaCardState =
                 MediaCardPreviewData.playing.copy(
                     title = LONG_TITLE_CZECH,
                     artist = LONG_ARTIST_CZECH,
                     albumArt = artwork,
-                    sessionSwitcherLabel = "1/2",
                 ).localized(rtl, long = true)
         },
         ;

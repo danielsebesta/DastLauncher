@@ -2,7 +2,7 @@
 <resources>
   <string name="media_card_open_session">%1$s megnyitása</string>
   <string name="media_card_show">Megjelenítés</string>
-  <string name="media_card_switch_session">Lejátszó váltása: %1$s</string>
+  <string name="media_card_dismiss">Szüneteltetés és elrejtés</string>
   <string name="media_card_previous">Előző szám</string>
   <string name="media_card_next">Következő szám</string>
   <string name="media_card_play">Lejátszás</string>

@@ -10,6 +10,5 @@ data class MediaCardState(
     val albumArt: ImageBitmap?,
     val progress: MediaCardProgress?,
     val transport: MediaCardTransport,
-    val sessionSwitcherLabel: String?,
     val sessionAppLabel: String,
 )

@@ -2,10 +2,10 @@ package dev.sebesta.dastlauncher.feature.mediacard
 
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -30,10 +30,10 @@ fun MediaCard(
         val showCard = motion != MediaCardMotion.Collapsing
         val enter =
             fadeIn(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                slideInVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) { it / 2 }
+                expandVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
         val exit =
-            fadeOut(animationSpec = MaterialTheme.motionScheme.defaultEffectsSpec()) +
-                slideOutVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()) { it / 2 }
+            fadeOut(animationSpec = MaterialTheme.motionScheme.fastEffectsSpec()) +
+                shrinkVertically(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
         AnimatedVisibility(
             visible = showCard,
             enter = enter,
@@ -67,13 +67,17 @@ private fun MediaCardBody(
         trackKey = snapshot.key,
         label = trackAnnouncementLabel(state.title, state.artist, state.sessionAppLabel),
     )
-    MediaCardSurface(onEvent = dispatch, modifier = Modifier.padding(vertical = Spacing.Small)) {
+    MediaCardSurface(
+        resetKey = snapshot.key,
+        onDismiss = { onEvent(MediaCardEvent.Dismiss) },
+        modifier = Modifier.padding(vertical = Spacing.Small),
+    ) {
         MediaCardLayout(state, snapshot, direction, announcedLabel, dispatch)
     }
 }
 
 private fun MediaCardEvent.skipDirection(): TrackChangeDirection? = when (this) {
-    MediaCardEvent.Next, MediaCardEvent.StepSession -> TrackChangeDirection.Next
+    MediaCardEvent.Next -> TrackChangeDirection.Next
     MediaCardEvent.Previous -> TrackChangeDirection.Previous
     else -> null
 }

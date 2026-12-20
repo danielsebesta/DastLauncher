@@ -94,7 +94,6 @@
     <string name="home_recently_installed_title">Son yüklenenler</string>
     <string name="home_recently_installed_dismiss">Kapat</string>
     <string name="home_recently_installed_add_favourite">Favorilere ekle</string>
-    <string name="home_media_session_position">%1$d/%2$d</string>
     <string name="home_suggestion_dismiss">Öneriyi kapat</string>
     <string name="home_suggestions_heading">Önerilen uygulamalar</string>
     <string name="home_rail_teach_hint">Harfe atlamak için kenar boyunca kaydırın</string>

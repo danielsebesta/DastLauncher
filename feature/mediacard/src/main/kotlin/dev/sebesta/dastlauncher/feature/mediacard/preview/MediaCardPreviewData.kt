@@ -23,9 +23,8 @@ internal object MediaCardPreviewData {
             artist = "M83",
             showAlbumArt = true,
             albumArt = null,
-            progress = MediaCardProgress(positionMs = 95_000, durationMs = 240_000, seekable = false),
+            progress = MediaCardProgress(positionMs = 95_000, durationMs = 240_000),
             transport = transport,
-            sessionSwitcherLabel = "1/2",
             sessionAppLabel = "Music",
         )
 }

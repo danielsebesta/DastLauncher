@@ -103,29 +103,23 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
         tracker[key]?.let { it.controller.transportControls().stop() }
     }
 
-    override fun seekTo(positionMs: Long) {
-        val state = tracker[builder.visibleKey ?: return] ?: return
-        if (state.seekable) state.controller.transportControls().seekTo(positionMs.coerceAtLeast(0L))
-    }
-
     override fun hideCard() {
         val state = tracker[builder.visibleKey ?: return] ?: return
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track))
+        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
         recompute()
     }
 
     override fun dismissCard() {
         val state = tracker[builder.visibleKey ?: return] ?: return
         val transport = state.controller.transportControls()
-        transport.pause()
-        transport.stop()
-        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track))
+        if (state.transportActions.canPause()) transport.pause() else transport.stop()
+        tracker.put(state.copy(locallyHidden = true, hiddenTrack = state.track, pausedSinceHidden = false))
         recompute()
     }
 
     override fun showCard() {
         val hidden = tracker.values().firstOrNull { it.locallyHidden } ?: return
-        tracker.put(hidden.copy(locallyHidden = false, hiddenTrack = null))
+        tracker.put(hidden.copy(locallyHidden = false, hiddenTrack = null, pausedSinceHidden = false))
         recompute()
     }
 
@@ -144,11 +138,6 @@ internal class AndroidMediaPlaybackRepository @Inject constructor(
             context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (_: ActivityNotFoundException) {
         }
-    }
-
-    override fun stepSession() {
-        builder.step()
-        recompute()
     }
 
     private fun onIndex(value: AppIndex) {

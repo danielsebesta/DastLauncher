@@ -1,107 +1,96 @@
 package dev.sebesta.dastlauncher.feature.mediacard
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
-import dev.sebesta.dastlauncher.core.designsystem.theme.Sizes
-import dev.sebesta.dastlauncher.core.designsystem.theme.Spacing
-import kotlin.math.abs
+import dev.sebesta.dastlauncher.core.designsystem.theme.DastTheme
+import kotlinx.coroutines.launch
+import kotlin.math.sign
 
 @Composable
 internal fun MediaCardSurface(
-    onEvent: (MediaCardEvent) -> Unit,
+    resetKey: Any,
+    onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
+    content: @Composable BoxScope.() -> Unit,
 ) {
-    var swipeOffset by remember { mutableFloatStateOf(0f) }
-    val thresholdPx = with(LocalDensity.current) { Sizes.MediaSwipeThreshold.toPx() }
+    val offset = remember { Animatable(0f) }
+    var widthPx by remember { mutableFloatStateOf(0f) }
+    val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val dispatch by rememberUpdatedState(onEvent)
+    val dismiss by rememberUpdatedState(onDismiss)
+    val reducedMotion by rememberUpdatedState(DastTheme.reducedMotion)
+    val settleSpec by rememberUpdatedState(MaterialTheme.motionScheme.fastSpatialSpec<Float>())
+    LaunchedEffect(resetKey) { offset.snapTo(0f) }
     Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        modifier = modifier
+            .fillMaxWidth()
+            .onSizeChanged { widthPx = it.width.toFloat() }
+            .graphicsLayer {
+                translationX = offset.value
+                alpha = mediaSwipeAlpha(offset.value, widthPx)
+            }
+            .pointerInput(Unit) {
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        scope.launch {
+                            if (offset.settle(widthPx, reducedMotion, settleSpec)) dismiss()
+                        }
+                    },
+                    onDragCancel = { scope.launch { offset.moveTo(0f, reducedMotion, settleSpec) } },
+                ) { change, amount ->
+                    change.consume()
+                    scope.launch {
+                        val wasPast = mediaSwipeDismisses(offset.value, widthPx)
+                        offset.snapTo(offset.value + amount)
+                        if (!wasPast && mediaSwipeDismisses(offset.value, widthPx)) {
+                            haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                        }
+                    }
+                }
+            },
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
-        Box(
-            modifier = Modifier
-                .pointerInput(Unit) {
-                    detectTapGestures(
-                        onTap = { dispatch(MediaCardEvent.PlayPause) },
-                        onLongPress = {
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            dispatch(MediaCardEvent.OpenSession)
-                        },
-                    )
-                }
-                .pointerInput(thresholdPx) {
-                    detectHorizontalDragGestures(
-                        onDragStart = { swipeOffset = 0f },
-                        onDragEnd = {
-                            when (mediaSwipeAction(swipeOffset, thresholdPx)) {
-                                MediaSwipeAction.Next -> dispatch(MediaCardEvent.Next)
-                                MediaSwipeAction.Previous -> dispatch(MediaCardEvent.Previous)
-                                MediaSwipeAction.None -> Unit
-                            }
-                            swipeOffset = 0f
-                        },
-                        onDragCancel = { swipeOffset = 0f },
-                    ) { change, amount ->
-                        change.consume()
-                        val wasPast = abs(swipeOffset) >= thresholdPx
-                        swipeOffset += amount
-                        if (!wasPast && abs(swipeOffset) >= thresholdPx) {
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        }
-                    }
-                },
-        ) {
-            Box(modifier = Modifier.graphicsLayer { translationX = swipeOffset * SWIPE_FOLLOW_SHARE }) {
-                content()
-            }
-            SkipHint(offsetPx = swipeOffset, thresholdPx = thresholdPx, modifier = Modifier.matchParentSize())
-        }
+        Box(content = content)
     }
 }
 
-@Composable
-private fun SkipHint(offsetPx: Float, thresholdPx: Float, modifier: Modifier = Modifier) {
-    val progress = mediaSwipeProgress(offsetPx, thresholdPx)
-    if (progress == 0f) return
-    val next = progress < 0f
-    Box(
-        modifier = modifier.padding(horizontal = Spacing.ExtraSmall),
-        contentAlignment = if (next) Alignment.CenterEnd else Alignment.CenterStart,
-    ) {
-        Icon(
-            painter = painterResource(
-                if (next) R.drawable.mediacard_ic_skip_next else R.drawable.mediacard_ic_skip_previous,
-            ),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary.copy(alpha = abs(progress)),
-            modifier = Modifier.size(Sizes.RowIcon),
-        )
-    }
+private suspend fun Animatable<Float, AnimationVector1D>.settle(
+    widthPx: Float,
+    reducedMotion: Boolean,
+    spec: FiniteAnimationSpec<Float>,
+): Boolean {
+    val dismissed = mediaSwipeDismisses(value, widthPx)
+    moveTo(if (dismissed) sign(value) * widthPx else 0f, reducedMotion, spec)
+    return dismissed
 }
 
-private const val SWIPE_FOLLOW_SHARE = 0.35f
+private suspend fun Animatable<Float, AnimationVector1D>.moveTo(
+    target: Float,
+    reducedMotion: Boolean,
+    spec: FiniteAnimationSpec<Float>,
+) {
+    if (reducedMotion) snapTo(target) else animateTo(target, spec)
+}

@@ -102,7 +102,6 @@
   <string name="home_recently_installed_title">Nedávno nainstalované</string>
   <string name="home_recently_installed_dismiss">Skrýt</string>
   <string name="home_recently_installed_add_favourite">Přidat do oblíbených</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Skrýt návrh</string>
   <string name="home_suggestions_heading">Navrhované aplikace</string>
   <string name="home_rail_teach_hint">Přejetím po okraji přeskakujete mezi písmeny</string>

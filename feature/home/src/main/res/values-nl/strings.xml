@@ -98,7 +98,6 @@
   <string name="home_recently_installed_title">Recent geïnstalleerd</string>
   <string name="home_recently_installed_dismiss">Afwijzen</string>
   <string name="home_recently_installed_add_favourite">Toevoegen aan favorieten</string>
-  <string name="home_media_session_position">%1$d/%2$d</string>
   <string name="home_suggestion_dismiss">Suggestie afwijzen</string>
   <string name="home_suggestions_heading">Voorgestelde apps</string>
   <string name="home_rail_teach_hint">Schuif langs de rand om naar een letter te springen</string>

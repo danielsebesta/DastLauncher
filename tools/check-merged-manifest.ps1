@@ -37,11 +37,16 @@ if ($permissions -contains 'android.permission.INTERNET') {
     exit 1
 }
 
-if ($permissions -notcontains 'android.permission.REQUEST_DELETE_PACKAGES') {
-    Write-Host 'FAIL: android.permission.REQUEST_DELETE_PACKAGES is missing from the merged manifest. The app sheet uninstall (Intent.ACTION_DELETE) needs it on targetSdk 28+: the system UninstallerActivity otherwise finishes silently and no dialog appears.' -ForegroundColor Red
-    Write-Host 'Declare it in app/src/main/AndroidManifest.xml (normal permission, no runtime prompt; the system dialog still asks the user).'
-    exit 1
+$required = @{
+    'android.permission.REQUEST_DELETE_PACKAGES' = 'The app sheet uninstall (Intent.ACTION_DELETE) needs it on targetSdk 28+: the system UninstallerActivity otherwise finishes silently and no dialog appears.'
+    'android.permission.READ_CALENDAR' = 'The Glance header asks for it when the user turns on "Next event"; without the declaration the request is refused silently and the event never shows.'
+}
+foreach ($permission in $required.Keys) {
+    if ($permissions -notcontains $permission) {
+        Write-Host "FAIL: $permission is missing from the merged manifest. $($required[$permission])" -ForegroundColor Red
+        exit 1
+    }
 }
 
-Write-Host 'PASS: android.permission.INTERNET absent, android.permission.REQUEST_DELETE_PACKAGES present in the merged debug manifest.' -ForegroundColor Green
+Write-Host 'PASS: android.permission.INTERNET absent, every required permission present in the merged debug manifest.' -ForegroundColor Green
 exit 0

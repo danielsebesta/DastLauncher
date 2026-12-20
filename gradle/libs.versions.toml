@@ -33,7 +33,7 @@ androidxTestUiautomator = "2.4.1"
 
 spotless = "8.12.0"
 ktlint = "1.8.0"
-composeRulesKtlint = "0.6.10"
+composeRulesKtlint = "0.7.0"
 detekt = "2.0.0-alpha.8"
 composeRulesDetekt = "0.7.0"
 

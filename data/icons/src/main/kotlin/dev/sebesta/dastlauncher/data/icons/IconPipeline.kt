@@ -227,6 +227,11 @@ internal class IconPipeline @Inject constructor(
             ?.let { derivedGlyph(it, conversion, shape) }
     }
 
+    private fun tonalGlyph(drawable: Drawable, sizePx: Int): RenderedIcon? =
+        IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+            ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap) }
+            ?.let { RenderedIcon(it, AppIconKind.Monochrome) }
+
     private fun categoryFallback(id: AppEntryId, request: IconRequest): RenderedIcon? {
         val faces = glyphTypefaces ?: return null
         val category = platform.applicationCategory(id).takeIf { it >= 0 }
@@ -482,6 +487,7 @@ internal class IconPipeline @Inject constructor(
                 IconConversionSource.ColourIcon -> null
             }
             return glyph?.takeIf { IconTweakRenderer.glyphIsUsable(it.bitmap) }
+                ?: tonalGlyph(drawable, request.sizePx)
                 ?: categoryFallback(id, request)
                 ?: glyph
         }

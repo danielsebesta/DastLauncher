@@ -26,5 +26,7 @@ object ThemedIconGlyph {
         val composed = IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
             ?.let { IconTweakRenderer.glyphOf(it.bitmap, options) }
         return composed?.takeIf { IconTweakRenderer.glyphIsUsable(it) }
+            ?: IconRenderer.render(drawable, IconMask.None, IconStyle.Colour, sizePx)
+                ?.let { IconTweakRenderer.tonalGlyphOf(it.bitmap) }
     }
 }

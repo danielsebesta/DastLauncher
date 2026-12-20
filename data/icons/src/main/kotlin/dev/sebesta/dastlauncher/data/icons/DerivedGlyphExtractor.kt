@@ -25,6 +25,7 @@ private const val INVERTED_COVERAGE_MAX = 0.45f
 private const val ALPHA_EPSILON = 0.04f
 private const val USABLE_COVERAGE_MIN = 0.01f
 private const val USABLE_COVERAGE_MAX = 0.92f
+private const val USABLE_BOX_FILL_MAX = 0.82f
 private const val OUTLINE_RADIUS_MAX = 3
 private const val ALPHA_SHIFT = 24
 private const val WHITE_RGB = 0x00FFFFFF
@@ -140,9 +141,10 @@ internal object DerivedGlyphExtractor {
         return finish(alpha, width, height, options)
     }
 
-    fun isUsable(alpha: FloatArray): Boolean {
+    fun isUsable(alpha: FloatArray, width: Int, height: Int): Boolean {
         val coverage = coverageOf(alpha)
-        return coverage in USABLE_COVERAGE_MIN..USABLE_COVERAGE_MAX
+        if (coverage !in USABLE_COVERAGE_MIN..USABLE_COVERAGE_MAX) return false
+        return GlyphNormalizer.measure(alpha, width, height).boxCoverage <= USABLE_BOX_FILL_MAX
     }
 
     private fun finish(
